@@ -11,6 +11,13 @@ export const getDefaultSocketTimeout = no;
 export { getCredentialRequestOptions } from "./credentialRequestTimeout";
 export { ncDefaultConfigProvider } from "./ncDefaultConfigProvider";
 
+// credential-refresh
+export { createCredentialRefreshProvider } from "./credential-refresh/createCredentialRefreshProvider";
+export { createProfileKeyedRefreshProvider } from "./credential-refresh/createProfileKeyedRefreshProvider";
+export { markNonRecoverable, markNonRecoverableStsError } from "./credential-refresh/nonRecoverable";
+export type { RefreshNonRecoverableError } from "./credential-refresh/nonRecoverable";
+export type { CredentialRefreshProvider, CredentialRefreshProviderOptions } from "./credential-refresh/types";
+
 // middleware-host-header
 export {
   hostHeaderMiddleware,
