@@ -11,9 +11,9 @@ export { ncDefaultConfigProvider } from "./ncDefaultConfigProvider";
 // credential-refresh
 export { createCredentialRefreshProvider } from "./credential-refresh/createCredentialRefreshProvider";
 export { createProfileKeyedRefreshProvider } from "./credential-refresh/createProfileKeyedRefreshProvider";
-export { createLazyCredentialProvider } from "./credential-refresh/createLazyCredentialProvider";
-export { markNonRecoverable, markNonRecoverableStsError } from "./credential-refresh/nonRecoverable";
-export type { RefreshNonRecoverableError } from "./credential-refresh/nonRecoverable";
+export { memoizeFactory } from "./credential-refresh/memoizeFactory";
+export { markUnrecoverable, markUnrecoverableStsError } from "./credential-refresh/unrecoverable";
+export type { RefreshUnrecoverableError } from "./credential-refresh/unrecoverable";
 export type {
   CredentialRefreshProvider,
   CredentialRefreshProviderOptions,
