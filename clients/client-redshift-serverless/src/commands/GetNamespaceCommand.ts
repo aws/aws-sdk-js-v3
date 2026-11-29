@@ -69,6 +69,18 @@ export interface GetNamespaceCommandOutput extends GetNamespaceResponse, __Metad
  * //         "<keys>": "STRING_VALUE",
  * //       },
  * //     },
+ * //     identityConfiguration: { // IdentityConfiguration
+ * //       identityFederation: { // IdentityFederationSetting
+ * //         mode: "STRING_VALUE",
+ * //         inherited: true || false,
+ * //       },
+ * //       systemRolesFederation: { // SystemRolesFederationSetting
+ * //         roles: [ // SystemRoleNameList
+ * //           "STRING_VALUE",
+ * //         ],
+ * //         inherited: true || false,
+ * //       },
+ * //     },
  * //   },
  * // };
  *

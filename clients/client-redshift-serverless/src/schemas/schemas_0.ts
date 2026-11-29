@@ -114,8 +114,10 @@ const _GULRe = "GetUsageLimitResponse";
 const _GW = "GetWorkgroup";
 const _GWR = "GetWorkgroupRequest";
 const _GWRe = "GetWorkgroupResponse";
+const _IC = "IdentityConfiguration";
 const _ICBNFE = "Ipv6CidrBlockNotFoundException";
 const _ICE = "InsufficientCapacityException";
+const _IFS = "IdentityFederationSetting";
 const _IPE = "InvalidPaginationException";
 const _ISE = "InternalServerException";
 const _LCDA = "ListCustomDomainAssociations";
@@ -201,6 +203,7 @@ const _SCC = "SnapshotCopyConfiguration";
 const _SCCn = "SnapshotCopyConfigurations";
 const _SL = "SnapshotList";
 const _SQEE = "ServiceQuotaExceededException";
+const _SRFS = "SystemRolesFederationSetting";
 const _ST = "ServerlessTrack";
 const _STPS = "S3TablePublishStatus";
 const _Sc = "Schedule";
@@ -320,8 +323,11 @@ const _fSRP = "finalSnapshotRetentionPeriod";
 const _hC = "hourlyCharge";
 const _hE = "httpError";
 const _hQ = "httpQuery";
+const _i = "inherited";
 const _iA = "ipv6Address";
 const _iAT = "ipAddressType";
+const _iC = "identityConfiguration";
+const _iF = "identityFederation";
 const _iR = "iamRoles";
 const _jN = "jsonName";
 const _k = "key";
@@ -342,6 +348,7 @@ const _mR = "maxResults";
 const _mW = "managedWorkgroups";
 const _mWI = "managedWorkgroupId";
 const _mWN = "managedWorkgroupName";
+const _mo = "mode";
 const _n = "namespace";
 const _nA = "namespaceArn";
 const _nI = "namespaceId";
@@ -385,6 +392,7 @@ const _rPe = "recoveryPoint";
 const _rPec = "recoveryPoints";
 const _rPes = "resourcePolicy";
 const _rT = "requestTime";
+const _ro = "roles";
 const _s = "smithy.ts.sdk.synthetic.com.amazonaws.redshiftserverless";
 const _sA = "scheduledAction";
 const _sAD = "scheduledActionDescription";
@@ -406,6 +414,7 @@ const _sIu = "subnetId";
 const _sN = "snapshotName";
 const _sNP = "snapshotNamePrefix";
 const _sRD = "snapshotRemainingDays";
+const _sRF = "systemRolesFederation";
 const _sRP = "snapshotRetentionPeriod";
 const _sRST = "snapshotRetentionStartTime";
 const _sSN = "sourceSchemaName";
@@ -621,8 +630,8 @@ export var CreateEndpointAccessResponse$: StaticStructureSchema = [3, n0, _CEARr
 ];
 export var CreateNamespaceRequest$: StaticStructureSchema = [3, n0, _CNR,
   0,
-  [_nN, _aU, _aUP, _dN, _kKI, _dIRA, _iR, _lE, _t, _mAP, _aPSKKI, _rIAA],
-  [0, [() => DbUser, 0], [() => DbPassword, 0], 0, 0, 0, 64 | 0, 64 | 0, () => TagList, 2, 0, 0], 1
+  [_nN, _aU, _aUP, _dN, _kKI, _dIRA, _iR, _lE, _t, _mAP, _aPSKKI, _rIAA, _iC],
+  [0, [() => DbUser, 0], [() => DbPassword, 0], 0, 0, 0, 64 | 0, 64 | 0, () => TagList, 2, 0, 0, () => IdentityConfiguration$], 1
 ];
 export var CreateNamespaceResponse$: StaticStructureSchema = [3, n0, _CNRr,
   0,
@@ -944,6 +953,16 @@ export var GetWorkgroupResponse$: StaticStructureSchema = [3, n0, _GWRe,
   [_w],
   [() => Workgroup$], 1
 ];
+export var IdentityConfiguration$: StaticStructureSchema = [3, n0, _IC,
+  0,
+  [_iF, _sRF],
+  [() => IdentityFederationSetting$, () => SystemRolesFederationSetting$]
+];
+export var IdentityFederationSetting$: StaticStructureSchema = [3, n0, _IFS,
+  0,
+  [_mo, _i],
+  [0, 2]
+];
 export var ListCustomDomainAssociationsRequest$: StaticStructureSchema = [3, n0, _LCDAR,
   0,
   [_nT, _mR, _cDN, _cDCA],
@@ -1101,8 +1120,8 @@ export var ManagedWorkgroupListItem$: StaticStructureSchema = [3, n0, _MWLI,
 ];
 export var Namespace$: StaticStructureSchema = [3, n0, _N,
   0,
-  [_nA, _nI, _nN, _aU, _dN, _kKI, _dIRA, _iR, _lE, _st, _cD, _aPSA, _aPSKKI, _lRS, _cA, _sTPS],
-  [0, 0, 0, [() => DbUser, 0], 0, 0, 0, 64 | 0, 64 | 0, 0, 5, 0, 0, 0, 0, () => S3TablePublishStatus$]
+  [_nA, _nI, _nN, _aU, _dN, _kKI, _dIRA, _iR, _lE, _st, _cD, _aPSA, _aPSKKI, _lRS, _cA, _sTPS, _iC],
+  [0, 0, 0, [() => DbUser, 0], 0, 0, 0, 64 | 0, 64 | 0, 0, 5, 0, 0, 0, 0, () => S3TablePublishStatus$, () => IdentityConfiguration$]
 ];
 export var NetworkInterface$: StaticStructureSchema = [3, n0, _NI,
   0,
@@ -1214,6 +1233,11 @@ export var SnapshotCopyConfiguration$: StaticStructureSchema = [3, n0, _SCC,
   [_sCCI, _sCCA, _nN, _dR, _sRP, _dKKI],
   [0, 0, 0, 0, 1, 0]
 ];
+export var SystemRolesFederationSetting$: StaticStructureSchema = [3, n0, _SRFS,
+  0,
+  [_ro, _i],
+  [64 | 0, 2]
+];
 export var TableRestoreStatus$: StaticStructureSchema = [3, n0, _TRS,
   0,
   [_tRRI, _st, _m, _rT, _nN, _wN, _sN, _pIMB, _tDIMB, _sDN, _sSN, _sTN, _tDN, _tSN, _nTN, _rPI],
@@ -1276,8 +1300,8 @@ export var UpdateLakehouseConfigurationResponse$: StaticStructureSchema = [3, n0
 ];
 export var UpdateNamespaceRequest$: StaticStructureSchema = [3, n0, _UNR,
   0,
-  [_nN, _aUP, _aU, _kKI, _dIRA, _iR, _lE, _mAP, _aPSKKI, _lDT, _sTA, _sTNab, _sTKKI, _sTG],
-  [0, [() => DbPassword, 0], [() => DbUser, 0], 0, 0, 64 | 0, 64 | 0, 2, 0, 0, 0, 64 | 0, 0, 0], 1
+  [_nN, _aUP, _aU, _kKI, _dIRA, _iR, _lE, _mAP, _aPSKKI, _lDT, _sTA, _sTNab, _sTKKI, _sTG, _iC],
+  [0, [() => DbPassword, 0], [() => DbUser, 0], 0, 0, 64 | 0, 64 | 0, 2, 0, 0, 0, 64 | 0, 0, 0, () => IdentityConfiguration$], 1
 ];
 export var UpdateNamespaceResponse$: StaticStructureSchema = [3, n0, _UNRp,
   0,
@@ -1403,6 +1427,7 @@ var SnapshotList: StaticListSchema = [1, n0, _SL,
   0, () => Snapshot$
 ];
 var SubnetIdList = 64 | 0;
+var SystemRoleNameList = 64 | 0;
 var TableRestoreStatusList: StaticListSchema = [1, n0, _TRSL,
   0, () => TableRestoreStatus$
 ];
