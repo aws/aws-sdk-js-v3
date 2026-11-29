@@ -140,7 +140,7 @@ export interface GetContextGraphCommandOutput extends GetContextGraphOutput, __M
  * //         ],
  * //       },
  * //       signalTypes: [ // SignalSet
- * //         "LOGS" || "METRICS" || "TRACES" || "CONFIG" || "UNKNOWN",
+ * //         "LOGS" || "METRICS" || "TRACES" || "CONFIG" || "UNKNOWN" || "PROFILES",
  * //       ],
  * //       sources: [ // SourceSet
  * //         "VPC_FLOW_LOG" || "CLOUDTRAIL" || "IAM_POLICY" || "CODE_SEMANTICS" || "TELEMETRY" || "AZURE_VNET_FLOW_LOG" || "ELB_ACCESS_LOG" || "CLOUDFRONT_ACCESS_LOG" || "S3_ACCESS_LOG" || "WAF_ACCESS_LOG" || "AWS_INTEGRATION" || "CONFIG",
@@ -160,6 +160,9 @@ export interface GetContextGraphCommandOutput extends GetContextGraphOutput, __M
  * //             },
  * //             aggregationTemporality: "delta" || "cumulative",
  * //             monotonicity: "monotonic" || "non_monotonic",
+ * //             operations: [ // MetricOperationList
+ * //               "STRING_VALUE",
+ * //             ],
  * //           },
  * //         ],
  * //         semantics: { // NodeSemantics
@@ -179,6 +182,13 @@ export interface GetContextGraphCommandOutput extends GetContextGraphOutput, __M
  * //         traces: [ // TraceMetadataList
  * //           { // TraceMetadata
  * //             attributes: { // TraceMetadataAttributeMap
+ * //               "<keys>": "STRING_VALUE",
+ * //             },
+ * //           },
+ * //         ],
+ * //         profiles: [ // ProfileMetadataList
+ * //           { // ProfileMetadata
+ * //             attributes: { // ProfileMetadataAttributeMap
  * //               "<keys>": "STRING_VALUE",
  * //             },
  * //           },
@@ -216,7 +226,7 @@ export interface GetContextGraphCommandOutput extends GetContextGraphOutput, __M
  * //             "<keys>": "STRING_VALUE",
  * //           },
  * //           signalTypes: [
- * //             "LOGS" || "METRICS" || "TRACES" || "CONFIG" || "UNKNOWN",
+ * //             "LOGS" || "METRICS" || "TRACES" || "CONFIG" || "UNKNOWN" || "PROFILES",
  * //           ],
  * //           sources: [
  * //             "VPC_FLOW_LOG" || "CLOUDTRAIL" || "IAM_POLICY" || "CODE_SEMANTICS" || "TELEMETRY" || "AZURE_VNET_FLOW_LOG" || "ELB_ACCESS_LOG" || "CLOUDFRONT_ACCESS_LOG" || "S3_ACCESS_LOG" || "WAF_ACCESS_LOG" || "AWS_INTEGRATION" || "CONFIG",
@@ -236,6 +246,9 @@ export interface GetContextGraphCommandOutput extends GetContextGraphOutput, __M
  * //                 },
  * //                 aggregationTemporality: "delta" || "cumulative",
  * //                 monotonicity: "monotonic" || "non_monotonic",
+ * //                 operations: [
+ * //                   "STRING_VALUE",
+ * //                 ],
  * //               },
  * //             ],
  * //             semantics: {
@@ -253,6 +266,13 @@ export interface GetContextGraphCommandOutput extends GetContextGraphOutput, __M
  * //               },
  * //             ],
  * //             traces: [
+ * //               {
+ * //                 attributes: {
+ * //                   "<keys>": "STRING_VALUE",
+ * //                 },
+ * //               },
+ * //             ],
+ * //             profiles: [
  * //               {
  * //                 attributes: {
  * //                   "<keys>": "STRING_VALUE",
@@ -379,7 +399,7 @@ export interface GetContextGraphCommandOutput extends GetContextGraphOutput, __M
  *
  * @example Return metric aggregation metadata
  * ```javascript
- * // The following example returns aggregation metadata for a metric stream observed on a service over a one-hour window. The metric attributes identify its producing service and instrumentation scope; additional data point dimensions can identify multiple time series. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+ * // The following example returns aggregation metadata for a metric stream observed on a service over a one-hour window. The metric attributes identify its producing service and instrumentation scope; additional data point dimensions can identify multiple time series. The metric lists the operations it measures, and the node's operationDetails gives the dimension sets that select each one. Payloads are shown as JSON; on the wire they are CBOR-encoded.
  * const input = {
  *   depth: 0,
  *   endTime: "2026-09-16T01:00:00Z",
@@ -403,15 +423,17 @@ export interface GetContextGraphCommandOutput extends GetContextGraphOutput, __M
  *           {
  *             aggregationTemporality: "cumulative",
  *             attributes: {
- *               @instrumentation.@name: "otel.cloudwatch.spanmetrics",
+ *               @instrumentation.@name: "io.opentelemetry.tomcat-10.0",
  *               @resource.service.name: "checkout-service",
  *               @resource.service.namespace: "ecommerce"
  *             },
- *             metricType: "sum",
- *             monotonicity: "monotonic",
- *             name: "traces.span.metrics.calls",
+ *             metricType: "histogram",
+ *             name: "http.server.request.duration",
+ *             operations: [
+ *               "POST /checkout"
+ *             ],
  *             semantics: {
- *               unit: "{request}"
+ *               unit: "s"
  *             }
  *           }
  *         ]
@@ -425,8 +447,17 @@ export interface GetContextGraphCommandOutput extends GetContextGraphOutput, __M
  *         sourceAccountId: "123456789012"
  *       },
  *       nodeType: "SERVICE",
+ *       operationDetails: {
+ *         POST /checkout: [
+ *           {
+ *             http.request.method: "POST",
+ *             http.route: "/checkout"
+ *           }
+ *         ]
+ *       },
  *       signalTypes: [
- *         "METRICS"
+ *         "METRICS",
+ *         "TRACES"
  *       ],
  *       sources: [
  *         "TELEMETRY"

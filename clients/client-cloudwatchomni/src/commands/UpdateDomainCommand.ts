@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { UpdateDomainInput, UpdateDomainOutput } from "../models/models_0";
+import type { UpdateDomainInput, UpdateDomainOutput } from "../models/models_1";
 import { UpdateDomain$ } from "../schemas/schemas_0";
 
 /**
@@ -44,6 +44,9 @@ export interface UpdateDomainCommandOutput extends UpdateDomainOutput, __Metadat
  *   identityProviderConfiguration: { // IdentityProviderConfiguration
  *     identityCenterConfiguration: { // IdentityCenterConfiguration
  *       identityCenterInstanceArn: "STRING_VALUE",
+ *       crossRegionConfiguration: { // IdentityCenterCrossRegionConfiguration
+ *         enabled: true || false, // required
+ *       },
  *     },
  *   },
  * };
@@ -60,6 +63,9 @@ export interface UpdateDomainCommandOutput extends UpdateDomainOutput, __Metadat
  * //     identityProviderConfiguration: { // IdentityProviderConfiguration
  * //       identityCenterConfiguration: { // IdentityCenterConfiguration
  * //         identityCenterInstanceArn: "STRING_VALUE",
+ * //         crossRegionConfiguration: { // IdentityCenterCrossRegionConfiguration
+ * //           enabled: true || false, // required
+ * //         },
  * //       },
  * //     },
  * //     domainEndpointUrl: "STRING_VALUE", // required

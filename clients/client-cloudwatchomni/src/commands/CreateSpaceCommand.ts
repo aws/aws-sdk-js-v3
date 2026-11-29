@@ -38,6 +38,9 @@ export interface CreateSpaceCommandOutput extends CreateSpaceOutput, __MetadataB
  * const input = { // CreateSpaceInput
  *   name: "STRING_VALUE", // required
  *   domainId: "STRING_VALUE", // required
+ *   identityCenterConfiguration: { // SpaceIdentityCenterConfiguration
+ *     region: "STRING_VALUE", // required
+ *   },
  *   dataAccessRoleArn: "STRING_VALUE", // required
  *   agentCoreEvaluationRoleArn: "STRING_VALUE",
  *   encryptionConfiguration: { // EncryptionConfiguration
@@ -58,6 +61,9 @@ export interface CreateSpaceCommandOutput extends CreateSpaceOutput, __MetadataB
  * //     spaceArn: "STRING_VALUE", // required
  * //     domainArn: "STRING_VALUE",
  * //     region: "STRING_VALUE", // required
+ * //     identityCenterConfiguration: { // SpaceIdentityCenterConfiguration
+ * //       region: "STRING_VALUE", // required
+ * //     },
  * //     ownerAccountId: "STRING_VALUE", // required
  * //     dataAccessRoleArn: "STRING_VALUE", // required
  * //     createdAt: new Date("TIMESTAMP"), // required

@@ -47,7 +47,7 @@ export interface GetSpaceCredentialsForOrganizationCommandOutput extends GetSpac
  *     domainId: "STRING_VALUE",
  *     targetAccountId: "STRING_VALUE",
  *   },
- *   credentialType: "SPACE_OPERATION", // required
+ *   credentialType: "SPACE_OPERATION" || "PROVISIONING", // required
  * };
  * const command = new GetSpaceCredentialsForOrganizationCommand(input);
  * const response = await client.send(command);

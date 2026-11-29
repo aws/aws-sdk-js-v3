@@ -49,6 +49,9 @@ export interface ListAlertsCommandOutput extends ListAlertsOutput, __MetadataBea
  *       "OK" || "WARNING" || "CRITICAL" || "NODATA",
  *     ],
  *     notificationsEnabled: true || false,
+ *     sloIds: [ // SloIdFilterList
+ *       "STRING_VALUE",
+ *     ],
  *   },
  *   sortBy: "NAME" || "STATE",
  *   sortOrder: "ASC" || "DESC",
@@ -63,6 +66,7 @@ export interface ListAlertsCommandOutput extends ListAlertsOutput, __MetadataBea
  * //       name: "STRING_VALUE", // required
  * //       alertId: "STRING_VALUE",
  * //       spaceId: "STRING_VALUE",
+ * //       sloId: "STRING_VALUE",
  * //       profileId: "STRING_VALUE",
  * //       notificationStatus: "ENABLED" || "DISABLED",
  * //       state: { // AlertStateInfo

@@ -45,7 +45,7 @@ export interface GetAccessGrantCommandOutput extends GetAccessGrantOutput, __Met
  * //     accountId: "STRING_VALUE", // required
  * //     domainId: "STRING_VALUE", // required
  * //     principal: { // AccessGrantPrincipal
- * //       principalType: "IDC_USER" || "IDC_GROUP" || "IAM_USER" || "IAM_ROLE" || "IAM_ROOT" || "ACCESS_PROFILE" || "ALERT" || "AGENT", // required
+ * //       principalType: "IDC_USER" || "IDC_GROUP" || "IAM_USER" || "IAM_ROLE" || "IAM_ROOT" || "ACCESS_PROFILE" || "ALERT" || "AGENT" || "SLO", // required
  * //       principalId: "STRING_VALUE",
  * //       principalAttributes: [ // AccessGrantPrincipalAttributeList
  * //         { // AccessGrantPrincipalAttribute

@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { UpdateAlertInput, UpdateAlertOutput } from "../models/models_0";
+import type { UpdateAlertInput, UpdateAlertOutput } from "../models/models_1";
 import { UpdateAlert$ } from "../schemas/schemas_0";
 
 /**
@@ -62,6 +62,29 @@ export interface UpdateAlertCommandOutput extends UpdateAlertOutput, __MetadataB
  *         treatAs: "OK" || "WARNING" || "CRITICAL" || "NODATA", // required
  *       },
  *     },
+ *     sloRule: { // SloRule
+ *       sloId: "STRING_VALUE",
+ *       condition: { // SloAlertCondition Union: only one key present
+ *         burnRate: { // SloBurnRateCondition
+ *           windowMinutes: Number("int"), // required
+ *           shortWindowMinutes: Number("int"),
+ *           warningThreshold: Number("double"),
+ *           criticalThreshold: Number("double"),
+ *         },
+ *         errorBudget: { // SloErrorBudgetCondition
+ *           warningThreshold: Number("double"),
+ *           criticalThreshold: Number("double"),
+ *         },
+ *       },
+ *       evaluation: {
+ *         intervalSeconds: Number("int"), // required
+ *         pendingDurationSeconds: Number("int"),
+ *         recoveryDurationSeconds: Number("int"),
+ *       },
+ *       noData: {
+ *         treatAs: "OK" || "WARNING" || "CRITICAL" || "NODATA", // required
+ *       },
+ *     },
  *   },
  *   notificationsEnabled: true || false,
  *   notificationRules: [ // NotificationRuleList
@@ -72,7 +95,7 @@ export interface UpdateAlertCommandOutput extends UpdateAlertOutput, __MetadataB
  *         ],
  *       },
  *       target: { // NotificationTarget
- *         type: "sns" || "slack" || "pagerduty", // required
+ *         type: "sns" || "slack" || "pagerduty" || "investigation", // required
  *         arn: "STRING_VALUE", // required
  *         metadata: { // NotificationTargetMetadata
  *           "<keys>": "STRING_VALUE",

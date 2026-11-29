@@ -9,6 +9,16 @@ import type {
 
 import { CloudWatchOmniClient } from "./CloudWatchOmniClient";
 import {
+  type BatchGetOmniSloReportCommandInput,
+  type BatchGetOmniSloReportCommandOutput,
+  BatchGetOmniSloReportCommand,
+} from "./commands/BatchGetOmniSloReportCommand";
+import {
+  type CompleteExperimentRunCommandInput,
+  type CompleteExperimentRunCommandOutput,
+  CompleteExperimentRunCommand,
+} from "./commands/CompleteExperimentRunCommand";
+import {
   type CreateAccessGrantCommandInput,
   type CreateAccessGrantCommandOutput,
   CreateAccessGrantCommand,
@@ -39,20 +49,40 @@ import {
   CreateDomainForOrganizationCommand,
 } from "./commands/CreateDomainForOrganizationCommand";
 import {
+  type CreateExperimentCommandInput,
+  type CreateExperimentCommandOutput,
+  CreateExperimentCommand,
+} from "./commands/CreateExperimentCommand";
+import {
   type CreateIntegrationCommandInput,
   type CreateIntegrationCommandOutput,
   CreateIntegrationCommand,
 } from "./commands/CreateIntegrationCommand";
+import {
+  type CreateLookupCommandInput,
+  type CreateLookupCommandOutput,
+  CreateLookupCommand,
+} from "./commands/CreateLookupCommand";
 import {
   type CreateOmniDashboardCommandInput,
   type CreateOmniDashboardCommandOutput,
   CreateOmniDashboardCommand,
 } from "./commands/CreateOmniDashboardCommand";
 import {
+  type CreateOmniSloCommandInput,
+  type CreateOmniSloCommandOutput,
+  CreateOmniSloCommand,
+} from "./commands/CreateOmniSloCommand";
+import {
   type CreateOneTimeDeepLinkCodeCommandInput,
   type CreateOneTimeDeepLinkCodeCommandOutput,
   CreateOneTimeDeepLinkCodeCommand,
 } from "./commands/CreateOneTimeDeepLinkCodeCommand";
+import {
+  type CreateProvisioningRolesForOrganizationCommandInput,
+  type CreateProvisioningRolesForOrganizationCommandOutput,
+  CreateProvisioningRolesForOrganizationCommand,
+} from "./commands/CreateProvisioningRolesForOrganizationCommand";
 import {
   type CreateSpaceCommandInput,
   type CreateSpaceCommandOutput,
@@ -94,15 +124,35 @@ import {
   DeleteDomainForOrganizationCommand,
 } from "./commands/DeleteDomainForOrganizationCommand";
 import {
+  type DeleteExperimentCommandInput,
+  type DeleteExperimentCommandOutput,
+  DeleteExperimentCommand,
+} from "./commands/DeleteExperimentCommand";
+import {
+  type DeleteExperimentRunCommandInput,
+  type DeleteExperimentRunCommandOutput,
+  DeleteExperimentRunCommand,
+} from "./commands/DeleteExperimentRunCommand";
+import {
   type DeleteIntegrationCommandInput,
   type DeleteIntegrationCommandOutput,
   DeleteIntegrationCommand,
 } from "./commands/DeleteIntegrationCommand";
 import {
+  type DeleteLookupCommandInput,
+  type DeleteLookupCommandOutput,
+  DeleteLookupCommand,
+} from "./commands/DeleteLookupCommand";
+import {
   type DeleteOmniDashboardCommandInput,
   type DeleteOmniDashboardCommandOutput,
   DeleteOmniDashboardCommand,
 } from "./commands/DeleteOmniDashboardCommand";
+import {
+  type DeleteOmniSloCommandInput,
+  type DeleteOmniSloCommandOutput,
+  DeleteOmniSloCommand,
+} from "./commands/DeleteOmniSloCommand";
 import {
   type DeleteSpaceCommandInput,
   type DeleteSpaceCommandOutput,
@@ -141,6 +191,16 @@ import {
   GetDomainForOrganizationCommand,
 } from "./commands/GetDomainForOrganizationCommand";
 import {
+  type GetExperimentCommandInput,
+  type GetExperimentCommandOutput,
+  GetExperimentCommand,
+} from "./commands/GetExperimentCommand";
+import {
+  type GetExperimentRunCommandInput,
+  type GetExperimentRunCommandOutput,
+  GetExperimentRunCommand,
+} from "./commands/GetExperimentRunCommand";
+import {
   type GetIntegrationCommandInput,
   type GetIntegrationCommandOutput,
   GetIntegrationCommand,
@@ -150,11 +210,22 @@ import {
   type GetIntelligenceConfigurationCommandOutput,
   GetIntelligenceConfigurationCommand,
 } from "./commands/GetIntelligenceConfigurationCommand";
+import { type GetLookupCommandInput, type GetLookupCommandOutput, GetLookupCommand } from "./commands/GetLookupCommand";
+import {
+  type GetLookupDataCommandInput,
+  type GetLookupDataCommandOutput,
+  GetLookupDataCommand,
+} from "./commands/GetLookupDataCommand";
 import {
   type GetOmniDashboardCommandInput,
   type GetOmniDashboardCommandOutput,
   GetOmniDashboardCommand,
 } from "./commands/GetOmniDashboardCommand";
+import {
+  type GetOmniSloCommandInput,
+  type GetOmniSloCommandOutput,
+  GetOmniSloCommand,
+} from "./commands/GetOmniSloCommand";
 import { type GetSpaceCommandInput, type GetSpaceCommandOutput, GetSpaceCommand } from "./commands/GetSpaceCommand";
 import {
   type GetSpaceCredentialsForOrganizationCommandInput,
@@ -188,6 +259,11 @@ import {
   ListAlertsCommand,
 } from "./commands/ListAlertsCommand";
 import {
+  type ListAnomaliesCommandInput,
+  type ListAnomaliesCommandOutput,
+  ListAnomaliesCommand,
+} from "./commands/ListAnomaliesCommand";
+import {
   type ListDomainAccessGrantsForOrganizationCommandInput,
   type ListDomainAccessGrantsForOrganizationCommandOutput,
   ListDomainAccessGrantsForOrganizationCommand,
@@ -198,15 +274,40 @@ import {
   ListDomainsCommand,
 } from "./commands/ListDomainsCommand";
 import {
+  type ListExperimentRunsCommandInput,
+  type ListExperimentRunsCommandOutput,
+  ListExperimentRunsCommand,
+} from "./commands/ListExperimentRunsCommand";
+import {
+  type ListExperimentsCommandInput,
+  type ListExperimentsCommandOutput,
+  ListExperimentsCommand,
+} from "./commands/ListExperimentsCommand";
+import {
   type ListIntegrationsCommandInput,
   type ListIntegrationsCommandOutput,
   ListIntegrationsCommand,
 } from "./commands/ListIntegrationsCommand";
 import {
+  type ListLookupsCommandInput,
+  type ListLookupsCommandOutput,
+  ListLookupsCommand,
+} from "./commands/ListLookupsCommand";
+import {
+  type ListObservationsCommandInput,
+  type ListObservationsCommandOutput,
+  ListObservationsCommand,
+} from "./commands/ListObservationsCommand";
+import {
   type ListOmniDashboardsCommandInput,
   type ListOmniDashboardsCommandOutput,
   ListOmniDashboardsCommand,
 } from "./commands/ListOmniDashboardsCommand";
+import {
+  type ListOmniSlosCommandInput,
+  type ListOmniSlosCommandOutput,
+  ListOmniSlosCommand,
+} from "./commands/ListOmniSlosCommand";
 import {
   type ListSpacesCommandInput,
   type ListSpacesCommandOutput,
@@ -229,6 +330,11 @@ import {
 } from "./commands/ListTelemetryQuerySessionsCommand";
 import { type ListViewsCommandInput, type ListViewsCommandOutput, ListViewsCommand } from "./commands/ListViewsCommand";
 import {
+  type PutExperimentRunResultsCommandInput,
+  type PutExperimentRunResultsCommandOutput,
+  PutExperimentRunResultsCommand,
+} from "./commands/PutExperimentRunResultsCommand";
+import {
   type PutIntelligenceConfigurationCommandInput,
   type PutIntelligenceConfigurationCommandOutput,
   PutIntelligenceConfigurationCommand,
@@ -238,6 +344,11 @@ import {
   type SearchPrincipalsCommandOutput,
   SearchPrincipalsCommand,
 } from "./commands/SearchPrincipalsCommand";
+import {
+  type StartExperimentRunCommandInput,
+  type StartExperimentRunCommandOutput,
+  StartExperimentRunCommand,
+} from "./commands/StartExperimentRunCommand";
 import {
   type StartTelemetryQueryCommandInput,
   type StartTelemetryQueryCommandOutput,
@@ -249,6 +360,11 @@ import {
   StartTelemetryQuerySessionCommand,
 } from "./commands/StartTelemetryQuerySessionCommand";
 import {
+  type StopExperimentRunCommandInput,
+  type StopExperimentRunCommandOutput,
+  StopExperimentRunCommand,
+} from "./commands/StopExperimentRunCommand";
+import {
   type StopTelemetryQueryCommandInput,
   type StopTelemetryQueryCommandOutput,
   StopTelemetryQueryCommand,
@@ -258,6 +374,11 @@ import {
   type StopTelemetryQuerySessionCommandOutput,
   StopTelemetryQuerySessionCommand,
 } from "./commands/StopTelemetryQuerySessionCommand";
+import {
+  type SubmitFeedbackCommandInput,
+  type SubmitFeedbackCommandOutput,
+  SubmitFeedbackCommand,
+} from "./commands/SubmitFeedbackCommand";
 import {
   type UpdateAccessProfileCommandInput,
   type UpdateAccessProfileCommandOutput,
@@ -279,15 +400,30 @@ import {
   UpdateDomainForOrganizationCommand,
 } from "./commands/UpdateDomainForOrganizationCommand";
 import {
+  type UpdateExperimentCommandInput,
+  type UpdateExperimentCommandOutput,
+  UpdateExperimentCommand,
+} from "./commands/UpdateExperimentCommand";
+import {
   type UpdateIntegrationCommandInput,
   type UpdateIntegrationCommandOutput,
   UpdateIntegrationCommand,
 } from "./commands/UpdateIntegrationCommand";
 import {
+  type UpdateLookupCommandInput,
+  type UpdateLookupCommandOutput,
+  UpdateLookupCommand,
+} from "./commands/UpdateLookupCommand";
+import {
   type UpdateOmniDashboardCommandInput,
   type UpdateOmniDashboardCommandOutput,
   UpdateOmniDashboardCommand,
 } from "./commands/UpdateOmniDashboardCommand";
+import {
+  type UpdateOmniSloCommandInput,
+  type UpdateOmniSloCommandOutput,
+  UpdateOmniSloCommand,
+} from "./commands/UpdateOmniSloCommand";
 import {
   type UpdateSpaceCommandInput,
   type UpdateSpaceCommandOutput,
@@ -303,12 +439,18 @@ import { paginateGetTelemetryQueryResults } from "./pagination/GetTelemetryQuery
 import { paginateListAccessGrants } from "./pagination/ListAccessGrantsPaginator";
 import { paginateListAccessProfiles } from "./pagination/ListAccessProfilesPaginator";
 import { paginateListAlerts } from "./pagination/ListAlertsPaginator";
+import { paginateListAnomalies } from "./pagination/ListAnomaliesPaginator";
 import {
   paginateListDomainAccessGrantsForOrganization,
 } from "./pagination/ListDomainAccessGrantsForOrganizationPaginator";
 import { paginateListDomains } from "./pagination/ListDomainsPaginator";
+import { paginateListExperimentRuns } from "./pagination/ListExperimentRunsPaginator";
+import { paginateListExperiments } from "./pagination/ListExperimentsPaginator";
 import { paginateListIntegrations } from "./pagination/ListIntegrationsPaginator";
+import { paginateListLookups } from "./pagination/ListLookupsPaginator";
+import { paginateListObservations } from "./pagination/ListObservationsPaginator";
 import { paginateListOmniDashboards } from "./pagination/ListOmniDashboardsPaginator";
+import { paginateListOmniSlos } from "./pagination/ListOmniSlosPaginator";
 import { paginateListSpacesForOrganization } from "./pagination/ListSpacesForOrganizationPaginator";
 import { paginateListSpaces } from "./pagination/ListSpacesPaginator";
 import { paginateListTelemetryFields } from "./pagination/ListTelemetryFieldsPaginator";
@@ -317,15 +459,21 @@ import { paginateListViews } from "./pagination/ListViewsPaginator";
 import { paginateSearchPrincipals } from "./pagination/SearchPrincipalsPaginator";
 
 const commands = {
+  BatchGetOmniSloReportCommand,
+  CompleteExperimentRunCommand,
   CreateAccessGrantCommand,
   CreateAccessProfileCommand,
   CreateAlertCommand,
   CreateDomainCommand,
   CreateDomainAccessGrantForOrganizationCommand,
   CreateDomainForOrganizationCommand,
+  CreateExperimentCommand,
   CreateIntegrationCommand,
+  CreateLookupCommand,
   CreateOmniDashboardCommand,
+  CreateOmniSloCommand,
   CreateOneTimeDeepLinkCodeCommand,
+  CreateProvisioningRolesForOrganizationCommand,
   CreateSpaceCommand,
   CreateViewCommand,
   DeleteAccessGrantCommand,
@@ -334,8 +482,12 @@ const commands = {
   DeleteDomainCommand,
   DeleteDomainAccessGrantForOrganizationCommand,
   DeleteDomainForOrganizationCommand,
+  DeleteExperimentCommand,
+  DeleteExperimentRunCommand,
   DeleteIntegrationCommand,
+  DeleteLookupCommand,
   DeleteOmniDashboardCommand,
+  DeleteOmniSloCommand,
   DeleteSpaceCommand,
   DeleteViewCommand,
   GetAccessGrantCommand,
@@ -345,9 +497,14 @@ const commands = {
   GetDomainCommand,
   GetDomainAccessGrantForOrganizationCommand,
   GetDomainForOrganizationCommand,
+  GetExperimentCommand,
+  GetExperimentRunCommand,
   GetIntegrationCommand,
   GetIntelligenceConfigurationCommand,
+  GetLookupCommand,
+  GetLookupDataCommand,
   GetOmniDashboardCommand,
+  GetOmniSloCommand,
   GetSpaceCommand,
   GetSpaceCredentialsForOrganizationCommand,
   GetSpaceDataAccessCommand,
@@ -356,27 +513,40 @@ const commands = {
   ListAccessGrantsCommand,
   ListAccessProfilesCommand,
   ListAlertsCommand,
+  ListAnomaliesCommand,
   ListDomainAccessGrantsForOrganizationCommand,
   ListDomainsCommand,
+  ListExperimentRunsCommand,
+  ListExperimentsCommand,
   ListIntegrationsCommand,
+  ListLookupsCommand,
+  ListObservationsCommand,
   ListOmniDashboardsCommand,
+  ListOmniSlosCommand,
   ListSpacesCommand,
   ListSpacesForOrganizationCommand,
   ListTelemetryFieldsCommand,
   ListTelemetryQuerySessionsCommand,
   ListViewsCommand,
+  PutExperimentRunResultsCommand,
   PutIntelligenceConfigurationCommand,
   SearchPrincipalsCommand,
+  StartExperimentRunCommand,
   StartTelemetryQueryCommand,
   StartTelemetryQuerySessionCommand,
+  StopExperimentRunCommand,
   StopTelemetryQueryCommand,
   StopTelemetryQuerySessionCommand,
+  SubmitFeedbackCommand,
   UpdateAccessProfileCommand,
   UpdateAlertCommand,
   UpdateDomainCommand,
   UpdateDomainForOrganizationCommand,
+  UpdateExperimentCommand,
   UpdateIntegrationCommand,
+  UpdateLookupCommand,
   UpdateOmniDashboardCommand,
+  UpdateOmniSloCommand,
   UpdateSpaceCommand,
   UpdateViewCommand,
 };
@@ -386,10 +556,16 @@ const paginators = {
   paginateListAccessGrants,
   paginateListAccessProfiles,
   paginateListAlerts,
+  paginateListAnomalies,
   paginateListDomainAccessGrantsForOrganization,
   paginateListDomains,
+  paginateListExperimentRuns,
+  paginateListExperiments,
   paginateListIntegrations,
+  paginateListLookups,
+  paginateListObservations,
   paginateListOmniDashboards,
+  paginateListOmniSlos,
   paginateListSpaces,
   paginateListSpacesForOrganization,
   paginateListTelemetryFields,
@@ -406,6 +582,40 @@ export interface CloudWatchOmniRequestOptions extends __HttpHandlerOptions {
 }
 
 export interface CloudWatchOmni {
+  /**
+   * @see {@link BatchGetOmniSloReportCommand}
+   */
+  batchGetOmniSloReport(
+    args: BatchGetOmniSloReportCommandInput,
+    options?: CloudWatchOmniRequestOptions
+  ): Promise<BatchGetOmniSloReportCommandOutput>;
+  batchGetOmniSloReport(
+    args: BatchGetOmniSloReportCommandInput,
+    cb: (err: any, data?: BatchGetOmniSloReportCommandOutput) => void
+  ): void;
+  batchGetOmniSloReport(
+    args: BatchGetOmniSloReportCommandInput,
+    options: CloudWatchOmniRequestOptions,
+    cb: (err: any, data?: BatchGetOmniSloReportCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CompleteExperimentRunCommand}
+   */
+  completeExperimentRun(
+    args: CompleteExperimentRunCommandInput,
+    options?: CloudWatchOmniRequestOptions
+  ): Promise<CompleteExperimentRunCommandOutput>;
+  completeExperimentRun(
+    args: CompleteExperimentRunCommandInput,
+    cb: (err: any, data?: CompleteExperimentRunCommandOutput) => void
+  ): void;
+  completeExperimentRun(
+    args: CompleteExperimentRunCommandInput,
+    options: CloudWatchOmniRequestOptions,
+    cb: (err: any, data?: CompleteExperimentRunCommandOutput) => void
+  ): void;
+
   /**
    * @see {@link CreateAccessGrantCommand}
    */
@@ -509,6 +719,23 @@ export interface CloudWatchOmni {
   ): void;
 
   /**
+   * @see {@link CreateExperimentCommand}
+   */
+  createExperiment(
+    args: CreateExperimentCommandInput,
+    options?: CloudWatchOmniRequestOptions
+  ): Promise<CreateExperimentCommandOutput>;
+  createExperiment(
+    args: CreateExperimentCommandInput,
+    cb: (err: any, data?: CreateExperimentCommandOutput) => void
+  ): void;
+  createExperiment(
+    args: CreateExperimentCommandInput,
+    options: CloudWatchOmniRequestOptions,
+    cb: (err: any, data?: CreateExperimentCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link CreateIntegrationCommand}
    */
   createIntegration(
@@ -523,6 +750,23 @@ export interface CloudWatchOmni {
     args: CreateIntegrationCommandInput,
     options: CloudWatchOmniRequestOptions,
     cb: (err: any, data?: CreateIntegrationCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateLookupCommand}
+   */
+  createLookup(
+    args: CreateLookupCommandInput,
+    options?: CloudWatchOmniRequestOptions
+  ): Promise<CreateLookupCommandOutput>;
+  createLookup(
+    args: CreateLookupCommandInput,
+    cb: (err: any, data?: CreateLookupCommandOutput) => void
+  ): void;
+  createLookup(
+    args: CreateLookupCommandInput,
+    options: CloudWatchOmniRequestOptions,
+    cb: (err: any, data?: CreateLookupCommandOutput) => void
   ): void;
 
   /**
@@ -543,6 +787,23 @@ export interface CloudWatchOmni {
   ): void;
 
   /**
+   * @see {@link CreateOmniSloCommand}
+   */
+  createOmniSlo(
+    args: CreateOmniSloCommandInput,
+    options?: CloudWatchOmniRequestOptions
+  ): Promise<CreateOmniSloCommandOutput>;
+  createOmniSlo(
+    args: CreateOmniSloCommandInput,
+    cb: (err: any, data?: CreateOmniSloCommandOutput) => void
+  ): void;
+  createOmniSlo(
+    args: CreateOmniSloCommandInput,
+    options: CloudWatchOmniRequestOptions,
+    cb: (err: any, data?: CreateOmniSloCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link CreateOneTimeDeepLinkCodeCommand}
    */
   createOneTimeDeepLinkCode(
@@ -557,6 +818,23 @@ export interface CloudWatchOmni {
     args: CreateOneTimeDeepLinkCodeCommandInput,
     options: CloudWatchOmniRequestOptions,
     cb: (err: any, data?: CreateOneTimeDeepLinkCodeCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateProvisioningRolesForOrganizationCommand}
+   */
+  createProvisioningRolesForOrganization(
+    args: CreateProvisioningRolesForOrganizationCommandInput,
+    options?: CloudWatchOmniRequestOptions
+  ): Promise<CreateProvisioningRolesForOrganizationCommandOutput>;
+  createProvisioningRolesForOrganization(
+    args: CreateProvisioningRolesForOrganizationCommandInput,
+    cb: (err: any, data?: CreateProvisioningRolesForOrganizationCommandOutput) => void
+  ): void;
+  createProvisioningRolesForOrganization(
+    args: CreateProvisioningRolesForOrganizationCommandInput,
+    options: CloudWatchOmniRequestOptions,
+    cb: (err: any, data?: CreateProvisioningRolesForOrganizationCommandOutput) => void
   ): void;
 
   /**
@@ -696,6 +974,40 @@ export interface CloudWatchOmni {
   ): void;
 
   /**
+   * @see {@link DeleteExperimentCommand}
+   */
+  deleteExperiment(
+    args: DeleteExperimentCommandInput,
+    options?: CloudWatchOmniRequestOptions
+  ): Promise<DeleteExperimentCommandOutput>;
+  deleteExperiment(
+    args: DeleteExperimentCommandInput,
+    cb: (err: any, data?: DeleteExperimentCommandOutput) => void
+  ): void;
+  deleteExperiment(
+    args: DeleteExperimentCommandInput,
+    options: CloudWatchOmniRequestOptions,
+    cb: (err: any, data?: DeleteExperimentCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteExperimentRunCommand}
+   */
+  deleteExperimentRun(
+    args: DeleteExperimentRunCommandInput,
+    options?: CloudWatchOmniRequestOptions
+  ): Promise<DeleteExperimentRunCommandOutput>;
+  deleteExperimentRun(
+    args: DeleteExperimentRunCommandInput,
+    cb: (err: any, data?: DeleteExperimentRunCommandOutput) => void
+  ): void;
+  deleteExperimentRun(
+    args: DeleteExperimentRunCommandInput,
+    options: CloudWatchOmniRequestOptions,
+    cb: (err: any, data?: DeleteExperimentRunCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DeleteIntegrationCommand}
    */
   deleteIntegration(
@@ -713,6 +1025,23 @@ export interface CloudWatchOmni {
   ): void;
 
   /**
+   * @see {@link DeleteLookupCommand}
+   */
+  deleteLookup(
+    args: DeleteLookupCommandInput,
+    options?: CloudWatchOmniRequestOptions
+  ): Promise<DeleteLookupCommandOutput>;
+  deleteLookup(
+    args: DeleteLookupCommandInput,
+    cb: (err: any, data?: DeleteLookupCommandOutput) => void
+  ): void;
+  deleteLookup(
+    args: DeleteLookupCommandInput,
+    options: CloudWatchOmniRequestOptions,
+    cb: (err: any, data?: DeleteLookupCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DeleteOmniDashboardCommand}
    */
   deleteOmniDashboard(
@@ -727,6 +1056,23 @@ export interface CloudWatchOmni {
     args: DeleteOmniDashboardCommandInput,
     options: CloudWatchOmniRequestOptions,
     cb: (err: any, data?: DeleteOmniDashboardCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteOmniSloCommand}
+   */
+  deleteOmniSlo(
+    args: DeleteOmniSloCommandInput,
+    options?: CloudWatchOmniRequestOptions
+  ): Promise<DeleteOmniSloCommandOutput>;
+  deleteOmniSlo(
+    args: DeleteOmniSloCommandInput,
+    cb: (err: any, data?: DeleteOmniSloCommandOutput) => void
+  ): void;
+  deleteOmniSlo(
+    args: DeleteOmniSloCommandInput,
+    options: CloudWatchOmniRequestOptions,
+    cb: (err: any, data?: DeleteOmniSloCommandOutput) => void
   ): void;
 
   /**
@@ -883,6 +1229,40 @@ export interface CloudWatchOmni {
   ): void;
 
   /**
+   * @see {@link GetExperimentCommand}
+   */
+  getExperiment(
+    args: GetExperimentCommandInput,
+    options?: CloudWatchOmniRequestOptions
+  ): Promise<GetExperimentCommandOutput>;
+  getExperiment(
+    args: GetExperimentCommandInput,
+    cb: (err: any, data?: GetExperimentCommandOutput) => void
+  ): void;
+  getExperiment(
+    args: GetExperimentCommandInput,
+    options: CloudWatchOmniRequestOptions,
+    cb: (err: any, data?: GetExperimentCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetExperimentRunCommand}
+   */
+  getExperimentRun(
+    args: GetExperimentRunCommandInput,
+    options?: CloudWatchOmniRequestOptions
+  ): Promise<GetExperimentRunCommandOutput>;
+  getExperimentRun(
+    args: GetExperimentRunCommandInput,
+    cb: (err: any, data?: GetExperimentRunCommandOutput) => void
+  ): void;
+  getExperimentRun(
+    args: GetExperimentRunCommandInput,
+    options: CloudWatchOmniRequestOptions,
+    cb: (err: any, data?: GetExperimentRunCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link GetIntegrationCommand}
    */
   getIntegration(
@@ -918,6 +1298,40 @@ export interface CloudWatchOmni {
   ): void;
 
   /**
+   * @see {@link GetLookupCommand}
+   */
+  getLookup(
+    args: GetLookupCommandInput,
+    options?: CloudWatchOmniRequestOptions
+  ): Promise<GetLookupCommandOutput>;
+  getLookup(
+    args: GetLookupCommandInput,
+    cb: (err: any, data?: GetLookupCommandOutput) => void
+  ): void;
+  getLookup(
+    args: GetLookupCommandInput,
+    options: CloudWatchOmniRequestOptions,
+    cb: (err: any, data?: GetLookupCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetLookupDataCommand}
+   */
+  getLookupData(
+    args: GetLookupDataCommandInput,
+    options?: CloudWatchOmniRequestOptions
+  ): Promise<GetLookupDataCommandOutput>;
+  getLookupData(
+    args: GetLookupDataCommandInput,
+    cb: (err: any, data?: GetLookupDataCommandOutput) => void
+  ): void;
+  getLookupData(
+    args: GetLookupDataCommandInput,
+    options: CloudWatchOmniRequestOptions,
+    cb: (err: any, data?: GetLookupDataCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link GetOmniDashboardCommand}
    */
   getOmniDashboard(
@@ -932,6 +1346,23 @@ export interface CloudWatchOmni {
     args: GetOmniDashboardCommandInput,
     options: CloudWatchOmniRequestOptions,
     cb: (err: any, data?: GetOmniDashboardCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetOmniSloCommand}
+   */
+  getOmniSlo(
+    args: GetOmniSloCommandInput,
+    options?: CloudWatchOmniRequestOptions
+  ): Promise<GetOmniSloCommandOutput>;
+  getOmniSlo(
+    args: GetOmniSloCommandInput,
+    cb: (err: any, data?: GetOmniSloCommandOutput) => void
+  ): void;
+  getOmniSlo(
+    args: GetOmniSloCommandInput,
+    options: CloudWatchOmniRequestOptions,
+    cb: (err: any, data?: GetOmniSloCommandOutput) => void
   ): void;
 
   /**
@@ -1072,6 +1503,24 @@ export interface CloudWatchOmni {
   ): void;
 
   /**
+   * @see {@link ListAnomaliesCommand}
+   */
+  listAnomalies(): Promise<ListAnomaliesCommandOutput>;
+  listAnomalies(
+    args: ListAnomaliesCommandInput,
+    options?: CloudWatchOmniRequestOptions
+  ): Promise<ListAnomaliesCommandOutput>;
+  listAnomalies(
+    args: ListAnomaliesCommandInput,
+    cb: (err: any, data?: ListAnomaliesCommandOutput) => void
+  ): void;
+  listAnomalies(
+    args: ListAnomaliesCommandInput,
+    options: CloudWatchOmniRequestOptions,
+    cb: (err: any, data?: ListAnomaliesCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListDomainAccessGrantsForOrganizationCommand}
    */
   listDomainAccessGrantsForOrganization(): Promise<ListDomainAccessGrantsForOrganizationCommandOutput>;
@@ -1108,6 +1557,41 @@ export interface CloudWatchOmni {
   ): void;
 
   /**
+   * @see {@link ListExperimentRunsCommand}
+   */
+  listExperimentRuns(
+    args: ListExperimentRunsCommandInput,
+    options?: CloudWatchOmniRequestOptions
+  ): Promise<ListExperimentRunsCommandOutput>;
+  listExperimentRuns(
+    args: ListExperimentRunsCommandInput,
+    cb: (err: any, data?: ListExperimentRunsCommandOutput) => void
+  ): void;
+  listExperimentRuns(
+    args: ListExperimentRunsCommandInput,
+    options: CloudWatchOmniRequestOptions,
+    cb: (err: any, data?: ListExperimentRunsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListExperimentsCommand}
+   */
+  listExperiments(): Promise<ListExperimentsCommandOutput>;
+  listExperiments(
+    args: ListExperimentsCommandInput,
+    options?: CloudWatchOmniRequestOptions
+  ): Promise<ListExperimentsCommandOutput>;
+  listExperiments(
+    args: ListExperimentsCommandInput,
+    cb: (err: any, data?: ListExperimentsCommandOutput) => void
+  ): void;
+  listExperiments(
+    args: ListExperimentsCommandInput,
+    options: CloudWatchOmniRequestOptions,
+    cb: (err: any, data?: ListExperimentsCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListIntegrationsCommand}
    */
   listIntegrations(): Promise<ListIntegrationsCommandOutput>;
@@ -1126,6 +1610,42 @@ export interface CloudWatchOmni {
   ): void;
 
   /**
+   * @see {@link ListLookupsCommand}
+   */
+  listLookups(): Promise<ListLookupsCommandOutput>;
+  listLookups(
+    args: ListLookupsCommandInput,
+    options?: CloudWatchOmniRequestOptions
+  ): Promise<ListLookupsCommandOutput>;
+  listLookups(
+    args: ListLookupsCommandInput,
+    cb: (err: any, data?: ListLookupsCommandOutput) => void
+  ): void;
+  listLookups(
+    args: ListLookupsCommandInput,
+    options: CloudWatchOmniRequestOptions,
+    cb: (err: any, data?: ListLookupsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListObservationsCommand}
+   */
+  listObservations(): Promise<ListObservationsCommandOutput>;
+  listObservations(
+    args: ListObservationsCommandInput,
+    options?: CloudWatchOmniRequestOptions
+  ): Promise<ListObservationsCommandOutput>;
+  listObservations(
+    args: ListObservationsCommandInput,
+    cb: (err: any, data?: ListObservationsCommandOutput) => void
+  ): void;
+  listObservations(
+    args: ListObservationsCommandInput,
+    options: CloudWatchOmniRequestOptions,
+    cb: (err: any, data?: ListObservationsCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListOmniDashboardsCommand}
    */
   listOmniDashboards(
@@ -1140,6 +1660,23 @@ export interface CloudWatchOmni {
     args: ListOmniDashboardsCommandInput,
     options: CloudWatchOmniRequestOptions,
     cb: (err: any, data?: ListOmniDashboardsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListOmniSlosCommand}
+   */
+  listOmniSlos(
+    args: ListOmniSlosCommandInput,
+    options?: CloudWatchOmniRequestOptions
+  ): Promise<ListOmniSlosCommandOutput>;
+  listOmniSlos(
+    args: ListOmniSlosCommandInput,
+    cb: (err: any, data?: ListOmniSlosCommandOutput) => void
+  ): void;
+  listOmniSlos(
+    args: ListOmniSlosCommandInput,
+    options: CloudWatchOmniRequestOptions,
+    cb: (err: any, data?: ListOmniSlosCommandOutput) => void
   ): void;
 
   /**
@@ -1232,6 +1769,23 @@ export interface CloudWatchOmni {
   ): void;
 
   /**
+   * @see {@link PutExperimentRunResultsCommand}
+   */
+  putExperimentRunResults(
+    args: PutExperimentRunResultsCommandInput,
+    options?: CloudWatchOmniRequestOptions
+  ): Promise<PutExperimentRunResultsCommandOutput>;
+  putExperimentRunResults(
+    args: PutExperimentRunResultsCommandInput,
+    cb: (err: any, data?: PutExperimentRunResultsCommandOutput) => void
+  ): void;
+  putExperimentRunResults(
+    args: PutExperimentRunResultsCommandInput,
+    options: CloudWatchOmniRequestOptions,
+    cb: (err: any, data?: PutExperimentRunResultsCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link PutIntelligenceConfigurationCommand}
    */
   putIntelligenceConfiguration(): Promise<PutIntelligenceConfigurationCommandOutput>;
@@ -1264,6 +1818,23 @@ export interface CloudWatchOmni {
     args: SearchPrincipalsCommandInput,
     options: CloudWatchOmniRequestOptions,
     cb: (err: any, data?: SearchPrincipalsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link StartExperimentRunCommand}
+   */
+  startExperimentRun(
+    args: StartExperimentRunCommandInput,
+    options?: CloudWatchOmniRequestOptions
+  ): Promise<StartExperimentRunCommandOutput>;
+  startExperimentRun(
+    args: StartExperimentRunCommandInput,
+    cb: (err: any, data?: StartExperimentRunCommandOutput) => void
+  ): void;
+  startExperimentRun(
+    args: StartExperimentRunCommandInput,
+    options: CloudWatchOmniRequestOptions,
+    cb: (err: any, data?: StartExperimentRunCommandOutput) => void
   ): void;
 
   /**
@@ -1302,6 +1873,23 @@ export interface CloudWatchOmni {
   ): void;
 
   /**
+   * @see {@link StopExperimentRunCommand}
+   */
+  stopExperimentRun(
+    args: StopExperimentRunCommandInput,
+    options?: CloudWatchOmniRequestOptions
+  ): Promise<StopExperimentRunCommandOutput>;
+  stopExperimentRun(
+    args: StopExperimentRunCommandInput,
+    cb: (err: any, data?: StopExperimentRunCommandOutput) => void
+  ): void;
+  stopExperimentRun(
+    args: StopExperimentRunCommandInput,
+    options: CloudWatchOmniRequestOptions,
+    cb: (err: any, data?: StopExperimentRunCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link StopTelemetryQueryCommand}
    */
   stopTelemetryQuery(
@@ -1333,6 +1921,23 @@ export interface CloudWatchOmni {
     args: StopTelemetryQuerySessionCommandInput,
     options: CloudWatchOmniRequestOptions,
     cb: (err: any, data?: StopTelemetryQuerySessionCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link SubmitFeedbackCommand}
+   */
+  submitFeedback(
+    args: SubmitFeedbackCommandInput,
+    options?: CloudWatchOmniRequestOptions
+  ): Promise<SubmitFeedbackCommandOutput>;
+  submitFeedback(
+    args: SubmitFeedbackCommandInput,
+    cb: (err: any, data?: SubmitFeedbackCommandOutput) => void
+  ): void;
+  submitFeedback(
+    args: SubmitFeedbackCommandInput,
+    options: CloudWatchOmniRequestOptions,
+    cb: (err: any, data?: SubmitFeedbackCommandOutput) => void
   ): void;
 
   /**
@@ -1404,6 +2009,23 @@ export interface CloudWatchOmni {
   ): void;
 
   /**
+   * @see {@link UpdateExperimentCommand}
+   */
+  updateExperiment(
+    args: UpdateExperimentCommandInput,
+    options?: CloudWatchOmniRequestOptions
+  ): Promise<UpdateExperimentCommandOutput>;
+  updateExperiment(
+    args: UpdateExperimentCommandInput,
+    cb: (err: any, data?: UpdateExperimentCommandOutput) => void
+  ): void;
+  updateExperiment(
+    args: UpdateExperimentCommandInput,
+    options: CloudWatchOmniRequestOptions,
+    cb: (err: any, data?: UpdateExperimentCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link UpdateIntegrationCommand}
    */
   updateIntegration(
@@ -1421,6 +2043,23 @@ export interface CloudWatchOmni {
   ): void;
 
   /**
+   * @see {@link UpdateLookupCommand}
+   */
+  updateLookup(
+    args: UpdateLookupCommandInput,
+    options?: CloudWatchOmniRequestOptions
+  ): Promise<UpdateLookupCommandOutput>;
+  updateLookup(
+    args: UpdateLookupCommandInput,
+    cb: (err: any, data?: UpdateLookupCommandOutput) => void
+  ): void;
+  updateLookup(
+    args: UpdateLookupCommandInput,
+    options: CloudWatchOmniRequestOptions,
+    cb: (err: any, data?: UpdateLookupCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link UpdateOmniDashboardCommand}
    */
   updateOmniDashboard(
@@ -1435,6 +2074,23 @@ export interface CloudWatchOmni {
     args: UpdateOmniDashboardCommandInput,
     options: CloudWatchOmniRequestOptions,
     cb: (err: any, data?: UpdateOmniDashboardCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UpdateOmniSloCommand}
+   */
+  updateOmniSlo(
+    args: UpdateOmniSloCommandInput,
+    options?: CloudWatchOmniRequestOptions
+  ): Promise<UpdateOmniSloCommandOutput>;
+  updateOmniSlo(
+    args: UpdateOmniSloCommandInput,
+    cb: (err: any, data?: UpdateOmniSloCommandOutput) => void
+  ): void;
+  updateOmniSlo(
+    args: UpdateOmniSloCommandInput,
+    options: CloudWatchOmniRequestOptions,
+    cb: (err: any, data?: UpdateOmniSloCommandOutput) => void
   ): void;
 
   /**
@@ -1527,6 +2183,17 @@ export interface CloudWatchOmni {
   ): Paginator<ListAlertsCommandOutput>;
 
   /**
+   * @see {@link ListAnomaliesCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListAnomaliesCommandOutput}.
+   */
+  paginateListAnomalies(
+    args?: ListAnomaliesCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListAnomaliesCommandOutput>;
+
+  /**
    * @see {@link ListDomainAccessGrantsForOrganizationCommand}
    * @param args - command input.
    * @param paginationConfig - optional pagination config.
@@ -1549,6 +2216,28 @@ export interface CloudWatchOmni {
   ): Paginator<ListDomainsCommandOutput>;
 
   /**
+   * @see {@link ListExperimentRunsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListExperimentRunsCommandOutput}.
+   */
+  paginateListExperimentRuns(
+    args: ListExperimentRunsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListExperimentRunsCommandOutput>;
+
+  /**
+   * @see {@link ListExperimentsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListExperimentsCommandOutput}.
+   */
+  paginateListExperiments(
+    args?: ListExperimentsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListExperimentsCommandOutput>;
+
+  /**
    * @see {@link ListIntegrationsCommand}
    * @param args - command input.
    * @param paginationConfig - optional pagination config.
@@ -1560,6 +2249,28 @@ export interface CloudWatchOmni {
   ): Paginator<ListIntegrationsCommandOutput>;
 
   /**
+   * @see {@link ListLookupsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListLookupsCommandOutput}.
+   */
+  paginateListLookups(
+    args?: ListLookupsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListLookupsCommandOutput>;
+
+  /**
+   * @see {@link ListObservationsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListObservationsCommandOutput}.
+   */
+  paginateListObservations(
+    args?: ListObservationsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListObservationsCommandOutput>;
+
+  /**
    * @see {@link ListOmniDashboardsCommand}
    * @param args - command input.
    * @param paginationConfig - optional pagination config.
@@ -1569,6 +2280,17 @@ export interface CloudWatchOmni {
     args: ListOmniDashboardsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<ListOmniDashboardsCommandOutput>;
+
+  /**
+   * @see {@link ListOmniSlosCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListOmniSlosCommandOutput}.
+   */
+  paginateListOmniSlos(
+    args: ListOmniSlosCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListOmniSlosCommandOutput>;
 
   /**
    * @see {@link ListSpacesCommand}

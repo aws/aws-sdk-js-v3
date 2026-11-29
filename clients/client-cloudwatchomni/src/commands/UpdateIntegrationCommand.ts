@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { UpdateIntegrationInput, UpdateIntegrationOutput } from "../models/models_0";
+import type { UpdateIntegrationInput, UpdateIntegrationOutput } from "../models/models_1";
 import { UpdateIntegration$ } from "../schemas/schemas_0";
 
 /**
@@ -63,7 +63,7 @@ export interface UpdateIntegrationCommandOutput extends UpdateIntegrationOutput,
  * //   integration: { // Integration
  * //     integrationId: "STRING_VALUE", // required
  * //     integrationArn: "STRING_VALUE",
- * //     integrationType: "AWS_CONFIG_SLREC" || "AWS_CONFIG_AZURE_SLREC" || "SLACK" || "EXTERNAL_AGENT" || "AWS_INTEGRATION", // required
+ * //     integrationType: "AWS_CONFIG_SLREC" || "AWS_CONFIG_AZURE_SLREC" || "GITHUB" || "SLACK" || "EXTERNAL_AGENT" || "AWS_INTEGRATION" || "PAGERDUTY" || "GITHUB_ENTERPRISE", // required
  * //     name: "STRING_VALUE", // required
  * //     status: "ACTIVE" || "DELETED" || "PENDING" || "PENDING_OAUTH" || "ERROR" || "FAILED", // required
  * //     authType: "NONE" || "OAUTH2" || "API_KEY",

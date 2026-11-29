@@ -38,7 +38,7 @@ export interface ListAccessGrantsCommandOutput extends ListAccessGrantsOutput, _
  *   domainId: "STRING_VALUE",
  *   spaceId: "STRING_VALUE",
  *   principalId: "STRING_VALUE",
- *   principalType: "IDC_USER" || "IDC_GROUP" || "IAM_USER" || "IAM_ROLE" || "IAM_ROOT" || "ACCESS_PROFILE" || "ALERT" || "AGENT",
+ *   principalType: "IDC_USER" || "IDC_GROUP" || "IAM_USER" || "IAM_ROLE" || "IAM_ROOT" || "ACCESS_PROFILE" || "ALERT" || "AGENT" || "SLO",
  *   permission: "SPACE_ADMIN" || "READ" || "READ_WRITE_DELETE" || "CUSTOM",
  *   nextToken: "STRING_VALUE",
  *   maxResults: Number("int"),
@@ -53,7 +53,7 @@ export interface ListAccessGrantsCommandOutput extends ListAccessGrantsOutput, _
  * //       name: "STRING_VALUE",
  * //       domainId: "STRING_VALUE", // required
  * //       principal: { // AccessGrantPrincipal
- * //         principalType: "IDC_USER" || "IDC_GROUP" || "IAM_USER" || "IAM_ROLE" || "IAM_ROOT" || "ACCESS_PROFILE" || "ALERT" || "AGENT", // required
+ * //         principalType: "IDC_USER" || "IDC_GROUP" || "IAM_USER" || "IAM_ROLE" || "IAM_ROOT" || "ACCESS_PROFILE" || "ALERT" || "AGENT" || "SLO", // required
  * //         principalId: "STRING_VALUE",
  * //         principalAttributes: [ // AccessGrantPrincipalAttributeList
  * //           { // AccessGrantPrincipalAttribute
