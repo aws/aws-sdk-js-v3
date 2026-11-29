@@ -49,6 +49,11 @@ import {
   CreateLegalHoldCommand,
 } from "./commands/CreateLegalHoldCommand";
 import {
+  type CreateLocalBackupVaultCommandInput,
+  type CreateLocalBackupVaultCommandOutput,
+  CreateLocalBackupVaultCommand,
+} from "./commands/CreateLocalBackupVaultCommand";
+import {
   type CreateLogicallyAirGappedBackupVaultCommandInput,
   type CreateLogicallyAirGappedBackupVaultCommandOutput,
   CreateLogicallyAirGappedBackupVaultCommand,
@@ -623,6 +628,7 @@ const commands = {
   CreateBackupVaultCommand,
   CreateFrameworkCommand,
   CreateLegalHoldCommand,
+  CreateLocalBackupVaultCommand,
   CreateLogicallyAirGappedBackupVaultCommand,
   CreateReportPlanCommand,
   CreateRestoreAccessBackupVaultCommand,
@@ -908,6 +914,23 @@ export interface Backup {
     args: CreateLegalHoldCommandInput,
     options: BackupRequestOptions,
     cb: (err: any, data?: CreateLegalHoldCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateLocalBackupVaultCommand}
+   */
+  createLocalBackupVault(
+    args: CreateLocalBackupVaultCommandInput,
+    options?: BackupRequestOptions
+  ): Promise<CreateLocalBackupVaultCommandOutput>;
+  createLocalBackupVault(
+    args: CreateLocalBackupVaultCommandInput,
+    cb: (err: any, data?: CreateLocalBackupVaultCommandOutput) => void
+  ): void;
+  createLocalBackupVault(
+    args: CreateLocalBackupVaultCommandInput,
+    options: BackupRequestOptions,
+    cb: (err: any, data?: CreateLocalBackupVaultCommandOutput) => void
   ): void;
 
   /**

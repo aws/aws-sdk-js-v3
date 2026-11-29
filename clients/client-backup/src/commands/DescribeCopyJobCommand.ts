@@ -52,7 +52,7 @@ export interface DescribeCopyJobCommandOutput extends DescribeCopyJobOutput, __M
  * //       MoveToColdStorageAfterDays: Number("long"),
  * //       DeleteAfterDays: Number("long"),
  * //       OptInToArchiveForSupportedResources: true || false,
- * //       DeleteAfterEvent: "DELETE_AFTER_COPY",
+ * //       DeleteAfterEvent: "DELETE_AFTER_COPY" || "DELETE_AFTER_NEXT_BACKUP",
  * //     },
  * //     ResourceArn: "STRING_VALUE",
  * //     CreationDate: new Date("TIMESTAMP"),

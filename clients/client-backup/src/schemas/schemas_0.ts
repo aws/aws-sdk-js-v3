@@ -1,4 +1,5 @@
 const _A = "Arn";
+const _AA = "ApplianceArn";
 const _ABS = "AdvancedBackupSetting";
 const _ABSd = "AdvancedBackupSettings";
 const _ABVMAT = "AssociateBackupVaultMpaApprovalTeam";
@@ -35,6 +36,7 @@ const _BJSa = "BackupJobSummaries";
 const _BJa = "BackupJobs";
 const _BMC = "ByMessageCategory";
 const _BMS = "ByMalwareScanner";
+const _BN = "BucketName";
 const _BO = "BackupOptions";
 const _BP = "BackupPlan";
 const _BPA = "BackupPlanArn";
@@ -80,6 +82,7 @@ const _BSy = "ByState";
 const _BSyh = "ByShared";
 const _BSyt = "ByStatus";
 const _BT = "BytesTransferred";
+const _BTLVO = "BackupToLocalVaultOnly";
 const _BTa = "BackupType";
 const _BVA = "BackupVaultArn";
 const _BVAI = "BackupVaultAccountId";
@@ -134,6 +137,9 @@ const _CL = "CalculatedLifecycle";
 const _CLAGBV = "CreateLogicallyAirGappedBackupVault";
 const _CLAGBVI = "CreateLogicallyAirGappedBackupVaultInput";
 const _CLAGBVO = "CreateLogicallyAirGappedBackupVaultOutput";
+const _CLBV = "CreateLocalBackupVault";
+const _CLBVI = "CreateLocalBackupVaultInput";
+const _CLBVO = "CreateLocalBackupVaultOutput";
 const _CLH = "CancelLegalHold";
 const _CLHI = "CancelLegalHoldInput";
 const _CLHIr = "CreateLegalHoldInput";
@@ -181,6 +187,7 @@ const _D = "Description";
 const _DA = "DeleteAt";
 const _DAD = "DeleteAfterDays";
 const _DAE = "DeleteAfterEvent";
+const _DANB = "DeleteAfterNextBackup";
 const _DBAP = "DeleteBackupAccessPoint";
 const _DBAPI = "DeleteBackupAccessPointInput";
 const _DBAPIe = "DescribeBackupAccessPointInput";
@@ -266,6 +273,7 @@ const _DTCI = "DeleteTieringConfigurationInput";
 const _DTCO = "DeleteTieringConfigurationOutput";
 const _DVLS = "DestinationVaultLockState";
 const _DVT = "DestinationVaultType";
+const _EBO = "ExpectedBucketOwner";
 const _EBPT = "ExportBackupPlanTemplate";
 const _EBPTI = "ExportBackupPlanTemplateInput";
 const _EBPTO = "ExportBackupPlanTemplateOutput";
@@ -363,7 +371,9 @@ const _IS = "IndexStatus";
 const _ISM = "IndexStatusMessage";
 const _IT = "IdempotencyToken";
 const _IV = "IncludeVaults";
+const _JSC = "JobStatusCode";
 const _K = "Key";
+const _KP = "KeyPrefix";
 const _KV = "KeyValue";
 const _KVL = "KeyValueList";
 const _L = "Lifecycle";
@@ -379,6 +389,7 @@ const _LBAPBRR = "ListBackupAccessPointsByResourceRequest";
 const _LBAPBRRi = "ListBackupAccessPointsByResourceResponse";
 const _LBAPR = "ListBackupAccessPointsRequest";
 const _LBAPRi = "ListBackupAccessPointsResponse";
+const _LBC = "LocalBackupConfiguration";
 const _LBJ = "ListBackupJobs";
 const _LBJI = "ListBackupJobsInput";
 const _LBJO = "ListBackupJobsOutput";
@@ -546,6 +557,8 @@ const _RD = "ReportDestination";
 const _RDC = "ReportDeliveryChannel";
 const _RET = "RuleExecutionType";
 const _RI = "RuleId";
+const _RIS = "ReportsInS3";
+const _RISC = "ReportsInS3Configuration";
 const _RIe = "ResourceIdentifiers";
 const _RJ = "ReportJob";
 const _RJC = "RestoreJobCreator";
@@ -935,13 +948,13 @@ export var BackupPlanTemplatesListMember$: StaticStructureSchema = [3, n0, _BPTL
 ];
 export var BackupRule$: StaticStructureSchema = [3, n0, _BR,
   0,
-  [_RNu, _TBVN, _TLAGBVA, _SE, _SWM, _CWM, _L, _RPT, _RI, _CA, _ECB, _SET, _IA, _SA],
-  [0, 0, 0, 0, 1, 1, () => Lifecycle$, [() => Tags, 0], 0, () => CopyActions, 2, 0, () => IndexActions, () => ScanActions], 2
+  [_RNu, _TBVN, _TLAGBVA, _SE, _SWM, _CWM, _L, _RPT, _RI, _CA, _ECB, _SET, _IA, _SA, _LBC],
+  [0, 0, 0, 0, 1, 1, () => Lifecycle$, [() => Tags, 0], 0, () => CopyActions, 2, 0, () => IndexActions, () => ScanActions, () => LocalBackupConfiguration$], 2
 ];
 export var BackupRuleInput$: StaticStructureSchema = [3, n0, _BRI,
   0,
-  [_RNu, _TBVN, _TLAGBVA, _SE, _SWM, _CWM, _L, _RPT, _CA, _ECB, _SET, _IA, _SA],
-  [0, 0, 0, 0, 1, 1, () => Lifecycle$, [() => Tags, 0], () => CopyActions, 2, 0, () => IndexActions, () => ScanActions], 2
+  [_RNu, _TBVN, _TLAGBVA, _SE, _SWM, _CWM, _L, _RPT, _CA, _ECB, _SET, _IA, _SA, _LBC],
+  [0, 0, 0, 0, 1, 1, () => Lifecycle$, [() => Tags, 0], () => CopyActions, 2, 0, () => IndexActions, () => ScanActions, () => LocalBackupConfiguration$], 2
 ];
 export var BackupSelection$: StaticStructureSchema = [3, n0, _BS,
   0,
@@ -955,8 +968,8 @@ export var BackupSelectionsListMember$: StaticStructureSchema = [3, n0, _BSLM,
 ];
 export var BackupVaultListMember$: StaticStructureSchema = [3, n0, _BVLM,
   0,
-  [_BVN, _BVA, _VT, _VS, _CD, _EKA, _CRI, _NORP, _Lo, _MRD, _MRDa, _LD, _EKT],
-  [0, 0, 0, 0, 4, 0, 0, 1, 2, 1, 1, 4, 0]
+  [_BVN, _BVA, _VT, _VS, _CD, _EKA, _CRI, _NORP, _Lo, _MRD, _MRDa, _LD, _EKT, _AA],
+  [0, 0, 0, 0, 4, 0, 0, 1, 2, 1, 1, 4, 0, 0]
 ];
 export var CalculatedLifecycle$: StaticStructureSchema = [3, n0, _CL,
   0,
@@ -1072,6 +1085,16 @@ export var CreateLegalHoldOutput$: StaticStructureSchema = [3, n0, _CLHOr,
   0,
   [_Ti, _St, _D, _LHI, _LHA, _CD, _RPS],
   [0, 0, 0, 0, 0, 4, () => RecoveryPointSelection$]
+];
+export var CreateLocalBackupVaultInput$: StaticStructureSchema = [3, n0, _CLBVI,
+  0,
+  [_AA, _BVN, _EKA, _BVT, _CRI],
+  [0, [0, 1], 0, [() => Tags, 0], [0, 4]], 3
+];
+export var CreateLocalBackupVaultOutput$: StaticStructureSchema = [3, n0, _CLBVO,
+  0,
+  [_BVN, _BVA, _CD],
+  [0, 0, 4]
 ];
 export var CreateLogicallyAirGappedBackupVaultInput$: StaticStructureSchema = [3, n0, _CLAGBVI,
   0,
@@ -1230,8 +1253,8 @@ export var DescribeBackupJobInput$: StaticStructureSchema = [3, n0, _DBJI,
 ];
 export var DescribeBackupJobOutput$: StaticStructureSchema = [3, n0, _DBJO,
   0,
-  [_AI, _BJI, _BVN, _RPL, _BVA, _VT, _VLS, _RPA, _EKA, _IE, _RA, _CD, _CDo, _S, _SM, _PD, _BSIB, _IRA, _CB, _RT, _BT, _ECD, _SB, _BO, _BTa, _PJI, _IP, _NOCJ, _CJIS, _RN, _ID, _MC],
-  [0, 0, 0, () => Lifecycle$, 0, 0, 0, 0, 0, 2, 0, 4, 4, 0, 0, 0, 1, 0, () => RecoveryPointCreator$, 0, 1, 4, 4, 128 | 0, 0, 0, 2, 1, 128 | 1, 0, 4, 0]
+  [_AI, _BJI, _BVN, _RPL, _BVA, _VT, _VLS, _RPA, _EKA, _IE, _RA, _CD, _CDo, _S, _SM, _PD, _BSIB, _IRA, _CB, _RT, _BT, _ECD, _SB, _BO, _BTa, _PJI, _IP, _NOCJ, _CJIS, _RN, _ID, _MC, _JSC],
+  [0, 0, 0, () => Lifecycle$, 0, 0, 0, 0, 0, 2, 0, 4, 4, 0, 0, 0, 1, 0, () => RecoveryPointCreator$, 0, 1, 4, 4, 128 | 0, 0, 0, 2, 1, 128 | 1, 0, 4, 0, 0]
 ];
 export var DescribeBackupVaultInput$: StaticStructureSchema = [3, n0, _DBVIe,
   0,
@@ -1240,8 +1263,8 @@ export var DescribeBackupVaultInput$: StaticStructureSchema = [3, n0, _DBVIe,
 ];
 export var DescribeBackupVaultOutput$: StaticStructureSchema = [3, n0, _DBVO,
   0,
-  [_BVN, _BVA, _VT, _VS, _EKA, _CD, _CRI, _NORP, _Lo, _MRD, _MRDa, _LD, _SBVA, _MATA, _MSA, _LMATU, _EKT],
-  [0, 0, 0, 0, 0, 4, 0, 1, 2, 1, 1, 4, 0, 0, 0, () => LatestMpaApprovalTeamUpdate$, 0]
+  [_BVN, _BVA, _VT, _VS, _EKA, _CD, _CRI, _NORP, _Lo, _MRD, _MRDa, _LD, _SBVA, _MATA, _MSA, _LMATU, _EKT, _AA],
+  [0, 0, 0, 0, 0, 4, 0, 1, 2, 1, 1, 4, 0, 0, 0, () => LatestMpaApprovalTeamUpdate$, 0, 0]
 ];
 export var DescribeCopyJobInput$: StaticStructureSchema = [3, n0, _DCJI,
   0,
@@ -1435,8 +1458,8 @@ export var GetBackupVaultNotificationsInput$: StaticStructureSchema = [3, n0, _G
 ];
 export var GetBackupVaultNotificationsOutput$: StaticStructureSchema = [3, n0, _GBVNO,
   0,
-  [_BVN, _BVA, _SNSTA, _BVE],
-  [0, 0, 0, 64 | 0]
+  [_BVN, _BVA, _SNSTA, _BVE, _RIS],
+  [0, 0, 0, 64 | 0, () => ReportsInS3Configuration$]
 ];
 export var GetLegalHoldInput$: StaticStructureSchema = [3, n0, _GLHI,
   0,
@@ -1893,6 +1916,11 @@ export var ListTieringConfigurationsOutput$: StaticStructureSchema = [3, n0, _LT
   [_TCi, _NT],
   [() => TieringConfigurationsList, 0]
 ];
+export var LocalBackupConfiguration$: StaticStructureSchema = [3, n0, _LBC,
+  0,
+  [_DAD, _BTLVO, _DANB],
+  [1, 2, 2], 1
+];
 export var ProtectedResource$: StaticStructureSchema = [3, n0, _PR,
   0,
   [_RA, _RT, _LBT, _RN, _LBVA, _LRPA],
@@ -1915,8 +1943,8 @@ export var PutBackupVaultLockConfigurationInput$: StaticStructureSchema = [3, n0
 ];
 export var PutBackupVaultNotificationsInput$: StaticStructureSchema = [3, n0, _PBVNI,
   0,
-  [_BVN, _SNSTA, _BVE],
-  [[0, 1], 0, 64 | 0], 3
+  [_BVN, _SNSTA, _BVE, _RIS],
+  [[0, 1], 0, 64 | 0, () => ReportsInS3Configuration$], 3
 ];
 export var PutRestoreValidationResultInput$: StaticStructureSchema = [3, n0, _PRVRI,
   0,
@@ -1972,6 +2000,11 @@ export var ReportSetting$: StaticStructureSchema = [3, n0, _RS,
   0,
   [_RTep, _FAr, _NOF, _Ac, _OU, _Reg],
   [0, 64 | 0, 1, 64 | 0, 64 | 0, 64 | 0], 1
+];
+export var ReportsInS3Configuration$: StaticStructureSchema = [3, n0, _RISC,
+  0,
+  [_BN, _EBO, _RTe, _KP],
+  [0, 0, 64 | 0, 0], 3
 ];
 export var ResourceSelection$: StaticStructureSchema = [3, n0, _RSe,
   0,
@@ -2453,6 +2486,9 @@ export var CreateFramework$: StaticOperationSchema = [9, n0, _CF,
 ];
 export var CreateLegalHold$: StaticOperationSchema = [9, n0, _CLHr,
   { [_h]: ["POST", "/legal-holds", 200] }, () => CreateLegalHoldInput$, () => CreateLegalHoldOutput$
+];
+export var CreateLocalBackupVault$: StaticOperationSchema = [9, n0, _CLBV,
+  { [_h]: ["PUT", "/local-backup-vaults/{BackupVaultName}", 200] }, () => CreateLocalBackupVaultInput$, () => CreateLocalBackupVaultOutput$
 ];
 export var CreateLogicallyAirGappedBackupVault$: StaticOperationSchema = [9, n0, _CLAGBV,
   { [_h]: ["PUT", "/logically-air-gapped-backup-vaults/{BackupVaultName}", 200] }, () => CreateLogicallyAirGappedBackupVaultInput$, () => CreateLogicallyAirGappedBackupVaultOutput$

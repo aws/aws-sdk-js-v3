@@ -54,7 +54,7 @@ export interface UpdateRecoveryPointLifecycleCommandOutput extends UpdateRecover
  *     MoveToColdStorageAfterDays: Number("long"),
  *     DeleteAfterDays: Number("long"),
  *     OptInToArchiveForSupportedResources: true || false,
- *     DeleteAfterEvent: "DELETE_AFTER_COPY",
+ *     DeleteAfterEvent: "DELETE_AFTER_COPY" || "DELETE_AFTER_NEXT_BACKUP",
  *   },
  * };
  * const command = new UpdateRecoveryPointLifecycleCommand(input);
@@ -66,7 +66,7 @@ export interface UpdateRecoveryPointLifecycleCommandOutput extends UpdateRecover
  * //     MoveToColdStorageAfterDays: Number("long"),
  * //     DeleteAfterDays: Number("long"),
  * //     OptInToArchiveForSupportedResources: true || false,
- * //     DeleteAfterEvent: "DELETE_AFTER_COPY",
+ * //     DeleteAfterEvent: "DELETE_AFTER_COPY" || "DELETE_AFTER_NEXT_BACKUP",
  * //   },
  * //   CalculatedLifecycle: { // CalculatedLifecycle
  * //     MoveToColdStorageAt: new Date("TIMESTAMP"),

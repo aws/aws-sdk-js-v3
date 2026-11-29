@@ -296,6 +296,7 @@ export interface Lifecycle {
    * <p>The event after which a recovery point is deleted. A recovery point with both
    *             <code>DeleteAfterDays</code> and <code>DeleteAfterEvent</code> will delete after
    *             whichever condition is satisfied first. Not valid as an input.</p>
+   *          <p>Valid values: <code>DELETE_AFTER_COPY</code> | <code>DELETE_AFTER_NEXT_BACKUP</code>.</p>
    * @public
    */
   DeleteAfterEvent?: LifecycleDeleteAfterEvent | undefined;
@@ -334,7 +335,10 @@ export interface BackupJob {
   BackupVaultArn?: string | undefined;
 
   /**
-   * <p>The type of backup vault where the recovery point is stored. Valid values are <code>BACKUP_VAULT</code> for standard backup vaults and <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults.</p>
+   * <p>The type of backup vault where the recovery point is stored. Valid values are
+   *          <code>BACKUP_VAULT</code> for standard backup vaults,
+   *          <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults, and
+   *          <code>LOCAL_BACKUP_VAULT</code> for local backup vaults on a backup appliance.</p>
    * @public
    */
   VaultType?: string | undefined;
@@ -715,6 +719,48 @@ export interface IndexAction {
 }
 
 /**
+ * <p>Specifies how Backup handles backups of resources that you register with a
+ *          backup appliance. Backups of these resources are stored in the local backup vault of the
+ *          appliance. By default, Backup then copies each backup to the target backup
+ *          vault of the backup rule.</p>
+ *          <p>Retention that you set here applies only to the backup in the local backup vault. It
+ *          doesn't apply to copies in other vaults. Local backup vaults don't support cold
+ *          storage.</p>
+ * @public
+ */
+export interface LocalBackupConfiguration {
+  /**
+   * <p>If the value is true, Backup stores backups only in the local backup vault
+   *          of the appliance and doesn't copy them to the target backup vault of the backup rule.
+   *          The default is false.</p>
+   * @public
+   */
+  BackupToLocalVaultOnly?: boolean | undefined;
+
+  /**
+   * <p>The number of days after creation that a backup in the local backup vault is
+   *          deleted. This retention period applies only to the local backup, not to its copies in
+   *          other backup vaults.</p>
+   * @public
+   */
+  DeleteAfterDays: number | undefined;
+
+  /**
+   * <p>If the value is true, Backup deletes a backup in the local backup vault
+   *          only when both of the following are true: a newer backup of the same resource exists
+   *          in the same local backup vault, and the scheduled copy of the backup to the target
+   *          backup vault has completed successfully. If <code>BackupToLocalVaultOnly</code> is
+   *          true, there is no copy, so only the first condition applies. The backup is also
+   *          deleted when the <code>DeleteAfterDays</code> retention period ends, whichever
+   *          happens first.</p>
+   *          <p>This setting applies only to snapshot backups. Log backups follow the
+   *          <code>DeleteAfterDays</code> retention period.</p>
+   * @public
+   */
+  DeleteAfterNextBackup?: boolean | undefined;
+}
+
+/**
  * <p>Defines a scanning action that specifies the malware scanner and scan mode to use.</p>
  * @public
  */
@@ -863,6 +909,15 @@ export interface BackupRule {
    * @public
    */
   ScanActions?: ScanAction[] | undefined;
+
+  /**
+   * <p>Contains the backup settings for resources that you register with a backup appliance.
+   *          These settings apply only to registered resources, which always back up to the local
+   *          backup vault of their appliance. For other resources, Backup ignores this
+   *          setting.</p>
+   * @public
+   */
+  LocalBackupConfiguration?: LocalBackupConfiguration | undefined;
 }
 
 /**
@@ -1054,6 +1109,20 @@ export interface BackupRuleInput {
    * @public
    */
   ScanActions?: ScanAction[] | undefined;
+
+  /**
+   * <p>Contains the backup settings for resources that you register with a backup appliance.
+   *          These settings apply only to registered resources, which always back up to the local
+   *          backup vault of their appliance. For other resources, Backup ignores this
+   *          setting.</p>
+   *          <p>If you don't specify this setting, local backups are copied to the target backup
+   *          vault of the rule and are retained in the local backup vault for the number of days in
+   *          the rule's <code>Lifecycle</code>. For snapshot backups, Backup also deletes
+   *          a local backup earlier if a newer backup of the same resource exists in the local backup
+   *          vault and the copy to the target backup vault has completed successfully.</p>
+   * @public
+   */
+  LocalBackupConfiguration?: LocalBackupConfiguration | undefined;
 }
 
 /**
@@ -1517,6 +1586,13 @@ export interface BackupVaultListMember {
    * @public
    */
   EncryptionKeyType?: EncryptionKeyType | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the backup appliance that the local backup vault is
+   *          associated with. This value is returned only for local backup vaults.</p>
+   * @public
+   */
+  ApplianceArn?: string | undefined;
 }
 
 /**
@@ -2410,6 +2486,83 @@ export interface CreateLegalHoldOutput {
    * @public
    */
   RecoveryPointSelection?: RecoveryPointSelection | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateLocalBackupVaultInput {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the backup appliance to associate with the local
+   *          backup vault. The appliance must be activated and exist in the same account and Region.
+   *          You cannot create a local backup vault for an appliance that is pending activation or
+   *          being deleted.</p>
+   * @public
+   */
+  ApplianceArn: string | undefined;
+
+  /**
+   * <p>The name of the local backup vault. The local backup vault represents, in the
+   *          Amazon Web Services Cloud, the backup storage on the backup appliance. Recovery points in
+   *          a local backup vault are stored on the appliance, not in the Amazon Web Services Cloud.
+   *          Backup vault names are unique to the account used to create them and the
+   *          Amazon Web Services Region where they are created. They consist of letters, numbers, and
+   *          hyphens.</p>
+   * @public
+   */
+  BackupVaultName: string | undefined;
+
+  /**
+   * <p>The tags to assign to the local backup vault.</p>
+   * @public
+   */
+  BackupVaultTags?: Record<string, string> | undefined;
+
+  /**
+   * <p>The ARN of the customer managed KMS key that is used to encrypt backups in the local
+   *          backup vault; for example,
+   *             <code>arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab</code>.</p>
+   *          <p>A local backup vault can't use an Amazon Web Services owned key. You can't change the
+   *          key after the vault is created.</p>
+   * @public
+   */
+  EncryptionKeyArn: string | undefined;
+
+  /**
+   * <p>A unique string that identifies the request and allows failed requests to be retried
+   *          without the risk of running the operation twice. This parameter is optional.</p>
+   *          <p>If used, this parameter must contain 1 to 50 alphanumeric or '-_.' characters.</p>
+   * @public
+   */
+  CreatorRequestId?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateLocalBackupVaultOutput {
+  /**
+   * <p>The name of the local backup vault. Backup vault names are unique to the account used
+   *          to create them and the Region where they are created.</p>
+   * @public
+   */
+  BackupVaultName?: string | undefined;
+
+  /**
+   * <p>An Amazon Resource Name (ARN) that uniquely identifies the local backup vault; for
+   *          example, <code>arn:aws:backup:us-east-1:123456789012:backup-vault:aBackupVault</code>.</p>
+   * @public
+   */
+  BackupVaultArn?: string | undefined;
+
+  /**
+   * <p>The date and time when the local backup vault was created.</p>
+   *          <p>This value is in Unix format, Coordinated Universal Time (UTC), and accurate to
+   *          milliseconds. For example, the value 1516925490.087 represents Friday, January 26, 2018
+   *          12:11:30.087 AM.</p>
+   * @public
+   */
+  CreationDate?: Date | undefined;
 }
 
 /**
@@ -3676,7 +3829,10 @@ export interface DescribeBackupJobOutput {
   BackupVaultArn?: string | undefined;
 
   /**
-   * <p>The type of backup vault where the recovery point is stored. Valid values are <code>BACKUP_VAULT</code> for standard backup vaults and <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults.</p>
+   * <p>The type of backup vault where the recovery point is stored. Valid values are
+   *          <code>BACKUP_VAULT</code> for standard backup vaults,
+   *          <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults, and
+   *          <code>LOCAL_BACKUP_VAULT</code> for local backup vaults on a backup appliance.</p>
    * @public
    */
   VaultType?: string | undefined;
@@ -3905,6 +4061,14 @@ export interface DescribeBackupJobOutput {
    * @public
    */
   MessageCategory?: string | undefined;
+
+  /**
+   * <p>A code that gives more detail about the progress of a running backup job. For
+   *          example, for log backups of resources that you register with a backup appliance, this
+   *          code shows the log capture status of the job.</p>
+   * @public
+   */
+  JobStatusCode?: string | undefined;
 }
 
 /**
@@ -4106,6 +4270,13 @@ export interface DescribeBackupVaultOutput {
    * @public
    */
   EncryptionKeyType?: EncryptionKeyType | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the backup appliance that the local backup vault is
+   *          associated with. This value is returned only for local backup vaults.</p>
+   * @public
+   */
+  ApplianceArn?: string | undefined;
 }
 
 /**
@@ -5706,6 +5877,49 @@ export interface GetBackupVaultNotificationsInput {
 }
 
 /**
+ * <p>Contains information about where Backup delivers file-level error reports
+ *          for jobs in a local backup vault, and which resource types the reports cover.</p>
+ * @public
+ */
+export interface ReportsInS3Configuration {
+  /**
+   * <p>The name of the Amazon S3 bucket that receives the reports.</p>
+   *          <p>The name must be between 3 and 63 characters and can contain only lowercase letters,
+   *          numbers, periods (.), and hyphens (-).</p>
+   * @public
+   */
+  BucketName: string | undefined;
+
+  /**
+   * <p>The prefix that Backup adds to the object key of each report. If not
+   *          specified, there is no prefix.</p>
+   *          <p>The prefix can be up to 200 characters and can contain letters, numbers, and the
+   *          characters ! - _ . * ' ( ) /.</p>
+   * @public
+   */
+  KeyPrefix?: string | undefined;
+
+  /**
+   * <p>The 12-digit account ID of the owner of the Amazon S3 bucket. The account
+   *          must be your own account or an account in the same organization in
+   *          Amazon Web Services Organizations. If the bucket is owned by a different account,
+   *          Backup doesn't deliver the report.</p>
+   * @public
+   */
+  ExpectedBucketOwner: string | undefined;
+
+  /**
+   * <p>The resource types to deliver file-level error reports for. Specify at least one
+   *          resource type, and specify each resource type only once. Each resource type must support
+   *          file-level error reports.</p>
+   *          <p>To get the resource types available in your account, use the
+   *          <code>GetSupportedResourceTypes</code> API.</p>
+   * @public
+   */
+  ResourceTypes: string[] | undefined;
+}
+
+/**
  * @public
  */
 export interface GetBackupVaultNotificationsOutput {
@@ -5737,6 +5951,14 @@ export interface GetBackupVaultNotificationsOutput {
    * @public
    */
   BackupVaultEvents?: BackupVaultEvent[] | undefined;
+
+  /**
+   * <p>The configuration that Backup uses to deliver file-level error reports for
+   *          jobs in this local backup vault to an Amazon S3 bucket. This value is returned
+   *          only for local backup vaults that have reports configured.</p>
+   * @public
+   */
+  ReportsInS3?: ReportsInS3Configuration | undefined;
 }
 
 /**
@@ -10505,6 +10727,15 @@ export interface PutBackupVaultNotificationsInput {
    * @public
    */
   BackupVaultEvents: BackupVaultEvent[] | undefined;
+
+  /**
+   * <p>The configuration for delivering file-level error reports to an Amazon S3
+   *          bucket. A file-level error report lists the individual files that Backup
+   *          could not back up or restore during a job.</p>
+   *          <p>This parameter is supported only for local backup vaults.</p>
+   * @public
+   */
+  ReportsInS3?: ReportsInS3Configuration | undefined;
 }
 
 /**

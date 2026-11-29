@@ -241,6 +241,13 @@ CreateLegalHold
 </details>
 <details>
 <summary>
+CreateLocalBackupVault
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/backup/command/CreateLocalBackupVaultCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-backup/Interface/CreateLocalBackupVaultCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-backup/Interface/CreateLocalBackupVaultCommandOutput/)
+</details>
+<details>
+<summary>
 CreateLogicallyAirGappedBackupVault
 </summary>
 

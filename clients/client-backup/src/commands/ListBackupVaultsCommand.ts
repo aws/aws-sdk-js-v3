@@ -34,7 +34,7 @@ export interface ListBackupVaultsCommandOutput extends ListBackupVaultsOutput, _
  * const config = {}; // type is BackupClientConfig
  * const client = new BackupClient(config);
  * const input = { // ListBackupVaultsInput
- *   ByVaultType: "BACKUP_VAULT" || "LOGICALLY_AIR_GAPPED_BACKUP_VAULT" || "RESTORE_ACCESS_BACKUP_VAULT",
+ *   ByVaultType: "BACKUP_VAULT" || "LOGICALLY_AIR_GAPPED_BACKUP_VAULT" || "RESTORE_ACCESS_BACKUP_VAULT" || "LOCAL_BACKUP_VAULT",
  *   ByShared: true || false,
  *   NextToken: "STRING_VALUE",
  *   MaxResults: Number("int"),
@@ -46,7 +46,7 @@ export interface ListBackupVaultsCommandOutput extends ListBackupVaultsOutput, _
  * //     { // BackupVaultListMember
  * //       BackupVaultName: "STRING_VALUE",
  * //       BackupVaultArn: "STRING_VALUE",
- * //       VaultType: "BACKUP_VAULT" || "LOGICALLY_AIR_GAPPED_BACKUP_VAULT" || "RESTORE_ACCESS_BACKUP_VAULT",
+ * //       VaultType: "BACKUP_VAULT" || "LOGICALLY_AIR_GAPPED_BACKUP_VAULT" || "RESTORE_ACCESS_BACKUP_VAULT" || "LOCAL_BACKUP_VAULT",
  * //       VaultState: "CREATING" || "AVAILABLE" || "FAILED",
  * //       CreationDate: new Date("TIMESTAMP"),
  * //       EncryptionKeyArn: "STRING_VALUE",
@@ -57,6 +57,7 @@ export interface ListBackupVaultsCommandOutput extends ListBackupVaultsOutput, _
  * //       MaxRetentionDays: Number("long"),
  * //       LockDate: new Date("TIMESTAMP"),
  * //       EncryptionKeyType: "AWS_OWNED_KMS_KEY" || "CUSTOMER_MANAGED_KMS_KEY",
+ * //       ApplianceArn: "STRING_VALUE",
  * //     },
  * //   ],
  * //   NextToken: "STRING_VALUE",

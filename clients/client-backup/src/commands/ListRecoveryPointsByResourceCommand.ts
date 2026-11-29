@@ -59,7 +59,7 @@ export interface ListRecoveryPointsByResourceCommandOutput extends ListRecoveryP
  * //       IsParent: true || false,
  * //       ParentRecoveryPointArn: "STRING_VALUE",
  * //       ResourceName: "STRING_VALUE",
- * //       VaultType: "BACKUP_VAULT" || "LOGICALLY_AIR_GAPPED_BACKUP_VAULT" || "RESTORE_ACCESS_BACKUP_VAULT",
+ * //       VaultType: "BACKUP_VAULT" || "LOGICALLY_AIR_GAPPED_BACKUP_VAULT" || "RESTORE_ACCESS_BACKUP_VAULT" || "LOCAL_BACKUP_VAULT",
  * //       IndexStatus: "PENDING" || "ACTIVE" || "FAILED" || "DELETING",
  * //       IndexStatusMessage: "STRING_VALUE",
  * //       EncryptionKeyType: "AWS_OWNED_KMS_KEY" || "CUSTOMER_MANAGED_KMS_KEY",
