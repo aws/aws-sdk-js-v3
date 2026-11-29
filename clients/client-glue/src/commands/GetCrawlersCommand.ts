@@ -124,6 +124,11 @@ export interface GetCrawlersCommandOutput extends GetCrawlersResponse, __Metadat
  * //             MaximumTraversalDepth: Number("int"),
  * //           },
  * //         ],
+ * //         LineageTargets: [ // LineageTargetList
+ * //           { // LineageTarget
+ * //             ConnectionName: "STRING_VALUE", // required
+ * //           },
+ * //         ],
  * //       },
  * //       DatabaseName: "STRING_VALUE",
  * //       Description: "STRING_VALUE",

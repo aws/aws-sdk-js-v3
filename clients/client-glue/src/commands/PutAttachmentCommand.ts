@@ -48,6 +48,7 @@ export interface PutAttachmentCommandOutput extends PutAttachmentResponse, __Met
  * //   IterableFormName: "STRING_VALUE",
  * //   ItemId: "STRING_VALUE",
  * //   AttachmentName: "STRING_VALUE",
+ * //   Content: "STRING_VALUE",
  * //   FormTypeId: "STRING_VALUE",
  * // };
  *

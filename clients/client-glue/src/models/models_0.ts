@@ -9,6 +9,7 @@ import type {
   CompressionType,
   ConfigurationSource,
   CrawlerLineageSettings,
+  CrawlerProvisioningStatus,
   CrawlerState,
   CrawlState,
   DataFormat,
@@ -58,6 +59,7 @@ import type {
   SourceControlAuthStrategy,
   SourceControlProvider,
   StartingPosition,
+  SyncStatus,
   TableOptimizerEventType,
   TableOptimizerType,
   TargetFormat,
@@ -601,6 +603,72 @@ export interface AssetsExportResult {
 }
 
 /**
+ * <p>Contains details about an error.</p>
+ * @public
+ */
+export interface ErrorDetail {
+  /**
+   * <p>The code associated with this error.</p>
+   * @public
+   */
+  ErrorCode?: string | undefined;
+
+  /**
+   * <p>A message describing the error.</p>
+   * @public
+   */
+  ErrorMessage?: string | undefined;
+}
+
+/**
+ * <p>Details of a crawler that Glue creates and manages to synchronize a federated catalog.</p>
+ * @public
+ */
+export interface ManagedCrawlerDetails {
+  /**
+   * <p>The ARN of the managed crawler.</p>
+   * @public
+   */
+  CrawlerArn?: string | undefined;
+
+  /**
+   * <p>The provisioning status of the managed crawler: <code>PROVISIONING</code>, <code>PROVISIONED</code>, or <code>FAILED</code>.</p>
+   * @public
+   */
+  Status: CrawlerProvisioningStatus | undefined;
+
+  /**
+   * <p>The error that occurred when provisioning the managed crawler failed.</p>
+   * @public
+   */
+  Error?: ErrorDetail | undefined;
+}
+
+/**
+ * <p>Configuration for synchronizing assets from the external data source.</p>
+ * @public
+ */
+export interface AssetsSyncConfiguration {
+  /**
+   * <p>Whether assets synchronization is <code>ENABLED</code> or <code>DISABLED</code>.</p>
+   * @public
+   */
+  Status: SyncStatus | undefined;
+
+  /**
+   * <p>How often assets are synchronized, in minutes. The minimum is 1440 (one day) and the maximum is 10080 (seven days).</p>
+   * @public
+   */
+  RefreshIntervalMinutes?: number | undefined;
+
+  /**
+   * <p>Details of the managed crawler that performs assets synchronization.</p>
+   * @public
+   */
+  ManagedCrawlerDetails?: ManagedCrawlerDetails | undefined;
+}
+
+/**
  * <p>A form that is included in an asset type, identified by the form type that defines its schema.</p>
  * @public
  */
@@ -899,6 +967,30 @@ export interface AuthConfiguration {
 }
 
 /**
+ * <p>Credential broker settings used to obtain OAuth tokens for a connection.</p>
+ * @public
+ */
+export interface CredentialBrokerProperties {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the credential broker OAuth credential provider used to obtain credentials for this connection.</p>
+   * @public
+   */
+  CredentialProviderArn?: string | undefined;
+
+  /**
+   * <p>The OAuth2 grant type the credential broker uses to obtain tokens. Must be one of <code>CLIENT_CREDENTIALS</code>, <code>TOKEN_EXCHANGE</code>, <code>JWT_BEARER</code>, or <code>AUTHORIZATION_CODE</code>.</p>
+   * @public
+   */
+  OAuth2GrantType?: OAuth2GrantType | undefined;
+
+  /**
+   * <p>The list of OAuth scopes requested from the credential broker. If omitted, the credential provider's default scopes are used.</p>
+   * @public
+   */
+  Scopes?: string[] | undefined;
+}
+
+/**
  * <p>The OAuth2 client app used for the connection.</p>
  * @public
  */
@@ -969,6 +1061,12 @@ export interface AuthenticationConfiguration {
    * @public
    */
   KmsKeyArn?: string | undefined;
+
+  /**
+   * <p>Credential broker settings used to obtain OAuth tokens for this connection.</p>
+   * @public
+   */
+  CredentialBrokerProperties?: CredentialBrokerProperties | undefined;
 
   /**
    * <p>The properties for OAuth2 authentication.</p>
@@ -1113,6 +1211,12 @@ export interface AuthenticationConfigurationInput {
    * @public
    */
   KmsKeyArn?: string | undefined;
+
+  /**
+   * <p>Credential broker settings used to obtain OAuth tokens for this connection.</p>
+   * @public
+   */
+  CredentialBrokerProperties?: CredentialBrokerProperties | undefined;
 
   /**
    * <p>The credentials used when the authentication type is basic authentication.</p>
@@ -1493,24 +1597,6 @@ export interface BatchCreatePartitionRequest {
    * @public
    */
   PartitionInputList: PartitionInput[] | undefined;
-}
-
-/**
- * <p>Contains details about an error.</p>
- * @public
- */
-export interface ErrorDetail {
-  /**
-   * <p>The code associated with this error.</p>
-   * @public
-   */
-  ErrorCode?: string | undefined;
-
-  /**
-   * <p>A message describing the error.</p>
-   * @public
-   */
-  ErrorMessage?: string | undefined;
 }
 
 /**
@@ -2251,6 +2337,18 @@ export interface JdbcTarget {
 }
 
 /**
+ * <p>Specifies a lineage source from which the crawler synchronizes lineage.</p>
+ * @public
+ */
+export interface LineageTarget {
+  /**
+   * <p>The name of the connection to use to connect to the lineage source.</p>
+   * @public
+   */
+  ConnectionName: string | undefined;
+}
+
+/**
  * <p>Specifies an Amazon DocumentDB or MongoDB data store to crawl.</p>
  * @public
  */
@@ -2370,6 +2468,12 @@ export interface CrawlerTargets {
    * @public
    */
   HudiTargets?: HudiTarget[] | undefined;
+
+  /**
+   * <p>Specifies lineage targets.</p>
+   * @public
+   */
+  LineageTargets?: LineageTarget[] | undefined;
 }
 
 /**
@@ -10306,101 +10410,4 @@ export interface CreateBlueprintResponse {
    * @public
    */
   Name?: string | undefined;
-}
-
-/**
- * <p>Input properties to configure data lake access for your catalog resource in the Glue Data Catalog.</p>
- * @public
- */
-export interface DataLakeAccessProperties {
-  /**
-   * <p>Turns on or off data lake access for Apache Spark applications that access Amazon Redshift databases in the Data Catalog from any non-Redshift engine, such as Amazon Athena, Amazon EMR, or Glue ETL.</p>
-   * @public
-   */
-  DataLakeAccess?: boolean | undefined;
-
-  /**
-   * <p>A role that will be assumed by Glue for transferring data into/out of the staging bucket during a query.</p>
-   * @public
-   */
-  DataTransferRole?: string | undefined;
-
-  /**
-   * <p>An encryption key that will be used for the staging bucket that will be created along with the catalog.</p>
-   * @public
-   */
-  KmsKey?: string | undefined;
-
-  /**
-   * <p>Specifies a federated catalog type for the native catalog resource. The currently supported type is <code>aws:redshift</code>.</p>
-   * @public
-   */
-  CatalogType?: string | undefined;
-}
-
-/**
- * <p>A structure that specifies Iceberg table optimization properties for the catalog, including configurations for compaction, retention, and orphan file deletion operations.</p>
- * @public
- */
-export interface IcebergOptimizationProperties {
-  /**
-   * <p>The Amazon Resource Name (ARN) of the IAM role that will be assumed to perform Iceberg table optimization operations.</p>
-   * @public
-   */
-  RoleArn?: string | undefined;
-
-  /**
-   * <p>A map of key-value pairs that specify configuration parameters for Iceberg table compaction operations, which optimize the layout of data files to improve query performance.</p>
-   * @public
-   */
-  Compaction?: Record<string, string> | undefined;
-
-  /**
-   * <p>A map of key-value pairs that specify configuration parameters for Iceberg table retention operations, which manage the lifecycle of table snapshots to control storage costs.</p>
-   * @public
-   */
-  Retention?: Record<string, string> | undefined;
-
-  /**
-   * <p>A map of key-value pairs that specify configuration parameters for Iceberg orphan file deletion operations, which identify and remove files that are no longer referenced by the table metadata.</p>
-   * @public
-   */
-  OrphanFileDeletion?: Record<string, string> | undefined;
-}
-
-/**
- * <p>A structure that specifies data lake access properties and other custom properties.</p>
- * @public
- */
-export interface CatalogProperties {
-  /**
-   * <p>A <code>DataLakeAccessProperties</code> object that specifies properties to configure data lake access for your catalog resource in the Glue Data Catalog.</p>
-   * @public
-   */
-  DataLakeAccessProperties?: DataLakeAccessProperties | undefined;
-
-  /**
-   * <p>A structure that specifies Iceberg table optimization properties for the catalog. This includes configuration for compaction, retention, and
-   *       orphan file deletion operations that can be applied to Iceberg tables in this catalog.</p>
-   * @public
-   */
-  IcebergOptimizationProperties?: IcebergOptimizationProperties | undefined;
-
-  /**
-   * <p>Additional key-value properties for the catalog, such as column statistics optimizations.</p>
-   * @public
-   */
-  CustomProperties?: Record<string, string> | undefined;
-}
-
-/**
- * <p>The Lake Formation principal.</p>
- * @public
- */
-export interface DataLakePrincipal {
-  /**
-   * <p>An identifier for the Lake Formation principal.</p>
-   * @public
-   */
-  DataLakePrincipalIdentifier?: string | undefined;
 }

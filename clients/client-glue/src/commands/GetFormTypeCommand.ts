@@ -41,6 +41,7 @@ export interface GetFormTypeCommandOutput extends GetFormTypeResponse, __Metadat
  * //   Id: "STRING_VALUE",
  * //   Name: "STRING_VALUE",
  * //   Schema: "STRING_VALUE",
+ * //   UpdatedAt: new Date("TIMESTAMP"),
  * // };
  *
  * ```

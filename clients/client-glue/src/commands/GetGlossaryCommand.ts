@@ -41,6 +41,8 @@ export interface GetGlossaryCommandOutput extends GetGlossaryResponse, __Metadat
  * //   Id: "STRING_VALUE",
  * //   Name: "STRING_VALUE",
  * //   Description: "STRING_VALUE",
+ * //   CreatedAt: new Date("TIMESTAMP"),
+ * //   UpdatedAt: new Date("TIMESTAMP"),
  * // };
  *
  * ```

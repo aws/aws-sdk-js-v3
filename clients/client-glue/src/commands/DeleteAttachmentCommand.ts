@@ -44,6 +44,7 @@ export interface DeleteAttachmentCommandOutput extends DeleteAttachmentResponse,
  * //   AssetId: "STRING_VALUE",
  * //   IterableFormName: "STRING_VALUE",
  * //   ItemId: "STRING_VALUE",
+ * //   AttachmentName: "STRING_VALUE",
  * // };
  *
  * ```

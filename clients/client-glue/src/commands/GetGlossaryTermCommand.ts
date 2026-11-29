@@ -43,6 +43,8 @@ export interface GetGlossaryTermCommandOutput extends GetGlossaryTermResponse, _
  * //   Name: "STRING_VALUE",
  * //   ShortDescription: "STRING_VALUE",
  * //   LongDescription: "STRING_VALUE",
+ * //   CreatedAt: new Date("TIMESTAMP"),
+ * //   UpdatedAt: new Date("TIMESTAMP"),
  * // };
  *
  * ```

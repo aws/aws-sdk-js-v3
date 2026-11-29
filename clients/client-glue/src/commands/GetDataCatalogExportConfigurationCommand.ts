@@ -54,6 +54,18 @@ export interface GetDataCatalogExportConfigurationCommandOutput extends GetDataC
  * //       Status: "ENABLING" || "ENABLED" || "DISABLING" || "DISABLED" || "FAILED",
  * //     },
  * //   },
+ * //   Lineage: { // LineageExportResult
+ * //     S3TablesExport: "ENABLED" || "DISABLED",
+ * //     S3TablesExportState: {
+ * //       Status: "ENABLING" || "ENABLED" || "DISABLING" || "DISABLED" || "FAILED",
+ * //     },
+ * //   },
+ * //   DataQuality: { // DataQualityExportResult
+ * //     S3TablesExport: "ENABLED" || "DISABLED",
+ * //     S3TablesExportState: {
+ * //       Status: "ENABLING" || "ENABLED" || "DISABLING" || "DISABLED" || "FAILED",
+ * //     },
+ * //   },
  * // };
  *
  * ```

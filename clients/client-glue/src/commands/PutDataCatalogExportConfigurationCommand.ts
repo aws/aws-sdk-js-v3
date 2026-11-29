@@ -46,6 +46,12 @@ export interface PutDataCatalogExportConfigurationCommandOutput extends PutDataC
  *   Assets: { // AssetsExport
  *     S3TablesExport: "ENABLED" || "DISABLED",
  *   },
+ *   Lineage: { // LineageExport
+ *     S3TablesExport: "ENABLED" || "DISABLED",
+ *   },
+ *   DataQuality: { // DataQualityExport
+ *     S3TablesExport: "ENABLED" || "DISABLED",
+ *   },
  * };
  * const command = new PutDataCatalogExportConfigurationCommand(input);
  * const response = await client.send(command);
@@ -57,6 +63,12 @@ export interface PutDataCatalogExportConfigurationCommandOutput extends PutDataC
  * //     },
  * //   },
  * //   Assets: { // AssetsExport
+ * //     S3TablesExport: "ENABLED" || "DISABLED",
+ * //   },
+ * //   Lineage: { // LineageExport
+ * //     S3TablesExport: "ENABLED" || "DISABLED",
+ * //   },
+ * //   DataQuality: { // DataQualityExport
  * //     S3TablesExport: "ENABLED" || "DISABLED",
  * //   },
  * // };

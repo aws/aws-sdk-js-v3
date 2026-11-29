@@ -45,7 +45,7 @@ export interface TestConnectionCommandOutput extends TestConnectionResponse, __M
  *     AuthenticationConfiguration: { // AuthenticationConfigurationInput
  *       AuthenticationType: "BASIC" || "OAUTH2" || "CUSTOM" || "IAM",
  *       OAuth2Properties: { // OAuth2PropertiesInput
- *         OAuth2GrantType: "AUTHORIZATION_CODE" || "CLIENT_CREDENTIALS" || "JWT_BEARER" || "REFRESH_TOKEN",
+ *         OAuth2GrantType: "AUTHORIZATION_CODE" || "CLIENT_CREDENTIALS" || "JWT_BEARER" || "REFRESH_TOKEN" || "TOKEN_EXCHANGE",
  *         OAuth2ClientApplication: { // OAuth2ClientApplication
  *           UserManagedClientApplicationClientId: "STRING_VALUE",
  *           AWSManagedClientApplicationReference: "STRING_VALUE",
@@ -67,6 +67,13 @@ export interface TestConnectionCommandOutput extends TestConnectionResponse, __M
  *       },
  *       SecretArn: "STRING_VALUE",
  *       KmsKeyArn: "STRING_VALUE",
+ *       CredentialBrokerProperties: { // CredentialBrokerProperties
+ *         CredentialProviderArn: "STRING_VALUE",
+ *         OAuth2GrantType: "AUTHORIZATION_CODE" || "CLIENT_CREDENTIALS" || "JWT_BEARER" || "REFRESH_TOKEN" || "TOKEN_EXCHANGE",
+ *         Scopes: [ // Scopes
+ *           "STRING_VALUE",
+ *         ],
+ *       },
  *       BasicAuthenticationCredentials: { // BasicAuthenticationCredentials
  *         Username: "STRING_VALUE",
  *         Password: "STRING_VALUE",

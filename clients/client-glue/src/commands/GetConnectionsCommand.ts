@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { GetConnectionsRequest, GetConnectionsResponse } from "../models/models_1";
+import type { GetConnectionsRequest, GetConnectionsResponse } from "../models/models_2";
 import { GetConnections$ } from "../schemas/schemas_0";
 
 /**
@@ -85,8 +85,15 @@ export interface GetConnectionsCommandOutput extends GetConnectionsResponse, __M
  * //         AuthenticationType: "BASIC" || "OAUTH2" || "CUSTOM" || "IAM",
  * //         SecretArn: "STRING_VALUE",
  * //         KmsKeyArn: "STRING_VALUE",
+ * //         CredentialBrokerProperties: { // CredentialBrokerProperties
+ * //           CredentialProviderArn: "STRING_VALUE",
+ * //           OAuth2GrantType: "AUTHORIZATION_CODE" || "CLIENT_CREDENTIALS" || "JWT_BEARER" || "REFRESH_TOKEN" || "TOKEN_EXCHANGE",
+ * //           Scopes: [ // Scopes
+ * //             "STRING_VALUE",
+ * //           ],
+ * //         },
  * //         OAuth2Properties: { // OAuth2Properties
- * //           OAuth2GrantType: "AUTHORIZATION_CODE" || "CLIENT_CREDENTIALS" || "JWT_BEARER" || "REFRESH_TOKEN",
+ * //           OAuth2GrantType: "AUTHORIZATION_CODE" || "CLIENT_CREDENTIALS" || "JWT_BEARER" || "REFRESH_TOKEN" || "TOKEN_EXCHANGE",
  * //           OAuth2ClientApplication: { // OAuth2ClientApplication
  * //             UserManagedClientApplicationClientId: "STRING_VALUE",
  * //             AWSManagedClientApplicationReference: "STRING_VALUE",

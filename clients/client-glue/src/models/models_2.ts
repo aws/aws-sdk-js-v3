@@ -6,29 +6,29 @@ import type {
   BackfillErrorCode,
   CatalogEncryptionMode,
   Compatibility,
+  ComputeEnvironment,
+  ConnectionPropertyKey,
+  ConnectionStatus,
   ConnectionType,
   CrawlerHistoryState,
   DatabaseAttributes,
   DataFormat,
-  DataQualityEngine,
   DataQualityEvaluationConfigLevel,
   DataQualityEvaluationConfigManagedRuleset,
   DataQualityEvaluationConfigTrigger,
   DataQualityEvaluationRunMode,
   DataQualityModelStatus,
+  ExportSetting,
   FieldName,
   FilterOperator,
   FunctionType,
   GlueResourceType,
   GovernanceMode,
   InclusionAnnotationValue,
-  IntegrationStatus,
   Language,
   LastRefreshType,
   MaterializedViewRefreshState,
   MaterializedViewRefreshType,
-  ObservationConfiguration,
-  ObservationMode,
   PartitionIndexStatus,
   Permission,
   PermissionType,
@@ -60,6 +60,7 @@ import type {
   AssetsExportResult,
   AssetTypeItem,
   AuditContext,
+  AuthenticationConfiguration,
   Crawler,
   CustomEntityType,
   DataQualityAggregatedMetrics,
@@ -76,10 +77,10 @@ import type {
   Partition,
   PartitionValueList,
   QuerySessionContext,
+  S3TablesExportState,
   SchemaId,
   StatisticAnnotation,
   TableOptimizer,
-  TableOptimizerRun,
   TimestampedInclusionAnnotation,
   Trigger,
   Workflow,
@@ -90,7 +91,6 @@ import type {
   CodeGenEdge,
   CodeGenNode,
   CodeGenNodeArg,
-  CrawlerMetrics,
   DatabaseIdentifier,
   DataQualityEvaluationConfigAdditionalRunOptions,
   DataQualityEvaluationConfigDataSource,
@@ -100,8 +100,7 @@ import type {
   IcebergPartitionSpec,
   IcebergSchema,
   IcebergSortOrder,
-  IntegrationConfig,
-  IntegrationError,
+  PhysicalConnectionRequirements,
   PrincipalPermissions,
   ProfileConfiguration,
   RegistryId,
@@ -110,12 +109,536 @@ import type {
   SourceProcessingProperties,
   SourceTableConfig,
   SubObjectStatistics,
-  Tag,
   TargetProcessingProperties,
   TargetTableConfig,
   TransformEncryption,
   TransformParameters,
 } from "./models_1";
+
+/**
+ * <p>Defines a connection to a data source.</p>
+ * @public
+ */
+export interface Connection {
+  /**
+   * <p>The name of the connection definition.</p>
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * <p>The description of the connection.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The type of the connection. Currently, SFTP is not supported.</p>
+   * @public
+   */
+  ConnectionType?: ConnectionType | undefined;
+
+  /**
+   * <p>A list of criteria that can be used in selecting this connection.</p>
+   * @public
+   */
+  MatchCriteria?: string[] | undefined;
+
+  /**
+   * <p>These key-value pairs define parameters for the connection when using the version 1 Connection schema:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>HOST</code> - The host URI: either the
+   *         fully qualified domain name (FQDN) or the IPv4 address of
+   *         the database host.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>PORT</code> - The port number, between
+   *         1024 and 65535, of the port on which the database host is
+   *         listening for database connections.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>USER_NAME</code> -  The name under which
+   *         to log in to the database. The value string for <code>USER_NAME</code> is "<code>USERNAME</code>".</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>PASSWORD</code> - A password,
+   *         if one is used, for the user name.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ENCRYPTED_PASSWORD</code> - When you enable connection password protection by setting <code>ConnectionPasswordEncryption</code> in the Data Catalog encryption settings, this field stores the encrypted password.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>JDBC_DRIVER_JAR_URI</code> - The Amazon Simple Storage Service (Amazon S3) path of the
+   *           JAR file that contains the JDBC driver to use.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>JDBC_DRIVER_CLASS_NAME</code> - The class name of the JDBC driver to use.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>JDBC_ENGINE</code> - The name of the JDBC engine to use.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>JDBC_ENGINE_VERSION</code> - The version of the JDBC engine to use.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>CONFIG_FILES</code> - (Reserved for future use.)</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>INSTANCE_ID</code> - The instance ID to use.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>JDBC_CONNECTION_URL</code> - The URL for connecting to a JDBC data source.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>JDBC_ENFORCE_SSL</code> - A case-insensitive Boolean string (true, false) specifying whether Secure
+   *           Sockets Layer (SSL) with hostname matching is enforced for the JDBC connection on the
+   *           client. The default is false.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>CUSTOM_JDBC_CERT</code> - An Amazon S3 location specifying the customer's root certificate. Glue uses this root certificate to validate the customer’s certificate when connecting to the customer database. Glue only handles X.509 certificates. The certificate provided must be DER-encoded and supplied in Base64 encoding PEM format.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SKIP_CUSTOM_JDBC_CERT_VALIDATION</code> - By default, this is <code>false</code>. Glue validates the Signature algorithm and Subject Public Key Algorithm for the customer certificate. The only permitted algorithms for the Signature algorithm are SHA256withRSA, SHA384withRSA or SHA512withRSA. For the Subject Public Key Algorithm, the key length must be at least 2048. You can set the value of this property to <code>true</code> to skip Glue’s validation of the customer certificate.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>CUSTOM_JDBC_CERT_STRING</code> - A custom JDBC certificate string which is used for domain match or distinguished name match to prevent a man-in-the-middle attack. In Oracle database, this is used as the <code>SSL_SERVER_CERT_DN</code>; in Microsoft SQL Server, this is used as the <code>hostNameInCertificate</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>CONNECTION_URL</code> - The URL for connecting to a general (non-JDBC) data source.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SECRET_ID</code> - The secret ID used for the secret manager of credentials.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>CONNECTOR_URL</code> - The connector URL for a MARKETPLACE or CUSTOM connection.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>CONNECTOR_TYPE</code> - The connector type for a MARKETPLACE or CUSTOM connection.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>CONNECTOR_CLASS_NAME</code> - The connector class name for a MARKETPLACE or CUSTOM connection.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>KAFKA_BOOTSTRAP_SERVERS</code> - A comma-separated list of host and port pairs that are the addresses of the Apache Kafka brokers in a Kafka cluster to which a Kafka client will connect to and bootstrap itself.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>KAFKA_SSL_ENABLED</code> - Whether to enable or disable SSL on an Apache Kafka connection. Default value is "true".</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>KAFKA_CUSTOM_CERT</code> - The Amazon S3 URL for the private CA cert file (.pem format). The default is an empty string.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>KAFKA_SKIP_CUSTOM_CERT_VALIDATION</code> - Whether to skip the validation of the CA cert file or not. Glue validates for three algorithms: SHA256withRSA, SHA384withRSA and SHA512withRSA. Default value is "false".</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>KAFKA_CLIENT_KEYSTORE</code> - The Amazon S3 location of the client keystore file for Kafka client side authentication (Optional).</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>KAFKA_CLIENT_KEYSTORE_PASSWORD</code> - The password to access the provided keystore (Optional).</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>KAFKA_CLIENT_KEY_PASSWORD</code> - A keystore can consist of multiple keys, so this is the password to access the client key to be used with the Kafka server side key (Optional).</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ENCRYPTED_KAFKA_CLIENT_KEYSTORE_PASSWORD</code> - The encrypted version of the Kafka client keystore password (if the user has the Glue encrypt passwords setting selected).</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ENCRYPTED_KAFKA_CLIENT_KEY_PASSWORD</code> - The encrypted version of the Kafka client key password (if the user has the Glue encrypt passwords setting selected).</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>KAFKA_SASL_MECHANISM</code> - <code>"SCRAM-SHA-512"</code>, <code>"GSSAPI"</code>, <code>"AWS_MSK_IAM"</code>, or <code>"PLAIN"</code>. These are the supported <a href="https://www.iana.org/assignments/sasl-mechanisms/sasl-mechanisms.xhtml">SASL Mechanisms</a>.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>KAFKA_SASL_PLAIN_USERNAME</code> - A plaintext username used to authenticate with the "PLAIN" mechanism.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>KAFKA_SASL_PLAIN_PASSWORD</code> - A plaintext password used to authenticate with the "PLAIN" mechanism.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ENCRYPTED_KAFKA_SASL_PLAIN_PASSWORD</code> - The encrypted version of the Kafka SASL PLAIN password (if the user has the Glue encrypt passwords setting selected).</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>KAFKA_SASL_SCRAM_USERNAME</code> - A plaintext username used to authenticate with the "SCRAM-SHA-512" mechanism.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>KAFKA_SASL_SCRAM_PASSWORD</code> - A plaintext password used to authenticate with the "SCRAM-SHA-512" mechanism.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ENCRYPTED_KAFKA_SASL_SCRAM_PASSWORD</code> - The encrypted version of the Kafka SASL SCRAM password (if the user has the Glue encrypt passwords setting selected).</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>KAFKA_SASL_SCRAM_SECRETS_ARN</code> - The Amazon Resource Name of a secret in Amazon Web Services Secrets Manager.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>KAFKA_SASL_GSSAPI_KEYTAB</code> - The S3 location of a Kerberos <code>keytab</code> file. A keytab stores long-term keys for one or more principals. For more information, see <a href="https://web.mit.edu/kerberos/krb5-latest/doc/basic/keytab_def.html">MIT Kerberos Documentation: Keytab</a>.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>KAFKA_SASL_GSSAPI_KRB5_CONF</code> - The S3 location of a Kerberos <code>krb5.conf</code> file. A krb5.conf stores Kerberos configuration information, such as the location of the KDC server. For more information, see <a href="https://web.mit.edu/kerberos/krb5-1.12/doc/admin/conf_files/krb5_conf.html">MIT Kerberos Documentation: krb5.conf</a>.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>KAFKA_SASL_GSSAPI_SERVICE</code> - The Kerberos service name, as set with <code>sasl.kerberos.service.name</code> in your <a href="https://kafka.apache.org/documentation/#brokerconfigs_sasl.kerberos.service.name">Kafka Configuration</a>.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>KAFKA_SASL_GSSAPI_PRINCIPAL</code> - The name of the Kerberos princial used by Glue. For more information, see <a href="https://kafka.apache.org/documentation/#security_sasl_kerberos_clientconfig">Kafka Documentation: Configuring Kafka Brokers</a>.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ROLE_ARN</code> - The role to be used for running queries.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>REGION</code> - The Amazon Web Services Region where queries will be run.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>WORKGROUP_NAME</code> - The name of an Amazon Redshift serverless workgroup or Amazon Athena workgroup in which queries will run.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>CLUSTER_IDENTIFIER</code> - The cluster identifier of an Amazon Redshift cluster in which queries will run.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DATABASE</code> - The Amazon Redshift database that you are connecting to.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  ConnectionProperties?: Partial<Record<ConnectionPropertyKey, string>> | undefined;
+
+  /**
+   * <p>Connection properties specific to the Spark compute environment.</p>
+   * @public
+   */
+  SparkProperties?: Record<string, string> | undefined;
+
+  /**
+   * <p>Connection properties specific to the Athena compute environment.</p>
+   * @public
+   */
+  AthenaProperties?: Record<string, string> | undefined;
+
+  /**
+   * <p>Connection properties specific to the Python compute environment.</p>
+   * @public
+   */
+  PythonProperties?: Record<string, string> | undefined;
+
+  /**
+   * <p>The physical connection requirements, such as virtual private cloud (VPC) and <code>SecurityGroup</code>, that are needed to make this connection successfully.</p>
+   * @public
+   */
+  PhysicalConnectionRequirements?: PhysicalConnectionRequirements | undefined;
+
+  /**
+   * <p>The timestamp of the time that this connection definition was created.</p>
+   * @public
+   */
+  CreationTime?: Date | undefined;
+
+  /**
+   * <p>The timestamp of the last time the connection definition was updated.</p>
+   * @public
+   */
+  LastUpdatedTime?: Date | undefined;
+
+  /**
+   * <p>The user, group, or role that last updated this connection definition.</p>
+   * @public
+   */
+  LastUpdatedBy?: string | undefined;
+
+  /**
+   * <p>The status of the connection. Can be one of: <code>READY</code>, <code>IN_PROGRESS</code>, or <code>FAILED</code>.</p>
+   * @public
+   */
+  Status?: ConnectionStatus | undefined;
+
+  /**
+   * <p>The reason for the connection status.</p>
+   * @public
+   */
+  StatusReason?: string | undefined;
+
+  /**
+   * <p>A timestamp of the time this connection was last validated.</p>
+   * @public
+   */
+  LastConnectionValidationTime?: Date | undefined;
+
+  /**
+   * <p>The authentication properties of the connection.</p>
+   * @public
+   */
+  AuthenticationConfiguration?: AuthenticationConfiguration | undefined;
+
+  /**
+   * <p>The version of the connection schema for this connection. Version 2 supports properties for specific compute environments.</p>
+   * @public
+   */
+  ConnectionSchemaVersion?: number | undefined;
+
+  /**
+   * <p>A list of compute environments compatible with the connection.</p>
+   * @public
+   */
+  CompatibleComputeEnvironments?: ComputeEnvironment[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetConnectionResponse {
+  /**
+   * <p>The requested connection definition.</p>
+   * @public
+   */
+  Connection?: Connection | undefined;
+}
+
+/**
+ * <p>Filters the connection definitions that are returned by the <code>GetConnections</code>
+ *       API operation.</p>
+ * @public
+ */
+export interface GetConnectionsFilter {
+  /**
+   * <p>A criteria string that must match the criteria recorded in the
+   *        connection definition for that connection definition to be returned.</p>
+   * @public
+   */
+  MatchCriteria?: string[] | undefined;
+
+  /**
+   * <p>The type of connections to return. Currently, SFTP is not supported.</p>
+   * @public
+   */
+  ConnectionType?: ConnectionType | undefined;
+
+  /**
+   * <p>Denotes if the connection was created with schema version 1 or 2.</p>
+   * @public
+   */
+  ConnectionSchemaVersion?: number | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetConnectionsRequest {
+  /**
+   * <p>The ID of the Data Catalog in which the connections reside. If none is provided, the Amazon Web Services
+   *       account ID is used by default.</p>
+   * @public
+   */
+  CatalogId?: string | undefined;
+
+  /**
+   * <p>A filter that controls which connections are returned.</p>
+   * @public
+   */
+  Filter?: GetConnectionsFilter | undefined;
+
+  /**
+   * <p>Allows you to retrieve the connection metadata without returning the password. For
+   *       instance, the Glue console uses this flag to retrieve the connection, and does not display
+   *       the password. Set this parameter when the caller might not have permission to use the KMS
+   *       key to decrypt the password, but it does have permission to access the rest of the connection
+   *       properties.</p>
+   * @public
+   */
+  HidePassword?: boolean | undefined;
+
+  /**
+   * <p>A continuation token, if this is a continuation call.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of connections to return in one response.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetConnectionsResponse {
+  /**
+   * <p>A list of requested connection definitions.</p>
+   * @public
+   */
+  ConnectionList?: Connection[] | undefined;
+
+  /**
+   * <p>A continuation token, if the list of connections returned does not
+   *       include the last of the filtered connections.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetCrawlerRequest {
+  /**
+   * <p>The name of the crawler to retrieve metadata for.</p>
+   * @public
+   */
+  Name: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetCrawlerResponse {
+  /**
+   * <p>The metadata for the specified crawler.</p>
+   * @public
+   */
+  Crawler?: Crawler | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetCrawlerMetricsRequest {
+  /**
+   * <p>A list of the names of crawlers about which to retrieve metrics.</p>
+   * @public
+   */
+  CrawlerNameList?: string[] | undefined;
+
+  /**
+   * <p>The maximum size of a list to return.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>A continuation token, if this is a continuation call.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * <p>Metrics for a specified crawler.</p>
+ * @public
+ */
+export interface CrawlerMetrics {
+  /**
+   * <p>The name of the crawler.</p>
+   * @public
+   */
+  CrawlerName?: string | undefined;
+
+  /**
+   * <p>The estimated time left to complete a running crawl.</p>
+   * @public
+   */
+  TimeLeftSeconds?: number | undefined;
+
+  /**
+   * <p>True if the crawler is still estimating how long it will take to complete this run.</p>
+   * @public
+   */
+  StillEstimating?: boolean | undefined;
+
+  /**
+   * <p>The duration of the crawler's most recent run, in seconds.</p>
+   * @public
+   */
+  LastRuntimeSeconds?: number | undefined;
+
+  /**
+   * <p>The median duration of this crawler's runs, in seconds.</p>
+   * @public
+   */
+  MedianRuntimeSeconds?: number | undefined;
+
+  /**
+   * <p>The number of tables created by this crawler.</p>
+   * @public
+   */
+  TablesCreated?: number | undefined;
+
+  /**
+   * <p>The number of tables updated by this crawler.</p>
+   * @public
+   */
+  TablesUpdated?: number | undefined;
+
+  /**
+   * <p>The number of tables deleted by this crawler.</p>
+   * @public
+   */
+  TablesDeleted?: number | undefined;
+
+  /**
+   * <p>The number of assets created by this crawler.</p>
+   * @public
+   */
+  AssetsCreated?: number | undefined;
+
+  /**
+   * <p>The number of assets updated by this crawler.</p>
+   * @public
+   */
+  AssetsUpdated?: number | undefined;
+
+  /**
+   * <p>The number of assets deleted by this crawler.</p>
+   * @public
+   */
+  AssetsDeleted?: number | undefined;
+}
 
 /**
  * @public
@@ -502,6 +1025,42 @@ export interface GetDataCatalogEncryptionSettingsResponse {
 export interface GetDataCatalogExportConfigurationInput {}
 
 /**
+ * <p>The export setting and current export state for data quality results.</p>
+ * @public
+ */
+export interface DataQualityExportResult {
+  /**
+   * <p>Whether data quality results are exported to S3 Tables. Valid values are <code>ENABLED</code> and <code>DISABLED</code>.</p>
+   * @public
+   */
+  S3TablesExport?: ExportSetting | undefined;
+
+  /**
+   * <p>The current state of the data quality results export to S3 Tables. Data quality results are exported as they are produced, so this export has no <code>ENABLING</code> state.</p>
+   * @public
+   */
+  S3TablesExportState?: S3TablesExportState | undefined;
+}
+
+/**
+ * <p>The export setting and current export state for lineage events.</p>
+ * @public
+ */
+export interface LineageExportResult {
+  /**
+   * <p>Whether lineage events are exported to S3 Tables. Valid values are <code>ENABLED</code> and <code>DISABLED</code>.</p>
+   * @public
+   */
+  S3TablesExport?: ExportSetting | undefined;
+
+  /**
+   * <p>The current state of the lineage events export to S3 Tables.</p>
+   * @public
+   */
+  S3TablesExportState?: S3TablesExportState | undefined;
+}
+
+/**
  * <p>The encryption configuration for exported data catalog metadata.</p>
  * @public
  */
@@ -565,6 +1124,18 @@ export interface GetDataCatalogExportConfigurationOutput {
    * @public
    */
   Assets?: AssetsExportResult | undefined;
+
+  /**
+   * <p>The export setting and current export state for lineage events.</p>
+   * @public
+   */
+  Lineage?: LineageExportResult | undefined;
+
+  /**
+   * <p>The export setting and current export state for data quality results.</p>
+   * @public
+   */
+  DataQuality?: DataQualityExportResult | undefined;
 }
 
 /**
@@ -1567,6 +2138,12 @@ export interface GetFormTypeResponse {
    * @public
    */
   Schema?: string | undefined;
+
+  /**
+   * <p>The timestamp at which the form type was last updated. This value is not returned for built-in form types.</p>
+   * @public
+   */
+  UpdatedAt?: Date | undefined;
 }
 
 /**
@@ -1601,6 +2178,18 @@ export interface GetGlossaryResponse {
    * @public
    */
   Description?: string | undefined;
+
+  /**
+   * <p>The timestamp at which the glossary was created.</p>
+   * @public
+   */
+  CreatedAt?: Date | undefined;
+
+  /**
+   * <p>The timestamp at which the glossary was last updated.</p>
+   * @public
+   */
+  UpdatedAt?: Date | undefined;
 }
 
 /**
@@ -1647,6 +2236,18 @@ export interface GetGlossaryTermResponse {
    * @public
    */
   LongDescription?: string | undefined;
+
+  /**
+   * <p>The timestamp at which the glossary term was created.</p>
+   * @public
+   */
+  CreatedAt?: Date | undefined;
+
+  /**
+   * <p>The timestamp at which the glossary term was last updated.</p>
+   * @public
+   */
+  UpdatedAt?: Date | undefined;
 }
 
 /**
@@ -2038,6 +2639,107 @@ export interface GetJobUpgradeAnalysisResponse {
    * @public
    */
   autoUpgradeEligibilitySummary?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetLineageNodeRequest {
+  /**
+   * <p>The identifier of the lineage node that you want to get. Both a lineage node identifier and the <code>SourceIdentifier</code> of the lineage node are supported.</p>
+   * @public
+   */
+  Identifier: string | undefined;
+}
+
+/**
+ * <p>A reference to a lineage node, returned in the upstream and downstream node lists. Use its ID with <code>GetLineageNode</code> to retrieve the full node.</p>
+ * @public
+ */
+export interface LineageNodeReference {
+  /**
+   * <p>The ID of the referenced lineage node.</p>
+   * @public
+   */
+  Id?: string | undefined;
+}
+
+/**
+ * <p>The details of a metadata form on a lineage node.</p>
+ * @public
+ */
+export interface LineageForm {
+  /**
+   * <p>The name of the metadata form type.</p>
+   * @public
+   */
+  TypeName?: string | undefined;
+
+  /**
+   * <p>The content of the metadata form, as a JSON string.</p>
+   * @public
+   */
+  Content?: string | undefined;
+}
+
+/**
+ * <p>The lineage node returned by the <code>GetLineageNode</code> operation.</p>
+ * @public
+ */
+export interface GetLineageNodeResponse {
+  /**
+   * <p>The ID of the lineage node.</p>
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * <p>The name of the type of the specified lineage node.</p>
+   * @public
+   */
+  TypeName: string | undefined;
+
+  /**
+   * <p>The source identifier of the lineage node, such as the ARN of a Data Catalog table.</p>
+   * @public
+   */
+  SourceIdentifier?: string | undefined;
+
+  /**
+   * <p>The timestamp of the event described in the lineage node.</p>
+   * @public
+   */
+  EventTimestamp?: Date | undefined;
+
+  /**
+   * <p>The name of the lineage node.</p>
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * <p>The description of the lineage node.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The upstream nodes of the specified lineage node.</p>
+   * @public
+   */
+  UpstreamNodes?: LineageNodeReference[] | undefined;
+
+  /**
+   * <p>The downstream nodes of the specified lineage node.</p>
+   * @public
+   */
+  DownstreamNodes?: LineageNodeReference[] | undefined;
+
+  /**
+   * <p>The metadata of the specified lineage node, as a list of forms.</p>
+   * @public
+   */
+  FormsOutput?: LineageForm[] | undefined;
 }
 
 /**
@@ -4526,6 +5228,98 @@ export interface GetSystemLogsForSessionResponse {
    * @public
    */
   SystemLogsUrl?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetSystemTableRequest {
+  /**
+   * <p>The type of the system table to retrieve. Valid values are <code>GLUE_JOB_RUNS</code> and <code>GLUE_SESSIONS</code>.</p>
+   * @public
+   */
+  SystemTableType: string | undefined;
+}
+
+/**
+ * <p>Specifies the encryption configuration for an Glue system table.</p>
+ * @public
+ */
+export interface SystemTableEncryptionConfiguration {
+  /**
+   * <p>The type of encryption to use for the system table. Valid values are <code>SSE_S3</code> and <code>SSE_KMS</code>.</p>
+   * @public
+   */
+  EncryptionType: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the system table. This field is required when <code>EncryptionType</code> is <code>SSE_KMS</code>, and must not be specified when <code>EncryptionType</code> is <code>SSE_S3</code>.</p>
+   * @public
+   */
+  KmsKeyArn?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetSystemTableResponse {
+  /**
+   * <p>The type of the system table.</p>
+   * @public
+   */
+  SystemTableType?: string | undefined;
+
+  /**
+   * <p>The current status of the system table. Valid values are:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>ENABLED</code> – The table has been enabled, but provisioning has not yet started.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>IN_PROGRESS</code> – The table is being provisioned.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ACTIVE</code> – The table is provisioned and data is being published to it.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FAILED</code> – Provisioning failed. See <code>StatusDetails</code> for the reason.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>INACTIVE</code> – The table is no longer receiving data.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Status?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the system table. This field is not returned until the table has been provisioned.</p>
+   * @public
+   */
+  TableArn?: string | undefined;
+
+  /**
+   * <p>Additional details about the status of the system table, such as the reason for a <code>FAILED</code> status.</p>
+   * @public
+   */
+  StatusDetails?: string | undefined;
+
+  /**
+   * <p>The encryption configuration of the system table.</p>
+   * @public
+   */
+  EncryptionConfiguration?: SystemTableEncryptionConfiguration | undefined;
+
+  /**
+   * <p>A map of additional configuration properties for the system table.</p>
+   * @public
+   */
+  AdditionalConfiguration?: Record<string, string> | undefined;
 }
 
 /**
@@ -7625,6 +8419,12 @@ export interface FormTypeItem {
    * @public
    */
   Name?: string | undefined;
+
+  /**
+   * <p>The timestamp at which the form type was last updated. This value is not returned for built-in form types.</p>
+   * @public
+   */
+  UpdatedAt?: Date | undefined;
 }
 
 /**
@@ -7683,6 +8483,18 @@ export interface GlossaryItem {
    * @public
    */
   Description?: string | undefined;
+
+  /**
+   * <p>The timestamp at which the glossary was created.</p>
+   * @public
+   */
+  CreatedAt?: Date | undefined;
+
+  /**
+   * <p>The timestamp at which the glossary was last updated.</p>
+   * @public
+   */
+  UpdatedAt?: Date | undefined;
 }
 
 /**
@@ -7747,6 +8559,18 @@ export interface GlossaryTermItem {
    * @public
    */
   ShortDescription?: string | undefined;
+
+  /**
+   * <p>The timestamp at which the glossary term was created.</p>
+   * @public
+   */
+  CreatedAt?: Date | undefined;
+
+  /**
+   * <p>The timestamp at which the glossary term was last updated.</p>
+   * @public
+   */
+  UpdatedAt?: Date | undefined;
 }
 
 /**
@@ -8440,633 +9264,4 @@ export interface ListSessionsRequest {
    * @public
    */
   RequestOrigin?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListSessionsResponse {
-  /**
-   * <p>Returns the ID of the session. </p>
-   * @public
-   */
-  Ids?: string[] | undefined;
-
-  /**
-   * <p>Returns the session object. </p>
-   * @public
-   */
-  Sessions?: Session[] | undefined;
-
-  /**
-   * <p>The token for the next set of results, or null if there are no more result. </p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListStatementsRequest {
-  /**
-   * <p>The Session ID of the statements.</p>
-   * @public
-   */
-  SessionId: string | undefined;
-
-  /**
-   * <p>The origin of the request to list statements.</p>
-   * @public
-   */
-  RequestOrigin?: string | undefined;
-
-  /**
-   * <p>A continuation token, if this is a continuation call.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListStatementsResponse {
-  /**
-   * <p>Returns the list of statements.</p>
-   * @public
-   */
-  Statements?: Statement[] | undefined;
-
-  /**
-   * <p>A continuation token, if not all statements have yet been returned.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListTableOptimizerRunsRequest {
-  /**
-   * <p>The Catalog ID of the table.</p>
-   * @public
-   */
-  CatalogId: string | undefined;
-
-  /**
-   * <p>The name of the database in the catalog in which the table resides.</p>
-   * @public
-   */
-  DatabaseName: string | undefined;
-
-  /**
-   * <p>The name of the table.</p>
-   * @public
-   */
-  TableName: string | undefined;
-
-  /**
-   * <p>The type of table optimizer.</p>
-   * @public
-   */
-  Type: TableOptimizerType | undefined;
-
-  /**
-   * <p>The maximum number of optimizer runs to return on each call.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>A continuation token, if this is a continuation call.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListTableOptimizerRunsResponse {
-  /**
-   * <p>The Catalog ID of the table.</p>
-   * @public
-   */
-  CatalogId?: string | undefined;
-
-  /**
-   * <p>The name of the database in the catalog in which the table resides.</p>
-   * @public
-   */
-  DatabaseName?: string | undefined;
-
-  /**
-   * <p>The name of the table.</p>
-   * @public
-   */
-  TableName?: string | undefined;
-
-  /**
-   * <p>A continuation token for paginating the returned list of optimizer runs, returned if the current segment of the list is not the last.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>A list of the optimizer runs associated with a table.</p>
-   * @public
-   */
-  TableOptimizerRuns?: TableOptimizerRun[] | undefined;
-}
-
-/**
- * @public
- */
-export interface ListTriggersRequest {
-  /**
-   * <p>A continuation token, if this is a continuation request.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p> The name of the job for which to retrieve triggers. The trigger that can start this job
-   *       is returned. If there is no such trigger, all triggers are returned.</p>
-   * @public
-   */
-  DependentJobName?: string | undefined;
-
-  /**
-   * <p>The maximum size of a list to return.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>Specifies to return only these tagged resources.</p>
-   * @public
-   */
-  Tags?: Record<string, string> | undefined;
-}
-
-/**
- * @public
- */
-export interface ListTriggersResponse {
-  /**
-   * <p>The names of all triggers in the account, or the triggers with the specified tags.</p>
-   * @public
-   */
-  TriggerNames?: string[] | undefined;
-
-  /**
-   * <p>A continuation token, if the returned list does not contain the
-   *       last metric available.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListUsageProfilesRequest {
-  /**
-   * <p>A continuation token, included if this is a continuation call.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of usage profiles to return in a single response.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-}
-
-/**
- * <p>Describes an Glue usage profile.</p>
- * @public
- */
-export interface UsageProfileDefinition {
-  /**
-   * <p>The name of the usage profile.</p>
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * <p>A description of the usage profile.</p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>The date and time when the usage profile was created.</p>
-   * @public
-   */
-  CreatedOn?: Date | undefined;
-
-  /**
-   * <p>The date and time when the usage profile was last modified.</p>
-   * @public
-   */
-  LastModifiedOn?: Date | undefined;
-}
-
-/**
- * @public
- */
-export interface ListUsageProfilesResponse {
-  /**
-   * <p>A list of usage profile (<code>UsageProfileDefinition</code>) objects.</p>
-   * @public
-   */
-  Profiles?: UsageProfileDefinition[] | undefined;
-
-  /**
-   * <p>A continuation token, present if the current list segment is not the last.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListWorkflowsRequest {
-  /**
-   * <p>A continuation token, if this is a continuation request.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum size of a list to return.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-}
-
-/**
- * @public
- */
-export interface ListWorkflowsResponse {
-  /**
-   * <p>List of names of workflows in the account.</p>
-   * @public
-   */
-  Workflows?: string[] | undefined;
-
-  /**
-   * <p>A continuation token, if not all workflow names have been returned.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyIntegrationRequest {
-  /**
-   * <p>The Amazon Resource Name (ARN) for the integration.</p>
-   * @public
-   */
-  IntegrationIdentifier: string | undefined;
-
-  /**
-   * <p>A description of the integration.</p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>Selects source tables for the integration using Maxwell filter syntax.</p>
-   * @public
-   */
-  DataFilter?: string | undefined;
-
-  /**
-   * <p>The configuration settings for the integration. Currently, only the RefreshInterval can be modified. </p>
-   * @public
-   */
-  IntegrationConfig?: IntegrationConfig | undefined;
-
-  /**
-   * <p>A unique name for an integration in Glue.</p>
-   * @public
-   */
-  IntegrationName?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyIntegrationResponse {
-  /**
-   * <p>The ARN of the source for the integration.</p>
-   * @public
-   */
-  SourceArn: string | undefined;
-
-  /**
-   * <p>The ARN of the target for the integration.</p>
-   * @public
-   */
-  TargetArn: string | undefined;
-
-  /**
-   * <p>A unique name for an integration in Glue.</p>
-   * @public
-   */
-  IntegrationName: string | undefined;
-
-  /**
-   * <p>A description of the integration.</p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) for the integration.</p>
-   * @public
-   */
-  IntegrationArn: string | undefined;
-
-  /**
-   * <p>The ARN of a KMS key used for encrypting the channel.</p>
-   * @public
-   */
-  KmsKeyId?: string | undefined;
-
-  /**
-   * <p>An optional set of non-secret key–value pairs that contains additional contextual information for encryption.</p>
-   * @public
-   */
-  AdditionalEncryptionContext?: Record<string, string> | undefined;
-
-  /**
-   * <p>Metadata assigned to the resource consisting of a list of key-value pairs.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-
-  /**
-   * <p>The status of the integration being modified.</p>
-   *          <p>The possible statuses are:</p>
-   *          <ul>
-   *             <li>
-   *                <p>CREATING: The integration is being created.</p>
-   *             </li>
-   *             <li>
-   *                <p>ACTIVE: The integration creation succeeds.</p>
-   *             </li>
-   *             <li>
-   *                <p>MODIFYING: The integration is being modified.</p>
-   *             </li>
-   *             <li>
-   *                <p>FAILED: The integration creation fails. </p>
-   *             </li>
-   *             <li>
-   *                <p>DELETING: The integration is deleted.</p>
-   *             </li>
-   *             <li>
-   *                <p>SYNCING: The integration is synchronizing.</p>
-   *             </li>
-   *             <li>
-   *                <p>NEEDS_ATTENTION: The integration needs attention, such as synchronization.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Status: IntegrationStatus | undefined;
-
-  /**
-   * <p>The time when the integration was created, in UTC.</p>
-   * @public
-   */
-  CreateTime: Date | undefined;
-
-  /**
-   * <p>A list of errors associated with the integration modification.</p>
-   * @public
-   */
-  Errors?: IntegrationError[] | undefined;
-
-  /**
-   * <p>Selects source tables for the integration using Maxwell filter syntax.</p>
-   * @public
-   */
-  DataFilter?: string | undefined;
-
-  /**
-   * <p>The updated configuration settings for the integration.</p>
-   * @public
-   */
-  IntegrationConfig?: IntegrationConfig | undefined;
-}
-
-/**
- * <p>The run configuration for a data quality result.</p>
- * @public
- */
-export interface DataQualityConfigurationV2 {
-  /**
-   * <p>Whether observations are enabled for the run. Valid values are:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>ALL</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>NONE</code>
-   *                </p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  ObservationsEnabled?: ObservationConfiguration | undefined;
-
-  /**
-   * <p>The observation mode for the run. Valid values are:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>SCHEDULED</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>FIXED</code>
-   *                </p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  ObservationMode?: ObservationMode | undefined;
-}
-
-/**
- * <p></p>
- * @public
- */
-export interface DataQualityTelemetry {
-  /**
-   * <p></p>
-   * @public
-   */
-  VcpuHours?: number | undefined;
-
-  /**
-   * <p></p>
-   * @public
-   */
-  FlagsEnabled?: Record<string, string> | undefined;
-
-  /**
-   * <p></p>
-   * @public
-   */
-  LibraryVersion?: string | undefined;
-
-  /**
-   * <p></p>
-   * @public
-   */
-  SparkVersion?: string | undefined;
-
-  /**
-   * <p></p>
-   * @public
-   */
-  HostRuntimeVersion?: string | undefined;
-
-  /**
-   * <p></p>
-   * @public
-   */
-  Engine?: DataQualityEngine | undefined;
-}
-
-/**
- * @public
- */
-export interface PublishDataQualityResultV2Request {
-  /**
-   * <p>The dimensions for the result.</p>
-   * @public
-   */
-  Dimensions: Record<string, string> | undefined;
-
-  /**
-   * <p>The tags for the result.</p>
-   * @public
-   */
-  Tags?: Record<string, string> | undefined;
-
-  /**
-   * <p>The time execution started for the result.</p>
-   * @public
-   */
-  ExecutionStartedOn?: Date | undefined;
-
-  /**
-   * <p>The time execution completed for the result.</p>
-   * @public
-   */
-  ExecutionCompletedOn?: Date | undefined;
-
-  /**
-   * <p>The score for the result.</p>
-   * @public
-   */
-  Score: number | undefined;
-
-  /**
-   * <p>The rule level results.</p>
-   * @public
-   */
-  RuleResults: DataQualityRuleResult[] | undefined;
-
-  /**
-   * <p>The analyzer level results.</p>
-   * @public
-   */
-  AnalyzerResults?: DataQualityAnalyzerResult[] | undefined;
-
-  /**
-   * <p>The observations for the result.</p>
-   * @public
-   */
-  Observations?: DataQualityObservation[] | undefined;
-
-  /**
-   * <p>The aggregated metrics for the result.</p>
-   * @public
-   */
-  AggregatedMetrics?: DataQualityAggregatedMetrics | undefined;
-
-  /**
-   * <p>The statistics for the result.</p>
-   * @public
-   */
-  Statistics?: StatisticSummary[] | undefined;
-
-  /**
-   * <p>The run configuration for the result.</p>
-   * @public
-   */
-  RunConfiguration?: DataQualityConfigurationV2 | undefined;
-
-  /**
-   * <p>The client token for the request.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-
-  /**
-   * <p>The evaluation context for the result.</p>
-   * @public
-   */
-  EvaluationContext: string | undefined;
-
-  /**
-   * <p>The descriptors for the result.</p>
-   * @public
-   */
-  Descriptors?: Record<string, string> | undefined;
-
-  /**
-   * <p>The ruleset name for the result.</p>
-   * @public
-   */
-  RulesetName?: string | undefined;
-
-  /**
-   * <p>The security configuration for the result.</p>
-   * @public
-   */
-  DataQualitySecurityConfiguration?: string | undefined;
-
-  /**
-   * <p></p>
-   * @public
-   */
-  Telemetry?: DataQualityTelemetry | undefined;
-}
-
-/**
- * @public
- */
-export interface PublishDataQualityResultV2Response {
-  /**
-   * <p>The ID of the result.</p>
-   * @public
-   */
-  ResultId: string | undefined;
 }

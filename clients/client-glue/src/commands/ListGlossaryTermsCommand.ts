@@ -45,6 +45,8 @@ export interface ListGlossaryTermsCommandOutput extends ListGlossaryTermsRespons
  * //       Id: "STRING_VALUE",
  * //       Name: "STRING_VALUE",
  * //       ShortDescription: "STRING_VALUE",
+ * //       CreatedAt: new Date("TIMESTAMP"),
+ * //       UpdatedAt: new Date("TIMESTAMP"),
  * //     },
  * //   ],
  * //   NextToken: "STRING_VALUE",
