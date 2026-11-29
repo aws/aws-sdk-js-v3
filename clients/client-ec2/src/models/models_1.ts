@@ -6,6 +6,7 @@ import type {
   AcceleratorType,
   AddressFamily,
   AmdSevSnpSpecification,
+  ApplyCancellationCharges,
   AttachmentStatus,
   AutoProvisionZonesState,
   AutoScalingIpsState,
@@ -14,6 +15,7 @@ import type {
   BlockPublicAccessMode,
   BootModeOverrideValues,
   BurstablePerformance,
+  CapacityReservationCancellationQuoteState,
   CapacityReservationFleetState,
   CapacityReservationInstancePlatform,
   CapacityReservationModificationQuoteState,
@@ -107,8 +109,8 @@ import type {
   ReservedCapacityFallbackMarketType,
   ResourceType,
   Rir,
-  RuleAction,
   SecondaryInterfaceType,
+  SecondaryInterfaceVlanMode,
   SelfServicePortal,
   ShutdownBehavior,
   SnapshotLocationEnum,
@@ -142,7 +144,6 @@ import type {
   IpamRoutingPolicyRegistrationDelta,
   NatGatewayAddress,
   OperatorResponse,
-  PortRange,
   SubnetIpv6CidrBlockAssociation,
   Tag,
   TagSpecification,
@@ -150,6 +151,132 @@ import type {
   VpcCidrBlockAssociation,
   VpcIpv6CidrBlockAssociation,
 } from "./models_0";
+
+/**
+ * <p>Describes the cancellation terms for cancelling a future-dated Capacity Reservation
+ * 			during its commitment duration.</p>
+ * @public
+ */
+export interface CancellationTerms {
+  /**
+   * <p>The type of cancellation charge. Possible values include
+   * 			<code>commitment-wind-down</code>.</p>
+   * @public
+   */
+  CancellationType?: ApplyCancellationCharges | undefined;
+
+  /**
+   * <p>The state that the Capacity Reservation will transition to after
+   * 			cancellation.</p>
+   * @public
+   */
+  ReservationState?: string | undefined;
+
+  /**
+   * <p>The number of instances under commitment after cancellation.</p>
+   * @public
+   */
+  CommittedInstanceCount?: number | undefined;
+
+  /**
+   * <p>The number of hours for which cancellation charges will apply.</p>
+   * @public
+   */
+  ChargeCommitmentDurationHours?: number | undefined;
+
+  /**
+   * <p>The date and time at which cancellation charges will stop.</p>
+   * @public
+   */
+  ChargeEndDate?: Date | undefined;
+}
+
+/**
+ * <p>Describes the configuration of a Capacity Reservation.</p>
+ * @public
+ */
+export interface CapacityReservationConfiguration {
+  /**
+   * <p>The number of instances in the Capacity Reservation.</p>
+   * @public
+   */
+  InstanceCount?: number | undefined;
+
+  /**
+   * <p>The current state of the Capacity Reservation.</p>
+   * @public
+   */
+  ReservationState?: string | undefined;
+}
+
+/**
+ * <p>Describes a Capacity Reservation cancellation quote, which provides the cancellation
+ * 			terms for cancelling a future-dated Capacity Reservation during its commitment
+ * 			duration.</p>
+ * @public
+ */
+export interface CapacityReservationCancellationQuote {
+  /**
+   * <p>The ID of the cancellation quote.</p>
+   * @public
+   */
+  CapacityReservationCancellationQuoteId?: string | undefined;
+
+  /**
+   * <p>The ID of the Capacity Reservation associated with the cancellation quote.</p>
+   * @public
+   */
+  CapacityReservationId?: string | undefined;
+
+  /**
+   * <p>The date and time at which the cancellation quote was created.</p>
+   * @public
+   */
+  CreateTime?: Date | undefined;
+
+  /**
+   * <p>The date and time at which the cancellation quote expires.</p>
+   * @public
+   */
+  ExpirationTime?: Date | undefined;
+
+  /**
+   * <p>The state of the cancellation quote. Possible values include
+   * 			<code>pending</code>, <code>active</code>, and <code>expired</code>.</p>
+   * @public
+   */
+  QuoteState?: CapacityReservationCancellationQuoteState | undefined;
+
+  /**
+   * <p>The current configuration of the Capacity Reservation.</p>
+   * @public
+   */
+  CurrentConfiguration?: CapacityReservationConfiguration | undefined;
+
+  /**
+   * <p>The cancellation terms associated with the quote, including the fee type and
+   * 			charge details.</p>
+   * @public
+   */
+  CancellationTerms?: CancellationTerms[] | undefined;
+
+  /**
+   * <p>The tags assigned to the cancellation quote.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateCapacityReservationCancellationQuoteResult {
+  /**
+   * <p>Information about the Capacity Reservation cancellation quote.</p>
+   * @public
+   */
+  CapacityReservationCancellationQuote?: CapacityReservationCancellationQuote | undefined;
+}
 
 /**
  * @public
@@ -2872,11 +2999,11 @@ export interface NetworkFirewallAssociation {
    *             </li>
    *             <li>
    *                <p>
-   *                   <code>disabling</code>: AWS is removing the firewall from the VPC.</p>
+   *                   <code>disabling</code>: Amazon Web Services is removing the firewall from the VPC.</p>
    *             </li>
    *             <li>
    *                <p>
-   *                   <code>pending</code>: AWS is setting up the firewall for the VPC. The firewall might not inspect traffic yet.</p>
+   *                   <code>pending</code>: Amazon Web Services is setting up the firewall for the VPC. The firewall might not inspect traffic yet.</p>
    *             </li>
    *          </ul>
    * @public
@@ -10496,6 +10623,18 @@ export interface LaunchTemplatePrivateDnsNameOptionsRequest {
 }
 
 /**
+ * <p>Describes an IPv6 address to assign to a secondary interface in a launch template.</p>
+ * @public
+ */
+export interface LaunchTemplateSecondaryInterfaceIpv6AddressRequest {
+  /**
+   * <p>The IPv6 address.</p>
+   * @public
+   */
+  Ipv6Address?: string | undefined;
+}
+
+/**
  * <p>Describes a private IPv4 address specification for a secondary interface request.</p>
  * @public
  */
@@ -10554,6 +10693,30 @@ export interface LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest {
    * @public
    */
   NetworkCardIndex?: number | undefined;
+
+  /**
+   * <p>The IPv6 addresses to assign to the secondary interface. When you launch an instance from the launch template, the same rules apply as for <code>Ipv6Addresses</code> in <a>InstanceSecondaryInterfaceSpecificationRequest</a>.</p>
+   * @public
+   */
+  Ipv6Addresses?: LaunchTemplateSecondaryInterfaceIpv6AddressRequest[] | undefined;
+
+  /**
+   * <p>The number of IPv6 addresses to assign to the secondary interface. When you launch an instance from the launch template, the same rules apply as for <code>Ipv6AddressCount</code> in <a>InstanceSecondaryInterfaceSpecificationRequest</a>.</p>
+   * @public
+   */
+  Ipv6AddressCount?: number | undefined;
+
+  /**
+   * <p>The number of ENA queues to create for the secondary interface. When you launch an instance from the launch template, the same rules apply as for <code>EnaQueueCount</code> in <a>InstanceSecondaryInterfaceSpecificationRequest</a>.</p>
+   * @public
+   */
+  EnaQueueCount?: number | undefined;
+
+  /**
+   * <p>The VLAN mode of the secondary interface. When you launch an instance from the launch template, the same rules apply as for <code>VlanMode</code> in <a>InstanceSecondaryInterfaceSpecificationRequest</a>.</p>
+   * @public
+   */
+  VlanMode?: SecondaryInterfaceVlanMode | undefined;
 }
 
 /**
@@ -12072,6 +12235,18 @@ export interface LaunchTemplatePrivateDnsNameOptions {
 }
 
 /**
+ * <p>Describes an IPv6 address assigned to a secondary interface in a launch template.</p>
+ * @public
+ */
+export interface LaunchTemplateSecondaryInterfaceIpv6Address {
+  /**
+   * <p>The IPv6 address.</p>
+   * @public
+   */
+  Ipv6Address?: string | undefined;
+}
+
+/**
  * <p>Describes a private IPv4 address specification for a secondary interface.</p>
  * @public
  */
@@ -12134,6 +12309,30 @@ export interface LaunchTemplateInstanceSecondaryInterfaceSpecification {
    * @public
    */
   NetworkCardIndex?: number | undefined;
+
+  /**
+   * <p>The IPv6 addresses to assign to the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>
+   * @public
+   */
+  Ipv6Addresses?: LaunchTemplateSecondaryInterfaceIpv6Address[] | undefined;
+
+  /**
+   * <p>The number of IPv6 addresses to assign to the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>
+   * @public
+   */
+  Ipv6AddressCount?: number | undefined;
+
+  /**
+   * <p>The number of ENA queues to create for the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>
+   * @public
+   */
+  EnaQueueCount?: number | undefined;
+
+  /**
+   * <p>The VLAN mode of the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>
+   * @public
+   */
+  VlanMode?: SecondaryInterfaceVlanMode | undefined;
 }
 
 /**
@@ -14029,197 +14228,4 @@ export interface NatGateway {
    * @public
    */
   RouteTableId?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateNatGatewayResult {
-  /**
-   * <p>Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-
-  /**
-   * <p>Information about the NAT gateway.</p>
-   * @public
-   */
-  NatGateway?: NatGateway | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateNetworkAclRequest {
-  /**
-   * <p>The tags to assign to the network ACL.</p>
-   * @public
-   */
-  TagSpecifications?: TagSpecification[] | undefined;
-
-  /**
-   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the
-   *             request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensuring idempotency</a>.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The ID of the VPC.</p>
-   * @public
-   */
-  VpcId: string | undefined;
-}
-
-/**
- * <p>Describes an association between a network ACL and a subnet.</p>
- * @public
- */
-export interface NetworkAclAssociation {
-  /**
-   * <p>The ID of the association between a network ACL and a subnet.</p>
-   * @public
-   */
-  NetworkAclAssociationId?: string | undefined;
-
-  /**
-   * <p>The ID of the network ACL.</p>
-   * @public
-   */
-  NetworkAclId?: string | undefined;
-
-  /**
-   * <p>The ID of the subnet.</p>
-   * @public
-   */
-  SubnetId?: string | undefined;
-}
-
-/**
- * <p>Describes the ICMP type and code.</p>
- * @public
- */
-export interface IcmpTypeCode {
-  /**
-   * <p>The ICMP code. A value of -1 means all codes for the specified ICMP type.</p>
-   * @public
-   */
-  Code?: number | undefined;
-
-  /**
-   * <p>The ICMP type. A value of -1 means all types.</p>
-   * @public
-   */
-  Type?: number | undefined;
-}
-
-/**
- * <p>Describes an entry in a network ACL.</p>
- * @public
- */
-export interface NetworkAclEntry {
-  /**
-   * <p>The IPv4 network range to allow or deny, in CIDR notation.</p>
-   * @public
-   */
-  CidrBlock?: string | undefined;
-
-  /**
-   * <p>Indicates whether the rule is an egress rule (applied to traffic leaving the subnet).</p>
-   * @public
-   */
-  Egress?: boolean | undefined;
-
-  /**
-   * <p>ICMP protocol: The ICMP type and code.</p>
-   * @public
-   */
-  IcmpTypeCode?: IcmpTypeCode | undefined;
-
-  /**
-   * <p>The IPv6 network range to allow or deny, in CIDR notation.</p>
-   * @public
-   */
-  Ipv6CidrBlock?: string | undefined;
-
-  /**
-   * <p>TCP or UDP protocols: The range of ports the rule applies to.</p>
-   * @public
-   */
-  PortRange?: PortRange | undefined;
-
-  /**
-   * <p>The protocol number. A value of "-1" means all protocols.</p>
-   * @public
-   */
-  Protocol?: string | undefined;
-
-  /**
-   * <p>Indicates whether to allow or deny the traffic that matches the rule.</p>
-   * @public
-   */
-  RuleAction?: RuleAction | undefined;
-
-  /**
-   * <p>The rule number for the entry. ACL entries are processed in ascending order by rule number.</p>
-   * @public
-   */
-  RuleNumber?: number | undefined;
-}
-
-/**
- * <p>Describes a network ACL.</p>
- * @public
- */
-export interface NetworkAcl {
-  /**
-   * <p>Any associations between the network ACL and your subnets</p>
-   * @public
-   */
-  Associations?: NetworkAclAssociation[] | undefined;
-
-  /**
-   * <p>The entries (rules) in the network ACL.</p>
-   * @public
-   */
-  Entries?: NetworkAclEntry[] | undefined;
-
-  /**
-   * <p>Indicates whether this is the default network ACL for the VPC.</p>
-   * @public
-   */
-  IsDefault?: boolean | undefined;
-
-  /**
-   * <p>The ID of the network ACL.</p>
-   * @public
-   */
-  NetworkAclId?: string | undefined;
-
-  /**
-   * <p>Any tags assigned to the network ACL.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-
-  /**
-   * <p>The ID of the VPC for the network ACL.</p>
-   * @public
-   */
-  VpcId?: string | undefined;
-
-  /**
-   * <p>The ID of the Amazon Web Services account that owns the network ACL.</p>
-   * @public
-   */
-  OwnerId?: string | undefined;
 }

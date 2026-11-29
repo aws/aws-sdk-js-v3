@@ -5,7 +5,6 @@ import type {
   AutoAcceptSharedAssociationsValue,
   AutoAcceptSharedAttachmentsValue,
   BgpStatus,
-  ClientVpnAuthorizationPolicyStatus,
   ConnectionNotificationState,
   ConnectionNotificationType,
   CopyTagsFromSource,
@@ -13,7 +12,6 @@ import type {
   DatafeedSubscriptionState,
   DefaultRouteTableAssociationValue,
   DefaultRouteTablePropagationValue,
-  DeleteFleetErrorCode,
   DeviceTrustProviderType,
   DnsNameState,
   DnsRecordIpType,
@@ -21,12 +19,9 @@ import type {
   DynamicRoutingValue,
   EncryptionStateValue,
   FirewallOnboardingStatus,
-  FleetStateCode,
   FlexCostAllocationCostDimension,
   FlexCostAllocationNetworkResourceType,
   FlexCostAllocationReportingGranularity,
-  GatewayAssociationState,
-  GatewayType,
   Igmpv2SupportValue,
   InterfacePermissionType,
   InternetGatewayExclusionMode,
@@ -57,9 +52,15 @@ import type {
   RouteServerState,
   RouteState,
   RuleAction,
+  SecondaryNetworkAclAddressType,
+  SecondaryNetworkAclAssociationState,
+  SecondaryNetworkAclEntryAction,
+  SecondaryNetworkAclEntryDirection,
+  SecondaryNetworkAclState,
   SecondaryNetworkCidrBlockAssociationState,
   SecondaryNetworkState,
   SecondaryNetworkType,
+  SecondaryNetworkVlanMode,
   SecondarySubnetCidrBlockAssociationState,
   SecondarySubnetState,
   SecurityGroupReferencingSupportValue,
@@ -74,7 +75,6 @@ import type {
   StaticSourcesSupportValue,
   StorageTier,
   SubnetCidrReservationType,
-  TelemetryStatus,
   Tenancy,
   TrafficDirection,
   TrafficMirrorNetworkService,
@@ -105,6 +105,17 @@ import type {
   VerifiedAccessEndpointProtocol,
   VerifiedAccessEndpointStatusCode,
   VerifiedAccessEndpointType,
+  VirtualEdgeNetworkGatewayAllowedAdvertisementState,
+  VirtualEdgeNetworkGatewayAllowedAdvertisementType,
+  VirtualEdgeNetworkGatewayRouteReachabilityScope,
+  VirtualEdgeNetworkGatewayRouteTableAddressType,
+  VirtualEdgeNetworkGatewayRouteTableAssociationState,
+  VirtualEdgeNetworkGatewayRouteTableState,
+  VirtualEdgeNetworkGatewayRouteTargetType,
+  VirtualEdgeNetworkGatewayState,
+  VirtualEdgeNetworkRouteServerPeerEndpoint,
+  VirtualEdgeNetworkRouteServerPeerLivenessDetection,
+  VirtualEdgeNetworkRouteServerPeerState,
   VolumeType,
   VpcBlockPublicAccessExclusionState,
   VpcEncryptionControlExclusionStateInput,
@@ -112,14 +123,11 @@ import type {
   VpcEndpointType,
   VpnConcentratorType,
   VpnEcmpSupportValue,
-  VpnState,
-  VpnStaticRouteSource,
   VpnTunnelBandwidth,
 } from "./enums";
 import type {
   AccessScopePath,
   AccessScopePathRequest,
-  ApplicationStatusCheckResponseObject,
   Ipv4PrefixSpecification,
   OperatorResponse,
   PortRange,
@@ -129,33 +137,217 @@ import type {
   TagSpecification,
   TransitGatewayPeeringAttachment,
   TransitGatewayVpcAttachment,
-  UnsuccessfulItem,
   VerifiedAccessInstance,
   VerifiedAccessSseSpecificationResponse,
   VerifiedAccessTrustProvider,
-  VpcAttachment,
   VpcPeeringConnection,
-  VpnAdditionalKeyExchange,
   VpnAdditionalKeyExchangeRequest,
 } from "./models_0";
 import type {
-  CarrierGateway,
-  ClientVpnEndpointStatus,
-  ClientVpnRouteStatus,
-  CoipCidr,
-  CoipPool,
   ConnectionTrackingSpecificationRequest,
-  IcmpTypeCode,
   InstanceIpv6Address,
   Ipv4PrefixSpecificationRequest,
   Ipv6PrefixSpecificationRequest,
-  NetworkAcl,
+  NatGateway,
   OperatorRequest,
   PrivateIpAddressSpecification,
   Subnet,
   Vpc,
   VpcEncryptionControl,
 } from "./models_1";
+
+/**
+ * @public
+ */
+export interface CreateNatGatewayResult {
+  /**
+   * <p>Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+
+  /**
+   * <p>Information about the NAT gateway.</p>
+   * @public
+   */
+  NatGateway?: NatGateway | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateNetworkAclRequest {
+  /**
+   * <p>The tags to assign to the network ACL.</p>
+   * @public
+   */
+  TagSpecifications?: TagSpecification[] | undefined;
+
+  /**
+   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the
+   *             request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensuring idempotency</a>.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The ID of the VPC.</p>
+   * @public
+   */
+  VpcId: string | undefined;
+}
+
+/**
+ * <p>Describes an association between a network ACL and a subnet.</p>
+ * @public
+ */
+export interface NetworkAclAssociation {
+  /**
+   * <p>The ID of the association between a network ACL and a subnet.</p>
+   * @public
+   */
+  NetworkAclAssociationId?: string | undefined;
+
+  /**
+   * <p>The ID of the network ACL.</p>
+   * @public
+   */
+  NetworkAclId?: string | undefined;
+
+  /**
+   * <p>The ID of the subnet.</p>
+   * @public
+   */
+  SubnetId?: string | undefined;
+}
+
+/**
+ * <p>Describes the ICMP type and code.</p>
+ * @public
+ */
+export interface IcmpTypeCode {
+  /**
+   * <p>The ICMP code. A value of -1 means all codes for the specified ICMP type.</p>
+   * @public
+   */
+  Code?: number | undefined;
+
+  /**
+   * <p>The ICMP type. A value of -1 means all types.</p>
+   * @public
+   */
+  Type?: number | undefined;
+}
+
+/**
+ * <p>Describes an entry in a network ACL.</p>
+ * @public
+ */
+export interface NetworkAclEntry {
+  /**
+   * <p>The IPv4 network range to allow or deny, in CIDR notation.</p>
+   * @public
+   */
+  CidrBlock?: string | undefined;
+
+  /**
+   * <p>Indicates whether the rule is an egress rule (applied to traffic leaving the subnet).</p>
+   * @public
+   */
+  Egress?: boolean | undefined;
+
+  /**
+   * <p>ICMP protocol: The ICMP type and code.</p>
+   * @public
+   */
+  IcmpTypeCode?: IcmpTypeCode | undefined;
+
+  /**
+   * <p>The IPv6 network range to allow or deny, in CIDR notation.</p>
+   * @public
+   */
+  Ipv6CidrBlock?: string | undefined;
+
+  /**
+   * <p>TCP or UDP protocols: The range of ports the rule applies to.</p>
+   * @public
+   */
+  PortRange?: PortRange | undefined;
+
+  /**
+   * <p>The protocol number. A value of "-1" means all protocols.</p>
+   * @public
+   */
+  Protocol?: string | undefined;
+
+  /**
+   * <p>Indicates whether to allow or deny the traffic that matches the rule.</p>
+   * @public
+   */
+  RuleAction?: RuleAction | undefined;
+
+  /**
+   * <p>The rule number for the entry. ACL entries are processed in ascending order by rule number.</p>
+   * @public
+   */
+  RuleNumber?: number | undefined;
+}
+
+/**
+ * <p>Describes a network ACL.</p>
+ * @public
+ */
+export interface NetworkAcl {
+  /**
+   * <p>Any associations between the network ACL and your subnets</p>
+   * @public
+   */
+  Associations?: NetworkAclAssociation[] | undefined;
+
+  /**
+   * <p>The entries (rules) in the network ACL.</p>
+   * @public
+   */
+  Entries?: NetworkAclEntry[] | undefined;
+
+  /**
+   * <p>Indicates whether this is the default network ACL for the VPC.</p>
+   * @public
+   */
+  IsDefault?: boolean | undefined;
+
+  /**
+   * <p>The ID of the network ACL.</p>
+   * @public
+   */
+  NetworkAclId?: string | undefined;
+
+  /**
+   * <p>Any tags assigned to the network ACL.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+
+  /**
+   * <p>The ID of the VPC for the network ACL.</p>
+   * @public
+   */
+  VpcId?: string | undefined;
+
+  /**
+   * <p>The ID of the Amazon Web Services account that owns the network ACL.</p>
+   * @public
+   */
+  OwnerId?: string | undefined;
+}
 
 /**
  * @public
@@ -3158,22 +3350,46 @@ export interface CreateSecondaryNetworkRequest {
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The IPv4 CIDR block for the secondary network. The CIDR block size must be between /12 and /28.</p>
+   * <p>The IPv4 CIDR block for the secondary network. The allowed size for the CIDR block is between /28 netmask (16 IP addresses) and /12 netmask (1,048,576 IP addresses). Required for <code>rdma</code> secondary networks, and not supported for <code>virtual-edge</code> secondary networks.</p>
    * @public
    */
-  Ipv4CidrBlock: string | undefined;
+  Ipv4CidrBlock?: string | undefined;
 
   /**
-   * <p>The type of secondary network.</p>
+   * <p>The type of secondary network. To create a virtual edge network, specify <code>virtual-edge</code>.</p>
    * @public
    */
   NetworkType: SecondaryNetworkType | undefined;
+
+  /**
+   * <p>The VLAN mode of the secondary network. Required for <code>virtual-edge</code> secondary networks, and not supported for <code>rdma</code> secondary networks.</p>
+   * @public
+   */
+  VlanMode?: SecondaryNetworkVlanMode | undefined;
 
   /**
    * <p>The tags to assign to the secondary network.</p>
    * @public
    */
   TagSpecifications?: TagSpecification[] | undefined;
+
+  /**
+   * <p>The Availability Zone or Local Zone where you run the secondary network. You must specify either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code>, but not both. Supported only for <code>virtual-edge</code> secondary networks.</p>
+   * @public
+   */
+  AvailabilityZone?: string | undefined;
+
+  /**
+   * <p>The ID of the Availability Zone or Local Zone where you run the secondary network. You must specify either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code>, but not both. This option is preferred over <code>AvailabilityZone</code> because it provides a consistent identifier across Amazon Web Services accounts. Supported only for <code>virtual-edge</code> secondary networks.</p>
+   * @public
+   */
+  AvailabilityZoneId?: string | undefined;
+
+  /**
+   * <p>The default native VLAN ID for the secondary network. Secondary subnets that you create in the secondary network use this VLAN. Valid values are from 1 to 4094. The default is 1. Supported only for <code>virtual-edge</code> secondary networks.</p>
+   * @public
+   */
+  DefaultNativeVlan?: number | undefined;
 }
 
 /**
@@ -3236,6 +3452,12 @@ export interface SecondaryNetwork {
   Type?: SecondaryNetworkType | undefined;
 
   /**
+   * <p>The VLAN mode of the secondary network. This value is returned only for <code>virtual-edge</code> secondary networks.</p>
+   * @public
+   */
+  VlanMode?: SecondaryNetworkVlanMode | undefined;
+
+  /**
    * <p>The state of the secondary network.</p>
    * @public
    */
@@ -3248,7 +3470,7 @@ export interface SecondaryNetwork {
   StateReason?: string | undefined;
 
   /**
-   * <p>Information about the IPv4 CIDR blocks associated with the secondary network.</p>
+   * <p>Information about the IPv4 CIDR blocks associated with the secondary network. This value is returned only for <code>rdma</code> secondary networks.</p>
    * @public
    */
   Ipv4CidrBlockAssociations?: SecondaryNetworkIpv4CidrBlockAssociation[] | undefined;
@@ -3258,6 +3480,24 @@ export interface SecondaryNetwork {
    * @public
    */
   Tags?: Tag[] | undefined;
+
+  /**
+   * <p>The Availability Zone of the secondary network. This value is returned only for <code>virtual-edge</code> secondary networks.</p>
+   * @public
+   */
+  AvailabilityZone?: string | undefined;
+
+  /**
+   * <p>The ID of the Availability Zone of the secondary network. This value is returned only for <code>virtual-edge</code> secondary networks.</p>
+   * @public
+   */
+  AvailabilityZoneId?: string | undefined;
+
+  /**
+   * <p>The default native VLAN ID for the secondary network. This value is returned only for <code>virtual-edge</code> secondary networks.</p>
+   * @public
+   */
+  DefaultNativeVlan?: number | undefined;
 }
 
 /**
@@ -3280,6 +3520,469 @@ export interface CreateSecondaryNetworkResult {
 /**
  * @public
  */
+export interface CreateSecondaryNetworkAclRequest {
+  /**
+   * <p>The address family of the secondary network ACL.</p>
+   * @public
+   */
+  AddressType?: SecondaryNetworkAclAddressType | undefined;
+
+  /**
+   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The ID of the secondary network in which to create the secondary network ACL.</p>
+   * @public
+   */
+  SecondaryNetworkId: string | undefined;
+
+  /**
+   * <p>The tags to assign to the secondary network ACL.</p>
+   * @public
+   */
+  TagSpecifications?: TagSpecification[] | undefined;
+}
+
+/**
+ * <p>Describes a secondary network ACL.</p>
+ * @public
+ */
+export interface SecondaryNetworkAcl {
+  /**
+   * <p>The ID of the secondary network ACL.</p>
+   * @public
+   */
+  SecondaryNetworkAclId?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the secondary network ACL.</p>
+   * @public
+   */
+  SecondaryNetworkAclArn?: string | undefined;
+
+  /**
+   * <p>The ID of the secondary network that contains the secondary network ACL.</p>
+   * @public
+   */
+  SecondaryNetworkId?: string | undefined;
+
+  /**
+   * <p>The ID of the Amazon Web Services account that owns the secondary network ACL.</p>
+   * @public
+   */
+  OwnerId?: string | undefined;
+
+  /**
+   * <p>The ID of the Availability Zone of the secondary network ACL.</p>
+   * @public
+   */
+  AvailabilityZoneId?: string | undefined;
+
+  /**
+   * <p>The Availability Zone of the secondary network ACL.</p>
+   * @public
+   */
+  AvailabilityZone?: string | undefined;
+
+  /**
+   * <p>The address family of the secondary network ACL.</p>
+   * @public
+   */
+  AddressType?: SecondaryNetworkAclAddressType | undefined;
+
+  /**
+   * <p>The state of the secondary network ACL.</p>
+   * @public
+   */
+  State?: SecondaryNetworkAclState | undefined;
+
+  /**
+   * <p>The reason for the current state of the secondary network ACL.</p>
+   * @public
+   */
+  StateReason?: string | undefined;
+
+  /**
+   * <p>The tags assigned to the secondary network ACL.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateSecondaryNetworkAclResult {
+  /**
+   * <p>Information about the secondary network ACL.</p>
+   * @public
+   */
+  SecondaryNetworkAcl?: SecondaryNetworkAcl | undefined;
+
+  /**
+   * <p>Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateSecondaryNetworkAclAssociationRequest {
+  /**
+   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The ID of the secondary network ACL.</p>
+   * @public
+   */
+  SecondaryNetworkAclId: string | undefined;
+
+  /**
+   * <p>The ID of the secondary subnet.</p>
+   * @public
+   */
+  SecondarySubnetId: string | undefined;
+
+  /**
+   * <p>The tags to assign to the secondary network ACL association.</p>
+   * @public
+   */
+  TagSpecifications?: TagSpecification[] | undefined;
+}
+
+/**
+ * <p>Describes an association between a secondary network ACL and a secondary subnet.</p>
+ * @public
+ */
+export interface SecondaryNetworkAclAssociation {
+  /**
+   * <p>The ID of the association.</p>
+   * @public
+   */
+  SecondaryNetworkAclAssociationId?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the association.</p>
+   * @public
+   */
+  SecondaryNetworkAclAssociationArn?: string | undefined;
+
+  /**
+   * <p>The ID of the secondary network ACL.</p>
+   * @public
+   */
+  SecondaryNetworkAclId?: string | undefined;
+
+  /**
+   * <p>The ID of the secondary subnet.</p>
+   * @public
+   */
+  SecondarySubnetId?: string | undefined;
+
+  /**
+   * <p>The ID of the Amazon Web Services account that owns the association.</p>
+   * @public
+   */
+  OwnerId?: string | undefined;
+
+  /**
+   * <p>The ID of the Availability Zone of the association.</p>
+   * @public
+   */
+  AvailabilityZoneId?: string | undefined;
+
+  /**
+   * <p>The Availability Zone of the association.</p>
+   * @public
+   */
+  AvailabilityZone?: string | undefined;
+
+  /**
+   * <p>The state of the association.</p>
+   * @public
+   */
+  State?: SecondaryNetworkAclAssociationState | undefined;
+
+  /**
+   * <p>The reason for the current state of the association.</p>
+   * @public
+   */
+  StateReason?: string | undefined;
+
+  /**
+   * <p>The tags assigned to the association.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateSecondaryNetworkAclAssociationResult {
+  /**
+   * <p>Information about the secondary network ACL association.</p>
+   * @public
+   */
+  SecondaryNetworkAclAssociation?: SecondaryNetworkAclAssociation | undefined;
+
+  /**
+   * <p>Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * <p>Describes the ICMP type and code that a secondary network ACL entry applies to.</p>
+ * @public
+ */
+export interface SecondaryNetworkAclEntryIcmpTypeCodeRequest {
+  /**
+   * <p>The ICMP code. Specify <code>-1</code> for all codes for the ICMP type, or a code from 0 to 255. <code>Code</code> is required when you specify <code>IcmpTypeCode</code>.</p>
+   * @public
+   */
+  Code?: number | undefined;
+
+  /**
+   * <p>The ICMP type. Specify <code>-1</code> for all types, or a type from 0 to 255. <code>Type</code> is required when you specify <code>IcmpTypeCode</code>.</p>
+   * @public
+   */
+  Type?: number | undefined;
+}
+
+/**
+ * <p>Describes a range of ports for a secondary network ACL entry.</p>
+ * @public
+ */
+export interface SecondaryNetworkAclEntryPortRangeRequest {
+  /**
+   * <p>The first port in the range. Valid values are from 0 to 65535. The value must be less than or equal to <code>To</code>.</p>
+   * @public
+   */
+  From?: number | undefined;
+
+  /**
+   * <p>The last port in the range. Valid values are from 0 to 65535.</p>
+   * @public
+   */
+  To?: number | undefined;
+}
+
+/**
+ * <p>Describes an entry to add to a secondary network ACL.</p>
+ * @public
+ */
+export interface SecondaryNetworkAclEntryRequest {
+  /**
+   * <p>The action to take on traffic that matches the entry.</p>
+   * @public
+   */
+  Action?: SecondaryNetworkAclEntryAction | undefined;
+
+  /**
+   * <p>The direction of traffic that the entry applies to.</p>
+   * @public
+   */
+  Direction?: SecondaryNetworkAclEntryDirection | undefined;
+
+  /**
+   * <p>The ICMP type and code that the entry applies to. An ICMP type and code is required for ICMP (protocol 1) and ICMPv6 (protocol 58), and isn't accepted for any other protocol.</p>
+   * @public
+   */
+  IcmpTypeCode?: SecondaryNetworkAclEntryIcmpTypeCodeRequest | undefined;
+
+  /**
+   * <p>The IPv4 CIDR block that the entry matches. You must specify either <code>Ipv4CidrBlock</code> or <code>Ipv6CidrBlock</code>, but not both, and it must match the address family of the secondary network ACL.</p>
+   * @public
+   */
+  Ipv4CidrBlock?: string | undefined;
+
+  /**
+   * <p>The IPv6 CIDR block that the entry matches. You must specify either <code>Ipv4CidrBlock</code> or <code>Ipv6CidrBlock</code>, but not both, and it must match the address family of the secondary network ACL.</p>
+   * @public
+   */
+  Ipv6CidrBlock?: string | undefined;
+
+  /**
+   * <p>The range of ports that the entry applies to. A port range is required for TCP (protocol 6) and UDP (protocol 17), and isn't accepted for any other protocol.</p>
+   * @public
+   */
+  PortRange?: SecondaryNetworkAclEntryPortRangeRequest | undefined;
+
+  /**
+   * <p>The protocol number that the entry applies to. Specify <code>-1</code> for all protocols, or a protocol number from 0 to 255.</p>
+   * @public
+   */
+  Protocol?: number | undefined;
+
+  /**
+   * <p>The rule number of the entry. Entries are evaluated in order, starting with the lowest rule number.</p>
+   *          <p>Constraints: Positive integer from 1 to 32766.</p>
+   * @public
+   */
+  RuleNumber?: number | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateSecondaryNetworkAclEntriesRequest {
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The entries to create.</p>
+   * @public
+   */
+  Entries: SecondaryNetworkAclEntryRequest[] | undefined;
+
+  /**
+   * <p>The ID of the secondary network ACL.</p>
+   * @public
+   */
+  SecondaryNetworkAclId: string | undefined;
+}
+
+/**
+ * <p>Describes the ICMP type and code that a secondary network ACL entry applies to.</p>
+ * @public
+ */
+export interface SecondaryNetworkAclEntryIcmpTypeCode {
+  /**
+   * <p>The ICMP code. <code>-1</code> indicates all codes for the ICMP type.</p>
+   * @public
+   */
+  Code?: number | undefined;
+
+  /**
+   * <p>The ICMP type. <code>-1</code> indicates all types.</p>
+   * @public
+   */
+  Type?: number | undefined;
+}
+
+/**
+ * <p>Describes a range of ports for a secondary network ACL entry.</p>
+ * @public
+ */
+export interface SecondaryNetworkAclEntryPortRange {
+  /**
+   * <p>The first port in the range, or <code>-1</code> (all ports) for a protocol other than TCP (protocol 6) or UDP (protocol 17).</p>
+   * @public
+   */
+  From?: number | undefined;
+
+  /**
+   * <p>The last port in the range, or <code>-1</code> (all ports) for a protocol other than TCP (protocol 6) or UDP (protocol 17).</p>
+   * @public
+   */
+  To?: number | undefined;
+}
+
+/**
+ * <p>Describes an entry in a secondary network ACL.</p>
+ * @public
+ */
+export interface SecondaryNetworkAclEntry {
+  /**
+   * <p>The ID of the secondary network ACL.</p>
+   * @public
+   */
+  SecondaryNetworkAclId?: string | undefined;
+
+  /**
+   * <p>The rule number of the entry. Entries are evaluated in order, starting with the lowest rule number.</p>
+   * @public
+   */
+  RuleNumber?: number | undefined;
+
+  /**
+   * <p>The protocol number that the entry applies to.</p>
+   * @public
+   */
+  Protocol?: number | undefined;
+
+  /**
+   * <p>The range of ports that the entry applies to. For a protocol other than TCP (protocol 6) or UDP (protocol 17), <code>from</code> and <code>to</code> are both <code>-1</code>.</p>
+   * @public
+   */
+  PortRange?: SecondaryNetworkAclEntryPortRange | undefined;
+
+  /**
+   * <p>The ICMP type and code that the entry applies to. Returned only for entries that specify the ICMP (protocol 1) or ICMPv6 (protocol 58) protocol.</p>
+   * @public
+   */
+  IcmpTypeCode?: SecondaryNetworkAclEntryIcmpTypeCode | undefined;
+
+  /**
+   * <p>The IPv4 CIDR block that the entry matches.</p>
+   * @public
+   */
+  Ipv4CidrBlock?: string | undefined;
+
+  /**
+   * <p>The IPv6 CIDR block that the entry matches.</p>
+   * @public
+   */
+  Ipv6CidrBlock?: string | undefined;
+
+  /**
+   * <p>The direction of traffic that the entry applies to.</p>
+   * @public
+   */
+  Direction?: SecondaryNetworkAclEntryDirection | undefined;
+
+  /**
+   * <p>The action to take on traffic that matches the entry.</p>
+   * @public
+   */
+  Action?: SecondaryNetworkAclEntryAction | undefined;
+
+  /**
+   * <p>The ID of the Amazon Web Services account that owns the secondary network ACL.</p>
+   * @public
+   */
+  OwnerId?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateSecondaryNetworkAclEntriesResult {
+  /**
+   * <p>Information about the entries that were created.</p>
+   * @public
+   */
+  SecondaryNetworkAclEntries?: SecondaryNetworkAclEntry[] | undefined;
+}
+
+/**
+ * @public
+ */
 export interface CreateSecondarySubnetRequest {
   /**
    * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
@@ -3288,13 +3991,13 @@ export interface CreateSecondarySubnetRequest {
   ClientToken?: string | undefined;
 
   /**
-   * <p>The Availability Zone for the secondary subnet. You cannot specify both <code>AvailabilityZone</code> and <code>AvailabilityZoneId</code> in the same request.</p>
+   * <p>The Availability Zone for the secondary subnet. You must specify either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code>, but not both. For a secondary subnet in a <code>virtual-edge</code> secondary network, specify the Availability Zone that you specified when you created the secondary network.</p>
    * @public
    */
   AvailabilityZone?: string | undefined;
 
   /**
-   * <p>The ID of the Availability Zone for the secondary subnet. This option is preferred over <code>AvailabilityZone</code> as it provides a consistent identifier across Amazon Web Services accounts. You cannot specify both <code>AvailabilityZone</code> and <code>AvailabilityZoneId</code> in the same request.</p>
+   * <p>The ID of the Availability Zone for the secondary subnet. You must specify either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code>, but not both. For a secondary subnet in a <code>virtual-edge</code> secondary network, specify the Availability Zone that you specified when you created the secondary network. This option is preferred over <code>AvailabilityZone</code> because it provides a consistent identifier across Amazon Web Services accounts.</p>
    * @public
    */
   AvailabilityZoneId?: string | undefined;
@@ -3306,10 +4009,10 @@ export interface CreateSecondarySubnetRequest {
   DryRun?: boolean | undefined;
 
   /**
-   * <p>The IPv4 CIDR block for the secondary subnet. The CIDR block size must be between /12 and /28.</p>
+   * <p>The IPv4 CIDR block for the secondary subnet. The allowed size for the CIDR block is between /28 netmask and /12 netmask.</p>
    * @public
    */
-  Ipv4CidrBlock: string | undefined;
+  Ipv4CidrBlock?: string | undefined;
 
   /**
    * <p>The ID of the secondary network in which to create the secondary subnet.</p>
@@ -3322,6 +4025,12 @@ export interface CreateSecondarySubnetRequest {
    * @public
    */
   TagSpecifications?: TagSpecification[] | undefined;
+
+  /**
+   * <p>The IPv6 CIDR block for the secondary subnet. The CIDR block size must be between /44 and /64. Supported only for <code>virtual-edge</code> secondary networks.</p>
+   * @public
+   */
+  Ipv6CidrBlock?: string | undefined;
 }
 
 /**
@@ -3340,6 +4049,36 @@ export interface SecondarySubnetIpv4CidrBlockAssociation {
    * @public
    */
   CidrBlock?: string | undefined;
+
+  /**
+   * <p>The state of the CIDR block association.</p>
+   * @public
+   */
+  State?: SecondarySubnetCidrBlockAssociationState | undefined;
+
+  /**
+   * <p>The reason for the current state of the CIDR block association.</p>
+   * @public
+   */
+  StateReason?: string | undefined;
+}
+
+/**
+ * <p>Describes an IPv6 CIDR block associated with a secondary subnet.</p>
+ * @public
+ */
+export interface SecondarySubnetIpv6CidrBlockAssociation {
+  /**
+   * <p>The association ID for the IPv6 CIDR block.</p>
+   * @public
+   */
+  AssociationId?: string | undefined;
+
+  /**
+   * <p>The IPv6 CIDR block.</p>
+   * @public
+   */
+  Ipv6CidrBlock?: string | undefined;
 
   /**
    * <p>The state of the CIDR block association.</p>
@@ -3424,6 +4163,12 @@ export interface SecondarySubnet {
    * @public
    */
   Tags?: Tag[] | undefined;
+
+  /**
+   * <p>Information about the IPv6 CIDR blocks associated with the secondary subnet. This value is returned only for secondary subnets in <code>virtual-edge</code> secondary networks.</p>
+   * @public
+   */
+  Ipv6CidrBlockAssociations?: SecondarySubnetIpv6CidrBlockAssociation[] | undefined;
 }
 
 /**
@@ -8032,6 +8777,1040 @@ export interface CreateVerifiedAccessTrustProviderResult {
 /**
  * @public
  */
+export interface CreateVirtualEdgeNetworkGatewayRequest {
+  /**
+   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The ID of the secondary network in which to create the virtual edge network gateway.</p>
+   * @public
+   */
+  SecondaryNetworkId: string | undefined;
+
+  /**
+   * <p>The tags to assign to the virtual edge network gateway.</p>
+   * @public
+   */
+  TagSpecifications?: TagSpecification[] | undefined;
+}
+
+/**
+ * <p>Describes a virtual edge network gateway.</p>
+ * @public
+ */
+export interface VirtualEdgeNetworkGateway {
+  /**
+   * <p>The ID of the virtual edge network gateway.</p>
+   * @public
+   */
+  VirtualEdgeNetworkGatewayId?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the virtual edge network gateway.</p>
+   * @public
+   */
+  VirtualEdgeNetworkGatewayArn?: string | undefined;
+
+  /**
+   * <p>The ID of the Amazon Web Services account that owns the virtual edge network gateway.</p>
+   * @public
+   */
+  OwnerId?: string | undefined;
+
+  /**
+   * <p>The ID of the secondary network that contains the virtual edge network gateway.</p>
+   * @public
+   */
+  SecondaryNetworkId?: string | undefined;
+
+  /**
+   * <p>The ID of the Availability Zone of the virtual edge network gateway.</p>
+   * @public
+   */
+  AvailabilityZoneId?: string | undefined;
+
+  /**
+   * <p>The Availability Zone of the virtual edge network gateway.</p>
+   * @public
+   */
+  AvailabilityZone?: string | undefined;
+
+  /**
+   * <p>The state of the virtual edge network gateway.</p>
+   * @public
+   */
+  State?: VirtualEdgeNetworkGatewayState | undefined;
+
+  /**
+   * <p>The reason for the current state of the virtual edge network gateway.</p>
+   * @public
+   */
+  StateReason?: string | undefined;
+
+  /**
+   * <p>The tags assigned to the virtual edge network gateway.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateVirtualEdgeNetworkGatewayResult {
+  /**
+   * <p>Information about the virtual edge network gateway.</p>
+   * @public
+   */
+  VirtualEdgeNetworkGateway?: VirtualEdgeNetworkGateway | undefined;
+
+  /**
+   * <p>Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest {
+  /**
+   * <p>The ID of the virtual edge network gateway.</p>
+   * @public
+   */
+  VirtualEdgeNetworkGatewayId: string | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The ID of the IPAM pool that manages the CIDR block to advertise. If you specify <code>IpamPoolId</code>, you must also specify <code>Ipv4CidrBlock</code> or <code>Ipv6CidrBlock</code>.</p>
+   * @public
+   */
+  IpamPoolId?: string | undefined;
+
+  /**
+   * <p>The IPv4 CIDR block that the virtual edge network gateway is allowed to advertise. The CIDR block must be within a CIDR provisioned to the IPAM pool that you specify in <code>IpamPoolId</code>, and its prefix length must be /24 or shorter. The CIDR block must not overlap with an existing allowed advertisement from the same IPAM pool in the same Availability Zone.</p>
+   * @public
+   */
+  Ipv4CidrBlock?: string | undefined;
+
+  /**
+   * <p>The netmask length of the IPv4 CIDR block for Amazon to allocate. Valid values are from 28 to 30. You can't specify <code>Ipv4NetmaskLength</code> with <code>IpamPoolId</code> or a CIDR block. When you specify a netmask length, the only supported type is <code>internet</code>.</p>
+   * @public
+   */
+  Ipv4NetmaskLength?: number | undefined;
+
+  /**
+   * <p>The IPv6 CIDR block that the virtual edge network gateway is allowed to advertise. The CIDR block must be within a CIDR provisioned to the IPAM pool that you specify in <code>IpamPoolId</code>, and its prefix length must be /48 or shorter. The CIDR block must not overlap with an existing allowed advertisement from the same IPAM pool in the same Availability Zone.</p>
+   * @public
+   */
+  Ipv6CidrBlock?: string | undefined;
+
+  /**
+   * <p>The netmask length of the IPv6 CIDR block for Amazon to allocate. Valid values are from 52 to 64. You can't specify <code>Ipv6NetmaskLength</code> with <code>IpamPoolId</code> or a CIDR block. When you specify a netmask length, the only supported type is <code>internet</code>.</p>
+   * @public
+   */
+  Ipv6NetmaskLength?: number | undefined;
+
+  /**
+   * <p>The locations where the CIDR block can be advertised. <code>internet</code> also includes <code>aws-global-network</code>, so you can't specify both.</p>
+   *          <p>If you specify a netmask length instead of an IPAM pool and CIDR block, the only supported type is <code>internet</code>. The type defaults to <code>internet</code> if you omit this parameter. Otherwise, you must specify at least one type.</p>
+   * @public
+   */
+  Types?: VirtualEdgeNetworkGatewayAllowedAdvertisementType[] | undefined;
+}
+
+/**
+ * <p>Describes an allowed advertisement for a virtual edge network gateway.</p>
+ * @public
+ */
+export interface VirtualEdgeNetworkGatewayAllowedAdvertisement {
+  /**
+   * <p>The ID of the virtual edge network gateway.</p>
+   * @public
+   */
+  VirtualEdgeNetworkGatewayId?: string | undefined;
+
+  /**
+   * <p>The ID of the IPAM pool that manages the CIDR block.</p>
+   * @public
+   */
+  IpamPoolId?: string | undefined;
+
+  /**
+   * <p>The IPv4 CIDR block that the virtual edge network gateway is allowed to advertise.</p>
+   * @public
+   */
+  Ipv4CidrBlock?: string | undefined;
+
+  /**
+   * <p>The IPv6 CIDR block that the virtual edge network gateway is allowed to advertise.</p>
+   * @public
+   */
+  Ipv6CidrBlock?: string | undefined;
+
+  /**
+   * <p>The ID of the Amazon Web Services account that owns the allowed advertisement.</p>
+   * @public
+   */
+  OwnerId?: string | undefined;
+
+  /**
+   * <p>The state of the allowed advertisement.</p>
+   * @public
+   */
+  State?: VirtualEdgeNetworkGatewayAllowedAdvertisementState | undefined;
+
+  /**
+   * <p>The reason for the current state of the allowed advertisement.</p>
+   * @public
+   */
+  StateReason?: string | undefined;
+
+  /**
+   * <p>The locations where the CIDR block can be advertised.</p>
+   * @public
+   */
+  Types?: VirtualEdgeNetworkGatewayAllowedAdvertisementType[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult {
+  /**
+   * <p>Information about the allowed advertisement.</p>
+   * @public
+   */
+  VirtualEdgeNetworkGatewayAllowedAdvertisement?: VirtualEdgeNetworkGatewayAllowedAdvertisement | undefined;
+}
+
+/**
+ * <p>Describes a target of a virtual edge network gateway route.</p>
+ * @public
+ */
+export interface VirtualEdgeNetworkGatewayRouteTargetRequest {
+  /**
+   * <p>The ID of the secondary subnet.</p>
+   * @public
+   */
+  SecondarySubnetId?: string | undefined;
+
+  /**
+   * <p>The ID of the secondary interface.</p>
+   * @public
+   */
+  SecondaryInterfaceId?: string | undefined;
+
+  /**
+   * <p>The IPv4 address of the target.</p>
+   * @public
+   */
+  Ipv4Address?: string | undefined;
+
+  /**
+   * <p>The IPv6 address of the target.</p>
+   * @public
+   */
+  Ipv6Address?: string | undefined;
+
+  /**
+   * <p>The weight of the target. A weight of 1 sends traffic to the target. A weight of 0 stops sending traffic to the target. The default is 1.</p>
+   * @public
+   */
+  Weight?: number | undefined;
+}
+
+/**
+ * <p>Describes a static route to create in a virtual edge network gateway route table.</p>
+ * @public
+ */
+export interface VirtualEdgeNetworkGatewayRouteRequest {
+  /**
+   * <p>The IPv4 CIDR block used for the destination match. You must specify either <code>Ipv4DestinationCidrBlock</code> or <code>Ipv6DestinationCidrBlock</code>, but not both, and it must match the address family of the route table.</p>
+   * @public
+   */
+  Ipv4DestinationCidrBlock?: string | undefined;
+
+  /**
+   * <p>The IPv6 CIDR block used for the destination match. You must specify either <code>Ipv4DestinationCidrBlock</code> or <code>Ipv6DestinationCidrBlock</code>, but not both, and it must match the address family of the route table.</p>
+   * @public
+   */
+  Ipv6DestinationCidrBlock?: string | undefined;
+
+  /**
+   * <p>The type of target for the route, which determines where the gateway forwards matching traffic. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>blackhole</code> – Drops matching traffic.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>internet</code> – Forwards matching traffic to the internet.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>subnet</code> – Forwards matching traffic to a secondary subnet.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  TargetType?: VirtualEdgeNetworkGatewayRouteTargetType | undefined;
+
+  /**
+   * <p>The targets of the route. For the target type <code>subnet</code>, you must specify at least one target. For the target types <code>blackhole</code> and <code>internet</code>, you can't specify targets.</p>
+   * @public
+   */
+  Targets?: VirtualEdgeNetworkGatewayRouteTargetRequest[] | undefined;
+
+  /**
+   * <p>The reachability scopes of the route, which determine where the route is advertised. You can specify reachability scopes only for routes with the target type <code>subnet</code>. If you don't specify a reachability scope, the route isn't advertised.</p>
+   * @public
+   */
+  ReachabilityScopes?: VirtualEdgeNetworkGatewayRouteReachabilityScope[] | undefined;
+
+  /**
+   * <p>The route preference. The gateway uses the most specific route that matches a destination. When routes for the same destination conflict, the route with the lowest route preference takes precedence. Valid values are from 0 to 255. The default is 1.</p>
+   * @public
+   */
+  RoutePreference?: number | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateVirtualEdgeNetworkGatewayRoutesRequest {
+  /**
+   * <p>The ID of the virtual edge network gateway route table.</p>
+   * @public
+   */
+  VirtualEdgeNetworkGatewayRouteTableId: string | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The routes to create.</p>
+   * @public
+   */
+  Routes: VirtualEdgeNetworkGatewayRouteRequest[] | undefined;
+}
+
+/**
+ * <p>Describes a target of a virtual edge network gateway route.</p>
+ * @public
+ */
+export interface VirtualEdgeNetworkGatewayRouteTarget {
+  /**
+   * <p>The ID of the secondary subnet.</p>
+   * @public
+   */
+  SecondarySubnetId?: string | undefined;
+
+  /**
+   * <p>The ID of the secondary interface.</p>
+   * @public
+   */
+  SecondaryInterfaceId?: string | undefined;
+
+  /**
+   * <p>The IPv4 address of the target.</p>
+   * @public
+   */
+  Ipv4Address?: string | undefined;
+
+  /**
+   * <p>The IPv6 address of the target.</p>
+   * @public
+   */
+  Ipv6Address?: string | undefined;
+
+  /**
+   * <p>The weight of the target.</p>
+   * @public
+   */
+  Weight?: number | undefined;
+}
+
+/**
+ * <p>Describes a static route in a virtual edge network gateway route table.</p>
+ * @public
+ */
+export interface VirtualEdgeNetworkGatewayRoute {
+  /**
+   * <p>The ID of the virtual edge network gateway route table.</p>
+   * @public
+   */
+  VirtualEdgeNetworkGatewayRouteTableId?: string | undefined;
+
+  /**
+   * <p>The IPv4 CIDR block used for the destination match.</p>
+   * @public
+   */
+  Ipv4DestinationCidrBlock?: string | undefined;
+
+  /**
+   * <p>The IPv6 CIDR block used for the destination match.</p>
+   * @public
+   */
+  Ipv6DestinationCidrBlock?: string | undefined;
+
+  /**
+   * <p>The type of target for the route, which determines where the gateway forwards matching traffic. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>blackhole</code> – Drops matching traffic.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>internet</code> – Forwards matching traffic to the internet.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>subnet</code> – Forwards matching traffic to a secondary subnet.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  TargetType?: VirtualEdgeNetworkGatewayRouteTargetType | undefined;
+
+  /**
+   * <p>The targets that the route forwards traffic to. A target is one of the following:</p>
+   *          <ul>
+   *             <li>
+   *                <p>A blackhole, which drops the traffic.</p>
+   *             </li>
+   *             <li>
+   *                <p>An IP address.</p>
+   *             </li>
+   *             <li>
+   *                <p>A secondary subnet.</p>
+   *             </li>
+   *             <li>
+   *                <p>The internet.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Targets?: VirtualEdgeNetworkGatewayRouteTarget[] | undefined;
+
+  /**
+   * <p>The reachability scopes of the route, which determine where the route is advertised.</p>
+   * @public
+   */
+  ReachabilityScopes?: VirtualEdgeNetworkGatewayRouteReachabilityScope[] | undefined;
+
+  /**
+   * <p>The route preference. The gateway uses the most specific route that matches a destination. When routes for the same destination conflict, the route with the lowest route preference takes precedence. The default is 1 for static routes and 100 for routes learned from route server peers.</p>
+   * @public
+   */
+  RoutePreference?: number | undefined;
+
+  /**
+   * <p>The maximum transmission unit (MTU), in bytes, for the route. The MTU is 1500 for routes with the target type <code>internet</code>, and 8500 for other routes.</p>
+   * @public
+   */
+  Mtu?: number | undefined;
+
+  /**
+   * <p>The ID of the Amazon Web Services account that owns the route.</p>
+   * @public
+   */
+  OwnerId?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateVirtualEdgeNetworkGatewayRoutesResult {
+  /**
+   * <p>Information about the routes that were created.</p>
+   * @public
+   */
+  VirtualEdgeNetworkGatewayRoutes?: VirtualEdgeNetworkGatewayRoute[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateVirtualEdgeNetworkGatewayRouteTableRequest {
+  /**
+   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+
+  /**
+   * <p>The ID of the virtual edge network gateway in which to create the route table.</p>
+   * @public
+   */
+  VirtualEdgeNetworkGatewayId: string | undefined;
+
+  /**
+   * <p>The address family of the route table.</p>
+   * @public
+   */
+  AddressType?: VirtualEdgeNetworkGatewayRouteTableAddressType | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The tags to assign to the virtual edge network gateway route table.</p>
+   * @public
+   */
+  TagSpecifications?: TagSpecification[] | undefined;
+}
+
+/**
+ * <p>Describes a virtual edge network gateway route table.</p>
+ * @public
+ */
+export interface VirtualEdgeNetworkGatewayRouteTable {
+  /**
+   * <p>The ID of the route table.</p>
+   * @public
+   */
+  VirtualEdgeNetworkGatewayRouteTableId?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the route table.</p>
+   * @public
+   */
+  VirtualEdgeNetworkGatewayRouteTableArn?: string | undefined;
+
+  /**
+   * <p>The ID of the virtual edge network gateway that contains the route table.</p>
+   * @public
+   */
+  VirtualEdgeNetworkGatewayId?: string | undefined;
+
+  /**
+   * <p>The ID of the Amazon Web Services account that owns the route table.</p>
+   * @public
+   */
+  OwnerId?: string | undefined;
+
+  /**
+   * <p>The address family of the route table.</p>
+   * @public
+   */
+  AddressType?: VirtualEdgeNetworkGatewayRouteTableAddressType | undefined;
+
+  /**
+   * <p>The ID of the Availability Zone of the route table.</p>
+   * @public
+   */
+  AvailabilityZoneId?: string | undefined;
+
+  /**
+   * <p>The Availability Zone of the route table.</p>
+   * @public
+   */
+  AvailabilityZone?: string | undefined;
+
+  /**
+   * <p>The state of the route table.</p>
+   * @public
+   */
+  State?: VirtualEdgeNetworkGatewayRouteTableState | undefined;
+
+  /**
+   * <p>The reason for the current state of the route table.</p>
+   * @public
+   */
+  StateReason?: string | undefined;
+
+  /**
+   * <p>The tags assigned to the route table.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateVirtualEdgeNetworkGatewayRouteTableResult {
+  /**
+   * <p>Information about the virtual edge network gateway route table.</p>
+   * @public
+   */
+  VirtualEdgeNetworkGatewayRouteTable?: VirtualEdgeNetworkGatewayRouteTable | undefined;
+
+  /**
+   * <p>Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * <p>Describes a route filter for a virtual edge network gateway route table association.</p>
+ * @public
+ */
+export interface VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest {
+  /**
+   * <p>The maximum prefix length of routes that route server peers can advertise. Routes that are more specific are filtered out of the forwarding information base (FIB). For IPv4 route tables, the value must be between 12 and 28. For IPv6 route tables, the value must be between 44 and 64. If you don't specify a value, no maximum prefix length applies.</p>
+   * @public
+   */
+  MaxPrefixLength?: number | undefined;
+}
+
+/**
+ * <p>Describes the BGP options for routes advertised by route server peers in the associated secondary subnet.</p>
+ * @public
+ */
+export interface VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest {
+  /**
+   * <p>Indicates whether to propagate routes that route server peers advertise to the forwarding information base (FIB). If <code>false</code>, route server peers can establish BGP sessions and their routes are added to the routing information base (RIB), but the routes are filtered out of the FIB. The default is <code>true</code>.</p>
+   * @public
+   */
+  RoutePropagationEnabled?: boolean | undefined;
+
+  /**
+   * <p>The route filter for routes that route server peers advertise.</p>
+   * @public
+   */
+  RouteFilter?: VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest {
+  /**
+   * <p>The BGP options for routes advertised by route server peers in the secondary subnet.</p>
+   * @public
+   */
+  BgpOptions?: VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest | undefined;
+
+  /**
+   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+
+  /**
+   * <p>The ID of the virtual edge network gateway route table.</p>
+   * @public
+   */
+  VirtualEdgeNetworkGatewayRouteTableId: string | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The ID of the secondary subnet.</p>
+   * @public
+   */
+  SecondarySubnetId: string | undefined;
+
+  /**
+   * <p>The tags to assign to the virtual edge network gateway route table association.</p>
+   * @public
+   */
+  TagSpecifications?: TagSpecification[] | undefined;
+}
+
+/**
+ * <p>Describes a route filter for a virtual edge network gateway route table association.</p>
+ * @public
+ */
+export interface VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter {
+  /**
+   * <p>The maximum prefix length of routes that route server peers can advertise. Routes that are more specific are filtered out of the forwarding information base (FIB).</p>
+   * @public
+   */
+  MaxPrefixLength?: number | undefined;
+}
+
+/**
+ * <p>Describes the BGP options for routes advertised by route server peers in the associated secondary subnet.</p>
+ * @public
+ */
+export interface VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions {
+  /**
+   * <p>Indicates whether routes that route server peers advertise are propagated to the forwarding information base (FIB).</p>
+   * @public
+   */
+  RoutePropagationEnabled?: boolean | undefined;
+
+  /**
+   * <p>The route filter for routes that route server peers advertise.</p>
+   * @public
+   */
+  RouteFilter?: VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter | undefined;
+}
+
+/**
+ * <p>Describes an association between a virtual edge network gateway route table and a secondary subnet.</p>
+ * @public
+ */
+export interface VirtualEdgeNetworkGatewayRouteTableAssociation {
+  /**
+   * <p>The ID of the association.</p>
+   * @public
+   */
+  VirtualEdgeNetworkGatewayRouteTableAssociationId?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the association.</p>
+   * @public
+   */
+  VirtualEdgeNetworkGatewayRouteTableAssociationArn?: string | undefined;
+
+  /**
+   * <p>The ID of the virtual edge network gateway route table.</p>
+   * @public
+   */
+  VirtualEdgeNetworkGatewayRouteTableId?: string | undefined;
+
+  /**
+   * <p>The ID of the secondary subnet.</p>
+   * @public
+   */
+  SecondarySubnetId?: string | undefined;
+
+  /**
+   * <p>The ID of the Amazon Web Services account that owns the association.</p>
+   * @public
+   */
+  OwnerId?: string | undefined;
+
+  /**
+   * <p>The ID of the Availability Zone of the association.</p>
+   * @public
+   */
+  AvailabilityZoneId?: string | undefined;
+
+  /**
+   * <p>The Availability Zone of the association.</p>
+   * @public
+   */
+  AvailabilityZone?: string | undefined;
+
+  /**
+   * <p>The BGP options for routes advertised by route server peers in the secondary subnet.</p>
+   * @public
+   */
+  BgpOptions?: VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions | undefined;
+
+  /**
+   * <p>The state of the association.</p>
+   * @public
+   */
+  State?: VirtualEdgeNetworkGatewayRouteTableAssociationState | undefined;
+
+  /**
+   * <p>The reason for the current state of the association.</p>
+   * @public
+   */
+  StateReason?: string | undefined;
+
+  /**
+   * <p>The tags assigned to the association.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult {
+  /**
+   * <p>Information about the virtual edge network gateway route table association.</p>
+   * @public
+   */
+  VirtualEdgeNetworkGatewayRouteTableAssociation?: VirtualEdgeNetworkGatewayRouteTableAssociation | undefined;
+
+  /**
+   * <p>Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * <p>Describes the Bidirectional Forwarding Detection (BFD) configuration for a virtual edge network route server peer.</p>
+ * @public
+ */
+export interface VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest {
+  /**
+   * <p>The minimum interval, in milliseconds, between BFD control packets. Valid values are from 100 to 30000. The default is 100.</p>
+   * @public
+   */
+  Duration?: number | undefined;
+
+  /**
+   * <p>The number of consecutive BFD control packets that can be missed before the peer is considered unavailable. Valid values are from 3 to 10. The default is 3.</p>
+   * @public
+   */
+  Multiplier?: number | undefined;
+}
+
+/**
+ * <p>Describes the BGP options for a virtual edge network route server peer.</p>
+ * @public
+ */
+export interface VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest {
+  /**
+   * <p>The autonomous system number (ASN) of the peer. The ASN must be a private ASN in the range 64512-65534 or 4200000000-4294967294.</p>
+   * @public
+   */
+  PeerAsn: number | undefined;
+
+  /**
+   * <p>The method used to detect whether the peer is available. The default is <code>bgp-keepalive</code>.</p>
+   * @public
+   */
+  PeerLivenessDetection?: VirtualEdgeNetworkRouteServerPeerLivenessDetection | undefined;
+
+  /**
+   * <p>The BFD configuration for the peer. You can specify this only when <code>PeerLivenessDetection</code> is <code>bfd</code>.</p>
+   * @public
+   */
+  BfdConfiguration?: VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateVirtualEdgeNetworkRouteServerPeerRequest {
+  /**
+   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+
+  /**
+   * <p>The autonomous system number (ASN) for the Amazon side of the BGP session. The ASN must be a private ASN in the range 64512-65534 or 4200000000-4294967294.</p>
+   * @public
+   */
+  AmazonSideAsn: number | undefined;
+
+  /**
+   * <p>The BGP options for the route server peer.</p>
+   * @public
+   */
+  BgpOptions: VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The IPv4 CIDR block of the instance IP addresses that are authorized to establish BGP sessions with the route server endpoint. Specify <code>Ipv4PeerAddressRange</code> for an IPv4 secondary subnet or <code>Ipv6PeerAddressRange</code> for an IPv6 secondary subnet, but not both. The range must be within the CIDR block of the secondary subnet and must not include the subnet's reserved IP addresses. It must not overlap the peer address range of another route server peer on the same route server endpoint. Route server peers on different endpoints can use the same range, which is the expected configuration for a redundant pair.</p>
+   * @public
+   */
+  Ipv4PeerAddressRange?: string | undefined;
+
+  /**
+   * <p>The IPv6 CIDR block of the instance IP addresses that are authorized to establish BGP sessions with the route server endpoint. Specify <code>Ipv4PeerAddressRange</code> for an IPv4 secondary subnet or <code>Ipv6PeerAddressRange</code> for an IPv6 secondary subnet, but not both. The range must be within the CIDR block of the secondary subnet and must not include the subnet's reserved IP addresses. It must not overlap the peer address range of another route server peer on the same route server endpoint. Route server peers on different endpoints can use the same range, which is the expected configuration for a redundant pair.</p>
+   * @public
+   */
+  Ipv6PeerAddressRange?: string | undefined;
+
+  /**
+   * <p>The ID of the secondary subnet in which to create the route server peer.</p>
+   * @public
+   */
+  SecondarySubnetId: string | undefined;
+
+  /**
+   * <p>The tags to assign to the route server peer.</p>
+   * @public
+   */
+  TagSpecifications?: TagSpecification[] | undefined;
+
+  /**
+   * <p>The route server endpoint in the secondary subnet to peer with. Each route server peer connects to one endpoint, and each endpoint is an independent BGP speaker.</p>
+   *          <p>For redundancy, create a route server peer for each endpoint, with the same peer address range, ASNs, and BGP options. If you create a peer for only one endpoint, BGP sessions to the other endpoint don't come up and you have no route server redundancy.</p>
+   * @public
+   */
+  RouteServerEndpoint?: VirtualEdgeNetworkRouteServerPeerEndpoint | undefined;
+}
+
+/**
+ * <p>Describes the Bidirectional Forwarding Detection (BFD) configuration for a virtual edge network route server peer.</p>
+ * @public
+ */
+export interface VirtualEdgeNetworkRouteServerPeerBfdConfiguration {
+  /**
+   * <p>The minimum interval, in milliseconds, between BFD control packets.</p>
+   * @public
+   */
+  Duration?: number | undefined;
+
+  /**
+   * <p>The number of consecutive BFD control packets that can be missed before the peer is considered unavailable.</p>
+   * @public
+   */
+  Multiplier?: number | undefined;
+}
+
+/**
+ * <p>Describes the BGP options for a virtual edge network route server peer.</p>
+ * @public
+ */
+export interface VirtualEdgeNetworkRouteServerPeerBgpOptions {
+  /**
+   * <p>The autonomous system number (ASN) of the peer.</p>
+   * @public
+   */
+  PeerAsn?: number | undefined;
+
+  /**
+   * <p>The method used to detect whether the peer is available.</p>
+   * @public
+   */
+  PeerLivenessDetection?: VirtualEdgeNetworkRouteServerPeerLivenessDetection | undefined;
+
+  /**
+   * <p>The BFD configuration for the peer.</p>
+   * @public
+   */
+  BfdConfiguration?: VirtualEdgeNetworkRouteServerPeerBfdConfiguration | undefined;
+}
+
+/**
+ * <p>Describes a virtual edge network route server peer. Routes that your instances advertise over its BGP sessions are added to the routing information base (RIB) of the associated gateway route table.</p>
+ * @public
+ */
+export interface VirtualEdgeNetworkRouteServerPeer {
+  /**
+   * <p>The ID of the route server peer.</p>
+   * @public
+   */
+  VirtualEdgeNetworkRouteServerPeerId?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the route server peer.</p>
+   * @public
+   */
+  VirtualEdgeNetworkRouteServerPeerArn?: string | undefined;
+
+  /**
+   * <p>The ID of the secondary subnet.</p>
+   * @public
+   */
+  SecondarySubnetId?: string | undefined;
+
+  /**
+   * <p>The ID of the Amazon Web Services account that owns the route server peer.</p>
+   * @public
+   */
+  OwnerId?: string | undefined;
+
+  /**
+   * <p>The ID of the Availability Zone of the route server peer.</p>
+   * @public
+   */
+  AvailabilityZoneId?: string | undefined;
+
+  /**
+   * <p>The Availability Zone of the route server peer.</p>
+   * @public
+   */
+  AvailabilityZone?: string | undefined;
+
+  /**
+   * <p>The autonomous system number (ASN) for the Amazon side of the BGP session.</p>
+   * @public
+   */
+  AmazonSideAsn?: number | undefined;
+
+  /**
+   * <p>The IPv4 CIDR block of the instance IP addresses that are authorized to establish BGP sessions with the route server endpoint.</p>
+   * @public
+   */
+  Ipv4PeerAddressRange?: string | undefined;
+
+  /**
+   * <p>The IPv6 CIDR block of the instance IP addresses that are authorized to establish BGP sessions with the route server endpoint.</p>
+   * @public
+   */
+  Ipv6PeerAddressRange?: string | undefined;
+
+  /**
+   * <p>The BGP options for the route server peer.</p>
+   * @public
+   */
+  BgpOptions?: VirtualEdgeNetworkRouteServerPeerBgpOptions | undefined;
+
+  /**
+   * <p>The state of the route server peer.</p>
+   * @public
+   */
+  State?: VirtualEdgeNetworkRouteServerPeerState | undefined;
+
+  /**
+   * <p>The reason for the current state of the route server peer.</p>
+   * @public
+   */
+  StateReason?: string | undefined;
+
+  /**
+   * <p>The tags assigned to the route server peer.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+
+  /**
+   * <p>The route server endpoint that the route server peer connects to.</p>
+   * @public
+   */
+  RouteServerEndpoint?: VirtualEdgeNetworkRouteServerPeerEndpoint | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateVirtualEdgeNetworkRouteServerPeerResult {
+  /**
+   * <p>Information about the route server peer.</p>
+   * @public
+   */
+  VirtualEdgeNetworkRouteServerPeer?: VirtualEdgeNetworkRouteServerPeer | undefined;
+
+  /**
+   * <p>Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
 export interface CreateVolumeRequest {
   /**
    * <p>The ID of the Availability Zone in which to create the volume. For example, <code>us-east-1a</code>.</p>
@@ -10316,1237 +12095,4 @@ export interface CreateVpnConnectionRequest {
    * @public
    */
   Options?: VpnConnectionOptionsSpecification | undefined;
-}
-
-/**
- * <p>The internet key exchange (IKE) version permitted for the VPN tunnel.</p>
- * @public
- */
-export interface IKEVersionsListValue {
-  /**
-   * <p>The IKE version.</p>
-   * @public
-   */
-  Value?: string | undefined;
-}
-
-/**
- * <p>Options for sending VPN tunnel logs to CloudWatch.</p>
- * @public
- */
-export interface CloudWatchLogOptions {
-  /**
-   * <p>Status of VPN tunnel logging feature. Default value is <code>False</code>.</p>
-   *          <p>Valid values: <code>True</code> | <code>False</code>
-   *          </p>
-   * @public
-   */
-  LogEnabled?: boolean | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the CloudWatch log group to send logs to.</p>
-   * @public
-   */
-  LogGroupArn?: string | undefined;
-
-  /**
-   * <p>Configured log format. Default format is <code>json</code>.</p>
-   *          <p>Valid values: <code>json</code> | <code>text</code>
-   *          </p>
-   * @public
-   */
-  LogOutputFormat?: string | undefined;
-
-  /**
-   * <p>Indicates whether Border Gateway Protocol (BGP) logging is enabled for the VPN connection. Default value is <code>False</code>.</p>
-   *          <p>Valid values: <code>True</code> | <code>False</code>
-   *          </p>
-   * @public
-   */
-  BgpLogEnabled?: boolean | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the CloudWatch log group for BGP logs.</p>
-   * @public
-   */
-  BgpLogGroupArn?: string | undefined;
-
-  /**
-   * <p>The output format for BGP logs sent to CloudWatch. Default format is <code>json</code>.</p>
-   *          <p>Valid values: <code>json</code> | <code>text</code>
-   *          </p>
-   * @public
-   */
-  BgpLogOutputFormat?: string | undefined;
-}
-
-/**
- * <p>Options for logging VPN tunnel activity.</p>
- * @public
- */
-export interface VpnTunnelLogOptions {
-  /**
-   * <p>Options for sending VPN tunnel logs to CloudWatch.</p>
-   * @public
-   */
-  CloudWatchLogOptions?: CloudWatchLogOptions | undefined;
-}
-
-/**
- * <p>The Diffie-Hellmann group number for phase 1 IKE negotiations.</p>
- * @public
- */
-export interface Phase1DHGroupNumbersListValue {
-  /**
-   * <p>The Diffie-Hellmann group number.</p>
-   * @public
-   */
-  Value?: number | undefined;
-}
-
-/**
- * <p>The encryption algorithm for phase 1 IKE negotiations.</p>
- * @public
- */
-export interface Phase1EncryptionAlgorithmsListValue {
-  /**
-   * <p>The value for the encryption algorithm.</p>
-   * @public
-   */
-  Value?: string | undefined;
-}
-
-/**
- * <p>The integrity algorithm for phase 1 IKE negotiations.</p>
- * @public
- */
-export interface Phase1IntegrityAlgorithmsListValue {
-  /**
-   * <p>The value for the integrity algorithm.</p>
-   * @public
-   */
-  Value?: string | undefined;
-}
-
-/**
- * <p>The Diffie-Hellmann group number for phase 2 IKE negotiations.</p>
- * @public
- */
-export interface Phase2DHGroupNumbersListValue {
-  /**
-   * <p>The Diffie-Hellmann group number.</p>
-   * @public
-   */
-  Value?: number | undefined;
-}
-
-/**
- * <p>The encryption algorithm for phase 2 IKE negotiations.</p>
- * @public
- */
-export interface Phase2EncryptionAlgorithmsListValue {
-  /**
-   * <p>The encryption algorithm.</p>
-   * @public
-   */
-  Value?: string | undefined;
-}
-
-/**
- * <p>The integrity algorithm for phase 2 IKE negotiations.</p>
- * @public
- */
-export interface Phase2IntegrityAlgorithmsListValue {
-  /**
-   * <p>The integrity algorithm.</p>
-   * @public
-   */
-  Value?: string | undefined;
-}
-
-/**
- * <p>The VPN tunnel options.</p>
- * @public
- */
-export interface TunnelOption {
-  /**
-   * <p>The external IP address of the VPN tunnel.</p>
-   * @public
-   */
-  OutsideIpAddress?: string | undefined;
-
-  /**
-   * <p>The range of inside IPv4 addresses for the tunnel.</p>
-   * @public
-   */
-  TunnelInsideCidr?: string | undefined;
-
-  /**
-   * <p>The range of inside IPv6 addresses for the tunnel.</p>
-   * @public
-   */
-  TunnelInsideIpv6Cidr?: string | undefined;
-
-  /**
-   * <p>The pre-shared key (PSK) to establish initial authentication between the virtual
-   *             private gateway and the customer gateway.</p>
-   * @public
-   */
-  PreSharedKey?: string | undefined;
-
-  /**
-   * <p>The lifetime for phase 1 of the IKE negotiation, in seconds.</p>
-   * @public
-   */
-  Phase1LifetimeSeconds?: number | undefined;
-
-  /**
-   * <p>The lifetime for phase 2 of the IKE negotiation, in seconds.</p>
-   * @public
-   */
-  Phase2LifetimeSeconds?: number | undefined;
-
-  /**
-   * <p>The margin time, in seconds, before the phase 2 lifetime expires, during which the
-   *                 Amazon Web Services side of the VPN connection performs an IKE rekey.</p>
-   * @public
-   */
-  RekeyMarginTimeSeconds?: number | undefined;
-
-  /**
-   * <p>The percentage of the rekey window determined by <code>RekeyMarginTimeSeconds</code>
-   *             during which the rekey time is randomly selected.</p>
-   * @public
-   */
-  RekeyFuzzPercentage?: number | undefined;
-
-  /**
-   * <p>The number of packets in an IKE replay window.</p>
-   * @public
-   */
-  ReplayWindowSize?: number | undefined;
-
-  /**
-   * <p>The number of seconds after which a DPD timeout occurs.</p>
-   * @public
-   */
-  DpdTimeoutSeconds?: number | undefined;
-
-  /**
-   * <p>The action to take after a DPD timeout occurs.</p>
-   * @public
-   */
-  DpdTimeoutAction?: string | undefined;
-
-  /**
-   * <p>The permitted encryption algorithms for the VPN tunnel for phase 1 IKE
-   *             negotiations.</p>
-   * @public
-   */
-  Phase1EncryptionAlgorithms?: Phase1EncryptionAlgorithmsListValue[] | undefined;
-
-  /**
-   * <p>The permitted encryption algorithms for the VPN tunnel for phase 2 IKE
-   *             negotiations.</p>
-   * @public
-   */
-  Phase2EncryptionAlgorithms?: Phase2EncryptionAlgorithmsListValue[] | undefined;
-
-  /**
-   * <p>The permitted integrity algorithms for the VPN tunnel for phase 1 IKE
-   *             negotiations.</p>
-   * @public
-   */
-  Phase1IntegrityAlgorithms?: Phase1IntegrityAlgorithmsListValue[] | undefined;
-
-  /**
-   * <p>The permitted integrity algorithms for the VPN tunnel for phase 2 IKE
-   *             negotiations.</p>
-   * @public
-   */
-  Phase2IntegrityAlgorithms?: Phase2IntegrityAlgorithmsListValue[] | undefined;
-
-  /**
-   * <p>The permitted Diffie-Hellman group numbers for the VPN tunnel for phase 1 IKE
-   *             negotiations.</p>
-   * @public
-   */
-  Phase1DHGroupNumbers?: Phase1DHGroupNumbersListValue[] | undefined;
-
-  /**
-   * <p>The permitted Diffie-Hellman group numbers for the VPN tunnel for phase 2 IKE
-   *             negotiations.</p>
-   * @public
-   */
-  Phase2DHGroupNumbers?: Phase2DHGroupNumbersListValue[] | undefined;
-
-  /**
-   * <p>The IKE versions that are permitted for the VPN tunnel.</p>
-   * @public
-   */
-  IkeVersions?: IKEVersionsListValue[] | undefined;
-
-  /**
-   * <p>The action to take when the establishing the VPN tunnels for a VPN connection.</p>
-   * @public
-   */
-  StartupAction?: string | undefined;
-
-  /**
-   * <p>Options for logging VPN tunnel activity.</p>
-   * @public
-   */
-  LogOptions?: VpnTunnelLogOptions | undefined;
-
-  /**
-   * <p>Status of tunnel endpoint lifecycle control feature.</p>
-   * @public
-   */
-  EnableTunnelLifecycleControl?: boolean | undefined;
-
-  /**
-   * <p>The permitted additional key exchange rounds for the VPN tunnel for phase 1 IKE
-   *             negotiations.</p>
-   * @public
-   */
-  Phase1AdditionalKeyExchanges?: VpnAdditionalKeyExchange[] | undefined;
-
-  /**
-   * <p>The permitted additional key exchange rounds for the VPN tunnel for phase 2 IKE
-   *             negotiations.</p>
-   * @public
-   */
-  Phase2AdditionalKeyExchanges?: VpnAdditionalKeyExchange[] | undefined;
-}
-
-/**
- * <p>Describes VPN connection options.</p>
- * @public
- */
-export interface VpnConnectionOptions {
-  /**
-   * <p>Indicates whether acceleration is enabled for the VPN connection.</p>
-   * @public
-   */
-  EnableAcceleration?: boolean | undefined;
-
-  /**
-   * <p>Indicates whether the VPN connection uses static routes only. Static routes must be
-   *             used for devices that don't support BGP.</p>
-   * @public
-   */
-  StaticRoutesOnly?: boolean | undefined;
-
-  /**
-   * <p>The IPv4 CIDR on the customer gateway (on-premises) side of the VPN connection.</p>
-   * @public
-   */
-  LocalIpv4NetworkCidr?: string | undefined;
-
-  /**
-   * <p>The IPv4 CIDR on the Amazon Web Services side of the VPN connection.</p>
-   * @public
-   */
-  RemoteIpv4NetworkCidr?: string | undefined;
-
-  /**
-   * <p>The IPv6 CIDR on the customer gateway (on-premises) side of the VPN connection.</p>
-   * @public
-   */
-  LocalIpv6NetworkCidr?: string | undefined;
-
-  /**
-   * <p>The IPv6 CIDR on the Amazon Web Services side of the VPN connection.</p>
-   * @public
-   */
-  RemoteIpv6NetworkCidr?: string | undefined;
-
-  /**
-   * <p>The type of IPv4 address assigned to the outside interface of the customer gateway.</p>
-   *          <p>Valid values: <code>PrivateIpv4</code> | <code>PublicIpv4</code> | <code>Ipv6</code>
-   *          </p>
-   *          <p>Default: <code>PublicIpv4</code>
-   *          </p>
-   * @public
-   */
-  OutsideIpAddressType?: string | undefined;
-
-  /**
-   * <p>The transit gateway attachment ID in use for the VPN tunnel.</p>
-   * @public
-   */
-  TransportTransitGatewayAttachmentId?: string | undefined;
-
-  /**
-   * <p>Indicates whether the VPN tunnels process IPv4 or IPv6 traffic.</p>
-   * @public
-   */
-  TunnelInsideIpVersion?: TunnelInsideIpVersion | undefined;
-
-  /**
-   * <p>Indicates the VPN tunnel options.</p>
-   * @public
-   */
-  TunnelOptions?: TunnelOption[] | undefined;
-
-  /**
-   * <p>
-   * 			The configured bandwidth for the VPN tunnel. Represents the current throughput capacity setting for the tunnel connection. <code>standard</code> tunnel bandwidth supports up to 1.25 Gbps per tunnel while <code>large</code>
-   * 			supports up to 5 Gbps per tunnel. If no tunnel bandwidth was specified for the connection, <code>standard</code> is used as the default value.
-   * 		</p>
-   * @public
-   */
-  TunnelBandwidth?: VpnTunnelBandwidth | undefined;
-}
-
-/**
- * <p>Describes a static route for a VPN connection.</p>
- * @public
- */
-export interface VpnStaticRoute {
-  /**
-   * <p>The CIDR block associated with the local subnet of the customer data center.</p>
-   * @public
-   */
-  DestinationCidrBlock?: string | undefined;
-
-  /**
-   * <p>Indicates how the routes were provided.</p>
-   * @public
-   */
-  Source?: VpnStaticRouteSource | undefined;
-
-  /**
-   * <p>The current state of the static route.</p>
-   * @public
-   */
-  State?: VpnState | undefined;
-}
-
-/**
- * <p>Describes telemetry for a VPN tunnel.</p>
- * @public
- */
-export interface VgwTelemetry {
-  /**
-   * <p>The number of accepted routes.</p>
-   * @public
-   */
-  AcceptedRouteCount?: number | undefined;
-
-  /**
-   * <p>The date and time of the last change in status. This field is updated when changes in IKE (Phase 1), IPSec (Phase 2), or BGP status are detected.</p>
-   * @public
-   */
-  LastStatusChange?: Date | undefined;
-
-  /**
-   * <p>The Internet-routable IP address of the virtual private gateway's outside
-   *             interface.</p>
-   * @public
-   */
-  OutsideIpAddress?: string | undefined;
-
-  /**
-   * <p>The status of the VPN tunnel.</p>
-   * @public
-   */
-  Status?: TelemetryStatus | undefined;
-
-  /**
-   * <p>If an error occurs, a description of the error.</p>
-   * @public
-   */
-  StatusMessage?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the VPN tunnel endpoint certificate.</p>
-   * @public
-   */
-  CertificateArn?: string | undefined;
-}
-
-/**
- * <p>Describes a VPN connection.</p>
- * @public
- */
-export interface VpnConnection {
-  /**
-   * <p>The category of the VPN connection. A value of <code>VPN</code> indicates an Amazon Web Services VPN connection. A value of <code>VPN-Classic</code> indicates an Amazon Web Services Classic VPN connection.</p>
-   * @public
-   */
-  Category?: string | undefined;
-
-  /**
-   * <p>The ID of the transit gateway associated with the VPN connection.</p>
-   * @public
-   */
-  TransitGatewayId?: string | undefined;
-
-  /**
-   * <p>The ID of the VPN concentrator associated with the VPN connection.</p>
-   * @public
-   */
-  VpnConcentratorId?: string | undefined;
-
-  /**
-   * <p>The ARN of the core network.</p>
-   * @public
-   */
-  CoreNetworkArn?: string | undefined;
-
-  /**
-   * <p>The ARN of the core network attachment.</p>
-   * @public
-   */
-  CoreNetworkAttachmentArn?: string | undefined;
-
-  /**
-   * <p>The current state of the gateway association.</p>
-   * @public
-   */
-  GatewayAssociationState?: GatewayAssociationState | undefined;
-
-  /**
-   * <p>The VPN connection options.</p>
-   * @public
-   */
-  Options?: VpnConnectionOptions | undefined;
-
-  /**
-   * <p>The static routes associated with the VPN connection.</p>
-   * @public
-   */
-  Routes?: VpnStaticRoute[] | undefined;
-
-  /**
-   * <p>Any tags assigned to the VPN connection.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-
-  /**
-   * <p>Information about the VPN tunnel.</p>
-   * @public
-   */
-  VgwTelemetry?: VgwTelemetry[] | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the Secrets Manager secret storing the pre-shared key(s) for the VPN connection.</p>
-   * @public
-   */
-  PreSharedKeyArn?: string | undefined;
-
-  /**
-   * <p>The ID of the VPN connection.</p>
-   * @public
-   */
-  VpnConnectionId?: string | undefined;
-
-  /**
-   * <p>The current state of the VPN connection.</p>
-   * @public
-   */
-  State?: VpnState | undefined;
-
-  /**
-   * <p>The configuration information for the VPN connection's customer gateway (in the native
-   *             XML format). This element is always present in the <a>CreateVpnConnection</a>
-   *             response; however, it's present in the <a>DescribeVpnConnections</a> response
-   *             only if the VPN connection is in the <code>pending</code> or <code>available</code>
-   *             state.</p>
-   * @public
-   */
-  CustomerGatewayConfiguration?: string | undefined;
-
-  /**
-   * <p>The type of VPN connection.</p>
-   * @public
-   */
-  Type?: GatewayType | undefined;
-
-  /**
-   * <p>The ID of the customer gateway at your end of the VPN connection.</p>
-   * @public
-   */
-  CustomerGatewayId?: string | undefined;
-
-  /**
-   * <p>The ID of the virtual private gateway at the Amazon Web Services side of the VPN
-   *             connection.</p>
-   * @public
-   */
-  VpnGatewayId?: string | undefined;
-}
-
-/**
- * <p>Contains the output of CreateVpnConnection.</p>
- * @public
- */
-export interface CreateVpnConnectionResult {
-  /**
-   * <p>Information about the VPN connection.</p>
-   * @public
-   */
-  VpnConnection?: VpnConnection | undefined;
-}
-
-/**
- * <p>Contains the parameters for CreateVpnConnectionRoute.</p>
- * @public
- */
-export interface CreateVpnConnectionRouteRequest {
-  /**
-   * <p>The CIDR block associated with the local subnet of the customer network.</p>
-   * @public
-   */
-  DestinationCidrBlock: string | undefined;
-
-  /**
-   * <p>The ID of the VPN connection.</p>
-   * @public
-   */
-  VpnConnectionId: string | undefined;
-}
-
-/**
- * <p>Contains the parameters for CreateVpnGateway.</p>
- * @public
- */
-export interface CreateVpnGatewayRequest {
-  /**
-   * <p>The Availability Zone for the virtual private gateway.</p>
-   * @public
-   */
-  AvailabilityZone?: string | undefined;
-
-  /**
-   * <p>The type of VPN connection this virtual private gateway supports.</p>
-   * @public
-   */
-  Type: GatewayType | undefined;
-
-  /**
-   * <p>The tags to apply to the virtual private gateway.</p>
-   * @public
-   */
-  TagSpecifications?: TagSpecification[] | undefined;
-
-  /**
-   * <p>A private Autonomous System Number (ASN) for the Amazon side of a BGP session. If
-   *             you're using a 16-bit ASN, it must be in the 64512 to 65534 range. If you're using a
-   *             32-bit ASN, it must be in the 4200000000 to 4294967294 range.</p>
-   *          <p>Default: 64512</p>
-   * @public
-   */
-  AmazonSideAsn?: number | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually
-   *             making the request, and provides an error response. If you have the required
-   *             permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is
-   *                 <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * <p>Describes a virtual private gateway.</p>
- * @public
- */
-export interface VpnGateway {
-  /**
-   * <p>The private Autonomous System Number (ASN) for the Amazon side of a BGP
-   *             session.</p>
-   * @public
-   */
-  AmazonSideAsn?: number | undefined;
-
-  /**
-   * <p>Any tags assigned to the virtual private gateway.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-
-  /**
-   * <p>The ID of the virtual private gateway.</p>
-   * @public
-   */
-  VpnGatewayId?: string | undefined;
-
-  /**
-   * <p>The current state of the virtual private gateway.</p>
-   * @public
-   */
-  State?: VpnState | undefined;
-
-  /**
-   * <p>The type of VPN connection the virtual private gateway supports.</p>
-   * @public
-   */
-  Type?: GatewayType | undefined;
-
-  /**
-   * <p>The Availability Zone where the virtual private gateway was created, if applicable.
-   *             This field may be empty or not returned.</p>
-   * @public
-   */
-  AvailabilityZone?: string | undefined;
-
-  /**
-   * <p>Any VPCs attached to the virtual private gateway.</p>
-   * @public
-   */
-  VpcAttachments?: VpcAttachment[] | undefined;
-}
-
-/**
- * <p>Contains the output of CreateVpnGateway.</p>
- * @public
- */
-export interface CreateVpnGatewayResult {
-  /**
-   * <p>Information about the virtual private gateway.</p>
-   * @public
-   */
-  VpnGateway?: VpnGateway | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteApplicationStatusCheckRequest {
-  /**
-   * <p>The ID of the application status check to delete.</p>
-   * @public
-   */
-  ApplicationStatusCheckId: string | undefined;
-
-  /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token, the service ignores the request but does not return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the operation, without actually making the
-   *   request, and provides an error response. If you have the required permissions, the error response is
-   *   <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteApplicationStatusCheckResult {
-  /**
-   * <p>Information about the deleted application status check.</p>
-   * @public
-   */
-  ApplicationStatusCheck?: ApplicationStatusCheckResponseObject | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteCapacityManagerDataExportRequest {
-  /**
-   * <p>
-   * The unique identifier of the data export configuration to delete.
-   * </p>
-   * @public
-   */
-  CapacityManagerDataExportId: string | undefined;
-
-  /**
-   * <p>
-   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
-   * If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.
-   * </p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteCapacityManagerDataExportResult {
-  /**
-   * <p>
-   * The unique identifier of the deleted data export configuration.
-   * </p>
-   * @public
-   */
-  CapacityManagerDataExportId?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteCarrierGatewayRequest {
-  /**
-   * <p>The ID of the carrier gateway.</p>
-   * @public
-   */
-  CarrierGatewayId: string | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteCarrierGatewayResult {
-  /**
-   * <p>Information about the carrier gateway.</p>
-   * @public
-   */
-  CarrierGateway?: CarrierGateway | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteClientVpnEndpointRequest {
-  /**
-   * <p>The ID of the Client VPN to be deleted.</p>
-   * @public
-   */
-  ClientVpnEndpointId: string | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteClientVpnEndpointResult {
-  /**
-   * <p>The current state of the Client VPN endpoint.</p>
-   * @public
-   */
-  Status?: ClientVpnEndpointStatus | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteClientVpnEndpointAuthorizationPolicyRequest {
-  /**
-   * <p>The ID of the Client VPN endpoint.</p>
-   * @public
-   */
-  ClientVpnEndpointId: string | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteClientVpnEndpointAuthorizationPolicyResult {
-  /**
-   * <p>The current state of the authorization policy.</p>
-   * @public
-   */
-  Status?: ClientVpnAuthorizationPolicyStatus | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteClientVpnRouteRequest {
-  /**
-   * <p>The ID of the Client VPN endpoint from which the route is to be deleted.</p>
-   * @public
-   */
-  ClientVpnEndpointId: string | undefined;
-
-  /**
-   * <p>The ID of the target subnet used by the route.</p>
-   * @public
-   */
-  TargetVpcSubnetId?: string | undefined;
-
-  /**
-   * <p>The IPv4 address range, in CIDR notation, of the route to be deleted.</p>
-   * @public
-   */
-  DestinationCidrBlock: string | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteClientVpnRouteResult {
-  /**
-   * <p>The current state of the route.</p>
-   * @public
-   */
-  Status?: ClientVpnRouteStatus | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteCoipCidrRequest {
-  /**
-   * <p> A customer-owned IP address range that you want to delete. </p>
-   * @public
-   */
-  Cidr: string | undefined;
-
-  /**
-   * <p>
-   *         The ID of the customer-owned address pool.
-   *       </p>
-   * @public
-   */
-  CoipPoolId: string | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteCoipCidrResult {
-  /**
-   * <p>
-   *        Information about a range of customer-owned IP addresses.
-   *       </p>
-   * @public
-   */
-  CoipCidr?: CoipCidr | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteCoipPoolRequest {
-  /**
-   * <p>The ID of the CoIP pool that you want to delete. </p>
-   * @public
-   */
-  CoipPoolId: string | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteCoipPoolResult {
-  /**
-   * <p>Information about the CoIP address pool.</p>
-   * @public
-   */
-  CoipPool?: CoipPool | undefined;
-}
-
-/**
- * <p>Contains the parameters for DeleteCustomerGateway.</p>
- * @public
- */
-export interface DeleteCustomerGatewayRequest {
-  /**
-   * <p>The ID of the customer gateway.</p>
-   * @public
-   */
-  CustomerGatewayId: string | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually
-   *             making the request, and provides an error response. If you have the required
-   *             permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is
-   *                 <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteDhcpOptionsRequest {
-  /**
-   * <p>The ID of the DHCP options set.</p>
-   * @public
-   */
-  DhcpOptionsId: string | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteEgressOnlyInternetGatewayRequest {
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The ID of the egress-only internet gateway.</p>
-   * @public
-   */
-  EgressOnlyInternetGatewayId: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteEgressOnlyInternetGatewayResult {
-  /**
-   * <p>Returns <code>true</code> if the request succeeds; otherwise, it returns an error.</p>
-   * @public
-   */
-  ReturnCode?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteFleetsRequest {
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The IDs of the EC2 Fleets.</p>
-   *          <p>Constraints: In a single request, you can specify up to 25 <code>instant</code> fleet
-   *          IDs and up to 100 <code>maintain</code> or <code>request</code> fleet IDs. </p>
-   * @public
-   */
-  FleetIds: string[] | undefined;
-
-  /**
-   * <p>Indicates whether to terminate the associated instances when the EC2 Fleet is deleted. The default is to
-   *          terminate the instances.</p>
-   *          <p>To let the instances continue to run after the EC2 Fleet is deleted, specify
-   *             <code>no-terminate-instances</code>. Supported only for fleets of type
-   *             <code>maintain</code> and <code>request</code>.</p>
-   *          <p>For <code>instant</code> fleets, you cannot specify <code>NoTerminateInstances</code>. A
-   *          deleted <code>instant</code> fleet with running instances is not supported.</p>
-   * @public
-   */
-  TerminateInstances: boolean | undefined;
-}
-
-/**
- * <p>Describes an EC2 Fleet that was successfully deleted.</p>
- * @public
- */
-export interface DeleteFleetSuccessItem {
-  /**
-   * <p>The current state of the EC2 Fleet.</p>
-   * @public
-   */
-  CurrentFleetState?: FleetStateCode | undefined;
-
-  /**
-   * <p>The previous state of the EC2 Fleet.</p>
-   * @public
-   */
-  PreviousFleetState?: FleetStateCode | undefined;
-
-  /**
-   * <p>The ID of the EC2 Fleet.</p>
-   * @public
-   */
-  FleetId?: string | undefined;
-}
-
-/**
- * <p>Describes an EC2 Fleet error.</p>
- * @public
- */
-export interface DeleteFleetError {
-  /**
-   * <p>The error code.</p>
-   * @public
-   */
-  Code?: DeleteFleetErrorCode | undefined;
-
-  /**
-   * <p>The description for the error code.</p>
-   * @public
-   */
-  Message?: string | undefined;
-}
-
-/**
- * <p>Describes an EC2 Fleet that was not successfully deleted.</p>
- * @public
- */
-export interface DeleteFleetErrorItem {
-  /**
-   * <p>The error.</p>
-   * @public
-   */
-  Error?: DeleteFleetError | undefined;
-
-  /**
-   * <p>The ID of the EC2 Fleet.</p>
-   * @public
-   */
-  FleetId?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteFleetsResult {
-  /**
-   * <p>Information about the EC2 Fleets that are successfully deleted.</p>
-   * @public
-   */
-  SuccessfulFleetDeletions?: DeleteFleetSuccessItem[] | undefined;
-
-  /**
-   * <p>Information about the EC2 Fleets that are not successfully deleted.</p>
-   * @public
-   */
-  UnsuccessfulFleetDeletions?: DeleteFleetErrorItem[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteFlowLogsRequest {
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>One or more flow log IDs.</p>
-   *          <p>Constraint: Maximum of 1000 flow log IDs.</p>
-   * @public
-   */
-  FlowLogIds: string[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteFlowLogsResult {
-  /**
-   * <p>Information about the flow logs that could not be deleted successfully.</p>
-   * @public
-   */
-  Unsuccessful?: UnsuccessfulItem[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteFpgaImageRequest {
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The ID of the AFI.</p>
-   * @public
-   */
-  FpgaImageId: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteFpgaImageResult {
-  /**
-   * <p>Is <code>true</code> if the request succeeds, and an error otherwise.</p>
-   * @public
-   */
-  Return?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteImageUsageReportRequest {
-  /**
-   * <p>The ID of the report to delete.</p>
-   * @public
-   */
-  ReportId: string | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   * 			and provides an error response. If you have the required permissions, the error response is
-   * 			<code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteImageUsageReportResult {
-  /**
-   * <p>Returns <code>true</code> if the request succeeds; otherwise, it returns an error.</p>
-   * @public
-   */
-  Return?: boolean | undefined;
 }

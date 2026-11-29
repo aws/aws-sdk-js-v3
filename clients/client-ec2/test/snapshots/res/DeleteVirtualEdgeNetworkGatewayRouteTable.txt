@@ -1,0 +1,129 @@
+======================== minimal response ========================
+[status] 200
+  
+content-type: application/xml
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (xml)]
+<DeleteVirtualEdgeNetworkGatewayRouteTableResult xmlns="https://placeholder.amazonaws.com"/>
+
+
+--- [output object] ---
+{
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+
+======================== w/ optional fields ========================
+[status] 200
+  
+content-type: application/xml
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (xml)]
+<DeleteVirtualEdgeNetworkGatewayRouteTableResult xmlns="https://placeholder.amazonaws.com">
+    <virtualEdgeNetworkGatewayRouteTable>
+        <virtualEdgeNetworkGatewayRouteTableId>
+            __VirtualEdgeNetworkGatewayRouteTableId__
+        </virtualEdgeNetworkGatewayRouteTableId>
+        <virtualEdgeNetworkGatewayRouteTableArn>
+            __VirtualEdgeNetworkGatewayRouteTableArn__
+        </virtualEdgeNetworkGatewayRouteTableArn>
+        <virtualEdgeNetworkGatewayId>
+            __VirtualEdgeNetworkGatewayId__
+        </virtualEdgeNetworkGatewayId>
+        <ownerId>
+            __OwnerId__
+        </ownerId>
+        <addressType>
+            __AddressType__
+        </addressType>
+        <availabilityZoneId>
+            __AvailabilityZoneId__
+        </availabilityZoneId>
+        <availabilityZone>
+            __AvailabilityZone__
+        </availabilityZone>
+        <state>
+            __State__
+        </state>
+        <stateReason>
+            __StateReason__
+        </stateReason>
+        <tagSet>
+            <item>
+                <key>
+                    __Key__
+                </key>
+                <value>
+                    __Value__
+                </value>
+            </item>
+            <item>
+                <key>
+                    __Key__
+                </key>
+                <value>
+                    __Value__
+                </value>
+            </item>
+            <item>
+                <key>
+                    __Key__
+                </key>
+                <value>
+                    __Value__
+                </value>
+            </item>
+        </tagSet>
+    </virtualEdgeNetworkGatewayRouteTable>
+    <clientToken>
+        __ClientToken__
+    </clientToken>
+</DeleteVirtualEdgeNetworkGatewayRouteTableResult>
+
+
+--- [output object] ---
+{
+  VirtualEdgeNetworkGatewayRouteTable: {
+    VirtualEdgeNetworkGatewayRouteTableId: "__VirtualEdgeNetworkGatewayRouteTableId__",
+    VirtualEdgeNetworkGatewayRouteTableArn: "__VirtualEdgeNetworkGatewayRouteTableArn__",
+    VirtualEdgeNetworkGatewayId: "__VirtualEdgeNetworkGatewayId__",
+    OwnerId: "__OwnerId__",
+    AddressType: "__AddressType__",
+    AvailabilityZoneId: "__AvailabilityZoneId__",
+    AvailabilityZone: "__AvailabilityZone__",
+    State: "__State__",
+    StateReason: "__StateReason__",
+    Tags: [
+      {
+        Key: "__Key__",
+        Value: "__Value__"
+      },
+      {
+        Key: "__Key__",
+        Value: "__Value__"
+      },
+      {
+        Key: "__Key__",
+        Value: "__Value__"
+      }
+    ]
+  },
+  ClientToken: "__ClientToken__",
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+

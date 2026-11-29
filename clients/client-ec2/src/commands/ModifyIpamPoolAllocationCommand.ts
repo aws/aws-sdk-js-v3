@@ -45,7 +45,7 @@ export interface ModifyIpamPoolAllocationCommandOutput extends ModifyIpamPoolAll
  * //     IpamPoolAllocationId: "STRING_VALUE",
  * //     Description: "STRING_VALUE",
  * //     ResourceId: "STRING_VALUE",
- * //     ResourceType: "ipam-pool" || "vpc" || "ec2-public-ipv4-pool" || "custom" || "subnet" || "eip" || "anycast-ip-list",
+ * //     ResourceType: "ipam-pool" || "vpc" || "ec2-public-ipv4-pool" || "custom" || "subnet" || "eip" || "anycast-ip-list" || "virtual-edge-network-gateway-allowed-advertisement",
  * //     ResourceRegion: "STRING_VALUE",
  * //     ResourceOwner: "STRING_VALUE",
  * //     Tags: [ // TagList

@@ -5,7 +5,7 @@ import { _ep0, _mw0, command } from "../commandBuilder";
 import type {
   ModifyTransitGatewayPeeringAttachmentRequest,
   ModifyTransitGatewayPeeringAttachmentResult,
-} from "../models/models_7";
+} from "../models/models_8";
 import { ModifyTransitGatewayPeeringAttachment$ } from "../schemas/schemas_0";
 
 /**

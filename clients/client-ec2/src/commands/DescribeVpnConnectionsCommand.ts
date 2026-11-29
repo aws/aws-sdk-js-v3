@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { DescribeVpnConnectionsRequest, DescribeVpnConnectionsResult } from "../models/models_5";
+import type { DescribeVpnConnectionsRequest, DescribeVpnConnectionsResult } from "../models/models_6";
 import { DescribeVpnConnections$ } from "../schemas/schemas_0";
 
 /**

@@ -5,7 +5,7 @@ import { _ep0, _mw0, command } from "../commandBuilder";
 import type {
   GetIpamDiscoveredPublicAddressesRequest,
   GetIpamDiscoveredPublicAddressesResult,
-} from "../models/models_6";
+} from "../models/models_7";
 import { GetIpamDiscoveredPublicAddresses$ } from "../schemas/schemas_0";
 
 /**

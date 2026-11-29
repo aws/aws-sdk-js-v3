@@ -1,0 +1,85 @@
+POST https://ec2.us-east-1.amazonaws.com 
+/
+
+content-type: application/x-www-form-urlencoded
+content-length: 3183
+x-amz-user-agent: aws-sdk-js/3.___._
+user-agent: aws-sdk-js/3.___._ ua/2.1 lang/js md/nodejs#_.__ api/ec2#_.__ m/E,e
+host: ec2.us-east-1.amazonaws.com
+amz-sdk-invocation-id: 1111abcd-uuid-uuid-uuid-000000001111
+amz-sdk-request: attempt=1; max=3
+x-amz-date: 19991231T235959Z
+x-amz-content-sha256: 6d42631282bd9298c748deb9c58de5208817b2c105fa393d2b98e4d83fedab7c
+authorization: AWS4-HMAC-SHA256 Credential=***/19991231/us-east-1/ec2/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=***
+
+[string (query)]
+Action=CreateVirtualEdgeNetworkGatewayRoutes&
+Version=2016-11-15&
+VirtualEdgeNetworkGatewayRouteTableId=__VirtualEdgeNetworkGatewayRouteTableId__&
+Route.1.Ipv4DestinationCidrBlock=__Ipv4DestinationCidrBlock__&
+Route.1.Ipv6DestinationCidrBlock=__Ipv6DestinationCidrBlock__&
+Route.1.TargetType=__TargetType__&
+Route.1.Target.1.SecondarySubnetId=__SecondarySubnetId__&
+Route.1.Target.1.SecondaryInterfaceId=__SecondaryInterfaceId__&
+Route.1.Target.1.Ipv4Address=__Ipv4Address__&
+Route.1.Target.1.Ipv6Address=__Ipv6Address__&
+Route.1.Target.1.Weight=0&
+Route.1.Target.2.SecondarySubnetId=__SecondarySubnetId__&
+Route.1.Target.2.SecondaryInterfaceId=__SecondaryInterfaceId__&
+Route.1.Target.2.Ipv4Address=__Ipv4Address__&
+Route.1.Target.2.Ipv6Address=__Ipv6Address__&
+Route.1.Target.2.Weight=0&
+Route.1.Target.3.SecondarySubnetId=__SecondarySubnetId__&
+Route.1.Target.3.SecondaryInterfaceId=__SecondaryInterfaceId__&
+Route.1.Target.3.Ipv4Address=__Ipv4Address__&
+Route.1.Target.3.Ipv6Address=__Ipv6Address__&
+Route.1.Target.3.Weight=0&
+Route.1.ReachabilityScope.1=__member__&
+Route.1.ReachabilityScope.2=__member__&
+Route.1.ReachabilityScope.3=__member__&
+Route.1.RoutePreference=0&
+Route.2.Ipv4DestinationCidrBlock=__Ipv4DestinationCidrBlock__&
+Route.2.Ipv6DestinationCidrBlock=__Ipv6DestinationCidrBlock__&
+Route.2.TargetType=__TargetType__&
+Route.2.Target.1.SecondarySubnetId=__SecondarySubnetId__&
+Route.2.Target.1.SecondaryInterfaceId=__SecondaryInterfaceId__&
+Route.2.Target.1.Ipv4Address=__Ipv4Address__&
+Route.2.Target.1.Ipv6Address=__Ipv6Address__&
+Route.2.Target.1.Weight=0&
+Route.2.Target.2.SecondarySubnetId=__SecondarySubnetId__&
+Route.2.Target.2.SecondaryInterfaceId=__SecondaryInterfaceId__&
+Route.2.Target.2.Ipv4Address=__Ipv4Address__&
+Route.2.Target.2.Ipv6Address=__Ipv6Address__&
+Route.2.Target.2.Weight=0&
+Route.2.Target.3.SecondarySubnetId=__SecondarySubnetId__&
+Route.2.Target.3.SecondaryInterfaceId=__SecondaryInterfaceId__&
+Route.2.Target.3.Ipv4Address=__Ipv4Address__&
+Route.2.Target.3.Ipv6Address=__Ipv6Address__&
+Route.2.Target.3.Weight=0&
+Route.2.ReachabilityScope.1=__member__&
+Route.2.ReachabilityScope.2=__member__&
+Route.2.ReachabilityScope.3=__member__&
+Route.2.RoutePreference=0&
+Route.3.Ipv4DestinationCidrBlock=__Ipv4DestinationCidrBlock__&
+Route.3.Ipv6DestinationCidrBlock=__Ipv6DestinationCidrBlock__&
+Route.3.TargetType=__TargetType__&
+Route.3.Target.1.SecondarySubnetId=__SecondarySubnetId__&
+Route.3.Target.1.SecondaryInterfaceId=__SecondaryInterfaceId__&
+Route.3.Target.1.Ipv4Address=__Ipv4Address__&
+Route.3.Target.1.Ipv6Address=__Ipv6Address__&
+Route.3.Target.1.Weight=0&
+Route.3.Target.2.SecondarySubnetId=__SecondarySubnetId__&
+Route.3.Target.2.SecondaryInterfaceId=__SecondaryInterfaceId__&
+Route.3.Target.2.Ipv4Address=__Ipv4Address__&
+Route.3.Target.2.Ipv6Address=__Ipv6Address__&
+Route.3.Target.2.Weight=0&
+Route.3.Target.3.SecondarySubnetId=__SecondarySubnetId__&
+Route.3.Target.3.SecondaryInterfaceId=__SecondaryInterfaceId__&
+Route.3.Target.3.Ipv4Address=__Ipv4Address__&
+Route.3.Target.3.Ipv6Address=__Ipv6Address__&
+Route.3.Target.3.Weight=0&
+Route.3.ReachabilityScope.1=__member__&
+Route.3.ReachabilityScope.2=__member__&
+Route.3.ReachabilityScope.3=__member__&
+Route.3.RoutePreference=0&
+DryRun=false

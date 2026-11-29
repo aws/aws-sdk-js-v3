@@ -5,7 +5,7 @@ import { _ep0, _mw0, command } from "../commandBuilder";
 import type {
   GetNetworkingFlexCostAllocationPolicyVersionsRequest,
   GetNetworkingFlexCostAllocationPolicyVersionsResult,
-} from "../models/models_6";
+} from "../models/models_7";
 import { GetNetworkingFlexCostAllocationPolicyVersions$ } from "../schemas/schemas_0";
 
 /**

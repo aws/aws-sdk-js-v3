@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { GetIpamPoolAllocationsRequest, GetIpamPoolAllocationsResult } from "../models/models_6";
+import type { GetIpamPoolAllocationsRequest, GetIpamPoolAllocationsResult } from "../models/models_7";
 import { GetIpamPoolAllocations$ } from "../schemas/schemas_0";
 
 /**
@@ -59,7 +59,7 @@ export interface GetIpamPoolAllocationsCommandOutput extends GetIpamPoolAllocati
  * //       IpamPoolAllocationId: "STRING_VALUE",
  * //       Description: "STRING_VALUE",
  * //       ResourceId: "STRING_VALUE",
- * //       ResourceType: "ipam-pool" || "vpc" || "ec2-public-ipv4-pool" || "custom" || "subnet" || "eip" || "anycast-ip-list",
+ * //       ResourceType: "ipam-pool" || "vpc" || "ec2-public-ipv4-pool" || "custom" || "subnet" || "eip" || "anycast-ip-list" || "virtual-edge-network-gateway-allowed-advertisement",
  * //       ResourceRegion: "STRING_VALUE",
  * //       ResourceOwner: "STRING_VALUE",
  * //       Tags: [ // TagList

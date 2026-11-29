@@ -250,6 +250,7 @@ const _APIAs = "AssignedPrivateIpAddresses";
 const _APIAss = "AssociatePublicIpAddress";
 const _APIAssi = "AssignPrivateIpAddresses";
 const _APICB = "AmazonProvidedIpv6CidrBlock";
+const _APL = "AsPathLength";
 const _APLE = "AddPrefixListEntry";
 const _APLET = "AuthorizationPolicyLastEvaluatedTime";
 const _APLEd = "AddPrefixListEntries";
@@ -396,6 +397,9 @@ const _ATGPTRs = "AssociateTransitGatewayPolicyTableResult";
 const _ATGRT = "AssociateTransitGatewayRouteTable";
 const _ATGRTR = "AssociateTransitGatewayRouteTableRequest";
 const _ATGRTRs = "AssociateTransitGatewayRouteTableResult";
+const _ATGSCA = "AcceptTransitGatewaySseConnectAttachment";
+const _ATGSCAR = "AcceptTransitGatewaySseConnectAttachmentRequest";
+const _ATGSCARc = "AcceptTransitGatewaySseConnectAttachmentResult";
 const _ATGVA = "AcceptTransitGatewayVpcAttachment";
 const _ATGVAR = "AcceptTransitGatewayVpcAttachmentRequest";
 const _ATGVARc = "AcceptTransitGatewayVpcAttachmentResult";
@@ -418,11 +422,12 @@ const _ATSr = "ArchitectureTypeSet";
 const _ATc = "AcceleratorTypes";
 const _ATcc = "AcceleratorType";
 const _ATd = "AdvertisementType";
-const _ATdd = "AddressTransfers";
-const _ATddr = "AddressType";
+const _ATdd = "AddressType";
+const _ATddr = "AddressTransfers";
 const _ATddre = "AddressingType";
 const _ATl = "AllocationType";
 const _ATll = "AllocationTime";
+const _ATn = "AnnouncementTarget";
 const _ATr = "ArchitectureTypes";
 const _ATrc = "ArchitectureType";
 const _ATs = "AssociationType";
@@ -477,7 +482,8 @@ const _Ac = "Acl";
 const _Acc = "Accelerators";
 const _Acce = "Accept";
 const _Act = "Active";
-const _Acti = "Actions";
+const _Acti = "Action";
+const _Actio = "Actions";
 const _Ad = "Add";
 const _Add = "Addresses";
 const _Af = "Affinity";
@@ -500,6 +506,7 @@ const _BBIG = "BaselineBandwidthInGbps";
 const _BBIM = "BaselineBandwidthInMbps";
 const _BC = "ByoipCidr";
 const _BCS = "ByoipCidrSet";
+const _BCf = "BfdConfiguration";
 const _BCg = "BgpConfigurations";
 const _BCy = "ByoipCidrs";
 const _BCyt = "BytesConverted";
@@ -545,6 +552,7 @@ const _BPil = "BillingProduct";
 const _BS = "BaseSystem";
 const _BSf = "BfdStatus";
 const _BSg = "BgpStatus";
+const _BSo = "BorderScope";
 const _BSy = "ByoasnSet";
 const _BT = "BundleTask";
 const _BTE = "BundleTaskError";
@@ -1086,6 +1094,15 @@ const _CSIT = "CreateStoreImageTask";
 const _CSITR = "CreateStoreImageTaskRequest";
 const _CSITRr = "CreateStoreImageTaskResult";
 const _CSN = "CreateSecondaryNetwork";
+const _CSNA = "CreateSecondaryNetworkAcl";
+const _CSNAA = "CreateSecondaryNetworkAclAssociation";
+const _CSNAAR = "CreateSecondaryNetworkAclAssociationRequest";
+const _CSNAARr = "CreateSecondaryNetworkAclAssociationResult";
+const _CSNAE = "CreateSecondaryNetworkAclEntries";
+const _CSNAER = "CreateSecondaryNetworkAclEntriesRequest";
+const _CSNAERr = "CreateSecondaryNetworkAclEntriesResult";
+const _CSNAR = "CreateSecondaryNetworkAclRequest";
+const _CSNARr = "CreateSecondaryNetworkAclResult";
 const _CSNR = "CreateSecondaryNetworkRequest";
 const _CSNRr = "CreateSecondaryNetworkResult";
 const _CSOK = "CertificateS3ObjectKey";
@@ -1253,6 +1270,24 @@ const _CVECRr = "CreateVpcEncryptionControlResult";
 const _CVEI = "ClientVpnEndpointId";
 const _CVEIL = "ClientVpnEndpointIdList";
 const _CVEIl = "ClientVpnEndpointIds";
+const _CVENG = "CreateVirtualEdgeNetworkGateway";
+const _CVENGAA = "CreateVirtualEdgeNetworkGatewayAllowedAdvertisement";
+const _CVENGAAR = "CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest";
+const _CVENGAARr = "CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult";
+const _CVENGR = "CreateVirtualEdgeNetworkGatewayRequest";
+const _CVENGRR = "CreateVirtualEdgeNetworkGatewayRoutesRequest";
+const _CVENGRRr = "CreateVirtualEdgeNetworkGatewayRoutesResult";
+const _CVENGRT = "CreateVirtualEdgeNetworkGatewayRouteTable";
+const _CVENGRTA = "CreateVirtualEdgeNetworkGatewayRouteTableAssociation";
+const _CVENGRTAR = "CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest";
+const _CVENGRTARr = "CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult";
+const _CVENGRTR = "CreateVirtualEdgeNetworkGatewayRouteTableRequest";
+const _CVENGRTRr = "CreateVirtualEdgeNetworkGatewayRouteTableResult";
+const _CVENGRr = "CreateVirtualEdgeNetworkGatewayResult";
+const _CVENGRre = "CreateVirtualEdgeNetworkGatewayRoutes";
+const _CVENRSP = "CreateVirtualEdgeNetworkRouteServerPeer";
+const _CVENRSPR = "CreateVirtualEdgeNetworkRouteServerPeerRequest";
+const _CVENRSPRr = "CreateVirtualEdgeNetworkRouteServerPeerResult";
 const _CVER = "CreateVpcEndpointRequest";
 const _CVERr = "CreateVpcEndpointResult";
 const _CVES = "ClientVpnEndpointStatus";
@@ -1998,6 +2033,7 @@ const _DNIRes = "DescribeNetworkInterfacesResult";
 const _DNIRet = "DetachNetworkInterfaceRequest";
 const _DNIe = "DescribeNetworkInterfaces";
 const _DNIet = "DetachNetworkInterface";
+const _DNV = "DefaultNativeVlan";
 const _DNn = "DnsName";
 const _DNo = "DomainName";
 const _DO = "DhcpOptions";
@@ -2195,6 +2231,24 @@ const _DSLVI = "DescribeServiceLinkVirtualInterfaces";
 const _DSLVIR = "DescribeServiceLinkVirtualInterfacesRequest";
 const _DSLVIRe = "DescribeServiceLinkVirtualInterfacesResult";
 const _DSN = "DeleteSecondaryNetwork";
+const _DSNA = "DeleteSecondaryNetworkAcl";
+const _DSNAA = "DeleteSecondaryNetworkAclAssociation";
+const _DSNAAR = "DeleteSecondaryNetworkAclAssociationRequest";
+const _DSNAARe = "DeleteSecondaryNetworkAclAssociationResult";
+const _DSNAARes = "DescribeSecondaryNetworkAclAssociationsRequest";
+const _DSNAAResc = "DescribeSecondaryNetworkAclAssociationsResult";
+const _DSNAAe = "DescribeSecondaryNetworkAclAssociations";
+const _DSNAE = "DeleteSecondaryNetworkAclEntries";
+const _DSNAER = "DeleteSecondaryNetworkAclEntriesRequest";
+const _DSNAERe = "DeleteSecondaryNetworkAclEntriesResult";
+const _DSNAERes = "DescribeSecondaryNetworkAclEntriesRequest";
+const _DSNAEResc = "DescribeSecondaryNetworkAclEntriesResult";
+const _DSNAEe = "DescribeSecondaryNetworkAclEntries";
+const _DSNAR = "DeleteSecondaryNetworkAclRequest";
+const _DSNARe = "DeleteSecondaryNetworkAclResult";
+const _DSNARes = "DescribeSecondaryNetworkAclsRequest";
+const _DSNAResc = "DescribeSecondaryNetworkAclsResult";
+const _DSNAe = "DescribeSecondaryNetworkAcls";
 const _DSNR = "DeleteSecondaryNetworkRequest";
 const _DSNRe = "DeleteSecondaryNetworkResult";
 const _DSNRes = "DescribeSecondaryNetworksRequest";
@@ -2488,6 +2542,48 @@ const _DVECRescr = "DescribeVpcEndpointConnectionsRequest";
 const _DVECRescri = "DescribeVpcEndpointConnectionsResult";
 const _DVECe = "DescribeVpcEncryptionControls";
 const _DVECes = "DescribeVpcEndpointConnections";
+const _DVENG = "DeleteVirtualEdgeNetworkGateway";
+const _DVENGAA = "DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement";
+const _DVENGAAR = "DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest";
+const _DVENGAARe = "DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult";
+const _DVENGAARes = "DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest";
+const _DVENGAAResc = "DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult";
+const _DVENGAAe = "DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements";
+const _DVENGR = "DeleteVirtualEdgeNetworkGatewayRequest";
+const _DVENGRR = "DeleteVirtualEdgeNetworkGatewayRoutesRequest";
+const _DVENGRRe = "DeleteVirtualEdgeNetworkGatewayRoutesResult";
+const _DVENGRRes = "DescribeVirtualEdgeNetworkGatewayRoutesRequest";
+const _DVENGRResc = "DescribeVirtualEdgeNetworkGatewayRoutesResult";
+const _DVENGRT = "DeleteVirtualEdgeNetworkGatewayRouteTable";
+const _DVENGRTA = "DeleteVirtualEdgeNetworkGatewayRouteTableAssociation";
+const _DVENGRTAR = "DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest";
+const _DVENGRTARe = "DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult";
+const _DVENGRTARes = "DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest";
+const _DVENGRTAResc = "DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult";
+const _DVENGRTAe = "DescribeVirtualEdgeNetworkGatewayRouteTableAssociations";
+const _DVENGRTF = "DescribeVirtualEdgeNetworkGatewayRouteTableFib";
+const _DVENGRTFR = "DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest";
+const _DVENGRTFRe = "DescribeVirtualEdgeNetworkGatewayRouteTableFibResult";
+const _DVENGRTR = "DeleteVirtualEdgeNetworkGatewayRouteTableRequest";
+const _DVENGRTRR = "DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest";
+const _DVENGRTRRe = "DescribeVirtualEdgeNetworkGatewayRouteTableRibResult";
+const _DVENGRTRe = "DeleteVirtualEdgeNetworkGatewayRouteTableResult";
+const _DVENGRTRes = "DescribeVirtualEdgeNetworkGatewayRouteTablesRequest";
+const _DVENGRTResc = "DescribeVirtualEdgeNetworkGatewayRouteTablesResult";
+const _DVENGRTRescr = "DescribeVirtualEdgeNetworkGatewayRouteTableRib";
+const _DVENGRTe = "DescribeVirtualEdgeNetworkGatewayRouteTables";
+const _DVENGRe = "DeleteVirtualEdgeNetworkGatewayResult";
+const _DVENGRel = "DeleteVirtualEdgeNetworkGatewayRoutes";
+const _DVENGRes = "DescribeVirtualEdgeNetworkGatewaysRequest";
+const _DVENGResc = "DescribeVirtualEdgeNetworkGatewaysResult";
+const _DVENGRescr = "DescribeVirtualEdgeNetworkGatewayRoutes";
+const _DVENGe = "DescribeVirtualEdgeNetworkGateways";
+const _DVENRSP = "DeleteVirtualEdgeNetworkRouteServerPeer";
+const _DVENRSPR = "DeleteVirtualEdgeNetworkRouteServerPeerRequest";
+const _DVENRSPRe = "DeleteVirtualEdgeNetworkRouteServerPeerResult";
+const _DVENRSPRes = "DescribeVirtualEdgeNetworkRouteServerPeersRequest";
+const _DVENRSPResc = "DescribeVirtualEdgeNetworkRouteServerPeersResult";
+const _DVENRSPe = "DescribeVirtualEdgeNetworkRouteServerPeers";
 const _DVER = "DeleteVpcEndpointsRequest";
 const _DVERe = "DeleteVpcEndpointsResult";
 const _DVERes = "DescribeVpcEndpointsRequest";
@@ -2952,6 +3048,7 @@ const _FQPDS = "FailedQueuedPurchaseDeletionSet";
 const _FQPDa = "FailedQueuedPurchaseDeletion";
 const _FR = "FailureReason";
 const _FRa = "FastRestored";
+const _FRi = "FilteredReason";
 const _FS = "FleetState";
 const _FSCR = "FleetSpotCapacityRebalance";
 const _FSCRR = "FleetSpotCapacityRebalanceRequest";
@@ -2972,6 +3069,7 @@ const _Fa = "Failed";
 const _Fau = "Fault";
 const _Fi = "Filters";
 const _Fil = "Filter";
+const _Filt = "Filtered";
 const _Fl = "Fleets";
 const _Fo = "Format";
 const _Fp = "Fpgas";
@@ -3346,6 +3444,7 @@ const _IAnt = "InterfaceAssociations";
 const _IAp = "IpAddress";
 const _IApa = "IpamArn";
 const _IApv = "Ipv6Address";
+const _IApvd = "Ipv4Address";
 const _IB = "IngressBytes";
 const _IBDM = "InstanceBlockDeviceMapping";
 const _IBDML = "InstanceBlockDeviceMappingList";
@@ -3362,6 +3461,7 @@ const _ICB = "Ipv6CidrBlock";
 const _ICBA = "Ipv6CidrBlockAssociation";
 const _ICBAS = "Ipv6CidrBlockAssociationSet";
 const _ICBAp = "Ipv4CidrBlockAssociations";
+const _ICBApv = "Ipv6CidrBlockAssociations";
 const _ICBNBG = "Ipv6CidrBlockNetworkBorderGroup";
 const _ICBS = "Ipv6CidrBlockState";
 const _ICBSL = "InsideCidrBlocksStringList";
@@ -3399,6 +3499,10 @@ const _IDA = "IpamDiscoveredAccounts";
 const _IDAS = "IpamDiscoveredAccountSet";
 const _IDAp = "IpamDiscoveredAccount";
 const _IDC = "ImageDiskContainer";
+const _IDCB = "Ipv4DestinationCidrBlocks";
+const _IDCBp = "Ipv6DestinationCidrBlocks";
+const _IDCBpv = "Ipv4DestinationCidrBlock";
+const _IDCBpve = "Ipv6DestinationCidrBlock";
 const _IDCL = "ImageDiskContainerList";
 const _IDFR = "IpamDiscoveryFailureReason";
 const _IDI = "InferenceDeviceInfo";
@@ -3595,10 +3699,12 @@ const _IPAAC = "IpamPoolAllocationAllowedCidrs";
 const _IPADC = "IpamPoolAllocationDisallowedCidrs";
 const _IPAI = "IpamPoolAllocationIds";
 const _IPAIp = "IpamPoolAllocationId";
-const _IPAR = "IpamPolicyAllocationRule";
+const _IPAR = "Ipv4PeerAddressRange";
 const _IPARL = "IpamPolicyAllocationRuleList";
 const _IPARLR = "IpamPolicyAllocationRuleListRequest";
 const _IPARR = "IpamPolicyAllocationRuleRequest";
+const _IPARp = "Ipv6PeerAddressRange";
+const _IPARpa = "IpamPolicyAllocationRule";
 const _IPAS = "IpamPoolAllocationSet";
 const _IPASG = "IpamPublicAddressSecurityGroup";
 const _IPASGL = "IpamPublicAddressSecurityGroupList";
@@ -3769,6 +3875,10 @@ const _ISEAC = "IpamScopeExternalAuthorityConfiguration";
 const _ISEL = "InstanceStatusEventList";
 const _ISI = "IpamScopeId";
 const _ISIA = "InstanceSecondaryInterfaceAttachment";
+const _ISIIA = "InstanceSecondaryInterfaceIpv6Address";
+const _ISIIAL = "InstanceSecondaryInterfaceIpv6AddressList";
+const _ISIIALR = "InstanceSecondaryInterfaceIpv6AddressListRequest";
+const _ISIIAR = "InstanceSecondaryInterfaceIpv6AddressRequest";
 const _ISIL = "InstanceSecondaryInterfaceList";
 const _ISIPIA = "InstanceSecondaryInterfacePrivateIpAddress";
 const _ISIPIAL = "InstanceSecondaryInterfacePrivateIpAddressList";
@@ -3806,6 +3916,7 @@ const _ISnstan = "InstanceStatus";
 const _ISnstanc = "InstanceSet";
 const _ISnt = "IntegrateServices";
 const _ISnte = "IntegrateService";
+const _ISnter = "InternetScope";
 const _ISp = "IpamScope";
 const _ISpa = "IpamScopes";
 const _ISpam = "IpamSet";
@@ -4035,6 +4146,7 @@ const _LPa = "LaunchPermissions";
 const _LPau = "LaunchPermission";
 const _LPi = "LimitPrice";
 const _LPo = "LoadPermission";
+const _LPoc = "LocalPref";
 const _LS = "LaunchStatus";
 const _LSC = "LastStatusChange";
 const _LSDT = "LastSuccessfulDiscoveryTime";
@@ -4126,6 +4238,10 @@ const _LTPDNOR = "LaunchTemplatePrivateDnsNameOptionsRequest";
 const _LTPR = "LaunchTemplatePlacementRequest";
 const _LTPa = "LastTieringProgress";
 const _LTS = "LaunchTemplateSpecification";
+const _LTSIIA = "LaunchTemplateSecondaryInterfaceIpv6Address";
+const _LTSIIAL = "LaunchTemplateSecondaryInterfaceIpv6AddressList";
+const _LTSIIALR = "LaunchTemplateSecondaryInterfaceIpv6AddressListRequest";
+const _LTSIIAR = "LaunchTemplateSecondaryInterfaceIpv6AddressRequest";
 const _LTSMO = "LaunchTemplateSpotMarketOptions";
 const _LTSMOR = "LaunchTemplateSpotMarketOptionsRequest";
 const _LTST = "LastTieringStartTime";
@@ -4408,6 +4524,7 @@ const _MPIOL = "MapPublicIpOnLaunch";
 const _MPL = "MaxParallelLaunches";
 const _MPLS = "ManagedPrefixListSet";
 const _MPLa = "ManagedPrefixList";
+const _MPLax = "MaxPrefixLength";
 const _MPR = "MeteringPolicyRule";
 const _MPa = "MatchPath";
 const _MPax = "MaxPrice";
@@ -4606,6 +4723,8 @@ const _Metr = "Metric";
 const _Mo = "Mode";
 const _Mon = "Monitoring";
 const _Moni = "Monitored";
+const _Mt = "Mtu";
+const _Mu = "Multiplier";
 const _N = "Name";
 const _NA = "NetworkAcl";
 const _NAA = "NetworkAclAssociation";
@@ -4885,6 +5004,7 @@ const _PCa = "PartitionCount";
 const _PCat = "PathComponent";
 const _PCo = "PoolCount";
 const _PCr = "ProductCode";
+const _PCre = "PrependCount";
 const _PCro = "ProductCodes";
 const _PD = "PasswordData";
 const _PDD = "PrivateDnsDetails";
@@ -5248,6 +5368,7 @@ const _RFISL = "ReservationFleetInstanceSpecificationList";
 const _RFP = "RekeyFuzzPercentage";
 const _RFPR = "RequestFilterPortRange";
 const _RFe = "RemoveField";
+const _RFo = "RouteFilter";
 const _RG = "ReportingGranularity";
 const _RGA = "RuleGroupArn";
 const _RGI = "ReferencedGroupId";
@@ -5416,9 +5537,11 @@ const _RP = "ResetPolicy";
 const _RPC = "ReturnPathComponents";
 const _RPCO = "RequesterPeeringConnectionOptions";
 const _RPDN = "RemovePrivateDnsName";
+const _RPE = "RoutePropagationEnabled";
 const _RPF = "RouteProtectionFindings";
 const _RPLE = "RemovePrefixListEntry";
 const _RPLEe = "RemovePrefixListEntries";
+const _RPo = "RoutePreference";
 const _RR = "ResourceRegion";
 const _RRR = "ReplaceRouteRequest";
 const _RRTA = "ReplaceRouteTableAssociation";
@@ -5503,6 +5626,8 @@ const _RSTe = "RestoreStartTime";
 const _RSTes = "RestoreSnapshotTier";
 const _RSTo = "RoaSampleTime";
 const _RSe = "ReservationState";
+const _RSea = "ReachabilityScopes";
+const _RSeac = "ReachabilityScope";
 const _RSeg = "RegionalSummary";
 const _RSep = "ReplacementStrategy";
 const _RSes = "ResourceStatement";
@@ -5535,6 +5660,9 @@ const _RTGPARe = "RejectTransitGatewayPeeringAttachmentResult";
 const _RTGR = "ReplaceTransitGatewayRoute";
 const _RTGRR = "ReplaceTransitGatewayRouteRequest";
 const _RTGRRe = "ReplaceTransitGatewayRouteResult";
+const _RTGSCA = "RejectTransitGatewaySseConnectAttachment";
+const _RTGSCAR = "RejectTransitGatewaySseConnectAttachmentRequest";
+const _RTGSCARe = "RejectTransitGatewaySseConnectAttachmentResult";
 const _RTGVA = "RejectTransitGatewayVpcAttachment";
 const _RTGVAR = "RejectTransitGatewayVpcAttachmentRequest";
 const _RTGVARe = "RejectTransitGatewayVpcAttachmentResult";
@@ -5758,7 +5886,9 @@ const _SII = "SourceImageId";
 const _SIIA = "ScheduledInstancesIpv6Address";
 const _SIIAL = "ScheduledInstancesIpv6AddressList";
 const _SIIALe = "SecondaryInterfaceIpv4AddressList";
+const _SIIALec = "SecondaryInterfaceIpv6AddressList";
 const _SIIAe = "SecondaryInterfaceIpv4Address";
+const _SIIAec = "SecondaryInterfaceIpv6Address";
 const _SIIIP = "ScheduledInstancesIamInstanceProfile";
 const _SIIL = "SecondaryInterfaceIdList";
 const _SIIRS = "ScheduledInstanceIdRequestSet";
@@ -5864,8 +5994,33 @@ const _SMh = "ShadowMode";
 const _SMt = "StatusMessage";
 const _SMta = "StateMessage";
 const _SN = "ServiceName";
-const _SNA = "ServiceNetworkArn";
-const _SNAe = "SecondaryNetworkArn";
+const _SNA = "SecondaryNetworkAcl";
+const _SNAA = "SecondaryNetworkAclAssociation";
+const _SNAAA = "SecondaryNetworkAclAssociationArn";
+const _SNAAI = "SecondaryNetworkAclAssociationId";
+const _SNAAIL = "SecondaryNetworkAclAssociationIdList";
+const _SNAAIe = "SecondaryNetworkAclAssociationIds";
+const _SNAAL = "SecondaryNetworkAclAssociationList";
+const _SNAAe = "SecondaryNetworkAclAssociations";
+const _SNAAec = "SecondaryNetworkAclArn";
+const _SNAE = "SecondaryNetworkAclEntries";
+const _SNAEITC = "SecondaryNetworkAclEntryIcmpTypeCode";
+const _SNAEITCR = "SecondaryNetworkAclEntryIcmpTypeCodeRequest";
+const _SNAEKR = "SecondaryNetworkAclEntryKeyRequest";
+const _SNAEKRL = "SecondaryNetworkAclEntryKeyRequestList";
+const _SNAEL = "SecondaryNetworkAclEntryList";
+const _SNAEPR = "SecondaryNetworkAclEntryPortRange";
+const _SNAEPRR = "SecondaryNetworkAclEntryPortRangeRequest";
+const _SNAER = "SecondaryNetworkAclEntryRequest";
+const _SNAERL = "SecondaryNetworkAclEntryRequestList";
+const _SNAEe = "SecondaryNetworkAclEntry";
+const _SNAI = "SecondaryNetworkAclId";
+const _SNAIL = "SecondaryNetworkAclIdList";
+const _SNAIe = "SecondaryNetworkAclIds";
+const _SNAL = "SecondaryNetworkAclList";
+const _SNAe = "ServiceNetworkArn";
+const _SNAec = "SecondaryNetworkAcls";
+const _SNAeco = "SecondaryNetworkArn";
 const _SNE = "SnsNotificationsEnabled";
 const _SNI = "SecondaryNetworkId";
 const _SNIA = "StartNetworkInsightsAnalysis";
@@ -5944,6 +6099,8 @@ const _SSGS = "StaleSecurityGroupSet";
 const _SSI = "SourceSnapshotId";
 const _SSICBA = "SecondarySubnetIpv4CidrBlockAssociation";
 const _SSICBAL = "SecondarySubnetIpv4CidrBlockAssociationList";
+const _SSICBALe = "SecondarySubnetIpv6CidrBlockAssociationList";
+const _SSICBAe = "SecondarySubnetIpv6CidrBlockAssociation";
 const _SSIL = "SecondarySubnetIdList";
 const _SSIe = "SecondarySubnetId";
 const _SSIec = "SecondarySubnetIds";
@@ -6082,7 +6239,7 @@ const _TFSR = "TagFieldSpecificationRequest";
 const _TFSRa = "TagFieldSpecificationResponse";
 const _TFSa = "TagFieldSpecification";
 const _TG = "TransitGateway";
-const _TGA = "TransitGatewayAddress";
+const _TGA = "TransitGatewayAttachment";
 const _TGAA = "TransitGatewayAttachmentAssociation";
 const _TGABC = "TransitGatewayAttachmentBgpConfiguration";
 const _TGABCL = "TransitGatewayAttachmentBgpConfigurationList";
@@ -6094,8 +6251,8 @@ const _TGAO = "TransitGatewayAttachmentOwner";
 const _TGAP = "TransitGatewayAttachmentPropagations";
 const _TGAPL = "TransitGatewayAttachmentPropagationList";
 const _TGAPr = "TransitGatewayAttachmentPropagation";
-const _TGAr = "TransitGatewayAttachments";
-const _TGAra = "TransitGatewayAttachment";
+const _TGAr = "TransitGatewayAddress";
+const _TGAra = "TransitGatewayAttachments";
 const _TGAran = "TransitGatewayArn";
 const _TGArans = "TransitGatewayAssociation";
 const _TGAransi = "TransitGatewayAsn";
@@ -6323,7 +6480,8 @@ const _TTAa = "TargetTagAssociation";
 const _TTC = "TotalTargetCapacity";
 const _TTGAI = "TransportTransitGatewayAttachmentId";
 const _TTa = "TaskType";
-const _TTar = "TargetThroughput";
+const _TTar = "TargetType";
+const _TTarg = "TargetThroughput";
 const _TTr = "TransferType";
 const _TUC = "TotalUnavailableCapacity";
 const _TUP = "TotalUpfrontPrice";
@@ -6333,6 +6491,8 @@ const _TVSI = "TargetVpcSubnetId";
 const _TVT = "TargetVolumeType";
 const _TVo = "TokenValue";
 const _Ta = "Tag";
+const _Tar = "Targets";
+const _Targ = "Target";
 const _Te = "Tenancy";
 const _Ter = "Term";
 const _Th = "Throughput";
@@ -6342,6 +6502,7 @@ const _Tim = "Timestamp";
 const _Tit = "Title";
 const _To = "To";
 const _Ty = "Type";
+const _Typ = "Types";
 const _U = "Unsuccessful";
 const _UA = "UpdatedAt";
 const _UARO = "UnsuccessfulAssociationResponseObject";
@@ -6569,6 +6730,61 @@ const _VEIL = "VpcEndpointIdList";
 const _VEIp = "VpcEndpointId";
 const _VENCR = "VpcEncryptionNonCompliantResource";
 const _VENCRL = "VpcEncryptionNonCompliantResourceList";
+const _VENG = "VirtualEdgeNetworkGateway";
+const _VENGA = "VirtualEdgeNetworkGatewayArn";
+const _VENGAA = "VirtualEdgeNetworkGatewayAllowedAdvertisement";
+const _VENGAAL = "VirtualEdgeNetworkGatewayAllowedAdvertisementList";
+const _VENGAATL = "VirtualEdgeNetworkGatewayAllowedAdvertisementTypeList";
+const _VENGAAi = "VirtualEdgeNetworkGatewayAllowedAdvertisements";
+const _VENGDCBL = "VirtualEdgeNetworkGatewayDestinationCidrBlockList";
+const _VENGI = "VirtualEdgeNetworkGatewayId";
+const _VENGIL = "VirtualEdgeNetworkGatewayIdList";
+const _VENGIi = "VirtualEdgeNetworkGatewayIds";
+const _VENGL = "VirtualEdgeNetworkGatewayList";
+const _VENGR = "VirtualEdgeNetworkGatewayRoutes";
+const _VENGRFE = "VirtualEdgeNetworkGatewayRouteFibEntry";
+const _VENGRFEL = "VirtualEdgeNetworkGatewayRouteFibEntryList";
+const _VENGRL = "VirtualEdgeNetworkGatewayRouteList";
+const _VENGRR = "VirtualEdgeNetworkGatewayRouteRequest";
+const _VENGRRE = "VirtualEdgeNetworkGatewayRouteRibEntry";
+const _VENGRREL = "VirtualEdgeNetworkGatewayRouteRibEntryList";
+const _VENGRRL = "VirtualEdgeNetworkGatewayRouteRequestList";
+const _VENGRRSL = "VirtualEdgeNetworkGatewayRouteReachabilityScopeList";
+const _VENGRT = "VirtualEdgeNetworkGatewayRouteTable";
+const _VENGRTA = "VirtualEdgeNetworkGatewayRouteTableAssociation";
+const _VENGRTAA = "VirtualEdgeNetworkGatewayRouteTableAssociationArn";
+const _VENGRTABO = "VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions";
+const _VENGRTABOR = "VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest";
+const _VENGRTAI = "VirtualEdgeNetworkGatewayRouteTableAssociationId";
+const _VENGRTAIL = "VirtualEdgeNetworkGatewayRouteTableAssociationIdList";
+const _VENGRTAIi = "VirtualEdgeNetworkGatewayRouteTableAssociationIds";
+const _VENGRTAL = "VirtualEdgeNetworkGatewayRouteTableAssociationList";
+const _VENGRTARF = "VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter";
+const _VENGRTARFR = "VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest";
+const _VENGRTAi = "VirtualEdgeNetworkGatewayRouteTableAssociations";
+const _VENGRTAir = "VirtualEdgeNetworkGatewayRouteTableArn";
+const _VENGRTI = "VirtualEdgeNetworkGatewayRouteTableId";
+const _VENGRTIL = "VirtualEdgeNetworkGatewayRouteTableIdList";
+const _VENGRTIi = "VirtualEdgeNetworkGatewayRouteTableIds";
+const _VENGRTL = "VirtualEdgeNetworkGatewayRouteTableList";
+const _VENGRTLi = "VirtualEdgeNetworkGatewayRouteTargetList";
+const _VENGRTR = "VirtualEdgeNetworkGatewayRouteTargetRequest";
+const _VENGRTRL = "VirtualEdgeNetworkGatewayRouteTargetRequestList";
+const _VENGRTi = "VirtualEdgeNetworkGatewayRouteTables";
+const _VENGRTir = "VirtualEdgeNetworkGatewayRouteTarget";
+const _VENGRi = "VirtualEdgeNetworkGatewayRoute";
+const _VENGi = "VirtualEdgeNetworkGateways";
+const _VENRSP = "VirtualEdgeNetworkRouteServerPeer";
+const _VENRSPA = "VirtualEdgeNetworkRouteServerPeerArn";
+const _VENRSPBC = "VirtualEdgeNetworkRouteServerPeerBfdConfiguration";
+const _VENRSPBCR = "VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest";
+const _VENRSPBO = "VirtualEdgeNetworkRouteServerPeerBgpOptions";
+const _VENRSPBOR = "VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest";
+const _VENRSPI = "VirtualEdgeNetworkRouteServerPeerId";
+const _VENRSPIL = "VirtualEdgeNetworkRouteServerPeerIdList";
+const _VENRSPIi = "VirtualEdgeNetworkRouteServerPeerIds";
+const _VENRSPL = "VirtualEdgeNetworkRouteServerPeerList";
+const _VENRSPi = "VirtualEdgeNetworkRouteServerPeers";
 const _VEO = "VpcEndpointOwner";
 const _VEPS = "VpcEndpointPolicySupported";
 const _VER = "VpcEndpointRegion";
@@ -6606,10 +6822,11 @@ const _VL = "VpcLattice";
 const _VLE = "VpcLatticeExclusion";
 const _VLo = "VolumeList";
 const _VLp = "VpcList";
-const _VM = "VolumesModifications";
+const _VM = "VlanMode";
 const _VML = "VolumeModificationList";
 const _VMe = "VerificationMethod";
-const _VMo = "VolumeModification";
+const _VMo = "VolumesModifications";
+const _VMol = "VolumeModification";
 const _VN = "VirtualName";
 const _VNI = "VirtualNetworkId";
 const _VNe = "VersionNumber";
@@ -6789,6 +7006,7 @@ const _aPHS = "alternatePathHintSet";
 const _aPIA = "associatePublicIpAddress";
 const _aPIAS = "assignedPrivateIpAddressesSet";
 const _aPICB = "amazonProvidedIpv6CidrBlock";
+const _aPL = "asPathLength";
 const _aPLET = "authorizationPolicyLastEvaluatedTime";
 const _aPS = "addedPrincipalSet";
 const _aPSs = "asPathSet";
@@ -6852,6 +7070,7 @@ const _aTdd = "addressType";
 const _aTddr = "addressingType";
 const _aTl = "allocationType";
 const _aTll = "allocationTime";
+const _aTn = "announcementTarget";
 const _aTs = "associationType";
 const _aTss = "associationTarget";
 const _aTt = "attachTime";
@@ -6873,6 +7092,7 @@ const _aZS = "availabilityZoneSet";
 const _ac = "acl";
 const _acc = "accelerators";
 const _act = "active";
+const _acti = "action";
 const _ad = "address";
 const _af = "affinity";
 const _ag = "aggregation";
@@ -6891,6 +7111,7 @@ const _bBIG = "baselineBandwidthInGbps";
 const _bBIM = "baselineBandwidthInMbps";
 const _bC = "byoipCidr";
 const _bCS = "byoipCidrSet";
+const _bCf = "bfdConfiguration";
 const _bCg = "bgpConfigurations";
 const _bCy = "bytesConverted";
 const _bDM = "blockDeviceMapping";
@@ -6919,6 +7140,7 @@ const _bS = "byoasnSet";
 const _bSa = "baseSystem";
 const _bSf = "bfdStatus";
 const _bSg = "bgpStatus";
+const _bSo = "borderScope";
 const _bT = "bannerText";
 const _bTIMB = "baselineThroughputInMBps";
 const _bW = "bandwidthWeighting";
@@ -7156,6 +7378,7 @@ const _dMGS = "deregisteredMulticastGroupSources";
 const _dN = "deviceName";
 const _dNCI = "defaultNetworkCardIndex";
 const _dNII = "deregisteredNetworkInterfaceIds";
+const _dNV = "defaultNativeVlan";
 const _dNn = "dnsName";
 const _dO = "dhcpOptions";
 const _dOI = "dhcpOptionsId";
@@ -7401,6 +7624,7 @@ const _fPix = "fixedPrice";
 const _fQPDS = "failedQueuedPurchaseDeletionSet";
 const _fR = "failureReason";
 const _fRa = "fastRestored";
+const _fRi = "filteredReason";
 const _fS = "fleetSet";
 const _fSD = "findingScanDate";
 const _fSR = "firewallStatelessRule";
@@ -7414,6 +7638,7 @@ const _fT = "failureThreshold";
 const _fTE = "freeTierEligible";
 const _fa = "fault";
 const _fi = "filter";
+const _fil = "filtered";
 const _fo = "force";
 const _for = "format";
 const _fp = "fpgas";
@@ -7480,6 +7705,7 @@ const _iAPIp = "ipv6AddressesPerInterface";
 const _iAPSI = "ipv4AddressesPerSecondaryInterface";
 const _iAS = "interfaceAssociationSet";
 const _iASp = "ipv6AddressesSet";
+const _iASpv = "ipv6AddressSet";
 const _iAT = "ipAddressType";
 const _iATOI = "includeAllTagsOfInstance";
 const _iAm = "imageAllowed";
@@ -7487,6 +7713,7 @@ const _iAn = "interfaceAssociation";
 const _iAp = "ipAddress";
 const _iApa = "ipamArn";
 const _iApv = "ipv6Address";
+const _iApvd = "ipv4Address";
 const _iB = "ingressBytes";
 const _iBPAS = "imageBlockPublicAccessState";
 const _iC = "instanceCount";
@@ -7499,6 +7726,7 @@ const _iCBASp = "ipv6CidrBlockAssociationSet";
 const _iCBS = "ipv6CidrBlockState";
 const _iCBSp = "ipv6CidrBlockSet";
 const _iCBn = "insideCidrBlocks";
+const _iCBp = "ipv4CidrBlock";
 const _iCE = "instanceConnectEndpoint";
 const _iCEA = "instanceConnectEndpointArn";
 const _iCEI = "instanceConnectEndpointId";
@@ -7510,6 +7738,8 @@ const _iCn = "instanceCounts";
 const _iCp = "ipv6Cidr";
 const _iD = "imageData";
 const _iDAS = "ipamDiscoveredAccountSet";
+const _iDCB = "ipv4DestinationCidrBlock";
+const _iDCBp = "ipv6DestinationCidrBlock";
 const _iDPAS = "ipamDiscoveredPublicAddressSet";
 const _iDRCS = "ipamDiscoveredResourceCidrSet";
 const _iDRS = "ipamDiscoveredRouteSet";
@@ -7581,6 +7811,8 @@ const _iOS = "instanceOwningService";
 const _iP = "instancePort";
 const _iPA = "ipamPoolAllocation";
 const _iPAI = "ipamPoolAllocationId";
+const _iPAR = "ipv4PeerAddressRange";
+const _iPARp = "ipv6PeerAddressRange";
 const _iPAS = "ipamPoolAllocationSet";
 const _iPAp = "ipamPolicyArn";
 const _iPApa = "ipamPoolArn";
@@ -7674,6 +7906,7 @@ const _iSns = "instancesSet";
 const _iSnst = "instanceState";
 const _iSnsta = "instanceStatus";
 const _iSnt = "interconnectStatus";
+const _iSnte = "internetScope";
 const _iSp = "ipamScope";
 const _iSpa = "ipamSet";
 const _iSpo = "ipSource";
@@ -7811,6 +8044,7 @@ const _lOF = "logOutputFormat";
 const _lP = "loadPermissions";
 const _lPa = "launchPermission";
 const _lPi = "limitPrice";
+const _lPo = "localPref";
 const _lS = "launchStatus";
 const _lSC = "lastStatusChange";
 const _lSDT = "lastSuccessfulDiscoveryTime";
@@ -7915,6 +8149,7 @@ const _mP = "maxPrice";
 const _mPCS = "marketplaceProductCodeSet";
 const _mPIOL = "mapPublicIpOnLaunch";
 const _mPL = "maxParallelLaunches";
+const _mPLa = "maxPrefixLength";
 const _mPR = "meteringPolicyRule";
 const _mPS = "metricPointSet";
 const _mPSa = "matchPathSet";
@@ -7957,6 +8192,8 @@ const _med = "med";
 const _met = "metric";
 const _mo = "mode";
 const _mon = "monitoring";
+const _mt = "mtu";
+const _mu = "multiplier";
 const _n = "name";
 const _nA = "networkAcl";
 const _nAAI = "networkAclAssociationId";
@@ -8130,6 +8367,7 @@ const _pCSS = "postureComplianceStatusSet";
 const _pCa = "partitionCount";
 const _pCo = "poolCount";
 const _pCr = "productCode";
+const _pCre = "prependCount";
 const _pD = "policyDocument";
 const _pDE = "privateDnsEnabled";
 const _pDEr = "privateDnsEntry";
@@ -8318,6 +8556,7 @@ const _rETe = "restoreExpiryTime";
 const _rEd = "rdsEndpoint";
 const _rEe = "regionEndpoint";
 const _rEes = "resourceExclusions";
+const _rF = "routeFilter";
 const _rFP = "rekeyFuzzPercentage";
 const _rGA = "ruleGroupArn";
 const _rGI = "referencedGroupId";
@@ -8369,8 +8608,10 @@ const _rOSe = "resourceOverlapStatus";
 const _rOSo = "routeOverlapSet";
 const _rOd = "rdsOptions";
 const _rOo = "routeOrigin";
+const _rP = "routePreference";
 const _rPCO = "requesterPeeringConnectionOptions";
 const _rPCS = "returnPathComponentSet";
+const _rPE = "routePropagationEnabled";
 const _rPFS = "routeProtectionFindingSet";
 const _rR = "resourceRegion";
 const _rRVT = "replaceRootVolumeTask";
@@ -8390,6 +8631,7 @@ const _rSPS = "routeServerPeerSet";
 const _rSPSo = "routeServerPropagationSet";
 const _rSPo = "routeServerPropagation";
 const _rSS = "regionalSummarySet";
+const _rSSe = "reachabilityScopeSet";
 const _rSSo = "routeServerSet";
 const _rST = "reservationStartTimestamp";
 const _rSTe = "restoreStartTime";
@@ -8564,8 +8806,17 @@ const _sMh = "shadowMode";
 const _sMt = "statusMessage";
 const _sMta = "stateMessage";
 const _sN = "serviceName";
-const _sNA = "secondaryNetworkArn";
-const _sNAe = "serviceNetworkArn";
+const _sNA = "secondaryNetworkAcl";
+const _sNAA = "secondaryNetworkAclAssociation";
+const _sNAAA = "secondaryNetworkAclAssociationArn";
+const _sNAAI = "secondaryNetworkAclAssociationId";
+const _sNAAS = "secondaryNetworkAclAssociationSet";
+const _sNAAe = "secondaryNetworkAclArn";
+const _sNAES = "secondaryNetworkAclEntrySet";
+const _sNAI = "secondaryNetworkAclId";
+const _sNAS = "secondaryNetworkAclSet";
+const _sNAe = "secondaryNetworkArn";
+const _sNAer = "serviceNetworkArn";
 const _sNE = "snsNotificationsEnabled";
 const _sNI = "secondaryNetworkId";
 const _sNN = "serviceNetworkName";
@@ -8695,11 +8946,11 @@ const _tFC = "totalFulfilledCapacity";
 const _tFMIMB = "totalFpgaMemoryInMiB";
 const _tFSS = "tagFieldSpecificationSet";
 const _tG = "transitGateway";
-const _tGA = "transitGatewayAttachments";
+const _tGA = "transitGatewayAttachment";
 const _tGAI = "transitGatewayAttachmentId";
 const _tGAO = "transitGatewayAttachmentOwner";
 const _tGAP = "transitGatewayAttachmentPropagations";
-const _tGAr = "transitGatewayAttachment";
+const _tGAr = "transitGatewayAttachments";
 const _tGAra = "transitGatewayArn";
 const _tGAran = "transitGatewayAsn";
 const _tGArans = "transitGatewayAddress";
@@ -8802,15 +9053,18 @@ const _tSS = "tagSpecificationSet";
 const _tST = "tieringStartTime";
 const _tSTa = "taskStartTime";
 const _tSa = "targetSubnet";
-const _tSar = "targetSize";
+const _tSar = "targetSet";
+const _tSarg = "targetSize";
 const _tSas = "taskState";
 const _tSp = "tpmSupport";
+const _tSy = "typeSet";
 const _tT = "trafficType";
 const _tTAS = "targetTagAssociationSet";
 const _tTC = "totalTargetCapacity";
 const _tTGAI = "transportTransitGatewayAttachmentId";
 const _tTa = "taskType";
-const _tTar = "targetThroughput";
+const _tTar = "targetType";
+const _tTarg = "targetThroughput";
 const _tTr = "transferType";
 const _tUC = "totalUnavailableCapacity";
 const _tUP = "totalUpfrontPrice";
@@ -8911,6 +9165,25 @@ const _vECS = "vpcEncryptionControlSet";
 const _vECSp = "vpcEndpointConnectionSet";
 const _vEEA = "versionExpectedEffectiveAt";
 const _vEI = "vpcEndpointId";
+const _vENG = "virtualEdgeNetworkGateway";
+const _vENGA = "virtualEdgeNetworkGatewayArn";
+const _vENGAA = "virtualEdgeNetworkGatewayAllowedAdvertisement";
+const _vENGAAS = "virtualEdgeNetworkGatewayAllowedAdvertisementSet";
+const _vENGI = "virtualEdgeNetworkGatewayId";
+const _vENGRS = "virtualEdgeNetworkGatewayRouteSet";
+const _vENGRT = "virtualEdgeNetworkGatewayRouteTable";
+const _vENGRTA = "virtualEdgeNetworkGatewayRouteTableAssociation";
+const _vENGRTAA = "virtualEdgeNetworkGatewayRouteTableAssociationArn";
+const _vENGRTAI = "virtualEdgeNetworkGatewayRouteTableAssociationId";
+const _vENGRTAS = "virtualEdgeNetworkGatewayRouteTableAssociationSet";
+const _vENGRTAi = "virtualEdgeNetworkGatewayRouteTableArn";
+const _vENGRTI = "virtualEdgeNetworkGatewayRouteTableId";
+const _vENGRTS = "virtualEdgeNetworkGatewayRouteTableSet";
+const _vENGS = "virtualEdgeNetworkGatewaySet";
+const _vENRSP = "virtualEdgeNetworkRouteServerPeer";
+const _vENRSPA = "virtualEdgeNetworkRouteServerPeerArn";
+const _vENRSPI = "virtualEdgeNetworkRouteServerPeerId";
+const _vENRSPS = "virtualEdgeNetworkRouteServerPeerSet";
 const _vEO = "vpcEndpointOwner";
 const _vEPS = "vpcEndpointPolicySupported";
 const _vER = "vpcEndpointRegion";
@@ -8929,8 +9202,9 @@ const _vIR = "volumeInitializationRate";
 const _vIl = "vlanId";
 const _vIo = "volumeId";
 const _vL = "vpcLattice";
-const _vM = "volumeModification";
+const _vM = "vlanMode";
 const _vMS = "volumeModificationSet";
+const _vMo = "volumeModification";
 const _vN = "virtualName";
 const _vNI = "virtualNetworkId";
 const _vNe = "versionNumber";
@@ -9110,6 +9384,17 @@ export var AcceptTransitGatewayPeeringAttachmentResult$: StaticStructureSchema =
   [_TGPA],
   [[() => TransitGatewayPeeringAttachment$, { [_eQN]: `TransitGatewayPeeringAttachment`
   , [_xN]: _tGPA }]]
+];
+export var AcceptTransitGatewaySseConnectAttachmentRequest$: StaticStructureSchema = [3, n0, _ATGSCAR,
+  0,
+  [_TGAI, _DR],
+  [0, 2], 1
+];
+export var AcceptTransitGatewaySseConnectAttachmentResult$: StaticStructureSchema = [3, n0, _ATGSCARc,
+  0,
+  [_TGA],
+  [[() => TransitGatewayAttachment$, { [_eQN]: `TransitGatewayAttachment`
+  , [_xN]: _tGA }]]
 ];
 export var AcceptTransitGatewayVpcAttachmentRequest$: StaticStructureSchema = [3, n0, _ATGVAR,
   0,
@@ -12119,10 +12404,45 @@ export var CreateRouteTableResult$: StaticStructureSchema = [3, n0, _CRTRre,
   , [_xN]: _rTo }], [0, { [_eQN]: `ClientToken`
   , [_xN]: _cT }]]
 ];
+export var CreateSecondaryNetworkAclAssociationRequest$: StaticStructureSchema = [3, n0, _CSNAAR,
+  0,
+  [_SNAI, _SSIe, _CT, _DR, _TS],
+  [0, 0, [0, 4], 2, [() => TagSpecificationList, { [_xN]: _TSa }]], 2
+];
+export var CreateSecondaryNetworkAclAssociationResult$: StaticStructureSchema = [3, n0, _CSNAARr,
+  0,
+  [_SNAA, _CT],
+  [[() => SecondaryNetworkAclAssociation$, { [_eQN]: `SecondaryNetworkAclAssociation`
+  , [_xN]: _sNAA }], [0, { [_eQN]: `ClientToken`
+  , [_xN]: _cT }]]
+];
+export var CreateSecondaryNetworkAclEntriesRequest$: StaticStructureSchema = [3, n0, _CSNAER,
+  0,
+  [_Ent, _SNAI, _DR],
+  [[() => SecondaryNetworkAclEntryRequestList, { [_xN]: _Entr }], 0, 2], 2
+];
+export var CreateSecondaryNetworkAclEntriesResult$: StaticStructureSchema = [3, n0, _CSNAERr,
+  0,
+  [_SNAE],
+  [[() => SecondaryNetworkAclEntryList, { [_eQN]: `SecondaryNetworkAclEntrySet`
+  , [_xN]: _sNAES }]]
+];
+export var CreateSecondaryNetworkAclRequest$: StaticStructureSchema = [3, n0, _CSNAR,
+  0,
+  [_SNI, _ATdd, _CT, _DR, _TS],
+  [0, 0, [0, 4], 2, [() => TagSpecificationList, { [_xN]: _TSa }]], 1
+];
+export var CreateSecondaryNetworkAclResult$: StaticStructureSchema = [3, n0, _CSNARr,
+  0,
+  [_SNA, _CT],
+  [[() => SecondaryNetworkAcl$, { [_eQN]: `SecondaryNetworkAcl`
+  , [_xN]: _sNA }], [0, { [_eQN]: `ClientToken`
+  , [_xN]: _cT }]]
+];
 export var CreateSecondaryNetworkRequest$: StaticStructureSchema = [3, n0, _CSNR,
   0,
-  [_ICBp, _NT, _CT, _DR, _TS],
-  [0, 0, [0, 4], 2, [() => TagSpecificationList, { [_xN]: _TSa }]], 2
+  [_NT, _CT, _DR, _ICBp, _VM, _TS, _AZ, _AZI, _DNV],
+  [0, [0, 4], 2, 0, 0, [() => TagSpecificationList, { [_xN]: _TSa }], 0, 0, 1], 1
 ];
 export var CreateSecondaryNetworkResult$: StaticStructureSchema = [3, n0, _CSNRr,
   0,
@@ -12133,8 +12453,8 @@ export var CreateSecondaryNetworkResult$: StaticStructureSchema = [3, n0, _CSNRr
 ];
 export var CreateSecondarySubnetRequest$: StaticStructureSchema = [3, n0, _CSSR,
   0,
-  [_ICBp, _SNI, _CT, _AZ, _AZI, _DR, _TS],
-  [0, 0, [0, 4], 0, 0, 2, [() => TagSpecificationList, { [_xN]: _TSa }]], 2
+  [_SNI, _CT, _AZ, _AZI, _DR, _ICBp, _TS, _ICB],
+  [0, [0, 4], 0, 0, 2, 0, [() => TagSpecificationList, { [_xN]: _TSa }], 0], 1
 ];
 export var CreateSecondarySubnetResult$: StaticStructureSchema = [3, n0, _CSSRr,
   0,
@@ -12278,7 +12598,7 @@ export var CreateTrafficMirrorTargetResult$: StaticStructureSchema = [3, n0, _CT
 ];
 export var CreateTransitGatewayConnectPeerRequest$: StaticStructureSchema = [3, n0, _CTGCPR,
   0,
-  [_TGAI, _PAe, _ICBn, _TGA, _BO, _TS, _DR],
+  [_TGAI, _PAe, _ICBn, _TGAr, _BO, _TS, _DR],
   [0, 0, [() => InsideCidrBlocksStringList, 0], 0, () => TransitGatewayConnectRequestBgpOptions$, [() => TagSpecificationList, { [_xN]: _TSa }], 2], 3
 ];
 export var CreateTransitGatewayConnectPeerResult$: StaticStructureSchema = [3, n0, _CTGCPRr,
@@ -12545,6 +12865,76 @@ export var CreateVerifiedAccessTrustProviderResult$: StaticStructureSchema = [3,
   [[() => VerifiedAccessTrustProvider$, { [_eQN]: `VerifiedAccessTrustProvider`
   , [_xN]: _vATP }]]
 ];
+export var CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest$: StaticStructureSchema = [3, n0, _CVENGAAR,
+  0,
+  [_VENGI, _DR, _IPI, _ICBp, _INLp, _ICB, _INL, _Typ],
+  [0, 2, 0, 0, 1, 0, 1, [() => VirtualEdgeNetworkGatewayAllowedAdvertisementTypeList, { [_xN]: _Ty }]], 1
+];
+export var CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult$: StaticStructureSchema = [3, n0, _CVENGAARr,
+  0,
+  [_VENGAA],
+  [[() => VirtualEdgeNetworkGatewayAllowedAdvertisement$, { [_eQN]: `VirtualEdgeNetworkGatewayAllowedAdvertisement`
+  , [_xN]: _vENGAA }]]
+];
+export var CreateVirtualEdgeNetworkGatewayRequest$: StaticStructureSchema = [3, n0, _CVENGR,
+  0,
+  [_SNI, _CT, _DR, _TS],
+  [0, [0, 4], 2, [() => TagSpecificationList, { [_xN]: _TSa }]], 1
+];
+export var CreateVirtualEdgeNetworkGatewayResult$: StaticStructureSchema = [3, n0, _CVENGRr,
+  0,
+  [_VENG, _CT],
+  [[() => VirtualEdgeNetworkGateway$, { [_eQN]: `VirtualEdgeNetworkGateway`
+  , [_xN]: _vENG }], [0, { [_eQN]: `ClientToken`
+  , [_xN]: _cT }]]
+];
+export var CreateVirtualEdgeNetworkGatewayRoutesRequest$: StaticStructureSchema = [3, n0, _CVENGRR,
+  0,
+  [_VENGRTI, _Rou, _DR],
+  [0, [() => VirtualEdgeNetworkGatewayRouteRequestList, { [_xN]: _Ro }], 2], 2
+];
+export var CreateVirtualEdgeNetworkGatewayRoutesResult$: StaticStructureSchema = [3, n0, _CVENGRRr,
+  0,
+  [_VENGR],
+  [[() => VirtualEdgeNetworkGatewayRouteList, { [_eQN]: `VirtualEdgeNetworkGatewayRouteSet`
+  , [_xN]: _vENGRS }]]
+];
+export var CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest$: StaticStructureSchema = [3, n0, _CVENGRTAR,
+  0,
+  [_VENGRTI, _SSIe, _BO, _CT, _DR, _TS],
+  [0, 0, () => VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest$, [0, 4], 2, [() => TagSpecificationList, { [_xN]: _TSa }]], 2
+];
+export var CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult$: StaticStructureSchema = [3, n0, _CVENGRTARr,
+  0,
+  [_VENGRTA, _CT],
+  [[() => VirtualEdgeNetworkGatewayRouteTableAssociation$, { [_eQN]: `VirtualEdgeNetworkGatewayRouteTableAssociation`
+  , [_xN]: _vENGRTA }], [0, { [_eQN]: `ClientToken`
+  , [_xN]: _cT }]]
+];
+export var CreateVirtualEdgeNetworkGatewayRouteTableRequest$: StaticStructureSchema = [3, n0, _CVENGRTR,
+  0,
+  [_VENGI, _CT, _ATdd, _DR, _TS],
+  [0, [0, 4], 0, 2, [() => TagSpecificationList, { [_xN]: _TSa }]], 1
+];
+export var CreateVirtualEdgeNetworkGatewayRouteTableResult$: StaticStructureSchema = [3, n0, _CVENGRTRr,
+  0,
+  [_VENGRT, _CT],
+  [[() => VirtualEdgeNetworkGatewayRouteTable$, { [_eQN]: `VirtualEdgeNetworkGatewayRouteTable`
+  , [_xN]: _vENGRT }], [0, { [_eQN]: `ClientToken`
+  , [_xN]: _cT }]]
+];
+export var CreateVirtualEdgeNetworkRouteServerPeerRequest$: StaticStructureSchema = [3, n0, _CVENRSPR,
+  0,
+  [_ASA, _BO, _SSIe, _CT, _DR, _IPAR, _IPARp, _TS, _RSE],
+  [1, () => VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest$, 0, [0, 4], 2, 0, 0, [() => TagSpecificationList, { [_xN]: _TSa }], 0], 3
+];
+export var CreateVirtualEdgeNetworkRouteServerPeerResult$: StaticStructureSchema = [3, n0, _CVENRSPRr,
+  0,
+  [_VENRSP, _CT],
+  [[() => VirtualEdgeNetworkRouteServerPeer$, { [_eQN]: `VirtualEdgeNetworkRouteServerPeer`
+  , [_xN]: _vENRSP }], [0, { [_eQN]: `ClientToken`
+  , [_xN]: _cT }]]
+];
 export var CreateVolumePermission$: StaticStructureSchema = [3, n0, _CVP,
   0,
   [_UI, _Gr],
@@ -12600,7 +12990,7 @@ export var CreateVpcEndpointConnectionNotificationResult$: StaticStructureSchema
 ];
 export var CreateVpcEndpointRequest$: StaticStructureSchema = [3, n0, _CVER,
   0,
-  [_VI, _DR, _VET, _SN, _PDo, _RTIo, _SI, _SGIe, _IAT, _DOn, _CT, _PDE, _TS, _SCu, _SNA, _RCA, _SRe],
+  [_VI, _DR, _VET, _SN, _PDo, _RTIo, _SI, _SGIe, _IAT, _DOn, _CT, _PDE, _TS, _SCu, _SNAe, _RCA, _SRe],
   [0, 2, 0, 0, 0, [() => VpcEndpointRouteTableIdList, { [_xN]: _RTI }], [() => VpcEndpointSubnetIdList, { [_xN]: _SIu }], [() => VpcEndpointSecurityGroupIdList, { [_xN]: _SGI }], 0, [() => DnsOptionsSpecification$, 0], 0, 2, [() => TagSpecificationList, { [_xN]: _TSa }], [() => SubnetConfigurationsList, { [_xN]: _SCub }], 0, 0, 0], 1
 ];
 export var CreateVpcEndpointResult$: StaticStructureSchema = [3, n0, _CVERr,
@@ -13423,6 +13813,41 @@ export var DeleteRouteTableRequest$: StaticStructureSchema = [3, n0, _DRTR,
   , [_xN]: _rTI }], [2, { [_eQN]: `DryRun`
   , [_xN]: _dR }]], 1
 ];
+export var DeleteSecondaryNetworkAclAssociationRequest$: StaticStructureSchema = [3, n0, _DSNAAR,
+  0,
+  [_SNAAI, _CT, _DR],
+  [0, [0, 4], 2], 1
+];
+export var DeleteSecondaryNetworkAclAssociationResult$: StaticStructureSchema = [3, n0, _DSNAARe,
+  0,
+  [_SNAA, _CT],
+  [[() => SecondaryNetworkAclAssociation$, { [_eQN]: `SecondaryNetworkAclAssociation`
+  , [_xN]: _sNAA }], [0, { [_eQN]: `ClientToken`
+  , [_xN]: _cT }]]
+];
+export var DeleteSecondaryNetworkAclEntriesRequest$: StaticStructureSchema = [3, n0, _DSNAER,
+  0,
+  [_SNAI, _DR, _Ent],
+  [0, 2, [() => SecondaryNetworkAclEntryKeyRequestList, { [_xN]: _Entr }]], 1
+];
+export var DeleteSecondaryNetworkAclEntriesResult$: StaticStructureSchema = [3, n0, _DSNAERe,
+  0,
+  [_SNAE],
+  [[() => SecondaryNetworkAclEntryList, { [_eQN]: `SecondaryNetworkAclEntrySet`
+  , [_xN]: _sNAES }]]
+];
+export var DeleteSecondaryNetworkAclRequest$: StaticStructureSchema = [3, n0, _DSNAR,
+  0,
+  [_SNAI, _CT, _DR],
+  [0, [0, 4], 2], 1
+];
+export var DeleteSecondaryNetworkAclResult$: StaticStructureSchema = [3, n0, _DSNARe,
+  0,
+  [_SNA, _CT],
+  [[() => SecondaryNetworkAcl$, { [_eQN]: `SecondaryNetworkAcl`
+  , [_xN]: _sNA }], [0, { [_eQN]: `ClientToken`
+  , [_xN]: _cT }]]
+];
 export var DeleteSecondaryNetworkRequest$: StaticStructureSchema = [3, n0, _DSNR,
   0,
   [_SNI, _CT, _DR],
@@ -13768,6 +14193,76 @@ export var DeleteVerifiedAccessTrustProviderResult$: StaticStructureSchema = [3,
   [[() => VerifiedAccessTrustProvider$, { [_eQN]: `VerifiedAccessTrustProvider`
   , [_xN]: _vATP }]]
 ];
+export var DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest$: StaticStructureSchema = [3, n0, _DVENGAAR,
+  0,
+  [_VENGI, _DR, _ICBp, _ICB],
+  [0, 2, 0, 0], 1
+];
+export var DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult$: StaticStructureSchema = [3, n0, _DVENGAARe,
+  0,
+  [_VENGAA],
+  [[() => VirtualEdgeNetworkGatewayAllowedAdvertisement$, { [_eQN]: `VirtualEdgeNetworkGatewayAllowedAdvertisement`
+  , [_xN]: _vENGAA }]]
+];
+export var DeleteVirtualEdgeNetworkGatewayRequest$: StaticStructureSchema = [3, n0, _DVENGR,
+  0,
+  [_VENGI, _CT, _DR],
+  [0, [0, 4], 2], 1
+];
+export var DeleteVirtualEdgeNetworkGatewayResult$: StaticStructureSchema = [3, n0, _DVENGRe,
+  0,
+  [_VENG, _CT],
+  [[() => VirtualEdgeNetworkGateway$, { [_eQN]: `VirtualEdgeNetworkGateway`
+  , [_xN]: _vENG }], [0, { [_eQN]: `ClientToken`
+  , [_xN]: _cT }]]
+];
+export var DeleteVirtualEdgeNetworkGatewayRoutesRequest$: StaticStructureSchema = [3, n0, _DVENGRR,
+  0,
+  [_VENGRTI, _DR, _IDCB, _IDCBp],
+  [0, 2, [() => VirtualEdgeNetworkGatewayDestinationCidrBlockList, { [_xN]: _IDCBpv }], [() => VirtualEdgeNetworkGatewayDestinationCidrBlockList, { [_xN]: _IDCBpve }]], 1
+];
+export var DeleteVirtualEdgeNetworkGatewayRoutesResult$: StaticStructureSchema = [3, n0, _DVENGRRe,
+  0,
+  [_VENGR],
+  [[() => VirtualEdgeNetworkGatewayRouteList, { [_eQN]: `VirtualEdgeNetworkGatewayRouteSet`
+  , [_xN]: _vENGRS }]]
+];
+export var DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest$: StaticStructureSchema = [3, n0, _DVENGRTAR,
+  0,
+  [_VENGRTAI, _CT, _DR],
+  [0, [0, 4], 2], 1
+];
+export var DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult$: StaticStructureSchema = [3, n0, _DVENGRTARe,
+  0,
+  [_VENGRTA, _CT],
+  [[() => VirtualEdgeNetworkGatewayRouteTableAssociation$, { [_eQN]: `VirtualEdgeNetworkGatewayRouteTableAssociation`
+  , [_xN]: _vENGRTA }], [0, { [_eQN]: `ClientToken`
+  , [_xN]: _cT }]]
+];
+export var DeleteVirtualEdgeNetworkGatewayRouteTableRequest$: StaticStructureSchema = [3, n0, _DVENGRTR,
+  0,
+  [_VENGRTI, _CT, _DR],
+  [0, [0, 4], 2], 1
+];
+export var DeleteVirtualEdgeNetworkGatewayRouteTableResult$: StaticStructureSchema = [3, n0, _DVENGRTRe,
+  0,
+  [_VENGRT, _CT],
+  [[() => VirtualEdgeNetworkGatewayRouteTable$, { [_eQN]: `VirtualEdgeNetworkGatewayRouteTable`
+  , [_xN]: _vENGRT }], [0, { [_eQN]: `ClientToken`
+  , [_xN]: _cT }]]
+];
+export var DeleteVirtualEdgeNetworkRouteServerPeerRequest$: StaticStructureSchema = [3, n0, _DVENRSPR,
+  0,
+  [_VENRSPI, _CT, _DR],
+  [0, [0, 4], 2], 1
+];
+export var DeleteVirtualEdgeNetworkRouteServerPeerResult$: StaticStructureSchema = [3, n0, _DVENRSPRe,
+  0,
+  [_VENRSP, _CT],
+  [[() => VirtualEdgeNetworkRouteServerPeer$, { [_eQN]: `VirtualEdgeNetworkRouteServerPeer`
+  , [_xN]: _vENRSP }], [0, { [_eQN]: `ClientToken`
+  , [_xN]: _cT }]]
+];
 export var DeleteVolumeRequest$: StaticStructureSchema = [3, n0, _DVR,
   0,
   [_VIo, _DR],
@@ -14038,7 +14533,7 @@ export var DescribeAddressTransfersRequest$: StaticStructureSchema = [3, n0, _DA
 ];
 export var DescribeAddressTransfersResult$: StaticStructureSchema = [3, n0, _DATRe,
   0,
-  [_ATdd, _NTe],
+  [_ATddr, _NTe],
   [[() => AddressTransferList, { [_eQN]: `AddressTransferSet`
   , [_xN]: _aTSd }], [0, { [_eQN]: `NextToken`
   , [_xN]: _nTe }]]
@@ -15665,6 +16160,42 @@ export var DescribeSecondaryInterfacesResult$: StaticStructureSchema = [3, n0, _
   , [_xN]: _sISe }], [0, { [_eQN]: `NextToken`
   , [_xN]: _nTe }]]
 ];
+export var DescribeSecondaryNetworkAclAssociationsRequest$: StaticStructureSchema = [3, n0, _DSNAARes,
+  0,
+  [_DR, _Fi, _MR, _NTe, _SNAAIe],
+  [2, [() => FilterList, { [_xN]: _Fil }], 1, 0, [() => SecondaryNetworkAclAssociationIdList, { [_xN]: _SNAAI }]]
+];
+export var DescribeSecondaryNetworkAclAssociationsResult$: StaticStructureSchema = [3, n0, _DSNAAResc,
+  0,
+  [_SNAAe, _NTe],
+  [[() => SecondaryNetworkAclAssociationList, { [_eQN]: `SecondaryNetworkAclAssociationSet`
+  , [_xN]: _sNAAS }], [0, { [_eQN]: `NextToken`
+  , [_xN]: _nTe }]]
+];
+export var DescribeSecondaryNetworkAclEntriesRequest$: StaticStructureSchema = [3, n0, _DSNAERes,
+  0,
+  [_DR, _Fi, _MR, _NTe],
+  [2, [() => FilterList, { [_xN]: _Fil }], 1, 0]
+];
+export var DescribeSecondaryNetworkAclEntriesResult$: StaticStructureSchema = [3, n0, _DSNAEResc,
+  0,
+  [_SNAE, _NTe],
+  [[() => SecondaryNetworkAclEntryList, { [_eQN]: `SecondaryNetworkAclEntrySet`
+  , [_xN]: _sNAES }], [0, { [_eQN]: `NextToken`
+  , [_xN]: _nTe }]]
+];
+export var DescribeSecondaryNetworkAclsRequest$: StaticStructureSchema = [3, n0, _DSNARes,
+  0,
+  [_DR, _Fi, _MR, _NTe, _SNAIe],
+  [2, [() => FilterList, { [_xN]: _Fil }], 1, 0, [() => SecondaryNetworkAclIdList, { [_xN]: _SNAI }]]
+];
+export var DescribeSecondaryNetworkAclsResult$: StaticStructureSchema = [3, n0, _DSNAResc,
+  0,
+  [_SNAec, _NTe],
+  [[() => SecondaryNetworkAclList, { [_eQN]: `SecondaryNetworkAclSet`
+  , [_xN]: _sNAS }], [0, { [_eQN]: `NextToken`
+  , [_xN]: _nTe }]]
+];
 export var DescribeSecondaryNetworksRequest$: StaticStructureSchema = [3, n0, _DSNRes,
   0,
   [_DR, _Fi, _MR, _NTe, _SNIe],
@@ -15992,9 +16523,9 @@ export var DescribeTransitGatewayAttachmentsRequest$: StaticStructureSchema = [3
 ];
 export var DescribeTransitGatewayAttachmentsResult$: StaticStructureSchema = [3, n0, _DTGARe,
   0,
-  [_TGAr, _NTe],
+  [_TGAra, _NTe],
   [[() => TransitGatewayAttachmentList, { [_eQN]: `TransitGatewayAttachments`
-  , [_xN]: _tGA }], [0, { [_eQN]: `NextToken`
+  , [_xN]: _tGAr }], [0, { [_eQN]: `NextToken`
   , [_xN]: _nTe }]]
 ];
 export var DescribeTransitGatewayConnectPeersRequest$: StaticStructureSchema = [3, n0, _DTGCPRes,
@@ -16201,6 +16732,102 @@ export var DescribeVerifiedAccessTrustProvidersResult$: StaticStructureSchema = 
   , [_xN]: _vATPS }], [0, { [_eQN]: `NextToken`
   , [_xN]: _nTe }]]
 ];
+export var DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest$: StaticStructureSchema = [3, n0, _DVENGAARes,
+  0,
+  [_DR, _Fi, _MR, _NTe],
+  [2, [() => FilterList, { [_xN]: _Fil }], 1, 0]
+];
+export var DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult$: StaticStructureSchema = [3, n0, _DVENGAAResc,
+  0,
+  [_VENGAAi, _NTe],
+  [[() => VirtualEdgeNetworkGatewayAllowedAdvertisementList, { [_eQN]: `VirtualEdgeNetworkGatewayAllowedAdvertisementSet`
+  , [_xN]: _vENGAAS }], [0, { [_eQN]: `NextToken`
+  , [_xN]: _nTe }]]
+];
+export var DescribeVirtualEdgeNetworkGatewayRoutesRequest$: StaticStructureSchema = [3, n0, _DVENGRRes,
+  0,
+  [_DR, _Fi, _MR, _NTe],
+  [2, [() => FilterList, { [_xN]: _Fil }], 1, 0]
+];
+export var DescribeVirtualEdgeNetworkGatewayRoutesResult$: StaticStructureSchema = [3, n0, _DVENGRResc,
+  0,
+  [_VENGR, _NTe],
+  [[() => VirtualEdgeNetworkGatewayRouteList, { [_eQN]: `VirtualEdgeNetworkGatewayRouteSet`
+  , [_xN]: _vENGRS }], [0, { [_eQN]: `NextToken`
+  , [_xN]: _nTe }]]
+];
+export var DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest$: StaticStructureSchema = [3, n0, _DVENGRTARes,
+  0,
+  [_VENGRTAIi, _DR, _Fi, _MR, _NTe],
+  [[() => VirtualEdgeNetworkGatewayRouteTableAssociationIdList, { [_xN]: _VENGRTAI }], 2, [() => FilterList, { [_xN]: _Fil }], 1, 0]
+];
+export var DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult$: StaticStructureSchema = [3, n0, _DVENGRTAResc,
+  0,
+  [_VENGRTAi, _NTe],
+  [[() => VirtualEdgeNetworkGatewayRouteTableAssociationList, { [_eQN]: `VirtualEdgeNetworkGatewayRouteTableAssociationSet`
+  , [_xN]: _vENGRTAS }], [0, { [_eQN]: `NextToken`
+  , [_xN]: _nTe }]]
+];
+export var DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest$: StaticStructureSchema = [3, n0, _DVENGRTFR,
+  0,
+  [_VENGRTI, _DR, _Fi, _MR, _NTe],
+  [0, 2, [() => FilterList, { [_xN]: _Fil }], 1, 0], 1
+];
+export var DescribeVirtualEdgeNetworkGatewayRouteTableFibResult$: StaticStructureSchema = [3, n0, _DVENGRTFRe,
+  0,
+  [_VENGR, _NTe],
+  [[() => VirtualEdgeNetworkGatewayRouteFibEntryList, { [_eQN]: `VirtualEdgeNetworkGatewayRouteSet`
+  , [_xN]: _vENGRS }], [0, { [_eQN]: `NextToken`
+  , [_xN]: _nTe }]]
+];
+export var DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest$: StaticStructureSchema = [3, n0, _DVENGRTRR,
+  0,
+  [_VENGRTI, _DR, _Fi, _MR, _NTe],
+  [0, 2, [() => FilterList, { [_xN]: _Fil }], 1, 0], 1
+];
+export var DescribeVirtualEdgeNetworkGatewayRouteTableRibResult$: StaticStructureSchema = [3, n0, _DVENGRTRRe,
+  0,
+  [_VENGR, _NTe],
+  [[() => VirtualEdgeNetworkGatewayRouteRibEntryList, { [_eQN]: `VirtualEdgeNetworkGatewayRouteSet`
+  , [_xN]: _vENGRS }], [0, { [_eQN]: `NextToken`
+  , [_xN]: _nTe }]]
+];
+export var DescribeVirtualEdgeNetworkGatewayRouteTablesRequest$: StaticStructureSchema = [3, n0, _DVENGRTRes,
+  0,
+  [_VENGRTIi, _DR, _Fi, _MR, _NTe],
+  [[() => VirtualEdgeNetworkGatewayRouteTableIdList, { [_xN]: _VENGRTI }], 2, [() => FilterList, { [_xN]: _Fil }], 1, 0]
+];
+export var DescribeVirtualEdgeNetworkGatewayRouteTablesResult$: StaticStructureSchema = [3, n0, _DVENGRTResc,
+  0,
+  [_VENGRTi, _NTe],
+  [[() => VirtualEdgeNetworkGatewayRouteTableList, { [_eQN]: `VirtualEdgeNetworkGatewayRouteTableSet`
+  , [_xN]: _vENGRTS }], [0, { [_eQN]: `NextToken`
+  , [_xN]: _nTe }]]
+];
+export var DescribeVirtualEdgeNetworkGatewaysRequest$: StaticStructureSchema = [3, n0, _DVENGRes,
+  0,
+  [_VENGIi, _DR, _Fi, _MR, _NTe],
+  [[() => VirtualEdgeNetworkGatewayIdList, { [_xN]: _VENGI }], 2, [() => FilterList, { [_xN]: _Fil }], 1, 0]
+];
+export var DescribeVirtualEdgeNetworkGatewaysResult$: StaticStructureSchema = [3, n0, _DVENGResc,
+  0,
+  [_VENGi, _NTe],
+  [[() => VirtualEdgeNetworkGatewayList, { [_eQN]: `VirtualEdgeNetworkGatewaySet`
+  , [_xN]: _vENGS }], [0, { [_eQN]: `NextToken`
+  , [_xN]: _nTe }]]
+];
+export var DescribeVirtualEdgeNetworkRouteServerPeersRequest$: StaticStructureSchema = [3, n0, _DVENRSPRes,
+  0,
+  [_VENRSPIi, _DR, _Fi, _MR, _NTe],
+  [[() => VirtualEdgeNetworkRouteServerPeerIdList, { [_xN]: _VENRSPI }], 2, [() => FilterList, { [_xN]: _Fil }], 1, 0]
+];
+export var DescribeVirtualEdgeNetworkRouteServerPeersResult$: StaticStructureSchema = [3, n0, _DVENRSPResc,
+  0,
+  [_VENRSPi, _NTe],
+  [[() => VirtualEdgeNetworkRouteServerPeerList, { [_eQN]: `VirtualEdgeNetworkRouteServerPeerSet`
+  , [_xN]: _vENRSPS }], [0, { [_eQN]: `NextToken`
+  , [_xN]: _nTe }]]
+];
 export var DescribeVolumeAttributeRequest$: StaticStructureSchema = [3, n0, _DVAR,
   0,
   [_At, _VIo, _DR],
@@ -16222,7 +16849,7 @@ export var DescribeVolumesModificationsRequest$: StaticStructureSchema = [3, n0,
 ];
 export var DescribeVolumesModificationsResult$: StaticStructureSchema = [3, n0, _DVMRe,
   0,
-  [_NTe, _VM],
+  [_NTe, _VMo],
   [[0, { [_eQN]: `NextToken`
   , [_xN]: _nTe }], [() => VolumeModificationList, { [_eQN]: `VolumeModificationSet`
   , [_xN]: _vMS }]]
@@ -17742,7 +18369,7 @@ export var EventInformation$: StaticStructureSchema = [3, n0, _EIv,
 ];
 export var Explanation$: StaticStructureSchema = [3, n0, _Ex,
   0,
-  [_Ac, _ARcl, _A, _Add, _ATtta, _AZv, _AZIv, _Cid, _C, _CGu, _D, _DVe, _Di, _ECx, _IRT, _IG, _LBAo, _CLBL, _LBLP, _LBT, _LBTG, _LBTGo, _LBTP, _ELBL, _MCi, _NG, _NIe, _PF, _VPC, _Po, _PRor, _PL, _Prot, _RTR, _RTo, _SGec, _SGRe, _SGe, _SVo, _St, _Su, _SRT, _Vp, _VE, _VCp, _VG, _TG, _TGRT, _TGRTR, _TGPT, _TGPTE, _TGAra, _CAo, _CRo, _FSRi, _FSRir],
+  [_Ac, _ARcl, _A, _Add, _ATtta, _AZv, _AZIv, _Cid, _C, _CGu, _D, _DVe, _Di, _ECx, _IRT, _IG, _LBAo, _CLBL, _LBLP, _LBT, _LBTG, _LBTGo, _LBTP, _ELBL, _MCi, _NG, _NIe, _PF, _VPC, _Po, _PRor, _PL, _Prot, _RTR, _RTo, _SGec, _SGRe, _SGe, _SVo, _St, _Su, _SRT, _Vp, _VE, _VCp, _VG, _TG, _TGRT, _TGRTR, _TGPT, _TGPTE, _TGA, _CAo, _CRo, _FSRi, _FSRir],
   [[() => AnalysisComponent$, { [_eQN]: `Acl`
   , [_xN]: _ac }], [() => AnalysisAclRule$, { [_eQN]: `AclRule`
   , [_xN]: _aRc }], [0, { [_eQN]: `Address`
@@ -17795,7 +18422,7 @@ export var Explanation$: StaticStructureSchema = [3, n0, _Ex,
   , [_xN]: _tGRTR }], [() => AnalysisComponent$, { [_eQN]: `TransitGatewayPolicyTable`
   , [_xN]: _tGPT }], [() => AnalysisTransitGatewayPolicyTableEntry$, { [_eQN]: `TransitGatewayPolicyTableEntry`
   , [_xN]: _tGPTE }], [() => AnalysisComponent$, { [_eQN]: `TransitGatewayAttachment`
-  , [_xN]: _tGAr }], [0, { [_eQN]: `ComponentAccount`
+  , [_xN]: _tGA }], [0, { [_eQN]: `ComponentAccount`
   , [_xN]: _cAo }], [0, { [_eQN]: `ComponentRegion`
   , [_xN]: _cRo }], [() => FirewallStatelessRule$, { [_eQN]: `FirewallStatelessRule`
   , [_xN]: _fSR }], [() => FirewallStatefulRule$, { [_eQN]: `FirewallStatefulRule`
@@ -20462,7 +21089,7 @@ export var InstanceRequirementsWithMetadataRequest$: StaticStructureSchema = [3,
 ];
 export var InstanceSecondaryInterface$: StaticStructureSchema = [3, n0, _ISIn,
   0,
-  [_Att, _MAa, _SIIec, _OI, _PIAri, _SDC, _Sta, _SSIe, _SNI, _ITnt],
+  [_Att, _MAa, _SIIec, _OI, _PIAri, _SDC, _Sta, _SSIe, _SNI, _ITnt, _IA, _VM],
   [[() => InstanceSecondaryInterfaceAttachment$, { [_eQN]: `Attachment`
   , [_xN]: _at }], [0, { [_eQN]: `MacAddress`
   , [_xN]: _mAa }], [0, { [_eQN]: `SecondaryInterfaceId`
@@ -20473,18 +21100,32 @@ export var InstanceSecondaryInterface$: StaticStructureSchema = [3, n0, _ISIn,
   , [_xN]: _sta }], [0, { [_eQN]: `SecondarySubnetId`
   , [_xN]: _sSI }], [0, { [_eQN]: `SecondaryNetworkId`
   , [_xN]: _sNI }], [0, { [_eQN]: `InterfaceType`
-  , [_xN]: _iTnt }]]
+  , [_xN]: _iTnt }], [() => InstanceSecondaryInterfaceIpv6AddressList, { [_eQN]: `Ipv6AddressSet`
+  , [_xN]: _iASpv }], [0, { [_eQN]: `VlanMode`
+  , [_xN]: _vM }]]
 ];
 export var InstanceSecondaryInterfaceAttachment$: StaticStructureSchema = [3, n0, _ISIA,
   0,
-  [_ATtt, _AItt, _DOT, _DI, _Sta, _NCI],
+  [_ATtt, _AItt, _DOT, _DI, _Sta, _NCI, _EQC],
   [[4, { [_eQN]: `AttachTime`
   , [_xN]: _aTt }], [0, { [_eQN]: `AttachmentId`
   , [_xN]: _aIt }], [2, { [_eQN]: `DeleteOnTermination`
   , [_xN]: _dOT }], [1, { [_eQN]: `DeviceIndex`
   , [_xN]: _dI }], [0, { [_eQN]: `Status`
   , [_xN]: _sta }], [1, { [_eQN]: `NetworkCardIndex`
-  , [_xN]: _nCI }]]
+  , [_xN]: _nCI }], [1, { [_eQN]: `EnaQueueCount`
+  , [_xN]: _eQC }]]
+];
+export var InstanceSecondaryInterfaceIpv6Address$: StaticStructureSchema = [3, n0, _ISIIA,
+  0,
+  [_IApv],
+  [[0, { [_eQN]: `Ipv6Address`
+  , [_xN]: _iApv }]]
+];
+export var InstanceSecondaryInterfaceIpv6AddressRequest$: StaticStructureSchema = [3, n0, _ISIIAR,
+  0,
+  [_IApv],
+  [0]
 ];
 export var InstanceSecondaryInterfacePrivateIpAddress$: StaticStructureSchema = [3, n0, _ISIPIA,
   0,
@@ -20499,8 +21140,8 @@ export var InstanceSecondaryInterfacePrivateIpAddressRequest$: StaticStructureSc
 ];
 export var InstanceSecondaryInterfaceSpecificationRequest$: StaticStructureSchema = [3, n0, _ISISR,
   0,
-  [_DOT, _DI, _PIAri, _PIAC, _SSIe, _ITnt, _NCI],
-  [2, 1, [() => InstanceSecondaryInterfacePrivateIpAddressListRequest, { [_xN]: _PIAr }], 1, 0, 0, 1]
+  [_DOT, _DI, _PIAri, _PIAC, _IA, _IAC, _SSIe, _ITnt, _NCI, _EQC, _VM],
+  [2, 1, [() => InstanceSecondaryInterfacePrivateIpAddressListRequest, { [_xN]: _PIAr }], 1, [() => InstanceSecondaryInterfaceIpv6AddressListRequest, { [_xN]: _IApv }], 1, 0, 0, 1, 1, 0]
 ];
 export var InstanceSpecification$: StaticStructureSchema = [3, n0, _ISns,
   0,
@@ -20765,7 +21406,7 @@ export var IpamDiscoveredAccount$: StaticStructureSchema = [3, n0, _IDAp,
 ];
 export var IpamDiscoveredPublicAddress$: StaticStructureSchema = [3, n0, _IDPAp,
   0,
-  [_IRDI, _ARd, _A, _AOI, _AAId, _ASss, _ATddr, _Se, _SRerv, _VI, _SIu, _PIPI, _NII, _NID, _II, _T, _NBG, _SGe, _STam],
+  [_IRDI, _ARd, _A, _AOI, _AAId, _ASss, _ATdd, _Se, _SRerv, _VI, _SIu, _PIPI, _NII, _NID, _II, _T, _NBG, _SGe, _STam],
   [[0, { [_eQN]: `IpamResourceDiscoveryId`
   , [_xN]: _iRDI }], [0, { [_eQN]: `AddressRegion`
   , [_xN]: _aRd }], [0, { [_eQN]: `Address`
@@ -20901,7 +21542,7 @@ export var IpamPolicy$: StaticStructureSchema = [3, n0, _IPpa,
   , [_xN]: _tS }], [0, { [_eQN]: `IpamId`
   , [_xN]: _iIp }]]
 ];
-export var IpamPolicyAllocationRule$: StaticStructureSchema = [3, n0, _IPAR,
+export var IpamPolicyAllocationRule$: StaticStructureSchema = [3, n0, _IPARpa,
   0,
   [_SIPI],
   [[0, { [_eQN]: `SourceIpamPoolId`
@@ -21612,7 +22253,7 @@ export var LaunchTemplateInstanceNetworkInterfaceSpecificationRequest$: StaticSt
 ];
 export var LaunchTemplateInstanceSecondaryInterfaceSpecification$: StaticStructureSchema = [3, n0, _LTISIS,
   0,
-  [_DOT, _DI, _PIAri, _PIAC, _SSIe, _ITnt, _NCI],
+  [_DOT, _DI, _PIAri, _PIAC, _SSIe, _ITnt, _NCI, _IA, _IAC, _EQC, _VM],
   [[2, { [_eQN]: `DeleteOnTermination`
   , [_xN]: _dOT }], [1, { [_eQN]: `DeviceIndex`
   , [_xN]: _dI }], [() => SecondaryInterfacePrivateIpAddressSpecificationList, { [_eQN]: `PrivateIpAddressesSet`
@@ -21620,12 +22261,16 @@ export var LaunchTemplateInstanceSecondaryInterfaceSpecification$: StaticStructu
   , [_xN]: _pIAC }], [0, { [_eQN]: `SecondarySubnetId`
   , [_xN]: _sSI }], [0, { [_eQN]: `InterfaceType`
   , [_xN]: _iTnt }], [1, { [_eQN]: `NetworkCardIndex`
-  , [_xN]: _nCI }]]
+  , [_xN]: _nCI }], [() => LaunchTemplateSecondaryInterfaceIpv6AddressList, { [_eQN]: `Ipv6AddressSet`
+  , [_xN]: _iASpv }], [1, { [_eQN]: `Ipv6AddressCount`
+  , [_xN]: _iAC }], [1, { [_eQN]: `EnaQueueCount`
+  , [_xN]: _eQC }], [0, { [_eQN]: `VlanMode`
+  , [_xN]: _vM }]]
 ];
 export var LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest$: StaticStructureSchema = [3, n0, _LTISISR,
   0,
-  [_DOT, _DI, _PIAri, _PIAC, _SSIe, _ITnt, _NCI],
-  [2, 1, [() => SecondaryInterfacePrivateIpAddressSpecificationListRequest, { [_xN]: _PIAr }], 1, 0, 0, 1]
+  [_DOT, _DI, _PIAri, _PIAC, _SSIe, _ITnt, _NCI, _IA, _IAC, _EQC, _VM],
+  [2, 1, [() => SecondaryInterfacePrivateIpAddressSpecificationListRequest, { [_xN]: _PIAr }], 1, 0, 0, 1, [() => LaunchTemplateSecondaryInterfaceIpv6AddressListRequest, { [_xN]: _IApv }], 1, 1, 0]
 ];
 export var LaunchTemplateLicenseConfiguration$: StaticStructureSchema = [3, n0, _LTLC,
   0,
@@ -21694,6 +22339,17 @@ export var LaunchTemplatePrivateDnsNameOptionsRequest$: StaticStructureSchema = 
   0,
   [_HTo, _ERNDAR, _ERNDAAAAR],
   [0, 2, 2]
+];
+export var LaunchTemplateSecondaryInterfaceIpv6Address$: StaticStructureSchema = [3, n0, _LTSIIA,
+  0,
+  [_IApv],
+  [[0, { [_eQN]: `Ipv6Address`
+  , [_xN]: _iApv }]]
+];
+export var LaunchTemplateSecondaryInterfaceIpv6AddressRequest$: StaticStructureSchema = [3, n0, _LTSIIAR,
+  0,
+  [_IApv],
+  [0]
 ];
 export var LaunchTemplatesMonitoring$: StaticStructureSchema = [3, n0, _LTM,
   0,
@@ -23005,9 +23661,9 @@ export var ModifyVolumeRequest$: StaticStructureSchema = [3, n0, _MVR,
 ];
 export var ModifyVolumeResult$: StaticStructureSchema = [3, n0, _MVRo,
   0,
-  [_VMo],
+  [_VMol],
   [[() => VolumeModification$, { [_eQN]: `VolumeModification`
-  , [_xN]: _vM }]]
+  , [_xN]: _vMo }]]
 ];
 export var ModifyVpcAttributeRequest$: StaticStructureSchema = [3, n0, _MVARo,
   0,
@@ -24415,6 +25071,17 @@ export var RejectTransitGatewayPeeringAttachmentResult$: StaticStructureSchema =
   [[() => TransitGatewayPeeringAttachment$, { [_eQN]: `TransitGatewayPeeringAttachment`
   , [_xN]: _tGPA }]]
 ];
+export var RejectTransitGatewaySseConnectAttachmentRequest$: StaticStructureSchema = [3, n0, _RTGSCAR,
+  0,
+  [_TGAI, _DR],
+  [0, 2], 1
+];
+export var RejectTransitGatewaySseConnectAttachmentResult$: StaticStructureSchema = [3, n0, _RTGSCARe,
+  0,
+  [_TGA],
+  [[() => TransitGatewayAttachment$, { [_eQN]: `TransitGatewayAttachment`
+  , [_xN]: _tGA }]]
+];
 export var RejectTransitGatewayVpcAttachmentRequest$: StaticStructureSchema = [3, n0, _RTGVAR,
   0,
   [_TGAI, _DR],
@@ -25528,7 +26195,7 @@ export var SearchTransitGatewayRoutesResult$: StaticStructureSchema = [3, n0, _S
 ];
 export var SecondaryInterface$: StaticStructureSchema = [3, n0, _SIeco,
   0,
-  [_AZ, _AZI, _Att, _MAa, _OI, _PIAriv, _SIIec, _SIAe, _SITe, _SSIe, _SNI, _SNT, _SDC, _Sta, _T],
+  [_AZ, _AZI, _Att, _MAa, _OI, _PIAriv, _SIIec, _SIAe, _SITe, _SSIe, _SNI, _SNT, _SDC, _Sta, _T, _IA, _VM],
   [[0, { [_eQN]: `AvailabilityZone`
   , [_xN]: _aZ }], [0, { [_eQN]: `AvailabilityZoneId`
   , [_xN]: _aZI }], [() => SecondaryInterfaceAttachment$, { [_eQN]: `Attachment`
@@ -25544,16 +26211,19 @@ export var SecondaryInterface$: StaticStructureSchema = [3, n0, _SIeco,
   , [_xN]: _sNT }], [2, { [_eQN]: `SourceDestCheck`
   , [_xN]: _sDC }], [0, { [_eQN]: `Status`
   , [_xN]: _sta }], [() => TagList, { [_eQN]: `TagSet`
-  , [_xN]: _tS }]]
+  , [_xN]: _tS }], [() => SecondaryInterfaceIpv6AddressList, { [_eQN]: `Ipv6AddressSet`
+  , [_xN]: _iASpv }], [0, { [_eQN]: `VlanMode`
+  , [_xN]: _vM }]]
 ];
 export var SecondaryInterfaceAttachment$: StaticStructureSchema = [3, n0, _SIAec,
   0,
-  [_AItt, _ATtt, _DOT, _DI, _II, _IOIn, _NCI, _Sta],
+  [_AItt, _ATtt, _DOT, _DI, _EQC, _II, _IOIn, _NCI, _Sta],
   [[0, { [_eQN]: `AttachmentId`
   , [_xN]: _aIt }], [4, { [_eQN]: `AttachTime`
   , [_xN]: _aTt }], [2, { [_eQN]: `DeleteOnTermination`
   , [_xN]: _dOT }], [1, { [_eQN]: `DeviceIndex`
-  , [_xN]: _dI }], [0, { [_eQN]: `InstanceId`
+  , [_xN]: _dI }], [1, { [_eQN]: `EnaQueueCount`
+  , [_xN]: _eQC }], [0, { [_eQN]: `InstanceId`
   , [_xN]: _iI }], [0, { [_eQN]: `InstanceOwnerId`
   , [_xN]: _iOIn }], [1, { [_eQN]: `NetworkCardIndex`
   , [_xN]: _nCI }], [0, { [_eQN]: `Status`
@@ -25564,6 +26234,12 @@ export var SecondaryInterfaceIpv4Address$: StaticStructureSchema = [3, n0, _SIIA
   [_PIAr],
   [[0, { [_eQN]: `PrivateIpAddress`
   , [_xN]: _pIAr }]]
+];
+export var SecondaryInterfaceIpv6Address$: StaticStructureSchema = [3, n0, _SIIAec,
+  0,
+  [_IApv],
+  [[0, { [_eQN]: `Ipv6Address`
+  , [_xN]: _iApv }]]
 ];
 export var SecondaryInterfacePrivateIpAddressSpecification$: StaticStructureSchema = [3, n0, _SIPIAS,
   0,
@@ -25578,16 +26254,99 @@ export var SecondaryInterfacePrivateIpAddressSpecificationRequest$: StaticStruct
 ];
 export var SecondaryNetwork$: StaticStructureSchema = [3, n0, _SNe,
   0,
-  [_SNI, _SNAe, _OI, _Ty, _St, _SRt, _ICBAp, _T],
+  [_SNI, _SNAeco, _OI, _Ty, _VM, _St, _SRt, _ICBAp, _T, _AZ, _AZI, _DNV],
   [[0, { [_eQN]: `SecondaryNetworkId`
   , [_xN]: _sNI }], [0, { [_eQN]: `SecondaryNetworkArn`
-  , [_xN]: _sNA }], [0, { [_eQN]: `OwnerId`
+  , [_xN]: _sNAe }], [0, { [_eQN]: `OwnerId`
   , [_xN]: _oI }], [0, { [_eQN]: `Type`
-  , [_xN]: _ty }], [0, { [_eQN]: `State`
+  , [_xN]: _ty }], [0, { [_eQN]: `VlanMode`
+  , [_xN]: _vM }], [0, { [_eQN]: `State`
   , [_xN]: _st }], [0, { [_eQN]: `StateReason`
   , [_xN]: _sRt }], [() => SecondaryNetworkIpv4CidrBlockAssociationList, { [_eQN]: `Ipv4CidrBlockAssociationSet`
   , [_xN]: _iCBAS }], [() => TagList, { [_eQN]: `TagSet`
+  , [_xN]: _tS }], [0, { [_eQN]: `AvailabilityZone`
+  , [_xN]: _aZ }], [0, { [_eQN]: `AvailabilityZoneId`
+  , [_xN]: _aZI }], [1, { [_eQN]: `DefaultNativeVlan`
+  , [_xN]: _dNV }]]
+];
+export var SecondaryNetworkAcl$: StaticStructureSchema = [3, n0, _SNA,
+  0,
+  [_SNAI, _SNAAec, _SNI, _OI, _AZI, _AZ, _ATdd, _St, _SRt, _T],
+  [[0, { [_eQN]: `SecondaryNetworkAclId`
+  , [_xN]: _sNAI }], [0, { [_eQN]: `SecondaryNetworkAclArn`
+  , [_xN]: _sNAAe }], [0, { [_eQN]: `SecondaryNetworkId`
+  , [_xN]: _sNI }], [0, { [_eQN]: `OwnerId`
+  , [_xN]: _oI }], [0, { [_eQN]: `AvailabilityZoneId`
+  , [_xN]: _aZI }], [0, { [_eQN]: `AvailabilityZone`
+  , [_xN]: _aZ }], [0, { [_eQN]: `AddressType`
+  , [_xN]: _aTdd }], [0, { [_eQN]: `State`
+  , [_xN]: _st }], [0, { [_eQN]: `StateReason`
+  , [_xN]: _sRt }], [() => TagList, { [_eQN]: `TagSet`
   , [_xN]: _tS }]]
+];
+export var SecondaryNetworkAclAssociation$: StaticStructureSchema = [3, n0, _SNAA,
+  0,
+  [_SNAAI, _SNAAA, _SNAI, _SSIe, _OI, _AZI, _AZ, _St, _SRt, _T],
+  [[0, { [_eQN]: `SecondaryNetworkAclAssociationId`
+  , [_xN]: _sNAAI }], [0, { [_eQN]: `SecondaryNetworkAclAssociationArn`
+  , [_xN]: _sNAAA }], [0, { [_eQN]: `SecondaryNetworkAclId`
+  , [_xN]: _sNAI }], [0, { [_eQN]: `SecondarySubnetId`
+  , [_xN]: _sSI }], [0, { [_eQN]: `OwnerId`
+  , [_xN]: _oI }], [0, { [_eQN]: `AvailabilityZoneId`
+  , [_xN]: _aZI }], [0, { [_eQN]: `AvailabilityZone`
+  , [_xN]: _aZ }], [0, { [_eQN]: `State`
+  , [_xN]: _st }], [0, { [_eQN]: `StateReason`
+  , [_xN]: _sRt }], [() => TagList, { [_eQN]: `TagSet`
+  , [_xN]: _tS }]]
+];
+export var SecondaryNetworkAclEntry$: StaticStructureSchema = [3, n0, _SNAEe,
+  0,
+  [_SNAI, _RNu, _Pr, _PRo, _ITC, _ICBp, _ICB, _Di, _Acti, _OI],
+  [[0, { [_eQN]: `SecondaryNetworkAclId`
+  , [_xN]: _sNAI }], [1, { [_eQN]: `RuleNumber`
+  , [_xN]: _rN }], [1, { [_eQN]: `Protocol`
+  , [_xN]: _pr }], [() => SecondaryNetworkAclEntryPortRange$, { [_eQN]: `PortRange`
+  , [_xN]: _pRo }], [() => SecondaryNetworkAclEntryIcmpTypeCode$, { [_eQN]: `IcmpTypeCode`
+  , [_xN]: _iTC }], [0, { [_eQN]: `Ipv4CidrBlock`
+  , [_xN]: _iCBp }], [0, { [_eQN]: `Ipv6CidrBlock`
+  , [_xN]: _iCB }], [0, { [_eQN]: `Direction`
+  , [_xN]: _di }], [0, { [_eQN]: `Action`
+  , [_xN]: _acti }], [0, { [_eQN]: `OwnerId`
+  , [_xN]: _oI }]]
+];
+export var SecondaryNetworkAclEntryIcmpTypeCode$: StaticStructureSchema = [3, n0, _SNAEITC,
+  0,
+  [_Co, _Ty],
+  [[1, { [_eQN]: `Code`
+  , [_xN]: _co }], [1, { [_eQN]: `Type`
+  , [_xN]: _ty }]]
+];
+export var SecondaryNetworkAclEntryIcmpTypeCodeRequest$: StaticStructureSchema = [3, n0, _SNAEITCR,
+  0,
+  [_Co, _Ty],
+  [1, 1]
+];
+export var SecondaryNetworkAclEntryKeyRequest$: StaticStructureSchema = [3, n0, _SNAEKR,
+  0,
+  [_Di, _RNu],
+  [0, 1]
+];
+export var SecondaryNetworkAclEntryPortRange$: StaticStructureSchema = [3, n0, _SNAEPR,
+  0,
+  [_Fr, _To],
+  [[1, { [_eQN]: `From`
+  , [_xN]: _fr }], [1, { [_eQN]: `To`
+  , [_xN]: _to }]]
+];
+export var SecondaryNetworkAclEntryPortRangeRequest$: StaticStructureSchema = [3, n0, _SNAEPRR,
+  0,
+  [_Fr, _To],
+  [1, 1]
+];
+export var SecondaryNetworkAclEntryRequest$: StaticStructureSchema = [3, n0, _SNAER,
+  0,
+  [_Acti, _Di, _ITC, _ICBp, _ICB, _PRo, _Pr, _RNu],
+  [0, 0, () => SecondaryNetworkAclEntryIcmpTypeCodeRequest$, 0, 0, () => SecondaryNetworkAclEntryPortRangeRequest$, 1, 1]
 ];
 export var SecondaryNetworkIpv4CidrBlockAssociation$: StaticStructureSchema = [3, n0, _SNICBA,
   0,
@@ -25600,7 +26359,7 @@ export var SecondaryNetworkIpv4CidrBlockAssociation$: StaticStructureSchema = [3
 ];
 export var SecondarySubnet$: StaticStructureSchema = [3, n0, _SSe,
   0,
-  [_SSIe, _SSA, _SNI, _SNT, _OI, _AZI, _AZ, _ICBAp, _St, _SRt, _T],
+  [_SSIe, _SSA, _SNI, _SNT, _OI, _AZI, _AZ, _ICBAp, _St, _SRt, _T, _ICBApv],
   [[0, { [_eQN]: `SecondarySubnetId`
   , [_xN]: _sSI }], [0, { [_eQN]: `SecondarySubnetArn`
   , [_xN]: _sSA }], [0, { [_eQN]: `SecondaryNetworkId`
@@ -25612,7 +26371,8 @@ export var SecondarySubnet$: StaticStructureSchema = [3, n0, _SSe,
   , [_xN]: _iCBAS }], [0, { [_eQN]: `State`
   , [_xN]: _st }], [0, { [_eQN]: `StateReason`
   , [_xN]: _sRt }], [() => TagList, { [_eQN]: `TagSet`
-  , [_xN]: _tS }]]
+  , [_xN]: _tS }], [() => SecondarySubnetIpv6CidrBlockAssociationList, { [_eQN]: `Ipv6CidrBlockAssociationSet`
+  , [_xN]: _iCBASp }]]
 ];
 export var SecondarySubnetIpv4CidrBlockAssociation$: StaticStructureSchema = [3, n0, _SSICBA,
   0,
@@ -25620,6 +26380,15 @@ export var SecondarySubnetIpv4CidrBlockAssociation$: StaticStructureSchema = [3,
   [[0, { [_eQN]: `AssociationId`
   , [_xN]: _aIs }], [0, { [_eQN]: `CidrBlock`
   , [_xN]: _cB }], [0, { [_eQN]: `State`
+  , [_xN]: _st }], [0, { [_eQN]: `StateReason`
+  , [_xN]: _sRt }]]
+];
+export var SecondarySubnetIpv6CidrBlockAssociation$: StaticStructureSchema = [3, n0, _SSICBAe,
+  0,
+  [_AIs, _ICB, _St, _SRt],
+  [[0, { [_eQN]: `AssociationId`
+  , [_xN]: _aIs }], [0, { [_eQN]: `Ipv6CidrBlock`
+  , [_xN]: _iCB }], [0, { [_eQN]: `State`
   , [_xN]: _st }], [0, { [_eQN]: `StateReason`
   , [_xN]: _sRt }]]
 ];
@@ -26583,7 +27352,7 @@ export var TransitGatewayAssociation$: StaticStructureSchema = [3, n0, _TGArans,
   , [_xN]: _rTe }], [0, { [_eQN]: `State`
   , [_xN]: _st }]]
 ];
-export var TransitGatewayAttachment$: StaticStructureSchema = [3, n0, _TGAra,
+export var TransitGatewayAttachment$: StaticStructureSchema = [3, n0, _TGA,
   0,
   [_TGAI, _TGI, _TGOI, _ROI, _RTe, _RIeso, _St, _Ass, _CTr, _T, _NGS],
   [[0, { [_eQN]: `TransitGatewayAttachmentId`
@@ -26609,7 +27378,7 @@ export var TransitGatewayAttachmentAssociation$: StaticStructureSchema = [3, n0,
 ];
 export var TransitGatewayAttachmentBgpConfiguration$: StaticStructureSchema = [3, n0, _TGABC,
   0,
-  [_TGAransi, _PAee, _TGA, _PAe, _BSg],
+  [_TGAransi, _PAee, _TGAr, _PAe, _BSg],
   [[1, { [_eQN]: `TransitGatewayAsn`
   , [_xN]: _tGAran }], [1, { [_eQN]: `PeerAsn`
   , [_xN]: _pAee }], [0, { [_eQN]: `TransitGatewayAddress`
@@ -26680,7 +27449,7 @@ export var TransitGatewayConnectPeer$: StaticStructureSchema = [3, n0, _TGCP,
 ];
 export var TransitGatewayConnectPeerConfiguration$: StaticStructureSchema = [3, n0, _TGCPC,
   0,
-  [_TGA, _PAe, _ICBn, _Pr, _BCg],
+  [_TGAr, _PAe, _ICBn, _Pr, _BCg],
   [[0, { [_eQN]: `TransitGatewayAddress`
   , [_xN]: _tGArans }], [0, { [_eQN]: `PeerAddress`
   , [_xN]: _pAe }], [() => InsideCidrBlocksStringList, { [_eQN]: `InsideCidrBlocks`
@@ -26947,14 +27716,14 @@ export var TransitGatewayPrefixListAttachment$: StaticStructureSchema = [3, n0, 
 ];
 export var TransitGatewayPrefixListReference$: StaticStructureSchema = [3, n0, _TGPLR,
   0,
-  [_TGRTI, _PLI, _PLOI, _St, _Bl, _TGAra],
+  [_TGRTI, _PLI, _PLOI, _St, _Bl, _TGA],
   [[0, { [_eQN]: `TransitGatewayRouteTableId`
   , [_xN]: _tGRTI }], [0, { [_eQN]: `PrefixListId`
   , [_xN]: _pLI }], [0, { [_eQN]: `PrefixListOwnerId`
   , [_xN]: _pLOI }], [0, { [_eQN]: `State`
   , [_xN]: _st }], [2, { [_eQN]: `Blackhole`
   , [_xN]: _bl }], [() => TransitGatewayPrefixListAttachment$, { [_eQN]: `TransitGatewayAttachment`
-  , [_xN]: _tGAr }]]
+  , [_xN]: _tGA }]]
 ];
 export var TransitGatewayPropagation$: StaticStructureSchema = [3, n0, _TGP,
   0,
@@ -26984,12 +27753,12 @@ export var TransitGatewayRequestPolicyRuleMetaData$: StaticStructureSchema = [3,
 ];
 export var TransitGatewayRoute$: StaticStructureSchema = [3, n0, _TGR,
   0,
-  [_DCB, _PLI, _TGRTAI, _TGAr, _Ty, _St],
+  [_DCB, _PLI, _TGRTAI, _TGAra, _Ty, _St],
   [[0, { [_eQN]: `DestinationCidrBlock`
   , [_xN]: _dCB }], [0, { [_eQN]: `PrefixListId`
   , [_xN]: _pLI }], [0, { [_eQN]: `TransitGatewayRouteTableAnnouncementId`
   , [_xN]: _tGRTAI }], [() => TransitGatewayRouteAttachmentList, { [_eQN]: `TransitGatewayAttachments`
-  , [_xN]: _tGA }], [0, { [_eQN]: `Type`
+  , [_xN]: _tGAr }], [0, { [_eQN]: `Type`
   , [_xN]: _ty }], [0, { [_eQN]: `State`
   , [_xN]: _st }]]
 ];
@@ -27635,6 +28404,197 @@ export var VgwTelemetry$: StaticStructureSchema = [3, n0, _VTg,
   , [_xN]: _sMt }], [0, { [_eQN]: `CertificateArn`
   , [_xN]: _cAe }]]
 ];
+export var VirtualEdgeNetworkGateway$: StaticStructureSchema = [3, n0, _VENG,
+  0,
+  [_VENGI, _VENGA, _OI, _SNI, _AZI, _AZ, _St, _SRt, _T],
+  [[0, { [_eQN]: `VirtualEdgeNetworkGatewayId`
+  , [_xN]: _vENGI }], [0, { [_eQN]: `VirtualEdgeNetworkGatewayArn`
+  , [_xN]: _vENGA }], [0, { [_eQN]: `OwnerId`
+  , [_xN]: _oI }], [0, { [_eQN]: `SecondaryNetworkId`
+  , [_xN]: _sNI }], [0, { [_eQN]: `AvailabilityZoneId`
+  , [_xN]: _aZI }], [0, { [_eQN]: `AvailabilityZone`
+  , [_xN]: _aZ }], [0, { [_eQN]: `State`
+  , [_xN]: _st }], [0, { [_eQN]: `StateReason`
+  , [_xN]: _sRt }], [() => TagList, { [_eQN]: `TagSet`
+  , [_xN]: _tS }]]
+];
+export var VirtualEdgeNetworkGatewayAllowedAdvertisement$: StaticStructureSchema = [3, n0, _VENGAA,
+  0,
+  [_VENGI, _IPI, _ICBp, _ICB, _OI, _St, _SRt, _Typ],
+  [[0, { [_eQN]: `VirtualEdgeNetworkGatewayId`
+  , [_xN]: _vENGI }], [0, { [_eQN]: `IpamPoolId`
+  , [_xN]: _iPI }], [0, { [_eQN]: `Ipv4CidrBlock`
+  , [_xN]: _iCBp }], [0, { [_eQN]: `Ipv6CidrBlock`
+  , [_xN]: _iCB }], [0, { [_eQN]: `OwnerId`
+  , [_xN]: _oI }], [0, { [_eQN]: `State`
+  , [_xN]: _st }], [0, { [_eQN]: `StateReason`
+  , [_xN]: _sRt }], [() => VirtualEdgeNetworkGatewayAllowedAdvertisementTypeList, { [_eQN]: `TypeSet`
+  , [_xN]: _tSy }]]
+];
+export var VirtualEdgeNetworkGatewayRoute$: StaticStructureSchema = [3, n0, _VENGRi,
+  0,
+  [_VENGRTI, _IDCBpv, _IDCBpve, _TTar, _Tar, _RSea, _RPo, _Mt, _OI],
+  [[0, { [_eQN]: `VirtualEdgeNetworkGatewayRouteTableId`
+  , [_xN]: _vENGRTI }], [0, { [_eQN]: `Ipv4DestinationCidrBlock`
+  , [_xN]: _iDCB }], [0, { [_eQN]: `Ipv6DestinationCidrBlock`
+  , [_xN]: _iDCBp }], [0, { [_eQN]: `TargetType`
+  , [_xN]: _tTar }], [() => VirtualEdgeNetworkGatewayRouteTargetList, { [_eQN]: `TargetSet`
+  , [_xN]: _tSar }], [() => VirtualEdgeNetworkGatewayRouteReachabilityScopeList, { [_eQN]: `ReachabilityScopeSet`
+  , [_xN]: _rSSe }], [1, { [_eQN]: `RoutePreference`
+  , [_xN]: _rP }], [1, { [_eQN]: `Mtu`
+  , [_xN]: _mt }], [0, { [_eQN]: `OwnerId`
+  , [_xN]: _oI }]]
+];
+export var VirtualEdgeNetworkGatewayRouteFibEntry$: StaticStructureSchema = [3, n0, _VENGRFE,
+  0,
+  [_IDCBpv, _IDCBpve, _TTar, _Tar, _Mt],
+  [[0, { [_eQN]: `Ipv4DestinationCidrBlock`
+  , [_xN]: _iDCB }], [0, { [_eQN]: `Ipv6DestinationCidrBlock`
+  , [_xN]: _iDCBp }], [0, { [_eQN]: `TargetType`
+  , [_xN]: _tTar }], [() => VirtualEdgeNetworkGatewayRouteTargetList, { [_eQN]: `TargetSet`
+  , [_xN]: _tSar }], [1, { [_eQN]: `Mtu`
+  , [_xN]: _mt }]]
+];
+export var VirtualEdgeNetworkGatewayRouteRequest$: StaticStructureSchema = [3, n0, _VENGRR,
+  0,
+  [_IDCBpv, _IDCBpve, _TTar, _Tar, _RSea, _RPo],
+  [0, 0, 0, [() => VirtualEdgeNetworkGatewayRouteTargetRequestList, { [_xN]: _Targ }], [() => VirtualEdgeNetworkGatewayRouteReachabilityScopeList, { [_xN]: _RSeac }], 1]
+];
+export var VirtualEdgeNetworkGatewayRouteRibEntry$: StaticStructureSchema = [3, n0, _VENGRRE,
+  0,
+  [_IDCBpv, _IDCBpve, _TTar, _Tar, _ATn, _BSo, _ISnter, _PCre, _RPo, _O, _Sta, _APL, _Med, _LPoc, _Mt, _Filt, _FRi],
+  [[0, { [_eQN]: `Ipv4DestinationCidrBlock`
+  , [_xN]: _iDCB }], [0, { [_eQN]: `Ipv6DestinationCidrBlock`
+  , [_xN]: _iDCBp }], [0, { [_eQN]: `TargetType`
+  , [_xN]: _tTar }], [() => VirtualEdgeNetworkGatewayRouteTargetList, { [_eQN]: `TargetSet`
+  , [_xN]: _tSar }], [0, { [_eQN]: `AnnouncementTarget`
+  , [_xN]: _aTn }], [0, { [_eQN]: `BorderScope`
+  , [_xN]: _bSo }], [0, { [_eQN]: `InternetScope`
+  , [_xN]: _iSnte }], [1, { [_eQN]: `PrependCount`
+  , [_xN]: _pCre }], [1, { [_eQN]: `RoutePreference`
+  , [_xN]: _rP }], [0, { [_eQN]: `Origin`
+  , [_xN]: _o }], [0, { [_eQN]: `Status`
+  , [_xN]: _sta }], [1, { [_eQN]: `AsPathLength`
+  , [_xN]: _aPL }], [1, { [_eQN]: `Med`
+  , [_xN]: _med }], [1, { [_eQN]: `LocalPref`
+  , [_xN]: _lPo }], [1, { [_eQN]: `Mtu`
+  , [_xN]: _mt }], [2, { [_eQN]: `Filtered`
+  , [_xN]: _fil }], [0, { [_eQN]: `FilteredReason`
+  , [_xN]: _fRi }]]
+];
+export var VirtualEdgeNetworkGatewayRouteTable$: StaticStructureSchema = [3, n0, _VENGRT,
+  0,
+  [_VENGRTI, _VENGRTAir, _VENGI, _OI, _ATdd, _AZI, _AZ, _St, _SRt, _T],
+  [[0, { [_eQN]: `VirtualEdgeNetworkGatewayRouteTableId`
+  , [_xN]: _vENGRTI }], [0, { [_eQN]: `VirtualEdgeNetworkGatewayRouteTableArn`
+  , [_xN]: _vENGRTAi }], [0, { [_eQN]: `VirtualEdgeNetworkGatewayId`
+  , [_xN]: _vENGI }], [0, { [_eQN]: `OwnerId`
+  , [_xN]: _oI }], [0, { [_eQN]: `AddressType`
+  , [_xN]: _aTdd }], [0, { [_eQN]: `AvailabilityZoneId`
+  , [_xN]: _aZI }], [0, { [_eQN]: `AvailabilityZone`
+  , [_xN]: _aZ }], [0, { [_eQN]: `State`
+  , [_xN]: _st }], [0, { [_eQN]: `StateReason`
+  , [_xN]: _sRt }], [() => TagList, { [_eQN]: `TagSet`
+  , [_xN]: _tS }]]
+];
+export var VirtualEdgeNetworkGatewayRouteTableAssociation$: StaticStructureSchema = [3, n0, _VENGRTA,
+  0,
+  [_VENGRTAI, _VENGRTAA, _VENGRTI, _SSIe, _OI, _AZI, _AZ, _BO, _St, _SRt, _T],
+  [[0, { [_eQN]: `VirtualEdgeNetworkGatewayRouteTableAssociationId`
+  , [_xN]: _vENGRTAI }], [0, { [_eQN]: `VirtualEdgeNetworkGatewayRouteTableAssociationArn`
+  , [_xN]: _vENGRTAA }], [0, { [_eQN]: `VirtualEdgeNetworkGatewayRouteTableId`
+  , [_xN]: _vENGRTI }], [0, { [_eQN]: `SecondarySubnetId`
+  , [_xN]: _sSI }], [0, { [_eQN]: `OwnerId`
+  , [_xN]: _oI }], [0, { [_eQN]: `AvailabilityZoneId`
+  , [_xN]: _aZI }], [0, { [_eQN]: `AvailabilityZone`
+  , [_xN]: _aZ }], [() => VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions$, { [_eQN]: `BgpOptions`
+  , [_xN]: _bO }], [0, { [_eQN]: `State`
+  , [_xN]: _st }], [0, { [_eQN]: `StateReason`
+  , [_xN]: _sRt }], [() => TagList, { [_eQN]: `TagSet`
+  , [_xN]: _tS }]]
+];
+export var VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions$: StaticStructureSchema = [3, n0, _VENGRTABO,
+  0,
+  [_RPE, _RFo],
+  [[2, { [_eQN]: `RoutePropagationEnabled`
+  , [_xN]: _rPE }], [() => VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter$, { [_eQN]: `RouteFilter`
+  , [_xN]: _rF }]]
+];
+export var VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest$: StaticStructureSchema = [3, n0, _VENGRTABOR,
+  0,
+  [_RPE, _RFo],
+  [2, () => VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest$]
+];
+export var VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter$: StaticStructureSchema = [3, n0, _VENGRTARF,
+  0,
+  [_MPLax],
+  [[1, { [_eQN]: `MaxPrefixLength`
+  , [_xN]: _mPLa }]]
+];
+export var VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest$: StaticStructureSchema = [3, n0, _VENGRTARFR,
+  0,
+  [_MPLax],
+  [1]
+];
+export var VirtualEdgeNetworkGatewayRouteTarget$: StaticStructureSchema = [3, n0, _VENGRTir,
+  0,
+  [_SSIe, _SIIec, _IApvd, _IApv, _We],
+  [[0, { [_eQN]: `SecondarySubnetId`
+  , [_xN]: _sSI }], [0, { [_eQN]: `SecondaryInterfaceId`
+  , [_xN]: _sIIe }], [0, { [_eQN]: `Ipv4Address`
+  , [_xN]: _iApvd }], [0, { [_eQN]: `Ipv6Address`
+  , [_xN]: _iApv }], [1, { [_eQN]: `Weight`
+  , [_xN]: _we }]]
+];
+export var VirtualEdgeNetworkGatewayRouteTargetRequest$: StaticStructureSchema = [3, n0, _VENGRTR,
+  0,
+  [_SSIe, _SIIec, _IApvd, _IApv, _We],
+  [0, 0, 0, 0, 1]
+];
+export var VirtualEdgeNetworkRouteServerPeer$: StaticStructureSchema = [3, n0, _VENRSP,
+  0,
+  [_VENRSPI, _VENRSPA, _SSIe, _OI, _AZI, _AZ, _ASA, _IPAR, _IPARp, _BO, _St, _SRt, _T, _RSE],
+  [[0, { [_eQN]: `VirtualEdgeNetworkRouteServerPeerId`
+  , [_xN]: _vENRSPI }], [0, { [_eQN]: `VirtualEdgeNetworkRouteServerPeerArn`
+  , [_xN]: _vENRSPA }], [0, { [_eQN]: `SecondarySubnetId`
+  , [_xN]: _sSI }], [0, { [_eQN]: `OwnerId`
+  , [_xN]: _oI }], [0, { [_eQN]: `AvailabilityZoneId`
+  , [_xN]: _aZI }], [0, { [_eQN]: `AvailabilityZone`
+  , [_xN]: _aZ }], [1, { [_eQN]: `AmazonSideAsn`
+  , [_xN]: _aSA }], [0, { [_eQN]: `Ipv4PeerAddressRange`
+  , [_xN]: _iPAR }], [0, { [_eQN]: `Ipv6PeerAddressRange`
+  , [_xN]: _iPARp }], [() => VirtualEdgeNetworkRouteServerPeerBgpOptions$, { [_eQN]: `BgpOptions`
+  , [_xN]: _bO }], [0, { [_eQN]: `State`
+  , [_xN]: _st }], [0, { [_eQN]: `StateReason`
+  , [_xN]: _sRt }], [() => TagList, { [_eQN]: `TagSet`
+  , [_xN]: _tS }], [0, { [_eQN]: `RouteServerEndpoint`
+  , [_xN]: _rSE }]]
+];
+export var VirtualEdgeNetworkRouteServerPeerBfdConfiguration$: StaticStructureSchema = [3, n0, _VENRSPBC,
+  0,
+  [_Du, _Mu],
+  [[1, { [_eQN]: `Duration`
+  , [_xN]: _du }], [1, { [_eQN]: `Multiplier`
+  , [_xN]: _mu }]]
+];
+export var VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest$: StaticStructureSchema = [3, n0, _VENRSPBCR,
+  0,
+  [_Du, _Mu],
+  [1, 1]
+];
+export var VirtualEdgeNetworkRouteServerPeerBgpOptions$: StaticStructureSchema = [3, n0, _VENRSPBO,
+  0,
+  [_PAee, _PLD, _BCf],
+  [[1, { [_eQN]: `PeerAsn`
+  , [_xN]: _pAee }], [0, { [_eQN]: `PeerLivenessDetection`
+  , [_xN]: _pLD }], [() => VirtualEdgeNetworkRouteServerPeerBfdConfiguration$, { [_eQN]: `BfdConfiguration`
+  , [_xN]: _bCf }]]
+];
+export var VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest$: StaticStructureSchema = [3, n0, _VENRSPBOR,
+  0,
+  [_PAee, _PLD, _BCf],
+  [1, 0, () => VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest$], 1
+];
 export var Volume$: StaticStructureSchema = [3, n0, _Vol,
   0,
   [_AZI, _OA, _SVI, _Io, _T, _VT, _FRa, _MAE, _Th, _STs, _Op, _VIR, _VAo, _OI, _VIo, _Siz, _SIn, _AZ, _St, _CTre, _Atta, _Enc, _KKI],
@@ -27683,17 +28643,17 @@ export var VolumeDetail$: StaticStructureSchema = [3, n0, _VDo,
   [[1, { [_eQN]: `Size`
   , [_xN]: _si }]], 1
 ];
-export var VolumeModification$: StaticStructureSchema = [3, n0, _VMo,
+export var VolumeModification$: StaticStructureSchema = [3, n0, _VMol,
   0,
-  [_VIo, _MSod, _SMt, _TSarg, _TIar, _TVT, _TTar, _TMAE, _OSr, _OIr, _OVT, _OTri, _OMAE, _Pro, _STt, _ETnd, _Op],
+  [_VIo, _MSod, _SMt, _TSarg, _TIar, _TVT, _TTarg, _TMAE, _OSr, _OIr, _OVT, _OTri, _OMAE, _Pro, _STt, _ETnd, _Op],
   [[0, { [_eQN]: `VolumeId`
   , [_xN]: _vIo }], [0, { [_eQN]: `ModificationState`
   , [_xN]: _mSod }], [0, { [_eQN]: `StatusMessage`
   , [_xN]: _sMt }], [1, { [_eQN]: `TargetSize`
-  , [_xN]: _tSar }], [1, { [_eQN]: `TargetIops`
+  , [_xN]: _tSarg }], [1, { [_eQN]: `TargetIops`
   , [_xN]: _tIar }], [0, { [_eQN]: `TargetVolumeType`
   , [_xN]: _tVT }], [1, { [_eQN]: `TargetThroughput`
-  , [_xN]: _tTar }], [2, { [_eQN]: `TargetMultiAttachEnabled`
+  , [_xN]: _tTarg }], [2, { [_eQN]: `TargetMultiAttachEnabled`
   , [_xN]: _tMAE }], [1, { [_eQN]: `OriginalSize`
   , [_xN]: _oSr }], [1, { [_eQN]: `OriginalIops`
   , [_xN]: _oIr }], [0, { [_eQN]: `OriginalVolumeType`
@@ -27768,7 +28728,7 @@ export var VolumeStatusInfo$: StaticStructureSchema = [3, n0, _VSI,
 ];
 export var VolumeStatusItem$: StaticStructureSchema = [3, n0, _VSIo,
   0,
-  [_Acti, _AZ, _OA, _Ev, _VIo, _VSol, _ASttac, _ISD, _AZI, _Op],
+  [_Actio, _AZ, _OA, _Ev, _VIo, _VSol, _ASttac, _ISD, _AZI, _Op],
   [[() => VolumeStatusActionsList, { [_eQN]: `ActionsSet`
   , [_xN]: _aSct }], [0, { [_eQN]: `AvailabilityZone`
   , [_xN]: _aZ }], [0, { [_eQN]: `OutpostArn`
@@ -27906,7 +28866,7 @@ export var VpcEncryptionNonCompliantResource$: StaticStructureSchema = [3, n0, _
 ];
 export var VpcEndpoint$: StaticStructureSchema = [3, n0, _VE,
   0,
-  [_VEIp, _VET, _VI, _SN, _St, _PDo, _RTIo, _SI, _G, _IAT, _DOn, _PDE, _RMeq, _NIIe, _DEn, _CTrea, _T, _OI, _LEa, _IPpvr, _IPp, _FR, _SNA, _RCA, _SRe, _PRay],
+  [_VEIp, _VET, _VI, _SN, _St, _PDo, _RTIo, _SI, _G, _IAT, _DOn, _PDE, _RMeq, _NIIe, _DEn, _CTrea, _T, _OI, _LEa, _IPpvr, _IPp, _FR, _SNAe, _RCA, _SRe, _PRay],
   [[0, { [_eQN]: `VpcEndpointId`
   , [_xN]: _vEI }], [0, { [_eQN]: `VpcEndpointType`
   , [_xN]: _vET }], [0, { [_eQN]: `VpcId`
@@ -27930,18 +28890,18 @@ export var VpcEndpoint$: StaticStructureSchema = [3, n0, _VE,
   , [_xN]: _iPSpvr }], [() => SubnetIpPrefixesList, { [_eQN]: `Ipv6PrefixSet`
   , [_xN]: _iPSpvre }], [0, { [_eQN]: `FailureReason`
   , [_xN]: _fR }], [0, { [_eQN]: `ServiceNetworkArn`
-  , [_xN]: _sNAe }], [0, { [_eQN]: `ResourceConfigurationArn`
+  , [_xN]: _sNAer }], [0, { [_eQN]: `ResourceConfigurationArn`
   , [_xN]: _rCA }], [0, { [_eQN]: `ServiceRegion`
   , [_xN]: _sR }], [() => PayerResponsibilitySet, { [_eQN]: `PayerResponsibilitySet`
   , [_xN]: _pRSa }]]
 ];
 export var VpcEndpointAssociation$: StaticStructureSchema = [3, n0, _VEAp,
   0,
-  [_I, _VEIp, _SNA, _SNN, _ARAs, _FR, _FCa, _DE, _PDEr, _ARAss, _RCGA, _T],
+  [_I, _VEIp, _SNAe, _SNN, _ARAs, _FR, _FCa, _DE, _PDEr, _ARAss, _RCGA, _T],
   [[0, { [_eQN]: `Id`
   , [_xN]: _i }], [0, { [_eQN]: `VpcEndpointId`
   , [_xN]: _vEI }], [0, { [_eQN]: `ServiceNetworkArn`
-  , [_xN]: _sNAe }], [0, { [_eQN]: `ServiceNetworkName`
+  , [_xN]: _sNAer }], [0, { [_eQN]: `ServiceNetworkName`
   , [_xN]: _sNN }], [0, { [_eQN]: `AssociatedResourceAccessibility`
   , [_xN]: _aRAs }], [0, { [_eQN]: `FailureReason`
   , [_xN]: _fR }], [0, { [_eQN]: `FailureCode`
@@ -29356,6 +30316,14 @@ var InstancePrivateIpAddressList: StaticListSchema = [1, n0, _IPIAL,
   0, [() => InstancePrivateIpAddress$,
     { [_xN]: _it }]
 ];
+var InstanceSecondaryInterfaceIpv6AddressList: StaticListSchema = [1, n0, _ISIIAL,
+  0, [() => InstanceSecondaryInterfaceIpv6Address$,
+    { [_xN]: _it }]
+];
+var InstanceSecondaryInterfaceIpv6AddressListRequest: StaticListSchema = [1, n0, _ISIIALR,
+  0, [() => InstanceSecondaryInterfaceIpv6AddressRequest$,
+    { [_xN]: _it }]
+];
 var InstanceSecondaryInterfaceList: StaticListSchema = [1, n0, _ISIL,
   0, [() => InstanceSecondaryInterface$,
     { [_xN]: _it }]
@@ -29752,6 +30720,14 @@ var LaunchTemplateNameStringList: StaticListSchema = [1, n0, _LTNSL,
 ];
 var LaunchTemplateOverridesList: StaticListSchema = [1, n0, _LTOL,
   0, [() => LaunchTemplateOverrides$,
+    { [_xN]: _it }]
+];
+var LaunchTemplateSecondaryInterfaceIpv6AddressList: StaticListSchema = [1, n0, _LTSIIAL,
+  0, [() => LaunchTemplateSecondaryInterfaceIpv6Address$,
+    { [_xN]: _it }]
+];
+var LaunchTemplateSecondaryInterfaceIpv6AddressListRequest: StaticListSchema = [1, n0, _LTSIIALR,
+  0, [() => LaunchTemplateSecondaryInterfaceIpv6AddressRequest$,
     { [_xN]: _it }]
 ];
 var LaunchTemplateSet: StaticListSchema = [1, n0, _LTSa,
@@ -30534,6 +31510,10 @@ var SecondaryInterfaceIpv4AddressList: StaticListSchema = [1, n0, _SIIALe,
   0, [() => SecondaryInterfaceIpv4Address$,
     { [_xN]: _it }]
 ];
+var SecondaryInterfaceIpv6AddressList: StaticListSchema = [1, n0, _SIIALec,
+  0, [() => SecondaryInterfaceIpv6Address$,
+    { [_xN]: _it }]
+];
 var SecondaryInterfaceList: StaticListSchema = [1, n0, _SIL,
   0, [() => SecondaryInterface$,
     { [_xN]: _it }]
@@ -30545,6 +31525,34 @@ var SecondaryInterfacePrivateIpAddressSpecificationList: StaticListSchema = [1, 
 var SecondaryInterfacePrivateIpAddressSpecificationListRequest: StaticListSchema = [1, n0, _SIPIASLR,
   0, [() => SecondaryInterfacePrivateIpAddressSpecificationRequest$,
     { [_xN]: _SIPIAS }]
+];
+var SecondaryNetworkAclAssociationIdList: StaticListSchema = [1, n0, _SNAAIL,
+  0, [0,
+    { [_xN]: _it }]
+];
+var SecondaryNetworkAclAssociationList: StaticListSchema = [1, n0, _SNAAL,
+  0, [() => SecondaryNetworkAclAssociation$,
+    { [_xN]: _it }]
+];
+var SecondaryNetworkAclEntryKeyRequestList: StaticListSchema = [1, n0, _SNAEKRL,
+  0, [() => SecondaryNetworkAclEntryKeyRequest$,
+    { [_xN]: _it }]
+];
+var SecondaryNetworkAclEntryList: StaticListSchema = [1, n0, _SNAEL,
+  0, [() => SecondaryNetworkAclEntry$,
+    { [_xN]: _it }]
+];
+var SecondaryNetworkAclEntryRequestList: StaticListSchema = [1, n0, _SNAERL,
+  0, [() => SecondaryNetworkAclEntryRequest$,
+    { [_xN]: _it }]
+];
+var SecondaryNetworkAclIdList: StaticListSchema = [1, n0, _SNAIL,
+  0, [0,
+    { [_xN]: _it }]
+];
+var SecondaryNetworkAclList: StaticListSchema = [1, n0, _SNAL,
+  0, [() => SecondaryNetworkAcl$,
+    { [_xN]: _it }]
 ];
 var SecondaryNetworkIdList: StaticListSchema = [1, n0, _SNIL,
   0, [0,
@@ -30564,6 +31572,10 @@ var SecondarySubnetIdList: StaticListSchema = [1, n0, _SSIL,
 ];
 var SecondarySubnetIpv4CidrBlockAssociationList: StaticListSchema = [1, n0, _SSICBAL,
   0, [() => SecondarySubnetIpv4CidrBlockAssociation$,
+    { [_xN]: _it }]
+];
+var SecondarySubnetIpv6CidrBlockAssociationList: StaticListSchema = [1, n0, _SSICBALe,
+  0, [() => SecondarySubnetIpv6CidrBlockAssociation$,
     { [_xN]: _it }]
 ];
 var SecondarySubnetList: StaticListSchema = [1, n0, _SSL,
@@ -31173,6 +32185,78 @@ var VgwTelemetryList: StaticListSchema = [1, n0, _VTL,
   0, [() => VgwTelemetry$,
     { [_xN]: _it }]
 ];
+var VirtualEdgeNetworkGatewayAllowedAdvertisementList: StaticListSchema = [1, n0, _VENGAAL,
+  0, [() => VirtualEdgeNetworkGatewayAllowedAdvertisement$,
+    { [_xN]: _it }]
+];
+var VirtualEdgeNetworkGatewayAllowedAdvertisementTypeList: StaticListSchema = [1, n0, _VENGAATL,
+  0, [0,
+    { [_xN]: _it }]
+];
+var VirtualEdgeNetworkGatewayDestinationCidrBlockList: StaticListSchema = [1, n0, _VENGDCBL,
+  0, [0,
+    { [_xN]: _it }]
+];
+var VirtualEdgeNetworkGatewayIdList: StaticListSchema = [1, n0, _VENGIL,
+  0, [0,
+    { [_xN]: _it }]
+];
+var VirtualEdgeNetworkGatewayList: StaticListSchema = [1, n0, _VENGL,
+  0, [() => VirtualEdgeNetworkGateway$,
+    { [_xN]: _it }]
+];
+var VirtualEdgeNetworkGatewayRouteFibEntryList: StaticListSchema = [1, n0, _VENGRFEL,
+  0, [() => VirtualEdgeNetworkGatewayRouteFibEntry$,
+    { [_xN]: _it }]
+];
+var VirtualEdgeNetworkGatewayRouteList: StaticListSchema = [1, n0, _VENGRL,
+  0, [() => VirtualEdgeNetworkGatewayRoute$,
+    { [_xN]: _it }]
+];
+var VirtualEdgeNetworkGatewayRouteReachabilityScopeList: StaticListSchema = [1, n0, _VENGRRSL,
+  0, [0,
+    { [_xN]: _it }]
+];
+var VirtualEdgeNetworkGatewayRouteRequestList: StaticListSchema = [1, n0, _VENGRRL,
+  0, [() => VirtualEdgeNetworkGatewayRouteRequest$,
+    { [_xN]: _it }]
+];
+var VirtualEdgeNetworkGatewayRouteRibEntryList: StaticListSchema = [1, n0, _VENGRREL,
+  0, [() => VirtualEdgeNetworkGatewayRouteRibEntry$,
+    { [_xN]: _it }]
+];
+var VirtualEdgeNetworkGatewayRouteTableAssociationIdList: StaticListSchema = [1, n0, _VENGRTAIL,
+  0, [0,
+    { [_xN]: _it }]
+];
+var VirtualEdgeNetworkGatewayRouteTableAssociationList: StaticListSchema = [1, n0, _VENGRTAL,
+  0, [() => VirtualEdgeNetworkGatewayRouteTableAssociation$,
+    { [_xN]: _it }]
+];
+var VirtualEdgeNetworkGatewayRouteTableIdList: StaticListSchema = [1, n0, _VENGRTIL,
+  0, [0,
+    { [_xN]: _it }]
+];
+var VirtualEdgeNetworkGatewayRouteTableList: StaticListSchema = [1, n0, _VENGRTL,
+  0, [() => VirtualEdgeNetworkGatewayRouteTable$,
+    { [_xN]: _it }]
+];
+var VirtualEdgeNetworkGatewayRouteTargetList: StaticListSchema = [1, n0, _VENGRTLi,
+  0, [() => VirtualEdgeNetworkGatewayRouteTarget$,
+    { [_xN]: _it }]
+];
+var VirtualEdgeNetworkGatewayRouteTargetRequestList: StaticListSchema = [1, n0, _VENGRTRL,
+  0, [() => VirtualEdgeNetworkGatewayRouteTargetRequest$,
+    { [_xN]: _it }]
+];
+var VirtualEdgeNetworkRouteServerPeerIdList: StaticListSchema = [1, n0, _VENRSPIL,
+  0, [0,
+    { [_xN]: _it }]
+];
+var VirtualEdgeNetworkRouteServerPeerList: StaticListSchema = [1, n0, _VENRSPL,
+  0, [() => VirtualEdgeNetworkRouteServerPeer$,
+    { [_xN]: _it }]
+];
 var VirtualizationTypeList: StaticListSchema = [1, n0, _VTLi,
   0, [0,
     { [_xN]: _it }]
@@ -31374,6 +32458,9 @@ export var AcceptTransitGatewayMulticastDomainAssociations$: StaticOperationSche
 ];
 export var AcceptTransitGatewayPeeringAttachment$: StaticOperationSchema = [9, n0, _ATGPA,
   0, () => AcceptTransitGatewayPeeringAttachmentRequest$, () => AcceptTransitGatewayPeeringAttachmentResult$
+];
+export var AcceptTransitGatewaySseConnectAttachment$: StaticOperationSchema = [9, n0, _ATGSCA,
+  0, () => AcceptTransitGatewaySseConnectAttachmentRequest$, () => AcceptTransitGatewaySseConnectAttachmentResult$
 ];
 export var AcceptTransitGatewayVpcAttachment$: StaticOperationSchema = [9, n0, _ATGVA,
   0, () => AcceptTransitGatewayVpcAttachmentRequest$, () => AcceptTransitGatewayVpcAttachmentResult$
@@ -31765,6 +32852,15 @@ export var CreateRouteTable$: StaticOperationSchema = [9, n0, _CRTr,
 export var CreateSecondaryNetwork$: StaticOperationSchema = [9, n0, _CSN,
   0, () => CreateSecondaryNetworkRequest$, () => CreateSecondaryNetworkResult$
 ];
+export var CreateSecondaryNetworkAcl$: StaticOperationSchema = [9, n0, _CSNA,
+  0, () => CreateSecondaryNetworkAclRequest$, () => CreateSecondaryNetworkAclResult$
+];
+export var CreateSecondaryNetworkAclAssociation$: StaticOperationSchema = [9, n0, _CSNAA,
+  0, () => CreateSecondaryNetworkAclAssociationRequest$, () => CreateSecondaryNetworkAclAssociationResult$
+];
+export var CreateSecondaryNetworkAclEntries$: StaticOperationSchema = [9, n0, _CSNAE,
+  0, () => CreateSecondaryNetworkAclEntriesRequest$, () => CreateSecondaryNetworkAclEntriesResult$
+];
 export var CreateSecondarySubnet$: StaticOperationSchema = [9, n0, _CSS,
   0, () => CreateSecondarySubnetRequest$, () => CreateSecondarySubnetResult$
 ];
@@ -31860,6 +32956,24 @@ export var CreateVerifiedAccessInstance$: StaticOperationSchema = [9, n0, _CVAI,
 ];
 export var CreateVerifiedAccessTrustProvider$: StaticOperationSchema = [9, n0, _CVATP,
   0, () => CreateVerifiedAccessTrustProviderRequest$, () => CreateVerifiedAccessTrustProviderResult$
+];
+export var CreateVirtualEdgeNetworkGateway$: StaticOperationSchema = [9, n0, _CVENG,
+  0, () => CreateVirtualEdgeNetworkGatewayRequest$, () => CreateVirtualEdgeNetworkGatewayResult$
+];
+export var CreateVirtualEdgeNetworkGatewayAllowedAdvertisement$: StaticOperationSchema = [9, n0, _CVENGAA,
+  0, () => CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest$, () => CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult$
+];
+export var CreateVirtualEdgeNetworkGatewayRoutes$: StaticOperationSchema = [9, n0, _CVENGRre,
+  0, () => CreateVirtualEdgeNetworkGatewayRoutesRequest$, () => CreateVirtualEdgeNetworkGatewayRoutesResult$
+];
+export var CreateVirtualEdgeNetworkGatewayRouteTable$: StaticOperationSchema = [9, n0, _CVENGRT,
+  0, () => CreateVirtualEdgeNetworkGatewayRouteTableRequest$, () => CreateVirtualEdgeNetworkGatewayRouteTableResult$
+];
+export var CreateVirtualEdgeNetworkGatewayRouteTableAssociation$: StaticOperationSchema = [9, n0, _CVENGRTA,
+  0, () => CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest$, () => CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult$
+];
+export var CreateVirtualEdgeNetworkRouteServerPeer$: StaticOperationSchema = [9, n0, _CVENRSP,
+  0, () => CreateVirtualEdgeNetworkRouteServerPeerRequest$, () => CreateVirtualEdgeNetworkRouteServerPeerResult$
 ];
 export var CreateVolume$: StaticOperationSchema = [9, n0, _CVr,
   0, () => CreateVolumeRequest$, () => Volume$
@@ -32071,6 +33185,15 @@ export var DeleteRouteTable$: StaticOperationSchema = [9, n0, _DRT,
 export var DeleteSecondaryNetwork$: StaticOperationSchema = [9, n0, _DSN,
   0, () => DeleteSecondaryNetworkRequest$, () => DeleteSecondaryNetworkResult$
 ];
+export var DeleteSecondaryNetworkAcl$: StaticOperationSchema = [9, n0, _DSNA,
+  0, () => DeleteSecondaryNetworkAclRequest$, () => DeleteSecondaryNetworkAclResult$
+];
+export var DeleteSecondaryNetworkAclAssociation$: StaticOperationSchema = [9, n0, _DSNAA,
+  0, () => DeleteSecondaryNetworkAclAssociationRequest$, () => DeleteSecondaryNetworkAclAssociationResult$
+];
+export var DeleteSecondaryNetworkAclEntries$: StaticOperationSchema = [9, n0, _DSNAE,
+  0, () => DeleteSecondaryNetworkAclEntriesRequest$, () => DeleteSecondaryNetworkAclEntriesResult$
+];
 export var DeleteSecondarySubnet$: StaticOperationSchema = [9, n0, _DSS,
   0, () => DeleteSecondarySubnetRequest$, () => DeleteSecondarySubnetResult$
 ];
@@ -32163,6 +33286,24 @@ export var DeleteVerifiedAccessInstance$: StaticOperationSchema = [9, n0, _DVAI,
 ];
 export var DeleteVerifiedAccessTrustProvider$: StaticOperationSchema = [9, n0, _DVATP,
   0, () => DeleteVerifiedAccessTrustProviderRequest$, () => DeleteVerifiedAccessTrustProviderResult$
+];
+export var DeleteVirtualEdgeNetworkGateway$: StaticOperationSchema = [9, n0, _DVENG,
+  0, () => DeleteVirtualEdgeNetworkGatewayRequest$, () => DeleteVirtualEdgeNetworkGatewayResult$
+];
+export var DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement$: StaticOperationSchema = [9, n0, _DVENGAA,
+  0, () => DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest$, () => DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult$
+];
+export var DeleteVirtualEdgeNetworkGatewayRoutes$: StaticOperationSchema = [9, n0, _DVENGRel,
+  0, () => DeleteVirtualEdgeNetworkGatewayRoutesRequest$, () => DeleteVirtualEdgeNetworkGatewayRoutesResult$
+];
+export var DeleteVirtualEdgeNetworkGatewayRouteTable$: StaticOperationSchema = [9, n0, _DVENGRT,
+  0, () => DeleteVirtualEdgeNetworkGatewayRouteTableRequest$, () => DeleteVirtualEdgeNetworkGatewayRouteTableResult$
+];
+export var DeleteVirtualEdgeNetworkGatewayRouteTableAssociation$: StaticOperationSchema = [9, n0, _DVENGRTA,
+  0, () => DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest$, () => DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult$
+];
+export var DeleteVirtualEdgeNetworkRouteServerPeer$: StaticOperationSchema = [9, n0, _DVENRSP,
+  0, () => DeleteVirtualEdgeNetworkRouteServerPeerRequest$, () => DeleteVirtualEdgeNetworkRouteServerPeerResult$
 ];
 export var DeleteVolume$: StaticOperationSchema = [9, n0, _DVel,
   0, () => DeleteVolumeRequest$, () => __Unit
@@ -32623,6 +33764,15 @@ export var DescribeScheduledInstances$: StaticOperationSchema = [9, n0, _DSI,
 export var DescribeSecondaryInterfaces$: StaticOperationSchema = [9, n0, _DSIe,
   0, () => DescribeSecondaryInterfacesRequest$, () => DescribeSecondaryInterfacesResult$
 ];
+export var DescribeSecondaryNetworkAclAssociations$: StaticOperationSchema = [9, n0, _DSNAAe,
+  0, () => DescribeSecondaryNetworkAclAssociationsRequest$, () => DescribeSecondaryNetworkAclAssociationsResult$
+];
+export var DescribeSecondaryNetworkAclEntries$: StaticOperationSchema = [9, n0, _DSNAEe,
+  0, () => DescribeSecondaryNetworkAclEntriesRequest$, () => DescribeSecondaryNetworkAclEntriesResult$
+];
+export var DescribeSecondaryNetworkAcls$: StaticOperationSchema = [9, n0, _DSNAe,
+  0, () => DescribeSecondaryNetworkAclsRequest$, () => DescribeSecondaryNetworkAclsResult$
+];
 export var DescribeSecondaryNetworks$: StaticOperationSchema = [9, n0, _DSNe,
   0, () => DescribeSecondaryNetworksRequest$, () => DescribeSecondaryNetworksResult$
 ];
@@ -32748,6 +33898,30 @@ export var DescribeVerifiedAccessInstances$: StaticOperationSchema = [9, n0, _DV
 ];
 export var DescribeVerifiedAccessTrustProviders$: StaticOperationSchema = [9, n0, _DVATPe,
   0, () => DescribeVerifiedAccessTrustProvidersRequest$, () => DescribeVerifiedAccessTrustProvidersResult$
+];
+export var DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements$: StaticOperationSchema = [9, n0, _DVENGAAe,
+  0, () => DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest$, () => DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult$
+];
+export var DescribeVirtualEdgeNetworkGatewayRoutes$: StaticOperationSchema = [9, n0, _DVENGRescr,
+  0, () => DescribeVirtualEdgeNetworkGatewayRoutesRequest$, () => DescribeVirtualEdgeNetworkGatewayRoutesResult$
+];
+export var DescribeVirtualEdgeNetworkGatewayRouteTableAssociations$: StaticOperationSchema = [9, n0, _DVENGRTAe,
+  0, () => DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest$, () => DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult$
+];
+export var DescribeVirtualEdgeNetworkGatewayRouteTableFib$: StaticOperationSchema = [9, n0, _DVENGRTF,
+  0, () => DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest$, () => DescribeVirtualEdgeNetworkGatewayRouteTableFibResult$
+];
+export var DescribeVirtualEdgeNetworkGatewayRouteTableRib$: StaticOperationSchema = [9, n0, _DVENGRTRescr,
+  0, () => DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest$, () => DescribeVirtualEdgeNetworkGatewayRouteTableRibResult$
+];
+export var DescribeVirtualEdgeNetworkGatewayRouteTables$: StaticOperationSchema = [9, n0, _DVENGRTe,
+  0, () => DescribeVirtualEdgeNetworkGatewayRouteTablesRequest$, () => DescribeVirtualEdgeNetworkGatewayRouteTablesResult$
+];
+export var DescribeVirtualEdgeNetworkGateways$: StaticOperationSchema = [9, n0, _DVENGe,
+  0, () => DescribeVirtualEdgeNetworkGatewaysRequest$, () => DescribeVirtualEdgeNetworkGatewaysResult$
+];
+export var DescribeVirtualEdgeNetworkRouteServerPeers$: StaticOperationSchema = [9, n0, _DVENRSPe,
+  0, () => DescribeVirtualEdgeNetworkRouteServerPeersRequest$, () => DescribeVirtualEdgeNetworkRouteServerPeersResult$
 ];
 export var DescribeVolumeAttribute$: StaticOperationSchema = [9, n0, _DVA,
   0, () => DescribeVolumeAttributeRequest$, () => DescribeVolumeAttributeResult$
@@ -33666,6 +34840,9 @@ export var RejectTransitGatewayMulticastDomainAssociations$: StaticOperationSche
 ];
 export var RejectTransitGatewayPeeringAttachment$: StaticOperationSchema = [9, n0, _RTGPA,
   0, () => RejectTransitGatewayPeeringAttachmentRequest$, () => RejectTransitGatewayPeeringAttachmentResult$
+];
+export var RejectTransitGatewaySseConnectAttachment$: StaticOperationSchema = [9, n0, _RTGSCA,
+  0, () => RejectTransitGatewaySseConnectAttachmentRequest$, () => RejectTransitGatewaySseConnectAttachmentResult$
 ];
 export var RejectTransitGatewayVpcAttachment$: StaticOperationSchema = [9, n0, _RTGVA,
   0, () => RejectTransitGatewayVpcAttachmentRequest$, () => RejectTransitGatewayVpcAttachmentResult$

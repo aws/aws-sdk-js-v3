@@ -19,7 +19,6 @@ import type {
   CancelBatchErrorCode,
   CancelSpotInstanceRequestState,
   CapacityReservationAdjustmentStatus,
-  CapacityReservationCancellationQuoteState,
   CapacityReservationDeliveryPreference,
   CapacityReservationFleetState,
   CapacityReservationInstancePlatform,
@@ -75,6 +74,7 @@ import type {
   SSEType,
   SubnetCidrBlockStateCode,
   TransitGatewayAssociationState,
+  TransitGatewayAttachmentNatGatewaySupportState,
   TransitGatewayAttachmentResourceType,
   TransitGatewayAttachmentState,
   TransitGatewayAttachmentStatusType,
@@ -760,6 +760,132 @@ export interface AcceptTransitGatewayPeeringAttachmentResult {
    * @public
    */
   TransitGatewayPeeringAttachment?: TransitGatewayPeeringAttachment | undefined;
+}
+
+/**
+ * @public
+ */
+export interface AcceptTransitGatewaySseConnectAttachmentRequest {
+  /**
+   * <p>The ID of the SSE Connect attachment to accept.</p>
+   * @public
+   */
+  TransitGatewayAttachmentId: string | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * <p>Describes an association.</p>
+ * @public
+ */
+export interface TransitGatewayAttachmentAssociation {
+  /**
+   * <p>The ID of the route table for the transit gateway.</p>
+   * @public
+   */
+  TransitGatewayRouteTableId?: string | undefined;
+
+  /**
+   * <p>The ID of the transit gateway policy table associated with the attachment.</p>
+   * @public
+   */
+  TransitGatewayPolicyTableId?: string | undefined;
+
+  /**
+   * <p>The state of the association.</p>
+   * @public
+   */
+  State?: TransitGatewayAssociationState | undefined;
+}
+
+/**
+ * <p>Describes an attachment between a resource and a transit gateway.</p>
+ * @public
+ */
+export interface TransitGatewayAttachment {
+  /**
+   * <p>The ID of the attachment.</p>
+   * @public
+   */
+  TransitGatewayAttachmentId?: string | undefined;
+
+  /**
+   * <p>The ID of the transit gateway.</p>
+   * @public
+   */
+  TransitGatewayId?: string | undefined;
+
+  /**
+   * <p>The ID of the Amazon Web Services account that owns the transit gateway.</p>
+   * @public
+   */
+  TransitGatewayOwnerId?: string | undefined;
+
+  /**
+   * <p>The ID of the Amazon Web Services account that owns the resource.</p>
+   * @public
+   */
+  ResourceOwnerId?: string | undefined;
+
+  /**
+   * <p>The resource type. Note that the <code>tgw-peering</code> resource type has been deprecated.</p>
+   * @public
+   */
+  ResourceType?: TransitGatewayAttachmentResourceType | undefined;
+
+  /**
+   * <p>The ID of the resource.</p>
+   * @public
+   */
+  ResourceId?: string | undefined;
+
+  /**
+   * <p>The attachment state. Note that the <code>initiating</code> state has been deprecated.</p>
+   * @public
+   */
+  State?: TransitGatewayAttachmentState | undefined;
+
+  /**
+   * <p>The association.</p>
+   * @public
+   */
+  Association?: TransitGatewayAttachmentAssociation | undefined;
+
+  /**
+   * <p>The creation time.</p>
+   * @public
+   */
+  CreationTime?: Date | undefined;
+
+  /**
+   * <p>The tags for the attachment.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+
+  /**
+   * <p>The state of NAT gateway support for the attachment. Only the owner of the transit gateway receives this parameter.</p>
+   * @public
+   */
+  NatGatewaySupport?: TransitGatewayAttachmentNatGatewaySupportState | undefined;
+}
+
+/**
+ * @public
+ */
+export interface AcceptTransitGatewaySseConnectAttachmentResult {
+  /**
+   * <p>The SSE Connect attachment that you accepted, including its state.</p>
+   * @public
+   */
+  TransitGatewayAttachment?: TransitGatewayAttachment | undefined;
 }
 
 /**
@@ -10521,130 +10647,4 @@ export interface CreateCapacityReservationCancellationQuoteRequest {
    * @public
    */
   DryRun?: boolean | undefined;
-}
-
-/**
- * <p>Describes the cancellation terms for cancelling a future-dated Capacity Reservation
- * 			during its commitment duration.</p>
- * @public
- */
-export interface CancellationTerms {
-  /**
-   * <p>The type of cancellation charge. Possible values include
-   * 			<code>commitment-wind-down</code>.</p>
-   * @public
-   */
-  CancellationType?: ApplyCancellationCharges | undefined;
-
-  /**
-   * <p>The state that the Capacity Reservation will transition to after
-   * 			cancellation.</p>
-   * @public
-   */
-  ReservationState?: string | undefined;
-
-  /**
-   * <p>The number of instances under commitment after cancellation.</p>
-   * @public
-   */
-  CommittedInstanceCount?: number | undefined;
-
-  /**
-   * <p>The number of hours for which cancellation charges will apply.</p>
-   * @public
-   */
-  ChargeCommitmentDurationHours?: number | undefined;
-
-  /**
-   * <p>The date and time at which cancellation charges will stop.</p>
-   * @public
-   */
-  ChargeEndDate?: Date | undefined;
-}
-
-/**
- * <p>Describes the configuration of a Capacity Reservation.</p>
- * @public
- */
-export interface CapacityReservationConfiguration {
-  /**
-   * <p>The number of instances in the Capacity Reservation.</p>
-   * @public
-   */
-  InstanceCount?: number | undefined;
-
-  /**
-   * <p>The current state of the Capacity Reservation.</p>
-   * @public
-   */
-  ReservationState?: string | undefined;
-}
-
-/**
- * <p>Describes a Capacity Reservation cancellation quote, which provides the cancellation
- * 			terms for cancelling a future-dated Capacity Reservation during its commitment
- * 			duration.</p>
- * @public
- */
-export interface CapacityReservationCancellationQuote {
-  /**
-   * <p>The ID of the cancellation quote.</p>
-   * @public
-   */
-  CapacityReservationCancellationQuoteId?: string | undefined;
-
-  /**
-   * <p>The ID of the Capacity Reservation associated with the cancellation quote.</p>
-   * @public
-   */
-  CapacityReservationId?: string | undefined;
-
-  /**
-   * <p>The date and time at which the cancellation quote was created.</p>
-   * @public
-   */
-  CreateTime?: Date | undefined;
-
-  /**
-   * <p>The date and time at which the cancellation quote expires.</p>
-   * @public
-   */
-  ExpirationTime?: Date | undefined;
-
-  /**
-   * <p>The state of the cancellation quote. Possible values include
-   * 			<code>pending</code>, <code>active</code>, and <code>expired</code>.</p>
-   * @public
-   */
-  QuoteState?: CapacityReservationCancellationQuoteState | undefined;
-
-  /**
-   * <p>The current configuration of the Capacity Reservation.</p>
-   * @public
-   */
-  CurrentConfiguration?: CapacityReservationConfiguration | undefined;
-
-  /**
-   * <p>The cancellation terms associated with the quote, including the fee type and
-   * 			charge details.</p>
-   * @public
-   */
-  CancellationTerms?: CancellationTerms[] | undefined;
-
-  /**
-   * <p>The tags assigned to the cancellation quote.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateCapacityReservationCancellationQuoteResult {
-  /**
-   * <p>Information about the Capacity Reservation cancellation quote.</p>
-   * @public
-   */
-  CapacityReservationCancellationQuote?: CapacityReservationCancellationQuote | undefined;
 }

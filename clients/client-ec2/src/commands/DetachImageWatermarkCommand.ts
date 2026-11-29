@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { DetachImageWatermarkRequest, DetachImageWatermarkResult } from "../models/models_5";
+import type { DetachImageWatermarkRequest, DetachImageWatermarkResult } from "../models/models_6";
 import { DetachImageWatermark$ } from "../schemas/schemas_0";
 
 /**

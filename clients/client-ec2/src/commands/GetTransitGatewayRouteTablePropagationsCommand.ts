@@ -56,7 +56,7 @@ export interface GetTransitGatewayRouteTablePropagationsCommandOutput extends Ge
  * //     { // TransitGatewayRouteTablePropagation
  * //       TransitGatewayAttachmentId: "STRING_VALUE",
  * //       ResourceId: "STRING_VALUE",
- * //       ResourceType: "vpc" || "vpn" || "vpn-concentrator" || "direct-connect-gateway" || "connect" || "peering" || "tgw-peering" || "network-function" || "client-vpn",
+ * //       ResourceType: "vpc" || "vpn" || "vpn-concentrator" || "direct-connect-gateway" || "connect" || "peering" || "tgw-peering" || "network-function" || "client-vpn" || "sse-connect",
  * //       State: "enabling" || "enabled" || "disabling" || "disabled",
  * //       TransitGatewayRouteTableAnnouncementId: "STRING_VALUE",
  * //     },

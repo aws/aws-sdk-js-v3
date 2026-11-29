@@ -5,7 +5,7 @@ import { _ep0, _mw0, command } from "../commandBuilder";
 import type {
   ModifyTransitGatewayPrefixListReferenceRequest,
   ModifyTransitGatewayPrefixListReferenceResult,
-} from "../models/models_7";
+} from "../models/models_8";
 import { ModifyTransitGatewayPrefixListReference$ } from "../schemas/schemas_0";
 
 /**
@@ -53,7 +53,7 @@ export interface ModifyTransitGatewayPrefixListReferenceCommandOutput extends Mo
  * //     Blackhole: true || false,
  * //     TransitGatewayAttachment: { // TransitGatewayPrefixListAttachment
  * //       TransitGatewayAttachmentId: "STRING_VALUE",
- * //       ResourceType: "vpc" || "vpn" || "vpn-concentrator" || "direct-connect-gateway" || "connect" || "peering" || "tgw-peering" || "network-function" || "client-vpn",
+ * //       ResourceType: "vpc" || "vpn" || "vpn-concentrator" || "direct-connect-gateway" || "connect" || "peering" || "tgw-peering" || "network-function" || "client-vpn" || "sse-connect",
  * //       ResourceId: "STRING_VALUE",
  * //     },
  * //   },

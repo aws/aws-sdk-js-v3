@@ -79,6 +79,10 @@ import type {
   AcceptTransitGatewayPeeringAttachmentCommandOutput,
 } from "./commands/AcceptTransitGatewayPeeringAttachmentCommand";
 import type {
+  AcceptTransitGatewaySseConnectAttachmentCommandInput,
+  AcceptTransitGatewaySseConnectAttachmentCommandOutput,
+} from "./commands/AcceptTransitGatewaySseConnectAttachmentCommand";
+import type {
   AcceptTransitGatewayVpcAttachmentCommandInput,
   AcceptTransitGatewayVpcAttachmentCommandOutput,
 } from "./commands/AcceptTransitGatewayVpcAttachmentCommand";
@@ -508,6 +512,18 @@ import type {
 } from "./commands/CreateRouteServerPeerCommand";
 import type { CreateRouteTableCommandInput, CreateRouteTableCommandOutput } from "./commands/CreateRouteTableCommand";
 import type {
+  CreateSecondaryNetworkAclAssociationCommandInput,
+  CreateSecondaryNetworkAclAssociationCommandOutput,
+} from "./commands/CreateSecondaryNetworkAclAssociationCommand";
+import type {
+  CreateSecondaryNetworkAclCommandInput,
+  CreateSecondaryNetworkAclCommandOutput,
+} from "./commands/CreateSecondaryNetworkAclCommand";
+import type {
+  CreateSecondaryNetworkAclEntriesCommandInput,
+  CreateSecondaryNetworkAclEntriesCommandOutput,
+} from "./commands/CreateSecondaryNetworkAclEntriesCommand";
+import type {
   CreateSecondaryNetworkCommandInput,
   CreateSecondaryNetworkCommandOutput,
 } from "./commands/CreateSecondaryNetworkCommand";
@@ -627,6 +643,30 @@ import type {
   CreateVerifiedAccessTrustProviderCommandInput,
   CreateVerifiedAccessTrustProviderCommandOutput,
 } from "./commands/CreateVerifiedAccessTrustProviderCommand";
+import type {
+  CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommandInput,
+  CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommandOutput,
+} from "./commands/CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommand";
+import type {
+  CreateVirtualEdgeNetworkGatewayCommandInput,
+  CreateVirtualEdgeNetworkGatewayCommandOutput,
+} from "./commands/CreateVirtualEdgeNetworkGatewayCommand";
+import type {
+  CreateVirtualEdgeNetworkGatewayRoutesCommandInput,
+  CreateVirtualEdgeNetworkGatewayRoutesCommandOutput,
+} from "./commands/CreateVirtualEdgeNetworkGatewayRoutesCommand";
+import type {
+  CreateVirtualEdgeNetworkGatewayRouteTableAssociationCommandInput,
+  CreateVirtualEdgeNetworkGatewayRouteTableAssociationCommandOutput,
+} from "./commands/CreateVirtualEdgeNetworkGatewayRouteTableAssociationCommand";
+import type {
+  CreateVirtualEdgeNetworkGatewayRouteTableCommandInput,
+  CreateVirtualEdgeNetworkGatewayRouteTableCommandOutput,
+} from "./commands/CreateVirtualEdgeNetworkGatewayRouteTableCommand";
+import type {
+  CreateVirtualEdgeNetworkRouteServerPeerCommandInput,
+  CreateVirtualEdgeNetworkRouteServerPeerCommandOutput,
+} from "./commands/CreateVirtualEdgeNetworkRouteServerPeerCommand";
 import type { CreateVolumeCommandInput, CreateVolumeCommandOutput } from "./commands/CreateVolumeCommand";
 import type {
   CreateVpcBlockPublicAccessExclusionCommandInput,
@@ -853,6 +893,18 @@ import type {
 } from "./commands/DeleteRouteServerPeerCommand";
 import type { DeleteRouteTableCommandInput, DeleteRouteTableCommandOutput } from "./commands/DeleteRouteTableCommand";
 import type {
+  DeleteSecondaryNetworkAclAssociationCommandInput,
+  DeleteSecondaryNetworkAclAssociationCommandOutput,
+} from "./commands/DeleteSecondaryNetworkAclAssociationCommand";
+import type {
+  DeleteSecondaryNetworkAclCommandInput,
+  DeleteSecondaryNetworkAclCommandOutput,
+} from "./commands/DeleteSecondaryNetworkAclCommand";
+import type {
+  DeleteSecondaryNetworkAclEntriesCommandInput,
+  DeleteSecondaryNetworkAclEntriesCommandOutput,
+} from "./commands/DeleteSecondaryNetworkAclEntriesCommand";
+import type {
   DeleteSecondaryNetworkCommandInput,
   DeleteSecondaryNetworkCommandOutput,
 } from "./commands/DeleteSecondaryNetworkCommand";
@@ -971,6 +1023,30 @@ import type {
   DeleteVerifiedAccessTrustProviderCommandInput,
   DeleteVerifiedAccessTrustProviderCommandOutput,
 } from "./commands/DeleteVerifiedAccessTrustProviderCommand";
+import type {
+  DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommandInput,
+  DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommandOutput,
+} from "./commands/DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommand";
+import type {
+  DeleteVirtualEdgeNetworkGatewayCommandInput,
+  DeleteVirtualEdgeNetworkGatewayCommandOutput,
+} from "./commands/DeleteVirtualEdgeNetworkGatewayCommand";
+import type {
+  DeleteVirtualEdgeNetworkGatewayRoutesCommandInput,
+  DeleteVirtualEdgeNetworkGatewayRoutesCommandOutput,
+} from "./commands/DeleteVirtualEdgeNetworkGatewayRoutesCommand";
+import type {
+  DeleteVirtualEdgeNetworkGatewayRouteTableAssociationCommandInput,
+  DeleteVirtualEdgeNetworkGatewayRouteTableAssociationCommandOutput,
+} from "./commands/DeleteVirtualEdgeNetworkGatewayRouteTableAssociationCommand";
+import type {
+  DeleteVirtualEdgeNetworkGatewayRouteTableCommandInput,
+  DeleteVirtualEdgeNetworkGatewayRouteTableCommandOutput,
+} from "./commands/DeleteVirtualEdgeNetworkGatewayRouteTableCommand";
+import type {
+  DeleteVirtualEdgeNetworkRouteServerPeerCommandInput,
+  DeleteVirtualEdgeNetworkRouteServerPeerCommandOutput,
+} from "./commands/DeleteVirtualEdgeNetworkRouteServerPeerCommand";
 import type { DeleteVolumeCommandInput, DeleteVolumeCommandOutput } from "./commands/DeleteVolumeCommand";
 import type {
   DeleteVpcBlockPublicAccessExclusionCommandInput,
@@ -1545,6 +1621,18 @@ import type {
   DescribeSecondaryInterfacesCommandOutput,
 } from "./commands/DescribeSecondaryInterfacesCommand";
 import type {
+  DescribeSecondaryNetworkAclAssociationsCommandInput,
+  DescribeSecondaryNetworkAclAssociationsCommandOutput,
+} from "./commands/DescribeSecondaryNetworkAclAssociationsCommand";
+import type {
+  DescribeSecondaryNetworkAclEntriesCommandInput,
+  DescribeSecondaryNetworkAclEntriesCommandOutput,
+} from "./commands/DescribeSecondaryNetworkAclEntriesCommand";
+import type {
+  DescribeSecondaryNetworkAclsCommandInput,
+  DescribeSecondaryNetworkAclsCommandOutput,
+} from "./commands/DescribeSecondaryNetworkAclsCommand";
+import type {
   DescribeSecondaryNetworksCommandInput,
   DescribeSecondaryNetworksCommandOutput,
 } from "./commands/DescribeSecondaryNetworksCommand";
@@ -1706,6 +1794,38 @@ import type {
   DescribeVerifiedAccessTrustProvidersCommandInput,
   DescribeVerifiedAccessTrustProvidersCommandOutput,
 } from "./commands/DescribeVerifiedAccessTrustProvidersCommand";
+import type {
+  DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandInput,
+  DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandOutput,
+} from "./commands/DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommand";
+import type {
+  DescribeVirtualEdgeNetworkGatewayRoutesCommandInput,
+  DescribeVirtualEdgeNetworkGatewayRoutesCommandOutput,
+} from "./commands/DescribeVirtualEdgeNetworkGatewayRoutesCommand";
+import type {
+  DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandInput,
+  DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandOutput,
+} from "./commands/DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommand";
+import type {
+  DescribeVirtualEdgeNetworkGatewayRouteTableFibCommandInput,
+  DescribeVirtualEdgeNetworkGatewayRouteTableFibCommandOutput,
+} from "./commands/DescribeVirtualEdgeNetworkGatewayRouteTableFibCommand";
+import type {
+  DescribeVirtualEdgeNetworkGatewayRouteTableRibCommandInput,
+  DescribeVirtualEdgeNetworkGatewayRouteTableRibCommandOutput,
+} from "./commands/DescribeVirtualEdgeNetworkGatewayRouteTableRibCommand";
+import type {
+  DescribeVirtualEdgeNetworkGatewayRouteTablesCommandInput,
+  DescribeVirtualEdgeNetworkGatewayRouteTablesCommandOutput,
+} from "./commands/DescribeVirtualEdgeNetworkGatewayRouteTablesCommand";
+import type {
+  DescribeVirtualEdgeNetworkGatewaysCommandInput,
+  DescribeVirtualEdgeNetworkGatewaysCommandOutput,
+} from "./commands/DescribeVirtualEdgeNetworkGatewaysCommand";
+import type {
+  DescribeVirtualEdgeNetworkRouteServerPeersCommandInput,
+  DescribeVirtualEdgeNetworkRouteServerPeersCommandOutput,
+} from "./commands/DescribeVirtualEdgeNetworkRouteServerPeersCommand";
 import type {
   DescribeVolumeAttributeCommandInput,
   DescribeVolumeAttributeCommandOutput,
@@ -2829,6 +2949,10 @@ import type {
   RejectTransitGatewayPeeringAttachmentCommandOutput,
 } from "./commands/RejectTransitGatewayPeeringAttachmentCommand";
 import type {
+  RejectTransitGatewaySseConnectAttachmentCommandInput,
+  RejectTransitGatewaySseConnectAttachmentCommandOutput,
+} from "./commands/RejectTransitGatewaySseConnectAttachmentCommand";
+import type {
   RejectTransitGatewayVpcAttachmentCommandInput,
   RejectTransitGatewayVpcAttachmentCommandOutput,
 } from "./commands/RejectTransitGatewayVpcAttachmentCommand";
@@ -3062,6 +3186,7 @@ export type ServiceInputTypes =
   | AcceptTransitGatewayClientVpnAttachmentCommandInput
   | AcceptTransitGatewayMulticastDomainAssociationsCommandInput
   | AcceptTransitGatewayPeeringAttachmentCommandInput
+  | AcceptTransitGatewaySseConnectAttachmentCommandInput
   | AcceptTransitGatewayVpcAttachmentCommandInput
   | AcceptVpcEndpointConnectionsCommandInput
   | AcceptVpcPeeringConnectionCommandInput
@@ -3191,6 +3316,9 @@ export type ServiceInputTypes =
   | CreateRouteServerEndpointCommandInput
   | CreateRouteServerPeerCommandInput
   | CreateRouteTableCommandInput
+  | CreateSecondaryNetworkAclAssociationCommandInput
+  | CreateSecondaryNetworkAclCommandInput
+  | CreateSecondaryNetworkAclEntriesCommandInput
   | CreateSecondaryNetworkCommandInput
   | CreateSecondarySubnetCommandInput
   | CreateSecurityGroupCommandInput
@@ -3224,6 +3352,12 @@ export type ServiceInputTypes =
   | CreateVerifiedAccessGroupCommandInput
   | CreateVerifiedAccessInstanceCommandInput
   | CreateVerifiedAccessTrustProviderCommandInput
+  | CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommandInput
+  | CreateVirtualEdgeNetworkGatewayCommandInput
+  | CreateVirtualEdgeNetworkGatewayRouteTableAssociationCommandInput
+  | CreateVirtualEdgeNetworkGatewayRouteTableCommandInput
+  | CreateVirtualEdgeNetworkGatewayRoutesCommandInput
+  | CreateVirtualEdgeNetworkRouteServerPeerCommandInput
   | CreateVolumeCommandInput
   | CreateVpcBlockPublicAccessExclusionCommandInput
   | CreateVpcCommandInput
@@ -3293,6 +3427,9 @@ export type ServiceInputTypes =
   | DeleteRouteServerEndpointCommandInput
   | DeleteRouteServerPeerCommandInput
   | DeleteRouteTableCommandInput
+  | DeleteSecondaryNetworkAclAssociationCommandInput
+  | DeleteSecondaryNetworkAclCommandInput
+  | DeleteSecondaryNetworkAclEntriesCommandInput
   | DeleteSecondaryNetworkCommandInput
   | DeleteSecondarySubnetCommandInput
   | DeleteSecurityGroupCommandInput
@@ -3325,6 +3462,12 @@ export type ServiceInputTypes =
   | DeleteVerifiedAccessGroupCommandInput
   | DeleteVerifiedAccessInstanceCommandInput
   | DeleteVerifiedAccessTrustProviderCommandInput
+  | DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommandInput
+  | DeleteVirtualEdgeNetworkGatewayCommandInput
+  | DeleteVirtualEdgeNetworkGatewayRouteTableAssociationCommandInput
+  | DeleteVirtualEdgeNetworkGatewayRouteTableCommandInput
+  | DeleteVirtualEdgeNetworkGatewayRoutesCommandInput
+  | DeleteVirtualEdgeNetworkRouteServerPeerCommandInput
   | DeleteVolumeCommandInput
   | DeleteVpcBlockPublicAccessExclusionCommandInput
   | DeleteVpcCommandInput
@@ -3478,6 +3621,9 @@ export type ServiceInputTypes =
   | DescribeScheduledInstanceAvailabilityCommandInput
   | DescribeScheduledInstancesCommandInput
   | DescribeSecondaryInterfacesCommandInput
+  | DescribeSecondaryNetworkAclAssociationsCommandInput
+  | DescribeSecondaryNetworkAclEntriesCommandInput
+  | DescribeSecondaryNetworkAclsCommandInput
   | DescribeSecondaryNetworksCommandInput
   | DescribeSecondarySubnetsCommandInput
   | DescribeSecurityGroupReferencesCommandInput
@@ -3520,6 +3666,14 @@ export type ServiceInputTypes =
   | DescribeVerifiedAccessInstanceLoggingConfigurationsCommandInput
   | DescribeVerifiedAccessInstancesCommandInput
   | DescribeVerifiedAccessTrustProvidersCommandInput
+  | DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandInput
+  | DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandInput
+  | DescribeVirtualEdgeNetworkGatewayRouteTableFibCommandInput
+  | DescribeVirtualEdgeNetworkGatewayRouteTableRibCommandInput
+  | DescribeVirtualEdgeNetworkGatewayRouteTablesCommandInput
+  | DescribeVirtualEdgeNetworkGatewayRoutesCommandInput
+  | DescribeVirtualEdgeNetworkGatewaysCommandInput
+  | DescribeVirtualEdgeNetworkRouteServerPeersCommandInput
   | DescribeVolumeAttributeCommandInput
   | DescribeVolumeStatusCommandInput
   | DescribeVolumesCommandInput
@@ -3826,6 +3980,7 @@ export type ServiceInputTypes =
   | RejectTransitGatewayClientVpnAttachmentCommandInput
   | RejectTransitGatewayMulticastDomainAssociationsCommandInput
   | RejectTransitGatewayPeeringAttachmentCommandInput
+  | RejectTransitGatewaySseConnectAttachmentCommandInput
   | RejectTransitGatewayVpcAttachmentCommandInput
   | RejectVpcEndpointConnectionsCommandInput
   | RejectVpcPeeringConnectionCommandInput
@@ -3897,6 +4052,7 @@ export type ServiceOutputTypes =
   | AcceptTransitGatewayClientVpnAttachmentCommandOutput
   | AcceptTransitGatewayMulticastDomainAssociationsCommandOutput
   | AcceptTransitGatewayPeeringAttachmentCommandOutput
+  | AcceptTransitGatewaySseConnectAttachmentCommandOutput
   | AcceptTransitGatewayVpcAttachmentCommandOutput
   | AcceptVpcEndpointConnectionsCommandOutput
   | AcceptVpcPeeringConnectionCommandOutput
@@ -4026,6 +4182,9 @@ export type ServiceOutputTypes =
   | CreateRouteServerEndpointCommandOutput
   | CreateRouteServerPeerCommandOutput
   | CreateRouteTableCommandOutput
+  | CreateSecondaryNetworkAclAssociationCommandOutput
+  | CreateSecondaryNetworkAclCommandOutput
+  | CreateSecondaryNetworkAclEntriesCommandOutput
   | CreateSecondaryNetworkCommandOutput
   | CreateSecondarySubnetCommandOutput
   | CreateSecurityGroupCommandOutput
@@ -4059,6 +4218,12 @@ export type ServiceOutputTypes =
   | CreateVerifiedAccessGroupCommandOutput
   | CreateVerifiedAccessInstanceCommandOutput
   | CreateVerifiedAccessTrustProviderCommandOutput
+  | CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommandOutput
+  | CreateVirtualEdgeNetworkGatewayCommandOutput
+  | CreateVirtualEdgeNetworkGatewayRouteTableAssociationCommandOutput
+  | CreateVirtualEdgeNetworkGatewayRouteTableCommandOutput
+  | CreateVirtualEdgeNetworkGatewayRoutesCommandOutput
+  | CreateVirtualEdgeNetworkRouteServerPeerCommandOutput
   | CreateVolumeCommandOutput
   | CreateVpcBlockPublicAccessExclusionCommandOutput
   | CreateVpcCommandOutput
@@ -4128,6 +4293,9 @@ export type ServiceOutputTypes =
   | DeleteRouteServerEndpointCommandOutput
   | DeleteRouteServerPeerCommandOutput
   | DeleteRouteTableCommandOutput
+  | DeleteSecondaryNetworkAclAssociationCommandOutput
+  | DeleteSecondaryNetworkAclCommandOutput
+  | DeleteSecondaryNetworkAclEntriesCommandOutput
   | DeleteSecondaryNetworkCommandOutput
   | DeleteSecondarySubnetCommandOutput
   | DeleteSecurityGroupCommandOutput
@@ -4160,6 +4328,12 @@ export type ServiceOutputTypes =
   | DeleteVerifiedAccessGroupCommandOutput
   | DeleteVerifiedAccessInstanceCommandOutput
   | DeleteVerifiedAccessTrustProviderCommandOutput
+  | DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommandOutput
+  | DeleteVirtualEdgeNetworkGatewayCommandOutput
+  | DeleteVirtualEdgeNetworkGatewayRouteTableAssociationCommandOutput
+  | DeleteVirtualEdgeNetworkGatewayRouteTableCommandOutput
+  | DeleteVirtualEdgeNetworkGatewayRoutesCommandOutput
+  | DeleteVirtualEdgeNetworkRouteServerPeerCommandOutput
   | DeleteVolumeCommandOutput
   | DeleteVpcBlockPublicAccessExclusionCommandOutput
   | DeleteVpcCommandOutput
@@ -4313,6 +4487,9 @@ export type ServiceOutputTypes =
   | DescribeScheduledInstanceAvailabilityCommandOutput
   | DescribeScheduledInstancesCommandOutput
   | DescribeSecondaryInterfacesCommandOutput
+  | DescribeSecondaryNetworkAclAssociationsCommandOutput
+  | DescribeSecondaryNetworkAclEntriesCommandOutput
+  | DescribeSecondaryNetworkAclsCommandOutput
   | DescribeSecondaryNetworksCommandOutput
   | DescribeSecondarySubnetsCommandOutput
   | DescribeSecurityGroupReferencesCommandOutput
@@ -4355,6 +4532,14 @@ export type ServiceOutputTypes =
   | DescribeVerifiedAccessInstanceLoggingConfigurationsCommandOutput
   | DescribeVerifiedAccessInstancesCommandOutput
   | DescribeVerifiedAccessTrustProvidersCommandOutput
+  | DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandOutput
+  | DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandOutput
+  | DescribeVirtualEdgeNetworkGatewayRouteTableFibCommandOutput
+  | DescribeVirtualEdgeNetworkGatewayRouteTableRibCommandOutput
+  | DescribeVirtualEdgeNetworkGatewayRouteTablesCommandOutput
+  | DescribeVirtualEdgeNetworkGatewayRoutesCommandOutput
+  | DescribeVirtualEdgeNetworkGatewaysCommandOutput
+  | DescribeVirtualEdgeNetworkRouteServerPeersCommandOutput
   | DescribeVolumeAttributeCommandOutput
   | DescribeVolumeStatusCommandOutput
   | DescribeVolumesCommandOutput
@@ -4661,6 +4846,7 @@ export type ServiceOutputTypes =
   | RejectTransitGatewayClientVpnAttachmentCommandOutput
   | RejectTransitGatewayMulticastDomainAssociationsCommandOutput
   | RejectTransitGatewayPeeringAttachmentCommandOutput
+  | RejectTransitGatewaySseConnectAttachmentCommandOutput
   | RejectTransitGatewayVpcAttachmentCommandOutput
   | RejectVpcEndpointConnectionsCommandOutput
   | RejectVpcPeeringConnectionCommandOutput

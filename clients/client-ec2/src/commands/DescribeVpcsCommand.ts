@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { DescribeVpcsRequest, DescribeVpcsResult } from "../models/models_5";
+import type { DescribeVpcsRequest, DescribeVpcsResult } from "../models/models_6";
 import { DescribeVpcs$ } from "../schemas/schemas_0";
 
 /**

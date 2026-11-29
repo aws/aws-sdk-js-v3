@@ -2,7 +2,8 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { DescribeVolumeStatusRequest, DescribeVolumeStatusResult } from "../models/models_5";
+import type { DescribeVolumeStatusRequest } from "../models/models_5";
+import type { DescribeVolumeStatusResult } from "../models/models_6";
 import { DescribeVolumeStatus$ } from "../schemas/schemas_0";
 
 /**

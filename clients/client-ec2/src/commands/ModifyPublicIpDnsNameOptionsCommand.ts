@@ -2,7 +2,8 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { ModifyPublicIpDnsNameOptionsRequest, ModifyPublicIpDnsNameOptionsResult } from "../models/models_7";
+import type { ModifyPublicIpDnsNameOptionsRequest } from "../models/models_7";
+import type { ModifyPublicIpDnsNameOptionsResult } from "../models/models_8";
 import { ModifyPublicIpDnsNameOptions$ } from "../schemas/schemas_0";
 
 /**

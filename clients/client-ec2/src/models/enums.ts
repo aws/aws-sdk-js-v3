@@ -137,6 +137,8 @@ export const ResourceType = {
   route_table: "route-table",
   secondary_interface: "secondary-interface",
   secondary_network: "secondary-network",
+  secondary_network_acl: "secondary-network-acl",
+  secondary_network_acl_association: "secondary-network-acl-association",
   secondary_subnet: "secondary-subnet",
   security_group: "security-group",
   security_group_rule: "security-group-rule",
@@ -164,6 +166,10 @@ export const ResourceType = {
   verified_access_instance: "verified-access-instance",
   verified_access_policy: "verified-access-policy",
   verified_access_trust_provider: "verified-access-trust-provider",
+  virtual_edge_network_gateway: "virtual-edge-network-gateway",
+  virtual_edge_network_gateway_route_table: "virtual-edge-network-gateway-route-table",
+  virtual_edge_network_gateway_route_table_association: "virtual-edge-network-gateway-route-table-association",
+  virtual_edge_network_route_server_peer: "virtual-edge-network-route-server-peer",
   volume: "volume",
   vpc: "vpc",
   vpc_block_public_access_exclusion: "vpc-block-public-access-exclusion",
@@ -227,6 +233,7 @@ export const TransitGatewayAttachmentResourceType = {
   direct_connect_gateway: "direct-connect-gateway",
   network_function: "network-function",
   peering: "peering",
+  sse_connect: "sse-connect",
   tgw_peering: "tgw-peering",
   vpc: "vpc",
   vpn: "vpn",
@@ -322,6 +329,38 @@ export const TransitGatewayAttachmentState = {
  */
 export type TransitGatewayAttachmentState =
   (typeof TransitGatewayAttachmentState)[keyof typeof TransitGatewayAttachmentState];
+
+/**
+ * @public
+ * @enum
+ */
+export const TransitGatewayAssociationState = {
+  associated: "associated",
+  associating: "associating",
+  disassociated: "disassociated",
+  disassociating: "disassociating",
+} as const;
+/**
+ * @public
+ */
+export type TransitGatewayAssociationState =
+  (typeof TransitGatewayAssociationState)[keyof typeof TransitGatewayAssociationState];
+
+/**
+ * @public
+ * @enum
+ */
+export const TransitGatewayAttachmentNatGatewaySupportState = {
+  disabled: "disabled",
+  disabling: "disabling",
+  enabled: "enabled",
+  enabling: "enabling",
+} as const;
+/**
+ * @public
+ */
+export type TransitGatewayAttachmentNatGatewaySupportState =
+  (typeof TransitGatewayAttachmentNatGatewaySupportState)[keyof typeof TransitGatewayAttachmentNatGatewaySupportState];
 
 /**
  * @public
@@ -779,6 +818,7 @@ export const IpamPoolAllocationResourceType = {
   eip: "eip",
   ipam_pool: "ipam-pool",
   subnet: "subnet",
+  virtual_edge_network_gateway_allowed_advertisement: "virtual-edge-network-gateway-allowed-advertisement",
   vpc: "vpc",
 } as const;
 /**
@@ -1115,22 +1155,6 @@ export const SubnetCidrBlockStateCode = {
  * @public
  */
 export type SubnetCidrBlockStateCode = (typeof SubnetCidrBlockStateCode)[keyof typeof SubnetCidrBlockStateCode];
-
-/**
- * @public
- * @enum
- */
-export const TransitGatewayAssociationState = {
-  associated: "associated",
-  associating: "associating",
-  disassociated: "disassociated",
-  disassociating: "disassociating",
-} as const;
-/**
- * @public
- */
-export type TransitGatewayAssociationState =
-  (typeof TransitGatewayAssociationState)[keyof typeof TransitGatewayAssociationState];
 
 /**
  * @public
@@ -4191,6 +4215,7 @@ export type IpamPolicyState = (typeof IpamPolicyState)[keyof typeof IpamPolicySt
 export const IpamPoolAwsService = {
   ec2: "ec2",
   global_services: "global-services",
+  virtual_edge_network: "virtual-edge-network",
 } as const;
 /**
  * @public
@@ -4650,6 +4675,18 @@ export const SecondaryInterfaceType = {
  * @public
  */
 export type SecondaryInterfaceType = (typeof SecondaryInterfaceType)[keyof typeof SecondaryInterfaceType];
+
+/**
+ * @public
+ * @enum
+ */
+export const SecondaryInterfaceVlanMode = {
+  access: "access",
+} as const;
+/**
+ * @public
+ */
+export type SecondaryInterfaceVlanMode = (typeof SecondaryInterfaceVlanMode)[keyof typeof SecondaryInterfaceVlanMode];
 
 /**
  * @public
@@ -5245,11 +5282,24 @@ export type RouteState = (typeof RouteState)[keyof typeof RouteState];
  */
 export const SecondaryNetworkType = {
   rdma: "rdma",
+  virtual_edge: "virtual-edge",
 } as const;
 /**
  * @public
  */
 export type SecondaryNetworkType = (typeof SecondaryNetworkType)[keyof typeof SecondaryNetworkType];
+
+/**
+ * @public
+ * @enum
+ */
+export const SecondaryNetworkVlanMode = {
+  access: "access",
+} as const;
+/**
+ * @public
+ */
+export type SecondaryNetworkVlanMode = (typeof SecondaryNetworkVlanMode)[keyof typeof SecondaryNetworkVlanMode];
 
 /**
  * @public
@@ -5285,6 +5335,89 @@ export const SecondaryNetworkState = {
  * @public
  */
 export type SecondaryNetworkState = (typeof SecondaryNetworkState)[keyof typeof SecondaryNetworkState];
+
+/**
+ * @public
+ * @enum
+ */
+export const SecondaryNetworkAclAddressType = {
+  ipv4: "ipv4",
+  ipv6: "ipv6",
+} as const;
+/**
+ * @public
+ */
+export type SecondaryNetworkAclAddressType =
+  (typeof SecondaryNetworkAclAddressType)[keyof typeof SecondaryNetworkAclAddressType];
+
+/**
+ * @public
+ * @enum
+ */
+export const SecondaryNetworkAclState = {
+  create_complete: "create-complete",
+  create_failed: "create-failed",
+  create_in_progress: "create-in-progress",
+  delete_complete: "delete-complete",
+  delete_failed: "delete-failed",
+  delete_in_progress: "delete-in-progress",
+  update_complete: "update-complete",
+  update_failed: "update-failed",
+  update_in_progress: "update-in-progress",
+} as const;
+/**
+ * @public
+ */
+export type SecondaryNetworkAclState = (typeof SecondaryNetworkAclState)[keyof typeof SecondaryNetworkAclState];
+
+/**
+ * @public
+ * @enum
+ */
+export const SecondaryNetworkAclAssociationState = {
+  create_complete: "create-complete",
+  create_failed: "create-failed",
+  create_in_progress: "create-in-progress",
+  delete_complete: "delete-complete",
+  delete_failed: "delete-failed",
+  delete_in_progress: "delete-in-progress",
+  update_complete: "update-complete",
+  update_failed: "update-failed",
+  update_in_progress: "update-in-progress",
+} as const;
+/**
+ * @public
+ */
+export type SecondaryNetworkAclAssociationState =
+  (typeof SecondaryNetworkAclAssociationState)[keyof typeof SecondaryNetworkAclAssociationState];
+
+/**
+ * @public
+ * @enum
+ */
+export const SecondaryNetworkAclEntryAction = {
+  allow: "allow",
+  deny: "deny",
+} as const;
+/**
+ * @public
+ */
+export type SecondaryNetworkAclEntryAction =
+  (typeof SecondaryNetworkAclEntryAction)[keyof typeof SecondaryNetworkAclEntryAction];
+
+/**
+ * @public
+ * @enum
+ */
+export const SecondaryNetworkAclEntryDirection = {
+  egress: "egress",
+  ingress: "ingress",
+} as const;
+/**
+ * @public
+ */
+export type SecondaryNetworkAclEntryDirection =
+  (typeof SecondaryNetworkAclEntryDirection)[keyof typeof SecondaryNetworkAclEntryDirection];
 
 /**
  * @public
@@ -5879,6 +6012,190 @@ export const VerifiedAccessEndpointStatusCode = {
  */
 export type VerifiedAccessEndpointStatusCode =
   (typeof VerifiedAccessEndpointStatusCode)[keyof typeof VerifiedAccessEndpointStatusCode];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkGatewayState = {
+  create_complete: "create-complete",
+  create_failed: "create-failed",
+  create_in_progress: "create-in-progress",
+  delete_complete: "delete-complete",
+  delete_failed: "delete-failed",
+  delete_in_progress: "delete-in-progress",
+  update_complete: "update-complete",
+  update_failed: "update-failed",
+  update_in_progress: "update-in-progress",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkGatewayState =
+  (typeof VirtualEdgeNetworkGatewayState)[keyof typeof VirtualEdgeNetworkGatewayState];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkGatewayAllowedAdvertisementType = {
+  aws_global_network: "aws-global-network",
+  internet: "internet",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkGatewayAllowedAdvertisementType =
+  (typeof VirtualEdgeNetworkGatewayAllowedAdvertisementType)[keyof typeof VirtualEdgeNetworkGatewayAllowedAdvertisementType];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkGatewayAllowedAdvertisementState = {
+  create_complete: "create-complete",
+  create_failed: "create-failed",
+  create_in_progress: "create-in-progress",
+  delete_complete: "delete-complete",
+  delete_failed: "delete-failed",
+  delete_in_progress: "delete-in-progress",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkGatewayAllowedAdvertisementState =
+  (typeof VirtualEdgeNetworkGatewayAllowedAdvertisementState)[keyof typeof VirtualEdgeNetworkGatewayAllowedAdvertisementState];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkGatewayRouteReachabilityScope = {
+  aws_global_network: "aws-global-network",
+  internet: "internet",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkGatewayRouteReachabilityScope =
+  (typeof VirtualEdgeNetworkGatewayRouteReachabilityScope)[keyof typeof VirtualEdgeNetworkGatewayRouteReachabilityScope];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkGatewayRouteTargetType = {
+  blackhole: "blackhole",
+  internet: "internet",
+  subnet: "subnet",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkGatewayRouteTargetType =
+  (typeof VirtualEdgeNetworkGatewayRouteTargetType)[keyof typeof VirtualEdgeNetworkGatewayRouteTargetType];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkGatewayRouteTableAddressType = {
+  ipv4: "ipv4",
+  ipv6: "ipv6",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkGatewayRouteTableAddressType =
+  (typeof VirtualEdgeNetworkGatewayRouteTableAddressType)[keyof typeof VirtualEdgeNetworkGatewayRouteTableAddressType];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkGatewayRouteTableState = {
+  create_complete: "create-complete",
+  create_failed: "create-failed",
+  create_in_progress: "create-in-progress",
+  delete_complete: "delete-complete",
+  delete_failed: "delete-failed",
+  delete_in_progress: "delete-in-progress",
+  update_complete: "update-complete",
+  update_failed: "update-failed",
+  update_in_progress: "update-in-progress",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkGatewayRouteTableState =
+  (typeof VirtualEdgeNetworkGatewayRouteTableState)[keyof typeof VirtualEdgeNetworkGatewayRouteTableState];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkGatewayRouteTableAssociationState = {
+  create_complete: "create-complete",
+  create_failed: "create-failed",
+  create_in_progress: "create-in-progress",
+  delete_complete: "delete-complete",
+  delete_failed: "delete-failed",
+  delete_in_progress: "delete-in-progress",
+  update_complete: "update-complete",
+  update_failed: "update-failed",
+  update_in_progress: "update-in-progress",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkGatewayRouteTableAssociationState =
+  (typeof VirtualEdgeNetworkGatewayRouteTableAssociationState)[keyof typeof VirtualEdgeNetworkGatewayRouteTableAssociationState];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkRouteServerPeerLivenessDetection = {
+  bfd: "bfd",
+  bgp_keepalive: "bgp-keepalive",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkRouteServerPeerLivenessDetection =
+  (typeof VirtualEdgeNetworkRouteServerPeerLivenessDetection)[keyof typeof VirtualEdgeNetworkRouteServerPeerLivenessDetection];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkRouteServerPeerEndpoint = {
+  endpoint_1: "endpoint-1",
+  endpoint_2: "endpoint-2",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkRouteServerPeerEndpoint =
+  (typeof VirtualEdgeNetworkRouteServerPeerEndpoint)[keyof typeof VirtualEdgeNetworkRouteServerPeerEndpoint];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkRouteServerPeerState = {
+  create_complete: "create-complete",
+  create_failed: "create-failed",
+  create_in_progress: "create-in-progress",
+  delete_complete: "delete-complete",
+  delete_failed: "delete-failed",
+  delete_in_progress: "delete-in-progress",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkRouteServerPeerState =
+  (typeof VirtualEdgeNetworkRouteServerPeerState)[keyof typeof VirtualEdgeNetworkRouteServerPeerState];
 
 /**
  * @public
@@ -7909,22 +8226,6 @@ export type SpotInstanceState = (typeof SpotInstanceState)[keyof typeof SpotInst
  * @public
  * @enum
  */
-export const TransitGatewayAttachmentNatGatewaySupportState = {
-  disabled: "disabled",
-  disabling: "disabling",
-  enabled: "enabled",
-  enabling: "enabling",
-} as const;
-/**
- * @public
- */
-export type TransitGatewayAttachmentNatGatewaySupportState =
-  (typeof TransitGatewayAttachmentNatGatewaySupportState)[keyof typeof TransitGatewayAttachmentNatGatewaySupportState];
-
-/**
- * @public
- * @enum
- */
 export const VerifiedAccessLogDeliveryStatusCode = {
   FAILED: "failed",
   SUCCESS: "success",
@@ -7934,6 +8235,102 @@ export const VerifiedAccessLogDeliveryStatusCode = {
  */
 export type VerifiedAccessLogDeliveryStatusCode =
   (typeof VerifiedAccessLogDeliveryStatusCode)[keyof typeof VerifiedAccessLogDeliveryStatusCode];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkGatewayRouteAnnouncementTarget = {
+  aws_global_network: "aws-global-network",
+  internet: "internet",
+  local: "local",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkGatewayRouteAnnouncementTarget =
+  (typeof VirtualEdgeNetworkGatewayRouteAnnouncementTarget)[keyof typeof VirtualEdgeNetworkGatewayRouteAnnouncementTarget];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkGatewayRouteBorderScope = {
+  continental: "continental",
+  global: "global",
+  region: "region",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkGatewayRouteBorderScope =
+  (typeof VirtualEdgeNetworkGatewayRouteBorderScope)[keyof typeof VirtualEdgeNetworkGatewayRouteBorderScope];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkGatewayRouteFilteredReason = {
+  another_route_preferred: "another-route-preferred",
+  bogon_or_martian: "bogon-or-martian",
+  dampened: "dampened",
+  internal_error: "internal-error",
+  invalid_prepend_value: "invalid-prepend-value",
+  invalid_scope_community_value: "invalid-scope-community-value",
+  prefix_length_exceeded: "prefix-length-exceeded",
+  prefix_limit_exceeded: "prefix-limit-exceeded",
+  prefix_not_allowed: "prefix-not-allowed",
+  private_prefix_requires_community: "private-prefix-requires-community",
+  route_propagation_disabled: "route-propagation-disabled",
+  transit_violation: "transit-violation",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkGatewayRouteFilteredReason =
+  (typeof VirtualEdgeNetworkGatewayRouteFilteredReason)[keyof typeof VirtualEdgeNetworkGatewayRouteFilteredReason];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkGatewayRouteInternetScope = {
+  city: "city",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkGatewayRouteInternetScope =
+  (typeof VirtualEdgeNetworkGatewayRouteInternetScope)[keyof typeof VirtualEdgeNetworkGatewayRouteInternetScope];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkGatewayRouteOrigin = {
+  create_virtual_edge_network_gateway_route: "create-virtual-edge-network-gateway-route",
+  route_server_peer_endpoint_1: "route-server-peer-endpoint-1",
+  route_server_peer_endpoint_2: "route-server-peer-endpoint-2",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkGatewayRouteOrigin =
+  (typeof VirtualEdgeNetworkGatewayRouteOrigin)[keyof typeof VirtualEdgeNetworkGatewayRouteOrigin];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkGatewayRouteStatus = {
+  active: "active",
+  mismatch: "mismatch",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkGatewayRouteStatus =
+  (typeof VirtualEdgeNetworkGatewayRouteStatus)[keyof typeof VirtualEdgeNetworkGatewayRouteStatus];
 
 /**
  * @public
