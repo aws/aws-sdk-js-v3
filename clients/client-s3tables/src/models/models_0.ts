@@ -2,6 +2,9 @@
 import type { DocumentType as __DocumentType } from "@smithy/types";
 
 import type {
+  ChannelErrorCode,
+  ChannelState,
+  ChecksumAlgorithm,
   CompressionCodec,
   DataFileFormat,
   FindingCategory,
@@ -18,10 +21,14 @@ import type {
   MigrationType,
   OpenTableFormat,
   PartitionDateSource,
+  PayloadFormat,
   ReplicationStatus,
   SchemaV2FieldType,
   SSEAlgorithm,
   StorageClass,
+  StorageLensMetricsCategoryType,
+  StorageLensOutputFormat,
+  StorageLensOutputSchemaVersion,
   TableBucketMaintenanceType,
   TableBucketType,
   TableMaintenanceJobType,
@@ -186,7 +193,7 @@ export interface IcebergSchema {
 }
 
 /**
- * <p>Contains details about a schema field in the V2 format. This field format supports nested and complex data types such as <code>struct</code>, <code>list</code>, and <code>map</code>, in addition to primitive types.</p>
+ * <p>Contains details about a schema field. This field format supports nested and complex data types such as <code>struct</code>, <code>list</code>, and <code>map</code>, in addition to primitive types.</p>
  * @public
  */
 export interface SchemaV2Field {
@@ -222,7 +229,7 @@ export interface SchemaV2Field {
 }
 
 /**
- * <p>Contains details about the schema for an Iceberg table using the V2 format. This schema format supports nested and complex data types such as <code>struct</code>, <code>list</code>, and <code>map</code>, in addition to primitive types.</p>
+ * <p>Contains details about the schema for an Iceberg table. This schema format supports nested and complex data types such as <code>struct</code>, <code>list</code>, and <code>map</code>, in addition to primitive types.</p>
  * @public
  */
 export interface IcebergSchemaV2 {
@@ -239,13 +246,13 @@ export interface IcebergSchemaV2 {
   fields: SchemaV2Field[] | undefined;
 
   /**
-   * <p>An optional unique identifier for the schema. Schema IDs are used by Apache Iceberg to track schema evolution.</p>
+   * <p>An optional ID for the schema. Apache Iceberg uses schema IDs to track schema evolution.</p>
    * @public
    */
   schemaId?: number | undefined;
 
   /**
-   * <p>A list of field IDs that are used as the identifier fields for the table. Identifier fields uniquely identify a row in the table.</p>
+   * <p>The IDs of the fields that uniquely identify each row in the table.</p>
    * @public
    */
   identifierFieldIds?: number[] | undefined;
@@ -287,13 +294,13 @@ export interface IcebergSortField {
  */
 export interface IcebergSortOrder {
   /**
-   * <p>The unique identifier for this sort order. If not specified, defaults to <code>1</code>. The order ID is used by Apache Iceberg to track sort order evolution.</p>
+   * <p>The ID of the sort order. Use <code>1</code> for a new sort order. Apache Iceberg uses the ID to track changes to a table's sort order.</p>
    * @public
    */
   orderId: number | undefined;
 
   /**
-   * <p>The list of sort fields that define how data is sorted within files. Each field specifies a source field, sort direction, and null ordering. This field is required if <code>writeOrder</code> is provided.</p>
+   * <p>The sort fields that define how data is sorted within files. Each field specifies a source field, sort direction, and null ordering. A sort order for a migration can have at most five fields.</p>
    * @public
    */
   fields: IcebergSortField[] | undefined;
@@ -311,7 +318,7 @@ export interface IcebergMetadata {
   schema?: IcebergSchema | undefined;
 
   /**
-   * <p>The schema for an Iceberg table using the V2 format. Use this property to define table schemas that include nested or complex data types such as <code>struct</code>, <code>list</code>, or <code>map</code>, in addition to primitive types. For schemas with only primitive types, you can use either <code>schema</code> or <code>schemaV2</code>.</p>
+   * <p>The schema for an Iceberg table. Use this property to define table schemas that include nested or complex data types such as <code>struct</code>, <code>list</code>, or <code>map</code>, in addition to primitive types. For schemas with only primitive types, you can use either <code>schema</code> or <code>schemaV2</code>.</p>
    * @public
    */
   schemaV2?: IcebergSchemaV2 | undefined;
@@ -508,7 +515,7 @@ export interface MigrationCompactionSettings {
   targetFileSizeMB?: number | undefined;
 
   /**
-   * <p>The compaction strategy. The only valid value is <code>binpack</code>, which is the default.</p>
+   * <p>The compaction strategy. The only valid value is <code>binpack</code>, which is the default. The request fails if you specify <code>auto</code>, <code>sort</code>, or <code>z-order</code>.</p>
    * @public
    */
   strategy?: IcebergCompactionStrategy | undefined;
@@ -556,13 +563,13 @@ export interface MaintenanceSettings {
  */
 export interface MigrationPolicies {
   /**
-   * <p>The migration policy for a source field that has no matching column in the destination schema. Valid values:</p> <ul> <li> <p> <code>fail</code> - Fails the migration. This is the default.</p> </li> <li> <p> <code>drop</code> - Leaves source columns that the destination schema doesn't have out of the destination table, and doesn't migrate source objects outside the Amazon Web Services Glue table's partition locations.</p> </li> </ul> <p>A destination schema that leaves out a partition column or a field of a struct column fails the migration under either value.</p>
+   * <p>The migration policy for a source field that has no matching column in the destination schema. Valid values:</p> <ul> <li> <p> <code>fail</code> - Fails the migration. Source objects under the table location that no Amazon Web Services Glue partition references, including objects in a subdirectory of an unpartitioned table, also fail the migration. This is the default.</p> </li> <li> <p> <code>drop</code> - Leaves source columns that the destination schema doesn't have out of the destination table, and doesn't migrate source objects outside the Amazon Web Services Glue table's partition locations.</p> </li> </ul> <p>A destination schema that leaves out a partition column or a field of a struct column fails the migration under either value.</p>
    * @public
    */
   unmatchedSourceFieldsPolicy?: UnmatchedSourceFieldsPolicy | undefined;
 
   /**
-   * <p>The migration policy for a source value that the destination column's type can't hold. Valid values:</p> <ul> <li> <p> <code>fail</code> - Fails the migration. This is the default.</p> </li> <li> <p> <code>setNull</code> - Writes null for a value that the destination column's type can't hold. If a column's type in a source object is incompatible with the destination column's type, the column is null for that whole object.</p> </li> </ul> <p>A required column, or a type that migration doesn't support, fails the migration under either value.</p>
+   * <p>The migration policy for a source value that the destination column's type can't hold. Valid values:</p> <ul> <li> <p> <code>fail</code> - Fails the migration. This is the default.</p> </li> <li> <p> <code>setNull</code> - Writes null for a value that the destination column's type can't hold. If a column's or nested field's type in a source object is incompatible with the destination type, that column or field is null for that whole object.</p> </li> </ul> <p>A value that would be written as null in a required column, or a type that migration doesn't support, fails the migration under either value.</p>
    * @public
    */
   incompatibleValuesPolicy?: IncompatibleValuesPolicy | undefined;
@@ -574,7 +581,7 @@ export interface MigrationPolicies {
  */
 export interface DataMigrationOverview {
   /**
-   * <p>The maintenance settings for the destination table. The migration applies them when it creates the table: snapshot management starts then, and compaction starts after you complete the migration. If you don't specify a setting, the migration uses its default: a target file size of 512 MB, the binpack compaction strategy, at least 3 snapshots, and a maximum snapshot age of 120 hours. Unreferenced file removal follows the table bucket's configuration after you complete the migration.</p>
+   * <p>The maintenance settings for the destination table. For when these settings take effect and their default values, see <code>MaintenanceSettings</code>.</p>
    * @public
    */
   maintenanceSettings: MaintenanceSettings | undefined;
@@ -592,7 +599,7 @@ export interface DataMigrationOverview {
  */
 export interface DataMigrationSettings {
   /**
-   * <p>The maintenance settings for the destination table. The migration applies them when it creates the table: snapshot management starts then, and compaction starts after you complete the migration. If you don't specify a setting, the migration uses its default: a target file size of 512 MB, the binpack compaction strategy, at least 3 snapshots, and a maximum snapshot age of 120 hours. Unreferenced file removal follows the table bucket's configuration after you complete the migration.</p>
+   * <p>The maintenance settings for the destination table. For when these settings take effect and their default values, see <code>MaintenanceSettings</code>.</p>
    * @public
    */
   maintenanceSettings?: MaintenanceSettings | undefined;
@@ -619,6 +626,17 @@ export interface DeleteNamespaceRequest {
    * @public
    */
   namespace: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteStorageLensConfigurationRequest {
+  /**
+   * <p>The ID of the S3 Storage Lens configuration.</p>
+   * @public
+   */
+  storageLensId: string | undefined;
 }
 
 /**
@@ -860,6 +878,52 @@ export interface DisassociateTableReplicationResponse {}
 /**
  * @public
  */
+export interface GetChannelRequest {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the table that the channel belongs to.</p>
+   * @public
+   */
+  tableARN: string | undefined;
+
+  /**
+   * <p>The identifier of the channel whose state you want to get. If you don't specify a channel, the operation uses <code>default</code>. Only <code>default</code> is supported.</p>
+   * @public
+   */
+  channelId?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetChannelResponse {
+  /**
+   * <p>The current state of the channel. The state is one of the following values:</p> <ul> <li> <p> <code>active</code> – The channel is operating normally.</p> </li> <li> <p> <code>failing</code> – The channel can't commit rows to the table because of an error that requires your action. For details, see <code>errorCode</code> and <code>errorMessage</code>.</p> </li> </ul>
+   * @public
+   */
+  state: ChannelState | undefined;
+
+  /**
+   * <p>The approximate number of rows that the channel has buffered and not yet committed to the table.</p>
+   * @public
+   */
+  approximateNumberOfBufferedRows: number | undefined;
+
+  /**
+   * <p>The code of the error that's blocking the channel from committing buffered rows to the table. For how to fix each error, see <code>ChannelErrorCode</code>. <code>GetChannel</code> returns this value only when <code>state</code> is <code>failing</code>.</p>
+   * @public
+   */
+  errorCode?: ChannelErrorCode | undefined;
+
+  /**
+   * <p>A message that describes the error in <code>errorCode</code>. <code>GetChannel</code> returns this value only together with <code>errorCode</code>.</p>
+   * @public
+   */
+  errorMessage?: string | undefined;
+}
+
+/**
+ * @public
+ */
 export interface GetNamespaceRequest {
   /**
    * <p>The Amazon Resource Name (ARN) of the table bucket.</p>
@@ -913,6 +977,208 @@ export interface GetNamespaceResponse {
    * @public
    */
   tableBucketId?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetStorageLensConfigurationRequest {
+  /**
+   * <p>The ID of the S3 Storage Lens configuration.</p>
+   * @public
+   */
+  storageLensId: string | undefined;
+}
+
+/**
+ * <p>The Amazon Web Services organization for an organization-level S3 Storage Lens configuration.</p>
+ * @public
+ */
+export interface StorageLensAwsOrg {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Amazon Web Services organization that your account belongs to, such as <code>arn:aws:organizations::111122223333:organization/o-exampleorgid</code>.</p>
+   * @public
+   */
+  arn?: string | undefined;
+}
+
+/**
+ * <p>Specifies whether an S3 Storage Lens feature, such as publishing metrics to Amazon CloudWatch, is enabled.</p>
+ * @public
+ */
+export interface StorageLensConfigurationItem {
+  /**
+   * <p>Specifies whether the feature is enabled.</p>
+   * @public
+   */
+  isEnabled: boolean | undefined;
+}
+
+/**
+ * <p>A general purpose bucket that S3 Storage Lens exports daily metrics files to. The bucket policy must allow S3 Storage Lens for Tables to write the export files to the bucket.</p>
+ * @public
+ */
+export interface S3BucketDestination {
+  /**
+   * <p>The format of the export files.</p>
+   * @public
+   */
+  format: StorageLensOutputFormat | undefined;
+
+  /**
+   * <p>The schema version of the export files.</p>
+   * @public
+   */
+  outputSchemaVersion: StorageLensOutputSchemaVersion | undefined;
+
+  /**
+   * <p>The ID of the account that owns the bucket.</p>
+   * @public
+   */
+  accountId: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the bucket, such as <code>arn:aws:s3:::amzn-s3-demo-bucket</code>.</p>
+   * @public
+   */
+  arn: string | undefined;
+
+  /**
+   * <p>The prefix in the bucket where S3 Storage Lens delivers the export files.</p>
+   * @public
+   */
+  prefix?: string | undefined;
+
+  /**
+   * <p>The server-side encryption for the export files. To use SSE-KMS, set <code>sseAlgorithm</code> to <code>aws:kms</code> and specify <code>kmsKeyArn</code>. The KMS key must be in the same Region as the configuration.</p>
+   * @public
+   */
+  encryption?: EncryptionConfiguration | undefined;
+}
+
+/**
+ * <p>Configures S3 Storage Lens to export metrics to read-only Apache Iceberg tables in the Amazon Web Services managed table bucket <code>aws-s3</code> in your account. This stores your metrics in a structured, queryable table format.</p>
+ * @public
+ */
+export interface StorageLensTableDestination {
+  /**
+   * <p>Specifies whether the export to tables is enabled. When set to <code>true</code>, S3 Storage Lens exports metrics to tables in addition to any other destinations that you configure.</p>
+   * @public
+   */
+  isEnabled: boolean | undefined;
+
+  /**
+   * <p>The server-side encryption for the tables that S3 Storage Lens exports metrics to. To use SSE-KMS, set <code>sseAlgorithm</code> to <code>aws:kms</code> and specify <code>kmsKeyArn</code>. The KMS key must be in the same Region as the configuration. After S3 Storage Lens creates the tables, you can't change their encryption.</p>
+   * @public
+   */
+  encryption?: EncryptionConfiguration | undefined;
+}
+
+/**
+ * <p>The properties of your S3 Storage Lens metrics export, including the destinations, schema, and format. You must specify at least one destination.</p>
+ * @public
+ */
+export interface StorageLensDataExport {
+  /**
+   * <p>Specifies whether S3 Storage Lens publishes metrics to Amazon CloudWatch.</p>
+   * @public
+   */
+  cloudWatchMetrics?: StorageLensConfigurationItem | undefined;
+
+  /**
+   * <p>The general purpose bucket that S3 Storage Lens exports metrics files to.</p>
+   * @public
+   */
+  s3BucketDestination?: S3BucketDestination | undefined;
+
+  /**
+   * <p>Specifies whether S3 Storage Lens exports metrics to read-only tables in the Amazon Web Services managed table bucket <code>aws-s3</code>.</p>
+   * @public
+   */
+  storageLensTableDestination?: StorageLensTableDestination | undefined;
+}
+
+/**
+ * <p>The table buckets and Regions that an S3 Storage Lens configuration includes or excludes.</p>
+ * @public
+ */
+export interface StorageLensScope {
+  /**
+   * <p>The Amazon Resource Names (ARNs) of the table buckets, up to 50.</p>
+   * @public
+   */
+  tableBuckets?: string[] | undefined;
+
+  /**
+   * <p>The Regions, such as <code>us-east-1</code>, up to 50. A configuration can report on table buckets in Regions other than its home Region.</p>
+   * @public
+   */
+  regions?: string[] | undefined;
+}
+
+/**
+ * <p>An Amazon S3 Storage Lens for Tables configuration.</p>
+ * @public
+ */
+export interface StorageLensConfiguration {
+  /**
+   * <p>The ID of the S3 Storage Lens configuration. In a <code>PutStorageLensConfiguration</code> request, it must match <code>storageLensId</code>.</p>
+   * @public
+   */
+  id: string | undefined;
+
+  /**
+   * <p>The metrics categories that S3 Storage Lens collects advanced metrics for. Every configuration includes the basic storage metrics. Advanced metrics are optional and incur charges. To collect only the basic storage metrics, specify an empty list. Each category can appear in the list only once. Valid values:</p> <ul> <li> <p> <code>StorageMetrics</code> - How much data your tables store, such as meterable bytes and file counts by Apache Iceberg file type (data files, delete files, metadata files, and manifest files), and each table's maintenance settings. Specify this category to collect the advanced storage metrics in addition to the basic storage metrics.</p> </li> <li> <p> <code>ActivityMetrics</code> - How your tables are accessed, such as request counts by request type, bytes uploaded and downloaded, error counts by status code, and request latency.</p> </li> <li> <p> <code>MaintenanceMetrics</code> - What managed table maintenance did, such as the outcomes of compaction, unreferenced file removal, and snapshot expiration, including the files that each operation removed and any errors that occurred.</p> </li> </ul>
+   * @public
+   */
+  advancedMetricsCategories: StorageLensMetricsCategoryType[] | undefined;
+
+  /**
+   * <p>The table buckets and Regions to include in the configuration. You can specify <code>include</code> or <code>exclude</code>, but not both. If you specify <code>include</code>, it must contain at least one table bucket or Region.</p>
+   * @public
+   */
+  include?: StorageLensScope | undefined;
+
+  /**
+   * <p>The table buckets and Regions to exclude from the configuration. You can specify <code>include</code> or <code>exclude</code>, but not both. If you specify <code>exclude</code>, it must contain at least one table bucket or Region.</p>
+   * @public
+   */
+  exclude?: StorageLensScope | undefined;
+
+  /**
+   * <p>The properties of your S3 Storage Lens metrics export, including the destinations, schema, and format. If you specify <code>dataExport</code>, you must specify at least one destination.</p>
+   * @public
+   */
+  dataExport?: StorageLensDataExport | undefined;
+
+  /**
+   * <p>Specifies whether the S3 Storage Lens configuration is enabled.</p>
+   * @public
+   */
+  isEnabled: boolean | undefined;
+
+  /**
+   * <p>The Amazon Web Services organization for an organization-level configuration. To create an organization-level configuration, you must send the request from the organization's management account or from a delegated administrator account for S3 Storage Lens, and trusted access for S3 Storage Lens must be enabled in Amazon Web Services Organizations. An organization-level configuration can't include or exclude specific table buckets.</p>
+   * @public
+   */
+  awsOrg?: StorageLensAwsOrg | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the S3 Storage Lens configuration, such as <code>arn:aws:s3tables:us-east-1:111122223333:storage-lens/example-configuration</code>. This property is read-only. S3 Storage Lens ignores it in a <code>PutStorageLensConfiguration</code> request.</p>
+   * @public
+   */
+  storageLensArn?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetStorageLensConfigurationResponse {
+  /**
+   * <p>The S3 Storage Lens configuration.</p>
+   * @public
+   */
+  storageLensConfiguration: StorageLensConfiguration | undefined;
 }
 
 /**
@@ -1790,7 +2056,7 @@ export interface GetTableMigrationRequest {
  */
 export interface MigrationFailureReason {
   /**
-   * <p>The failure code. It names the cause or the report that lists the findings. Valid values:</p> <ul> <li> <p> <code>rolePermissions</code> - S3 Tables couldn't assume the migration role, or the role doesn't have a permission that the migration needs. <code>detail</code> is the role ARN.</p> </li> <li> <p> <code>sourcePermissions</code> - The migration role couldn't read the Amazon Web Services Glue table or the source objects. <code>detail</code> names the table (<code>database.table</code>) or the source bucket.</p> </li> <li> <p> <code>destinationPermissions</code> - The migration role couldn't write to the table bucket or the report bucket. <code>detail</code> names the bucket.</p> </li> <li> <p> <code>resourceNotFound</code> - A resource that you specified doesn't exist, such as the Amazon Web Services Glue table or the source bucket. <code>detail</code> names it.</p> </li> <li> <p> <code>sourceNotSupported</code> - The source table can't be migrated, for example because it is empty, has too many objects, or has columns or partitions that can't be migrated. The table compatibility report lists the findings.</p> </li> <li> <p> <code>tableCompatibilityReport</code> - The migration couldn't create the destination table, for example because a table with that name already exists or the KMS key can't be used. For a sync, the destination table changed after the previous migration. The table compatibility report lists the finding.</p> </li> <li> <p> <code>objectCompatibilityReport</code> - Some source objects can't be migrated, for example because they are archived, or because they were overwritten after an earlier migration migrated them. The object compatibility report lists them.</p> </li> <li> <p> <code>objectMigrationReport</code> - Some source objects failed to migrate. The object migration report lists them and the cause for each.</p> </li> <li> <p> <code>reportBucketNotSupported</code> - The report bucket can't receive the migration's reports, for example because it is in a different Region than the table bucket.</p> </li> <li> <p> <code>internalError</code> - S3 Tables encountered an internal error. Retry the migration, and contact Amazon Web Services Support if the error persists.</p> </li> </ul>
+   * <p>The failure code. It names the cause or the report that lists the findings. Valid values:</p> <ul> <li> <p> <code>rolePermissions</code> - S3 Tables couldn't assume the migration role, or the role doesn't have a permission that the migration needs. <code>detail</code> is the role ARN.</p> </li> <li> <p> <code>sourcePermissions</code> - The migration role couldn't read the Amazon Web Services Glue table or the source objects. <code>detail</code> names the table (<code>database.table</code>) or the source bucket.</p> </li> <li> <p> <code>destinationPermissions</code> - The migration role couldn't write to the table bucket, the destination table or the report bucket. <code>detail</code> names the destination table or the bucket.</p> </li> <li> <p> <code>resourceNotFound</code> - A resource that you specified doesn't exist, such as the Amazon Web Services Glue table, the source bucket, or the report bucket. <code>detail</code> names it.</p> </li> <li> <p> <code>sourceNotSupported</code> - The source table can't be migrated, for example because it is empty, has too many objects, or has columns or partitions that can't be migrated. The table compatibility report lists the findings.</p> </li> <li> <p> <code>tableCompatibilityReport</code> - The migration couldn't create the destination table, for example because a table with that name was created while the migration ran, or the KMS key can't be used. For a sync, the destination table changed after the previous migration. The table compatibility report lists the finding.</p> </li> <li> <p> <code>objectCompatibilityReport</code> - Some source objects can't be migrated, for example because they are archived, or because they were overwritten after an earlier migration migrated them. The object compatibility report lists them.</p> </li> <li> <p> <code>objectMigrationReport</code> - Some source objects failed to migrate. The object migration report lists them and the cause for each.</p> </li> <li> <p> <code>reportBucketNotSupported</code> - The report bucket can't receive the migration's reports, for example because it is in a different Region than the table bucket.</p> </li> <li> <p> <code>internalError</code> - S3 Tables encountered an internal error. Retry the migration, and contact Amazon Web Services Support if the error persists. A migration that waits in the <code>pendingReview</code> state for more than 30 days also fails with this code.</p> </li> </ul>
    * @public
    */
   code: MigrationFailureCode | undefined;
@@ -1838,7 +2104,7 @@ export interface ReportOverview {
  */
 export interface MigrationOutputOverview {
   /**
-   * <p>The general purpose bucket that the migration writes every report to.</p>
+   * <p>The Amazon Resource Name (ARN) of the general purpose bucket that the migration writes every report to.</p>
    * @public
    */
   bucket: string | undefined;
@@ -1863,7 +2129,7 @@ export interface MigrationOutputOverview {
 }
 
 /**
- * <p>The number of source objects that migrated, failed or are pending. For a sync, the counts cover every object of the table after the sync, including objects that earlier migrations migrated. The counts are set when planning finishes and updated when the migration ends.</p>
+ * <p>The number of source objects that migrated, failed or are pending. For a sync, the counts can include objects that earlier migrations migrated. The counts are set when planning finishes and updated when the migration ends.</p>
  * @public
  */
 export interface MigrationStats {
@@ -1898,7 +2164,7 @@ export interface PlanningStats {
   objectsScanned?: number | undefined;
 
   /**
-   * <p>The number of source objects in the migration. For a start, these are the data files in the Amazon Web Services Glue table's partitions, or under the table's location if the table isn't partitioned. For a sync, these are all the data files of the table after the sync, including files that earlier migrations migrated.</p>
+   * <p>The number of source objects in the migration. For a start, these are the source objects in the Amazon Web Services Glue table's partitions, or under the table's location if the table isn't partitioned. For a sync, these are all the source objects of the table after the sync, including objects that earlier migrations migrated.</p>
    * @public
    */
   objectsPlanned?: number | undefined;
@@ -2507,6 +2773,64 @@ export interface ListNamespacesResponse {
 /**
  * @public
  */
+export interface ListStorageLensConfigurationsRequest {
+  /**
+   * <p>The <code>nextToken</code> from a previous response, to get the next page of results.</p>
+   * @public
+   */
+  nextToken?: string | undefined;
+}
+
+/**
+ * <p>Contains details about an S3 Storage Lens configuration.</p>
+ * @public
+ */
+export interface StorageLensConfigurationSummary {
+  /**
+   * <p>The home Region of the S3 Storage Lens configuration. S3 Storage Lens stores the configuration's metrics in this Region.</p>
+   * @public
+   */
+  homeRegion: string | undefined;
+
+  /**
+   * <p>The ID of the S3 Storage Lens configuration.</p>
+   * @public
+   */
+  id: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the S3 Storage Lens configuration.</p>
+   * @public
+   */
+  storageLensArn: string | undefined;
+
+  /**
+   * <p>Specifies whether the S3 Storage Lens configuration is enabled.</p>
+   * @public
+   */
+  isEnabled?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListStorageLensConfigurationsResponse {
+  /**
+   * <p>A token to pass as <code>nextToken</code> to get the next page of results. If there are no more results, this value isn't returned.</p>
+   * @public
+   */
+  nextToken?: string | undefined;
+
+  /**
+   * <p>The S3 Storage Lens configurations.</p>
+   * @public
+   */
+  storageLensConfigurations: StorageLensConfigurationSummary[] | undefined;
+}
+
+/**
+ * @public
+ */
 export interface ListTableBucketsRequest {
   /**
    * <p>The prefix of the table buckets.</p>
@@ -2627,7 +2951,7 @@ export interface ListTableMigrationsRequest {
   state?: MigrationState | undefined;
 
   /**
-   * <p>The <code>hasValidPlan</code> value to filter the list by. Migrations that are still planning aren't listed, whichever value you specify.</p>
+   * <p>The <code>hasValidPlan</code> value to filter the list by. Whichever value you specify, <code>ListTableMigrations</code> lists a migration only after planning records a result.</p>
    * @public
    */
   hasValidPlan?: boolean | undefined;
@@ -2845,7 +3169,7 @@ export interface ListTablesResponse {
  */
 export interface ListTagsForResourceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the Amazon S3 Tables resource that you want to list tags for. The tagged resource can be a table bucket or a table. For a list of all S3 resources that support tagging, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags">Managing tags for Amazon S3 resources</a>.</p>
+   * <p>The Amazon Resource Name (ARN) of the Amazon S3 Tables resource that you want to list tags for. The tagged resource can be a table bucket, a table, or an S3 Storage Lens for Tables configuration. For a list of all S3 resources that support tagging, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags">Managing tags for Amazon S3 resources</a>.</p>
    * @public
    */
   resourceArn: string | undefined;
@@ -2892,7 +3216,7 @@ export interface MigrationReportPrefixes {
  */
 export interface MigrationOutputConfiguration {
   /**
-   * <p>The general purpose bucket that the migration writes every report to.</p>
+   * <p>The Amazon Resource Name (ARN) of the general purpose bucket that the migration writes every report to, for example <code>arn:aws:s3:::amzn-s3-demo-bucket</code>. Specify the ARN, not the bucket name.</p>
    * @public
    */
   bucket: string | undefined;
@@ -2902,6 +3226,86 @@ export interface MigrationOutputConfiguration {
    * @public
    */
   prefixes?: MigrationReportPrefixes | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PutRowsRequest {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the table to write rows to.</p>
+   * @public
+   */
+  tableARN: string | undefined;
+
+  /**
+   * <p>The identifier of the channel to write rows to. If you don't specify a channel, the operation uses <code>default</code>. Only <code>default</code> is supported.</p>
+   * @public
+   */
+  channelId?: string | undefined;
+
+  /**
+   * <p>The rows to write, encoded in the format that you specify in <code>payloadFormat</code>. The maximum payload size is 50 MiB (52,428,800 bytes), and the maximum number of rows is 500,000.</p>
+   * @public
+   */
+  payload: Uint8Array | undefined;
+
+  /**
+   * <p>Specifies the format of the rows in <code>payload</code>. The following values are valid:</p> <ul> <li> <p> <code>JSON</code> – Newline-delimited JSON: each row is one JSON object on its own line.</p> </li> <li> <p> <code>AVRO</code> – Apache Avro data in the Object Container File (OCF) format. Other Avro encodings, such as single-object encoding or Avro data without the container, aren't accepted. Each field of the writer schema must match a column of the table.</p> </li> </ul>
+   * @public
+   */
+  payloadFormat: PayloadFormat | undefined;
+
+  /**
+   * <p>(Optional) The algorithm to use to calculate the checksum of the payload. Each <code>PutRows</code> request must include a payload checksum. If you use an AWS SDK, the SDK calculates the checksum for you. If the checksum doesn't match the payload, the request fails with a <code>BadRequestException</code> error.</p>
+   * @public
+   */
+  checksumAlgorithm?: ChecksumAlgorithm | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PutRowsResponse {
+  /**
+   * <p>The number of rows that the channel accepted.</p>
+   * @public
+   */
+  acceptedRows: number | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PutStorageLensConfigurationRequest {
+  /**
+   * <p>The ID of the S3 Storage Lens configuration. It must match the <code>id</code> in <code>storageLensConfiguration</code>.</p>
+   * @public
+   */
+  storageLensId: string | undefined;
+
+  /**
+   * <p>The S3 Storage Lens configuration.</p>
+   * @public
+   */
+  storageLensConfiguration: StorageLensConfiguration | undefined;
+
+  /**
+   * <p>A map of user-defined tags that you would like to apply to the S3 Storage Lens configuration. A tag is a key-value pair that you apply to your resources. Tags can help you organize, track costs for, and control access to resources. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html">Tagging for cost allocation or attribute-based access control (ABAC)</a>.</p> <p>If you specify <code>tags</code> for an existing configuration, they replace all of its tags. To remove all of its tags, specify an empty map. If you don't specify <code>tags</code>, the existing tags don't change. A configuration can have up to 50 tags.</p> <note> <p>You must have the <code>s3tables:TagResource</code> permission in addition to the <code>s3tables:PutStorageLensConfiguration</code> permission to apply tags. To remove tags from an existing configuration, you must also have the <code>s3tables:UntagResource</code> permission.</p> </note>
+   * @public
+   */
+  tags?: Record<string, string> | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PutStorageLensConfigurationResponse {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the S3 Storage Lens configuration.</p>
+   * @public
+   */
+  arn: string | undefined;
 }
 
 /**
@@ -3243,7 +3647,7 @@ export interface StartTableMigrationRequest {
   dataMigration?: DataMigrationSettings | undefined;
 
   /**
-   * <p>Specifies whether the migration waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. If <code>true</code>, the migration continues when you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the migration within 30 days, the migration fails. The default is <code>false</code>.</p>
+   * <p>Specifies whether the migration waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. Valid values:</p> <ul> <li> <p> <code>true</code> - The migration waits in <code>pendingReview</code> until you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the migration within 30 days, the migration fails with <code>internalError</code>.</p> </li> <li> <p> <code>false</code> - The migration continues without waiting for review. This is the default.</p> </li> </ul>
    * @public
    */
   reviewMigrationPlan?: boolean | undefined;
@@ -3289,7 +3693,7 @@ export interface SyncTableMigrationRequest {
   tableARN: string | undefined;
 
   /**
-   * <p>Specifies whether the sync waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. If <code>true</code>, the migration continues when you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the migration within 30 days, the migration fails. The default is <code>false</code>.</p>
+   * <p>Specifies whether the sync waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. Valid values:</p> <ul> <li> <p> <code>true</code> - The sync waits in <code>pendingReview</code> until you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the sync within 30 days, the sync fails with <code>internalError</code>.</p> </li> <li> <p> <code>false</code> - The sync continues without waiting for review. This is the default.</p> </li> </ul>
    * @public
    */
   reviewMigrationPlan?: boolean | undefined;
@@ -3405,7 +3809,7 @@ export interface UpdateTableMigrationRequest {
   migrationId?: string | undefined;
 
   /**
-   * <p>The state to move the migration to: <code>queued</code> to continue a migration in the <code>pendingReview</code> state, or <code>cancelled</code> to cancel a migration in the <code>new</code>, <code>planning</code>, <code>pendingReview</code>, <code>queued</code> or <code>migrating</code> state.</p>
+   * <p>The state to move the migration to: <code>queued</code> to continue a migration in the <code>pendingReview</code> state, or <code>cancelled</code> to cancel a migration in the <code>new</code>, <code>planning</code>, <code>pendingReview</code>, <code>queued</code>, or <code>migrating</code> state.</p>
    * @public
    */
   requestedState: MigrationRequestedState | undefined;
@@ -3445,7 +3849,7 @@ export interface UpdateTableMigrationResponse {
  */
 export interface TagResourceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the Amazon S3 Tables resource that you're applying tags to. The tagged resource can be a table bucket or a table. For a list of all S3 resources that support tagging, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags">Managing tags for Amazon S3 resources</a>.</p>
+   * <p>The Amazon Resource Name (ARN) of the Amazon S3 Tables resource that you're applying tags to. The tagged resource can be a table bucket, a table, or an S3 Storage Lens for Tables configuration. For a list of all S3 resources that support tagging, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags">Managing tags for Amazon S3 resources</a>.</p>
    * @public
    */
   resourceArn: string | undefined;
@@ -3467,7 +3871,7 @@ export interface TagResourceResponse {}
  */
 export interface UntagResourceRequest {
   /**
-   * <p>The Amazon Resource Name (ARN) of the Amazon S3 Tables resource that you're removing tags from. The tagged resource can be a table bucket or a table. For a list of all S3 resources that support tagging, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags">Managing tags for Amazon S3 resources</a>.</p>
+   * <p>The Amazon Resource Name (ARN) of the Amazon S3 Tables resource that you're removing tags from. The tagged resource can be a table bucket, a table, or an S3 Storage Lens for Tables configuration. For a list of all S3 resources that support tagging, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags">Managing tags for Amazon S3 resources</a>.</p>
    * @public
    */
   resourceArn: string | undefined;

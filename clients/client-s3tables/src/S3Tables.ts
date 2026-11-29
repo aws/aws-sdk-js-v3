@@ -33,6 +33,11 @@ import {
   DeleteNamespaceCommand,
 } from "./commands/DeleteNamespaceCommand";
 import {
+  type DeleteStorageLensConfigurationCommandInput,
+  type DeleteStorageLensConfigurationCommandOutput,
+  DeleteStorageLensConfigurationCommand,
+} from "./commands/DeleteStorageLensConfigurationCommand";
+import {
   type DeleteTableBucketCommandInput,
   type DeleteTableBucketCommandOutput,
   DeleteTableBucketCommand,
@@ -78,10 +83,20 @@ import {
   DisassociateTableReplicationCommand,
 } from "./commands/DisassociateTableReplicationCommand";
 import {
+  type GetChannelCommandInput,
+  type GetChannelCommandOutput,
+  GetChannelCommand,
+} from "./commands/GetChannelCommand";
+import {
   type GetNamespaceCommandInput,
   type GetNamespaceCommandOutput,
   GetNamespaceCommand,
 } from "./commands/GetNamespaceCommand";
+import {
+  type GetStorageLensConfigurationCommandInput,
+  type GetStorageLensConfigurationCommandOutput,
+  GetStorageLensConfigurationCommand,
+} from "./commands/GetStorageLensConfigurationCommand";
 import {
   type GetTableBucketCommandInput,
   type GetTableBucketCommandOutput,
@@ -184,6 +199,11 @@ import {
   ListNamespacesCommand,
 } from "./commands/ListNamespacesCommand";
 import {
+  type ListStorageLensConfigurationsCommandInput,
+  type ListStorageLensConfigurationsCommandOutput,
+  ListStorageLensConfigurationsCommand,
+} from "./commands/ListStorageLensConfigurationsCommand";
+import {
   type ListTableBucketsCommandInput,
   type ListTableBucketsCommandOutput,
   ListTableBucketsCommand,
@@ -203,6 +223,12 @@ import {
   type ListTagsForResourceCommandOutput,
   ListTagsForResourceCommand,
 } from "./commands/ListTagsForResourceCommand";
+import { type PutRowsCommandInput, type PutRowsCommandOutput, PutRowsCommand } from "./commands/PutRowsCommand";
+import {
+  type PutStorageLensConfigurationCommandInput,
+  type PutStorageLensConfigurationCommandOutput,
+  PutStorageLensConfigurationCommand,
+} from "./commands/PutStorageLensConfigurationCommand";
 import {
   type PutTableBucketEncryptionCommandInput,
   type PutTableBucketEncryptionCommandOutput,
@@ -294,6 +320,7 @@ import {
   UpdateTableMigrationCommand,
 } from "./commands/UpdateTableMigrationCommand";
 import { paginateListNamespaces } from "./pagination/ListNamespacesPaginator";
+import { paginateListStorageLensConfigurations } from "./pagination/ListStorageLensConfigurationsPaginator";
 import { paginateListTableBuckets } from "./pagination/ListTableBucketsPaginator";
 import { paginateListTableMigrations } from "./pagination/ListTableMigrationsPaginator";
 import { paginateListTables } from "./pagination/ListTablesPaginator";
@@ -305,6 +332,7 @@ const commands = {
   CreateTableCommand,
   CreateTableBucketCommand,
   DeleteNamespaceCommand,
+  DeleteStorageLensConfigurationCommand,
   DeleteTableCommand,
   DeleteTableBucketCommand,
   DeleteTableBucketEncryptionCommand,
@@ -314,7 +342,9 @@ const commands = {
   DeleteTablePolicyCommand,
   DeleteTableReplicationCommand,
   DisassociateTableReplicationCommand,
+  GetChannelCommand,
   GetNamespaceCommand,
+  GetStorageLensConfigurationCommand,
   GetTableCommand,
   GetTableBucketCommand,
   GetTableBucketEncryptionCommand,
@@ -336,10 +366,13 @@ const commands = {
   GetTableReplicationStatusCommand,
   GetTableStorageClassCommand,
   ListNamespacesCommand,
+  ListStorageLensConfigurationsCommand,
   ListTableBucketsCommand,
   ListTableMigrationsCommand,
   ListTablesCommand,
   ListTagsForResourceCommand,
+  PutRowsCommand,
+  PutStorageLensConfigurationCommand,
   PutTableBucketEncryptionCommand,
   PutTableBucketLoggingCommand,
   PutTableBucketMaintenanceConfigurationCommand,
@@ -361,6 +394,7 @@ const commands = {
 };
 const paginators = {
   paginateListNamespaces,
+  paginateListStorageLensConfigurations,
   paginateListTableBuckets,
   paginateListTableMigrations,
   paginateListTables,
@@ -457,6 +491,23 @@ export interface S3Tables {
     args: DeleteNamespaceCommandInput,
     options: S3TablesRequestOptions,
     cb: (err: any, data?: DeleteNamespaceCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteStorageLensConfigurationCommand}
+   */
+  deleteStorageLensConfiguration(
+    args: DeleteStorageLensConfigurationCommandInput,
+    options?: S3TablesRequestOptions
+  ): Promise<DeleteStorageLensConfigurationCommandOutput>;
+  deleteStorageLensConfiguration(
+    args: DeleteStorageLensConfigurationCommandInput,
+    cb: (err: any, data?: DeleteStorageLensConfigurationCommandOutput) => void
+  ): void;
+  deleteStorageLensConfiguration(
+    args: DeleteStorageLensConfigurationCommandInput,
+    options: S3TablesRequestOptions,
+    cb: (err: any, data?: DeleteStorageLensConfigurationCommandOutput) => void
   ): void;
 
   /**
@@ -613,6 +664,23 @@ export interface S3Tables {
   ): void;
 
   /**
+   * @see {@link GetChannelCommand}
+   */
+  getChannel(
+    args: GetChannelCommandInput,
+    options?: S3TablesRequestOptions
+  ): Promise<GetChannelCommandOutput>;
+  getChannel(
+    args: GetChannelCommandInput,
+    cb: (err: any, data?: GetChannelCommandOutput) => void
+  ): void;
+  getChannel(
+    args: GetChannelCommandInput,
+    options: S3TablesRequestOptions,
+    cb: (err: any, data?: GetChannelCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link GetNamespaceCommand}
    */
   getNamespace(
@@ -627,6 +695,23 @@ export interface S3Tables {
     args: GetNamespaceCommandInput,
     options: S3TablesRequestOptions,
     cb: (err: any, data?: GetNamespaceCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetStorageLensConfigurationCommand}
+   */
+  getStorageLensConfiguration(
+    args: GetStorageLensConfigurationCommandInput,
+    options?: S3TablesRequestOptions
+  ): Promise<GetStorageLensConfigurationCommandOutput>;
+  getStorageLensConfiguration(
+    args: GetStorageLensConfigurationCommandInput,
+    cb: (err: any, data?: GetStorageLensConfigurationCommandOutput) => void
+  ): void;
+  getStorageLensConfiguration(
+    args: GetStorageLensConfigurationCommandInput,
+    options: S3TablesRequestOptions,
+    cb: (err: any, data?: GetStorageLensConfigurationCommandOutput) => void
   ): void;
 
   /**
@@ -989,6 +1074,24 @@ export interface S3Tables {
   ): void;
 
   /**
+   * @see {@link ListStorageLensConfigurationsCommand}
+   */
+  listStorageLensConfigurations(): Promise<ListStorageLensConfigurationsCommandOutput>;
+  listStorageLensConfigurations(
+    args: ListStorageLensConfigurationsCommandInput,
+    options?: S3TablesRequestOptions
+  ): Promise<ListStorageLensConfigurationsCommandOutput>;
+  listStorageLensConfigurations(
+    args: ListStorageLensConfigurationsCommandInput,
+    cb: (err: any, data?: ListStorageLensConfigurationsCommandOutput) => void
+  ): void;
+  listStorageLensConfigurations(
+    args: ListStorageLensConfigurationsCommandInput,
+    options: S3TablesRequestOptions,
+    cb: (err: any, data?: ListStorageLensConfigurationsCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListTableBucketsCommand}
    */
   listTableBuckets(): Promise<ListTableBucketsCommandOutput>;
@@ -1056,6 +1159,40 @@ export interface S3Tables {
     args: ListTagsForResourceCommandInput,
     options: S3TablesRequestOptions,
     cb: (err: any, data?: ListTagsForResourceCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link PutRowsCommand}
+   */
+  putRows(
+    args: PutRowsCommandInput,
+    options?: S3TablesRequestOptions
+  ): Promise<PutRowsCommandOutput>;
+  putRows(
+    args: PutRowsCommandInput,
+    cb: (err: any, data?: PutRowsCommandOutput) => void
+  ): void;
+  putRows(
+    args: PutRowsCommandInput,
+    options: S3TablesRequestOptions,
+    cb: (err: any, data?: PutRowsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link PutStorageLensConfigurationCommand}
+   */
+  putStorageLensConfiguration(
+    args: PutStorageLensConfigurationCommandInput,
+    options?: S3TablesRequestOptions
+  ): Promise<PutStorageLensConfigurationCommandOutput>;
+  putStorageLensConfiguration(
+    args: PutStorageLensConfigurationCommandInput,
+    cb: (err: any, data?: PutStorageLensConfigurationCommandOutput) => void
+  ): void;
+  putStorageLensConfiguration(
+    args: PutStorageLensConfigurationCommandInput,
+    options: S3TablesRequestOptions,
+    cb: (err: any, data?: PutStorageLensConfigurationCommandOutput) => void
   ): void;
 
   /**
@@ -1374,6 +1511,17 @@ export interface S3Tables {
     args: ListNamespacesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<ListNamespacesCommandOutput>;
+
+  /**
+   * @see {@link ListStorageLensConfigurationsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListStorageLensConfigurationsCommandOutput}.
+   */
+  paginateListStorageLensConfigurations(
+    args?: ListStorageLensConfigurationsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListStorageLensConfigurationsCommandOutput>;
 
   /**
    * @see {@link ListTableBucketsCommand}

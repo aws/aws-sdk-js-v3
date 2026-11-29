@@ -3,6 +3,49 @@
  * @public
  * @enum
  */
+export const ChannelErrorCode = {
+  KMS_ACCESS_DENIED: "kms_access_denied",
+  KMS_KEY_DISABLED: "kms_key_disabled",
+  KMS_KEY_NOT_FOUND: "kms_key_not_found",
+} as const;
+/**
+ * @public
+ */
+export type ChannelErrorCode = (typeof ChannelErrorCode)[keyof typeof ChannelErrorCode];
+
+/**
+ * @public
+ * @enum
+ */
+export const ChannelState = {
+  ACTIVE: "active",
+  FAILING: "failing",
+} as const;
+/**
+ * @public
+ */
+export type ChannelState = (typeof ChannelState)[keyof typeof ChannelState];
+
+/**
+ * @public
+ * @enum
+ */
+export const ChecksumAlgorithm = {
+  CRC32: "CRC32",
+  CRC32C: "CRC32C",
+  CRC64NVME: "CRC64NVME",
+  SHA1: "SHA1",
+  SHA256: "SHA256",
+} as const;
+/**
+ * @public
+ */
+export type ChecksumAlgorithm = (typeof ChecksumAlgorithm)[keyof typeof ChecksumAlgorithm];
+
+/**
+ * @public
+ * @enum
+ */
 export const CompressionCodec = {
   GZIP: "gzip",
   SNAPPY: "snappy",
@@ -158,6 +201,47 @@ export const FindingCategory = {
  * @public
  */
 export type FindingCategory = (typeof FindingCategory)[keyof typeof FindingCategory];
+
+/**
+ * @public
+ * @enum
+ */
+export const StorageLensMetricsCategoryType = {
+  ActivityMetrics: "ActivityMetrics",
+  MaintenanceMetrics: "MaintenanceMetrics",
+  StorageMetrics: "StorageMetrics",
+} as const;
+/**
+ * @public
+ */
+export type StorageLensMetricsCategoryType =
+  (typeof StorageLensMetricsCategoryType)[keyof typeof StorageLensMetricsCategoryType];
+
+/**
+ * @public
+ * @enum
+ */
+export const StorageLensOutputFormat = {
+  CSV: "CSV",
+  Parquet: "Parquet",
+} as const;
+/**
+ * @public
+ */
+export type StorageLensOutputFormat = (typeof StorageLensOutputFormat)[keyof typeof StorageLensOutputFormat];
+
+/**
+ * @public
+ * @enum
+ */
+export const StorageLensOutputSchemaVersion = {
+  V_1: "V_1",
+} as const;
+/**
+ * @public
+ */
+export type StorageLensOutputSchemaVersion =
+  (typeof StorageLensOutputSchemaVersion)[keyof typeof StorageLensOutputSchemaVersion];
 
 /**
  * @public
@@ -387,3 +471,16 @@ export const MigrationRequestedState = {
  * @public
  */
 export type MigrationRequestedState = (typeof MigrationRequestedState)[keyof typeof MigrationRequestedState];
+
+/**
+ * @public
+ * @enum
+ */
+export const PayloadFormat = {
+  AVRO: "AVRO",
+  JSON: "JSON",
+} as const;
+/**
+ * @public
+ */
+export type PayloadFormat = (typeof PayloadFormat)[keyof typeof PayloadFormat];
