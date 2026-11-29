@@ -1156,6 +1156,27 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@aws-sdk/client-appconfigcloudextension@workspace:clients/client-appconfigcloudextension":
+  version: 0.0.0-use.local
+  resolution: "@aws-sdk/client-appconfigcloudextension@workspace:clients/client-appconfigcloudextension"
+  dependencies:
+    "@aws-sdk/core": "workspace:^3.981.2"
+    "@aws-sdk/credential-provider-node": "workspace:^3.972.99"
+    "@aws-sdk/types": "workspace:^3.975.1"
+    "@smithy/core": "npm:^3.41.1"
+    "@smithy/fetch-http-handler": "npm:^5.8.1"
+    "@smithy/node-http-handler": "npm:^4.14.2"
+    "@smithy/types": "npm:^4.20.0"
+    "@tsconfig/node20": "npm:20.1.8"
+    "@types/node": "npm:^20.14.8"
+    concurrently: "npm:7.0.0"
+    downlevel-dts: "npm:0.10.1"
+    premove: "npm:4.0.0"
+    tslib: "npm:^2.6.2"
+    typescript: "npm:~7.0.2"
+  languageName: unknown
+  linkType: soft
+
 "@aws-sdk/client-appconfigdata@workspace:clients/client-appconfigdata":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/client-appconfigdata@workspace:clients/client-appconfigdata"
@@ -1329,6 +1350,27 @@ __metadata:
 "@aws-sdk/client-applicationcostprofiler@workspace:clients/client-applicationcostprofiler":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/client-applicationcostprofiler@workspace:clients/client-applicationcostprofiler"
+  dependencies:
+    "@aws-sdk/core": "workspace:^3.981.2"
+    "@aws-sdk/credential-provider-node": "workspace:^3.972.99"
+    "@aws-sdk/types": "workspace:^3.975.1"
+    "@smithy/core": "npm:^3.41.1"
+    "@smithy/fetch-http-handler": "npm:^5.8.1"
+    "@smithy/node-http-handler": "npm:^4.14.2"
+    "@smithy/types": "npm:^4.20.0"
+    "@tsconfig/node20": "npm:20.1.8"
+    "@types/node": "npm:^20.14.8"
+    concurrently: "npm:7.0.0"
+    downlevel-dts: "npm:0.10.1"
+    premove: "npm:4.0.0"
+    tslib: "npm:^2.6.2"
+    typescript: "npm:~7.0.2"
+  languageName: unknown
+  linkType: soft
+
+"@aws-sdk/client-appmonetization@workspace:clients/client-appmonetization":
+  version: 0.0.0-use.local
+  resolution: "@aws-sdk/client-appmonetization@workspace:clients/client-appmonetization"
   dependencies:
     "@aws-sdk/core": "workspace:^3.981.2"
     "@aws-sdk/credential-provider-node": "workspace:^3.972.99"
@@ -1560,6 +1602,27 @@ __metadata:
 "@aws-sdk/client-b2bi@workspace:clients/client-b2bi":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/client-b2bi@workspace:clients/client-b2bi"
+  dependencies:
+    "@aws-sdk/core": "workspace:^3.981.2"
+    "@aws-sdk/credential-provider-node": "workspace:^3.972.99"
+    "@aws-sdk/types": "workspace:^3.975.1"
+    "@smithy/core": "npm:^3.41.1"
+    "@smithy/fetch-http-handler": "npm:^5.8.1"
+    "@smithy/node-http-handler": "npm:^4.14.2"
+    "@smithy/types": "npm:^4.20.0"
+    "@tsconfig/node20": "npm:20.1.8"
+    "@types/node": "npm:^20.14.8"
+    concurrently: "npm:7.0.0"
+    downlevel-dts: "npm:0.10.1"
+    premove: "npm:4.0.0"
+    tslib: "npm:^2.6.2"
+    typescript: "npm:~7.0.2"
+  languageName: unknown
+  linkType: soft
+
+"@aws-sdk/client-backup-external@workspace:clients/client-backup-external":
+  version: 0.0.0-use.local
+  resolution: "@aws-sdk/client-backup-external@workspace:clients/client-backup-external"
   dependencies:
     "@aws-sdk/core": "workspace:^3.981.2"
     "@aws-sdk/credential-provider-node": "workspace:^3.972.99"
@@ -2239,6 +2302,27 @@ __metadata:
 "@aws-sdk/client-clouddirectory@workspace:clients/client-clouddirectory":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/client-clouddirectory@workspace:clients/client-clouddirectory"
+  dependencies:
+    "@aws-sdk/core": "workspace:^3.981.2"
+    "@aws-sdk/credential-provider-node": "workspace:^3.972.99"
+    "@aws-sdk/types": "workspace:^3.975.1"
+    "@smithy/core": "npm:^3.41.1"
+    "@smithy/fetch-http-handler": "npm:^5.8.1"
+    "@smithy/node-http-handler": "npm:^4.14.2"
+    "@smithy/types": "npm:^4.20.0"
+    "@tsconfig/node20": "npm:20.1.8"
+    "@types/node": "npm:^20.14.8"
+    concurrently: "npm:7.0.0"
+    downlevel-dts: "npm:0.10.1"
+    premove: "npm:4.0.0"
+    tslib: "npm:^2.6.2"
+    typescript: "npm:~7.0.2"
+  languageName: unknown
+  linkType: soft
+
+"@aws-sdk/client-cloudextensions@workspace:clients/client-cloudextensions":
+  version: 0.0.0-use.local
+  resolution: "@aws-sdk/client-cloudextensions@workspace:clients/client-cloudextensions"
   dependencies:
     "@aws-sdk/core": "workspace:^3.981.2"
     "@aws-sdk/credential-provider-node": "workspace:^3.972.99"
@@ -3242,6 +3326,48 @@ __metadata:
 "@aws-sdk/client-cost-optimization-hub@workspace:clients/client-cost-optimization-hub":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/client-cost-optimization-hub@workspace:clients/client-cost-optimization-hub"
+  dependencies:
+    "@aws-sdk/core": "workspace:^3.981.2"
+    "@aws-sdk/credential-provider-node": "workspace:^3.972.99"
+    "@aws-sdk/types": "workspace:^3.975.1"
+    "@smithy/core": "npm:^3.41.1"
+    "@smithy/fetch-http-handler": "npm:^5.8.1"
+    "@smithy/node-http-handler": "npm:^4.14.2"
+    "@smithy/types": "npm:^4.20.0"
+    "@tsconfig/node20": "npm:20.1.8"
+    "@types/node": "npm:^20.14.8"
+    concurrently: "npm:7.0.0"
+    downlevel-dts: "npm:0.10.1"
+    premove: "npm:4.0.0"
+    tslib: "npm:^2.6.2"
+    typescript: "npm:~7.0.2"
+  languageName: unknown
+  linkType: soft
+
+"@aws-sdk/client-credentialbroker-control@workspace:clients/client-credentialbroker-control":
+  version: 0.0.0-use.local
+  resolution: "@aws-sdk/client-credentialbroker-control@workspace:clients/client-credentialbroker-control"
+  dependencies:
+    "@aws-sdk/core": "workspace:^3.981.2"
+    "@aws-sdk/credential-provider-node": "workspace:^3.972.99"
+    "@aws-sdk/types": "workspace:^3.975.1"
+    "@smithy/core": "npm:^3.41.1"
+    "@smithy/fetch-http-handler": "npm:^5.8.1"
+    "@smithy/node-http-handler": "npm:^4.14.2"
+    "@smithy/types": "npm:^4.20.0"
+    "@tsconfig/node20": "npm:20.1.8"
+    "@types/node": "npm:^20.14.8"
+    concurrently: "npm:7.0.0"
+    downlevel-dts: "npm:0.10.1"
+    premove: "npm:4.0.0"
+    tslib: "npm:^2.6.2"
+    typescript: "npm:~7.0.2"
+  languageName: unknown
+  linkType: soft
+
+"@aws-sdk/client-credentialbroker@workspace:clients/client-credentialbroker":
+  version: 0.0.0-use.local
+  resolution: "@aws-sdk/client-credentialbroker@workspace:clients/client-credentialbroker"
   dependencies:
     "@aws-sdk/core": "workspace:^3.981.2"
     "@aws-sdk/credential-provider-node": "workspace:^3.972.99"
@@ -8382,6 +8508,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@aws-sdk/client-s3tables@workspace:clients/client-s3tables"
   dependencies:
+    "@aws-sdk/checksums": "workspace:^3.1002.7"
     "@aws-sdk/core": "workspace:^3.981.2"
     "@aws-sdk/credential-provider-node": "workspace:^3.972.99"
     "@aws-sdk/types": "workspace:^3.975.1"
