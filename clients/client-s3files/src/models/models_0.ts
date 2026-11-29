@@ -1,5 +1,5 @@
 // smithy-typescript generated code
-import type { ImportTrigger, IpAddressType, LifeCycleState } from "./enums";
+import type { ImportTrigger, IpAddressType, LifeCycleState, NetworkOrigin } from "./enums";
 
 /**
  * <p>Specifies the POSIX identity with uid, gid, and secondary group IDs for user enforcement.</p>
@@ -367,6 +367,94 @@ export interface CreateFileSystemResponse {
    * @public
    */
   name?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateMountSessionRequest {
+  /**
+   * <p>The ID of the S3 File System for which to create the mount session.</p>
+   * @public
+   */
+  fileSystemId: string | undefined;
+
+  /**
+   * <p>The ID of the Availability Zone (for example, <code>use1-az1</code>) in which you prefer the returned endpoints to be located. The Availability Zone must be in the same Amazon Web Services Region as the file system. This preference is best effort: if an endpoint in the preferred Availability Zone isn't available, endpoints in another Availability Zone are returned instead of failing the request. If you don't specify a value, endpoints are returned without an Availability Zone preference.</p>
+   * @public
+   */
+  preferredAvailabilityZoneId?: string | undefined;
+
+  /**
+   * <p>Indicates whether the client connects to the file system from within the Amazon Web Services Cloud (<code>AWS_NETWORK</code>). External network (<code>EXTERNAL_NETWORK</code>) connections are not supported.</p>
+   * @public
+   */
+  networkOrigin?: NetworkOrigin | undefined;
+}
+
+/**
+ * <p>Describes a single endpoint that a client can use to mount an S3 File System. An endpoint includes the network address, port, and mount token for the connection.</p>
+ * @public
+ */
+export interface MountSessionEndpoint {
+  /**
+   * <p>The ID of the Availability Zone in which the endpoint is located.</p>
+   * @public
+   */
+  availabilityZoneId?: string | undefined;
+
+  /**
+   * <p>The IPv4 address to connect to for this endpoint.</p>
+   * @public
+   */
+  ipv4Address?: string | undefined;
+
+  /**
+   * <p>The IPv6 address to connect to for this endpoint.</p>
+   * @public
+   */
+  ipv6Address?: string | undefined;
+
+  /**
+   * <p>The port to connect to for this endpoint.</p>
+   * @public
+   */
+  port?: number | undefined;
+
+  /**
+   * <p>An opaque token that the client presents when it connects to this endpoint to mount the file system. Treat the mount token as a credential and keep it secret.</p>
+   * @public
+   */
+  mountToken?: string | undefined;
+
+  /**
+   * <p>The time at which this endpoint was issued.</p>
+   * @public
+   */
+  issuedAt?: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateMountSessionResponse {
+  /**
+   * <p>The ID of the S3 File System that the mount session applies to.</p>
+   * @public
+   */
+  fileSystemId?: string | undefined;
+
+  /**
+   * <p>The ID of the preferred Availability Zone that was specified in the request, if any. The Availability Zone of an individual endpoint can differ from this value.</p>
+   * @public
+   */
+  preferredAvailabilityZoneId?: string | undefined;
+
+  /**
+   * <p>The endpoints that you can use to mount the file system. Each endpoint includes an IP address, a port, and a mount token.</p>
+   * @public
+   */
+  endpoints?: MountSessionEndpoint[] | undefined;
 }
 
 /**

@@ -21,6 +21,19 @@ export type LifeCycleState = (typeof LifeCycleState)[keyof typeof LifeCycleState
  * @public
  * @enum
  */
+export const NetworkOrigin = {
+  AWS_NETWORK: "AWS_NETWORK",
+  EXTERNAL_NETWORK: "EXTERNAL_NETWORK",
+} as const;
+/**
+ * @public
+ */
+export type NetworkOrigin = (typeof NetworkOrigin)[keyof typeof NetworkOrigin];
+
+/**
+ * @public
+ * @enum
+ */
 export const IpAddressType = {
   DUAL_STACK: "DUAL_STACK",
   IPV4_ONLY: "IPV4_ONLY",

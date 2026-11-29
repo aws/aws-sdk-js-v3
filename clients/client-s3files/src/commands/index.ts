@@ -1,6 +1,7 @@
 // smithy-typescript generated code
 export * from "./CreateAccessPointCommand";
 export * from "./CreateFileSystemCommand";
+export * from "./CreateMountSessionCommand";
 export * from "./CreateMountTargetCommand";
 export * from "./DeleteAccessPointCommand";
 export * from "./DeleteFileSystemCommand";
