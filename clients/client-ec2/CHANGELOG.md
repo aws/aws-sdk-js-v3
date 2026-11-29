@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1180.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1179.0...v3.1180.0) (2026-11-29)
+
+
+### Features
+
+* **client-ec2:** This release adds APIs to support Virtual Edge Network and Transit Gateway SSE connect attachment integration ([9cb8b6a](https://github.com/aws/aws-sdk-js-v3/commit/9cb8b6ad96a63a0b577f81c98a30d7bfc98bc3df))
+
+
+
+
+
 # [3.1179.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1178.0...v3.1179.0) (2026-11-27)
 
 **Note:** Version bump only for package @aws-sdk/client-ec2

@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1180.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1179.0...v3.1180.0) (2026-11-29)
+
+
+### Features
+
+* **client-efs:** Amazon EFS file systems supports mounting from outside your virtual private cloud (VPC). ([795274b](https://github.com/aws/aws-sdk-js-v3/commit/795274b984acc8dfd4a3e489560e25363a017d70))
+
+
+
+
+
 # [3.1179.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1178.0...v3.1179.0) (2026-11-27)
 
 **Note:** Version bump only for package @aws-sdk/client-efs

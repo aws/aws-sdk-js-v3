@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1180.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1179.0...v3.1180.0) (2026-11-29)
+
+
+### Features
+
+* **client-workspaces:** Amazon WorkSpaces adds agentic WorkSpaces - WorkSpaces with a built-in AI agent that you configure with models, MCP connectors, contexts, and enforced policies ([8d2d7a5](https://github.com/aws/aws-sdk-js-v3/commit/8d2d7a57ead56ef24ddc8c38b650db5bcba6f67f))
+
+
+
+
+
 # [3.1179.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1178.0...v3.1179.0) (2026-11-27)
 
 **Note:** Version bump only for package @aws-sdk/client-workspaces

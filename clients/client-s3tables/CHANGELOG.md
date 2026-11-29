@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1180.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1179.0...v3.1180.0) (2026-11-29)
+
+
+### Features
+
+* **client-s3tables:** Adds support for S3 Tables metrics in S3 Storage Lens and adds support for direct streaming ingestion with PutRows ([b3806cf](https://github.com/aws/aws-sdk-js-v3/commit/b3806cff706699f137d6c1ec33e0963f5fa1aa51))
+
+
+
+
+
 # [3.1179.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1178.0...v3.1179.0) (2026-11-27)
 
 **Note:** Version bump only for package @aws-sdk/client-s3tables

@@ -3,6 +3,40 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1180.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1179.0...v3.1180.0) (2026-11-29)
+
+
+### Features
+
+* **client-acm:** AWS Certificate Manager (ACM) now offers ACM plans, Essentials and Pro. With Certificate inventory for organizations and Certificate actions for organizations, you can view and manage certificates across your AWS organization. ([6fc482f](https://github.com/aws/aws-sdk-js-v3/commit/6fc482f5ea670491b184306513e123f3f7a827fb))
+* **client-appconfigcloudextension:** Initial release of SDK for Cloud Extension support ([74e51f2](https://github.com/aws/aws-sdk-js-v3/commit/74e51f2d0528c6a36227a15b70aedbd4b5ce857d))
+* **client-appmonetization:** Initial release of AWS AppMonetization, a service that helps developers charge for applications built on AWS. Define pricing plans and usage metrics, record usage, check entitlements, manage subscriptions and checkout, and view revenue, usage, and infrastructure cost analytics. ([7f0fe72](https://github.com/aws/aws-sdk-js-v3/commit/7f0fe72e7383324da06603a1a5c3a79762080460))
+* **client-backup-external:** AWS Backup adds support for on-premises and self-managed workloads. ([684ffe1](https://github.com/aws/aws-sdk-js-v3/commit/684ffe151ce08af08aff75fa0b79ab6ca46c8bbb))
+* **client-backup:** AWS Backup adds support for on-premises and self-managed workloads. ([09bba5e](https://github.com/aws/aws-sdk-js-v3/commit/09bba5e875abe4c013e0b5e817e1ce68b045b695))
+* **client-cloudextensions:** Initial release of Cloud Extensions. Cloud Extensions extends AWS service capabilities by running logic that AWS builds and maintains directly in your compute environments. See documentation for more information. ([ad44bec](https://github.com/aws/aws-sdk-js-v3/commit/ad44bec3ece04e208bc671c3dd987fc6b99394f9))
+* **client-cloudwatchomni:** Amazon CloudWatch Omni adds SLOs, agent and application evaluation experiments, and lookup tables. It also introduces a preview of Observations for anomaly monitoring, in-service feedback, and an operation to create the IAM roles required before setting up a space in an organization member account. ([c166d11](https://github.com/aws/aws-sdk-js-v3/commit/c166d1157c99564801e6dcffc0192a775e30e1e3))
+* **client-credentialbroker-control:** Initial release of AWS IAM CredentialBroker API reference, which enables you to create and configure credential broker resources that enable your applications and agents on AWS to securely access external systems through OAuth access tokens and API keys, without storing long-lived secrets in code. ([42a90ab](https://github.com/aws/aws-sdk-js-v3/commit/42a90abd214022df796f0743b5e288596897297e))
+* **client-credentialbroker:** Initial release of AWS IAM CredentialBroker Data Plane API reference, which enables your applications and agents on AWS to securely access external systems through OAuth access tokens and API keys, including on behalf of users, without storing long-lived secrets in code. ([734ea37](https://github.com/aws/aws-sdk-js-v3/commit/734ea3723524565bd012e9f75c312bc6f3aaf3a4))
+* **client-ec2:** This release adds APIs to support Virtual Edge Network and Transit Gateway SSE connect attachment integration ([9cb8b6a](https://github.com/aws/aws-sdk-js-v3/commit/9cb8b6ad96a63a0b577f81c98a30d7bfc98bc3df))
+* **client-efs:** Amazon EFS file systems supports mounting from outside your virtual private cloud (VPC). ([795274b](https://github.com/aws/aws-sdk-js-v3/commit/795274b984acc8dfd4a3e489560e25363a017d70))
+* **client-emr-containers:** This feature adds more states to the virtual cluster as well as stateDetails and failureReason fields to communicate errors ([8c6f9d5](https://github.com/aws/aws-sdk-js-v3/commit/8c6f9d51c3b28eb5eda4d1df56461f2125178502))
+* **client-emr:** Added support for EMR system tables, which automatically capture your usage data in Amazon S3 Tables, making it available for observability, usage analysis, and audit use cases. ([a7d3e04](https://github.com/aws/aws-sdk-js-v3/commit/a7d3e04c3bd72cf3e52af925c0560312ab44fc62))
+* **client-glue:** This release adds support for data lineage in AWS Glue, support for managing operational system tables for Glue ETL, support for synchronizing federated catalog metadata with AWS Glue Data Catalog using the configured connection and support for the new auto-discovery APIs for the Glue Data Catalog. ([09be18f](https://github.com/aws/aws-sdk-js-v3/commit/09be18f391fa679e449b5e230f35a10fe837d2ac))
+* **client-mwaa-serverless:** Add support of Onbehalf of scheduling ([58411dc](https://github.com/aws/aws-sdk-js-v3/commit/58411dcc4e7cef09129f1f749bee7cef629a0fbb))
+* **client-networkmanager:** This release adds Amazon VPC SSE connect, which connects your AWS Transit Gateway or AWS Cloud WAN network to a Security Service Edge (SSE) provider. Use the new SSE connect operations to create and manage SSE connects and their attachments. ([5a88235](https://github.com/aws/aws-sdk-js-v3/commit/5a88235939a358243b9486a1723e5fe70a2af17f))
+* **client-redshift-serverless:** Added support for trusted identity propagation for IAM federation and AWS IAM Identity Center federation access path. ([95d2cca](https://github.com/aws/aws-sdk-js-v3/commit/95d2ccaf460724b7e71f53eb8830aac3a328aeb1))
+* **client-redshift:** Added support for trusted identity propagation for IAM federation and AWS IAM Identity Center federation access path. ([7908b72](https://github.com/aws/aws-sdk-js-v3/commit/7908b72f8e7c7f8f9f411c6e448789f3b8a22f09))
+* **client-s3-control:** DIRECTORY USER and DIRECTORY GROUP grantees in S3 Access Grants now accept usernames and group names in addition to the user and group IDs provided by AWS IAM Identity Center. This release also adds the ATTRIBUTE grantee type, so you can grant access based on identity provider runtime claims. ([4859114](https://github.com/aws/aws-sdk-js-v3/commit/485911490d16da2a9f581ff4b0832897586c06c9))
+* **client-s3:** Added S3 API GetPart allowing users to retrieve individual parts of in-progress and complete multipart uploads. Also introduced bucket default storage classes for users to change bucket default to intelligent tiering, and apply to all new objects stored in the bucket. ([77e2e22](https://github.com/aws/aws-sdk-js-v3/commit/77e2e22a2ee5bd775e26f9b9034ea8d4bc393201))
+* **client-s3files:** Amazon S3 file systems supports mounting from outside your virtual private cloud (VPC). ([7804746](https://github.com/aws/aws-sdk-js-v3/commit/7804746d919c33aafc9f2de21334533c4e5fdf84))
+* **client-s3tables:** Adds support for S3 Tables metrics in S3 Storage Lens and adds support for direct streaming ingestion with PutRows ([b3806cf](https://github.com/aws/aws-sdk-js-v3/commit/b3806cff706699f137d6c1ec33e0963f5fa1aa51))
+* **client-workspaces:** Amazon WorkSpaces adds agentic WorkSpaces - WorkSpaces with a built-in AI agent that you configure with models, MCP connectors, contexts, and enforced policies ([8d2d7a5](https://github.com/aws/aws-sdk-js-v3/commit/8d2d7a57ead56ef24ddc8c38b650db5bcba6f67f))
+* **clients:** update client endpoints as of 2026-11-29 ([a3401bf](https://github.com/aws/aws-sdk-js-v3/commit/a3401bf4a3582cf0b7b5e3cf76cbb46c27c239bb))
+
+
+
+
+
 # [3.1179.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1178.0...v3.1179.0) (2026-11-27)
 
 

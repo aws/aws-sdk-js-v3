@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1180.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1179.0...v3.1180.0) (2026-11-29)
+
+
+### Features
+
+* **client-mwaa-serverless:** Add support of Onbehalf of scheduling ([58411dc](https://github.com/aws/aws-sdk-js-v3/commit/58411dcc4e7cef09129f1f749bee7cef629a0fbb))
+
+
+
+
+
 # [3.1179.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1178.0...v3.1179.0) (2026-11-27)
 
 **Note:** Version bump only for package @aws-sdk/client-mwaa-serverless

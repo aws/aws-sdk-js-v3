@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1180.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1179.0...v3.1180.0) (2026-11-29)
+
+
+### Features
+
+* **client-redshift:** Added support for trusted identity propagation for IAM federation and AWS IAM Identity Center federation access path. ([7908b72](https://github.com/aws/aws-sdk-js-v3/commit/7908b72f8e7c7f8f9f411c6e448789f3b8a22f09))
+
+
+
+
+
 # [3.1179.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1178.0...v3.1179.0) (2026-11-27)
 
 **Note:** Version bump only for package @aws-sdk/client-redshift
