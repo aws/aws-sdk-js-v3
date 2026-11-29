@@ -24,6 +24,9 @@ export interface GetDataAccessCommandOutput extends GetDataAccessResult, __Metad
 
 /**
  * <p>Returns a temporary access credential from S3 Access Grants to the grantee or client application. The <a href="https://docs.aws.amazon.com/STS/latest/APIReference/API_Credentials.html">temporary credential</a> is an Amazon Web Services STS token that grants them access to the S3 data. By default, S3 Access Grants searches for a matching grant in the instance of the Amazon Web Services account ID in the request. To also search instances shared with the caller through Amazon Web Services Resource Access Manager (RAM), set the <code>InstanceScope</code> parameter to <code>ALL</code>.</p>
+ *          <p>S3 Access Grants considers every identity in a request when it matches grants. It matches grants for the IAM role used for the session, the directory user, and the user's groups. For users who sign in through IAM federation, it also matches grants for the user's attributes. A user's grants can use the user's name or IAM Identity Center ID, and S3 Access Grants matches both. A group's grants can use the group's display name or ID, and S3 Access Grants matches both. Group grants and grants that use an IAM Identity Center ID match federated users only when your IAM identity provider is configured for <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html">group-based access</a>.</p>
+ *          <p>If more than one grant matches, S3 Access Grants returns credentials for the grant whose location most closely matches the requested target. If two grants match the target equally closely, a user grant takes priority over a group grant. A group grant takes priority over an attribute grant, and an attribute grant over an IAM grant.</p>
+ *          <p>In some cases, S3 Access Grants looks up the user in IAM Identity Center. This happens when your IAM identity provider is configured for group-based access, or when your IAM Identity Center instance uses the simplified experience. If S3 Access Grants can't find the user, it denies the request. No grant applies, including grants for the IAM role. Each user needs an IAM Identity Center username that matches their subject.</p>
  *          <dl>
  *             <dt>Permissions</dt>
  *             <dd>
@@ -63,7 +66,7 @@ export interface GetDataAccessCommandOutput extends GetDataAccessResult, __Metad
  * //   },
  * //   MatchedGrantTarget: "STRING_VALUE",
  * //   Grantee: { // Grantee
- * //     GranteeType: "DIRECTORY_USER" || "DIRECTORY_GROUP" || "IAM",
+ * //     GranteeType: "DIRECTORY_USER" || "DIRECTORY_GROUP" || "IAM" || "ATTRIBUTE",
  * //     GranteeIdentifier: "STRING_VALUE",
  * //   },
  * //   MatchedInstanceArn: "STRING_VALUE",
