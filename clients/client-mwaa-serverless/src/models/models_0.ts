@@ -4,6 +4,8 @@ import type { DocumentType as __DocumentType } from "@smithy/types";
 import type {
   EncryptionType,
   EngineVersion,
+  IdentityContextStatusValue,
+  OnBehalfOfIdentity,
   RunType,
   TaskInstanceStatus,
   WorkflowRunStatus,
@@ -580,6 +582,12 @@ export interface CreateWorkflowRequest {
    * @public
    */
   TriggerMode?: string | undefined;
+
+  /**
+   * <p>Specifies whether scheduled runs of the workflow carry your identity context in addition to the execution role. Identity context is information about your user identity that Amazon Web Services propagates with your credentials, for example when you sign in through IAM Identity Center. Specify one of the following values:</p> <ul> <li> <p> <code>EXECUTION_ROLE</code> – If you specify this value, scheduled runs use only the execution role that you specify in <code>RoleArn</code>. This is the default value.</p> </li> <li> <p> <code>ORIGIN_IDENTITY</code> – If you specify this value, scheduled runs use the execution role that you specify in <code>RoleArn</code>, with your identity context attached. To use this value, the workflow definition must include a schedule. The credentials that you sign the request with must also include identity context.</p> </li> </ul> <p>If you don't specify this parameter, scheduled runs use <code>EXECUTION_ROLE</code>.</p>
+   * @public
+   */
+  OnBehalfOf?: OnBehalfOfIdentity | undefined;
 }
 
 /**
@@ -678,6 +686,42 @@ export interface GetWorkflowRequest {
    * @public
    */
   WorkflowVersion?: string | undefined;
+}
+
+/**
+ * <p>Describes whether scheduled runs of a workflow version can still carry the identity context from the request that created that version. Amazon Managed Workflows for Apache Airflow Serverless returns this information only for workflows that have <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code>.</p>
+ * @public
+ */
+export interface IdentityContextStatus {
+  /**
+   * <p>The identity context has one of the following statuses:</p> <ul> <li> <p> <code>ACTIVE</code> – Scheduled runs can carry the identity context.</p> </li> <li> <p> <code>EXPIRED</code> – Scheduled runs can't carry the identity context, and they fail until you update the workflow with <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code> again. Sign the update request with credentials that include the identity context that you want scheduled runs to carry.</p> </li> </ul>
+   * @public
+   */
+  Status?: IdentityContextStatusValue | undefined;
+
+  /**
+   * <p>This message explains why <code>Status</code> is <code>EXPIRED</code>, for example because the identity context reached its maximum lifetime or was revoked. Amazon Managed Workflows for Apache Airflow Serverless returns this field only when <code>Status</code> is <code>EXPIRED</code>.</p>
+   * @public
+   */
+  Reason?: string | undefined;
+
+  /**
+   * <p>This value is the latest time that scheduled runs can carry the identity context, in ISO 8601 date-time format. Amazon Managed Workflows for Apache Airflow Serverless can't renew the identity context past this time. For IAM Identity Center users, the background session duration that you configure sets this limit. To extend it, update the workflow with <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code> again.</p>
+   * @public
+   */
+  ExpiresAt?: Date | undefined;
+}
+
+/**
+ * <p>Describes the identity context that a workflow or workflow run carries in addition to the execution role. For a workflow, Amazon Managed Workflows for Apache Airflow Serverless returns this information only when the workflow has <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code>. For a workflow run, Amazon Managed Workflows for Apache Airflow Serverless returns this information only when the run executes with identity context, whatever the <code>OnBehalfOf</code> value of the workflow is.</p>
+ * @public
+ */
+export interface OnBehalfOfDetails {
+  /**
+   * <p>The display identifier from the identity context that the workflow or workflow run carries, such as an email address or user ID.</p>
+   * @public
+   */
+  Subject?: string | undefined;
 }
 
 /**
@@ -809,6 +853,18 @@ export interface GetWorkflowResponse {
    * @public
    */
   WorkflowDefinition?: string | undefined;
+
+  /**
+   * <p>Details about the identity context that scheduled runs of the workflow carry in addition to the execution role. Amazon Managed Workflows for Apache Airflow Serverless returns this field only when the workflow has <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code>.</p>
+   * @public
+   */
+  OnBehalfOf?: OnBehalfOfDetails | undefined;
+
+  /**
+   * <p>The status of the identity context that scheduled runs of the workflow carry. Amazon Managed Workflows for Apache Airflow Serverless returns this field only when the workflow has <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code>.</p>
+   * @public
+   */
+  IdentityContextStatus?: IdentityContextStatus | undefined;
 }
 
 /**
@@ -962,6 +1018,12 @@ export interface UpdateWorkflowRequest {
    * @public
    */
   TriggerMode?: string | undefined;
+
+  /**
+   * <p>Specifies whether scheduled runs of the new workflow version carry your identity context in addition to the execution role. Identity context is information about your user identity that Amazon Web Services propagates with your credentials, for example when you sign in through IAM Identity Center. Specify one of the following values:</p> <ul> <li> <p> <code>EXECUTION_ROLE</code> – If you specify this value, scheduled runs use only the execution role that you specify in <code>RoleArn</code>.</p> </li> <li> <p> <code>ORIGIN_IDENTITY</code> – If you specify this value, scheduled runs use the execution role that you specify in <code>RoleArn</code>, with your identity context attached. To use this value, the workflow definition must include a schedule. The credentials that you sign the request with must also include identity context.</p> </li> </ul> <important> <p>If you don't specify this parameter, the new workflow version uses <code>EXECUTION_ROLE</code>, and its scheduled runs no longer carry your identity context. To keep your identity context attached to scheduled runs, specify <code>ORIGIN_IDENTITY</code> again. Scheduled runs of the new version then carry the identity context from your update request.</p> </important>
+   * @public
+   */
+  OnBehalfOf?: OnBehalfOfIdentity | undefined;
 }
 
 /**
@@ -1127,6 +1189,12 @@ export interface GetWorkflowRunResponse {
    * @public
    */
   RunDetail?: WorkflowRunDetail | undefined;
+
+  /**
+   * <p>Details about the identity context that the workflow run carries in addition to the execution role. Amazon Managed Workflows for Apache Airflow Serverless returns this field only for runs that execute with identity context, such as scheduled runs of a workflow that has <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code>. A run that you start with credentials that include identity context can also return this field, whatever the <code>OnBehalfOf</code> value of the workflow is.</p>
+   * @public
+   */
+  OnBehalfOf?: OnBehalfOfDetails | undefined;
 }
 
 /**

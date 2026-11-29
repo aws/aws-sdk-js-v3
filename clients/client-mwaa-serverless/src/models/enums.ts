@@ -60,6 +60,25 @@ export enum EngineVersion {
  * @public
  * @enum
  */
+export const OnBehalfOfIdentity = {
+  /**
+   * <p>Specifies that scheduled runs use only the execution role of the workflow. This is the default value.</p>
+   */
+  EXECUTION_ROLE: "EXECUTION_ROLE",
+  /**
+   * <p>Specifies that scheduled runs use the execution role of the workflow, with the identity context from the request that created the workflow version attached. Identity context is information about your user identity that Amazon Web Services propagates with your credentials, for example when you sign in through IAM Identity Center. To set this value, sign the request with credentials that include identity context.</p>
+   */
+  ORIGIN_IDENTITY: "ORIGIN_IDENTITY",
+} as const;
+/**
+ * @public
+ */
+export type OnBehalfOfIdentity = (typeof OnBehalfOfIdentity)[keyof typeof OnBehalfOfIdentity];
+
+/**
+ * @public
+ * @enum
+ */
 export const WorkflowStatus = {
   DELETING: "DELETING",
   READY: "READY",
@@ -68,6 +87,19 @@ export const WorkflowStatus = {
  * @public
  */
 export type WorkflowStatus = (typeof WorkflowStatus)[keyof typeof WorkflowStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const IdentityContextStatusValue = {
+  ACTIVE: "ACTIVE",
+  EXPIRED: "EXPIRED",
+} as const;
+/**
+ * @public
+ */
+export type IdentityContextStatusValue = (typeof IdentityContextStatusValue)[keyof typeof IdentityContextStatusValue];
 
 /**
  * @public

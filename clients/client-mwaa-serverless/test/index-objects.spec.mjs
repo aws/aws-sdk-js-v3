@@ -33,6 +33,8 @@ import {
   GetWorkflowRunCommand,
   GetWorkflowRunRequest$,
   GetWorkflowRunResponse$,
+  IdentityContextStatus$,
+  IdentityContextStatusValue,
   InternalServerException,
   InternalServerException$,
   ListTagsForResource$,
@@ -60,6 +62,8 @@ import {
   MWAAServerlessClient,
   MWAAServerlessServiceException,
   NetworkConfiguration$,
+  OnBehalfOfDetails$,
+  OnBehalfOfIdentity,
   OperationTimeoutException,
   OperationTimeoutException$,
   paginateListTaskInstances,
@@ -163,6 +167,7 @@ assert(typeof GetWorkflowRequest$ === "object");
 assert(typeof GetWorkflowResponse$ === "object");
 assert(typeof GetWorkflowRunRequest$ === "object");
 assert(typeof GetWorkflowRunResponse$ === "object");
+assert(typeof IdentityContextStatus$ === "object");
 assert(typeof ListTagsForResourceRequest$ === "object");
 assert(typeof ListTagsForResourceResponse$ === "object");
 assert(typeof ListTaskInstancesRequest$ === "object");
@@ -175,6 +180,7 @@ assert(typeof ListWorkflowVersionsRequest$ === "object");
 assert(typeof ListWorkflowVersionsResponse$ === "object");
 assert(typeof LoggingConfiguration$ === "object");
 assert(typeof NetworkConfiguration$ === "object");
+assert(typeof OnBehalfOfDetails$ === "object");
 assert(typeof RunDetailSummary$ === "object");
 assert(typeof S3Location$ === "object");
 assert(typeof ScheduleConfiguration$ === "object");
@@ -197,6 +203,8 @@ assert(typeof WorkflowVersionSummary$ === "object");
 // enums
 assert(typeof EncryptionType === "object");
 assert(typeof EngineVersion === "object");
+assert(typeof IdentityContextStatusValue === "object");
+assert(typeof OnBehalfOfIdentity === "object");
 assert(typeof RunType === "object");
 assert(typeof TaskInstanceStatus === "object");
 assert(typeof ValidationExceptionReason === "object");
