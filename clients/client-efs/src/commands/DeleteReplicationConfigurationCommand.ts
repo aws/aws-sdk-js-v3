@@ -68,6 +68,11 @@ export interface DeleteReplicationConfigurationCommandOutput extends __MetadataB
  *  <p>Returned if the specified file system does not have a replication
  *             configuration.</p>
  *
+ * @throws {@link ThrottlingException} (client fault)
+ *  <p>Returned when the <code>CreateAccessPoint</code> API action is called too quickly and
+ *             the number of Access Points on the file system is nearing the
+ *             <a href="https://docs.aws.amazon.com/efs/latest/ug/limits.html#limits-efs-resources-per-account-per-region">limit of 120</a>.</p>
+ *
  * @throws {@link EFSServiceException}
  * <p>Base exception class for all service exceptions from EFS service.</p>
  *

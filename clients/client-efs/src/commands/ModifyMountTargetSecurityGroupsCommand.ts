@@ -40,7 +40,9 @@ export interface ModifyMountTargetSecurityGroupsCommandOutput extends __Metadata
  *             <li>
  *                <p>
  *                   <code>ec2:ModifyNetworkInterfaceAttribute</code> action on the mount target's network
- *           interface. </p>
+ *           interface. Unless you use the <a href="https://docs.aws.amazon.com/efs/latest/ug/using-service-linked-roles.html">Amazon EFS service-linked
+ *             role</a>, which performs this action on your behalf by default, you must have this
+ *           permission. </p>
  *             </li>
  *          </ul>
  * @example
@@ -95,6 +97,11 @@ export interface ModifyMountTargetSecurityGroupsCommandOutput extends __Metadata
  * @throws {@link SecurityGroupNotFound} (client fault)
  *  <p>Returned if one of the specified security groups doesn't exist in the subnet's
  *             virtual private cloud (VPC).</p>
+ *
+ * @throws {@link ThrottlingException} (client fault)
+ *  <p>Returned when the <code>CreateAccessPoint</code> API action is called too quickly and
+ *             the number of Access Points on the file system is nearing the
+ *             <a href="https://docs.aws.amazon.com/efs/latest/ug/limits.html#limits-efs-resources-per-account-per-region">limit of 120</a>.</p>
  *
  * @throws {@link EFSServiceException}
  * <p>Base exception class for all service exceptions from EFS service.</p>

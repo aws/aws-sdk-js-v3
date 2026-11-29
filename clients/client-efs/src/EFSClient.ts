@@ -60,6 +60,10 @@ import type {
 } from "./commands/CreateAccessPointCommand";
 import type { CreateFileSystemCommandInput, CreateFileSystemCommandOutput } from "./commands/CreateFileSystemCommand";
 import type {
+  CreateMountSessionCommandInput,
+  CreateMountSessionCommandOutput,
+} from "./commands/CreateMountSessionCommand";
+import type {
   CreateMountTargetCommandInput,
   CreateMountTargetCommandOutput,
 } from "./commands/CreateMountTargetCommand";
@@ -168,6 +172,7 @@ export { __Client };
 export type ServiceInputTypes =
   | CreateAccessPointCommandInput
   | CreateFileSystemCommandInput
+  | CreateMountSessionCommandInput
   | CreateMountTargetCommandInput
   | CreateReplicationConfigurationCommandInput
   | CreateTagsCommandInput
@@ -204,6 +209,7 @@ export type ServiceInputTypes =
 export type ServiceOutputTypes =
   | CreateAccessPointCommandOutput
   | CreateFileSystemCommandOutput
+  | CreateMountSessionCommandOutput
   | CreateMountTargetCommandOutput
   | CreateReplicationConfigurationCommandOutput
   | CreateTagsCommandOutput
