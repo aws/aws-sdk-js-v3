@@ -773,8 +773,8 @@ export var UpdateVirtualClusterResponse$: StaticStructureSchema = [3, n0, _UVCRp
 ];
 export var VirtualCluster$: StaticStructureSchema = [3, n0, _VC,
   0,
-  [_i, _n, _a, _st, _cP, _cAr, _ta, _sCI, _sE, _sC, _sS],
-  [0, 0, 0, 0, () => ContainerProvider$, 5, 128 | 0, 0, 2, () => SchedulerConfiguration$, () => SchedulerStatus$]
+  [_i, _n, _a, _st, _cP, _cAr, _ta, _sCI, _sE, _sC, _sS, _sD, _fR],
+  [0, 0, 0, 0, () => ContainerProvider$, 5, 128 | 0, 0, 2, () => SchedulerConfiguration$, () => SchedulerStatus$, 0, 0]
 ];
 var ConfigurationList: StaticListSchema = [1, n0, _CL,
   0, [() => Configuration$,
