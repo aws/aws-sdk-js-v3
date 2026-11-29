@@ -436,6 +436,10 @@ import type {
   ListRecommendationsCommandOutput,
 } from "./commands/ListRecommendationsCommand";
 import type {
+  ModifyAccountAttributesCommandInput,
+  ModifyAccountAttributesCommandOutput,
+} from "./commands/ModifyAccountAttributesCommand";
+import type {
   ModifyAquaConfigurationCommandInput,
   ModifyAquaConfigurationCommandOutput,
 } from "./commands/ModifyAquaConfigurationCommand";
@@ -685,6 +689,7 @@ export type ServiceInputTypes =
   | GetReservedNodeExchangeOfferingsCommandInput
   | GetResourcePolicyCommandInput
   | ListRecommendationsCommandInput
+  | ModifyAccountAttributesCommandInput
   | ModifyAquaConfigurationCommandInput
   | ModifyAuthenticationProfileCommandInput
   | ModifyClusterCommandInput
@@ -835,6 +840,7 @@ export type ServiceOutputTypes =
   | GetReservedNodeExchangeOfferingsCommandOutput
   | GetResourcePolicyCommandOutput
   | ListRecommendationsCommandOutput
+  | ModifyAccountAttributesCommandOutput
   | ModifyAquaConfigurationCommandOutput
   | ModifyAuthenticationProfileCommandOutput
   | ModifyClusterCommandOutput

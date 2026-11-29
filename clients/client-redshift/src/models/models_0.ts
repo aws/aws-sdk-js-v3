@@ -10,6 +10,7 @@ import type {
   DataShareStatusForProducer,
   DataShareType,
   DescribeIntegrationsFilterName,
+  IdentityFederationValue,
   ImpactRankingType,
   LogDestinationType,
   Mode,
@@ -227,6 +228,66 @@ export interface AccountAttribute {
 }
 
 /**
+ * <p>The account-level identity federation setting for Amazon Redshift in the current Amazon Web Services Region, which controls how a TIP for IAM federated user's login is handled. This is the default for provisioned clusters and Redshift Serverless namespaces in the Region that don't override it.</p>
+ * @public
+ */
+export interface AccountIdentityFederation {
+  /**
+   * <p>The identity federation mode for the account, which determines how a TIP for IAM federated user's login is handled. This is the default mode for provisioned clusters and Redshift Serverless namespaces in the Region that don't override it.</p>
+   *          <p>Default: <code>DEFAULT</code>
+   *          </p>
+   *          <p>Valid values are:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>DEFAULT</code> – Preserves existing IAM role-based access and records the IAM federated user's subject in <a href="https://docs.aws.amazon.com/redshift/latest/dg/r_STL_CONNECTION_LOG.html">STL_CONNECTION_LOG</a>. If the IAM role has no database user, the federated user logs in as the database user with the same name, which is created if it doesn't exist. The login fails if that database user exists but is not enabled for federation. Does not associate IdP groups with database roles.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FEDERATED</code> – Logs the IAM federated user in as the database user with the same name, or creates that user if none exists. Does not associate IdP groups with database roles.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FEDERATED_WITH_GROUPS</code> – Everything in <code>FEDERATED</code>. In addition, associates each IdP group with the existing database role with the same name. Associates a group with a system-defined role only if the system roles federation setting allows it.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Mode: IdentityFederationValue | undefined;
+}
+
+/**
+ * <p>The account-level system roles federation setting for Amazon Redshift in the current Amazon Web Services Region, which controls the Amazon Redshift system-defined roles that an identity provider (IdP) group can grant to a TIP for IAM federated user with groups. This is the default for provisioned clusters and Redshift Serverless namespaces in the Region that don't override it.</p>
+ * @public
+ */
+export interface AccountSystemRolesFederation {
+  /**
+   * <p>The Amazon Redshift system-defined roles that an identity provider (IdP) group can grant to a TIP for IAM federated user with groups. An empty list means no system-defined roles. For the available roles, see <a href="https://docs.aws.amazon.com/redshift/latest/dg/r_roles-default.html">System-defined roles</a> in the Amazon Redshift Database Developer Guide.</p>
+   *          <p>Default: no system-defined roles</p>
+   * @public
+   */
+  Roles?: string[] | undefined;
+}
+
+/**
+ * <p>The account-level identity configuration for Amazon Redshift in the current Amazon Web Services Region. These settings are the default for provisioned clusters and Redshift Serverless namespaces in the Region that don't override them.</p>
+ * @public
+ */
+export interface AccountIdentityConfiguration {
+  /**
+   * <p>The account-level identity federation setting, which controls how a TIP for IAM federated user's login is handled.</p>
+   * @public
+   */
+  IdentityFederation?: AccountIdentityFederation | undefined;
+
+  /**
+   * <p>The account-level system roles federation setting, which controls the Amazon Redshift system-defined roles that an identity provider (IdP) group can grant.</p>
+   * @public
+   */
+  SystemRolesFederation?: AccountSystemRolesFederation | undefined;
+}
+
+/**
  * @public
  */
 export interface AccountAttributeList {
@@ -235,6 +296,12 @@ export interface AccountAttributeList {
    * @public
    */
   AccountAttributes?: AccountAttribute[] | undefined;
+
+  /**
+   * <p>The account-level identity configuration. Account-level settings are the default for provisioned clusters and Redshift Serverless namespaces in the Region that don't override them.</p>
+   * @public
+   */
+  IdentityConfiguration?: AccountIdentityConfiguration | undefined;
 }
 
 /**
@@ -1838,6 +1905,75 @@ export interface ClusterIamRole {
 }
 
 /**
+ * <p>The identity federation setting for a cluster, which controls how a TIP for IAM federated user's login is handled, and whether it is inherited from the account.</p>
+ * @public
+ */
+export interface IdentityFederationSetting {
+  /**
+   * <p>The identity federation mode for the cluster, which determines how a TIP for IAM federated user's login is handled.</p>
+   *          <p>Valid values are:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>DEFAULT</code> – Preserves existing IAM role-based access and records the IAM federated user's subject in <a href="https://docs.aws.amazon.com/redshift/latest/dg/r_STL_CONNECTION_LOG.html">STL_CONNECTION_LOG</a>. If the IAM role has no database user, the federated user logs in as the database user with the same name, which is created if it doesn't exist. The login fails if that database user exists but is not enabled for federation. Does not associate IdP groups with database roles.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FEDERATED</code> – Logs the IAM federated user in as the database user with the same name, or creates that user if none exists. Does not associate IdP groups with database roles.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FEDERATED_WITH_GROUPS</code> – Everything in <code>FEDERATED</code>. In addition, associates each IdP group with the existing database role with the same name. Associates a group with a system-defined role only if the system roles federation setting allows it.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Mode?: IdentityFederationValue | undefined;
+
+  /**
+   * <p>Whether the identity federation mode is inherited from the account. If <code>false</code>, the account-level mode is overridden for this cluster.</p>
+   * @public
+   */
+  Inherited?: boolean | undefined;
+}
+
+/**
+ * <p>The system roles federation setting for a cluster, which controls the Amazon Redshift system-defined roles that an identity provider (IdP) group can grant to a TIP for IAM federated user with groups, and whether it is inherited from the account.</p>
+ * @public
+ */
+export interface SystemRolesFederationSetting {
+  /**
+   * <p>The Amazon Redshift system-defined roles that an IdP group can grant to a TIP for IAM federated user with groups. An empty list means no system-defined roles. For the available roles, see <a href="https://docs.aws.amazon.com/redshift/latest/dg/r_roles-default.html">System-defined roles</a> in the Amazon Redshift Database Developer Guide.</p>
+   * @public
+   */
+  Roles?: string[] | undefined;
+
+  /**
+   * <p>Whether the system roles federation setting is inherited from the account. If <code>false</code>, the account-level setting is overridden for this cluster.</p>
+   * @public
+   */
+  Inherited?: boolean | undefined;
+}
+
+/**
+ * <p>The identity configuration of a cluster.</p>
+ * @public
+ */
+export interface IdentityConfiguration {
+  /**
+   * <p>The identity federation setting for the cluster, which controls how a TIP for IAM federated user's login is handled.</p>
+   * @public
+   */
+  IdentityFederation?: IdentityFederationSetting | undefined;
+
+  /**
+   * <p>The system roles federation setting for the cluster, which controls the Amazon Redshift system-defined roles that an identity provider (IdP) group can grant.</p>
+   * @public
+   */
+  SystemRolesFederation?: SystemRolesFederationSetting | undefined;
+}
+
+/**
  * <p>Describes the status of system table publishing to S3 Tables for a cluster.</p>
  * @public
  */
@@ -2146,6 +2282,12 @@ export interface Cluster {
    * @public
    */
   ClusterIdentifier?: string | undefined;
+
+  /**
+   * <p>The identity configuration of the cluster.</p>
+   * @public
+   */
+  IdentityConfiguration?: IdentityConfiguration | undefined;
 
   /**
    * <p>The node type for the nodes in the cluster.</p>
@@ -3797,6 +3939,12 @@ export interface CreateClusterMessage {
    * @public
    */
   ExtraComputeForAutomaticOptimization?: boolean | undefined;
+
+  /**
+   * <p>The identity configuration for the cluster.</p>
+   * @public
+   */
+  IdentityConfiguration?: IdentityConfiguration | undefined;
 }
 
 /**
@@ -10314,6 +10462,30 @@ export interface ListRecommendationsResult {
 }
 
 /**
+ * <p>The account-level settings to change.</p>
+ * @public
+ */
+export interface ModifyAccountAttributesMessage {
+  /**
+   * <p>The identity configuration to apply to the account.</p>
+   * @public
+   */
+  IdentityConfiguration?: AccountIdentityConfiguration | undefined;
+}
+
+/**
+ * <p>The account-level settings after the change.</p>
+ * @public
+ */
+export interface ModifyAccountAttributesResult {
+  /**
+   * <p>The account's identity configuration after the change.</p>
+   * @public
+   */
+  IdentityConfiguration?: AccountIdentityConfiguration | undefined;
+}
+
+/**
  * @public
  */
 export interface ModifyAquaInputMessage {
@@ -10462,6 +10634,9 @@ export interface ModifyClusterMessage {
    *             the <code>MasterUserPassword</code> element exists in the
    *                 <code>PendingModifiedValues</code> element of the operation response. </p>
    *          <p>You can't use <code>MasterUserPassword</code> if <code>ManageMasterPassword</code> is <code>true</code>.</p>
+   *          <p>If your admin user account is locked, this operation also unlocks your account and
+   *             resets the failed-login counter. This option is available only when account lockout
+   *             security is enabled for the cluster.</p>
    *          <note>
    *             <p>Operations never return the password, so this operation provides a way to
    *                 regain access to the admin user account for a cluster if the password is
@@ -10726,6 +10901,12 @@ export interface ModifyClusterMessage {
    * @public
    */
   ExtraComputeForAutomaticOptimization?: boolean | undefined;
+
+  /**
+   * <p>The identity configuration for the cluster.</p>
+   * @public
+   */
+  IdentityConfiguration?: IdentityConfiguration | undefined;
 }
 
 /**
@@ -10768,189 +10949,4 @@ export interface ModifyClusterDbRevisionResult {
    * @public
    */
   Cluster?: Cluster | undefined;
-}
-
-/**
- * <p></p>
- * @public
- */
-export interface ModifyClusterIamRolesMessage {
-  /**
-   * <p>The unique identifier of the cluster for which you want to associate or
-   *             disassociate IAM roles.</p>
-   * @public
-   */
-  ClusterIdentifier: string | undefined;
-
-  /**
-   * <p>Zero or more IAM roles to associate with the cluster. The roles must be in their
-   *             Amazon Resource Name (ARN) format. </p>
-   * @public
-   */
-  AddIamRoles?: string[] | undefined;
-
-  /**
-   * <p>Zero or more IAM roles in ARN format to disassociate from the cluster. </p>
-   * @public
-   */
-  RemoveIamRoles?: string[] | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) for the IAM role that was set as default for the cluster when the cluster was last modified.</p>
-   * @public
-   */
-  DefaultIamRoleArn?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyClusterIamRolesResult {
-  /**
-   * <p>Describes a cluster.</p>
-   * @public
-   */
-  Cluster?: Cluster | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyClusterMaintenanceMessage {
-  /**
-   * <p>A unique identifier for the cluster.</p>
-   * @public
-   */
-  ClusterIdentifier: string | undefined;
-
-  /**
-   * <p>A boolean indicating whether to enable the deferred maintenance window. </p>
-   * @public
-   */
-  DeferMaintenance?: boolean | undefined;
-
-  /**
-   * <p>A unique identifier for the deferred maintenance window.</p>
-   * @public
-   */
-  DeferMaintenanceIdentifier?: string | undefined;
-
-  /**
-   * <p>A timestamp indicating the start time for the deferred maintenance window.</p>
-   * @public
-   */
-  DeferMaintenanceStartTime?: Date | undefined;
-
-  /**
-   * <p>A timestamp indicating end time for the deferred maintenance window. If you specify an
-   *             end time, you can't specify a duration.</p>
-   * @public
-   */
-  DeferMaintenanceEndTime?: Date | undefined;
-
-  /**
-   * <p>An integer indicating the duration of the maintenance window in days. If you specify a
-   *             duration, you can't specify an end time. The duration must be 60 days or less.</p>
-   * @public
-   */
-  DeferMaintenanceDuration?: number | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyClusterMaintenanceResult {
-  /**
-   * <p>Describes a cluster.</p>
-   * @public
-   */
-  Cluster?: Cluster | undefined;
-}
-
-/**
- * <p>Describes a modify cluster parameter group operation. </p>
- * @public
- */
-export interface ModifyClusterParameterGroupMessage {
-  /**
-   * <p>The name of the parameter group to be modified.</p>
-   * @public
-   */
-  ParameterGroupName: string | undefined;
-
-  /**
-   * <p>An array of parameters to be modified. A maximum of 20 parameters can be modified
-   *             in a single request.</p>
-   *          <p>For each parameter to be modified, you must supply at least the parameter name and
-   *             parameter value; other name-value pairs of the parameter are optional.</p>
-   *          <p>For the workload management (WLM) configuration, you must supply all the name-value
-   *             pairs in the wlm_json_configuration parameter.</p>
-   * @public
-   */
-  Parameters: Parameter[] | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyClusterSnapshotMessage {
-  /**
-   * <p>The identifier of the snapshot whose setting you want to modify.</p>
-   * @public
-   */
-  SnapshotIdentifier: string | undefined;
-
-  /**
-   * <p>The number of days that a manual snapshot is retained. If the value is -1, the manual
-   *             snapshot is retained indefinitely.</p>
-   *          <p>If the manual snapshot falls outside of the new retention period, you can specify the
-   *             force option to immediately delete the snapshot.</p>
-   *          <p>The value must be either -1 or an integer between 1 and 3,653.</p>
-   * @public
-   */
-  ManualSnapshotRetentionPeriod?: number | undefined;
-
-  /**
-   * <p>A Boolean option to override an exception if the retention period has already
-   *             passed.</p>
-   * @public
-   */
-  Force?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyClusterSnapshotResult {
-  /**
-   * <p>Describes a snapshot.</p>
-   * @public
-   */
-  Snapshot?: Snapshot | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyClusterSnapshotScheduleMessage {
-  /**
-   * <p>A unique identifier for the cluster whose snapshot schedule you want to modify.
-   *         </p>
-   * @public
-   */
-  ClusterIdentifier: string | undefined;
-
-  /**
-   * <p>A unique alphanumeric identifier for the schedule that you want to associate with the
-   *             cluster.</p>
-   * @public
-   */
-  ScheduleIdentifier?: string | undefined;
-
-  /**
-   * <p>A boolean to indicate whether to remove the assoiciation between the cluster and the
-   *             schedule.</p>
-   * @public
-   */
-  DisassociateSchedule?: boolean | undefined;
 }

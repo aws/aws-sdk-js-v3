@@ -9,6 +9,9 @@ import {
   AccessToSnapshotDeniedFault$,
   AccountAttribute$,
   AccountAttributeList$,
+  AccountIdentityConfiguration$,
+  AccountIdentityFederation$,
+  AccountSystemRolesFederation$,
   AccountWithRestoreAccess$,
   ActionType,
   AddPartner$,
@@ -526,6 +529,9 @@ import {
   HsmConfigurationQuotaExceededFault,
   HsmConfigurationQuotaExceededFault$,
   HsmStatus$,
+  IdentityConfiguration$,
+  IdentityFederationSetting$,
+  IdentityFederationValue,
   ImpactRankingType,
   InboundIntegration$,
   InboundIntegrationsMessage$,
@@ -635,6 +641,10 @@ import {
   LoggingStatus$,
   MaintenanceTrack$,
   Mode,
+  ModifyAccountAttributes$,
+  ModifyAccountAttributesCommand,
+  ModifyAccountAttributesMessage$,
+  ModifyAccountAttributesResult$,
   ModifyAquaConfiguration$,
   ModifyAquaConfigurationCommand,
   ModifyAquaInputMessage$,
@@ -961,6 +971,7 @@ import {
   SubscriptionSeverityNotFoundFault$,
   SupportedOperation$,
   SupportedPlatform$,
+  SystemRolesFederationSetting$,
   TableLimitExceededFault,
   TableLimitExceededFault$,
   TableRestoreNotFoundFault,
@@ -1231,6 +1242,8 @@ assert(typeof GetResourcePolicyCommand === "function");
 assert(typeof GetResourcePolicy$ === "object");
 assert(typeof ListRecommendationsCommand === "function");
 assert(typeof ListRecommendations$ === "object");
+assert(typeof ModifyAccountAttributesCommand === "function");
+assert(typeof ModifyAccountAttributes$ === "object");
 assert(typeof ModifyAquaConfigurationCommand === "function");
 assert(typeof ModifyAquaConfiguration$ === "object");
 assert(typeof ModifyAuthenticationProfileCommand === "function");
@@ -1310,6 +1323,9 @@ assert(typeof AcceptReservedNodeExchangeInputMessage$ === "object");
 assert(typeof AcceptReservedNodeExchangeOutputMessage$ === "object");
 assert(typeof AccountAttribute$ === "object");
 assert(typeof AccountAttributeList$ === "object");
+assert(typeof AccountIdentityConfiguration$ === "object");
+assert(typeof AccountIdentityFederation$ === "object");
+assert(typeof AccountSystemRolesFederation$ === "object");
 assert(typeof AccountWithRestoreAccess$ === "object");
 assert(typeof AquaConfiguration$ === "object");
 assert(typeof AssociateDataShareConsumerMessage$ === "object");
@@ -1511,6 +1527,8 @@ assert(typeof HsmClientCertificateMessage$ === "object");
 assert(typeof HsmConfiguration$ === "object");
 assert(typeof HsmConfigurationMessage$ === "object");
 assert(typeof HsmStatus$ === "object");
+assert(typeof IdentityConfiguration$ === "object");
+assert(typeof IdentityFederationSetting$ === "object");
 assert(typeof InboundIntegration$ === "object");
 assert(typeof InboundIntegrationsMessage$ === "object");
 assert(typeof Integration$ === "object");
@@ -1525,6 +1543,8 @@ assert(typeof ListRecommendationsResult$ === "object");
 assert(typeof LoggingPublishStatus$ === "object");
 assert(typeof LoggingStatus$ === "object");
 assert(typeof MaintenanceTrack$ === "object");
+assert(typeof ModifyAccountAttributesMessage$ === "object");
+assert(typeof ModifyAccountAttributesResult$ === "object");
 assert(typeof ModifyAquaInputMessage$ === "object");
 assert(typeof ModifyAquaOutputMessage$ === "object");
 assert(typeof ModifyAuthenticationProfileMessage$ === "object");
@@ -1637,6 +1657,7 @@ assert(typeof SnapshotSortingEntity$ === "object");
 assert(typeof Subnet$ === "object");
 assert(typeof SupportedOperation$ === "object");
 assert(typeof SupportedPlatform$ === "object");
+assert(typeof SystemRolesFederationSetting$ === "object");
 assert(typeof TableRestoreStatus$ === "object");
 assert(typeof TableRestoreStatusMessage$ === "object");
 assert(typeof Tag$ === "object");
@@ -1660,6 +1681,7 @@ assert(typeof DataShareStatusForConsumer === "object");
 assert(typeof DataShareStatusForProducer === "object");
 assert(typeof DataShareType === "object");
 assert(typeof DescribeIntegrationsFilterName === "object");
+assert(typeof IdentityFederationValue === "object");
 assert(typeof ImpactRankingType === "object");
 assert(typeof LakehouseIdcRegistration === "object");
 assert(typeof LakehouseRegistration === "object");
