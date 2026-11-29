@@ -59,6 +59,14 @@ import type {
   AcceptAccountLinkInvitationCommandOutput,
 } from "./commands/AcceptAccountLinkInvitationCommand";
 import type {
+  AssociateAccountModelsCommandInput,
+  AssociateAccountModelsCommandOutput,
+} from "./commands/AssociateAccountModelsCommand";
+import type {
+  AssociateAgentEnforcedPolicyCommandInput,
+  AssociateAgentEnforcedPolicyCommandOutput,
+} from "./commands/AssociateAgentEnforcedPolicyCommand";
+import type {
   AssociateConnectionAliasCommandInput,
   AssociateConnectionAliasCommandOutput,
 } from "./commands/AssociateConnectionAliasCommand";
@@ -67,10 +75,51 @@ import type {
   AssociateIpGroupsCommandOutput,
 } from "./commands/AssociateIpGroupsCommand";
 import type {
+  AssociateWorkspaceAgenticConnectorsCommandInput,
+  AssociateWorkspaceAgenticConnectorsCommandOutput,
+} from "./commands/AssociateWorkspaceAgenticConnectorsCommand";
+import type {
+  AssociateWorkspaceAgenticContextsCommandInput,
+  AssociateWorkspaceAgenticContextsCommandOutput,
+} from "./commands/AssociateWorkspaceAgenticContextsCommand";
+import type {
   AssociateWorkspaceApplicationCommandInput,
   AssociateWorkspaceApplicationCommandOutput,
 } from "./commands/AssociateWorkspaceApplicationCommand";
+import type {
+  AssociateWorkspaceEnforcedPolicyCommandInput,
+  AssociateWorkspaceEnforcedPolicyCommandOutput,
+} from "./commands/AssociateWorkspaceEnforcedPolicyCommand";
+import type {
+  AssociateWorkspaceModelsCommandInput,
+  AssociateWorkspaceModelsCommandOutput,
+} from "./commands/AssociateWorkspaceModelsCommand";
 import type { AuthorizeIpRulesCommandInput, AuthorizeIpRulesCommandOutput } from "./commands/AuthorizeIpRulesCommand";
+import type {
+  BatchGetAgentEnforcedPolicyCommandInput,
+  BatchGetAgentEnforcedPolicyCommandOutput,
+} from "./commands/BatchGetAgentEnforcedPolicyCommand";
+import type {
+  BatchGetAgenticConnectorCommandInput,
+  BatchGetAgenticConnectorCommandOutput,
+} from "./commands/BatchGetAgenticConnectorCommand";
+import type {
+  BatchGetAgenticContextMetadataCommandInput,
+  BatchGetAgenticContextMetadataCommandOutput,
+} from "./commands/BatchGetAgenticContextMetadataCommand";
+import type {
+  BatchGetAgenticPersonaConfigurationCommandInput,
+  BatchGetAgenticPersonaConfigurationCommandOutput,
+} from "./commands/BatchGetAgenticPersonaConfigurationCommand";
+import type {
+  BatchGetAgentRuntimeCommandInput,
+  BatchGetAgentRuntimeCommandOutput,
+} from "./commands/BatchGetAgentRuntimeCommand";
+import type { BatchGetModelCommandInput, BatchGetModelCommandOutput } from "./commands/BatchGetModelCommand";
+import type {
+  BatchGetWorkspaceEnforcedPolicyCommandInput,
+  BatchGetWorkspaceEnforcedPolicyCommandOutput,
+} from "./commands/BatchGetWorkspaceEnforcedPolicyCommand";
 import type {
   CopyWorkspaceImageCommandInput,
   CopyWorkspaceImageCommandOutput,
@@ -79,6 +128,18 @@ import type {
   CreateAccountLinkInvitationCommandInput,
   CreateAccountLinkInvitationCommandOutput,
 } from "./commands/CreateAccountLinkInvitationCommand";
+import type {
+  CreateAgentEnforcedPolicyCommandInput,
+  CreateAgentEnforcedPolicyCommandOutput,
+} from "./commands/CreateAgentEnforcedPolicyCommand";
+import type {
+  CreateAgenticContextCommandInput,
+  CreateAgenticContextCommandOutput,
+} from "./commands/CreateAgenticContextCommand";
+import type {
+  CreateAgenticPersonaConfigurationCommandInput,
+  CreateAgenticPersonaConfigurationCommandOutput,
+} from "./commands/CreateAgenticPersonaConfigurationCommand";
 import type {
   CreateConnectClientAddInCommandInput,
   CreateConnectClientAddInCommandOutput,
@@ -102,6 +163,10 @@ import type {
   CreateWorkspaceBundleCommandOutput,
 } from "./commands/CreateWorkspaceBundleCommand";
 import type {
+  CreateWorkspaceEnforcedPolicyCommandInput,
+  CreateWorkspaceEnforcedPolicyCommandOutput,
+} from "./commands/CreateWorkspaceEnforcedPolicyCommand";
+import type {
   CreateWorkspaceImageCommandInput,
   CreateWorkspaceImageCommandOutput,
 } from "./commands/CreateWorkspaceImageCommand";
@@ -114,6 +179,18 @@ import type {
   DeleteAccountLinkInvitationCommandInput,
   DeleteAccountLinkInvitationCommandOutput,
 } from "./commands/DeleteAccountLinkInvitationCommand";
+import type {
+  DeleteAgentEnforcedPolicyCommandInput,
+  DeleteAgentEnforcedPolicyCommandOutput,
+} from "./commands/DeleteAgentEnforcedPolicyCommand";
+import type {
+  DeleteAgenticContextCommandInput,
+  DeleteAgenticContextCommandOutput,
+} from "./commands/DeleteAgenticContextCommand";
+import type {
+  DeleteAgenticPersonaConfigurationCommandInput,
+  DeleteAgenticPersonaConfigurationCommandOutput,
+} from "./commands/DeleteAgenticPersonaConfigurationCommand";
 import type {
   DeleteClientBrandingCommandInput,
   DeleteClientBrandingCommandOutput,
@@ -132,6 +209,10 @@ import type {
   DeleteWorkspaceBundleCommandInput,
   DeleteWorkspaceBundleCommandOutput,
 } from "./commands/DeleteWorkspaceBundleCommand";
+import type {
+  DeleteWorkspaceEnforcedPolicyCommandInput,
+  DeleteWorkspaceEnforcedPolicyCommandOutput,
+} from "./commands/DeleteWorkspaceEnforcedPolicyCommand";
 import type {
   DeleteWorkspaceImageCommandInput,
   DeleteWorkspaceImageCommandOutput,
@@ -232,6 +313,10 @@ import type {
   DescribeWorkspacesPoolSessionsCommandOutput,
 } from "./commands/DescribeWorkspacesPoolSessionsCommand";
 import type {
+  DisassociateAccountModelsCommandInput,
+  DisassociateAccountModelsCommandOutput,
+} from "./commands/DisassociateAccountModelsCommand";
+import type {
   DisassociateConnectionAliasCommandInput,
   DisassociateConnectionAliasCommandOutput,
 } from "./commands/DisassociateConnectionAliasCommand";
@@ -240,10 +325,34 @@ import type {
   DisassociateIpGroupsCommandOutput,
 } from "./commands/DisassociateIpGroupsCommand";
 import type {
+  DisassociateWorkspaceAgenticConnectorsCommandInput,
+  DisassociateWorkspaceAgenticConnectorsCommandOutput,
+} from "./commands/DisassociateWorkspaceAgenticConnectorsCommand";
+import type {
+  DisassociateWorkspaceAgenticContextsCommandInput,
+  DisassociateWorkspaceAgenticContextsCommandOutput,
+} from "./commands/DisassociateWorkspaceAgenticContextsCommand";
+import type {
   DisassociateWorkspaceApplicationCommandInput,
   DisassociateWorkspaceApplicationCommandOutput,
 } from "./commands/DisassociateWorkspaceApplicationCommand";
+import type {
+  DisassociateWorkspaceModelsCommandInput,
+  DisassociateWorkspaceModelsCommandOutput,
+} from "./commands/DisassociateWorkspaceModelsCommand";
 import type { GetAccountLinkCommandInput, GetAccountLinkCommandOutput } from "./commands/GetAccountLinkCommand";
+import type {
+  GetAgenticAccountSetupCommandInput,
+  GetAgenticAccountSetupCommandOutput,
+} from "./commands/GetAgenticAccountSetupCommand";
+import type {
+  GetAgenticContextCommandInput,
+  GetAgenticContextCommandOutput,
+} from "./commands/GetAgenticContextCommand";
+import type {
+  GetAgenticWorkspaceConfigurationCommandInput,
+  GetAgenticWorkspaceConfigurationCommandOutput,
+} from "./commands/GetAgenticWorkspaceConfigurationCommand";
 import type {
   ImportClientBrandingCommandInput,
   ImportClientBrandingCommandOutput,
@@ -258,9 +367,37 @@ import type {
 } from "./commands/ImportWorkspaceImageCommand";
 import type { ListAccountLinksCommandInput, ListAccountLinksCommandOutput } from "./commands/ListAccountLinksCommand";
 import type {
+  ListAccountModelsCommandInput,
+  ListAccountModelsCommandOutput,
+} from "./commands/ListAccountModelsCommand";
+import type {
+  ListAgentEnforcedPoliciesCommandInput,
+  ListAgentEnforcedPoliciesCommandOutput,
+} from "./commands/ListAgentEnforcedPoliciesCommand";
+import type {
+  ListAgenticConnectorsCommandInput,
+  ListAgenticConnectorsCommandOutput,
+} from "./commands/ListAgenticConnectorsCommand";
+import type {
+  ListAgenticContextsCommandInput,
+  ListAgenticContextsCommandOutput,
+} from "./commands/ListAgenticContextsCommand";
+import type {
+  ListAgenticPersonaConfigurationsCommandInput,
+  ListAgenticPersonaConfigurationsCommandOutput,
+} from "./commands/ListAgenticPersonaConfigurationsCommand";
+import type {
   ListAvailableManagementCidrRangesCommandInput,
   ListAvailableManagementCidrRangesCommandOutput,
 } from "./commands/ListAvailableManagementCidrRangesCommand";
+import type {
+  ListSupportedModelsCommandInput,
+  ListSupportedModelsCommandOutput,
+} from "./commands/ListSupportedModelsCommand";
+import type {
+  ListWorkspaceEnforcedPoliciesCommandInput,
+  ListWorkspaceEnforcedPoliciesCommandOutput,
+} from "./commands/ListWorkspaceEnforcedPoliciesCommand";
 import type { MigrateWorkspaceCommandInput, MigrateWorkspaceCommandOutput } from "./commands/MigrateWorkspaceCommand";
 import type { ModifyAccountCommandInput, ModifyAccountCommandOutput } from "./commands/ModifyAccountCommand";
 import type {
@@ -318,6 +455,10 @@ import type {
 } from "./commands/RejectAccountLinkInvitationCommand";
 import type { RestoreWorkspaceCommandInput, RestoreWorkspaceCommandOutput } from "./commands/RestoreWorkspaceCommand";
 import type { RevokeIpRulesCommandInput, RevokeIpRulesCommandOutput } from "./commands/RevokeIpRulesCommand";
+import type {
+  StartAgenticAccountSetupCommandInput,
+  StartAgenticAccountSetupCommandOutput,
+} from "./commands/StartAgenticAccountSetupCommand";
 import type { StartWorkspacesCommandInput, StartWorkspacesCommandOutput } from "./commands/StartWorkspacesCommand";
 import type {
   StartWorkspacesPoolCommandInput,
@@ -340,6 +481,10 @@ import type {
   TerminateWorkspacesPoolSessionCommandInput,
   TerminateWorkspacesPoolSessionCommandOutput,
 } from "./commands/TerminateWorkspacesPoolSessionCommand";
+import type {
+  UpdateAgenticConnectorActivationStatusCommandInput,
+  UpdateAgenticConnectorActivationStatusCommandOutput,
+} from "./commands/UpdateAgenticConnectorActivationStatusCommand";
 import type {
   UpdateConnectClientAddInCommandInput,
   UpdateConnectClientAddInCommandOutput,
@@ -380,12 +525,28 @@ export { __Client };
  */
 export type ServiceInputTypes =
   | AcceptAccountLinkInvitationCommandInput
+  | AssociateAccountModelsCommandInput
+  | AssociateAgentEnforcedPolicyCommandInput
   | AssociateConnectionAliasCommandInput
   | AssociateIpGroupsCommandInput
+  | AssociateWorkspaceAgenticConnectorsCommandInput
+  | AssociateWorkspaceAgenticContextsCommandInput
   | AssociateWorkspaceApplicationCommandInput
+  | AssociateWorkspaceEnforcedPolicyCommandInput
+  | AssociateWorkspaceModelsCommandInput
   | AuthorizeIpRulesCommandInput
+  | BatchGetAgentEnforcedPolicyCommandInput
+  | BatchGetAgentRuntimeCommandInput
+  | BatchGetAgenticConnectorCommandInput
+  | BatchGetAgenticContextMetadataCommandInput
+  | BatchGetAgenticPersonaConfigurationCommandInput
+  | BatchGetModelCommandInput
+  | BatchGetWorkspaceEnforcedPolicyCommandInput
   | CopyWorkspaceImageCommandInput
   | CreateAccountLinkInvitationCommandInput
+  | CreateAgentEnforcedPolicyCommandInput
+  | CreateAgenticContextCommandInput
+  | CreateAgenticPersonaConfigurationCommandInput
   | CreateConnectClientAddInCommandInput
   | CreateConnectionAliasCommandInput
   | CreateIpGroupCommandInput
@@ -393,16 +554,21 @@ export type ServiceInputTypes =
   | CreateTagsCommandInput
   | CreateUpdatedWorkspaceImageCommandInput
   | CreateWorkspaceBundleCommandInput
+  | CreateWorkspaceEnforcedPolicyCommandInput
   | CreateWorkspaceImageCommandInput
   | CreateWorkspacesCommandInput
   | CreateWorkspacesPoolCommandInput
   | DeleteAccountLinkInvitationCommandInput
+  | DeleteAgentEnforcedPolicyCommandInput
+  | DeleteAgenticContextCommandInput
+  | DeleteAgenticPersonaConfigurationCommandInput
   | DeleteClientBrandingCommandInput
   | DeleteConnectClientAddInCommandInput
   | DeleteConnectionAliasCommandInput
   | DeleteIpGroupCommandInput
   | DeleteTagsCommandInput
   | DeleteWorkspaceBundleCommandInput
+  | DeleteWorkspaceEnforcedPolicyCommandInput
   | DeleteWorkspaceImageCommandInput
   | DeployWorkspaceApplicationsCommandInput
   | DeregisterWorkspaceDirectoryCommandInput
@@ -430,15 +596,29 @@ export type ServiceInputTypes =
   | DescribeWorkspacesConnectionStatusCommandInput
   | DescribeWorkspacesPoolSessionsCommandInput
   | DescribeWorkspacesPoolsCommandInput
+  | DisassociateAccountModelsCommandInput
   | DisassociateConnectionAliasCommandInput
   | DisassociateIpGroupsCommandInput
+  | DisassociateWorkspaceAgenticConnectorsCommandInput
+  | DisassociateWorkspaceAgenticContextsCommandInput
   | DisassociateWorkspaceApplicationCommandInput
+  | DisassociateWorkspaceModelsCommandInput
   | GetAccountLinkCommandInput
+  | GetAgenticAccountSetupCommandInput
+  | GetAgenticContextCommandInput
+  | GetAgenticWorkspaceConfigurationCommandInput
   | ImportClientBrandingCommandInput
   | ImportCustomWorkspaceImageCommandInput
   | ImportWorkspaceImageCommandInput
   | ListAccountLinksCommandInput
+  | ListAccountModelsCommandInput
+  | ListAgentEnforcedPoliciesCommandInput
+  | ListAgenticConnectorsCommandInput
+  | ListAgenticContextsCommandInput
+  | ListAgenticPersonaConfigurationsCommandInput
   | ListAvailableManagementCidrRangesCommandInput
+  | ListSupportedModelsCommandInput
+  | ListWorkspaceEnforcedPoliciesCommandInput
   | MigrateWorkspaceCommandInput
   | ModifyAccountCommandInput
   | ModifyCertificateBasedAuthPropertiesCommandInput
@@ -457,6 +637,7 @@ export type ServiceInputTypes =
   | RejectAccountLinkInvitationCommandInput
   | RestoreWorkspaceCommandInput
   | RevokeIpRulesCommandInput
+  | StartAgenticAccountSetupCommandInput
   | StartWorkspacesCommandInput
   | StartWorkspacesPoolCommandInput
   | StopWorkspacesCommandInput
@@ -464,6 +645,7 @@ export type ServiceInputTypes =
   | TerminateWorkspacesCommandInput
   | TerminateWorkspacesPoolCommandInput
   | TerminateWorkspacesPoolSessionCommandInput
+  | UpdateAgenticConnectorActivationStatusCommandInput
   | UpdateConnectClientAddInCommandInput
   | UpdateConnectionAliasPermissionCommandInput
   | UpdateRulesOfIpGroupCommandInput
@@ -476,12 +658,28 @@ export type ServiceInputTypes =
  */
 export type ServiceOutputTypes =
   | AcceptAccountLinkInvitationCommandOutput
+  | AssociateAccountModelsCommandOutput
+  | AssociateAgentEnforcedPolicyCommandOutput
   | AssociateConnectionAliasCommandOutput
   | AssociateIpGroupsCommandOutput
+  | AssociateWorkspaceAgenticConnectorsCommandOutput
+  | AssociateWorkspaceAgenticContextsCommandOutput
   | AssociateWorkspaceApplicationCommandOutput
+  | AssociateWorkspaceEnforcedPolicyCommandOutput
+  | AssociateWorkspaceModelsCommandOutput
   | AuthorizeIpRulesCommandOutput
+  | BatchGetAgentEnforcedPolicyCommandOutput
+  | BatchGetAgentRuntimeCommandOutput
+  | BatchGetAgenticConnectorCommandOutput
+  | BatchGetAgenticContextMetadataCommandOutput
+  | BatchGetAgenticPersonaConfigurationCommandOutput
+  | BatchGetModelCommandOutput
+  | BatchGetWorkspaceEnforcedPolicyCommandOutput
   | CopyWorkspaceImageCommandOutput
   | CreateAccountLinkInvitationCommandOutput
+  | CreateAgentEnforcedPolicyCommandOutput
+  | CreateAgenticContextCommandOutput
+  | CreateAgenticPersonaConfigurationCommandOutput
   | CreateConnectClientAddInCommandOutput
   | CreateConnectionAliasCommandOutput
   | CreateIpGroupCommandOutput
@@ -489,16 +687,21 @@ export type ServiceOutputTypes =
   | CreateTagsCommandOutput
   | CreateUpdatedWorkspaceImageCommandOutput
   | CreateWorkspaceBundleCommandOutput
+  | CreateWorkspaceEnforcedPolicyCommandOutput
   | CreateWorkspaceImageCommandOutput
   | CreateWorkspacesCommandOutput
   | CreateWorkspacesPoolCommandOutput
   | DeleteAccountLinkInvitationCommandOutput
+  | DeleteAgentEnforcedPolicyCommandOutput
+  | DeleteAgenticContextCommandOutput
+  | DeleteAgenticPersonaConfigurationCommandOutput
   | DeleteClientBrandingCommandOutput
   | DeleteConnectClientAddInCommandOutput
   | DeleteConnectionAliasCommandOutput
   | DeleteIpGroupCommandOutput
   | DeleteTagsCommandOutput
   | DeleteWorkspaceBundleCommandOutput
+  | DeleteWorkspaceEnforcedPolicyCommandOutput
   | DeleteWorkspaceImageCommandOutput
   | DeployWorkspaceApplicationsCommandOutput
   | DeregisterWorkspaceDirectoryCommandOutput
@@ -526,15 +729,29 @@ export type ServiceOutputTypes =
   | DescribeWorkspacesConnectionStatusCommandOutput
   | DescribeWorkspacesPoolSessionsCommandOutput
   | DescribeWorkspacesPoolsCommandOutput
+  | DisassociateAccountModelsCommandOutput
   | DisassociateConnectionAliasCommandOutput
   | DisassociateIpGroupsCommandOutput
+  | DisassociateWorkspaceAgenticConnectorsCommandOutput
+  | DisassociateWorkspaceAgenticContextsCommandOutput
   | DisassociateWorkspaceApplicationCommandOutput
+  | DisassociateWorkspaceModelsCommandOutput
   | GetAccountLinkCommandOutput
+  | GetAgenticAccountSetupCommandOutput
+  | GetAgenticContextCommandOutput
+  | GetAgenticWorkspaceConfigurationCommandOutput
   | ImportClientBrandingCommandOutput
   | ImportCustomWorkspaceImageCommandOutput
   | ImportWorkspaceImageCommandOutput
   | ListAccountLinksCommandOutput
+  | ListAccountModelsCommandOutput
+  | ListAgentEnforcedPoliciesCommandOutput
+  | ListAgenticConnectorsCommandOutput
+  | ListAgenticContextsCommandOutput
+  | ListAgenticPersonaConfigurationsCommandOutput
   | ListAvailableManagementCidrRangesCommandOutput
+  | ListSupportedModelsCommandOutput
+  | ListWorkspaceEnforcedPoliciesCommandOutput
   | MigrateWorkspaceCommandOutput
   | ModifyAccountCommandOutput
   | ModifyCertificateBasedAuthPropertiesCommandOutput
@@ -553,6 +770,7 @@ export type ServiceOutputTypes =
   | RejectAccountLinkInvitationCommandOutput
   | RestoreWorkspaceCommandOutput
   | RevokeIpRulesCommandOutput
+  | StartAgenticAccountSetupCommandOutput
   | StartWorkspacesCommandOutput
   | StartWorkspacesPoolCommandOutput
   | StopWorkspacesCommandOutput
@@ -560,6 +778,7 @@ export type ServiceOutputTypes =
   | TerminateWorkspacesCommandOutput
   | TerminateWorkspacesPoolCommandOutput
   | TerminateWorkspacesPoolSessionCommandOutput
+  | UpdateAgenticConnectorActivationStatusCommandOutput
   | UpdateConnectClientAddInCommandOutput
   | UpdateConnectionAliasPermissionCommandOutput
   | UpdateRulesOfIpGroupCommandOutput

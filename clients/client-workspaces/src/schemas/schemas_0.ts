@@ -1,20 +1,57 @@
-const _A = "Association";
+const _A = "Args";
 const _AA = "AllowAssociation";
+const _AAEP = "AssociateAgentEnforcedPolicy";
+const _AAEPR = "AssociateAgentEnforcedPolicyRequest";
+const _AAEPRs = "AssociateAgentEnforcedPolicyResult";
 const _AAI = "AssociatedAccountId";
 const _AALI = "AcceptAccountLinkInvitation";
 const _AALIR = "AcceptAccountLinkInvitationRequest";
 const _AALIRc = "AcceptAccountLinkInvitationResult";
+const _AAM = "AssociateAccountModels";
+const _AAMR = "AssociateAccountModelsRequest";
+const _AAMRs = "AssociateAccountModelsResult";
+const _AAS = "AgenticAccountSetup";
 const _AAp = "ApplicationArn";
+const _AC = "AgenticConnector";
 const _ACA = "AssociateConnectionAlias";
 const _ACAR = "AssociateConnectionAliasRequest";
 const _ACARs = "AssociateConnectionAliasResult";
-const _ACI = "AllowCopyImage";
+const _ACB = "AgenticContextBody";
+const _ACDL = "AgenticConnectorDetailList";
+const _ACE = "AgenticConnectorError";
+const _ACEL = "AgenticConnectorErrorList";
+const _ACELg = "AgenticContextErrorList";
+const _ACEg = "AgenticContextError";
+const _ACI = "AgenticConnectorId";
+const _ACIg = "AgenticContextId";
+const _ACIge = "AgenticConnectorIds";
+const _ACIgen = "AgenticContextIds";
+const _ACIl = "AllowCopyImage";
+const _ACM = "AgenticContextMetadata";
+const _ACML = "AgenticContextMetadataList";
+const _ACOAC = "AgenticConnectorOAuthConfig";
+const _ACS = "AgenticConnectorSummary";
 const _ACSA = "ApplicationConfigSecretArn";
+const _ACSP = "AgenticConnectorSummaryPage";
+const _ACSPg = "AgenticContextSummaryPage";
+const _ACSg = "AgenticContextSummary";
+const _ACSge = "AgenticConnectorSummaries";
+const _ACSgen = "AgenticContextSummaries";
+const _ACg = "AgenticContext";
 const _ADC = "ActiveDirectoryConfig";
 const _ADE = "AccessDeniedException";
 const _AE = "AccessEndpoint";
 const _AEC = "AccessEndpointConfig";
 const _AEL = "AccessEndpointList";
+const _AEP = "AgentEnforcedPolicy";
+const _AEPA = "AgentEnforcedPolicyAssociation";
+const _AEPE = "AgentEnforcedPolicyError";
+const _AEPEL = "AgentEnforcedPolicyErrorList";
+const _AEPI = "AgentEnforcedPolicyId";
+const _AEPL = "AgentEnforcedPolicyList";
+const _AEPLS = "AgentEnforcedPolicyListSummary";
+const _AEPLSP = "AgentEnforcedPolicyListSummaryPage";
+const _AEPS = "AgentEnforcedPolicySummary";
 const _AET = "AccessEndpointType";
 const _AEc = "AccessEndpoints";
 const _AI = "ApplicationId";
@@ -29,59 +66,131 @@ const _AId = "AddIns";
 const _AIl = "AliasId";
 const _AIli = "AliasIds";
 const _AIp = "ApplicationIds";
+const _AKSA = "ApiKeySecretArn";
 const _AL = "AccountLink";
 const _ALI = "AccountLinkId";
 const _ALL = "AccountLinkList";
 const _ALS = "AccountLinkStatus";
 const _ALc = "AccountLinks";
-const _AM = "AccountModification";
-const _AML = "AccountModificationList";
-const _AMc = "AccountModifications";
+const _AM = "AccountModel";
+const _AML = "AccountModelList";
+const _AMLc = "AccountModificationList";
+const _AMc = "AccountModification";
+const _AMcc = "AccountModifications";
 const _ANSE = "ApplicationNotSupportedException";
+const _APC = "AgenticPersonaConfiguration";
+const _APCE = "AgenticPersonaConfigurationError";
+const _APCEL = "AgenticPersonaConfigurationErrorList";
+const _APCI = "AgenticPersonaConfigurationId";
+const _APCIg = "AgenticPersonaConfigurationIds";
+const _APCL = "AgenticPersonaConfigurationList";
+const _APCS = "AgenticPersonaConfigurationSummary";
+const _APCSP = "AgenticPersonaConfigurationSummaryPage";
+const _APCSg = "AgenticPersonaConfigurationSummaries";
+const _APCg = "AgenticPersonaConfigurations";
+const _AR = "AgentRuntime";
 const _ARA = "ApplicationResourceAssociation";
 const _ARAL = "ApplicationResourceAssociationList";
-const _ARI = "AssociatedResourceId";
+const _ARE = "AgentRuntimeError";
+const _AREL = "AgentRuntimeErrorList";
+const _ARI = "AgentRuntimeId";
+const _ARIg = "AgentRuntimeIds";
+const _ARIs = "AssociatedResourceId";
+const _ARL = "AgentRuntimeList";
+const _ARS = "AgenticRuntimeState";
 const _ART = "AssociatedResourceType";
 const _ARTs = "AssociatedResourceTypes";
-const _AS = "AssociationStatus";
+const _ARg = "AgentRuntimes";
+const _AS = "ActivationStatus";
 const _ASR = "ApplicationSettingsRequest";
 const _ASRp = "ApplicationSettingsResponse";
 const _ASRs = "AssociationStateReason";
 const _ASp = "ApplicationSettings";
-const _AT = "AuthenticationType";
+const _ASs = "AssociationStatus";
+const _AT = "AuthType";
+const _ATl = "AllowedTools";
+const _ATu = "AuthenticationType";
+const _AU = "AuthorizationUrl";
 const _AUS = "AvailableUserSessions";
 const _AUSc = "ActualUserSessions";
 const _AUSct = "ActiveUserSessions";
 const _AWA = "AssociateWorkspaceApplication";
+const _AWAC = "AssociateWorkspaceAgenticConnectors";
+const _AWACR = "AssociateWorkspaceAgenticConnectorsRequest";
+const _AWACRs = "AssociateWorkspaceAgenticConnectorsResult";
+const _AWACRss = "AssociateWorkspaceAgenticContextsRequest";
+const _AWACRsso = "AssociateWorkspaceAgenticContextsResult";
+const _AWACs = "AssociateWorkspaceAgenticContexts";
 const _AWAR = "AssociateWorkspaceApplicationRequest";
 const _AWARs = "AssociateWorkspaceApplicationResult";
+const _AWC = "AgenticWorkspaceConfiguration";
+const _AWEP = "AssociateWorkspaceEnforcedPolicy";
+const _AWEPR = "AssociateWorkspaceEnforcedPolicyRequest";
+const _AWEPRs = "AssociateWorkspaceEnforcedPolicyResult";
+const _AWM = "AssociateWorkspaceModels";
+const _AWMR = "AssociateWorkspaceModelsRequest";
+const _AWMRs = "AssociateWorkspaceModelsResult";
 const _Ac = "Action";
 const _Al = "Alias";
 const _Ap = "Applications";
-const _As = "Associations";
+const _As = "Association";
+const _Ass = "Associations";
 const _B = "Bundles";
 const _BD = "BundleDescription";
+const _BGAC = "BatchGetAgenticConnector";
+const _BGACM = "BatchGetAgenticContextMetadata";
+const _BGACMR = "BatchGetAgenticContextMetadataRequest";
+const _BGACMRa = "BatchGetAgenticContextMetadataResult";
+const _BGACR = "BatchGetAgenticConnectorRequest";
+const _BGACRa = "BatchGetAgenticConnectorResult";
+const _BGAEP = "BatchGetAgentEnforcedPolicy";
+const _BGAEPR = "BatchGetAgentEnforcedPolicyRequest";
+const _BGAEPRa = "BatchGetAgentEnforcedPolicyResult";
+const _BGAPC = "BatchGetAgenticPersonaConfiguration";
+const _BGAPCR = "BatchGetAgenticPersonaConfigurationRequest";
+const _BGAPCRa = "BatchGetAgenticPersonaConfigurationResult";
+const _BGAR = "BatchGetAgentRuntime";
+const _BGARR = "BatchGetAgentRuntimeRequest";
+const _BGARRa = "BatchGetAgentRuntimeResult";
+const _BGM = "BatchGetModel";
+const _BGMR = "BatchGetModelRequest";
+const _BGMRa = "BatchGetModelResult";
+const _BGWEP = "BatchGetWorkspaceEnforcedPolicy";
+const _BGWEPR = "BatchGetWorkspaceEnforcedPolicyRequest";
+const _BGWEPRa = "BatchGetWorkspaceEnforcedPolicyResult";
 const _BI = "BundleId";
 const _BIu = "BundleIds";
 const _BL = "BundleList";
 const _BN = "BundleName";
 const _BRA = "BundleResourceAssociation";
 const _BRAL = "BundleResourceAssociationList";
-const _BT = "BundleType";
-const _C = "Created";
-const _CA = "ConnectionAlias";
+const _BT = "BlockedTools";
+const _BTu = "BundleType";
+const _C = "Command";
+const _CA = "CreatedAt";
 const _CAA = "CertificateAuthorityArn";
 const _CAAL = "ConnectionAliasAssociationList";
 const _CAAo = "ConnectionAliasAssociation";
+const _CAC = "CreateAgenticContext";
+const _CACR = "CreateAgenticContextRequest";
+const _CACRr = "CreateAgenticContextResult";
+const _CAEP = "CreateAgentEnforcedPolicy";
+const _CAEPR = "CreateAgentEnforcedPolicyRequest";
+const _CAEPRr = "CreateAgentEnforcedPolicyResult";
 const _CAL = "ConnectionAliasList";
 const _CALI = "CreateAccountLinkInvitation";
 const _CALIR = "CreateAccountLinkInvitationRequest";
 const _CALIRr = "CreateAccountLinkInvitationResult";
 const _CAP = "ConnectionAliasPermission";
+const _CAPC = "CreateAgenticPersonaConfiguration";
+const _CAPCR = "CreateAgenticPersonaConfigurationRequest";
+const _CAPCRr = "CreateAgenticPersonaConfigurationResult";
 const _CAPo = "ConnectionAliasPermissions";
-const _CAo = "ConnectionAliases";
-const _CAr = "CreatedAt";
+const _CAo = "ConnectionAlias";
+const _CAon = "ConnectionAliases";
+const _CB = "ContextBody";
 const _CBAP = "CertificateBasedAuthProperties";
+const _CBSB = "ContextBodySizeBytes";
 const _CCA = "CreateConnectionAlias";
 const _CCAI = "ConnectClientAddIn";
 const _CCAIL = "ConnectClientAddInList";
@@ -93,16 +202,18 @@ const _CCCAIRr = "CreateConnectClientAddInResult";
 const _CCT = "ChangeComputeType";
 const _CE = "ConflictException";
 const _CEP = "ClientExperiencePolicy";
-const _CI = "ConnectionIdentifier";
+const _CI = "ClientId";
 const _CIG = "CreateIpGroup";
 const _CIGR = "CreateIpGroupRequest";
 const _CIGRr = "CreateIpGroupResult";
+const _CIo = "ConnectionIdentifier";
 const _CN = "ComputerName";
 const _CNCE = "ComputeNotCompatibleException";
 const _CP = "ClientProperties";
 const _CPL = "ClientPropertiesList";
 const _CPR = "ClientPropertiesResult";
 const _CS = "CapacityStatus";
+const _CSA = "ClientSecretArn";
 const _CSCT = "ConnectionStateCheckTimestamp";
 const _CSGI = "CustomSecurityGroupId";
 const _CSW = "CreateStandbyWorkspaces";
@@ -115,7 +226,8 @@ const _CTN = "ComputeTypeNames";
 const _CTNo = "ComputeTypeName";
 const _CTR = "CreateTagsRequest";
 const _CTRr = "CreateTagsResult";
-const _CTo = "ComputeType";
+const _CTo = "ContextType";
+const _CTom = "ComputeType";
 const _CTon = "ConnectorType";
 const _CTr = "CreationTime";
 const _CTre = "CreateTags";
@@ -127,6 +239,9 @@ const _CW = "CreateWorkspaces";
 const _CWB = "CreateWorkspaceBundle";
 const _CWBR = "CreateWorkspaceBundleRequest";
 const _CWBRr = "CreateWorkspaceBundleResult";
+const _CWEP = "CreateWorkspaceEnforcedPolicy";
+const _CWEPR = "CreateWorkspaceEnforcedPolicyRequest";
+const _CWEPRr = "CreateWorkspaceEnforcedPolicyResult";
 const _CWI = "CopyWorkspaceImage";
 const _CWIIED = "CustomWorkspaceImageImportErrorDetails";
 const _CWIIEDL = "CustomWorkspaceImageImportErrorDetailsList";
@@ -141,17 +256,32 @@ const _CWPRr = "CreateWorkspacesPoolResult";
 const _CWR = "CreateWorkspacesRequest";
 const _CWRr = "CreateWorkspacesResult";
 const _Ca = "Capacity";
+const _Co = "Connectors";
+const _Con = "Contexts";
+const _Cr = "Created";
 const _D = "Description";
 const _DA = "DescribeAccount";
 const _DAA = "DescribeApplicationAssociations";
 const _DAAR = "DescribeApplicationAssociationsRequest";
 const _DAARe = "DescribeApplicationAssociationsResult";
+const _DAC = "DeleteAgenticContext";
+const _DACR = "DeleteAgenticContextRequest";
+const _DACRe = "DeleteAgenticContextResult";
+const _DAEP = "DeleteAgentEnforcedPolicy";
+const _DAEPR = "DeleteAgentEnforcedPolicyRequest";
+const _DAEPRe = "DeleteAgentEnforcedPolicyResult";
 const _DALI = "DeleteAccountLinkInvitation";
 const _DALIR = "DeleteAccountLinkInvitationRequest";
 const _DALIRe = "DeleteAccountLinkInvitationResult";
 const _DAM = "DescribeAccountModifications";
 const _DAMR = "DescribeAccountModificationsRequest";
 const _DAMRe = "DescribeAccountModificationsResult";
+const _DAMRi = "DisassociateAccountModelsRequest";
+const _DAMRis = "DisassociateAccountModelsResult";
+const _DAMi = "DisassociateAccountModels";
+const _DAPC = "DeleteAgenticPersonaConfiguration";
+const _DAPCR = "DeleteAgenticPersonaConfigurationRequest";
+const _DAPCRe = "DeleteAgenticPersonaConfigurationResult";
 const _DAR = "DescribeAccountRequest";
 const _DARe = "DescribeAccountResult";
 const _DARes = "DescribeApplicationsRequest";
@@ -237,6 +367,12 @@ const _DTes = "DescribeTags";
 const _DUS = "DesiredUserSessions";
 const _DW = "DescribeWorkspaces";
 const _DWA = "DeployWorkspaceApplications";
+const _DWAC = "DisassociateWorkspaceAgenticConnectors";
+const _DWACR = "DisassociateWorkspaceAgenticConnectorsRequest";
+const _DWACRi = "DisassociateWorkspaceAgenticConnectorsResult";
+const _DWACRis = "DisassociateWorkspaceAgenticContextsRequest";
+const _DWACRisa = "DisassociateWorkspaceAgenticContextsResult";
+const _DWACi = "DisassociateWorkspaceAgenticContexts";
 const _DWAR = "DeployWorkspaceApplicationsRequest";
 const _DWARe = "DeployWorkspaceApplicationsResult";
 const _DWARes = "DescribeWorkspaceAssociationsRequest";
@@ -263,6 +399,9 @@ const _DWDRe = "DeregisterWorkspaceDirectoryResult";
 const _DWDRes = "DescribeWorkspaceDirectoriesRequest";
 const _DWDResc = "DescribeWorkspaceDirectoriesResult";
 const _DWDe = "DescribeWorkspaceDirectories";
+const _DWEP = "DeleteWorkspaceEnforcedPolicy";
+const _DWEPR = "DeleteWorkspaceEnforcedPolicyRequest";
+const _DWEPRe = "DeleteWorkspaceEnforcedPolicyResult";
 const _DWI = "DeleteWorkspaceImage";
 const _DWIP = "DescribeWorkspaceImagePermissions";
 const _DWIPR = "DescribeWorkspaceImagePermissionsRequest";
@@ -272,6 +411,9 @@ const _DWIRe = "DeleteWorkspaceImageResult";
 const _DWIRes = "DescribeWorkspaceImagesRequest";
 const _DWIResc = "DescribeWorkspaceImagesResult";
 const _DWIe = "DescribeWorkspaceImages";
+const _DWM = "DisassociateWorkspaceModels";
+const _DWMR = "DisassociateWorkspaceModelsRequest";
+const _DWMRi = "DisassociateWorkspaceModelsResult";
 const _DWP = "DescribeWorkspacesPools";
 const _DWPF = "DescribeWorkspacesPoolsFilter";
 const _DWPFe = "DescribeWorkspacesPoolsFilters";
@@ -299,6 +441,7 @@ const _EII = "Ec2ImageId";
 const _EITI = "Ec2ImportTaskId";
 const _EM = "ErrorMessage";
 const _EMM = "EnableMaintenanceMode";
+const _EPB = "EnforcedPolicyBody";
 const _EPIA = "EniPrivateIpAddress";
 const _ESS = "EnableSelfService";
 const _ET = "ExpirationTime";
@@ -307,6 +450,7 @@ const _FCSWR = "FailedCreateStandbyWorkspacesRequest";
 const _FCSWRL = "FailedCreateStandbyWorkspacesRequestList";
 const _FCWR = "FailedCreateWorkspaceRequest";
 const _FCWRa = "FailedCreateWorkspaceRequests";
+const _FN = "FileName";
 const _FPL = "ForgotPasswordLink";
 const _FR = "FailedRequests";
 const _FRWR = "FailedRebootWorkspaceRequests";
@@ -318,16 +462,25 @@ const _FTWR = "FailedTerminateWorkspaceRequests";
 const _FWCR = "FailedWorkspaceChangeRequest";
 const _Fi = "Filters";
 const _GA = "GlobalAccelerator";
+const _GAAS = "GetAgenticAccountSetup";
+const _GAASR = "GetAgenticAccountSetupRequest";
+const _GAASRe = "GetAgenticAccountSetupResult";
+const _GAC = "GetAgenticContext";
+const _GACR = "GetAgenticContextRequest";
+const _GACRe = "GetAgenticContextResult";
 const _GAFD = "GlobalAcceleratorForDirectory";
 const _GAFWS = "GlobalAcceleratorForWorkSpace";
 const _GAL = "GetAccountLink";
 const _GALR = "GetAccountLinkRequest";
 const _GALRe = "GetAccountLinkResult";
+const _GAWC = "GetAgenticWorkspaceConfiguration";
+const _GAWCR = "GetAgenticWorkspaceConfigurationRequest";
+const _GAWCRe = "GetAgenticWorkspaceConfigurationResult";
 const _GD = "GroupDesc";
 const _GI = "GroupIds";
 const _GIr = "GroupId";
 const _GN = "GroupName";
-const _I = "Images";
+const _I = "Id";
 const _IA = "InstanceArn";
 const _IAE = "IncompatibleApplicationsException";
 const _IAp = "IpAddress";
@@ -373,25 +526,47 @@ const _IVS = "IncreaseVolumeSize";
 const _IWI = "ImportWorkspaceImage";
 const _IWIR = "ImportWorkspaceImageRequest";
 const _IWIRm = "ImportWorkspaceImageResult";
+const _Im = "Images";
 const _K = "Key";
 const _L = "Logo";
+const _LAC = "ListAgenticConnectors";
+const _LACR = "ListAgenticConnectorsRequest";
+const _LACRi = "ListAgenticConnectorsResult";
+const _LACRis = "ListAgenticContextsRequest";
+const _LACRist = "ListAgenticContextsResult";
+const _LACi = "ListAgenticContexts";
+const _LAEP = "ListAgentEnforcedPolicies";
+const _LAEPR = "ListAgentEnforcedPoliciesRequest";
+const _LAEPRi = "ListAgentEnforcedPoliciesResult";
 const _LAI = "LinkedAccountId";
 const _LAL = "ListAccountLinks";
 const _LALR = "ListAccountLinksRequest";
 const _LALRi = "ListAccountLinksResult";
+const _LAM = "ListAccountModels";
 const _LAMCR = "ListAvailableManagementCidrRanges";
 const _LAMCRR = "ListAvailableManagementCidrRangesRequest";
 const _LAMCRRi = "ListAvailableManagementCidrRangesResult";
+const _LAMR = "ListAccountModelsRequest";
+const _LAMRi = "ListAccountModelsResult";
+const _LAPC = "ListAgenticPersonaConfigurations";
+const _LAPCR = "ListAgenticPersonaConfigurationsRequest";
+const _LAPCRi = "ListAgenticPersonaConfigurationsResult";
 const _LI = "LinkId";
 const _LKUCT = "LastKnownUserConnectionTimestamp";
 const _LM = "LoginMessage";
 const _LSF = "LinkStatusFilter";
+const _LSM = "ListSupportedModels";
+const _LSMR = "ListSupportedModelsRequest";
+const _LSMRi = "ListSupportedModelsResult";
 const _LT = "LicenseType";
 const _LU = "LogoUrl";
 const _LUE = "LogUploadEnabled";
 const _LUT = "LastUpdatedTime";
 const _LUo = "Logo2xUrl";
 const _LUog = "Logo3xUrl";
+const _LWEP = "ListWorkspaceEnforcedPolicies";
+const _LWEPR = "ListWorkspaceEnforcedPoliciesRequest";
+const _LWEPRi = "ListWorkspaceEnforcedPoliciesResult";
 const _Li = "Limit";
 const _Lo = "Logo2x";
 const _Log = "Logo3x";
@@ -407,14 +582,20 @@ const _MCPR = "ModifyClientPropertiesRequest";
 const _MCPRo = "ModifyClientPropertiesResult";
 const _MCR = "ManagementCidrRanges";
 const _MCRC = "ManagementCidrRangeConstraint";
+const _ME = "ModelError";
 const _MEC = "MicrosoftEntraConfig";
 const _MEEM = "ModifyEndpointEncryptionMode";
 const _MEEMR = "ModifyEndpointEncryptionModeRequest";
 const _MEEMRo = "ModifyEndpointEncryptionModeResponse";
+const _MEL = "ModelErrorList";
+const _MI = "ModelId";
+const _MIo = "ModelIds";
 const _ML = "MaximumLength";
+const _MLo = "ModelList";
 const _MR = "MaxResults";
 const _MS = "ModificationState";
-const _MSL = "ModificationStateList";
+const _MSL = "ModelSummaryList";
+const _MSLo = "ModificationStateList";
 const _MSP = "ModifySamlProperties";
 const _MSPR = "ModifySamlPropertiesRequest";
 const _MSPRo = "ModifySamlPropertiesResult";
@@ -424,7 +605,9 @@ const _MSPRodif = "ModifyStreamingPropertiesRequest";
 const _MSPRodify = "ModifyStreamingPropertiesResult";
 const _MSPo = "ModifySelfservicePermissions";
 const _MSPod = "ModifyStreamingProperties";
-const _MSo = "ModificationStates";
+const _MSo = "ModelSummaries";
+const _MSod = "ModelSummary";
+const _MSodi = "ModificationStates";
 const _MUDIS = "MaxUserDurationInSeconds";
 const _MW = "MigrateWorkspace";
 const _MWAP = "ModifyWorkspaceAccessProperties";
@@ -441,13 +624,16 @@ const _MWRi = "MigrateWorkspaceResult";
 const _MWS = "ModifyWorkspaceState";
 const _MWSR = "ModifyWorkspaceStateRequest";
 const _MWSRo = "ModifyWorkspaceStateResult";
-const _Mo = "Mode";
+const _Mo = "Models";
+const _Mod = "Mode";
+const _Mode = "Model";
 const _N = "Name";
 const _NAC = "NetworkAccessConfiguration";
 const _NT = "NextToken";
 const _NV = "NestedVirtualization";
 const _NVE = "NestedVirtualizationEnabled";
 const _O = "Owner";
+const _OAC = "OAuthConfig";
 const _OAI = "OwnerAccountId";
 const _OIPE = "OperationInProgressException";
 const _ONSE = "OperationNotSupportedException";
@@ -457,24 +643,32 @@ const _OSNCE = "OperatingSystemNotCompatibleException";
 const _OSNp = "OperatingSystemName";
 const _OV = "OsVersion";
 const _Op = "Operator";
-const _P = "Platforms";
+const _P = "Policies";
 const _PA = "PoolArn";
+const _PAFE = "PolicyApplyFailedException";
+const _PB = "PolicyBody";
 const _PCSWR = "PendingCreateStandbyWorkspacesRequest";
 const _PCSWRL = "PendingCreateStandbyWorkspacesRequestList";
-const _PI = "PoolId";
-const _PIo = "PoolIds";
+const _PI = "PolicyId";
+const _PIo = "PolicyIds";
+const _PIoo = "PoolId";
+const _PIool = "PoolIds";
 const _PN = "PoolName";
 const _PP = "ProgressPercentage";
 const _PPr = "PreferredProtocol";
 const _PR = "PrimaryRegion";
 const _PRe = "PendingRequests";
+const _PS = "PolicySummary";
 const _PSR = "PendingStandbyRequests";
+const _PSo = "PolicySummaries";
 const _PTD = "PropertiesToDelete";
 const _PWI = "PrimaryWorkspaceId";
 const _Pe = "Permission";
-const _Pl = "Platform";
+const _Pl = "Platforms";
+const _Pla = "Platform";
 const _Pr = "Protocol";
 const _Pro = "Protocols";
+const _QC = "QuotaCode";
 const _R = "Result";
 const _RAE = "ResourceAssociatedException";
 const _RAEE = "ResourceAlreadyExistsException";
@@ -501,7 +695,8 @@ const _RSPN = "RelayStateParameterName";
 const _RST = "RecoverySnapshotTime";
 const _RSe = "RebuildSnapshots";
 const _RSes = "RestoreSnapshots";
-const _RT = "RequiredTenancy";
+const _RT = "ResourceType";
+const _RTe = "RequiredTenancy";
 const _RUE = "ResourceUnavailableException";
 const _RVEE = "RootVolumeEncryptionEnabled";
 const _RVSG = "RootVolumeSizeGib";
@@ -525,14 +720,18 @@ const _RWel = "RelatedWorkspaces";
 const _RWes = "RestoreWorkspace";
 const _Re = "Resource";
 const _Reg = "Region";
-const _S = "State";
+const _S = "Status";
+const _SAAS = "StartAgenticAccountSetup";
+const _SAASR = "StartAgenticAccountSetupRequest";
+const _SAASRt = "StartAgenticAccountSetupResult";
 const _SAI = "SourceAccountId";
 const _SAIh = "SharedAccountId";
 const _SASA = "ServiceAccountSecretArn";
 const _SBN = "S3BucketName";
-const _SC = "StorageConnector";
+const _SC = "ServiceCode";
 const _SCTN = "SupportedComputeTypeNames";
-const _SCt = "StorageConnectors";
+const _SCt = "StorageConnector";
+const _SCto = "StorageConnectors";
 const _SE = "SupportEmail";
 const _SEPP = "StreamingExperiencePreferredProtocol";
 const _SG = "SettingsGroup";
@@ -547,12 +746,15 @@ const _SOSN = "SupportedOperatingSystemNames";
 const _SP = "SamlProperties";
 const _SPe = "SelfservicePermissions";
 const _SPt = "StreamingProperties";
+const _SQEE = "ServiceQuotaExceededException";
 const _SR = "StateReason";
 const _SRM = "SwitchRunningMode";
 const _SRo = "SourceRegion";
 const _SRt = "StartRequest";
 const _SRto = "StopRequest";
+const _SS = "SyncStatus";
 const _ST = "StartTime";
+const _STe = "ServerType";
 const _STn = "SnapshotTime";
 const _SW = "StandbyWorkspaces";
 const _SWI = "SourceWorkspaceId";
@@ -576,16 +778,20 @@ const _SWRtopo = "StopWorkspacesResult";
 const _SWt = "StandbyWorkspace";
 const _SWta = "StartWorkspaces";
 const _SWto = "StopWorkspaces";
+const _Sc = "Scopes";
 const _Se = "Sessions";
 const _Sn = "Snapshot";
-const _St = "Status";
+const _St = "State";
 const _T = "Tags";
 const _TAI = "TargetAccountId";
+const _TE = "ThrottlingException";
+const _TFP = "TargetFilePath";
 const _TI = "TenantId";
 const _TK = "TagKeys";
 const _TL = "TagList";
 const _TR = "TerminateRequest";
 const _TS = "TimeoutSettings";
+const _TU = "TokenUrl";
 const _TW = "TerminateWorkspaces";
 const _TWI = "TargetWorkspaceId";
 const _TWP = "TerminateWorkspacesPool";
@@ -600,9 +806,13 @@ const _TWRer = "TerminateWorkspacesResult";
 const _Ta = "Tag";
 const _Te = "Tenancy";
 const _Ty = "Type";
-const _U = "Updates";
-const _UA = "UpdateAvailable";
+const _U = "Url";
+const _UA = "UpdatedAt";
+const _UACAS = "UpdateAgenticConnectorActivationStatus";
+const _UACASR = "UpdateAgenticConnectorActivationStatusRequest";
+const _UACASRp = "UpdateAgenticConnectorActivationStatusResult";
 const _UAU = "UserAccessUrl";
+const _UAp = "UpdateAvailable";
 const _UCAP = "UpdateConnectionAliasPermission";
 const _UCAPR = "UpdateConnectionAliasPermissionRequest";
 const _UCAPRp = "UpdateConnectionAliasPermissionResult";
@@ -635,14 +845,21 @@ const _UWIPRp = "UpdateWorkspaceImagePermissionResult";
 const _UWP = "UpdateWorkspacesPool";
 const _UWPR = "UpdateWorkspacesPoolRequest";
 const _UWPRp = "UpdateWorkspacesPoolResult";
+const _Up = "Updates";
 const _V = "Values";
 const _VE = "ValidationException";
 const _VEI = "VpcEndpointId";
 const _VEK = "VolumeEncryptionKey";
 const _Va = "Value";
 const _W = "Workspaces";
+const _WAC = "WorkspaceAgenticConnector";
+const _WACL = "WorkspaceAgenticConnectorList";
+const _WACLo = "WorkspaceAgenticContextList";
+const _WACo = "WorkspaceAgenticContext";
 const _WAP = "WorkspaceAccessProperties";
+const _WAR = "WorkspaceAgentRuntime";
 const _WB = "WorkspaceBundle";
+const _WC = "WorkspaceCategory";
 const _WCP = "WorkspaceCreationProperties";
 const _WCS = "WorkspacesConnectionStatus";
 const _WCSL = "WorkspaceConnectionStatusList";
@@ -652,6 +869,15 @@ const _WDD = "WorkspaceDirectoryDescription";
 const _WDN = "WorkspaceDirectoryNames";
 const _WDNo = "WorkspaceDirectoryName";
 const _WDRNFE = "WorkspacesDefaultRoleNotFoundException";
+const _WEP = "WorkspaceEnforcedPolicy";
+const _WEPA = "WorkspaceEnforcedPolicyAssociation";
+const _WEPE = "WorkspaceEnforcedPolicyError";
+const _WEPEL = "WorkspaceEnforcedPolicyErrorList";
+const _WEPI = "WorkspaceEnforcedPolicyId";
+const _WEPL = "WorkspaceEnforcedPolicyList";
+const _WEPLS = "WorkspaceEnforcedPolicyListSummary";
+const _WEPLSP = "WorkspaceEnforcedPolicyListSummaryPage";
+const _WEPS = "WorkspaceEnforcedPolicySummary";
 const _WI = "WorkspaceId";
 const _WIG = "WorkspacesIpGroup";
 const _WIGL = "WorkspacesIpGroupsList";
@@ -659,6 +885,8 @@ const _WIL = "WorkspaceImageList";
 const _WIo = "WorkspaceIds";
 const _WIor = "WorkspaceImage";
 const _WL = "WorkspaceList";
+const _WM = "WorkspaceModel";
+const _WML = "WorkspaceModelList";
 const _WN = "WorkspaceName";
 const _WOUM = "WorkspaceOsUserMode";
 const _WP = "WorkspacesPool";
@@ -700,6 +928,7 @@ import type {
   StaticListSchema,
   StaticMapSchema,
   StaticOperationSchema,
+  StaticSimpleSchema,
   StaticStructureSchema,
   StaticUnionSchema,
 } from "@smithy/types";
@@ -717,6 +946,7 @@ import {
   OperatingSystemNotCompatibleException,
   OperationInProgressException,
   OperationNotSupportedException,
+  PolicyApplyFailedException,
   ResourceAlreadyExistsException,
   ResourceAssociatedException,
   ResourceCreationFailedException,
@@ -724,6 +954,8 @@ import {
   ResourceLimitExceededException,
   ResourceNotFoundException,
   ResourceUnavailableException,
+  ServiceQuotaExceededException,
+  ThrottlingException,
   UnsupportedNetworkConfigurationException,
   UnsupportedWorkspaceConfigurationException,
   ValidationException,
@@ -756,8 +988,8 @@ export var ComputeNotCompatibleException$: StaticErrorSchema = [-3, n0, _CNCE,
 n0_registry.registerError(ComputeNotCompatibleException$, ComputeNotCompatibleException);
 export var ConflictException$: StaticErrorSchema = [-3, n0, _CE,
   { [_e]: _c },
-  [_m],
-  [0]
+  [_m, _RI],
+  [0, 0]
 ];
 n0_registry.registerError(ConflictException$, ConflictException);
 export var IncompatibleApplicationsException$: StaticErrorSchema = [-3, n0, _IAE,
@@ -808,6 +1040,12 @@ export var OperationNotSupportedException$: StaticErrorSchema = [-3, n0, _ONSE,
   [0, 0]
 ];
 n0_registry.registerError(OperationNotSupportedException$, OperationNotSupportedException);
+export var PolicyApplyFailedException$: StaticErrorSchema = [-3, n0, _PAFE,
+  { [_e]: _c },
+  [_m],
+  [0]
+];
+n0_registry.registerError(PolicyApplyFailedException$, PolicyApplyFailedException);
 export var ResourceAlreadyExistsException$: StaticErrorSchema = [-3, n0, _RAEE,
   { [_e]: _c },
   [_m],
@@ -840,8 +1078,8 @@ export var ResourceLimitExceededException$: StaticErrorSchema = [-3, n0, _RLEE,
 n0_registry.registerError(ResourceLimitExceededException$, ResourceLimitExceededException);
 export var ResourceNotFoundException$: StaticErrorSchema = [-3, n0, _RNFE,
   { [_e]: _c },
-  [_m, _RI],
-  [0, 0]
+  [_m, _RI, _RT],
+  [0, 0, 0]
 ];
 n0_registry.registerError(ResourceNotFoundException$, ResourceNotFoundException);
 export var ResourceUnavailableException$: StaticErrorSchema = [-3, n0, _RUE,
@@ -850,6 +1088,18 @@ export var ResourceUnavailableException$: StaticErrorSchema = [-3, n0, _RUE,
   [0, 0]
 ];
 n0_registry.registerError(ResourceUnavailableException$, ResourceUnavailableException);
+export var ServiceQuotaExceededException$: StaticErrorSchema = [-3, n0, _SQEE,
+  { [_e]: _c },
+  [_m, _RI, _RT, _SC, _QC],
+  [0, 0, 0, 0, 0], 1
+];
+n0_registry.registerError(ServiceQuotaExceededException$, ServiceQuotaExceededException);
+export var ThrottlingException$: StaticErrorSchema = [-3, n0, _TE,
+  { [_e]: _c },
+  [_m],
+  [0]
+];
+n0_registry.registerError(ThrottlingException$, ThrottlingException);
 export var UnsupportedNetworkConfigurationException$: StaticErrorSchema = [-3, n0, _UNCE,
   { [_e]: _c },
   [_m],
@@ -883,6 +1133,8 @@ export const errorTypeRegistries = [
   _s_registry,
   n0_registry,
 ]
+var AgenticContextBody: StaticSimpleSchema = [0, n0, _ACB, 8, 0];
+var EnforcedPolicyBody: StaticSimpleSchema = [0, n0, _EPB, 8, 0];
 export var AcceptAccountLinkInvitationRequest$: StaticStructureSchema = [3, n0, _AALIR,
   0,
   [_LI, _CT],
@@ -908,7 +1160,12 @@ export var AccountLink$: StaticStructureSchema = [3, n0, _AL,
   [_ALI, _ALS, _SAI, _TAI],
   [0, 0, 0, 0]
 ];
-export var AccountModification$: StaticStructureSchema = [3, n0, _AM,
+export var AccountModel$: StaticStructureSchema = [3, n0, _AM,
+  0,
+  [_MI, _S, _N],
+  [0, 0, 0], 2
+];
+export var AccountModification$: StaticStructureSchema = [3, n0, _AMc,
   0,
   [_MS, _DTS, _DTMCR, _ST, _EC, _EM],
   [0, 0, 0, 4, 0, 0]
@@ -918,20 +1175,145 @@ export var ActiveDirectoryConfig$: StaticStructureSchema = [3, n0, _ADC,
   [_DN, _SASA],
   [0, 0], 2
 ];
+export var AgentEnforcedPolicy$: StaticStructureSchema = [3, n0, _AEP,
+  0,
+  [_I, _N, _PB, _CA, _O],
+  [0, 0, [() => EnforcedPolicyBody, 0], 4, 0], 5
+];
+export var AgentEnforcedPolicyAssociation$: StaticStructureSchema = [3, n0, _AEPA,
+  0,
+  [_PI, _SS, _EC, _EM],
+  [0, 0, 0, 0], 1
+];
+export var AgentEnforcedPolicyError$: StaticStructureSchema = [3, n0, _AEPE,
+  0,
+  [_PI, _EC, _M],
+  [0, 0, 0], 3
+];
+export var AgentEnforcedPolicyListSummary$: StaticStructureSchema = [3, n0, _AEPLS,
+  0,
+  [_I, _N, _O],
+  [0, 0, 0], 3
+];
+export var AgentEnforcedPolicySummary$: StaticStructureSchema = [3, n0, _AEPS,
+  0,
+  [_I, _N, _CA, _O],
+  [0, 0, 4, 0], 4
+];
+export var AgenticAccountSetup$: StaticStructureSchema = [3, n0, _AAS,
+  0,
+  [_S, _EC, _EM],
+  [0, 0, 0], 1
+];
+export var AgenticConnector$: StaticStructureSchema = [3, n0, _AC,
+  0,
+  [_I, _N, _STe, _AT, _AS, _D, _U, _C, _A, _OAC, _AKSA, _ATl, _BT, _CA, _UA],
+  [0, 0, 0, 0, 0, 0, 0, 0, 64 | 0, () => AgenticConnectorOAuthConfig$, 0, 64 | 0, 64 | 0, 4, 4], 5
+];
+export var AgenticConnectorError$: StaticStructureSchema = [3, n0, _ACE,
+  0,
+  [_ACI, _EC, _M],
+  [0, 0, 0], 3
+];
+export var AgenticConnectorOAuthConfig$: StaticStructureSchema = [3, n0, _ACOAC,
+  0,
+  [_CI, _CSA, _Sc, _AU, _TU],
+  [0, 0, 64 | 0, 0, 0]
+];
+export var AgenticConnectorSummary$: StaticStructureSchema = [3, n0, _ACS,
+  0,
+  [_I, _N, _STe, _AT, _AS, _D],
+  [0, 0, 0, 0, 0, 0], 5
+];
+export var AgenticContext$: StaticStructureSchema = [3, n0, _ACg,
+  0,
+  [_I, _N, _CTo, _TFP, _CA, _UA, _D, _CB, _CBSB],
+  [0, 0, 0, 0, 4, 4, 0, [() => AgenticContextBody, 0], 1], 6
+];
+export var AgenticContextError$: StaticStructureSchema = [3, n0, _ACEg,
+  0,
+  [_ACIg, _EC, _M],
+  [0, 0, 0], 3
+];
+export var AgenticContextMetadata$: StaticStructureSchema = [3, n0, _ACM,
+  0,
+  [_I, _N, _CTo, _TFP, _CA, _UA, _D, _CBSB],
+  [0, 0, 0, 0, 4, 4, 0, 1], 6
+];
+export var AgenticContextSummary$: StaticStructureSchema = [3, n0, _ACSg,
+  0,
+  [_I, _N, _CTo, _D],
+  [0, 0, 0, 0], 3
+];
+export var AgenticPersonaConfiguration$: StaticStructureSchema = [3, n0, _APC,
+  0,
+  [_I, _N, _ARI, _MIo, _CA, _D, _ACIge, _ACIgen, _WEPI, _AEPI],
+  [0, 0, 0, 64 | 0, 4, 0, 64 | 0, 64 | 0, 0, 0], 5
+];
+export var AgenticPersonaConfigurationError$: StaticStructureSchema = [3, n0, _APCE,
+  0,
+  [_APCI, _EC, _M],
+  [0, 0, 0], 3
+];
+export var AgenticPersonaConfigurationSummary$: StaticStructureSchema = [3, n0, _APCS,
+  0,
+  [_I, _N, _D],
+  [0, 0, 0], 2
+];
+export var AgenticRuntimeState$: StaticStructureSchema = [3, n0, _ARS,
+  0,
+  [_S, _EC, _EM],
+  [0, 0, 0], 1
+];
+export var AgenticWorkspaceConfiguration$: StaticStructureSchema = [3, n0, _AWC,
+  0,
+  [_Mo, _AR, _Co, _Con, _WEP, _AEP, _ARS],
+  [() => WorkspaceModelList, () => WorkspaceAgentRuntime$, () => WorkspaceAgenticConnectorList, () => WorkspaceAgenticContextList, () => WorkspaceEnforcedPolicyAssociation$, () => AgentEnforcedPolicyAssociation$, () => AgenticRuntimeState$], 2
+];
+export var AgentRuntime$: StaticStructureSchema = [3, n0, _AR,
+  0,
+  [_I, _N],
+  [0, 0], 2
+];
+export var AgentRuntimeError$: StaticStructureSchema = [3, n0, _ARE,
+  0,
+  [_ARI, _EC, _M],
+  [0, 0, 0], 3
+];
 export var ApplicationResourceAssociation$: StaticStructureSchema = [3, n0, _ARA,
   0,
-  [_AI, _ARI, _ART, _C, _LUT, _S, _SR],
+  [_AI, _ARIs, _ART, _Cr, _LUT, _St, _SR],
   [0, 0, 0, 4, 4, 0, () => AssociationStateReason$]
 ];
 export var ApplicationSettingsRequest$: StaticStructureSchema = [3, n0, _ASR,
   0,
-  [_St, _SG],
+  [_S, _SG],
   [0, 0], 1
 ];
 export var ApplicationSettingsResponse$: StaticStructureSchema = [3, n0, _ASRp,
   0,
-  [_St, _SG, _SBN],
+  [_S, _SG, _SBN],
   [0, 0, 0], 1
+];
+export var AssociateAccountModelsRequest$: StaticStructureSchema = [3, n0, _AAMR,
+  0,
+  [_MIo],
+  [64 | 0], 1
+];
+export var AssociateAccountModelsResult$: StaticStructureSchema = [3, n0, _AAMRs,
+  0,
+  [],
+  []
+];
+export var AssociateAgentEnforcedPolicyRequest$: StaticStructureSchema = [3, n0, _AAEPR,
+  0,
+  [_WI, _PI],
+  [0, 0], 2
+];
+export var AssociateAgentEnforcedPolicyResult$: StaticStructureSchema = [3, n0, _AAEPRs,
+  0,
+  [],
+  []
 ];
 export var AssociateConnectionAliasRequest$: StaticStructureSchema = [3, n0, _ACAR,
   0,
@@ -940,7 +1322,7 @@ export var AssociateConnectionAliasRequest$: StaticStructureSchema = [3, n0, _AC
 ];
 export var AssociateConnectionAliasResult$: StaticStructureSchema = [3, n0, _ACARs,
   0,
-  [_CI],
+  [_CIo],
   [0]
 ];
 export var AssociateIpGroupsRequest$: StaticStructureSchema = [3, n0, _AIGR,
@@ -953,6 +1335,26 @@ export var AssociateIpGroupsResult$: StaticStructureSchema = [3, n0, _AIGRs,
   [],
   []
 ];
+export var AssociateWorkspaceAgenticConnectorsRequest$: StaticStructureSchema = [3, n0, _AWACR,
+  0,
+  [_WI, _ACIge],
+  [0, 64 | 0], 2
+];
+export var AssociateWorkspaceAgenticConnectorsResult$: StaticStructureSchema = [3, n0, _AWACRs,
+  0,
+  [],
+  []
+];
+export var AssociateWorkspaceAgenticContextsRequest$: StaticStructureSchema = [3, n0, _AWACRss,
+  0,
+  [_WI, _ACIgen],
+  [0, 64 | 0], 2
+];
+export var AssociateWorkspaceAgenticContextsResult$: StaticStructureSchema = [3, n0, _AWACRsso,
+  0,
+  [],
+  []
+];
 export var AssociateWorkspaceApplicationRequest$: StaticStructureSchema = [3, n0, _AWAR,
   0,
   [_WI, _AI],
@@ -960,8 +1362,28 @@ export var AssociateWorkspaceApplicationRequest$: StaticStructureSchema = [3, n0
 ];
 export var AssociateWorkspaceApplicationResult$: StaticStructureSchema = [3, n0, _AWARs,
   0,
-  [_A],
+  [_As],
   [() => WorkspaceResourceAssociation$]
+];
+export var AssociateWorkspaceEnforcedPolicyRequest$: StaticStructureSchema = [3, n0, _AWEPR,
+  0,
+  [_WI, _PI],
+  [0, 0], 2
+];
+export var AssociateWorkspaceEnforcedPolicyResult$: StaticStructureSchema = [3, n0, _AWEPRs,
+  0,
+  [],
+  []
+];
+export var AssociateWorkspaceModelsRequest$: StaticStructureSchema = [3, n0, _AWMR,
+  0,
+  [_WI, _MIo],
+  [0, 64 | 0], 2
+];
+export var AssociateWorkspaceModelsResult$: StaticStructureSchema = [3, n0, _AWMRs,
+  0,
+  [],
+  []
 ];
 export var AssociationStateReason$: StaticStructureSchema = [3, n0, _ASRs,
   0,
@@ -978,9 +1400,79 @@ export var AuthorizeIpRulesResult$: StaticStructureSchema = [3, n0, _AIRRu,
   [],
   []
 ];
+export var BatchGetAgentEnforcedPolicyRequest$: StaticStructureSchema = [3, n0, _BGAEPR,
+  0,
+  [_PIo],
+  [64 | 0], 1
+];
+export var BatchGetAgentEnforcedPolicyResult$: StaticStructureSchema = [3, n0, _BGAEPRa,
+  0,
+  [_P, _E],
+  [[() => AgentEnforcedPolicyList, 0], () => AgentEnforcedPolicyErrorList], 2
+];
+export var BatchGetAgenticConnectorRequest$: StaticStructureSchema = [3, n0, _BGACR,
+  0,
+  [_ACIge],
+  [64 | 0], 1
+];
+export var BatchGetAgenticConnectorResult$: StaticStructureSchema = [3, n0, _BGACRa,
+  0,
+  [_Co, _E],
+  [() => AgenticConnectorDetailList, () => AgenticConnectorErrorList], 2
+];
+export var BatchGetAgenticContextMetadataRequest$: StaticStructureSchema = [3, n0, _BGACMR,
+  0,
+  [_ACIgen],
+  [64 | 0], 1
+];
+export var BatchGetAgenticContextMetadataResult$: StaticStructureSchema = [3, n0, _BGACMRa,
+  0,
+  [_ACM, _E],
+  [() => AgenticContextMetadataList, () => AgenticContextErrorList], 2
+];
+export var BatchGetAgenticPersonaConfigurationRequest$: StaticStructureSchema = [3, n0, _BGAPCR,
+  0,
+  [_APCIg],
+  [64 | 0], 1
+];
+export var BatchGetAgenticPersonaConfigurationResult$: StaticStructureSchema = [3, n0, _BGAPCRa,
+  0,
+  [_APCg, _E],
+  [() => AgenticPersonaConfigurationList, () => AgenticPersonaConfigurationErrorList], 2
+];
+export var BatchGetAgentRuntimeRequest$: StaticStructureSchema = [3, n0, _BGARR,
+  0,
+  [_ARIg],
+  [64 | 0], 1
+];
+export var BatchGetAgentRuntimeResult$: StaticStructureSchema = [3, n0, _BGARRa,
+  0,
+  [_ARg, _E],
+  [() => AgentRuntimeList, () => AgentRuntimeErrorList], 2
+];
+export var BatchGetModelRequest$: StaticStructureSchema = [3, n0, _BGMR,
+  0,
+  [_MIo],
+  [64 | 0], 1
+];
+export var BatchGetModelResult$: StaticStructureSchema = [3, n0, _BGMRa,
+  0,
+  [_Mo, _E],
+  [() => ModelList, () => ModelErrorList], 2
+];
+export var BatchGetWorkspaceEnforcedPolicyRequest$: StaticStructureSchema = [3, n0, _BGWEPR,
+  0,
+  [_PIo],
+  [64 | 0], 1
+];
+export var BatchGetWorkspaceEnforcedPolicyResult$: StaticStructureSchema = [3, n0, _BGWEPRa,
+  0,
+  [_P, _E],
+  [[() => WorkspaceEnforcedPolicyList, 0], () => WorkspaceEnforcedPolicyErrorList], 2
+];
 export var BundleResourceAssociation$: StaticStructureSchema = [3, n0, _BRA,
   0,
-  [_ARI, _ART, _BI, _C, _LUT, _S, _SR],
+  [_ARIs, _ART, _BI, _Cr, _LUT, _St, _SR],
   [0, 0, 0, 4, 4, 0, () => AssociationStateReason$]
 ];
 export var Capacity$: StaticStructureSchema = [3, n0, _Ca,
@@ -995,7 +1487,7 @@ export var CapacityStatus$: StaticStructureSchema = [3, n0, _CS,
 ];
 export var CertificateBasedAuthProperties$: StaticStructureSchema = [3, n0, _CBAP,
   0,
-  [_St, _CAA],
+  [_S, _CAA],
   [0, 0]
 ];
 export var ClientProperties$: StaticStructureSchema = [3, n0, _CP,
@@ -1008,7 +1500,7 @@ export var ClientPropertiesResult$: StaticStructureSchema = [3, n0, _CPR,
   [_RI, _CP],
   [0, () => ClientProperties$]
 ];
-export var ComputeType$: StaticStructureSchema = [3, n0, _CTo,
+export var ComputeType$: StaticStructureSchema = [3, n0, _CTom,
   0,
   [_N],
   [0]
@@ -1018,14 +1510,14 @@ export var ConnectClientAddIn$: StaticStructureSchema = [3, n0, _CCAI,
   [_AII, _RI, _N, _URL],
   [0, 0, 0, 0]
 ];
-export var ConnectionAlias$: StaticStructureSchema = [3, n0, _CA,
+export var ConnectionAlias$: StaticStructureSchema = [3, n0, _CAo,
   0,
-  [_CSo, _AIl, _S, _OAI, _As],
+  [_CSo, _AIl, _St, _OAI, _Ass],
   [0, 0, 0, 0, () => ConnectionAliasAssociationList]
 ];
 export var ConnectionAliasAssociation$: StaticStructureSchema = [3, n0, _CAAo,
   0,
-  [_AS, _AAI, _RI, _CI],
+  [_ASs, _AAI, _RI, _CIo],
   [0, 0, 0, 0]
 ];
 export var ConnectionAliasPermission$: StaticStructureSchema = [3, n0, _CAP,
@@ -1052,6 +1544,36 @@ export var CreateAccountLinkInvitationResult$: StaticStructureSchema = [3, n0, _
   0,
   [_AL],
   [() => AccountLink$]
+];
+export var CreateAgentEnforcedPolicyRequest$: StaticStructureSchema = [3, n0, _CAEPR,
+  0,
+  [_N, _PB, _CT, _T],
+  [0, [() => EnforcedPolicyBody, 0], [0, 4], () => TagList], 2
+];
+export var CreateAgentEnforcedPolicyResult$: StaticStructureSchema = [3, n0, _CAEPRr,
+  0,
+  [_PS],
+  [() => AgentEnforcedPolicySummary$], 1
+];
+export var CreateAgenticContextRequest$: StaticStructureSchema = [3, n0, _CACR,
+  0,
+  [_N, _CTo, _TFP, _CT, _D, _CB, _T],
+  [0, 0, 0, [0, 4], 0, [() => AgenticContextBody, 0], () => TagList], 3
+];
+export var CreateAgenticContextResult$: StaticStructureSchema = [3, n0, _CACRr,
+  0,
+  [_ACIg],
+  [0], 1
+];
+export var CreateAgenticPersonaConfigurationRequest$: StaticStructureSchema = [3, n0, _CAPCR,
+  0,
+  [_N, _MIo, _CT, _D, _ACIge, _ACIgen, _WEPI, _AEPI, _T],
+  [0, 64 | 0, [0, 4], 0, 64 | 0, 64 | 0, 0, 0, () => TagList], 2
+];
+export var CreateAgenticPersonaConfigurationResult$: StaticStructureSchema = [3, n0, _CAPCRr,
+  0,
+  [_APCI],
+  [0], 1
 ];
 export var CreateConnectClientAddInRequest$: StaticStructureSchema = [3, n0, _CCCAIR,
   0,
@@ -1115,13 +1637,23 @@ export var CreateUpdatedWorkspaceImageResult$: StaticStructureSchema = [3, n0, _
 ];
 export var CreateWorkspaceBundleRequest$: StaticStructureSchema = [3, n0, _CWBR,
   0,
-  [_BN, _BD, _II, _CTo, _US, _RS, _T],
+  [_BN, _BD, _II, _CTom, _US, _RS, _T],
   [0, 0, 0, () => ComputeType$, () => UserStorage$, () => RootStorage$, () => TagList], 5
 ];
 export var CreateWorkspaceBundleResult$: StaticStructureSchema = [3, n0, _CWBRr,
   0,
   [_WB],
   [() => WorkspaceBundle$]
+];
+export var CreateWorkspaceEnforcedPolicyRequest$: StaticStructureSchema = [3, n0, _CWEPR,
+  0,
+  [_N, _PB, _CT, _T],
+  [0, [() => EnforcedPolicyBody, 0], [0, 4], () => TagList], 2
+];
+export var CreateWorkspaceEnforcedPolicyResult$: StaticStructureSchema = [3, n0, _CWEPRr,
+  0,
+  [_PS],
+  [() => WorkspaceEnforcedPolicySummary$], 1
 ];
 export var CreateWorkspaceImageRequest$: StaticStructureSchema = [3, n0, _CWIRr,
   0,
@@ -1130,7 +1662,7 @@ export var CreateWorkspaceImageRequest$: StaticStructureSchema = [3, n0, _CWIRr,
 ];
 export var CreateWorkspaceImageResult$: StaticStructureSchema = [3, n0, _CWIRre,
   0,
-  [_II, _N, _D, _OS, _S, _RT, _C, _OAI],
+  [_II, _N, _D, _OS, _St, _RTe, _Cr, _OAI],
   [0, 0, 0, () => OperatingSystem$, 0, 0, 4, 0]
 ];
 export var CreateWorkspacesPoolRequest$: StaticStructureSchema = [3, n0, _CWPR,
@@ -1188,9 +1720,39 @@ export var DeleteAccountLinkInvitationResult$: StaticStructureSchema = [3, n0, _
   [_AL],
   [() => AccountLink$]
 ];
+export var DeleteAgentEnforcedPolicyRequest$: StaticStructureSchema = [3, n0, _DAEPR,
+  0,
+  [_PI],
+  [0], 1
+];
+export var DeleteAgentEnforcedPolicyResult$: StaticStructureSchema = [3, n0, _DAEPRe,
+  0,
+  [],
+  []
+];
+export var DeleteAgenticContextRequest$: StaticStructureSchema = [3, n0, _DACR,
+  0,
+  [_ACIg],
+  [0], 1
+];
+export var DeleteAgenticContextResult$: StaticStructureSchema = [3, n0, _DACRe,
+  0,
+  [],
+  []
+];
+export var DeleteAgenticPersonaConfigurationRequest$: StaticStructureSchema = [3, n0, _DAPCR,
+  0,
+  [_APCI],
+  [0], 1
+];
+export var DeleteAgenticPersonaConfigurationResult$: StaticStructureSchema = [3, n0, _DAPCRe,
+  0,
+  [],
+  []
+];
 export var DeleteClientBrandingRequest$: StaticStructureSchema = [3, n0, _DCBR,
   0,
-  [_RI, _P],
+  [_RI, _Pl],
   [0, 64 | 0], 2
 ];
 export var DeleteClientBrandingResult$: StaticStructureSchema = [3, n0, _DCBRe,
@@ -1248,6 +1810,16 @@ export var DeleteWorkspaceBundleResult$: StaticStructureSchema = [3, n0, _DWBRe,
   [],
   []
 ];
+export var DeleteWorkspaceEnforcedPolicyRequest$: StaticStructureSchema = [3, n0, _DWEPR,
+  0,
+  [_PI],
+  [0], 1
+];
+export var DeleteWorkspaceEnforcedPolicyResult$: StaticStructureSchema = [3, n0, _DWEPRe,
+  0,
+  [],
+  []
+];
 export var DeleteWorkspaceImageRequest$: StaticStructureSchema = [3, n0, _DWIR,
   0,
   [_II],
@@ -1285,7 +1857,7 @@ export var DescribeAccountModificationsRequest$: StaticStructureSchema = [3, n0,
 ];
 export var DescribeAccountModificationsResult$: StaticStructureSchema = [3, n0, _DAMRe,
   0,
-  [_AMc, _NT],
+  [_AMcc, _NT],
   [() => AccountModificationList, 0]
 ];
 export var DescribeAccountRequest$: StaticStructureSchema = [3, n0, _DAR,
@@ -1305,7 +1877,7 @@ export var DescribeApplicationAssociationsRequest$: StaticStructureSchema = [3, 
 ];
 export var DescribeApplicationAssociationsResult$: StaticStructureSchema = [3, n0, _DAARe,
   0,
-  [_As, _NT],
+  [_Ass, _NT],
   [() => ApplicationResourceAssociationList, 0]
 ];
 export var DescribeApplicationsRequest$: StaticStructureSchema = [3, n0, _DARes,
@@ -1325,7 +1897,7 @@ export var DescribeBundleAssociationsRequest$: StaticStructureSchema = [3, n0, _
 ];
 export var DescribeBundleAssociationsResult$: StaticStructureSchema = [3, n0, _DBARe,
   0,
-  [_As],
+  [_Ass],
   [() => BundleResourceAssociationList]
 ];
 export var DescribeClientBrandingRequest$: StaticStructureSchema = [3, n0, _DCBRes,
@@ -1365,7 +1937,7 @@ export var DescribeConnectionAliasesRequest$: StaticStructureSchema = [3, n0, _D
 ];
 export var DescribeConnectionAliasesResult$: StaticStructureSchema = [3, n0, _DCAResc,
   0,
-  [_CAo, _NT],
+  [_CAon, _NT],
   [() => ConnectionAliasList, 0]
 ];
 export var DescribeConnectionAliasPermissionsRequest$: StaticStructureSchema = [3, n0, _DCAPR,
@@ -1385,7 +1957,7 @@ export var DescribeCustomWorkspaceImageImportRequest$: StaticStructureSchema = [
 ];
 export var DescribeCustomWorkspaceImageImportResult$: StaticStructureSchema = [3, n0, _DCWIIRe,
   0,
-  [_II, _ICA, _S, _SM, _PP, _C, _LUT, _IS, _IBII, _ED],
+  [_II, _ICA, _St, _SM, _PP, _Cr, _LUT, _IS, _IBII, _ED],
   [0, 0, 0, 0, 1, 4, 4, () => ImageSourceIdentifier$, 0, () => CustomWorkspaceImageImportErrorDetailsList]
 ];
 export var DescribeImageAssociationsRequest$: StaticStructureSchema = [3, n0, _DIAR,
@@ -1395,7 +1967,7 @@ export var DescribeImageAssociationsRequest$: StaticStructureSchema = [3, n0, _D
 ];
 export var DescribeImageAssociationsResult$: StaticStructureSchema = [3, n0, _DIARe,
   0,
-  [_As],
+  [_Ass],
   [() => ImageResourceAssociationList]
 ];
 export var DescribeIpGroupsRequest$: StaticStructureSchema = [3, n0, _DIGRes,
@@ -1425,7 +1997,7 @@ export var DescribeWorkspaceAssociationsRequest$: StaticStructureSchema = [3, n0
 ];
 export var DescribeWorkspaceAssociationsResult$: StaticStructureSchema = [3, n0, _DWAResc,
   0,
-  [_As],
+  [_Ass],
   [() => WorkspaceResourceAssociationList]
 ];
 export var DescribeWorkspaceBundlesRequest$: StaticStructureSchema = [3, n0, _DWBRes,
@@ -1470,7 +2042,7 @@ export var DescribeWorkspaceImagesRequest$: StaticStructureSchema = [3, n0, _DWI
 ];
 export var DescribeWorkspaceImagesResult$: StaticStructureSchema = [3, n0, _DWIResc,
   0,
-  [_I, _NT],
+  [_Im, _NT],
   [() => WorkspaceImageList, 0]
 ];
 export var DescribeWorkspacesConnectionStatusRequest$: StaticStructureSchema = [3, n0, _DWCSR,
@@ -1495,7 +2067,7 @@ export var DescribeWorkspaceSnapshotsResult$: StaticStructureSchema = [3, n0, _D
 ];
 export var DescribeWorkspacesPoolSessionsRequest$: StaticStructureSchema = [3, n0, _DWPSR,
   0,
-  [_PI, _UI, _Li, _NT],
+  [_PIoo, _UI, _Li, _NT],
   [0, 0, 1, 0], 1
 ];
 export var DescribeWorkspacesPoolSessionsResult$: StaticStructureSchema = [3, n0, _DWPSRe,
@@ -1510,7 +2082,7 @@ export var DescribeWorkspacesPoolsFilter$: StaticStructureSchema = [3, n0, _DWPF
 ];
 export var DescribeWorkspacesPoolsRequest$: StaticStructureSchema = [3, n0, _DWPR,
   0,
-  [_PIo, _Fi, _Li, _NT],
+  [_PIool, _Fi, _Li, _NT],
   [64 | 0, () => DescribeWorkspacesPoolsFilters, 1, 0]
 ];
 export var DescribeWorkspacesPoolsResult$: StaticStructureSchema = [3, n0, _DWPRe,
@@ -1527,6 +2099,16 @@ export var DescribeWorkspacesResult$: StaticStructureSchema = [3, n0, _DWRe,
   0,
   [_W, _NT],
   [() => WorkspaceList, 0]
+];
+export var DisassociateAccountModelsRequest$: StaticStructureSchema = [3, n0, _DAMRi,
+  0,
+  [_MIo],
+  [64 | 0], 1
+];
+export var DisassociateAccountModelsResult$: StaticStructureSchema = [3, n0, _DAMRis,
+  0,
+  [],
+  []
 ];
 export var DisassociateConnectionAliasRequest$: StaticStructureSchema = [3, n0, _DCARi,
   0,
@@ -1548,6 +2130,26 @@ export var DisassociateIpGroupsResult$: StaticStructureSchema = [3, n0, _DIGRis,
   [],
   []
 ];
+export var DisassociateWorkspaceAgenticConnectorsRequest$: StaticStructureSchema = [3, n0, _DWACR,
+  0,
+  [_WI, _ACIge],
+  [0, 64 | 0], 2
+];
+export var DisassociateWorkspaceAgenticConnectorsResult$: StaticStructureSchema = [3, n0, _DWACRi,
+  0,
+  [],
+  []
+];
+export var DisassociateWorkspaceAgenticContextsRequest$: StaticStructureSchema = [3, n0, _DWACRis,
+  0,
+  [_WI, _ACIgen],
+  [0, 64 | 0], 2
+];
+export var DisassociateWorkspaceAgenticContextsResult$: StaticStructureSchema = [3, n0, _DWACRisa,
+  0,
+  [],
+  []
+];
 export var DisassociateWorkspaceApplicationRequest$: StaticStructureSchema = [3, n0, _DWARi,
   0,
   [_WI, _AI],
@@ -1555,8 +2157,18 @@ export var DisassociateWorkspaceApplicationRequest$: StaticStructureSchema = [3,
 ];
 export var DisassociateWorkspaceApplicationResult$: StaticStructureSchema = [3, n0, _DWARis,
   0,
-  [_A],
+  [_As],
   [() => WorkspaceResourceAssociation$]
+];
+export var DisassociateWorkspaceModelsRequest$: StaticStructureSchema = [3, n0, _DWMR,
+  0,
+  [_WI, _MIo],
+  [0, 64 | 0], 2
+];
+export var DisassociateWorkspaceModelsResult$: StaticStructureSchema = [3, n0, _DWMRi,
+  0,
+  [],
+  []
 ];
 export var ErrorDetails$: StaticStructureSchema = [3, n0, _ED,
   0,
@@ -1588,14 +2200,44 @@ export var GetAccountLinkResult$: StaticStructureSchema = [3, n0, _GALRe,
   [_AL],
   [() => AccountLink$]
 ];
+export var GetAgenticAccountSetupRequest$: StaticStructureSchema = [3, n0, _GAASR,
+  0,
+  [],
+  []
+];
+export var GetAgenticAccountSetupResult$: StaticStructureSchema = [3, n0, _GAASRe,
+  0,
+  [_AAS],
+  [() => AgenticAccountSetup$], 1
+];
+export var GetAgenticContextRequest$: StaticStructureSchema = [3, n0, _GACR,
+  0,
+  [_ACIg],
+  [0], 1
+];
+export var GetAgenticContextResult$: StaticStructureSchema = [3, n0, _GACRe,
+  0,
+  [_ACg],
+  [[() => AgenticContext$, 0]], 1
+];
+export var GetAgenticWorkspaceConfigurationRequest$: StaticStructureSchema = [3, n0, _GAWCR,
+  0,
+  [_WI],
+  [0], 1
+];
+export var GetAgenticWorkspaceConfigurationResult$: StaticStructureSchema = [3, n0, _GAWCRe,
+  0,
+  [_AWC],
+  [() => AgenticWorkspaceConfiguration$], 1
+];
 export var GlobalAcceleratorForDirectory$: StaticStructureSchema = [3, n0, _GAFD,
   0,
-  [_Mo, _PPr],
+  [_Mod, _PPr],
   [0, 0], 1
 ];
 export var GlobalAcceleratorForWorkSpace$: StaticStructureSchema = [3, n0, _GAFWS,
   0,
-  [_Mo, _PPr],
+  [_Mod, _PPr],
   [0, 0], 1
 ];
 export var IDCConfig$: StaticStructureSchema = [3, n0, _IDCC,
@@ -1610,7 +2252,7 @@ export var ImagePermission$: StaticStructureSchema = [3, n0, _IPm,
 ];
 export var ImageResourceAssociation$: StaticStructureSchema = [3, n0, _IRA,
   0,
-  [_ARI, _ART, _C, _LUT, _II, _S, _SR],
+  [_ARIs, _ART, _Cr, _LUT, _II, _St, _SR],
   [0, 0, 4, 4, 0, 0, () => AssociationStateReason$]
 ];
 export var ImportClientBrandingRequest$: StaticStructureSchema = [3, n0, _ICBR,
@@ -1625,12 +2267,12 @@ export var ImportClientBrandingResult$: StaticStructureSchema = [3, n0, _ICBRm,
 ];
 export var ImportCustomWorkspaceImageRequest$: StaticStructureSchema = [3, n0, _ICWIR,
   0,
-  [_IN, _ID, _CTo, _Pr, _IS, _ICA, _Pl, _OV, _T, _IVM],
+  [_IN, _ID, _CTom, _Pr, _IS, _ICA, _Pla, _OV, _T, _IVM],
   [0, 0, 0, 0, () => ImageSourceIdentifier$, 0, 0, 0, () => TagList, 0], 8
 ];
 export var ImportCustomWorkspaceImageResult$: StaticStructureSchema = [3, n0, _ICWIRm,
   0,
-  [_II, _S],
+  [_II, _St],
   [0, 0]
 ];
 export var ImportWorkspaceImageRequest$: StaticStructureSchema = [3, n0, _IWIR,
@@ -1668,6 +2310,56 @@ export var ListAccountLinksResult$: StaticStructureSchema = [3, n0, _LALRi,
   [_ALc, _NT],
   [() => AccountLinkList, 0]
 ];
+export var ListAccountModelsRequest$: StaticStructureSchema = [3, n0, _LAMR,
+  0,
+  [_MR, _NT],
+  [1, 0]
+];
+export var ListAccountModelsResult$: StaticStructureSchema = [3, n0, _LAMRi,
+  0,
+  [_Mo, _NT],
+  [() => AccountModelList, 0], 1
+];
+export var ListAgentEnforcedPoliciesRequest$: StaticStructureSchema = [3, n0, _LAEPR,
+  0,
+  [_O, _MR, _NT],
+  [0, 1, 0]
+];
+export var ListAgentEnforcedPoliciesResult$: StaticStructureSchema = [3, n0, _LAEPRi,
+  0,
+  [_PSo, _NT],
+  [() => AgentEnforcedPolicyListSummaryPage, 0], 1
+];
+export var ListAgenticConnectorsRequest$: StaticStructureSchema = [3, n0, _LACR,
+  0,
+  [_AS, _MR, _NT],
+  [0, 1, 0]
+];
+export var ListAgenticConnectorsResult$: StaticStructureSchema = [3, n0, _LACRi,
+  0,
+  [_ACSge, _NT],
+  [() => AgenticConnectorSummaryPage, 0], 1
+];
+export var ListAgenticContextsRequest$: StaticStructureSchema = [3, n0, _LACRis,
+  0,
+  [_CTo, _MR, _NT],
+  [0, 1, 0]
+];
+export var ListAgenticContextsResult$: StaticStructureSchema = [3, n0, _LACRist,
+  0,
+  [_ACSgen, _NT],
+  [() => AgenticContextSummaryPage, 0], 1
+];
+export var ListAgenticPersonaConfigurationsRequest$: StaticStructureSchema = [3, n0, _LAPCR,
+  0,
+  [_MR, _NT],
+  [1, 0]
+];
+export var ListAgenticPersonaConfigurationsResult$: StaticStructureSchema = [3, n0, _LAPCRi,
+  0,
+  [_APCSg, _NT],
+  [() => AgenticPersonaConfigurationSummaryPage, 0], 1
+];
 export var ListAvailableManagementCidrRangesRequest$: StaticStructureSchema = [3, n0, _LAMCRR,
   0,
   [_MCRC, _MR, _NT],
@@ -1677,6 +2369,26 @@ export var ListAvailableManagementCidrRangesResult$: StaticStructureSchema = [3,
   0,
   [_MCR, _NT],
   [64 | 0, 0]
+];
+export var ListSupportedModelsRequest$: StaticStructureSchema = [3, n0, _LSMR,
+  0,
+  [_MR, _NT],
+  [1, 0]
+];
+export var ListSupportedModelsResult$: StaticStructureSchema = [3, n0, _LSMRi,
+  0,
+  [_MSo, _NT],
+  [() => ModelSummaryList, 0], 1
+];
+export var ListWorkspaceEnforcedPoliciesRequest$: StaticStructureSchema = [3, n0, _LWEPR,
+  0,
+  [_O, _MR, _NT],
+  [0, 1, 0]
+];
+export var ListWorkspaceEnforcedPoliciesResult$: StaticStructureSchema = [3, n0, _LWEPRi,
+  0,
+  [_PSo, _NT],
+  [() => WorkspaceEnforcedPolicyListSummaryPage, 0], 1
 ];
 export var MicrosoftEntraConfig$: StaticStructureSchema = [3, n0, _MEC,
   0,
@@ -1693,9 +2405,24 @@ export var MigrateWorkspaceResult$: StaticStructureSchema = [3, n0, _MWRi,
   [_SWI, _TWI],
   [0, 0]
 ];
+export var Model$: StaticStructureSchema = [3, n0, _Mode,
+  0,
+  [_MI, _N],
+  [0, 0], 2
+];
+export var ModelError$: StaticStructureSchema = [3, n0, _ME,
+  0,
+  [_MI, _EC, _M],
+  [0, 0, 0], 3
+];
+export var ModelSummary$: StaticStructureSchema = [3, n0, _MSod,
+  0,
+  [_MI, _N],
+  [0, 0], 2
+];
 export var ModificationState$: StaticStructureSchema = [3, n0, _MS,
   0,
-  [_Re, _S],
+  [_Re, _St],
   [0, 0]
 ];
 export var ModifyAccountRequest$: StaticStructureSchema = [3, n0, _MAR,
@@ -1820,7 +2547,7 @@ export var OperatingSystem$: StaticStructureSchema = [3, n0, _OS,
 ];
 export var PendingCreateStandbyWorkspacesRequest$: StaticStructureSchema = [3, n0, _PCSWR,
   0,
-  [_UN, _DI, _S, _WI],
+  [_UN, _DI, _St, _WI],
   [0, 0, 0, 0]
 ];
 export var RebootRequest$: StaticStructureSchema = [3, n0, _RR,
@@ -1860,7 +2587,7 @@ export var RegisterWorkspaceDirectoryRequest$: StaticStructureSchema = [3, n0, _
 ];
 export var RegisterWorkspaceDirectoryResult$: StaticStructureSchema = [3, n0, _RWDRe,
   0,
-  [_DI, _S],
+  [_DI, _St],
   [0, 0]
 ];
 export var RejectAccountLinkInvitationRequest$: StaticStructureSchema = [3, n0, _RALIR,
@@ -1875,7 +2602,7 @@ export var RejectAccountLinkInvitationResult$: StaticStructureSchema = [3, n0, _
 ];
 export var RelatedWorkspaceProperties$: StaticStructureSchema = [3, n0, _RWP,
   0,
-  [_WI, _Reg, _S, _Ty],
+  [_WI, _Reg, _St, _Ty],
   [0, 0, 0, 0]
 ];
 export var RestoreWorkspaceRequest$: StaticStructureSchema = [3, n0, _RWRes,
@@ -1905,7 +2632,7 @@ export var RootStorage$: StaticStructureSchema = [3, n0, _RS,
 ];
 export var SamlProperties$: StaticStructureSchema = [3, n0, _SP,
   0,
-  [_St, _UAU, _RSPN],
+  [_S, _UAU, _RSPN],
   [0, 0, 0]
 ];
 export var SelfservicePermissions$: StaticStructureSchema = [3, n0, _SPe,
@@ -1928,6 +2655,16 @@ export var StandbyWorkspacesProperties$: StaticStructureSchema = [3, n0, _SWP,
   [_SWIt, _DR, _RST],
   [0, 0, 4]
 ];
+export var StartAgenticAccountSetupRequest$: StaticStructureSchema = [3, n0, _SAASR,
+  0,
+  [_CT],
+  [[0, 4]]
+];
+export var StartAgenticAccountSetupResult$: StaticStructureSchema = [3, n0, _SAASRt,
+  0,
+  [_AAS],
+  [() => AgenticAccountSetup$], 1
+];
 export var StartRequest$: StaticStructureSchema = [3, n0, _SRt,
   0,
   [_WI],
@@ -1935,7 +2672,7 @@ export var StartRequest$: StaticStructureSchema = [3, n0, _SRt,
 ];
 export var StartWorkspacesPoolRequest$: StaticStructureSchema = [3, n0, _SWPR,
   0,
-  [_PI],
+  [_PIoo],
   [0], 1
 ];
 export var StartWorkspacesPoolResult$: StaticStructureSchema = [3, n0, _SWPRt,
@@ -1960,7 +2697,7 @@ export var StopRequest$: StaticStructureSchema = [3, n0, _SRto,
 ];
 export var StopWorkspacesPoolRequest$: StaticStructureSchema = [3, n0, _SWPRto,
   0,
-  [_PI],
+  [_PIoo],
   [0], 1
 ];
 export var StopWorkspacesPoolResult$: StaticStructureSchema = [3, n0, _SWPRtop,
@@ -1978,14 +2715,14 @@ export var StopWorkspacesResult$: StaticStructureSchema = [3, n0, _SWRtopo,
   [_FR],
   [() => FailedStopWorkspaceRequests]
 ];
-export var StorageConnector$: StaticStructureSchema = [3, n0, _SC,
+export var StorageConnector$: StaticStructureSchema = [3, n0, _SCt,
   0,
-  [_CTon, _St],
+  [_CTon, _S],
   [0, 0], 2
 ];
 export var StreamingProperties$: StaticStructureSchema = [3, n0, _SPt,
   0,
-  [_SEPP, _USs, _SCt, _GA],
+  [_SEPP, _USs, _SCto, _GA],
   [0, () => UserSettings, () => StorageConnectors, () => GlobalAcceleratorForDirectory$]
 ];
 export var Tag$: StaticStructureSchema = [3, n0, _Ta,
@@ -2000,7 +2737,7 @@ export var TerminateRequest$: StaticStructureSchema = [3, n0, _TR,
 ];
 export var TerminateWorkspacesPoolRequest$: StaticStructureSchema = [3, n0, _TWPR,
   0,
-  [_PI],
+  [_PIoo],
   [0], 1
 ];
 export var TerminateWorkspacesPoolResult$: StaticStructureSchema = [3, n0, _TWPRe,
@@ -2033,6 +2770,16 @@ export var TimeoutSettings$: StaticStructureSchema = [3, n0, _TS,
   [_DTIS, _IDTIS, _MUDIS],
   [1, 1, 1]
 ];
+export var UpdateAgenticConnectorActivationStatusRequest$: StaticStructureSchema = [3, n0, _UACASR,
+  0,
+  [_ACI, _AS],
+  [0, 0], 2
+];
+export var UpdateAgenticConnectorActivationStatusResult$: StaticStructureSchema = [3, n0, _UACASRp,
+  0,
+  [_AC],
+  [() => AgenticConnector$], 1
+];
 export var UpdateConnectClientAddInRequest$: StaticStructureSchema = [3, n0, _UCCAIR,
   0,
   [_AII, _RI, _N, _URL],
@@ -2055,7 +2802,7 @@ export var UpdateConnectionAliasPermissionResult$: StaticStructureSchema = [3, n
 ];
 export var UpdateResult$: StaticStructureSchema = [3, n0, _URp,
   0,
-  [_UA, _D],
+  [_UAp, _D],
   [2, 0]
 ];
 export var UpdateRulesOfIpGroupRequest$: StaticStructureSchema = [3, n0, _UROIGR,
@@ -2080,7 +2827,7 @@ export var UpdateWorkspaceBundleResult$: StaticStructureSchema = [3, n0, _UWBRp,
 ];
 export var UpdateWorkspaceImagePermissionRequest$: StaticStructureSchema = [3, n0, _UWIPR,
   0,
-  [_II, _ACI, _SAIh],
+  [_II, _ACIl, _SAIh],
   [0, 2, 0], 3
 ];
 export var UpdateWorkspaceImagePermissionResult$: StaticStructureSchema = [3, n0, _UWIPRp,
@@ -2090,7 +2837,7 @@ export var UpdateWorkspaceImagePermissionResult$: StaticStructureSchema = [3, n0
 ];
 export var UpdateWorkspacesPoolRequest$: StaticStructureSchema = [3, n0, _UWPR,
   0,
-  [_PI, _D, _BI, _DI, _Ca, _ASp, _TS, _RM],
+  [_PIoo, _D, _BI, _DI, _Ca, _ASp, _TS, _RM],
   [0, 0, 0, 0, () => Capacity$, () => ApplicationSettingsRequest$, () => TimeoutSettings$, 0], 1
 ];
 export var UpdateWorkspacesPoolResult$: StaticStructureSchema = [3, n0, _UWPRp,
@@ -2110,27 +2857,42 @@ export var UserStorage$: StaticStructureSchema = [3, n0, _US,
 ];
 export var Workspace$: StaticStructureSchema = [3, n0, _Wo,
   0,
-  [_WI, _DI, _UN, _IAp, _IApv, _S, _BI, _SIu, _EM, _EC, _CN, _VEK, _UVEE, _RVEE, _WN, _WPor, _MSo, _RWel, _DRS, _SWP],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, () => WorkspaceProperties$, () => ModificationStateList, () => RelatedWorkspaces, () => DataReplicationSettings$, () => StandbyWorkspacesPropertiesList]
+  [_WI, _DI, _UN, _IAp, _IApv, _St, _BI, _SIu, _EM, _EC, _CN, _VEK, _UVEE, _RVEE, _WN, _WPor, _MSodi, _RWel, _DRS, _SWP, _WC],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, () => WorkspaceProperties$, () => ModificationStateList, () => RelatedWorkspaces, () => DataReplicationSettings$, () => StandbyWorkspacesPropertiesList, 0]
 ];
 export var WorkspaceAccessProperties$: StaticStructureSchema = [3, n0, _WAP,
   0,
   [_DTW, _DTO, _DTWe, _DTI, _DTA, _DTCO, _DTZC, _DTL, _DTWSTC, _AEC],
   [0, 0, 0, 0, 0, 0, 0, 0, 0, () => AccessEndpointConfig$]
 ];
+export var WorkspaceAgenticConnector$: StaticStructureSchema = [3, n0, _WAC,
+  0,
+  [_I, _N],
+  [0, 0], 2
+];
+export var WorkspaceAgenticContext$: StaticStructureSchema = [3, n0, _WACo,
+  0,
+  [_I, _N, _CTo, _FN],
+  [0, 0, 0, 0], 4
+];
+export var WorkspaceAgentRuntime$: StaticStructureSchema = [3, n0, _WAR,
+  0,
+  [_I, _N],
+  [0, 0], 2
+];
 export var WorkSpaceApplication$: StaticStructureSchema = [3, n0, _WSA,
   0,
-  [_AI, _C, _D, _LT, _N, _O, _S, _SCTN, _SOSN],
+  [_AI, _Cr, _D, _LT, _N, _O, _St, _SCTN, _SOSN],
   [0, 4, 0, 0, 0, 0, 0, 64 | 0, 64 | 0]
 ];
 export var WorkSpaceApplicationDeployment$: StaticStructureSchema = [3, n0, _WSAD,
   0,
-  [_As],
+  [_Ass],
   [() => WorkspaceResourceAssociationList]
 ];
 export var WorkspaceBundle$: StaticStructureSchema = [3, n0, _WB,
   0,
-  [_BI, _N, _O, _D, _II, _RS, _US, _CTo, _LUT, _CTr, _S, _BT],
+  [_BI, _N, _O, _D, _II, _RS, _US, _CTom, _LUT, _CTr, _St, _BTu],
   [0, 0, 0, 0, 0, () => RootStorage$, () => UserStorage$, () => ComputeType$, 4, 4, 0, 0]
 ];
 export var WorkspaceConnectionStatus$: StaticStructureSchema = [3, n0, _WCSo,
@@ -2145,13 +2907,43 @@ export var WorkspaceCreationProperties$: StaticStructureSchema = [3, n0, _WCP,
 ];
 export var WorkspaceDirectory$: StaticStructureSchema = [3, n0, _WD,
   0,
-  [_DI, _Al, _DNi, _RC, _SI, _DIA, _DIAn, _CUN, _IRIa, _DT, _WSGI, _S, _WCP, _iGI, _WAP, _Te, _SPe, _SP, _CBAP, _EEM, _MEC, _WDNo, _WDD, _UIT, _WT, _IDCC, _ADC, _SPt, _WOUM, _EM],
+  [_DI, _Al, _DNi, _RC, _SI, _DIA, _DIAn, _CUN, _IRIa, _DT, _WSGI, _St, _WCP, _iGI, _WAP, _Te, _SPe, _SP, _CBAP, _EEM, _MEC, _WDNo, _WDD, _UIT, _WT, _IDCC, _ADC, _SPt, _WOUM, _EM],
   [0, 0, 0, 0, 64 | 0, 64 | 0, 64 | 0, 0, 0, 0, 0, 0, () => DefaultWorkspaceCreationProperties$, 64 | 0, () => WorkspaceAccessProperties$, 0, () => SelfservicePermissions$, () => SamlProperties$, () => CertificateBasedAuthProperties$, 0, () => MicrosoftEntraConfig$, 0, 0, 0, 0, () => IDCConfig$, () => ActiveDirectoryConfig$, () => StreamingProperties$, 0, 0]
+];
+export var WorkspaceEnforcedPolicy$: StaticStructureSchema = [3, n0, _WEP,
+  0,
+  [_I, _N, _PB, _CA, _O],
+  [0, 0, [() => EnforcedPolicyBody, 0], 4, 0], 5
+];
+export var WorkspaceEnforcedPolicyAssociation$: StaticStructureSchema = [3, n0, _WEPA,
+  0,
+  [_PI, _SS, _EC, _EM],
+  [0, 0, 0, 0], 1
+];
+export var WorkspaceEnforcedPolicyError$: StaticStructureSchema = [3, n0, _WEPE,
+  0,
+  [_PI, _EC, _M],
+  [0, 0, 0], 3
+];
+export var WorkspaceEnforcedPolicyListSummary$: StaticStructureSchema = [3, n0, _WEPLS,
+  0,
+  [_I, _N, _O],
+  [0, 0, 0], 3
+];
+export var WorkspaceEnforcedPolicySummary$: StaticStructureSchema = [3, n0, _WEPS,
+  0,
+  [_I, _N, _CA, _O],
+  [0, 0, 4, 0], 4
 ];
 export var WorkspaceImage$: StaticStructureSchema = [3, n0, _WIor,
   0,
-  [_II, _N, _D, _OS, _S, _RT, _EC, _EM, _C, _OAI, _U, _ED],
+  [_II, _N, _D, _OS, _St, _RTe, _EC, _EM, _Cr, _OAI, _Up, _ED],
   [0, 0, 0, () => OperatingSystem$, 0, 0, 0, 0, 4, 0, () => UpdateResult$, () => ErrorDetailsList]
+];
+export var WorkspaceModel$: StaticStructureSchema = [3, n0, _WM,
+  0,
+  [_I, _N],
+  [0, 0], 2
 ];
 export var WorkspaceProperties$: StaticStructureSchema = [3, n0, _WPor,
   0,
@@ -2160,12 +2952,12 @@ export var WorkspaceProperties$: StaticStructureSchema = [3, n0, _WPor,
 ];
 export var WorkspaceRequest$: StaticStructureSchema = [3, n0, _WR,
   0,
-  [_DI, _UN, _BI, _VEK, _UVEE, _RVEE, _WPor, _T, _WN, _IApv],
-  [0, 0, 0, 0, 2, 2, () => WorkspaceProperties$, () => TagList, 0, 0], 3
+  [_DI, _UN, _BI, _VEK, _UVEE, _RVEE, _WPor, _T, _WN, _IApv, _APCI],
+  [0, 0, 0, 0, 2, 2, () => WorkspaceProperties$, () => TagList, 0, 0, 0], 3
 ];
 export var WorkspaceResourceAssociation$: StaticStructureSchema = [3, n0, _WRA,
   0,
-  [_ARI, _ART, _C, _LUT, _S, _SR, _WI],
+  [_ARIs, _ART, _Cr, _LUT, _St, _SR, _WI],
   [0, 0, 4, 4, 0, () => AssociationStateReason$, 0]
 ];
 export var WorkspacesIpGroup$: StaticStructureSchema = [3, n0, _WIG,
@@ -2175,7 +2967,7 @@ export var WorkspacesIpGroup$: StaticStructureSchema = [3, n0, _WIG,
 ];
 export var WorkspacesPool$: StaticStructureSchema = [3, n0, _WP,
   0,
-  [_PI, _PA, _CS, _PN, _S, _CAr, _BI, _DI, _RM, _D, _E, _ASp, _TS],
+  [_PIoo, _PA, _CS, _PN, _St, _CA, _BI, _DI, _RM, _D, _E, _ASp, _TS],
   [0, 0, () => CapacityStatus$, 0, 0, 4, 0, 0, 0, 0, () => WorkspacesPoolErrors, () => ApplicationSettingsResponse$, () => TimeoutSettings$], 9
 ];
 export var WorkspacesPoolError$: StaticStructureSchema = [3, n0, _WPE,
@@ -2185,7 +2977,7 @@ export var WorkspacesPoolError$: StaticStructureSchema = [3, n0, _WPE,
 ];
 export var WorkspacesPoolSession$: StaticStructureSchema = [3, n0, _WPS,
   0,
-  [_SIe, _PI, _UI, _AT, _CSon, _IIn, _ET, _NAC, _ST],
+  [_SIe, _PIoo, _UI, _ATu, _CSon, _IIn, _ET, _NAC, _ST],
   [0, 0, 0, 0, 0, 0, 4, () => NetworkAccessConfiguration$, 4], 3
 ];
 var AccessEndpointList: StaticListSchema = [1, n0, _AEL,
@@ -2194,9 +2986,66 @@ var AccessEndpointList: StaticListSchema = [1, n0, _AEL,
 var AccountLinkList: StaticListSchema = [1, n0, _ALL,
   0, () => AccountLink$
 ];
-var AccountModificationList: StaticListSchema = [1, n0, _AML,
+var AccountModelIdList = 64 | 0;
+var AccountModelList: StaticListSchema = [1, n0, _AML,
+  0, () => AccountModel$
+];
+var AccountModificationList: StaticListSchema = [1, n0, _AMLc,
   0, () => AccountModification$
 ];
+var AgentEnforcedPolicyErrorList: StaticListSchema = [1, n0, _AEPEL,
+  0, () => AgentEnforcedPolicyError$
+];
+var AgentEnforcedPolicyList: StaticListSchema = [1, n0, _AEPL,
+  0, [() => AgentEnforcedPolicy$,
+    0]
+];
+var AgentEnforcedPolicyListSummaryPage: StaticListSchema = [1, n0, _AEPLSP,
+  0, () => AgentEnforcedPolicyListSummary$
+];
+var AgentEnforcedPolicyLookupIdList = 64 | 0;
+var AgenticConnectorArguments = 64 | 0;
+var AgenticConnectorDetailList: StaticListSchema = [1, n0, _ACDL,
+  0, () => AgenticConnector$
+];
+var AgenticConnectorErrorList: StaticListSchema = [1, n0, _ACEL,
+  0, () => AgenticConnectorError$
+];
+var AgenticConnectorIdList = 64 | 0;
+var AgenticConnectorLookupIdList = 64 | 0;
+var AgenticConnectorSummaryPage: StaticListSchema = [1, n0, _ACSP,
+  0, () => AgenticConnectorSummary$
+];
+var AgenticConnectorToolNames = 64 | 0;
+var AgenticContextErrorList: StaticListSchema = [1, n0, _ACELg,
+  0, () => AgenticContextError$
+];
+var AgenticContextIdList = 64 | 0;
+var AgenticContextLookupIdList = 64 | 0;
+var AgenticContextMetadataList: StaticListSchema = [1, n0, _ACML,
+  0, () => AgenticContextMetadata$
+];
+var AgenticContextSummaryPage: StaticListSchema = [1, n0, _ACSPg,
+  0, () => AgenticContextSummary$
+];
+var AgenticModelIdList = 64 | 0;
+var AgenticPersonaConfigurationErrorList: StaticListSchema = [1, n0, _APCEL,
+  0, () => AgenticPersonaConfigurationError$
+];
+var AgenticPersonaConfigurationList: StaticListSchema = [1, n0, _APCL,
+  0, () => AgenticPersonaConfiguration$
+];
+var AgenticPersonaConfigurationLookupIdList = 64 | 0;
+var AgenticPersonaConfigurationSummaryPage: StaticListSchema = [1, n0, _APCSP,
+  0, () => AgenticPersonaConfigurationSummary$
+];
+var AgentRuntimeErrorList: StaticListSchema = [1, n0, _AREL,
+  0, () => AgentRuntimeError$
+];
+var AgentRuntimeList: StaticListSchema = [1, n0, _ARL,
+  0, () => AgentRuntime$
+];
+var AgentRuntimeLookupIdList = 64 | 0;
 var ApplicationAssociatedResourceTypeList = 64 | 0;
 var ApplicationList = 64 | 0;
 var ApplicationResourceAssociationList: StaticListSchema = [1, n0, _ARAL,
@@ -2286,9 +3135,20 @@ var IpRuleList: StaticListSchema = [1, n0, _IRL,
   0, () => IpRuleItem$
 ];
 var LinkStatusFilterList = 64 | 0;
-var ModificationStateList: StaticListSchema = [1, n0, _MSL,
+var ModelErrorList: StaticListSchema = [1, n0, _MEL,
+  0, () => ModelError$
+];
+var ModelList: StaticListSchema = [1, n0, _MLo,
+  0, () => Model$
+];
+var ModelLookupIdList = 64 | 0;
+var ModelSummaryList: StaticListSchema = [1, n0, _MSL,
+  0, () => ModelSummary$
+];
+var ModificationStateList: StaticListSchema = [1, n0, _MSLo,
   0, () => ModificationState$
 ];
+var OAuthScopes = 64 | 0;
 var OperatingSystemNameList = 64 | 0;
 var PendingCreateStandbyWorkspacesRequestList: StaticListSchema = [1, n0, _PCSWRL,
   0, () => PendingCreateStandbyWorkspacesRequest$
@@ -2319,7 +3179,7 @@ var StartWorkspaceRequests: StaticListSchema = [1, n0, _SWRta,
 var StopWorkspaceRequests: StaticListSchema = [1, n0, _SWRtop,
   0, () => StopRequest$
 ];
-var StorageConnectors: StaticListSchema = [1, n0, _SCt,
+var StorageConnectors: StaticListSchema = [1, n0, _SCto,
   0, () => StorageConnector$
 ];
 var SubnetIds = 64 | 0;
@@ -2333,6 +3193,14 @@ var TerminateWorkspaceRequests: StaticListSchema = [1, n0, _TWRe,
 var UserSettings: StaticListSchema = [1, n0, _USs,
   0, () => UserSetting$
 ];
+var WorkspaceAgenticConnectorIdList = 64 | 0;
+var WorkspaceAgenticConnectorList: StaticListSchema = [1, n0, _WACL,
+  0, () => WorkspaceAgenticConnector$
+];
+var WorkspaceAgenticContextIdList = 64 | 0;
+var WorkspaceAgenticContextList: StaticListSchema = [1, n0, _WACLo,
+  0, () => WorkspaceAgenticContext$
+];
 var WorkSpaceApplicationIdList = 64 | 0;
 var WorkSpaceApplicationList: StaticListSchema = [1, n0, _WSAL,
   0, () => WorkSpaceApplication$
@@ -2342,6 +3210,17 @@ var WorkspaceConnectionStatusList: StaticListSchema = [1, n0, _WCSL,
   0, () => WorkspaceConnectionStatus$
 ];
 var WorkspaceDirectoryNameList = 64 | 0;
+var WorkspaceEnforcedPolicyErrorList: StaticListSchema = [1, n0, _WEPEL,
+  0, () => WorkspaceEnforcedPolicyError$
+];
+var WorkspaceEnforcedPolicyList: StaticListSchema = [1, n0, _WEPL,
+  0, [() => WorkspaceEnforcedPolicy$,
+    0]
+];
+var WorkspaceEnforcedPolicyListSummaryPage: StaticListSchema = [1, n0, _WEPLSP,
+  0, () => WorkspaceEnforcedPolicyListSummary$
+];
+var WorkspaceEnforcedPolicyLookupIdList = 64 | 0;
 var WorkspaceIdList = 64 | 0;
 var WorkspaceImageIdList = 64 | 0;
 var WorkspaceImageList: StaticListSchema = [1, n0, _WIL,
@@ -2349,6 +3228,10 @@ var WorkspaceImageList: StaticListSchema = [1, n0, _WIL,
 ];
 var WorkspaceList: StaticListSchema = [1, n0, _WL,
   0, () => Workspace$
+];
+var WorkspaceModelIdList = 64 | 0;
+var WorkspaceModelList: StaticListSchema = [1, n0, _WML,
+  0, () => WorkspaceModel$
 ];
 var WorkspaceRequestList: StaticListSchema = [1, n0, _WRL,
   0, () => WorkspaceRequest$
@@ -2378,23 +3261,71 @@ export var ImageSourceIdentifier$: StaticUnionSchema = [4, n0, _ISI,
 export var AcceptAccountLinkInvitation$: StaticOperationSchema = [9, n0, _AALI,
   0, () => AcceptAccountLinkInvitationRequest$, () => AcceptAccountLinkInvitationResult$
 ];
+export var AssociateAccountModels$: StaticOperationSchema = [9, n0, _AAM,
+  0, () => AssociateAccountModelsRequest$, () => AssociateAccountModelsResult$
+];
+export var AssociateAgentEnforcedPolicy$: StaticOperationSchema = [9, n0, _AAEP,
+  0, () => AssociateAgentEnforcedPolicyRequest$, () => AssociateAgentEnforcedPolicyResult$
+];
 export var AssociateConnectionAlias$: StaticOperationSchema = [9, n0, _ACA,
   0, () => AssociateConnectionAliasRequest$, () => AssociateConnectionAliasResult$
 ];
 export var AssociateIpGroups$: StaticOperationSchema = [9, n0, _AIG,
   0, () => AssociateIpGroupsRequest$, () => AssociateIpGroupsResult$
 ];
+export var AssociateWorkspaceAgenticConnectors$: StaticOperationSchema = [9, n0, _AWAC,
+  0, () => AssociateWorkspaceAgenticConnectorsRequest$, () => AssociateWorkspaceAgenticConnectorsResult$
+];
+export var AssociateWorkspaceAgenticContexts$: StaticOperationSchema = [9, n0, _AWACs,
+  0, () => AssociateWorkspaceAgenticContextsRequest$, () => AssociateWorkspaceAgenticContextsResult$
+];
 export var AssociateWorkspaceApplication$: StaticOperationSchema = [9, n0, _AWA,
   0, () => AssociateWorkspaceApplicationRequest$, () => AssociateWorkspaceApplicationResult$
 ];
+export var AssociateWorkspaceEnforcedPolicy$: StaticOperationSchema = [9, n0, _AWEP,
+  0, () => AssociateWorkspaceEnforcedPolicyRequest$, () => AssociateWorkspaceEnforcedPolicyResult$
+];
+export var AssociateWorkspaceModels$: StaticOperationSchema = [9, n0, _AWM,
+  0, () => AssociateWorkspaceModelsRequest$, () => AssociateWorkspaceModelsResult$
+];
 export var AuthorizeIpRules$: StaticOperationSchema = [9, n0, _AIR,
   0, () => AuthorizeIpRulesRequest$, () => AuthorizeIpRulesResult$
+];
+export var BatchGetAgentEnforcedPolicy$: StaticOperationSchema = [9, n0, _BGAEP,
+  0, () => BatchGetAgentEnforcedPolicyRequest$, () => BatchGetAgentEnforcedPolicyResult$
+];
+export var BatchGetAgenticConnector$: StaticOperationSchema = [9, n0, _BGAC,
+  0, () => BatchGetAgenticConnectorRequest$, () => BatchGetAgenticConnectorResult$
+];
+export var BatchGetAgenticContextMetadata$: StaticOperationSchema = [9, n0, _BGACM,
+  0, () => BatchGetAgenticContextMetadataRequest$, () => BatchGetAgenticContextMetadataResult$
+];
+export var BatchGetAgenticPersonaConfiguration$: StaticOperationSchema = [9, n0, _BGAPC,
+  0, () => BatchGetAgenticPersonaConfigurationRequest$, () => BatchGetAgenticPersonaConfigurationResult$
+];
+export var BatchGetAgentRuntime$: StaticOperationSchema = [9, n0, _BGAR,
+  0, () => BatchGetAgentRuntimeRequest$, () => BatchGetAgentRuntimeResult$
+];
+export var BatchGetModel$: StaticOperationSchema = [9, n0, _BGM,
+  0, () => BatchGetModelRequest$, () => BatchGetModelResult$
+];
+export var BatchGetWorkspaceEnforcedPolicy$: StaticOperationSchema = [9, n0, _BGWEP,
+  0, () => BatchGetWorkspaceEnforcedPolicyRequest$, () => BatchGetWorkspaceEnforcedPolicyResult$
 ];
 export var CopyWorkspaceImage$: StaticOperationSchema = [9, n0, _CWI,
   0, () => CopyWorkspaceImageRequest$, () => CopyWorkspaceImageResult$
 ];
 export var CreateAccountLinkInvitation$: StaticOperationSchema = [9, n0, _CALI,
   0, () => CreateAccountLinkInvitationRequest$, () => CreateAccountLinkInvitationResult$
+];
+export var CreateAgentEnforcedPolicy$: StaticOperationSchema = [9, n0, _CAEP,
+  0, () => CreateAgentEnforcedPolicyRequest$, () => CreateAgentEnforcedPolicyResult$
+];
+export var CreateAgenticContext$: StaticOperationSchema = [9, n0, _CAC,
+  0, () => CreateAgenticContextRequest$, () => CreateAgenticContextResult$
+];
+export var CreateAgenticPersonaConfiguration$: StaticOperationSchema = [9, n0, _CAPC,
+  0, () => CreateAgenticPersonaConfigurationRequest$, () => CreateAgenticPersonaConfigurationResult$
 ];
 export var CreateConnectClientAddIn$: StaticOperationSchema = [9, n0, _CCCAI,
   0, () => CreateConnectClientAddInRequest$, () => CreateConnectClientAddInResult$
@@ -2417,6 +3348,9 @@ export var CreateUpdatedWorkspaceImage$: StaticOperationSchema = [9, n0, _CUWI,
 export var CreateWorkspaceBundle$: StaticOperationSchema = [9, n0, _CWB,
   0, () => CreateWorkspaceBundleRequest$, () => CreateWorkspaceBundleResult$
 ];
+export var CreateWorkspaceEnforcedPolicy$: StaticOperationSchema = [9, n0, _CWEP,
+  0, () => CreateWorkspaceEnforcedPolicyRequest$, () => CreateWorkspaceEnforcedPolicyResult$
+];
 export var CreateWorkspaceImage$: StaticOperationSchema = [9, n0, _CWIr,
   0, () => CreateWorkspaceImageRequest$, () => CreateWorkspaceImageResult$
 ];
@@ -2428,6 +3362,15 @@ export var CreateWorkspacesPool$: StaticOperationSchema = [9, n0, _CWP,
 ];
 export var DeleteAccountLinkInvitation$: StaticOperationSchema = [9, n0, _DALI,
   0, () => DeleteAccountLinkInvitationRequest$, () => DeleteAccountLinkInvitationResult$
+];
+export var DeleteAgentEnforcedPolicy$: StaticOperationSchema = [9, n0, _DAEP,
+  0, () => DeleteAgentEnforcedPolicyRequest$, () => DeleteAgentEnforcedPolicyResult$
+];
+export var DeleteAgenticContext$: StaticOperationSchema = [9, n0, _DAC,
+  0, () => DeleteAgenticContextRequest$, () => DeleteAgenticContextResult$
+];
+export var DeleteAgenticPersonaConfiguration$: StaticOperationSchema = [9, n0, _DAPC,
+  0, () => DeleteAgenticPersonaConfigurationRequest$, () => DeleteAgenticPersonaConfigurationResult$
 ];
 export var DeleteClientBranding$: StaticOperationSchema = [9, n0, _DCB,
   0, () => DeleteClientBrandingRequest$, () => DeleteClientBrandingResult$
@@ -2446,6 +3389,9 @@ export var DeleteTags$: StaticOperationSchema = [9, n0, _DTe,
 ];
 export var DeleteWorkspaceBundle$: StaticOperationSchema = [9, n0, _DWB,
   0, () => DeleteWorkspaceBundleRequest$, () => DeleteWorkspaceBundleResult$
+];
+export var DeleteWorkspaceEnforcedPolicy$: StaticOperationSchema = [9, n0, _DWEP,
+  0, () => DeleteWorkspaceEnforcedPolicyRequest$, () => DeleteWorkspaceEnforcedPolicyResult$
 ];
 export var DeleteWorkspaceImage$: StaticOperationSchema = [9, n0, _DWI,
   0, () => DeleteWorkspaceImageRequest$, () => DeleteWorkspaceImageResult$
@@ -2528,17 +3474,38 @@ export var DescribeWorkspacesPools$: StaticOperationSchema = [9, n0, _DWP,
 export var DescribeWorkspacesPoolSessions$: StaticOperationSchema = [9, n0, _DWPS,
   0, () => DescribeWorkspacesPoolSessionsRequest$, () => DescribeWorkspacesPoolSessionsResult$
 ];
+export var DisassociateAccountModels$: StaticOperationSchema = [9, n0, _DAMi,
+  0, () => DisassociateAccountModelsRequest$, () => DisassociateAccountModelsResult$
+];
 export var DisassociateConnectionAlias$: StaticOperationSchema = [9, n0, _DCAi,
   0, () => DisassociateConnectionAliasRequest$, () => DisassociateConnectionAliasResult$
 ];
 export var DisassociateIpGroups$: StaticOperationSchema = [9, n0, _DIGi,
   0, () => DisassociateIpGroupsRequest$, () => DisassociateIpGroupsResult$
 ];
+export var DisassociateWorkspaceAgenticConnectors$: StaticOperationSchema = [9, n0, _DWAC,
+  0, () => DisassociateWorkspaceAgenticConnectorsRequest$, () => DisassociateWorkspaceAgenticConnectorsResult$
+];
+export var DisassociateWorkspaceAgenticContexts$: StaticOperationSchema = [9, n0, _DWACi,
+  0, () => DisassociateWorkspaceAgenticContextsRequest$, () => DisassociateWorkspaceAgenticContextsResult$
+];
 export var DisassociateWorkspaceApplication$: StaticOperationSchema = [9, n0, _DWAi,
   0, () => DisassociateWorkspaceApplicationRequest$, () => DisassociateWorkspaceApplicationResult$
 ];
+export var DisassociateWorkspaceModels$: StaticOperationSchema = [9, n0, _DWM,
+  0, () => DisassociateWorkspaceModelsRequest$, () => DisassociateWorkspaceModelsResult$
+];
 export var GetAccountLink$: StaticOperationSchema = [9, n0, _GAL,
   0, () => GetAccountLinkRequest$, () => GetAccountLinkResult$
+];
+export var GetAgenticAccountSetup$: StaticOperationSchema = [9, n0, _GAAS,
+  0, () => GetAgenticAccountSetupRequest$, () => GetAgenticAccountSetupResult$
+];
+export var GetAgenticContext$: StaticOperationSchema = [9, n0, _GAC,
+  0, () => GetAgenticContextRequest$, () => GetAgenticContextResult$
+];
+export var GetAgenticWorkspaceConfiguration$: StaticOperationSchema = [9, n0, _GAWC,
+  0, () => GetAgenticWorkspaceConfigurationRequest$, () => GetAgenticWorkspaceConfigurationResult$
 ];
 export var ImportClientBranding$: StaticOperationSchema = [9, n0, _ICB,
   0, () => ImportClientBrandingRequest$, () => ImportClientBrandingResult$
@@ -2552,8 +3519,29 @@ export var ImportWorkspaceImage$: StaticOperationSchema = [9, n0, _IWI,
 export var ListAccountLinks$: StaticOperationSchema = [9, n0, _LAL,
   0, () => ListAccountLinksRequest$, () => ListAccountLinksResult$
 ];
+export var ListAccountModels$: StaticOperationSchema = [9, n0, _LAM,
+  0, () => ListAccountModelsRequest$, () => ListAccountModelsResult$
+];
+export var ListAgentEnforcedPolicies$: StaticOperationSchema = [9, n0, _LAEP,
+  0, () => ListAgentEnforcedPoliciesRequest$, () => ListAgentEnforcedPoliciesResult$
+];
+export var ListAgenticConnectors$: StaticOperationSchema = [9, n0, _LAC,
+  0, () => ListAgenticConnectorsRequest$, () => ListAgenticConnectorsResult$
+];
+export var ListAgenticContexts$: StaticOperationSchema = [9, n0, _LACi,
+  0, () => ListAgenticContextsRequest$, () => ListAgenticContextsResult$
+];
+export var ListAgenticPersonaConfigurations$: StaticOperationSchema = [9, n0, _LAPC,
+  0, () => ListAgenticPersonaConfigurationsRequest$, () => ListAgenticPersonaConfigurationsResult$
+];
 export var ListAvailableManagementCidrRanges$: StaticOperationSchema = [9, n0, _LAMCR,
   0, () => ListAvailableManagementCidrRangesRequest$, () => ListAvailableManagementCidrRangesResult$
+];
+export var ListSupportedModels$: StaticOperationSchema = [9, n0, _LSM,
+  0, () => ListSupportedModelsRequest$, () => ListSupportedModelsResult$
+];
+export var ListWorkspaceEnforcedPolicies$: StaticOperationSchema = [9, n0, _LWEP,
+  0, () => ListWorkspaceEnforcedPoliciesRequest$, () => ListWorkspaceEnforcedPoliciesResult$
 ];
 export var MigrateWorkspace$: StaticOperationSchema = [9, n0, _MW,
   0, () => MigrateWorkspaceRequest$, () => MigrateWorkspaceResult$
@@ -2609,6 +3597,9 @@ export var RestoreWorkspace$: StaticOperationSchema = [9, n0, _RWes,
 export var RevokeIpRules$: StaticOperationSchema = [9, n0, _RIR,
   0, () => RevokeIpRulesRequest$, () => RevokeIpRulesResult$
 ];
+export var StartAgenticAccountSetup$: StaticOperationSchema = [9, n0, _SAAS,
+  0, () => StartAgenticAccountSetupRequest$, () => StartAgenticAccountSetupResult$
+];
 export var StartWorkspaces$: StaticOperationSchema = [9, n0, _SWta,
   0, () => StartWorkspacesRequest$, () => StartWorkspacesResult$
 ];
@@ -2629,6 +3620,9 @@ export var TerminateWorkspacesPool$: StaticOperationSchema = [9, n0, _TWP,
 ];
 export var TerminateWorkspacesPoolSession$: StaticOperationSchema = [9, n0, _TWPS,
   0, () => TerminateWorkspacesPoolSessionRequest$, () => TerminateWorkspacesPoolSessionResult$
+];
+export var UpdateAgenticConnectorActivationStatus$: StaticOperationSchema = [9, n0, _UACAS,
+  0, () => UpdateAgenticConnectorActivationStatusRequest$, () => UpdateAgenticConnectorActivationStatusResult$
 ];
 export var UpdateConnectClientAddIn$: StaticOperationSchema = [9, n0, _UCCAI,
   0, () => UpdateConnectClientAddInRequest$, () => UpdateConnectClientAddInResult$

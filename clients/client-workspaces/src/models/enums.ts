@@ -56,6 +56,18 @@ export type AccessPropertyValue = (typeof AccessPropertyValue)[keyof typeof Acce
  * @public
  * @enum
  */
+export const AccountModelStatus = {
+  ASSOCIATED: "ASSOCIATED",
+} as const;
+/**
+ * @public
+ */
+export type AccountModelStatus = (typeof AccountModelStatus)[keyof typeof AccountModelStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const DedicatedTenancySupportResultEnum = {
   DISABLED: "DISABLED",
   ENABLED: "ENABLED",
@@ -136,6 +148,261 @@ export const AGAPreferredProtocolForWorkSpace = {
  */
 export type AGAPreferredProtocolForWorkSpace =
   (typeof AGAPreferredProtocolForWorkSpace)[keyof typeof AGAPreferredProtocolForWorkSpace];
+
+/**
+ * @public
+ * @enum
+ */
+export const ResourceOwnerType = {
+  AMAZON: "AMAZON",
+  SELF: "SELF",
+} as const;
+/**
+ * @public
+ */
+export type ResourceOwnerType = (typeof ResourceOwnerType)[keyof typeof ResourceOwnerType];
+
+/**
+ * @public
+ * @enum
+ */
+export const EnforcedPolicyErrorCode = {
+  POLICY_APPLY_FAILED: "POLICY_APPLY_FAILED",
+} as const;
+/**
+ * @public
+ */
+export type EnforcedPolicyErrorCode = (typeof EnforcedPolicyErrorCode)[keyof typeof EnforcedPolicyErrorCode];
+
+/**
+ * @public
+ * @enum
+ */
+export const EnforcedPolicySyncStatus = {
+  FAILED: "FAILED",
+  IN_SYNC: "IN_SYNC",
+  PENDING_UPDATE: "PENDING_UPDATE",
+} as const;
+/**
+ * @public
+ */
+export type EnforcedPolicySyncStatus = (typeof EnforcedPolicySyncStatus)[keyof typeof EnforcedPolicySyncStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const AgentEnforcedPolicyErrorCode = {
+  NOT_FOUND: "NOT_FOUND",
+} as const;
+/**
+ * @public
+ */
+export type AgentEnforcedPolicyErrorCode =
+  (typeof AgentEnforcedPolicyErrorCode)[keyof typeof AgentEnforcedPolicyErrorCode];
+
+/**
+ * @public
+ * @enum
+ */
+export const AgenticAccountSetupErrorCode = {
+  GATEWAY_FAILED: "GATEWAY_FAILED",
+  INFERENCE_PROVIDER_ACCESS_DENIED: "INFERENCE_PROVIDER_ACCESS_DENIED",
+  INSUFFICIENT_CAPACITY: "INSUFFICIENT_CAPACITY",
+  INTERNAL_ERROR: "INTERNAL_ERROR",
+  ROLE_NOT_ASSUMABLE: "ROLE_NOT_ASSUMABLE",
+  UNKNOWN: "UNKNOWN",
+} as const;
+/**
+ * @public
+ */
+export type AgenticAccountSetupErrorCode =
+  (typeof AgenticAccountSetupErrorCode)[keyof typeof AgenticAccountSetupErrorCode];
+
+/**
+ * @public
+ * @enum
+ */
+export const AgenticAccountSetupStatus = {
+  FAILED: "FAILED",
+  NOT_SET_UP: "NOT_SET_UP",
+  READY: "READY",
+  SETTING_UP: "SETTING_UP",
+  SETUP_FAILED: "SETUP_FAILED",
+  UPDATE_FAILED: "UPDATE_FAILED",
+  UPDATING: "UPDATING",
+} as const;
+/**
+ * @public
+ */
+export type AgenticAccountSetupStatus = (typeof AgenticAccountSetupStatus)[keyof typeof AgenticAccountSetupStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const AgenticConnectorActivationStatus = {
+  ACTIVATED: "ACTIVATED",
+  ACTIVATION_ERROR: "ACTIVATION_ERROR",
+  DEACTIVATED: "DEACTIVATED",
+  DEACTIVATION_ERROR: "DEACTIVATION_ERROR",
+  PENDING: "PENDING",
+  PENDING_DELETE: "PENDING_DELETE",
+} as const;
+/**
+ * @public
+ */
+export type AgenticConnectorActivationStatus =
+  (typeof AgenticConnectorActivationStatus)[keyof typeof AgenticConnectorActivationStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const AgenticConnectorAuthType = {
+  API_KEY: "API_KEY",
+  NONE: "NONE",
+  OAUTH: "OAUTH",
+} as const;
+/**
+ * @public
+ */
+export type AgenticConnectorAuthType = (typeof AgenticConnectorAuthType)[keyof typeof AgenticConnectorAuthType];
+
+/**
+ * @public
+ * @enum
+ */
+export const AgenticConnectorServerType = {
+  HOSTED: "HOSTED",
+  LOCAL: "LOCAL",
+} as const;
+/**
+ * @public
+ */
+export type AgenticConnectorServerType = (typeof AgenticConnectorServerType)[keyof typeof AgenticConnectorServerType];
+
+/**
+ * @public
+ * @enum
+ */
+export const AgenticConnectorErrorCode = {
+  NOT_FOUND: "NOT_FOUND",
+} as const;
+/**
+ * @public
+ */
+export type AgenticConnectorErrorCode = (typeof AgenticConnectorErrorCode)[keyof typeof AgenticConnectorErrorCode];
+
+/**
+ * @public
+ * @enum
+ */
+export const AgenticConnectorTargetActivationStatus = {
+  ACTIVATED: "ACTIVATED",
+  DEACTIVATED: "DEACTIVATED",
+} as const;
+/**
+ * @public
+ */
+export type AgenticConnectorTargetActivationStatus =
+  (typeof AgenticConnectorTargetActivationStatus)[keyof typeof AgenticConnectorTargetActivationStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const AgenticContextType = {
+  SKILL: "SKILL",
+  STEERING: "STEERING",
+  WORKFLOW: "WORKFLOW",
+} as const;
+/**
+ * @public
+ */
+export type AgenticContextType = (typeof AgenticContextType)[keyof typeof AgenticContextType];
+
+/**
+ * @public
+ * @enum
+ */
+export const AgenticContextErrorCode = {
+  NOT_FOUND: "NOT_FOUND",
+} as const;
+/**
+ * @public
+ */
+export type AgenticContextErrorCode = (typeof AgenticContextErrorCode)[keyof typeof AgenticContextErrorCode];
+
+/**
+ * @public
+ * @enum
+ */
+export const AgenticPersonaConfigurationErrorCode = {
+  NOT_FOUND: "NOT_FOUND",
+} as const;
+/**
+ * @public
+ */
+export type AgenticPersonaConfigurationErrorCode =
+  (typeof AgenticPersonaConfigurationErrorCode)[keyof typeof AgenticPersonaConfigurationErrorCode];
+
+/**
+ * @public
+ * @enum
+ */
+export const AgenticRuntimeErrorCode = {
+  AGENT_UNREACHABLE: "AGENT_UNREACHABLE",
+  AGENT_UPDATE_REQUIRED: "AGENT_UPDATE_REQUIRED",
+  BOOT: "BOOT",
+  BOOT_TIMED_OUT: "BOOT_TIMED_OUT",
+  CODING_AGENT_BINARY_CORRUPT: "CODING_AGENT_BINARY_CORRUPT",
+  CODING_AGENT_BINARY_MISSING: "CODING_AGENT_BINARY_MISSING",
+  CONFIG_APPLY_FAILED: "CONFIG_APPLY_FAILED",
+  CREDENTIALS_EXPIRED: "CREDENTIALS_EXPIRED",
+  CREDENTIAL_REFRESH_FAILING: "CREDENTIAL_REFRESH_FAILING",
+  DCV_CHANNEL_UNAVAILABLE: "DCV_CHANNEL_UNAVAILABLE",
+  INSTALL: "INSTALL",
+  PERMISSION_DENIED: "PERMISSION_DENIED",
+  RECONCILE: "RECONCILE",
+  RECONCILE_TIMED_OUT: "RECONCILE_TIMED_OUT",
+  ROLLBACK: "ROLLBACK",
+  SELF_UPDATE: "SELF_UPDATE",
+  SESSION_CAPACITY_EXHAUSTED: "SESSION_CAPACITY_EXHAUSTED",
+  WORKSPACE_NOT_RUNNING: "WORKSPACE_NOT_RUNNING",
+} as const;
+/**
+ * @public
+ */
+export type AgenticRuntimeErrorCode = (typeof AgenticRuntimeErrorCode)[keyof typeof AgenticRuntimeErrorCode];
+
+/**
+ * @public
+ * @enum
+ */
+export const AgenticRuntimeStatus = {
+  AVAILABLE: "AVAILABLE",
+  ERROR: "ERROR",
+  IMPAIRED: "IMPAIRED",
+  PENDING: "PENDING",
+  UNKNOWN: "UNKNOWN",
+} as const;
+/**
+ * @public
+ */
+export type AgenticRuntimeStatus = (typeof AgenticRuntimeStatus)[keyof typeof AgenticRuntimeStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const AgentRuntimeErrorCode = {
+  NOT_FOUND: "NOT_FOUND",
+} as const;
+/**
+ * @public
+ */
+export type AgentRuntimeErrorCode = (typeof AgentRuntimeErrorCode)[keyof typeof AgentRuntimeErrorCode];
 
 /**
  * @public
@@ -256,6 +523,31 @@ export const AuthenticationType = {
  * @public
  */
 export type AuthenticationType = (typeof AuthenticationType)[keyof typeof AuthenticationType];
+
+/**
+ * @public
+ * @enum
+ */
+export const ModelErrorCode = {
+  NOT_FOUND: "NOT_FOUND",
+} as const;
+/**
+ * @public
+ */
+export type ModelErrorCode = (typeof ModelErrorCode)[keyof typeof ModelErrorCode];
+
+/**
+ * @public
+ * @enum
+ */
+export const WorkspaceEnforcedPolicyErrorCode = {
+  NOT_FOUND: "NOT_FOUND",
+} as const;
+/**
+ * @public
+ */
+export type WorkspaceEnforcedPolicyErrorCode =
+  (typeof WorkspaceEnforcedPolicyErrorCode)[keyof typeof WorkspaceEnforcedPolicyErrorCode];
 
 /**
  * @public
@@ -603,6 +895,19 @@ export const StandbyWorkspaceRelationshipType = {
  */
 export type StandbyWorkspaceRelationshipType =
   (typeof StandbyWorkspaceRelationshipType)[keyof typeof StandbyWorkspaceRelationshipType];
+
+/**
+ * @public
+ * @enum
+ */
+export const WorkspaceCategory = {
+  AGENTIC: "AGENTIC",
+  PERSONAL: "PERSONAL",
+} as const;
+/**
+ * @public
+ */
+export type WorkspaceCategory = (typeof WorkspaceCategory)[keyof typeof WorkspaceCategory];
 
 /**
  * @public

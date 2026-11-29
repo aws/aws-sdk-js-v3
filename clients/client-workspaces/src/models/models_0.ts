@@ -3,10 +3,24 @@ import type {
   AccessEndpointType,
   AccessPropertyValue,
   AccountLinkStatusEnum,
+  AccountModelStatus,
   AGAModeForDirectoryEnum,
   AGAModeForWorkSpaceEnum,
   AGAPreferredProtocolForDirectory,
   AGAPreferredProtocolForWorkSpace,
+  AgentEnforcedPolicyErrorCode,
+  AgenticAccountSetupErrorCode,
+  AgenticAccountSetupStatus,
+  AgenticConnectorActivationStatus,
+  AgenticConnectorAuthType,
+  AgenticConnectorErrorCode,
+  AgenticConnectorServerType,
+  AgenticContextErrorCode,
+  AgenticContextType,
+  AgenticPersonaConfigurationErrorCode,
+  AgenticRuntimeErrorCode,
+  AgenticRuntimeStatus,
+  AgentRuntimeErrorCode,
   Application,
   ApplicationAssociatedResourceType,
   ApplicationSettingsStatusEnum,
@@ -26,20 +40,20 @@ import type {
   DataReplication,
   DedicatedTenancyAccountType,
   DedicatedTenancyModificationStateEnum,
-  DedicatedTenancySupportEnum,
   DedicatedTenancySupportResultEnum,
-  DeletableCertificateBasedAuthProperty,
-  DeletableSamlProperty,
   DescribeWorkspaceDirectoriesFilterName,
   DescribeWorkspacesPoolsFilterName,
   DescribeWorkspacesPoolsFilterOperator,
   EndpointEncryptionMode,
+  EnforcedPolicyErrorCode,
+  EnforcedPolicySyncStatus,
   ImageAssociatedResourceType,
   ImageComputeType,
   ImageType,
   ImageValidationMode,
   InternetFallbackProtocol,
   LogUploadEnum,
+  ModelErrorCode,
   ModificationResourceEnum,
   ModificationStateEnum,
   OperatingSystemName,
@@ -49,6 +63,7 @@ import type {
   PoolsRunningMode,
   Protocol,
   ReconnectEnum,
+  ResourceOwnerType,
   RunningMode,
   SamlStatusEnum,
   SessionConnectionState,
@@ -56,7 +71,6 @@ import type {
   StorageConnectorStatusEnum,
   StorageConnectorTypeEnum,
   StreamingExperiencePreferredProtocolEnum,
-  TargetWorkspaceState,
   Tenancy,
   UserIdentityType,
   UserSettingActionEnum,
@@ -65,8 +79,10 @@ import type {
   WorkSpaceApplicationState,
   WorkSpaceAssociatedResourceType,
   WorkspaceBundleState,
+  WorkspaceCategory,
   WorkspaceDirectoryState,
   WorkspaceDirectoryType,
+  WorkspaceEnforcedPolicyErrorCode,
   WorkspaceImageErrorDetailCode,
   WorkspaceImageIngestionProcess,
   WorkspaceImageRequiredTenancy,
@@ -173,6 +189,30 @@ export interface AccessEndpointConfig {
 }
 
 /**
+ * <p>Describes a model on your account's model list.</p>
+ * @public
+ */
+export interface AccountModel {
+  /**
+   * <p>The identifier of the model.</p>
+   * @public
+   */
+  ModelId: string | undefined;
+
+  /**
+   * <p>The name of the model. This field is absent when the model is no longer in the supported model catalog.</p>
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * <p>The status of the model on your account's model list.</p>
+   * @public
+   */
+  Status: AccountModelStatus | undefined;
+}
+
+/**
  * <p>Describes a modification to the configuration of Bring Your Own License (BYOL) for the
  *          specified account. </p>
  * @public
@@ -233,6 +273,1098 @@ export interface ActiveDirectoryConfig {
    * @public
    */
   ServiceAccountSecretArn: string | undefined;
+}
+
+/**
+ * <p>Describes an agent-enforced policy.</p>
+ * @public
+ */
+export interface AgentEnforcedPolicy {
+  /**
+   * <p>The identifier of the agent-enforced policy.</p>
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * <p>The name of the agent-enforced policy.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>Specifies the policy document, in JSON format, that defines the enforced policy. It can be up to 65,536 characters long.</p>
+   * @public
+   */
+  PolicyBody: string | undefined;
+
+  /**
+   * <p>The time when the agent-enforced policy was created.</p>
+   * @public
+   */
+  CreatedAt: Date | undefined;
+
+  /**
+   * <p>The owner of the agent-enforced policy:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>SELF</code> – Your account owns the policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>AMAZON</code> – Amazon owns the policy. You can use it, but you can't change or delete it.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Owner: ResourceOwnerType | undefined;
+}
+
+/**
+ * <p>Describes the agent-enforced policy associated with a WorkSpace, and whether the agent has applied it.</p>
+ * @public
+ */
+export interface AgentEnforcedPolicyAssociation {
+  /**
+   * <p>The identifier of the policy.</p>
+   * @public
+   */
+  PolicyId: string | undefined;
+
+  /**
+   * <p>Whether the policy is applied:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>PENDING_UPDATE</code> – The WorkSpace hasn't confirmed the policy yet.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>IN_SYNC</code> – The policy is applied.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FAILED</code> – The policy isn't applied.</p>
+   *             </li>
+   *          </ul>
+   *          <p>This field isn't returned if the service can't determine the status. Don't treat a missing value as <code>IN_SYNC</code>.</p>
+   * @public
+   */
+  SyncStatus?: EnforcedPolicySyncStatus | undefined;
+
+  /**
+   * <p>The reason that the policy wasn't applied. This field is returned only when <code>SyncStatus</code> is <code>FAILED</code> because of this policy. If <code>SyncStatus</code> is <code>FAILED</code> and this field isn't returned, the failure has another cause.</p>
+   * @public
+   */
+  ErrorCode?: EnforcedPolicyErrorCode | undefined;
+
+  /**
+   * <p>A description of why the policy wasn't applied to the agent. This field is usually returned when <code>ErrorCode</code> is returned.</p>
+   * @public
+   */
+  ErrorMessage?: string | undefined;
+}
+
+/**
+ * <p>Describes an agent-enforced policy that the service couldn't return.</p>
+ * @public
+ */
+export interface AgentEnforcedPolicyError {
+  /**
+   * <p>The identifier of the policy.</p>
+   * @public
+   */
+  PolicyId: string | undefined;
+
+  /**
+   * <p>The reason that the service couldn't return the item. <code>NOT_FOUND</code> indicates that the item doesn't exist or isn't available to your account.</p>
+   * @public
+   */
+  ErrorCode: AgentEnforcedPolicyErrorCode | undefined;
+
+  /**
+   * <p>A description of the error.</p>
+   * @public
+   */
+  Message: string | undefined;
+}
+
+/**
+ * <p>Summary information about an agent-enforced policy in a list.</p>
+ * @public
+ */
+export interface AgentEnforcedPolicyListSummary {
+  /**
+   * <p>The identifier of the agent-enforced policy.</p>
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * <p>The name of the agent-enforced policy.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>The owner of the agent-enforced policy:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>SELF</code> – Your account owns the policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>AMAZON</code> – Amazon owns the policy. You can use it, but you can't change or delete it.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Owner: ResourceOwnerType | undefined;
+}
+
+/**
+ * <p>Summary information about an agent-enforced policy.</p>
+ * @public
+ */
+export interface AgentEnforcedPolicySummary {
+  /**
+   * <p>The identifier of the agent-enforced policy.</p>
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * <p>The name of the agent-enforced policy.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>The time when the agent-enforced policy was created.</p>
+   * @public
+   */
+  CreatedAt: Date | undefined;
+
+  /**
+   * <p>The owner of the agent-enforced policy:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>SELF</code> – Your account owns the policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>AMAZON</code> – Amazon owns the policy. You can use it, but you can't change or delete it.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Owner: ResourceOwnerType | undefined;
+}
+
+/**
+ * <p>Describes the agentic setup of your account in a Region.</p>
+ * @public
+ */
+export interface AgenticAccountSetup {
+  /**
+   * <p>The status of the account setup. The service doesn't currently return <code>FAILED</code>, <code>UPDATING</code>, or <code>UPDATE_FAILED</code>.</p>
+   * @public
+   */
+  Status: AgenticAccountSetupStatus | undefined;
+
+  /**
+   * <p>The reason that the setup failed. This field is returned only when the status is <code>SETUP_FAILED</code>. The service can add values, so make sure that your code handles values that aren't in the list of valid values.</p>
+   * @public
+   */
+  ErrorCode?: AgenticAccountSetupErrorCode | undefined;
+
+  /**
+   * <p>A description of why the setup failed. This field is returned whenever <code>ErrorCode</code> is returned.</p>
+   * @public
+   */
+  ErrorMessage?: string | undefined;
+}
+
+/**
+ * <p>Describes the OAuth settings of an agentic connector.</p>
+ * @public
+ */
+export interface AgenticConnectorOAuthConfig {
+  /**
+   * <p>The OAuth client ID.</p>
+   * @public
+   */
+  ClientId?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that holds the OAuth client secret.</p>
+   * @public
+   */
+  ClientSecretArn?: string | undefined;
+
+  /**
+   * <p>The OAuth scopes to request.</p>
+   * @public
+   */
+  Scopes?: string[] | undefined;
+
+  /**
+   * <p>The OAuth authorization URL.</p>
+   * @public
+   */
+  AuthorizationUrl?: string | undefined;
+
+  /**
+   * <p>The OAuth token URL.</p>
+   * @public
+   */
+  TokenUrl?: string | undefined;
+}
+
+/**
+ * <p>Describes an agentic connector: a Model Context Protocol (MCP) server whose tools the agent on a WorkSpace can use.</p>
+ * @public
+ */
+export interface AgenticConnector {
+  /**
+   * <p>The identifier of the connector.</p>
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * <p>The name of the connector.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>The description of the connector.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>Where the connector's server runs:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>HOSTED</code> – The server is accessed through a URL.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>LOCAL</code> – The server runs on the WorkSpace.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  ServerType: AgenticConnectorServerType | undefined;
+
+  /**
+   * <p>The URL of a hosted connector's server.</p>
+   * @public
+   */
+  Url?: string | undefined;
+
+  /**
+   * <p>The command that starts a local connector's server.</p>
+   * @public
+   */
+  Command?: string | undefined;
+
+  /**
+   * <p>The arguments passed to a local connector's command.</p>
+   * @public
+   */
+  Args?: string[] | undefined;
+
+  /**
+   * <p>How the connector authenticates:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>OAUTH</code> – The connector uses OAuth.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>API_KEY</code> – The connector uses an API key.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>NONE</code> – The connector doesn't require authentication.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  AuthType: AgenticConnectorAuthType | undefined;
+
+  /**
+   * <p>The OAuth settings, when <code>AuthType</code> is <code>OAUTH</code>.</p>
+   * @public
+   */
+  OAuthConfig?: AgenticConnectorOAuthConfig | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that holds the API key, when <code>AuthType</code> is <code>API_KEY</code>. This field is absent when <code>AuthType</code> isn't <code>API_KEY</code>.</p>
+   * @public
+   */
+  ApiKeySecretArn?: string | undefined;
+
+  /**
+   * <p>The connector tools the agent can use. If absent, all tools not in <code>BlockedTools</code> are allowed.</p>
+   * @public
+   */
+  AllowedTools?: string[] | undefined;
+
+  /**
+   * <p>The connector tools the agent can't use.</p>
+   * @public
+   */
+  BlockedTools?: string[] | undefined;
+
+  /**
+   * <p>The creation time of the connector. You might not see this field for every connector.</p>
+   * @public
+   */
+  CreatedAt?: Date | undefined;
+
+  /**
+   * <p>The time when the connector's activation status last changed for your account. Your account doesn't see this field for a connector it has never activated.</p>
+   * @public
+   */
+  UpdatedAt?: Date | undefined;
+
+  /**
+   * <p>The activation status of the connector for your account:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>ACTIVATED</code> – You activated the connector.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DEACTIVATED</code> – You deactivated the connector.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>PENDING</code> – The service is activating the connector.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>PENDING_DELETE</code> – The service is deactivating the connector.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ACTIVATION_ERROR</code> – The service couldn't activate the connector.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DEACTIVATION_ERROR</code> – The service couldn't deactivate the connector.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  ActivationStatus: AgenticConnectorActivationStatus | undefined;
+}
+
+/**
+ * <p>Describes an agentic connector that the service couldn't return.</p>
+ * @public
+ */
+export interface AgenticConnectorError {
+  /**
+   * <p>The identifier of the connector.</p>
+   * @public
+   */
+  AgenticConnectorId: string | undefined;
+
+  /**
+   * <p>The reason that the service couldn't return the item. <code>NOT_FOUND</code> indicates that the item doesn't exist or isn't available to your account.</p>
+   * @public
+   */
+  ErrorCode: AgenticConnectorErrorCode | undefined;
+
+  /**
+   * <p>A description of the error.</p>
+   * @public
+   */
+  Message: string | undefined;
+}
+
+/**
+ * <p>Summary information about an agentic connector.</p>
+ * @public
+ */
+export interface AgenticConnectorSummary {
+  /**
+   * <p>The identifier of the connector.</p>
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * <p>The name of the connector.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>The description of the connector.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>Where the connector's server runs:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>HOSTED</code> – The server is accessed through a URL.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>LOCAL</code> – The server runs on the WorkSpace.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  ServerType: AgenticConnectorServerType | undefined;
+
+  /**
+   * <p>How the connector authenticates:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>OAUTH</code> – The connector uses OAuth.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>API_KEY</code> – The connector uses an API key.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>NONE</code> – The connector doesn't require authentication.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  AuthType: AgenticConnectorAuthType | undefined;
+
+  /**
+   * <p>The activation status of the connector for your account:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>ACTIVATED</code> – You activated the connector.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DEACTIVATED</code> – You deactivated the connector.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>PENDING</code> – The service is activating the connector.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>PENDING_DELETE</code> – The service is deactivating the connector.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ACTIVATION_ERROR</code> – The service couldn't activate the connector.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DEACTIVATION_ERROR</code> – The service couldn't deactivate the connector.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  ActivationStatus: AgenticConnectorActivationStatus | undefined;
+}
+
+/**
+ * <p>Describes an agentic context, including its body.</p>
+ * @public
+ */
+export interface AgenticContext {
+  /**
+   * <p>The identifier of the context.</p>
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * <p>The name of the context.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>The description of the context.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The type of the context. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>STEERING</code> – Guidance that shapes how the agent behaves.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SKILL</code> – A reusable capability that the agent can use.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>WORKFLOW</code> – A multi-step procedure that the agent follows.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  ContextType: AgenticContextType | undefined;
+
+  /**
+   * <p>The name of the Markdown file that the context is written to on the WorkSpace, for example <code>code-review.md</code>.</p>
+   * @public
+   */
+  TargetFilePath: string | undefined;
+
+  /**
+   * <p>The Markdown content of the context.</p>
+   * @public
+   */
+  ContextBody?: string | undefined;
+
+  /**
+   * <p>The size of the context body, in UTF-8 bytes.</p>
+   * @public
+   */
+  ContextBodySizeBytes?: number | undefined;
+
+  /**
+   * <p>The time when the context was created.</p>
+   * @public
+   */
+  CreatedAt: Date | undefined;
+
+  /**
+   * <p>The time when the context was last updated.</p>
+   * @public
+   */
+  UpdatedAt: Date | undefined;
+}
+
+/**
+ * <p>Describes an agentic context that the service couldn't return.</p>
+ * @public
+ */
+export interface AgenticContextError {
+  /**
+   * <p>The identifier of the context.</p>
+   * @public
+   */
+  AgenticContextId: string | undefined;
+
+  /**
+   * <p>The reason that the service couldn't return the item. <code>NOT_FOUND</code> indicates that the item doesn't exist or isn't available to your account.</p>
+   * @public
+   */
+  ErrorCode: AgenticContextErrorCode | undefined;
+
+  /**
+   * <p>A description of the error.</p>
+   * @public
+   */
+  Message: string | undefined;
+}
+
+/**
+ * <p>Describes an agentic context, without its body.</p>
+ * @public
+ */
+export interface AgenticContextMetadata {
+  /**
+   * <p>The identifier of the context.</p>
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * <p>The name of the context.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>The description of the context.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The type of the context. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>STEERING</code> – Guidance that shapes how the agent behaves.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SKILL</code> – A reusable capability that the agent can use.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>WORKFLOW</code> – A multi-step procedure that the agent follows.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  ContextType: AgenticContextType | undefined;
+
+  /**
+   * <p>The name of the Markdown file that the context is written to on the WorkSpace, for example <code>code-review.md</code>.</p>
+   * @public
+   */
+  TargetFilePath: string | undefined;
+
+  /**
+   * <p>The size of the context body, in UTF-8 bytes.</p>
+   * @public
+   */
+  ContextBodySizeBytes?: number | undefined;
+
+  /**
+   * <p>The time when the context was created.</p>
+   * @public
+   */
+  CreatedAt: Date | undefined;
+
+  /**
+   * <p>The time when the context was last updated.</p>
+   * @public
+   */
+  UpdatedAt: Date | undefined;
+}
+
+/**
+ * <p>Summary information about an agentic context.</p>
+ * @public
+ */
+export interface AgenticContextSummary {
+  /**
+   * <p>The identifier of the context.</p>
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * <p>The name of the context.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>The description of the context.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The type of the context. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>STEERING</code> – Guidance that shapes how the agent behaves.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SKILL</code> – A reusable capability that the agent can use.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>WORKFLOW</code> – A multi-step procedure that the agent follows.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  ContextType: AgenticContextType | undefined;
+}
+
+/**
+ * <p>Describes an agentic persona configuration, which is a template of models, connectors, contexts, and enforced policies. When you create a WorkSpace with a persona configuration, the WorkSpace receives a copy of its settings.</p>
+ * @public
+ */
+export interface AgenticPersonaConfiguration {
+  /**
+   * <p>The identifier of the persona configuration.</p>
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * <p>The name of the persona configuration.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>The description of the persona configuration.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The identifier of the agent runtime.</p>
+   * @public
+   */
+  AgentRuntimeId: string | undefined;
+
+  /**
+   * <p>The identifiers of the models.</p>
+   * @public
+   */
+  ModelIds: string[] | undefined;
+
+  /**
+   * <p>The identifiers of the connectors.</p>
+   * @public
+   */
+  AgenticConnectorIds?: string[] | undefined;
+
+  /**
+   * <p>The identifiers of the contexts.</p>
+   * @public
+   */
+  AgenticContextIds?: string[] | undefined;
+
+  /**
+   * <p>The time when the persona configuration was created.</p>
+   * @public
+   */
+  CreatedAt: Date | undefined;
+
+  /**
+   * <p>The identifier of the WorkSpace-enforced policy.</p>
+   * @public
+   */
+  WorkspaceEnforcedPolicyId?: string | undefined;
+
+  /**
+   * <p>The identifier of the agent-enforced policy.</p>
+   * @public
+   */
+  AgentEnforcedPolicyId?: string | undefined;
+}
+
+/**
+ * <p>Describes an agentic persona configuration that the service couldn't return.</p>
+ * @public
+ */
+export interface AgenticPersonaConfigurationError {
+  /**
+   * <p>The identifier of the persona configuration.</p>
+   * @public
+   */
+  AgenticPersonaConfigurationId: string | undefined;
+
+  /**
+   * <p>The reason that the service couldn't return the item. <code>NOT_FOUND</code> indicates that the item doesn't exist or isn't available to your account.</p>
+   * @public
+   */
+  ErrorCode: AgenticPersonaConfigurationErrorCode | undefined;
+
+  /**
+   * <p>A description of the error.</p>
+   * @public
+   */
+  Message: string | undefined;
+}
+
+/**
+ * <p>Summary information about an agentic persona configuration.</p>
+ * @public
+ */
+export interface AgenticPersonaConfigurationSummary {
+  /**
+   * <p>The identifier of the persona configuration.</p>
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * <p>The name of the persona configuration.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>The description of the persona configuration.</p>
+   * @public
+   */
+  Description?: string | undefined;
+}
+
+/**
+ * <p>Describes the current health of the agent on a WorkSpace, as the agent reports it.</p>
+ * @public
+ */
+export interface AgenticRuntimeState {
+  /**
+   * <p>The health of the agent. <code>UNKNOWN</code> indicates that the service couldn't determine the agent's health, for example, because the WorkSpace isn't running.</p>
+   * @public
+   */
+  Status: AgenticRuntimeStatus | undefined;
+
+  /**
+   * <p>The check or operation that set the agent's health status. This field isn't returned when the health status is <code>AVAILABLE</code>, and might not be returned for other statuses. The service can add values, so make sure that your code handles values that aren't in the list of valid values.</p>
+   * @public
+   */
+  ErrorCode?: AgenticRuntimeErrorCode | undefined;
+
+  /**
+   * <p>A description of the agent's health status. This field isn't returned when the health status is <code>AVAILABLE</code>. It's returned for every other status, even when <code>ErrorCode</code> isn't returned.</p>
+   * @public
+   */
+  ErrorMessage?: string | undefined;
+}
+
+/**
+ * <p>Describes the agent runtime of a WorkSpace.</p>
+ * @public
+ */
+export interface WorkspaceAgentRuntime {
+  /**
+   * <p>The identifier of the agent runtime.</p>
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * <p>The name of the agent runtime.</p>
+   * @public
+   */
+  Name: string | undefined;
+}
+
+/**
+ * <p>Describes an agentic connector associated with a WorkSpace.</p>
+ * @public
+ */
+export interface WorkspaceAgenticConnector {
+  /**
+   * <p>The identifier of the connector.</p>
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * <p>The name of the connector.</p>
+   * @public
+   */
+  Name: string | undefined;
+}
+
+/**
+ * <p>Describes an agentic context associated with a WorkSpace.</p>
+ * @public
+ */
+export interface WorkspaceAgenticContext {
+  /**
+   * <p>The identifier of the context.</p>
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * <p>The name of the context.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>The type of the context. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>STEERING</code> – Guidance that shapes how the agent behaves.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SKILL</code> – A reusable capability that the agent can use.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>WORKFLOW</code> – A multi-step procedure that the agent follows.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  ContextType: AgenticContextType | undefined;
+
+  /**
+   * <p>The name of the Markdown file that the context is written to on the WorkSpace.</p>
+   * @public
+   */
+  FileName: string | undefined;
+}
+
+/**
+ * <p>Describes a model associated with a WorkSpace.</p>
+ * @public
+ */
+export interface WorkspaceModel {
+  /**
+   * <p>The identifier of the model.</p>
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * <p>The name of the model.</p>
+   * @public
+   */
+  Name: string | undefined;
+}
+
+/**
+ * <p>Describes the WorkSpace-enforced policy associated with a WorkSpace, and whether the WorkSpace has applied it.</p>
+ * @public
+ */
+export interface WorkspaceEnforcedPolicyAssociation {
+  /**
+   * <p>The identifier of the policy.</p>
+   * @public
+   */
+  PolicyId: string | undefined;
+
+  /**
+   * <p>Whether the policy is applied:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>PENDING_UPDATE</code> – The WorkSpace hasn't confirmed the policy yet.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>IN_SYNC</code> – The policy is applied.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FAILED</code> – The policy isn't applied.</p>
+   *             </li>
+   *          </ul>
+   *          <p>This field isn't returned if the service can't determine the status. Don't treat a missing value as <code>IN_SYNC</code>.</p>
+   * @public
+   */
+  SyncStatus?: EnforcedPolicySyncStatus | undefined;
+
+  /**
+   * <p>The reason that the policy wasn't applied. This field is returned only when <code>SyncStatus</code> is <code>FAILED</code> because of this policy. If <code>SyncStatus</code> is <code>FAILED</code> and this field isn't returned, the failure has another cause.</p>
+   * @public
+   */
+  ErrorCode?: EnforcedPolicyErrorCode | undefined;
+
+  /**
+   * <p>A description of why the policy wasn't applied to the WorkSpace. This field is usually returned when <code>ErrorCode</code> is returned.</p>
+   * @public
+   */
+  ErrorMessage?: string | undefined;
+}
+
+/**
+ * <p>Describes the agentic configuration of a WorkSpace.</p>
+ * @public
+ */
+export interface AgenticWorkspaceConfiguration {
+  /**
+   * <p>The models associated with the WorkSpace.</p>
+   * @public
+   */
+  Models: WorkspaceModel[] | undefined;
+
+  /**
+   * <p>The agent runtime of the WorkSpace.</p>
+   * @public
+   */
+  AgentRuntime: WorkspaceAgentRuntime | undefined;
+
+  /**
+   * <p>The connectors associated with the WorkSpace.</p>
+   * @public
+   */
+  Connectors?: WorkspaceAgenticConnector[] | undefined;
+
+  /**
+   * <p>The contexts associated with the WorkSpace.</p>
+   * @public
+   */
+  Contexts?: WorkspaceAgenticContext[] | undefined;
+
+  /**
+   * <p>The WorkSpace-enforced policy associated with the WorkSpace. This field is absent if none is associated.</p>
+   * @public
+   */
+  WorkspaceEnforcedPolicy?: WorkspaceEnforcedPolicyAssociation | undefined;
+
+  /**
+   * <p>The agent-enforced policy associated with the WorkSpace. This field is absent if none is associated.</p>
+   * @public
+   */
+  AgentEnforcedPolicy?: AgentEnforcedPolicyAssociation | undefined;
+
+  /**
+   * <p>The health of the agent on the WorkSpace. This field isn't returned if the service can't get the agent's health.</p>
+   * @public
+   */
+  AgenticRuntimeState?: AgenticRuntimeState | undefined;
+}
+
+/**
+ * <p>Describes an agent runtime.</p>
+ * @public
+ */
+export interface AgentRuntime {
+  /**
+   * <p>The identifier of the agent runtime.</p>
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * <p>The name of the agent runtime.</p>
+   * @public
+   */
+  Name: string | undefined;
+}
+
+/**
+ * <p>Describes an agent runtime that the service couldn't return.</p>
+ * @public
+ */
+export interface AgentRuntimeError {
+  /**
+   * <p>The identifier of the agent runtime.</p>
+   * @public
+   */
+  AgentRuntimeId: string | undefined;
+
+  /**
+   * <p>The reason that the service couldn't return the item. <code>NOT_FOUND</code> indicates that the item doesn't exist or isn't available to your account.</p>
+   * @public
+   */
+  ErrorCode: AgentRuntimeErrorCode | undefined;
+
+  /**
+   * <p>A description of the error.</p>
+   * @public
+   */
+  Message: string | undefined;
 }
 
 /**
@@ -350,6 +1482,44 @@ export interface ApplicationSettingsResponse {
 /**
  * @public
  */
+export interface AssociateAccountModelsRequest {
+  /**
+   * <p>The identifiers of the models to add to your account's model list.</p>
+   * @public
+   */
+  ModelIds: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface AssociateAccountModelsResult {}
+
+/**
+ * @public
+ */
+export interface AssociateAgentEnforcedPolicyRequest {
+  /**
+   * <p>The identifier of the WorkSpace.</p>
+   * @public
+   */
+  WorkspaceId: string | undefined;
+
+  /**
+   * <p>The identifier of the policy.</p>
+   * @public
+   */
+  PolicyId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface AssociateAgentEnforcedPolicyResult {}
+
+/**
+ * @public
+ */
 export interface AssociateConnectionAliasRequest {
   /**
    * <p>The identifier of the connection alias.</p>
@@ -397,6 +1567,50 @@ export interface AssociateIpGroupsRequest {
  * @public
  */
 export interface AssociateIpGroupsResult {}
+
+/**
+ * @public
+ */
+export interface AssociateWorkspaceAgenticConnectorsRequest {
+  /**
+   * <p>The identifier of the WorkSpace.</p>
+   * @public
+   */
+  WorkspaceId: string | undefined;
+
+  /**
+   * <p>The identifiers of the connectors to associate.</p>
+   * @public
+   */
+  AgenticConnectorIds: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface AssociateWorkspaceAgenticConnectorsResult {}
+
+/**
+ * @public
+ */
+export interface AssociateWorkspaceAgenticContextsRequest {
+  /**
+   * <p>The identifier of the WorkSpace.</p>
+   * @public
+   */
+  WorkspaceId: string | undefined;
+
+  /**
+   * <p>The identifiers of the contexts to associate.</p>
+   * @public
+   */
+  AgenticContextIds: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface AssociateWorkspaceAgenticContextsResult {}
 
 /**
  * @public
@@ -475,6 +1689,50 @@ export interface AssociateWorkspaceApplicationResult {
 }
 
 /**
+ * @public
+ */
+export interface AssociateWorkspaceEnforcedPolicyRequest {
+  /**
+   * <p>The identifier of the WorkSpace.</p>
+   * @public
+   */
+  WorkspaceId: string | undefined;
+
+  /**
+   * <p>The identifier of the policy.</p>
+   * @public
+   */
+  PolicyId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface AssociateWorkspaceEnforcedPolicyResult {}
+
+/**
+ * @public
+ */
+export interface AssociateWorkspaceModelsRequest {
+  /**
+   * <p>The identifier of the WorkSpace.</p>
+   * @public
+   */
+  WorkspaceId: string | undefined;
+
+  /**
+   * <p>The identifiers of the models to associate.</p>
+   * @public
+   */
+  ModelIds: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface AssociateWorkspaceModelsResult {}
+
+/**
  * <p>Describes a rule for an IP access control group.</p>
  * @public
  */
@@ -513,6 +1771,314 @@ export interface AuthorizeIpRulesRequest {
  * @public
  */
 export interface AuthorizeIpRulesResult {}
+
+/**
+ * @public
+ */
+export interface BatchGetAgentEnforcedPolicyRequest {
+  /**
+   * <p>The identifiers of the policies to describe. If you specify an identifier more than once, the response includes it only once.</p>
+   * @public
+   */
+  PolicyIds: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface BatchGetAgentEnforcedPolicyResult {
+  /**
+   * <p>The policies.</p>
+   * @public
+   */
+  Policies: AgentEnforcedPolicy[] | undefined;
+
+  /**
+   * <p>The identifiers that the service couldn't return, with the reason for each.</p>
+   * @public
+   */
+  Errors: AgentEnforcedPolicyError[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface BatchGetAgenticConnectorRequest {
+  /**
+   * <p>The identifiers of the connectors to describe. If you specify an identifier more than once, the response includes it only once.</p>
+   * @public
+   */
+  AgenticConnectorIds: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface BatchGetAgenticConnectorResult {
+  /**
+   * <p>The connectors.</p>
+   * @public
+   */
+  Connectors: AgenticConnector[] | undefined;
+
+  /**
+   * <p>The identifiers that the service couldn't return, with the reason for each.</p>
+   * @public
+   */
+  Errors: AgenticConnectorError[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface BatchGetAgenticContextMetadataRequest {
+  /**
+   * <p>The identifiers of the contexts to describe. If you specify an identifier more than once, the response includes it only once.</p>
+   * @public
+   */
+  AgenticContextIds: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface BatchGetAgenticContextMetadataResult {
+  /**
+   * <p>The agentic context metadata.</p>
+   * @public
+   */
+  AgenticContextMetadata: AgenticContextMetadata[] | undefined;
+
+  /**
+   * <p>The identifiers that the service couldn't return, with the reason for each.</p>
+   * @public
+   */
+  Errors: AgenticContextError[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface BatchGetAgenticPersonaConfigurationRequest {
+  /**
+   * <p>The identifiers of the persona configurations to describe. If you specify an identifier more than once, the response includes it only once.</p>
+   * @public
+   */
+  AgenticPersonaConfigurationIds: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface BatchGetAgenticPersonaConfigurationResult {
+  /**
+   * <p>The agentic persona configurations.</p>
+   * @public
+   */
+  AgenticPersonaConfigurations: AgenticPersonaConfiguration[] | undefined;
+
+  /**
+   * <p>The identifiers that the service couldn't return, with the reason for each.</p>
+   * @public
+   */
+  Errors: AgenticPersonaConfigurationError[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface BatchGetAgentRuntimeRequest {
+  /**
+   * <p>The identifiers of the agent runtimes to describe. If you specify an identifier more than once, the response includes it only once.</p>
+   * @public
+   */
+  AgentRuntimeIds: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface BatchGetAgentRuntimeResult {
+  /**
+   * <p>The agent runtimes.</p>
+   * @public
+   */
+  AgentRuntimes: AgentRuntime[] | undefined;
+
+  /**
+   * <p>The identifiers that the service couldn't return, with the reason for each.</p>
+   * @public
+   */
+  Errors: AgentRuntimeError[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface BatchGetModelRequest {
+  /**
+   * <p>The identifiers of the models to describe. If you specify an identifier more than once, the response includes it only once.</p>
+   * @public
+   */
+  ModelIds: string[] | undefined;
+}
+
+/**
+ * <p>Describes a model that the service couldn't return.</p>
+ * @public
+ */
+export interface ModelError {
+  /**
+   * <p>The identifier of the model.</p>
+   * @public
+   */
+  ModelId: string | undefined;
+
+  /**
+   * <p>The reason that the service couldn't return the item. <code>NOT_FOUND</code> indicates that the item doesn't exist or isn't available to your account.</p>
+   * @public
+   */
+  ErrorCode: ModelErrorCode | undefined;
+
+  /**
+   * <p>A description of the error.</p>
+   * @public
+   */
+  Message: string | undefined;
+}
+
+/**
+ * <p>Describes a model from the supported model catalog.</p>
+ * @public
+ */
+export interface Model {
+  /**
+   * <p>The identifier of the model.</p>
+   * @public
+   */
+  ModelId: string | undefined;
+
+  /**
+   * <p>The name of the model.</p>
+   * @public
+   */
+  Name: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface BatchGetModelResult {
+  /**
+   * <p>The models.</p>
+   * @public
+   */
+  Models: Model[] | undefined;
+
+  /**
+   * <p>The identifiers that the service couldn't return, with the reason for each.</p>
+   * @public
+   */
+  Errors: ModelError[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface BatchGetWorkspaceEnforcedPolicyRequest {
+  /**
+   * <p>The identifiers of the policies to describe. If you specify an identifier more than once, the response includes it only once.</p>
+   * @public
+   */
+  PolicyIds: string[] | undefined;
+}
+
+/**
+ * <p>Describes a WorkSpace-enforced policy that the service couldn't return.</p>
+ * @public
+ */
+export interface WorkspaceEnforcedPolicyError {
+  /**
+   * <p>The identifier of the policy.</p>
+   * @public
+   */
+  PolicyId: string | undefined;
+
+  /**
+   * <p>The reason that the service couldn't return the item. <code>NOT_FOUND</code> indicates that the item doesn't exist or isn't available to your account.</p>
+   * @public
+   */
+  ErrorCode: WorkspaceEnforcedPolicyErrorCode | undefined;
+
+  /**
+   * <p>A description of the error.</p>
+   * @public
+   */
+  Message: string | undefined;
+}
+
+/**
+ * <p>Describes a WorkSpace-enforced policy.</p>
+ * @public
+ */
+export interface WorkspaceEnforcedPolicy {
+  /**
+   * <p>The identifier of the WorkSpace-enforced policy.</p>
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * <p>The name of the WorkSpace-enforced policy.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>Specifies the policy document, in JSON format, that defines the enforced policy. It can be up to 65,536 characters long.</p>
+   * @public
+   */
+  PolicyBody: string | undefined;
+
+  /**
+   * <p>The time when the WorkSpace-enforced policy was created.</p>
+   * @public
+   */
+  CreatedAt: Date | undefined;
+
+  /**
+   * <p>The owner of the WorkSpace-enforced policy:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>SELF</code> – Your account owns the policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>AMAZON</code> – Amazon owns the policy. You can use it, but you can't change or delete it.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Owner: ResourceOwnerType | undefined;
+}
+
+/**
+ * @public
+ */
+export interface BatchGetWorkspaceEnforcedPolicyResult {
+  /**
+   * <p>The policies.</p>
+   * @public
+   */
+  Policies: WorkspaceEnforcedPolicy[] | undefined;
+
+  /**
+   * <p>The identifiers that the service couldn't return, with the reason for each.</p>
+   * @public
+   */
+  Errors: WorkspaceEnforcedPolicyError[] | undefined;
+}
 
 /**
  * <p>Describes the compute type of the bundle.</p>
@@ -1015,6 +2581,191 @@ export interface CreateAccountLinkInvitationResult {
 /**
  * @public
  */
+export interface CreateAgentEnforcedPolicyRequest {
+  /**
+   * <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request with the same parameters, the service returns the result of that request and doesn't create another agent-enforced policy.</p>
+   *          <p>If you reuse the token with different parameters, the operation returns <code>ValidationException</code>. If you deleted the policy created with this token, the operation returns <code>ConflictException</code>.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+
+  /**
+   * <p>The name of the agent-enforced policy.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>Specifies the policy document, in JSON format, that defines the enforced policy. It can be up to 65,536 characters long and can't contain control characters other than tab, line feed, and carriage return.</p>
+   * @public
+   */
+  PolicyBody: string | undefined;
+
+  /**
+   * <p>The tags to add to the agent-enforced policy. Each tag key can appear only once.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateAgentEnforcedPolicyResult {
+  /**
+   * <p>Summary information about the new policy. The response doesn't include the policy document.</p>
+   * @public
+   */
+  PolicySummary: AgentEnforcedPolicySummary | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateAgenticContextRequest {
+  /**
+   * <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request with the same parameters, the service returns the result of that request and doesn't create another context.</p>
+   *          <p>If you reuse the token with different parameters, the operation returns <code>ValidationException</code>. If you deleted the context created with this token, the operation returns <code>ResourceNotFoundException</code>.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+
+  /**
+   * <p>The name of the context.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>The description of the context.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The type of the context. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>STEERING</code> – Guidance that shapes how the agent behaves.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SKILL</code> – A reusable capability that the agent can use.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>WORKFLOW</code> – A multi-step procedure that the agent follows.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  ContextType: AgenticContextType | undefined;
+
+  /**
+   * <p>The name of the Markdown file that the context is written to on the WorkSpace, for example <code>code-review.md</code>. This is a file name, not a path. It can contain letters, digits, periods (.), underscores (_), and hyphens (-), can be 1–255 characters long, and can't be <code>.</code> or <code>..</code>.</p>
+   * @public
+   */
+  TargetFilePath: string | undefined;
+
+  /**
+   * <p>The Markdown content of the context, up to 1 MiB of UTF-8 text. Currently, you must specify this field.</p>
+   * @public
+   */
+  ContextBody?: string | undefined;
+
+  /**
+   * <p>The tags to add to the context. Each tag key can appear only once.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateAgenticContextResult {
+  /**
+   * <p>The identifier of the context.</p>
+   * @public
+   */
+  AgenticContextId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateAgenticPersonaConfigurationRequest {
+  /**
+   * <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request with the same parameters, the service returns the result of that request and doesn't create another persona configuration.</p>
+   *          <p>If you reuse the token with different parameters, the operation returns <code>ValidationException</code>. If you deleted the persona configuration created with this token, the operation returns <code>ResourceNotFoundException</code>.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+
+  /**
+   * <p>The name of the persona configuration.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>The description of the persona configuration.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The identifiers of the models that WorkSpaces created with this configuration can use. Specify 1–25 models. The models must be on your account's model list.</p>
+   * @public
+   */
+  ModelIds: string[] | undefined;
+
+  /**
+   * <p>The identifiers of the connectors to add to WorkSpaces created with this configuration. The connectors must be activated for your account.</p>
+   * @public
+   */
+  AgenticConnectorIds?: string[] | undefined;
+
+  /**
+   * <p>The identifiers of the contexts to add to WorkSpaces created with this configuration.</p>
+   * @public
+   */
+  AgenticContextIds?: string[] | undefined;
+
+  /**
+   * <p>The identifier of the WorkSpace-enforced policy to apply to WorkSpaces created with this configuration.</p>
+   * @public
+   */
+  WorkspaceEnforcedPolicyId?: string | undefined;
+
+  /**
+   * <p>The identifier of the agent-enforced policy to apply to WorkSpaces created with this configuration.</p>
+   * @public
+   */
+  AgentEnforcedPolicyId?: string | undefined;
+
+  /**
+   * <p>The tags to add to the persona configuration.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateAgenticPersonaConfigurationResult {
+  /**
+   * <p>The identifier of the persona configuration.</p>
+   * @public
+   */
+  AgenticPersonaConfigurationId: string | undefined;
+}
+
+/**
+ * @public
+ */
 export interface CreateConnectClientAddInRequest {
   /**
    * <p>The directory identifier for which to configure the client add-in.</p>
@@ -1255,8 +3006,9 @@ export interface CreateStandbyWorkspacesResult {
 export interface CreateTagsRequest {
   /**
    * <p>The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces,
-   *          registered directories, images, custom bundles, IP access control groups, and connection
-   *          aliases.</p>
+   *          registered directories, images, custom bundles, IP access control groups, connection
+   *          aliases, agentic persona configurations, agentic contexts (Markdown content files for
+   *          agents), WorkSpace-enforced policies, and agent-enforced policies.</p>
    * @public
    */
   ResourceId: string | undefined;
@@ -1378,6 +3130,87 @@ export interface CreateWorkspaceBundleResult {
    * @public
    */
   WorkspaceBundle?: WorkspaceBundle | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateWorkspaceEnforcedPolicyRequest {
+  /**
+   * <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request with the same parameters, the service returns the result of that request and doesn't create another WorkSpace-enforced policy.</p>
+   *          <p>If you reuse the token with different parameters, the operation returns <code>ValidationException</code>. If you deleted the policy created with this token, the operation returns <code>ConflictException</code>.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+
+  /**
+   * <p>The name of the WorkSpace-enforced policy.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>Specifies the policy document, in JSON format, that defines the enforced policy. It can be up to 65,536 characters long and can't contain control characters other than tab, line feed, and carriage return.</p>
+   * @public
+   */
+  PolicyBody: string | undefined;
+
+  /**
+   * <p>The tags to add to the WorkSpace-enforced policy. Each tag key can appear only once.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * <p>Summary information about a WorkSpace-enforced policy.</p>
+ * @public
+ */
+export interface WorkspaceEnforcedPolicySummary {
+  /**
+   * <p>The identifier of the WorkSpace-enforced policy.</p>
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * <p>The name of the WorkSpace-enforced policy.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>The time when the WorkSpace-enforced policy was created.</p>
+   * @public
+   */
+  CreatedAt: Date | undefined;
+
+  /**
+   * <p>The owner of the WorkSpace-enforced policy:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>SELF</code> – Your account owns the policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>AMAZON</code> – Amazon owns the policy. You can use it, but you can't change or delete it.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Owner: ResourceOwnerType | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateWorkspaceEnforcedPolicyResult {
+  /**
+   * <p>Summary information about the new policy. The response doesn't include the policy document.</p>
+   * @public
+   */
+  PolicySummary: WorkspaceEnforcedPolicySummary | undefined;
 }
 
 /**
@@ -1666,6 +3499,30 @@ export interface WorkspaceRequest {
    * @public
    */
   Ipv6Address?: string | undefined;
+
+  /**
+   * <p>The identifier of the agentic persona configuration to apply when you create the WorkSpace. If you omit this field, the service creates the WorkSpace without a persona configuration.</p>
+   *          <p>The persona configuration must be in your account, and your account must have its agentic models set up. The models in the persona configuration must be allowed for your account, and its connectors must be activated.</p>
+   *          <p>The bundle must meet all of these requirements:</p>
+   *          <ul>
+   *             <li>
+   *                <p>It runs Windows Server 2025.</p>
+   *             </li>
+   *             <li>
+   *                <p>It uses the DCV (formerly WSP) protocol.</p>
+   *             </li>
+   *             <li>
+   *                <p>It isn't a Bring Your Own License or Bring Your Own Protocol bundle.</p>
+   *             </li>
+   *             <li>
+   *                <p>It doesn't use the Value, Standard, or Performance compute type.</p>
+   *             </li>
+   *          </ul>
+   *          <p>If the persona configuration isn't found or your account can't use it, the request is listed in <code>FailedRequests</code> with the error code <code>AgenticWorkspaceInvalidPersona</code>, and the WorkSpace isn't created. An unsupported bundle is also listed in <code>FailedRequests</code>, and the WorkSpace isn't created.</p>
+   *          <p>A WorkSpace that you create with a persona configuration has the <code>AGENTIC</code> category. If you delete the persona configuration before the WorkSpace is provisioned, the WorkSpace goes to the <code>ERROR</code> state with the error code <code>AgenticConfiguration.PersonaNotFound</code>.</p>
+   * @public
+   */
+  AgenticPersonaConfigurationId?: string | undefined;
 }
 
 /**
@@ -2003,6 +3860,12 @@ export interface Workspace {
    * @public
    */
   StandbyWorkspacesProperties?: StandbyWorkspacesProperties[] | undefined;
+
+  /**
+   * <p>The category of the WorkSpace: <code>PERSONAL</code> or <code>AGENTIC</code>.</p>
+   * @public
+   */
+  WorkspaceCategory?: WorkspaceCategory | undefined;
 }
 
 /**
@@ -2476,6 +4339,54 @@ export interface DeleteAccountLinkInvitationResult {
 /**
  * @public
  */
+export interface DeleteAgentEnforcedPolicyRequest {
+  /**
+   * <p>The identifier of the policy.</p>
+   * @public
+   */
+  PolicyId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteAgentEnforcedPolicyResult {}
+
+/**
+ * @public
+ */
+export interface DeleteAgenticContextRequest {
+  /**
+   * <p>The identifier of the context.</p>
+   * @public
+   */
+  AgenticContextId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteAgenticContextResult {}
+
+/**
+ * @public
+ */
+export interface DeleteAgenticPersonaConfigurationRequest {
+  /**
+   * <p>The identifier of the persona configuration.</p>
+   * @public
+   */
+  AgenticPersonaConfigurationId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteAgenticPersonaConfigurationResult {}
+
+/**
+ * @public
+ */
 export interface DeleteClientBrandingRequest {
   /**
    * <p>The directory identifier of the WorkSpace for which you want to delete client
@@ -2556,8 +4467,9 @@ export interface DeleteIpGroupResult {}
 export interface DeleteTagsRequest {
   /**
    * <p>The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces,
-   *          registered directories, images, custom bundles, IP access control groups, and connection
-   *          aliases.</p>
+   *          registered directories, images, custom bundles, IP access control groups, connection
+   *          aliases, agentic persona configurations, agentic contexts (Markdown content files for
+   *          agents), WorkSpace-enforced policies, and agent-enforced policies.</p>
    * @public
    */
   ResourceId: string | undefined;
@@ -2589,6 +4501,22 @@ export interface DeleteWorkspaceBundleRequest {
  * @public
  */
 export interface DeleteWorkspaceBundleResult {}
+
+/**
+ * @public
+ */
+export interface DeleteWorkspaceEnforcedPolicyRequest {
+  /**
+   * <p>The identifier of the policy.</p>
+   * @public
+   */
+  PolicyId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteWorkspaceEnforcedPolicyResult {}
 
 /**
  * @public
@@ -3541,8 +5469,9 @@ export interface DescribeIpGroupsResult {
 export interface DescribeTagsRequest {
   /**
    * <p>The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces,
-   *          registered directories, images, custom bundles, IP access control groups, and connection
-   *          aliases.</p>
+   *          registered directories, images, custom bundles, IP access control groups, connection
+   *          aliases, agentic persona configurations, agentic contexts (Markdown content files for
+   *          agents), WorkSpace-enforced policies, and agent-enforced policies.</p>
    * @public
    */
   ResourceId: string | undefined;
@@ -4824,6 +6753,22 @@ export interface DescribeWorkspacesPoolSessionsResult {
 /**
  * @public
  */
+export interface DisassociateAccountModelsRequest {
+  /**
+   * <p>The identifiers of the models to remove from your account's model list.</p>
+   * @public
+   */
+  ModelIds: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisassociateAccountModelsResult {}
+
+/**
+ * @public
+ */
 export interface DisassociateConnectionAliasRequest {
   /**
    * <p>The identifier of the connection alias to disassociate.</p>
@@ -4862,6 +6807,50 @@ export interface DisassociateIpGroupsResult {}
 /**
  * @public
  */
+export interface DisassociateWorkspaceAgenticConnectorsRequest {
+  /**
+   * <p>The identifier of the WorkSpace.</p>
+   * @public
+   */
+  WorkspaceId: string | undefined;
+
+  /**
+   * <p>The identifiers of the connectors to disassociate.</p>
+   * @public
+   */
+  AgenticConnectorIds: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisassociateWorkspaceAgenticConnectorsResult {}
+
+/**
+ * @public
+ */
+export interface DisassociateWorkspaceAgenticContextsRequest {
+  /**
+   * <p>The identifier of the WorkSpace.</p>
+   * @public
+   */
+  WorkspaceId: string | undefined;
+
+  /**
+   * <p>The identifiers of the contexts to disassociate.</p>
+   * @public
+   */
+  AgenticContextIds: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisassociateWorkspaceAgenticContextsResult {}
+
+/**
+ * @public
+ */
 export interface DisassociateWorkspaceApplicationRequest {
   /**
    * <p>The identifier of the WorkSpace.</p>
@@ -4886,6 +6875,28 @@ export interface DisassociateWorkspaceApplicationResult {
    */
   Association?: WorkspaceResourceAssociation | undefined;
 }
+
+/**
+ * @public
+ */
+export interface DisassociateWorkspaceModelsRequest {
+  /**
+   * <p>The identifier of the WorkSpace.</p>
+   * @public
+   */
+  WorkspaceId: string | undefined;
+
+  /**
+   * <p>The identifiers of the models to disassociate.</p>
+   * @public
+   */
+  ModelIds: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisassociateWorkspaceModelsResult {}
 
 /**
  * <p>Describes a WorkSpace that could not be rebooted. (<a>RebootWorkspaces</a>),
@@ -4939,6 +6950,66 @@ export interface GetAccountLinkResult {
    * @public
    */
   AccountLink?: AccountLink | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetAgenticAccountSetupRequest {}
+
+/**
+ * @public
+ */
+export interface GetAgenticAccountSetupResult {
+  /**
+   * <p>The agentic account setup.</p>
+   * @public
+   */
+  AgenticAccountSetup: AgenticAccountSetup | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetAgenticContextRequest {
+  /**
+   * <p>The identifier of the context.</p>
+   * @public
+   */
+  AgenticContextId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetAgenticContextResult {
+  /**
+   * <p>The agentic context.</p>
+   * @public
+   */
+  AgenticContext: AgenticContext | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetAgenticWorkspaceConfigurationRequest {
+  /**
+   * <p>The identifier of the WorkSpace.</p>
+   * @public
+   */
+  WorkspaceId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetAgenticWorkspaceConfigurationResult {
+  /**
+   * <p>The agentic configuration of the WorkSpace.</p>
+   * @public
+   */
+  AgenticWorkspaceConfiguration: AgenticWorkspaceConfiguration | undefined;
 }
 
 /**
@@ -5331,6 +7402,194 @@ export interface ListAccountLinksResult {
 /**
  * @public
  */
+export interface ListAccountModelsRequest {
+  /**
+   * <p>The maximum number of items to return. Valid range: 1–100.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListAccountModelsResult {
+  /**
+   * <p>The models.</p>
+   * @public
+   */
+  Models: AccountModel[] | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results, or null if there are no more results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListAgentEnforcedPoliciesRequest {
+  /**
+   * <p>If you specify this field, the operation returns only policies with this owner: <code>SELF</code> or <code>AMAZON</code>. Omit it to return both.</p>
+   * @public
+   */
+  Owner?: ResourceOwnerType | undefined;
+
+  /**
+   * <p>The maximum number of items to return. Valid range: 1–100.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListAgentEnforcedPoliciesResult {
+  /**
+   * <p>The policy summaries.</p>
+   * @public
+   */
+  PolicySummaries: AgentEnforcedPolicyListSummary[] | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results, or null if there are no more results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListAgenticConnectorsRequest {
+  /**
+   * <p>If you specify this field, the operation returns only connectors with this activation status. Omit it to return connectors in every status.</p>
+   * @public
+   */
+  ActivationStatus?: AgenticConnectorActivationStatus | undefined;
+
+  /**
+   * <p>The maximum number of items to return. Valid range: 1–25. The default is 25.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListAgenticConnectorsResult {
+  /**
+   * <p>The agentic connector summaries.</p>
+   * @public
+   */
+  AgenticConnectorSummaries: AgenticConnectorSummary[] | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results, or null if there are no more results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListAgenticContextsRequest {
+  /**
+   * <p>If you specify this field, the operation returns only contexts of this type. Omit it to return contexts of every type. When you filter by type, a page can contain fewer than <code>MaxResults</code> items, or none, even when more results are available. Continue to call the operation until the response doesn't include a <code>NextToken</code>.</p>
+   * @public
+   */
+  ContextType?: AgenticContextType | undefined;
+
+  /**
+   * <p>The maximum number of items to return. Valid range: 1–100.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListAgenticContextsResult {
+  /**
+   * <p>The agentic context summaries.</p>
+   * @public
+   */
+  AgenticContextSummaries: AgenticContextSummary[] | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results, or null if there are no more results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListAgenticPersonaConfigurationsRequest {
+  /**
+   * <p>The maximum number of items to return. Valid range: 1–100.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListAgenticPersonaConfigurationsResult {
+  /**
+   * <p>The agentic persona configuration summaries.</p>
+   * @public
+   */
+  AgenticPersonaConfigurationSummaries: AgenticPersonaConfigurationSummary[] | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results, or null if there are no more results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
 export interface ListAvailableManagementCidrRangesRequest {
   /**
    * <p>The IP address range to search. Specify an IP address range that is compatible with your
@@ -5374,6 +7633,132 @@ export interface ListAvailableManagementCidrRangesResult {
 /**
  * @public
  */
+export interface ListSupportedModelsRequest {
+  /**
+   * <p>The maximum number of items to return. Valid range: 1–100.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * <p>Summary information about a model in the supported model catalog.</p>
+ * @public
+ */
+export interface ModelSummary {
+  /**
+   * <p>The identifier of the model.</p>
+   * @public
+   */
+  ModelId: string | undefined;
+
+  /**
+   * <p>The name of the model.</p>
+   * @public
+   */
+  Name: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListSupportedModelsResult {
+  /**
+   * <p>The model summaries.</p>
+   * @public
+   */
+  ModelSummaries: ModelSummary[] | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results, or null if there are no more results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListWorkspaceEnforcedPoliciesRequest {
+  /**
+   * <p>If you specify this field, the operation returns only policies with this owner: <code>SELF</code> or <code>AMAZON</code>. Omit it to return both.</p>
+   * @public
+   */
+  Owner?: ResourceOwnerType | undefined;
+
+  /**
+   * <p>The maximum number of items to return. Valid range: 1–100.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>If you received a <code>NextToken</code> from a previous call that was paginated, provide this token to receive the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * <p>Summary information about a WorkSpace-enforced policy in a list.</p>
+ * @public
+ */
+export interface WorkspaceEnforcedPolicyListSummary {
+  /**
+   * <p>The identifier of the WorkSpace-enforced policy.</p>
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * <p>The name of the WorkSpace-enforced policy.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>The owner of the WorkSpace-enforced policy:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>SELF</code> – Your account owns the policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>AMAZON</code> – Amazon owns the policy. You can use it, but you can't change or delete it.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Owner: ResourceOwnerType | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListWorkspaceEnforcedPoliciesResult {
+  /**
+   * <p>The policy summaries.</p>
+   * @public
+   */
+  PolicySummaries: WorkspaceEnforcedPolicyListSummary[] | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results, or null if there are no more results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
 export interface MigrateWorkspaceRequest {
   /**
    * <p>The identifier of the WorkSpace to migrate from.</p>
@@ -5405,959 +7790,4 @@ export interface MigrateWorkspaceResult {
    * @public
    */
   TargetWorkspaceId?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyAccountRequest {
-  /**
-   * <p>The status of BYOL.</p>
-   * @public
-   */
-  DedicatedTenancySupport?: DedicatedTenancySupportEnum | undefined;
-
-  /**
-   * <p>The IP address range, specified as an IPv4 CIDR block, for the management network
-   *          interface. Specify an IP address range that is compatible with your network and in CIDR
-   *          notation (that is, specify the range as an IPv4 CIDR block). The CIDR block size must be
-   *          /16 (for example, 203.0.113.25/16). It must also be specified as available by the
-   *             <code>ListAvailableManagementCidrRanges</code> operation.</p>
-   * @public
-   */
-  DedicatedTenancyManagementCidrRange?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyAccountResult {
-  /**
-   * <p>The text message to describe the status of BYOL modification.</p>
-   * @public
-   */
-  Message?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyCertificateBasedAuthPropertiesRequest {
-  /**
-   * <p>The resource identifiers, in the form of directory IDs.</p>
-   * @public
-   */
-  ResourceId: string | undefined;
-
-  /**
-   * <p>The properties of the certificate-based authentication.</p>
-   * @public
-   */
-  CertificateBasedAuthProperties?: CertificateBasedAuthProperties | undefined;
-
-  /**
-   * <p>The properties of the certificate-based authentication you want to delete.</p>
-   * @public
-   */
-  PropertiesToDelete?: DeletableCertificateBasedAuthProperty[] | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyCertificateBasedAuthPropertiesResult {}
-
-/**
- * @public
- */
-export interface ModifyClientPropertiesRequest {
-  /**
-   * <p>The resource identifiers, in the form of directory IDs.</p>
-   * @public
-   */
-  ResourceId: string | undefined;
-
-  /**
-   * <p>Information about the Amazon WorkSpaces client.</p>
-   * @public
-   */
-  ClientProperties: ClientProperties | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyClientPropertiesResult {}
-
-/**
- * @public
- */
-export interface ModifyEndpointEncryptionModeRequest {
-  /**
-   * <p> The identifier of the directory.</p>
-   * @public
-   */
-  DirectoryId: string | undefined;
-
-  /**
-   * <p>The encryption mode used for endpoint connections when streaming to WorkSpaces Personal
-   *          or WorkSpace Pools.</p>
-   * @public
-   */
-  EndpointEncryptionMode: EndpointEncryptionMode | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyEndpointEncryptionModeResponse {}
-
-/**
- * @public
- */
-export interface ModifySamlPropertiesRequest {
-  /**
-   * <p>The directory identifier for which you want to configure SAML properties.</p>
-   * @public
-   */
-  ResourceId: string | undefined;
-
-  /**
-   * <p>The properties for configuring SAML 2.0 authentication.</p>
-   * @public
-   */
-  SamlProperties?: SamlProperties | undefined;
-
-  /**
-   * <p>The SAML properties to delete as part of your request.</p>
-   *          <p>Specify one of the following options:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>SAML_PROPERTIES_USER_ACCESS_URL</code> to delete the user access URL.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>SAML_PROPERTIES_RELAY_STATE_PARAMETER_NAME</code> to delete the
-   *                relay state parameter name.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  PropertiesToDelete?: DeletableSamlProperty[] | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifySamlPropertiesResult {}
-
-/**
- * @public
- */
-export interface ModifySelfservicePermissionsRequest {
-  /**
-   * <p>The identifier of the directory.</p>
-   * @public
-   */
-  ResourceId: string | undefined;
-
-  /**
-   * <p>The permissions to enable or disable self-service capabilities.</p>
-   * @public
-   */
-  SelfservicePermissions: SelfservicePermissions | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifySelfservicePermissionsResult {}
-
-/**
- * @public
- */
-export interface ModifyStreamingPropertiesRequest {
-  /**
-   * <p>The identifier of the resource.</p>
-   * @public
-   */
-  ResourceId: string | undefined;
-
-  /**
-   * <p>The streaming properties to configure.</p>
-   * @public
-   */
-  StreamingProperties?: StreamingProperties | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyStreamingPropertiesResult {}
-
-/**
- * @public
- */
-export interface ModifyWorkspaceAccessPropertiesRequest {
-  /**
-   * <p>The identifier of the directory.</p>
-   * @public
-   */
-  ResourceId: string | undefined;
-
-  /**
-   * <p>The device types and operating systems to enable or disable for access.</p>
-   * @public
-   */
-  WorkspaceAccessProperties: WorkspaceAccessProperties | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyWorkspaceAccessPropertiesResult {}
-
-/**
- * <p>Describes the default properties that are used for creating WorkSpaces. For more
- *          information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/update-directory-details.html">Update Directory
- *             Details for Your WorkSpaces</a>. </p>
- * @public
- */
-export interface WorkspaceCreationProperties {
-  /**
-   * <p>Indicates whether internet access is enabled for your WorkSpaces.</p>
-   * @public
-   */
-  EnableInternetAccess?: boolean | undefined;
-
-  /**
-   * <p>The default organizational unit (OU) for your WorkSpaces directories. This string must
-   *          be the full Lightweight Directory Access Protocol (LDAP) distinguished name for the target
-   *          domain and OU. It must be in the form
-   *                <code>"OU=<i>value</i>,DC=<i>value</i>,DC=<i>value</i>"</code>,
-   *          where <i>value</i> is any string of characters, and the number of domain
-   *          components (DCs) is two or more. For example,
-   *             <code>OU=WorkSpaces_machines,DC=machines,DC=example,DC=com</code>. </p>
-   *          <important>
-   *             <ul>
-   *                <li>
-   *                   <p>To avoid errors, certain characters in the distinguished name must be escaped.
-   *                   For more information, see <a href="https://docs.microsoft.com/previous-versions/windows/desktop/ldap/distinguished-names"> Distinguished Names</a> in the Microsoft documentation.</p>
-   *                </li>
-   *                <li>
-   *                   <p>The API doesn't validate whether the OU exists.</p>
-   *                </li>
-   *             </ul>
-   *          </important>
-   * @public
-   */
-  DefaultOu?: string | undefined;
-
-  /**
-   * <p>The identifier of your custom security group.</p>
-   * @public
-   */
-  CustomSecurityGroupId?: string | undefined;
-
-  /**
-   * <p>Indicates whether users are local administrators of their WorkSpaces.</p>
-   * @public
-   */
-  UserEnabledAsLocalAdministrator?: boolean | undefined;
-
-  /**
-   * <p>Indicates whether maintenance mode is enabled for your WorkSpaces. For more information,
-   *          see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/workspace-maintenance.html">WorkSpace
-   *             Maintenance</a>. </p>
-   * @public
-   */
-  EnableMaintenanceMode?: boolean | undefined;
-
-  /**
-   * <p>Indicates the IAM role ARN of the instance.</p>
-   * @public
-   */
-  InstanceIamRoleArn?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyWorkspaceCreationPropertiesRequest {
-  /**
-   * <p>The identifier of the directory.</p>
-   * @public
-   */
-  ResourceId: string | undefined;
-
-  /**
-   * <p>The default properties for creating WorkSpaces.</p>
-   * @public
-   */
-  WorkspaceCreationProperties: WorkspaceCreationProperties | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyWorkspaceCreationPropertiesResult {}
-
-/**
- * @public
- */
-export interface ModifyWorkspacePropertiesRequest {
-  /**
-   * <p>The identifier of the WorkSpace.</p>
-   * @public
-   */
-  WorkspaceId: string | undefined;
-
-  /**
-   * <p>The properties of the WorkSpace.</p>
-   * @public
-   */
-  WorkspaceProperties?: WorkspaceProperties | undefined;
-
-  /**
-   * <p>Indicates the data replication status.</p>
-   * @public
-   */
-  DataReplication?: DataReplication | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyWorkspacePropertiesResult {}
-
-/**
- * @public
- */
-export interface ModifyWorkspaceStateRequest {
-  /**
-   * <p>The identifier of the WorkSpace.</p>
-   * @public
-   */
-  WorkspaceId: string | undefined;
-
-  /**
-   * <p>The WorkSpace state.</p>
-   * @public
-   */
-  WorkspaceState: TargetWorkspaceState | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyWorkspaceStateResult {}
-
-/**
- * <p>Describes the information used to reboot a WorkSpace.</p>
- * @public
- */
-export interface RebootRequest {
-  /**
-   * <p>The identifier of the WorkSpace.</p>
-   * @public
-   */
-  WorkspaceId: string | undefined;
-}
-
-/**
- * @public
- */
-export interface RebootWorkspacesRequest {
-  /**
-   * <p>The WorkSpaces to reboot. You can specify up to 25 WorkSpaces.</p>
-   * @public
-   */
-  RebootWorkspaceRequests: RebootRequest[] | undefined;
-}
-
-/**
- * @public
- */
-export interface RebootWorkspacesResult {
-  /**
-   * <p>Information about the WorkSpaces that could not be rebooted.</p>
-   * @public
-   */
-  FailedRequests?: FailedWorkspaceChangeRequest[] | undefined;
-}
-
-/**
- * <p>Describes the information used to rebuild a WorkSpace.</p>
- * @public
- */
-export interface RebuildRequest {
-  /**
-   * <p>The identifier of the WorkSpace.</p>
-   * @public
-   */
-  WorkspaceId: string | undefined;
-}
-
-/**
- * @public
- */
-export interface RebuildWorkspacesRequest {
-  /**
-   * <p>The WorkSpace to rebuild. You can specify a single WorkSpace.</p>
-   * @public
-   */
-  RebuildWorkspaceRequests: RebuildRequest[] | undefined;
-}
-
-/**
- * @public
- */
-export interface RebuildWorkspacesResult {
-  /**
-   * <p>Information about the WorkSpace that could not be rebuilt.</p>
-   * @public
-   */
-  FailedRequests?: FailedWorkspaceChangeRequest[] | undefined;
-}
-
-/**
- * @public
- */
-export interface RegisterWorkspaceDirectoryRequest {
-  /**
-   * <p>The identifier of the directory. You cannot register a directory if it does not have a
-   *          status of Active. If the directory does not have a status of Active, you will receive an
-   *          InvalidResourceStateException error. If you have already registered the maximum number of
-   *          directories that you can register with Amazon WorkSpaces, you will receive a
-   *          ResourceLimitExceededException error. Deregister directories that you are not using for
-   *          WorkSpaces, and try again.</p>
-   * @public
-   */
-  DirectoryId?: string | undefined;
-
-  /**
-   * <p>The identifiers of the subnets for your virtual private cloud (VPC). Make sure that the
-   *          subnets are in supported Availability Zones. The subnets must also be in separate
-   *          Availability Zones. If these conditions are not met, you will receive an
-   *          OperationNotSupportedException error.</p>
-   * @public
-   */
-  SubnetIds?: string[] | undefined;
-
-  /**
-   * <p>Indicates whether self-service capabilities are enabled or disabled.</p>
-   * @public
-   */
-  EnableSelfService?: boolean | undefined;
-
-  /**
-   * <p>Indicates whether your WorkSpace directory is dedicated or shared. To use Bring Your Own
-   *          License (BYOL) images, this value must be set to <code>DEDICATED</code> and your Amazon Web Services account must be enabled for BYOL. If your account has not been enabled for
-   *          BYOL, you will receive an InvalidParameterValuesException error. For more information about
-   *          BYOL images, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/byol-windows-images.html">Bring Your Own Windows
-   *             Desktop Images</a>.</p>
-   * @public
-   */
-  Tenancy?: Tenancy | undefined;
-
-  /**
-   * <p>The tags associated with the directory.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-
-  /**
-   * <p>The name of the directory to register.</p>
-   * @public
-   */
-  WorkspaceDirectoryName?: string | undefined;
-
-  /**
-   * <p>Description of the directory to register.</p>
-   * @public
-   */
-  WorkspaceDirectoryDescription?: string | undefined;
-
-  /**
-   * <p>The type of identity management the user is using.</p>
-   * @public
-   */
-  UserIdentityType?: UserIdentityType | undefined;
-
-  /**
-   * <p>Indicates how users are set up on the WorkSpace operating system. To use local users with an AWS IAM Identity Center directory, specify <code>LOCAL_USER</code>.</p>
-   * @public
-   */
-  WorkspaceOsUserMode?: WorkspaceOSUserMode | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the identity center instance.</p>
-   * @public
-   */
-  IdcInstanceArn?: string | undefined;
-
-  /**
-   * <p>The details about Microsoft Entra config.</p>
-   * @public
-   */
-  MicrosoftEntraConfig?: MicrosoftEntraConfig | undefined;
-
-  /**
-   * <p>Indicates whether the directory's WorkSpace type is personal or pools.</p>
-   * @public
-   */
-  WorkspaceType?: WorkspaceType | undefined;
-
-  /**
-   * <p>The active directory config of the directory.</p>
-   * @public
-   */
-  ActiveDirectoryConfig?: ActiveDirectoryConfig | undefined;
-}
-
-/**
- * @public
- */
-export interface RegisterWorkspaceDirectoryResult {
-  /**
-   * <p>The identifier of the directory.</p>
-   * @public
-   */
-  DirectoryId?: string | undefined;
-
-  /**
-   * <p>The registration status of the WorkSpace directory.</p>
-   * @public
-   */
-  State?: WorkspaceDirectoryState | undefined;
-}
-
-/**
- * @public
- */
-export interface RejectAccountLinkInvitationRequest {
-  /**
-   * <p>The identifier of the account link</p>
-   * @public
-   */
-  LinkId: string | undefined;
-
-  /**
-   * <p>The client token of the account link invitation to reject.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface RejectAccountLinkInvitationResult {
-  /**
-   * <p>Information about the account link.</p>
-   * @public
-   */
-  AccountLink?: AccountLink | undefined;
-}
-
-/**
- * @public
- */
-export interface RestoreWorkspaceRequest {
-  /**
-   * <p>The identifier of the WorkSpace.</p>
-   * @public
-   */
-  WorkspaceId: string | undefined;
-}
-
-/**
- * @public
- */
-export interface RestoreWorkspaceResult {}
-
-/**
- * @public
- */
-export interface RevokeIpRulesRequest {
-  /**
-   * <p>The identifier of the group.</p>
-   * @public
-   */
-  GroupId: string | undefined;
-
-  /**
-   * <p>The rules to remove from the group.</p>
-   * @public
-   */
-  UserRules: string[] | undefined;
-}
-
-/**
- * @public
- */
-export interface RevokeIpRulesResult {}
-
-/**
- * <p>Information used to start a WorkSpace.</p>
- * @public
- */
-export interface StartRequest {
-  /**
-   * <p>The identifier of the WorkSpace.</p>
-   * @public
-   */
-  WorkspaceId?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface StartWorkspacesRequest {
-  /**
-   * <p>The WorkSpaces to start. You can specify up to 25 WorkSpaces.</p>
-   * @public
-   */
-  StartWorkspaceRequests: StartRequest[] | undefined;
-}
-
-/**
- * @public
- */
-export interface StartWorkspacesResult {
-  /**
-   * <p>Information about the WorkSpaces that could not be started.</p>
-   * @public
-   */
-  FailedRequests?: FailedWorkspaceChangeRequest[] | undefined;
-}
-
-/**
- * @public
- */
-export interface StartWorkspacesPoolRequest {
-  /**
-   * <p>The identifier of the pool.</p>
-   * @public
-   */
-  PoolId: string | undefined;
-}
-
-/**
- * @public
- */
-export interface StartWorkspacesPoolResult {}
-
-/**
- * <p>Describes the information used to stop a WorkSpace.</p>
- * @public
- */
-export interface StopRequest {
-  /**
-   * <p>The identifier of the WorkSpace.</p>
-   * @public
-   */
-  WorkspaceId?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface StopWorkspacesRequest {
-  /**
-   * <p>The WorkSpaces to stop. You can specify up to 25 WorkSpaces.</p>
-   * @public
-   */
-  StopWorkspaceRequests: StopRequest[] | undefined;
-}
-
-/**
- * @public
- */
-export interface StopWorkspacesResult {
-  /**
-   * <p>Information about the WorkSpaces that could not be stopped.</p>
-   * @public
-   */
-  FailedRequests?: FailedWorkspaceChangeRequest[] | undefined;
-}
-
-/**
- * @public
- */
-export interface StopWorkspacesPoolRequest {
-  /**
-   * <p>The identifier of the pool.</p>
-   * @public
-   */
-  PoolId: string | undefined;
-}
-
-/**
- * @public
- */
-export interface StopWorkspacesPoolResult {}
-
-/**
- * <p>Describes the information used to terminate a WorkSpace.</p>
- * @public
- */
-export interface TerminateRequest {
-  /**
-   * <p>The identifier of the WorkSpace.</p>
-   * @public
-   */
-  WorkspaceId: string | undefined;
-}
-
-/**
- * @public
- */
-export interface TerminateWorkspacesRequest {
-  /**
-   * <p>The WorkSpaces to terminate. You can specify up to 25 WorkSpaces.</p>
-   * @public
-   */
-  TerminateWorkspaceRequests: TerminateRequest[] | undefined;
-}
-
-/**
- * @public
- */
-export interface TerminateWorkspacesResult {
-  /**
-   * <p>Information about the WorkSpaces that could not be terminated.</p>
-   * @public
-   */
-  FailedRequests?: FailedWorkspaceChangeRequest[] | undefined;
-}
-
-/**
- * @public
- */
-export interface TerminateWorkspacesPoolRequest {
-  /**
-   * <p>The identifier of the pool.</p>
-   * @public
-   */
-  PoolId: string | undefined;
-}
-
-/**
- * @public
- */
-export interface TerminateWorkspacesPoolResult {}
-
-/**
- * @public
- */
-export interface TerminateWorkspacesPoolSessionRequest {
-  /**
-   * <p>The identifier of the pool session.</p>
-   * @public
-   */
-  SessionId: string | undefined;
-}
-
-/**
- * @public
- */
-export interface TerminateWorkspacesPoolSessionResult {}
-
-/**
- * @public
- */
-export interface UpdateConnectClientAddInRequest {
-  /**
-   * <p>The identifier of the client add-in to update.</p>
-   * @public
-   */
-  AddInId: string | undefined;
-
-  /**
-   * <p>The directory identifier for which the client add-in is configured.</p>
-   * @public
-   */
-  ResourceId: string | undefined;
-
-  /**
-   * <p>The name of the client add-in.</p>
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * <p>The endpoint URL of the Connect Customer client add-in.</p>
-   * @public
-   */
-  URL?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateConnectClientAddInResult {}
-
-/**
- * @public
- */
-export interface UpdateConnectionAliasPermissionRequest {
-  /**
-   * <p>The identifier of the connection alias that you want to update permissions for.</p>
-   * @public
-   */
-  AliasId: string | undefined;
-
-  /**
-   * <p>Indicates whether to share or unshare the connection alias with the specified Amazon Web Services account.</p>
-   * @public
-   */
-  ConnectionAliasPermission: ConnectionAliasPermission | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateConnectionAliasPermissionResult {}
-
-/**
- * @public
- */
-export interface UpdateRulesOfIpGroupRequest {
-  /**
-   * <p>The identifier of the group.</p>
-   * @public
-   */
-  GroupId: string | undefined;
-
-  /**
-   * <p>One or more rules.</p>
-   * @public
-   */
-  UserRules: IpRuleItem[] | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateRulesOfIpGroupResult {}
-
-/**
- * @public
- */
-export interface UpdateWorkspaceBundleRequest {
-  /**
-   * <p>The identifier of the bundle.</p>
-   * @public
-   */
-  BundleId?: string | undefined;
-
-  /**
-   * <p>The identifier of the image.</p>
-   * @public
-   */
-  ImageId?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateWorkspaceBundleResult {}
-
-/**
- * @public
- */
-export interface UpdateWorkspaceImagePermissionRequest {
-  /**
-   * <p>The identifier of the image.</p>
-   * @public
-   */
-  ImageId: string | undefined;
-
-  /**
-   * <p>The permission to copy the image. This permission can be revoked only after an image has
-   *          been shared.</p>
-   * @public
-   */
-  AllowCopyImage: boolean | undefined;
-
-  /**
-   * <p>The identifier of the Amazon Web Services account to share or unshare the image
-   *          with.</p>
-   *          <important>
-   *             <p>Before sharing the image, confirm that you are sharing to the correct Amazon Web Services account ID.</p>
-   *          </important>
-   * @public
-   */
-  SharedAccountId: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateWorkspaceImagePermissionResult {}
-
-/**
- * @public
- */
-export interface UpdateWorkspacesPoolRequest {
-  /**
-   * <p>The identifier of the specified pool to update.</p>
-   * @public
-   */
-  PoolId: string | undefined;
-
-  /**
-   * <p>Describes the specified pool to update.</p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>The identifier of the bundle.</p>
-   * @public
-   */
-  BundleId?: string | undefined;
-
-  /**
-   * <p>The identifier of the directory.</p>
-   * @public
-   */
-  DirectoryId?: string | undefined;
-
-  /**
-   * <p>The desired capacity for the pool.</p>
-   * @public
-   */
-  Capacity?: Capacity | undefined;
-
-  /**
-   * <p>The persistent application settings for users in the pool.</p>
-   * @public
-   */
-  ApplicationSettings?: ApplicationSettingsRequest | undefined;
-
-  /**
-   * <p>Indicates the timeout settings of the specified pool.</p>
-   * @public
-   */
-  TimeoutSettings?: TimeoutSettings | undefined;
-
-  /**
-   * <p>The desired running mode for the pool. The running mode can only be updated when the pool is in a stopped state.</p>
-   * @public
-   */
-  RunningMode?: PoolsRunningMode | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateWorkspacesPoolResult {
-  /**
-   * <p>Describes the specified pool.</p>
-   * @public
-   */
-  WorkspacesPool?: WorkspacesPool | undefined;
 }

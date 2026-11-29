@@ -25,13 +25,19 @@ export class AccessDeniedException extends __BaseException {
 }
 
 /**
- * <p>The <code>TargetAccountId</code> is already linked or invited.</p>
+ * <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
  * @public
  */
 export class ConflictException extends __BaseException {
   public static readonly shapeId: string = "com.amazonaws.workspaces#ConflictException";
   readonly name = "ConflictException" as const;
   readonly $fault = "client" as const;
+  /**
+   * <p>The identifier of the existing resource that the request conflicts with. This field is present only when known.</p>
+   * @public
+   */
+  ResourceId?: string | undefined;
+
   /**
    * @internal
    */
@@ -42,11 +48,12 @@ export class ConflictException extends __BaseException {
       ...opts,
     });
     Object.setPrototypeOf(this, ConflictException.prototype);
+    this.ResourceId = opts.ResourceId;
   }
 }
 
 /**
- * <p>Unexpected server error occured.</p>
+ * <p>An unexpected server error occurred. Retry your request.</p>
  * @public
  */
 export class InternalServerException extends __BaseException {
@@ -81,6 +88,12 @@ export class ResourceNotFoundException extends __BaseException {
   ResourceId?: string | undefined;
 
   /**
+   * <p>The type of the resource that wasn't found. This field is present only when known.</p>
+   * @public
+   */
+  ResourceType?: string | undefined;
+
+  /**
    * @internal
    */
   constructor(opts: __ExceptionOptionType<ResourceNotFoundException, __BaseException>) {
@@ -91,12 +104,12 @@ export class ResourceNotFoundException extends __BaseException {
     });
     Object.setPrototypeOf(this, ResourceNotFoundException.prototype);
     this.ResourceId = opts.ResourceId;
+    this.ResourceType = opts.ResourceType;
   }
 }
 
 /**
- * <p>You either haven't provided a <code>TargetAccountId</code> or
- *          are using the same value for <code>TargetAccountId</code> and <code>SourceAccountId</code>.</p>
+ * <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
  * @public
  */
 export class ValidationException extends __BaseException {
@@ -134,6 +147,97 @@ export class ApplicationNotSupportedException extends __BaseException {
       ...opts,
     });
     Object.setPrototypeOf(this, ApplicationNotSupportedException.prototype);
+  }
+}
+
+/**
+ * <p>The request would exceed a service quota. Request a quota increase or reduce the number of resources in your request.</p>
+ * @public
+ */
+export class ServiceQuotaExceededException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.workspaces#ServiceQuotaExceededException";
+  readonly name = "ServiceQuotaExceededException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * <p>The identifier of the resource whose quota would be exceeded. This field is present only when known.</p>
+   * @public
+   */
+  ResourceId?: string | undefined;
+
+  /**
+   * <p>The type of the resource whose quota would be exceeded. This field is present only when known.</p>
+   * @public
+   */
+  ResourceType?: string | undefined;
+
+  /**
+   * <p>The code of the service that owns the quota. This field is present only when known.</p>
+   * @public
+   */
+  ServiceCode?: string | undefined;
+
+  /**
+   * <p>The code of the quota that would be exceeded. This field is present only when known.</p>
+   * @public
+   */
+  QuotaCode?: string | undefined;
+
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<ServiceQuotaExceededException, __BaseException>) {
+    super({
+      name: "ServiceQuotaExceededException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, ServiceQuotaExceededException.prototype);
+    this.ResourceId = opts.ResourceId;
+    this.ResourceType = opts.ResourceType;
+    this.ServiceCode = opts.ServiceCode;
+    this.QuotaCode = opts.QuotaCode;
+  }
+}
+
+/**
+ * <p>The request was throttled. Retry the request with exponential backoff.</p>
+ * @public
+ */
+export class ThrottlingException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.workspaces#ThrottlingException";
+  readonly name = "ThrottlingException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<ThrottlingException, __BaseException>) {
+    super({
+      name: "ThrottlingException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, ThrottlingException.prototype);
+  }
+}
+
+/**
+ * <p>The service associated the enforced policy, but it couldn't apply it: the WorkSpace or its agent rejected it, or the service couldn't deliver it to the WorkSpace. Don't retry. Fix the policy and associate it again. To see why, call <code>GetAgenticWorkspaceConfiguration</code>.</p>
+ * @public
+ */
+export class PolicyApplyFailedException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.workspaces#PolicyApplyFailedException";
+  readonly name = "PolicyApplyFailedException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<PolicyApplyFailedException, __BaseException>) {
+    super({
+      name: "PolicyApplyFailedException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, PolicyApplyFailedException.prototype);
   }
 }
 
