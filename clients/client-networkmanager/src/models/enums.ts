@@ -541,6 +541,97 @@ export type SiteState = (typeof SiteState)[keyof typeof SiteState];
  * @public
  * @enum
  */
+export const SseLicenseModel = {
+  AWS_MARKETPLACE: "AWS_MARKETPLACE",
+  BRING_YOUR_OWN_LICENSE: "BRING_YOUR_OWN_LICENSE",
+} as const;
+/**
+ * @public
+ */
+export type SseLicenseModel = (typeof SseLicenseModel)[keyof typeof SseLicenseModel];
+
+/**
+ * @public
+ * @enum
+ */
+export const SseConnectPartnerLinkStatus = {
+  LINKED: "LINKED",
+  NOT_LINKED: "NOT_LINKED",
+  PENDING: "PENDING",
+} as const;
+/**
+ * @public
+ */
+export type SseConnectPartnerLinkStatus =
+  (typeof SseConnectPartnerLinkStatus)[keyof typeof SseConnectPartnerLinkStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const SseConnectPeerHealthStatus = {
+  HEALTHY: "HEALTHY",
+  UNHEALTHY: "UNHEALTHY",
+} as const;
+/**
+ * @public
+ */
+export type SseConnectPeerHealthStatus = (typeof SseConnectPeerHealthStatus)[keyof typeof SseConnectPeerHealthStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const SseConnectState = {
+  AVAILABLE: "AVAILABLE",
+  CREATING: "CREATING",
+  DELETED: "DELETED",
+  DELETING: "DELETING",
+  FAILED: "FAILED",
+  UPDATING: "UPDATING",
+} as const;
+/**
+ * @public
+ */
+export type SseConnectState = (typeof SseConnectState)[keyof typeof SseConnectState];
+
+/**
+ * @public
+ * @enum
+ */
+export const SseConnectTransitGatewayAttachmentState = {
+  AVAILABLE: "AVAILABLE",
+  CREATING: "CREATING",
+  DELETED: "DELETED",
+  DELETING: "DELETING",
+  FAILED: "FAILED",
+  PENDING_ATTACHMENT_ACCEPTANCE: "PENDING_ATTACHMENT_ACCEPTANCE",
+  REJECTED: "REJECTED",
+  UPDATING: "UPDATING",
+} as const;
+/**
+ * @public
+ */
+export type SseConnectTransitGatewayAttachmentState =
+  (typeof SseConnectTransitGatewayAttachmentState)[keyof typeof SseConnectTransitGatewayAttachmentState];
+
+/**
+ * @public
+ * @enum
+ */
+export const SseConnectTransitGatewayAttachmentStateReasonCode = {
+  TRANSIT_GATEWAY_OWNER_REJECTED: "TRANSIT_GATEWAY_OWNER_REJECTED",
+} as const;
+/**
+ * @public
+ */
+export type SseConnectTransitGatewayAttachmentStateReasonCode =
+  (typeof SseConnectTransitGatewayAttachmentStateReasonCode)[keyof typeof SseConnectTransitGatewayAttachmentStateReasonCode];
+
+/**
+ * @public
+ * @enum
+ */
 export const PeeringErrorCode = {
   CREATION_FAILED: "CREATION_FAILED",
   DELETION_FAILED: "DELETION_FAILED",
@@ -692,3 +783,29 @@ export const RouteAnalysisStatus = {
  * @public
  */
 export type RouteAnalysisStatus = (typeof RouteAnalysisStatus)[keyof typeof RouteAnalysisStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const SseRouteType = {
+  DEFAULT: "DEFAULT",
+  SNAT: "SNAT",
+} as const;
+/**
+ * @public
+ */
+export type SseRouteType = (typeof SseRouteType)[keyof typeof SseRouteType];
+
+/**
+ * @public
+ * @enum
+ */
+export const SseConnectRouteSource = {
+  ATTACHED_NETWORK: "ATTACHED_NETWORK",
+  SSE: "SSE",
+} as const;
+/**
+ * @public
+ */
+export type SseConnectRouteSource = (typeof SseConnectRouteSource)[keyof typeof SseConnectRouteSource];

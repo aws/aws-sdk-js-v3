@@ -285,3 +285,26 @@ export class CoreNetworkPolicyException extends __BaseException {
     this.Errors = opts.Errors;
   }
 }
+
+/**
+ * <p>You have the required permissions. You specified the <code>DryRun</code> parameter, so the request didn't run.</p>
+ * @public
+ */
+export class DryRunOperation extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.networkmanager#DryRunOperation";
+  readonly name = "DryRunOperation" as const;
+  readonly $fault = "client" as const;
+  Message: string | undefined;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<DryRunOperation, __BaseException>) {
+    super({
+      name: "DryRunOperation",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, DryRunOperation.prototype);
+    this.Message = opts.Message;
+  }
+}

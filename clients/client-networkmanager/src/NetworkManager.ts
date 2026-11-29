@@ -98,6 +98,21 @@ import {
   CreateSiteToSiteVpnAttachmentCommand,
 } from "./commands/CreateSiteToSiteVpnAttachmentCommand";
 import {
+  type CreateSseConnectAttachmentCommandInput,
+  type CreateSseConnectAttachmentCommandOutput,
+  CreateSseConnectAttachmentCommand,
+} from "./commands/CreateSseConnectAttachmentCommand";
+import {
+  type CreateSseConnectCommandInput,
+  type CreateSseConnectCommandOutput,
+  CreateSseConnectCommand,
+} from "./commands/CreateSseConnectCommand";
+import {
+  type CreateSseConnectTransitGatewayAttachmentCommandInput,
+  type CreateSseConnectTransitGatewayAttachmentCommandOutput,
+  CreateSseConnectTransitGatewayAttachmentCommand,
+} from "./commands/CreateSseConnectTransitGatewayAttachmentCommand";
+import {
   type CreateTransitGatewayPeeringCommandInput,
   type CreateTransitGatewayPeeringCommandOutput,
   CreateTransitGatewayPeeringCommand,
@@ -177,6 +192,16 @@ import {
   type DeleteSiteCommandOutput,
   DeleteSiteCommand,
 } from "./commands/DeleteSiteCommand";
+import {
+  type DeleteSseConnectCommandInput,
+  type DeleteSseConnectCommandOutput,
+  DeleteSseConnectCommand,
+} from "./commands/DeleteSseConnectCommand";
+import {
+  type DeleteSseConnectTransitGatewayAttachmentCommandInput,
+  type DeleteSseConnectTransitGatewayAttachmentCommandOutput,
+  DeleteSseConnectTransitGatewayAttachmentCommand,
+} from "./commands/DeleteSseConnectTransitGatewayAttachmentCommand";
 import {
   type DeregisterTransitGatewayCommandInput,
   type DeregisterTransitGatewayCommandOutput,
@@ -335,6 +360,26 @@ import {
   GetSiteToSiteVpnAttachmentCommand,
 } from "./commands/GetSiteToSiteVpnAttachmentCommand";
 import {
+  type GetSseConnectAttachmentCommandInput,
+  type GetSseConnectAttachmentCommandOutput,
+  GetSseConnectAttachmentCommand,
+} from "./commands/GetSseConnectAttachmentCommand";
+import {
+  type GetSseConnectCommandInput,
+  type GetSseConnectCommandOutput,
+  GetSseConnectCommand,
+} from "./commands/GetSseConnectCommand";
+import {
+  type GetSseConnectRoutesCommandInput,
+  type GetSseConnectRoutesCommandOutput,
+  GetSseConnectRoutesCommand,
+} from "./commands/GetSseConnectRoutesCommand";
+import {
+  type GetSseConnectTransitGatewayAttachmentCommandInput,
+  type GetSseConnectTransitGatewayAttachmentCommandOutput,
+  GetSseConnectTransitGatewayAttachmentCommand,
+} from "./commands/GetSseConnectTransitGatewayAttachmentCommand";
+import {
   type GetTransitGatewayConnectPeerAssociationsCommandInput,
   type GetTransitGatewayConnectPeerAssociationsCommandOutput,
   GetTransitGatewayConnectPeerAssociationsCommand,
@@ -429,6 +474,21 @@ import {
   type ListPeeringsCommandOutput,
   ListPeeringsCommand,
 } from "./commands/ListPeeringsCommand";
+import {
+  type ListSseConnectsCommandInput,
+  type ListSseConnectsCommandOutput,
+  ListSseConnectsCommand,
+} from "./commands/ListSseConnectsCommand";
+import {
+  type ListSseConnectTransitGatewayAttachmentsCommandInput,
+  type ListSseConnectTransitGatewayAttachmentsCommandOutput,
+  ListSseConnectTransitGatewayAttachmentsCommand,
+} from "./commands/ListSseConnectTransitGatewayAttachmentsCommand";
+import {
+  type ListSSERegionsCommandInput,
+  type ListSSERegionsCommandOutput,
+  ListSSERegionsCommand,
+} from "./commands/ListSSERegionsCommand";
 import {
   type ListTagsForResourceCommandInput,
   type ListTagsForResourceCommandOutput,
@@ -540,6 +600,11 @@ import {
   UpdateSiteCommand,
 } from "./commands/UpdateSiteCommand";
 import {
+  type UpdateSseConnectCommandInput,
+  type UpdateSseConnectCommandOutput,
+  UpdateSseConnectCommand,
+} from "./commands/UpdateSseConnectCommand";
+import {
   type UpdateVpcAttachmentCommandInput,
   type UpdateVpcAttachmentCommandOutput,
   UpdateVpcAttachmentCommand,
@@ -560,6 +625,7 @@ import { paginateGetNetworkResources } from "./pagination/GetNetworkResourcesPag
 import { paginateGetNetworkRoutes } from "./pagination/GetNetworkRoutesPaginator";
 import { paginateGetNetworkTelemetry } from "./pagination/GetNetworkTelemetryPaginator";
 import { paginateGetSites } from "./pagination/GetSitesPaginator";
+import { paginateGetSseConnectRoutes } from "./pagination/GetSseConnectRoutesPaginator";
 import {
   paginateGetTransitGatewayConnectPeerAssociations,
 } from "./pagination/GetTransitGatewayConnectPeerAssociationsPaginator";
@@ -581,6 +647,11 @@ import {
 import { paginateListCoreNetworkRoutingInformation } from "./pagination/ListCoreNetworkRoutingInformationPaginator";
 import { paginateListCoreNetworks } from "./pagination/ListCoreNetworksPaginator";
 import { paginateListPeerings } from "./pagination/ListPeeringsPaginator";
+import { paginateListSseConnects } from "./pagination/ListSseConnectsPaginator";
+import {
+  paginateListSseConnectTransitGatewayAttachments,
+} from "./pagination/ListSseConnectTransitGatewayAttachmentsPaginator";
+import { paginateListSSERegions } from "./pagination/ListSSERegionsPaginator";
 
 const commands = {
   AcceptAttachmentCommand,
@@ -601,6 +672,9 @@ const commands = {
   CreateLinkCommand,
   CreateSiteCommand,
   CreateSiteToSiteVpnAttachmentCommand,
+  CreateSseConnectCommand,
+  CreateSseConnectAttachmentCommand,
+  CreateSseConnectTransitGatewayAttachmentCommand,
   CreateTransitGatewayPeeringCommand,
   CreateTransitGatewayRouteTableAttachmentCommand,
   CreateVpcAttachmentCommand,
@@ -617,6 +691,8 @@ const commands = {
   DeletePeeringCommand,
   DeleteResourcePolicyCommand,
   DeleteSiteCommand,
+  DeleteSseConnectCommand,
+  DeleteSseConnectTransitGatewayAttachmentCommand,
   DeregisterTransitGatewayCommand,
   DescribeGlobalNetworksCommand,
   DisassociateConnectPeerCommand,
@@ -650,6 +726,10 @@ const commands = {
   GetRouteAnalysisCommand,
   GetSitesCommand,
   GetSiteToSiteVpnAttachmentCommand,
+  GetSseConnectCommand,
+  GetSseConnectAttachmentCommand,
+  GetSseConnectRoutesCommand,
+  GetSseConnectTransitGatewayAttachmentCommand,
   GetTransitGatewayConnectPeerAssociationsCommand,
   GetTransitGatewayPeeringCommand,
   GetTransitGatewayRegistrationsCommand,
@@ -669,6 +749,9 @@ const commands = {
   ListCoreNetworksCommand,
   ListOrganizationServiceAccessStatusCommand,
   ListPeeringsCommand,
+  ListSseConnectsCommand,
+  ListSseConnectTransitGatewayAttachmentsCommand,
+  ListSSERegionsCommand,
   ListTagsForResourceCommand,
   PutAttachmentRoutingPolicyLabelCommand,
   PutCoreNetworkPolicyCommand,
@@ -691,6 +774,7 @@ const commands = {
   UpdateLinkCommand,
   UpdateNetworkResourceMetadataCommand,
   UpdateSiteCommand,
+  UpdateSseConnectCommand,
   UpdateVpcAttachmentCommand,
 };
 const paginators = {
@@ -709,6 +793,7 @@ const paginators = {
   paginateGetNetworkRoutes,
   paginateGetNetworkTelemetry,
   paginateGetSites,
+  paginateGetSseConnectRoutes,
   paginateGetTransitGatewayConnectPeerAssociations,
   paginateGetTransitGatewayRegistrations,
   paginateListAttachmentNatConfigurations,
@@ -724,6 +809,9 @@ const paginators = {
   paginateListCoreNetworkRoutingInformation,
   paginateListCoreNetworks,
   paginateListPeerings,
+  paginateListSseConnects,
+  paginateListSseConnectTransitGatewayAttachments,
+  paginateListSSERegions,
 };
 
 /**
@@ -1042,6 +1130,57 @@ export interface NetworkManager {
   ): void;
 
   /**
+   * @see {@link CreateSseConnectCommand}
+   */
+  createSseConnect(
+    args: CreateSseConnectCommandInput,
+    options?: NetworkManagerRequestOptions
+  ): Promise<CreateSseConnectCommandOutput>;
+  createSseConnect(
+    args: CreateSseConnectCommandInput,
+    cb: (err: any, data?: CreateSseConnectCommandOutput) => void
+  ): void;
+  createSseConnect(
+    args: CreateSseConnectCommandInput,
+    options: NetworkManagerRequestOptions,
+    cb: (err: any, data?: CreateSseConnectCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateSseConnectAttachmentCommand}
+   */
+  createSseConnectAttachment(
+    args: CreateSseConnectAttachmentCommandInput,
+    options?: NetworkManagerRequestOptions
+  ): Promise<CreateSseConnectAttachmentCommandOutput>;
+  createSseConnectAttachment(
+    args: CreateSseConnectAttachmentCommandInput,
+    cb: (err: any, data?: CreateSseConnectAttachmentCommandOutput) => void
+  ): void;
+  createSseConnectAttachment(
+    args: CreateSseConnectAttachmentCommandInput,
+    options: NetworkManagerRequestOptions,
+    cb: (err: any, data?: CreateSseConnectAttachmentCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateSseConnectTransitGatewayAttachmentCommand}
+   */
+  createSseConnectTransitGatewayAttachment(
+    args: CreateSseConnectTransitGatewayAttachmentCommandInput,
+    options?: NetworkManagerRequestOptions
+  ): Promise<CreateSseConnectTransitGatewayAttachmentCommandOutput>;
+  createSseConnectTransitGatewayAttachment(
+    args: CreateSseConnectTransitGatewayAttachmentCommandInput,
+    cb: (err: any, data?: CreateSseConnectTransitGatewayAttachmentCommandOutput) => void
+  ): void;
+  createSseConnectTransitGatewayAttachment(
+    args: CreateSseConnectTransitGatewayAttachmentCommandInput,
+    options: NetworkManagerRequestOptions,
+    cb: (err: any, data?: CreateSseConnectTransitGatewayAttachmentCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link CreateTransitGatewayPeeringCommand}
    */
   createTransitGatewayPeering(
@@ -1311,6 +1450,40 @@ export interface NetworkManager {
     args: DeleteSiteCommandInput,
     options: NetworkManagerRequestOptions,
     cb: (err: any, data?: DeleteSiteCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteSseConnectCommand}
+   */
+  deleteSseConnect(
+    args: DeleteSseConnectCommandInput,
+    options?: NetworkManagerRequestOptions
+  ): Promise<DeleteSseConnectCommandOutput>;
+  deleteSseConnect(
+    args: DeleteSseConnectCommandInput,
+    cb: (err: any, data?: DeleteSseConnectCommandOutput) => void
+  ): void;
+  deleteSseConnect(
+    args: DeleteSseConnectCommandInput,
+    options: NetworkManagerRequestOptions,
+    cb: (err: any, data?: DeleteSseConnectCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteSseConnectTransitGatewayAttachmentCommand}
+   */
+  deleteSseConnectTransitGatewayAttachment(
+    args: DeleteSseConnectTransitGatewayAttachmentCommandInput,
+    options?: NetworkManagerRequestOptions
+  ): Promise<DeleteSseConnectTransitGatewayAttachmentCommandOutput>;
+  deleteSseConnectTransitGatewayAttachment(
+    args: DeleteSseConnectTransitGatewayAttachmentCommandInput,
+    cb: (err: any, data?: DeleteSseConnectTransitGatewayAttachmentCommandOutput) => void
+  ): void;
+  deleteSseConnectTransitGatewayAttachment(
+    args: DeleteSseConnectTransitGatewayAttachmentCommandInput,
+    options: NetworkManagerRequestOptions,
+    cb: (err: any, data?: DeleteSseConnectTransitGatewayAttachmentCommandOutput) => void
   ): void;
 
   /**
@@ -1876,6 +2049,74 @@ export interface NetworkManager {
   ): void;
 
   /**
+   * @see {@link GetSseConnectCommand}
+   */
+  getSseConnect(
+    args: GetSseConnectCommandInput,
+    options?: NetworkManagerRequestOptions
+  ): Promise<GetSseConnectCommandOutput>;
+  getSseConnect(
+    args: GetSseConnectCommandInput,
+    cb: (err: any, data?: GetSseConnectCommandOutput) => void
+  ): void;
+  getSseConnect(
+    args: GetSseConnectCommandInput,
+    options: NetworkManagerRequestOptions,
+    cb: (err: any, data?: GetSseConnectCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetSseConnectAttachmentCommand}
+   */
+  getSseConnectAttachment(
+    args: GetSseConnectAttachmentCommandInput,
+    options?: NetworkManagerRequestOptions
+  ): Promise<GetSseConnectAttachmentCommandOutput>;
+  getSseConnectAttachment(
+    args: GetSseConnectAttachmentCommandInput,
+    cb: (err: any, data?: GetSseConnectAttachmentCommandOutput) => void
+  ): void;
+  getSseConnectAttachment(
+    args: GetSseConnectAttachmentCommandInput,
+    options: NetworkManagerRequestOptions,
+    cb: (err: any, data?: GetSseConnectAttachmentCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetSseConnectRoutesCommand}
+   */
+  getSseConnectRoutes(
+    args: GetSseConnectRoutesCommandInput,
+    options?: NetworkManagerRequestOptions
+  ): Promise<GetSseConnectRoutesCommandOutput>;
+  getSseConnectRoutes(
+    args: GetSseConnectRoutesCommandInput,
+    cb: (err: any, data?: GetSseConnectRoutesCommandOutput) => void
+  ): void;
+  getSseConnectRoutes(
+    args: GetSseConnectRoutesCommandInput,
+    options: NetworkManagerRequestOptions,
+    cb: (err: any, data?: GetSseConnectRoutesCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetSseConnectTransitGatewayAttachmentCommand}
+   */
+  getSseConnectTransitGatewayAttachment(
+    args: GetSseConnectTransitGatewayAttachmentCommandInput,
+    options?: NetworkManagerRequestOptions
+  ): Promise<GetSseConnectTransitGatewayAttachmentCommandOutput>;
+  getSseConnectTransitGatewayAttachment(
+    args: GetSseConnectTransitGatewayAttachmentCommandInput,
+    cb: (err: any, data?: GetSseConnectTransitGatewayAttachmentCommandOutput) => void
+  ): void;
+  getSseConnectTransitGatewayAttachment(
+    args: GetSseConnectTransitGatewayAttachmentCommandInput,
+    options: NetworkManagerRequestOptions,
+    cb: (err: any, data?: GetSseConnectTransitGatewayAttachmentCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link GetTransitGatewayConnectPeerAssociationsCommand}
    */
   getTransitGatewayConnectPeerAssociations(
@@ -2203,6 +2444,59 @@ export interface NetworkManager {
     args: ListPeeringsCommandInput,
     options: NetworkManagerRequestOptions,
     cb: (err: any, data?: ListPeeringsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListSseConnectsCommand}
+   */
+  listSseConnects(): Promise<ListSseConnectsCommandOutput>;
+  listSseConnects(
+    args: ListSseConnectsCommandInput,
+    options?: NetworkManagerRequestOptions
+  ): Promise<ListSseConnectsCommandOutput>;
+  listSseConnects(
+    args: ListSseConnectsCommandInput,
+    cb: (err: any, data?: ListSseConnectsCommandOutput) => void
+  ): void;
+  listSseConnects(
+    args: ListSseConnectsCommandInput,
+    options: NetworkManagerRequestOptions,
+    cb: (err: any, data?: ListSseConnectsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListSseConnectTransitGatewayAttachmentsCommand}
+   */
+  listSseConnectTransitGatewayAttachments(): Promise<ListSseConnectTransitGatewayAttachmentsCommandOutput>;
+  listSseConnectTransitGatewayAttachments(
+    args: ListSseConnectTransitGatewayAttachmentsCommandInput,
+    options?: NetworkManagerRequestOptions
+  ): Promise<ListSseConnectTransitGatewayAttachmentsCommandOutput>;
+  listSseConnectTransitGatewayAttachments(
+    args: ListSseConnectTransitGatewayAttachmentsCommandInput,
+    cb: (err: any, data?: ListSseConnectTransitGatewayAttachmentsCommandOutput) => void
+  ): void;
+  listSseConnectTransitGatewayAttachments(
+    args: ListSseConnectTransitGatewayAttachmentsCommandInput,
+    options: NetworkManagerRequestOptions,
+    cb: (err: any, data?: ListSseConnectTransitGatewayAttachmentsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListSSERegionsCommand}
+   */
+  listSSERegions(
+    args: ListSSERegionsCommandInput,
+    options?: NetworkManagerRequestOptions
+  ): Promise<ListSSERegionsCommandOutput>;
+  listSSERegions(
+    args: ListSSERegionsCommandInput,
+    cb: (err: any, data?: ListSSERegionsCommandOutput) => void
+  ): void;
+  listSSERegions(
+    args: ListSSERegionsCommandInput,
+    options: NetworkManagerRequestOptions,
+    cb: (err: any, data?: ListSSERegionsCommandOutput) => void
   ): void;
 
   /**
@@ -2580,6 +2874,23 @@ export interface NetworkManager {
   ): void;
 
   /**
+   * @see {@link UpdateSseConnectCommand}
+   */
+  updateSseConnect(
+    args: UpdateSseConnectCommandInput,
+    options?: NetworkManagerRequestOptions
+  ): Promise<UpdateSseConnectCommandOutput>;
+  updateSseConnect(
+    args: UpdateSseConnectCommandInput,
+    cb: (err: any, data?: UpdateSseConnectCommandOutput) => void
+  ): void;
+  updateSseConnect(
+    args: UpdateSseConnectCommandInput,
+    options: NetworkManagerRequestOptions,
+    cb: (err: any, data?: UpdateSseConnectCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link UpdateVpcAttachmentCommand}
    */
   updateVpcAttachment(
@@ -2762,6 +3073,17 @@ export interface NetworkManager {
   ): Paginator<GetSitesCommandOutput>;
 
   /**
+   * @see {@link GetSseConnectRoutesCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link GetSseConnectRoutesCommandOutput}.
+   */
+  paginateGetSseConnectRoutes(
+    args: GetSseConnectRoutesCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<GetSseConnectRoutesCommandOutput>;
+
+  /**
    * @see {@link GetTransitGatewayConnectPeerAssociationsCommand}
    * @param args - command input.
    * @param paginationConfig - optional pagination config.
@@ -2925,6 +3247,39 @@ export interface NetworkManager {
     args?: ListPeeringsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<ListPeeringsCommandOutput>;
+
+  /**
+   * @see {@link ListSseConnectsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListSseConnectsCommandOutput}.
+   */
+  paginateListSseConnects(
+    args?: ListSseConnectsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListSseConnectsCommandOutput>;
+
+  /**
+   * @see {@link ListSseConnectTransitGatewayAttachmentsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListSseConnectTransitGatewayAttachmentsCommandOutput}.
+   */
+  paginateListSseConnectTransitGatewayAttachments(
+    args?: ListSseConnectTransitGatewayAttachmentsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListSseConnectTransitGatewayAttachmentsCommandOutput>;
+
+  /**
+   * @see {@link ListSSERegionsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListSSERegionsCommandOutput}.
+   */
+  paginateListSSERegions(
+    args: ListSSERegionsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListSSERegionsCommandOutput>;
 }
 
 /**

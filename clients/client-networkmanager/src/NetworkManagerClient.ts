@@ -109,6 +109,15 @@ import type {
   CreateSiteToSiteVpnAttachmentCommandOutput,
 } from "./commands/CreateSiteToSiteVpnAttachmentCommand";
 import type {
+  CreateSseConnectAttachmentCommandInput,
+  CreateSseConnectAttachmentCommandOutput,
+} from "./commands/CreateSseConnectAttachmentCommand";
+import type { CreateSseConnectCommandInput, CreateSseConnectCommandOutput } from "./commands/CreateSseConnectCommand";
+import type {
+  CreateSseConnectTransitGatewayAttachmentCommandInput,
+  CreateSseConnectTransitGatewayAttachmentCommandOutput,
+} from "./commands/CreateSseConnectTransitGatewayAttachmentCommand";
+import type {
   CreateTransitGatewayPeeringCommandInput,
   CreateTransitGatewayPeeringCommandOutput,
 } from "./commands/CreateTransitGatewayPeeringCommand";
@@ -154,6 +163,11 @@ import type {
   DeleteResourcePolicyCommandOutput,
 } from "./commands/DeleteResourcePolicyCommand";
 import type { DeleteSiteCommandInput, DeleteSiteCommandOutput } from "./commands/DeleteSiteCommand";
+import type { DeleteSseConnectCommandInput, DeleteSseConnectCommandOutput } from "./commands/DeleteSseConnectCommand";
+import type {
+  DeleteSseConnectTransitGatewayAttachmentCommandInput,
+  DeleteSseConnectTransitGatewayAttachmentCommandOutput,
+} from "./commands/DeleteSseConnectTransitGatewayAttachmentCommand";
 import type {
   DeregisterTransitGatewayCommandInput,
   DeregisterTransitGatewayCommandOutput,
@@ -257,6 +271,19 @@ import type {
   GetSiteToSiteVpnAttachmentCommandOutput,
 } from "./commands/GetSiteToSiteVpnAttachmentCommand";
 import type {
+  GetSseConnectAttachmentCommandInput,
+  GetSseConnectAttachmentCommandOutput,
+} from "./commands/GetSseConnectAttachmentCommand";
+import type { GetSseConnectCommandInput, GetSseConnectCommandOutput } from "./commands/GetSseConnectCommand";
+import type {
+  GetSseConnectRoutesCommandInput,
+  GetSseConnectRoutesCommandOutput,
+} from "./commands/GetSseConnectRoutesCommand";
+import type {
+  GetSseConnectTransitGatewayAttachmentCommandInput,
+  GetSseConnectTransitGatewayAttachmentCommandOutput,
+} from "./commands/GetSseConnectTransitGatewayAttachmentCommand";
+import type {
   GetTransitGatewayConnectPeerAssociationsCommandInput,
   GetTransitGatewayConnectPeerAssociationsCommandOutput,
 } from "./commands/GetTransitGatewayConnectPeerAssociationsCommand";
@@ -314,6 +341,12 @@ import type {
   ListOrganizationServiceAccessStatusCommandOutput,
 } from "./commands/ListOrganizationServiceAccessStatusCommand";
 import type { ListPeeringsCommandInput, ListPeeringsCommandOutput } from "./commands/ListPeeringsCommand";
+import type { ListSseConnectsCommandInput, ListSseConnectsCommandOutput } from "./commands/ListSseConnectsCommand";
+import type {
+  ListSseConnectTransitGatewayAttachmentsCommandInput,
+  ListSseConnectTransitGatewayAttachmentsCommandOutput,
+} from "./commands/ListSseConnectTransitGatewayAttachmentsCommand";
+import type { ListSSERegionsCommandInput, ListSSERegionsCommandOutput } from "./commands/ListSSERegionsCommand";
 import type {
   ListTagsForResourceCommandInput,
   ListTagsForResourceCommandOutput,
@@ -381,6 +414,7 @@ import type {
   UpdateNetworkResourceMetadataCommandOutput,
 } from "./commands/UpdateNetworkResourceMetadataCommand";
 import type { UpdateSiteCommandInput, UpdateSiteCommandOutput } from "./commands/UpdateSiteCommand";
+import type { UpdateSseConnectCommandInput, UpdateSseConnectCommandOutput } from "./commands/UpdateSseConnectCommand";
 import type {
   UpdateVpcAttachmentCommandInput,
   UpdateVpcAttachmentCommandOutput,
@@ -418,6 +452,9 @@ export type ServiceInputTypes =
   | CreateLinkCommandInput
   | CreateSiteCommandInput
   | CreateSiteToSiteVpnAttachmentCommandInput
+  | CreateSseConnectAttachmentCommandInput
+  | CreateSseConnectCommandInput
+  | CreateSseConnectTransitGatewayAttachmentCommandInput
   | CreateTransitGatewayPeeringCommandInput
   | CreateTransitGatewayRouteTableAttachmentCommandInput
   | CreateVpcAttachmentCommandInput
@@ -434,6 +471,8 @@ export type ServiceInputTypes =
   | DeletePeeringCommandInput
   | DeleteResourcePolicyCommandInput
   | DeleteSiteCommandInput
+  | DeleteSseConnectCommandInput
+  | DeleteSseConnectTransitGatewayAttachmentCommandInput
   | DeregisterTransitGatewayCommandInput
   | DescribeGlobalNetworksCommandInput
   | DisassociateConnectPeerCommandInput
@@ -467,6 +506,10 @@ export type ServiceInputTypes =
   | GetRouteAnalysisCommandInput
   | GetSiteToSiteVpnAttachmentCommandInput
   | GetSitesCommandInput
+  | GetSseConnectAttachmentCommandInput
+  | GetSseConnectCommandInput
+  | GetSseConnectRoutesCommandInput
+  | GetSseConnectTransitGatewayAttachmentCommandInput
   | GetTransitGatewayConnectPeerAssociationsCommandInput
   | GetTransitGatewayPeeringCommandInput
   | GetTransitGatewayRegistrationsCommandInput
@@ -486,6 +529,9 @@ export type ServiceInputTypes =
   | ListCoreNetworksCommandInput
   | ListOrganizationServiceAccessStatusCommandInput
   | ListPeeringsCommandInput
+  | ListSSERegionsCommandInput
+  | ListSseConnectTransitGatewayAttachmentsCommandInput
+  | ListSseConnectsCommandInput
   | ListTagsForResourceCommandInput
   | PutAttachmentRoutingPolicyLabelCommandInput
   | PutCoreNetworkPolicyCommandInput
@@ -508,6 +554,7 @@ export type ServiceInputTypes =
   | UpdateLinkCommandInput
   | UpdateNetworkResourceMetadataCommandInput
   | UpdateSiteCommandInput
+  | UpdateSseConnectCommandInput
   | UpdateVpcAttachmentCommandInput;
 
 /**
@@ -532,6 +579,9 @@ export type ServiceOutputTypes =
   | CreateLinkCommandOutput
   | CreateSiteCommandOutput
   | CreateSiteToSiteVpnAttachmentCommandOutput
+  | CreateSseConnectAttachmentCommandOutput
+  | CreateSseConnectCommandOutput
+  | CreateSseConnectTransitGatewayAttachmentCommandOutput
   | CreateTransitGatewayPeeringCommandOutput
   | CreateTransitGatewayRouteTableAttachmentCommandOutput
   | CreateVpcAttachmentCommandOutput
@@ -548,6 +598,8 @@ export type ServiceOutputTypes =
   | DeletePeeringCommandOutput
   | DeleteResourcePolicyCommandOutput
   | DeleteSiteCommandOutput
+  | DeleteSseConnectCommandOutput
+  | DeleteSseConnectTransitGatewayAttachmentCommandOutput
   | DeregisterTransitGatewayCommandOutput
   | DescribeGlobalNetworksCommandOutput
   | DisassociateConnectPeerCommandOutput
@@ -581,6 +633,10 @@ export type ServiceOutputTypes =
   | GetRouteAnalysisCommandOutput
   | GetSiteToSiteVpnAttachmentCommandOutput
   | GetSitesCommandOutput
+  | GetSseConnectAttachmentCommandOutput
+  | GetSseConnectCommandOutput
+  | GetSseConnectRoutesCommandOutput
+  | GetSseConnectTransitGatewayAttachmentCommandOutput
   | GetTransitGatewayConnectPeerAssociationsCommandOutput
   | GetTransitGatewayPeeringCommandOutput
   | GetTransitGatewayRegistrationsCommandOutput
@@ -600,6 +656,9 @@ export type ServiceOutputTypes =
   | ListCoreNetworksCommandOutput
   | ListOrganizationServiceAccessStatusCommandOutput
   | ListPeeringsCommandOutput
+  | ListSSERegionsCommandOutput
+  | ListSseConnectTransitGatewayAttachmentsCommandOutput
+  | ListSseConnectsCommandOutput
   | ListTagsForResourceCommandOutput
   | PutAttachmentRoutingPolicyLabelCommandOutput
   | PutCoreNetworkPolicyCommandOutput
@@ -622,6 +681,7 @@ export type ServiceOutputTypes =
   | UpdateLinkCommandOutput
   | UpdateNetworkResourceMetadataCommandOutput
   | UpdateSiteCommandOutput
+  | UpdateSseConnectCommandOutput
   | UpdateVpcAttachmentCommandOutput;
 
 /**

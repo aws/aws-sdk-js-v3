@@ -2,7 +2,8 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { PutResourcePolicyRequest, PutResourcePolicyResponse } from "../models/models_0";
+import type { PutResourcePolicyRequest } from "../models/models_0";
+import type { PutResourcePolicyResponse } from "../models/models_1";
 import { PutResourcePolicy$ } from "../schemas/schemas_0";
 
 /**

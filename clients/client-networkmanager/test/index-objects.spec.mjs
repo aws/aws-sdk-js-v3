@@ -132,6 +132,18 @@ import {
   CreateSiteToSiteVpnAttachmentCommand,
   CreateSiteToSiteVpnAttachmentRequest$,
   CreateSiteToSiteVpnAttachmentResponse$,
+  CreateSseConnect$,
+  CreateSseConnectAttachment$,
+  CreateSseConnectAttachmentCommand,
+  CreateSseConnectAttachmentRequest$,
+  CreateSseConnectAttachmentResponse$,
+  CreateSseConnectCommand,
+  CreateSseConnectRequest$,
+  CreateSseConnectResponse$,
+  CreateSseConnectTransitGatewayAttachment$,
+  CreateSseConnectTransitGatewayAttachmentCommand,
+  CreateSseConnectTransitGatewayAttachmentRequest$,
+  CreateSseConnectTransitGatewayAttachmentResponse$,
   CreateTransitGatewayPeering$,
   CreateTransitGatewayPeeringCommand,
   CreateTransitGatewayPeeringRequest$,
@@ -198,6 +210,14 @@ import {
   DeleteSiteCommand,
   DeleteSiteRequest$,
   DeleteSiteResponse$,
+  DeleteSseConnect$,
+  DeleteSseConnectCommand,
+  DeleteSseConnectRequest$,
+  DeleteSseConnectResponse$,
+  DeleteSseConnectTransitGatewayAttachment$,
+  DeleteSseConnectTransitGatewayAttachmentCommand,
+  DeleteSseConnectTransitGatewayAttachmentRequest$,
+  DeleteSseConnectTransitGatewayAttachmentResponse$,
   DeregisterTransitGateway$,
   DeregisterTransitGatewayCommand,
   DeregisterTransitGatewayRequest$,
@@ -229,6 +249,8 @@ import {
   DisassociateTransitGatewayConnectPeerCommand,
   DisassociateTransitGatewayConnectPeerRequest$,
   DisassociateTransitGatewayConnectPeerResponse$,
+  DryRunOperation,
+  DryRunOperation$,
   EdgeOverride$,
   ExecuteCoreNetworkChangeSet$,
   ExecuteCoreNetworkChangeSetCommand,
@@ -334,6 +356,22 @@ import {
   GetSiteToSiteVpnAttachmentCommand,
   GetSiteToSiteVpnAttachmentRequest$,
   GetSiteToSiteVpnAttachmentResponse$,
+  GetSseConnect$,
+  GetSseConnectAttachment$,
+  GetSseConnectAttachmentCommand,
+  GetSseConnectAttachmentRequest$,
+  GetSseConnectAttachmentResponse$,
+  GetSseConnectCommand,
+  GetSseConnectRequest$,
+  GetSseConnectResponse$,
+  GetSseConnectRoutes$,
+  GetSseConnectRoutesCommand,
+  GetSseConnectRoutesRequest$,
+  GetSseConnectRoutesResponse$,
+  GetSseConnectTransitGatewayAttachment$,
+  GetSseConnectTransitGatewayAttachmentCommand,
+  GetSseConnectTransitGatewayAttachmentRequest$,
+  GetSseConnectTransitGatewayAttachmentResponse$,
   GetTransitGatewayConnectPeerAssociations$,
   GetTransitGatewayConnectPeerAssociationsCommand,
   GetTransitGatewayConnectPeerAssociationsRequest$,
@@ -418,6 +456,18 @@ import {
   ListPeeringsCommand,
   ListPeeringsRequest$,
   ListPeeringsResponse$,
+  ListSseConnects$,
+  ListSseConnectsCommand,
+  ListSseConnectsRequest$,
+  ListSseConnectsResponse$,
+  ListSseConnectTransitGatewayAttachments$,
+  ListSseConnectTransitGatewayAttachmentsCommand,
+  ListSseConnectTransitGatewayAttachmentsRequest$,
+  ListSseConnectTransitGatewayAttachmentsResponse$,
+  ListSSERegions$,
+  ListSSERegionsCommand,
+  ListSSERegionsRequest$,
+  ListSSERegionsResponse$,
   ListTagsForResource$,
   ListTagsForResourceCommand,
   ListTagsForResourceRequest$,
@@ -456,6 +506,7 @@ import {
   paginateGetNetworkRoutes,
   paginateGetNetworkTelemetry,
   paginateGetSites,
+  paginateGetSseConnectRoutes,
   paginateGetTransitGatewayConnectPeerAssociations,
   paginateGetTransitGatewayRegistrations,
   paginateListAttachmentNatConfigurations,
@@ -471,6 +522,9 @@ import {
   paginateListCoreNetworkRoutingInformation,
   paginateListCoreNetworks,
   paginateListPeerings,
+  paginateListSseConnects,
+  paginateListSseConnectTransitGatewayAttachments,
+  paginateListSSERegions,
   PathComponent$,
   Peering$,
   PeeringError$,
@@ -536,6 +590,25 @@ import {
   Site$,
   SiteState,
   SiteToSiteVpnAttachment$,
+  SseConnect$,
+  SseConnectAttachment$,
+  SseConnectAttachmentRegion$,
+  SseConnectPartnerLinkStatus,
+  SseConnectPeerHealthStatus,
+  SseConnectRoute$,
+  SseConnectRouteDestination$,
+  SseConnectRouteSource,
+  SseConnectSseRegion$,
+  SseConnectState,
+  SseConnectTransitGatewayAttachment$,
+  SseConnectTransitGatewayAttachmentState,
+  SseConnectTransitGatewayAttachmentStateReason$,
+  SseConnectTransitGatewayAttachmentStateReasonCode,
+  SseLicenseModel,
+  SseRouteCoreNetworkDestination$,
+  SseRouteSseDestination$,
+  SseRouteTransitGatewayDestination$,
+  SseRouteType,
   StartOrganizationServiceAccessUpdate$,
   StartOrganizationServiceAccessUpdateCommand,
   StartOrganizationServiceAccessUpdateRequest$,
@@ -603,6 +676,10 @@ import {
   UpdateSiteCommand,
   UpdateSiteRequest$,
   UpdateSiteResponse$,
+  UpdateSseConnect$,
+  UpdateSseConnectCommand,
+  UpdateSseConnectRequest$,
+  UpdateSseConnectResponse$,
   UpdateVpcAttachment$,
   UpdateVpcAttachmentCommand,
   UpdateVpcAttachmentRequest$,
@@ -657,6 +734,12 @@ assert(typeof CreateSiteCommand === "function");
 assert(typeof CreateSite$ === "object");
 assert(typeof CreateSiteToSiteVpnAttachmentCommand === "function");
 assert(typeof CreateSiteToSiteVpnAttachment$ === "object");
+assert(typeof CreateSseConnectCommand === "function");
+assert(typeof CreateSseConnect$ === "object");
+assert(typeof CreateSseConnectAttachmentCommand === "function");
+assert(typeof CreateSseConnectAttachment$ === "object");
+assert(typeof CreateSseConnectTransitGatewayAttachmentCommand === "function");
+assert(typeof CreateSseConnectTransitGatewayAttachment$ === "object");
 assert(typeof CreateTransitGatewayPeeringCommand === "function");
 assert(typeof CreateTransitGatewayPeering$ === "object");
 assert(typeof CreateTransitGatewayRouteTableAttachmentCommand === "function");
@@ -689,6 +772,10 @@ assert(typeof DeleteResourcePolicyCommand === "function");
 assert(typeof DeleteResourcePolicy$ === "object");
 assert(typeof DeleteSiteCommand === "function");
 assert(typeof DeleteSite$ === "object");
+assert(typeof DeleteSseConnectCommand === "function");
+assert(typeof DeleteSseConnect$ === "object");
+assert(typeof DeleteSseConnectTransitGatewayAttachmentCommand === "function");
+assert(typeof DeleteSseConnectTransitGatewayAttachment$ === "object");
 assert(typeof DeregisterTransitGatewayCommand === "function");
 assert(typeof DeregisterTransitGateway$ === "object");
 assert(typeof DescribeGlobalNetworksCommand === "function");
@@ -755,6 +842,14 @@ assert(typeof GetSitesCommand === "function");
 assert(typeof GetSites$ === "object");
 assert(typeof GetSiteToSiteVpnAttachmentCommand === "function");
 assert(typeof GetSiteToSiteVpnAttachment$ === "object");
+assert(typeof GetSseConnectCommand === "function");
+assert(typeof GetSseConnect$ === "object");
+assert(typeof GetSseConnectAttachmentCommand === "function");
+assert(typeof GetSseConnectAttachment$ === "object");
+assert(typeof GetSseConnectRoutesCommand === "function");
+assert(typeof GetSseConnectRoutes$ === "object");
+assert(typeof GetSseConnectTransitGatewayAttachmentCommand === "function");
+assert(typeof GetSseConnectTransitGatewayAttachment$ === "object");
 assert(typeof GetTransitGatewayConnectPeerAssociationsCommand === "function");
 assert(typeof GetTransitGatewayConnectPeerAssociations$ === "object");
 assert(typeof GetTransitGatewayPeeringCommand === "function");
@@ -793,6 +888,12 @@ assert(typeof ListOrganizationServiceAccessStatusCommand === "function");
 assert(typeof ListOrganizationServiceAccessStatus$ === "object");
 assert(typeof ListPeeringsCommand === "function");
 assert(typeof ListPeerings$ === "object");
+assert(typeof ListSseConnectsCommand === "function");
+assert(typeof ListSseConnects$ === "object");
+assert(typeof ListSseConnectTransitGatewayAttachmentsCommand === "function");
+assert(typeof ListSseConnectTransitGatewayAttachments$ === "object");
+assert(typeof ListSSERegionsCommand === "function");
+assert(typeof ListSSERegions$ === "object");
 assert(typeof ListTagsForResourceCommand === "function");
 assert(typeof ListTagsForResource$ === "object");
 assert(typeof PutAttachmentRoutingPolicyLabelCommand === "function");
@@ -837,6 +938,8 @@ assert(typeof UpdateNetworkResourceMetadataCommand === "function");
 assert(typeof UpdateNetworkResourceMetadata$ === "object");
 assert(typeof UpdateSiteCommand === "function");
 assert(typeof UpdateSite$ === "object");
+assert(typeof UpdateSseConnectCommand === "function");
+assert(typeof UpdateSseConnect$ === "object");
 assert(typeof UpdateVpcAttachmentCommand === "function");
 assert(typeof UpdateVpcAttachment$ === "object");
 // structural schemas
@@ -913,6 +1016,12 @@ assert(typeof CreateSiteRequest$ === "object");
 assert(typeof CreateSiteResponse$ === "object");
 assert(typeof CreateSiteToSiteVpnAttachmentRequest$ === "object");
 assert(typeof CreateSiteToSiteVpnAttachmentResponse$ === "object");
+assert(typeof CreateSseConnectAttachmentRequest$ === "object");
+assert(typeof CreateSseConnectAttachmentResponse$ === "object");
+assert(typeof CreateSseConnectRequest$ === "object");
+assert(typeof CreateSseConnectResponse$ === "object");
+assert(typeof CreateSseConnectTransitGatewayAttachmentRequest$ === "object");
+assert(typeof CreateSseConnectTransitGatewayAttachmentResponse$ === "object");
 assert(typeof CreateTransitGatewayPeeringRequest$ === "object");
 assert(typeof CreateTransitGatewayPeeringResponse$ === "object");
 assert(typeof CreateTransitGatewayRouteTableAttachmentRequest$ === "object");
@@ -946,6 +1055,10 @@ assert(typeof DeleteResourcePolicyRequest$ === "object");
 assert(typeof DeleteResourcePolicyResponse$ === "object");
 assert(typeof DeleteSiteRequest$ === "object");
 assert(typeof DeleteSiteResponse$ === "object");
+assert(typeof DeleteSseConnectRequest$ === "object");
+assert(typeof DeleteSseConnectResponse$ === "object");
+assert(typeof DeleteSseConnectTransitGatewayAttachmentRequest$ === "object");
+assert(typeof DeleteSseConnectTransitGatewayAttachmentResponse$ === "object");
 assert(typeof DeregisterTransitGatewayRequest$ === "object");
 assert(typeof DeregisterTransitGatewayResponse$ === "object");
 assert(typeof DescribeGlobalNetworksRequest$ === "object");
@@ -1015,6 +1128,14 @@ assert(typeof GetSitesRequest$ === "object");
 assert(typeof GetSitesResponse$ === "object");
 assert(typeof GetSiteToSiteVpnAttachmentRequest$ === "object");
 assert(typeof GetSiteToSiteVpnAttachmentResponse$ === "object");
+assert(typeof GetSseConnectAttachmentRequest$ === "object");
+assert(typeof GetSseConnectAttachmentResponse$ === "object");
+assert(typeof GetSseConnectRequest$ === "object");
+assert(typeof GetSseConnectResponse$ === "object");
+assert(typeof GetSseConnectRoutesRequest$ === "object");
+assert(typeof GetSseConnectRoutesResponse$ === "object");
+assert(typeof GetSseConnectTransitGatewayAttachmentRequest$ === "object");
+assert(typeof GetSseConnectTransitGatewayAttachmentResponse$ === "object");
 assert(typeof GetTransitGatewayConnectPeerAssociationsRequest$ === "object");
 assert(typeof GetTransitGatewayConnectPeerAssociationsResponse$ === "object");
 assert(typeof GetTransitGatewayPeeringRequest$ === "object");
@@ -1056,6 +1177,12 @@ assert(typeof ListOrganizationServiceAccessStatusRequest$ === "object");
 assert(typeof ListOrganizationServiceAccessStatusResponse$ === "object");
 assert(typeof ListPeeringsRequest$ === "object");
 assert(typeof ListPeeringsResponse$ === "object");
+assert(typeof ListSseConnectsRequest$ === "object");
+assert(typeof ListSseConnectsResponse$ === "object");
+assert(typeof ListSseConnectTransitGatewayAttachmentsRequest$ === "object");
+assert(typeof ListSseConnectTransitGatewayAttachmentsResponse$ === "object");
+assert(typeof ListSSERegionsRequest$ === "object");
+assert(typeof ListSSERegionsResponse$ === "object");
 assert(typeof ListTagsForResourceRequest$ === "object");
 assert(typeof ListTagsForResourceResponse$ === "object");
 assert(typeof Location$ === "object");
@@ -1104,6 +1231,17 @@ assert(typeof ServiceInsertionAction$ === "object");
 assert(typeof ServiceInsertionSegments$ === "object");
 assert(typeof Site$ === "object");
 assert(typeof SiteToSiteVpnAttachment$ === "object");
+assert(typeof SseConnect$ === "object");
+assert(typeof SseConnectAttachment$ === "object");
+assert(typeof SseConnectAttachmentRegion$ === "object");
+assert(typeof SseConnectRoute$ === "object");
+assert(typeof SseConnectRouteDestination$ === "object");
+assert(typeof SseConnectSseRegion$ === "object");
+assert(typeof SseConnectTransitGatewayAttachment$ === "object");
+assert(typeof SseConnectTransitGatewayAttachmentStateReason$ === "object");
+assert(typeof SseRouteCoreNetworkDestination$ === "object");
+assert(typeof SseRouteSseDestination$ === "object");
+assert(typeof SseRouteTransitGatewayDestination$ === "object");
 assert(typeof StartOrganizationServiceAccessUpdateRequest$ === "object");
 assert(typeof StartOrganizationServiceAccessUpdateResponse$ === "object");
 assert(typeof StartRouteAnalysisRequest$ === "object");
@@ -1138,6 +1276,8 @@ assert(typeof UpdateNetworkResourceMetadataRequest$ === "object");
 assert(typeof UpdateNetworkResourceMetadataResponse$ === "object");
 assert(typeof UpdateSiteRequest$ === "object");
 assert(typeof UpdateSiteResponse$ === "object");
+assert(typeof UpdateSseConnectRequest$ === "object");
+assert(typeof UpdateSseConnectResponse$ === "object");
 assert(typeof UpdateVpcAttachmentRequest$ === "object");
 assert(typeof UpdateVpcAttachmentResponse$ === "object");
 assert(typeof ValidationExceptionField$ === "object");
@@ -1186,6 +1326,14 @@ assert(typeof RoutingPolicyDirection === "object");
 assert(typeof SegmentActionServiceInsertion === "object");
 assert(typeof SendViaMode === "object");
 assert(typeof SiteState === "object");
+assert(typeof SseConnectPartnerLinkStatus === "object");
+assert(typeof SseConnectPeerHealthStatus === "object");
+assert(typeof SseConnectRouteSource === "object");
+assert(typeof SseConnectState === "object");
+assert(typeof SseConnectTransitGatewayAttachmentState === "object");
+assert(typeof SseConnectTransitGatewayAttachmentStateReasonCode === "object");
+assert(typeof SseLicenseModel === "object");
+assert(typeof SseRouteType === "object");
 assert(typeof TransitGatewayConnectPeerAssociationState === "object");
 assert(typeof TransitGatewayRegistrationState === "object");
 assert(typeof TunnelProtocol === "object");
@@ -1197,6 +1345,8 @@ assert(ConflictException.prototype instanceof NetworkManagerServiceException);
 assert(typeof ConflictException$ === "object");
 assert(CoreNetworkPolicyException.prototype instanceof NetworkManagerServiceException);
 assert(typeof CoreNetworkPolicyException$ === "object");
+assert(DryRunOperation.prototype instanceof NetworkManagerServiceException);
+assert(typeof DryRunOperation$ === "object");
 assert(InternalServerException.prototype instanceof NetworkManagerServiceException);
 assert(typeof InternalServerException$ === "object");
 assert(ResourceNotFoundException.prototype instanceof NetworkManagerServiceException);
@@ -1224,6 +1374,7 @@ assert(typeof paginateGetNetworkResources === "function");
 assert(typeof paginateGetNetworkRoutes === "function");
 assert(typeof paginateGetNetworkTelemetry === "function");
 assert(typeof paginateGetSites === "function");
+assert(typeof paginateGetSseConnectRoutes === "function");
 assert(typeof paginateGetTransitGatewayConnectPeerAssociations === "function");
 assert(typeof paginateGetTransitGatewayRegistrations === "function");
 assert(typeof paginateListAttachmentNatConfigurations === "function");
@@ -1239,4 +1390,7 @@ assert(typeof paginateListCoreNetworkPrefixListAssociations === "function");
 assert(typeof paginateListCoreNetworkRoutingInformation === "function");
 assert(typeof paginateListCoreNetworks === "function");
 assert(typeof paginateListPeerings === "function");
+assert(typeof paginateListSSERegions === "function");
+assert(typeof paginateListSseConnectTransitGatewayAttachments === "function");
+assert(typeof paginateListSseConnects === "function");
 console.log(`NetworkManager index test passed.`);
