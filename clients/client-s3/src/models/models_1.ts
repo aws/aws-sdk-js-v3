@@ -24,11 +24,333 @@ import type {
 import type {
   Grant,
   MetadataTableEncryptionConfiguration,
+  ObjectLockConfiguration,
+  ObjectLockLegalHold,
   ObjectLockRetention,
   PublicAccessBlockConfiguration,
   RecordExpiration,
   Tagging,
 } from "./models_0";
+
+/**
+ * @public
+ */
+export interface PutObjectAnnotationRequest {
+  /**
+   * <p>The name of the bucket that contains the object.</p>
+   * <p>Note: To supply the Multi-region Access Point (MRAP) to Bucket, you need to install the "@aws-sdk/signature-v4-crt" package to your project dependencies.
+   * For more information, please go to https://github.com/aws/aws-sdk-js-v3#known-issues</p>
+   * @public
+   */
+  Bucket: string | undefined;
+
+  /**
+   * <p>The object key.</p>
+   * @public
+   */
+  Key: string | undefined;
+
+  /**
+   * <p>The version ID of the object to attach the annotation to.</p>
+   * @public
+   */
+  VersionId?: string | undefined;
+
+  /**
+   * <p>The name of the annotation.</p>
+   *          <p>Length Constraints: Minimum length of 1. Maximum length of 512 bytes.</p>
+   * @public
+   */
+  AnnotationName: string | undefined;
+
+  /**
+   * <p>The annotation payload. Must be between 1 byte and 1 MiB in size, and must be valid UTF-8
+   *       encoded text. If the payload contains invalid UTF-8 bytes, the request fails with HTTP 415
+   *       (Unsupported Media Type). To store binary data, encode the payload using Base64 before
+   *       uploading.</p>
+   * @public
+   */
+  AnnotationPayload: StreamingBlobTypes | undefined;
+
+  /**
+   * <p>If specified, the operation only succeeds if the object's ETag matches the provided value.</p>
+   * @public
+   */
+  ObjectIfMatch?: string | undefined;
+
+  /**
+   * <p>The checksum algorithm to use. Supported values: <code>CRC32</code>, <code>CRC32C</code>, <code>CRC64NVME</code>, <code>SHA1</code>, <code>SHA256</code>, <code>SHA512</code>, <code>MD5</code>, <code>XXHASH64</code>, <code>XXHASH3</code>, <code>XXHASH128</code>.</p>
+   * @public
+   */
+  ChecksumAlgorithm?: ChecksumAlgorithm | undefined;
+
+  /**
+   * <p>Base64-encoded CRC32 checksum of the annotation payload.</p>
+   * @public
+   */
+  ChecksumCRC32?: string | undefined;
+
+  /**
+   * <p>Base64-encoded CRC32C checksum of the annotation payload.</p>
+   * @public
+   */
+  ChecksumCRC32C?: string | undefined;
+
+  /**
+   * <p>Base64-encoded CRC64NVME checksum of the annotation payload.</p>
+   * @public
+   */
+  ChecksumCRC64NVME?: string | undefined;
+
+  /**
+   * <p>Base64-encoded SHA1 checksum of the annotation payload.</p>
+   * @public
+   */
+  ChecksumSHA1?: string | undefined;
+
+  /**
+   * <p>Base64-encoded SHA256 checksum of the annotation payload.</p>
+   * @public
+   */
+  ChecksumSHA256?: string | undefined;
+
+  /**
+   * <p>Base64-encoded SHA512 checksum of the annotation payload.</p>
+   * @public
+   */
+  ChecksumSHA512?: string | undefined;
+
+  /**
+   * <p>Base64-encoded MD5 checksum of the annotation payload.</p>
+   * @public
+   */
+  ChecksumMD5?: string | undefined;
+
+  /**
+   * <p>Base64-encoded XXHASH64 checksum of the annotation payload.</p>
+   * @public
+   */
+  ChecksumXXHASH64?: string | undefined;
+
+  /**
+   * <p>Base64-encoded XXHASH3 checksum of the annotation payload.</p>
+   * @public
+   */
+  ChecksumXXHASH3?: string | undefined;
+
+  /**
+   * <p>Base64-encoded XXHASH128 checksum of the annotation payload.</p>
+   * @public
+   */
+  ChecksumXXHASH128?: string | undefined;
+
+  /**
+   * <p>Base64-encoded MD5 digest of the message.</p>
+   * @public
+   */
+  ContentMD5?: string | undefined;
+
+  /**
+   * <p>Confirms that the requester knows that they will be charged for the request. Bucket owners need not
+   *       specify this parameter in their requests. If either the source or destination S3 bucket has Requester
+   *       Pays enabled, the requester will pay for the corresponding charges. For information about
+   *       downloading objects from Requester Pays buckets, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/ObjectsinRequesterPaysBuckets.html">Downloading Objects in Requester Pays
+   *         Buckets</a> in the <i>Amazon S3 User Guide</i>.</p>
+   *          <note>
+   *             <p>This functionality is not supported for directory buckets.</p>
+   *          </note>
+   * @public
+   */
+  RequestPayer?: RequestPayer | undefined;
+
+  /**
+   * <p>The account ID of the expected bucket owner. If the bucket is owned by a different account, the request fails with an HTTP 403 (Access Denied) error.</p>
+   * @public
+   */
+  ExpectedBucketOwner?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PutObjectLegalHoldOutput {
+  /**
+   * <p>If present, indicates that the requester was successfully charged for the request. For more
+   *       information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html">Using Requester Pays buckets for storage transfers and usage</a> in the <i>Amazon Simple
+   *         Storage Service user guide</i>.</p>
+   *          <note>
+   *             <p>This functionality is not supported for directory buckets.</p>
+   *          </note>
+   * @public
+   */
+  RequestCharged?: RequestCharged | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PutObjectLegalHoldRequest {
+  /**
+   * <p>The bucket name containing the object that you want to place a legal hold on. </p>
+   *          <p>
+   *             <b>Access points</b> - When you use this action with an access point for general purpose buckets, you must provide the alias of the access point in place of the bucket name or specify the access point ARN. When you use this action with an access point for directory buckets, you must provide the access point name in place of the bucket name. When using the access point ARN, you must direct requests to the access point hostname. The access point hostname takes the form <i>AccessPointName</i>-<i>AccountId</i>.s3-accesspoint.<i>Region</i>.amazonaws.com. When using this action with an access point through the Amazon Web Services SDKs, you provide the access point ARN in place of the bucket name. For more information about access point ARNs, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-access-points.html">Using access points</a> in the <i>Amazon S3 User Guide</i>.</p>
+   * <p>Note: To supply the Multi-region Access Point (MRAP) to Bucket, you need to install the "@aws-sdk/signature-v4-crt" package to your project dependencies.
+   * For more information, please go to https://github.com/aws/aws-sdk-js-v3#known-issues</p>
+   * @public
+   */
+  Bucket: string | undefined;
+
+  /**
+   * <p>The key name for the object that you want to place a legal hold on.</p>
+   * @public
+   */
+  Key: string | undefined;
+
+  /**
+   * <p>Container element for the legal hold configuration you want to apply to the specified object.</p>
+   * @public
+   */
+  LegalHold?: ObjectLockLegalHold | undefined;
+
+  /**
+   * <p>Confirms that the requester knows that they will be charged for the request. Bucket owners need not
+   *       specify this parameter in their requests. If either the source or destination S3 bucket has Requester
+   *       Pays enabled, the requester will pay for the corresponding charges. For information about
+   *       downloading objects from Requester Pays buckets, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/ObjectsinRequesterPaysBuckets.html">Downloading Objects in Requester Pays
+   *         Buckets</a> in the <i>Amazon S3 User Guide</i>.</p>
+   *          <note>
+   *             <p>This functionality is not supported for directory buckets.</p>
+   *          </note>
+   * @public
+   */
+  RequestPayer?: RequestPayer | undefined;
+
+  /**
+   * <p>The version ID of the object that you want to place a legal hold on.</p>
+   * @public
+   */
+  VersionId?: string | undefined;
+
+  /**
+   * <p>The MD5 hash for the request body.</p>
+   *          <p>For requests made using the Amazon Web Services Command Line Interface (CLI) or Amazon Web Services SDKs, this field is calculated automatically.</p>
+   * @public
+   */
+  ContentMD5?: string | undefined;
+
+  /**
+   * <p>Indicates the algorithm used to create the checksum for the object when you use the SDK. This header will not provide any
+   *     additional functionality if you don't use the SDK. When you send this header, there must be a corresponding <code>x-amz-checksum</code> or
+   *     <code>x-amz-trailer</code> header sent. Otherwise, Amazon S3 fails the request with the HTTP status code <code>400 Bad Request</code>. For more
+   *     information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html">Checking object integrity</a> in
+   *     the <i>Amazon S3 User Guide</i>.</p>
+   *          <p>If you provide an individual checksum, Amazon S3 ignores any provided <code>ChecksumAlgorithm</code>
+   *       parameter.</p>
+   * @public
+   */
+  ChecksumAlgorithm?: ChecksumAlgorithm | undefined;
+
+  /**
+   * <p>The account ID of the expected bucket owner. If the account ID that you provide does not match the actual owner of the bucket, the request fails with the HTTP status code <code>403 Forbidden</code> (access denied).</p>
+   * @public
+   */
+  ExpectedBucketOwner?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PutObjectLockConfigurationOutput {
+  /**
+   * <p>If present, indicates that the requester was successfully charged for the request. For more
+   *       information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html">Using Requester Pays buckets for storage transfers and usage</a> in the <i>Amazon Simple
+   *         Storage Service user guide</i>.</p>
+   *          <note>
+   *             <p>This functionality is not supported for directory buckets.</p>
+   *          </note>
+   * @public
+   */
+  RequestCharged?: RequestCharged | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PutObjectLockConfigurationRequest {
+  /**
+   * <p>The bucket whose Object Lock configuration you want to create or replace.</p>
+   * <p>Note: To supply the Multi-region Access Point (MRAP) to Bucket, you need to install the "@aws-sdk/signature-v4-crt" package to your project dependencies.
+   * For more information, please go to https://github.com/aws/aws-sdk-js-v3#known-issues</p>
+   * @public
+   */
+  Bucket: string | undefined;
+
+  /**
+   * <p>The Object Lock configuration that you want to apply to the specified bucket.</p>
+   * @public
+   */
+  ObjectLockConfiguration?: ObjectLockConfiguration | undefined;
+
+  /**
+   * <p>Confirms that the requester knows that they will be charged for the request. Bucket owners need not
+   *       specify this parameter in their requests. If either the source or destination S3 bucket has Requester
+   *       Pays enabled, the requester will pay for the corresponding charges. For information about
+   *       downloading objects from Requester Pays buckets, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/ObjectsinRequesterPaysBuckets.html">Downloading Objects in Requester Pays
+   *         Buckets</a> in the <i>Amazon S3 User Guide</i>.</p>
+   *          <note>
+   *             <p>This functionality is not supported for directory buckets.</p>
+   *          </note>
+   * @public
+   */
+  RequestPayer?: RequestPayer | undefined;
+
+  /**
+   * <p>A token to allow Object Lock to be enabled for an existing bucket.</p>
+   * @public
+   */
+  Token?: string | undefined;
+
+  /**
+   * <p>The MD5 hash for the request body.</p>
+   *          <p>For requests made using the Amazon Web Services Command Line Interface (CLI) or Amazon Web Services SDKs, this field is calculated automatically.</p>
+   * @public
+   */
+  ContentMD5?: string | undefined;
+
+  /**
+   * <p>Indicates the algorithm used to create the checksum for the object when you use the SDK. This header will not provide any
+   *     additional functionality if you don't use the SDK. When you send this header, there must be a corresponding <code>x-amz-checksum</code> or
+   *     <code>x-amz-trailer</code> header sent. Otherwise, Amazon S3 fails the request with the HTTP status code <code>400 Bad Request</code>. For more
+   *     information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html">Checking object integrity</a> in
+   *     the <i>Amazon S3 User Guide</i>.</p>
+   *          <p>If you provide an individual checksum, Amazon S3 ignores any provided <code>ChecksumAlgorithm</code>
+   *       parameter.</p>
+   * @public
+   */
+  ChecksumAlgorithm?: ChecksumAlgorithm | undefined;
+
+  /**
+   * <p>The account ID of the expected bucket owner. If the account ID that you provide does not match the actual owner of the bucket, the request fails with the HTTP status code <code>403 Forbidden</code> (access denied).</p>
+   * @public
+   */
+  ExpectedBucketOwner?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PutObjectRetentionOutput {
+  /**
+   * <p>If present, indicates that the requester was successfully charged for the request. For more
+   *       information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html">Using Requester Pays buckets for storage transfers and usage</a> in the <i>Amazon Simple
+   *         Storage Service user guide</i>.</p>
+   *          <note>
+   *             <p>This functionality is not supported for directory buckets.</p>
+   *          </note>
+   * @public
+   */
+  RequestCharged?: RequestCharged | undefined;
+}
 
 /**
  * @public

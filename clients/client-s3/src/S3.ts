@@ -174,6 +174,11 @@ import {
   GetBucketCorsCommand,
 } from "./commands/GetBucketCorsCommand";
 import {
+  type GetBucketDefaultStorageClassCommandInput,
+  type GetBucketDefaultStorageClassCommandOutput,
+  GetBucketDefaultStorageClassCommand,
+} from "./commands/GetBucketDefaultStorageClassCommand";
+import {
   type GetBucketEncryptionCommandInput,
   type GetBucketEncryptionCommandOutput,
   GetBucketEncryptionCommand,
@@ -304,6 +309,7 @@ import {
   type GetObjectTorrentCommandOutput,
   GetObjectTorrentCommand,
 } from "./commands/GetObjectTorrentCommand";
+import { type GetPartCommandInput, type GetPartCommandOutput, GetPartCommand } from "./commands/GetPartCommand";
 import {
   type GetPublicAccessBlockCommandInput,
   type GetPublicAccessBlockCommandOutput,
@@ -400,6 +406,11 @@ import {
   type PutBucketCorsCommandOutput,
   PutBucketCorsCommand,
 } from "./commands/PutBucketCorsCommand";
+import {
+  type PutBucketDefaultStorageClassCommandInput,
+  type PutBucketDefaultStorageClassCommandOutput,
+  PutBucketDefaultStorageClassCommand,
+} from "./commands/PutBucketDefaultStorageClassCommand";
 import {
   type PutBucketEncryptionCommandInput,
   type PutBucketEncryptionCommandOutput,
@@ -603,6 +614,7 @@ const commands = {
   GetBucketAclCommand,
   GetBucketAnalyticsConfigurationCommand,
   GetBucketCorsCommand,
+  GetBucketDefaultStorageClassCommand,
   GetBucketEncryptionCommand,
   GetBucketIntelligentTieringConfigurationCommand,
   GetBucketInventoryConfigurationCommand,
@@ -630,6 +642,7 @@ const commands = {
   GetObjectRetentionCommand,
   GetObjectTaggingCommand,
   GetObjectTorrentCommand,
+  GetPartCommand,
   GetPublicAccessBlockCommand,
   HeadBucketCommand,
   HeadObjectCommand,
@@ -650,6 +663,7 @@ const commands = {
   PutBucketAclCommand,
   PutBucketAnalyticsConfigurationCommand,
   PutBucketCorsCommand,
+  PutBucketDefaultStorageClassCommand,
   PutBucketEncryptionCommand,
   PutBucketIntelligentTieringConfigurationCommand,
   PutBucketInventoryConfigurationCommand,
@@ -1267,6 +1281,23 @@ export interface S3 {
   ): void;
 
   /**
+   * @see {@link GetBucketDefaultStorageClassCommand}
+   */
+  getBucketDefaultStorageClass(
+    args: GetBucketDefaultStorageClassCommandInput,
+    options?: S3RequestOptions
+  ): Promise<GetBucketDefaultStorageClassCommandOutput>;
+  getBucketDefaultStorageClass(
+    args: GetBucketDefaultStorageClassCommandInput,
+    cb: (err: any, data?: GetBucketDefaultStorageClassCommandOutput) => void
+  ): void;
+  getBucketDefaultStorageClass(
+    args: GetBucketDefaultStorageClassCommandInput,
+    options: S3RequestOptions,
+    cb: (err: any, data?: GetBucketDefaultStorageClassCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link GetBucketEncryptionCommand}
    */
   getBucketEncryption(
@@ -1726,6 +1757,23 @@ export interface S3 {
   ): void;
 
   /**
+   * @see {@link GetPartCommand}
+   */
+  getPart(
+    args: GetPartCommandInput,
+    options?: S3RequestOptions
+  ): Promise<GetPartCommandOutput>;
+  getPart(
+    args: GetPartCommandInput,
+    cb: (err: any, data?: GetPartCommandOutput) => void
+  ): void;
+  getPart(
+    args: GetPartCommandInput,
+    options: S3RequestOptions,
+    cb: (err: any, data?: GetPartCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link GetPublicAccessBlockCommand}
    */
   getPublicAccessBlock(
@@ -2065,6 +2113,23 @@ export interface S3 {
     args: PutBucketCorsCommandInput,
     options: S3RequestOptions,
     cb: (err: any, data?: PutBucketCorsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link PutBucketDefaultStorageClassCommand}
+   */
+  putBucketDefaultStorageClass(
+    args: PutBucketDefaultStorageClassCommandInput,
+    options?: S3RequestOptions
+  ): Promise<PutBucketDefaultStorageClassCommandOutput>;
+  putBucketDefaultStorageClass(
+    args: PutBucketDefaultStorageClassCommandInput,
+    cb: (err: any, data?: PutBucketDefaultStorageClassCommandOutput) => void
+  ): void;
+  putBucketDefaultStorageClass(
+    args: PutBucketDefaultStorageClassCommandInput,
+    options: S3RequestOptions,
+    cb: (err: any, data?: PutBucketDefaultStorageClassCommandOutput) => void
   ): void;
 
   /**

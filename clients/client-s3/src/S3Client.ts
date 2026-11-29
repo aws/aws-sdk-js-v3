@@ -187,6 +187,10 @@ import type {
 } from "./commands/GetBucketAnalyticsConfigurationCommand";
 import type { GetBucketCorsCommandInput, GetBucketCorsCommandOutput } from "./commands/GetBucketCorsCommand";
 import type {
+  GetBucketDefaultStorageClassCommandInput,
+  GetBucketDefaultStorageClassCommandOutput,
+} from "./commands/GetBucketDefaultStorageClassCommand";
+import type {
   GetBucketEncryptionCommandInput,
   GetBucketEncryptionCommandOutput,
 } from "./commands/GetBucketEncryptionCommand";
@@ -270,6 +274,7 @@ import type {
 } from "./commands/GetObjectRetentionCommand";
 import type { GetObjectTaggingCommandInput, GetObjectTaggingCommandOutput } from "./commands/GetObjectTaggingCommand";
 import type { GetObjectTorrentCommandInput, GetObjectTorrentCommandOutput } from "./commands/GetObjectTorrentCommand";
+import type { GetPartCommandInput, GetPartCommandOutput } from "./commands/GetPartCommand";
 import type {
   GetPublicAccessBlockCommandInput,
   GetPublicAccessBlockCommandOutput,
@@ -323,6 +328,10 @@ import type {
   PutBucketAnalyticsConfigurationCommandOutput,
 } from "./commands/PutBucketAnalyticsConfigurationCommand";
 import type { PutBucketCorsCommandInput, PutBucketCorsCommandOutput } from "./commands/PutBucketCorsCommand";
+import type {
+  PutBucketDefaultStorageClassCommandInput,
+  PutBucketDefaultStorageClassCommandOutput,
+} from "./commands/PutBucketDefaultStorageClassCommand";
 import type {
   PutBucketEncryptionCommandInput,
   PutBucketEncryptionCommandOutput,
@@ -466,6 +475,7 @@ export type ServiceInputTypes =
   | GetBucketAclCommandInput
   | GetBucketAnalyticsConfigurationCommandInput
   | GetBucketCorsCommandInput
+  | GetBucketDefaultStorageClassCommandInput
   | GetBucketEncryptionCommandInput
   | GetBucketIntelligentTieringConfigurationCommandInput
   | GetBucketInventoryConfigurationCommandInput
@@ -493,6 +503,7 @@ export type ServiceInputTypes =
   | GetObjectRetentionCommandInput
   | GetObjectTaggingCommandInput
   | GetObjectTorrentCommandInput
+  | GetPartCommandInput
   | GetPublicAccessBlockCommandInput
   | HeadBucketCommandInput
   | HeadObjectCommandInput
@@ -513,6 +524,7 @@ export type ServiceInputTypes =
   | PutBucketAclCommandInput
   | PutBucketAnalyticsConfigurationCommandInput
   | PutBucketCorsCommandInput
+  | PutBucketDefaultStorageClassCommandInput
   | PutBucketEncryptionCommandInput
   | PutBucketIntelligentTieringConfigurationCommandInput
   | PutBucketInventoryConfigurationCommandInput
@@ -583,6 +595,7 @@ export type ServiceOutputTypes =
   | GetBucketAclCommandOutput
   | GetBucketAnalyticsConfigurationCommandOutput
   | GetBucketCorsCommandOutput
+  | GetBucketDefaultStorageClassCommandOutput
   | GetBucketEncryptionCommandOutput
   | GetBucketIntelligentTieringConfigurationCommandOutput
   | GetBucketInventoryConfigurationCommandOutput
@@ -610,6 +623,7 @@ export type ServiceOutputTypes =
   | GetObjectRetentionCommandOutput
   | GetObjectTaggingCommandOutput
   | GetObjectTorrentCommandOutput
+  | GetPartCommandOutput
   | GetPublicAccessBlockCommandOutput
   | HeadBucketCommandOutput
   | HeadObjectCommandOutput
@@ -630,6 +644,7 @@ export type ServiceOutputTypes =
   | PutBucketAclCommandOutput
   | PutBucketAnalyticsConfigurationCommandOutput
   | PutBucketCorsCommandOutput
+  | PutBucketDefaultStorageClassCommandOutput
   | PutBucketEncryptionCommandOutput
   | PutBucketIntelligentTieringConfigurationCommandOutput
   | PutBucketInventoryConfigurationCommandOutput

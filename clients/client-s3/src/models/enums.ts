@@ -489,6 +489,19 @@ export type StorageClassAnalysisSchemaVersion =
  * @public
  * @enum
  */
+export const BucketDefaultStorageClass = {
+  INTELLIGENT_TIERING: "INTELLIGENT_TIERING",
+  STANDARD: "STANDARD",
+} as const;
+/**
+ * @public
+ */
+export type BucketDefaultStorageClass = (typeof BucketDefaultStorageClass)[keyof typeof BucketDefaultStorageClass];
+
+/**
+ * @public
+ * @enum
+ */
 export const EncryptionType = {
   NONE: "NONE",
   SSE_C: "SSE-C",
@@ -690,6 +703,10 @@ export const Event = {
   s3_LifecycleExpiration_Delete: "s3:LifecycleExpiration:Delete",
   s3_LifecycleExpiration_DeleteMarkerCreated: "s3:LifecycleExpiration:DeleteMarkerCreated",
   s3_LifecycleTransition: "s3:LifecycleTransition",
+  s3_MultipartUpload_: "s3:MultipartUpload:*",
+  s3_MultipartUpload_Aborted: "s3:MultipartUpload:Aborted",
+  s3_MultipartUpload_PartCopied: "s3:MultipartUpload:PartCopied",
+  s3_MultipartUpload_PartUploaded: "s3:MultipartUpload:PartUploaded",
   s3_ObjectAcl_Put: "s3:ObjectAcl:Put",
   s3_ObjectAnnotation_: "s3:ObjectAnnotation:*",
   s3_ObjectAnnotation_Delete: "s3:ObjectAnnotation:Delete",
@@ -963,6 +980,19 @@ export const ObjectLockRetentionMode = {
  * @public
  */
 export type ObjectLockRetentionMode = (typeof ObjectLockRetentionMode)[keyof typeof ObjectLockRetentionMode];
+
+/**
+ * @public
+ * @enum
+ */
+export const MultipartUploadStatus = {
+  COMPLETED: "COMPLETED",
+  IN_PROGRESS: "IN_PROGRESS",
+} as const;
+/**
+ * @public
+ */
+export type MultipartUploadStatus = (typeof MultipartUploadStatus)[keyof typeof MultipartUploadStatus];
 
 /**
  * @public
