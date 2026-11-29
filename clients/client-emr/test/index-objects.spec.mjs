@@ -1,4 +1,6 @@
 import {
+  AccessDeniedException,
+  AccessDeniedException$,
   ActionOnFailure,
   AddInstanceFleet$,
   AddInstanceFleetCommand,
@@ -50,6 +52,8 @@ import {
   ComputeLimits$,
   ComputeLimitsUnitType,
   Configuration$,
+  ConflictException,
+  ConflictException$,
   CreatePersistentAppUI$,
   CreatePersistentAppUICommand,
   CreatePersistentAppUIInput$,
@@ -157,6 +161,10 @@ import {
   GetStudioSessionMappingCommand,
   GetStudioSessionMappingInput$,
   GetStudioSessionMappingOutput$,
+  GetSystemTablesConfiguration$,
+  GetSystemTablesConfigurationCommand,
+  GetSystemTablesConfigurationInput$,
+  GetSystemTablesConfigurationOutput$,
   HadoopJarStepConfig$,
   HadoopStepConfig$,
   IdcUserAssignment,
@@ -326,6 +334,10 @@ import {
   PutManagedScalingPolicyCommand,
   PutManagedScalingPolicyInput$,
   PutManagedScalingPolicyOutput$,
+  PutSystemTablesConfiguration$,
+  PutSystemTablesConfigurationCommand,
+  PutSystemTablesConfigurationInput$,
+  PutSystemTablesConfigurationOutput$,
   ReconfigurationType,
   ReleaseLabelFilter$,
   RemoveAutoScalingPolicy$,
@@ -416,6 +428,15 @@ import {
   StudioSummary$,
   SupportedInstanceType$,
   SupportedProductConfig$,
+  SystemTable$,
+  SystemTablesConfiguration$,
+  SystemTablesConfigurationSummary$,
+  SystemTablesEncryptionConfiguration$,
+  SystemTablesMode,
+  SystemTablesPlatform,
+  SystemTablesSelection$,
+  SystemTableStatus,
+  SystemTableType,
   Tag$,
   TerminateJobFlows$,
   TerminateJobFlowsCommand,
@@ -424,6 +445,8 @@ import {
   TerminateSessionCommand,
   TerminateSessionInput$,
   TerminateSessionOutput$,
+  ThrottlingException,
+  ThrottlingException$,
   Unit,
   UpdateStudio$,
   UpdateStudioCommand,
@@ -432,6 +455,8 @@ import {
   UpdateStudioSessionMappingCommand,
   UpdateStudioSessionMappingInput$,
   UsernamePassword$,
+  ValidationException,
+  ValidationException$,
   VolumeSpecification$,
   waitForClusterRunning,
   waitForClusterTerminated,
@@ -503,6 +528,8 @@ assert(typeof GetSessionEndpointCommand === "function");
 assert(typeof GetSessionEndpoint$ === "object");
 assert(typeof GetStudioSessionMappingCommand === "function");
 assert(typeof GetStudioSessionMapping$ === "object");
+assert(typeof GetSystemTablesConfigurationCommand === "function");
+assert(typeof GetSystemTablesConfiguration$ === "object");
 assert(typeof ListBootstrapActionsCommand === "function");
 assert(typeof ListBootstrapActions$ === "object");
 assert(typeof ListClustersCommand === "function");
@@ -543,6 +570,8 @@ assert(typeof PutBlockPublicAccessConfigurationCommand === "function");
 assert(typeof PutBlockPublicAccessConfiguration$ === "object");
 assert(typeof PutManagedScalingPolicyCommand === "function");
 assert(typeof PutManagedScalingPolicy$ === "object");
+assert(typeof PutSystemTablesConfigurationCommand === "function");
+assert(typeof PutSystemTablesConfiguration$ === "object");
 assert(typeof RemoveAutoScalingPolicyCommand === "function");
 assert(typeof RemoveAutoScalingPolicy$ === "object");
 assert(typeof RemoveAutoTerminationPolicyCommand === "function");
@@ -662,6 +691,8 @@ assert(typeof GetSessionInput$ === "object");
 assert(typeof GetSessionOutput$ === "object");
 assert(typeof GetStudioSessionMappingInput$ === "object");
 assert(typeof GetStudioSessionMappingOutput$ === "object");
+assert(typeof GetSystemTablesConfigurationInput$ === "object");
+assert(typeof GetSystemTablesConfigurationOutput$ === "object");
 assert(typeof HadoopJarStepConfig$ === "object");
 assert(typeof HadoopStepConfig$ === "object");
 assert(typeof Instance$ === "object");
@@ -747,6 +778,8 @@ assert(typeof PutBlockPublicAccessConfigurationInput$ === "object");
 assert(typeof PutBlockPublicAccessConfigurationOutput$ === "object");
 assert(typeof PutManagedScalingPolicyInput$ === "object");
 assert(typeof PutManagedScalingPolicyOutput$ === "object");
+assert(typeof PutSystemTablesConfigurationInput$ === "object");
+assert(typeof PutSystemTablesConfigurationOutput$ === "object");
 assert(typeof ReleaseLabelFilter$ === "object");
 assert(typeof RemoveAutoScalingPolicyInput$ === "object");
 assert(typeof RemoveAutoScalingPolicyOutput$ === "object");
@@ -801,6 +834,11 @@ assert(typeof Studio$ === "object");
 assert(typeof StudioSummary$ === "object");
 assert(typeof SupportedInstanceType$ === "object");
 assert(typeof SupportedProductConfig$ === "object");
+assert(typeof SystemTable$ === "object");
+assert(typeof SystemTablesConfiguration$ === "object");
+assert(typeof SystemTablesConfigurationSummary$ === "object");
+assert(typeof SystemTablesEncryptionConfiguration$ === "object");
+assert(typeof SystemTablesSelection$ === "object");
 assert(typeof Tag$ === "object");
 assert(typeof TerminateJobFlowsInput$ === "object");
 assert(typeof TerminateSessionInput$ === "object");
@@ -858,14 +896,26 @@ assert(typeof StepCancellationOption === "object");
 assert(typeof StepExecutionState === "object");
 assert(typeof StepState === "object");
 assert(typeof StepStateChangeReasonCode === "object");
+assert(typeof SystemTablesMode === "object");
+assert(typeof SystemTablesPlatform === "object");
+assert(typeof SystemTableStatus === "object");
+assert(typeof SystemTableType === "object");
 assert(typeof Unit === "object");
 // errors
+assert(AccessDeniedException.prototype instanceof EMRServiceException);
+assert(typeof AccessDeniedException$ === "object");
+assert(ConflictException.prototype instanceof EMRServiceException);
+assert(typeof ConflictException$ === "object");
 assert(InternalServerError.prototype instanceof EMRServiceException);
 assert(typeof InternalServerError$ === "object");
 assert(InternalServerException.prototype instanceof EMRServiceException);
 assert(typeof InternalServerException$ === "object");
 assert(InvalidRequestException.prototype instanceof EMRServiceException);
 assert(typeof InvalidRequestException$ === "object");
+assert(ThrottlingException.prototype instanceof EMRServiceException);
+assert(typeof ThrottlingException$ === "object");
+assert(ValidationException.prototype instanceof EMRServiceException);
+assert(typeof ValidationException$ === "object");
 assert(EMRServiceException.prototype instanceof Error);
 // waiters
 assert(typeof waitForClusterRunning === "function");

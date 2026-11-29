@@ -48,6 +48,10 @@ import type {
   StepExecutionState,
   StepState,
   StepStateChangeReasonCode,
+  SystemTablesMode,
+  SystemTablesPlatform,
+  SystemTableStatus,
+  SystemTableType,
   Unit,
 } from "./enums";
 
@@ -4056,6 +4060,109 @@ export interface GetStudioSessionMappingOutput {
 }
 
 /**
+ * <p>Input to the <code>GetSystemTablesConfiguration</code> operation.</p>
+ * @public
+ */
+export interface GetSystemTablesConfigurationInput {
+  /**
+   * <p>The platform to return. If you omit it, the response includes every platform.</p>
+   * @public
+   */
+  Platform?: SystemTablesPlatform | undefined;
+}
+
+/**
+ * <p>The encryption configuration of the system tables. If you specify a <code>KmsKeyArn</code>, the tables are encrypted with that customer managed KMS key. Otherwise, service-managed encryption is used. You can't change the encryption of tables that already exist.</p>
+ * @public
+ */
+export interface SystemTablesEncryptionConfiguration {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the customer managed KMS key that encrypts the system tables. Specify the full key ARN; key aliases and key IDs are not accepted.</p>
+   * @public
+   */
+  KmsKeyArn?: string | undefined;
+}
+
+/**
+ * <p>Specifies which system tables are enabled for a platform.</p>
+ * @public
+ */
+export interface SystemTablesSelection {
+  /**
+   * <p>
+   *             <code>ALL</code> enables every system table type and <code>NONE</code> disables every system table type.</p>
+   * @public
+   */
+  Mode: SystemTablesMode | undefined;
+}
+
+/**
+ * <p>A system table and its status for a platform.</p>
+ * @public
+ */
+export interface SystemTable {
+  /**
+   * <p>The type of the system table.</p>
+   * @public
+   */
+  TableType: SystemTableType | undefined;
+
+  /**
+   * <p>The status of the system table for the platform.</p>
+   * @public
+   */
+  Status: SystemTableStatus | undefined;
+
+  /**
+   * <p>Why the table is <code>FAILED</code>. Present only when <code>Status</code> is <code>FAILED</code>.</p>
+   * @public
+   */
+  StatusReason?: string | undefined;
+}
+
+/**
+ * <p>The current system tables configuration of one Amazon EMR platform, with the status of each system table.</p>
+ * @public
+ */
+export interface SystemTablesConfigurationSummary {
+  /**
+   * <p>The platform that the configuration applies to.</p>
+   * @public
+   */
+  Platform: SystemTablesPlatform | undefined;
+
+  /**
+   * <p>The system tables that are enabled for the platform. <code>Mode</code> is <code>ALL</code> when the platform's tables are enabled and <code>NONE</code> otherwise.</p>
+   * @public
+   */
+  SystemTables: SystemTablesSelection | undefined;
+
+  /**
+   * <p>The encryption of the system tables. Present only when the tables are encrypted with a customer managed KMS key.</p>
+   * @public
+   */
+  EncryptionConfiguration?: SystemTablesEncryptionConfiguration | undefined;
+
+  /**
+   * <p>The status of each system table type for the platform, including table types that the platform doesn't enable.</p>
+   * @public
+   */
+  Tables: SystemTable[] | undefined;
+}
+
+/**
+ * <p>Output of the <code>GetSystemTablesConfiguration</code> operation.</p>
+ * @public
+ */
+export interface GetSystemTablesConfigurationOutput {
+  /**
+   * <p>The system tables configuration of every platform, or of the platform that you requested. A platform that has never been configured has a <code>Mode</code> of <code>NONE</code>, and each of its tables is <code>DISABLED</code>.</p>
+   * @public
+   */
+  Configurations: SystemTablesConfigurationSummary[] | undefined;
+}
+
+/**
  * <p>This input determines which bootstrap actions to retrieve.</p>
  * @public
  */
@@ -5537,6 +5644,54 @@ export interface PutManagedScalingPolicyInput {
  * @public
  */
 export interface PutManagedScalingPolicyOutput {}
+
+/**
+ * <p>The system tables configuration to apply to one Amazon EMR platform.</p>
+ * @public
+ */
+export interface SystemTablesConfiguration {
+  /**
+   * <p>The platform that the configuration applies to.</p>
+   * @public
+   */
+  Platform: SystemTablesPlatform | undefined;
+
+  /**
+   * <p>The system tables to enable for the platform.</p>
+   * @public
+   */
+  SystemTables: SystemTablesSelection | undefined;
+
+  /**
+   * <p>The encryption of the system tables. Valid only when <code>Mode</code> is <code>ALL</code>. System tables are shared across platforms, so a <code>KmsKeyArn</code> that you specify for any platform applies to every platform that the request enables, and all platforms that specify a key must use the same <code>KmsKeyArn</code>.</p>
+   * @public
+   */
+  EncryptionConfiguration?: SystemTablesEncryptionConfiguration | undefined;
+}
+
+/**
+ * <p>Input to the <code>PutSystemTablesConfiguration</code> operation.</p>
+ * @public
+ */
+export interface PutSystemTablesConfigurationInput {
+  /**
+   * <p>The system tables configuration to apply to each platform. Specify each platform at most once.</p>
+   * @public
+   */
+  Platforms: SystemTablesConfiguration[] | undefined;
+}
+
+/**
+ * <p>Output of the <code>PutSystemTablesConfiguration</code> operation.</p>
+ * @public
+ */
+export interface PutSystemTablesConfigurationOutput {
+  /**
+   * <p>The resulting system tables configuration of every platform, including platforms that the request didn't change.</p>
+   * @public
+   */
+  Configurations: SystemTablesConfigurationSummary[] | undefined;
+}
 
 /**
  * @public
