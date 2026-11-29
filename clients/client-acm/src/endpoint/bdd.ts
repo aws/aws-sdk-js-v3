@@ -4,29 +4,33 @@ import { BinaryDecisionDiagram } from "@smithy/core/endpoints";
 const a="PartitionResult",
 b="stringEquals",
 c="booleanEquals",
-d={"fn":"getAttr","argv":[{"ref":a},"name"]},
-e={};
+d={"ref":"ServiceType"},
+e={"fn":"getAttr","argv":[{"ref":a},"name"]},
+f={};
 const _data={
   conditions: [
     ["isSet",[{ref:"Endpoint"}]],
     ["aws.partition",[{ref:"Region"}],a],
-    [b,[{ref:"ServiceType"},"ACM-ACME"]],
+    [b,[d,"ACM-ACME"]],
+    [b,[d,"ACM-INVENTORY"]],
     [c,[{ref:"UseFIPS"},true]],
-    [b,[d,"aws"]],
+    [b,[e,"aws"]],
     [c,[{ref:"UseDualStack"},true]],
-    [b,[d,"aws-us-gov"]]
+    [b,[e,"aws-us-gov"]]
   ],
   results: [
     [-1],
-    ["{Endpoint}",e],
+    ["{Endpoint}",f],
     [-1,"FIPS endpoints are not available for ACME operations"],
-    ["https://acm-acme.{Region}.{PartitionResult#dualStackDnsSuffix}",e],
+    ["https://acm-acme.{Region}.{PartitionResult#dualStackDnsSuffix}",f],
     [-1,"ACME operations are only available in the aws and aws-us-gov partitions"],
-    ["https://acm-fips.{Region}.{PartitionResult#dualStackDnsSuffix}",e],
-    ["https://acm.{Region}.amazonaws.com",e],
-    ["https://acm-fips.{Region}.{PartitionResult#dnsSuffix}",e],
-    ["https://acm.{Region}.{PartitionResult#dualStackDnsSuffix}",e],
-    ["https://acm.{Region}.{PartitionResult#dnsSuffix}",e],
+    ["https://acm-inventory-fips.{Region}.{PartitionResult#dualStackDnsSuffix}",f],
+    ["https://acm-inventory.{Region}.{PartitionResult#dualStackDnsSuffix}",f],
+    ["https://acm-fips.{Region}.{PartitionResult#dualStackDnsSuffix}",f],
+    ["https://acm.{Region}.amazonaws.com",f],
+    ["https://acm-fips.{Region}.{PartitionResult#dnsSuffix}",f],
+    ["https://acm.{Region}.{PartitionResult#dualStackDnsSuffix}",f],
+    ["https://acm.{Region}.{PartitionResult#dnsSuffix}",f],
     [-1,"Region must be set to resolve an endpoint."]
   ]
 };
@@ -36,17 +40,19 @@ const r = 100_000_000;
 const nodes = new Int32Array([
   -1, 1, -1,
   0, r + 1, 3,
-  1, 4, r + 10,
-  2, 9, 5,
-  3, 7, 6,
-  5, r + 8, r + 9,
-  5, r + 5, 8,
-  6, r + 6, r + 7,
-  3, 12, 10,
-  4, r + 3, 11,
-  6, r + 3, r + 4,
-  4, r + 2, 13,
-  6, r + 2, r + 4,
+  1, 4, r + 12,
+  2, 11, 5,
+  3, 10, 6,
+  4, 8, 7,
+  6, r + 10, r + 11,
+  6, r + 7, 9,
+  7, r + 8, r + 9,
+  4, r + 5, r + 6,
+  4, 14, 12,
+  5, r + 3, 13,
+  7, r + 3, r + 4,
+  5, r + 2, 15,
+  7, r + 2, r + 4,
 ]);
 export const bdd = BinaryDecisionDiagram.from(
   nodes, root, _data.conditions, _data.results

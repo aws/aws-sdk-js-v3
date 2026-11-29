@@ -1,12 +1,30 @@
 // smithy-typescript generated code
 import type {
+  AccountScopeMode,
+  AcmCertificateArnMatch,
+  AcmCertificateExport,
+  AcmCertificateKeyPairOrigin,
+  AcmCertificateManagedBy,
+  AcmCertificateStatus,
+  AcmCertificateType,
   AcmeAccountStatus,
   AcmeAuthorizationBehavior,
   AcmeContact,
   AcmeDomainValidationFailureReason,
   AcmeDomainValidationStatus,
   AcmeEndpointStatus,
+  AcmFailureReason,
+  AcmMetadataCertificateExport,
+  AcmMetadataRevocationReason,
+  AcmMetadataValidationMethod,
+  AcmRenewalEligibility,
+  AcmRenewalStatus,
+  AcmRevocationReason,
+  AcmUpdateStatus,
+  AcmUpdateType,
+  AcmValidationMethod,
   CertificateExport,
+  CertificateHealthSeverity,
   CertificateKeyPairOrigin,
   CertificateManagedBy,
   CertificateStatus,
@@ -14,15 +32,49 @@ import type {
   CertificateType,
   CertificateUsage,
   ComparisonOperator,
+  DomainMatch,
   DomainScopeOption,
   DomainStatus,
   ExtendedKeyUsageName,
   FailureReason,
+  FindingReason,
+  FindingRuleId,
+  FindingSeverity,
+  InventoryAggregate,
+  InventoryAggregateStatus,
+  InventoryAssociationStatus,
+  InventoryCertificateType,
+  InventoryHighestFindingSeverityGroupBy,
+  InventoryKeyAlgorithm,
+  InventoryNotificationChannel,
+  InventoryNotificationDeliveryStatusCode,
+  InventoryNotificationFrequency,
+  InventorySortOrder,
+  InventoryStatus,
+  InventoryTier,
+  InventoryTierStatus,
+  InventoryUsageStatus,
+  IssuanceType,
   KeyAlgorithm,
   KeyUsageName,
+  LifecycleManagementStatus,
+  MaterialType,
   PrevalidationType,
+  PrivateCaCertificateAuthorityRelationship,
+  PrivateCaCertificateAuthorityStatus,
+  PrivateCaCertificateAuthorityType,
+  PrivateCaCertificateAuthorityUsageMode,
+  PrivateCaCrlType,
+  PrivateCaKeyStorageSecurityStandard,
+  PrivateCaMetadataCertificateAuthorityStatus,
+  PrivateCaRevocationReason,
+  PrivateCaS3ObjectAcl,
+  ProvisioningStatus,
+  ProvisioningStatusReasonCode,
   PublicKeyAlgorithm,
   RecordType,
+  RegionalScopeMode,
+  RelatedResourceType,
   RenewalEligibility,
   RenewalStatus,
   RevocationReason,
@@ -30,12 +82,65 @@ import type {
   SearchCertificatesSortBy,
   SearchCertificatesSortOrder,
   SortBy,
+  SortField,
   SortOrder,
   TimeType,
+  TotalCountRelation,
   UpdateStatus,
   UpdateType,
+  UsageTargetResourceType,
   ValidationMethod,
 } from "./enums";
+
+/**
+ * The accounts to collect from, selected by account ID, by organizational unit, or both. When Mode is INCLUDE or
+ * EXCLUDE, AccountIds or OrganizationalUnitIds must list at least one ID. An empty list counts as absent.
+ * @public
+ */
+export interface AccountScope {
+  /**
+   * How AccountIds and OrganizationalUnitIds are applied.
+   * @public
+   */
+  Mode: AccountScopeMode | undefined;
+
+  /**
+   * The organizational units to include or exclude.
+   * @public
+   */
+  OrganizationalUnitIds?: string[] | undefined;
+
+  /**
+   * The accounts to include or exclude.
+   * @public
+   */
+  AccountIds?: string[] | undefined;
+}
+
+/**
+ * An ACM certificate ARN, and which of its certificates to match. An ACM certificate holds one certificate at a time,
+ * and a renewal or reimport replaces it.
+ * - CURRENT matches the certificate it holds now. This is the one ListInventoryRelatedResources reports with
+ *   AssociationStatus CURRENT.
+ * - ANY matches every certificate it has held, including the current one.
+ *
+ * Both reflect the inventory as of its last update of each certificate. An ARN the inventory has not collected matches
+ * nothing.
+ * @public
+ */
+export interface AcmCertificateArnPredicate {
+  /**
+   * The ARN of the ACM certificate.
+   * @public
+   */
+  Value: string | undefined;
+
+  /**
+   * Which of the ACM certificate's certificates to match.
+   * @public
+   */
+  Match: AcmCertificateArnMatch | undefined;
+}
 
 /**
  * <p>Contains ACM-specific metadata about a certificate.</p>
@@ -452,6 +557,27 @@ export namespace AcmCertificateMetadataFilter {
     RootHierarchyType: (value: RootHierarchyType) => T;
     _: (name: string, value: any) => T;
   }
+}
+
+/**
+ * The certificate options a member operation can set: the Export and ValidationMethod options of the ACM
+ * CertificateOptions type. The ACM certificate transparency logging preference is not included. For details, see
+ * CertificateOptions in the AWS Certificate Manager API Reference.
+ * @public
+ */
+export interface AcmCertificateOptions {
+  /**
+   * Whether the certificate can be exported. ACM decides whether this value can change. For details, see
+   * CertificateOptions in the AWS Certificate Manager API Reference.
+   * @public
+   */
+  Export?: AcmCertificateExport | undefined;
+
+  /**
+   * How ACM validates that the certificate's owner controls its domains.
+   * @public
+   */
+  ValidationMethod?: AcmValidationMethod | undefined;
 }
 
 /**
@@ -1097,6 +1223,222 @@ export interface AcmeExternalAccountBindingSummary {
 }
 
 /**
+ * ACM Options: the certificate's export and validation options.
+ * @public
+ */
+export interface AcmMetadataCertificateOptions {
+  /**
+   * ACM Export: whether the certificate can be exported.
+   * @public
+   */
+  Export?: AcmMetadataCertificateExport | undefined;
+
+  /**
+   * ACM ValidationMethod: how domain ownership is validated.
+   * @public
+   */
+  ValidationMethod?: AcmMetadataValidationMethod | undefined;
+}
+
+/**
+ * ACM RenewalSummary, without its domain validation details.
+ * @public
+ */
+export interface AcmRenewalSummary {
+  /**
+   * ACM RenewalStatus: where the renewal is.
+   * @public
+   */
+  RenewalStatus: AcmRenewalStatus | undefined;
+
+  /**
+   * ACM RenewalStatusReason: why the renewal failed. Present only when ACM reports one.
+   * @public
+   */
+  RenewalStatusReason?: AcmFailureReason | undefined;
+
+  /**
+   * ACM UpdatedAt: when the renewal status last changed, as ACM reports it. This is the time ACM reports, not when
+   * the inventory read it.
+   * @public
+   */
+  UpdatedAt: Date | undefined;
+}
+
+/**
+ * ACM UpdateSummary, without its domain validation details.
+ * @public
+ */
+export interface AcmUpdateSummary {
+  /**
+   * ACM Status: where the update is.
+   * @public
+   */
+  Status?: AcmUpdateStatus | undefined;
+
+  /**
+   * ACM Type: what the update changes.
+   * @public
+   */
+  Type?: AcmUpdateType | undefined;
+
+  /**
+   * ACM RequestedAt: when the update was requested.
+   * @public
+   */
+  RequestedAt?: Date | undefined;
+
+  /**
+   * ACM UpdatedAt: when the update's status last changed, as ACM reports it. This is the time ACM reports, not when
+   * the inventory read it.
+   * @public
+   */
+  UpdatedAt?: Date | undefined;
+}
+
+/**
+ * What DescribeCertificate in AWS Certificate Manager (ACM) reported for an ACM certificate when the inventory read
+ * it. Members keep the names ACM uses in CertificateDetail. A member is absent when ACM did not report it in that
+ * read.
+ *
+ * Three members are named UpdatedAt. This structure's UpdatedAt is when the inventory read it.
+ * RenewalSummary.UpdatedAt and UpdateSummary.UpdatedAt are the times ACM reports for the renewal and the update.
+ * @public
+ */
+export interface AcmMetadataCertificate {
+  /**
+   * When the inventory last read this from ACM, in UTC. This is the inventory's time, not a time ACM reports. The
+   * UpdatedAt members of RenewalSummary and UpdateSummary are times ACM reports.
+   * @public
+   */
+  UpdatedAt: Date | undefined;
+
+  /**
+   * ACM DomainName: the certificate's primary domain name.
+   * @public
+   */
+  DomainName?: string | undefined;
+
+  /**
+   * ACM Serial: the serial number of the certificate the ACM certificate holds.
+   * @public
+   */
+  Serial?: string | undefined;
+
+  /**
+   * ACM NotAfter: the end of the validity period of the certificate the ACM certificate holds.
+   * @public
+   */
+  NotAfter?: Date | undefined;
+
+  /**
+   * ACM Status: where the certificate is in its lifecycle. Some values might never appear here, because the
+   * inventory records only the certificates it tracks.
+   * @public
+   */
+  Status?: AcmCertificateStatus | undefined;
+
+  /**
+   * ACM Type: how ACM holds the certificate.
+   * @public
+   */
+  Type?: AcmCertificateType | undefined;
+
+  /**
+   * The number of AWS resources in the InUseBy list in ACM for this certificate, when the inventory last read it
+   * (see UpdatedAt). For the resources the inventory observed, use ListInventoryUsages. The two can differ.
+   * @public
+   */
+  InUseByCount?: number | undefined;
+
+  /**
+   * ACM RenewalEligibility: whether ACM can renew the certificate.
+   * @public
+   */
+  RenewalEligibility?: AcmRenewalEligibility | undefined;
+
+  /**
+   * ACM RenewalSummary, without its domain validation details. Present only when ACM reports a renewal.
+   * @public
+   */
+  RenewalSummary?: AcmRenewalSummary | undefined;
+
+  /**
+   * ACM Options: the export and validation options.
+   * @public
+   */
+  Options?: AcmMetadataCertificateOptions | undefined;
+
+  /**
+   * ACM UpdateSummary, without its domain validation details. It is the last requested change to the certificate,
+   * such as a new validation method. Present only when ACM reports one.
+   * @public
+   */
+  UpdateSummary?: AcmUpdateSummary | undefined;
+
+  /**
+   * ACM CertificateKeyPairOrigin: where the certificate's key pair came from.
+   * @public
+   */
+  CertificateKeyPairOrigin?: AcmCertificateKeyPairOrigin | undefined;
+
+  /**
+   * ACM ManagedBy: the service that manages the certificate. Absent when no service manages it.
+   * @public
+   */
+  ManagedBy?: AcmCertificateManagedBy | undefined;
+
+  /**
+   * ACM CreatedAt: when the certificate was requested from ACM. Absent when ACM did not return it.
+   * @public
+   */
+  CreatedAt?: Date | undefined;
+
+  /**
+   * ACM IssuedAt: when ACM issued the certificate. Present only when Type is AMAZON_ISSUED.
+   * @public
+   */
+  IssuedAt?: Date | undefined;
+
+  /**
+   * ACM ImportedAt: when the certificate was imported. Present only when Type is IMPORTED.
+   * @public
+   */
+  ImportedAt?: Date | undefined;
+
+  /**
+   * ACM RevokedAt: when the certificate was revoked. Present only when Status is REVOKED.
+   * @public
+   */
+  RevokedAt?: Date | undefined;
+
+  /**
+   * ACM RevocationReason. Present only when Status is REVOKED.
+   * @public
+   */
+  RevocationReason?: AcmMetadataRevocationReason | undefined;
+
+  /**
+   * ACM CertificateAuthorityArn: the AWS Private Certificate Authority (AWS Private CA) certificate authority that
+   * issued the certificate. Present only when Type is PRIVATE.
+   * @public
+   */
+  CertificateAuthorityArn?: string | undefined;
+
+  /**
+   * The ACME endpoint ARN the certificate was issued through, when ACM issued it through ACME. Absent otherwise.
+   * @public
+   */
+  AcmeEndpointArn?: string | undefined;
+
+  /**
+   * The ACME account that requested the certificate, when ACM issued it through ACME. Absent otherwise.
+   * @public
+   */
+  AcmeAccountId?: string | undefined;
+}
+
+/**
  * @public
  */
 export interface AddTagsToCertificateRequest {
@@ -1129,6 +1471,89 @@ export interface ThrottlingReason {
    * @public
    */
   resource?: string | undefined;
+}
+
+/**
+ * What a provider reported about a certificate it keeps renewed.
+ * @public
+ */
+export interface AgentAutomationDetail {
+  /**
+   * The ACM certificate ARN the provider keeps renewed.
+   * @public
+   */
+  CertificateArn: string | undefined;
+}
+
+/**
+ * What a provider's discovery scan observed about a served certificate.
+ * @public
+ */
+export interface AgentDiscoveryDetail {
+  /**
+   * The TCP or UDP port the certificate was observed on.
+   * @public
+   */
+  Port: number | undefined;
+
+  /**
+   * The Server Name Indication (SNI) server name the certificate was served for, when the provider reported one.
+   * @public
+   */
+  ServerName?: string | undefined;
+}
+
+/**
+ * Detail about a usage that a provider reported. Exactly one member is set.
+ * @public
+ */
+export type AgentUsageDetail =
+  | AgentUsageDetail.AutomationMember
+  | AgentUsageDetail.DiscoveryMember
+  | AgentUsageDetail.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace AgentUsageDetail {
+  /**
+   * A usage the provider observed while it scanned a host for served certificates.
+   * @public
+   */
+  export interface DiscoveryMember {
+    Discovery: AgentDiscoveryDetail;
+    Automation?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * A usage the provider reported while it renewed one configured certificate.
+   * @public
+   */
+  export interface AutomationMember {
+    Discovery?: never;
+    Automation: AgentAutomationDetail;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    Discovery?: never;
+    Automation?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    Discovery: (value: AgentDiscoveryDetail) => T;
+    Automation: (value: AgentAutomationDetail) => T;
+    _: (name: string, value: any) => T;
+  }
 }
 
 /**
@@ -2187,6 +2612,46 @@ export interface DeleteCertificateRequest {
 /**
  * @public
  */
+export interface DeleteMemberCertificateInput {
+  /**
+   * The ARN of the certificate to delete.
+   * @public
+   */
+  CertificateArn: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteMemberCertificateOutput {}
+
+/**
+ * @public
+ */
+export interface DeleteMemberCertificateAuthorityInput {
+  /**
+   * The ARN of the certificate authority to delete.
+   * @public
+   */
+  CertificateAuthorityArn: string | undefined;
+
+  /**
+   * How many days the deleted certificate authority can be restored, 7 to 30. If you omit it, AWS Private
+   * Certificate Authority (AWS Private CA) applies its default; see DeleteCertificateAuthority in the AWS Private CA
+   * API Reference.
+   * @public
+   */
+  PermanentDeletionTimeInDays?: number | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteMemberCertificateAuthorityOutput {}
+
+/**
+ * @public
+ */
 export interface DescribeAcmeAccountRequest {
   /**
    * <p>The Amazon Resource Name (ARN) of the ACME endpoint.</p>
@@ -2417,6 +2882,622 @@ export interface GetCertificateResponse {
    * @public
    */
   CertificateChain?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetInventoryConfigurationInput {}
+
+/**
+ * Certificate expiry notifications for the organization. A notification is sent at the chosen Frequency for each
+ * certificate that is not expired or revoked and whose NotAfter is within LeadTimeDays.
+ *
+ * With Enabled true, the topic must be a standard (non-FIFO) Amazon SNS topic in the management account and the home
+ * Region. It must also be in the partition of the endpoint you call. PutInventoryConfiguration checks only the ARN.
+ * Each save with Enabled true verifies the topic again after the call returns. Nothing is delivered until
+ * LastDeliveryStatus is VERIFIED.
+ *
+ * Notifications are sent only while inventory Status is ENABLED. The setting is returned as saved.
+ * @public
+ */
+export interface InventoryExpiryNotification {
+  /**
+   * Whether notifications are sent. Defaults to false. When true, Channel and TopicArn are required.
+   * @public
+   */
+  Enabled?: boolean | undefined;
+
+  /**
+   * Where notifications are delivered. Set together with TopicArn.
+   * @public
+   */
+  Channel?: InventoryNotificationChannel | undefined;
+
+  /**
+   * The Amazon SNS topic to publish to. Set together with Channel.
+   * @public
+   */
+  TopicArn?: string | undefined;
+
+  /**
+   * Days before NotAfter that notifications start: 7, 30, 60, or 90. Defaults to 7.
+   * @public
+   */
+  LeadTimeDays?: number | undefined;
+
+  /**
+   * How often a notification is sent for a certificate within LeadTimeDays. Defaults to ONCE.
+   * @public
+   */
+  Frequency?: InventoryNotificationFrequency | undefined;
+}
+
+/**
+ * A scheduled change to the ACM plan: a move to a lower plan, or the end of the plan. A move to a higher plan takes
+ * effect immediately, so it is never scheduled.
+ * @public
+ */
+export interface InventoryTierScheduledChange {
+  /**
+   * The lower plan that takes effect. Absent when the plan ends with no plan to follow.
+   * @public
+   */
+  Tier?: InventoryTier | undefined;
+
+  /**
+   * When the change takes effect.
+   * @public
+   */
+  EffectiveAt: Date | undefined;
+}
+
+/**
+ * The organization's ACM plan, whether it is in effect yet, and any scheduled change to it.
+ * @public
+ */
+export interface InventoryTierConfiguration {
+  /**
+   * The plan in effect, or, while Status is PENDING, the plan being applied.
+   * @public
+   */
+  Tier: InventoryTier | undefined;
+
+  /**
+   * PENDING while a requested plan is not yet in effect, usually for a few seconds after PutInventoryConfiguration.
+   * ACTIVE after the plan takes effect. A scheduled downgrade or end of the plan shows as ACTIVE with a
+   * ScheduledChange.
+   * @public
+   */
+  Status: InventoryTierStatus | undefined;
+
+  /**
+   * A change that is scheduled but not yet in effect: a move to a lower plan, or the end of the plan. Absent when
+   * no change is scheduled.
+   * @public
+   */
+  ScheduledChange?: InventoryTierScheduledChange | undefined;
+}
+
+/**
+ * The latest verification or delivery outcome for the configured topic.
+ * @public
+ */
+export interface InventoryNotificationDeliveryStatus {
+  /**
+   * The latest outcome.
+   * @public
+   */
+  Status: InventoryNotificationDeliveryStatusCode | undefined;
+
+  /**
+   * When Status last changed. Can be absent while PENDING_VERIFICATION.
+   * @public
+   */
+  UpdatedAt?: Date | undefined;
+
+  /**
+   * Why verification or delivery failed. Present only for VERIFICATION_FAILED and DELIVERY_FAILED.
+   * @public
+   */
+  Message?: string | undefined;
+}
+
+/**
+ * Why provisioning failed.
+ * @public
+ */
+export interface ProvisioningStatusReason {
+  /**
+   * The cause, as a code.
+   * @public
+   */
+  Code: ProvisioningStatusReasonCode | undefined;
+
+  /**
+   * The cause and what to do about it, for a person to read.
+   * @public
+   */
+  Message?: string | undefined;
+}
+
+/**
+ * Whether Certificate actions for organizations are on, and how far their setup has progressed. Certificate actions
+ * are the operations that act on certificates and certificate authorities in the organization's member accounts, such
+ * as RenewMemberCertificate.
+ * @public
+ */
+export interface LifecycleManagementConfiguration {
+  /**
+   * Whether Certificate actions for organizations are on. Certificate actions are the operations that act on
+   * certificates and certificate authorities in the organization's member accounts, such as RenewMemberCertificate.
+   * DISABLED until they are first turned on.
+   * @public
+   */
+  Status: LifecycleManagementStatus | undefined;
+
+  /**
+   * How far setup of Certificate actions for organizations has progressed in the organization's member accounts.
+   * @public
+   */
+  ProvisioningStatus: ProvisioningStatus | undefined;
+
+  /**
+   * Why setup failed. Present only when ProvisioningStatus is FAILED.
+   * @public
+   */
+  ProvisioningStatusReason?: ProvisioningStatusReason | undefined;
+}
+
+/**
+ * The Regions to collect from.
+ * @public
+ */
+export interface RegionalScope {
+  /**
+   * How the Regions list is applied.
+   * @public
+   */
+  Mode: RegionalScopeMode | undefined;
+
+  /**
+   * The Regions to include or exclude. Required when Mode is INCLUDE or EXCLUDE, and not allowed
+   * when Mode is ALL_REGIONS.
+   * @public
+   */
+  Regions?: string[] | undefined;
+}
+
+/**
+ * The organization's inventory configuration.
+ * @public
+ */
+export interface InventoryConfiguration {
+  /**
+   * The Regions collected from.
+   * @public
+   */
+  RegionalScope: RegionalScope | undefined;
+
+  /**
+   * The accounts collected from.
+   * @public
+   */
+  AccountScope: AccountScope | undefined;
+
+  /**
+   * How many days inventory data is kept.
+   * @public
+   */
+  DataRetentionDays: number | undefined;
+
+  /**
+   * Whether collection is on. After a DISABLED request while the organization has an ACM plan, Status stays ENABLED
+   * until the plan ends at the end of the billing period.
+   * @public
+   */
+  Status: InventoryStatus | undefined;
+
+  /**
+   * How far setup of the current configuration has progressed in the organization's accounts.
+   * @public
+   */
+  ProvisioningStatus: ProvisioningStatus | undefined;
+
+  /**
+   * Why setup failed. Present only when ProvisioningStatus is FAILED.
+   * @public
+   */
+  ProvisioningStatusReason?: ProvisioningStatusReason | undefined;
+
+  /**
+   * The home Region: the Region where the configuration is managed. It is the Region of the first
+   * PutInventoryConfiguration call.
+   * @public
+   */
+  HomeRegion: string | undefined;
+
+  /**
+   * The state of Certificate actions for organizations. Certificate actions are the operations that act on
+   * certificates and certificate authorities in the organization's member accounts, such as RenewMemberCertificate.
+   * Status is DISABLED until certificate actions are first turned on.
+   * @public
+   */
+  LifecycleManagement: LifecycleManagementConfiguration | undefined;
+
+  /**
+   * Certificate expiry notifications as stored. Until they are configured, Enabled is false, LeadTimeDays is 7, and
+   * Frequency is ONCE.
+   * @public
+   */
+  ExpiryNotification: InventoryExpiryNotification | undefined;
+
+  /**
+   * The latest verification or delivery outcome for ExpiryNotification. Absent while inventory Status is DISABLED or
+   * notifications are off.
+   * @public
+   */
+  LastDeliveryStatus?: InventoryNotificationDeliveryStatus | undefined;
+
+  /**
+   * The organization's ACM plan. Present while the organization has a plan or one is being applied, and while a
+   * scheduled change is pending. Absent when the organization has no plan. Only GetInventoryConfiguration returns
+   * it. PutInventoryConfiguration never does.
+   * @public
+   */
+  InventoryTierConfiguration?: InventoryTierConfiguration | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetInventoryConfigurationOutput {
+  /**
+   * The organization's inventory configuration.
+   * @public
+   */
+  Configuration: InventoryConfiguration | undefined;
+}
+
+/**
+ * Options for the EXPIRY_WINDOW aggregate. This aggregate has no options.
+ * @public
+ */
+export interface InventoryExpiryWindowOptions {}
+
+/**
+ * Options for the HIGHEST_FINDING_SEVERITY aggregate.
+ * @public
+ */
+export interface InventoryHighestFindingSeverityOptions {
+  /**
+   * Adds a second breakdown to the result. CERTIFICATE_TYPE returns the severity groups of each certificate type, in
+   * CertificateTypeGroups. These come from the same precomputed counts as Groups. The result is FAILED until the
+   * organization's per-type counts have first been computed. If you omit it, the result has only the severity
+   * groups.
+   * @public
+   */
+  GroupBy?: InventoryHighestFindingSeverityGroupBy | undefined;
+}
+
+/**
+ * Options for the IN_USE aggregate. This aggregate has no options.
+ * @public
+ */
+export interface InventoryInUseOptions {}
+
+/**
+ * Options for the ISSUANCE_TYPE aggregate. This aggregate has no options.
+ * @public
+ */
+export interface InventoryIssuanceTypeOptions {}
+
+/**
+ * Options for the KEY_ALGORITHM aggregate. This aggregate has no options.
+ * @public
+ */
+export interface InventoryKeyAlgorithmOptions {}
+
+/**
+ * Options for the REGION aggregate. This aggregate has no options.
+ * @public
+ */
+export interface InventoryRegionOptions {}
+
+/**
+ * Selects one aggregate and carries its options. Only HighestFindingSeverity takes options. Each member returns the
+ * InventoryAggregateResult with the matching Aggregate:
+ * - ExpiryWindow: EXPIRY_WINDOW
+ * - IssuanceType: ISSUANCE_TYPE
+ * - Region: REGION
+ * - InUse: IN_USE
+ * - KeyAlgorithm: KEY_ALGORITHM
+ * - HighestFindingSeverity: HIGHEST_FINDING_SEVERITY
+ * @public
+ */
+export type InventoryAggregateRequest =
+  | InventoryAggregateRequest.ExpiryWindowMember
+  | InventoryAggregateRequest.HighestFindingSeverityMember
+  | InventoryAggregateRequest.InUseMember
+  | InventoryAggregateRequest.IssuanceTypeMember
+  | InventoryAggregateRequest.KeyAlgorithmMember
+  | InventoryAggregateRequest.RegionMember
+  | InventoryAggregateRequest.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace InventoryAggregateRequest {
+  /**
+   * Requests expiry-window groups.
+   * @public
+   */
+  export interface ExpiryWindowMember {
+    ExpiryWindow: InventoryExpiryWindowOptions;
+    IssuanceType?: never;
+    Region?: never;
+    InUse?: never;
+    KeyAlgorithm?: never;
+    HighestFindingSeverity?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Requests issuance-type groups.
+   * @public
+   */
+  export interface IssuanceTypeMember {
+    ExpiryWindow?: never;
+    IssuanceType: InventoryIssuanceTypeOptions;
+    Region?: never;
+    InUse?: never;
+    KeyAlgorithm?: never;
+    HighestFindingSeverity?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Requests Region groups.
+   * @public
+   */
+  export interface RegionMember {
+    ExpiryWindow?: never;
+    IssuanceType?: never;
+    Region: InventoryRegionOptions;
+    InUse?: never;
+    KeyAlgorithm?: never;
+    HighestFindingSeverity?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Requests usage-presence groups.
+   * @public
+   */
+  export interface InUseMember {
+    ExpiryWindow?: never;
+    IssuanceType?: never;
+    Region?: never;
+    InUse: InventoryInUseOptions;
+    KeyAlgorithm?: never;
+    HighestFindingSeverity?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Requests key-algorithm groups.
+   * @public
+   */
+  export interface KeyAlgorithmMember {
+    ExpiryWindow?: never;
+    IssuanceType?: never;
+    Region?: never;
+    InUse?: never;
+    KeyAlgorithm: InventoryKeyAlgorithmOptions;
+    HighestFindingSeverity?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Requests groups by the highest severity among each certificate's open findings. Certificates whose findings have
+   * not been evaluated are counted in a NOT_EVALUATED group, so the groups sum to CertificateCount.
+   * @public
+   */
+  export interface HighestFindingSeverityMember {
+    ExpiryWindow?: never;
+    IssuanceType?: never;
+    Region?: never;
+    InUse?: never;
+    KeyAlgorithm?: never;
+    HighestFindingSeverity: InventoryHighestFindingSeverityOptions;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    ExpiryWindow?: never;
+    IssuanceType?: never;
+    Region?: never;
+    InUse?: never;
+    KeyAlgorithm?: never;
+    HighestFindingSeverity?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    ExpiryWindow: (value: InventoryExpiryWindowOptions) => T;
+    IssuanceType: (value: InventoryIssuanceTypeOptions) => T;
+    Region: (value: InventoryRegionOptions) => T;
+    InUse: (value: InventoryInUseOptions) => T;
+    KeyAlgorithm: (value: InventoryKeyAlgorithmOptions) => T;
+    HighestFindingSeverity: (value: InventoryHighestFindingSeverityOptions) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * @public
+ */
+export interface GetInventoryInsightsInput {
+  /**
+   * The aggregates to return, 0 to 25 entries. CertificateCount is always returned and needs no entry, so an empty
+   * list returns CertificateCount with an empty Aggregates list. Each aggregate can appear at most once. A repeated
+   * aggregate, or an aggregate the service does not support, returns ValidationException.
+   * @public
+   */
+  RequestedAggregates: InventoryAggregateRequest[] | undefined;
+}
+
+/**
+ * A group in an aggregate result. For EXPIRY_WINDOW, Value is absent, and MinDays and MaxDays bound the window. The
+ * expired group has MaxDays -1 and no MinDays. The 91 or more group has MinDays 91 and no MaxDays. For ranked
+ * aggregates, MinDays and MaxDays are absent.
+ * @public
+ */
+export interface InventoryAggregateGroup {
+  /**
+   * The group key for a ranked aggregate:
+   * - ISSUANCE_TYPE: the IssuanceType value.
+   * - REGION: the Region code.
+   * - IN_USE: "true" or "false".
+   * - KEY_ALGORITHM: the InventoryKeyAlgorithm value.
+   * - HIGHEST_FINDING_SEVERITY: the CertificateHealthSeverity value.
+   *
+   * Absent for EXPIRY_WINDOW. Clients must accept values they do not know. 1 to 256 characters.
+   * @public
+   */
+  Value?: string | undefined;
+
+  /**
+   * The number of certificates in the group.
+   * @public
+   */
+  Count: number | undefined;
+
+  /**
+   * Inclusive lower bound, in whole days remaining. Absent on the expired EXPIRY_WINDOW group, which has MaxDays -1.
+   * @public
+   */
+  MinDays?: number | undefined;
+
+  /**
+   * Inclusive upper bound, in whole days remaining. On the expired EXPIRY_WINDOW group, it is -1. This means the
+   * certificate had already expired: its NotAfter is before the result's UpdatedAt. That group has no MinDays. -1 is
+   * the only negative value. Absent on the 91 or more group.
+   * @public
+   */
+  MaxDays?: number | undefined;
+}
+
+/**
+ * The HIGHEST_FINDING_SEVERITY groups of one certificate type. They are ranked like the aggregate's own groups. Groups
+ * with a count of 0 are omitted, and the rest are ordered by Count, descending, and then by Value, ascending. The
+ * NOT_EVALUATED group counts this type's certificates whose findings have not been evaluated yet. This is
+ * CertificateCount minus the type's evaluated groups, so the groups sum to CertificateCount.
+ * @public
+ */
+export interface InventoryCertificateTypeGroup {
+  /**
+   * The certificate type these groups count.
+   * @public
+   */
+  CertificateType: InventoryCertificateType | undefined;
+
+  /**
+   * The number of certificates of this type in the organization's inventory, evaluated or not. It comes from the
+   * same precomputed counts as GetInventoryInsightsOutput.CertificateCount.
+   * @public
+   */
+  CertificateCount: number | undefined;
+
+  /**
+   * The severity groups of this certificate type, with the CertificateHealthSeverity value as each group's Value.
+   * @public
+   */
+  Groups: InventoryAggregateGroup[] | undefined;
+}
+
+/**
+ * One requested aggregate and its groups.
+ *
+ * EXPIRY_WINDOW always returns its six fixed groups, including groups with a count of 0. They are ordered from expired
+ * to 91 or more days.
+ *
+ * ISSUANCE_TYPE, REGION, IN_USE, KEY_ALGORITHM, and HIGHEST_FINDING_SEVERITY are ranked aggregates. A ranked aggregate
+ * omits groups with a count of 0. It orders groups by Count, descending, and then by Value, ascending. It returns at
+ * most 100 groups, and OtherCount carries the remainder.
+ * @public
+ */
+export interface InventoryAggregateResult {
+  /**
+   * The aggregate this result reports.
+   * @public
+   */
+  Aggregate: InventoryAggregate | undefined;
+
+  /**
+   * COMPLETE results include Groups; FAILED results omit them.
+   * @public
+   */
+  Status: InventoryAggregateStatus | undefined;
+
+  /**
+   * When this aggregate's counts were last recomputed, in UTC. EXPIRY_WINDOW measures days remaining from this time.
+   * Absent when Status is FAILED, or when the organization's counts have not been computed yet.
+   * @public
+   */
+  UpdatedAt?: Date | undefined;
+
+  /**
+   * Present only when Status is COMPLETE. Can be empty for a ranked aggregate.
+   * @public
+   */
+  Groups?: InventoryAggregateGroup[] | undefined;
+
+  /**
+   * The total count of certificates in ranked groups beyond the 100 returned. Absent when every group was
+   * returned.
+   * @public
+   */
+  OtherCount?: number | undefined;
+
+  /**
+   * The severity groups of each certificate type. Present only on a COMPLETE HIGHEST_FINDING_SEVERITY result
+   * requested with GroupBy CERTIFICATE_TYPE. Groups still holds the severity groups of all certificate types. A
+   * certificate type with no certificates is omitted. The rest are ordered alphabetically by CertificateType value.
+   * @public
+   */
+  CertificateTypeGroups?: InventoryCertificateTypeGroup[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetInventoryInsightsOutput {
+  /**
+   * The number of certificates in the organization's inventory.
+   * @public
+   */
+  CertificateCount: number | undefined;
+
+  /**
+   * When CertificateCount was last recomputed, in UTC. Absent when the organization's counts have not been
+   * computed yet.
+   * @public
+   */
+  UpdatedAt?: Date | undefined;
+
+  /**
+   * One result for each requested aggregate, in request order.
+   * @public
+   */
+  Aggregates: InventoryAggregateResult[] | undefined;
 }
 
 /**
@@ -3043,6 +4124,614 @@ export interface ListCertificatesResponse {
 /**
  * @public
  */
+export interface ListInventoryFindingsInput {
+  /**
+   * The identifier of the certificate whose findings to list, as SearchInventory returns it.
+   * @public
+   */
+  CertificateIdentifier: string | undefined;
+
+  /**
+   * Return only findings of this severity. Omit it to return findings of every severity.
+   * @public
+   */
+  Severity?: FindingSeverity | undefined;
+
+  /**
+   * The maximum number of findings to return, 1 to 100. Defaults to 25.
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * The NextToken from the previous response, to read the next page.
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * The ACM certificate a finding was evaluated on.
+ * @public
+ */
+export interface SeriesFindingContext {
+  /**
+   * The ARN of the ACM certificate.
+   * @public
+   */
+  CertificateArn: string | undefined;
+
+  /**
+   * The account that holds the ACM certificate.
+   * @public
+   */
+  AccountId: string | undefined;
+
+  /**
+   * The Region of the ACM certificate.
+   * @public
+   */
+  Region: string | undefined;
+}
+
+/**
+ * What a rule evaluated. Exactly one member is set. Members can be added; clients must accept members they do
+ * not know.
+ * @public
+ */
+export type FindingScope =
+  | FindingScope.SeriesMember
+  | FindingScope.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace FindingScope {
+  /**
+   * The ACM certificate ARN, account, and Region of the series the rule evaluated. A series is the set of
+   * certificates that one ACM certificate holds across renewals and reimports.
+   * @public
+   */
+  export interface SeriesMember {
+    Series: SeriesFindingContext;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    Series?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    Series: (value: SeriesFindingContext) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * One open finding: a problem a rule found in what it evaluated. Only open findings are returned, so a finding has
+ * no status.
+ * @public
+ */
+export interface InventoryFinding {
+  /**
+   * Identifies the finding. It stays the same for the same rule and the same evaluated subject, across evaluations
+   * and pages. Use it to recognize a finding that is returned again. It is opaque: do not parse it or build one.
+   * @public
+   */
+  FindingId: string | undefined;
+
+  /**
+   * The identifier of the certificate whose findings were requested.
+   * @public
+   */
+  CertificateIdentifier: string | undefined;
+
+  /**
+   * The rule that produced the finding.
+   * @public
+   */
+  RuleId: FindingRuleId | undefined;
+
+  /**
+   * How severe the finding is.
+   * @public
+   */
+  Severity: FindingSeverity | undefined;
+
+  /**
+   * What the rule evaluated.
+   * @public
+   */
+  Scope: FindingScope | undefined;
+
+  /**
+   * Why the rule fired, for a rule with more than one cause. FindingReason lists which rules return which
+   * reasons. Absent for a rule with one cause.
+   * @public
+   */
+  Reason?: FindingReason | undefined;
+
+  /**
+   * What the rule requires, up to 1,024 characters. Absent when the rule does not describe it.
+   * @public
+   */
+  Expected?: string | undefined;
+
+  /**
+   * What the rule found, up to 1,024 characters. Absent when the rule does not describe it.
+   * @public
+   */
+  Actual?: string | undefined;
+
+  /**
+   * How to resolve the finding, up to 1,024 characters. Absent when the rule does not describe it.
+   * @public
+   */
+  Remediation?: string | undefined;
+
+  /**
+   * When the finding was opened or its content last changed, to the second. A change in severity counts as a change
+   * in content. Evaluating an unchanged finding again does not change this time.
+   * @public
+   */
+  EvaluatedAt: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListInventoryFindingsOutput {
+  /**
+   * The findings on this page. They are sorted by severity, highest first, then by RuleId in alphabetical order,
+   * then in an order unique to each finding. A later page can start with findings that changed since the first page
+   * was returned. A changed finding that sorts before the position the NextToken records is returned again once,
+   * with its new values.
+   * @public
+   */
+  Findings: InventoryFinding[] | undefined;
+
+  /**
+   * The certificate's health, as SearchInventory reports it. It is the highest severity among the certificate's open
+   * findings, HEALTHY, or NOT_APPLICABLE. It is NOT_EVALUATED when the certificate's findings have not been
+   * evaluated yet.
+   * @public
+   */
+  HighestFindingSeverity: CertificateHealthSeverity | undefined;
+
+  /**
+   * Pass this value as NextToken to read the next page. Absent on the last page. The token is opaque; do not parse
+   * or build one. A later page also returns any finding that changed after the first page was returned.
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * How many findings match in total, not only on this page.
+   * Counted when each page is read, so it can change between pages if the inventory changes.
+   * @public
+   */
+  TotalCount: number | undefined;
+
+  /**
+   * Whether TotalCount is exact or a lower bound.
+   * @public
+   */
+  TotalCountRelation: TotalCountRelation | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListInventoryRelatedResourcesInput {
+  /**
+   * The identifier of the certificate whose related resources to list, as SearchInventory returns it.
+   * @public
+   */
+  CertificateIdentifier: string | undefined;
+
+  /**
+   * The maximum number of related resources to return, 1 to 100. Defaults to 25.
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * The NextToken from the previous response, to read the next page.
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * What AWS Private Certificate Authority (AWS Private CA) DescribeCertificateAuthority reported for a certificate
+ * authority when the inventory read it. Members keep the names AWS Private CA uses in CertificateAuthority. A member
+ * is absent when AWS Private CA did not report it in that read.
+ * @public
+ */
+export interface PrivateCaMetadataCertificateAuthority {
+  /**
+   * When the inventory last read this from AWS Private CA, in UTC. This is the inventory's time, not a time AWS
+   * Private CA reports.
+   * @public
+   */
+  UpdatedAt: Date | undefined;
+
+  /**
+   * AWS Private CA Status: where the certificate authority is in its lifecycle. Some values might never appear here,
+   * because the inventory records only the certificate authorities it tracks.
+   * @public
+   */
+  Status?: PrivateCaMetadataCertificateAuthorityStatus | undefined;
+
+  /**
+   * AWS Private CA Type: root or subordinate.
+   * @public
+   */
+  Type?: PrivateCaCertificateAuthorityType | undefined;
+
+  /**
+   * AWS Private CA UsageMode: what certificates the certificate authority issues.
+   * @public
+   */
+  UsageMode?: PrivateCaCertificateAuthorityUsageMode | undefined;
+
+  /**
+   * AWS Private CA KeyStorageSecurityStandard: how the certificate authority's private key is stored.
+   * @public
+   */
+  KeyStorageSecurityStandard?: PrivateCaKeyStorageSecurityStandard | undefined;
+
+  /**
+   * AWS Private CA Serial: the serial number of the certificate authority's certificate, as AWS Private CA
+   * reports it.
+   * @public
+   */
+  Serial?: string | undefined;
+
+  /**
+   * AWS Private CA NotBefore: the start of the validity period of the certificate authority's certificate.
+   * @public
+   */
+  NotBefore?: Date | undefined;
+
+  /**
+   * AWS Private CA NotAfter: the end of the validity period of the certificate authority's certificate.
+   * @public
+   */
+  NotAfter?: Date | undefined;
+
+  /**
+   * AWS Private CA CreatedAt: when the certificate authority was created.
+   * @public
+   */
+  CreatedAt?: Date | undefined;
+
+  /**
+   * AWS Private CA LastStateChangeAt: when the certificate authority's Status last changed.
+   * @public
+   */
+  LastStateChangeAt?: Date | undefined;
+
+  /**
+   * AWS Private CA RestorableUntil: until when a deleted certificate authority can be restored. Present only when
+   * Status is DELETED.
+   * @public
+   */
+  RestorableUntil?: Date | undefined;
+}
+
+/**
+ * Metadata for a related resource. Exactly one member is set. The service sets the member that matches the resource's
+ * ResourceType:
+ * - AcmCertificate for ACM_CERTIFICATE.
+ * - PcaCertificateAuthority for PCA_CERTIFICATE_AUTHORITY.
+ *
+ * Members can be added; clients must accept members they do not know.
+ * @public
+ */
+export type InventoryRelatedResourceMetadata =
+  | InventoryRelatedResourceMetadata.AcmCertificateMember
+  | InventoryRelatedResourceMetadata.PcaCertificateAuthorityMember
+  | InventoryRelatedResourceMetadata.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace InventoryRelatedResourceMetadata {
+  /**
+   * Metadata of an ACM_CERTIFICATE, from ACM DescribeCertificate.
+   * @public
+   */
+  export interface AcmCertificateMember {
+    AcmCertificate: AcmMetadataCertificate;
+    PcaCertificateAuthority?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Metadata of a PCA_CERTIFICATE_AUTHORITY, from AWS Private Certificate Authority (AWS Private CA)
+   * DescribeCertificateAuthority.
+   * @public
+   */
+  export interface PcaCertificateAuthorityMember {
+    AcmCertificate?: never;
+    PcaCertificateAuthority: PrivateCaMetadataCertificateAuthority;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    AcmCertificate?: never;
+    PcaCertificateAuthority?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    AcmCertificate: (value: AcmMetadataCertificate) => T;
+    PcaCertificateAuthority: (value: PrivateCaMetadataCertificateAuthority) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * An AWS Certificate Manager or AWS Private Certificate Authority (AWS Private CA) resource that a certificate maps
+ * to.
+ * @public
+ */
+export interface InventoryRelatedResource {
+  /**
+   * The type of the resource.
+   * @public
+   */
+  ResourceType: RelatedResourceType | undefined;
+
+  /**
+   * The resource's ARN.
+   * @public
+   */
+  ResourceArn: string | undefined;
+
+  /**
+   * How AWS Certificate Manager holds the certificate. Present only for ACM_CERTIFICATE.
+   * @public
+   */
+  IssuanceType?: IssuanceType | undefined;
+
+  /**
+   * Whether the ACM certificate still holds this certificate. Present only for ACM_CERTIFICATE.
+   * @public
+   */
+  AssociationStatus?: InventoryAssociationStatus | undefined;
+
+  /**
+   * What AWS Certificate Manager (ACM) or AWS Private Certificate Authority (AWS Private CA) reported for the
+   * resource named by ResourceArn, when the inventory last read it. The metadata's UpdatedAt says when.
+   *
+   * It describes that resource, not necessarily this certificate. After a renewal or reimport (AssociationStatus
+   * REPLACED), an ACM certificate's metadata describes the certificate it holds now.
+   *
+   * It is a stored copy, not a live read, and can be as old as the inventory's last read of the resource. Before you
+   * act on it, read ACM or AWS Private CA in the owning account. Absent when the inventory holds no read of the
+   * resource. Always absent for PCA_CERTIFICATE.
+   * @public
+   */
+  Metadata?: InventoryRelatedResourceMetadata | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListInventoryRelatedResourcesOutput {
+  /**
+   * The related resources on this page, sorted by ResourceArn in ascending order.
+   * @public
+   */
+  RelatedResources: InventoryRelatedResource[] | undefined;
+
+  /**
+   * Pass this value as NextToken to read the next page. Absent on the last page.
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * How many related resources the certificate has in total, not only on this page.
+   * Counted when each page is read, so it can change between pages if the inventory changes.
+   * @public
+   */
+  TotalCount: number | undefined;
+
+  /**
+   * Whether TotalCount is exact or a lower bound.
+   * @public
+   */
+  TotalCountRelation: TotalCountRelation | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListInventoryUsagesInput {
+  /**
+   * The identifier of the certificate whose usages to list, as SearchInventory returns it.
+   * @public
+   */
+  CertificateIdentifier: string | undefined;
+
+  /**
+   * The maximum number of usages to return, 1 to 100. Defaults to 25.
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * The NextToken from the previous response, to read the next page.
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * A target without an ARN, named by its type and identifier.
+ * @public
+ */
+export interface ResourceIdentifier {
+  /**
+   * The type of the target.
+   * @public
+   */
+  ResourceType: UsageTargetResourceType | undefined;
+
+  /**
+   * The target's identifier, such as a host name.
+   * @public
+   */
+  Value: string | undefined;
+}
+
+/**
+ * Where a certificate is used. Exactly one member is set.
+ * @public
+ */
+export type UsageTarget =
+  | UsageTarget.ArnMember
+  | UsageTarget.ResourceIdentifierMember
+  | UsageTarget.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace UsageTarget {
+  /**
+   * The ARN of the resource the certificate is attached to, such as a load balancer.
+   * @public
+   */
+  export interface ArnMember {
+    Arn: string;
+    ResourceIdentifier?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * The type and identifier of a target that has no ARN.
+   * @public
+   */
+  export interface ResourceIdentifierMember {
+    Arn?: never;
+    ResourceIdentifier: ResourceIdentifier;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    Arn?: never;
+    ResourceIdentifier?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    Arn: (value: string) => T;
+    ResourceIdentifier: (value: ResourceIdentifier) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * One place where a certificate was observed in use. This is a record of what was observed, not an AWS resource.
+ * @public
+ */
+export interface InventoryUsage {
+  /**
+   * The identifier of the certificate in use.
+   * @public
+   */
+  CertificateIdentifier: string | undefined;
+
+  /**
+   * Where the certificate is used.
+   * @public
+   */
+  Target: UsageTarget | undefined;
+
+  /**
+   * When the certificate was last observed at the target, to the second.
+   * @public
+   */
+  LastObservedAt: Date | undefined;
+
+  /**
+   * The account that holds the target. Absent when it is not known.
+   * @public
+   */
+  AccountId?: string | undefined;
+
+  /**
+   * The Region of the target. Absent for a global resource, such as an Amazon CloudFront distribution, and when
+   * it is not known.
+   * @public
+   */
+  Region?: string | undefined;
+
+  /**
+   * Detail about a usage that a provider reported. Absent for a usage that AWS Certificate Manager (ACM) reports.
+   * @public
+   */
+  AgentReported?: AgentUsageDetail | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListInventoryUsagesOutput {
+  /**
+   * The usages on this page, sorted by target in ascending order.
+   * @public
+   */
+  Usages: InventoryUsage[] | undefined;
+
+  /**
+   * Pass this value as NextToken to read the next page. Absent on the last page.
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * How many usages the certificate has in total, not only on this page.
+   * Counted when each page is read, so it can change between pages if the inventory changes.
+   * @public
+   */
+  TotalCount: number | undefined;
+
+  /**
+   * Whether TotalCount is exact or a lower bound.
+   * @public
+   */
+  TotalCountRelation: TotalCountRelation | undefined;
+}
+
+/**
+ * @public
+ */
 export interface ListTagsForCertificateRequest {
   /**
    * <p>String that contains the ARN of the ACM certificate for which you want to list the tags. This must have the following form:</p> <p> <code>arn:aws:acm:region:123456789012:certificate/12345678-1234-1234-1234-123456789012</code> </p> <p>For more information about ARNs, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs)</a>.</p>
@@ -3102,6 +4791,101 @@ export interface PutAccountConfigurationRequest {
 }
 
 /**
+ * Turns Certificate actions for organizations on or off. Certificate actions are the operations that act on
+ * certificates and certificate authorities in the organization's member accounts. To turn them on, inventory Status
+ * must be ENABLED. Turning them on starts setting up the access the service needs in every member account. Setup
+ * requires AWS Organizations trusted access; if it is off, setup fails and LifecycleManagement.ProvisioningStatus is
+ * FAILED.
+ * @public
+ */
+export interface LifecycleManagement {
+  /**
+   * ENABLED turns Certificate actions for organizations on. DISABLED turns them off.
+   * @public
+   */
+  Status: LifecycleManagementStatus | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PutInventoryConfigurationInput {
+  /**
+   * The Regions to collect from.
+   * @public
+   */
+  RegionalScope: RegionalScope | undefined;
+
+  /**
+   * The accounts to collect from.
+   * @public
+   */
+  AccountScope: AccountScope | undefined;
+
+  /**
+   * How many days inventory data is kept, 90 to 365. When omitted, retention is set to 90 days, even if a
+   * different value is stored.
+   * @public
+   */
+  DataRetentionDays?: number | undefined;
+
+  /**
+   * ENABLED turns collection on. DISABLED turns collection off and keeps an existing configuration.
+   *
+   * If the organization has an ACM plan, DISABLED instead ends the plan at the end of the billing period. Collection
+   * stays on until then, and the configuration's Status stays ENABLED. To see when the plan ends, read
+   * InventoryTierConfiguration.ScheduledChange with GetInventoryConfiguration. Certificate actions for organizations
+   * still turn off immediately. Without a plan, DISABLED turns collection off immediately.
+   *
+   * DISABLED cannot create the organization's first configuration.
+   * @public
+   */
+  Status: InventoryStatus | undefined;
+
+  /**
+   * Turns Certificate actions for organizations on or off. Certificate actions are the operations that act on
+   * certificates and certificate authorities in the organization's member accounts, such as RenewMemberCertificate.
+   * Omit it to keep the stored value.
+   * @public
+   */
+  LifecycleManagement?: LifecycleManagement | undefined;
+
+  /**
+   * Certificate expiry notifications. Omit it to keep the stored setting. Set Enabled to false to turn notifications
+   * off. Members you leave out of ExpiryNotification take their defaults.
+   * @public
+   */
+  ExpiryNotification?: InventoryExpiryNotification | undefined;
+
+  /**
+   * The organization's ACM plan: Essentials or Pro. This API calls the ACM plan the inventory tier. Omit it to keep
+   * the current plan. With Status ENABLED, this is the plan to subscribe to. While the organization has no plan,
+   * such as on the first call, a call with Status ENABLED must name one. Otherwise, it returns ValidationException.
+   * With Status DISABLED, it is ignored, and the plan ends at the end of the billing period.
+   *
+   * Only the organization's management account can start, change, or end the plan. A delegated administrator call
+   * that would do so returns AccessDeniedException, even when its IAM policy allows the action.
+   * PutInventoryConfiguration never returns the plan.
+   *
+   * A template or script that always sends the same plan undoes a plan set another way. For example, it changes an
+   * upgrade made in the console back to the plan it sends. To leave the plan as it is, omit InventoryTier.
+   * @public
+   */
+  InventoryTier?: InventoryTier | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PutInventoryConfigurationOutput {
+  /**
+   * The configuration as stored.
+   * @public
+   */
+  Configuration: InventoryConfiguration | undefined;
+}
+
+/**
  * @public
  */
 export interface RemoveTagsFromCertificateRequest {
@@ -3128,6 +4912,22 @@ export interface RenewCertificateRequest {
    */
   CertificateArn: string | undefined;
 }
+
+/**
+ * @public
+ */
+export interface RenewMemberCertificateInput {
+  /**
+   * The ARN of the certificate to renew.
+   * @public
+   */
+  CertificateArn: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface RenewMemberCertificateOutput {}
 
 /**
  * <p>Contains information about the domain names that you want ACM to use to send you emails that enable you to validate domain ownership.</p>
@@ -3261,6 +5061,22 @@ export interface ResendValidationEmailRequest {
 /**
  * @public
  */
+export interface RestoreMemberCertificateAuthorityInput {
+  /**
+   * The ARN of the certificate authority to restore.
+   * @public
+   */
+  CertificateAuthorityArn: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface RestoreMemberCertificateAuthorityOutput {}
+
+/**
+ * @public
+ */
 export interface RevokeAcmeAccountRequest {
   /**
    * <p>The Amazon Resource Name (ARN) of the ACME endpoint.</p>
@@ -3313,6 +5129,62 @@ export interface RevokeCertificateResponse {
    */
   CertificateArn?: string | undefined;
 }
+
+/**
+ * @public
+ */
+export interface RevokeMemberCertificateInput {
+  /**
+   * The ARN of the certificate to revoke.
+   * @public
+   */
+  CertificateArn: string | undefined;
+
+  /**
+   * Why the certificate is revoked.
+   * @public
+   */
+  RevocationReason: AcmRevocationReason | undefined;
+}
+
+/**
+ * @public
+ */
+export interface RevokeMemberCertificateOutput {
+  /**
+   * The ARN of the revoked certificate, as ACM returns it.
+   * @public
+   */
+  CertificateArn?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface RevokeMemberIssuedCertificateInput {
+  /**
+   * The ARN of the certificate authority that issued the certificate.
+   * @public
+   */
+  CertificateAuthorityArn: string | undefined;
+
+  /**
+   * The serial number of the certificate to revoke.
+   * @public
+   */
+  CertificateSerial: string | undefined;
+
+  /**
+   * Why the certificate is revoked.
+   * @public
+   */
+  RevocationReason: PrivateCaRevocationReason | undefined;
+}
+
+/**
+ * @public
+ */
+export interface RevokeMemberIssuedCertificateOutput {}
 
 /**
  * <p>Contains metadata about a certificate. Currently supports ACM certificate metadata.</p>
@@ -3746,6 +5618,844 @@ export interface SearchCertificatesResponse {
 }
 
 /**
+ * A domain name and how to match it.
+ * - EQUALS matches the name exactly.
+ * - IN_DOMAIN matches the name and every name under it, at label boundaries. For example, example.com matches
+ *   www.example.com but not notexample.com.
+ * - CONTAINS matches every name that contains the value anywhere. For example, example matches www.example.com and
+ *   notexample.org.
+ *
+ * An asterisk is always matched literally. For example, *.example.com does not match www.example.com.
+ * @public
+ */
+export interface DomainPredicate {
+  /**
+   * The domain name, 1 to 253 characters. For CONTAINS, part of a name, 3 to 253 characters: letters, digits,
+   * hyphens, and dots, optionally after a leading `*.`.
+   * @public
+   */
+  Value: string | undefined;
+
+  /**
+   * How to match the domain name.
+   * @public
+   */
+  Match: DomainMatch | undefined;
+}
+
+/**
+ * A time range that includes After and excludes Before. Set at least one of them.
+ * @public
+ */
+export interface InventoryTimeRange {
+  /**
+   * The start of the range, included.
+   * @public
+   */
+  After?: Date | undefined;
+
+  /**
+   * The end of the range, excluded. Must be later than After.
+   * @public
+   */
+  Before?: Date | undefined;
+}
+
+/**
+ * An AWS Private Certificate Authority (AWS Private CA) certificate authority ARN and how certificates relate to it.
+ * ISSUED_BY matches the certificates the certificate authority issued. CA_CERTIFICATE matches the certificate
+ * authority's own certificate. Both reflect the inventory as of its last update of each certificate. An ARN the
+ * inventory has not collected matches nothing.
+ * @public
+ */
+export interface PrivateCaCertificateAuthorityArnPredicate {
+  /**
+   * The ARN of the AWS Private CA certificate authority.
+   * @public
+   */
+  Value: string | undefined;
+
+  /**
+   * How a matching certificate relates to the certificate authority.
+   * @public
+   */
+  Relationship: PrivateCaCertificateAuthorityRelationship | undefined;
+}
+
+/**
+ * One condition on a certificate. Set exactly one member.
+ * @public
+ */
+export type InventoryFilterPredicate =
+  | InventoryFilterPredicate.AccountIdMember
+  | InventoryFilterPredicate.AcmCertificateArnMember
+  | InventoryFilterPredicate.DomainMember
+  | InventoryFilterPredicate.HighestFindingSeverityMember
+  | InventoryFilterPredicate.IdentifierMember
+  | InventoryFilterPredicate.IssuanceTypeMember
+  | InventoryFilterPredicate.IssuerMember
+  | InventoryFilterPredicate.IssuerWordsMember
+  | InventoryFilterPredicate.KeyAlgorithmMember
+  | InventoryFilterPredicate.MaterialTypeMember
+  | InventoryFilterPredicate.NotAfterMember
+  | InventoryFilterPredicate.PcaCertificateArnMember
+  | InventoryFilterPredicate.PcaCertificateAuthorityArnMember
+  | InventoryFilterPredicate.RegionMember
+  | InventoryFilterPredicate.RelatedResourceTypeMember
+  | InventoryFilterPredicate.SignatureAlgorithmMember
+  | InventoryFilterPredicate.UsageStatusMember
+  | InventoryFilterPredicate.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace InventoryFilterPredicate {
+  /**
+   * Matches one certificate by its identifier. Used alone, it looks up a single certificate.
+   * @public
+   */
+  export interface IdentifierMember {
+    Identifier: string;
+    MaterialType?: never;
+    AccountId?: never;
+    Region?: never;
+    IssuanceType?: never;
+    KeyAlgorithm?: never;
+    UsageStatus?: never;
+    Issuer?: never;
+    Domain?: never;
+    NotAfter?: never;
+    RelatedResourceType?: never;
+    HighestFindingSeverity?: never;
+    AcmCertificateArn?: never;
+    PcaCertificateArn?: never;
+    PcaCertificateAuthorityArn?: never;
+    IssuerWords?: never;
+    SignatureAlgorithm?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Matches the certificate's material type.
+   * @public
+   */
+  export interface MaterialTypeMember {
+    Identifier?: never;
+    MaterialType: MaterialType;
+    AccountId?: never;
+    Region?: never;
+    IssuanceType?: never;
+    KeyAlgorithm?: never;
+    UsageStatus?: never;
+    Issuer?: never;
+    Domain?: never;
+    NotAfter?: never;
+    RelatedResourceType?: never;
+    HighestFindingSeverity?: never;
+    AcmCertificateArn?: never;
+    PcaCertificateArn?: never;
+    PcaCertificateAuthorityArn?: never;
+    IssuerWords?: never;
+    SignatureAlgorithm?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Matches certificates with a related resource in this account. An account outside the organization matches
+   * nothing. When you combine it with Region, the account and the Region can come from different related resources.
+   * @public
+   */
+  export interface AccountIdMember {
+    Identifier?: never;
+    MaterialType?: never;
+    AccountId: string;
+    Region?: never;
+    IssuanceType?: never;
+    KeyAlgorithm?: never;
+    UsageStatus?: never;
+    Issuer?: never;
+    Domain?: never;
+    NotAfter?: never;
+    RelatedResourceType?: never;
+    HighestFindingSeverity?: never;
+    AcmCertificateArn?: never;
+    PcaCertificateArn?: never;
+    PcaCertificateAuthorityArn?: never;
+    IssuerWords?: never;
+    SignatureAlgorithm?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Matches certificates with a related resource in this Region. When you combine it with AccountId, the account and
+   * the Region can come from different related resources.
+   * @public
+   */
+  export interface RegionMember {
+    Identifier?: never;
+    MaterialType?: never;
+    AccountId?: never;
+    Region: string;
+    IssuanceType?: never;
+    KeyAlgorithm?: never;
+    UsageStatus?: never;
+    Issuer?: never;
+    Domain?: never;
+    NotAfter?: never;
+    RelatedResourceType?: never;
+    HighestFindingSeverity?: never;
+    AcmCertificateArn?: never;
+    PcaCertificateArn?: never;
+    PcaCertificateAuthorityArn?: never;
+    IssuerWords?: never;
+    SignatureAlgorithm?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Matches the certificate's X509Details.IssuanceType, not the issuance type of a related resource.
+   * @public
+   */
+  export interface IssuanceTypeMember {
+    Identifier?: never;
+    MaterialType?: never;
+    AccountId?: never;
+    Region?: never;
+    IssuanceType: IssuanceType;
+    KeyAlgorithm?: never;
+    UsageStatus?: never;
+    Issuer?: never;
+    Domain?: never;
+    NotAfter?: never;
+    RelatedResourceType?: never;
+    HighestFindingSeverity?: never;
+    AcmCertificateArn?: never;
+    PcaCertificateArn?: never;
+    PcaCertificateAuthorityArn?: never;
+    IssuerWords?: never;
+    SignatureAlgorithm?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Matches the certificate's key algorithm.
+   * @public
+   */
+  export interface KeyAlgorithmMember {
+    Identifier?: never;
+    MaterialType?: never;
+    AccountId?: never;
+    Region?: never;
+    IssuanceType?: never;
+    KeyAlgorithm: InventoryKeyAlgorithm;
+    UsageStatus?: never;
+    Issuer?: never;
+    Domain?: never;
+    NotAfter?: never;
+    RelatedResourceType?: never;
+    HighestFindingSeverity?: never;
+    AcmCertificateArn?: never;
+    PcaCertificateArn?: never;
+    PcaCertificateAuthorityArn?: never;
+    IssuerWords?: never;
+    SignatureAlgorithm?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * IN_USE matches certificates observed in use; NOT_IN_USE matches certificates with no observed usages.
+   * @public
+   */
+  export interface UsageStatusMember {
+    Identifier?: never;
+    MaterialType?: never;
+    AccountId?: never;
+    Region?: never;
+    IssuanceType?: never;
+    KeyAlgorithm?: never;
+    UsageStatus: InventoryUsageStatus;
+    Issuer?: never;
+    Domain?: never;
+    NotAfter?: never;
+    RelatedResourceType?: never;
+    HighestFindingSeverity?: never;
+    AcmCertificateArn?: never;
+    PcaCertificateArn?: never;
+    PcaCertificateAuthorityArn?: never;
+    IssuerWords?: never;
+    SignatureAlgorithm?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Matches the certificate's X509Details.Issuer distinguished name exactly, including case. It does not
+   * match a certificate authority ARN. To match part of the name, use IssuerWords.
+   * @public
+   */
+  export interface IssuerMember {
+    Identifier?: never;
+    MaterialType?: never;
+    AccountId?: never;
+    Region?: never;
+    IssuanceType?: never;
+    KeyAlgorithm?: never;
+    UsageStatus?: never;
+    Issuer: string;
+    Domain?: never;
+    NotAfter?: never;
+    RelatedResourceType?: never;
+    HighestFindingSeverity?: never;
+    AcmCertificateArn?: never;
+    PcaCertificateArn?: never;
+    PcaCertificateAuthorityArn?: never;
+    IssuerWords?: never;
+    SignatureAlgorithm?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Matches the certificate's DNS subject alternative names and subject common name, without regard to case.
+   * @public
+   */
+  export interface DomainMember {
+    Identifier?: never;
+    MaterialType?: never;
+    AccountId?: never;
+    Region?: never;
+    IssuanceType?: never;
+    KeyAlgorithm?: never;
+    UsageStatus?: never;
+    Issuer?: never;
+    Domain: DomainPredicate;
+    NotAfter?: never;
+    RelatedResourceType?: never;
+    HighestFindingSeverity?: never;
+    AcmCertificateArn?: never;
+    PcaCertificateArn?: never;
+    PcaCertificateAuthorityArn?: never;
+    IssuerWords?: never;
+    SignatureAlgorithm?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Matches certificates whose NotAfter falls in the range.
+   * @public
+   */
+  export interface NotAfterMember {
+    Identifier?: never;
+    MaterialType?: never;
+    AccountId?: never;
+    Region?: never;
+    IssuanceType?: never;
+    KeyAlgorithm?: never;
+    UsageStatus?: never;
+    Issuer?: never;
+    Domain?: never;
+    NotAfter: InventoryTimeRange;
+    RelatedResourceType?: never;
+    HighestFindingSeverity?: never;
+    AcmCertificateArn?: never;
+    PcaCertificateArn?: never;
+    PcaCertificateAuthorityArn?: never;
+    IssuerWords?: never;
+    SignatureAlgorithm?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Matches certificates with a related resource of this type. Usage targets, such as load balancers, are
+   * not related resources.
+   * @public
+   */
+  export interface RelatedResourceTypeMember {
+    Identifier?: never;
+    MaterialType?: never;
+    AccountId?: never;
+    Region?: never;
+    IssuanceType?: never;
+    KeyAlgorithm?: never;
+    UsageStatus?: never;
+    Issuer?: never;
+    Domain?: never;
+    NotAfter?: never;
+    RelatedResourceType: RelatedResourceType;
+    HighestFindingSeverity?: never;
+    AcmCertificateArn?: never;
+    PcaCertificateArn?: never;
+    PcaCertificateAuthorityArn?: never;
+    IssuerWords?: never;
+    SignatureAlgorithm?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Matches the certificate's HighestFindingSeverity. NOT_EVALUATED matches exactly the certificates whose
+   * findings have not been evaluated yet.
+   * @public
+   */
+  export interface HighestFindingSeverityMember {
+    Identifier?: never;
+    MaterialType?: never;
+    AccountId?: never;
+    Region?: never;
+    IssuanceType?: never;
+    KeyAlgorithm?: never;
+    UsageStatus?: never;
+    Issuer?: never;
+    Domain?: never;
+    NotAfter?: never;
+    RelatedResourceType?: never;
+    HighestFindingSeverity: CertificateHealthSeverity;
+    AcmCertificateArn?: never;
+    PcaCertificateArn?: never;
+    PcaCertificateAuthorityArn?: never;
+    IssuerWords?: never;
+    SignatureAlgorithm?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Matches certificates by the ARN of a related ACM certificate. It can match the certificate the ACM certificate
+   * holds now, or every certificate it has held. The ARN is compared exactly, case included, as ACM reports it.
+   * @public
+   */
+  export interface AcmCertificateArnMember {
+    Identifier?: never;
+    MaterialType?: never;
+    AccountId?: never;
+    Region?: never;
+    IssuanceType?: never;
+    KeyAlgorithm?: never;
+    UsageStatus?: never;
+    Issuer?: never;
+    Domain?: never;
+    NotAfter?: never;
+    RelatedResourceType?: never;
+    HighestFindingSeverity?: never;
+    AcmCertificateArn: AcmCertificateArnPredicate;
+    PcaCertificateArn?: never;
+    PcaCertificateAuthorityArn?: never;
+    IssuerWords?: never;
+    SignatureAlgorithm?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Matches the certificate that AWS Private Certificate Authority (AWS Private CA) issued with this certificate
+   * ARN. The ARN is compared exactly, case included, as AWS Private CA reports it.
+   * @public
+   */
+  export interface PcaCertificateArnMember {
+    Identifier?: never;
+    MaterialType?: never;
+    AccountId?: never;
+    Region?: never;
+    IssuanceType?: never;
+    KeyAlgorithm?: never;
+    UsageStatus?: never;
+    Issuer?: never;
+    Domain?: never;
+    NotAfter?: never;
+    RelatedResourceType?: never;
+    HighestFindingSeverity?: never;
+    AcmCertificateArn?: never;
+    PcaCertificateArn: string;
+    PcaCertificateAuthorityArn?: never;
+    IssuerWords?: never;
+    SignatureAlgorithm?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Matches certificates by the ARN of a related AWS Private CA certificate authority. It can match the certificates
+   * the certificate authority issued, or its own certificate. The ARN is compared exactly, case included, as AWS
+   * Private CA reports it.
+   * @public
+   */
+  export interface PcaCertificateAuthorityArnMember {
+    Identifier?: never;
+    MaterialType?: never;
+    AccountId?: never;
+    Region?: never;
+    IssuanceType?: never;
+    KeyAlgorithm?: never;
+    UsageStatus?: never;
+    Issuer?: never;
+    Domain?: never;
+    NotAfter?: never;
+    RelatedResourceType?: never;
+    HighestFindingSeverity?: never;
+    AcmCertificateArn?: never;
+    PcaCertificateArn?: never;
+    PcaCertificateAuthorityArn: PrivateCaCertificateAuthorityArnPredicate;
+    IssuerWords?: never;
+    SignatureAlgorithm?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Matches certificates whose X509Details.Issuer distinguished name contains every word of the value. Words can be
+   * in any order, and case does not matter.
+   *
+   * Words are split the same way the inventory splits the issuer name: at spaces and at punctuation, such as commas,
+   * equals signs, and hyphens. Letters joined by a period, a colon, or an apostrophe stay one word, such as
+   * example.com, x:y, or l'exemple. Each Chinese, Japanese, or Korean (CJK) ideograph is a separate word.
+   *
+   * Each word must match a whole word of the name. For example, amazon rsa and O=Amazon both match CN=Amazon RSA
+   * 2048 M03,O=Amazon,C=US, but amaz does not.
+   *
+   * The value must hold at least one letter or digit, and at most 64 words. The IssuerWords values of one filter can
+   * hold at most 512 words in total. Some characters, such as emoji, symbols, and ideographs, each count as one word
+   * toward these limits. IssuerWords does not match a certificate authority ARN.
+   * @public
+   */
+  export interface IssuerWordsMember {
+    Identifier?: never;
+    MaterialType?: never;
+    AccountId?: never;
+    Region?: never;
+    IssuanceType?: never;
+    KeyAlgorithm?: never;
+    UsageStatus?: never;
+    Issuer?: never;
+    Domain?: never;
+    NotAfter?: never;
+    RelatedResourceType?: never;
+    HighestFindingSeverity?: never;
+    AcmCertificateArn?: never;
+    PcaCertificateArn?: never;
+    PcaCertificateAuthorityArn?: never;
+    IssuerWords: string;
+    SignatureAlgorithm?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Matches the certificate's X509Details.SignatureAlgorithm, such as SHA256WITHRSA. The value is a free string, not
+   * a closed list. It is compared in uppercase as a whole value, so sha256WithRSA matches SHA256WITHRSA, but SHA256
+   * matches nothing. Leading and trailing whitespace is ignored. A certificate with no recorded signature algorithm
+   * matches no value.
+   * @public
+   */
+  export interface SignatureAlgorithmMember {
+    Identifier?: never;
+    MaterialType?: never;
+    AccountId?: never;
+    Region?: never;
+    IssuanceType?: never;
+    KeyAlgorithm?: never;
+    UsageStatus?: never;
+    Issuer?: never;
+    Domain?: never;
+    NotAfter?: never;
+    RelatedResourceType?: never;
+    HighestFindingSeverity?: never;
+    AcmCertificateArn?: never;
+    PcaCertificateArn?: never;
+    PcaCertificateAuthorityArn?: never;
+    IssuerWords?: never;
+    SignatureAlgorithm: string;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    Identifier?: never;
+    MaterialType?: never;
+    AccountId?: never;
+    Region?: never;
+    IssuanceType?: never;
+    KeyAlgorithm?: never;
+    UsageStatus?: never;
+    Issuer?: never;
+    Domain?: never;
+    NotAfter?: never;
+    RelatedResourceType?: never;
+    HighestFindingSeverity?: never;
+    AcmCertificateArn?: never;
+    PcaCertificateArn?: never;
+    PcaCertificateAuthorityArn?: never;
+    IssuerWords?: never;
+    SignatureAlgorithm?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    Identifier: (value: string) => T;
+    MaterialType: (value: MaterialType) => T;
+    AccountId: (value: string) => T;
+    Region: (value: string) => T;
+    IssuanceType: (value: IssuanceType) => T;
+    KeyAlgorithm: (value: InventoryKeyAlgorithm) => T;
+    UsageStatus: (value: InventoryUsageStatus) => T;
+    Issuer: (value: string) => T;
+    Domain: (value: DomainPredicate) => T;
+    NotAfter: (value: InventoryTimeRange) => T;
+    RelatedResourceType: (value: RelatedResourceType) => T;
+    HighestFindingSeverity: (value: CertificateHealthSeverity) => T;
+    AcmCertificateArn: (value: AcmCertificateArnPredicate) => T;
+    PcaCertificateArn: (value: string) => T;
+    PcaCertificateAuthorityArn: (value: PrivateCaCertificateAuthorityArnPredicate) => T;
+    IssuerWords: (value: string) => T;
+    SignatureAlgorithm: (value: string) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * Counts of a certificate's open findings by severity.
+ * @public
+ */
+export interface FindingCounts {
+  /**
+   * Open findings of critical severity.
+   * @public
+   */
+  Critical: number | undefined;
+
+  /**
+   * Open findings of high severity.
+   * @public
+   */
+  High: number | undefined;
+
+  /**
+   * Open findings of medium severity.
+   * @public
+   */
+  Medium: number | undefined;
+
+  /**
+   * Open findings of low severity.
+   * @public
+   */
+  Low: number | undefined;
+
+  /**
+   * Open findings of informational severity.
+   * @public
+   */
+  Informational: number | undefined;
+}
+
+/**
+ * Who or what a certificate identifies.
+ * @public
+ */
+export interface InventoryCertificateIdentity {
+  /**
+   * The subject distinguished name. Absent for a certificate without a subject.
+   * @public
+   */
+  Subject?: string | undefined;
+
+  /**
+   * The names the certificate identifies, such as its DNS subject alternative names. Holds at most the first 100
+   * names. HasAdditionalIdentifiers says whether there are more. For every name, see SubjectAlternativeNames in the
+   * certificate's X509Details.
+   * @public
+   */
+  Identifiers: string[] | undefined;
+
+  /**
+   * Whether the certificate has more identifiers than are returned in Identifiers. If true, only the first 100
+   * are returned. If false, Identifiers holds them all.
+   * @public
+   */
+  HasAdditionalIdentifiers?: boolean | undefined;
+}
+
+/**
+ * When a certificate is valid.
+ * @public
+ */
+export interface ValidityWindow {
+  /**
+   * The start of the validity period.
+   * @public
+   */
+  NotBefore: Date | undefined;
+
+  /**
+   * The end of the validity period.
+   * @public
+   */
+  NotAfter: Date | undefined;
+}
+
+/**
+ * Details of an X.509 certificate.
+ * @public
+ */
+export interface InventoryX509Details {
+  /**
+   * The issuer distinguished name, exactly as in the certificate.
+   * @public
+   */
+  Issuer: string | undefined;
+
+  /**
+   * The serial number. Its format is not guaranteed: compare it, but do not parse it. Its format can differ from the
+   * format ACM or AWS Private CA reports for the same certificate.
+   * @public
+   */
+  SerialNumber: string | undefined;
+
+  /**
+   * The start of the validity period.
+   * @public
+   */
+  NotBefore: Date | undefined;
+
+  /**
+   * The end of the validity period.
+   * @public
+   */
+  NotAfter: Date | undefined;
+
+  /**
+   * The subject alternative names.
+   * @public
+   */
+  SubjectAlternativeNames: string[] | undefined;
+
+  /**
+   * The algorithm of the certificate's public key.
+   * @public
+   */
+  KeyAlgorithm: InventoryKeyAlgorithm | undefined;
+
+  /**
+   * How the certificate was issued or brought into AWS.
+   * @public
+   */
+  IssuanceType: IssuanceType | undefined;
+
+  /**
+   * The algorithm the issuer used to sign the certificate, as read from the certificate, such as SHA256WITHRSA or
+   * SHA384WITHECDSA. The values are not a closed list. Certificates from any issuer can use any signature algorithm,
+   * and new algorithms are added over time. Absent when the algorithm was not recorded.
+   * @public
+   */
+  SignatureAlgorithm?: string | undefined;
+
+  /**
+   * The size of the public key in bits.
+   * @public
+   */
+  KeySizeBits?: number | undefined;
+}
+
+/**
+ * One certificate observed in the organization's accounts. This is a record of what was observed, not an AWS
+ * resource.
+ * @public
+ */
+export interface InventoryCertificate {
+  /**
+   * The certificate's identifier in the inventory.
+   * @public
+   */
+  Identifier: string | undefined;
+
+  /**
+   * The kind of certificate.
+   * @public
+   */
+  MaterialType: MaterialType | undefined;
+
+  /**
+   * When the certificate is valid.
+   * @public
+   */
+  Validity: ValidityWindow | undefined;
+
+  /**
+   * Who or what the certificate identifies.
+   * @public
+   */
+  Identity: InventoryCertificateIdentity | undefined;
+
+  /**
+   * How many places the certificate was observed in use, counted when the certificate was last collected. It can lag
+   * the TotalCount of ListInventoryUsages. It can also differ from InUseByCount in a related ACM certificate's
+   * metadata. InUseByCount is the length of the InUseBy list in ACM when the inventory last read it, not what the
+   * inventory observed.
+   * @public
+   */
+  UsageCount: number | undefined;
+
+  /**
+   * Counts of open findings by severity. Absent until findings have been evaluated for this certificate.
+   * @public
+   */
+  FindingCounts?: FindingCounts | undefined;
+
+  /**
+   * Details of an X.509 certificate. Present when MaterialType is X509_CERTIFICATE.
+   * @public
+   */
+  X509Details?: InventoryX509Details | undefined;
+
+  /**
+   * The certificate's health. CRITICAL to INFORMATIONAL is the highest severity among the open findings of the
+   * series in which the certificate is a current certificate. HEALTHY means rules apply and none has an open
+   * finding. NOT_APPLICABLE means no rule applies to the certificate. NOT_EVALUATED means its findings have not been
+   * evaluated yet. SearchInventory returns it for every certificate.
+   * @public
+   */
+  HighestFindingSeverity?: CertificateHealthSeverity | undefined;
+
+  /**
+   * How many related resources the certificate has. These are the ACM certificates, AWS Private Certificate
+   * Authority (AWS Private CA) certificates, and AWS Private CA certificate authorities that
+   * ListInventoryRelatedResources lists for it. It is a whole number, 0 or more, with no upper bound. 0 means the
+   * certificate has none. It is counted each time the inventory updates the certificate, so it can lag the
+   * TotalCount of ListInventoryRelatedResources until the next update. Absent when it has not been counted for this
+   * certificate.
+   * @public
+   */
+  RelatedResourceCount?: number | undefined;
+}
+
+/**
+ * @public
+ */
+export interface SearchInventoryOutput {
+  /**
+   * The certificates on this page, in the requested order.
+   * @public
+   */
+  Certificates: InventoryCertificate[] | undefined;
+
+  /**
+   * Pass this value as NextToken to read the next page. Absent on the last page.
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * How many certificates match the filter in total, not only on this page.
+   * Counted when each page is read, so it can change between pages if the inventory changes.
+   * @public
+   */
+  TotalCount: number | undefined;
+
+  /**
+   * Whether TotalCount is exact or a lower bound.
+   * @public
+   */
+  TotalCountRelation: TotalCountRelation | undefined;
+}
+
+/**
  * @public
  */
 export interface TagResourceRequest {
@@ -3843,6 +6553,161 @@ export interface UpdateCertificateOptionsRequest {
 }
 
 /**
+ * Whether issued certificates name the CRL distribution point, as in the CrlDistributionPointExtensionConfiguration
+ * type of AWS Private Certificate Authority (AWS Private CA).
+ * @public
+ */
+export interface PrivateCaCrlDistributionPointExtensionConfiguration {
+  /**
+   * When true, certificates the certificate authority issues leave out the CRL distribution point extension.
+   * @public
+   */
+  OmitExtension: boolean | undefined;
+}
+
+/**
+ * A certificate authority's certificate revocation list (CRL), as in the CrlConfiguration type of AWS Private
+ * Certificate Authority (AWS Private CA). For details, see CrlConfiguration in the AWS Private CA API Reference. AWS
+ * Private CA writes CRLs to the Amazon S3 bucket named by S3BucketName in its own CrlConfiguration, which you set with
+ * AWS Private CA in the member account.
+ * @public
+ */
+export interface PrivateCaCrlConfiguration {
+  /**
+   * Whether the certificate authority publishes a CRL.
+   * @public
+   */
+  Enabled: boolean | undefined;
+
+  /**
+   * How many days a published CRL is valid, 1 to 5,000.
+   * @public
+   */
+  ExpirationInDays?: number | undefined;
+
+  /**
+   * A DNS name that certificates name as the CRL distribution point in place of the Amazon S3 bucket's name.
+   * @public
+   */
+  CustomCname?: string | undefined;
+
+  /**
+   * Who can read the CRL object in the Amazon S3 bucket.
+   * @public
+   */
+  S3ObjectAcl?: PrivateCaS3ObjectAcl | undefined;
+
+  /**
+   * Whether certificates the certificate authority issues name the CRL distribution point.
+   * @public
+   */
+  CrlDistributionPointExtensionConfiguration?: PrivateCaCrlDistributionPointExtensionConfiguration | undefined;
+
+  /**
+   * Whether the certificate authority publishes one complete CRL or partitioned CRLs.
+   * @public
+   */
+  CrlType?: PrivateCaCrlType | undefined;
+
+  /**
+   * The path of the CRL in the Amazon S3 bucket.
+   * @public
+   */
+  CustomPath?: string | undefined;
+}
+
+/**
+ * A certificate authority's Online Certificate Status Protocol (OCSP) support, as in the OcspConfiguration type of AWS
+ * Private Certificate Authority (AWS Private CA). For details, see OcspConfiguration in the AWS Private CA API
+ * Reference.
+ * @public
+ */
+export interface PrivateCaOcspConfiguration {
+  /**
+   * Whether the certificate authority answers OCSP requests.
+   * @public
+   */
+  Enabled: boolean | undefined;
+
+  /**
+   * A DNS name that certificates name as the OCSP responder in place of the AWS Private CA endpoint.
+   * @public
+   */
+  OcspCustomCname?: string | undefined;
+}
+
+/**
+ * How a certificate authority publishes revocation information, as in the RevocationConfiguration type of AWS
+ * Private Certificate Authority (AWS Private CA). For details, see RevocationConfiguration in the AWS Private CA API
+ * Reference.
+ * @public
+ */
+export interface PrivateCaRevocationConfiguration {
+  /**
+   * The certificate revocation list (CRL) the certificate authority maintains, if any.
+   * @public
+   */
+  CrlConfiguration?: PrivateCaCrlConfiguration | undefined;
+
+  /**
+   * The Online Certificate Status Protocol (OCSP) support the certificate authority provides, if any.
+   * @public
+   */
+  OcspConfiguration?: PrivateCaOcspConfiguration | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateMemberCertificateAuthorityInput {
+  /**
+   * The ARN of the certificate authority to update.
+   * @public
+   */
+  CertificateAuthorityArn: string | undefined;
+
+  /**
+   * The status to set. If you omit it, the status is unchanged. AWS Private Certificate Authority (AWS Private CA)
+   * decides which values it accepts; see UpdateCertificateAuthority in the AWS Private CA API Reference.
+   * @public
+   */
+  Status?: PrivateCaCertificateAuthorityStatus | undefined;
+
+  /**
+   * The revocation configuration to set. If you omit it, the configuration is unchanged.
+   * @public
+   */
+  RevocationConfiguration?: PrivateCaRevocationConfiguration | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateMemberCertificateAuthorityOutput {}
+
+/**
+ * @public
+ */
+export interface UpdateMemberCertificateOptionsInput {
+  /**
+   * The ARN of the certificate to update.
+   * @public
+   */
+  CertificateArn: string | undefined;
+
+  /**
+   * The options to set. Set at least one. An option you omit is not sent to ACM, so it is unchanged.
+   * @public
+   */
+  Options: AcmCertificateOptions | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateMemberCertificateOptionsOutput {}
+
+/**
  * <p>A filter statement used to search for certificates. Can contain AND, OR, NOT logical operators or a single filter.</p>
  * @public
  */
@@ -3930,6 +6795,96 @@ export namespace CertificateFilterStatement {
 }
 
 /**
+ * A filter: one predicate, or And, Or, or Not over other statements. Set exactly one member. An And or Or list holds 1
+ * to 15 statements. Statements nest at most 3 levels deep, and a filter holds at most 20 predicates in total. The
+ * request's Filter is level 1. Each statement inside an And, Or, or Not is one level deeper. For example, an And of
+ * Not statements that each hold a predicate is 3 levels deep.
+ * @public
+ */
+export type InventoryFilterStatement =
+  | InventoryFilterStatement.AndMember
+  | InventoryFilterStatement.FilterMember
+  | InventoryFilterStatement.NotMember
+  | InventoryFilterStatement.OrMember
+  | InventoryFilterStatement.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace InventoryFilterStatement {
+  /**
+   * Matches certificates that match every statement.
+   * @public
+   */
+  export interface AndMember {
+    And: InventoryFilterStatement[];
+    Or?: never;
+    Not?: never;
+    Filter?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Matches certificates that match at least one statement.
+   * @public
+   */
+  export interface OrMember {
+    And?: never;
+    Or: InventoryFilterStatement[];
+    Not?: never;
+    Filter?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Matches certificates that do not match the statement.
+   * @public
+   */
+  export interface NotMember {
+    And?: never;
+    Or?: never;
+    Not: InventoryFilterStatement;
+    Filter?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Matches certificates that match the predicate.
+   * @public
+   */
+  export interface FilterMember {
+    And?: never;
+    Or?: never;
+    Not?: never;
+    Filter: InventoryFilterPredicate;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    And?: never;
+    Or?: never;
+    Not?: never;
+    Filter?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    And: (value: InventoryFilterStatement[]) => T;
+    Or: (value: InventoryFilterStatement[]) => T;
+    Not: (value: InventoryFilterStatement) => T;
+    Filter: (value: InventoryFilterPredicate) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
  * @public
  */
 export interface SearchCertificatesRequest {
@@ -3962,4 +6917,39 @@ export interface SearchCertificatesRequest {
    * @public
    */
   SortOrder?: SearchCertificatesSortOrder | undefined;
+}
+
+/**
+ * @public
+ */
+export interface SearchInventoryInput {
+  /**
+   * Which certificates to return. Omit it to return every certificate.
+   * @public
+   */
+  Filter?: InventoryFilterStatement | undefined;
+
+  /**
+   * The field to sort by. Defaults to NOT_AFTER.
+   * @public
+   */
+  SortBy?: SortField | undefined;
+
+  /**
+   * The sort direction. Defaults to DESCENDING.
+   * @public
+   */
+  SortOrder?: InventorySortOrder | undefined;
+
+  /**
+   * The maximum number of certificates to return, 1 to 100. Defaults to 25.
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * The NextToken from the previous response, to read the next page.
+   * @public
+   */
+  NextToken?: string | undefined;
 }
