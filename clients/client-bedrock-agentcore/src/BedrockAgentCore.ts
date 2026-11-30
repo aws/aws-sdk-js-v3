@@ -9,6 +9,11 @@ import type {
 
 import { BedrockAgentCoreClient } from "./BedrockAgentCoreClient";
 import {
+  type AuthorizePaymentIntentCommandInput,
+  type AuthorizePaymentIntentCommandOutput,
+  AuthorizePaymentIntentCommand,
+} from "./commands/AuthorizePaymentIntentCommand";
+import {
   type BatchCreateMemoryRecordsCommandInput,
   type BatchCreateMemoryRecordsCommandOutput,
   BatchCreateMemoryRecordsCommand,
@@ -24,6 +29,16 @@ import {
   BatchUpdateMemoryRecordsCommand,
 } from "./commands/BatchUpdateMemoryRecordsCommand";
 import {
+  type CancelPaymentIntentCommandInput,
+  type CancelPaymentIntentCommandOutput,
+  CancelPaymentIntentCommand,
+} from "./commands/CancelPaymentIntentCommand";
+import {
+  type CapturePaymentIntentCommandInput,
+  type CapturePaymentIntentCommandOutput,
+  CapturePaymentIntentCommand,
+} from "./commands/CapturePaymentIntentCommand";
+import {
   type CompleteResourceTokenAuthCommandInput,
   type CompleteResourceTokenAuthCommandOutput,
   CompleteResourceTokenAuthCommand,
@@ -34,6 +49,11 @@ import {
   CreateABTestCommand,
 } from "./commands/CreateABTestCommand";
 import {
+  type CreateBuyerApprovalUrlCommandInput,
+  type CreateBuyerApprovalUrlCommandOutput,
+  CreateBuyerApprovalUrlCommand,
+} from "./commands/CreateBuyerApprovalUrlCommand";
+import {
   type CreateEventCommandInput,
   type CreateEventCommandOutput,
   CreateEventCommand,
@@ -43,6 +63,11 @@ import {
   type CreatePaymentInstrumentCommandOutput,
   CreatePaymentInstrumentCommand,
 } from "./commands/CreatePaymentInstrumentCommand";
+import {
+  type CreatePaymentIntentCommandInput,
+  type CreatePaymentIntentCommandOutput,
+  CreatePaymentIntentCommand,
+} from "./commands/CreatePaymentIntentCommand";
 import {
   type CreatePaymentSessionCommandInput,
   type CreatePaymentSessionCommandOutput,
@@ -142,6 +167,11 @@ import {
   GetPaymentInstrumentCommand,
 } from "./commands/GetPaymentInstrumentCommand";
 import {
+  type GetPaymentIntentCommandInput,
+  type GetPaymentIntentCommandOutput,
+  GetPaymentIntentCommand,
+} from "./commands/GetPaymentIntentCommand";
+import {
   type GetPaymentSessionCommandInput,
   type GetPaymentSessionCommandOutput,
   GetPaymentSessionCommand,
@@ -186,6 +216,11 @@ import {
   type IngestDataCommandOutput,
   IngestDataCommand,
 } from "./commands/IngestDataCommand";
+import {
+  type InitiatePaymentIntentCommandInput,
+  type InitiatePaymentIntentCommandOutput,
+  InitiatePaymentIntentCommand,
+} from "./commands/InitiatePaymentIntentCommand";
 import {
   type InvokeAgentRuntimeCommandInput,
   type InvokeAgentRuntimeCommandOutput,
@@ -386,13 +421,18 @@ import { paginateListSessions } from "./pagination/ListSessionsPaginator";
 import { paginateRetrieveMemoryRecords } from "./pagination/RetrieveMemoryRecordsPaginator";
 
 const commands = {
+  AuthorizePaymentIntentCommand,
   BatchCreateMemoryRecordsCommand,
   BatchDeleteMemoryRecordsCommand,
   BatchUpdateMemoryRecordsCommand,
+  CancelPaymentIntentCommand,
+  CapturePaymentIntentCommand,
   CompleteResourceTokenAuthCommand,
   CreateABTestCommand,
+  CreateBuyerApprovalUrlCommand,
   CreateEventCommand,
   CreatePaymentInstrumentCommand,
+  CreatePaymentIntentCommand,
   CreatePaymentSessionCommand,
   DeleteABTestCommand,
   DeleteBatchEvaluationCommand,
@@ -415,6 +455,7 @@ const commands = {
   GetMemoryRecordCommand,
   GetPaymentInstrumentCommand,
   GetPaymentInstrumentBalanceCommand,
+  GetPaymentIntentCommand,
   GetPaymentSessionCommand,
   GetRecommendationCommand,
   GetResourceApiKeyCommand,
@@ -424,6 +465,7 @@ const commands = {
   GetWorkloadAccessTokenForJWTCommand,
   GetWorkloadAccessTokenForUserIdCommand,
   IngestDataCommand,
+  InitiatePaymentIntentCommand,
   InvokeAgentRuntimeCommand,
   InvokeAgentRuntimeCommandCommand,
   InvokeBrowserCommand,
@@ -487,6 +529,23 @@ export interface BedrockAgentCoreRequestOptions extends __HttpHandlerOptions {
 
 export interface BedrockAgentCore {
   /**
+   * @see {@link AuthorizePaymentIntentCommand}
+   */
+  authorizePaymentIntent(
+    args: AuthorizePaymentIntentCommandInput,
+    options?: BedrockAgentCoreRequestOptions
+  ): Promise<AuthorizePaymentIntentCommandOutput>;
+  authorizePaymentIntent(
+    args: AuthorizePaymentIntentCommandInput,
+    cb: (err: any, data?: AuthorizePaymentIntentCommandOutput) => void
+  ): void;
+  authorizePaymentIntent(
+    args: AuthorizePaymentIntentCommandInput,
+    options: BedrockAgentCoreRequestOptions,
+    cb: (err: any, data?: AuthorizePaymentIntentCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link BatchCreateMemoryRecordsCommand}
    */
   batchCreateMemoryRecords(
@@ -538,6 +597,40 @@ export interface BedrockAgentCore {
   ): void;
 
   /**
+   * @see {@link CancelPaymentIntentCommand}
+   */
+  cancelPaymentIntent(
+    args: CancelPaymentIntentCommandInput,
+    options?: BedrockAgentCoreRequestOptions
+  ): Promise<CancelPaymentIntentCommandOutput>;
+  cancelPaymentIntent(
+    args: CancelPaymentIntentCommandInput,
+    cb: (err: any, data?: CancelPaymentIntentCommandOutput) => void
+  ): void;
+  cancelPaymentIntent(
+    args: CancelPaymentIntentCommandInput,
+    options: BedrockAgentCoreRequestOptions,
+    cb: (err: any, data?: CancelPaymentIntentCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CapturePaymentIntentCommand}
+   */
+  capturePaymentIntent(
+    args: CapturePaymentIntentCommandInput,
+    options?: BedrockAgentCoreRequestOptions
+  ): Promise<CapturePaymentIntentCommandOutput>;
+  capturePaymentIntent(
+    args: CapturePaymentIntentCommandInput,
+    cb: (err: any, data?: CapturePaymentIntentCommandOutput) => void
+  ): void;
+  capturePaymentIntent(
+    args: CapturePaymentIntentCommandInput,
+    options: BedrockAgentCoreRequestOptions,
+    cb: (err: any, data?: CapturePaymentIntentCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link CompleteResourceTokenAuthCommand}
    */
   completeResourceTokenAuth(
@@ -572,6 +665,23 @@ export interface BedrockAgentCore {
   ): void;
 
   /**
+   * @see {@link CreateBuyerApprovalUrlCommand}
+   */
+  createBuyerApprovalUrl(
+    args: CreateBuyerApprovalUrlCommandInput,
+    options?: BedrockAgentCoreRequestOptions
+  ): Promise<CreateBuyerApprovalUrlCommandOutput>;
+  createBuyerApprovalUrl(
+    args: CreateBuyerApprovalUrlCommandInput,
+    cb: (err: any, data?: CreateBuyerApprovalUrlCommandOutput) => void
+  ): void;
+  createBuyerApprovalUrl(
+    args: CreateBuyerApprovalUrlCommandInput,
+    options: BedrockAgentCoreRequestOptions,
+    cb: (err: any, data?: CreateBuyerApprovalUrlCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link CreateEventCommand}
    */
   createEvent(
@@ -603,6 +713,23 @@ export interface BedrockAgentCore {
     args: CreatePaymentInstrumentCommandInput,
     options: BedrockAgentCoreRequestOptions,
     cb: (err: any, data?: CreatePaymentInstrumentCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreatePaymentIntentCommand}
+   */
+  createPaymentIntent(
+    args: CreatePaymentIntentCommandInput,
+    options?: BedrockAgentCoreRequestOptions
+  ): Promise<CreatePaymentIntentCommandOutput>;
+  createPaymentIntent(
+    args: CreatePaymentIntentCommandInput,
+    cb: (err: any, data?: CreatePaymentIntentCommandOutput) => void
+  ): void;
+  createPaymentIntent(
+    args: CreatePaymentIntentCommandInput,
+    options: BedrockAgentCoreRequestOptions,
+    cb: (err: any, data?: CreatePaymentIntentCommandOutput) => void
   ): void;
 
   /**
@@ -980,6 +1107,23 @@ export interface BedrockAgentCore {
   ): void;
 
   /**
+   * @see {@link GetPaymentIntentCommand}
+   */
+  getPaymentIntent(
+    args: GetPaymentIntentCommandInput,
+    options?: BedrockAgentCoreRequestOptions
+  ): Promise<GetPaymentIntentCommandOutput>;
+  getPaymentIntent(
+    args: GetPaymentIntentCommandInput,
+    cb: (err: any, data?: GetPaymentIntentCommandOutput) => void
+  ): void;
+  getPaymentIntent(
+    args: GetPaymentIntentCommandInput,
+    options: BedrockAgentCoreRequestOptions,
+    cb: (err: any, data?: GetPaymentIntentCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link GetPaymentSessionCommand}
    */
   getPaymentSession(
@@ -1130,6 +1274,23 @@ export interface BedrockAgentCore {
     args: IngestDataCommandInput,
     options: BedrockAgentCoreRequestOptions,
     cb: (err: any, data?: IngestDataCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link InitiatePaymentIntentCommand}
+   */
+  initiatePaymentIntent(
+    args: InitiatePaymentIntentCommandInput,
+    options?: BedrockAgentCoreRequestOptions
+  ): Promise<InitiatePaymentIntentCommandOutput>;
+  initiatePaymentIntent(
+    args: InitiatePaymentIntentCommandInput,
+    cb: (err: any, data?: InitiatePaymentIntentCommandOutput) => void
+  ): void;
+  initiatePaymentIntent(
+    args: InitiatePaymentIntentCommandInput,
+    options: BedrockAgentCoreRequestOptions,
+    cb: (err: any, data?: InitiatePaymentIntentCommandOutput) => void
   ): void;
 
   /**

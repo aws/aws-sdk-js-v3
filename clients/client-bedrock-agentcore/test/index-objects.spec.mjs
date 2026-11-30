@@ -20,6 +20,11 @@ import {
   AgentSkillsDescriptor$,
   AgentTracesConfig$,
   Amount$,
+  AmountMode,
+  AuthorizePaymentIntent$,
+  AuthorizePaymentIntentCommand,
+  AuthorizePaymentIntentRequest$,
+  AuthorizePaymentIntentResponse$,
   AutomationStream$,
   AutomationStreamStatus,
   AutomationStreamUpdate$,
@@ -60,7 +65,19 @@ import {
   BrowserSessionStatus,
   BrowserSessionStream$,
   BrowserSessionSummary$,
+  BuyerApprovalStatus,
+  CancelPaymentIntent$,
+  CancelPaymentIntentCommand,
+  CancelPaymentIntentRequest$,
+  CancelPaymentIntentResponse$,
   CapacityProviderSessionStatus,
+  Capture$,
+  CapturePaymentIntent$,
+  CapturePaymentIntentCommand,
+  CapturePaymentIntentRequest$,
+  CapturePaymentIntentResponse$,
+  CaptureStatus,
+  CaptureStrategy,
   Certificate$,
   CertificateLocation$,
   CloudWatchFilterConfig$,
@@ -101,6 +118,10 @@ import {
   CreateABTestCommand,
   CreateABTestRequest$,
   CreateABTestResponse$,
+  CreateBuyerApprovalUrl$,
+  CreateBuyerApprovalUrlCommand,
+  CreateBuyerApprovalUrlRequest$,
+  CreateBuyerApprovalUrlResponse$,
   CreateEvent$,
   CreateEventCommand,
   CreateEventInput$,
@@ -109,6 +130,10 @@ import {
   CreatePaymentInstrumentCommand,
   CreatePaymentInstrumentRequest$,
   CreatePaymentInstrumentResponse$,
+  CreatePaymentIntent$,
+  CreatePaymentIntentCommand,
+  CreatePaymentIntentRequest$,
+  CreatePaymentIntentResponse$,
   CreatePaymentSession$,
   CreatePaymentSessionCommand,
   CreatePaymentSessionRequest$,
@@ -266,6 +291,10 @@ import {
   GetPaymentInstrumentCommand,
   GetPaymentInstrumentRequest$,
   GetPaymentInstrumentResponse$,
+  GetPaymentIntent$,
+  GetPaymentIntentCommand,
+  GetPaymentIntentRequest$,
+  GetPaymentIntentResponse$,
   GetPaymentSession$,
   GetPaymentSessionCommand,
   GetPaymentSessionRequest$,
@@ -362,6 +391,10 @@ import {
   IngestDataInput$,
   IngestDataOutput$,
   IngestPayloadType$,
+  InitiatePaymentIntent$,
+  InitiatePaymentIntentCommand,
+  InitiatePaymentIntentRequest$,
+  InitiatePaymentIntentResponse$,
   InlineGroundTruth$,
   InlineMemoryContent$,
   InputContentBlock$,
@@ -490,6 +523,7 @@ import {
   MemoryRecordStatus,
   MemoryRecordSummary$,
   MemoryRecordUpdateInput$,
+  Merchant$,
   MessageMetadata$,
   MetadataValue$,
   MouseButton,
@@ -533,6 +567,13 @@ import {
   PaymentInstrumentStatus,
   PaymentInstrumentSummary$,
   PaymentInstrumentType,
+  PaymentIntent$,
+  PaymentIntentAmount$,
+  PaymentIntentAmountBreakdown$,
+  PaymentIntentCheckoutDetails$,
+  PaymentIntentCurrency,
+  PaymentIntentStatus,
+  PaymentLineItem$,
   PaymentOutput$,
   PaymentSession$,
   PaymentSessionStatus,
@@ -541,6 +582,9 @@ import {
   PaymentTokenRequestInput$,
   PaymentTokenResponseOutput$,
   PaymentType,
+  PayPalEnvironmentType,
+  PayPalTokenRequestInput$,
+  PayPalTokenResponseOutput$,
   PerVariantOnlineEvaluationConfig$,
   ProcessPayment$,
   ProcessPaymentCommand,
@@ -664,6 +708,8 @@ import {
   StreamUpdate$,
   StripePrivyTokenRequestInput$,
   StripePrivyTokenResponseOutput$,
+  StripeTokenRequestInput$,
+  StripeTokenResponseOutput$,
   SubscriptionRequiredException,
   SubscriptionRequiredException$,
   SystemPromptConfig$,
@@ -730,20 +776,30 @@ import assert from "node:assert";
 assert(typeof BedrockAgentCoreClient === "function");
 assert(typeof BedrockAgentCore === "function");
 // commands
+assert(typeof AuthorizePaymentIntentCommand === "function");
+assert(typeof AuthorizePaymentIntent$ === "object");
 assert(typeof BatchCreateMemoryRecordsCommand === "function");
 assert(typeof BatchCreateMemoryRecords$ === "object");
 assert(typeof BatchDeleteMemoryRecordsCommand === "function");
 assert(typeof BatchDeleteMemoryRecords$ === "object");
 assert(typeof BatchUpdateMemoryRecordsCommand === "function");
 assert(typeof BatchUpdateMemoryRecords$ === "object");
+assert(typeof CancelPaymentIntentCommand === "function");
+assert(typeof CancelPaymentIntent$ === "object");
+assert(typeof CapturePaymentIntentCommand === "function");
+assert(typeof CapturePaymentIntent$ === "object");
 assert(typeof CompleteResourceTokenAuthCommand === "function");
 assert(typeof CompleteResourceTokenAuth$ === "object");
 assert(typeof CreateABTestCommand === "function");
 assert(typeof CreateABTest$ === "object");
+assert(typeof CreateBuyerApprovalUrlCommand === "function");
+assert(typeof CreateBuyerApprovalUrl$ === "object");
 assert(typeof CreateEventCommand === "function");
 assert(typeof CreateEvent$ === "object");
 assert(typeof CreatePaymentInstrumentCommand === "function");
 assert(typeof CreatePaymentInstrument$ === "object");
+assert(typeof CreatePaymentIntentCommand === "function");
+assert(typeof CreatePaymentIntent$ === "object");
 assert(typeof CreatePaymentSessionCommand === "function");
 assert(typeof CreatePaymentSession$ === "object");
 assert(typeof DeleteABTestCommand === "function");
@@ -788,6 +844,8 @@ assert(typeof GetPaymentInstrumentCommand === "function");
 assert(typeof GetPaymentInstrument$ === "object");
 assert(typeof GetPaymentInstrumentBalanceCommand === "function");
 assert(typeof GetPaymentInstrumentBalance$ === "object");
+assert(typeof GetPaymentIntentCommand === "function");
+assert(typeof GetPaymentIntent$ === "object");
 assert(typeof GetPaymentSessionCommand === "function");
 assert(typeof GetPaymentSession$ === "object");
 assert(typeof GetRecommendationCommand === "function");
@@ -806,6 +864,8 @@ assert(typeof GetWorkloadAccessTokenForUserIdCommand === "function");
 assert(typeof GetWorkloadAccessTokenForUserId$ === "object");
 assert(typeof IngestDataCommand === "function");
 assert(typeof IngestData$ === "object");
+assert(typeof InitiatePaymentIntentCommand === "function");
+assert(typeof InitiatePaymentIntent$ === "object");
 assert(typeof InvokeAgentRuntimeCommand === "function");
 assert(typeof InvokeAgentRuntime$ === "object");
 assert(typeof InvokeAgentRuntimeCommandCommand === "function");
@@ -896,6 +956,8 @@ assert(typeof AgentInvocationDetails$ === "object");
 assert(typeof AgentSkillsDescriptor$ === "object");
 assert(typeof AgentTracesConfig$ === "object");
 assert(typeof Amount$ === "object");
+assert(typeof AuthorizePaymentIntentRequest$ === "object");
+assert(typeof AuthorizePaymentIntentResponse$ === "object");
 assert(typeof AutomationStream$ === "object");
 assert(typeof AutomationStreamUpdate$ === "object");
 assert(typeof AvailableLimits$ === "object");
@@ -921,6 +983,11 @@ assert(typeof BrowserExtension$ === "object");
 assert(typeof BrowserProfileConfiguration$ === "object");
 assert(typeof BrowserSessionStream$ === "object");
 assert(typeof BrowserSessionSummary$ === "object");
+assert(typeof CancelPaymentIntentRequest$ === "object");
+assert(typeof CancelPaymentIntentResponse$ === "object");
+assert(typeof Capture$ === "object");
+assert(typeof CapturePaymentIntentRequest$ === "object");
+assert(typeof CapturePaymentIntentResponse$ === "object");
 assert(typeof Certificate$ === "object");
 assert(typeof CertificateLocation$ === "object");
 assert(typeof CloudWatchFilterConfig$ === "object");
@@ -951,10 +1018,14 @@ assert(typeof ControlStats$ === "object");
 assert(typeof Conversational$ === "object");
 assert(typeof CreateABTestRequest$ === "object");
 assert(typeof CreateABTestResponse$ === "object");
+assert(typeof CreateBuyerApprovalUrlRequest$ === "object");
+assert(typeof CreateBuyerApprovalUrlResponse$ === "object");
 assert(typeof CreateEventInput$ === "object");
 assert(typeof CreateEventOutput$ === "object");
 assert(typeof CreatePaymentInstrumentRequest$ === "object");
 assert(typeof CreatePaymentInstrumentResponse$ === "object");
+assert(typeof CreatePaymentIntentRequest$ === "object");
+assert(typeof CreatePaymentIntentResponse$ === "object");
 assert(typeof CreatePaymentSessionRequest$ === "object");
 assert(typeof CreatePaymentSessionResponse$ === "object");
 assert(typeof CryptoX402PaymentInput$ === "object");
@@ -1057,6 +1128,8 @@ assert(typeof GetPaymentInstrumentBalanceRequest$ === "object");
 assert(typeof GetPaymentInstrumentBalanceResponse$ === "object");
 assert(typeof GetPaymentInstrumentRequest$ === "object");
 assert(typeof GetPaymentInstrumentResponse$ === "object");
+assert(typeof GetPaymentIntentRequest$ === "object");
+assert(typeof GetPaymentIntentResponse$ === "object");
 assert(typeof GetPaymentSessionRequest$ === "object");
 assert(typeof GetPaymentSessionResponse$ === "object");
 assert(typeof GetRecommendationRequest$ === "object");
@@ -1125,6 +1198,8 @@ assert(typeof IamCredentialProvider$ === "object");
 assert(typeof IngestDataInput$ === "object");
 assert(typeof IngestDataOutput$ === "object");
 assert(typeof IngestPayloadType$ === "object");
+assert(typeof InitiatePaymentIntentRequest$ === "object");
+assert(typeof InitiatePaymentIntentResponse$ === "object");
 assert(typeof InlineGroundTruth$ === "object");
 assert(typeof InlineMemoryContent$ === "object");
 assert(typeof InputContentBlock$ === "object");
@@ -1201,6 +1276,7 @@ assert(typeof MemoryRecordOutput$ === "object");
 assert(typeof MemoryRecordRightExpression$ === "object");
 assert(typeof MemoryRecordSummary$ === "object");
 assert(typeof MemoryRecordUpdateInput$ === "object");
+assert(typeof Merchant$ === "object");
 assert(typeof MessageMetadata$ === "object");
 assert(typeof MetadataValue$ === "object");
 assert(typeof MouseClickArguments$ === "object");
@@ -1224,11 +1300,18 @@ assert(typeof PaymentInput$ === "object");
 assert(typeof PaymentInstrument$ === "object");
 assert(typeof PaymentInstrumentDetails$ === "object");
 assert(typeof PaymentInstrumentSummary$ === "object");
+assert(typeof PaymentIntent$ === "object");
+assert(typeof PaymentIntentAmount$ === "object");
+assert(typeof PaymentIntentAmountBreakdown$ === "object");
+assert(typeof PaymentIntentCheckoutDetails$ === "object");
+assert(typeof PaymentLineItem$ === "object");
 assert(typeof PaymentOutput$ === "object");
 assert(typeof PaymentSession$ === "object");
 assert(typeof PaymentSessionSummary$ === "object");
 assert(typeof PaymentTokenRequestInput$ === "object");
 assert(typeof PaymentTokenResponseOutput$ === "object");
+assert(typeof PayPalTokenRequestInput$ === "object");
+assert(typeof PayPalTokenResponseOutput$ === "object");
 assert(typeof PerVariantOnlineEvaluationConfig$ === "object");
 assert(typeof ProcessPaymentRequest$ === "object");
 assert(typeof ProcessPaymentResponse$ === "object");
@@ -1299,6 +1382,8 @@ assert(typeof StopRuntimeSessionResponse$ === "object");
 assert(typeof StreamUpdate$ === "object");
 assert(typeof StripePrivyTokenRequestInput$ === "object");
 assert(typeof StripePrivyTokenResponseOutput$ === "object");
+assert(typeof StripeTokenRequestInput$ === "object");
+assert(typeof StripeTokenResponseOutput$ === "object");
 assert(typeof SystemPromptConfig$ === "object");
 assert(typeof SystemPromptConfigurationBundle$ === "object");
 assert(typeof SystemPromptRecommendationConfig$ === "object");
@@ -1345,13 +1430,17 @@ assert(typeof ABTestExecutionStatus === "object");
 assert(typeof ABTestStatus === "object");
 assert(typeof AgentInsightArchiveStatus === "object");
 assert(typeof AgentInsightCustomerMetadataStatus === "object");
+assert(typeof AmountMode === "object");
 assert(typeof AutomationStreamStatus === "object");
 assert(typeof BatchEvaluationStatus === "object");
 assert(typeof BlockchainChainId === "object");
 assert(typeof BrowserActionStatus === "object");
 assert(typeof BrowserEnterprisePolicyType === "object");
 assert(typeof BrowserSessionStatus === "object");
+assert(typeof BuyerApprovalStatus === "object");
 assert(typeof CapacityProviderSessionStatus === "object");
+assert(typeof CaptureStatus === "object");
+assert(typeof CaptureStrategy === "object");
 assert(typeof CloudWatchLogsFilterOperator === "object");
 assert(typeof CodeInterpreterSessionStatus === "object");
 assert(typeof CommandExecutionStatus === "object");
@@ -1390,9 +1479,12 @@ assert(typeof OperatorType === "object");
 assert(typeof PaymentHttpMethodType === "object");
 assert(typeof PaymentInstrumentStatus === "object");
 assert(typeof PaymentInstrumentType === "object");
+assert(typeof PaymentIntentCurrency === "object");
+assert(typeof PaymentIntentStatus === "object");
 assert(typeof PaymentSessionStatus === "object");
 assert(typeof PaymentStatus === "object");
 assert(typeof PaymentType === "object");
+assert(typeof PayPalEnvironmentType === "object");
 assert(typeof ProgrammingLanguage === "object");
 assert(typeof RecommendationStatus === "object");
 assert(typeof RecommendationType === "object");
