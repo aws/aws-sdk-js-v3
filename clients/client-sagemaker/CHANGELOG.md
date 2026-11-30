@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1181.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1180.0...v3.1181.0) (2026-11-30)
+
+
+### Features
+
+* **client-sagemaker:** Amazon SageMaker Studio - UI-based, evaluation-driven model optimization platform ([97a3f3f](https://github.com/aws/aws-sdk-js-v3/commit/97a3f3f68ec5ecb932cd79e69f4a3031ed0da832))
+
+
+
+
+
 # [3.1180.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1179.0...v3.1180.0) (2026-11-29)
 
 **Note:** Version bump only for package @aws-sdk/client-sagemaker

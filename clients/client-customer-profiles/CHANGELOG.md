@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1181.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1180.0...v3.1181.0) (2026-11-30)
+
+
+### Features
+
+* **client-customer-profiles:** Amazon Connect Customer Profiles now supports PredictiveIntent, AI-powered model delivering four real-time customer intent Web Session Summary, Price Sensitivity, Upgrade,Upsell Propensity, and Last Search Intent enabling personalized customer interactions. ([168a9e9](https://github.com/aws/aws-sdk-js-v3/commit/168a9e91aed9b45f990adf8137220999531db064))
+
+
+
+
+
 # [3.1180.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1179.0...v3.1180.0) (2026-11-29)
 
 **Note:** Version bump only for package @aws-sdk/client-customer-profiles

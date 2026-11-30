@@ -3,6 +3,26 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1181.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1180.0...v3.1181.0) (2026-11-30)
+
+
+### Features
+
+* **client-bedrock-agentcore-control:** Amazon Bedrock AgentCore payments now supports traditional commerce. Your shopping agent or app can take buyer-approved payments through your own Payment Service Provider, with AgentCore handling credentials, buyer approval, and the audit trail. The CPU configurations for Runtime now have x86 ([2db986d](https://github.com/aws/aws-sdk-js-v3/commit/2db986de123f90bf318ba36fd039b2378ca1b904))
+* **client-bedrock-agentcore:** Amazon Bedrock AgentCore payments now supports traditional commerce. Your shopping agent or app can take buyer-approved payments through your own Payment Service Provider, with AgentCore handling credentials, buyer approval, and the audit trail. ([49c0a67](https://github.com/aws/aws-sdk-js-v3/commit/49c0a6760bd23d4ed994b592ba0ed2e2ad74cd39))
+* **client-cloudformation:** AWS CloudFormation ListHookResults adds a HookCategory filter. MANAGED for results from Hooks managed by AWS, CUSTOM for all other Hooks. ListTypes adds the AWS MANAGED category to list Hooks managed by Amazon (Type HOOK, Visibility PUBLIC). ([0863394](https://github.com/aws/aws-sdk-js-v3/commit/08633941b4bb9a280445a3542a5e3f02a48b71aa))
+* **client-connect:** This is the combined reInvent release for Amazon Connect. ([7cfd435](https://github.com/aws/aws-sdk-js-v3/commit/7cfd435275555856e21b9f7d60726c516794c648))
+* **client-customer-profiles:** Amazon Connect Customer Profiles now supports PredictiveIntent, AI-powered model delivering four real-time customer intent Web Session Summary, Price Sensitivity, Upgrade,Upsell Propensity, and Last Search Intent enabling personalized customer interactions. ([168a9e9](https://github.com/aws/aws-sdk-js-v3/commit/168a9e91aed9b45f990adf8137220999531db064))
+* **client-ecr-public:** ECR Public now supports premium content. ([055db8f](https://github.com/aws/aws-sdk-js-v3/commit/055db8fa4188170198b316f84761ac6072926898))
+* **client-ecr:** ECR Pull Through Cache Support for ECR Public release ([23d4b6a](https://github.com/aws/aws-sdk-js-v3/commit/23d4b6a6ea6503dedfacd20b9787ccd65984c64f))
+* **client-qconnect:** Adding support for Context reuse ([fdbc8a7](https://github.com/aws/aws-sdk-js-v3/commit/fdbc8a743263468b634eeb90c5c062269ae3aa8f))
+* **client-quicksight:** This release adds Kiro identity propagation support for AWS Quick customers using IAM Identity Center ([2942006](https://github.com/aws/aws-sdk-js-v3/commit/29420069073415a3a51e06f85bacd177d65364aa))
+* **client-sagemaker:** Amazon SageMaker Studio - UI-based, evaluation-driven model optimization platform ([97a3f3f](https://github.com/aws/aws-sdk-js-v3/commit/97a3f3f68ec5ecb932cd79e69f4a3031ed0da832))
+
+
+
+
+
 # [3.1180.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1179.0...v3.1180.0) (2026-11-29)
 
 
