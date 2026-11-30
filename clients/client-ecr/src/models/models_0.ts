@@ -505,6 +505,11 @@ export interface CreatePullThroughCacheRuleRequest {
    *                </p>
    *             </li>
    *             <li>
+   *                <p>Amazon ECR Public Premium (<code>ecr-public-premium</code>) –
+   *                     <code>ecr-premium.aws.com</code>, the registry endpoint for Amazon ECR Public Premium
+   *                     images</p>
+   *             </li>
+   *             <li>
    *                <p>Docker Hub (<code>docker-hub</code>) –
    *                     <code>registry-1.docker.io</code>
    *                </p>
@@ -552,18 +557,31 @@ export interface CreatePullThroughCacheRuleRequest {
 
   /**
    * <p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that identifies the credentials to authenticate
-   *             to the upstream registry.</p>
+   *             to the upstream registry. You can't use this parameter with the Amazon ECR Public Premium upstream
+   *             registry.</p>
    * @public
    */
   credentialArn?: string | undefined;
 
   /**
-   * <p>Amazon Resource Name (ARN) of the IAM role to be assumed by Amazon ECR to authenticate to
-   *             the ECR upstream registry. This role must be in the same account as the registry that
-   *             you are configuring.</p>
+   * <p>The Amazon Resource Name (ARN) of the IAM role that Amazon ECR assumes to authenticate to the
+   *             upstream registry. This role must be in the same account as the registry that you are
+   *             configuring.</p>
+   *          <p>For an Amazon ECR Public Premium upstream registry, specify this role together with
+   *             <code>upstreamRoleArn</code>. If you specify neither role, Amazon ECR uses its service-linked
+   *             role.</p>
    * @public
    */
   customRoleArn?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM role in the <code>aws</code> partition that Amazon ECR
+   *             assumes through <code>customRoleArn</code> to authenticate to the Amazon ECR Public Premium upstream
+   *             registry. You can use this parameter only for the Amazon ECR Public Premium upstream registry, and it
+   *             requires <code>customRoleArn</code>.</p>
+   * @public
+   */
+  upstreamRoleArn?: string | undefined;
 
   /**
    * <p>The repository name prefix of the upstream registry to match with the upstream
@@ -621,6 +639,13 @@ export interface CreatePullThroughCacheRuleResponse {
    * @public
    */
   customRoleArn?: string | undefined;
+
+  /**
+   * <p>The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon ECR Public Premium
+   *             upstream registry.</p>
+   * @public
+   */
+  upstreamRoleArn?: string | undefined;
 
   /**
    * <p>The upstream repository prefix associated with the pull through cache rule.</p>
@@ -1214,6 +1239,13 @@ export interface DeletePullThroughCacheRuleResponse {
    * @public
    */
   customRoleArn?: string | undefined;
+
+  /**
+   * <p>The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon ECR Public Premium
+   *             upstream registry.</p>
+   * @public
+   */
+  upstreamRoleArn?: string | undefined;
 
   /**
    * <p>The upstream repository prefix associated with the pull through cache rule.</p>
@@ -2655,6 +2687,13 @@ export interface PullThroughCacheRule {
    * @public
    */
   customRoleArn?: string | undefined;
+
+  /**
+   * <p>The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon ECR Public Premium
+   *             upstream registry.</p>
+   * @public
+   */
+  upstreamRoleArn?: string | undefined;
 
   /**
    * <p>The upstream repository prefix associated with the pull through cache rule.</p>
@@ -4997,18 +5036,32 @@ export interface UpdatePullThroughCacheRuleRequest {
 
   /**
    * <p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that identifies the credentials to authenticate
-   *             to the upstream registry.</p>
+   *             to the upstream registry. You can't use this parameter with the Amazon ECR Public Premium upstream
+   *             registry.</p>
    * @public
    */
   credentialArn?: string | undefined;
 
   /**
-   * <p>Amazon Resource Name (ARN) of the IAM role to be assumed by Amazon ECR to authenticate to
-   *             the ECR upstream registry. This role must be in the same account as the registry that
-   *             you are configuring.</p>
+   * <p>The Amazon Resource Name (ARN) of the IAM role that Amazon ECR assumes to authenticate to the
+   *             upstream registry. This role must be in the same account as the registry that you are
+   *             configuring.</p>
+   *          <p>For an Amazon ECR Public Premium upstream registry, specify this role together with
+   *             <code>upstreamRoleArn</code>. If you specify neither role, Amazon ECR uses its service-linked
+   *             role.</p>
    * @public
    */
   customRoleArn?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM role in the <code>aws</code> partition that Amazon ECR
+   *             assumes through <code>customRoleArn</code> to authenticate to the Amazon ECR Public Premium upstream
+   *             registry. You can use this parameter only for the Amazon ECR Public Premium upstream registry, and it
+   *             requires <code>customRoleArn</code>. If you omit both <code>customRoleArn</code> and
+   *             <code>upstreamRoleArn</code>, Amazon ECR uses its service-linked role.</p>
+   * @public
+   */
+  upstreamRoleArn?: string | undefined;
 }
 
 /**
@@ -5046,6 +5099,13 @@ export interface UpdatePullThroughCacheRuleResponse {
    * @public
    */
   customRoleArn?: string | undefined;
+
+  /**
+   * <p>The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon ECR Public Premium
+   *             upstream registry.</p>
+   * @public
+   */
+  upstreamRoleArn?: string | undefined;
 
   /**
    * <p>The upstream repository prefix associated with the pull through cache rule.</p>
@@ -5282,6 +5342,13 @@ export interface ValidatePullThroughCacheRuleResponse {
    * @public
    */
   customRoleArn?: string | undefined;
+
+  /**
+   * <p>The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon ECR Public Premium
+   *             upstream registry.</p>
+   * @public
+   */
+  upstreamRoleArn?: string | undefined;
 
   /**
    * <p>The upstream repository prefix associated with the pull through cache rule.</p>

@@ -98,6 +98,7 @@ export const UpstreamRegistry = {
   DockerHub: "docker-hub",
   Ecr: "ecr",
   EcrPublic: "ecr-public",
+  EcrPublicPremium: "ecr-public-premium",
   GitHubContainerRegistry: "github-container-registry",
   GitLabContainerRegistry: "gitlab-container-registry",
   K8s: "k8s",
