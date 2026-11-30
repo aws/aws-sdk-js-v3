@@ -94,7 +94,7 @@ export interface SearchWorkspacesCommandOutput extends SearchWorkspacesResponse,
  * //     { // WorkspaceSearchSummary
  * //       Id: "STRING_VALUE",
  * //       Name: "STRING_VALUE",
- * //       Visibility: "ALL" || "ASSIGNED" || "NONE",
+ * //       Visibility: "ALL" || "ASSIGNED" || "PUBLIC" || "NONE",
  * //       Description: "STRING_VALUE",
  * //       Title: "STRING_VALUE",
  * //       Arn: "STRING_VALUE",

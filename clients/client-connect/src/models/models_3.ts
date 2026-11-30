@@ -25,6 +25,7 @@ import type {
   DateTimeComparisonType,
   DecimalComparisonType,
   EmailHeaderType,
+  EvaluationFormAutomatedParticipantRole,
   EvaluationFormLanguageCode,
   EvaluationFormVersionStatus,
   EvaluationStatus,
@@ -33,14 +34,11 @@ import type {
   FileUseCaseType,
   HierarchyGroupMatchType,
   InboundMessageSourceType,
-  InstanceAttributeType,
-  InstanceStorageResourceType,
   IvrRecordingTrack,
   LocaleCode,
   MaskMode,
   MediaType,
   MeetingFeatureStatus,
-  MetricUnit,
   MonitorCapability,
   NotificationPriority,
   NotificationSource,
@@ -48,7 +46,6 @@ import type {
   NotificationType,
   NumberComparisonType,
   OutboundMessageSourceType,
-  OverrideType,
   ParticipantRole,
   PerformanceCategoryName,
   PhoneNumberCountryCode,
@@ -68,8 +65,8 @@ import type {
   SummaryMode,
   TargetListType,
   TestCaseExecutionStatus,
+  TrafficDistributionGroupStatus,
   TrafficType,
-  TrendIndicator,
   UseCaseType,
   ViewStatus,
   ViewType,
@@ -91,14 +88,9 @@ import type {
   DataTableLockVersion,
   ExtractionConfiguration,
   ExtractionDefinitionDisplay,
-  HoursOfOperationConfig,
-  HoursOfOperationOverrideConfig,
-  InstanceStorageConfig,
-  MetricCalculation,
   OutboundStrategy,
   PreEvaluationFilters,
   PrimaryValue,
-  RecurrenceConfig,
   Reference,
   RuleTriggerEventSource,
   StringCondition,
@@ -112,6 +104,7 @@ import type {
   ContactFlowModule,
   DataTable,
   EvaluationAnswerData,
+  EvaluationContactParticipant,
   EvaluationNote,
   ExtensionConfiguration,
   HierarchyGroup,
@@ -131,6 +124,181 @@ import type {
   View,
   VoiceEnhancementConfig,
 } from "./models_1";
+
+/**
+ * @public
+ */
+export interface ListTrafficDistributionGroupsRequest {
+  /**
+   * <p>The maximum number of results to return per page.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token for the next set of results. Use the value returned in the previous
+   * response in the next request to retrieve the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceId?: string | undefined;
+}
+
+/**
+ * <p>Information about traffic distribution groups.</p>
+ * @public
+ */
+export interface TrafficDistributionGroupSummary {
+  /**
+   * <p>The identifier of the traffic distribution group.
+   * This can be the ID or the ARN if the API is being called in the Region where the traffic distribution group was created.
+   * The ARN must be provided if the call is from the replicated Region.</p>
+   * @public
+   */
+  Id?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the traffic distribution group.</p>
+   * @public
+   */
+  Arn?: string | undefined;
+
+  /**
+   * <p>The name of the traffic distribution group.</p>
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceArn?: string | undefined;
+
+  /**
+   * <p>The status of the traffic distribution group. </p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>CREATION_IN_PROGRESS</code> means the previous <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateTrafficDistributionGroup.html">CreateTrafficDistributionGroup</a>
+   *      operation is still in progress and has not yet completed.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ACTIVE</code> means the previous <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateTrafficDistributionGroup.html">CreateTrafficDistributionGroup</a>
+   *      operation has succeeded.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>CREATION_FAILED</code> indicates that the previous <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateTrafficDistributionGroup.html">CreateTrafficDistributionGroup</a>
+   *      operation has failed.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>PENDING_DELETION</code> means the previous <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteTrafficDistributionGroup.html">DeleteTrafficDistributionGroup</a>
+   *      operation is still in progress and has not yet completed.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DELETION_FAILED</code> means the previous <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteTrafficDistributionGroup.html">DeleteTrafficDistributionGroup</a>
+   *      operation has failed.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>UPDATE_IN_PROGRESS</code> means the previous <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateTrafficDistributionGroup.html">UpdateTrafficDistributionGroup</a>
+   *      operation is still in progress and has not yet completed.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Status?: TrafficDistributionGroupStatus | undefined;
+
+  /**
+   * <p>Whether this is the default traffic distribution group created during instance
+   *    replication. The default traffic distribution group cannot be deleted by the
+   *    <code>DeleteTrafficDistributionGroup</code> API. The default traffic distribution group is deleted as
+   *    part of the process for deleting a replica.</p>
+   * @public
+   */
+  IsDefault?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListTrafficDistributionGroupsResponse {
+  /**
+   * <p>If there are additional results, this is the token for the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>A list of traffic distribution groups.</p>
+   * @public
+   */
+  TrafficDistributionGroupSummaryList?: TrafficDistributionGroupSummary[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListTrafficDistributionGroupUsersRequest {
+  /**
+   * <p>The identifier of the traffic distribution group.
+   * This can be the ID or the ARN if the API is being called in the Region where the traffic distribution group was created.
+   * The ARN must be provided if the call is from the replicated Region.</p>
+   * @public
+   */
+  TrafficDistributionGroupId: string | undefined;
+
+  /**
+   * <p>The maximum number of results to return per page.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token for the next set of results. Use the value returned in the previous
+   * response in the next request to retrieve the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * <p>Summary information about a traffic distribution group user.</p>
+ * @public
+ */
+export interface TrafficDistributionGroupUserSummary {
+  /**
+   * <p>The identifier for the user. This can be the ID or the ARN of the user.</p>
+   * @public
+   */
+  UserId?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListTrafficDistributionGroupUsersResponse {
+  /**
+   * <p>If there are additional results, this is the token for the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>A list of traffic distribution group users.</p>
+   * @public
+   */
+  TrafficDistributionGroupUserSummaryList?: TrafficDistributionGroupUserSummary[] | undefined;
+}
 
 /**
  * <p>Provides summary information about the use cases for the specified integration association.</p>
@@ -2629,6 +2797,12 @@ export interface EvaluationFormSearchSummary {
    * @public
    */
   ContactInteractionType?: ContactInteractionType | undefined;
+
+  /**
+   * <p>The role of the automated participant that this evaluation form targets. This applies when the <code>ContactInteractionType</code> is <code>AUTOMATED</code>, and identifies which automated participant the evaluation is for, such as an Amazon Lex bot (<code>LEX_BOT</code>), an AI agent (<code>AI_AGENT</code>), or the system (<code>SYSTEM</code>).</p>
+   * @public
+   */
+  AutomatedParticipantRole?: EvaluationFormAutomatedParticipantRole | undefined;
 
   /**
    * <p>The tags used to organize, track, or control access for this resource. For example, \{ "Tags": \{"key1":"value1", "key2":"value2"\} \}.</p>
@@ -5391,6 +5565,12 @@ export interface StartContactEvaluationRequest {
   EvaluationFormId: string | undefined;
 
   /**
+   * <p>The target contact participant in this evaluation. Specify this when you need to evaluate a particular automated participant, such as an AI agent or an Amazon Lex bot.</p>
+   * @public
+   */
+  ContactParticipant?: EvaluationContactParticipant | undefined;
+
+  /**
    * <p>Whether automated evaluations are enabled.</p>
    * @public
    */
@@ -7648,235 +7828,4 @@ export interface UpdateExtractionDefinitionRequest {
    * @public
    */
   Display?: ExtractionDefinitionDisplay | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateExtractionDefinitionResponse {}
-
-/**
- * @public
- */
-export interface UpdateHoursOfOperationRequest {
-  /**
-   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The identifier of the hours of operation.</p>
-   * @public
-   */
-  HoursOfOperationId: string | undefined;
-
-  /**
-   * <p>The name of the hours of operation.</p>
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * <p>The description of the hours of operation.</p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>The time zone of the hours of operation.</p>
-   * @public
-   */
-  TimeZone?: string | undefined;
-
-  /**
-   * <p>Configuration information of the hours of operation.</p>
-   * @public
-   */
-  Config?: HoursOfOperationConfig[] | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateHoursOfOperationOverrideRequest {
-  /**
-   * <p>The identifier of the Connect Customer instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The identifier for the hours of operation.</p>
-   * @public
-   */
-  HoursOfOperationId: string | undefined;
-
-  /**
-   * <p>The identifier for the hours of operation override.</p>
-   * @public
-   */
-  HoursOfOperationOverrideId: string | undefined;
-
-  /**
-   * <p>The name of the hours of operation override.</p>
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * <p>The description of the hours of operation override.</p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>Configuration information for the hours of operation override: day, start time, and end time.</p>
-   * @public
-   */
-  Config?: HoursOfOperationOverrideConfig[] | undefined;
-
-  /**
-   * <p>The date from when the hours of operation override would be effective.</p>
-   * @public
-   */
-  EffectiveFrom?: string | undefined;
-
-  /**
-   * <p>The date until the hours of operation override is effective.</p>
-   * @public
-   */
-  EffectiveTill?: string | undefined;
-
-  /**
-   * <p>Configuration for a recurring event.</p>
-   * @public
-   */
-  RecurrenceConfig?: RecurrenceConfig | undefined;
-
-  /**
-   * <p>Whether the override will be defined as a <i>standard</i> or as a <i>recurring event</i>.</p>
-   *          <p>For more information about how override types are applied, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/hours-of-operation-overrides.html">Build your list of overrides</a> in the
-   *      <i> Administrator Guide</i>.</p>
-   * @public
-   */
-  OverrideType?: OverrideType | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateInstanceAttributeRequest {
-  /**
-   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The type of attribute.</p>
-   *          <note>
-   *             <p>Only allowlisted customers can consume USE_CUSTOM_TTS_VOICES. To access this feature, contact Amazon Web Services Support for allowlisting.</p>
-   *          </note>
-   *          <note>
-   *             <p>If you set the attribute type as <code>MESSAGE_STREAMING</code>, you need to update the Lex bot alias resource
-   *     based policy to include the <code>lex:RecognizeMessageAsync</code> action for the connect instance ARN
-   *     resource.</p>
-   *          </note>
-   *          <note>
-   *             <p>If you set the attribute type <code>AUTO_MUTE_AGENT_ON_HOLD</code> to <code>true</code>, the system
-   *     automatically mutes agents while they're on hold and unmutes them when they resume the contact. Agents can't
-   *     change their mute state while on hold.</p>
-   *          </note>
-   * @public
-   */
-  AttributeType: InstanceAttributeType | undefined;
-
-  /**
-   * <p>The value for the attribute. Maximum character limit is 100. </p>
-   * @public
-   */
-  Value: string | undefined;
-
-  /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the
-   *             request. If not provided, the Amazon Web Services
-   *             SDK populates this field. For more information about idempotency, see
-   *             <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateInstanceStorageConfigRequest {
-  /**
-   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The existing association identifier that uniquely identifies the resource type and storage config for the given instance ID.</p>
-   * @public
-   */
-  AssociationId: string | undefined;
-
-  /**
-   * <p>A valid resource type.</p>
-   * @public
-   */
-  ResourceType: InstanceStorageResourceType | undefined;
-
-  /**
-   * <p>The storage configuration for the instance.</p>
-   * @public
-   */
-  StorageConfig: InstanceStorageConfig | undefined;
-
-  /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the
-   *             request. If not provided, the Amazon Web Services
-   *             SDK populates this field. For more information about idempotency, see
-   *             <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateMetricContentRequest {
-  /**
-   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The identifier of the metric to update. Adding the <code>$SAVED</code> qualifier will update the saved version of the metric. Adding <code>$LATEST</code> or omitting a qualifier will update the published version.</p>
-   * @public
-   */
-  MetricId: string | undefined;
-
-  /**
-   * <p>The updated calculation definition for the metric.</p>
-   * @public
-   */
-  MetricCalculation?: MetricCalculation | undefined;
-
-  /**
-   * <p>The updated display unit for the metric.</p>
-   * @public
-   */
-  Unit?: MetricUnit | undefined;
-
-  /**
-   * <p>How an increase in the metric value should be interpreted. Valid values: <code>POSITIVE</code>, <code>NEUTRAL</code>, <code>NEGATIVE</code>.</p>
-   * @public
-   */
-  PositiveTrendIndicator?: TrendIndicator | undefined;
 }

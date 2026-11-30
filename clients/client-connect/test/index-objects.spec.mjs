@@ -142,6 +142,9 @@ import {
   AutoAcceptConfig$,
   AutoEvaluationConfiguration$,
   AutoEvaluationDetails$,
+  AutoEvaluationParticipantSelection$,
+  AutoEvaluationParticipantSelectionMode,
+  AutoEvaluationParticipantType,
   AutoEvaluationStatus,
   AutomaticFailConfiguration$,
   AvailableFilter$,
@@ -931,6 +934,7 @@ import {
   EvaluationFormAIVersionStatus,
   EvaluationFormAIVersionSummary$,
   EvaluationFormAutoEvaluationConfiguration$,
+  EvaluationFormAutomatedParticipantRole,
   EvaluationFormContactField,
   EvaluationFormContent$,
   EvaluationFormEvaluationMetadataField,
@@ -1702,6 +1706,10 @@ import {
   PerformanceCategoryName,
   PersistentChat$,
   PersistentConnectionConfig$,
+  PersonaCommunicationStyle,
+  PersonaCooperativeness,
+  PersonaEmotionalState,
+  PersonaVoiceEngine,
   PhoneNumberConfig$,
   PhoneNumberCountryCode,
   PhoneNumberQuickConnectConfig$,
@@ -1795,6 +1803,7 @@ import {
   RecordingInfo$,
   RecordingStatus,
   RecordPrimaryValue$,
+  RecordType,
   RecurrenceConfig$,
   RecurrenceFrequency,
   RecurrencePattern$,
@@ -1864,6 +1873,8 @@ import {
   RuleSummary$,
   RuleTriggerEventSource$,
   S3Config$,
+  ScenarioKnownInput$,
+  ScenarioStopConditions$,
   ScreenShareCapability,
   SearchableAgentCriteriaStep$,
   SearchableContactAttributes$,
@@ -2142,6 +2153,9 @@ import {
   SuspendContactRecordingCommand,
   SuspendContactRecordingRequest$,
   SuspendContactRecordingResponse$,
+  SyntheticCustomerConfiguration$,
+  SyntheticCustomerPersona$,
+  SyntheticCustomerScenario$,
   TagCondition$,
   TagContact$,
   TagContactCommand,
@@ -3431,6 +3445,7 @@ assert(typeof AuthScope$ === "object");
 assert(typeof AutoAcceptConfig$ === "object");
 assert(typeof AutoEvaluationConfiguration$ === "object");
 assert(typeof AutoEvaluationDetails$ === "object");
+assert(typeof AutoEvaluationParticipantSelection$ === "object");
 assert(typeof AutomaticFailConfiguration$ === "object");
 assert(typeof AvailableFilter$ === "object");
 assert(typeof AvailableNumberSummary$ === "object");
@@ -4344,6 +4359,8 @@ assert(typeof RulesSearchFilter$ === "object");
 assert(typeof RuleSummary$ === "object");
 assert(typeof RuleTriggerEventSource$ === "object");
 assert(typeof S3Config$ === "object");
+assert(typeof ScenarioKnownInput$ === "object");
+assert(typeof ScenarioStopConditions$ === "object");
 assert(typeof SearchableAgentCriteriaStep$ === "object");
 assert(typeof SearchableContactAttributes$ === "object");
 assert(typeof SearchableContactAttributesCriteria$ === "object");
@@ -4492,6 +4509,9 @@ assert(typeof SuccessfulRequest$ === "object");
 assert(typeof SummaryConfiguration$ === "object");
 assert(typeof SuspendContactRecordingRequest$ === "object");
 assert(typeof SuspendContactRecordingResponse$ === "object");
+assert(typeof SyntheticCustomerConfiguration$ === "object");
+assert(typeof SyntheticCustomerPersona$ === "object");
+assert(typeof SyntheticCustomerScenario$ === "object");
 assert(typeof TagCondition$ === "object");
 assert(typeof TagContactRequest$ === "object");
 assert(typeof TagContactResponse$ === "object");
@@ -4718,6 +4738,8 @@ assert(typeof AttachedFileInvalidRequestExceptionReason === "object");
 assert(typeof AttachedFileServiceQuotaExceededExceptionReason === "object");
 assert(typeof AttachmentScope === "object");
 assert(typeof AuthCodeEntityType === "object");
+assert(typeof AutoEvaluationParticipantSelectionMode === "object");
+assert(typeof AutoEvaluationParticipantType === "object");
 assert(typeof AutoEvaluationStatus === "object");
 assert(typeof AvailableFilterType === "object");
 assert(typeof Behavior === "object");
@@ -4762,6 +4784,7 @@ assert(typeof EntityType === "object");
 assert(typeof EvaluationEnablementStatus === "object");
 assert(typeof EvaluationFormAiMetricsField === "object");
 assert(typeof EvaluationFormAIVersionStatus === "object");
+assert(typeof EvaluationFormAutomatedParticipantRole === "object");
 assert(typeof EvaluationFormContactField === "object");
 assert(typeof EvaluationFormEvaluationMetadataField === "object");
 assert(typeof EvaluationFormItemEnablementAction === "object");
@@ -4845,6 +4868,10 @@ assert(typeof ParticipantTimerAction === "object");
 assert(typeof ParticipantTimerType === "object");
 assert(typeof ParticipantType === "object");
 assert(typeof PerformanceCategoryName === "object");
+assert(typeof PersonaCommunicationStyle === "object");
+assert(typeof PersonaCooperativeness === "object");
+assert(typeof PersonaEmotionalState === "object");
+assert(typeof PersonaVoiceEngine === "object");
 assert(typeof PhoneNumberCountryCode === "object");
 assert(typeof PhoneNumberType === "object");
 assert(typeof PhoneNumberWorkflowStatus === "object");
@@ -4867,6 +4894,7 @@ assert(typeof RealTimeContactAnalysisSentimentLabel === "object");
 assert(typeof RealTimeContactAnalysisStatus === "object");
 assert(typeof RealTimeContactAnalysisSupportedChannel === "object");
 assert(typeof RecordingStatus === "object");
+assert(typeof RecordType === "object");
 assert(typeof RecurrenceFrequency === "object");
 assert(typeof ReferenceStatus === "object");
 assert(typeof ReferenceType === "object");

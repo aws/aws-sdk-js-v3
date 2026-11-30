@@ -17,7 +17,6 @@ import type {
   DataTableStatus,
   DirectoryType,
   EndpointType,
-  EntityType,
   EvaluationEnablementStatus,
   EvaluationItemResolutionStatus,
   EvaluationQuestionAnswerAnalysisType,
@@ -42,6 +41,10 @@ import type {
   OverrideType,
   ParticipantType,
   PerformanceCategoryName,
+  PersonaCommunicationStyle,
+  PersonaCooperativeness,
+  PersonaEmotionalState,
+  PersonaVoiceEngine,
   PhoneNumberCountryCode,
   PhoneNumberType,
   PhoneNumberWorkflowStatus,
@@ -104,16 +107,31 @@ import type {
   PreEvaluationFilters,
   QuickConnectConfig,
   RecurrenceConfig,
-  RoutingProfileQueueReference,
   RuleAction,
   RuleTriggerEventSource,
-  SecurityProfileItem,
   TaskTemplateConstraints,
   TaskTemplateContactHooks,
-  TaskTemplateDefaultFieldValue,
   TaskTemplateFieldIdentifier,
   Validation,
 } from "./models_0";
+
+/**
+ * <p>Describes a default field and its corresponding value.</p>
+ * @public
+ */
+export interface TaskTemplateDefaultFieldValue {
+  /**
+   * <p>Identifier of a field. </p>
+   * @public
+   */
+  Id?: TaskTemplateFieldIdentifier | undefined;
+
+  /**
+   * <p>Default value for the field.</p>
+   * @public
+   */
+  DefaultValue?: string | undefined;
+}
 
 /**
  * <p>Describes default values for fields on a template.</p>
@@ -312,6 +330,14 @@ export interface VoiceCallEntryPointParameters {
    * @public
    */
   FlowId?: string | undefined;
+
+  /**
+   * <p>The language codes that Amazon Connect uses to transcribe the voice call during the test, for example
+   *   <code>en-US</code>. You can specify up to 5 unique codes. If you specify more than one code, Amazon Connect
+   *   identifies the language automatically from those codes.</p>
+   * @public
+   */
+  TranscriptionLanguageCodes?: string[] | undefined;
 }
 
 /**
@@ -336,6 +362,168 @@ export interface TestCaseEntryPoint {
    * @public
    */
   ChatEntryPointParameters?: ChatEntryPointParameters | undefined;
+}
+
+/**
+ * <p>Defines who the synthetic customer is, including how they communicate, what they know, and how they
+ *   behave.</p>
+ * @public
+ */
+export interface SyntheticCustomerPersona {
+  /**
+   * <p>The name of the persona.</p>
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * <p>How the synthetic customer communicates.</p>
+   * @public
+   */
+  CommunicationStyle?: PersonaCommunicationStyle | undefined;
+
+  /**
+   * <p>The language that the synthetic customer uses, for example <code>en-US</code>.</p>
+   * @public
+   */
+  Language?: string | undefined;
+
+  /**
+   * <p>The Amazon Polly voice for the synthetic customer, for example <code>Joanna</code>.</p>
+   * @public
+   */
+  Voice?: string | undefined;
+
+  /**
+   * <p>The Amazon Polly engine that synthesizes the speech of the synthetic customer. Choose an engine that the
+   *   selected <code>Voice</code> supports. If you don't specify an engine, Amazon Polly uses the standard
+   *   engine.</p>
+   * @public
+   */
+  VoiceEngine?: PersonaVoiceEngine | undefined;
+
+  /**
+   * <p>The background knowledge that the synthetic customer brings to the conversation.</p>
+   * @public
+   */
+  DomainKnowledge?: string | undefined;
+
+  /**
+   * <p>How the synthetic customer feels during the conversation.</p>
+   * @public
+   */
+  EmotionalState?: PersonaEmotionalState | undefined;
+
+  /**
+   * <p>How cooperative the synthetic customer is.</p>
+   * @public
+   */
+  Cooperativeness?: PersonaCooperativeness | undefined;
+}
+
+/**
+ * <p>Contains a named value that the synthetic customer provides when asked.</p>
+ * @public
+ */
+export interface ScenarioKnownInput {
+  /**
+   * <p>The name of the input, for example <code>ReservationId</code>.</p>
+   * @public
+   */
+  InputName: string | undefined;
+
+  /**
+   * <p>The value of the input.</p>
+   * @public
+   */
+  InputValue: string | undefined;
+}
+
+/**
+ * <p>Contains the limits that end a synthetic customer simulation.</p>
+ * @public
+ */
+export interface ScenarioStopConditions {
+  /**
+   * <p>The maximum number of exchanges between the synthetic customer and your flow. If you don't specify a
+   *   value, the default is 50.</p>
+   * @public
+   */
+  MaxTurns?: number | undefined;
+}
+
+/**
+ * <p>Defines the situation of the synthetic customer, what they're trying to accomplish, and the result that
+ *   counts as success.</p>
+ * @public
+ */
+export interface SyntheticCustomerScenario {
+  /**
+   * <p>The name of the scenario.</p>
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * <p>What the synthetic customer is trying to accomplish.</p>
+   * @public
+   */
+  Goal?: string | undefined;
+
+  /**
+   * <p>The result that counts as a successful test.</p>
+   * @public
+   */
+  ExpectedOutcome?: string | undefined;
+
+  /**
+   * <p>The opening message of the synthetic customer.</p>
+   * @public
+   */
+  InitialQuery?: string | undefined;
+
+  /**
+   * <p>The limits that end the simulation if the expected outcome isn't reached.</p>
+   * @public
+   */
+  StopConditions?: ScenarioStopConditions | undefined;
+
+  /**
+   * <p>The information that the synthetic customer knows and provides when asked, such as a reservation
+   *   number. You can specify up to 20 inputs.</p>
+   * @public
+   */
+  KnownInputs?: ScenarioKnownInput[] | undefined;
+}
+
+/**
+ * <p>Contains the configuration of an AI-driven synthetic customer that you use to simulate the customer side
+ *   of a test case.</p>
+ * @public
+ */
+export interface SyntheticCustomerConfiguration {
+  /**
+   * <p>Specifies whether the test case runs with the AI-driven synthetic customer. If you set this to
+   *   <code>true</code>, the synthetic customer interacts with your flow, and you must include a <code>Persona</code>
+   *   with a <code>Name</code>, and a <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and
+   *   <code>ExpectedOutcome</code>, before you publish the test case. If you set this to <code>false</code>, the test
+   *   case runs from its observations. Your <code>Persona</code> and <code>Scenario</code> remain part of the test
+   *   case, so you can turn the synthetic customer back on later, but they aren't used in the test.</p>
+   * @public
+   */
+  Enabled: boolean | undefined;
+
+  /**
+   * <p>Who the synthetic customer is.</p>
+   * @public
+   */
+  Persona?: SyntheticCustomerPersona | undefined;
+
+  /**
+   * <p>The situation and goal of the synthetic customer.</p>
+   * @public
+   */
+  Scenario?: SyntheticCustomerScenario | undefined;
 }
 
 /**
@@ -377,6 +565,16 @@ export interface CreateTestCaseRequest {
    * @public
    */
   InitializationData?: string | undefined;
+
+  /**
+   * <p>The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the
+   *   test. If you set <code>Enabled</code> to <code>true</code> and the test case status to <code>PUBLISHED</code>,
+   *   you must provide a <code>Persona</code> with a <code>Name</code>, and a <code>Scenario</code> with a
+   *   <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>. If the test case status is
+   *   <code>SAVED</code>, you can provide a partial configuration.</p>
+   * @public
+   */
+  SyntheticCustomerConfiguration?: SyntheticCustomerConfiguration | undefined;
 
   /**
    * <p>Indicates the test status as either SAVED or PUBLISHED. The PUBLISHED status will initiate validation on the content. The SAVED status does not initiate validation of the content.</p>
@@ -7135,6 +7333,13 @@ export interface TestCase {
   InitializationData?: string | undefined;
 
   /**
+   * <p>The configuration of the AI-driven synthetic customer that you use to simulate the customer side of the
+   *   test.</p>
+   * @public
+   */
+  SyntheticCustomerConfiguration?: SyntheticCustomerConfiguration | undefined;
+
+  /**
    * <p>The description of the test case.</p>
    * @public
    */
@@ -7839,7 +8044,8 @@ export interface DescribeWorkspaceRequest {
 export interface Workspace {
   /**
    * <p>Controls who can access the workspace. Valid values are: <code>ALL</code> (all users), <code>ASSIGNED</code>
-   *    (only assigned users and routing profiles), and <code>NONE</code> (not visible).</p>
+   *    (only assigned users and routing profiles), <code>PUBLIC</code> (end customers who sign in with a customer
+   *    profile), and <code>NONE</code> (not visible).</p>
    * @public
    */
   Visibility?: Visibility | undefined;
@@ -8181,161 +8387,4 @@ export interface DisassociateLexBotRequest {
    * @public
    */
   ClientToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DisassociatePhoneNumberContactFlowRequest {
-  /**
-   * <p>A unique identifier for the phone number.</p>
-   * @public
-   */
-  PhoneNumberId: string | undefined;
-
-  /**
-   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DisassociateQueueEmailAddressesRequest {
-  /**
-   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The identifier for the queue.</p>
-   * @public
-   */
-  QueueId: string | undefined;
-
-  /**
-   * <p>List of email address identifiers to disassociate from the queue. These are the unique identifiers of email addresses that should no longer be routed to this queue.</p>
-   * @public
-   */
-  EmailAddressesId: string[] | undefined;
-
-  /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the
-   *             request. If not provided, the Amazon Web Services
-   *             SDK populates this field. For more information about idempotency, see
-   *             <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DisassociateQueueQuickConnectsRequest {
-  /**
-   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The identifier for the queue.</p>
-   * @public
-   */
-  QueueId: string | undefined;
-
-  /**
-   * <p>The quick connects to disassociate from the queue.</p>
-   * @public
-   */
-  QuickConnectIds: string[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DisassociateRoutingProfileQueuesRequest {
-  /**
-   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The identifier of the routing profile.</p>
-   * @public
-   */
-  RoutingProfileId: string | undefined;
-
-  /**
-   * <p>The queues to disassociate from this routing profile.</p>
-   * @public
-   */
-  QueueReferences?: RoutingProfileQueueReference[] | undefined;
-
-  /**
-   * <p>The manual assignment queues to disassociate with this routing profile.</p>
-   * @public
-   */
-  ManualAssignmentQueueReferences?: RoutingProfileQueueReference[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DisassociateSecurityKeyRequest {
-  /**
-   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The existing association identifier that uniquely identifies the resource type and storage config for the given instance ID.</p>
-   * @public
-   */
-  AssociationId: string | undefined;
-
-  /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the
-   *             request. If not provided, the Amazon Web Services
-   *             SDK populates this field. For more information about idempotency, see
-   *             <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DisassociateSecurityProfilesRequest {
-  /**
-   * <p> The identifier of the Amazon Connect instance. You can find the instance ID in the Amazon Resource Name (ARN)
-   *    of the instance. </p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p> List of Security Profile Object. </p>
-   * @public
-   */
-  SecurityProfiles: SecurityProfileItem[] | undefined;
-
-  /**
-   * <p> Only supported type is AI_AGENT. </p>
-   * @public
-   */
-  EntityType: EntityType | undefined;
-
-  /**
-   * <p> ARN of a Q in Connect AI Agent. </p>
-   * @public
-   */
-  EntityArn: string | undefined;
 }

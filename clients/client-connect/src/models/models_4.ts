@@ -18,8 +18,12 @@ import type {
   EvaluationFormValidationStatus,
   EvaluationFormVersionStatus,
   InitiateAs,
+  InstanceAttributeType,
+  InstanceStorageResourceType,
   LocaleCode,
+  MetricUnit,
   NotificationStatus,
+  OverrideType,
   ParticipantTimerAction,
   ParticipantTimerType,
   QueueStatus,
@@ -29,6 +33,7 @@ import type {
   TaskTemplateStatus,
   TestCaseStatus,
   TimerEligibleParticipantRoles,
+  TrendIndicator,
   UpdateOutboundEmailMessageSourceType,
   ViewStatus,
   ViewType,
@@ -61,14 +66,19 @@ import type {
   EvaluationReviewConfiguration,
   FlowModule,
   GranularAccessControlConfiguration,
+  HoursOfOperationConfig,
+  HoursOfOperationOverrideConfig,
   InputPredefinedAttributeConfiguration,
+  InstanceStorageConfig,
   MediaConcurrency,
+  MetricCalculation,
   OutboundCallerConfig,
   OutboundEmailConfig,
   OutboundStrategy,
   PredefinedAttributeValues,
   PreEvaluationFilters,
   QuickConnectConfig,
+  RecurrenceConfig,
   Reference,
   RoutingProfileQueueConfig,
   RuleAction,
@@ -100,6 +110,7 @@ import type {
   QualityMetrics,
   QueueInfo,
   RecordingInfo,
+  SyntheticCustomerConfiguration,
   TaskTemplateDefaults,
   TaskTemplateField,
   TaskTemplateInfoV2,
@@ -161,6 +172,237 @@ import type {
   WorkspaceAssociationSearchFilter,
   WorkspaceSearchFilter,
 } from "./models_3";
+
+/**
+ * @public
+ */
+export interface UpdateExtractionDefinitionResponse {}
+
+/**
+ * @public
+ */
+export interface UpdateHoursOfOperationRequest {
+  /**
+   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The identifier of the hours of operation.</p>
+   * @public
+   */
+  HoursOfOperationId: string | undefined;
+
+  /**
+   * <p>The name of the hours of operation.</p>
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * <p>The description of the hours of operation.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The time zone of the hours of operation.</p>
+   * @public
+   */
+  TimeZone?: string | undefined;
+
+  /**
+   * <p>Configuration information of the hours of operation.</p>
+   * @public
+   */
+  Config?: HoursOfOperationConfig[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateHoursOfOperationOverrideRequest {
+  /**
+   * <p>The identifier of the Connect Customer instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The identifier for the hours of operation.</p>
+   * @public
+   */
+  HoursOfOperationId: string | undefined;
+
+  /**
+   * <p>The identifier for the hours of operation override.</p>
+   * @public
+   */
+  HoursOfOperationOverrideId: string | undefined;
+
+  /**
+   * <p>The name of the hours of operation override.</p>
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * <p>The description of the hours of operation override.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>Configuration information for the hours of operation override: day, start time, and end time.</p>
+   * @public
+   */
+  Config?: HoursOfOperationOverrideConfig[] | undefined;
+
+  /**
+   * <p>The date from when the hours of operation override would be effective.</p>
+   * @public
+   */
+  EffectiveFrom?: string | undefined;
+
+  /**
+   * <p>The date until the hours of operation override is effective.</p>
+   * @public
+   */
+  EffectiveTill?: string | undefined;
+
+  /**
+   * <p>Configuration for a recurring event.</p>
+   * @public
+   */
+  RecurrenceConfig?: RecurrenceConfig | undefined;
+
+  /**
+   * <p>Whether the override will be defined as a <i>standard</i> or as a <i>recurring event</i>.</p>
+   *          <p>For more information about how override types are applied, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/hours-of-operation-overrides.html">Build your list of overrides</a> in the
+   *      <i> Administrator Guide</i>.</p>
+   * @public
+   */
+  OverrideType?: OverrideType | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateInstanceAttributeRequest {
+  /**
+   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The type of attribute.</p>
+   *          <note>
+   *             <p>Only allowlisted customers can consume USE_CUSTOM_TTS_VOICES. To access this feature, contact Amazon Web Services Support for allowlisting.</p>
+   *          </note>
+   *          <note>
+   *             <p>If you set the attribute type as <code>MESSAGE_STREAMING</code>, you need to update the Lex bot alias resource
+   *     based policy to include the <code>lex:RecognizeMessageAsync</code> action for the connect instance ARN
+   *     resource.</p>
+   *          </note>
+   *          <note>
+   *             <p>If you set the attribute type <code>AUTO_MUTE_AGENT_ON_HOLD</code> to <code>true</code>, the system
+   *     automatically mutes agents while they're on hold and unmutes them when they resume the contact. Agents can't
+   *     change their mute state while on hold.</p>
+   *          </note>
+   * @public
+   */
+  AttributeType: InstanceAttributeType | undefined;
+
+  /**
+   * <p>The value for the attribute. Maximum character limit is 100. </p>
+   * @public
+   */
+  Value: string | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the
+   *             request. If not provided, the Amazon Web Services
+   *             SDK populates this field. For more information about idempotency, see
+   *             <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateInstanceStorageConfigRequest {
+  /**
+   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The existing association identifier that uniquely identifies the resource type and storage config for the given instance ID.</p>
+   * @public
+   */
+  AssociationId: string | undefined;
+
+  /**
+   * <p>A valid resource type.</p>
+   * @public
+   */
+  ResourceType: InstanceStorageResourceType | undefined;
+
+  /**
+   * <p>The storage configuration for the instance.</p>
+   * @public
+   */
+  StorageConfig: InstanceStorageConfig | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the
+   *             request. If not provided, the Amazon Web Services
+   *             SDK populates this field. For more information about idempotency, see
+   *             <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateMetricContentRequest {
+  /**
+   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The identifier of the metric to update. Adding the <code>$SAVED</code> qualifier will update the saved version of the metric. Adding <code>$LATEST</code> or omitting a qualifier will update the published version.</p>
+   * @public
+   */
+  MetricId: string | undefined;
+
+  /**
+   * <p>The updated calculation definition for the metric.</p>
+   * @public
+   */
+  MetricCalculation?: MetricCalculation | undefined;
+
+  /**
+   * <p>The updated display unit for the metric.</p>
+   * @public
+   */
+  Unit?: MetricUnit | undefined;
+
+  /**
+   * <p>How an increase in the metric value should be interpreted. Valid values: <code>POSITIVE</code>, <code>NEUTRAL</code>, <code>NEGATIVE</code>.</p>
+   * @public
+   */
+  PositiveTrendIndicator?: TrendIndicator | undefined;
+}
 
 /**
  * @public
@@ -1343,6 +1585,16 @@ export interface UpdateTestCaseRequest {
   InitializationData?: string | undefined;
 
   /**
+   * <p>The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the
+   *   test. If you specify this parameter, it replaces your entire existing configuration. If you omit it, Amazon
+   *   Connect keeps your existing configuration. If you set <code>Enabled</code> to <code>true</code> and the test
+   *   case status to <code>PUBLISHED</code>, you must provide a <code>Persona</code> with a <code>Name</code>, and a
+   *   <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>.</p>
+   * @public
+   */
+  SyntheticCustomerConfiguration?: SyntheticCustomerConfiguration | undefined;
+
+  /**
    * <p>The name of the test case.</p>
    * @public
    */
@@ -1960,8 +2212,8 @@ export interface UpdateWorkspaceVisibilityRequest {
 
   /**
    * <p>The visibility setting for the workspace. Valid values are: <code>ALL</code> (available to all users),
-   *     <code>ASSIGNED</code> (available only to assigned users and routing profiles), and <code>NONE</code> (not visible to
-   *    any users).</p>
+   *     <code>ASSIGNED</code> (available only to assigned users and routing profiles), <code>PUBLIC</code> (available to
+   *    end customers who sign in with a customer profile), and <code>NONE</code> (not visible to any users).</p>
    * @public
    */
   Visibility: Visibility | undefined;

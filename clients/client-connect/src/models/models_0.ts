@@ -12,6 +12,8 @@ import type {
   AttachedFileInvalidRequestExceptionReason,
   AttachedFileServiceQuotaExceededExceptionReason,
   AuthCodeEntityType,
+  AutoEvaluationParticipantSelectionMode,
+  AutoEvaluationParticipantType,
   BehaviorType,
   Channel,
   ChannelWorkloadBehaviorType,
@@ -30,6 +32,7 @@ import type {
   EndpointType,
   EntityType,
   EvaluationFormAiMetricsField,
+  EvaluationFormAutomatedParticipantRole,
   EvaluationFormContactField,
   EvaluationFormEvaluationMetadataField,
   EvaluationFormItemEnablementSourceType,
@@ -5261,6 +5264,12 @@ export interface EvaluationFormTargetConfiguration {
    * @public
    */
   ContactInteractionType: ContactInteractionType | undefined;
+
+  /**
+   * <p>The role of the automated participant that this evaluation form targets. This applies when the <code>ContactInteractionType</code> is <code>AUTOMATED</code>, and identifies which automated participant the evaluation is for, such as an Amazon Lex bot (<code>LEX_BOT</code>), an AI agent (<code>AI_AGENT</code>), or the system (<code>SYSTEM</code>).</p>
+   * @public
+   */
+  AutomatedParticipantRole?: EvaluationFormAutomatedParticipantRole | undefined;
 }
 
 /**
@@ -7295,6 +7304,35 @@ export interface SendNotificationActionDefinition {
 }
 
 /**
+ * <p>Specifies which automated participants in a contact to evaluate with an automated evaluation.</p>
+ * @public
+ */
+export interface AutoEvaluationParticipantSelection {
+  /**
+   * <p>The type of automated participant to evaluate. If the evaluation form specifies an automated participant
+   *    role, this value must match it.</p>
+   * @public
+   */
+  ParticipantType: AutoEvaluationParticipantType | undefined;
+
+  /**
+   * <p>Whether to evaluate all participants of the specified type in the contact (<code>ALL</code>) or only the
+   *    participants listed in <code>ParticipantIdentifiers</code> (<code>SPECIFIC</code>).</p>
+   * @public
+   */
+  SelectionMode: AutoEvaluationParticipantSelectionMode | undefined;
+
+  /**
+   * <p>The identifiers of the participants to evaluate. Each entry can be a resource ID or an ARN of an AI agent
+   *    or an Amazon Lex bot alias; version qualifiers are ignored. This field is required when
+   *    <code>SelectionMode</code> is <code>SPECIFIC</code>, and is not supported when <code>SelectionMode</code> is
+   *    <code>ALL</code>.</p>
+   * @public
+   */
+  ParticipantIdentifiers?: string[] | undefined;
+}
+
+/**
  * <p>Information about the submit automated evaluation action.</p>
  * @public
  */
@@ -7304,6 +7342,14 @@ export interface SubmitAutoEvaluationActionDefinition {
    * @public
    */
   EvaluationFormId: string | undefined;
+
+  /**
+   * <p>The automated participants in the contact to evaluate. Amazon Connect submits one evaluation for each
+   *    selected participant. This field is required when <code>TriggerEventSource</code> is
+   *    <code>OnAIAgentLogAvailable</code>, and is not supported for any other event source.</p>
+   * @public
+   */
+  ParticipantSelection?: AutoEvaluationParticipantSelection | undefined;
 }
 
 /**
@@ -7905,22 +7951,4 @@ export interface TaskTemplateContactHooks {
    * @public
    */
   WrapUpFlowId?: string | undefined;
-}
-
-/**
- * <p>Describes a default field and its corresponding value.</p>
- * @public
- */
-export interface TaskTemplateDefaultFieldValue {
-  /**
-   * <p>Identifier of a field. </p>
-   * @public
-   */
-  Id?: TaskTemplateFieldIdentifier | undefined;
-
-  /**
-   * <p>Default value for the field.</p>
-   * @public
-   */
-  DefaultValue?: string | undefined;
 }

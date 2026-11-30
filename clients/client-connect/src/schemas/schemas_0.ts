@@ -87,6 +87,7 @@ const _AEF = "ActivateEvaluationForm";
 const _AEFR = "ActivateEvaluationFormRequest";
 const _AEFRc = "ActivateEvaluationFormResponse";
 const _AEL = "AllowedExtensionsList";
+const _AEPS = "AutoEvaluationParticipantSelection";
 const _AER = "AdditionalEmailRecipients";
 const _AES = "AutoEvaluationStatus";
 const _AEl = "AllowedExtension";
@@ -171,6 +172,7 @@ const _APDIS = "AgentPauseDurationInSeconds";
 const _API = "AuthenticationProfileId";
 const _APNCF = "AssociatePhoneNumberContactFlow";
 const _APNCFR = "AssociatePhoneNumberContactFlowRequest";
+const _APR = "AutomatedParticipantRole";
 const _APS = "AuthenticationProfileSummary";
 const _APSL = "AuthenticationProfileSummaryList";
 const _APu = "AuthenticationProfile";
@@ -583,6 +585,7 @@ const _CSSAI = "ContactSearchSummaryAgentInfo";
 const _CSSQI = "ContactSearchSummaryQueueInfo";
 const _CSSSA = "ContactSearchSummarySegmentAttributes";
 const _CSSSAV = "ContactSearchSummarySegmentAttributeValue";
+const _CSo = "CommunicationStyle";
 const _CT = "ClientToken";
 const _CTAT = "ConnectedToAgentTimestamp";
 const _CTC = "ConversationTurnCount";
@@ -659,6 +662,7 @@ const _Cons = "Constraints";
 const _Cont = "Contact";
 const _Conta = "Contacts";
 const _Conte = "Context";
+const _Coo = "Cooperativeness";
 const _Cr = "Criteria";
 const _Cre = "Created";
 const _Cred = "Credentials";
@@ -804,6 +808,7 @@ const _DIe = "DestinationId";
 const _DIel = "DeleteInstance";
 const _DIes = "DescribeInstance";
 const _DIi = "DirectoryId";
+const _DK = "DomainKnowledge";
 const _DL = "DistributionList";
 const _DLB = "DisassociateLexBot";
 const _DLBR = "DisassociateLexBotRequest";
@@ -1165,6 +1170,7 @@ const _EMx = "ExclusiveMinimum";
 const _EMxc = "ExclusiveMaximum";
 const _EN = "EvaluationNote";
 const _ENM = "EvaluationNotesMap";
+const _EO = "ExpectedOutcome";
 const _EOC = "EndOffsetChar";
 const _EOH = "EffectiveOverrideHours";
 const _EOHL = "EffectiveOverrideHoursList";
@@ -1205,6 +1211,7 @@ const _ESMv = "EvaluationScoresMap";
 const _ESN = "EventSourceName";
 const _ESS = "EvaluationSearchSummary";
 const _ESSL = "EvaluationSearchSummaryList";
+const _ESm = "EmotionalState";
 const _ESv = "EvaluationSummary";
 const _ET = "EntityType";
 const _ETPOI = "EvaluationTranscriptPointOfInterest";
@@ -1352,6 +1359,7 @@ const _GTDRe = "GetTrafficDistributionResponse";
 const _GTT = "GetTaskTemplate";
 const _GTTR = "GetTaskTemplateRequest";
 const _GTTRe = "GetTaskTemplateResponse";
+const _Go = "Goal";
 const _H = "Hours";
 const _HG = "HierarchyGroups";
 const _HGA = "HierarchyGroupArn";
@@ -1440,12 +1448,14 @@ const _IM = "InitiationMethod";
 const _IMT = "IdentityManagementType";
 const _IMn = "InitiationMethods";
 const _IMni = "InitialMessage";
+const _IN = "InputName";
 const _IP = "IntervalPeriod";
 const _IPAC = "InputPredefinedAttributeConfiguration";
 const _IPE = "InvalidParameterException";
 const _IPN = "ImportPhoneNumber";
 const _IPNR = "ImportPhoneNumberRequest";
 const _IPNRm = "ImportPhoneNumberResponse";
+const _IQ = "InitialQuery";
 const _IR = "IsRedacted";
 const _IRE = "InvalidRequestException";
 const _IRER = "InvalidRequestExceptionReason";
@@ -1469,6 +1479,7 @@ const _ITCE = "InvalidTestCaseException";
 const _ITSM = "InitialTemplatedSystemMessage";
 const _ITTF = "InvisibleTaskTemplateFields";
 const _ITn = "IntegrationType";
+const _IV = "InputValue";
 const _IWM = "ImportWorkspaceMedia";
 const _IWMR = "ImportWorkspaceMediaRequest";
 const _IWMRm = "ImportWorkspaceMediaResponse";
@@ -1487,6 +1498,7 @@ const _K = "Key";
 const _KBI = "KnowledgeBaseId";
 const _KFC = "KinesisFirehoseConfig";
 const _KI = "KeyId";
+const _KIn = "KnownInputs";
 const _KSC = "KinesisStreamConfig";
 const _KVSC = "KinesisVideoStreamConfig";
 const _L = "Locked";
@@ -1763,6 +1775,7 @@ const _LWPRi = "ListWorkspacePagesResponse";
 const _LWR = "ListWorkspacesRequest";
 const _LWRi = "ListWorkspacesResponse";
 const _La = "Label";
+const _Lan = "Language";
 const _Le = "Level1";
 const _Lev = "Level2";
 const _Leve = "Level3";
@@ -1849,6 +1862,7 @@ const _MSu = "MultiSelect";
 const _MT = "MediaType";
 const _MTI = "MessageTemplateId";
 const _MTa = "MatchType";
+const _MTax = "MaxTurns";
 const _MTe = "MetricType";
 const _MTo = "ModifiedTimestamp";
 const _MV = "MinValue";
@@ -2012,7 +2026,8 @@ const _PHOOCa = "ParentHoursOfOperationConfig";
 const _PHOOI = "ParentHoursOfOperationIds";
 const _PHOOL = "ParentHoursOfOperationsList";
 const _PHa = "PaletteHeader";
-const _PI = "ParticipantId";
+const _PI = "ParticipantIdentifiers";
+const _PIa = "ParticipantId";
 const _PIr = "PromptId";
 const _PIro = "ProfileId";
 const _PL = "PropertyList";
@@ -2049,6 +2064,7 @@ const _PSCL = "PromptSearchConditionList";
 const _PSD = "PeriodicSessionDuration";
 const _PSF = "PromptSearchFilter";
 const _PSL = "PromptSummaryList";
+const _PSa = "ParticipantSelection";
 const _PSr = "PromptSummary";
 const _PT = "ParticipantType";
 const _PTA = "ParticipantTimerAction";
@@ -2080,6 +2096,7 @@ const _Pag = "Page";
 const _Pal = "Palette";
 const _Pe = "Permissions";
 const _Per = "Percentage";
+const _Pers = "Persona";
 const _Po = "Policy";
 const _Pr = "Preview";
 const _Pre = "Prefix";
@@ -2287,6 +2304,7 @@ const _RTIS = "RingTimeoutInSeconds";
 const _RTSC = "ResourceTagsSearchCriteria";
 const _RTTF = "RequiredTaskTemplateFields";
 const _RTe = "RehydrationType";
+const _RTec = "RecordType";
 const _RTef = "RefreshToken";
 const _RTefe = "ReferenceTypes";
 const _RTeq = "RequestedTime";
@@ -2348,13 +2366,14 @@ const _SCATRC = "SearchContactsAdditionalTimeRangeCriteria";
 const _SCATRCL = "SearchContactsAdditionalTimeRangeCriteriaList";
 const _SCAV = "SearchableContactAttributeValue";
 const _SCAVL = "SearchableContactAttributeValueList";
-const _SCC = "SupportsCustomCalculation";
+const _SCC = "SyntheticCustomerConfiguration";
 const _SCCAJ = "StartContactConversationalAnalyticsJob";
 const _SCCAJR = "StartContactConversationalAnalyticsJobRequest";
 const _SCCAJRt = "StartContactConversationalAnalyticsJobResponse";
 const _SCCR = "StartChatContactRequest";
 const _SCCRt = "StartChatContactResponse";
 const _SCCt = "StartChatContact";
+const _SCCu = "SupportsCustomCalculation";
 const _SCE = "SearchContactEvaluations";
 const _SCER = "SearchContactEvaluationsRequest";
 const _SCERe = "SearchContactEvaluationsResponse";
@@ -2380,6 +2399,7 @@ const _SCMPRt = "StartContactMediaProcessingResponse";
 const _SCMPRto = "StopContactMediaProcessingRequest";
 const _SCMPRtop = "StopContactMediaProcessingResponse";
 const _SCMPt = "StopContactMediaProcessing";
+const _SCP = "SyntheticCustomerPersona";
 const _SCR = "SearchContactsRequest";
 const _SCRR = "StartContactRecordingRequest";
 const _SCRRt = "StartContactRecordingResponse";
@@ -2393,12 +2413,13 @@ const _SCRta = "StartContactRecording";
 const _SCRto = "StopContactResponse";
 const _SCRtop = "StopContactRecording";
 const _SCRu = "SuspendContactRecording";
-const _SCS = "StartContactStreaming";
+const _SCS = "SyntheticCustomerScenario";
 const _SCSR = "StartContactStreamingRequest";
 const _SCSRt = "StartContactStreamingResponse";
 const _SCSRto = "StopContactStreamingRequest";
 const _SCSRtop = "StopContactStreamingResponse";
-const _SCSt = "StopContactStreaming";
+const _SCSt = "StartContactStreaming";
+const _SCSto = "StopContactStreaming";
 const _SCTC = "SearchContactsTimestampCondition";
 const _SCTR = "SearchContactsTimeRange";
 const _SCc = "ScoringConfiguration";
@@ -2412,7 +2433,8 @@ const _SCt = "StorageConfig";
 const _SCta = "StateCondition";
 const _SCtat = "StatusCondition";
 const _SCto = "StorageConfigs";
-const _SCtop = "StopContact";
+const _SCtop = "StopConditions";
+const _SCtopo = "StopContact";
 const _SCtr = "StreamingConfiguration";
 const _SCu = "SummaryConfiguration";
 const _SDT = "SearchDataTables";
@@ -2457,15 +2479,20 @@ const _SIo = "SourceId";
 const _SIt = "StreamingId";
 const _SJI = "SamplingJobId";
 const _SK = "SecurityKeys";
+const _SKI = "ScenarioKnownInput";
+const _SKIL = "ScenarioKnownInputsList";
+const _SKIN = "ScenarioKnownInputName";
+const _SKIV = "ScenarioKnownInputValue";
 const _SKL = "SecurityKeysList";
 const _SKe = "SecurityKey";
 const _SL = "SuccessfulList";
 const _SLt = "StringList";
-const _SM = "SummaryModes";
+const _SM = "SelectionMode";
 const _SMCT = "SupportedMessagingContentTypes";
 const _SMR = "SearchMetricsRequest";
 const _SMRe = "SearchMetricsResponse";
 const _SMe = "SearchMetrics";
+const _SMu = "SummaryModes";
 const _SN = "StatusName";
 const _SNA = "ScoreNotApplicable";
 const _SNAD = "SendNotificationActionDefinition";
@@ -2550,6 +2577,7 @@ const _SSACL = "SearchableSegmentAttributesCriteriaList";
 const _SSAK = "SearchableSegmentAttributeKey";
 const _SSAV = "SearchableSegmentAttributeValue";
 const _SSAVL = "SearchableSegmentAttributeValueList";
+const _SSC = "ScenarioStopConditions";
 const _SSO = "SingleSelectOptions";
 const _SSP = "SearchSecurityProfiles";
 const _SSPR = "SearchSecurityProfilesRequest";
@@ -2621,6 +2649,7 @@ const _SWRTCCR = "StartWebRTCContactRequest";
 const _SWRTCCRt = "StartWebRTCContactResponse";
 const _SWRe = "SearchWorkspacesResponse";
 const _Sc = "Scope";
+const _Sce = "Scenario";
 const _Sco = "Scores";
 const _Scor = "Score";
 const _Se = "Settings";
@@ -2710,6 +2739,7 @@ const _TIr = "TranscriptItems";
 const _TK = "TagKey";
 const _TKa = "TagKeys";
 const _TL = "ToList";
+const _TLC = "TranscriptionLanguageCodes";
 const _TLT = "TargetListType";
 const _TLa = "TagsList";
 const _TM = "TotalMessages";
@@ -3019,10 +3049,11 @@ const _VC = "ViewContent";
 const _VCEPP = "VoiceCallEntryPointParameters";
 const _VCS = "ViewContentSha256";
 const _VD = "VersionDescription";
-const _VE = "ValidationEnum";
+const _VE = "VoiceEngine";
 const _VEC = "VoiceEnhancementConfigs";
 const _VECo = "VoiceEnhancementConfig";
 const _VEM = "VoiceEnhancementMode";
+const _VEa = "ValidationEnum";
 const _VI = "VocabularyId";
 const _VIC = "ViewInputContent";
 const _VIS = "ViewInputSchema";
@@ -3065,6 +3096,7 @@ const _Vid = "Video";
 const _Vie = "Views";
 const _Vis = "Visibility";
 const _Vo = "Vocabulary";
+const _Voi = "Voice";
 const _W = "Workspace";
 const _WA = "WorkspaceArn";
 const _WASC = "WorkspaceAssociationSearchCriteria";
@@ -3414,6 +3446,8 @@ var JoinToken: StaticSimpleSchema = [0, n0, _JT, 8, 0];
 var Name: StaticSimpleSchema = [0, n0, _N, 8, 0];
 var OutboundSubject: StaticSimpleSchema = [0, n0, _OS, 8, 0];
 var Password: StaticSimpleSchema = [0, n0, _Pa, 8, 0];
+var ScenarioKnownInputName: StaticSimpleSchema = [0, n0, _SKIN, 8, 0];
+var ScenarioKnownInputValue: StaticSimpleSchema = [0, n0, _SKIV, 8, 0];
 var SearchableContactAttributeKey: StaticSimpleSchema = [0, n0, _SCAK, 8, 0];
 var SearchableContactAttributeValue: StaticSimpleSchema = [0, n0, _SCAV, 8, 0];
 var SearchableSegmentAttributeKey: StaticSimpleSchema = [0, n0, _SSAK, 8, 0];
@@ -3838,6 +3872,11 @@ export var AutoEvaluationDetails$: StaticStructureSchema = [3, n0, _AEDu,
   0,
   [_AEE, _AES],
   [2, 0], 1
+];
+export var AutoEvaluationParticipantSelection$: StaticStructureSchema = [3, n0, _AEPS,
+  0,
+  [_PT, _SM, _PI],
+  [0, 0, 64 | 0], 2
 ];
 export var AutomaticFailConfiguration$: StaticStructureSchema = [3, n0, _AFCu,
   0,
@@ -4271,7 +4310,7 @@ export var ContactLensSentimentConfiguration$: StaticStructureSchema = [3, n0, _
 ];
 export var ContactLensSummaryConfiguration$: StaticStructureSchema = [3, n0, _CLSCo,
   0,
-  [_SM],
+  [_SMu],
   [64 | 0]
 ];
 export var ContactMetricInfo$: StaticStructureSchema = [3, n0, _CMI,
@@ -4561,7 +4600,7 @@ export var CreateParticipantRequest$: StaticStructureSchema = [3, n0, _CPR,
 ];
 export var CreateParticipantResponse$: StaticStructureSchema = [3, n0, _CPRr,
   0,
-  [_PC, _PI],
+  [_PC, _PIa],
   [() => ParticipantTokenCredentials$, 0]
 ];
 export var CreatePersistentContactAssociationRequest$: StaticStructureSchema = [3, n0, _CPCAR,
@@ -4661,8 +4700,8 @@ export var CreateTaskTemplateResponse$: StaticStructureSchema = [3, n0, _CTTRr,
 ];
 export var CreateTestCaseRequest$: StaticStructureSchema = [3, n0, _CTCR,
   0,
-  [_II, _N, _Con, _D, _EP, _IDn, _St, _TCI, _Ta, _LMT, _LMR],
-  [[0, 1], 0, 0, 0, () => TestCaseEntryPoint$, 0, 0, [0, { [_hH]: _xari }], 128 | 0, [4, { [_hH]: _xalmt }], [0, { [_hH]: _xalmr }]], 3
+  [_II, _N, _Con, _D, _EP, _IDn, _SCC, _St, _TCI, _Ta, _LMT, _LMR],
+  [[0, 1], 0, 0, 0, () => TestCaseEntryPoint$, 0, [() => SyntheticCustomerConfiguration$, 0], 0, [0, { [_hH]: _xari }], 128 | 0, [4, { [_hH]: _xalmt }], [0, { [_hH]: _xalmr }]], 3
 ];
 export var CreateTestCaseResponse$: StaticStructureSchema = [3, n0, _CTCRr,
   0,
@@ -5547,7 +5586,7 @@ export var DescribeTestCaseRequest$: StaticStructureSchema = [3, n0, _DTCRes,
 export var DescribeTestCaseResponse$: StaticStructureSchema = [3, n0, _DTCResc,
   0,
   [_TCe],
-  [() => TestCase$]
+  [[() => TestCase$, 0]]
 ];
 export var DescribeTrafficDistributionGroupRequest$: StaticStructureSchema = [3, n0, _DTDGRes,
   0,
@@ -6036,8 +6075,8 @@ export var EvaluationFormSearchFilter$: StaticStructureSchema = [3, n0, _EFSF,
 ];
 export var EvaluationFormSearchSummary$: StaticStructureSchema = [3, n0, _EFSSv,
   0,
-  [_EFI, _EFA, _Tit, _St, _CTre, _CB, _LMT, _LMB, _LVa, _D, _LAT, _LAB, _AVc, _AEE, _EFL, _CIT, _Ta, _AIV],
-  [0, 0, 0, 0, 4, 0, 4, 0, 1, 0, 4, 0, 1, 2, 0, 0, 128 | 0, 0], 9
+  [_EFI, _EFA, _Tit, _St, _CTre, _CB, _LMT, _LMB, _LVa, _D, _LAT, _LAB, _AVc, _AEE, _EFL, _CIT, _APR, _Ta, _AIV],
+  [0, 0, 0, 0, 4, 0, 4, 0, 1, 0, 4, 0, 1, 2, 0, 0, 0, 128 | 0, 0], 9
 ];
 export var EvaluationFormSection$: StaticStructureSchema = [3, n0, _EFS,
   0,
@@ -6066,8 +6105,8 @@ export var EvaluationFormSummary$: StaticStructureSchema = [3, n0, _EFSv,
 ];
 export var EvaluationFormTargetConfiguration$: StaticStructureSchema = [3, n0, _EFTC,
   0,
-  [_CIT],
-  [0], 1
+  [_CIT, _APR],
+  [0, 0], 1
 ];
 export var EvaluationFormTextQuestionAutomation$: StaticStructureSchema = [3, n0, _EFTQA,
   0,
@@ -6196,8 +6235,8 @@ export var EventBridgeActionDefinition$: StaticStructureSchema = [3, n0, _EBAD,
 ];
 export var ExecutionRecord$: StaticStructureSchema = [3, n0, _ERx,
   0,
-  [_OI, _St, _Ti, _Reco],
-  [0, 0, 4, 0]
+  [_OI, _St, _Ti, _Reco, _RTec],
+  [0, 0, 4, 0, 0]
 ];
 export var Expiry$: StaticStructureSchema = [3, n0, _Exp,
   0,
@@ -7511,7 +7550,7 @@ export var MetricDataV2$: StaticStructureSchema = [3, n0, _MDV,
 ];
 export var MetricDefinition$: StaticStructureSchema = [3, n0, _MD,
   0,
-  [_A, _I, _N, _T, _U, _G, _Fil, _Cat, _SPC, _SCC, _D, _MCe, _CMr, _St, _PTI, _ETff, _RR, _SSu, _DS, _PES, _PESETT, _CTre, _CU, _LMR, _LMT, _LMU, _Ta],
+  [_A, _I, _N, _T, _U, _G, _Fil, _Cat, _SPC, _SCCu, _D, _MCe, _CMr, _St, _PTI, _ETff, _RR, _SSu, _DS, _PES, _PESETT, _CTre, _CU, _LMR, _LMT, _LMU, _Ta],
   [0, 0, 0, 0, 0, 64 | 0, () => AvailableFilterList, 0, 2, 2, 0, () => MetricCalculation$, 0, 0, 0, 4, 1, 64 | 0, 0, 0, 0, 4, () => CreatedByInfo$, 0, 4, () => CreatedByInfo$, 128 | 0], 10
 ];
 export var MetricFilter$: StaticStructureSchema = [3, n0, _MFet,
@@ -7746,7 +7785,7 @@ export var ParticipantDetailsToAdd$: StaticStructureSchema = [3, n0, _PDTA,
 ];
 export var ParticipantMetrics$: StaticStructureSchema = [3, n0, _PM,
   0,
-  [_PI, _PT, _CAonv, _MSes, _NRu, _MLIC, _TRTIM, _MRTIM, _LMTa],
+  [_PIa, _PT, _CAonv, _MSes, _NRu, _MLIC, _TRTIM, _MRTIM, _LMTa],
   [0, 0, 2, 1, 1, 1, 1, 1, 4]
 ];
 export var ParticipantTimerConfiguration$: StaticStructureSchema = [3, n0, _PTC,
@@ -8031,7 +8070,7 @@ export var RealTimeContactAnalysisPointOfInterest$: StaticStructureSchema = [3, 
 ];
 export var RealTimeContactAnalysisSegmentAttachments$: StaticStructureSchema = [3, n0, _RTCASA,
   0,
-  [_I, _PI, _PR, _Atta, _Tim, _DNi],
+  [_I, _PIa, _PR, _Atta, _Tim, _DNi],
   [0, 0, 0, () => RealTimeContactAnalysisAttachments, () => RealTimeContactAnalysisTimeData$, 0], 5
 ];
 export var RealTimeContactAnalysisSegmentCategories$: StaticStructureSchema = [3, n0, _RTCASC,
@@ -8041,7 +8080,7 @@ export var RealTimeContactAnalysisSegmentCategories$: StaticStructureSchema = [3
 ];
 export var RealTimeContactAnalysisSegmentEvent$: StaticStructureSchema = [3, n0, _RTCASE,
   0,
-  [_I, _ETve, _Tim, _PI, _PR, _DNi],
+  [_I, _ETve, _Tim, _PIa, _PR, _DNi],
   [0, 0, () => RealTimeContactAnalysisTimeData$, 0, 0, 0], 3
 ];
 export var RealTimeContactAnalysisSegmentExtractedInformation$: StaticStructureSchema = [3, n0, _RTCASEI,
@@ -8066,7 +8105,7 @@ export var RealTimeContactAnalysisSegmentsFilter$: StaticStructureSchema = [3, n
 ];
 export var RealTimeContactAnalysisSegmentTranscript$: StaticStructureSchema = [3, n0, _RTCAST,
   0,
-  [_I, _PI, _PR, _Con, _Tim, _DNi, _CTon, _Red, _Sen],
+  [_I, _PIa, _PR, _Con, _Tim, _DNi, _CTon, _Red, _Sen],
   [0, 0, 0, 0, () => RealTimeContactAnalysisTimeData$, 0, 0, () => RealTimeContactAnalysisTranscriptItemRedaction$, 0], 5
 ];
 export var RealTimeContactAnalysisTranscriptItemRedaction$: StaticStructureSchema = [3, n0, _RTCATIR,
@@ -8313,6 +8352,16 @@ export var S3Config$: StaticStructureSchema = [3, n0, _SCon,
   0,
   [_BNu, _BP, _ECn],
   [0, 0, () => EncryptionConfig$], 2
+];
+export var ScenarioKnownInput$: StaticStructureSchema = [3, n0, _SKI,
+  0,
+  [_IN, _IV],
+  [[() => ScenarioKnownInputName, 0], [() => ScenarioKnownInputValue, 0]], 2
+];
+export var ScenarioStopConditions$: StaticStructureSchema = [3, n0, _SSC,
+  0,
+  [_MTax],
+  [1]
 ];
 export var SearchableAgentCriteriaStep$: StaticStructureSchema = [3, n0, _SACS,
   0,
@@ -8592,7 +8641,7 @@ export var SearchTestCasesRequest$: StaticStructureSchema = [3, n0, _STCR,
 export var SearchTestCasesResponse$: StaticStructureSchema = [3, n0, _STCRe,
   0,
   [_TCes, _NT, _ATC],
-  [() => TestCaseSearchSummaryList, 0, 1]
+  [[() => TestCaseSearchSummaryList, 0], 0, 1]
 ];
 export var SearchUserHierarchyGroupsRequest$: StaticStructureSchema = [3, n0, _SUHGR,
   0,
@@ -8776,7 +8825,7 @@ export var StartAssistantContactRequest$: StaticStructureSchema = [3, n0, _SACR,
 ];
 export var StartAssistantContactResponse$: StaticStructureSchema = [3, n0, _SACRt,
   0,
-  [_CI, _PI, _PTa, _CFCI],
+  [_CI, _PIa, _PTa, _CFCI],
   [0, 0, 0, 0]
 ];
 export var StartAttachedFileUploadRequest$: StaticStructureSchema = [3, n0, _SAFUR,
@@ -8796,7 +8845,7 @@ export var StartChatContactRequest$: StaticStructureSchema = [3, n0, _SCCR,
 ];
 export var StartChatContactResponse$: StaticStructureSchema = [3, n0, _SCCRt,
   0,
-  [_CI, _PI, _PTa, _CFCI, _CCo, _Web, _SIt],
+  [_CI, _PIa, _PTa, _CFCI, _CCo, _Web, _SIt],
   [0, 0, 0, 0, () => ConnectionCredentials$, () => Websocket$, 0]
 ];
 export var StartContactConversationalAnalyticsJobRequest$: StaticStructureSchema = [3, n0, _SCCAJR,
@@ -8811,8 +8860,8 @@ export var StartContactConversationalAnalyticsJobResponse$: StaticStructureSchem
 ];
 export var StartContactEvaluationRequest$: StaticStructureSchema = [3, n0, _SCERt,
   0,
-  [_II, _CI, _EFI, _AEC, _CT, _Ta],
-  [[0, 1], 0, 0, () => AutoEvaluationConfiguration$, [0, 4], 128 | 0], 3
+  [_II, _CI, _EFI, _CP, _AEC, _CT, _Ta],
+  [[0, 1], 0, 0, () => EvaluationContactParticipant$, () => AutoEvaluationConfiguration$, [0, 4], 128 | 0], 3
 ];
 export var StartContactEvaluationResponse$: StaticStructureSchema = [3, n0, _SCERta,
   0,
@@ -8936,7 +8985,7 @@ export var StartWebRTCContactRequest$: StaticStructureSchema = [3, n0, _SWRTCCR,
 ];
 export var StartWebRTCContactResponse$: StaticStructureSchema = [3, n0, _SWRTCCRt,
   0,
-  [_CD, _CI, _PI, _PTa],
+  [_CD, _CI, _PIa, _PTa],
   [[() => ConnectionData$, 0], 0, 0, 0]
 ];
 export var StateTransition$: StaticStructureSchema = [3, n0, _STtat,
@@ -9011,8 +9060,8 @@ export var StringReference$: StaticStructureSchema = [3, n0, _SRt,
 ];
 export var SubmitAutoEvaluationActionDefinition$: StaticStructureSchema = [3, n0, _SAEAD,
   0,
-  [_EFI],
-  [0], 1
+  [_EFI, _PSa],
+  [0, () => AutoEvaluationParticipantSelection$], 1
 ];
 export var SubmitContactEvaluationRequest$: StaticStructureSchema = [3, n0, _SCERu,
   0,
@@ -9036,7 +9085,7 @@ export var SuccessfulRequest$: StaticStructureSchema = [3, n0, _SRu,
 ];
 export var SummaryConfiguration$: StaticStructureSchema = [3, n0, _SCu,
   0,
-  [_SM],
+  [_SMu],
   [64 | 0], 1
 ];
 export var SuspendContactRecordingRequest$: StaticStructureSchema = [3, n0, _SCRRu,
@@ -9048,6 +9097,21 @@ export var SuspendContactRecordingResponse$: StaticStructureSchema = [3, n0, _SC
   0,
   [],
   []
+];
+export var SyntheticCustomerConfiguration$: StaticStructureSchema = [3, n0, _SCC,
+  0,
+  [_En, _Pers, _Sce],
+  [2, () => SyntheticCustomerPersona$, [() => SyntheticCustomerScenario$, 0]], 1
+];
+export var SyntheticCustomerPersona$: StaticStructureSchema = [3, n0, _SCP,
+  0,
+  [_N, _CSo, _Lan, _Voi, _VE, _DK, _ESm, _Coo],
+  [0, 0, 0, 0, 0, 0, 0, 0]
+];
+export var SyntheticCustomerScenario$: StaticStructureSchema = [3, n0, _SCS,
+  0,
+  [_N, _Go, _EO, _IQ, _SCtop, _KIn],
+  [0, 0, 0, 0, () => ScenarioStopConditions$, [() => ScenarioKnownInputsList, 0]]
 ];
 export var TagCondition$: StaticStructureSchema = [3, n0, _TCa,
   0,
@@ -9146,8 +9210,8 @@ export var TemplatedMessageConfig$: StaticStructureSchema = [3, n0, _TMC,
 ];
 export var TestCase$: StaticStructureSchema = [3, n0, _TCe,
   0,
-  [_A, _I, _N, _Con, _EP, _IDn, _D, _St, _LMT, _LMR, _Ta, _TCS],
-  [0, 0, 0, 0, () => TestCaseEntryPoint$, 0, 0, 0, 4, 0, 128 | 0, 0]
+  [_A, _I, _N, _Con, _EP, _IDn, _SCC, _D, _St, _LMT, _LMR, _Ta, _TCS],
+  [0, 0, 0, 0, () => TestCaseEntryPoint$, 0, [() => SyntheticCustomerConfiguration$, 0], 0, 0, 4, 0, 128 | 0, 0]
 ];
 export var TestCaseEntryPoint$: StaticStructureSchema = [3, n0, _TCEP,
   0,
@@ -9666,8 +9730,8 @@ export var UpdateTaskTemplateResponse$: StaticStructureSchema = [3, n0, _UTTRp,
 ];
 export var UpdateTestCaseRequest$: StaticStructureSchema = [3, n0, _UTCR,
   0,
-  [_II, _TCI, _Con, _EP, _IDn, _N, _D, _St, _LMT, _LMR],
-  [[0, 1], [0, 1], 0, () => TestCaseEntryPoint$, 0, 0, 0, 0, [4, { [_hH]: _xalmt }], [0, { [_hH]: _xalmr }]], 2
+  [_II, _TCI, _Con, _EP, _IDn, _SCC, _N, _D, _St, _LMT, _LMR],
+  [[0, 1], [0, 1], 0, () => TestCaseEntryPoint$, 0, [() => SyntheticCustomerConfiguration$, 0], 0, 0, 0, [4, { [_hH]: _xalmt }], [0, { [_hH]: _xalmr }]], 2
 ];
 export var UpdateTestCaseResponse$: StaticStructureSchema = [3, n0, _UTCRp,
   0,
@@ -9909,7 +9973,7 @@ export var Validation$: StaticStructureSchema = [3, n0, _Val,
   [_ML, _MLa, _MVi, _MVax, _ICg, _Min, _Ma, _EMx, _EMxc, _MOu, _Enu],
   [1, 1, 1, 1, 2, 1, 1, 1, 1, 1, () => ValidationEnum$]
 ];
-export var ValidationEnum$: StaticStructureSchema = [3, n0, _VE,
+export var ValidationEnum$: StaticStructureSchema = [3, n0, _VEa,
   0,
   [_Str, _Va],
   [2, 64 | 0]
@@ -9961,8 +10025,8 @@ export var VocabularySummary$: StaticStructureSchema = [3, n0, _VSo,
 ];
 export var VoiceCallEntryPointParameters$: StaticStructureSchema = [3, n0, _VCEPP,
   0,
-  [_SPNo, _DPN, _FI],
-  [0, 0, 0]
+  [_SPNo, _DPN, _FI, _TLC],
+  [0, 0, 0, 64 | 0]
 ];
 export var VoiceEnhancementConfig$: StaticStructureSchema = [3, n0, _VECo,
   0,
@@ -10178,6 +10242,7 @@ var AuthenticationProfileSummaryList: StaticListSchema = [1, n0, _APSL,
 var AutoAcceptConfigs: StaticListSchema = [1, n0, _AACut,
   0, () => AutoAcceptConfig$
 ];
+var AutoEvaluationParticipantIdentifierList = 64 | 0;
 var AvailableFilterList: StaticListSchema = [1, n0, _AFLv,
   0, () => AvailableFilter$
 ];
@@ -10791,6 +10856,10 @@ var RulesSearchConditionList: StaticListSchema = [1, n0, _RSCL,
 var RuleSummaryList: StaticListSchema = [1, n0, _RSLu,
   0, () => RuleSummary$
 ];
+var ScenarioKnownInputsList: StaticListSchema = [1, n0, _SKIL,
+  0, [() => ScenarioKnownInput$,
+    0]
+];
 var SearchableContactAttributesCriteriaList: StaticListSchema = [1, n0, _SCACL,
   0, [() => SearchableContactAttributesCriteria$,
     0]
@@ -10893,7 +10962,8 @@ var TestCaseSearchConditionList: StaticListSchema = [1, n0, _TCSCL,
   0, () => TestCaseSearchCriteria$
 ];
 var TestCaseSearchSummaryList: StaticListSchema = [1, n0, _TCSSL,
-  0, () => TestCase$
+  0, [() => TestCase$,
+    0]
 ];
 var TestCaseSummaryList: StaticListSchema = [1, n0, _TCSL,
   0, () => TestCaseSummary$
@@ -10911,6 +10981,7 @@ var TranscriptCriteriaList: StaticListSchema = [1, n0, _TCL,
   0, [() => TranscriptCriteria$,
     0]
 ];
+var TranscriptionLanguageCodeList = 64 | 0;
 var UseCaseSummaryList: StaticListSchema = [1, n0, _UCSL,
   0, () => UseCase$
 ];
@@ -12073,7 +12144,7 @@ export var StartContactMediaProcessing$: StaticOperationSchema = [9, n0, _SCMP,
 export var StartContactRecording$: StaticOperationSchema = [9, n0, _SCRta,
   { [_h]: ["POST", "/contact/start-recording", 200] }, () => StartContactRecordingRequest$, () => StartContactRecordingResponse$
 ];
-export var StartContactStreaming$: StaticOperationSchema = [9, n0, _SCS,
+export var StartContactStreaming$: StaticOperationSchema = [9, n0, _SCSt,
   { [_h]: ["POST", "/contact/start-streaming", 200] }, () => StartContactStreamingRequest$, () => StartContactStreamingResponse$
 ];
 export var StartEmailContact$: StaticOperationSchema = [9, n0, _SEC,
@@ -12103,7 +12174,7 @@ export var StartTestCaseExecution$: StaticOperationSchema = [9, n0, _STCE,
 export var StartWebRTCContact$: StaticOperationSchema = [9, n0, _SWRTCC,
   { [_h]: ["PUT", "/contact/webrtc", 200] }, () => StartWebRTCContactRequest$, () => StartWebRTCContactResponse$
 ];
-export var StopContact$: StaticOperationSchema = [9, n0, _SCtop,
+export var StopContact$: StaticOperationSchema = [9, n0, _SCtopo,
   { [_h]: ["POST", "/contact/stop", 200] }, () => StopContactRequest$, () => StopContactResponse$
 ];
 export var StopContactMediaProcessing$: StaticOperationSchema = [9, n0, _SCMPt,
@@ -12112,7 +12183,7 @@ export var StopContactMediaProcessing$: StaticOperationSchema = [9, n0, _SCMPt,
 export var StopContactRecording$: StaticOperationSchema = [9, n0, _SCRtop,
   { [_h]: ["POST", "/contact/stop-recording", 200] }, () => StopContactRecordingRequest$, () => StopContactRecordingResponse$
 ];
-export var StopContactStreaming$: StaticOperationSchema = [9, n0, _SCSt,
+export var StopContactStreaming$: StaticOperationSchema = [9, n0, _SCSto,
   { [_h]: ["POST", "/contact/stop-streaming", 200] }, () => StopContactStreamingRequest$, () => StopContactStreamingResponse$
 ];
 export var StopTestCaseExecution$: StaticOperationSchema = [9, n0, _STCEt,

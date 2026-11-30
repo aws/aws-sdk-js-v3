@@ -130,6 +130,13 @@ export interface UpdateRuleCommandOutput extends __MetadataBearer {}
  *       EndAssociatedEmailsAction: {},
  *       SubmitAutoEvaluationAction: { // SubmitAutoEvaluationActionDefinition
  *         EvaluationFormId: "STRING_VALUE", // required
+ *         ParticipantSelection: { // AutoEvaluationParticipantSelection
+ *           ParticipantType: "AI_AGENT" || "LEX_BOT", // required
+ *           SelectionMode: "ALL" || "SPECIFIC", // required
+ *           ParticipantIdentifiers: [ // AutoEvaluationParticipantIdentifierList
+ *             "STRING_VALUE",
+ *           ],
+ *         },
  *       },
  *       ExtractInformationAction: { // ExtractInformationActionDefinition
  *         RulesExtractionDefinitions: [ // RulesExtractionDefinitionIdentifierList // required

@@ -44,7 +44,7 @@ export interface DescribeRuleCommandOutput extends DescribeRuleResponse, __Metad
  * //     RuleId: "STRING_VALUE", // required
  * //     RuleArn: "STRING_VALUE", // required
  * //     TriggerEventSource: { // RuleTriggerEventSource
- * //       EventSourceName: "OnPostCallAnalysisAvailable" || "OnRealTimeCallAnalysisAvailable" || "OnRealTimeChatAnalysisAvailable" || "OnPostChatAnalysisAvailable" || "OnAfterCallWorkAvailable" || "OnAfterChatWorkAvailable" || "OnEmailAnalysisAvailable" || "OnZendeskTicketCreate" || "OnZendeskTicketStatusUpdate" || "OnSalesforceCaseCreate" || "OnContactEvaluationSubmit" || "OnMetricDataUpdate" || "OnCaseCreate" || "OnCaseUpdate" || "OnSlaBreach" || "OnAlertUpdate" || "OnSchedulePublish" || "OnScheduleUpdate" || "OnScheduleTimeOffRequestActivity", // required
+ * //       EventSourceName: "OnPostCallAnalysisAvailable" || "OnRealTimeCallAnalysisAvailable" || "OnRealTimeChatAnalysisAvailable" || "OnPostChatAnalysisAvailable" || "OnAfterCallWorkAvailable" || "OnAfterChatWorkAvailable" || "OnEmailAnalysisAvailable" || "OnZendeskTicketCreate" || "OnZendeskTicketStatusUpdate" || "OnSalesforceCaseCreate" || "OnContactEvaluationSubmit" || "OnMetricDataUpdate" || "OnCaseCreate" || "OnCaseUpdate" || "OnSlaBreach" || "OnAlertUpdate" || "OnSchedulePublish" || "OnScheduleUpdate" || "OnScheduleTimeOffRequestActivity" || "OnAIAgentLogAvailable", // required
  * //       IntegrationAssociationId: "STRING_VALUE",
  * //     },
  * //     RuleCapabilityTiers: [ // RuleCapabilityTiers
@@ -142,6 +142,13 @@ export interface DescribeRuleCommandOutput extends DescribeRuleResponse, __Metad
  * //         EndAssociatedEmailsAction: {},
  * //         SubmitAutoEvaluationAction: { // SubmitAutoEvaluationActionDefinition
  * //           EvaluationFormId: "STRING_VALUE", // required
+ * //           ParticipantSelection: { // AutoEvaluationParticipantSelection
+ * //             ParticipantType: "AI_AGENT" || "LEX_BOT", // required
+ * //             SelectionMode: "ALL" || "SPECIFIC", // required
+ * //             ParticipantIdentifiers: [ // AutoEvaluationParticipantIdentifierList
+ * //               "STRING_VALUE",
+ * //             ],
+ * //           },
  * //         },
  * //         ExtractInformationAction: { // ExtractInformationActionDefinition
  * //           RulesExtractionDefinitions: [ // RulesExtractionDefinitionIdentifierList // required

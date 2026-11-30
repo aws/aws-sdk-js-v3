@@ -81,7 +81,7 @@ export interface DescribeContactEvaluationCommandOutput extends DescribeContactE
  * //         ],
  * //       },
  * //       ContactParticipant: { // EvaluationContactParticipant
- * //         ContactParticipantRole: "AGENT" || "SYSTEM" || "CUSTOM_BOT" || "CUSTOMER",
+ * //         ContactParticipantRole: "AGENT" || "SYSTEM" || "CUSTOM_BOT" || "CUSTOMER" || "LEX_BOT" || "AI_AGENT",
  * //         ContactParticipantId: "STRING_VALUE",
  * //       },
  * //       SamplingJobId: "STRING_VALUE",
@@ -191,7 +191,7 @@ export interface DescribeContactEvaluationCommandOutput extends DescribeContactE
  * //           ContactAttributeKey: "STRING_VALUE",
  * //           SegmentAttributeKey: "STRING_VALUE",
  * //           EvaluationMetadataField: "EVALUATION_TYPE",
- * //           AiMetricsField: "AI_SESSION_IS_HANDED_OFF" || "AI_SESSION_SELF_SERVICE_DURATION" || "AI_SESSION_GOAL_SUCCESS_RATE" || "AI_SESSION_COMPLETENESS_SCORE" || "AI_SESSION_FAITHFULNESS_SCORE" || "AI_AGENT_MAX_PROMPT_LATENCY" || "AI_TOOL_MAX_LATENCY" || "AI_TOOL_SELECTION_ACCURACY" || "AI_TOOL_PARAMETER_ACCURACY" || "AI_TOOL_UTILIZATION_ACCURACY",
+ * //           AiMetricsField: "AI_SESSION_IS_HANDED_OFF" || "AI_SESSION_SELF_SERVICE_DURATION" || "AI_SESSION_GOAL_SUCCESS_RATE" || "AI_SESSION_COMPLETENESS_SCORE" || "AI_SESSION_FAITHFULNESS_SCORE" || "AI_AGENT_MAX_PROMPT_LATENCY" || "AI_AGENT_INVOCATION_SUCCESS" || "AI_AGENT_GOAL_SUCCESS" || "AI_TOOL_MAX_LATENCY" || "AI_TOOL_SELECTION_ACCURACY" || "AI_TOOL_PARAMETER_ACCURACY" || "AI_TOOL_UTILIZATION_ACCURACY",
  * //         },
  * //         Status: "PENDING" || "RESOLVED" || "FAILED", // required
  * //         Values: [ // EvaluationResolvedSourceValueList
@@ -247,7 +247,7 @@ export interface DescribeContactEvaluationCommandOutput extends DescribeContactE
  * //                             ContactAttributeKey: "STRING_VALUE",
  * //                             SegmentAttributeKey: "STRING_VALUE",
  * //                             EvaluationMetadataField: "EVALUATION_TYPE",
- * //                             AiMetricsField: "AI_SESSION_IS_HANDED_OFF" || "AI_SESSION_SELF_SERVICE_DURATION" || "AI_SESSION_GOAL_SUCCESS_RATE" || "AI_SESSION_COMPLETENESS_SCORE" || "AI_SESSION_FAITHFULNESS_SCORE" || "AI_AGENT_MAX_PROMPT_LATENCY" || "AI_TOOL_MAX_LATENCY" || "AI_TOOL_SELECTION_ACCURACY" || "AI_TOOL_PARAMETER_ACCURACY" || "AI_TOOL_UTILIZATION_ACCURACY",
+ * //                             AiMetricsField: "AI_SESSION_IS_HANDED_OFF" || "AI_SESSION_SELF_SERVICE_DURATION" || "AI_SESSION_GOAL_SUCCESS_RATE" || "AI_SESSION_COMPLETENESS_SCORE" || "AI_SESSION_FAITHFULNESS_SCORE" || "AI_AGENT_MAX_PROMPT_LATENCY" || "AI_AGENT_INVOCATION_SUCCESS" || "AI_AGENT_GOAL_SUCCESS" || "AI_TOOL_MAX_LATENCY" || "AI_TOOL_SELECTION_ACCURACY" || "AI_TOOL_PARAMETER_ACCURACY" || "AI_TOOL_UTILIZATION_ACCURACY",
  * //                           },
  * //                           Values: [ // EvaluationFormItemEnablementSourceValueList // required
  * //                             {
@@ -311,7 +311,7 @@ export interface DescribeContactEvaluationCommandOutput extends DescribeContactE
  * //                     ],
  * //                     Automation: { // EvaluationFormNumericQuestionAutomation Union: only one key present
  * //                       PropertyValue: { // NumericQuestionPropertyValueAutomation
- * //                         Label: "OVERALL_CUSTOMER_SENTIMENT_SCORE" || "OVERALL_AGENT_SENTIMENT_SCORE" || "CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT" || "CUSTOMER_SENTIMENT_SCORE_WITH_AGENT" || "NON_TALK_TIME" || "NON_TALK_TIME_PERCENTAGE" || "NUMBER_OF_INTERRUPTIONS" || "CONTACT_DURATION" || "AGENT_INTERACTION_DURATION" || "CUSTOMER_HOLD_TIME" || "LONGEST_HOLD_DURATION" || "NUMBER_OF_HOLDS" || "AGENT_INTERACTION_AND_HOLD_DURATION" || "AI_SESSION_SELF_SERVICE_DURATION" || "AI_SESSION_GOAL_SUCCESS_RATE" || "AI_SESSION_COMPLETENESS_SCORE" || "AI_SESSION_FAITHFULNESS_SCORE" || "AI_AGENT_MAX_PROMPT_LATENCY" || "AI_TOOL_MAX_LATENCY" || "AI_TOOL_SELECTION_ACCURACY" || "AI_TOOL_PARAMETER_ACCURACY" || "AI_TOOL_UTILIZATION_ACCURACY", // required
+ * //                         Label: "OVERALL_CUSTOMER_SENTIMENT_SCORE" || "OVERALL_AGENT_SENTIMENT_SCORE" || "CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT" || "CUSTOMER_SENTIMENT_SCORE_WITH_AGENT" || "NON_TALK_TIME" || "NON_TALK_TIME_PERCENTAGE" || "NUMBER_OF_INTERRUPTIONS" || "CONTACT_DURATION" || "AGENT_INTERACTION_DURATION" || "CUSTOMER_HOLD_TIME" || "LONGEST_HOLD_DURATION" || "NUMBER_OF_HOLDS" || "AGENT_INTERACTION_AND_HOLD_DURATION" || "AI_SESSION_SELF_SERVICE_DURATION" || "AI_SESSION_GOAL_SUCCESS_RATE" || "AI_SESSION_COMPLETENESS_SCORE" || "AI_SESSION_FAITHFULNESS_SCORE" || "AI_AGENT_MAX_PROMPT_LATENCY" || "AI_TOOL_MAX_LATENCY" || "AI_TOOL_SELECTION_ACCURACY" || "AI_TOOL_PARAMETER_ACCURACY" || "AI_TOOL_UTILIZATION_ACCURACY" || "AI_AGENT_CONVERSATION_TURNS" || "AI_AGENT_CONTEXT_FIDELITY_SCORE" || "LEX_BOT_INTENTS_SUCCESS_RATE", // required
  * //                       },
  * //                       AnswerSource: { // EvaluationFormQuestionAutomationAnswerSource
  * //                         SourceType: "CONTACT_LENS_DATA" || "GEN_AI" || "CONDITION", // required
@@ -464,7 +464,7 @@ export interface DescribeContactEvaluationCommandOutput extends DescribeContactE
  * //               ],
  * //               Automation: {//  Union: only one key present
  * //                 PropertyValue: {
- * //                   Label: "OVERALL_CUSTOMER_SENTIMENT_SCORE" || "OVERALL_AGENT_SENTIMENT_SCORE" || "CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT" || "CUSTOMER_SENTIMENT_SCORE_WITH_AGENT" || "NON_TALK_TIME" || "NON_TALK_TIME_PERCENTAGE" || "NUMBER_OF_INTERRUPTIONS" || "CONTACT_DURATION" || "AGENT_INTERACTION_DURATION" || "CUSTOMER_HOLD_TIME" || "LONGEST_HOLD_DURATION" || "NUMBER_OF_HOLDS" || "AGENT_INTERACTION_AND_HOLD_DURATION" || "AI_SESSION_SELF_SERVICE_DURATION" || "AI_SESSION_GOAL_SUCCESS_RATE" || "AI_SESSION_COMPLETENESS_SCORE" || "AI_SESSION_FAITHFULNESS_SCORE" || "AI_AGENT_MAX_PROMPT_LATENCY" || "AI_TOOL_MAX_LATENCY" || "AI_TOOL_SELECTION_ACCURACY" || "AI_TOOL_PARAMETER_ACCURACY" || "AI_TOOL_UTILIZATION_ACCURACY", // required
+ * //                   Label: "OVERALL_CUSTOMER_SENTIMENT_SCORE" || "OVERALL_AGENT_SENTIMENT_SCORE" || "CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT" || "CUSTOMER_SENTIMENT_SCORE_WITH_AGENT" || "NON_TALK_TIME" || "NON_TALK_TIME_PERCENTAGE" || "NUMBER_OF_INTERRUPTIONS" || "CONTACT_DURATION" || "AGENT_INTERACTION_DURATION" || "CUSTOMER_HOLD_TIME" || "LONGEST_HOLD_DURATION" || "NUMBER_OF_HOLDS" || "AGENT_INTERACTION_AND_HOLD_DURATION" || "AI_SESSION_SELF_SERVICE_DURATION" || "AI_SESSION_GOAL_SUCCESS_RATE" || "AI_SESSION_COMPLETENESS_SCORE" || "AI_SESSION_FAITHFULNESS_SCORE" || "AI_AGENT_MAX_PROMPT_LATENCY" || "AI_TOOL_MAX_LATENCY" || "AI_TOOL_SELECTION_ACCURACY" || "AI_TOOL_PARAMETER_ACCURACY" || "AI_TOOL_UTILIZATION_ACCURACY" || "AI_AGENT_CONVERSATION_TURNS" || "AI_AGENT_CONTEXT_FIDELITY_SCORE" || "LEX_BOT_INTENTS_SUCCESS_RATE", // required
  * //                 },
  * //                 AnswerSource: {
  * //                   SourceType: "CONTACT_LENS_DATA" || "GEN_AI" || "CONDITION", // required
@@ -572,6 +572,7 @@ export interface DescribeContactEvaluationCommandOutput extends DescribeContactE
  * //     },
  * //     TargetConfiguration: { // EvaluationFormTargetConfiguration
  * //       ContactInteractionType: "AGENT" || "AUTOMATED" || "CUSTOMER", // required
+ * //       AutomatedParticipantRole: "LEX_BOT" || "AI_AGENT" || "SYSTEM",
  * //     },
  * //     LanguageConfiguration: { // EvaluationFormLanguageConfiguration
  * //       FormLanguage: "de-DE" || "en-US" || "es-ES" || "fr-FR" || "it-IT" || "pt-BR" || "ja-JP" || "ko-KR" || "zh-CN" || "ms-MY" || "af-ZA" || "sq-AL" || "am-ET" || "ar-AE" || "ar-SA" || "hy-AM" || "eu-ES" || "be-BY" || "bs-BA" || "bg-BG" || "ca-ES" || "ckb-IR" || "ckb-IQ" || "zh-TW" || "hr-HR" || "cs-CZ" || "da-DK" || "nl-BE" || "nl-NL" || "en-AU" || "en-IN" || "en-IE" || "en-NZ" || "en-AB" || "en-SG" || "en-ZA" || "en-GB" || "en-WL" || "fa-IR" || "fa-AF" || "fi-FI" || "fr-BE" || "fr-CA" || "ga-IE" || "gl-ES" || "ka-GE" || "de-AT" || "de-CH" || "el-GR" || "gu-IN" || "ht-HT" || "he-IL" || "hi-IN" || "hu-HU" || "is-IS" || "id-ID" || "jv-ID" || "km-KH" || "kn-IN" || "kk-KZ" || "lo-LA" || "lv-LV" || "lt-LT" || "mk-MK" || "ml-IN" || "mr-IN" || "ne-NP" || "no-NO" || "or-IN" || "ps-AF" || "pl-PL" || "pt-PT" || "pa-IN" || "ro-RO" || "ru-RU" || "sr-RS" || "si-LK" || "sk-SK" || "sl-SI" || "es-MX" || "es-US" || "su-ID" || "sw-BI" || "sw-KE" || "sw-RW" || "sw-TZ" || "sw-UG" || "sv-SE" || "tl-PH" || "ta-IN" || "te-IN" || "th-TH" || "tr-TR" || "uk-UA" || "uz-UZ" || "vi-VN" || "zu-ZA" || "my-MM" || "so-SO" || "yue-HK" || "et-EE" || "hmn" || "lg-UG" || "cy-GB" || "xh-ZA" || "bn-BD",
