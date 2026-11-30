@@ -183,6 +183,11 @@ import {
   CreateDatabaseCommand,
 } from "./commands/CreateDatabaseCommand";
 import {
+  type CreateDataQualityEvaluationConfigCommandInput,
+  type CreateDataQualityEvaluationConfigCommandOutput,
+  CreateDataQualityEvaluationConfigCommand,
+} from "./commands/CreateDataQualityEvaluationConfigCommand";
+import {
   type CreateDataQualityRulesetCommandInput,
   type CreateDataQualityRulesetCommandOutput,
   CreateDataQualityRulesetCommand,
@@ -299,11 +304,6 @@ import {
   DeleteAssetCommand,
 } from "./commands/DeleteAssetCommand";
 import {
-  type DeleteAssetTypeCommandInput,
-  type DeleteAssetTypeCommandOutput,
-  DeleteAssetTypeCommand,
-} from "./commands/DeleteAssetTypeCommand";
-import {
   type DeleteAttachmentCommandInput,
   type DeleteAttachmentCommandOutput,
   DeleteAttachmentCommand,
@@ -363,6 +363,11 @@ import {
   type DeleteDatabaseCommandOutput,
   DeleteDatabaseCommand,
 } from "./commands/DeleteDatabaseCommand";
+import {
+  type DeleteDataQualityEvaluationConfigCommandInput,
+  type DeleteDataQualityEvaluationConfigCommandOutput,
+  DeleteDataQualityEvaluationConfigCommand,
+} from "./commands/DeleteDataQualityEvaluationConfigCommand";
 import {
   type DeleteDataQualityRulesetCommandInput,
   type DeleteDataQualityRulesetCommandOutput,
@@ -541,6 +546,11 @@ import {
   GetCatalogCommand,
 } from "./commands/GetCatalogCommand";
 import {
+  type GetCatalogDiscoveryCommandInput,
+  type GetCatalogDiscoveryCommandOutput,
+  GetCatalogDiscoveryCommand,
+} from "./commands/GetCatalogDiscoveryCommand";
+import {
   type GetCatalogImportStatusCommandInput,
   type GetCatalogImportStatusCommandOutput,
   GetCatalogImportStatusCommand,
@@ -646,6 +656,11 @@ import {
   GetDataflowGraphCommand,
 } from "./commands/GetDataflowGraphCommand";
 import {
+  type GetDataQualityEvaluationConfigCommandInput,
+  type GetDataQualityEvaluationConfigCommandOutput,
+  GetDataQualityEvaluationConfigCommand,
+} from "./commands/GetDataQualityEvaluationConfigCommand";
+import {
   type GetDataQualityModelCommandInput,
   type GetDataQualityModelCommandOutput,
   GetDataQualityModelCommand,
@@ -738,6 +753,16 @@ import {
   GetJobRunsCommand,
 } from "./commands/GetJobRunsCommand";
 import { type GetJobsCommandInput, type GetJobsCommandOutput, GetJobsCommand } from "./commands/GetJobsCommand";
+import {
+  type GetJobUpgradeAnalysisCommandInput,
+  type GetJobUpgradeAnalysisCommandOutput,
+  GetJobUpgradeAnalysisCommand,
+} from "./commands/GetJobUpgradeAnalysisCommand";
+import {
+  type GetLineageNodeCommandInput,
+  type GetLineageNodeCommandOutput,
+  GetLineageNodeCommand,
+} from "./commands/GetLineageNodeCommand";
 import {
   type GetMappingCommandInput,
   type GetMappingCommandOutput,
@@ -850,6 +875,11 @@ import {
   type GetSystemLogsForSessionCommandOutput,
   GetSystemLogsForSessionCommand,
 } from "./commands/GetSystemLogsForSessionCommand";
+import {
+  type GetSystemTableCommandInput,
+  type GetSystemTableCommandOutput,
+  GetSystemTableCommand,
+} from "./commands/GetSystemTableCommand";
 import { type GetTableCommandInput, type GetTableCommandOutput, GetTableCommand } from "./commands/GetTableCommand";
 import {
   type GetTableOptimizerCommandInput,
@@ -968,6 +998,11 @@ import {
   type ListCustomEntityTypesCommandOutput,
   ListCustomEntityTypesCommand,
 } from "./commands/ListCustomEntityTypesCommand";
+import {
+  type ListDataQualityEvaluationConfigsCommandInput,
+  type ListDataQualityEvaluationConfigsCommandOutput,
+  ListDataQualityEvaluationConfigsCommand,
+} from "./commands/ListDataQualityEvaluationConfigsCommand";
 import {
   type ListDataQualityResultsCommandInput,
   type ListDataQualityResultsCommandOutput,
@@ -1105,21 +1140,26 @@ import {
   ModifyIntegrationCommand,
 } from "./commands/ModifyIntegrationCommand";
 import {
+  type PostLineageEventCommandInput,
+  type PostLineageEventCommandOutput,
+  PostLineageEventCommand,
+} from "./commands/PostLineageEventCommand";
+import {
   type PublishDataQualityResultV2CommandInput,
   type PublishDataQualityResultV2CommandOutput,
   PublishDataQualityResultV2Command,
 } from "./commands/PublishDataQualityResultV2Command";
 import { type PutAssetCommandInput, type PutAssetCommandOutput, PutAssetCommand } from "./commands/PutAssetCommand";
 import {
-  type PutAssetTypeCommandInput,
-  type PutAssetTypeCommandOutput,
-  PutAssetTypeCommand,
-} from "./commands/PutAssetTypeCommand";
-import {
   type PutAttachmentCommandInput,
   type PutAttachmentCommandOutput,
   PutAttachmentCommand,
 } from "./commands/PutAttachmentCommand";
+import {
+  type PutCatalogDiscoveryCommandInput,
+  type PutCatalogDiscoveryCommandOutput,
+  PutCatalogDiscoveryCommand,
+} from "./commands/PutCatalogDiscoveryCommand";
 import {
   type PutDataCatalogEncryptionSettingsCommandInput,
   type PutDataCatalogEncryptionSettingsCommandOutput,
@@ -1251,6 +1291,11 @@ import {
   StartJobRunCommand,
 } from "./commands/StartJobRunCommand";
 import {
+  type StartJobUpgradeAnalysisCommandInput,
+  type StartJobUpgradeAnalysisCommandOutput,
+  StartJobUpgradeAnalysisCommand,
+} from "./commands/StartJobUpgradeAnalysisCommand";
+import {
   type StartMaterializedViewRefreshTaskRunCommandInput,
   type StartMaterializedViewRefreshTaskRunCommandOutput,
   StartMaterializedViewRefreshTaskRunCommand,
@@ -1295,6 +1340,11 @@ import {
   type StopCrawlerScheduleCommandOutput,
   StopCrawlerScheduleCommand,
 } from "./commands/StopCrawlerScheduleCommand";
+import {
+  type StopJobUpgradeAnalysisCommandInput,
+  type StopJobUpgradeAnalysisCommandOutput,
+  StopJobUpgradeAnalysisCommand,
+} from "./commands/StopJobUpgradeAnalysisCommand";
 import {
   type StopMaterializedViewRefreshTaskRunCommandInput,
   type StopMaterializedViewRefreshTaskRunCommandOutput,
@@ -1386,6 +1436,11 @@ import {
   UpdateDatabaseCommand,
 } from "./commands/UpdateDatabaseCommand";
 import {
+  type UpdateDataQualityEvaluationConfigCommandInput,
+  type UpdateDataQualityEvaluationConfigCommandOutput,
+  UpdateDataQualityEvaluationConfigCommand,
+} from "./commands/UpdateDataQualityEvaluationConfigCommand";
+import {
   type UpdateDataQualityRulesetCommandInput,
   type UpdateDataQualityRulesetCommandOutput,
   UpdateDataQualityRulesetCommand,
@@ -1452,6 +1507,11 @@ import {
   UpdateSourceControlFromJobCommand,
 } from "./commands/UpdateSourceControlFromJobCommand";
 import {
+  type UpdateSystemTableCommandInput,
+  type UpdateSystemTableCommandOutput,
+  UpdateSystemTableCommand,
+} from "./commands/UpdateSystemTableCommand";
+import {
   type UpdateTableCommandInput,
   type UpdateTableCommandOutput,
   UpdateTableCommand,
@@ -1511,6 +1571,7 @@ import { paginateListColumnStatisticsTaskRuns } from "./pagination/ListColumnSta
 import { paginateListConnectionTypes } from "./pagination/ListConnectionTypesPaginator";
 import { paginateListCrawlers } from "./pagination/ListCrawlersPaginator";
 import { paginateListCustomEntityTypes } from "./pagination/ListCustomEntityTypesPaginator";
+import { paginateListDataQualityEvaluationConfigs } from "./pagination/ListDataQualityEvaluationConfigsPaginator";
 import { paginateListDataQualityResults } from "./pagination/ListDataQualityResultsPaginator";
 import { paginateListDataQualityResultsV2 } from "./pagination/ListDataQualityResultsV2Paginator";
 import {
@@ -1576,6 +1637,7 @@ const commands = {
   CreateCrawlerCommand,
   CreateCustomEntityTypeCommand,
   CreateDatabaseCommand,
+  CreateDataQualityEvaluationConfigCommand,
   CreateDataQualityRulesetCommand,
   CreateDevEndpointCommand,
   CreateGlossaryCommand,
@@ -1600,7 +1662,6 @@ const commands = {
   CreateUserDefinedFunctionCommand,
   CreateWorkflowCommand,
   DeleteAssetCommand,
-  DeleteAssetTypeCommand,
   DeleteAttachmentCommand,
   DeleteBlueprintCommand,
   DeleteCatalogCommand,
@@ -1613,6 +1674,7 @@ const commands = {
   DeleteCrawlerCommand,
   DeleteCustomEntityTypeCommand,
   DeleteDatabaseCommand,
+  DeleteDataQualityEvaluationConfigCommand,
   DeleteDataQualityRulesetCommand,
   DeleteDevEndpointCommand,
   DeleteFormTypeCommand,
@@ -1650,6 +1712,7 @@ const commands = {
   GetBlueprintRunCommand,
   GetBlueprintRunsCommand,
   GetCatalogCommand,
+  GetCatalogDiscoveryCommand,
   GetCatalogImportStatusCommand,
   GetCatalogsCommand,
   GetClassifierCommand,
@@ -1671,6 +1734,7 @@ const commands = {
   GetDataCatalogEncryptionSettingsCommand,
   GetDataCatalogExportConfigurationCommand,
   GetDataflowGraphCommand,
+  GetDataQualityEvaluationConfigCommand,
   GetDataQualityModelCommand,
   GetDataQualityModelResultCommand,
   GetDataQualityResultCommand,
@@ -1692,6 +1756,8 @@ const commands = {
   GetJobRunCommand,
   GetJobRunsCommand,
   GetJobsCommand,
+  GetJobUpgradeAnalysisCommand,
+  GetLineageNodeCommand,
   GetMappingCommand,
   GetMaterializedViewRefreshTaskRunCommand,
   GetMLTaskRunCommand,
@@ -1716,6 +1782,7 @@ const commands = {
   GetStatementCommand,
   GetSystemLogsForJobRunCommand,
   GetSystemLogsForSessionCommand,
+  GetSystemTableCommand,
   GetTableCommand,
   GetTableOptimizerCommand,
   GetTablesCommand,
@@ -1742,6 +1809,7 @@ const commands = {
   ListCrawlersCommand,
   ListCrawlsCommand,
   ListCustomEntityTypesCommand,
+  ListDataQualityEvaluationConfigsCommand,
   ListDataQualityResultsCommand,
   ListDataQualityResultsV2Command,
   ListDataQualityRuleRecommendationRunsCommand,
@@ -1770,10 +1838,11 @@ const commands = {
   ListUsageProfilesCommand,
   ListWorkflowsCommand,
   ModifyIntegrationCommand,
+  PostLineageEventCommand,
   PublishDataQualityResultV2Command,
   PutAssetCommand,
-  PutAssetTypeCommand,
   PutAttachmentCommand,
+  PutCatalogDiscoveryCommand,
   PutDataCatalogEncryptionSettingsCommand,
   PutDataCatalogExportConfigurationCommand,
   PutDataQualityProfileAnnotationCommand,
@@ -1800,6 +1869,7 @@ const commands = {
   StartExportLabelsTaskRunCommand,
   StartImportLabelsTaskRunCommand,
   StartJobRunCommand,
+  StartJobUpgradeAnalysisCommand,
   StartMaterializedViewRefreshTaskRunCommand,
   StartMLEvaluationTaskRunCommand,
   StartMLLabelingSetGenerationTaskRunCommand,
@@ -1809,6 +1879,7 @@ const commands = {
   StopColumnStatisticsTaskRunScheduleCommand,
   StopCrawlerCommand,
   StopCrawlerScheduleCommand,
+  StopJobUpgradeAnalysisCommand,
   StopMaterializedViewRefreshTaskRunCommand,
   StopSessionCommand,
   StopTriggerCommand,
@@ -1827,6 +1898,7 @@ const commands = {
   UpdateCrawlerCommand,
   UpdateCrawlerScheduleCommand,
   UpdateDatabaseCommand,
+  UpdateDataQualityEvaluationConfigCommand,
   UpdateDataQualityRulesetCommand,
   UpdateDevEndpointCommand,
   UpdateGlossaryCommand,
@@ -1841,6 +1913,7 @@ const commands = {
   UpdateRegistryCommand,
   UpdateSchemaCommand,
   UpdateSourceControlFromJobCommand,
+  UpdateSystemTableCommand,
   UpdateTableCommand,
   UpdateTableOptimizerCommand,
   UpdateTriggerCommand,
@@ -1878,6 +1951,7 @@ const paginators = {
   paginateListConnectionTypes,
   paginateListCrawlers,
   paginateListCustomEntityTypes,
+  paginateListDataQualityEvaluationConfigs,
   paginateListDataQualityResults,
   paginateListDataQualityResultsV2,
   paginateListDataQualityRuleRecommendationRuns,
@@ -2509,6 +2583,23 @@ export interface Glue {
   ): void;
 
   /**
+   * @see {@link CreateDataQualityEvaluationConfigCommand}
+   */
+  createDataQualityEvaluationConfig(
+    args: CreateDataQualityEvaluationConfigCommandInput,
+    options?: GlueRequestOptions
+  ): Promise<CreateDataQualityEvaluationConfigCommandOutput>;
+  createDataQualityEvaluationConfig(
+    args: CreateDataQualityEvaluationConfigCommandInput,
+    cb: (err: any, data?: CreateDataQualityEvaluationConfigCommandOutput) => void
+  ): void;
+  createDataQualityEvaluationConfig(
+    args: CreateDataQualityEvaluationConfigCommandInput,
+    options: GlueRequestOptions,
+    cb: (err: any, data?: CreateDataQualityEvaluationConfigCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link CreateDataQualityRulesetCommand}
    */
   createDataQualityRuleset(
@@ -2918,23 +3009,6 @@ export interface Glue {
   ): void;
 
   /**
-   * @see {@link DeleteAssetTypeCommand}
-   */
-  deleteAssetType(
-    args: DeleteAssetTypeCommandInput,
-    options?: GlueRequestOptions
-  ): Promise<DeleteAssetTypeCommandOutput>;
-  deleteAssetType(
-    args: DeleteAssetTypeCommandInput,
-    cb: (err: any, data?: DeleteAssetTypeCommandOutput) => void
-  ): void;
-  deleteAssetType(
-    args: DeleteAssetTypeCommandInput,
-    options: GlueRequestOptions,
-    cb: (err: any, data?: DeleteAssetTypeCommandOutput) => void
-  ): void;
-
-  /**
    * @see {@link DeleteAttachmentCommand}
    */
   deleteAttachment(
@@ -3136,6 +3210,23 @@ export interface Glue {
     args: DeleteDatabaseCommandInput,
     options: GlueRequestOptions,
     cb: (err: any, data?: DeleteDatabaseCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteDataQualityEvaluationConfigCommand}
+   */
+  deleteDataQualityEvaluationConfig(
+    args: DeleteDataQualityEvaluationConfigCommandInput,
+    options?: GlueRequestOptions
+  ): Promise<DeleteDataQualityEvaluationConfigCommandOutput>;
+  deleteDataQualityEvaluationConfig(
+    args: DeleteDataQualityEvaluationConfigCommandInput,
+    cb: (err: any, data?: DeleteDataQualityEvaluationConfigCommandOutput) => void
+  ): void;
+  deleteDataQualityEvaluationConfig(
+    args: DeleteDataQualityEvaluationConfigCommandInput,
+    options: GlueRequestOptions,
+    cb: (err: any, data?: DeleteDataQualityEvaluationConfigCommandOutput) => void
   ): void;
 
   /**
@@ -3772,6 +3863,24 @@ export interface Glue {
   ): void;
 
   /**
+   * @see {@link GetCatalogDiscoveryCommand}
+   */
+  getCatalogDiscovery(): Promise<GetCatalogDiscoveryCommandOutput>;
+  getCatalogDiscovery(
+    args: GetCatalogDiscoveryCommandInput,
+    options?: GlueRequestOptions
+  ): Promise<GetCatalogDiscoveryCommandOutput>;
+  getCatalogDiscovery(
+    args: GetCatalogDiscoveryCommandInput,
+    cb: (err: any, data?: GetCatalogDiscoveryCommandOutput) => void
+  ): void;
+  getCatalogDiscovery(
+    args: GetCatalogDiscoveryCommandInput,
+    options: GlueRequestOptions,
+    cb: (err: any, data?: GetCatalogDiscoveryCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link GetCatalogImportStatusCommand}
    */
   getCatalogImportStatus(): Promise<GetCatalogImportStatusCommandOutput>;
@@ -4139,6 +4248,23 @@ export interface Glue {
   ): void;
 
   /**
+   * @see {@link GetDataQualityEvaluationConfigCommand}
+   */
+  getDataQualityEvaluationConfig(
+    args: GetDataQualityEvaluationConfigCommandInput,
+    options?: GlueRequestOptions
+  ): Promise<GetDataQualityEvaluationConfigCommandOutput>;
+  getDataQualityEvaluationConfig(
+    args: GetDataQualityEvaluationConfigCommandInput,
+    cb: (err: any, data?: GetDataQualityEvaluationConfigCommandOutput) => void
+  ): void;
+  getDataQualityEvaluationConfig(
+    args: GetDataQualityEvaluationConfigCommandInput,
+    options: GlueRequestOptions,
+    cb: (err: any, data?: GetDataQualityEvaluationConfigCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link GetDataQualityModelCommand}
    */
   getDataQualityModel(
@@ -4496,6 +4622,40 @@ export interface Glue {
     args: GetJobsCommandInput,
     options: GlueRequestOptions,
     cb: (err: any, data?: GetJobsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetJobUpgradeAnalysisCommand}
+   */
+  getJobUpgradeAnalysis(
+    args: GetJobUpgradeAnalysisCommandInput,
+    options?: GlueRequestOptions
+  ): Promise<GetJobUpgradeAnalysisCommandOutput>;
+  getJobUpgradeAnalysis(
+    args: GetJobUpgradeAnalysisCommandInput,
+    cb: (err: any, data?: GetJobUpgradeAnalysisCommandOutput) => void
+  ): void;
+  getJobUpgradeAnalysis(
+    args: GetJobUpgradeAnalysisCommandInput,
+    options: GlueRequestOptions,
+    cb: (err: any, data?: GetJobUpgradeAnalysisCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetLineageNodeCommand}
+   */
+  getLineageNode(
+    args: GetLineageNodeCommandInput,
+    options?: GlueRequestOptions
+  ): Promise<GetLineageNodeCommandOutput>;
+  getLineageNode(
+    args: GetLineageNodeCommandInput,
+    cb: (err: any, data?: GetLineageNodeCommandOutput) => void
+  ): void;
+  getLineageNode(
+    args: GetLineageNodeCommandInput,
+    options: GlueRequestOptions,
+    cb: (err: any, data?: GetLineageNodeCommandOutput) => void
   ): void;
 
   /**
@@ -4909,6 +5069,23 @@ export interface Glue {
     args: GetSystemLogsForSessionCommandInput,
     options: GlueRequestOptions,
     cb: (err: any, data?: GetSystemLogsForSessionCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetSystemTableCommand}
+   */
+  getSystemTable(
+    args: GetSystemTableCommandInput,
+    options?: GlueRequestOptions
+  ): Promise<GetSystemTableCommandOutput>;
+  getSystemTable(
+    args: GetSystemTableCommandInput,
+    cb: (err: any, data?: GetSystemTableCommandOutput) => void
+  ): void;
+  getSystemTable(
+    args: GetSystemTableCommandInput,
+    options: GlueRequestOptions,
+    cb: (err: any, data?: GetSystemTableCommandOutput) => void
   ): void;
 
   /**
@@ -5359,6 +5536,24 @@ export interface Glue {
     args: ListCustomEntityTypesCommandInput,
     options: GlueRequestOptions,
     cb: (err: any, data?: ListCustomEntityTypesCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListDataQualityEvaluationConfigsCommand}
+   */
+  listDataQualityEvaluationConfigs(): Promise<ListDataQualityEvaluationConfigsCommandOutput>;
+  listDataQualityEvaluationConfigs(
+    args: ListDataQualityEvaluationConfigsCommandInput,
+    options?: GlueRequestOptions
+  ): Promise<ListDataQualityEvaluationConfigsCommandOutput>;
+  listDataQualityEvaluationConfigs(
+    args: ListDataQualityEvaluationConfigsCommandInput,
+    cb: (err: any, data?: ListDataQualityEvaluationConfigsCommandOutput) => void
+  ): void;
+  listDataQualityEvaluationConfigs(
+    args: ListDataQualityEvaluationConfigsCommandInput,
+    options: GlueRequestOptions,
+    cb: (err: any, data?: ListDataQualityEvaluationConfigsCommandOutput) => void
   ): void;
 
   /**
@@ -5859,6 +6054,23 @@ export interface Glue {
   ): void;
 
   /**
+   * @see {@link PostLineageEventCommand}
+   */
+  postLineageEvent(
+    args: PostLineageEventCommandInput,
+    options?: GlueRequestOptions
+  ): Promise<PostLineageEventCommandOutput>;
+  postLineageEvent(
+    args: PostLineageEventCommandInput,
+    cb: (err: any, data?: PostLineageEventCommandOutput) => void
+  ): void;
+  postLineageEvent(
+    args: PostLineageEventCommandInput,
+    options: GlueRequestOptions,
+    cb: (err: any, data?: PostLineageEventCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link PublishDataQualityResultV2Command}
    */
   publishDataQualityResultV2(
@@ -5893,23 +6105,6 @@ export interface Glue {
   ): void;
 
   /**
-   * @see {@link PutAssetTypeCommand}
-   */
-  putAssetType(
-    args: PutAssetTypeCommandInput,
-    options?: GlueRequestOptions
-  ): Promise<PutAssetTypeCommandOutput>;
-  putAssetType(
-    args: PutAssetTypeCommandInput,
-    cb: (err: any, data?: PutAssetTypeCommandOutput) => void
-  ): void;
-  putAssetType(
-    args: PutAssetTypeCommandInput,
-    options: GlueRequestOptions,
-    cb: (err: any, data?: PutAssetTypeCommandOutput) => void
-  ): void;
-
-  /**
    * @see {@link PutAttachmentCommand}
    */
   putAttachment(
@@ -5924,6 +6119,24 @@ export interface Glue {
     args: PutAttachmentCommandInput,
     options: GlueRequestOptions,
     cb: (err: any, data?: PutAttachmentCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link PutCatalogDiscoveryCommand}
+   */
+  putCatalogDiscovery(): Promise<PutCatalogDiscoveryCommandOutput>;
+  putCatalogDiscovery(
+    args: PutCatalogDiscoveryCommandInput,
+    options?: GlueRequestOptions
+  ): Promise<PutCatalogDiscoveryCommandOutput>;
+  putCatalogDiscovery(
+    args: PutCatalogDiscoveryCommandInput,
+    cb: (err: any, data?: PutCatalogDiscoveryCommandOutput) => void
+  ): void;
+  putCatalogDiscovery(
+    args: PutCatalogDiscoveryCommandInput,
+    options: GlueRequestOptions,
+    cb: (err: any, data?: PutCatalogDiscoveryCommandOutput) => void
   ): void;
 
   /**
@@ -5946,6 +6159,7 @@ export interface Glue {
   /**
    * @see {@link PutDataCatalogExportConfigurationCommand}
    */
+  putDataCatalogExportConfiguration(): Promise<PutDataCatalogExportConfigurationCommandOutput>;
   putDataCatalogExportConfiguration(
     args: PutDataCatalogExportConfigurationCommandInput,
     options?: GlueRequestOptions
@@ -6372,6 +6586,23 @@ export interface Glue {
   ): void;
 
   /**
+   * @see {@link StartJobUpgradeAnalysisCommand}
+   */
+  startJobUpgradeAnalysis(
+    args: StartJobUpgradeAnalysisCommandInput,
+    options?: GlueRequestOptions
+  ): Promise<StartJobUpgradeAnalysisCommandOutput>;
+  startJobUpgradeAnalysis(
+    args: StartJobUpgradeAnalysisCommandInput,
+    cb: (err: any, data?: StartJobUpgradeAnalysisCommandOutput) => void
+  ): void;
+  startJobUpgradeAnalysis(
+    args: StartJobUpgradeAnalysisCommandInput,
+    options: GlueRequestOptions,
+    cb: (err: any, data?: StartJobUpgradeAnalysisCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link StartMaterializedViewRefreshTaskRunCommand}
    */
   startMaterializedViewRefreshTaskRun(
@@ -6522,6 +6753,23 @@ export interface Glue {
     args: StopCrawlerScheduleCommandInput,
     options: GlueRequestOptions,
     cb: (err: any, data?: StopCrawlerScheduleCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link StopJobUpgradeAnalysisCommand}
+   */
+  stopJobUpgradeAnalysis(
+    args: StopJobUpgradeAnalysisCommandInput,
+    options?: GlueRequestOptions
+  ): Promise<StopJobUpgradeAnalysisCommandOutput>;
+  stopJobUpgradeAnalysis(
+    args: StopJobUpgradeAnalysisCommandInput,
+    cb: (err: any, data?: StopJobUpgradeAnalysisCommandOutput) => void
+  ): void;
+  stopJobUpgradeAnalysis(
+    args: StopJobUpgradeAnalysisCommandInput,
+    options: GlueRequestOptions,
+    cb: (err: any, data?: StopJobUpgradeAnalysisCommandOutput) => void
   ): void;
 
   /**
@@ -6833,6 +7081,23 @@ export interface Glue {
   ): void;
 
   /**
+   * @see {@link UpdateDataQualityEvaluationConfigCommand}
+   */
+  updateDataQualityEvaluationConfig(
+    args: UpdateDataQualityEvaluationConfigCommandInput,
+    options?: GlueRequestOptions
+  ): Promise<UpdateDataQualityEvaluationConfigCommandOutput>;
+  updateDataQualityEvaluationConfig(
+    args: UpdateDataQualityEvaluationConfigCommandInput,
+    cb: (err: any, data?: UpdateDataQualityEvaluationConfigCommandOutput) => void
+  ): void;
+  updateDataQualityEvaluationConfig(
+    args: UpdateDataQualityEvaluationConfigCommandInput,
+    options: GlueRequestOptions,
+    cb: (err: any, data?: UpdateDataQualityEvaluationConfigCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link UpdateDataQualityRulesetCommand}
    */
   updateDataQualityRuleset(
@@ -7071,6 +7336,23 @@ export interface Glue {
     args: UpdateSourceControlFromJobCommandInput,
     options: GlueRequestOptions,
     cb: (err: any, data?: UpdateSourceControlFromJobCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UpdateSystemTableCommand}
+   */
+  updateSystemTable(
+    args: UpdateSystemTableCommandInput,
+    options?: GlueRequestOptions
+  ): Promise<UpdateSystemTableCommandOutput>;
+  updateSystemTable(
+    args: UpdateSystemTableCommandInput,
+    cb: (err: any, data?: UpdateSystemTableCommandOutput) => void
+  ): void;
+  updateSystemTable(
+    args: UpdateSystemTableCommandInput,
+    options: GlueRequestOptions,
+    cb: (err: any, data?: UpdateSystemTableCommandOutput) => void
   ): void;
 
   /**
@@ -7493,6 +7775,17 @@ export interface Glue {
     args?: ListCustomEntityTypesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<ListCustomEntityTypesCommandOutput>;
+
+  /**
+   * @see {@link ListDataQualityEvaluationConfigsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListDataQualityEvaluationConfigsCommandOutput}.
+   */
+  paginateListDataQualityEvaluationConfigs(
+    args?: ListDataQualityEvaluationConfigsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListDataQualityEvaluationConfigsCommandOutput>;
 
   /**
    * @see {@link ListDataQualityResultsCommand}

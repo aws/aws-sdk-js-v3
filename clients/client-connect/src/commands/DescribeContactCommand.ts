@@ -412,6 +412,12 @@ export interface DescribeContactCommandOutput extends DescribeContactResponse, _
  * //       Arn: "STRING_VALUE",
  * //       Name: "STRING_VALUE",
  * //     },
+ * //     Cases: [ // CaseEntries
+ * //       { // CaseEntry
+ * //         CaseId: "STRING_VALUE",
+ * //         CaseReferenceNumber: "STRING_VALUE",
+ * //       },
+ * //     ],
  * //     ContactDetails: { // ContactDetails
  * //       Name: "STRING_VALUE",
  * //       Description: "STRING_VALUE",
@@ -452,6 +458,45 @@ export interface DescribeContactCommandOutput extends DescribeContactResponse, _
  * //       ActiveRegion: "STRING_VALUE",
  * //       OriginRegion: "STRING_VALUE",
  * //       TrafficDistributionGroupId: "STRING_VALUE",
+ * //     },
+ * //     ContactLens: { // ContactLens
+ * //       ConversationalAnalytics: { // ConversationalAnalytics
+ * //         Configuration: { // ConversationalAnalyticsConfiguration
+ * //           Enabled: true || false,
+ * //           LanguageLocale: "STRING_VALUE",
+ * //           LanguageLocales: [ // LanguageLocales
+ * //             "STRING_VALUE",
+ * //           ],
+ * //           ChannelConfiguration: { // ContactLensChannelConfiguration
+ * //             AnalyticsModes: [ // ContactLensAnalyticsModeList
+ * //               "STRING_VALUE",
+ * //             ],
+ * //           },
+ * //           RedactionConfiguration: { // ContactLensRedactionConfiguration
+ * //             Behavior: "STRING_VALUE",
+ * //             Policy: "STRING_VALUE",
+ * //             Entities: [ // ContactLensRedactionEntitiesList
+ * //               "STRING_VALUE",
+ * //             ],
+ * //             MaskMode: "STRING_VALUE",
+ * //           },
+ * //           SummaryConfiguration: { // ContactLensSummaryConfiguration
+ * //             SummaryModes: [ // ContactLensSummaryModeList
+ * //               "STRING_VALUE",
+ * //             ],
+ * //           },
+ * //           SentimentConfiguration: { // ContactLensSentimentConfiguration
+ * //             Behavior: "STRING_VALUE",
+ * //           },
+ * //         },
+ * //         ContactAnalysisReferenceState: { // ContactAnalysisReferenceState
+ * //           Status: "STRING_VALUE",
+ * //           StatusReason: "STRING_VALUE",
+ * //         },
+ * //       },
+ * //     },
+ * //     VoicemailInfo: { // VoicemailInfo
+ * //       NumberOfVoicemails: Number("int"),
  * //     },
  * //   },
  * // };

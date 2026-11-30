@@ -4,15 +4,19 @@ import type { DocumentType as __DocumentType } from "@smithy/types";
 import type {
   ActorTokenContentType,
   ApiKeyCredentialLocation,
+  AuthorizerType,
   ClientAuthenticationMethodType,
   ClusteringFrequency,
   ContentLevel,
   ContentType,
   CredentialProviderType,
   CredentialProviderVendorType,
+  ExceptionLevel,
   ExtractionType,
   FilterOperator,
+  GatewayProtocolType,
   GatewayRuleStatus,
+  GatewayStatus,
   HarnessBedrockApiFormat,
   HarnessEndpointStatus,
   HarnessHookFailureMode,
@@ -23,46 +27,1345 @@ import type {
   HarnessTruncationStrategy,
   KeyType,
   ListingMode,
+  MatchOperator,
   MemoryStatus,
   MemoryStrategyStatus,
   MemoryStrategyType,
   MemoryView,
   MetadataValueType,
   OAuthGrantType,
+  OnBehalfOfClientAuthenticationMethod,
   OnBehalfOfTokenExchangeGrantTypeType,
-  OnlineEvaluationConfigStatus,
-  OnlineEvaluationExecutionStatus,
   OverrideType,
   PassthroughProtocolType,
-  PaymentCredentialProviderVendorType,
-  PaymentManagerStatus,
-  PaymentsAuthorizerType,
+  PrincipalMatchOperator,
   RecordExpiryAction,
   RestApiMethod,
   ResultDestination,
+  SearchType,
   SecretSourceType,
   SigningAlgorithm,
   StaticQueryParameterConflictResolution,
   Status,
   TargetStatus,
   TargetType,
+  WafFailureMode,
 } from "./enums";
 import type {
   Action,
   AuthorizerConfiguration,
-  Condition,
+  CertificateConfiguration,
   ContainerConfiguration,
+  DomainOverride,
   FilesystemConfiguration,
+  GatewayInterceptorConfiguration,
+  GatewayPolicyEngineConfiguration,
   LifecycleConfiguration,
   NetworkConfiguration,
   PrivateEndpoint,
   PrivateEndpointOverride,
   Secret,
   SecretReference,
-  SystemManagedBlock,
   Unit,
   WorkloadIdentityDetails,
 } from "./models_0";
+
+/**
+ * <p>The session configuration for an MCP gateway. This structure defines settings that control session behavior.</p>
+ * @public
+ */
+export interface SessionConfiguration {
+  /**
+   * <p>The session timeout in seconds. After this timeout, the session expires and subsequent requests to this session will receive an error. The minimum value is 900 seconds (15 minutes), the maximum value is 28800 seconds (8 hours), and the default value is 3600 seconds (1 hour).</p>
+   * @public
+   */
+  sessionTimeoutInSeconds?: number | undefined;
+}
+
+/**
+ * <p>The streaming configuration for an MCP gateway. This structure defines settings that control response streaming behavior.</p>
+ * @public
+ */
+export interface StreamingConfiguration {
+  /**
+   * <p>Indicates whether response streaming is enabled for the gateway. When set to <code>true</code>, the gateway streams responses from targets back to the client.</p>
+   * @public
+   */
+  enableResponseStreaming?: boolean | undefined;
+}
+
+/**
+ * <p>The configuration for a Model Context Protocol (MCP) gateway. This structure defines how the gateway implements the MCP protocol.</p>
+ * @public
+ */
+export interface MCPGatewayConfiguration {
+  /**
+   * <p>The supported versions of the Model Context Protocol. This field specifies which versions of the protocol the gateway can use.</p>
+   * @public
+   */
+  supportedVersions?: string[] | undefined;
+
+  /**
+   * <p>The instructions for using the Model Context Protocol gateway. These instructions provide guidance on how to interact with the gateway.</p>
+   * @public
+   */
+  instructions?: string | undefined;
+
+  /**
+   * <p>The search type for the Model Context Protocol gateway. This field specifies how the gateway handles search operations.</p>
+   * @public
+   */
+  searchType?: SearchType | undefined;
+
+  /**
+   * <p>The session configuration for the MCP gateway. This configuration controls session behavior, including session timeout settings.</p>
+   * @public
+   */
+  sessionConfiguration?: SessionConfiguration | undefined;
+
+  /**
+   * <p>The streaming configuration for the MCP gateway. This configuration controls whether response streaming is enabled for the gateway.</p>
+   * @public
+   */
+  streamingConfiguration?: StreamingConfiguration | undefined;
+
+  /**
+   * <p>Specifies whether the gateway disables pagination for the Model Context Protocol (MCP) <code>tools/list</code> operation. When set to <code>true</code>, the gateway returns the complete list of tools in a single response without a pagination cursor. When set to <code>false</code> or omitted, the gateway returns tools in paginated responses. For information about changing this value on an existing gateway, see <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_UpdateGateway.html">UpdateGateway</a>.</p>
+   * @public
+   */
+  disableMcpListToolsPagination?: boolean | undefined;
+}
+
+/**
+ * <p>The configuration for a gateway protocol. This structure defines how the gateway communicates with external services.</p>
+ * @public
+ */
+export type GatewayProtocolConfiguration =
+  | GatewayProtocolConfiguration.McpMember
+  | GatewayProtocolConfiguration.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace GatewayProtocolConfiguration {
+  /**
+   * <p>The configuration for the Model Context Protocol (MCP). This protocol enables communication between Amazon Bedrock Agent and external tools.</p>
+   * @public
+   */
+  export interface McpMember {
+    mcp: MCPGatewayConfiguration;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    mcp?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    mcp: (value: MCPGatewayConfiguration) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * @public
+ */
+export interface CreateGatewayRequest {
+  /**
+   * <p>The name of the gateway. The name must be unique within your account.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The description of the gateway.</p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+   * @public
+   */
+  clientToken?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the gateway to access Amazon Web Services services.</p>
+   * @public
+   */
+  roleArn: string | undefined;
+
+  /**
+   * <p>The protocol type for the gateway.</p>
+   * @public
+   */
+  protocolType?: GatewayProtocolType | undefined;
+
+  /**
+   * <p>The configuration settings for the protocol specified in the <code>protocolType</code> parameter.</p>
+   * @public
+   */
+  protocolConfiguration?: GatewayProtocolConfiguration | undefined;
+
+  /**
+   * <p>The type of authorizer to use for the gateway.</p> <ul> <li> <p> <code>CUSTOM_JWT</code> - Authorize with a bearer token.</p> </li> <li> <p> <code>AWS_IAM</code> - Authorize with your Amazon Web Services IAM credentials.</p> </li> <li> <p> <code>NONE</code> - No authorization</p> </li> </ul>
+   * @public
+   */
+  authorizerType: AuthorizerType | undefined;
+
+  /**
+   * <p>The authorizer configuration for the gateway. Required if <code>authorizerType</code> is <code>CUSTOM_JWT</code>.</p>
+   * @public
+   */
+  authorizerConfiguration?: AuthorizerConfiguration | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt data associated with the gateway.</p>
+   * @public
+   */
+  kmsKeyArn?: string | undefined;
+
+  /**
+   * <p>A list of configuration settings for a gateway interceptor. Gateway interceptors allow custom code to be invoked during gateway invocations.</p>
+   * @public
+   */
+  interceptorConfigurations?: GatewayInterceptorConfiguration[] | undefined;
+
+  /**
+   * <p>The policy engine configuration for the gateway. A policy engine is a collection of policies that evaluates and authorizes agent tool calls. When associated with a gateway, the policy engine intercepts all agent requests and determines whether to allow or deny each action based on the defined policies.</p>
+   * @public
+   */
+  policyEngineConfiguration?: GatewayPolicyEngineConfiguration | undefined;
+
+  /**
+   * <p>The level of detail in error messages returned when invoking the gateway.</p> <ul> <li> <p>If the value is <code>DEBUG</code>, granular exception messages are returned to help a user debug the gateway.</p> </li> <li> <p>If the value is omitted, a generic error message is returned to the end user.</p> </li> </ul>
+   * @public
+   */
+  exceptionLevel?: ExceptionLevel | undefined;
+
+  /**
+   * <p>A map of key-value pairs to associate with the gateway as metadata tags.</p>
+   * @public
+   */
+  tags?: Record<string, string> | undefined;
+
+  /**
+   * <p>The public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header. Specify this when clients reach the gateway through your own proxy or custom domain.</p>
+   * @public
+   */
+  domainOverride?: DomainOverride | undefined;
+}
+
+/**
+ * <p>The Lambda configuration for custom transformations. This structure defines the Lambda function that the gateway invokes to transform data.</p>
+ * @public
+ */
+export interface LambdaTransformConfiguration {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Lambda function. This function is invoked by the gateway to transform data.</p>
+   * @public
+   */
+  arn?: string | undefined;
+}
+
+/**
+ * <p>The configuration for custom transformations applied to requests and responses through the gateway. This structure defines how the gateway transforms data.</p>
+ * @public
+ */
+export interface CustomTransformConfiguration {
+  /**
+   * <p>The Lambda configuration for custom transformations. This configuration defines how the gateway uses a Lambda function to transform data.</p>
+   * @public
+   */
+  lambda?: LambdaTransformConfiguration | undefined;
+}
+
+/**
+ * <p>The Amazon Web Services WAF configuration for the gateway. This configuration controls how the gateway behaves when the associated web ACL cannot be evaluated.</p>
+ * @public
+ */
+export interface WafConfiguration {
+  /**
+   * <p>The failure mode that determines how the gateway handles requests when Amazon Web Services WAF is unreachable or times out. Valid values include:</p> <ul> <li> <p> <code>FAIL_CLOSE</code> - The gateway blocks requests when Amazon Web Services WAF cannot be evaluated.</p> </li> <li> <p> <code>FAIL_OPEN</code> - The gateway allows requests when Amazon Web Services WAF cannot be evaluated.</p> </li> </ul>
+   * @public
+   */
+  failureMode?: WafFailureMode | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateGatewayResponse {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the created gateway.</p>
+   * @public
+   */
+  gatewayArn: string | undefined;
+
+  /**
+   * <p>The unique identifier of the created gateway.</p>
+   * @public
+   */
+  gatewayId: string | undefined;
+
+  /**
+   * <p>The URL endpoint for the created gateway.</p>
+   * @public
+   */
+  gatewayUrl?: string | undefined;
+
+  /**
+   * <p>The timestamp when the gateway was created.</p>
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * <p>The timestamp when the gateway was last updated.</p>
+   * @public
+   */
+  updatedAt: Date | undefined;
+
+  /**
+   * <p>The current status of the gateway.</p>
+   * @public
+   */
+  status: GatewayStatus | undefined;
+
+  /**
+   * <p>The reasons for the current status of the gateway.</p>
+   * @public
+   */
+  statusReasons?: string[] | undefined;
+
+  /**
+   * <p>The name of the gateway.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The description of the gateway.</p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM role associated with the gateway.</p>
+   * @public
+   */
+  roleArn?: string | undefined;
+
+  /**
+   * <p>The protocol type of the gateway.</p>
+   * @public
+   */
+  protocolType?: GatewayProtocolType | undefined;
+
+  /**
+   * <p>The configuration settings for the protocol used by the gateway.</p>
+   * @public
+   */
+  protocolConfiguration?: GatewayProtocolConfiguration | undefined;
+
+  /**
+   * <p>The type of authorizer used by the gateway.</p>
+   * @public
+   */
+  authorizerType: AuthorizerType | undefined;
+
+  /**
+   * <p>The authorizer configuration for the created gateway.</p>
+   * @public
+   */
+  authorizerConfiguration?: AuthorizerConfiguration | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt data associated with the gateway.</p>
+   * @public
+   */
+  kmsKeyArn?: string | undefined;
+
+  /**
+   * <p>The custom transformation configuration for the gateway. This configuration defines how the gateway transforms requests and responses.</p>
+   * @public
+   */
+  customTransformConfiguration?: CustomTransformConfiguration | undefined;
+
+  /**
+   * <p>The list of interceptor configurations for the created gateway.</p>
+   * @public
+   */
+  interceptorConfigurations?: GatewayInterceptorConfiguration[] | undefined;
+
+  /**
+   * <p>The policy engine configuration for the created gateway.</p>
+   * @public
+   */
+  policyEngineConfiguration?: GatewayPolicyEngineConfiguration | undefined;
+
+  /**
+   * <p>The workload identity details for the created gateway.</p>
+   * @public
+   */
+  workloadIdentityDetails?: WorkloadIdentityDetails | undefined;
+
+  /**
+   * <p>The level of detail in error messages returned when invoking the gateway.</p> <ul> <li> <p>If the value is <code>DEBUG</code>, granular exception messages are returned to help a user debug the gateway.</p> </li> <li> <p>If the value is omitted, a generic error message is returned to the end user.</p> </li> </ul>
+   * @public
+   */
+  exceptionLevel?: ExceptionLevel | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Amazon Web Services WAF web ACL associated with the gateway.</p>
+   * @public
+   */
+  webAclArn?: string | undefined;
+
+  /**
+   * <p>The Amazon Web Services WAF configuration for the gateway.</p>
+   * @public
+   */
+  wafConfiguration?: WafConfiguration | undefined;
+
+  /**
+   * <p>The public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header.</p>
+   * @public
+   */
+  domainOverride?: DomainOverride | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteGatewayRequest {
+  /**
+   * <p>The identifier of the gateway to delete.</p>
+   * @public
+   */
+  gatewayIdentifier: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteGatewayResponse {
+  /**
+   * <p>The unique identifier of the deleted gateway.</p>
+   * @public
+   */
+  gatewayId: string | undefined;
+
+  /**
+   * <p>The current status of the gateway deletion.</p>
+   * @public
+   */
+  status: GatewayStatus | undefined;
+
+  /**
+   * <p>The reasons for the current status of the gateway deletion.</p>
+   * @public
+   */
+  statusReasons?: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetGatewayRequest {
+  /**
+   * <p>The identifier of the gateway to retrieve.</p>
+   * @public
+   */
+  gatewayIdentifier: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetGatewayResponse {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the gateway.</p>
+   * @public
+   */
+  gatewayArn: string | undefined;
+
+  /**
+   * <p>The unique identifier of the gateway.</p>
+   * @public
+   */
+  gatewayId: string | undefined;
+
+  /**
+   * <p>An endpoint for invoking gateway.</p>
+   * @public
+   */
+  gatewayUrl?: string | undefined;
+
+  /**
+   * <p>The timestamp when the gateway was created.</p>
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * <p>The timestamp when the gateway was last updated.</p>
+   * @public
+   */
+  updatedAt: Date | undefined;
+
+  /**
+   * <p>The current status of the gateway.</p>
+   * @public
+   */
+  status: GatewayStatus | undefined;
+
+  /**
+   * <p>The reasons for the current status of the gateway.</p>
+   * @public
+   */
+  statusReasons?: string[] | undefined;
+
+  /**
+   * <p>The name of the gateway.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The description of the gateway.</p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p>The IAM role ARN that provides permissions for the gateway.</p>
+   * @public
+   */
+  roleArn?: string | undefined;
+
+  /**
+   * <p>Protocol applied to a gateway.</p>
+   * @public
+   */
+  protocolType?: GatewayProtocolType | undefined;
+
+  /**
+   * <p>The configuration for a gateway protocol. This structure defines how the gateway communicates with external services.</p>
+   * @public
+   */
+  protocolConfiguration?: GatewayProtocolConfiguration | undefined;
+
+  /**
+   * <p>Authorizer type for the gateway.</p>
+   * @public
+   */
+  authorizerType: AuthorizerType | undefined;
+
+  /**
+   * <p>The authorizer configuration for the gateway.</p>
+   * @public
+   */
+  authorizerConfiguration?: AuthorizerConfiguration | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the gateway.</p>
+   * @public
+   */
+  kmsKeyArn?: string | undefined;
+
+  /**
+   * <p>The custom transformation configuration for the gateway. This configuration defines how the gateway transforms requests and responses.</p>
+   * @public
+   */
+  customTransformConfiguration?: CustomTransformConfiguration | undefined;
+
+  /**
+   * <p>The interceptors configured on the gateway.</p>
+   * @public
+   */
+  interceptorConfigurations?: GatewayInterceptorConfiguration[] | undefined;
+
+  /**
+   * <p>The policy engine configuration for the gateway.</p>
+   * @public
+   */
+  policyEngineConfiguration?: GatewayPolicyEngineConfiguration | undefined;
+
+  /**
+   * <p>The workload identity details for the gateway.</p>
+   * @public
+   */
+  workloadIdentityDetails?: WorkloadIdentityDetails | undefined;
+
+  /**
+   * <p>The level of detail in error messages returned when invoking the gateway.</p> <ul> <li> <p>If the value is <code>DEBUG</code>, granular exception messages are returned to help a user debug the gateway.</p> </li> <li> <p>If the value is omitted, a generic error message is returned to the end user.</p> </li> </ul>
+   * @public
+   */
+  exceptionLevel?: ExceptionLevel | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Amazon Web Services WAF web ACL associated with the gateway.</p>
+   * @public
+   */
+  webAclArn?: string | undefined;
+
+  /**
+   * <p>The Amazon Web Services WAF configuration for the gateway.</p>
+   * @public
+   */
+  wafConfiguration?: WafConfiguration | undefined;
+
+  /**
+   * <p>The public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header.</p>
+   * @public
+   */
+  domainOverride?: DomainOverride | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListGatewaysRequest {
+  /**
+   * <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+   * @public
+   */
+  maxResults?: number | undefined;
+
+  /**
+   * <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+   * @public
+   */
+  nextToken?: string | undefined;
+}
+
+/**
+ * <p>Contains summary information about a gateway.</p>
+ * @public
+ */
+export interface GatewaySummary {
+  /**
+   * <p>The unique identifier of the gateway.</p>
+   * @public
+   */
+  gatewayId: string | undefined;
+
+  /**
+   * <p>The name of the gateway.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The current status of the gateway.</p>
+   * @public
+   */
+  status: GatewayStatus | undefined;
+
+  /**
+   * <p>The description of the gateway.</p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p>The timestamp when the gateway was created.</p>
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * <p>The timestamp when the gateway was last updated.</p>
+   * @public
+   */
+  updatedAt: Date | undefined;
+
+  /**
+   * <p>The type of authorizer used by the gateway.</p>
+   * @public
+   */
+  authorizerType: AuthorizerType | undefined;
+
+  /**
+   * <p>The protocol type used by the gateway.</p>
+   * @public
+   */
+  protocolType?: GatewayProtocolType | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListGatewaysResponse {
+  /**
+   * <p>The list of gateway summaries.</p>
+   * @public
+   */
+  items: GatewaySummary[] | undefined;
+
+  /**
+   * <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, use this token when making another request in the <code>nextToken</code> field to return the next batch of results.</p>
+   * @public
+   */
+  nextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateGatewayRequest {
+  /**
+   * <p>The identifier of the gateway to update.</p>
+   * @public
+   */
+  gatewayIdentifier: string | undefined;
+
+  /**
+   * <p>The name of the gateway. This name must be the same as the one when the gateway was created.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The updated description for the gateway.</p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p>The updated IAM role ARN that provides permissions for the gateway.</p>
+   * @public
+   */
+  roleArn: string | undefined;
+
+  /**
+   * <p>The updated protocol type for the gateway.</p>
+   * @public
+   */
+  protocolType?: GatewayProtocolType | undefined;
+
+  /**
+   * <p>The configuration for a gateway protocol. This structure defines how the gateway communicates with external services.</p>
+   * @public
+   */
+  protocolConfiguration?: GatewayProtocolConfiguration | undefined;
+
+  /**
+   * <p>The updated authorizer type for the gateway.</p>
+   * @public
+   */
+  authorizerType: AuthorizerType | undefined;
+
+  /**
+   * <p>The updated authorizer configuration for the gateway.</p>
+   * @public
+   */
+  authorizerConfiguration?: AuthorizerConfiguration | undefined;
+
+  /**
+   * <p>The updated ARN of the KMS key used to encrypt the gateway.</p>
+   * @public
+   */
+  kmsKeyArn?: string | undefined;
+
+  /**
+   * <p>The updated custom transformation configuration for the gateway. This configuration defines how the gateway transforms requests and responses.</p>
+   * @public
+   */
+  customTransformConfiguration?: CustomTransformConfiguration | undefined;
+
+  /**
+   * <p>The updated interceptor configurations for the gateway.</p>
+   * @public
+   */
+  interceptorConfigurations?: GatewayInterceptorConfiguration[] | undefined;
+
+  /**
+   * <p>The updated policy engine configuration for the gateway. A policy engine is a collection of policies that evaluates and authorizes agent tool calls. When associated with a gateway, the policy engine intercepts all agent requests and determines whether to allow or deny each action based on the defined policies.</p>
+   * @public
+   */
+  policyEngineConfiguration?: GatewayPolicyEngineConfiguration | undefined;
+
+  /**
+   * <p>The level of detail in error messages returned when invoking the gateway.</p> <ul> <li> <p>If the value is <code>DEBUG</code>, granular exception messages are returned to help a user debug the gateway.</p> </li> <li> <p>If the value is omitted, a generic error message is returned to the end user.</p> </li> </ul>
+   * @public
+   */
+  exceptionLevel?: ExceptionLevel | undefined;
+
+  /**
+   * <p>The updated Amazon Web Services WAF configuration for the gateway.</p>
+   * @public
+   */
+  wafConfiguration?: WafConfiguration | undefined;
+
+  /**
+   * <p>The updated public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header. Specify this when clients reach the gateway through your own proxy or custom domain.</p>
+   * @public
+   */
+  domainOverride?: DomainOverride | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateGatewayResponse {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the updated gateway.</p>
+   * @public
+   */
+  gatewayArn: string | undefined;
+
+  /**
+   * <p>The unique identifier of the updated gateway.</p>
+   * @public
+   */
+  gatewayId: string | undefined;
+
+  /**
+   * <p>An endpoint for invoking the updated gateway.</p>
+   * @public
+   */
+  gatewayUrl?: string | undefined;
+
+  /**
+   * <p>The timestamp when the gateway was created.</p>
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * <p>The timestamp when the gateway was last updated.</p>
+   * @public
+   */
+  updatedAt: Date | undefined;
+
+  /**
+   * <p>The current status of the updated gateway.</p>
+   * @public
+   */
+  status: GatewayStatus | undefined;
+
+  /**
+   * <p>The reasons for the current status of the updated gateway.</p>
+   * @public
+   */
+  statusReasons?: string[] | undefined;
+
+  /**
+   * <p>The name of the gateway.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The updated description of the gateway.</p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p>The updated IAM role ARN that provides permissions for the gateway.</p>
+   * @public
+   */
+  roleArn?: string | undefined;
+
+  /**
+   * <p>The updated protocol type for the gateway.</p>
+   * @public
+   */
+  protocolType?: GatewayProtocolType | undefined;
+
+  /**
+   * <p>The configuration for a gateway protocol. This structure defines how the gateway communicates with external services.</p>
+   * @public
+   */
+  protocolConfiguration?: GatewayProtocolConfiguration | undefined;
+
+  /**
+   * <p>The updated authorizer type for the gateway.</p>
+   * @public
+   */
+  authorizerType: AuthorizerType | undefined;
+
+  /**
+   * <p>The updated authorizer configuration for the gateway.</p>
+   * @public
+   */
+  authorizerConfiguration?: AuthorizerConfiguration | undefined;
+
+  /**
+   * <p>The updated ARN of the KMS key used to encrypt the gateway.</p>
+   * @public
+   */
+  kmsKeyArn?: string | undefined;
+
+  /**
+   * <p>The custom transformation configuration for the gateway. This configuration defines how the gateway transforms requests and responses.</p>
+   * @public
+   */
+  customTransformConfiguration?: CustomTransformConfiguration | undefined;
+
+  /**
+   * <p>The updated interceptor configurations for the gateway.</p>
+   * @public
+   */
+  interceptorConfigurations?: GatewayInterceptorConfiguration[] | undefined;
+
+  /**
+   * <p>The updated policy engine configuration for the gateway.</p>
+   * @public
+   */
+  policyEngineConfiguration?: GatewayPolicyEngineConfiguration | undefined;
+
+  /**
+   * <p>The workload identity details for the updated gateway.</p>
+   * @public
+   */
+  workloadIdentityDetails?: WorkloadIdentityDetails | undefined;
+
+  /**
+   * <p>The level of detail in error messages returned when invoking the gateway.</p> <ul> <li> <p>If the value is <code>DEBUG</code>, granular exception messages are returned to help a user debug the gateway.</p> </li> <li> <p>If the value is omitted, a generic error message is returned to the end user.</p> </li> </ul>
+   * @public
+   */
+  exceptionLevel?: ExceptionLevel | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Amazon Web Services WAF web ACL associated with the gateway.</p>
+   * @public
+   */
+  webAclArn?: string | undefined;
+
+  /**
+   * <p>The Amazon Web Services WAF configuration for the gateway.</p>
+   * @public
+   */
+  wafConfiguration?: WafConfiguration | undefined;
+
+  /**
+   * <p>The public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header.</p>
+   * @public
+   */
+  domainOverride?: DomainOverride | undefined;
+}
+
+/**
+ * <p>A model ID or pattern to match against the requested model, and the operator to use for the comparison.</p>
+ * @public
+ */
+export interface MatchModelEntry {
+  /**
+   * <p>The model ID or pattern to match. With the <code>StringLike</code> operator, you can use <code>*</code> and <code>?</code> as wildcards, for example <code>anthropic.claude-*</code>.</p>
+   * @public
+   */
+  value: string | undefined;
+
+  /**
+   * <p>The operator to use when comparing the requested model to the value:</p> <ul> <li> <p> <code>StringEquals</code> – Requires an exact match.</p> </li> <li> <p> <code>StringLike</code> – Supports wildcard patterns using <code>*</code> and <code>?</code>. This is the default.</p> </li> </ul>
+   * @public
+   */
+  operator?: MatchOperator | undefined;
+}
+
+/**
+ * <p>A condition that matches inference requests based on the requested model.</p>
+ * @public
+ */
+export interface MatchModels {
+  /**
+   * <p>A list of model entries. The condition is met if the requested model matches any of the entries.</p>
+   * @public
+   */
+  anyOf: MatchModelEntry[] | undefined;
+}
+
+/**
+ * <p>A condition that matches requests based on the request path.</p>
+ * @public
+ */
+export interface MatchPaths {
+  /**
+   * <p>A list of path patterns. The condition is met if the request path matches any of the patterns.</p>
+   * @public
+   */
+  anyOf: string[] | undefined;
+}
+
+/**
+ * <p>An IAM principal specification for rule matching.</p>
+ * @public
+ */
+export interface IamPrincipal {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM principal. Supports user, role, and assumed-role ARNs. Wildcards can be used with the <code>StringLike</code> operator.</p>
+   * @public
+   */
+  arn: string | undefined;
+
+  /**
+   * <p>The match operator. <code>StringEquals</code> requires an exact match. <code>StringLike</code> supports wildcard patterns using <code>*</code> and <code>?</code>.</p>
+   * @public
+   */
+  operator?: PrincipalMatchOperator | undefined;
+}
+
+/**
+ * <p>Union for principal matching. Currently supports IAM principal ARN glob matching.</p>
+ * @public
+ */
+export type MatchPrincipalEntry =
+  | MatchPrincipalEntry.IamPrincipalMember
+  | MatchPrincipalEntry.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace MatchPrincipalEntry {
+  /**
+   * <p>An IAM principal to match against, specified by ARN.</p>
+   * @public
+   */
+  export interface IamPrincipalMember {
+    iamPrincipal: IamPrincipal;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    iamPrincipal?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    iamPrincipal: (value: IamPrincipal) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>A condition that matches requests based on the caller's identity.</p>
+ * @public
+ */
+export interface MatchPrincipals {
+  /**
+   * <p>A list of principal entries. The condition is met if any of the entries match the caller's identity.</p>
+   * @public
+   */
+  anyOf: MatchPrincipalEntry[] | undefined;
+}
+
+/**
+ * <p>A condition that determines when a gateway rule applies. Conditions can match on principals, request paths, or the requested model.</p>
+ * @public
+ */
+export type Condition =
+  | Condition.MatchModelsMember
+  | Condition.MatchPathsMember
+  | Condition.MatchPrincipalsMember
+  | Condition.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace Condition {
+  /**
+   * <p>A condition that matches on the identity of the caller making the request.</p>
+   * @public
+   */
+  export interface MatchPrincipalsMember {
+    matchPrincipals: MatchPrincipals;
+    matchPaths?: never;
+    matchModels?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>A condition that matches on the request path.</p>
+   * @public
+   */
+  export interface MatchPathsMember {
+    matchPrincipals?: never;
+    matchPaths: MatchPaths;
+    matchModels?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>A condition that matches on the model requested in an inference request.</p>
+   * @public
+   */
+  export interface MatchModelsMember {
+    matchPrincipals?: never;
+    matchPaths?: never;
+    matchModels: MatchModels;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    matchPrincipals?: never;
+    matchPaths?: never;
+    matchModels?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    matchPrincipals: (value: MatchPrincipals) => T;
+    matchPaths: (value: MatchPaths) => T;
+    matchModels: (value: MatchModels) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * @public
+ */
+export interface CreateGatewayRuleRequest {
+  /**
+   * <p>The identifier of the gateway to create a rule for.</p>
+   * @public
+   */
+  gatewayIdentifier: string | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+   * @public
+   */
+  clientToken?: string | undefined;
+
+  /**
+   * <p>The priority of the rule. Rules are evaluated in order of priority, with lower numbers evaluated first. Must be between 1 and 1,000,000.</p>
+   * @public
+   */
+  priority: number | undefined;
+
+  /**
+   * <p>The conditions that must be met for the rule to apply. Conditions can match on principals (IAM ARNs) or request paths.</p>
+   * @public
+   */
+  conditions?: Condition[] | undefined;
+
+  /**
+   * <p>The actions to take when the rule conditions are met. Actions can route to a specific target or apply a configuration bundle override.</p>
+   * @public
+   */
+  actions: Action[] | undefined;
+
+  /**
+   * <p>The description of the gateway rule.</p>
+   * @public
+   */
+  description?: string | undefined;
+}
+
+/**
+ * <p>System-managed metadata for rules created by automated processes such as A/B tests.</p>
+ * @public
+ */
+export interface SystemManagedBlock {
+  /**
+   * <p>The identifier of the system or process that manages this rule.</p>
+   * @public
+   */
+  managedBy: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateGatewayRuleResponse {
+  /**
+   * <p>The unique identifier of the gateway rule.</p>
+   * @public
+   */
+  ruleId: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the gateway that the rule belongs to.</p>
+   * @public
+   */
+  gatewayArn: string | undefined;
+
+  /**
+   * <p>The priority of the rule. Rules are evaluated in order of priority, with lower numbers evaluated first.</p>
+   * @public
+   */
+  priority: number | undefined;
+
+  /**
+   * <p>The conditions that must be met for the rule to apply.</p>
+   * @public
+   */
+  conditions?: Condition[] | undefined;
+
+  /**
+   * <p>The actions to take when the rule conditions are met.</p>
+   * @public
+   */
+  actions: Action[] | undefined;
+
+  /**
+   * <p>The description of the gateway rule.</p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p>The timestamp when the rule was created.</p>
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * <p>The current status of the rule.</p>
+   * @public
+   */
+  status: GatewayRuleStatus | undefined;
+
+  /**
+   * <p>System-managed metadata for rules created by automated processes.</p>
+   * @public
+   */
+  system?: SystemManagedBlock | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteGatewayRuleRequest {
+  /**
+   * <p>The identifier of the gateway containing the rule.</p>
+   * @public
+   */
+  gatewayIdentifier: string | undefined;
+
+  /**
+   * <p>The unique identifier of the rule to delete.</p>
+   * @public
+   */
+  ruleId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteGatewayRuleResponse {
+  /**
+   * <p>The unique identifier of the deleted rule.</p>
+   * @public
+   */
+  ruleId: string | undefined;
+
+  /**
+   * <p>The status of the rule deletion operation.</p>
+   * @public
+   */
+  status: GatewayRuleStatus | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetGatewayRuleRequest {
+  /**
+   * <p>The identifier of the gateway containing the rule.</p>
+   * @public
+   */
+  gatewayIdentifier: string | undefined;
+
+  /**
+   * <p>The unique identifier of the rule to retrieve.</p>
+   * @public
+   */
+  ruleId: string | undefined;
+}
+
+/**
+ * Create response excludes updatedAt (redundant on create).
+ * Get/Update responses include it via their own output structures.
+ * @public
+ */
+export interface GetGatewayRuleResponse {
+  /**
+   * <p>The unique identifier of the gateway rule.</p>
+   * @public
+   */
+  ruleId: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the gateway that the rule belongs to.</p>
+   * @public
+   */
+  gatewayArn: string | undefined;
+
+  /**
+   * <p>The priority of the rule. Rules are evaluated in order of priority, with lower numbers evaluated first.</p>
+   * @public
+   */
+  priority: number | undefined;
+
+  /**
+   * <p>The conditions that must be met for the rule to apply.</p>
+   * @public
+   */
+  conditions?: Condition[] | undefined;
+
+  /**
+   * <p>The actions to take when the rule conditions are met.</p>
+   * @public
+   */
+  actions: Action[] | undefined;
+
+  /**
+   * <p>The description of the gateway rule.</p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p>The timestamp when the rule was created.</p>
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * <p>The current status of the rule.</p>
+   * @public
+   */
+  status: GatewayRuleStatus | undefined;
+
+  /**
+   * <p>System-managed metadata for rules created by automated processes.</p>
+   * @public
+   */
+  system?: SystemManagedBlock | undefined;
+
+  /**
+   * <p>The timestamp when the rule was last updated.</p>
+   * @public
+   */
+  updatedAt?: Date | undefined;
+}
 
 /**
  * @public
@@ -276,89 +1579,6 @@ export interface UpdateGatewayRuleResponse {
    * @public
    */
   updatedAt?: Date | undefined;
-}
-
-/**
- * <p>A reference to a PEM-encoded private CA certificate stored as an Amazon S3 object.</p>
- * @public
- */
-export interface S3CertificateConfiguration {
-  /**
-   * <p>The URI of the Amazon S3 object that contains the PEM-encoded certificate.</p>
-   * @public
-   */
-  uri: string | undefined;
-
-  /**
-   * <p>The account ID of the Amazon S3 bucket owner. This ID is used for cross-account access to the bucket.</p>
-   * @public
-   */
-  bucketOwnerAccountId?: string | undefined;
-}
-
-/**
- * <p>A reference to a PEM-encoded private CA certificate stored in an Amazon Web Services Secrets Manager secret.</p>
- * @public
- */
-export interface SecretsManagerCertificateConfiguration {
-  /**
-   * <p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that contains the PEM-encoded certificate.</p>
-   * @public
-   */
-  secretArn: string | undefined;
-}
-
-/**
- * <p>A reference to a private certificate authority (CA) certificate that the gateway uses to verify TLS connections to the target endpoint. Use this when the target presents a certificate issued by a private CA that is not trusted by default. Specify exactly one certificate source. The configuration is a reference only and never contains the certificate content.</p>
- * @public
- */
-export type CertificateConfiguration =
-  | CertificateConfiguration.S3Member
-  | CertificateConfiguration.SecretsManagerMember
-  | CertificateConfiguration.$UnknownMember;
-
-/**
- * @public
- */
-export namespace CertificateConfiguration {
-  /**
-   * <p>The Amazon S3 location of the PEM-encoded private CA certificate.</p>
-   * @public
-   */
-  export interface S3Member {
-    s3: S3CertificateConfiguration;
-    secretsManager?: never;
-    $unknown?: never;
-  }
-
-  /**
-   * <p>The Amazon Web Services Secrets Manager location of the PEM-encoded private CA certificate.</p>
-   * @public
-   */
-  export interface SecretsManagerMember {
-    s3?: never;
-    secretsManager: SecretsManagerCertificateConfiguration;
-    $unknown?: never;
-  }
-
-  /**
-   * @public
-   */
-  export interface $UnknownMember {
-    s3?: never;
-    secretsManager?: never;
-    $unknown: [string, any];
-  }
-
-  /**
-   * @deprecated unused in schema-serde mode.
-   *
-   */
-  export interface Visitor<T> {
-    s3: (value: S3CertificateConfiguration) => T;
-    secretsManager: (value: SecretsManagerCertificateConfiguration) => T;
-    _: (name: string, value: any) => T;
-  }
 }
 
 /**
@@ -1889,7 +3109,7 @@ export interface UpdateHarnessEndpointResponse {
  */
 export interface HarnessAgentCoreRuntimeEnvironmentRequest {
   /**
-   * <p>LifecycleConfiguration lets you manage the lifecycle of runtime sessions and resources in AgentCore Runtime. This configuration helps optimize resource utilization by automatically cleaning up idle sessions and preventing long-running instances from consuming resources indefinitely.</p>
+   * <p>The lifecycle configuration for the harness's runtime environment. For a harness, <code>idleRuntimeSessionTimeout</code> and <code>maxLifetime</code> each accept a value between 60 and 28800 seconds (8 hours), and <code>idleRuntimeSessionTimeout</code> must be less than or equal to <code>maxLifetime</code>. Values above 28800 seconds are rejected with a <code>ValidationException</code>.</p>
    * @public
    */
   lifecycleConfiguration?: LifecycleConfiguration | undefined;
@@ -3021,6 +4241,59 @@ export interface HarnessInlineFunctionConfig {
 }
 
 /**
+ * <p>Authentication method for calling a remote MCP server.</p>
+ * @public
+ */
+export type HarnessRemoteMcpOutboundAuth =
+  | HarnessRemoteMcpOutboundAuth.AwsIamMember
+  | HarnessRemoteMcpOutboundAuth.NoneMember
+  | HarnessRemoteMcpOutboundAuth.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace HarnessRemoteMcpOutboundAuth {
+  /**
+   * <p>Sign requests to the remote MCP server with Signature Version 4 (SigV4) using the harness execution role. If you don't specify a Region, the harness Region is used.</p>
+   * @public
+   */
+  export interface AwsIamMember {
+    awsIam: IamCredentialProvider;
+    none?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>No authentication.</p>
+   * @public
+   */
+  export interface NoneMember {
+    awsIam?: never;
+    none: Unit;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    awsIam?: never;
+    none?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    awsIam: (value: IamCredentialProvider) => T;
+    none: (value: Unit) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
  * <p>Configuration for connecting to a remote MCP server.</p>
  * @public
  */
@@ -3036,6 +4309,12 @@ export interface HarnessRemoteMcpConfig {
    * @public
    */
   headers?: Record<string, string> | undefined;
+
+  /**
+   * <p>How the harness authenticates to this MCP server. Defaults to no authentication.</p>
+   * @public
+   */
+  outboundAuth?: HarnessRemoteMcpOutboundAuth | undefined;
 }
 
 /**
@@ -3419,7 +4698,7 @@ export interface HarnessAgentCoreRuntimeEnvironment {
   agentRuntimeId: string | undefined;
 
   /**
-   * <p>LifecycleConfiguration lets you manage the lifecycle of runtime sessions and resources in AgentCore Runtime. This configuration helps optimize resource utilization by automatically cleaning up idle sessions and preventing long-running instances from consuming resources indefinitely.</p>
+   * <p>The lifecycle configuration for the harness's runtime environment. For a harness, <code>idleRuntimeSessionTimeout</code> and <code>maxLifetime</code> each accept a value between 60 and 28800 seconds (8 hours), and <code>idleRuntimeSessionTimeout</code> must be less than or equal to <code>maxLifetime</code>.</p>
    * @public
    */
   lifecycleConfiguration: LifecycleConfiguration | undefined;
@@ -5363,7 +6642,7 @@ export interface CreateMemoryInput {
   memoryExecutionRoleArn?: string | undefined;
 
   /**
-   * <p>The duration after which memory events expire. Specified as an ISO 8601 duration.</p>
+   * <p>The number of days after which memory events expire, between 7 and 3650 days.</p>
    * @public
    */
   eventExpiryDuration: number | undefined;
@@ -6936,7 +8215,7 @@ export interface UpdateMemoryInput {
   description?: string | undefined;
 
   /**
-   * <p>The number of days after which memory events will expire, between 7 and 365 days.</p>
+   * <p>The number of days after which memory events expire, between 7 and 3650 days.</p>
    * @public
    */
   eventExpiryDuration?: number | undefined;
@@ -7103,6 +8382,18 @@ export namespace Oauth2Discovery {
 }
 
 /**
+ * <p>Specifies the client authentication method to use for the on-behalf-of token exchange.</p>
+ * @public
+ */
+export interface OnBehalfOfAuthenticationConfig {
+  /**
+   * <p>The client authentication method to use during the on-behalf-of token exchange. The <code>NO_CLIENT</code> option omits the <code>clientId</code> and <code>clientSecret</code> during the on-behalf-of token exchange with the identity provider.</p>
+   * @public
+   */
+  clientAuthenticationMethod: OnBehalfOfClientAuthenticationMethod | undefined;
+}
+
+/**
  * <p>Configuration for RFC 8693 token exchange.</p>
  * @public
  */
@@ -7136,6 +8427,12 @@ export interface OnBehalfOfTokenExchangeConfigType {
    * @public
    */
   tokenExchangeGrantTypeConfig?: TokenExchangeGrantTypeConfigType | undefined;
+
+  /**
+   * <p>Specify the client authentication configuration to use for the on-behalf-of token exchange. With this configuration, you override the provider level client authentication method for the on-behalf-of exchange with the identity provider. If you don't specify this configuration, we use the provider level client authentication method.</p>
+   * @public
+   */
+  onBehalfOfAuthenticationConfig?: OnBehalfOfAuthenticationConfig | undefined;
 }
 
 /**
@@ -7283,6 +8580,12 @@ export interface CustomOauth2ProviderConfigInput {
    * @public
    */
   privateEndpointOverrides?: PrivateEndpointOverride[] | undefined;
+
+  /**
+   * <p>The private certificate authority (CA) configurations for the identity provider. Use this to have AgentCore Identity trust a private CA when establishing TLS connections to identity provider endpoints. You can specify only one certificate authority configuration in this list. Provide the certificate by reference to an Amazon S3 object or an Amazon Web Services Secrets Manager secret. You can use this only together with <code>privateEndpoint</code>.</p>
+   * @public
+   */
+  certificateConfigurations?: CertificateConfiguration[] | undefined;
 }
 
 /**
@@ -7813,6 +9116,12 @@ export interface CustomOauth2ProviderConfigOutput {
    * @public
    */
   privateEndpointOverrides?: PrivateEndpointOverride[] | undefined;
+
+  /**
+   * <p>The private certificate authority (CA) configurations for the identity provider. Use this to have AgentCore Identity trust a private CA when establishing TLS connections to identity provider endpoints. You can specify only one certificate authority configuration in this list. Provide the certificate by reference to an Amazon S3 object or an Amazon Web Services Secrets Manager secret. You can use this only together with <code>privateEndpoint</code>.</p>
+   * @public
+   */
+  certificateConfigurations?: CertificateConfiguration[] | undefined;
 
   /**
    * <p>The configuration for private_key_jwt client authentication used by this OAuth2 credential provider.</p>
@@ -8853,1149 +10162,4 @@ export interface CreateOnlineEvaluationConfigRequest {
    * @public
    */
   tags?: Record<string, string> | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateOnlineEvaluationConfigResponse {
-  /**
-   * <p> The Amazon Resource Name (ARN) of the created online evaluation configuration. </p>
-   * @public
-   */
-  onlineEvaluationConfigArn: string | undefined;
-
-  /**
-   * <p> The unique identifier of the created online evaluation configuration. </p>
-   * @public
-   */
-  onlineEvaluationConfigId: string | undefined;
-
-  /**
-   * <p> The timestamp when the online evaluation configuration was created. </p>
-   * @public
-   */
-  createdAt: Date | undefined;
-
-  /**
-   * <p> The configuration that specifies where evaluation results should be written for monitoring and analysis. </p>
-   * @public
-   */
-  outputConfig?: OutputConfig | undefined;
-
-  /**
-   * <p> The status of the online evaluation configuration. </p>
-   * @public
-   */
-  status: OnlineEvaluationConfigStatus | undefined;
-
-  /**
-   * <p> The execution status indicating whether the online evaluation is currently running. </p>
-   * @public
-   */
-  executionStatus: OnlineEvaluationExecutionStatus | undefined;
-
-  /**
-   * <p> The reason for failure if the online evaluation configuration creation or execution failed. </p>
-   * @public
-   */
-  failureReason?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteOnlineEvaluationConfigRequest {
-  /**
-   * <p> The unique identifier of the online evaluation configuration to delete. </p>
-   * @public
-   */
-  onlineEvaluationConfigId: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteOnlineEvaluationConfigResponse {
-  /**
-   * <p> The Amazon Resource Name (ARN) of the deleted online evaluation configuration. </p>
-   * @public
-   */
-  onlineEvaluationConfigArn: string | undefined;
-
-  /**
-   * <p> The unique identifier of the deleted online evaluation configuration. </p>
-   * @public
-   */
-  onlineEvaluationConfigId: string | undefined;
-
-  /**
-   * <p> The status of the online evaluation configuration deletion operation. </p>
-   * @public
-   */
-  status: OnlineEvaluationConfigStatus | undefined;
-}
-
-/**
- * @public
- */
-export interface GetOnlineEvaluationConfigRequest {
-  /**
-   * <p> The unique identifier of the online evaluation configuration to retrieve. </p>
-   * @public
-   */
-  onlineEvaluationConfigId: string | undefined;
-}
-
-/**
- * @public
- */
-export interface GetOnlineEvaluationConfigResponse {
-  /**
-   * <p> The Amazon Resource Name (ARN) of the online evaluation configuration. </p>
-   * @public
-   */
-  onlineEvaluationConfigArn: string | undefined;
-
-  /**
-   * <p> The unique identifier of the online evaluation configuration. </p>
-   * @public
-   */
-  onlineEvaluationConfigId: string | undefined;
-
-  /**
-   * <p> The name of the online evaluation configuration. </p>
-   * @public
-   */
-  onlineEvaluationConfigName: string | undefined;
-
-  /**
-   * <p> The description of the online evaluation configuration. </p>
-   * @public
-   */
-  description?: string | undefined;
-
-  /**
-   * <p> The evaluation rule containing sampling configuration, filters, and session settings. </p>
-   * @public
-   */
-  rule: Rule | undefined;
-
-  /**
-   * <p> The data source configuration specifying CloudWatch log groups and service names to monitor. </p>
-   * @public
-   */
-  dataSourceConfig: DataSourceConfig | undefined;
-
-  /**
-   * <p> The list of evaluators applied during online evaluation. </p>
-   * @public
-   */
-  evaluators?: EvaluatorReference[] | undefined;
-
-  /**
-   * <p>The list of insight types configured for this evaluation.</p>
-   * @public
-   */
-  insights?: Insight[] | undefined;
-
-  /**
-   * <p>The clustering configuration for periodic batch evaluation.</p>
-   * @public
-   */
-  clusteringConfig?: ClusteringConfig | undefined;
-
-  /**
-   * <p> The output configuration specifying where evaluation results are written. </p>
-   * @public
-   */
-  outputConfig?: OutputConfig | undefined;
-
-  /**
-   * <p> The Amazon Resource Name (ARN) of the IAM role used for evaluation execution. </p>
-   * @public
-   */
-  evaluationExecutionRoleArn?: string | undefined;
-
-  /**
-   * <p> The status of the online evaluation configuration. </p>
-   * @public
-   */
-  status: OnlineEvaluationConfigStatus | undefined;
-
-  /**
-   * <p> The execution status indicating whether the online evaluation is currently running. </p>
-   * @public
-   */
-  executionStatus: OnlineEvaluationExecutionStatus | undefined;
-
-  /**
-   * <p> The timestamp when the online evaluation configuration was created. </p>
-   * @public
-   */
-  createdAt: Date | undefined;
-
-  /**
-   * <p> The timestamp when the online evaluation configuration was last updated. </p>
-   * @public
-   */
-  updatedAt: Date | undefined;
-
-  /**
-   * <p> The reason for failure if the online evaluation configuration execution failed. </p>
-   * @public
-   */
-  failureReason?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListOnlineEvaluationConfigsRequest {
-  /**
-   * <p> The pagination token from a previous request to retrieve the next page of results. </p>
-   * @public
-   */
-  nextToken?: string | undefined;
-
-  /**
-   * <p> The maximum number of online evaluation configurations to return in a single response. </p>
-   * @public
-   */
-  maxResults?: number | undefined;
-}
-
-/**
- * <p> The summary information about an online evaluation configuration, including basic metadata and execution status. </p>
- * @public
- */
-export interface OnlineEvaluationConfigSummary {
-  /**
-   * <p> The Amazon Resource Name (ARN) of the online evaluation configuration. </p>
-   * @public
-   */
-  onlineEvaluationConfigArn: string | undefined;
-
-  /**
-   * <p> The unique identifier of the online evaluation configuration. </p>
-   * @public
-   */
-  onlineEvaluationConfigId: string | undefined;
-
-  /**
-   * <p> The name of the online evaluation configuration. </p>
-   * @public
-   */
-  onlineEvaluationConfigName: string | undefined;
-
-  /**
-   * <p> The description of the online evaluation configuration. </p>
-   * @public
-   */
-  description?: string | undefined;
-
-  /**
-   * <p> The status of the online evaluation configuration. </p>
-   * @public
-   */
-  status: OnlineEvaluationConfigStatus | undefined;
-
-  /**
-   * <p> The execution status indicating whether the online evaluation is currently running. </p>
-   * @public
-   */
-  executionStatus: OnlineEvaluationExecutionStatus | undefined;
-
-  /**
-   * <p> The timestamp when the online evaluation configuration was created. </p>
-   * @public
-   */
-  createdAt: Date | undefined;
-
-  /**
-   * <p> The timestamp when the online evaluation configuration was last updated. </p>
-   * @public
-   */
-  updatedAt: Date | undefined;
-
-  /**
-   * <p> The reason for failure if the online evaluation configuration execution failed. </p>
-   * @public
-   */
-  failureReason?: string | undefined;
-
-  /**
-   * <p>The list of insight types configured for this evaluation.</p>
-   * @public
-   */
-  insights?: Insight[] | undefined;
-
-  /**
-   * <p>The clustering configuration for periodic batch evaluation.</p>
-   * @public
-   */
-  clusteringConfig?: ClusteringConfig | undefined;
-}
-
-/**
- * @public
- */
-export interface ListOnlineEvaluationConfigsResponse {
-  /**
-   * <p> The list of online evaluation configuration summaries containing basic information about each configuration. </p>
-   * @public
-   */
-  onlineEvaluationConfigs: OnlineEvaluationConfigSummary[] | undefined;
-
-  /**
-   * <p> The pagination token to use in a subsequent request to retrieve the next page of results. </p>
-   * @public
-   */
-  nextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateOnlineEvaluationConfigRequest {
-  /**
-   * <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-   * @public
-   */
-  clientToken?: string | undefined;
-
-  /**
-   * <p> The unique identifier of the online evaluation configuration to update. </p>
-   * @public
-   */
-  onlineEvaluationConfigId: string | undefined;
-
-  /**
-   * <p> The updated description of the online evaluation configuration. </p>
-   * @public
-   */
-  description?: string | undefined;
-
-  /**
-   * <p> The updated evaluation rule containing sampling configuration, filters, and session settings. </p>
-   * @public
-   */
-  rule?: Rule | undefined;
-
-  /**
-   * <p> The updated data source configuration specifying CloudWatch log groups and service names to monitor. </p>
-   * @public
-   */
-  dataSourceConfig?: DataSourceConfig | undefined;
-
-  /**
-   * <p> The updated list of evaluators to apply during online evaluation. </p>
-   * @public
-   */
-  evaluators?: EvaluatorReference[] | undefined;
-
-  /**
-   * <p>The updated list of insight types to run against agent sessions.</p>
-   * @public
-   */
-  insights?: Insight[] | undefined;
-
-  /**
-   * <p>The updated clustering configuration for periodic batch evaluation.</p>
-   * @public
-   */
-  clusteringConfig?: ClusteringConfig | undefined;
-
-  /**
-   * <p> The configuration that specifies where evaluation results should be written for monitoring and analysis. </p>
-   * @public
-   */
-  outputConfig?: OutputConfig | undefined;
-
-  /**
-   * <p> The updated Amazon Resource Name (ARN) of the IAM role used for evaluation execution. </p>
-   * @public
-   */
-  evaluationExecutionRoleArn?: string | undefined;
-
-  /**
-   * <p> The updated execution status to enable or disable the online evaluation. </p>
-   * @public
-   */
-  executionStatus?: OnlineEvaluationExecutionStatus | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateOnlineEvaluationConfigResponse {
-  /**
-   * <p> The Amazon Resource Name (ARN) of the updated online evaluation configuration. </p>
-   * @public
-   */
-  onlineEvaluationConfigArn: string | undefined;
-
-  /**
-   * <p> The unique identifier of the updated online evaluation configuration. </p>
-   * @public
-   */
-  onlineEvaluationConfigId: string | undefined;
-
-  /**
-   * <p> The timestamp when the online evaluation configuration was last updated. </p>
-   * @public
-   */
-  updatedAt: Date | undefined;
-
-  /**
-   * <p> The status of the online evaluation configuration. </p>
-   * @public
-   */
-  status: OnlineEvaluationConfigStatus | undefined;
-
-  /**
-   * <p> The execution status indicating whether the online evaluation is currently running. </p>
-   * @public
-   */
-  executionStatus: OnlineEvaluationExecutionStatus | undefined;
-
-  /**
-   * <p> The reason for failure if the online evaluation configuration update or execution failed. </p>
-   * @public
-   */
-  failureReason?: string | undefined;
-}
-
-/**
- * <p>Coinbase CDP configuration — credentials provided by Coinbase Developer Platform.</p>
- * @public
- */
-export interface CoinbaseCdpConfigurationInput {
-  /**
-   * <p>The API key identifier provided by Coinbase Developer Platform.</p>
-   * @public
-   */
-  apiKeyId: string | undefined;
-
-  /**
-   * <p>The API key secret provided by Coinbase Developer Platform.</p>
-   * @public
-   */
-  apiKeySecret?: string | undefined;
-
-  /**
-   * <p>The source type of the API key secret for the Coinbase Developer Platform. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>
-   * @public
-   */
-  apiKeySecretSource?: SecretSourceType | undefined;
-
-  /**
-   * <p>A reference to the Amazon Web Services Secrets Manager secret that stores the API key secret. This includes the secret ID and the JSON key used to extract the API key secret value from the secret. Required when <code>apiKeySecretSource</code> is set to <code>EXTERNAL</code>.</p>
-   * @public
-   */
-  apiKeySecretConfig?: SecretReference | undefined;
-
-  /**
-   * <p>The wallet secret provided by Coinbase Developer Platform.</p>
-   * @public
-   */
-  walletSecret?: string | undefined;
-
-  /**
-   * <p>The source type of the wallet secret for the Coinbase Developer Platform. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>
-   * @public
-   */
-  walletSecretSource?: SecretSourceType | undefined;
-
-  /**
-   * <p>A reference to the Amazon Web Services Secrets Manager secret that stores the wallet secret. This includes the secret ID and the JSON key used to extract the wallet secret value from the secret. Required when <code>walletSecretSource</code> is set to <code>EXTERNAL</code>.</p>
-   * @public
-   */
-  walletSecretConfig?: SecretReference | undefined;
-}
-
-/**
- * <p>Stripe Privy configuration — credentials provided by Stripe and Privy.</p>
- * @public
- */
-export interface StripePrivyConfigurationInput {
-  /**
-   * <p>The app ID provided by Privy.</p>
-   * @public
-   */
-  appId: string | undefined;
-
-  /**
-   * <p>The app secret provided by Privy.</p>
-   * @public
-   */
-  appSecret?: string | undefined;
-
-  /**
-   * <p>The source type of the app secret. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>
-   * @public
-   */
-  appSecretSource?: SecretSourceType | undefined;
-
-  /**
-   * <p>A reference to the Amazon Web Services Secrets Manager secret that stores the app secret. This includes the secret ID and the JSON key used to extract the app secret value from the secret. Required when <code>appSecretSource</code> is set to <code>EXTERNAL</code>.</p>
-   * @public
-   */
-  appSecretConfig?: SecretReference | undefined;
-
-  /**
-   * <p>The authorization private key for the Stripe Privy integration.</p>
-   * @public
-   */
-  authorizationPrivateKey?: string | undefined;
-
-  /**
-   * <p>The source type of the authorization private key. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>
-   * @public
-   */
-  authorizationPrivateKeySource?: SecretSourceType | undefined;
-
-  /**
-   * <p>A reference to the Amazon Web Services Secrets Manager secret that stores the authorization private key. This includes the secret ID and the JSON key used to extract the authorization private key value from the secret. Required when <code>authorizationPrivateKeySource</code> is set to <code>EXTERNAL</code>.</p>
-   * @public
-   */
-  authorizationPrivateKeyConfig?: SecretReference | undefined;
-
-  /**
-   * <p>The authorization ID for the Stripe Privy integration.</p>
-   * @public
-   */
-  authorizationId: string | undefined;
-}
-
-/**
- * <p>Provider configuration input — contains secrets for creation and update. Varies by vendor type.</p>
- * @public
- */
-export type PaymentProviderConfigurationInput =
-  | PaymentProviderConfigurationInput.CoinbaseCdpConfigurationMember
-  | PaymentProviderConfigurationInput.StripePrivyConfigurationMember
-  | PaymentProviderConfigurationInput.$UnknownMember;
-
-/**
- * @public
- */
-export namespace PaymentProviderConfigurationInput {
-  /**
-   * <p>The Coinbase CDP configuration.</p>
-   * @public
-   */
-  export interface CoinbaseCdpConfigurationMember {
-    coinbaseCdpConfiguration: CoinbaseCdpConfigurationInput;
-    stripePrivyConfiguration?: never;
-    $unknown?: never;
-  }
-
-  /**
-   * <p>The Stripe Privy configuration.</p>
-   * @public
-   */
-  export interface StripePrivyConfigurationMember {
-    coinbaseCdpConfiguration?: never;
-    stripePrivyConfiguration: StripePrivyConfigurationInput;
-    $unknown?: never;
-  }
-
-  /**
-   * @public
-   */
-  export interface $UnknownMember {
-    coinbaseCdpConfiguration?: never;
-    stripePrivyConfiguration?: never;
-    $unknown: [string, any];
-  }
-
-  /**
-   * @deprecated unused in schema-serde mode.
-   *
-   */
-  export interface Visitor<T> {
-    coinbaseCdpConfiguration: (value: CoinbaseCdpConfigurationInput) => T;
-    stripePrivyConfiguration: (value: StripePrivyConfigurationInput) => T;
-    _: (name: string, value: any) => T;
-  }
-}
-
-/**
- * @public
- */
-export interface CreatePaymentCredentialProviderRequest {
-  /**
-   * <p>Unique name for the payment credential provider.</p>
-   * @public
-   */
-  name: string | undefined;
-
-  /**
-   * <p>The vendor type for the payment credential provider (e.g., CoinbaseCDP, StripePrivy).</p>
-   * @public
-   */
-  credentialProviderVendor: PaymentCredentialProviderVendorType | undefined;
-
-  /**
-   * <p>Configuration specific to the vendor, including API credentials.</p>
-   * @public
-   */
-  providerConfigurationInput: PaymentProviderConfigurationInput | undefined;
-
-  /**
-   * <p>Optional tags for resource organization.</p>
-   * @public
-   */
-  tags?: Record<string, string> | undefined;
-}
-
-/**
- * <p>Coinbase CDP configuration output with secret ARNs.</p>
- * @public
- */
-export interface CoinbaseCdpConfigurationOutput {
-  /**
-   * <p>The API key identifier provided by Coinbase Developer Platform.</p>
-   * @public
-   */
-  apiKeyId: string | undefined;
-
-  /**
-   * <p>Contains information about a secret in Amazon Web Services Secrets Manager.</p>
-   * @public
-   */
-  apiKeySecretArn: Secret | undefined;
-
-  /**
-   * <p>The JSON key used to extract the API key secret value from the Amazon Web Services Secrets Manager secret.</p>
-   * @public
-   */
-  apiKeySecretJsonKey?: string | undefined;
-
-  /**
-   * <p>The source type of the API key secret. Either <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if managed by the user in Amazon Web Services Secrets Manager.</p>
-   * @public
-   */
-  apiKeySecretSource?: SecretSourceType | undefined;
-
-  /**
-   * <p>Contains information about a secret in Amazon Web Services Secrets Manager.</p>
-   * @public
-   */
-  walletSecretArn: Secret | undefined;
-
-  /**
-   * <p>The JSON key used to extract the wallet secret value from the Amazon Web Services Secrets Manager secret.</p>
-   * @public
-   */
-  walletSecretJsonKey?: string | undefined;
-
-  /**
-   * <p>The source type of the wallet secret. Either <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if managed by the user in Amazon Web Services Secrets Manager.</p>
-   * @public
-   */
-  walletSecretSource?: SecretSourceType | undefined;
-}
-
-/**
- * <p>Stripe Privy configuration output with secret ARNs.</p>
- * @public
- */
-export interface StripePrivyConfigurationOutput {
-  /**
-   * <p>The app ID provided by Privy.</p>
-   * @public
-   */
-  appId: string | undefined;
-
-  /**
-   * <p>Contains information about a secret in Amazon Web Services Secrets Manager.</p>
-   * @public
-   */
-  appSecretArn: Secret | undefined;
-
-  /**
-   * <p>The JSON key used to extract the app secret value from the Amazon Web Services Secrets Manager secret.</p>
-   * @public
-   */
-  appSecretJsonKey?: string | undefined;
-
-  /**
-   * <p>The source type of the app secret. Either <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if managed by the user in Amazon Web Services Secrets Manager.</p>
-   * @public
-   */
-  appSecretSource?: SecretSourceType | undefined;
-
-  /**
-   * <p>Contains information about a secret in Amazon Web Services Secrets Manager.</p>
-   * @public
-   */
-  authorizationPrivateKeyArn: Secret | undefined;
-
-  /**
-   * <p>The JSON key used to extract the authorization private key value from the Amazon Web Services Secrets Manager secret.</p>
-   * @public
-   */
-  authorizationPrivateKeyJsonKey?: string | undefined;
-
-  /**
-   * <p>The source type of the authorization private key. Either <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if managed by the user in Amazon Web Services Secrets Manager.</p>
-   * @public
-   */
-  authorizationPrivateKeySource?: SecretSourceType | undefined;
-
-  /**
-   * <p>The authorization ID for the Stripe Privy integration.</p>
-   * @public
-   */
-  authorizationId: string | undefined;
-}
-
-/**
- * <p>Provider configuration output — no raw secrets, only ARNs. Varies by vendor type.</p>
- * @public
- */
-export type PaymentProviderConfigurationOutput =
-  | PaymentProviderConfigurationOutput.CoinbaseCdpConfigurationMember
-  | PaymentProviderConfigurationOutput.StripePrivyConfigurationMember
-  | PaymentProviderConfigurationOutput.$UnknownMember;
-
-/**
- * @public
- */
-export namespace PaymentProviderConfigurationOutput {
-  /**
-   * <p>The Coinbase CDP configuration.</p>
-   * @public
-   */
-  export interface CoinbaseCdpConfigurationMember {
-    coinbaseCdpConfiguration: CoinbaseCdpConfigurationOutput;
-    stripePrivyConfiguration?: never;
-    $unknown?: never;
-  }
-
-  /**
-   * <p>The Stripe Privy configuration.</p>
-   * @public
-   */
-  export interface StripePrivyConfigurationMember {
-    coinbaseCdpConfiguration?: never;
-    stripePrivyConfiguration: StripePrivyConfigurationOutput;
-    $unknown?: never;
-  }
-
-  /**
-   * @public
-   */
-  export interface $UnknownMember {
-    coinbaseCdpConfiguration?: never;
-    stripePrivyConfiguration?: never;
-    $unknown: [string, any];
-  }
-
-  /**
-   * @deprecated unused in schema-serde mode.
-   *
-   */
-  export interface Visitor<T> {
-    coinbaseCdpConfiguration: (value: CoinbaseCdpConfigurationOutput) => T;
-    stripePrivyConfiguration: (value: StripePrivyConfigurationOutput) => T;
-    _: (name: string, value: any) => T;
-  }
-}
-
-/**
- * @public
- */
-export interface CreatePaymentCredentialProviderResponse {
-  /**
-   * <p>The name of the created payment credential provider.</p>
-   * @public
-   */
-  name: string | undefined;
-
-  /**
-   * <p>The vendor type for the created payment credential provider.</p>
-   * @public
-   */
-  credentialProviderVendor: PaymentCredentialProviderVendorType | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the created payment credential provider.</p>
-   * @public
-   */
-  credentialProviderArn: string | undefined;
-
-  /**
-   * <p>Output configuration (contains secret ARNs, excludes actual secret values).</p>
-   * @public
-   */
-  providerConfigurationOutput: PaymentProviderConfigurationOutput | undefined;
-}
-
-/**
- * @public
- */
-export interface DeletePaymentCredentialProviderRequest {
-  /**
-   * <p>The name of the payment credential provider to delete.</p>
-   * @public
-   */
-  name: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DeletePaymentCredentialProviderResponse {}
-
-/**
- * @public
- */
-export interface GetPaymentCredentialProviderRequest {
-  /**
-   * <p>The name of the payment credential provider to retrieve.</p>
-   * @public
-   */
-  name: string | undefined;
-}
-
-/**
- * @public
- */
-export interface GetPaymentCredentialProviderResponse {
-  /**
-   * <p>The name of the payment credential provider.</p>
-   * @public
-   */
-  name: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the payment credential provider.</p>
-   * @public
-   */
-  credentialProviderArn: string | undefined;
-
-  /**
-   * <p>The vendor type for the payment credential provider.</p>
-   * @public
-   */
-  credentialProviderVendor: PaymentCredentialProviderVendorType | undefined;
-
-  /**
-   * <p>Output configuration (contains secret ARNs, excludes actual secret values).</p>
-   * @public
-   */
-  providerConfigurationOutput: PaymentProviderConfigurationOutput | undefined;
-
-  /**
-   * <p>The timestamp when the payment credential provider was created.</p>
-   * @public
-   */
-  createdTime: Date | undefined;
-
-  /**
-   * <p>The timestamp when the payment credential provider was last updated.</p>
-   * @public
-   */
-  lastUpdatedTime: Date | undefined;
-
-  /**
-   * <p>The tags associated with the payment credential provider.</p>
-   * @public
-   */
-  tags?: Record<string, string> | undefined;
-}
-
-/**
- * @public
- */
-export interface ListPaymentCredentialProvidersRequest {
-  /**
-   * <p>Pagination token.</p>
-   * @public
-   */
-  nextToken?: string | undefined;
-
-  /**
-   * <p>Maximum number of results to return.</p>
-   * @public
-   */
-  maxResults?: number | undefined;
-}
-
-/**
- * <p>Contains summary information about a payment credential provider.</p>
- * @public
- */
-export interface PaymentCredentialProviderItem {
-  /**
-   * <p>The name of the payment credential provider.</p>
-   * @public
-   */
-  name: string | undefined;
-
-  /**
-   * <p>The vendor type for the payment credential provider.</p>
-   * @public
-   */
-  credentialProviderVendor: PaymentCredentialProviderVendorType | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the payment credential provider.</p>
-   * @public
-   */
-  credentialProviderArn: string | undefined;
-
-  /**
-   * <p>The timestamp when the payment credential provider was created.</p>
-   * @public
-   */
-  createdTime: Date | undefined;
-
-  /**
-   * <p>The timestamp when the payment credential provider was last updated.</p>
-   * @public
-   */
-  lastUpdatedTime: Date | undefined;
-}
-
-/**
- * @public
- */
-export interface ListPaymentCredentialProvidersResponse {
-  /**
-   * <p>The list of payment credential providers.</p>
-   * @public
-   */
-  credentialProviders: PaymentCredentialProviderItem[] | undefined;
-
-  /**
-   * <p>Pagination token for the next page of results.</p>
-   * @public
-   */
-  nextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdatePaymentCredentialProviderRequest {
-  /**
-   * <p>The name of the payment credential provider to update.</p>
-   * @public
-   */
-  name: string | undefined;
-
-  /**
-   * <p>The vendor type for the payment credential provider (e.g., CoinbaseCDP, StripePrivy).</p>
-   * @public
-   */
-  credentialProviderVendor: PaymentCredentialProviderVendorType | undefined;
-
-  /**
-   * <p>Configuration specific to the vendor, including API credentials.</p>
-   * @public
-   */
-  providerConfigurationInput: PaymentProviderConfigurationInput | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdatePaymentCredentialProviderResponse {
-  /**
-   * <p>The name of the updated payment credential provider.</p>
-   * @public
-   */
-  name: string | undefined;
-
-  /**
-   * <p>The vendor type for the updated payment credential provider.</p>
-   * @public
-   */
-  credentialProviderVendor: PaymentCredentialProviderVendorType | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the updated payment credential provider.</p>
-   * @public
-   */
-  credentialProviderArn: string | undefined;
-
-  /**
-   * <p>Output configuration (contains secret ARNs, excludes actual secret values).</p>
-   * @public
-   */
-  providerConfigurationOutput: PaymentProviderConfigurationOutput | undefined;
-
-  /**
-   * <p>The timestamp when the payment credential provider was created.</p>
-   * @public
-   */
-  createdTime: Date | undefined;
-
-  /**
-   * <p>The timestamp when the payment credential provider was last updated.</p>
-   * @public
-   */
-  lastUpdatedTime: Date | undefined;
-}
-
-/**
- * @public
- */
-export interface CreatePaymentManagerRequest {
-  /**
-   * <p>The name of the payment manager.</p>
-   * @public
-   */
-  name: string | undefined;
-
-  /**
-   * <p>A description of the payment manager.</p>
-   * @public
-   */
-  description?: string | undefined;
-
-  /**
-   * <p>The type of authorizer to use for the payment manager.</p> <ul> <li> <p> <code>CUSTOM_JWT</code> - Authorize with a bearer token.</p> </li> <li> <p> <code>AWS_IAM</code> - Authorize with your Amazon Web Services IAM credentials.</p> </li> </ul>
-   * @public
-   */
-  authorizerType: PaymentsAuthorizerType | undefined;
-
-  /**
-   * <p>The authorizer configuration for the payment manager.</p>
-   * @public
-   */
-  authorizerConfiguration?: AuthorizerConfiguration | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the IAM role that the payment manager assumes to access resources on your behalf.</p>
-   * @public
-   */
-  roleArn: string | undefined;
-
-  /**
-   * <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-   * @public
-   */
-  clientToken?: string | undefined;
-
-  /**
-   * <p>A map of tag keys and values to assign to the payment manager.</p>
-   * @public
-   */
-  tags?: Record<string, string> | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the customer managed KMS key to use for encrypting sensitive payment manager data at rest. If you don't specify a key, the data is encrypted with an Amazon Web Services owned key.</p>
-   * @public
-   */
-  kmsKeyArn?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface CreatePaymentManagerResponse {
-  /**
-   * <p>The Amazon Resource Name (ARN) of the created payment manager.</p>
-   * @public
-   */
-  paymentManagerArn: string | undefined;
-
-  /**
-   * <p>The unique identifier of the created payment manager.</p>
-   * @public
-   */
-  paymentManagerId: string | undefined;
-
-  /**
-   * <p>The name of the created payment manager.</p>
-   * @public
-   */
-  name: string | undefined;
-
-  /**
-   * <p>The type of authorizer for the created payment manager.</p>
-   * @public
-   */
-  authorizerType: PaymentsAuthorizerType | undefined;
-
-  /**
-   * <p>Represents inbound authorization configuration options used to authenticate incoming requests. </p>
-   * @public
-   */
-  authorizerConfiguration?: AuthorizerConfiguration | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the IAM role associated with the created payment manager.</p>
-   * @public
-   */
-  roleArn: string | undefined;
-
-  /**
-   * <p>The information about the workload identity.</p>
-   * @public
-   */
-  workloadIdentityDetails?: WorkloadIdentityDetails | undefined;
-
-  /**
-   * <p>The timestamp when the payment manager was created.</p>
-   * @public
-   */
-  createdAt: Date | undefined;
-
-  /**
-   * <p>The current status of the payment manager. Possible values include <code>CREATING</code>, <code>READY</code>, <code>UPDATING</code>, <code>DELETING</code>, <code>CREATE_FAILED</code>, <code>UPDATE_FAILED</code>, and <code>DELETE_FAILED</code>.</p>
-   * @public
-   */
-  status: PaymentManagerStatus | undefined;
-
-  /**
-   * <p>The tags associated with the created payment manager.</p>
-   * @public
-   */
-  tags?: Record<string, string> | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt sensitive payment manager data at rest, if configured.</p>
-   * @public
-   */
-  kmsKeyArn?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DeletePaymentManagerRequest {
-  /**
-   * <p>The unique identifier of the payment manager to delete.</p>
-   * @public
-   */
-  paymentManagerId: string | undefined;
-
-  /**
-   * <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-   * @public
-   */
-  clientToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DeletePaymentManagerResponse {
-  /**
-   * <p>The current status of the payment manager, set to <code>DELETING</code> when deletion is initiated. Possible values include <code>CREATING</code>, <code>READY</code>, <code>UPDATING</code>, <code>DELETING</code>, <code>CREATE_FAILED</code>, <code>UPDATE_FAILED</code>, and <code>DELETE_FAILED</code>.</p>
-   * @public
-   */
-  status: PaymentManagerStatus | undefined;
-
-  /**
-   * <p>The unique identifier of the deleted payment manager.</p>
-   * @public
-   */
-  paymentManagerId?: string | undefined;
 }

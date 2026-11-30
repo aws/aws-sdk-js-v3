@@ -2024,7 +2024,7 @@
                 "schedulerConfiguration": {
                     "target": "com.amazonaws.emrcontainers#SchedulerConfiguration",
                     "traits": {
-                        "smithy.api#documentation": "<p>The scheduler configuration (concurrency and queue limits) to apply to the virtual\n         cluster at creation time. When omitted, no limits are applied.</p>"
+                        "smithy.api#documentation": "<p>The scheduler configuration (concurrency and queue limits) to apply to the virtual\n         cluster at creation time. If you omit this field, the service applies a default limit of\n\t         1,000 concurrent job runs and does not limit queue depth.</p>"
                     }
                 }
             },
@@ -3138,8 +3138,8 @@
             "type": "integer",
             "traits": {
                 "smithy.api#range": {
-                    "min": 100,
-                    "max": 10000
+                    "min": 1,
+                    "max": 1000
                 }
             }
         },
@@ -3208,7 +3208,7 @@
             "traits": {
                 "smithy.api#range": {
                     "min": 1,
-                    "max": 10000
+                    "max": 1000
                 }
             }
         },
@@ -4511,12 +4511,12 @@
                 "maxConcurrentJobRuns": {
                     "target": "com.amazonaws.emrcontainers#JobLimitInteger",
                     "traits": {
-                        "smithy.api#documentation": "<p>The maximum number of job runs that can be in the <code>RUNNING</code> state at any time\n         for the virtual cluster. As running slots free up, queued job runs start automatically. If\n         you omit this field, the service applies no concurrency limit.</p>"
+                        "smithy.api#documentation": "<p>The maximum number of job runs that can be in the <code>RUNNING</code> state at any time\n         for the virtual cluster. As running slots free up, queued job runs start automatically. If you omit this field, the service applies a default limit of 1,000 concurrent job runs to the virtual cluster.</p>"
                     }
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>The scheduler configuration for a virtual cluster on Amazon EMR on EKS. It controls how\n         many job runs can run concurrently and how many can wait in the queue. When not set, no\n         concurrency or queue limits are applied.</p>"
+                "smithy.api#documentation": "<p>The scheduler configuration for a virtual cluster on Amazon EMR on EKS. It controls how\n         many job runs can run concurrently and how many can wait in the queue. If you omit this configuration, the service applies a default limit of 1,000 concurrent job runs and does not limit queue depth.</p>"
             }
         },
         "com.amazonaws.emrcontainers#SchedulerStatus": {
@@ -5262,7 +5262,7 @@
                 "schedulerConfiguration": {
                     "target": "com.amazonaws.emrcontainers#SchedulerConfiguration",
                     "traits": {
-                        "smithy.api#documentation": "<p>The scheduler configuration to apply to the virtual cluster. The new configuration fully\n         replaces the existing one. If you omit a field, the corresponding limit is removed.</p>"
+                        "smithy.api#documentation": "<p>The scheduler configuration to apply to the virtual cluster. The new configuration fully\n         replaces the existing one. If you omit <code>maxInQueueJobRuns</code>, the service removes\n\t         the queue-depth limit. If you omit <code>maxConcurrentJobRuns</code>, the service applies\n\t         the default limit of 1,000 concurrent job runs.</p>"
                     }
                 },
                 "clientToken": {
@@ -5341,7 +5341,7 @@
                 "state": {
                     "target": "com.amazonaws.emrcontainers#VirtualClusterState",
                     "traits": {
-                        "smithy.api#documentation": "<p>The state of the virtual cluster.</p>"
+                        "smithy.api#documentation": "<p>The state of the virtual cluster. Virtual clusters that are created asynchronously start in\n   <code>SUBMITTED</code> and move through <code>BOOTSTRAPPING</code> to <code>RUNNING</code>.\n   Valid values:</p>\n<ul>\n   <li><p><code>SUBMITTED</code> - The service accepted the request to create the virtual\n      cluster, and creation hasn't started yet.</p></li>\n   <li><p><code>BOOTSTRAPPING</code> - The service is provisioning the virtual\n      cluster.</p></li>\n   <li><p><code>RUNNING</code> - The virtual cluster is ready.</p></li>\n   <li><p><code>TERMINATING</code> - The virtual cluster is being deleted, or is being cleaned\n      up after its creation failed.</p></li>\n   <li><p><code>TERMINATED</code> - The virtual cluster is deleted. This is a terminal\n      state.</p></li>\n   <li><p><code>TERMINATED_WITH_ERRORS</code> - The virtual cluster terminated with errors. This\n      is a terminal state. For the cause, see <code>stateDetails</code> and\n      <code>failureReason</code>.</p></li>\n   <li><p><code>ARRESTED</code> - The virtual cluster can't be used, and action is required\n      before it can return to service.</p></li>\n</ul>"
                     }
                 },
                 "containerProvider": {
@@ -5385,6 +5385,18 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The current in-queue and concurrent job-run counts for the virtual cluster.</p>"
                     }
+                },
+                "stateDetails": {
+                    "target": "com.amazonaws.emrcontainers#String256",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The details about the current state of the virtual cluster.</p>"
+                    }
+                },
+                "failureReason": {
+                    "target": "com.amazonaws.emrcontainers#FailureReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason for the virtual cluster to be in its current state.</p>"
+                    }
                 }
             },
             "traits": {
@@ -5426,6 +5438,24 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "ARRESTED"
+                    }
+                },
+                "SUBMITTED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SUBMITTED"
+                    }
+                },
+                "BOOTSTRAPPING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "BOOTSTRAPPING"
+                    }
+                },
+                "TERMINATED_WITH_ERRORS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TERMINATED_WITH_ERRORS"
                     }
                 }
             }

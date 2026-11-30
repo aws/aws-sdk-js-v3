@@ -1,5 +1,6 @@
 // smithy-typescript generated code
 import type {
+  IdentityFederationMode,
   LakehouseIdcRegistration,
   LakehouseRegistration,
   LogDestinationType,
@@ -54,7 +55,7 @@ export interface Association {
  */
 export interface ConfigParameter {
   /**
-   * <p>The key of the parameter. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href="https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless">Query monitoring metrics for Amazon Redshift Serverless</a>.</p>
+   * <p>The key of the parameter. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_large_strings_opt_in</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href="https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless">Query monitoring metrics for Amazon Redshift Serverless</a>.</p>
    * @public
    */
   parameterKey?: string | undefined;
@@ -505,6 +506,60 @@ export interface CreateEndpointAccessResponse {
 }
 
 /**
+ * <p>The identity federation setting for a namespace, which controls how a TIP for IAM federated user's login is handled, and whether it is inherited from the account.</p>
+ * @public
+ */
+export interface IdentityFederationSetting {
+  /**
+   * <p>The identity federation mode for the namespace, which determines how a TIP for IAM federated user's login is handled.</p> <p>Valid values are:</p> <ul> <li> <p> <code>DEFAULT</code> – Preserves existing IAM role-based access and records the IAM federated user's subject in <a href="https://docs.aws.amazon.com/redshift/latest/dg/r_STL_CONNECTION_LOG.html">STL_CONNECTION_LOG</a>. If the IAM role has no database user, the federated user logs in as the database user with the same name, which is created if it doesn't exist. The login fails if that database user exists but is not enabled for federation. Does not associate IdP groups with database roles.</p> </li> <li> <p> <code>FEDERATED</code> – Logs the IAM federated user in as the database user with the same name, or creates that user if none exists. Does not associate IdP groups with database roles.</p> </li> <li> <p> <code>FEDERATED_WITH_GROUPS</code> – Everything in <code>FEDERATED</code>. In addition, associates each IdP group with the existing database role with the same name. Associates a group with a system-defined role only if the system roles federation setting allows it.</p> </li> </ul>
+   * @public
+   */
+  mode?: IdentityFederationMode | undefined;
+
+  /**
+   * <p>Whether the identity federation mode is inherited from the account. If <code>false</code>, the account-level mode is overridden for this namespace.</p>
+   * @public
+   */
+  inherited?: boolean | undefined;
+}
+
+/**
+ * <p>The system roles federation setting for a namespace, which controls the Amazon Redshift system-defined roles that an identity provider (IdP) group can grant to a TIP for IAM federated user with groups, and whether it is inherited from the account.</p>
+ * @public
+ */
+export interface SystemRolesFederationSetting {
+  /**
+   * <p>The Amazon Redshift system-defined roles that an IdP group can grant to a TIP for IAM federated user with groups. An empty list means no system-defined roles. For the available roles, see <a href="https://docs.aws.amazon.com/redshift/latest/dg/r_roles-default.html">System-defined roles</a> in the Amazon Redshift Database Developer Guide.</p>
+   * @public
+   */
+  roles?: string[] | undefined;
+
+  /**
+   * <p>Whether the system roles federation setting is inherited from the account. If <code>false</code>, the account-level setting is overridden for this namespace.</p>
+   * @public
+   */
+  inherited?: boolean | undefined;
+}
+
+/**
+ * <p>The identity configuration of a namespace.</p>
+ * @public
+ */
+export interface IdentityConfiguration {
+  /**
+   * <p>The identity federation setting for the namespace, which controls how a TIP for IAM federated user's login is handled.</p>
+   * @public
+   */
+  identityFederation?: IdentityFederationSetting | undefined;
+
+  /**
+   * <p>The system roles federation setting for the namespace, which controls the Amazon Redshift system-defined roles that an identity provider (IdP) group can grant.</p>
+   * @public
+   */
+  systemRolesFederation?: SystemRolesFederationSetting | undefined;
+}
+
+/**
  * @public
  */
 export interface CreateNamespaceRequest {
@@ -579,6 +634,12 @@ export interface CreateNamespaceRequest {
    * @public
    */
   redshiftIdcApplicationArn?: string | undefined;
+
+  /**
+   * <p>The identity configuration for the namespace.</p>
+   * @public
+   */
+  identityConfiguration?: IdentityConfiguration | undefined;
 }
 
 /**
@@ -717,6 +778,12 @@ export interface Namespace {
    * @public
    */
   s3TablePublishStatus?: S3TablePublishStatus | undefined;
+
+  /**
+   * <p>The identity configuration of the namespace.</p>
+   * @public
+   */
+  identityConfiguration?: IdentityConfiguration | undefined;
 }
 
 /**
@@ -1381,7 +1448,7 @@ export interface CreateWorkgroupRequest {
   enhancedVpcRouting?: boolean | undefined;
 
   /**
-   * <p>An array of parameters to set for advanced control over a database. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href="https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless"> Query monitoring metrics for Amazon Redshift Serverless</a>.</p>
+   * <p>An array of parameters to set for advanced control over a database. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_large_strings_opt_in</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href="https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless"> Query monitoring metrics for Amazon Redshift Serverless</a>.</p>
    * @public
    */
   configParameters?: ConfigParameter[] | undefined;
@@ -1513,7 +1580,7 @@ export interface Workgroup {
   enhancedVpcRouting?: boolean | undefined;
 
   /**
-   * <p>An array of parameters to set for advanced control over a database. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href="https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless"> Query monitoring metrics for Amazon Redshift Serverless</a>.</p>
+   * <p>An array of parameters to set for advanced control over a database. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_large_strings_opt_in</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href="https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless"> Query monitoring metrics for Amazon Redshift Serverless</a>.</p>
    * @public
    */
   configParameters?: ConfigParameter[] | undefined;
@@ -3329,6 +3396,12 @@ export interface UpdateNamespaceRequest {
    * @public
    */
   s3TableGranularity?: S3TableGranularity | undefined;
+
+  /**
+   * <p>The identity configuration for the namespace.</p>
+   * @public
+   */
+  identityConfiguration?: IdentityConfiguration | undefined;
 }
 
 /**
@@ -3917,7 +3990,7 @@ export interface UpdateWorkgroupRequest {
   enhancedVpcRouting?: boolean | undefined;
 
   /**
-   * <p>An array of parameters to set for advanced control over a database. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href="https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless"> Query monitoring metrics for Amazon Redshift Serverless</a>.</p>
+   * <p>An array of parameters to set for advanced control over a database. The options are <code>auto_mv</code>, <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_large_strings_opt_in</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, <code>require_ssl</code>, <code>use_fips_ssl</code>, and either <code>wlm_json_configuration</code> or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as <code>max_scan_row_count</code>, <code>max_query_execution_time</code>) or use <code>wlm_json_configuration</code> to define query queues with rules, but not both. If you're using <code>wlm_json_configuration</code>, the maximum size of <code>parameterValue</code> is 8000 characters. For more information about query monitoring rules and available metrics, see <a href="https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless"> Query monitoring metrics for Amazon Redshift Serverless</a>.</p>
    * @public
    */
   configParameters?: ConfigParameter[] | undefined;

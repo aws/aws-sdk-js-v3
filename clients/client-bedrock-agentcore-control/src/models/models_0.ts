@@ -2,10 +2,13 @@
 import type { DocumentType as __DocumentType } from "@smithy/types";
 
 import type {
+  AgentInsightStoreEnablementStatus,
+  AgentInsightStoreEncryptionMode,
+  AgentInsightStoreStatus,
   AgentManagedRuntimeType,
+  AgentRuntimeArchitecture,
   AgentRuntimeEndpointStatus,
   AgentRuntimeStatus,
-  AuthorizerType,
   BrowserEnterprisePolicyType,
   BrowserNetworkMode,
   BrowserProfileStatus,
@@ -28,29 +31,25 @@ import type {
   EvaluatorLevel,
   EvaluatorStatus,
   EvaluatorType,
-  ExceptionLevel,
+  ExampleField,
   FallbackError,
   GatewayInterceptionPoint,
   GatewayPolicyEngineMode,
-  GatewayProtocolType,
   GatewayRateLimitStatus,
-  GatewayRuleStatus,
-  GatewayStatus,
   InboundTokenClaimValueType,
   IncludedData,
   InterceptorPayloadExclusion,
-  MatchOperator,
   Monitoring,
+  NestedVirtualization,
   NetworkMode,
   OperatingSystem,
   Period,
-  PrincipalMatchOperator,
+  PrivilegeMode,
   Provider,
   ResourceType,
-  SearchType,
+  ResponseInterceptionMode,
   SecretSourceType,
   ServerProtocol,
-  WafFailureMode,
 } from "./enums";
 
 /**
@@ -1070,6 +1069,240 @@ export interface UpdateAgentRuntimeEndpointResponse {
 }
 
 /**
+ * @public
+ */
+export interface GetAgentInsightStoreRequest {
+  /**
+   * <p>Specifies the unique identifier of the Agent Insight Store to retrieve.</p>
+   * @public
+   */
+  agentInsightStoreId: string | undefined;
+}
+
+/**
+ * <p>Contains the encryption mode and key configuration used to encrypt new Agent Insights in an Agent Insight Store.</p>
+ * @public
+ */
+export interface AgentInsightStoreEncryptionConfiguration {
+  /**
+   * <p>Specifies the encryption mode used to protect new Agent Insights.</p>
+   * @public
+   */
+  mode: AgentInsightStoreEncryptionMode | undefined;
+
+  /**
+   * <p>Specifies the Amazon Resource Name (ARN) of the customer managed Amazon Web Services KMS key that you use to encrypt new Agent Insights. This field is required when <code>mode</code> is <code>CUSTOMER_MANAGED_KMS</code> and cannot be specified when <code>mode</code> is <code>AWS_OWNED_KMS_KEY</code>.</p>
+   * @public
+   */
+  kmsKeyArn?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetAgentInsightStoreResponse {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Agent Insight Store.</p>
+   * @public
+   */
+  agentInsightStoreArn: string | undefined;
+
+  /**
+   * <p>The unique identifier of the Agent Insight Store.</p>
+   * @public
+   */
+  agentInsightStoreId: string | undefined;
+
+  /**
+   * <p>The current lifecycle status of the Agent Insight Store. Valid values:</p> <dl> <dt>ACTIVE</dt> <dd> <p>The store is available.</p> </dd> <dt>UPDATING</dt> <dd> <p>The service is applying a requested change.</p> </dd> <dt>INACTIVE</dt> <dd> <p>The store does not accept new Agent Insights.</p> </dd> <dt>ERROR</dt> <dd> <p>The store requires intervention.</p> </dd> </dl>
+   * @public
+   */
+  status: AgentInsightStoreStatus | undefined;
+
+  /**
+   * <p>Specifies whether the Agent Insight Store accepts new Agent Insights. The default value is enabled.</p>
+   * @public
+   */
+  enablementStatus: AgentInsightStoreEnablementStatus | undefined;
+
+  /**
+   * <p>Specifies the encryption mode and key configuration that encrypts new Agent Insights and protects the data at rest.</p>
+   * @public
+   */
+  encryptionConfiguration: AgentInsightStoreEncryptionConfiguration | undefined;
+
+  /**
+   * <p>The date and time when the Agent Insight Store was created.</p>
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * <p>The date and time when the Agent Insight Store was last updated.</p>
+   * @public
+   */
+  updatedAt: Date | undefined;
+
+  /**
+   * <p>Describes the failure that prevented the Agent Insight Store from reaching its requested lifecycle status.</p>
+   * @public
+   */
+  failureReason?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListAgentInsightStoresRequest {
+  /**
+   * <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
+   * @public
+   */
+  nextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
+   * @public
+   */
+  maxResults?: number | undefined;
+}
+
+/**
+ * <p>Contains summary information about an Agent Insight Store.</p>
+ * @public
+ */
+export interface AgentInsightStoreSummary {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Agent Insight Store.</p>
+   * @public
+   */
+  agentInsightStoreArn: string | undefined;
+
+  /**
+   * <p>The unique identifier of the Agent Insight Store.</p>
+   * @public
+   */
+  agentInsightStoreId: string | undefined;
+
+  /**
+   * <p>The current lifecycle status of the Agent Insight Store. Valid values:</p> <dl> <dt>ACTIVE</dt> <dd> <p>The store is available.</p> </dd> <dt>UPDATING</dt> <dd> <p>The service is applying a requested change.</p> </dd> <dt>INACTIVE</dt> <dd> <p>The store does not accept new Agent Insights.</p> </dd> <dt>ERROR</dt> <dd> <p>The store requires intervention.</p> </dd> </dl>
+   * @public
+   */
+  status: AgentInsightStoreStatus | undefined;
+
+  /**
+   * <p>Specifies whether the Agent Insight Store accepts new Agent Insights. The default value is enabled.</p>
+   * @public
+   */
+  enablementStatus: AgentInsightStoreEnablementStatus | undefined;
+
+  /**
+   * <p>Specifies the encryption mode and key configuration that encrypts new Agent Insights and protects the data at rest.</p>
+   * @public
+   */
+  encryptionConfiguration: AgentInsightStoreEncryptionConfiguration | undefined;
+
+  /**
+   * <p>The date and time when the Agent Insight Store was created.</p>
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * <p>The date and time when the Agent Insight Store was last updated.</p>
+   * @public
+   */
+  updatedAt: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListAgentInsightStoresResponse {
+  /**
+   * <p>The Agent Insight Store summaries.</p>
+   * @public
+   */
+  agentInsightStores: AgentInsightStoreSummary[] | undefined;
+
+  /**
+   * <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, use this token when making another request in the <code>nextToken</code> field to return the next batch of results.</p>
+   * @public
+   */
+  nextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateAgentInsightStoreRequest {
+  /**
+   * <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+   * @public
+   */
+  clientToken?: string | undefined;
+
+  /**
+   * <p>Specifies the unique identifier of the Agent Insight Store to update.</p>
+   * @public
+   */
+  agentInsightStoreId: string | undefined;
+
+  /**
+   * <p>Specifies whether the Agent Insight Store accepts new Agent Insights. If you don't specify this parameter, the store's current enablement setting remains unchanged.</p>
+   * @public
+   */
+  enablementStatus?: AgentInsightStoreEnablementStatus | undefined;
+
+  /**
+   * <p>Specifies the encryption mode and key configuration to use for new Agent Insights. If you don't specify this parameter, the store's current encryption configuration remains unchanged.</p>
+   * @public
+   */
+  encryptionConfiguration?: AgentInsightStoreEncryptionConfiguration | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateAgentInsightStoreResponse {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the updated Agent Insight Store.</p>
+   * @public
+   */
+  agentInsightStoreArn: string | undefined;
+
+  /**
+   * <p>The unique identifier of the updated Agent Insight Store.</p>
+   * @public
+   */
+  agentInsightStoreId: string | undefined;
+
+  /**
+   * <p>The lifecycle status of the Agent Insight Store after the update request. Valid values:</p> <dl> <dt>ACTIVE</dt> <dd> <p>The store is available.</p> </dd> <dt>UPDATING</dt> <dd> <p>The service is applying a requested change.</p> </dd> <dt>INACTIVE</dt> <dd> <p>The store does not accept new Agent Insights.</p> </dd> <dt>ERROR</dt> <dd> <p>The store requires intervention.</p> </dd> </dl>
+   * @public
+   */
+  status: AgentInsightStoreStatus | undefined;
+
+  /**
+   * <p>Specifies whether the Agent Insight Store accepts new Agent Insights after the update request.</p>
+   * @public
+   */
+  enablementStatus: AgentInsightStoreEnablementStatus | undefined;
+
+  /**
+   * <p>The date and time when the Agent Insight Store was last updated.</p>
+   * @public
+   */
+  updatedAt: Date | undefined;
+
+  /**
+   * <p>Describes the failure that prevented the Agent Insight Store from reaching its requested lifecycle status.</p>
+   * @public
+   */
+  failureReason?: string | undefined;
+}
+
+/**
  * <p>The Amazon S3 location for storing data. This structure defines where in Amazon S3 data is stored.</p>
  * @public
  */
@@ -1222,6 +1455,77 @@ export namespace AgentRuntimeArtifact {
 }
 
 /**
+ * <p>An inclusive range of ports. The value of <code>from</code> must be less than or equal to the value of <code>to</code>.</p>
+ * @public
+ */
+export interface PortRange {
+  /**
+   * <p>The first port in the inclusive range.</p>
+   * @public
+   */
+  from: number | undefined;
+
+  /**
+   * <p>The last port in the inclusive range.</p>
+   * @public
+   */
+  to: number | undefined;
+}
+
+/**
+ * <p>A port or port range that is reachable through the runtime's session URL. Specify exactly one of <code>port</code> or <code>portRange</code>.</p>
+ * @public
+ */
+export type AllowedPort =
+  | AllowedPort.PortMember
+  | AllowedPort.PortRangeMember
+  | AllowedPort.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace AllowedPort {
+  /**
+   * <p>A single port that is reachable through the runtime's session URL.</p>
+   * @public
+   */
+  export interface PortMember {
+    port: number;
+    portRange?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>An inclusive range of ports that are reachable through the runtime's session URL.</p>
+   * @public
+   */
+  export interface PortRangeMember {
+    port?: never;
+    portRange: PortRange;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    port?: never;
+    portRange?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    port: (value: number) => T;
+    portRange: (value: PortRange) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
  * <p>A hosting environment whose workloads are allowed to invoke the target. At launch, the only supported hosting environment is AgentCore Gateway.</p>
  * @public
  */
@@ -1249,6 +1553,89 @@ export interface AllowedWorkloadConfiguration {
    * @public
    */
   workloadIdentities?: string[] | undefined;
+}
+
+/**
+ * <p>A reference to a PEM-encoded private CA certificate stored as an Amazon S3 object.</p>
+ * @public
+ */
+export interface S3CertificateConfiguration {
+  /**
+   * <p>The URI of the Amazon S3 object that contains the PEM-encoded certificate.</p>
+   * @public
+   */
+  uri: string | undefined;
+
+  /**
+   * <p>The account ID of the Amazon S3 bucket owner. This ID is used for cross-account access to the bucket.</p>
+   * @public
+   */
+  bucketOwnerAccountId?: string | undefined;
+}
+
+/**
+ * <p>A reference to a PEM-encoded private CA certificate stored in an Amazon Web Services Secrets Manager secret.</p>
+ * @public
+ */
+export interface SecretsManagerCertificateConfiguration {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that contains the PEM-encoded certificate.</p>
+   * @public
+   */
+  secretArn: string | undefined;
+}
+
+/**
+ * <p>A reference to a private certificate authority (CA) certificate that AgentCore uses to verify TLS connections to an endpoint, such as a gateway target or an identity provider, that presents a certificate issued by a private CA that is not trusted by default. Specify exactly one certificate source. The configuration is a reference only and never contains the certificate content.</p>
+ * @public
+ */
+export type CertificateConfiguration =
+  | CertificateConfiguration.S3Member
+  | CertificateConfiguration.SecretsManagerMember
+  | CertificateConfiguration.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace CertificateConfiguration {
+  /**
+   * <p>The Amazon S3 location of the PEM-encoded private CA certificate.</p>
+   * @public
+   */
+  export interface S3Member {
+    s3: S3CertificateConfiguration;
+    secretsManager?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The Amazon Web Services Secrets Manager location of the PEM-encoded private CA certificate.</p>
+   * @public
+   */
+  export interface SecretsManagerMember {
+    s3?: never;
+    secretsManager: SecretsManagerCertificateConfiguration;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    s3?: never;
+    secretsManager?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    s3: (value: S3CertificateConfiguration) => T;
+    secretsManager: (value: SecretsManagerCertificateConfiguration) => T;
+    _: (name: string, value: any) => T;
+  }
 }
 
 /**
@@ -1552,6 +1939,12 @@ export interface CustomJWTAuthorizerConfiguration {
   privateEndpointOverrides?: PrivateEndpointOverride[] | undefined;
 
   /**
+   * <p>The private certificate authority (CA) configurations for the identity provider. Use this to have AgentCore Identity trust a private CA when establishing TLS connections to identity provider endpoints. You can specify only one certificate authority configuration in this list. Provide the certificate by reference to an Amazon S3 object or an Amazon Web Services Secrets Manager secret. You can use this only together with <code>privateEndpoint</code>.</p>
+   * @public
+   */
+  certificateConfigurations?: CertificateConfiguration[] | undefined;
+
+  /**
    * <p>The configuration that restricts which workloads in the request's identity chain are allowed to invoke the target, identified by their hosting environments and workload identities. At launch, this is supported only for AgentCore Runtime targets, and the allowed workloads are AgentCore Gateways.</p>
    * @public
    */
@@ -1598,6 +1991,57 @@ export namespace AuthorizerConfiguration {
 }
 
 /**
+ * <p>Contains the operating system configuration of agents that run on Linux instances, such as the privilege mode.</p>
+ * @public
+ */
+export interface LinuxOperatingSystemConfiguration {
+  /**
+   * <p>The privilege mode of the agents. If you omit this field, the agents run in <code>STANDARD</code> privilege mode. The following values are possible:</p> <ul> <li> <p> <code>STANDARD</code> – The agent runs without elevated privileges. This is the default.</p> </li> <li> <p> <code>PRIVILEGED</code> – The agent runs with elevated privileges on its instance. Use this mode for agents that build container images, run containers, or install system packages. A session that runs a <code>PRIVILEGED</code> agent runs only that agent.</p> </li> </ul>
+   * @public
+   */
+  privilegeMode?: PrivilegeMode | undefined;
+}
+
+/**
+ * <p>Contains the operating system configuration of the agents that AgentCore Runtime runs on a capacity provider. Specify the member for the operating system of the capacity provider.</p>
+ * @public
+ */
+export type OperatingSystemConfiguration =
+  | OperatingSystemConfiguration.LinuxMember
+  | OperatingSystemConfiguration.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace OperatingSystemConfiguration {
+  /**
+   * <p>The operating system configuration of agents that run on Linux instances.</p>
+   * @public
+   */
+  export interface LinuxMember {
+    linux: LinuxOperatingSystemConfiguration;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    linux?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    linux: (value: LinuxOperatingSystemConfiguration) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
  * <p>Configuration for customer-managed compute capacity for the AgentCore Runtime. A capacity provider runs the AgentCore Runtime on the Instances compute type, using Amazon Web Services managed compute in your account.</p>
  * @public
  */
@@ -1607,6 +2051,24 @@ export interface CapacityProviderConfiguration {
    * @public
    */
   capacityProviderArn: string | undefined;
+
+  /**
+   * <p>The operating system configuration of the agents that Amazon Bedrock AgentCore Runtime runs on the capacity provider.</p>
+   * @public
+   */
+  operatingSystemConfiguration?: OperatingSystemConfiguration | undefined;
+}
+
+/**
+ * <p>The CPU configuration for an AgentCore Runtime.</p>
+ * @public
+ */
+export interface CpuConfiguration {
+  /**
+   * <p>The CPU architecture for the AgentCore Runtime.</p>
+   * @public
+   */
+  architecture: AgentRuntimeArchitecture | undefined;
 }
 
 /**
@@ -1646,6 +2108,42 @@ export interface EfsAccessPointConfiguration {
 }
 
 /**
+ * <p>Mounts an Amazon S3 bucket in the AgentCore Runtime with Mountpoint for Amazon S3. Files under the mount path map to objects in the bucket.</p>
+ * @public
+ */
+export interface S3BucketMountConfiguration {
+  /**
+   * <p>The name of the S3 bucket to mount. You can specify a general purpose bucket or a directory bucket.</p>
+   * @public
+   */
+  bucket: string | undefined;
+
+  /**
+   * <p>The mount path for the S3 bucket inside the AgentCore Runtime. The path must be under <code>/mnt</code> with exactly one subdirectory level (for example, <code>/mnt/data</code>).</p>
+   * @public
+   */
+  mountPath: string | undefined;
+
+  /**
+   * <p>The key prefix to mount. Only objects under this prefix are visible at the mount path. To give each session its own prefix, include <code>\{runtimeSessionId\}</code> (for example, <code>data/\{runtimeSessionId\}/</code>). If you omit the prefix, the whole bucket is mounted.</p>
+   * @public
+   */
+  prefix?: string | undefined;
+
+  /**
+   * <p>The Amazon Web Services account ID that must own the bucket. If you omit it, the bucket must be owned by the account that owns the AgentCore Runtime.</p>
+   * @public
+   */
+  s3BucketOwner?: string | undefined;
+
+  /**
+   * <p>The Amazon Web Services Region of the S3 bucket. If you omit it, the bucket must be in the same Region as the AgentCore Runtime.</p>
+   * @public
+   */
+  s3BucketRegion?: string | undefined;
+}
+
+/**
  * <p>Configuration for an Amazon S3 Files access point filesystem mounted into the AgentCore Runtime. S3 Files access points provide shared file storage accessible from your AgentCore Runtime sessions.</p>
  * @public
  */
@@ -1682,6 +2180,7 @@ export interface SessionStorageConfiguration {
 export type FilesystemConfiguration =
   | FilesystemConfiguration.CapacityProviderVolumeMember
   | FilesystemConfiguration.EfsAccessPointMember
+  | FilesystemConfiguration.S3BucketMountMember
   | FilesystemConfiguration.S3FilesAccessPointMember
   | FilesystemConfiguration.SessionStorageMember
   | FilesystemConfiguration.$UnknownMember;
@@ -1699,6 +2198,7 @@ export namespace FilesystemConfiguration {
     s3FilesAccessPoint?: never;
     efsAccessPoint?: never;
     capacityProviderVolume?: never;
+    s3BucketMount?: never;
     $unknown?: never;
   }
 
@@ -1711,6 +2211,7 @@ export namespace FilesystemConfiguration {
     s3FilesAccessPoint: S3FilesAccessPointConfiguration;
     efsAccessPoint?: never;
     capacityProviderVolume?: never;
+    s3BucketMount?: never;
     $unknown?: never;
   }
 
@@ -1723,6 +2224,7 @@ export namespace FilesystemConfiguration {
     s3FilesAccessPoint?: never;
     efsAccessPoint: EfsAccessPointConfiguration;
     capacityProviderVolume?: never;
+    s3BucketMount?: never;
     $unknown?: never;
   }
 
@@ -1735,6 +2237,20 @@ export namespace FilesystemConfiguration {
     s3FilesAccessPoint?: never;
     efsAccessPoint?: never;
     capacityProviderVolume: CapacityProviderVolumeConfiguration;
+    s3BucketMount?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Mounts an Amazon S3 bucket as a file system in the AgentCore Runtime.</p>
+   * @public
+   */
+  export interface S3BucketMountMember {
+    sessionStorage?: never;
+    s3FilesAccessPoint?: never;
+    efsAccessPoint?: never;
+    capacityProviderVolume?: never;
+    s3BucketMount: S3BucketMountConfiguration;
     $unknown?: never;
   }
 
@@ -1746,6 +2262,7 @@ export namespace FilesystemConfiguration {
     s3FilesAccessPoint?: never;
     efsAccessPoint?: never;
     capacityProviderVolume?: never;
+    s3BucketMount?: never;
     $unknown: [string, any];
   }
 
@@ -1758,8 +2275,102 @@ export namespace FilesystemConfiguration {
     s3FilesAccessPoint: (value: S3FilesAccessPointConfiguration) => T;
     efsAccessPoint: (value: EfsAccessPointConfiguration) => T;
     capacityProviderVolume: (value: CapacityProviderVolumeConfiguration) => T;
+    s3BucketMount: (value: S3BucketMountConfiguration) => T;
     _: (name: string, value: any) => T;
   }
+}
+
+/**
+ * <p>A lifecycle hook action that sends an HTTP <code>POST</code> request to the agent's container. The path and port can't conflict with a path that your agent already serves for AgentCore Runtime, such as the protocol's invocation path or the health check path.</p>
+ * @public
+ */
+export interface HttpPostLifecycleHookAction {
+  /**
+   * <p>The path in the agent's container that AgentCore Runtime sends the <code>POST</code> request to.</p>
+   * @public
+   */
+  path: string | undefined;
+
+  /**
+   * <p>The port in the agent's container that AgentCore Runtime sends the <code>POST</code> request to. If you don't specify a port, the default is the runtime's server port: the port in the protocol configuration if one is set, otherwise the protocol's default port.</p>
+   * @public
+   */
+  port?: number | undefined;
+}
+
+/**
+ * <p>The action that a lifecycle hook runs. Specify exactly one member. Currently, <code>httpPost</code> is the only supported action.</p>
+ * @public
+ */
+export type LifecycleHookAction =
+  | LifecycleHookAction.HttpPostMember
+  | LifecycleHookAction.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace LifecycleHookAction {
+  /**
+   * <p>Sends an HTTP <code>POST</code> request to your agent's container on the specified port and path to run the hook. The hook succeeds if your container returns a <code>2xx</code> response. The hook fails if your container returns any other response or doesn't respond before the hook times out.</p>
+   * @public
+   */
+  export interface HttpPostMember {
+    httpPost: HttpPostLifecycleHookAction;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    httpPost?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    httpPost: (value: HttpPostLifecycleHookAction) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>A lifecycle hook, which defines the action that AgentCore Runtime runs at a point in the runtime's lifecycle.</p>
+ * @public
+ */
+export interface LifecycleHook {
+  /**
+   * <p>The action that AgentCore Runtime runs for the hook. Specify exactly one action.</p>
+   * @public
+   */
+  action: LifecycleHookAction | undefined;
+}
+
+/**
+ * <p>The lifecycle hooks that run when you create or update the AgentCore Runtime, before any sessions are created.</p>
+ * @public
+ */
+export interface BuildLifecycleHooks {
+  /**
+   * <p>The hook that warms up your agent before any sessions are created. Use this hook to load the resources that your sessions need, such as models, libraries, or caches. Your hook must complete within 120 seconds.</p>
+   * @public
+   */
+  warmup?: LifecycleHook | undefined;
+}
+
+/**
+ * <p>The lifecycle hooks that AgentCore Runtime runs at fixed points in the runtime's lifecycle.</p>
+ * @public
+ */
+export interface RuntimeHooksConfiguration {
+  /**
+   * <p>The hooks that run when you create or update the AgentCore Runtime, before any sessions are created.</p>
+   * @public
+   */
+  build?: BuildLifecycleHooks | undefined;
 }
 
 /**
@@ -1832,6 +2443,18 @@ export interface ProtocolConfiguration {
    * @public
    */
   serverProtocol: ServerProtocol | undefined;
+
+  /**
+   * <p>The port on which the agent server listens. The port must be between <code>8000</code> and <code>12000</code>, excluding the reserved port <code>8443</code>. When this field is omitted, the default is <code>8080</code> for <code>HTTP</code> and <code>AGUI</code>, <code>8000</code> for <code>MCP</code>, and <code>9000</code> for <code>A2A</code>.</p>
+   * @public
+   */
+  port?: number | undefined;
+
+  /**
+   * <p>The path on which the agent server accepts requests. The path must begin with <code>/</code>. When this field is omitted, the default is <code>/invocations</code> for <code>HTTP</code> and <code>AGUI</code>, <code>/mcp</code> for <code>MCP</code>, and <code>/</code> for <code>A2A</code>.</p>
+   * @public
+   */
+  path?: string | undefined;
 }
 
 /**
@@ -1871,6 +2494,18 @@ export namespace RequestHeaderConfiguration {
     requestHeaderAllowlist: (value: string[]) => T;
     _: (name: string, value: any) => T;
   }
+}
+
+/**
+ * <p>The resource configuration for an AgentCore Runtime.</p>
+ * @public
+ */
+export interface ResourceConfiguration {
+  /**
+   * <p>The minimum amount of memory, in mebibytes, to allocate to the AgentCore Runtime.</p>
+   * @public
+   */
+  minimumMemoryInMiB: number | undefined;
 }
 
 /**
@@ -1926,7 +2561,7 @@ export interface CreateAgentRuntimeRequest {
   requestHeaderConfiguration?: RequestHeaderConfiguration | undefined;
 
   /**
-   * <p>The protocol configuration for an agent runtime. This structure defines how the agent runtime communicates with clients.</p>
+   * <p>The protocol configuration for the AgentCore Runtime, including the protocol, port, and path on which the agent server is available.</p>
    * @public
    */
   protocolConfiguration?: ProtocolConfiguration | undefined;
@@ -1936,6 +2571,12 @@ export interface CreateAgentRuntimeRequest {
    * @public
    */
   lifecycleConfiguration?: LifecycleConfiguration | undefined;
+
+  /**
+   * <p>The lifecycle hooks configuration for the AgentCore Runtime. Use lifecycle hooks to run actions in the agent's container at fixed points in the runtime's lifecycle, such as warming up the agent before sessions are created.</p>
+   * @public
+   */
+  hooksConfiguration?: RuntimeHooksConfiguration | undefined;
 
   /**
    * <p>Environment variables to set in the AgentCore Runtime environment.</p>
@@ -1956,6 +2597,12 @@ export interface CreateAgentRuntimeRequest {
   capacityProviderConfiguration?: CapacityProviderConfiguration | undefined;
 
   /**
+   * <p>The CPU configurations for the AgentCore Runtime. Defaults to a single ARM64 configuration when omitted. At most one entry is permitted. Immutable after creation. Supported only with Runtime platform version V2.</p>
+   * @public
+   */
+  cpuConfigurations?: CpuConfiguration[] | undefined;
+
+  /**
    * <p>A map of tag keys and values to assign to the agent runtime. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
    * @public
    */
@@ -1966,6 +2613,18 @@ export interface CreateAgentRuntimeRequest {
    * @public
    */
   platformVersion?: string | undefined;
+
+  /**
+   * <p>The additional ports on the AgentCore Runtime that are reachable through the runtime's session URL. Specify one to five non-overlapping entries, each containing either a single port or an inclusive port range. Ports must be between <code>8000</code> and <code>12000</code>, excluding the reserved port <code>8443</code>.</p>
+   * @public
+   */
+  allowedPorts?: AllowedPort[] | undefined;
+
+  /**
+   * <p>The resource configurations for the AgentCore Runtime, such as the minimum amount of memory to allocate to the runtime. You can specify at most one resource configuration.</p>
+   * @public
+   */
+  resourceConfigurations?: ResourceConfiguration[] | undefined;
 }
 
 /**
@@ -2161,6 +2820,12 @@ export interface GetAgentRuntimeResponse {
   lifecycleConfiguration: LifecycleConfiguration | undefined;
 
   /**
+   * <p>The lifecycle hooks configuration for the AgentCore Runtime.</p>
+   * @public
+   */
+  hooksConfiguration?: RuntimeHooksConfiguration | undefined;
+
+  /**
    * <p>The reason for failure if the AgentCore Runtime is in a failed state.</p>
    * @public
    */
@@ -2185,7 +2850,7 @@ export interface GetAgentRuntimeResponse {
   agentRuntimeArtifact?: AgentRuntimeArtifact | undefined;
 
   /**
-   * <p>The protocol configuration for an agent runtime. This structure defines how the agent runtime communicates with clients.</p>
+   * <p>The protocol configuration for the AgentCore Runtime, including the protocol, port, and path on which the agent server is available.</p>
    * @public
    */
   protocolConfiguration?: ProtocolConfiguration | undefined;
@@ -2231,6 +2896,24 @@ export interface GetAgentRuntimeResponse {
    * @public
    */
   platformVersion?: string | undefined;
+
+  /**
+   * <p>The additional ports on the AgentCore Runtime that are reachable through the runtime's session URL.</p>
+   * @public
+   */
+  allowedPorts?: AllowedPort[] | undefined;
+
+  /**
+   * <p>The resource configurations for the AgentCore Runtime.</p>
+   * @public
+   */
+  resourceConfigurations?: ResourceConfiguration[] | undefined;
+
+  /**
+   * <p>The CPU configurations for the AgentCore Runtime.</p>
+   * @public
+   */
+  cpuConfigurations?: CpuConfiguration[] | undefined;
 }
 
 /**
@@ -2402,7 +3085,7 @@ export interface UpdateAgentRuntimeRequest {
   requestHeaderConfiguration?: RequestHeaderConfiguration | undefined;
 
   /**
-   * <p>The protocol configuration for an agent runtime. This structure defines how the agent runtime communicates with clients.</p>
+   * <p>The updated protocol configuration for the AgentCore Runtime, including the protocol, port, and path on which the agent server is available.</p>
    * @public
    */
   protocolConfiguration?: ProtocolConfiguration | undefined;
@@ -2412,6 +3095,12 @@ export interface UpdateAgentRuntimeRequest {
    * @public
    */
   lifecycleConfiguration?: LifecycleConfiguration | undefined;
+
+  /**
+   * <p>The updated lifecycle hooks configuration for the AgentCore Runtime.</p>
+   * @public
+   */
+  hooksConfiguration?: RuntimeHooksConfiguration | undefined;
 
   /**
    * <p>The updated configuration for microVM Metadata Service (MMDS) settings for the AgentCore Runtime.</p>
@@ -2444,10 +3133,28 @@ export interface UpdateAgentRuntimeRequest {
   platformVersion?: string | undefined;
 
   /**
+   * <p>The updated additional ports on the AgentCore Runtime that are reachable through the runtime's session URL. Specify one to five non-overlapping entries, each containing either a single port or an inclusive port range. Ports must be between <code>8000</code> and <code>12000</code>, excluding the reserved port <code>8443</code>.</p>
+   * @public
+   */
+  allowedPorts?: AllowedPort[] | undefined;
+
+  /**
+   * <p>The updated resource configurations for the AgentCore Runtime. You can specify at most one resource configuration.</p>
+   * @public
+   */
+  resourceConfigurations?: ResourceConfiguration[] | undefined;
+
+  /**
    * <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
    * @public
    */
   clientToken?: string | undefined;
+
+  /**
+   * <p>The CPU configurations for the AgentCore Runtime. Immutable after creation. Supported only with Runtime platform version V2.</p>
+   * @public
+   */
+  cpuConfigurations?: CpuConfiguration[] | undefined;
 }
 
 /**
@@ -3827,6 +4534,18 @@ export interface CapacityReservationSpecification {
 }
 
 /**
+ * <p>The CPU configuration for capacity provider instances, including nested virtualization.</p>
+ * @public
+ */
+export interface CpuOptions {
+  /**
+   * <p>Specifies whether your agents can use hardware virtualization on their instances. The following values are possible:</p> <ul> <li> <p> <code>ENABLED</code> – Your agents can use hardware virtualization on their instances. To use this value, choose the <code>LINUX_X86_64</code> operating system and instance types that support nested virtualization.</p> </li> <li> <p> <code>DISABLED</code> – Your agents can't use hardware virtualization on their instances. This is the default.</p> </li> </ul>
+   * @public
+   */
+  nestedVirtualization?: NestedVirtualization | undefined;
+}
+
+/**
  * <p>The shared Amazon EBS performance and encryption properties for a volume. These properties are common across the different volume configurations for a capacity provider.</p>
  * @public
  */
@@ -3992,6 +4711,12 @@ export interface LaunchParameters {
    * @public
    */
   propagatedTags?: Record<string, string> | undefined;
+
+  /**
+   * <p>The central processing unit (CPU) options for the instances that the capacity provider launches.</p>
+   * @public
+   */
+  cpuOptions?: CpuOptions | undefined;
 }
 
 /**
@@ -6085,13 +6810,13 @@ export interface CreateDatasetRequest {
    * <p> Source of initial examples. Provide either inline examples or an S3 URI pointing to a JSONL file. </p>
    * @public
    */
-  source: DataSourceType | undefined;
+  source?: DataSourceType | undefined;
 
   /**
    * <p> Versioned schema type governing the structure of examples. Immutable after creation. </p>
    * @public
    */
-  schemaType: DatasetSchemaType | undefined;
+  schemaType?: DatasetSchemaType | undefined;
 
   /**
    * <p> Optional KMS key ARN for server-side encryption on service Amazon S3 writes. </p>
@@ -6315,6 +7040,30 @@ export interface GetDatasetRequest {
 }
 
 /**
+ * <p> The number of examples that have each field. An example can have more than one of these fields, so the counts can add up to more than <code>exampleCount</code>. </p>
+ * @public
+ */
+export interface ExampleCountByField {
+  /**
+   * <p> The number of examples that have <code>turns</code>. </p>
+   * @public
+   */
+  turns: number | undefined;
+
+  /**
+   * <p> The number of examples that have <code>input</code>. </p>
+   * @public
+   */
+  input: number | undefined;
+
+  /**
+   * <p> The number of examples that have <code>actor_profile</code>. </p>
+   * @public
+   */
+  actorProfile: number | undefined;
+}
+
+/**
  * @public
  */
 export interface GetDatasetResponse {
@@ -6370,7 +7119,7 @@ export interface GetDatasetResponse {
    * <p> The schema type declared at create time. Immutable after creation. </p>
    * @public
    */
-  schemaType: DatasetSchemaType | undefined;
+  schemaType?: DatasetSchemaType | undefined;
 
   /**
    * <p> KMS key ARN used for server-side encryption on service Amazon S3 writes, if configured. </p>
@@ -6383,6 +7132,12 @@ export interface GetDatasetResponse {
    * @public
    */
   exampleCount: number | undefined;
+
+  /**
+   * <p> The number of examples that have each field, for the resolved version. Absent when the counts are unknown. </p>
+   * @public
+   */
+  exampleCountByField?: ExampleCountByField | undefined;
 
   /**
    * <p> Presigned Amazon S3 URL to download the consolidated dataset file for the resolved version. Expires after 5 minutes. Omitted if the file does not yet exist. </p>
@@ -6416,6 +7171,36 @@ export interface GetDatasetResponse {
 }
 
 /**
+ * <p> A condition on the fields of an example. </p>
+ * @public
+ */
+export interface ExampleFieldCondition {
+  /**
+   * <p> Matches examples that have at least one of these fields. Required. </p>
+   * @public
+   */
+  anyOf?: ExampleField[] | undefined;
+}
+
+/**
+ * <p> A filter for <code>ListDatasetExamples</code>. </p>
+ * @public
+ */
+export interface ListDatasetExamplesFilter {
+  /**
+   * <p> Returns only examples created by this dataset generation. Specify one ID. </p>
+   * @public
+   */
+  generationIds?: string[] | undefined;
+
+  /**
+   * <p> Returns only examples that meet at least one of these conditions. Examples last written before example field filtering was available never match. </p>
+   * @public
+   */
+  exampleFields?: ExampleFieldCondition[] | undefined;
+}
+
+/**
  * @public
  */
 export interface ListDatasetExamplesRequest {
@@ -6426,10 +7211,16 @@ export interface ListDatasetExamplesRequest {
   datasetId: string | undefined;
 
   /**
-   * <p> Version to paginate: "DRAFT" or a version number. Defaults to DRAFT if absent. Only used on the first request; for subsequent pages, the version is extracted from the pagination token. </p>
+   * <p> Version to paginate: "DRAFT" or a version number. Defaults to DRAFT if absent on the first request. With a pagination token, the version comes from the token: you can omit this member, and a value that differs from the token's version is rejected with a <code>ValidationException</code>. </p>
    * @public
    */
   datasetVersion?: string | undefined;
+
+  /**
+   * <p> A filter to apply to the examples. </p>
+   * @public
+   */
+  filter?: ListDatasetExamplesFilter | undefined;
 
   /**
    * <p> Maximum number of examples to return per page. </p>
@@ -6480,9 +7271,51 @@ export interface ListDatasetExamplesResponse {
 }
 
 /**
+ * <p> A condition on the number of examples that have the given fields. The count includes each example that has at least one of the fields in <code>anyOf</code>. </p>
+ * @public
+ */
+export interface ExampleCountByFieldCondition {
+  /**
+   * <p> The fields to count. An example counts if it has at least one of these fields. Required. </p>
+   * @public
+   */
+  anyOf?: ExampleField[] | undefined;
+
+  /**
+   * <p> The minimum count, inclusive. </p>
+   * @public
+   */
+  min?: number | undefined;
+
+  /**
+   * <p> The maximum count, inclusive. </p>
+   * @public
+   */
+  max?: number | undefined;
+}
+
+/**
+ * <p> A filter for <code>ListDatasets</code>. </p>
+ * @public
+ */
+export interface ListDatasetsFilter {
+  /**
+   * <p> Returns only datasets whose DRAFT example counts meet at least one of these conditions. </p>
+   * @public
+   */
+  exampleCountByField?: ExampleCountByFieldCondition[] | undefined;
+}
+
+/**
  * @public
  */
 export interface ListDatasetsRequest {
+  /**
+   * <p> A filter to apply to the datasets. </p>
+   * @public
+   */
+  filter?: ListDatasetsFilter | undefined;
+
   /**
    * <p> The token for the next page of results. </p>
    * @public
@@ -6541,13 +7374,19 @@ export interface DatasetSummary {
    * <p> The schema type of the dataset. </p>
    * @public
    */
-  schemaType: DatasetSchemaType | undefined;
+  schemaType?: DatasetSchemaType | undefined;
 
   /**
    * <p> The number of examples in the dataset. </p>
    * @public
    */
   exampleCount: number | undefined;
+
+  /**
+   * <p> The number of examples that have each field, for the DRAFT. Absent when the counts are unknown. </p>
+   * @public
+   */
+  exampleCountByField?: ExampleCountByField | undefined;
 
   /**
    * <p> The timestamp when the dataset was created. </p>
@@ -6580,6 +7419,18 @@ export interface ListDatasetsResponse {
 }
 
 /**
+ * <p> A filter for <code>ListDatasetVersions</code>. </p>
+ * @public
+ */
+export interface ListDatasetVersionsFilter {
+  /**
+   * <p> Returns only versions whose example counts meet at least one of these conditions. </p>
+   * @public
+   */
+  exampleCountByField?: ExampleCountByFieldCondition[] | undefined;
+}
+
+/**
  * @public
  */
 export interface ListDatasetVersionsRequest {
@@ -6588,6 +7439,12 @@ export interface ListDatasetVersionsRequest {
    * @public
    */
   datasetId: string | undefined;
+
+  /**
+   * <p> A filter to apply to the dataset versions. </p>
+   * @public
+   */
+  filter?: ListDatasetVersionsFilter | undefined;
 
   /**
    * <p> The token for the next page of results. </p>
@@ -6618,6 +7475,12 @@ export interface DatasetVersionSummary {
    * @public
    */
   exampleCount: number | undefined;
+
+  /**
+   * <p> The number of examples that have each field, for this version. Absent when the counts are unknown. </p>
+   * @public
+   */
+  exampleCountByField?: ExampleCountByField | undefined;
 
   /**
    * <p> The timestamp when this version was published. </p>
@@ -8156,6 +9019,24 @@ export interface UpdateGatewayRateLimitResponse {
 }
 
 /**
+ * <p>The public domain names for a gateway that clients reach through your own proxy or custom domain. When you configure a domain override, the gateway advertises these domains instead of the inbound Host header in the URLs that it returns for OAuth discovery, such as the protected resource metadata and the <code>WWW-Authenticate</code> challenge.</p>
+ * @public
+ */
+export interface DomainOverride {
+  /**
+   * <p>The default public domain name for the gateway. The gateway advertises this domain when a request doesn't select a specific domain.</p>
+   * @public
+   */
+  defaultDomain: string | undefined;
+
+  /**
+   * <p>Additional public domain names for the gateway, up to 10. Don't repeat the default domain or list a domain more than once. A request can select one of these domains, or the default domain, with the <code>x-amzn-bedrock-agentcore-gateway-domain</code> header. The gateway rejects a request that selects a domain that isn't configured.</p>
+   * @public
+   */
+  alternateDomains?: string[] | undefined;
+}
+
+/**
  * <p>A selector that identifies a payload field to exclude from the interceptor input.</p>
  * @public
  */
@@ -8276,6 +9157,18 @@ export namespace InterceptorConfiguration {
 }
 
 /**
+ * <p>Specifies the settings that the gateway uses to send a streamed target response to the interceptor in batches.</p>
+ * @public
+ */
+export interface ResponseStreamingConfiguration {
+  /**
+   * <p>Specifies the maximum number of response events that the gateway sends to the interceptor in one invocation. The interceptor's output for the first batch determines the status code and headers of the response. The gateway ignores the status code and headers that the interceptor returns for later batches.</p>
+   * @public
+   */
+  maxEventsPerInvocation?: number | undefined;
+}
+
+/**
  * <p>The configuration for an interceptor on a gateway. This structure defines settings for an interceptor that will be invoked during the invocation of the gateway.</p>
  * @public
  */
@@ -8297,6 +9190,18 @@ export interface GatewayInterceptorConfiguration {
    * @public
    */
   inputConfiguration?: InterceptorInputConfiguration | undefined;
+
+  /**
+   * <p>Specifies how the interceptor processes streamed target responses. You can set this field only on an interceptor that includes the <code>RESPONSE</code> interception point. Valid values include:</p> <ul> <li> <p> <code>BUFFERED</code> - The gateway collects the complete target response and then invokes the interceptor once. This is the default.</p> </li> <li> <p> <code>STREAM</code> - The gateway sends a streamed target response to the interceptor in batches of events and returns each processed batch to the client as soon as it's ready. Non-streamed responses still use <code>BUFFERED</code> processing. If you specify <code>STREAM</code>, you must also specify <code>responseStreamingConfiguration</code>, and the input configuration can't exclude the response body.</p> </li> </ul>
+   * @public
+   */
+  responseInterceptionMode?: ResponseInterceptionMode | undefined;
+
+  /**
+   * <p>Specifies the batching settings for a streamed response. Specify this field only when <code>responseInterceptionMode</code> is <code>STREAM</code>. You must specify it for <code>STREAM</code>.</p>
+   * @public
+   */
+  responseStreamingConfiguration?: ResponseStreamingConfiguration | undefined;
 }
 
 /**
@@ -8315,1273 +9220,6 @@ export interface GatewayPolicyEngineConfiguration {
    * @public
    */
   mode: GatewayPolicyEngineMode | undefined;
-}
-
-/**
- * <p>The session configuration for an MCP gateway. This structure defines settings that control session behavior.</p>
- * @public
- */
-export interface SessionConfiguration {
-  /**
-   * <p>The session timeout in seconds. After this timeout, the session expires and subsequent requests to this session will receive an error. The minimum value is 900 seconds (15 minutes), the maximum value is 28800 seconds (8 hours), and the default value is 3600 seconds (1 hour).</p>
-   * @public
-   */
-  sessionTimeoutInSeconds?: number | undefined;
-}
-
-/**
- * <p>The streaming configuration for an MCP gateway. This structure defines settings that control response streaming behavior.</p>
- * @public
- */
-export interface StreamingConfiguration {
-  /**
-   * <p>Indicates whether response streaming is enabled for the gateway. When set to <code>true</code>, the gateway streams responses from targets back to the client.</p>
-   * @public
-   */
-  enableResponseStreaming?: boolean | undefined;
-}
-
-/**
- * <p>The configuration for a Model Context Protocol (MCP) gateway. This structure defines how the gateway implements the MCP protocol.</p>
- * @public
- */
-export interface MCPGatewayConfiguration {
-  /**
-   * <p>The supported versions of the Model Context Protocol. This field specifies which versions of the protocol the gateway can use.</p>
-   * @public
-   */
-  supportedVersions?: string[] | undefined;
-
-  /**
-   * <p>The instructions for using the Model Context Protocol gateway. These instructions provide guidance on how to interact with the gateway.</p>
-   * @public
-   */
-  instructions?: string | undefined;
-
-  /**
-   * <p>The search type for the Model Context Protocol gateway. This field specifies how the gateway handles search operations.</p>
-   * @public
-   */
-  searchType?: SearchType | undefined;
-
-  /**
-   * <p>The session configuration for the MCP gateway. This configuration controls session behavior, including session timeout settings.</p>
-   * @public
-   */
-  sessionConfiguration?: SessionConfiguration | undefined;
-
-  /**
-   * <p>The streaming configuration for the MCP gateway. This configuration controls whether response streaming is enabled for the gateway.</p>
-   * @public
-   */
-  streamingConfiguration?: StreamingConfiguration | undefined;
-
-  /**
-   * <p>Specifies whether the gateway disables pagination for the Model Context Protocol (MCP) <code>tools/list</code> operation. When set to <code>true</code>, the gateway returns the complete list of tools in a single response without a pagination cursor. When set to <code>false</code> or omitted, the gateway returns tools in paginated responses. For information about changing this value on an existing gateway, see <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_UpdateGateway.html">UpdateGateway</a>.</p>
-   * @public
-   */
-  disableMcpListToolsPagination?: boolean | undefined;
-}
-
-/**
- * <p>The configuration for a gateway protocol. This structure defines how the gateway communicates with external services.</p>
- * @public
- */
-export type GatewayProtocolConfiguration =
-  | GatewayProtocolConfiguration.McpMember
-  | GatewayProtocolConfiguration.$UnknownMember;
-
-/**
- * @public
- */
-export namespace GatewayProtocolConfiguration {
-  /**
-   * <p>The configuration for the Model Context Protocol (MCP). This protocol enables communication between Amazon Bedrock Agent and external tools.</p>
-   * @public
-   */
-  export interface McpMember {
-    mcp: MCPGatewayConfiguration;
-    $unknown?: never;
-  }
-
-  /**
-   * @public
-   */
-  export interface $UnknownMember {
-    mcp?: never;
-    $unknown: [string, any];
-  }
-
-  /**
-   * @deprecated unused in schema-serde mode.
-   *
-   */
-  export interface Visitor<T> {
-    mcp: (value: MCPGatewayConfiguration) => T;
-    _: (name: string, value: any) => T;
-  }
-}
-
-/**
- * @public
- */
-export interface CreateGatewayRequest {
-  /**
-   * <p>The name of the gateway. The name must be unique within your account.</p>
-   * @public
-   */
-  name: string | undefined;
-
-  /**
-   * <p>The description of the gateway.</p>
-   * @public
-   */
-  description?: string | undefined;
-
-  /**
-   * <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-   * @public
-   */
-  clientToken?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the gateway to access Amazon Web Services services.</p>
-   * @public
-   */
-  roleArn: string | undefined;
-
-  /**
-   * <p>The protocol type for the gateway.</p>
-   * @public
-   */
-  protocolType?: GatewayProtocolType | undefined;
-
-  /**
-   * <p>The configuration settings for the protocol specified in the <code>protocolType</code> parameter.</p>
-   * @public
-   */
-  protocolConfiguration?: GatewayProtocolConfiguration | undefined;
-
-  /**
-   * <p>The type of authorizer to use for the gateway.</p> <ul> <li> <p> <code>CUSTOM_JWT</code> - Authorize with a bearer token.</p> </li> <li> <p> <code>AWS_IAM</code> - Authorize with your Amazon Web Services IAM credentials.</p> </li> <li> <p> <code>NONE</code> - No authorization</p> </li> </ul>
-   * @public
-   */
-  authorizerType: AuthorizerType | undefined;
-
-  /**
-   * <p>The authorizer configuration for the gateway. Required if <code>authorizerType</code> is <code>CUSTOM_JWT</code>.</p>
-   * @public
-   */
-  authorizerConfiguration?: AuthorizerConfiguration | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt data associated with the gateway.</p>
-   * @public
-   */
-  kmsKeyArn?: string | undefined;
-
-  /**
-   * <p>A list of configuration settings for a gateway interceptor. Gateway interceptors allow custom code to be invoked during gateway invocations.</p>
-   * @public
-   */
-  interceptorConfigurations?: GatewayInterceptorConfiguration[] | undefined;
-
-  /**
-   * <p>The policy engine configuration for the gateway. A policy engine is a collection of policies that evaluates and authorizes agent tool calls. When associated with a gateway, the policy engine intercepts all agent requests and determines whether to allow or deny each action based on the defined policies.</p>
-   * @public
-   */
-  policyEngineConfiguration?: GatewayPolicyEngineConfiguration | undefined;
-
-  /**
-   * <p>The level of detail in error messages returned when invoking the gateway.</p> <ul> <li> <p>If the value is <code>DEBUG</code>, granular exception messages are returned to help a user debug the gateway.</p> </li> <li> <p>If the value is omitted, a generic error message is returned to the end user.</p> </li> </ul>
-   * @public
-   */
-  exceptionLevel?: ExceptionLevel | undefined;
-
-  /**
-   * <p>A map of key-value pairs to associate with the gateway as metadata tags.</p>
-   * @public
-   */
-  tags?: Record<string, string> | undefined;
-}
-
-/**
- * <p>The Lambda configuration for custom transformations. This structure defines the Lambda function that the gateway invokes to transform data.</p>
- * @public
- */
-export interface LambdaTransformConfiguration {
-  /**
-   * <p>The Amazon Resource Name (ARN) of the Lambda function. This function is invoked by the gateway to transform data.</p>
-   * @public
-   */
-  arn?: string | undefined;
-}
-
-/**
- * <p>The configuration for custom transformations applied to requests and responses through the gateway. This structure defines how the gateway transforms data.</p>
- * @public
- */
-export interface CustomTransformConfiguration {
-  /**
-   * <p>The Lambda configuration for custom transformations. This configuration defines how the gateway uses a Lambda function to transform data.</p>
-   * @public
-   */
-  lambda?: LambdaTransformConfiguration | undefined;
-}
-
-/**
- * <p>The Amazon Web Services WAF configuration for the gateway. This configuration controls how the gateway behaves when the associated web ACL cannot be evaluated.</p>
- * @public
- */
-export interface WafConfiguration {
-  /**
-   * <p>The failure mode that determines how the gateway handles requests when Amazon Web Services WAF is unreachable or times out. Valid values include:</p> <ul> <li> <p> <code>FAIL_CLOSE</code> - The gateway blocks requests when Amazon Web Services WAF cannot be evaluated.</p> </li> <li> <p> <code>FAIL_OPEN</code> - The gateway allows requests when Amazon Web Services WAF cannot be evaluated.</p> </li> </ul>
-   * @public
-   */
-  failureMode?: WafFailureMode | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateGatewayResponse {
-  /**
-   * <p>The Amazon Resource Name (ARN) of the created gateway.</p>
-   * @public
-   */
-  gatewayArn: string | undefined;
-
-  /**
-   * <p>The unique identifier of the created gateway.</p>
-   * @public
-   */
-  gatewayId: string | undefined;
-
-  /**
-   * <p>The URL endpoint for the created gateway.</p>
-   * @public
-   */
-  gatewayUrl?: string | undefined;
-
-  /**
-   * <p>The timestamp when the gateway was created.</p>
-   * @public
-   */
-  createdAt: Date | undefined;
-
-  /**
-   * <p>The timestamp when the gateway was last updated.</p>
-   * @public
-   */
-  updatedAt: Date | undefined;
-
-  /**
-   * <p>The current status of the gateway.</p>
-   * @public
-   */
-  status: GatewayStatus | undefined;
-
-  /**
-   * <p>The reasons for the current status of the gateway.</p>
-   * @public
-   */
-  statusReasons?: string[] | undefined;
-
-  /**
-   * <p>The name of the gateway.</p>
-   * @public
-   */
-  name: string | undefined;
-
-  /**
-   * <p>The description of the gateway.</p>
-   * @public
-   */
-  description?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the IAM role associated with the gateway.</p>
-   * @public
-   */
-  roleArn?: string | undefined;
-
-  /**
-   * <p>The protocol type of the gateway.</p>
-   * @public
-   */
-  protocolType?: GatewayProtocolType | undefined;
-
-  /**
-   * <p>The configuration settings for the protocol used by the gateway.</p>
-   * @public
-   */
-  protocolConfiguration?: GatewayProtocolConfiguration | undefined;
-
-  /**
-   * <p>The type of authorizer used by the gateway.</p>
-   * @public
-   */
-  authorizerType: AuthorizerType | undefined;
-
-  /**
-   * <p>The authorizer configuration for the created gateway.</p>
-   * @public
-   */
-  authorizerConfiguration?: AuthorizerConfiguration | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt data associated with the gateway.</p>
-   * @public
-   */
-  kmsKeyArn?: string | undefined;
-
-  /**
-   * <p>The custom transformation configuration for the gateway. This configuration defines how the gateway transforms requests and responses.</p>
-   * @public
-   */
-  customTransformConfiguration?: CustomTransformConfiguration | undefined;
-
-  /**
-   * <p>The list of interceptor configurations for the created gateway.</p>
-   * @public
-   */
-  interceptorConfigurations?: GatewayInterceptorConfiguration[] | undefined;
-
-  /**
-   * <p>The policy engine configuration for the created gateway.</p>
-   * @public
-   */
-  policyEngineConfiguration?: GatewayPolicyEngineConfiguration | undefined;
-
-  /**
-   * <p>The workload identity details for the created gateway.</p>
-   * @public
-   */
-  workloadIdentityDetails?: WorkloadIdentityDetails | undefined;
-
-  /**
-   * <p>The level of detail in error messages returned when invoking the gateway.</p> <ul> <li> <p>If the value is <code>DEBUG</code>, granular exception messages are returned to help a user debug the gateway.</p> </li> <li> <p>If the value is omitted, a generic error message is returned to the end user.</p> </li> </ul>
-   * @public
-   */
-  exceptionLevel?: ExceptionLevel | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the Amazon Web Services WAF web ACL associated with the gateway.</p>
-   * @public
-   */
-  webAclArn?: string | undefined;
-
-  /**
-   * <p>The Amazon Web Services WAF configuration for the gateway.</p>
-   * @public
-   */
-  wafConfiguration?: WafConfiguration | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteGatewayRequest {
-  /**
-   * <p>The identifier of the gateway to delete.</p>
-   * @public
-   */
-  gatewayIdentifier: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteGatewayResponse {
-  /**
-   * <p>The unique identifier of the deleted gateway.</p>
-   * @public
-   */
-  gatewayId: string | undefined;
-
-  /**
-   * <p>The current status of the gateway deletion.</p>
-   * @public
-   */
-  status: GatewayStatus | undefined;
-
-  /**
-   * <p>The reasons for the current status of the gateway deletion.</p>
-   * @public
-   */
-  statusReasons?: string[] | undefined;
-}
-
-/**
- * @public
- */
-export interface GetGatewayRequest {
-  /**
-   * <p>The identifier of the gateway to retrieve.</p>
-   * @public
-   */
-  gatewayIdentifier: string | undefined;
-}
-
-/**
- * @public
- */
-export interface GetGatewayResponse {
-  /**
-   * <p>The Amazon Resource Name (ARN) of the gateway.</p>
-   * @public
-   */
-  gatewayArn: string | undefined;
-
-  /**
-   * <p>The unique identifier of the gateway.</p>
-   * @public
-   */
-  gatewayId: string | undefined;
-
-  /**
-   * <p>An endpoint for invoking gateway.</p>
-   * @public
-   */
-  gatewayUrl?: string | undefined;
-
-  /**
-   * <p>The timestamp when the gateway was created.</p>
-   * @public
-   */
-  createdAt: Date | undefined;
-
-  /**
-   * <p>The timestamp when the gateway was last updated.</p>
-   * @public
-   */
-  updatedAt: Date | undefined;
-
-  /**
-   * <p>The current status of the gateway.</p>
-   * @public
-   */
-  status: GatewayStatus | undefined;
-
-  /**
-   * <p>The reasons for the current status of the gateway.</p>
-   * @public
-   */
-  statusReasons?: string[] | undefined;
-
-  /**
-   * <p>The name of the gateway.</p>
-   * @public
-   */
-  name: string | undefined;
-
-  /**
-   * <p>The description of the gateway.</p>
-   * @public
-   */
-  description?: string | undefined;
-
-  /**
-   * <p>The IAM role ARN that provides permissions for the gateway.</p>
-   * @public
-   */
-  roleArn?: string | undefined;
-
-  /**
-   * <p>Protocol applied to a gateway.</p>
-   * @public
-   */
-  protocolType?: GatewayProtocolType | undefined;
-
-  /**
-   * <p>The configuration for a gateway protocol. This structure defines how the gateway communicates with external services.</p>
-   * @public
-   */
-  protocolConfiguration?: GatewayProtocolConfiguration | undefined;
-
-  /**
-   * <p>Authorizer type for the gateway.</p>
-   * @public
-   */
-  authorizerType: AuthorizerType | undefined;
-
-  /**
-   * <p>The authorizer configuration for the gateway.</p>
-   * @public
-   */
-  authorizerConfiguration?: AuthorizerConfiguration | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the gateway.</p>
-   * @public
-   */
-  kmsKeyArn?: string | undefined;
-
-  /**
-   * <p>The custom transformation configuration for the gateway. This configuration defines how the gateway transforms requests and responses.</p>
-   * @public
-   */
-  customTransformConfiguration?: CustomTransformConfiguration | undefined;
-
-  /**
-   * <p>The interceptors configured on the gateway.</p>
-   * @public
-   */
-  interceptorConfigurations?: GatewayInterceptorConfiguration[] | undefined;
-
-  /**
-   * <p>The policy engine configuration for the gateway.</p>
-   * @public
-   */
-  policyEngineConfiguration?: GatewayPolicyEngineConfiguration | undefined;
-
-  /**
-   * <p>The workload identity details for the gateway.</p>
-   * @public
-   */
-  workloadIdentityDetails?: WorkloadIdentityDetails | undefined;
-
-  /**
-   * <p>The level of detail in error messages returned when invoking the gateway.</p> <ul> <li> <p>If the value is <code>DEBUG</code>, granular exception messages are returned to help a user debug the gateway.</p> </li> <li> <p>If the value is omitted, a generic error message is returned to the end user.</p> </li> </ul>
-   * @public
-   */
-  exceptionLevel?: ExceptionLevel | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the Amazon Web Services WAF web ACL associated with the gateway.</p>
-   * @public
-   */
-  webAclArn?: string | undefined;
-
-  /**
-   * <p>The Amazon Web Services WAF configuration for the gateway.</p>
-   * @public
-   */
-  wafConfiguration?: WafConfiguration | undefined;
-}
-
-/**
- * @public
- */
-export interface ListGatewaysRequest {
-  /**
-   * <p>The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the <code>nextToken</code> field when making another request to return the next batch of results.</p>
-   * @public
-   */
-  maxResults?: number | undefined;
-
-  /**
-   * <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, enter the token returned in the <code>nextToken</code> field in the response in this field to return the next batch of results.</p>
-   * @public
-   */
-  nextToken?: string | undefined;
-}
-
-/**
- * <p>Contains summary information about a gateway.</p>
- * @public
- */
-export interface GatewaySummary {
-  /**
-   * <p>The unique identifier of the gateway.</p>
-   * @public
-   */
-  gatewayId: string | undefined;
-
-  /**
-   * <p>The name of the gateway.</p>
-   * @public
-   */
-  name: string | undefined;
-
-  /**
-   * <p>The current status of the gateway.</p>
-   * @public
-   */
-  status: GatewayStatus | undefined;
-
-  /**
-   * <p>The description of the gateway.</p>
-   * @public
-   */
-  description?: string | undefined;
-
-  /**
-   * <p>The timestamp when the gateway was created.</p>
-   * @public
-   */
-  createdAt: Date | undefined;
-
-  /**
-   * <p>The timestamp when the gateway was last updated.</p>
-   * @public
-   */
-  updatedAt: Date | undefined;
-
-  /**
-   * <p>The type of authorizer used by the gateway.</p>
-   * @public
-   */
-  authorizerType: AuthorizerType | undefined;
-
-  /**
-   * <p>The protocol type used by the gateway.</p>
-   * @public
-   */
-  protocolType?: GatewayProtocolType | undefined;
-}
-
-/**
- * @public
- */
-export interface ListGatewaysResponse {
-  /**
-   * <p>The list of gateway summaries.</p>
-   * @public
-   */
-  items: GatewaySummary[] | undefined;
-
-  /**
-   * <p>If the total number of results is greater than the <code>maxResults</code> value provided in the request, use this token when making another request in the <code>nextToken</code> field to return the next batch of results.</p>
-   * @public
-   */
-  nextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateGatewayRequest {
-  /**
-   * <p>The identifier of the gateway to update.</p>
-   * @public
-   */
-  gatewayIdentifier: string | undefined;
-
-  /**
-   * <p>The name of the gateway. This name must be the same as the one when the gateway was created.</p>
-   * @public
-   */
-  name: string | undefined;
-
-  /**
-   * <p>The updated description for the gateway.</p>
-   * @public
-   */
-  description?: string | undefined;
-
-  /**
-   * <p>The updated IAM role ARN that provides permissions for the gateway.</p>
-   * @public
-   */
-  roleArn: string | undefined;
-
-  /**
-   * <p>The updated protocol type for the gateway.</p>
-   * @public
-   */
-  protocolType?: GatewayProtocolType | undefined;
-
-  /**
-   * <p>The configuration for a gateway protocol. This structure defines how the gateway communicates with external services.</p>
-   * @public
-   */
-  protocolConfiguration?: GatewayProtocolConfiguration | undefined;
-
-  /**
-   * <p>The updated authorizer type for the gateway.</p>
-   * @public
-   */
-  authorizerType: AuthorizerType | undefined;
-
-  /**
-   * <p>The updated authorizer configuration for the gateway.</p>
-   * @public
-   */
-  authorizerConfiguration?: AuthorizerConfiguration | undefined;
-
-  /**
-   * <p>The updated ARN of the KMS key used to encrypt the gateway.</p>
-   * @public
-   */
-  kmsKeyArn?: string | undefined;
-
-  /**
-   * <p>The updated custom transformation configuration for the gateway. This configuration defines how the gateway transforms requests and responses.</p>
-   * @public
-   */
-  customTransformConfiguration?: CustomTransformConfiguration | undefined;
-
-  /**
-   * <p>The updated interceptor configurations for the gateway.</p>
-   * @public
-   */
-  interceptorConfigurations?: GatewayInterceptorConfiguration[] | undefined;
-
-  /**
-   * <p>The updated policy engine configuration for the gateway. A policy engine is a collection of policies that evaluates and authorizes agent tool calls. When associated with a gateway, the policy engine intercepts all agent requests and determines whether to allow or deny each action based on the defined policies.</p>
-   * @public
-   */
-  policyEngineConfiguration?: GatewayPolicyEngineConfiguration | undefined;
-
-  /**
-   * <p>The level of detail in error messages returned when invoking the gateway.</p> <ul> <li> <p>If the value is <code>DEBUG</code>, granular exception messages are returned to help a user debug the gateway.</p> </li> <li> <p>If the value is omitted, a generic error message is returned to the end user.</p> </li> </ul>
-   * @public
-   */
-  exceptionLevel?: ExceptionLevel | undefined;
-
-  /**
-   * <p>The updated Amazon Web Services WAF configuration for the gateway.</p>
-   * @public
-   */
-  wafConfiguration?: WafConfiguration | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateGatewayResponse {
-  /**
-   * <p>The Amazon Resource Name (ARN) of the updated gateway.</p>
-   * @public
-   */
-  gatewayArn: string | undefined;
-
-  /**
-   * <p>The unique identifier of the updated gateway.</p>
-   * @public
-   */
-  gatewayId: string | undefined;
-
-  /**
-   * <p>An endpoint for invoking the updated gateway.</p>
-   * @public
-   */
-  gatewayUrl?: string | undefined;
-
-  /**
-   * <p>The timestamp when the gateway was created.</p>
-   * @public
-   */
-  createdAt: Date | undefined;
-
-  /**
-   * <p>The timestamp when the gateway was last updated.</p>
-   * @public
-   */
-  updatedAt: Date | undefined;
-
-  /**
-   * <p>The current status of the updated gateway.</p>
-   * @public
-   */
-  status: GatewayStatus | undefined;
-
-  /**
-   * <p>The reasons for the current status of the updated gateway.</p>
-   * @public
-   */
-  statusReasons?: string[] | undefined;
-
-  /**
-   * <p>The name of the gateway.</p>
-   * @public
-   */
-  name: string | undefined;
-
-  /**
-   * <p>The updated description of the gateway.</p>
-   * @public
-   */
-  description?: string | undefined;
-
-  /**
-   * <p>The updated IAM role ARN that provides permissions for the gateway.</p>
-   * @public
-   */
-  roleArn?: string | undefined;
-
-  /**
-   * <p>The updated protocol type for the gateway.</p>
-   * @public
-   */
-  protocolType?: GatewayProtocolType | undefined;
-
-  /**
-   * <p>The configuration for a gateway protocol. This structure defines how the gateway communicates with external services.</p>
-   * @public
-   */
-  protocolConfiguration?: GatewayProtocolConfiguration | undefined;
-
-  /**
-   * <p>The updated authorizer type for the gateway.</p>
-   * @public
-   */
-  authorizerType: AuthorizerType | undefined;
-
-  /**
-   * <p>The updated authorizer configuration for the gateway.</p>
-   * @public
-   */
-  authorizerConfiguration?: AuthorizerConfiguration | undefined;
-
-  /**
-   * <p>The updated ARN of the KMS key used to encrypt the gateway.</p>
-   * @public
-   */
-  kmsKeyArn?: string | undefined;
-
-  /**
-   * <p>The custom transformation configuration for the gateway. This configuration defines how the gateway transforms requests and responses.</p>
-   * @public
-   */
-  customTransformConfiguration?: CustomTransformConfiguration | undefined;
-
-  /**
-   * <p>The updated interceptor configurations for the gateway.</p>
-   * @public
-   */
-  interceptorConfigurations?: GatewayInterceptorConfiguration[] | undefined;
-
-  /**
-   * <p>The updated policy engine configuration for the gateway.</p>
-   * @public
-   */
-  policyEngineConfiguration?: GatewayPolicyEngineConfiguration | undefined;
-
-  /**
-   * <p>The workload identity details for the updated gateway.</p>
-   * @public
-   */
-  workloadIdentityDetails?: WorkloadIdentityDetails | undefined;
-
-  /**
-   * <p>The level of detail in error messages returned when invoking the gateway.</p> <ul> <li> <p>If the value is <code>DEBUG</code>, granular exception messages are returned to help a user debug the gateway.</p> </li> <li> <p>If the value is omitted, a generic error message is returned to the end user.</p> </li> </ul>
-   * @public
-   */
-  exceptionLevel?: ExceptionLevel | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the Amazon Web Services WAF web ACL associated with the gateway.</p>
-   * @public
-   */
-  webAclArn?: string | undefined;
-
-  /**
-   * <p>The Amazon Web Services WAF configuration for the gateway.</p>
-   * @public
-   */
-  wafConfiguration?: WafConfiguration | undefined;
-}
-
-/**
- * <p>A model ID or pattern to match against the requested model, and the operator to use for the comparison.</p>
- * @public
- */
-export interface MatchModelEntry {
-  /**
-   * <p>The model ID or pattern to match. With the <code>StringLike</code> operator, you can use <code>*</code> and <code>?</code> as wildcards, for example <code>anthropic.claude-*</code>.</p>
-   * @public
-   */
-  value: string | undefined;
-
-  /**
-   * <p>The operator to use when comparing the requested model to the value:</p> <ul> <li> <p> <code>StringEquals</code> – Requires an exact match.</p> </li> <li> <p> <code>StringLike</code> – Supports wildcard patterns using <code>*</code> and <code>?</code>. This is the default.</p> </li> </ul>
-   * @public
-   */
-  operator?: MatchOperator | undefined;
-}
-
-/**
- * <p>A condition that matches inference requests based on the requested model.</p>
- * @public
- */
-export interface MatchModels {
-  /**
-   * <p>A list of model entries. The condition is met if the requested model matches any of the entries.</p>
-   * @public
-   */
-  anyOf: MatchModelEntry[] | undefined;
-}
-
-/**
- * <p>A condition that matches requests based on the request path.</p>
- * @public
- */
-export interface MatchPaths {
-  /**
-   * <p>A list of path patterns. The condition is met if the request path matches any of the patterns.</p>
-   * @public
-   */
-  anyOf: string[] | undefined;
-}
-
-/**
- * <p>An IAM principal specification for rule matching.</p>
- * @public
- */
-export interface IamPrincipal {
-  /**
-   * <p>The Amazon Resource Name (ARN) of the IAM principal. Supports user, role, and assumed-role ARNs. Wildcards can be used with the <code>StringLike</code> operator.</p>
-   * @public
-   */
-  arn: string | undefined;
-
-  /**
-   * <p>The match operator. <code>StringEquals</code> requires an exact match. <code>StringLike</code> supports wildcard patterns using <code>*</code> and <code>?</code>.</p>
-   * @public
-   */
-  operator?: PrincipalMatchOperator | undefined;
-}
-
-/**
- * <p>Union for principal matching. Currently supports IAM principal ARN glob matching.</p>
- * @public
- */
-export type MatchPrincipalEntry =
-  | MatchPrincipalEntry.IamPrincipalMember
-  | MatchPrincipalEntry.$UnknownMember;
-
-/**
- * @public
- */
-export namespace MatchPrincipalEntry {
-  /**
-   * <p>An IAM principal to match against, specified by ARN.</p>
-   * @public
-   */
-  export interface IamPrincipalMember {
-    iamPrincipal: IamPrincipal;
-    $unknown?: never;
-  }
-
-  /**
-   * @public
-   */
-  export interface $UnknownMember {
-    iamPrincipal?: never;
-    $unknown: [string, any];
-  }
-
-  /**
-   * @deprecated unused in schema-serde mode.
-   *
-   */
-  export interface Visitor<T> {
-    iamPrincipal: (value: IamPrincipal) => T;
-    _: (name: string, value: any) => T;
-  }
-}
-
-/**
- * <p>A condition that matches requests based on the caller's identity.</p>
- * @public
- */
-export interface MatchPrincipals {
-  /**
-   * <p>A list of principal entries. The condition is met if any of the entries match the caller's identity.</p>
-   * @public
-   */
-  anyOf: MatchPrincipalEntry[] | undefined;
-}
-
-/**
- * <p>A condition that determines when a gateway rule applies. Conditions can match on principals, request paths, or the requested model.</p>
- * @public
- */
-export type Condition =
-  | Condition.MatchModelsMember
-  | Condition.MatchPathsMember
-  | Condition.MatchPrincipalsMember
-  | Condition.$UnknownMember;
-
-/**
- * @public
- */
-export namespace Condition {
-  /**
-   * <p>A condition that matches on the identity of the caller making the request.</p>
-   * @public
-   */
-  export interface MatchPrincipalsMember {
-    matchPrincipals: MatchPrincipals;
-    matchPaths?: never;
-    matchModels?: never;
-    $unknown?: never;
-  }
-
-  /**
-   * <p>A condition that matches on the request path.</p>
-   * @public
-   */
-  export interface MatchPathsMember {
-    matchPrincipals?: never;
-    matchPaths: MatchPaths;
-    matchModels?: never;
-    $unknown?: never;
-  }
-
-  /**
-   * <p>A condition that matches on the model requested in an inference request.</p>
-   * @public
-   */
-  export interface MatchModelsMember {
-    matchPrincipals?: never;
-    matchPaths?: never;
-    matchModels: MatchModels;
-    $unknown?: never;
-  }
-
-  /**
-   * @public
-   */
-  export interface $UnknownMember {
-    matchPrincipals?: never;
-    matchPaths?: never;
-    matchModels?: never;
-    $unknown: [string, any];
-  }
-
-  /**
-   * @deprecated unused in schema-serde mode.
-   *
-   */
-  export interface Visitor<T> {
-    matchPrincipals: (value: MatchPrincipals) => T;
-    matchPaths: (value: MatchPaths) => T;
-    matchModels: (value: MatchModels) => T;
-    _: (name: string, value: any) => T;
-  }
-}
-
-/**
- * @public
- */
-export interface CreateGatewayRuleRequest {
-  /**
-   * <p>The identifier of the gateway to create a rule for.</p>
-   * @public
-   */
-  gatewayIdentifier: string | undefined;
-
-  /**
-   * <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-   * @public
-   */
-  clientToken?: string | undefined;
-
-  /**
-   * <p>The priority of the rule. Rules are evaluated in order of priority, with lower numbers evaluated first. Must be between 1 and 1,000,000.</p>
-   * @public
-   */
-  priority: number | undefined;
-
-  /**
-   * <p>The conditions that must be met for the rule to apply. Conditions can match on principals (IAM ARNs) or request paths.</p>
-   * @public
-   */
-  conditions?: Condition[] | undefined;
-
-  /**
-   * <p>The actions to take when the rule conditions are met. Actions can route to a specific target or apply a configuration bundle override.</p>
-   * @public
-   */
-  actions: Action[] | undefined;
-
-  /**
-   * <p>The description of the gateway rule.</p>
-   * @public
-   */
-  description?: string | undefined;
-}
-
-/**
- * <p>System-managed metadata for rules created by automated processes such as A/B tests.</p>
- * @public
- */
-export interface SystemManagedBlock {
-  /**
-   * <p>The identifier of the system or process that manages this rule.</p>
-   * @public
-   */
-  managedBy: string | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateGatewayRuleResponse {
-  /**
-   * <p>The unique identifier of the gateway rule.</p>
-   * @public
-   */
-  ruleId: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the gateway that the rule belongs to.</p>
-   * @public
-   */
-  gatewayArn: string | undefined;
-
-  /**
-   * <p>The priority of the rule. Rules are evaluated in order of priority, with lower numbers evaluated first.</p>
-   * @public
-   */
-  priority: number | undefined;
-
-  /**
-   * <p>The conditions that must be met for the rule to apply.</p>
-   * @public
-   */
-  conditions?: Condition[] | undefined;
-
-  /**
-   * <p>The actions to take when the rule conditions are met.</p>
-   * @public
-   */
-  actions: Action[] | undefined;
-
-  /**
-   * <p>The description of the gateway rule.</p>
-   * @public
-   */
-  description?: string | undefined;
-
-  /**
-   * <p>The timestamp when the rule was created.</p>
-   * @public
-   */
-  createdAt: Date | undefined;
-
-  /**
-   * <p>The current status of the rule.</p>
-   * @public
-   */
-  status: GatewayRuleStatus | undefined;
-
-  /**
-   * <p>System-managed metadata for rules created by automated processes.</p>
-   * @public
-   */
-  system?: SystemManagedBlock | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteGatewayRuleRequest {
-  /**
-   * <p>The identifier of the gateway containing the rule.</p>
-   * @public
-   */
-  gatewayIdentifier: string | undefined;
-
-  /**
-   * <p>The unique identifier of the rule to delete.</p>
-   * @public
-   */
-  ruleId: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteGatewayRuleResponse {
-  /**
-   * <p>The unique identifier of the deleted rule.</p>
-   * @public
-   */
-  ruleId: string | undefined;
-
-  /**
-   * <p>The status of the rule deletion operation.</p>
-   * @public
-   */
-  status: GatewayRuleStatus | undefined;
-}
-
-/**
- * @public
- */
-export interface GetGatewayRuleRequest {
-  /**
-   * <p>The identifier of the gateway containing the rule.</p>
-   * @public
-   */
-  gatewayIdentifier: string | undefined;
-
-  /**
-   * <p>The unique identifier of the rule to retrieve.</p>
-   * @public
-   */
-  ruleId: string | undefined;
-}
-
-/**
- * Create response excludes updatedAt (redundant on create).
- * Get/Update responses include it via their own output structures.
- * @public
- */
-export interface GetGatewayRuleResponse {
-  /**
-   * <p>The unique identifier of the gateway rule.</p>
-   * @public
-   */
-  ruleId: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the gateway that the rule belongs to.</p>
-   * @public
-   */
-  gatewayArn: string | undefined;
-
-  /**
-   * <p>The priority of the rule. Rules are evaluated in order of priority, with lower numbers evaluated first.</p>
-   * @public
-   */
-  priority: number | undefined;
-
-  /**
-   * <p>The conditions that must be met for the rule to apply.</p>
-   * @public
-   */
-  conditions?: Condition[] | undefined;
-
-  /**
-   * <p>The actions to take when the rule conditions are met.</p>
-   * @public
-   */
-  actions: Action[] | undefined;
-
-  /**
-   * <p>The description of the gateway rule.</p>
-   * @public
-   */
-  description?: string | undefined;
-
-  /**
-   * <p>The timestamp when the rule was created.</p>
-   * @public
-   */
-  createdAt: Date | undefined;
-
-  /**
-   * <p>The current status of the rule.</p>
-   * @public
-   */
-  status: GatewayRuleStatus | undefined;
-
-  /**
-   * <p>System-managed metadata for rules created by automated processes.</p>
-   * @public
-   */
-  system?: SystemManagedBlock | undefined;
-
-  /**
-   * <p>The timestamp when the rule was last updated.</p>
-   * @public
-   */
-  updatedAt?: Date | undefined;
 }
 
 /**

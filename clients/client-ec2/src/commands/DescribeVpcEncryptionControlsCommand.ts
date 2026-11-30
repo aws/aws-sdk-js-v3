@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { DescribeVpcEncryptionControlsRequest, DescribeVpcEncryptionControlsResult } from "../models/models_5";
+import type { DescribeVpcEncryptionControlsRequest, DescribeVpcEncryptionControlsResult } from "../models/models_6";
 import { DescribeVpcEncryptionControls$ } from "../schemas/schemas_0";
 
 /**
@@ -86,6 +86,8 @@ export interface DescribeVpcEncryptionControlsCommandOutput extends DescribeVpcE
  * //         Lambda: "<VpcEncryptionControlExclusion>",
  * //         VpcLattice: "<VpcEncryptionControlExclusion>",
  * //         ElasticFileSystem: "<VpcEncryptionControlExclusion>",
+ * //         GlobalAccelerator: "<VpcEncryptionControlExclusion>",
+ * //         ApiGatewayV2: "<VpcEncryptionControlExclusion>",
  * //       },
  * //       Tags: [ // TagList
  * //         { // Tag

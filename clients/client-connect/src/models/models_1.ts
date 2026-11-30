@@ -17,7 +17,8 @@ import type {
   DataTableStatus,
   DirectoryType,
   EndpointType,
-  EntityType,
+  EvaluationEnablementStatus,
+  EvaluationItemResolutionStatus,
   EvaluationQuestionAnswerAnalysisType,
   EvaluationStatus,
   EvaluationSuggestedAnswerStatus,
@@ -40,6 +41,10 @@ import type {
   OverrideType,
   ParticipantType,
   PerformanceCategoryName,
+  PersonaCommunicationStyle,
+  PersonaCooperativeness,
+  PersonaEmotionalState,
+  PersonaVoiceEngine,
   PhoneNumberCountryCode,
   PhoneNumberType,
   PhoneNumberWorkflowStatus,
@@ -52,6 +57,7 @@ import type {
   RuleCapabilityTier,
   RulePublishStatus,
   SecurityProfileType,
+  SessionEntityType,
   Status,
   StorageType,
   TaskTemplateFieldType,
@@ -81,15 +87,15 @@ import type {
   CreatedByInfo,
   DataTableLockVersion,
   DeviceInfo,
+  EvaluationFormItemEnablementSource,
+  EvaluationFormItemEnablementSourceValue,
   ExternalInvocationConfiguration,
   ExtractionConfiguration,
   ExtractionDefinitionDisplay,
-  FailedBatchAssociationSummary,
   GranularAccessControlConfiguration,
   HoursOfOperationConfig,
   HoursOfOperationOverrideConfig,
   InstanceStorageConfig,
-  InvisibleFieldInfo,
   LexBot,
   LexV2Bot,
   MediaConcurrency,
@@ -99,43 +105,15 @@ import type {
   ParticipantCapabilities,
   PredefinedAttributeValues,
   PreEvaluationFilters,
-  PrimaryValue,
   QuickConnectConfig,
-  ReadOnlyFieldInfo,
   RecurrenceConfig,
-  RequiredFieldInfo,
-  RoutingProfileQueueReference,
   RuleAction,
   RuleTriggerEventSource,
-  SecurityProfileItem,
-  SuccessfulBatchAssociationSummary,
+  TaskTemplateConstraints,
+  TaskTemplateContactHooks,
   TaskTemplateFieldIdentifier,
   Validation,
 } from "./models_0";
-
-/**
- * <p>Describes constraints that apply to the template fields.</p>
- * @public
- */
-export interface TaskTemplateConstraints {
-  /**
-   * <p>Lists the fields that are required to be filled by agents.</p>
-   * @public
-   */
-  RequiredFields?: RequiredFieldInfo[] | undefined;
-
-  /**
-   * <p>Lists the fields that are read-only to agents, and cannot be edited.</p>
-   * @public
-   */
-  ReadOnlyFields?: ReadOnlyFieldInfo[] | undefined;
-
-  /**
-   * <p>Lists the fields that are invisible to agents.</p>
-   * @public
-   */
-  InvisibleFields?: InvisibleFieldInfo[] | undefined;
-}
 
 /**
  * <p>Describes a default field and its corresponding value.</p>
@@ -231,6 +209,12 @@ export interface CreateTaskTemplateRequest {
    * @public
    */
   SelfAssignFlowId?: string | undefined;
+
+  /**
+   * <p>The event hooks that are set on tasks created by using this template.</p>
+   * @public
+   */
+  ContactHooks?: TaskTemplateContactHooks | undefined;
 
   /**
    * <p>Constraints that are applicable to the fields listed.
@@ -346,6 +330,14 @@ export interface VoiceCallEntryPointParameters {
    * @public
    */
   FlowId?: string | undefined;
+
+  /**
+   * <p>The language codes that Amazon Connect uses to transcribe the voice call during the test, for example
+   *   <code>en-US</code>. You can specify up to 5 unique codes. If you specify more than one code, Amazon Connect
+   *   identifies the language automatically from those codes.</p>
+   * @public
+   */
+  TranscriptionLanguageCodes?: string[] | undefined;
 }
 
 /**
@@ -370,6 +362,168 @@ export interface TestCaseEntryPoint {
    * @public
    */
   ChatEntryPointParameters?: ChatEntryPointParameters | undefined;
+}
+
+/**
+ * <p>Defines who the synthetic customer is, including how they communicate, what they know, and how they
+ *   behave.</p>
+ * @public
+ */
+export interface SyntheticCustomerPersona {
+  /**
+   * <p>The name of the persona.</p>
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * <p>How the synthetic customer communicates.</p>
+   * @public
+   */
+  CommunicationStyle?: PersonaCommunicationStyle | undefined;
+
+  /**
+   * <p>The language that the synthetic customer uses, for example <code>en-US</code>.</p>
+   * @public
+   */
+  Language?: string | undefined;
+
+  /**
+   * <p>The Amazon Polly voice for the synthetic customer, for example <code>Joanna</code>.</p>
+   * @public
+   */
+  Voice?: string | undefined;
+
+  /**
+   * <p>The Amazon Polly engine that synthesizes the speech of the synthetic customer. Choose an engine that the
+   *   selected <code>Voice</code> supports. If you don't specify an engine, Amazon Polly uses the standard
+   *   engine.</p>
+   * @public
+   */
+  VoiceEngine?: PersonaVoiceEngine | undefined;
+
+  /**
+   * <p>The background knowledge that the synthetic customer brings to the conversation.</p>
+   * @public
+   */
+  DomainKnowledge?: string | undefined;
+
+  /**
+   * <p>How the synthetic customer feels during the conversation.</p>
+   * @public
+   */
+  EmotionalState?: PersonaEmotionalState | undefined;
+
+  /**
+   * <p>How cooperative the synthetic customer is.</p>
+   * @public
+   */
+  Cooperativeness?: PersonaCooperativeness | undefined;
+}
+
+/**
+ * <p>Contains a named value that the synthetic customer provides when asked.</p>
+ * @public
+ */
+export interface ScenarioKnownInput {
+  /**
+   * <p>The name of the input, for example <code>ReservationId</code>.</p>
+   * @public
+   */
+  InputName: string | undefined;
+
+  /**
+   * <p>The value of the input.</p>
+   * @public
+   */
+  InputValue: string | undefined;
+}
+
+/**
+ * <p>Contains the limits that end a synthetic customer simulation.</p>
+ * @public
+ */
+export interface ScenarioStopConditions {
+  /**
+   * <p>The maximum number of exchanges between the synthetic customer and your flow. If you don't specify a
+   *   value, the default is 50.</p>
+   * @public
+   */
+  MaxTurns?: number | undefined;
+}
+
+/**
+ * <p>Defines the situation of the synthetic customer, what they're trying to accomplish, and the result that
+ *   counts as success.</p>
+ * @public
+ */
+export interface SyntheticCustomerScenario {
+  /**
+   * <p>The name of the scenario.</p>
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * <p>What the synthetic customer is trying to accomplish.</p>
+   * @public
+   */
+  Goal?: string | undefined;
+
+  /**
+   * <p>The result that counts as a successful test.</p>
+   * @public
+   */
+  ExpectedOutcome?: string | undefined;
+
+  /**
+   * <p>The opening message of the synthetic customer.</p>
+   * @public
+   */
+  InitialQuery?: string | undefined;
+
+  /**
+   * <p>The limits that end the simulation if the expected outcome isn't reached.</p>
+   * @public
+   */
+  StopConditions?: ScenarioStopConditions | undefined;
+
+  /**
+   * <p>The information that the synthetic customer knows and provides when asked, such as a reservation
+   *   number. You can specify up to 20 inputs.</p>
+   * @public
+   */
+  KnownInputs?: ScenarioKnownInput[] | undefined;
+}
+
+/**
+ * <p>Contains the configuration of an AI-driven synthetic customer that you use to simulate the customer side
+ *   of a test case.</p>
+ * @public
+ */
+export interface SyntheticCustomerConfiguration {
+  /**
+   * <p>Specifies whether the test case runs with the AI-driven synthetic customer. If you set this to
+   *   <code>true</code>, the synthetic customer interacts with your flow, and you must include a <code>Persona</code>
+   *   with a <code>Name</code>, and a <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and
+   *   <code>ExpectedOutcome</code>, before you publish the test case. If you set this to <code>false</code>, the test
+   *   case runs from its observations. Your <code>Persona</code> and <code>Scenario</code> remain part of the test
+   *   case, so you can turn the synthetic customer back on later, but they aren't used in the test.</p>
+   * @public
+   */
+  Enabled: boolean | undefined;
+
+  /**
+   * <p>Who the synthetic customer is.</p>
+   * @public
+   */
+  Persona?: SyntheticCustomerPersona | undefined;
+
+  /**
+   * <p>The situation and goal of the synthetic customer.</p>
+   * @public
+   */
+  Scenario?: SyntheticCustomerScenario | undefined;
 }
 
 /**
@@ -411,6 +565,16 @@ export interface CreateTestCaseRequest {
    * @public
    */
   InitializationData?: string | undefined;
+
+  /**
+   * <p>The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the
+   *   test. If you set <code>Enabled</code> to <code>true</code> and the test case status to <code>PUBLISHED</code>,
+   *   you must provide a <code>Persona</code> with a <code>Name</code>, and a <code>Scenario</code> with a
+   *   <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>. If the test case status is
+   *   <code>SAVED</code>, you can provide a partial configuration.</p>
+   * @public
+   */
+  SyntheticCustomerConfiguration?: SyntheticCustomerConfiguration | undefined;
 
   /**
    * <p>Indicates the test status as either SAVED or PUBLISHED. The PUBLISHED status will initiate validation on the content. The SAVED status does not initiate validation of the content.</p>
@@ -679,7 +843,8 @@ export interface UserPhoneConfig {
 
   /**
    * <p>The After Call Work (ACW) timeout setting, in seconds. This parameter has a minimum value of 0 and a maximum
-   *    value of 2,000,000 seconds (24 days). Enter 0 if you don't want to allocate a specific amount of ACW time. It
+   *    value of 2,000,000 seconds (24 days). For the CHAT channel, the maximum for a specific duration is 5,400 seconds (90 minutes); higher values end ACW after 90 minutes.
+   *    For all channels, including chat, you can enter 0 if you don't want to allocate a specific amount of ACW time. It
    *    essentially means an indefinite amount of time. When the conversation ends, ACW starts; the agent must choose Close
    *    contact to end ACW. </p>
    *          <note>
@@ -1639,6 +1804,39 @@ export interface DeactivateEvaluationFormResponse {
    */
   EvaluationFormVersion: number | undefined;
 }
+
+/**
+ * @public
+ */
+export interface DeleteAllEntitySessionsRequest {
+  /**
+   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The identifier of the entity whose sessions you want to delete. For <code>USER</code>, use the user ID or
+   *    the user ARN.</p>
+   * @public
+   */
+  EntityId: string | undefined;
+
+  /**
+   * <p>The type of entity whose sessions you want to delete.</p>
+   *          <note>
+   *             <p>The only valid value is <code>USER</code>, which signs out a user in your Connect Customer
+   *     instance.</p>
+   *          </note>
+   * @public
+   */
+  EntityType: SessionEntityType | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteAllEntitySessionsResponse {}
 
 /**
  * Request to DeleteAttachedFile API
@@ -2855,6 +3053,24 @@ export interface DescribeContactRequest {
 }
 
 /**
+ * <p>Information about a case associated with a contact.</p>
+ * @public
+ */
+export interface CaseEntry {
+  /**
+   * <p>Unique identifier of the case in UUID format.</p>
+   * @public
+   */
+  CaseId?: string | undefined;
+
+  /**
+   * <p>A friendly number for the case. Reference numbers are not guaranteed to be unique.</p>
+   * @public
+   */
+  CaseReferenceNumber?: string | undefined;
+}
+
+/**
  * <p>Information about a participant's interactions in a contact.</p>
  * @public
  */
@@ -3060,6 +3276,249 @@ export interface ContactEvaluation {
    * @public
    */
   ExportLocation?: string | undefined;
+}
+
+/**
+ * <p>The per-channel conversational analytics configuration for a contact.</p>
+ * @public
+ */
+export interface ContactLensChannelConfiguration {
+  /**
+   * <p>The conversational analytics modes enabled for the channel. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>RealTime</code> – Real-time analysis is enabled during the contact. Voice channel only.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>PostContact</code> – Post-contact analysis is enabled after the contact ends. Voice channel only.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ContactLens</code> – Conversational analytics is enabled for the contact. Chat channel only.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  AnalyticsModes?: string[] | undefined;
+}
+
+/**
+ * <p>The redaction configuration for conversational analytics transcripts.</p>
+ * @public
+ */
+export interface ContactLensRedactionConfiguration {
+  /**
+   * <p>Specifies whether redaction is enabled for sensitive data, such as personal information, in the conversational analytics
+   *    output. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>Enable</code> – Redaction is applied according to the other values in this object.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>Disable</code> – Redaction is not applied, and all other values in this object are ignored.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Behavior?: string | undefined;
+
+  /**
+   * <p>The redaction policy that determines which versions of the transcript are stored. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>None</code> – No redaction is applied.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>RedactedOnly</code> – Only the redacted transcript is stored.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>RedactedAndOriginal</code> – Both the redacted and the original transcript are stored.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Policy?: string | undefined;
+
+  /**
+   * <p>The entity types to redact from the transcript (for example, <code>NAME</code>, <code>EMAIL</code>,
+   *    <code>ADDRESS</code>).</p>
+   * @public
+   */
+  Entities?: string[] | undefined;
+
+  /**
+   * <p>How sensitive information is masked in the transcript. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>PII</code> – All redacted entities are replaced with the <code>[PII]</code> string.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>EntityType</code> – All redacted entities are replaced with the label of the entity. For example, when
+   *      the <code>EMAIL</code> entity is configured for redaction, emails in the transcript are replaced with the
+   *      <code>[EMAIL]</code> string.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  MaskMode?: string | undefined;
+}
+
+/**
+ * <p>The conversational analytics sentiment analysis configuration for a contact.</p>
+ * @public
+ */
+export interface ContactLensSentimentConfiguration {
+  /**
+   * <p>Specifies whether sentiment analysis is enabled for the contact. The default value is <code>Disable</code>. Valid
+   *    values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>Enable</code> – Sentiment analysis is performed on the contact.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>Disable</code> – Sentiment analysis is not performed on the contact.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Behavior?: string | undefined;
+}
+
+/**
+ * <p>The conversational analytics summary configuration for a contact.</p>
+ * @public
+ */
+export interface ContactLensSummaryConfiguration {
+  /**
+   * <p>The conversational analytics summary modes enabled for the contact. Valid values: <code>PostContact</code> |
+   *    <code>AutomatedInteraction</code> | <code>ContactChain</code>.</p>
+   * @public
+   */
+  SummaryModes?: string[] | undefined;
+}
+
+/**
+ * <p>The conversational analytics configuration settings for a contact.</p>
+ * @public
+ */
+export interface ConversationalAnalyticsConfiguration {
+  /**
+   * <p>Specifies whether conversational analytics is enabled for the contact.</p>
+   * @public
+   */
+  Enabled?: boolean | undefined;
+
+  /**
+   * <p>The language locale that conversational analytics uses to analyze the contact (for example, <code>en-US</code>).</p>
+   * @public
+   */
+  LanguageLocale?: string | undefined;
+
+  /**
+   * <p>The language locales that conversational analytics uses to analyze the contact (for example, <code>en-US</code> and <code>es-ES</code>).</p>
+   * @public
+   */
+  LanguageLocales?: string[] | undefined;
+
+  /**
+   * <p>The per-channel conversational analytics settings for the contact.</p>
+   * @public
+   */
+  ChannelConfiguration?: ContactLensChannelConfiguration | undefined;
+
+  /**
+   * <p>The redaction configuration for the contact transcript.</p>
+   * @public
+   */
+  RedactionConfiguration?: ContactLensRedactionConfiguration | undefined;
+
+  /**
+   * <p>The summary configuration for the contact.</p>
+   * @public
+   */
+  SummaryConfiguration?: ContactLensSummaryConfiguration | undefined;
+
+  /**
+   * <p>The sentiment analysis configuration for the contact.</p>
+   * @public
+   */
+  SentimentConfiguration?: ContactLensSentimentConfiguration | undefined;
+}
+
+/**
+ * <p>The current processing state of conversational analytics for a contact, including the analysis status and, when
+ *    applicable, the reason for that status.</p>
+ * @public
+ */
+export interface ContactAnalysisReferenceState {
+  /**
+   * <p>The status of conversational analytics processing for the contact. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>REQUESTED</code> – Analysis has been requested for the contact and has not finished.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>COMPLETED</code> – Analysis finished successfully.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FAILED</code> – Analysis did not finish successfully. See <code>StatusReason</code> for the cause.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Status?: string | undefined;
+
+  /**
+   * <p>The reason for the current analysis status. This value is populated only when the status is
+   *    <code>FAILED</code>.</p>
+   * @public
+   */
+  StatusReason?: string | undefined;
+}
+
+/**
+ * <p>Contains the conversational analytics configuration and state for a contact.</p>
+ * @public
+ */
+export interface ConversationalAnalytics {
+  /**
+   * <p>The conversational analytics settings that apply to the contact.</p>
+   * @public
+   */
+  Configuration?: ConversationalAnalyticsConfiguration | undefined;
+
+  /**
+   * <p>The current state of conversational analytics processing for the contact.</p>
+   * @public
+   */
+  ContactAnalysisReferenceState?: ContactAnalysisReferenceState | undefined;
+}
+
+/**
+ * <p>Information about the conversational analytics configuration applied to the contact. This field is present only for contacts
+ *    where conversational analytics is enabled in the contact flow.</p>
+ * @public
+ */
+export interface ContactLens {
+  /**
+   * <p>The conversational analytics configuration applied to the contact.</p>
+   * @public
+   */
+  ConversationalAnalytics?: ConversationalAnalytics | undefined;
 }
 
 /**
@@ -3505,6 +3964,18 @@ export interface TaskTemplateInfoV2 {
 }
 
 /**
+ * <p>Information about the voicemails recorded for a voice contact.</p>
+ * @public
+ */
+export interface VoicemailInfo {
+  /**
+   * <p>The number of voicemails recorded for the contact. Valid range is 1-3.</p>
+   * @public
+   */
+  NumberOfVoicemails?: number | undefined;
+}
+
+/**
  * <p>Information about Connect Customer Wisdom.</p>
  * @public
  */
@@ -3821,7 +4292,8 @@ export interface EvaluationSuggestedAnswer {
   Input?: EvaluationQuestionInputDetails | undefined;
 
   /**
-   * <p>Type of analysis used to provide suggested answer.</p>
+   * <p>Type of analysis used to provide suggested answer. Valid values: <code>CONTACT_LENS_DATA</code> |
+   *    <code>GEN_AI</code> | <code>CONDITION</code>.</p>
    * @public
    */
   AnalysisType: EvaluationQuestionAnswerAnalysisType | undefined;
@@ -4120,6 +4592,46 @@ export interface EvaluationNote {
 }
 
 /**
+ * <p>The resolved value of an external source that is used by the conditions in an evaluation form.</p>
+ * @public
+ */
+export interface EvaluationResolvedSource {
+  /**
+   * <p>The external source, such as contact data, evaluation metadata, form metadata, or AI metrics.</p>
+   * @public
+   */
+  Source: EvaluationFormItemEnablementSource | undefined;
+
+  /**
+   * <p>The status of resolving the source. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>PENDING</code> - The source has not been resolved yet.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>RESOLVED</code> - The source has been resolved.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FAILED</code> - The source could not be resolved.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Status: EvaluationItemResolutionStatus | undefined;
+
+  /**
+   * <p>The resolved values of the source. Present when <code>Status</code> is <code>RESOLVED</code>. Contains one value
+   *    for a single-valued source, any number of values for a multi-valued source, and no values when the source is not
+   *    present on the contact.</p>
+   * @public
+   */
+  Values?: EvaluationFormItemEnablementSourceValue[] | undefined;
+}
+
+/**
  * <p>Information about a contact evaluation.</p>
  * @public
  */
@@ -4189,6 +4701,47 @@ export interface Evaluation {
    * @public
    */
   Tags?: Record<string, string> | undefined;
+
+  /**
+   * <p>A map of item (section or question) identifiers to their enablement status, computed by the service from each
+   *    item's conditional enablement configuration. Disabled items are excluded from scoring. Valid values:
+   *    <code>ENABLED</code> | <code>DISABLED</code>.</p>
+   * @public
+   */
+  ItemEnablementStatus?: Record<string, EvaluationEnablementStatus> | undefined;
+
+  /**
+   * <p>The aggregate status of resolving the external source data (such as Contact Lens analysis and AI metrics) that is used by
+   *    conditional enablement in the evaluation. Source data is resolved asynchronously after the evaluation is started.
+   *    While a source is pending or after it fails to resolve, conditions that depend on it evaluate to the item's
+   *    <code>DefaultAction</code>. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>PENDING</code> - One or more sources have not been resolved yet. Call
+   *      <code>DescribeContactEvaluation</code> again to get updated <code>ItemEnablementStatus</code> values.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>RESOLVED</code> - All sources have been resolved.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FAILED</code> - One or more sources could not be resolved. Dependent conditions use the item's
+   *      <code>DefaultAction</code>.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  SourceResolutionStatus?: EvaluationItemResolutionStatus | undefined;
+
+  /**
+   * <p>The resolved values of the external sources (such as contact data, evaluation metadata, form metadata, and AI
+   *    metrics) that are used by the conditions in the evaluation form. You can use these values to evaluate the conditions
+   *    against the current answers without calling <code>DescribeContactEvaluation</code> again.</p>
+   * @public
+   */
+  SourceValues?: EvaluationResolvedSource[] | undefined;
 }
 
 /**
@@ -6780,6 +7333,13 @@ export interface TestCase {
   InitializationData?: string | undefined;
 
   /**
+   * <p>The configuration of the AI-driven synthetic customer that you use to simulate the customer side of the
+   *   test.</p>
+   * @public
+   */
+  SyntheticCustomerConfiguration?: SyntheticCustomerConfiguration | undefined;
+
+  /**
    * <p>The description of the test case.</p>
    * @public
    */
@@ -7484,7 +8044,8 @@ export interface DescribeWorkspaceRequest {
 export interface Workspace {
   /**
    * <p>Controls who can access the workspace. Valid values are: <code>ALL</code> (all users), <code>ASSIGNED</code>
-   *    (only assigned users and routing profiles), and <code>NONE</code> (not visible).</p>
+   *    (only assigned users and routing profiles), <code>PUBLIC</code> (end customers who sign in with a customer
+   *    profile), and <code>NONE</code> (not visible).</p>
    * @public
    */
   Visibility?: Visibility | undefined;
@@ -7826,409 +8387,4 @@ export interface DisassociateLexBotRequest {
    * @public
    */
   ClientToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DisassociatePhoneNumberContactFlowRequest {
-  /**
-   * <p>A unique identifier for the phone number.</p>
-   * @public
-   */
-  PhoneNumberId: string | undefined;
-
-  /**
-   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DisassociateQueueEmailAddressesRequest {
-  /**
-   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The identifier for the queue.</p>
-   * @public
-   */
-  QueueId: string | undefined;
-
-  /**
-   * <p>List of email address identifiers to disassociate from the queue. These are the unique identifiers of email addresses that should no longer be routed to this queue.</p>
-   * @public
-   */
-  EmailAddressesId: string[] | undefined;
-
-  /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the
-   *             request. If not provided, the Amazon Web Services
-   *             SDK populates this field. For more information about idempotency, see
-   *             <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DisassociateQueueQuickConnectsRequest {
-  /**
-   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The identifier for the queue.</p>
-   * @public
-   */
-  QueueId: string | undefined;
-
-  /**
-   * <p>The quick connects to disassociate from the queue.</p>
-   * @public
-   */
-  QuickConnectIds: string[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DisassociateRoutingProfileQueuesRequest {
-  /**
-   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The identifier of the routing profile.</p>
-   * @public
-   */
-  RoutingProfileId: string | undefined;
-
-  /**
-   * <p>The queues to disassociate from this routing profile.</p>
-   * @public
-   */
-  QueueReferences?: RoutingProfileQueueReference[] | undefined;
-
-  /**
-   * <p>The manual assignment queues to disassociate with this routing profile.</p>
-   * @public
-   */
-  ManualAssignmentQueueReferences?: RoutingProfileQueueReference[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DisassociateSecurityKeyRequest {
-  /**
-   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The existing association identifier that uniquely identifies the resource type and storage config for the given instance ID.</p>
-   * @public
-   */
-  AssociationId: string | undefined;
-
-  /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the
-   *             request. If not provided, the Amazon Web Services
-   *             SDK populates this field. For more information about idempotency, see
-   *             <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DisassociateSecurityProfilesRequest {
-  /**
-   * <p> The identifier of the Amazon Connect instance. You can find the instance ID in the Amazon Resource Name (ARN)
-   *    of the instance. </p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p> List of Security Profile Object. </p>
-   * @public
-   */
-  SecurityProfiles: SecurityProfileItem[] | undefined;
-
-  /**
-   * <p> Only supported type is AI_AGENT. </p>
-   * @public
-   */
-  EntityType: EntityType | undefined;
-
-  /**
-   * <p> ARN of a Q in Connect AI Agent. </p>
-   * @public
-   */
-  EntityArn: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DisassociateTrafficDistributionGroupUserRequest {
-  /**
-   * <p>The identifier of the traffic distribution group.
-   * This can be the ID or the ARN of the traffic distribution group.</p>
-   * @public
-   */
-  TrafficDistributionGroupId: string | undefined;
-
-  /**
-   * <p>The identifier for the user. This can be the ID or the ARN of the user.</p>
-   * @public
-   */
-  UserId: string | undefined;
-
-  /**
-   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DisassociateTrafficDistributionGroupUserResponse {}
-
-/**
- * <p>Information about proficiency to be disassociated from the user.</p>
- * @public
- */
-export interface UserProficiencyDisassociate {
-  /**
-   * <p>The name of user's proficiency.</p>
-   * @public
-   */
-  AttributeName: string | undefined;
-
-  /**
-   * <p>The value of user's proficiency.</p>
-   * @public
-   */
-  AttributeValue: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DisassociateUserProficienciesRequest {
-  /**
-   * <p>The identifier of the Connect Customer instance. You can find the instance ID in the Amazon Resource Name (ARN) of the
-   *    instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The identifier of the user account.</p>
-   * @public
-   */
-  UserId: string | undefined;
-
-  /**
-   * <p>The proficiencies to disassociate from the user.</p>
-   * @public
-   */
-  UserProficiencies: UserProficiencyDisassociate[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DisassociateWorkspaceRequest {
-  /**
-   * <p>The identifier of the Amazon Connect instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in
-   *    the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The identifier of the workspace.</p>
-   * @public
-   */
-  WorkspaceId: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Names (ARNs) of the resources to disassociate from the workspace.</p>
-   * @public
-   */
-  ResourceArns: string[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DisassociateWorkspaceResponse {
-  /**
-   * <p>A list of resources that were successfully disassociated from the workspace.</p>
-   * @public
-   */
-  SuccessfulList?: SuccessfulBatchAssociationSummary[] | undefined;
-
-  /**
-   * <p>A list of resources that failed to be disassociated from the workspace, including error details.</p>
-   * @public
-   */
-  FailedList?: FailedBatchAssociationSummary[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DismissUserContactRequest {
-  /**
-   * <p>The identifier of the user account.</p>
-   * @public
-   */
-  UserId: string | undefined;
-
-  /**
-   * <p>The identifier of the Connect Customer instance. You can find the instanceId in the ARN of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The identifier of the contact.</p>
-   * @public
-   */
-  ContactId: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DismissUserContactResponse {}
-
-/**
- * <p>A data table value evaluation set.</p>
- * @public
- */
-export interface DataTableValueEvaluationSet {
-  /**
-   * <p>The set's primary values.</p>
-   * @public
-   */
-  PrimaryValues?: PrimaryValue[] | undefined;
-
-  /**
-   * <p>The set's attribute names.</p>
-   * @public
-   */
-  AttributeNames: string[] | undefined;
-}
-
-/**
- * @public
- */
-export interface EvaluateDataTableValuesRequest {
-  /**
-   * <p>The unique identifier for the Amazon Connect instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The unique identifier for the data table. Must also accept the table ARN with or without a version alias.</p>
-   * @public
-   */
-  DataTableId: string | undefined;
-
-  /**
-   * <p>A list of value evaluation sets specifying which primary values and attributes to evaluate.</p>
-   * @public
-   */
-  Values: DataTableValueEvaluationSet[] | undefined;
-
-  /**
-   * <p>Optional IANA timezone identifier to use when resolving time based dynamic values. Defaults to the data table
-   *    time zone if not provided.</p>
-   * @public
-   */
-  TimeZone?: string | undefined;
-
-  /**
-   * <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of data table values to return in one page of results.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-}
-
-/**
- * <p>A data table evaluated value.</p>
- * @public
- */
-export interface DataTableEvaluatedValue {
-  /**
-   * <p>The value's record ID.</p>
-   * @public
-   */
-  RecordId: string | undefined;
-
-  /**
-   * <p>The value's primary values.</p>
-   * @public
-   */
-  PrimaryValues: PrimaryValue[] | undefined;
-
-  /**
-   * <p>The value's attribute name.</p>
-   * @public
-   */
-  AttributeName: string | undefined;
-
-  /**
-   * <p>The value's value type.</p>
-   * @public
-   */
-  ValueType: DataTableAttributeValueType | undefined;
-
-  /**
-   * <p>The value's found.</p>
-   * @public
-   */
-  Found: boolean | undefined;
-
-  /**
-   * <p>The value's error.</p>
-   * @public
-   */
-  Error: boolean | undefined;
-
-  /**
-   * <p>The value's evaluated value.</p>
-   * @public
-   */
-  EvaluatedValue: string | undefined;
 }

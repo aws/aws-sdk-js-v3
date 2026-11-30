@@ -44,6 +44,12 @@ export interface UpdateProfileCommandOutput extends ProfileDetailResponse, __Met
  *   ],
  *   durationSeconds: Number("int"),
  *   acceptRoleSessionName: true || false,
+ *   aliasName: "STRING_VALUE",
+ *   tipConfiguration: { // TipConfiguration
+ *     status: "STRING_VALUE", // required
+ *     subjectType: "STRING_VALUE",
+ *     subjectSource: "STRING_VALUE",
+ *   },
  * };
  * const command = new UpdateProfileCommand(input);
  * const response = await client.send(command);
@@ -76,6 +82,14 @@ export interface UpdateProfileCommandOutput extends ProfileDetailResponse, __Met
  * //         ],
  * //       },
  * //     ],
+ * //     aliasName: "STRING_VALUE",
+ * //     aliasArn: "STRING_VALUE",
+ * //     tipConfiguration: { // TipConfiguration
+ * //       status: "STRING_VALUE", // required
+ * //       subjectType: "STRING_VALUE",
+ * //       subjectSource: "STRING_VALUE",
+ * //     },
+ * //     previousAliasName: "STRING_VALUE",
  * //   },
  * // };
  *
@@ -92,6 +106,9 @@ export interface UpdateProfileCommandOutput extends ProfileDetailResponse, __Met
  *
  * @throws {@link ResourceNotFoundException} (client fault)
  *  <p>The resource could not be found.</p>
+ *
+ * @throws {@link ServiceUnavailableException} (server fault)
+ *  <p>The request has failed due to a temporary failure of the service.</p>
  *
  * @throws {@link ValidationException} (client fault)
  *  <p>Validation exception error.</p>

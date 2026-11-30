@@ -73,10 +73,12 @@ const _SS = "SubjectSummary";
 const _SSR = "ScalarSubjectRequest";
 const _SSu = "SubjectSummaries";
 const _STAR = "ScalarTrustAnchorRequest";
+const _SUE = "ServiceUnavailableException";
 const _T = "Tag";
 const _TAD = "TrustAnchorDetail";
 const _TADR = "TrustAnchorDetailResponse";
 const _TADr = "TrustAnchorDetails";
+const _TC = "TipConfiguration";
 const _TK = "TagKey";
 const _TKL = "TagKeyList";
 const _TL = "TagList";
@@ -95,7 +97,9 @@ const _URRn = "UntagResourceResponse";
 const _UTA = "UpdateTrustAnchor";
 const _UTAR = "UpdateTrustAnchorRequest";
 const _VE = "ValidationException";
+const _aA = "aliasArn";
 const _aM = "attributeMappings";
+const _aN = "aliasName";
 const _aPA = "acmPcaArn";
 const _aRSN = "acceptRoleSessionName";
 const _c = "client";
@@ -104,6 +108,7 @@ const _cAr = "createdAt";
 const _cB = "configuredBy";
 const _cBr = "createdBy";
 const _cD = "crlData";
+const _cDRE = "crlDpRevocationEnabled";
 const _cF = "certificateField";
 const _cI = "crlId";
 const _ch = "channel";
@@ -131,11 +136,13 @@ const _nSK = "notificationSettingKeys";
 const _nT = "nextToken";
 const _p = "profile";
 const _pA = "profileArn";
+const _pAN = "previousAliasName";
 const _pI = "profileId";
 const _pS = "pageSize";
 const _pr = "properties";
 const _pro = "profiles";
 const _rA = "roleArns";
+const _rAS = "retryAfterSeconds";
 const _rAe = "resourceArn";
 const _rIP = "requireInstanceProperties";
 const _s = "smithy.ts.sdk.synthetic.com.amazonaws.rolesanywhere";
@@ -145,10 +152,14 @@ const _sD = "sourceData";
 const _sI = "subjectId";
 const _sN = "serialNumber";
 const _sP = "sessionPolicy";
+const _sS = "subjectSource";
 const _sT = "sourceType";
+const _sTu = "subjectType";
+const _se = "server";
 const _so = "source";
 const _sp = "specifiers";
 const _spe = "specifier";
+const _st = "status";
 const _su = "subjects";
 const _sub = "subject";
 const _t = "tags";
@@ -156,6 +167,7 @@ const _tA = "trustAnchors";
 const _tAA = "trustAnchorArn";
 const _tAI = "trustAnchorId";
 const _tAr = "trustAnchor";
+const _tC = "tipConfiguration";
 const _tK = "tagKeys";
 const _th = "threshold";
 const _uA = "updatedAt";
@@ -179,6 +191,7 @@ import type {
 import {
   AccessDeniedException,
   ResourceNotFoundException,
+  ServiceUnavailableException,
   TooManyTagsException,
   ValidationException,
 } from "../models/errors";
@@ -201,6 +214,12 @@ export var ResourceNotFoundException$: StaticErrorSchema = [-3, n0, _RNFE,
   [0]
 ];
 n0_registry.registerError(ResourceNotFoundException$, ResourceNotFoundException);
+export var ServiceUnavailableException$: StaticErrorSchema = [-3, n0, _SUE,
+  { [_e]: _se, [_hE]: 503 },
+  [_m, _rAS],
+  [0, 1], 1
+];
+n0_registry.registerError(ServiceUnavailableException$, ServiceUnavailableException);
 export var TooManyTagsException$: StaticErrorSchema = [-3, n0, _TMTE,
   { [_e]: _c, [_hE]: 400 },
   [_m],
@@ -231,13 +250,13 @@ export var AttributeMapping$: StaticStructureSchema = [3, n0, _AM,
 ];
 export var CreateProfileRequest$: StaticStructureSchema = [3, n0, _CPR,
   0,
-  [_n, _rA, _rIP, _sP, _mPA, _dS, _en, _t, _aRSN],
-  [0, 64 | 0, 2, 0, 64 | 0, 1, 2, [() => TagList, 0], 2], 2
+  [_n, _rA, _rIP, _sP, _mPA, _dS, _en, _t, _aRSN, _aN, _tC],
+  [0, 64 | 0, 2, 0, 64 | 0, 1, 2, [() => TagList, 0], 2, 0, () => TipConfiguration$], 2
 ];
 export var CreateTrustAnchorRequest$: StaticStructureSchema = [3, n0, _CTAR,
   0,
-  [_n, _so, _en, _t, _nS],
-  [0, () => Source$, 2, [() => TagList, 0], () => NotificationSettings], 2
+  [_n, _so, _en, _cDRE, _t, _nS, _aN],
+  [0, () => Source$, 2, 2, [() => TagList, 0], () => NotificationSettings, 0], 2
 ];
 export var CredentialSummary$: StaticStructureSchema = [3, n0, _CS,
   0,
@@ -246,8 +265,8 @@ export var CredentialSummary$: StaticStructureSchema = [3, n0, _CS,
 ];
 export var CrlDetail$: StaticStructureSchema = [3, n0, _CD,
   0,
-  [_cI, _cA, _n, _en, _cD, _tAA, _cAr, _uA],
-  [0, 0, 0, 2, 21, 0, 5, 5]
+  [_cI, _cA, _n, _en, _cD, _tAA, _cAr, _uA, _aN, _aA, _pAN],
+  [0, 0, 0, 2, 21, 0, 5, 5, 0, 0, 0]
 ];
 export var CrlDetailResponse$: StaticStructureSchema = [3, n0, _CDR,
   0,
@@ -266,8 +285,8 @@ export var DeleteAttributeMappingResponse$: StaticStructureSchema = [3, n0, _DAM
 ];
 export var ImportCrlRequest$: StaticStructureSchema = [3, n0, _ICR,
   0,
-  [_n, _cD, _tAA, _en, _t],
-  [0, 21, 0, 2, [() => TagList, 0]], 3
+  [_n, _cD, _tAA, _en, _t, _aN],
+  [0, 21, 0, 2, [() => TagList, 0], 0], 3
 ];
 export var InstanceProperty$: StaticStructureSchema = [3, n0, _IP,
   0,
@@ -331,8 +350,8 @@ export var NotificationSettingKey$: StaticStructureSchema = [3, n0, _NSK,
 ];
 export var ProfileDetail$: StaticStructureSchema = [3, n0, _PD,
   0,
-  [_pI, _pA, _n, _rIP, _en, _cBr, _sP, _rA, _mPA, _cAr, _uA, _dS, _aRSN, _aM],
-  [0, 0, 0, 2, 2, 0, 0, 64 | 0, 64 | 0, 5, 5, 1, 2, () => AttributeMappings]
+  [_pI, _pA, _n, _rIP, _en, _cBr, _sP, _rA, _mPA, _cAr, _uA, _dS, _aRSN, _aM, _aN, _aA, _tC, _pAN],
+  [0, 0, 0, 2, 2, 0, 0, 64 | 0, 64 | 0, 5, 5, 1, 2, () => AttributeMappings, 0, 0, () => TipConfiguration$, 0]
 ];
 export var ProfileDetailResponse$: StaticStructureSchema = [3, n0, _PDR,
   0,
@@ -424,10 +443,15 @@ export var TagResourceResponse$: StaticStructureSchema = [3, n0, _TRRa,
   [],
   []
 ];
+export var TipConfiguration$: StaticStructureSchema = [3, n0, _TC,
+  0,
+  [_st, _sTu, _sS],
+  [0, 0, 0], 1
+];
 export var TrustAnchorDetail$: StaticStructureSchema = [3, n0, _TAD,
   0,
-  [_tAI, _tAA, _n, _so, _en, _cAr, _uA, _nS],
-  [0, 0, 0, () => Source$, 2, 5, 5, () => NotificationSettingDetails]
+  [_tAI, _tAA, _n, _so, _en, _cDRE, _cAr, _uA, _nS, _aN, _aA, _pAN],
+  [0, 0, 0, () => Source$, 2, 2, 5, 5, () => NotificationSettingDetails, 0, 0, 0]
 ];
 export var TrustAnchorDetailResponse$: StaticStructureSchema = [3, n0, _TADR,
   0,
@@ -446,18 +470,18 @@ export var UntagResourceResponse$: StaticStructureSchema = [3, n0, _URRn,
 ];
 export var UpdateCrlRequest$: StaticStructureSchema = [3, n0, _UCR,
   0,
-  [_cI, _n, _cD],
-  [[0, 1], 0, 21], 1
+  [_cI, _n, _cD, _aN],
+  [[0, 1], 0, 21, 0], 1
 ];
 export var UpdateProfileRequest$: StaticStructureSchema = [3, n0, _UPR,
   0,
-  [_pI, _n, _sP, _rA, _mPA, _dS, _aRSN],
-  [[0, 1], 0, 0, 64 | 0, 64 | 0, 1, 2], 1
+  [_pI, _n, _sP, _rA, _mPA, _dS, _aRSN, _aN, _tC],
+  [[0, 1], 0, 0, 64 | 0, 64 | 0, 1, 2, 0, () => TipConfiguration$], 1
 ];
 export var UpdateTrustAnchorRequest$: StaticStructureSchema = [3, n0, _UTAR,
   0,
-  [_tAI, _n, _so],
-  [[0, 1], 0, () => Source$], 1
+  [_tAI, _n, _so, _cDRE, _aN],
+  [[0, 1], 0, () => Source$, 2, 0], 1
 ];
 var AttributeMappings: StaticListSchema = [1, n0, _AMt,
   0, () => AttributeMapping$

@@ -9,6 +9,11 @@ import type {
 
 import { BedrockAgentCoreClient } from "./BedrockAgentCoreClient";
 import {
+  type AuthorizePaymentIntentCommandInput,
+  type AuthorizePaymentIntentCommandOutput,
+  AuthorizePaymentIntentCommand,
+} from "./commands/AuthorizePaymentIntentCommand";
+import {
   type BatchCreateMemoryRecordsCommandInput,
   type BatchCreateMemoryRecordsCommandOutput,
   BatchCreateMemoryRecordsCommand,
@@ -24,6 +29,16 @@ import {
   BatchUpdateMemoryRecordsCommand,
 } from "./commands/BatchUpdateMemoryRecordsCommand";
 import {
+  type CancelPaymentIntentCommandInput,
+  type CancelPaymentIntentCommandOutput,
+  CancelPaymentIntentCommand,
+} from "./commands/CancelPaymentIntentCommand";
+import {
+  type CapturePaymentIntentCommandInput,
+  type CapturePaymentIntentCommandOutput,
+  CapturePaymentIntentCommand,
+} from "./commands/CapturePaymentIntentCommand";
+import {
   type CompleteResourceTokenAuthCommandInput,
   type CompleteResourceTokenAuthCommandOutput,
   CompleteResourceTokenAuthCommand,
@@ -34,6 +49,11 @@ import {
   CreateABTestCommand,
 } from "./commands/CreateABTestCommand";
 import {
+  type CreateBuyerApprovalUrlCommandInput,
+  type CreateBuyerApprovalUrlCommandOutput,
+  CreateBuyerApprovalUrlCommand,
+} from "./commands/CreateBuyerApprovalUrlCommand";
+import {
   type CreateEventCommandInput,
   type CreateEventCommandOutput,
   CreateEventCommand,
@@ -43,6 +63,11 @@ import {
   type CreatePaymentInstrumentCommandOutput,
   CreatePaymentInstrumentCommand,
 } from "./commands/CreatePaymentInstrumentCommand";
+import {
+  type CreatePaymentIntentCommandInput,
+  type CreatePaymentIntentCommandOutput,
+  CreatePaymentIntentCommand,
+} from "./commands/CreatePaymentIntentCommand";
 import {
   type CreatePaymentSessionCommandInput,
   type CreatePaymentSessionCommandOutput,
@@ -63,6 +88,11 @@ import {
   type DeleteCapacityProviderSessionCommandOutput,
   DeleteCapacityProviderSessionCommand,
 } from "./commands/DeleteCapacityProviderSessionCommand";
+import {
+  type DeleteDatasetGenerationCommandInput,
+  type DeleteDatasetGenerationCommandOutput,
+  DeleteDatasetGenerationCommand,
+} from "./commands/DeleteDatasetGenerationCommand";
 import {
   type DeleteEventCommandInput,
   type DeleteEventCommandOutput,
@@ -96,6 +126,11 @@ import {
   GetAgentCardCommand,
 } from "./commands/GetAgentCardCommand";
 import {
+  type GetAgentInsightCommandInput,
+  type GetAgentInsightCommandOutput,
+  GetAgentInsightCommand,
+} from "./commands/GetAgentInsightCommand";
+import {
   type GetBatchEvaluationCommandInput,
   type GetBatchEvaluationCommandOutput,
   GetBatchEvaluationCommand,
@@ -110,6 +145,11 @@ import {
   type GetCodeInterpreterSessionCommandOutput,
   GetCodeInterpreterSessionCommand,
 } from "./commands/GetCodeInterpreterSessionCommand";
+import {
+  type GetDatasetGenerationCommandInput,
+  type GetDatasetGenerationCommandOutput,
+  GetDatasetGenerationCommand,
+} from "./commands/GetDatasetGenerationCommand";
 import { type GetEventCommandInput, type GetEventCommandOutput, GetEventCommand } from "./commands/GetEventCommand";
 import {
   type GetMemoryRecordCommandInput,
@@ -126,6 +166,11 @@ import {
   type GetPaymentInstrumentCommandOutput,
   GetPaymentInstrumentCommand,
 } from "./commands/GetPaymentInstrumentCommand";
+import {
+  type GetPaymentIntentCommandInput,
+  type GetPaymentIntentCommandOutput,
+  GetPaymentIntentCommand,
+} from "./commands/GetPaymentIntentCommand";
 import {
   type GetPaymentSessionCommandInput,
   type GetPaymentSessionCommandOutput,
@@ -172,6 +217,11 @@ import {
   IngestDataCommand,
 } from "./commands/IngestDataCommand";
 import {
+  type InitiatePaymentIntentCommandInput,
+  type InitiatePaymentIntentCommandOutput,
+  InitiatePaymentIntentCommand,
+} from "./commands/InitiatePaymentIntentCommand";
+import {
   type InvokeAgentRuntimeCommandInput,
   type InvokeAgentRuntimeCommandOutput,
   InvokeAgentRuntimeCommand,
@@ -197,6 +247,11 @@ import {
   InvokeHarnessCommand,
 } from "./commands/InvokeHarnessCommand";
 import {
+  type InvokeWebSearchCommandInput,
+  type InvokeWebSearchCommandOutput,
+  InvokeWebSearchCommand,
+} from "./commands/InvokeWebSearchCommand";
+import {
   type ListABTestsCommandInput,
   type ListABTestsCommandOutput,
   ListABTestsCommand,
@@ -206,6 +261,11 @@ import {
   type ListActorsCommandOutput,
   ListActorsCommand,
 } from "./commands/ListActorsCommand";
+import {
+  type ListAgentInsightsCommandInput,
+  type ListAgentInsightsCommandOutput,
+  ListAgentInsightsCommand,
+} from "./commands/ListAgentInsightsCommand";
 import {
   type ListBatchEvaluationsCommandInput,
   type ListBatchEvaluationsCommandOutput,
@@ -221,6 +281,11 @@ import {
   type ListCodeInterpreterSessionsCommandOutput,
   ListCodeInterpreterSessionsCommand,
 } from "./commands/ListCodeInterpreterSessionsCommand";
+import {
+  type ListDatasetGenerationsCommandInput,
+  type ListDatasetGenerationsCommandOutput,
+  ListDatasetGenerationsCommand,
+} from "./commands/ListDatasetGenerationsCommand";
 import {
   type ListEventsCommandInput,
   type ListEventsCommandOutput,
@@ -292,6 +357,11 @@ import {
   StartCodeInterpreterSessionCommand,
 } from "./commands/StartCodeInterpreterSessionCommand";
 import {
+  type StartDatasetGenerationCommandInput,
+  type StartDatasetGenerationCommandOutput,
+  StartDatasetGenerationCommand,
+} from "./commands/StartDatasetGenerationCommand";
+import {
   type StartMemoryExtractionJobCommandInput,
   type StartMemoryExtractionJobCommandOutput,
   StartMemoryExtractionJobCommand,
@@ -327,13 +397,20 @@ import {
   UpdateABTestCommand,
 } from "./commands/UpdateABTestCommand";
 import {
+  type UpdateAgentInsightCommandInput,
+  type UpdateAgentInsightCommandOutput,
+  UpdateAgentInsightCommand,
+} from "./commands/UpdateAgentInsightCommand";
+import {
   type UpdateBrowserStreamCommandInput,
   type UpdateBrowserStreamCommandOutput,
   UpdateBrowserStreamCommand,
 } from "./commands/UpdateBrowserStreamCommand";
 import { paginateListABTests } from "./pagination/ListABTestsPaginator";
 import { paginateListActors } from "./pagination/ListActorsPaginator";
+import { paginateListAgentInsights } from "./pagination/ListAgentInsightsPaginator";
 import { paginateListBatchEvaluations } from "./pagination/ListBatchEvaluationsPaginator";
+import { paginateListDatasetGenerations } from "./pagination/ListDatasetGenerationsPaginator";
 import { paginateListEvents } from "./pagination/ListEventsPaginator";
 import { paginateListMemoryExtractionJobs } from "./pagination/ListMemoryExtractionJobsPaginator";
 import { paginateListMemoryRecords } from "./pagination/ListMemoryRecordsPaginator";
@@ -344,17 +421,23 @@ import { paginateListSessions } from "./pagination/ListSessionsPaginator";
 import { paginateRetrieveMemoryRecords } from "./pagination/RetrieveMemoryRecordsPaginator";
 
 const commands = {
+  AuthorizePaymentIntentCommand,
   BatchCreateMemoryRecordsCommand,
   BatchDeleteMemoryRecordsCommand,
   BatchUpdateMemoryRecordsCommand,
+  CancelPaymentIntentCommand,
+  CapturePaymentIntentCommand,
   CompleteResourceTokenAuthCommand,
   CreateABTestCommand,
+  CreateBuyerApprovalUrlCommand,
   CreateEventCommand,
   CreatePaymentInstrumentCommand,
+  CreatePaymentIntentCommand,
   CreatePaymentSessionCommand,
   DeleteABTestCommand,
   DeleteBatchEvaluationCommand,
   DeleteCapacityProviderSessionCommand,
+  DeleteDatasetGenerationCommand,
   DeleteEventCommand,
   DeleteMemoryRecordCommand,
   DeletePaymentInstrumentCommand,
@@ -363,13 +446,16 @@ const commands = {
   EvaluateCommand,
   GetABTestCommand,
   GetAgentCardCommand,
+  GetAgentInsightCommand,
   GetBatchEvaluationCommand,
   GetBrowserSessionCommand,
   GetCodeInterpreterSessionCommand,
+  GetDatasetGenerationCommand,
   GetEventCommand,
   GetMemoryRecordCommand,
   GetPaymentInstrumentCommand,
   GetPaymentInstrumentBalanceCommand,
+  GetPaymentIntentCommand,
   GetPaymentSessionCommand,
   GetRecommendationCommand,
   GetResourceApiKeyCommand,
@@ -379,16 +465,20 @@ const commands = {
   GetWorkloadAccessTokenForJWTCommand,
   GetWorkloadAccessTokenForUserIdCommand,
   IngestDataCommand,
+  InitiatePaymentIntentCommand,
   InvokeAgentRuntimeCommand,
   InvokeAgentRuntimeCommandCommand,
   InvokeBrowserCommand,
   InvokeCodeInterpreterCommand,
   InvokeHarnessCommand,
+  InvokeWebSearchCommand,
   ListABTestsCommand,
   ListActorsCommand,
+  ListAgentInsightsCommand,
   ListBatchEvaluationsCommand,
   ListBrowserSessionsCommand,
   ListCodeInterpreterSessionsCommand,
+  ListDatasetGenerationsCommand,
   ListEventsCommand,
   ListMemoryExtractionJobsCommand,
   ListMemoryRecordsCommand,
@@ -403,6 +493,7 @@ const commands = {
   StartBatchEvaluationCommand,
   StartBrowserSessionCommand,
   StartCodeInterpreterSessionCommand,
+  StartDatasetGenerationCommand,
   StartMemoryExtractionJobCommand,
   StartRecommendationCommand,
   StopBatchEvaluationCommand,
@@ -410,12 +501,15 @@ const commands = {
   StopCodeInterpreterSessionCommand,
   StopRuntimeSessionCommand,
   UpdateABTestCommand,
+  UpdateAgentInsightCommand,
   UpdateBrowserStreamCommand,
 };
 const paginators = {
   paginateListABTests,
   paginateListActors,
+  paginateListAgentInsights,
   paginateListBatchEvaluations,
+  paginateListDatasetGenerations,
   paginateListEvents,
   paginateListMemoryExtractionJobs,
   paginateListMemoryRecords,
@@ -434,6 +528,23 @@ export interface BedrockAgentCoreRequestOptions extends __HttpHandlerOptions {
 }
 
 export interface BedrockAgentCore {
+  /**
+   * @see {@link AuthorizePaymentIntentCommand}
+   */
+  authorizePaymentIntent(
+    args: AuthorizePaymentIntentCommandInput,
+    options?: BedrockAgentCoreRequestOptions
+  ): Promise<AuthorizePaymentIntentCommandOutput>;
+  authorizePaymentIntent(
+    args: AuthorizePaymentIntentCommandInput,
+    cb: (err: any, data?: AuthorizePaymentIntentCommandOutput) => void
+  ): void;
+  authorizePaymentIntent(
+    args: AuthorizePaymentIntentCommandInput,
+    options: BedrockAgentCoreRequestOptions,
+    cb: (err: any, data?: AuthorizePaymentIntentCommandOutput) => void
+  ): void;
+
   /**
    * @see {@link BatchCreateMemoryRecordsCommand}
    */
@@ -486,6 +597,40 @@ export interface BedrockAgentCore {
   ): void;
 
   /**
+   * @see {@link CancelPaymentIntentCommand}
+   */
+  cancelPaymentIntent(
+    args: CancelPaymentIntentCommandInput,
+    options?: BedrockAgentCoreRequestOptions
+  ): Promise<CancelPaymentIntentCommandOutput>;
+  cancelPaymentIntent(
+    args: CancelPaymentIntentCommandInput,
+    cb: (err: any, data?: CancelPaymentIntentCommandOutput) => void
+  ): void;
+  cancelPaymentIntent(
+    args: CancelPaymentIntentCommandInput,
+    options: BedrockAgentCoreRequestOptions,
+    cb: (err: any, data?: CancelPaymentIntentCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CapturePaymentIntentCommand}
+   */
+  capturePaymentIntent(
+    args: CapturePaymentIntentCommandInput,
+    options?: BedrockAgentCoreRequestOptions
+  ): Promise<CapturePaymentIntentCommandOutput>;
+  capturePaymentIntent(
+    args: CapturePaymentIntentCommandInput,
+    cb: (err: any, data?: CapturePaymentIntentCommandOutput) => void
+  ): void;
+  capturePaymentIntent(
+    args: CapturePaymentIntentCommandInput,
+    options: BedrockAgentCoreRequestOptions,
+    cb: (err: any, data?: CapturePaymentIntentCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link CompleteResourceTokenAuthCommand}
    */
   completeResourceTokenAuth(
@@ -520,6 +665,23 @@ export interface BedrockAgentCore {
   ): void;
 
   /**
+   * @see {@link CreateBuyerApprovalUrlCommand}
+   */
+  createBuyerApprovalUrl(
+    args: CreateBuyerApprovalUrlCommandInput,
+    options?: BedrockAgentCoreRequestOptions
+  ): Promise<CreateBuyerApprovalUrlCommandOutput>;
+  createBuyerApprovalUrl(
+    args: CreateBuyerApprovalUrlCommandInput,
+    cb: (err: any, data?: CreateBuyerApprovalUrlCommandOutput) => void
+  ): void;
+  createBuyerApprovalUrl(
+    args: CreateBuyerApprovalUrlCommandInput,
+    options: BedrockAgentCoreRequestOptions,
+    cb: (err: any, data?: CreateBuyerApprovalUrlCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link CreateEventCommand}
    */
   createEvent(
@@ -551,6 +713,23 @@ export interface BedrockAgentCore {
     args: CreatePaymentInstrumentCommandInput,
     options: BedrockAgentCoreRequestOptions,
     cb: (err: any, data?: CreatePaymentInstrumentCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreatePaymentIntentCommand}
+   */
+  createPaymentIntent(
+    args: CreatePaymentIntentCommandInput,
+    options?: BedrockAgentCoreRequestOptions
+  ): Promise<CreatePaymentIntentCommandOutput>;
+  createPaymentIntent(
+    args: CreatePaymentIntentCommandInput,
+    cb: (err: any, data?: CreatePaymentIntentCommandOutput) => void
+  ): void;
+  createPaymentIntent(
+    args: CreatePaymentIntentCommandInput,
+    options: BedrockAgentCoreRequestOptions,
+    cb: (err: any, data?: CreatePaymentIntentCommandOutput) => void
   ): void;
 
   /**
@@ -619,6 +798,23 @@ export interface BedrockAgentCore {
     args: DeleteCapacityProviderSessionCommandInput,
     options: BedrockAgentCoreRequestOptions,
     cb: (err: any, data?: DeleteCapacityProviderSessionCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteDatasetGenerationCommand}
+   */
+  deleteDatasetGeneration(
+    args: DeleteDatasetGenerationCommandInput,
+    options?: BedrockAgentCoreRequestOptions
+  ): Promise<DeleteDatasetGenerationCommandOutput>;
+  deleteDatasetGeneration(
+    args: DeleteDatasetGenerationCommandInput,
+    cb: (err: any, data?: DeleteDatasetGenerationCommandOutput) => void
+  ): void;
+  deleteDatasetGeneration(
+    args: DeleteDatasetGenerationCommandInput,
+    options: BedrockAgentCoreRequestOptions,
+    cb: (err: any, data?: DeleteDatasetGenerationCommandOutput) => void
   ): void;
 
   /**
@@ -758,6 +954,23 @@ export interface BedrockAgentCore {
   ): void;
 
   /**
+   * @see {@link GetAgentInsightCommand}
+   */
+  getAgentInsight(
+    args: GetAgentInsightCommandInput,
+    options?: BedrockAgentCoreRequestOptions
+  ): Promise<GetAgentInsightCommandOutput>;
+  getAgentInsight(
+    args: GetAgentInsightCommandInput,
+    cb: (err: any, data?: GetAgentInsightCommandOutput) => void
+  ): void;
+  getAgentInsight(
+    args: GetAgentInsightCommandInput,
+    options: BedrockAgentCoreRequestOptions,
+    cb: (err: any, data?: GetAgentInsightCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link GetBatchEvaluationCommand}
    */
   getBatchEvaluation(
@@ -806,6 +1019,23 @@ export interface BedrockAgentCore {
     args: GetCodeInterpreterSessionCommandInput,
     options: BedrockAgentCoreRequestOptions,
     cb: (err: any, data?: GetCodeInterpreterSessionCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetDatasetGenerationCommand}
+   */
+  getDatasetGeneration(
+    args: GetDatasetGenerationCommandInput,
+    options?: BedrockAgentCoreRequestOptions
+  ): Promise<GetDatasetGenerationCommandOutput>;
+  getDatasetGeneration(
+    args: GetDatasetGenerationCommandInput,
+    cb: (err: any, data?: GetDatasetGenerationCommandOutput) => void
+  ): void;
+  getDatasetGeneration(
+    args: GetDatasetGenerationCommandInput,
+    options: BedrockAgentCoreRequestOptions,
+    cb: (err: any, data?: GetDatasetGenerationCommandOutput) => void
   ): void;
 
   /**
@@ -874,6 +1104,23 @@ export interface BedrockAgentCore {
     args: GetPaymentInstrumentBalanceCommandInput,
     options: BedrockAgentCoreRequestOptions,
     cb: (err: any, data?: GetPaymentInstrumentBalanceCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetPaymentIntentCommand}
+   */
+  getPaymentIntent(
+    args: GetPaymentIntentCommandInput,
+    options?: BedrockAgentCoreRequestOptions
+  ): Promise<GetPaymentIntentCommandOutput>;
+  getPaymentIntent(
+    args: GetPaymentIntentCommandInput,
+    cb: (err: any, data?: GetPaymentIntentCommandOutput) => void
+  ): void;
+  getPaymentIntent(
+    args: GetPaymentIntentCommandInput,
+    options: BedrockAgentCoreRequestOptions,
+    cb: (err: any, data?: GetPaymentIntentCommandOutput) => void
   ): void;
 
   /**
@@ -1030,6 +1277,23 @@ export interface BedrockAgentCore {
   ): void;
 
   /**
+   * @see {@link InitiatePaymentIntentCommand}
+   */
+  initiatePaymentIntent(
+    args: InitiatePaymentIntentCommandInput,
+    options?: BedrockAgentCoreRequestOptions
+  ): Promise<InitiatePaymentIntentCommandOutput>;
+  initiatePaymentIntent(
+    args: InitiatePaymentIntentCommandInput,
+    cb: (err: any, data?: InitiatePaymentIntentCommandOutput) => void
+  ): void;
+  initiatePaymentIntent(
+    args: InitiatePaymentIntentCommandInput,
+    options: BedrockAgentCoreRequestOptions,
+    cb: (err: any, data?: InitiatePaymentIntentCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link InvokeAgentRuntimeCommand}
    */
   invokeAgentRuntime(
@@ -1115,6 +1379,23 @@ export interface BedrockAgentCore {
   ): void;
 
   /**
+   * @see {@link InvokeWebSearchCommand}
+   */
+  invokeWebSearch(
+    args: InvokeWebSearchCommandInput,
+    options?: BedrockAgentCoreRequestOptions
+  ): Promise<InvokeWebSearchCommandOutput>;
+  invokeWebSearch(
+    args: InvokeWebSearchCommandInput,
+    cb: (err: any, data?: InvokeWebSearchCommandOutput) => void
+  ): void;
+  invokeWebSearch(
+    args: InvokeWebSearchCommandInput,
+    options: BedrockAgentCoreRequestOptions,
+    cb: (err: any, data?: InvokeWebSearchCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListABTestsCommand}
    */
   listABTests(): Promise<ListABTestsCommandOutput>;
@@ -1147,6 +1428,24 @@ export interface BedrockAgentCore {
     args: ListActorsCommandInput,
     options: BedrockAgentCoreRequestOptions,
     cb: (err: any, data?: ListActorsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListAgentInsightsCommand}
+   */
+  listAgentInsights(): Promise<ListAgentInsightsCommandOutput>;
+  listAgentInsights(
+    args: ListAgentInsightsCommandInput,
+    options?: BedrockAgentCoreRequestOptions
+  ): Promise<ListAgentInsightsCommandOutput>;
+  listAgentInsights(
+    args: ListAgentInsightsCommandInput,
+    cb: (err: any, data?: ListAgentInsightsCommandOutput) => void
+  ): void;
+  listAgentInsights(
+    args: ListAgentInsightsCommandInput,
+    options: BedrockAgentCoreRequestOptions,
+    cb: (err: any, data?: ListAgentInsightsCommandOutput) => void
   ): void;
 
   /**
@@ -1199,6 +1498,23 @@ export interface BedrockAgentCore {
     args: ListCodeInterpreterSessionsCommandInput,
     options: BedrockAgentCoreRequestOptions,
     cb: (err: any, data?: ListCodeInterpreterSessionsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListDatasetGenerationsCommand}
+   */
+  listDatasetGenerations(
+    args: ListDatasetGenerationsCommandInput,
+    options?: BedrockAgentCoreRequestOptions
+  ): Promise<ListDatasetGenerationsCommandOutput>;
+  listDatasetGenerations(
+    args: ListDatasetGenerationsCommandInput,
+    cb: (err: any, data?: ListDatasetGenerationsCommandOutput) => void
+  ): void;
+  listDatasetGenerations(
+    args: ListDatasetGenerationsCommandInput,
+    options: BedrockAgentCoreRequestOptions,
+    cb: (err: any, data?: ListDatasetGenerationsCommandOutput) => void
   ): void;
 
   /**
@@ -1441,6 +1757,23 @@ export interface BedrockAgentCore {
   ): void;
 
   /**
+   * @see {@link StartDatasetGenerationCommand}
+   */
+  startDatasetGeneration(
+    args: StartDatasetGenerationCommandInput,
+    options?: BedrockAgentCoreRequestOptions
+  ): Promise<StartDatasetGenerationCommandOutput>;
+  startDatasetGeneration(
+    args: StartDatasetGenerationCommandInput,
+    cb: (err: any, data?: StartDatasetGenerationCommandOutput) => void
+  ): void;
+  startDatasetGeneration(
+    args: StartDatasetGenerationCommandInput,
+    options: BedrockAgentCoreRequestOptions,
+    cb: (err: any, data?: StartDatasetGenerationCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link StartMemoryExtractionJobCommand}
    */
   startMemoryExtractionJob(
@@ -1560,6 +1893,23 @@ export interface BedrockAgentCore {
   ): void;
 
   /**
+   * @see {@link UpdateAgentInsightCommand}
+   */
+  updateAgentInsight(
+    args: UpdateAgentInsightCommandInput,
+    options?: BedrockAgentCoreRequestOptions
+  ): Promise<UpdateAgentInsightCommandOutput>;
+  updateAgentInsight(
+    args: UpdateAgentInsightCommandInput,
+    cb: (err: any, data?: UpdateAgentInsightCommandOutput) => void
+  ): void;
+  updateAgentInsight(
+    args: UpdateAgentInsightCommandInput,
+    options: BedrockAgentCoreRequestOptions,
+    cb: (err: any, data?: UpdateAgentInsightCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link UpdateBrowserStreamCommand}
    */
   updateBrowserStream(
@@ -1599,6 +1949,17 @@ export interface BedrockAgentCore {
   ): Paginator<ListActorsCommandOutput>;
 
   /**
+   * @see {@link ListAgentInsightsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListAgentInsightsCommandOutput}.
+   */
+  paginateListAgentInsights(
+    args?: ListAgentInsightsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListAgentInsightsCommandOutput>;
+
+  /**
    * @see {@link ListBatchEvaluationsCommand}
    * @param args - command input.
    * @param paginationConfig - optional pagination config.
@@ -1608,6 +1969,17 @@ export interface BedrockAgentCore {
     args?: ListBatchEvaluationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<ListBatchEvaluationsCommandOutput>;
+
+  /**
+   * @see {@link ListDatasetGenerationsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListDatasetGenerationsCommandOutput}.
+   */
+  paginateListDatasetGenerations(
+    args: ListDatasetGenerationsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListDatasetGenerationsCommandOutput>;
 
   /**
    * @see {@link ListEventsCommand}

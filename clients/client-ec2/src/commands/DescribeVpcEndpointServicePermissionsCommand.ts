@@ -5,7 +5,7 @@ import { _ep0, _mw0, command } from "../commandBuilder";
 import type {
   DescribeVpcEndpointServicePermissionsRequest,
   DescribeVpcEndpointServicePermissionsResult,
-} from "../models/models_5";
+} from "../models/models_6";
 import { DescribeVpcEndpointServicePermissions$ } from "../schemas/schemas_0";
 
 /**
@@ -65,6 +65,7 @@ export interface DescribeVpcEndpointServicePermissionsCommandOutput extends Desc
  * //         },
  * //       ],
  * //       ServiceId: "STRING_VALUE",
+ * //       PermissionType: "vpc-endpoint" || "transit-gateway-attachment",
  * //     },
  * //   ],
  * //   NextToken: "STRING_VALUE",

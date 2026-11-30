@@ -5,7 +5,7 @@ import { _ep0, _mw0, command } from "../commandBuilder";
 import type {
   ModifyVpcEndpointServiceConfigurationRequest,
   ModifyVpcEndpointServiceConfigurationResult,
-} from "../models/models_7";
+} from "../models/models_8";
 import { ModifyVpcEndpointServiceConfiguration$ } from "../schemas/schemas_0";
 
 /**

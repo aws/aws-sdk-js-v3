@@ -45,6 +45,20 @@ const checkState = async (client: EC2Client, input: DescribeSecondarySubnetsComm
         return projection_3;
       }
       for (let anyStringEq_4 of returnComparator()) {
+        if (anyStringEq_4 == "create-failed") {
+          return { state: WaiterState.FAILURE, reason };
+        }
+      }
+    } catch (e) {}
+    try {
+      const returnComparator = () => {
+        let flat_1: any[] = [].concat(...result.SecondarySubnets);
+        let projection_3 = flat_1.map((element_2: any) => {
+          return element_2.State;
+        });
+        return projection_3;
+      }
+      for (let anyStringEq_4 of returnComparator()) {
         if (anyStringEq_4 == "delete-failed") {
           return { state: WaiterState.FAILURE, reason };
         }

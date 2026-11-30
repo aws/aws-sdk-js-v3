@@ -44,7 +44,19 @@ export interface ListHookResultsCommandOutput extends ListHookResultsOutput, __M
  *                   <code>TargetId</code> and <code>TargetType</code>: Returns summaries for a specific
  *           Hook invocation target.</p>
  *             </li>
+ *             <li>
+ *                <p>
+ *                   <code>HookCategory</code> only: Returns summaries for the specified category.</p>
+ *             </li>
+ *             <li>
+ *                <p>
+ *                   <code>HookCategory</code>, <code>TargetId</code>, and <code>TargetType</code> set to
+ *             <code>CHANGE_SET</code>: Returns summaries for the specified category and change
+ *           set.</p>
+ *             </li>
  *          </ul>
+ *          <p>A response can contain no results and a <code>NextToken</code>. Continue calling with
+ *         <code>NextToken</code> until no token is returned.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -59,6 +71,7 @@ export interface ListHookResultsCommandOutput extends ListHookResultsOutput, __M
  *   TypeArn: "STRING_VALUE",
  *   Status: "HOOK_IN_PROGRESS" || "HOOK_COMPLETE_SUCCEEDED" || "HOOK_COMPLETE_FAILED" || "HOOK_FAILED",
  *   NextToken: "STRING_VALUE",
+ *   HookCategory: "MANAGED" || "CUSTOM",
  * };
  * const command = new ListHookResultsCommand(input);
  * const response = await client.send(command);
@@ -80,6 +93,7 @@ export interface ListHookResultsCommandOutput extends ListHookResultsOutput, __M
  * //       TargetId: "STRING_VALUE",
  * //       TypeArn: "STRING_VALUE",
  * //       HookExecutionTarget: "STRING_VALUE",
+ * //       HookCategory: "MANAGED" || "CUSTOM",
  * //     },
  * //   ],
  * //   NextToken: "STRING_VALUE",

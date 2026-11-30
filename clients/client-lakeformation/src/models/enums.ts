@@ -3,6 +3,18 @@
  * @public
  * @enum
  */
+export const AnyResourceSupportedTypes = {
+  TABLE: "TABLE",
+} as const;
+/**
+ * @public
+ */
+export type AnyResourceSupportedTypes = (typeof AnyResourceSupportedTypes)[keyof typeof AnyResourceSupportedTypes];
+
+/**
+ * @public
+ * @enum
+ */
 export const ResourceType = {
   DATABASE: "DATABASE",
   TABLE: "TABLE",
@@ -42,6 +54,7 @@ export const Permission = {
   DELETE: "DELETE",
   DESCRIBE: "DESCRIBE",
   DROP: "DROP",
+  EXECUTE: "EXECUTE",
   GRANT_WITH_LF_TAG_EXPRESSION: "GRANT_WITH_LF_TAG_EXPRESSION",
   INSERT: "INSERT",
   SELECT: "SELECT",
@@ -127,6 +140,32 @@ export type QueryStateString = (typeof QueryStateString)[keyof typeof QueryState
  * @public
  * @enum
  */
+export const RLSPolicyStatus = {
+  INVALID: "INVALID",
+  VALID: "VALID",
+} as const;
+/**
+ * @public
+ */
+export type RLSPolicyStatus = (typeof RLSPolicyStatus)[keyof typeof RLSPolicyStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const RLSPolicyStatusReason = {
+  REFERENCED_LOOKUP_TABLE_DELETED: "REFERENCED_LOOKUP_TABLE_DELETED",
+  REFERENCED_UDF_DELETED: "REFERENCED_UDF_DELETED",
+} as const;
+/**
+ * @public
+ */
+export type RLSPolicyStatusReason = (typeof RLSPolicyStatusReason)[keyof typeof RLSPolicyStatusReason];
+
+/**
+ * @public
+ * @enum
+ */
 export const CredentialsScope = {
   READ: "READ",
   READWRITE: "READWRITE",
@@ -169,6 +208,7 @@ export type ResourceShareType = (typeof ResourceShareType)[keyof typeof Resource
  * @enum
  */
 export const DataLakeResourceType = {
+  ANY_RESOURCE: "ANY_RESOURCE",
   CATALOG: "CATALOG",
   DATABASE: "DATABASE",
   DATA_LOCATION: "DATA_LOCATION",
@@ -178,6 +218,7 @@ export const DataLakeResourceType = {
   LF_TAG_POLICY_DATABASE: "LF_TAG_POLICY_DATABASE",
   LF_TAG_POLICY_TABLE: "LF_TAG_POLICY_TABLE",
   TABLE: "TABLE",
+  USER_DEFINED_FUNCTION: "USER_DEFINED_FUNCTION",
 } as const;
 /**
  * @public

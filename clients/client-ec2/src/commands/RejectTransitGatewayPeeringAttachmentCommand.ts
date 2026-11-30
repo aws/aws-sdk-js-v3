@@ -5,7 +5,7 @@ import { _ep0, _mw0, command } from "../commandBuilder";
 import type {
   RejectTransitGatewayPeeringAttachmentRequest,
   RejectTransitGatewayPeeringAttachmentResult,
-} from "../models/models_7";
+} from "../models/models_8";
 import { RejectTransitGatewayPeeringAttachment$ } from "../schemas/schemas_0";
 
 /**
@@ -59,6 +59,11 @@ export interface RejectTransitGatewayPeeringAttachmentCommandOutput extends Reje
  * //     },
  * //     Options: { // TransitGatewayPeeringAttachmentOptions
  * //       DynamicRouting: "enable" || "disable",
+ * //       RequesterAllowMultipathResilience: true || false,
+ * //       RequesterMultipathResilienceMode: "always-on",
+ * //       AccepterAllowMultipathResilience: true || false,
+ * //       AccepterMultipathResilienceMode: "always-on",
+ * //       MultipathResilienceStatus: "pending" || "enabled" || "disabled",
  * //     },
  * //     Status: { // PeeringAttachmentStatus
  * //       Code: "STRING_VALUE",

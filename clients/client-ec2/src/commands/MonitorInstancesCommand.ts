@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { MonitorInstancesRequest, MonitorInstancesResult } from "../models/models_7";
+import type { MonitorInstancesRequest, MonitorInstancesResult } from "../models/models_8";
 import { MonitorInstances$ } from "../schemas/schemas_0";
 
 /**
@@ -39,6 +39,9 @@ export interface MonitorInstancesCommandOutput extends MonitorInstancesResult, _
  *   InstanceIds: [ // InstanceIdStringList // required
  *     "STRING_VALUE",
  *   ],
+ *   MetricCategoryIds: [ // MetricCategoryIdList
+ *     "STRING_VALUE",
+ *   ],
  *   DryRun: true || false,
  * };
  * const command = new MonitorInstancesCommand(input);
@@ -48,6 +51,9 @@ export interface MonitorInstancesCommandOutput extends MonitorInstancesResult, _
  * //     { // InstanceMonitoring
  * //       InstanceId: "STRING_VALUE",
  * //       Monitoring: { // Monitoring
+ * //         MetricCategoryIds: [ // MetricCategoryIdList
+ * //           "STRING_VALUE",
+ * //         ],
  * //         State: "disabled" || "disabling" || "enabled" || "pending",
  * //       },
  * //     },

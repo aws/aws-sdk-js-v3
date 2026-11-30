@@ -41,6 +41,9 @@ export interface CreateDomainForOrganizationCommandOutput extends CreateDomainFo
  *   identityProviderConfiguration: { // IdentityProviderConfiguration
  *     identityCenterConfiguration: { // IdentityCenterConfiguration
  *       identityCenterInstanceArn: "STRING_VALUE",
+ *       crossRegionConfiguration: { // IdentityCenterCrossRegionConfiguration
+ *         enabled: true || false, // required
+ *       },
  *     },
  *   },
  *   domainAccessRoleArn: "STRING_VALUE", // required
@@ -68,6 +71,9 @@ export interface CreateDomainForOrganizationCommandOutput extends CreateDomainFo
  * //     identityProviderConfiguration: { // IdentityProviderConfiguration
  * //       identityCenterConfiguration: { // IdentityCenterConfiguration
  * //         identityCenterInstanceArn: "STRING_VALUE",
+ * //         crossRegionConfiguration: { // IdentityCenterCrossRegionConfiguration
+ * //           enabled: true || false, // required
+ * //         },
  * //       },
  * //     },
  * //     identityCenterApplicationArn: "STRING_VALUE",

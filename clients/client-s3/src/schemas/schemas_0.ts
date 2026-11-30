@@ -226,6 +226,8 @@ const _DR = "DataRedundancy";
 const _DRe = "DefaultRetention";
 const _DRel = "DeleteResult";
 const _DRes = "DestinationResult";
+const _DSC = "DefaultStorageClass";
+const _DSCC = "DefaultStorageClassConfiguration";
 const _Da = "Date";
 const _De = "Delete";
 const _Del = "Deleted";
@@ -293,6 +295,9 @@ const _GBAe = "GetBucketAcl";
 const _GBC = "GetBucketCors";
 const _GBCO = "GetBucketCorsOutput";
 const _GBCR = "GetBucketCorsRequest";
+const _GBDSC = "GetBucketDefaultStorageClass";
+const _GBDSCO = "GetBucketDefaultStorageClassOutput";
+const _GBDSCR = "GetBucketDefaultStorageClassRequest";
 const _GBE = "GetBucketEncryption";
 const _GBEO = "GetBucketEncryptionOutput";
 const _GBER = "GetBucketEncryptionRequest";
@@ -379,9 +384,12 @@ const _GOTOe = "GetObjectTorrentOutput";
 const _GOTR = "GetObjectTaggingRequest";
 const _GOTRe = "GetObjectTorrentRequest";
 const _GOTe = "GetObjectTorrent";
+const _GP = "GetPart";
 const _GPAB = "GetPublicAccessBlock";
 const _GPABO = "GetPublicAccessBlockOutput";
 const _GPABR = "GetPublicAccessBlockRequest";
+const _GPO = "GetPartOutput";
+const _GPR = "GetPartRequest";
 const _GR = "GrantRead";
 const _GRACP = "GrantReadACP";
 const _GW = "GrantWrite";
@@ -547,6 +555,7 @@ const _MTCR = "MetadataTableConfigurationResult";
 const _MTEC = "MetadataTableEncryptionConfiguration";
 const _MU = "MultipartUpload";
 const _MUL = "MultipartUploadList";
+const _MUS = "MultipartUploadStatus";
 const _MUa = "MaxUploads";
 const _Ma = "Marker";
 const _Me = "Metrics";
@@ -567,6 +576,7 @@ const _NPNM = "NextPartNumberMarker";
 const _NSA = "NoSuchAnnotation";
 const _NSB = "NoSuchBucket";
 const _NSK = "NoSuchKey";
+const _NSP = "NoSuchPart";
 const _NSU = "NoSuchUpload";
 const _NUIM = "NextUploadIdMarker";
 const _NVE = "NoncurrentVersionExpiration";
@@ -574,6 +584,7 @@ const _NVIM = "NextVersionIdMarker";
 const _NVT = "NoncurrentVersionTransitions";
 const _NVTL = "NoncurrentVersionTransitionList";
 const _NVTo = "NoncurrentVersionTransition";
+const _No = "Not";
 const _O = "Owner";
 const _OA = "ObjectAttributes";
 const _OAIATE = "ObjectAlreadyInActiveTierError";
@@ -614,6 +625,7 @@ const _OVI = "ObjectVersionId";
 const _OVL = "ObjectVersionList";
 const _Ob = "Objects";
 const _Obj = "Object";
+const _Or = "Or";
 const _P = "Prefix";
 const _PABC = "PublicAccessBlockConfiguration";
 const _PBA = "PutBucketAbac";
@@ -626,6 +638,8 @@ const _PBARu = "PutBucketAclRequest";
 const _PBAu = "PutBucketAcl";
 const _PBC = "PutBucketCors";
 const _PBCR = "PutBucketCorsRequest";
+const _PBDSC = "PutBucketDefaultStorageClass";
+const _PBDSCR = "PutBucketDefaultStorageClassRequest";
 const _PBE = "PutBucketEncryption";
 const _PBER = "PutBucketEncryptionRequest";
 const _PBIC = "PutBucketInventoryConfiguration";
@@ -695,6 +709,7 @@ const _Payl = "Payload";
 const _Pe = "Permission";
 const _Po = "Policy";
 const _Pr = "Progress";
+const _Pre = "Prefixes";
 const _Pri = "Priority";
 const _Pro = "Protocol";
 const _Q = "Quiet";
@@ -734,10 +749,13 @@ const _ROe = "RestoreObject";
 const _RP = "RequestPayer";
 const _RPB = "RestrictPublicBuckets";
 const _RPC = "RequestPaymentConfiguration";
+const _RPL = "ReplicationPrefixList";
 const _RPe = "RequestProgress";
 const _RR = "RoutingRules";
 const _RRAO = "ReplicationRuleAndOperator";
 const _RRF = "ReplicationRuleFilter";
+const _RRNO = "ReplicationRuleNotOperator";
+const _RROO = "ReplicationRuleOrOperator";
 const _RRe = "ReplicationRule";
 const _RRep = "ReplicationRules";
 const _RReq = "RequestRoute";
@@ -869,6 +887,7 @@ const _UPCR = "UploadPartCopyRequest";
 const _UPO = "UploadPartOutput";
 const _UPR = "UploadPartRequest";
 const _URI = "URI";
+const _USMRK = "UseSourceMultiRegionKey";
 const _Up = "Upload";
 const _V = "Value";
 const _VC = "VersioningConfiguration";
@@ -1032,6 +1051,7 @@ const _xamm = "x-amz-missing-meta";
 const _xamos = "x-amz-mp-object-size";
 const _xamp = "x-amz-max-parts";
 const _xampc = "x-amz-mp-parts-count";
+const _xamus = "x-amz-multipart-upload-status";
 const _xaoa = "x-amz-object-attributes";
 const _xaoad = "x-amz-object-annotation-directive";
 const _xaoim = "x-amz-object-if-match";
@@ -1107,6 +1127,7 @@ import {
   NoSuchAnnotation,
   NoSuchBucket,
   NoSuchKey,
+  NoSuchPart,
   NoSuchUpload,
   NotFound,
   ObjectAlreadyInActiveTierError,
@@ -1211,6 +1232,12 @@ export var NoSuchKey$: StaticErrorSchema = [-3, n0, _NSK,
   []
 ];
 n0_registry.registerError(NoSuchKey$, NoSuchKey);
+export var NoSuchPart$: StaticErrorSchema = [-3, n0, _NSP,
+  { [_e]: _c, [_hE]: 404 },
+  [],
+  []
+];
+n0_registry.registerError(NoSuchPart$, NoSuchPart);
 export var NoSuchUpload$: StaticErrorSchema = [-3, n0, _NSU,
   { [_e]: _c, [_hE]: 404 },
   [],
@@ -1275,8 +1302,8 @@ export var AbortIncompleteMultipartUpload$: StaticStructureSchema = [3, n0, _AIM
 ];
 export var AbortMultipartUploadOutput$: StaticStructureSchema = [3, n0, _AMUO,
   0,
-  [_RC],
-  [[0, { [_hH]: _xarc }]]
+  [_RC, _VI],
+  [[0, { [_hH]: _xarc }], [0, { [_hH]: _xavi }]]
 ];
 export var AbortMultipartUploadRequest$: StaticStructureSchema = [3, n0, _AMUR,
   0,
@@ -1460,8 +1487,8 @@ export var CreateBucketRequest$: StaticStructureSchema = [3, n0, _CBR,
 ];
 export var CreateMultipartUploadOutput$: StaticStructureSchema = [3, n0, _CMUOr,
   { [_xN]: _IMUR },
-  [_ADb, _ARI, _B, _K, _UI, _SSE, _SSECA, _SSECKMD, _SSEKMSKI, _SSEKMSEC, _BKE, _RC, _CA, _CT],
-  [[4, { [_hH]: _xaad }], [0, { [_hH]: _xaari }], [0, { [_xN]: _B }], 0, 0, [0, { [_hH]: _xasse }], [0, { [_hH]: _xasseca }], [0, { [_hH]: _xasseckM }], [() => SSEKMSKeyId, { [_hH]: _xasseakki }], [() => SSEKMSEncryptionContext, { [_hH]: _xassec }], [2, { [_hH]: _xassebke }], [0, { [_hH]: _xarc }], [0, { [_hH]: _xaca }], [0, { [_hH]: _xact }]]
+  [_ADb, _ARI, _B, _K, _UI, _SSE, _SSECA, _SSECKMD, _SSEKMSKI, _SSEKMSEC, _BKE, _RC, _CA, _CT, _VI],
+  [[4, { [_hH]: _xaad }], [0, { [_hH]: _xaari }], [0, { [_xN]: _B }], 0, 0, [0, { [_hH]: _xasse }], [0, { [_hH]: _xasseca }], [0, { [_hH]: _xasseckM }], [() => SSEKMSKeyId, { [_hH]: _xasseakki }], [() => SSEKMSEncryptionContext, { [_hH]: _xassec }], [2, { [_hH]: _xassebke }], [0, { [_hH]: _xarc }], [0, { [_hH]: _xaca }], [0, { [_hH]: _xact }], [0, { [_hH]: _xavi }]]
 ];
 export var CreateMultipartUploadRequest$: StaticStructureSchema = [3, n0, _CMURr,
   0,
@@ -1492,6 +1519,11 @@ export var DefaultRetention$: StaticStructureSchema = [3, n0, _DRe,
   0,
   [_Mo, _D, _Y, _DEH],
   [0, 1, 1, () => EventHoldDuration$]
+];
+export var DefaultStorageClassConfiguration$: StaticStructureSchema = [3, n0, _DSCC,
+  { [_xN]: _DSCC },
+  [_DSC],
+  [0], 1
 ];
 export var Delete$: StaticStructureSchema = [3, n0, _De,
   0,
@@ -1650,8 +1682,8 @@ export var Encryption$: StaticStructureSchema = [3, n0, _En,
 ];
 export var EncryptionConfiguration$: StaticStructureSchema = [3, n0, _EC,
   0,
-  [_RKKID],
-  [0]
+  [_RKKID, _USMRK],
+  [0, () => UseSourceMultiRegionKey$]
 ];
 export var EndEvent$: StaticStructureSchema = [3, n0, _EE,
   0,
@@ -1739,6 +1771,16 @@ export var GetBucketCorsOutput$: StaticStructureSchema = [3, n0, _GBCO,
   [[() => CORSRules, { [_xF]: 1, [_xN]: _CORSRu }]]
 ];
 export var GetBucketCorsRequest$: StaticStructureSchema = [3, n0, _GBCR,
+  0,
+  [_B, _EBO],
+  [[0, 1], [0, { [_hH]: _xaebo }]], 1
+];
+export var GetBucketDefaultStorageClassOutput$: StaticStructureSchema = [3, n0, _GBDSCO,
+  0,
+  [_DSCC],
+  [[() => DefaultStorageClassConfiguration$, 16]]
+];
+export var GetBucketDefaultStorageClassRequest$: StaticStructureSchema = [3, n0, _GBDSCR,
   0,
   [_B, _EBO],
   [[0, 1], [0, { [_hH]: _xaebo }]], 1
@@ -2023,6 +2065,16 @@ export var GetObjectTorrentRequest$: StaticStructureSchema = [3, n0, _GOTRe,
   [_B, _K, _RP, _EBO],
   [[0, 1], [0, 1], [0, { [_hH]: _xarp }], [0, { [_hH]: _xaebo }]], 2
 ];
+export var GetPartOutput$: StaticStructureSchema = [3, n0, _GPO,
+  0,
+  [_Bo, _AR, _CLo, _ET, _MUS, _CCRC, _CCRCC, _CCRCNVME, _CSHA, _CSHAh, _CSHAhe, _CMD, _CXXHASH, _CXXHASHh, _CXXHASHhe, _VI, _CR, _SSE, _SSEKMSKI, _BKE, _SC, _RC],
+  [[() => StreamingBlob, 16], [0, { [_hH]: _ar }], [1, { [_hH]: _CL__ }], [0, { [_hH]: _ET }], [0, { [_hH]: _xamus }], [0, { [_hH]: _xacc }], [0, { [_hH]: _xacc_ }], [0, { [_hH]: _xacc__ }], [0, { [_hH]: _xacs }], [0, { [_hH]: _xacs_ }], [0, { [_hH]: _xacs__ }], [0, { [_hH]: _xacm }], [0, { [_hH]: _xacx }], [0, { [_hH]: _xacx_ }], [0, { [_hH]: _xacx__ }], [0, { [_hH]: _xavi }], [0, { [_hH]: _CR_ }], [0, { [_hH]: _xasse }], [() => SSEKMSKeyId, { [_hH]: _xasseakki }], [2, { [_hH]: _xassebke }], [0, { [_hH]: _xasc }], [0, { [_hH]: _xarc }]]
+];
+export var GetPartRequest$: StaticStructureSchema = [3, n0, _GPR,
+  0,
+  [_B, _K, _UI, _PN, _Ra, _RP, _EBO, _CMh],
+  [[0, 1], [0, 1], [0, { [_hQ]: _uI }], [1, { [_hQ]: _pN }], [0, { [_hH]: _Ra }], [0, { [_hH]: _xarp }], [0, { [_hH]: _xaebo }], [0, { [_hH]: _xacm_ }]], 4
+];
 export var GetPublicAccessBlockOutput$: StaticStructureSchema = [3, n0, _GPABO,
   0,
   [_PABC],
@@ -2305,8 +2357,8 @@ export var ListObjectVersionsRequest$: StaticStructureSchema = [3, n0, _LOVRi,
 ];
 export var ListPartsOutput$: StaticStructureSchema = [3, n0, _LPO,
   { [_xN]: _LPR },
-  [_ADb, _ARI, _B, _K, _UI, _PNM, _NPNM, _MP, _IT, _Pa, _In, _O, _SC, _RC, _CA, _CT],
-  [[4, { [_hH]: _xaad }], [0, { [_hH]: _xaari }], 0, 0, 0, 0, 0, 1, 2, [() => Parts, { [_xF]: 1, [_xN]: _Par }], () => Initiator$, () => Owner$, 0, [0, { [_hH]: _xarc }], 0, 0]
+  [_ADb, _ARI, _B, _K, _UI, _PNM, _NPNM, _MP, _IT, _Pa, _In, _O, _SC, _RC, _CA, _CT, _VI],
+  [[4, { [_hH]: _xaad }], [0, { [_hH]: _xaari }], 0, 0, 0, 0, 0, 1, 2, [() => Parts, { [_xF]: 1, [_xN]: _Par }], () => Initiator$, () => Owner$, 0, [0, { [_hH]: _xarc }], 0, 0, [0, { [_hH]: _xavi }]]
 ];
 export var ListPartsRequest$: StaticStructureSchema = [3, n0, _LPRi,
   0,
@@ -2370,8 +2422,8 @@ export var MetricsConfiguration$: StaticStructureSchema = [3, n0, _MCe,
 ];
 export var MultipartUpload$: StaticStructureSchema = [3, n0, _MU,
   0,
-  [_UI, _K, _Ini, _SC, _O, _In, _CA, _CT],
-  [0, 0, 4, 0, () => Owner$, () => Initiator$, 0, 0]
+  [_UI, _K, _Ini, _SC, _O, _In, _CA, _CT, _VI],
+  [0, 0, 4, 0, () => Owner$, () => Initiator$, 0, 0, 0]
 ];
 export var NoncurrentVersionExpiration$: StaticStructureSchema = [3, n0, _NVE,
   0,
@@ -2517,6 +2569,11 @@ export var PutBucketCorsRequest$: StaticStructureSchema = [3, n0, _PBCR,
   0,
   [_B, _CORSC, _CMDo, _CA, _EBO],
   [[0, 1], [() => CORSConfiguration$, { [_hP]: 1, [_xN]: _CORSC }], [0, { [_hH]: _CM }], [0, { [_hH]: _xasca }], [0, { [_hH]: _xaebo }]], 2
+];
+export var PutBucketDefaultStorageClassRequest$: StaticStructureSchema = [3, n0, _PBDSCR,
+  0,
+  [_B, _DSCC, _CMDo, _CA, _EBO],
+  [[0, 1], [() => DefaultStorageClassConfiguration$, { [_hP]: 1, [_xN]: _DSCC }], [0, { [_hH]: _CM }], [0, { [_hH]: _xasca }], [0, { [_hH]: _xaebo }]], 2
 ];
 export var PutBucketEncryptionRequest$: StaticStructureSchema = [3, n0, _PBER,
   0,
@@ -2720,13 +2777,23 @@ export var ReplicationRule$: StaticStructureSchema = [3, n0, _RRe,
 ];
 export var ReplicationRuleAndOperator$: StaticStructureSchema = [3, n0, _RRAO,
   0,
-  [_P, _T],
-  [0, [() => TagSet, { [_xF]: 1, [_xN]: _Ta }]]
+  [_P, _T, _No],
+  [0, [() => TagSet, { [_xF]: 1, [_xN]: _Ta }], [() => ReplicationRuleNotOperator$, 0]]
 ];
 export var ReplicationRuleFilter$: StaticStructureSchema = [3, n0, _RRF,
   0,
-  [_P, _Ta, _An],
-  [0, () => Tag$, [() => ReplicationRuleAndOperator$, 0]]
+  [_P, _Ta, _An, _No],
+  [0, () => Tag$, [() => ReplicationRuleAndOperator$, 0], [() => ReplicationRuleNotOperator$, 0]]
+];
+export var ReplicationRuleNotOperator$: StaticStructureSchema = [3, n0, _RRNO,
+  0,
+  [_P, _Ta, _Or],
+  [0, () => Tag$, [() => ReplicationRuleOrOperator$, 0]]
+];
+export var ReplicationRuleOrOperator$: StaticStructureSchema = [3, n0, _RROO,
+  0,
+  [_Pre, _T],
+  [[() => ReplicationPrefixList, { [_xF]: 1, [_xN]: _P }], [() => TagSet, { [_xF]: 1, [_xN]: _Ta }]]
 ];
 export var ReplicationTime$: StaticStructureSchema = [3, n0, _RT,
   0,
@@ -2945,8 +3012,8 @@ export var UpdateObjectEncryptionResponse$: StaticStructureSchema = [3, n0, _UOE
 ];
 export var UploadPartCopyOutput$: StaticStructureSchema = [3, n0, _UPCO,
   0,
-  [_CSVI, _CPR, _SSE, _SSECA, _SSECKMD, _SSEKMSKI, _BKE, _RC],
-  [[0, { [_hH]: _xacsvi }], [() => CopyPartResult$, 16], [0, { [_hH]: _xasse }], [0, { [_hH]: _xasseca }], [0, { [_hH]: _xasseckM }], [() => SSEKMSKeyId, { [_hH]: _xasseakki }], [2, { [_hH]: _xassebke }], [0, { [_hH]: _xarc }]]
+  [_CSVI, _CPR, _SSE, _SSECA, _SSECKMD, _SSEKMSKI, _BKE, _RC, _VI],
+  [[0, { [_hH]: _xacsvi }], [() => CopyPartResult$, 16], [0, { [_hH]: _xasse }], [0, { [_hH]: _xasseca }], [0, { [_hH]: _xasseckM }], [() => SSEKMSKeyId, { [_hH]: _xasseakki }], [2, { [_hH]: _xassebke }], [0, { [_hH]: _xarc }], [0, { [_hH]: _xavi }]]
 ];
 export var UploadPartCopyRequest$: StaticStructureSchema = [3, n0, _UPCR,
   0,
@@ -2955,13 +3022,18 @@ export var UploadPartCopyRequest$: StaticStructureSchema = [3, n0, _UPCR,
 ];
 export var UploadPartOutput$: StaticStructureSchema = [3, n0, _UPO,
   0,
-  [_SSE, _ET, _CCRC, _CCRCC, _CCRCNVME, _CSHA, _CSHAh, _CSHAhe, _CMD, _CXXHASH, _CXXHASHh, _CXXHASHhe, _SSECA, _SSECKMD, _SSEKMSKI, _BKE, _RC],
-  [[0, { [_hH]: _xasse }], [0, { [_hH]: _ET }], [0, { [_hH]: _xacc }], [0, { [_hH]: _xacc_ }], [0, { [_hH]: _xacc__ }], [0, { [_hH]: _xacs }], [0, { [_hH]: _xacs_ }], [0, { [_hH]: _xacs__ }], [0, { [_hH]: _xacm }], [0, { [_hH]: _xacx }], [0, { [_hH]: _xacx_ }], [0, { [_hH]: _xacx__ }], [0, { [_hH]: _xasseca }], [0, { [_hH]: _xasseckM }], [() => SSEKMSKeyId, { [_hH]: _xasseakki }], [2, { [_hH]: _xassebke }], [0, { [_hH]: _xarc }]]
+  [_SSE, _ET, _CCRC, _CCRCC, _CCRCNVME, _CSHA, _CSHAh, _CSHAhe, _CMD, _CXXHASH, _CXXHASHh, _CXXHASHhe, _SSECA, _SSECKMD, _SSEKMSKI, _BKE, _RC, _VI],
+  [[0, { [_hH]: _xasse }], [0, { [_hH]: _ET }], [0, { [_hH]: _xacc }], [0, { [_hH]: _xacc_ }], [0, { [_hH]: _xacc__ }], [0, { [_hH]: _xacs }], [0, { [_hH]: _xacs_ }], [0, { [_hH]: _xacs__ }], [0, { [_hH]: _xacm }], [0, { [_hH]: _xacx }], [0, { [_hH]: _xacx_ }], [0, { [_hH]: _xacx__ }], [0, { [_hH]: _xasseca }], [0, { [_hH]: _xasseckM }], [() => SSEKMSKeyId, { [_hH]: _xasseakki }], [2, { [_hH]: _xassebke }], [0, { [_hH]: _xarc }], [0, { [_hH]: _xavi }]]
 ];
 export var UploadPartRequest$: StaticStructureSchema = [3, n0, _UPR,
   0,
   [_B, _K, _PN, _UI, _Bo, _CLo, _CMDo, _CA, _CCRC, _CCRCC, _CCRCNVME, _CSHA, _CSHAh, _CSHAhe, _CMD, _CXXHASH, _CXXHASHh, _CXXHASHhe, _SSECA, _SSECK, _SSECKMD, _RP, _EBO],
   [[0, 1], [0, 1], [1, { [_hQ]: _pN }], [0, { [_hQ]: _uI }], [() => StreamingBlob, 16], [1, { [_hH]: _CL__ }], [0, { [_hH]: _CM }], [0, { [_hH]: _xasca }], [0, { [_hH]: _xacc }], [0, { [_hH]: _xacc_ }], [0, { [_hH]: _xacc__ }], [0, { [_hH]: _xacs }], [0, { [_hH]: _xacs_ }], [0, { [_hH]: _xacs__ }], [0, { [_hH]: _xacm }], [0, { [_hH]: _xacx }], [0, { [_hH]: _xacx_ }], [0, { [_hH]: _xacx__ }], [0, { [_hH]: _xasseca }], [() => SSECustomerKey, { [_hH]: _xasseck }], [0, { [_hH]: _xasseckM }], [0, { [_hH]: _xarp }], [0, { [_hH]: _xaebo }]], 4
+];
+export var UseSourceMultiRegionKey$: StaticStructureSchema = [3, n0, _USMRK,
+  0,
+  [_S],
+  [0], 1
 ];
 export var VersioningConfiguration$: StaticStructureSchema = [3, n0, _VC,
   0,
@@ -3082,6 +3154,10 @@ var PartsList: StaticListSchema = [1, n0, _PL,
 var QueueConfigurationList: StaticListSchema = [1, n0, _QCL,
   0, [() => QueueConfiguration$,
     0]
+];
+var ReplicationPrefixList: StaticListSchema = [1, n0, _RPL,
+  0, [0,
+    { [_xN]: _P }]
 ];
 var ReplicationRules: StaticListSchema = [1, n0, _RRep,
   0, [() => ReplicationRule$,
@@ -3237,6 +3313,9 @@ export var GetBucketAnalyticsConfiguration$: StaticOperationSchema = [9, n0, _GB
 export var GetBucketCors$: StaticOperationSchema = [9, n0, _GBC,
   { [_h]: ["GET", "/?cors", 200] }, () => GetBucketCorsRequest$, () => GetBucketCorsOutput$
 ];
+export var GetBucketDefaultStorageClass$: StaticOperationSchema = [9, n0, _GBDSC,
+  { [_h]: ["GET", "/?default-storage-class", 200] }, () => GetBucketDefaultStorageClassRequest$, () => GetBucketDefaultStorageClassOutput$
+];
 export var GetBucketEncryption$: StaticOperationSchema = [9, n0, _GBE,
   { [_h]: ["GET", "/?encryption", 200] }, () => GetBucketEncryptionRequest$, () => GetBucketEncryptionOutput$
 ];
@@ -3318,6 +3397,9 @@ export var GetObjectTagging$: StaticOperationSchema = [9, n0, _GOT,
 export var GetObjectTorrent$: StaticOperationSchema = [9, n0, _GOTe,
   { [_h]: ["GET", "/{Key+}?torrent", 200] }, () => GetObjectTorrentRequest$, () => GetObjectTorrentOutput$
 ];
+export var GetPart$: StaticOperationSchema = [9, n0, _GP,
+  { [_hC]: "-", [_h]: ["GET", "/{Key+}?part", 200] }, () => GetPartRequest$, () => GetPartOutput$
+];
 export var GetPublicAccessBlock$: StaticOperationSchema = [9, n0, _GPAB,
   { [_h]: ["GET", "/?publicAccessBlock", 200] }, () => GetPublicAccessBlockRequest$, () => GetPublicAccessBlockOutput$
 ];
@@ -3377,6 +3459,9 @@ export var PutBucketAnalyticsConfiguration$: StaticOperationSchema = [9, n0, _PB
 ];
 export var PutBucketCors$: StaticOperationSchema = [9, n0, _PBC,
   { [_hC]: "-", [_h]: ["PUT", "/?cors", 200] }, () => PutBucketCorsRequest$, () => __Unit
+];
+export var PutBucketDefaultStorageClass$: StaticOperationSchema = [9, n0, _PBDSC,
+  { [_hC]: "-", [_h]: ["PUT", "/?default-storage-class", 200] }, () => PutBucketDefaultStorageClassRequest$, () => __Unit
 ];
 export var PutBucketEncryption$: StaticOperationSchema = [9, n0, _PBE,
   { [_hC]: "-", [_h]: ["PUT", "/?encryption", 200] }, () => PutBucketEncryptionRequest$, () => __Unit

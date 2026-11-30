@@ -62,6 +62,9 @@ export interface GetWorkflowRunCommandOutput extends GetWorkflowRunResponse, __M
  * //     ],
  * //     RunState: "STARTING" || "QUEUED" || "RUNNING" || "SUCCESS" || "FAILED" || "TIMEOUT" || "STOPPING" || "STOPPED",
  * //   },
+ * //   OnBehalfOf: { // OnBehalfOfDetails
+ * //     Subject: "STRING_VALUE",
+ * //   },
  * // };
  *
  * ```

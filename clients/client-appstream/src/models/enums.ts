@@ -24,6 +24,7 @@ export const Action = {
   FILE_DOWNLOAD: "FILE_DOWNLOAD",
   FILE_UPLOAD: "FILE_UPLOAD",
   PRINTING_TO_LOCAL_DEVICE: "PRINTING_TO_LOCAL_DEVICE",
+  SMART_CARD_REDIRECTION: "SMART_CARD_REDIRECTION",
 } as const;
 /**
  * @public
@@ -727,9 +728,22 @@ export type FleetAttribute = (typeof FleetAttribute)[keyof typeof FleetAttribute
  * @public
  * @enum
  */
+export const ImageBuilderAttribute = {
+  AGENT_ACCESS_CONFIG: "AGENT_ACCESS_CONFIG",
+} as const;
+/**
+ * @public
+ */
+export type ImageBuilderAttribute = (typeof ImageBuilderAttribute)[keyof typeof ImageBuilderAttribute];
+
+/**
+ * @public
+ * @enum
+ */
 export const StackAttribute = {
   ACCESS_ENDPOINTS: "ACCESS_ENDPOINTS",
   AGENT_ACCESS_CONFIG: "AGENT_ACCESS_CONFIG",
+  AGENT_ACCESS_CONFIG_KMS_KEY_ARN: "AGENT_ACCESS_CONFIG_KMS_KEY_ARN",
   CONTENT_REDIRECTION: "CONTENT_REDIRECTION",
   EMBED_HOST_DOMAINS: "EMBED_HOST_DOMAINS",
   FEEDBACK_URL: "FEEDBACK_URL",
@@ -743,6 +757,7 @@ export const StackAttribute = {
   STREAMING_EXPERIENCE_SETTINGS: "STREAMING_EXPERIENCE_SETTINGS",
   THEME_NAME: "THEME_NAME",
   USER_SETTINGS: "USER_SETTINGS",
+  WEB_AUTHN_REDIRECTION: "WEB_AUTHN_REDIRECTION",
 } as const;
 /**
  * @public

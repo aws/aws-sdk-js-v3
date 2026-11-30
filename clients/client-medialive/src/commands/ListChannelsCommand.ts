@@ -252,6 +252,10 @@ export interface ListChannelsCommandOutput extends ListChannelsResponse, __Metad
  * //                     CaptionSynchronizationMode: "NO_VIDEO_DELAY" || "VIDEO_ALIGNED_CAPTIONS",
  * //                     InferenceFeedOutput: "STRING_VALUE",
  * //                   },
+ * //                   WebvttSourceSettings: { // WebvttSourceSettings
+ * //                     GroupId: "STRING_VALUE",
+ * //                     Name: "STRING_VALUE",
+ * //                   },
  * //                 },
  * //               },
  * //             ],
@@ -300,7 +304,7 @@ export interface ListChannelsCommandOutput extends ListChannelsResponse, __Metad
  * //         },
  * //       ],
  * //       InputSpecification: { // InputSpecification
- * //         Codec: "MPEG2" || "AVC" || "HEVC",
+ * //         Codec: "MPEG2" || "AVC" || "HEVC" || "JPEGXS",
  * //         MaximumBitrate: "MAX_10_MBPS" || "MAX_20_MBPS" || "MAX_50_MBPS",
  * //         Resolution: "SD" || "HD" || "UHD",
  * //       },
@@ -366,6 +370,11 @@ export interface ListChannelsCommandOutput extends ListChannelsResponse, __Metad
  * //         EnrichmentMethods: [ // __listOfEnrichmentMethod
  * //           "SCTE35_ELEMENTAL_INFERENCE_QUERY_PARAMS",
  * //         ],
+ * //       },
+ * //       JpegXsInputSpecification: { // JpegXsInputSpecification
+ * //         Codec: "MPEG2" || "AVC" || "HEVC" || "JPEGXS",
+ * //         MaximumBitrate: "MAX_500_MBPS",
+ * //         Resolution: "HD",
  * //       },
  * //     },
  * //   ],

@@ -30,6 +30,7 @@ export const ArtifactType = {
   CALABASH_STANDARD_OUTPUT: "CALABASH_STANDARD_OUTPUT",
   CUSTOMER_ARTIFACT: "CUSTOMER_ARTIFACT",
   CUSTOMER_ARTIFACT_LOG: "CUSTOMER_ARTIFACT_LOG",
+  DEVICE_CONNECT_COMMAND_LOG: "DEVICE_CONNECT_COMMAND_LOG",
   DEVICE_LOG: "DEVICE_LOG",
   EXERCISER_MONKEY_OUTPUT: "EXERCISER_MONKEY_OUTPUT",
   EXPLORER_EVENT_LOG: "EXPLORER_EVENT_LOG",
@@ -86,6 +87,7 @@ export const DeviceAttribute = {
   APPIUM_VERSION: "APPIUM_VERSION",
   ARN: "ARN",
   AVAILABILITY: "AVAILABILITY",
+  DEVICE_TYPE: "DEVICE_TYPE",
   FLEET_TYPE: "FLEET_TYPE",
   FORM_FACTOR: "FORM_FACTOR",
   INSTANCE_ARN: "INSTANCE_ARN",
@@ -203,6 +205,19 @@ export const InstanceStatus = {
  * @public
  */
 export type InstanceStatus = (typeof InstanceStatus)[keyof typeof InstanceStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const DeviceType = {
+  PHYSICAL: "PHYSICAL",
+  VIRTUAL: "VIRTUAL",
+} as const;
+/**
+ * @public
+ */
+export type DeviceType = (typeof DeviceType)[keyof typeof DeviceType];
 
 /**
  * @public
@@ -330,6 +345,7 @@ export type CurrencyCode = (typeof CurrencyCode)[keyof typeof CurrencyCode];
  * @enum
  */
 export const InsightsType = {
+  NONE: "NONE",
   TEST_REPORT: "TEST_REPORT",
 } as const;
 /**
@@ -423,6 +439,7 @@ export type OfferingTransactionType = (typeof OfferingTransactionType)[keyof typ
 export const DeviceFilterAttribute = {
   ARN: "ARN",
   AVAILABILITY: "AVAILABILITY",
+  DEVICE_TYPE: "DEVICE_TYPE",
   FLEET_TYPE: "FLEET_TYPE",
   FORM_FACTOR: "FORM_FACTOR",
   INSTANCE_ARN: "INSTANCE_ARN",

@@ -3,6 +3,222 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1181.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1180.0...v3.1181.0) (2026-11-30)
+
+
+### Features
+
+* **client-bedrock-agentcore:** Amazon Bedrock AgentCore payments now supports traditional commerce. Your shopping agent or app can take buyer-approved payments through your own Payment Service Provider, with AgentCore handling credentials, buyer approval, and the audit trail. ([49c0a67](https://github.com/aws/aws-sdk-js-v3/commit/49c0a6760bd23d4ed994b592ba0ed2e2ad74cd39))
+
+
+
+
+
+# [3.1180.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1179.0...v3.1180.0) (2026-11-29)
+
+**Note:** Version bump only for package @aws-sdk/client-bedrock-agentcore
+
+
+
+
+
+# [3.1179.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1178.0...v3.1179.0) (2026-11-27)
+
+**Note:** Version bump only for package @aws-sdk/client-bedrock-agentcore
+
+
+
+
+
+# [3.1178.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1177.0...v3.1178.0) (2026-11-25)
+
+**Note:** Version bump only for package @aws-sdk/client-bedrock-agentcore
+
+
+
+
+
+# [3.1177.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1176.0...v3.1177.0) (2026-11-24)
+
+
+### Features
+
+* **client-bedrock-agentcore:** Adds the optional userLocation parameter to InvokeWebSearch. Specify a two-letter ISO 3166-1 alpha-2 country code to refine web search results for that country. InvokeWebSearch also accepts search queries in languages other than English. ([185b32f](https://github.com/aws/aws-sdk-js-v3/commit/185b32f0748c6506ba5e1f351b4e126f97c4d18c))
+
+
+
+
+
+# [3.1176.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1175.0...v3.1176.0) (2026-11-23)
+
+**Note:** Version bump only for package @aws-sdk/client-bedrock-agentcore
+
+
+
+
+
+# [3.1175.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1174.0...v3.1175.0) (2026-11-21)
+
+**Note:** Version bump only for package @aws-sdk/client-bedrock-agentcore
+
+
+
+
+
+# [3.1174.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1173.0...v3.1174.0) (2026-11-20)
+
+**Note:** Version bump only for package @aws-sdk/client-bedrock-agentcore
+
+
+
+
+
+# [3.1173.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1172.0...v3.1173.0) (2026-11-19)
+
+
+### Features
+
+* **client-bedrock-agentcore:** Adds the AWS Billing x402 payment type to ProcessPayment. Agents can purchase x402-enabled AWS Marketplace products and have the charges billed to the AWS account, without a wallet. Requests use the service-managed payment instrument ID aws.agentcorepayments.awsbilling.v1. ([831b7b0](https://github.com/aws/aws-sdk-js-v3/commit/831b7b0eaa760013db2e70fb492c841d79bd1a0d))
+
+
+
+
+
+# [3.1172.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1171.0...v3.1172.0) (2026-11-18)
+
+**Note:** Version bump only for package @aws-sdk/client-bedrock-agentcore
+
+
+
+
+
+# [3.1171.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1170.0...v3.1171.0) (2026-11-17)
+
+
+### Features
+
+* **client-bedrock-agentcore:** Adds support for continuous insights and automatic dataset generation ([18f6953](https://github.com/aws/aws-sdk-js-v3/commit/18f6953503ec488a1e0030808c88051c16c0d15e))
+
+
+
+
+
+# [3.1170.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1169.0...v3.1170.0) (2026-11-16)
+
+**Note:** Version bump only for package @aws-sdk/client-bedrock-agentcore
+
+
+
+
+
+# [3.1169.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1168.0...v3.1169.0) (2026-11-13)
+
+**Note:** Version bump only for package @aws-sdk/client-bedrock-agentcore
+
+
+
+
+
+# [3.1168.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1167.0...v3.1168.0) (2026-11-12)
+
+**Note:** Version bump only for package @aws-sdk/client-bedrock-agentcore
+
+
+
+
+
+# [3.1167.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1166.0...v3.1167.0) (2026-11-11)
+
+
+### Features
+
+* **client-bedrock-agentcore:** Support SigV4 request signing (cryptographically signed) in the Bedrock AgentCore Harness MCP connector tool. ([b54250f](https://github.com/aws/aws-sdk-js-v3/commit/b54250fbc7699d5db13c1ee20e660c5856b44330))
+
+
+
+
+
+# [3.1166.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1165.0...v3.1166.0) (2026-11-10)
+
+**Note:** Version bump only for package @aws-sdk/client-bedrock-agentcore
+
+
+
+
+
+# [3.1165.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1164.0...v3.1165.0) (2026-11-09)
+
+
+### Features
+
+* **client-bedrock-agentcore:** Adds the InvokeWebSearch API, which searches the web using the AWS-managed web search and returns ranked results with a text extract from each page. Results can be filtered by domain and by publication time. ([e11d1b7](https://github.com/aws/aws-sdk-js-v3/commit/e11d1b7019d2ca1ecead4f58919f73b745ef268c))
+
+
+
+
+
+# [3.1164.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1163.0...v3.1164.0) (2026-11-06)
+
+**Note:** Version bump only for package @aws-sdk/client-bedrock-agentcore
+
+
+
+
+
+# [3.1163.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1162.0...v3.1163.0) (2026-11-05)
+
+**Note:** Version bump only for package @aws-sdk/client-bedrock-agentcore
+
+
+
+
+
+# [3.1162.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1161.0...v3.1162.0) (2026-11-04)
+
+
+### Features
+
+* **codegen:** add a default socket timeout per service ([#8396](https://github.com/aws/aws-sdk-js-v3/issues/8396)) ([8f62478](https://github.com/aws/aws-sdk-js-v3/commit/8f62478cf179dc3e0807dae1721a669e08d98074))
+
+
+
+
+
+# [3.1161.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1160.0...v3.1161.0) (2026-10-30)
+
+**Note:** Version bump only for package @aws-sdk/client-bedrock-agentcore
+
+
+
+
+
+# [3.1160.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1159.0...v3.1160.0) (2026-10-29)
+
+
+### Features
+
+* **client-bedrock-agentcore:** Adds AgentCore Runtime session endpoint support, including sessionEndpointUrl on the InvokeAgentRuntime response ([dac2f97](https://github.com/aws/aws-sdk-js-v3/commit/dac2f9772ef7f1e244b8aa08fb3a9fbf36631ff6))
+
+
+
+
+
+# [3.1159.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1158.0...v3.1159.0) (2026-10-28)
+
+**Note:** Version bump only for package @aws-sdk/client-bedrock-agentcore
+
+
+
+
+
+# [3.1158.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1157.0...v3.1158.0) (2026-10-27)
+
+**Note:** Version bump only for package @aws-sdk/client-bedrock-agentcore
+
+
+
+
+
 # [3.1157.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1156.0...v3.1157.0) (2026-10-26)
 
 **Note:** Version bump only for package @aws-sdk/client-bedrock-agentcore

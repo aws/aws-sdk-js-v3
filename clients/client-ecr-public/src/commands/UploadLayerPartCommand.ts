@@ -41,6 +41,7 @@ export interface UploadLayerPartCommandOutput extends UploadLayerPartResponse, _
  * const input = { // UploadLayerPartRequest
  *   registryId: "STRING_VALUE",
  *   repositoryName: "STRING_VALUE", // required
+ *   repositoryType: "FREE" || "PREMIUM",
  *   uploadId: "STRING_VALUE", // required
  *   partFirstByte: Number("long"), // required
  *   partLastByte: Number("long"), // required
@@ -51,6 +52,7 @@ export interface UploadLayerPartCommandOutput extends UploadLayerPartResponse, _
  * // { // UploadLayerPartResponse
  * //   registryId: "STRING_VALUE",
  * //   repositoryName: "STRING_VALUE",
+ * //   repositoryType: "FREE" || "PREMIUM",
  * //   uploadId: "STRING_VALUE",
  * //   lastByteReceived: Number("long"),
  * // };
@@ -73,8 +75,8 @@ export interface UploadLayerPartCommandOutput extends UploadLayerPartResponse, _
  *
  * @throws {@link LimitExceededException} (client fault)
  *  <p>The operation didn't succeed because it would have exceeded a service limit for your
- *          account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/service-quotas.html">Amazon ECR Service Quotas</a> in the
- *          Amazon Elastic Container Registry User Guide.</p>
+ *          account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon ECR Public service
+ *             quotas</a> in the Amazon Elastic Container Registry Public User Guide.</p>
  *
  * @throws {@link RegistryNotFoundException} (client fault)
  *  <p>The registry doesn't exist.</p>
@@ -84,10 +86,12 @@ export interface UploadLayerPartCommandOutput extends UploadLayerPartResponse, _
  *          and ensure that you're performing operations on the correct registry.</p>
  *
  * @throws {@link ServerException} (server fault)
- *  <p>These errors are usually caused by a server-side issue.</p>
+ *  <p>These errors are usually caused by a server-side issue. Retry the request. If it
+ *          continues to fail, contact Amazon Web Services Support.</p>
  *
  * @throws {@link UnsupportedCommandException} (client fault)
- *  <p>The action isn't supported in this Region.</p>
+ *  <p>The action isn't supported in this Region. Check that the action is available in the
+ *          Amazon Web Services Region that you're using, and try again in a supported Region.</p>
  *
  * @throws {@link UploadNotFoundException} (client fault)
  *  <p>The upload can't be found, or the specified upload ID isn't valid for this

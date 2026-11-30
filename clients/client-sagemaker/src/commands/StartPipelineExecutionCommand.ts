@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { StartPipelineExecutionRequest, StartPipelineExecutionResponse } from "../models/models_4";
+import type { StartPipelineExecutionRequest, StartPipelineExecutionResponse } from "../models/models_5";
 import { StartPipelineExecution$ } from "../schemas/schemas_0";
 
 /**
@@ -56,6 +56,8 @@ export interface StartPipelineExecutionCommandOutput extends StartPipelineExecut
  *   },
  *   PipelineVersionId: Number("long"),
  *   MlflowExperimentName: "STRING_VALUE",
+ *   PipelineVersionAlias: "STRING_VALUE",
+ *   RoleArn: "STRING_VALUE",
  * };
  * const command = new StartPipelineExecutionCommand(input);
  * const response = await client.send(command);

@@ -65,10 +65,16 @@ export interface CreateWorkflowCommandOutput extends CreateWorkflowResponse, __M
  *       "STRING_VALUE",
  *     ],
  *   },
+ *   Environment: { // Environment
+ *     Variables: { // EnvironmentVariablesMap
+ *       "<keys>": "STRING_VALUE",
+ *     },
+ *   },
  *   Tags: { // Tags
  *     "<keys>": "STRING_VALUE",
  *   },
  *   TriggerMode: "STRING_VALUE",
+ *   OnBehalfOf: "EXECUTION_ROLE" || "ORIGIN_IDENTITY",
  * };
  * const command = new CreateWorkflowCommand(input);
  * const response = await client.send(command);

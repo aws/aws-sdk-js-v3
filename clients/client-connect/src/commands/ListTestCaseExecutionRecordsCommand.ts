@@ -49,6 +49,7 @@ export interface ListTestCaseExecutionRecordsCommandOutput extends ListTestCaseE
  * //       Status: "PASSED" || "FAILED" || "IN_PROGRESS" || "STOPPED",
  * //       Timestamp: new Date("TIMESTAMP"),
  * //       Record: "STRING_VALUE",
+ * //       RecordType: "INITIATION" || "EXECUTION_START" || "OBSERVATION" || "COMPLETION" || "MESSAGE",
  * //     },
  * //   ],
  * //   NextToken: "STRING_VALUE",

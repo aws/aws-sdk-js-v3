@@ -10,6 +10,7 @@ import type {
   DataSourceRunType,
   DataSourceStatus,
   DataZoneEntityType,
+  DeploymentMode,
   DesignationType,
   DomainStatus,
   DomainVersion,
@@ -76,6 +77,7 @@ import type {
   AssetScope,
   AssetTargetNameMap,
   AssetTypesForRule,
+  AwsAccount,
   ConfigurableEnvironmentAction,
   Configuration,
   ConnectionCredentials,
@@ -90,7 +92,7 @@ import type {
   DeploymentProperties,
   DetailedGlossaryTerm,
   DomainUnitOwnerProperties,
-  EnvironmentConfiguration,
+  EnvironmentConfigurationParameter,
   EnvironmentConfigurationUserParameter,
   EnvironmentDeploymentDetails,
   FormInput,
@@ -105,9 +107,9 @@ import type {
   ProjectDeletionError,
   ProvisioningProperties,
   RecommendationConfiguration,
+  Region,
   Resource,
   ResourceTag,
-  ResourceTagParameter,
   ScheduleConfiguration,
   SingleSignOn,
   SubscribedListing,
@@ -116,6 +118,179 @@ import type {
   TimeSeriesDataPointSummaryFormOutput,
   UserProfileDetails,
 } from "./models_0";
+
+/**
+ * <p>The details of the environment configuration parameter.</p>
+ * @public
+ */
+export interface EnvironmentConfigurationParametersDetails {
+  /**
+   * <p>Ssm path environment configuration parameters.</p>
+   * @public
+   */
+  ssmPath?: string | undefined;
+
+  /**
+   * <p>The parameter overrides.</p>
+   * @public
+   */
+  parameterOverrides?: EnvironmentConfigurationParameter[] | undefined;
+
+  /**
+   * <p>The resolved environment configuration parameters.</p>
+   * @public
+   */
+  resolvedParameters?: EnvironmentConfigurationParameter[] | undefined;
+}
+
+/**
+ * <p>The configuration of an environment.</p>
+ * @public
+ */
+export interface EnvironmentConfiguration {
+  /**
+   * <p>The environment name.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The environment ID.</p>
+   * @public
+   */
+  id?: string | undefined;
+
+  /**
+   * <p>The environment blueprint ID.</p>
+   * @public
+   */
+  environmentBlueprintId: string | undefined;
+
+  /**
+   * <p>The environment description.</p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p>The deployment mode of the environment.</p>
+   * @public
+   */
+  deploymentMode?: DeploymentMode | undefined;
+
+  /**
+   * <p>The configuration parameters of the environment.</p>
+   * @public
+   */
+  configurationParameters?: EnvironmentConfigurationParametersDetails | undefined;
+
+  /**
+   * <p>The Amazon Web Services account of the environment.</p>
+   * @public
+   */
+  awsAccount?: AwsAccount | undefined;
+
+  /**
+   * <p>The account pools used by a custom project profile.</p>
+   * @public
+   */
+  accountPools?: string[] | undefined;
+
+  /**
+   * <p>The Amazon Web Services Region of the environment.</p>
+   * @public
+   */
+  awsRegion?: Region | undefined;
+
+  /**
+   * <p>The deployment order of the environment.</p>
+   * @public
+   */
+  deploymentOrder?: number | undefined;
+}
+
+/**
+ * <p>The resource tag parameter of the project profile.</p>
+ * @public
+ */
+export interface ResourceTagParameter {
+  /**
+   * <p>The key of the resource tag parameter of the project profile.</p>
+   * @public
+   */
+  key: string | undefined;
+
+  /**
+   * <p>The value of the resource tag parameter key of the project profile.</p>
+   * @public
+   */
+  value: string | undefined;
+
+  /**
+   * <p>Specifies whether the value of the resource tag parameter of the project profile is editable at the project level.</p>
+   * @public
+   */
+  isValueEditable: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateProjectProfileInput {
+  /**
+   * <p>A domain ID of the project profile.</p>
+   * @public
+   */
+  domainIdentifier: string | undefined;
+
+  /**
+   * <p>Project profile name.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>A description of a project profile.</p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p>Project profile status.</p>
+   * @public
+   */
+  status?: Status | undefined;
+
+  /**
+   * <p>The resource tags of the project profile.</p>
+   * @public
+   */
+  projectResourceTags?: ResourceTagParameter[] | undefined;
+
+  /**
+   * <p>Specifies whether custom project resource tags are supported.</p>
+   * @public
+   */
+  allowCustomProjectResourceTags?: boolean | undefined;
+
+  /**
+   * <p>Field viewable through the UI that provides a project user with the allowed resource tag specifications.</p>
+   * @public
+   */
+  projectResourceTagsDescription?: string | undefined;
+
+  /**
+   * <p>Environment configurations of the project profile.</p>
+   * @public
+   */
+  environmentConfigurations?: EnvironmentConfiguration[] | undefined;
+
+  /**
+   * <p>A domain unit ID of the project profile.</p>
+   * @public
+   */
+  domainUnitIdentifier?: string | undefined;
+}
 
 /**
  * @public
@@ -5321,22 +5496,19 @@ export interface GetDesignationOutput {
   description?: string | undefined;
 
   /**
-   * The classification of this designation. MANAGED designations are
-   * system-defined and cannot be modified or deleted.
+   * <p>The classification of this designation. Valid values:</p> <ul> <li> <p> <code>MANAGED</code> — System-defined designations that cannot be modified or deleted.</p> </li> <li> <p> <code>USER_CREATED</code> — Designations created through <code>CreateDesignation</code>.</p> </li> </ul>
    * @public
    */
   designationType: DesignationType | undefined;
 
   /**
-   * The Cedar permit policy that governs what actions holders of this
-   * designation are allowed to perform.
+   * <p>The Cedar permit policy that governs the actions holders of this designation are allowed to perform.</p>
    * @public
    */
   policy: string | undefined;
 
   /**
-   * Whether deletion protection is enabled for this designation. When true,
-   * DeleteDesignation is rejected until protection is disabled via UpdateDesignation.
+   * <p>Specifies whether deletion protection is enabled for this designation. When <code>true</code>, <code>DeleteDesignation</code> is rejected until protection is disabled through <code>UpdateDesignation</code>.</p>
    * @public
    */
   deletionProtection: boolean | undefined;
@@ -7937,7 +8109,7 @@ export interface ListDesignationsInput {
 }
 
 /**
- * Summary representation of a designation returned by list operations.
+ * <p>The summary representation of a designation returned by <code>ListDesignations</code>. The summary omits the Cedar permit policy. Call <code>GetDesignation</code> to retrieve the full designation record including the policy.</p>
  * @public
  */
 export interface DesignationSummary {
@@ -7966,13 +8138,13 @@ export interface DesignationSummary {
   description?: string | undefined;
 
   /**
-   * The classification of this designation.
+   * <p>The classification of this designation. Valid values:</p> <ul> <li> <p> <code>MANAGED</code> — System-defined designation.</p> </li> <li> <p> <code>USER_CREATED</code> — User-created designation.</p> </li> </ul>
    * @public
    */
   designationType?: DesignationType | undefined;
 
   /**
-   * Whether deletion protection is enabled for this designation.
+   * <p>Specifies whether deletion protection is enabled for this designation. When <code>true</code>, <code>DeleteDesignation</code> is rejected until protection is disabled through <code>UpdateDesignation</code>.</p>
    * @public
    */
   deletionProtection: boolean | undefined;
@@ -11086,123 +11258,3 @@ export interface ListMetadataGenerationRunsOutput {
    */
   nextToken?: string | undefined;
 }
-
-/**
- * @public
- */
-export interface StartMetadataGenerationRunInput {
-  /**
-   * <p>The ID of the Amazon DataZone domain where you want to start a metadata generation run.</p>
-   * @public
-   */
-  domainIdentifier: string | undefined;
-
-  /**
-   * <p>The type of the metadata generation run.</p>
-   *
-   * @deprecated (since 2025-11-21) This field is going to be deprecated, please use the 'types' field to provide the MetadataGenerationRun types.
-   * @public
-   */
-  type?: MetadataGenerationRunType | undefined;
-
-  /**
-   * <p>The types of the metadata generation run.</p>
-   * @public
-   */
-  types?: MetadataGenerationRunType[] | undefined;
-
-  /**
-   * <p>The asset for which you want to start a metadata generation run.</p>
-   * @public
-   */
-  target: MetadataGenerationRunTarget | undefined;
-
-  /**
-   * <p>A unique, case-sensitive identifier to ensure idempotency of the request. This field is automatically populated if not provided.</p>
-   * @public
-   */
-  clientToken?: string | undefined;
-
-  /**
-   * <p>The ID of the project that owns the asset for which you want to start a metadata generation run.</p>
-   * @public
-   */
-  owningProjectIdentifier: string | undefined;
-}
-
-/**
- * @public
- */
-export interface StartMetadataGenerationRunOutput {
-  /**
-   * <p>The ID of the Amazon DataZone domain in which the metadata generation run was started.</p>
-   * @public
-   */
-  domainId: string | undefined;
-
-  /**
-   * <p>The ID of the metadata generation run.</p>
-   * @public
-   */
-  id: string | undefined;
-
-  /**
-   * <p>The status of the metadata generation run.</p>
-   * @public
-   */
-  status?: MetadataGenerationRunStatus | undefined;
-
-  /**
-   * <p>The type of the metadata generation run.</p>
-   *
-   * @deprecated (since 2025-11-21) This field is going to be deprecated, please use the 'types' field to provide the MetadataGenerationRun types.
-   * @public
-   */
-  type?: MetadataGenerationRunType | undefined;
-
-  /**
-   * <p>The types of the metadata generation run.</p>
-   * @public
-   */
-  types?: MetadataGenerationRunType[] | undefined;
-
-  /**
-   * <p>The timestamp at which the metadata generation run was started.</p>
-   * @public
-   */
-  createdAt?: Date | undefined;
-
-  /**
-   * <p>The ID of the user who started the metadata generation run.</p>
-   * @public
-   */
-  createdBy?: string | undefined;
-
-  /**
-   * <p>The ID of the project that owns the asset for which the metadata generation run was started.</p>
-   * @public
-   */
-  owningProjectId?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteNotebookInput {
-  /**
-   * <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook exists.</p>
-   * @public
-   */
-  domainIdentifier: string | undefined;
-
-  /**
-   * <p>The identifier of the notebook to delete.</p>
-   * @public
-   */
-  identifier: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteNotebookOutput {}

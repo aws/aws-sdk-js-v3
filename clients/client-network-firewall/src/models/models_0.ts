@@ -1,17 +1,26 @@
 // smithy-typescript generated code
 import type {
+  ActionScope,
   AttachmentStatus,
   ConfigurationSyncState,
   ContainerAssociationStatus,
   ContainerMonitoringType,
+  ContextStoreSyncStatus,
+  ContextType,
+  DecryptionAction,
   DNSExpiryExceptionPolicy,
   EnabledAnalysisType,
   EncryptionType,
+  EnforcementMode,
   FirewallPolicyErrorCode,
+  FirewallRuleAction,
+  FirewallRuleProtocol,
   FirewallStatusValue,
+  FirewallType,
   FlowOperationStatus,
   FlowOperationType,
   GeneratedRulesType,
+  HookKey,
   IdentifiedType,
   IPAddressType,
   ListenerPropertyType,
@@ -20,27 +29,32 @@ import type {
   NatGatewayAttachmentStatus,
   OverrideAction,
   PerObjectSyncStatus,
+  PolicyDefaultAction,
+  PolicyMode,
   ProxyModifyState,
-  ProxyRulePhaseAction,
   ProxyState,
   ResourceManagedStatus,
   ResourceManagedType,
   ResourceStatus,
+  ResourceType,
   RevocationCheckAction,
   Route53ResolvedIPValidationAction,
-  RuleGroupRequestPhase,
   RuleGroupType,
   RuleOrder,
+  RuleOutputFormat,
   StatefulAction,
   StatefulRuleDirection,
   StatefulRuleProtocol,
   StreamExceptionPolicy,
+  StreamExceptionPolicyV2,
   SubscriptionStatus,
   SummaryRuleOption,
   TargetType,
   TCPFlag,
+  TLSInspectionScopeDeploymentMode,
   TlsInterceptMode,
   TransitGatewayAttachmentStatus,
+  TransparentFilteringNatScope,
 } from "./enums";
 
 /**
@@ -185,6 +199,24 @@ export interface Address {
    * @public
    */
   AddressDefinition: string | undefined;
+}
+
+/**
+ * <p>The public IP addresses that an internet gateway firewall uses for network address translation in one Availability Zone. Resources that don't have a public IP address reach the internet through these addresses. Network Firewall manages the addresses for you: it allocates them in your account and adds or removes addresses automatically based on traffic.</p>
+ * @public
+ */
+export interface AddressTranslations {
+  /**
+   * <p>The public IPv6 addresses that the internet gateway firewall uses for network address translation in this Availability Zone.</p>
+   * @public
+   */
+  PublicIPv6Addresses?: string[] | undefined;
+
+  /**
+   * <p>The public IPv4 addresses that the internet gateway firewall uses for network address translation in this Availability Zone.</p>
+   * @public
+   */
+  PublicIPv4Addresses?: string[] | undefined;
 }
 
 /**
@@ -337,8 +369,8 @@ export interface AnalysisResult {
 }
 
 /**
- * <p>Defines the mapping between an Availability Zone and a firewall endpoint for a transit gateway-attached firewall. Each mapping represents where the firewall can process traffic. You use these mappings when calling <a>CreateFirewall</a>, <a>AssociateAvailabilityZones</a>, and <a>DisassociateAvailabilityZones</a>.</p>
- *          <p>To retrieve the current Availability Zone mappings for a firewall, use <a>DescribeFirewall</a>.</p>
+ * <p>Defines the mapping between an Availability Zone and a firewall endpoint for a transit gateway-attached firewall. Each mapping represents where the firewall can process traffic. You use these mappings when calling <code>CreateFirewall</code>, <code>AssociateAvailabilityZones</code>, and <code>DisassociateAvailabilityZones</code>.</p>
+ *          <p>To retrieve the current Availability Zone mappings for a firewall, use <code>DescribeFirewall</code>.</p>
  * @public
  */
 export interface AvailabilityZoneMapping {
@@ -380,6 +412,23 @@ export interface AssociateAvailabilityZonesRequest {
    * @public
    */
   AvailabilityZoneMappings: AvailabilityZoneMapping[] | undefined;
+
+  /**
+   * <p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FIREWALL</code> - A standard Network Firewall firewall.</p>
+   *             </li>
+   *          </ul>
+   *          <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>
+   * @public
+   */
+  FirewallType?: FirewallType | undefined;
 }
 
 /**
@@ -444,6 +493,23 @@ export interface AssociateFirewallPolicyRequest {
    * @public
    */
   FirewallPolicyArn: string | undefined;
+
+  /**
+   * <p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FIREWALL</code> - A standard Network Firewall firewall.</p>
+   *             </li>
+   *          </ul>
+   *          <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>
+   * @public
+   */
+  FirewallType?: FirewallType | undefined;
 }
 
 /**
@@ -478,8 +544,35 @@ export interface AssociateFirewallPolicyResponse {
 }
 
 /**
+ * <p>A NAT gateway that Network Firewall creates for a proxy mode firewall in one Availability Zone. You use this in <code>CreateFirewall</code> and <code>AssociateSubnets</code>.</p>
+ *          <p>To create a public NAT gateway, specify <code>AllocationIds</code>, and one <code>PrivateIps</code> address for each Elastic IP address. To create a private NAT gateway, specify only <code>PrivateIps</code>. You must specify at least one of them. Each Elastic IP address and private IP address can appear only once in a request.</p>
+ *          <p>The NAT gateway is a resource in your account. To change its IP addresses, use Amazon EC2 NAT gateway actions.</p>
+ * @public
+ */
+export interface NatGatewayCreateMapping {
+  /**
+   * <p>The ID of the subnet where Network Firewall creates the NAT gateway. The subnet must be in the firewall's VPC and can't be one of the firewall endpoint subnets. Each mapping must be in a different Availability Zone.</p>
+   * @public
+   */
+  SubnetId: string | undefined;
+
+  /**
+   * <p>The allocation IDs of the Elastic IP addresses for a public NAT gateway, from 1 to 8. For each allocation ID, specify one address in <code>PrivateIps</code>. If you don't specify this, Network Firewall creates a private NAT gateway.</p>
+   * @public
+   */
+  AllocationIds?: string[] | undefined;
+
+  /**
+   * <p>The private IPv4 addresses of the NAT gateway. The addresses must be in the subnet that you specify and can't be the subnet's reserved addresses.</p>
+   *          <p>For a public NAT gateway, you must specify exactly one address for each Elastic IP address in <code>AllocationIds</code>, even if you specify only one. For a private NAT gateway, specify from 1 to 8 addresses. The first address is the primary address.</p>
+   * @public
+   */
+  PrivateIps?: string[] | undefined;
+}
+
+/**
  * <p>The ID for a subnet that's used in an association with a firewall. This is used in
- *       <a>CreateFirewall</a>, <a>AssociateSubnets</a>, and <a>CreateVpcEndpointAssociation</a>. Network Firewall
+ *       <code>CreateFirewall</code>, <code>AssociateSubnets</code>, and <code>CreateVpcEndpointAssociation</code>. Network Firewall
  *          creates an instance of the associated firewall in each subnet that you specify, to filter
  *          traffic in the subnet's Availability Zone.</p>
  * @public
@@ -529,6 +622,13 @@ export interface AssociateSubnetsRequest {
    * @public
    */
   SubnetMappings: SubnetMapping[] | undefined;
+
+  /**
+   * <p>The NAT gateways that Network Firewall creates for the Availability Zones that you add to a proxy mode firewall. For a proxy mode firewall, you must specify one mapping for each Availability Zone in <code>SubnetMappings</code>, and no other Availability Zones. Each NAT gateway subnet must be in the firewall's VPC and can't be one of the firewall endpoint subnets.</p>
+   *          <p>You can't specify this for a firewall that isn't a proxy mode firewall.</p>
+   * @public
+   */
+  NatGatewayCreateMappings?: NatGatewayCreateMapping[] | undefined;
 }
 
 /**
@@ -595,6 +695,8 @@ export interface Attachment {
    * <p>The current status of the firewall endpoint instantiation in the subnet. </p>
    *          <p>When this value is <code>READY</code>, the endpoint is available to handle network traffic. Otherwise,
    *          this value reflects its state, for example <code>CREATING</code> or <code>DELETING</code>.</p>
+   *          <p>For an internet gateway firewall, <code>STANDBY</code> indicates an Availability Zone that has no resources yet.
+   *          Network Firewall provisions the endpoint there when the first resource is launched in that Availability Zone.</p>
    * @public
    */
   Status?: AttachmentStatus | undefined;
@@ -608,7 +710,9 @@ export interface Attachment {
   StatusMessage?: string | undefined;
 
   /**
-   * <p>The DNS name that resolves to the firewall endpoint in the subnet. This is populated for proxy mode firewalls, where clients direct traffic to the firewall's proxy using this name. </p>
+   * <p>The proxy DNS name of a proxy mode firewall. Your clients send proxy requests to the firewall at this name. It's your <code>ProxySettings</code>
+   *             <code>DomainName</code> if you specified one, or a name that Network Firewall generates in the format <code>proxy-<i>id</i>.nfw.<i>region</i>.amazonaws.com</code>.</p>
+   *          <p>The firewall has one proxy DNS name for every Availability Zone and VPC that it serves. In each Availability Zone, the name resolves to the firewall endpoint in that Availability Zone, so traffic stays in your client's Availability Zone. Your clients must use the VPC's Route 53 Resolver.</p>
    * @public
    */
   DnsName?: string | undefined;
@@ -634,211 +738,6 @@ export interface AZSyncState {
    * @public
    */
   Attachment?: Attachment | undefined;
-}
-
-/**
- * <p>The proxy rule group(s) to attach to the proxy configuration</p>
- * @public
- */
-export interface ProxyRuleGroupAttachment {
-  /**
-   * <p>The descriptive name of the proxy rule group. You can't change the name of a proxy rule group after you create it.</p>
-   * @public
-   */
-  ProxyRuleGroupName?: string | undefined;
-
-  /**
-   * <p>Where to insert a proxy rule group in a proxy configuration. </p>
-   * @public
-   */
-  InsertPosition?: number | undefined;
-}
-
-/**
- * @public
- */
-export interface AttachRuleGroupsToProxyConfigurationRequest {
-  /**
-   * <p>The descriptive name of the proxy configuration. You can't change the name of a proxy configuration after you create it.</p>
-   *          <p>You must specify the ARN or the name, and you can specify both. </p>
-   * @public
-   */
-  ProxyConfigurationName?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of a proxy configuration.</p>
-   *          <p>You must specify the ARN or the name, and you can specify both. </p>
-   * @public
-   */
-  ProxyConfigurationArn?: string | undefined;
-
-  /**
-   * <p>The proxy rule group(s) to attach to the proxy configuration</p>
-   * @public
-   */
-  RuleGroups: ProxyRuleGroupAttachment[] | undefined;
-
-  /**
-   * <p>A token used for optimistic locking. Network Firewall returns a token to your requests that access the proxy configuration. The token marks the state of the proxy configuration resource at the time of the request. </p>
-   *          <p>To make changes to the proxy configuration, you provide the token in your request. Network Firewall uses the token to ensure that the proxy configuration hasn't changed since you last retrieved it. If it has changed, the operation fails with an <code>InvalidTokenException</code>. If this happens, retrieve the proxy configuration again to get a current copy of it with a current token. Reapply your changes as needed, then try the operation again using the new token. </p>
-   * @public
-   */
-  UpdateToken: string | undefined;
-}
-
-/**
- * <p>Evaluation points in the traffic flow where rules are applied. There are three phases in a traffic where the rule match is applied. </p>
- *          <p>This data type is used specifically for the <a>CreateProxyConfiguration</a> and
- *             <a>UpdateProxyConfiguration</a> APIs.</p>
- * @public
- */
-export interface ProxyConfigDefaultRulePhaseActionsRequest {
-  /**
-   * <p>Before domain resolution. </p>
-   * @public
-   */
-  PreDNS?: ProxyRulePhaseAction | undefined;
-
-  /**
-   * <p>After DNS, before request.</p>
-   * @public
-   */
-  PreREQUEST?: ProxyRulePhaseAction | undefined;
-
-  /**
-   * <p>After receiving response.</p>
-   * @public
-   */
-  PostRESPONSE?: ProxyRulePhaseAction | undefined;
-}
-
-/**
- * <p>Proxy rule group contained within a proxy configuration. </p>
- * @public
- */
-export interface ProxyConfigRuleGroup {
-  /**
-   * <p>The descriptive name of the proxy rule group. You can't change the name of a proxy rule group after you create it.</p>
-   * @public
-   */
-  ProxyRuleGroupName?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of a proxy rule group.</p>
-   * @public
-   */
-  ProxyRuleGroupArn?: string | undefined;
-
-  /**
-   * <p>Proxy rule group type. </p>
-   * @public
-   */
-  Type?: string | undefined;
-
-  /**
-   * <p>Priority of the proxy rule group in the proxy configuration. </p>
-   * @public
-   */
-  Priority?: number | undefined;
-}
-
-/**
- * <p>A key:value pair associated with an Amazon Web Services resource. The key:value pair can be anything you
- *          define. Typically, the tag key represents a category (such as "environment") and the tag
- *          value represents a specific value within that category (such as "test," "development," or
- *          "production"). You can add up to 50 tags to each Amazon Web Services resource. </p>
- * @public
- */
-export interface Tag {
-  /**
-   * <p>The part of the key:value pair that defines a tag. You can use a tag key to describe a
-   *          category of information, such as "customer." Tag keys are case-sensitive.</p>
-   * @public
-   */
-  Key: string | undefined;
-
-  /**
-   * <p>The part of the key:value pair that defines a tag. You can use a tag value to describe a
-   *          specific value within a category, such as "companyA" or "companyB." Tag values are
-   *          case-sensitive.</p>
-   * @public
-   */
-  Value: string | undefined;
-}
-
-/**
- * <p>A Proxy Configuration defines the monitoring and protection behavior for a Proxy. The details of the behavior are defined in the rule groups that you add to your configuration. </p>
- * @public
- */
-export interface ProxyConfiguration {
-  /**
-   * <p>The descriptive name of the proxy configuration. You can't change the name of a proxy configuration after you create it.</p>
-   * @public
-   */
-  ProxyConfigurationName?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of a proxy configuration.</p>
-   * @public
-   */
-  ProxyConfigurationArn?: string | undefined;
-
-  /**
-   * <p>A description of the proxy configuration. </p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>Time the Proxy Configuration was created. </p>
-   * @public
-   */
-  CreateTime?: Date | undefined;
-
-  /**
-   * <p>Time the Proxy Configuration was deleted. </p>
-   * @public
-   */
-  DeleteTime?: Date | undefined;
-
-  /**
-   * <p>Proxy rule groups within the proxy configuration. </p>
-   * @public
-   */
-  RuleGroups?: ProxyConfigRuleGroup[] | undefined;
-
-  /**
-   * <p>Evaluation points in the traffic flow where rules are applied. There are three phases in a traffic where the rule match is applied. </p>
-   *          <p>Pre-DNS - before domain resolution.</p>
-   *          <p>Pre-Request - after DNS, before request.</p>
-   *          <p>Post-Response - after receiving response.</p>
-   * @public
-   */
-  DefaultRulePhaseActions?: ProxyConfigDefaultRulePhaseActionsRequest | undefined;
-
-  /**
-   * <p>The key:value pairs to associate with the resource.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-}
-
-/**
- * @public
- */
-export interface AttachRuleGroupsToProxyConfigurationResponse {
-  /**
-   * <p>The updated proxy configuration resource that reflects the updates from the request.</p>
-   * @public
-   */
-  ProxyConfiguration?: ProxyConfiguration | undefined;
-
-  /**
-   * <p>A token used for optimistic locking. Network Firewall returns a token to your requests that access the proxy configuration. The token marks the state of the proxy configuration resource at the time of the request. </p>
-   *          <p>To make changes to the proxy configuration, you provide the token in your request. Network Firewall uses the token to ensure that the proxy configuration hasn't changed since you last retrieved it. If it has changed, the operation fails with an <code>InvalidTokenException</code>. If this happens, retrieve the proxy configuration again to get a current copy of it with a current token. Reapply your changes as needed, then try the operation again using the new token. </p>
-   * @public
-   */
-  UpdateToken?: string | undefined;
 }
 
 /**
@@ -1079,6 +978,137 @@ export interface ContainerMonitoringConfiguration {
 }
 
 /**
+ * <p>Filters for <code>ListResourcesInContextStore</code>. Both filters are optional. If you specify both,
+ *       Network Firewall returns only the resources that match both.</p>
+ * @public
+ */
+export interface ContextFilters {
+  /**
+   * <p>The Amazon Web Services Region of the resources to return, for example <code>us-east-1</code>.</p>
+   * @public
+   */
+  Region?: string | undefined;
+
+  /**
+   * <p>The type of resource to return. Each resource type corresponds to the <code>ContextType</code> that
+   *       Network Firewall reports for the resource:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>SecurityGroup</code> - Security groups. Reported with the <code>SegmentId</code> context type.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>VPC</code> - VPCs. Reported with the <code>ResourceId</code> context type.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>Subnet</code> - Subnets. Reported with the <code>Subnet</code> context type.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>TGWAttachment</code> - Transit gateway attachments. Reported with the <code>Attachment</code> context type.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  ResourceType?: ResourceType | undefined;
+}
+
+/**
+ * <p>A list of resource identifiers from the context store that is associated with the firewall. Use a context set to write stateful rules against Amazon Web Services resources instead of IP addresses. This is part of a <a>RuleVariables</a>. </p>
+ * @public
+ */
+export interface ContextSet {
+  /**
+   * <p>The list of resource identifiers. Each entry is the ID of a resource that the context store records, for example
+   *       <code>vpc-1234567890abcdef0</code>, <code>subnet-1234567890abcdef0</code>, <code>sg-1234567890abcdef0</code>, or
+   *       <code>tgw-attach-1234567890abcdef0</code>. You can specify 1-1,000 entries.</p>
+   * @public
+   */
+  Definition: string[] | undefined;
+}
+
+/**
+ * <p>Contains details about a context store, including its unique identifier and the account that owns it.</p>
+ * @public
+ */
+export interface ContextStore {
+  /**
+   * <p>The unique identifier of the context store. Use this value in <code>ListResourcesInContextStore</code> to list
+   *       the resources that the context store records.</p>
+   * @public
+   */
+  ContextStoreId: string | undefined;
+
+  /**
+   * <p>The ID of the Amazon Web Services account that owns the context store.</p>
+   * @public
+   */
+  ContextStoreOwnerAccountId: string | undefined;
+}
+
+/**
+ * <p>The synchronization state of a firewall's context sets with its context store. This indicates whether the resource identifiers in the firewall's context sets resolve to resources that the context store records.</p>
+ * @public
+ */
+export interface ContextStoreSyncState {
+  /**
+   * <p>The synchronization status of the firewall's context sets. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>SYNCING</code> - The firewall is applying the latest context store data.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FULLY_RESOLVED</code> - All resource identifiers in the firewall's context sets resolve to resources in the context store.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>PARTIALLY_RESOLVED</code> - Some resource identifiers in the firewall's context sets don't resolve to resources in the context store.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SYNC_FAILED</code> - The firewall couldn't sync with the context store. For details, see <code>StatusMessage</code>.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  SyncStatus?: ContextStoreSyncStatus | undefined;
+
+  /**
+   * <p>A message that provides additional information about the synchronization status, particularly when the status is not <code>FULLY_RESOLVED</code>.</p>
+   * @public
+   */
+  StatusMessage?: string | undefined;
+}
+
+/**
+ * <p>A key:value pair associated with an Amazon Web Services resource. The key:value pair can be anything you
+ *          define. Typically, the tag key represents a category (such as "environment") and the tag
+ *          value represents a specific value within that category (such as "test," "development," or
+ *          "production"). You can add up to 50 tags to each Amazon Web Services resource. </p>
+ * @public
+ */
+export interface Tag {
+  /**
+   * <p>The part of the key:value pair that defines a tag. You can use a tag key to describe a
+   *          category of information, such as "customer." Tag keys are case-sensitive.</p>
+   * @public
+   */
+  Key: string | undefined;
+
+  /**
+   * <p>The part of the key:value pair that defines a tag. You can use a tag value to describe a
+   *          specific value within a category, such as "companyA" or "companyB." Tag values are
+   *          case-sensitive.</p>
+   * @public
+   */
+  Value: string | undefined;
+}
+
+/**
  * @public
  */
 export interface CreateContainerAssociationRequest {
@@ -1211,15 +1241,15 @@ export interface EncryptionConfiguration {
 }
 
 /**
- * <p>A NAT gateway that a proxy mode firewall uses to proxy traffic. This is used in <a>CreateFirewall</a> when <code>NoSourcePreservation</code> is <code>TRUE</code>. </p>
+ * <p>Contains the settings that configure an internet gateway firewall. An internet gateway firewall inspects all traffic between your VPC and its internet gateway, without changes to your subnets or route tables. You can describe and list internet gateway firewalls in Network Firewall, but you can't create, modify, or delete them directly, because Amazon Web Services Network Security Manager creates and manages them on your behalf.</p>
  * @public
  */
-export interface NatGatewayMapping {
+export interface IgwFirewallConfiguration {
   /**
-   * <p>A unique identifier for the NAT gateway to use with proxy resources.</p>
+   * <p>How the internet gateway firewall enforces its rules. The only supported value is <code>POLICY_CONTROLLED</code>, which means that the enforcement mode is set by the firewall policy that Amazon Web Services Network Security Manager associates with the firewall.</p>
    * @public
    */
-  NatGatewayId: string | undefined;
+  EnforcementMode: EnforcementMode | undefined;
 }
 
 /**
@@ -1241,31 +1271,48 @@ export interface ListenerProperty {
 }
 
 /**
- * <p>The listener configuration for a proxy mode firewall. This specifies the ports and protocols on which the firewall's proxy listens for traffic. </p>
+ * <p>The proxy settings of a proxy mode firewall: the ports and protocols on which the firewall's proxy listens for traffic, and optionally your own domain name and certificate.</p>
  * @public
  */
 export interface ProxySettings {
   /**
-   * <p>Listener properties for HTTP and HTTPS traffic. </p>
+   * <p>The listeners of the firewall's proxy. Specify at least one listener, and at most one HTTP listener and one HTTPS listener. Each listener needs a port from 1 to 65535, and the two listeners must use different ports.</p>
+   *          <p>If you don't specify listeners when you create the firewall, the firewall listens for HTTP on port 3128 and HTTPS on port 8443.</p>
    * @public
    */
   ListenerProperties: ListenerProperty[] | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the certificate that the firewall's HTTPS proxy listener presents to clients. The certificate must be an Certificate Manager (ACM) certificate in the same account and Region as the firewall. Its subject alternative names must cover <code>DomainName</code>, either exactly or with a wildcard that matches exactly one label. For example, <code>*.example.com</code> covers <code>proxy.example.com</code>. If you don't specify this, Network Firewall uses a certificate that it manages for a domain name that it generates.</p>
+   *          <p>You manage and renew the certificate in ACM, and Network Firewall uses renewed certificates automatically. While the firewall uses the certificate, you can't delete it from ACM. Your clients must trust the certificate's certificate authority.</p>
+   *          <p>If you specify <code>CertificateArn</code>, you must also specify <code>DomainName</code>. You can set them only when you create the firewall. When you call <code>UpdateProxySettings</code>, specify the same values.</p>
+   * @public
+   */
+  CertificateArn?: string | undefined;
+
+  /**
+   * <p>The domain name that your clients use to reach the firewall's proxy. The name must have at least two labels and at most 253 characters. It can't contain a wildcard or use the <code>proxy-<i>id</i>.nfw.<i>region</i>.amazonaws.com</code> format, and the certificate in <code>CertificateArn</code> must cover it. If you don't specify this, Network Firewall generates a domain name.</p>
+   *          <p>Network Firewall creates the Route 53 private hosted zones that resolve this name to the firewall endpoints, so you don't need to configure DNS. A VPC can have only one private hosted zone with a given name. If a VPC that the firewall serves already has one with this name, Network Firewall can't set up the Availability Zones in that VPC.</p>
+   *          <p>If you specify <code>DomainName</code>, you must also specify <code>CertificateArn</code>. You can set them only when you create the firewall. When you call <code>UpdateProxySettings</code>, specify the same values.</p>
+   * @public
+   */
+  DomainName?: string | undefined;
 }
 
 /**
- * <p>The VPC and subnets for a proxy mode firewall endpoint. This is used in <a>CreateFirewall</a> when <code>NoSourcePreservation</code> is <code>TRUE</code>, to specify where Network Firewall creates the firewall endpoint. </p>
- *          <p>This differs from <a>VpcEndpointAssociation</a>, which defines additional secondary endpoints for a firewall in other VPCs. </p>
+ * <p>The VPC and subnets for the endpoints of a proxy mode firewall. You use this in <code>CreateFirewall</code>. Network Firewall creates the firewall endpoints and the firewall's NAT gateways in this VPC.</p>
+ *          <p>This differs from <code>VpcEndpointAssociation</code>, which defines additional endpoints for a firewall in other VPCs.</p>
  * @public
  */
 export interface VpcEndpoint {
   /**
-   * <p>The unique identifier of the VPC where Network Firewall creates the proxy mode firewall endpoint. </p>
+   * <p>The ID of the VPC where Network Firewall creates the endpoints and NAT gateways of a proxy mode firewall.</p>
    * @public
    */
   VpcId: string | undefined;
 
   /**
-   * <p>The subnets in which Network Firewall creates the firewall endpoint for a proxy mode firewall. Each subnet must belong to a different Availability Zone in the VPC. </p>
+   * <p>The subnets where Network Firewall creates the firewall endpoints of a proxy mode firewall. Specify one subnet for each Availability Zone, and a NAT gateway mapping in each of those Availability Zones.</p>
    * @public
    */
   SubnetMappings: SubnetMapping[] | undefined;
@@ -1377,33 +1424,51 @@ export interface CreateFirewallRequest {
   AvailabilityZoneChangeProtection?: boolean | undefined;
 
   /**
-   * <p>The NAT gateways that the firewall uses to proxy traffic when <code>NoSourcePreservation</code> is <code>TRUE</code>. Network Firewall attaches the firewall to each NAT gateway that you specify, so that egress traffic is proxied through the NAT gateway. </p>
+   * <p>Settings that make this firewall an internet gateway firewall. An internet gateway firewall inspects all traffic between a VPC and its internet gateway, without changes to your subnets or route tables. Amazon Web Services Network Security Manager creates and manages internet gateway firewalls on your behalf, so you don't include this setting when you create a standard Network Firewall firewall.</p>
+   *          <p>When this setting is present, <code>FirewallName</code> must equal the <code>VpcId</code>, <code>AvailabilityZoneMappings</code> is required and must use Availability Zone IDs, and you can't specify <code>SubnetMappings</code> or a transit gateway.</p>
    * @public
    */
-  NatGatewayMappings?: NatGatewayMapping[] | undefined;
+  IgwFirewallConfiguration?: IgwFirewallConfiguration | undefined;
 
   /**
-   * <p>The listener configuration for a proxy mode firewall, used when <code>NoSourcePreservation</code> is <code>TRUE</code>. This specifies the ports and protocols on which the firewall's proxy listens for traffic. </p>
+   * <p>The NAT gateways that Network Firewall creates for a proxy mode firewall, one for each Availability Zone. When you specify this, you create a proxy mode firewall. Destinations see the IP address of the NAT gateway in the client's Availability Zone as the source of the traffic.</p>
+   *          <p>Specify one mapping for each Availability Zone in <code>VpcEndpoint</code>, and no other Availability Zones. Each NAT gateway subnet must be in the <code>VpcEndpoint</code> VPC and can't be one of the firewall endpoint subnets.</p>
+   *          <p>You need permission to call the Amazon EC2 <code>CreateNatGateway</code> action.</p>
+   *          <p>If Network Firewall can't set up an Availability Zone, for example because Amazon EC2 rejects the NAT gateway, it removes the Availability Zone from the firewall. It also deletes the NAT gateway that it created there. The Availability Zone's <code>Attachment</code> status is <code>FAILED</code>, and its status message explains why. You can add the Availability Zone again with <code>AssociateSubnets</code>. If no Availability Zone can be set up, the firewall status is <code>FAILED</code>.</p>
+   * @public
+   */
+  NatGatewayCreateMappings?: NatGatewayCreateMapping[] | undefined;
+
+  /**
+   * <p>The proxy settings for a proxy mode firewall: the ports and protocols on which the firewall's proxy listens for traffic, and optionally your own domain name and certificate. If you don't specify listeners, the firewall listens for HTTP on port 3128 and HTTPS on port 8443.</p>
+   *          <p>To change the listeners later, use <code>UpdateProxySettings</code>.</p>
    * @public
    */
   ProxySettings?: ProxySettings | undefined;
 
   /**
-   * <p>Optional. Indicates whether the firewall operates in proxy mode, in which the source IP address of the traffic is not preserved. When set to <code>TRUE</code>, the firewall proxies traffic through a NAT gateway and the traffic reaching the destination uses the NAT gateway's IP address as the source. </p>
-   *          <p>When you set this to <code>TRUE</code>, you must specify <code>NatGatewayMappings</code> and <code>VpcEndpoint</code> instead of a top-level <code>VpcId</code> and <code>SubnetMappings</code>. </p>
-   *          <p>You can't change this setting after you create the firewall. </p>
-   *          <p>Default value: <code>FALSE</code>
-   *          </p>
-   * @public
-   */
-  NoSourcePreservation?: boolean | undefined;
-
-  /**
-   * <p>The VPC and subnets for the firewall endpoint, used when <code>NoSourcePreservation</code> is <code>TRUE</code>. Network Firewall creates the firewall endpoint in the subnets that you specify here. </p>
-   *          <p>For proxy mode firewalls, provide the firewall's VPC and endpoint subnets through this parameter instead of the top-level <code>VpcId</code> and <code>SubnetMappings</code>. </p>
+   * <p>The VPC and subnets for the endpoints of a proxy mode firewall. Network Firewall creates a firewall endpoint in each subnet that you specify. It also creates the firewall's NAT gateways in this VPC, in the subnets that you specify in <code>NatGatewayCreateMappings</code>.</p>
+   *          <p>To create a proxy mode firewall, you must specify <code>VpcEndpoint</code> and <code>NatGatewayCreateMappings</code>, and you must not specify the top-level <code>VpcId</code> and <code>SubnetMappings</code>. Specify one subnet for each Availability Zone where you want to use the firewall.</p>
    * @public
    */
   VpcEndpoint?: VpcEndpoint | undefined;
+
+  /**
+   * <p>How a proxy mode firewall handles traffic that isn't sent to its proxy listener. If you don't specify a value, the firewall uses <code>NAT_ALL</code>. You can choose from the following values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>NAT_ALL</code> - After inspection, the firewall sends this traffic out through its NAT gateway, which translates the source address.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>NAT_NONE</code> - After inspection, the firewall returns this traffic to the firewall endpoint without address translation.</p>
+   *             </li>
+   *          </ul>
+   *          <p>You can specify this only for a proxy mode firewall, and you can't change it after you create the firewall.</p>
+   * @public
+   */
+  TransparentFilteringNatScope?: TransparentFilteringNatScope | undefined;
 }
 
 /**
@@ -1535,28 +1600,46 @@ export interface Firewall {
   AvailabilityZoneChangeProtection?: boolean | undefined;
 
   /**
-   * <p>The NAT gateways that the firewall uses to proxy traffic. This is set for proxy mode firewalls, where <code>NoSourcePreservation</code> is <code>TRUE</code>. </p>
+   * <p>Contains the settings that configure an internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC. Network Firewall returns this setting only for an internet gateway firewall. For a standard firewall, this setting isn't present.</p>
    * @public
    */
-  NatGatewayMappings?: NatGatewayMapping[] | undefined;
+  IgwFirewallConfiguration?: IgwFirewallConfiguration | undefined;
 
   /**
-   * <p>The listener configuration for the firewall's proxy. This is set for proxy mode firewalls, where <code>NoSourcePreservation</code> is <code>TRUE</code>. </p>
+   * <p>The NAT gateways that you specified for Network Firewall to create for a proxy mode firewall. To get the IDs and status of the NAT gateways that are attached to the firewall, see <code>NatGatewayAttachments</code> in the firewall's <code>SyncStates</code>.</p>
+   * @public
+   */
+  NatGatewayCreateMappings?: NatGatewayCreateMapping[] | undefined;
+
+  /**
+   * <p>The proxy settings of a proxy mode firewall: its listeners and, if you specified them, your own <code>CertificateArn</code> and <code>DomainName</code>.</p>
    * @public
    */
   ProxySettings?: ProxySettings | undefined;
 
   /**
-   * <p>Indicates whether the firewall operates in proxy mode, in which the source IP address of the traffic is not preserved. When this value is <code>TRUE</code>, the firewall proxies traffic through a NAT gateway and uses the NAT gateway's IP address as the source for traffic reaching the destination. </p>
-   * @public
-   */
-  NoSourcePreservation?: boolean | undefined;
-
-  /**
-   * <p>The VPC and subnets for the firewall endpoint. This is set for proxy mode firewalls, where <code>NoSourcePreservation</code> is <code>TRUE</code>. </p>
+   * <p>The VPC and subnets for the endpoints of a proxy mode firewall.</p>
    * @public
    */
   VpcEndpoint?: VpcEndpoint | undefined;
+
+  /**
+   * <p>The unique identifier of the context store that the firewall uses to resolve context sets in its rule groups. Network Firewall discovers the context store from the transit gateway association in Network Manager. This field is only present for transit gateway-attached firewalls whose transit gateway is associated with a context store.</p>
+   * @public
+   */
+  ContextStoreId?: string | undefined;
+
+  /**
+   * <p>The Amazon Web Services account ID that owns the context store. This may be different from the firewall owner's account ID.</p>
+   * @public
+   */
+  ContextStoreOwnerAccountId?: string | undefined;
+
+  /**
+   * <p>How a proxy mode firewall handles traffic that isn't sent to its proxy listener. <code>NAT_ALL</code> sends this traffic out through the firewall's NAT gateway after inspection. <code>NAT_NONE</code> returns it to the firewall endpoint without address translation.</p>
+   * @public
+   */
+  TransparentFilteringNatScope?: TransparentFilteringNatScope | undefined;
 }
 
 /**
@@ -1581,31 +1664,30 @@ export interface PerObjectStatus {
 }
 
 /**
- * <p>The definition and status of the attachment between a proxy mode firewall and a NAT gateway that proxies its traffic. </p>
+ * <p>The NAT gateway that's attached to a proxy mode firewall in an Availability Zone, and the status of the attachment. Traffic that the firewall allows in the Availability Zone leaves through this NAT gateway.</p>
  * @public
  */
 export interface NatGatewayAttachment {
   /**
-   * <p>A unique identifier for the NAT gateway to use with proxy resources.</p>
+   * <p>The ID of the NAT gateway.</p>
    * @public
    */
   NatGatewayId: string | undefined;
 
   /**
-   * <p>The current status of the NAT gateway attachment. </p>
-   *          <p>When this value is <code>READY</code>, the attachment is available to proxy traffic. Otherwise, this value reflects its state, for example <code>CREATING</code> or <code>DELETING</code>.</p>
+   * <p>The status of the NAT gateway attachment. <code>READY</code> means that the NAT gateway is attached and the firewall can send traffic through it. Other values are <code>CREATING</code>, <code>UPDATING</code>, <code>DELETING</code>, and <code>FAILED</code>.</p>
    * @public
    */
   Status: NatGatewayAttachmentStatus | undefined;
 
   /**
-   * <p>If Network Firewall encounters an issue with the NAT gateway attachment, it populates this with an explanation of the problem. </p>
+   * <p>The reason that Network Firewall couldn't create or attach the NAT gateway, if it couldn't.</p>
    * @public
    */
   StatusMessage?: string | undefined;
 
   /**
-   * <p>The DNS name that resolves to the firewall's proxy for traffic sent through this NAT gateway attachment. </p>
+   * <p>The proxy DNS name of the firewall in this Availability Zone. This is the same as the <code>DnsName</code> of the firewall's <code>Attachment</code>.</p>
    * @public
    */
   DnsName?: string | undefined;
@@ -1649,7 +1731,14 @@ export interface SyncState {
   Config?: Record<string, PerObjectStatus> | undefined;
 
   /**
-   * <p>The status of the NAT gateway attachments for a proxy mode firewall in the Availability Zone. This reflects the attachment of the firewall to each NAT gateway that proxies its traffic. </p>
+   * <p>The public IP addresses that an internet gateway firewall uses for network address translation in this Availability Zone. Network Firewall allocates these addresses in your account and adds or removes addresses automatically based on traffic. This setting is only present for an internet gateway firewall.</p>
+   * @public
+   */
+  AddressTranslations?: AddressTranslations | undefined;
+
+  /**
+   * <p>The NAT gateway that's attached to a proxy mode firewall in the Availability Zone, and the status of the attachment. To get NAT gateway details, such as IP addresses, use the Amazon EC2 <code>DescribeNatGateways</code> action.</p>
+   *          <p>A proxy mode firewall is <code>READY</code> when at least one Availability Zone's firewall endpoint and NAT gateway attachment are <code>READY</code>.</p>
    * @public
    */
   NatGatewayAttachments?: NatGatewayAttachment[] | undefined;
@@ -1771,6 +1860,9 @@ export interface FirewallStatus {
    *             <code>Attachment</code>
    *             <code>Status</code> values for all of the configured subnets are <code>READY</code>.
    *       </p>
+   *          <p>For an internet gateway firewall, this setting is <code>STANDBY</code> while no Availability Zone in the VPC has resources
+   *          that need the firewall. Network Firewall provisions the firewall in an Availability Zone when the first resource is
+   *          launched there.</p>
    * @public
    */
   Status: FirewallStatusValue | undefined;
@@ -1809,6 +1901,12 @@ export interface FirewallStatus {
    * @public
    */
   TransitGatewayAttachmentSyncState?: TransitGatewayAttachmentSyncState | undefined;
+
+  /**
+   * <p>The synchronization state of the context sets in the firewall's rule groups with the firewall's context store. This field is only present when the firewall has a context store and its rule groups reference context sets.</p>
+   * @public
+   */
+  ContextStoreSyncState?: ContextStoreSyncState | undefined;
 }
 
 /**
@@ -1864,6 +1962,9 @@ export interface PolicyVariables {
  *          domains, also configure stateful rule groups that use the
  *          <code>AWS_ROUTE_53_RESOLVED_DOMAIN</code> target type or the
  *          <code>aws_route_53_resolved_domain</code> rule keyword.</p>
+ *          <important>
+ *             <p>Enabling or disabling resolved IP validation, or changing <code>DNSFirewallRuleGroupId</code>, may require a restart of the stateful engine in order to apply the change. When this occurs, existing connections will be treated according to your stream exception policy configuration. Changes to <code>Action</code>, <code>DNSExpiryExceptionPolicy</code>, <code>SourceIPRanges</code>, and <code>BypassDestinationValidationIPRanges</code> don't require a restart.</p>
+ *          </important>
  * @public
  */
 export interface Route53ResolvedIPValidation {
@@ -1904,7 +2005,9 @@ export interface Route53ResolvedIPValidation {
    *          <p>Changing this value swaps the managed rule group association. Network Firewall processes
    *             the swap asynchronously. Each policy can have only one managed Route 53 Resolver DNS
    *             Firewall association. While a swap is in progress, Network Firewall rejects further changes to this setting. Wait
-   *             until the swap completes, then retry.</p>
+   *             until the swap completes, then retry. The change may also require a restart of the stateful
+   *             engine. When this occurs, existing connections will be treated according to your stream
+   *             exception policy configuration.</p>
    * @public
    */
   DNSFirewallRuleGroupId: string | undefined;
@@ -2276,8 +2379,8 @@ export interface FirewallPolicy {
   /**
    * <p>The settings that enable resolved IP validation for the policy. Resolved IP validation
    *          verifies that a connection's destination IP address is one that the Amazon Route 53 Resolver
-   *          returned in a DNS response for a domain. The response must come from a VPC that's associated
-   *          with the Route 53 Resolver DNS Firewall rule group that you specify. This checks how the
+   *          returned in a DNS response for a domain. A VPC that's associated with the Route 53 Resolver
+   *          DNS Firewall rule group that you specify must send the response. This checks how the
    *          destination IP address was obtained, instead of relying only on the domain that the client
    *          asserts in its TLS Server Name Indication (SNI) or HTTP <code>Host</code> header. For more
    *          information, see <a>Route53ResolvedIPValidation</a>.</p>
@@ -2496,568 +2599,6 @@ export interface CreateFirewallPolicyResponse {
 }
 
 /**
- * <p>This data type is used specifically for the <a>CreateProxy</a> and
- *             <a>UpdateProxy</a> APIs.</p>
- *          <p>Open port for taking HTTP or HTTPS traffic.</p>
- * @public
- */
-export interface ListenerPropertyRequest {
-  /**
-   * <p>Port for processing traffic.</p>
-   * @public
-   */
-  Port: number | undefined;
-
-  /**
-   * <p>Selection of HTTP or HTTPS traffic.</p>
-   * @public
-   */
-  Type: ListenerPropertyType | undefined;
-}
-
-/**
- * <p>This data type is used specifically for the <a>CreateProxy</a> and
- *             <a>UpdateProxy</a> APIs.</p>
- *          <p>TLS decryption on traffic to filter on attributes in the HTTP header. </p>
- * @public
- */
-export interface TlsInterceptPropertiesRequest {
-  /**
-   * <p>Private Certificate Authority (PCA) used to issue private TLS certificates so that the proxy can present PCA-signed certificates which applications trust through the same root, establishing a secure and consistent trust model for encrypted communication.</p>
-   * @public
-   */
-  PcaArn?: string | undefined;
-
-  /**
-   * <p>Specifies whether to enable or disable TLS Intercept Mode. </p>
-   * @public
-   */
-  TlsInterceptMode?: TlsInterceptMode | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateProxyRequest {
-  /**
-   * <p>The descriptive name of the proxy. You can't change the name of a proxy after you create it.</p>
-   * @public
-   */
-  ProxyName: string | undefined;
-
-  /**
-   * <p>A unique identifier for the NAT gateway to use with proxy resources.</p>
-   * @public
-   */
-  NatGatewayId: string | undefined;
-
-  /**
-   * <p>The descriptive name of the proxy configuration. You can't change the name of a proxy configuration after you create it.</p>
-   *          <p>You must specify the ARN or the name, and you can specify both. </p>
-   * @public
-   */
-  ProxyConfigurationName?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of a proxy configuration.</p>
-   *          <p>You must specify the ARN or the name, and you can specify both. </p>
-   * @public
-   */
-  ProxyConfigurationArn?: string | undefined;
-
-  /**
-   * <p>Listener properties for HTTP and HTTPS traffic.</p>
-   * @public
-   */
-  ListenerProperties?: ListenerPropertyRequest[] | undefined;
-
-  /**
-   * <p>TLS decryption on traffic to filter on attributes in the HTTP header. </p>
-   * @public
-   */
-  TlsInterceptProperties: TlsInterceptPropertiesRequest | undefined;
-
-  /**
-   * <p>The key:value pairs to associate with the resource.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-}
-
-/**
- * <p>TLS decryption on traffic to filter on attributes in the HTTP header. </p>
- * @public
- */
-export interface TlsInterceptProperties {
-  /**
-   * <p>Private Certificate Authority (PCA) used to issue private TLS certificates so that the proxy can present PCA-signed certificates which applications trust through the same root, establishing a secure and consistent trust model for encrypted communication.</p>
-   * @public
-   */
-  PcaArn?: string | undefined;
-
-  /**
-   * <p>Specifies whether to enable or disable TLS Intercept Mode. </p>
-   * @public
-   */
-  TlsInterceptMode?: TlsInterceptMode | undefined;
-}
-
-/**
- * <p>Proxy attached to a NAT gateway. </p>
- * @public
- */
-export interface Proxy {
-  /**
-   * <p>Time the Proxy was created. </p>
-   * @public
-   */
-  CreateTime?: Date | undefined;
-
-  /**
-   * <p>Time the Proxy was deleted. </p>
-   * @public
-   */
-  DeleteTime?: Date | undefined;
-
-  /**
-   * <p>Time the Proxy was updated. </p>
-   * @public
-   */
-  UpdateTime?: Date | undefined;
-
-  /**
-   * <p>Failure code for cases when the Proxy fails to attach or update. </p>
-   * @public
-   */
-  FailureCode?: string | undefined;
-
-  /**
-   * <p>Failure message for cases when the Proxy fails to attach or update. </p>
-   * @public
-   */
-  FailureMessage?: string | undefined;
-
-  /**
-   * <p>Current attachment/detachment status of the Proxy. </p>
-   * @public
-   */
-  ProxyState?: ProxyState | undefined;
-
-  /**
-   * <p>Current modification status of the Proxy. </p>
-   * @public
-   */
-  ProxyModifyState?: ProxyModifyState | undefined;
-
-  /**
-   * <p>The NAT Gateway for the proxy. </p>
-   * @public
-   */
-  NatGatewayId?: string | undefined;
-
-  /**
-   * <p>The descriptive name of the proxy configuration. You can't change the name of a proxy configuration after you create it.</p>
-   * @public
-   */
-  ProxyConfigurationName?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of a proxy configuration.</p>
-   * @public
-   */
-  ProxyConfigurationArn?: string | undefined;
-
-  /**
-   * <p>The descriptive name of the proxy. You can't change the name of a proxy after you create it.</p>
-   * @public
-   */
-  ProxyName?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of a proxy.</p>
-   * @public
-   */
-  ProxyArn?: string | undefined;
-
-  /**
-   * <p>Listener properties for HTTP and HTTPS traffic. </p>
-   * @public
-   */
-  ListenerProperties?: ListenerProperty[] | undefined;
-
-  /**
-   * <p>TLS decryption on traffic to filter on attributes in the HTTP header. </p>
-   * @public
-   */
-  TlsInterceptProperties?: TlsInterceptProperties | undefined;
-
-  /**
-   * <p>The key:value pairs to associate with the resource.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateProxyResponse {
-  /**
-   * <p>Proxy attached to a NAT gateway. </p>
-   * @public
-   */
-  Proxy?: Proxy | undefined;
-
-  /**
-   * <p>A token used for optimistic locking. Network Firewall returns a token to your requests that access the proxy. The token marks the state of the proxy resource at the time of the request. </p>
-   *          <p>To make changes to the proxy, you provide the token in your request. Network Firewall uses the token to ensure that the proxy hasn't changed since you last retrieved it. If it has changed, the operation fails with an <code>InvalidTokenException</code>. If this happens, retrieve the proxy again to get a current copy of it with a current token. Reapply your changes as needed, then try the operation again using the new token. </p>
-   * @public
-   */
-  UpdateToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateProxyConfigurationRequest {
-  /**
-   * <p>The descriptive name of the proxy configuration. You can't change the name of a proxy configuration after you create it.</p>
-   * @public
-   */
-  ProxyConfigurationName: string | undefined;
-
-  /**
-   * <p>A description of the proxy configuration. </p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>The proxy rule group name(s) to attach to the proxy configuration.</p>
-   *          <p>You must specify the ARNs or the names, and you can specify both. </p>
-   * @public
-   */
-  RuleGroupNames?: string[] | undefined;
-
-  /**
-   * <p>The proxy rule group arn(s) to attach to the proxy configuration.</p>
-   *          <p>You must specify the ARNs or the names, and you can specify both. </p>
-   * @public
-   */
-  RuleGroupArns?: string[] | undefined;
-
-  /**
-   * <p>Evaluation points in the traffic flow where rules are applied. There are three phases in a traffic where the rule match is applied. </p>
-   * @public
-   */
-  DefaultRulePhaseActions: ProxyConfigDefaultRulePhaseActionsRequest | undefined;
-
-  /**
-   * <p>The key:value pairs to associate with the resource.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateProxyConfigurationResponse {
-  /**
-   * <p>The properties that define the proxy configuration. </p>
-   * @public
-   */
-  ProxyConfiguration?: ProxyConfiguration | undefined;
-
-  /**
-   * <p>A token used for optimistic locking. Network Firewall returns a token to your requests that access the proxy configuration. The token marks the state of the proxy configuration resource at the time of the request. </p>
-   *          <p>To make changes to the proxy configuration, you provide the token in your request. Network Firewall uses the token to ensure that the proxy configuration hasn't changed since you last retrieved it. If it has changed, the operation fails with an <code>InvalidTokenException</code>. If this happens, retrieve the proxy configuration again to get a current copy of it with a current token. Reapply your changes as needed, then try the operation again using the new token. </p>
-   * @public
-   */
-  UpdateToken?: string | undefined;
-}
-
-/**
- * <p>Match criteria that specify what traffic attributes to examine.</p>
- * @public
- */
-export interface ProxyRuleCondition {
-  /**
-   * <p>Defines how to perform a match.</p>
-   * @public
-   */
-  ConditionOperator?: string | undefined;
-
-  /**
-   * <p>Defines what is to be matched.</p>
-   * @public
-   */
-  ConditionKey?: string | undefined;
-
-  /**
-   * <p>Specifes the exact value that needs to be matched against.</p>
-   * @public
-   */
-  ConditionValues?: string[] | undefined;
-}
-
-/**
- * <p>Individual rules that define match conditions and actions for application-layer traffic. Rules specify what to inspect (domains, headers, methods) and what action to take (allow, deny, alert). </p>
- * @public
- */
-export interface CreateProxyRule {
-  /**
-   * <p>The descriptive name of the proxy rule. You can't change the name of a proxy rule after you create it.</p>
-   * @public
-   */
-  ProxyRuleName?: string | undefined;
-
-  /**
-   * <p>A description of the proxy rule. </p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>Action to take. </p>
-   * @public
-   */
-  Action?: ProxyRulePhaseAction | undefined;
-
-  /**
-   * <p>Match criteria that specify what traffic attributes to examine. Conditions include operators (StringEquals, StringLike) and values to match against. </p>
-   * @public
-   */
-  Conditions?: ProxyRuleCondition[] | undefined;
-
-  /**
-   * <p>Where to insert a proxy rule in a proxy rule group. </p>
-   * @public
-   */
-  InsertPosition?: number | undefined;
-}
-
-/**
- * <p>Individual rules that define match conditions and actions for application-layer traffic. Rules specify what to inspect (domains, headers, methods) and what action to take (allow, deny, alert). </p>
- * @public
- */
-export interface ProxyRule {
-  /**
-   * <p>The descriptive name of the proxy rule. You can't change the name of a proxy rule after you create it.</p>
-   * @public
-   */
-  ProxyRuleName?: string | undefined;
-
-  /**
-   * <p>A description of the proxy rule. </p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>Action to take. </p>
-   * @public
-   */
-  Action?: ProxyRulePhaseAction | undefined;
-
-  /**
-   * <p>Match criteria that specify what traffic attributes to examine. Conditions include operators (StringEquals, StringLike) and values to match against. </p>
-   * @public
-   */
-  Conditions?: ProxyRuleCondition[] | undefined;
-}
-
-/**
- * <p>Evaluation points in the traffic flow where rules are applied. There are three phases in a traffic where the rule match is applied. </p>
- * @public
- */
-export interface ProxyRulesByRequestPhase {
-  /**
-   * <p>Before domain resolution. </p>
-   * @public
-   */
-  PreDNS?: ProxyRule[] | undefined;
-
-  /**
-   * <p>After DNS, before request.</p>
-   * @public
-   */
-  PreREQUEST?: ProxyRule[] | undefined;
-
-  /**
-   * <p>After receiving response.</p>
-   * @public
-   */
-  PostRESPONSE?: ProxyRule[] | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateProxyRuleGroupRequest {
-  /**
-   * <p>The descriptive name of the proxy rule group. You can't change the name of a proxy rule group after you create it.</p>
-   * @public
-   */
-  ProxyRuleGroupName: string | undefined;
-
-  /**
-   * <p>A description of the proxy rule group. </p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>Individual rules that define match conditions and actions for application-layer traffic. Rules specify what to inspect (domains, headers, methods) and what action to take (allow, deny, alert). </p>
-   * @public
-   */
-  Rules?: ProxyRulesByRequestPhase | undefined;
-
-  /**
-   * <p>The key:value pairs to associate with the resource.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-}
-
-/**
- * <p>Collections of related proxy filtering rules. Rule groups help you manage and reuse sets of rules across multiple proxy configurations. </p>
- * @public
- */
-export interface ProxyRuleGroup {
-  /**
-   * <p>The descriptive name of the proxy rule group. You can't change the name of a proxy rule group after you create it.</p>
-   * @public
-   */
-  ProxyRuleGroupName?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of a proxy rule group.</p>
-   * @public
-   */
-  ProxyRuleGroupArn?: string | undefined;
-
-  /**
-   * <p>Time the Proxy Rule Group was created. </p>
-   * @public
-   */
-  CreateTime?: Date | undefined;
-
-  /**
-   * <p>Time the Proxy Rule Group was deleted. </p>
-   * @public
-   */
-  DeleteTime?: Date | undefined;
-
-  /**
-   * <p>Individual rules that define match conditions and actions for application-layer traffic. Rules specify what to inspect (domains, headers, methods) and what action to take (allow, deny, alert). </p>
-   * @public
-   */
-  Rules?: ProxyRulesByRequestPhase | undefined;
-
-  /**
-   * <p>A description of the proxy rule group. </p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>The key:value pairs to associate with the resource.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateProxyRuleGroupResponse {
-  /**
-   * <p>The properties that define the proxy rule group. </p>
-   * @public
-   */
-  ProxyRuleGroup?: ProxyRuleGroup | undefined;
-
-  /**
-   * <p>A token used for optimistic locking. Network Firewall returns a token to your requests that access the proxy rule group. The token marks the state of the proxy rule group resource at the time of the request. </p>
-   *          <p>To make changes to the proxy rule group, you provide the token in your request. Network Firewall uses the token to ensure that the proxy rule group hasn't changed since you last retrieved it. If it has changed, the operation fails with an <code>InvalidTokenException</code>. If this happens, retrieve the proxy rule group again to get a current copy of it with a current token. Reapply your changes as needed, then try the operation again using the new token. </p>
-   * @public
-   */
-  UpdateToken?: string | undefined;
-}
-
-/**
- * <p>Evaluation points in the traffic flow where rules are applied. There are three phases in a traffic where the rule match is applied. </p>
- *          <p>This data type is used specifically for the <a>CreateProxyRules</a> API.</p>
- *          <p>Pre-DNS - before domain resolution.</p>
- *          <p>Pre-Request - after DNS, before request.</p>
- *          <p>Post-Response - after receiving response.</p>
- * @public
- */
-export interface CreateProxyRulesByRequestPhase {
-  /**
-   * <p>Before domain resolution. </p>
-   * @public
-   */
-  PreDNS?: CreateProxyRule[] | undefined;
-
-  /**
-   * <p>After DNS, before request.</p>
-   * @public
-   */
-  PreREQUEST?: CreateProxyRule[] | undefined;
-
-  /**
-   * <p>After receiving response.</p>
-   * @public
-   */
-  PostRESPONSE?: CreateProxyRule[] | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateProxyRulesRequest {
-  /**
-   * <p>The Amazon Resource Name (ARN) of a proxy rule group.</p>
-   *          <p>You must specify the ARN or the name, and you can specify both. </p>
-   * @public
-   */
-  ProxyRuleGroupArn?: string | undefined;
-
-  /**
-   * <p>The descriptive name of the proxy rule group. You can't change the name of a proxy rule group after you create it.</p>
-   *          <p>You must specify the ARN or the name, and you can specify both. </p>
-   * @public
-   */
-  ProxyRuleGroupName?: string | undefined;
-
-  /**
-   * <p>Individual rules that define match conditions and actions for application-layer traffic. Rules specify what to inspect (domains, headers, methods) and what action to take (allow, deny, alert). </p>
-   * @public
-   */
-  Rules: CreateProxyRulesByRequestPhase | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateProxyRulesResponse {
-  /**
-   * <p>The properties that define the proxy rule group with the newly created proxy rule(s). </p>
-   * @public
-   */
-  ProxyRuleGroup?: ProxyRuleGroup | undefined;
-
-  /**
-   * <p>A token used for optimistic locking. Network Firewall returns a token to your requests that access the proxy rule. The token marks the state of the proxy rule resource at the time of the request. </p>
-   *          <p>To make changes to the proxy rule, you provide the token in your request. Network Firewall uses the token to ensure that the proxy rule hasn't changed since you last retrieved it. If it has changed, the operation fails with an <code>InvalidTokenException</code>. If this happens, retrieve the proxy rule again to get a current copy of it with a current token. Reapply your changes as needed, then try the operation again using the new token. </p>
-   * @public
-   */
-  UpdateToken?: string | undefined;
-}
-
-/**
  * <p>Configures one or more IP set references for a Suricata-compatible rule group. This is used in <a>CreateRuleGroup</a> or <a>UpdateRuleGroup</a>. An IP set reference is a rule variable that references resources that you create and manage in another Amazon Web Services service, such as an Amazon VPC prefix list. Network Firewall IP set references enable you to dynamically update the contents of your rules. When you create, update, or delete the resource you are referencing in your rule, Network Firewall automatically updates the rule's content with the changes. For more information about IP set references in Network Firewall, see <a href="https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-ip-set-references">Using IP set references</a> in the <i>Network Firewall Developer Guide</i>.</p>
  *          <p>
  *         Network Firewall currently supports <a href="https://docs.aws.amazon.com/vpc/latest/userguide/managed-prefix-lists.html">Amazon VPC prefix lists</a> and <a href="https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-ip-set-references.html#rule-groups-referencing-resource-groups">resource groups</a> in IP set references.
@@ -3082,6 +2623,168 @@ export interface ReferenceSets {
    * @public
    */
   IPSetReferences?: Record<string, IPSetReference> | undefined;
+}
+
+/**
+ * <p>Metadata for a single firewall engine rule. Use it to disable a rule without removing it and to attach a description. When you describe a rule group in <code>RULES_STRING</code> format, Network Firewall renders a disabled rule and its description as <code>#</code> comment lines above the rule.</p>
+ * @public
+ */
+export interface RuleMetadata {
+  /**
+   * <p>Specifies whether the rule is active. The default is <code>TRUE</code>. When you set this to <code>FALSE</code>, Network Firewall keeps the rule in the rule group but doesn't evaluate it against traffic and doesn't count it toward the rule group's consumed capacity.</p>
+   * @public
+   */
+  RuleEnabled?: boolean | undefined;
+
+  /**
+   * <p>A description of the rule, up to 512 characters. The description can span multiple lines. A description line can't itself look like a firewall rule; to disable a rule, set <code>RuleEnabled</code> to <code>FALSE</code> instead.</p>
+   * @public
+   */
+  RuleDescription?: string | undefined;
+}
+
+/**
+ * <p>Additional settings for a stateful rule. This is part of the <a>StatefulRule</a> configuration.</p>
+ * @public
+ */
+export interface RuleOption {
+  /**
+   * <p>The keyword for the Suricata compatible rule option. You must include a <code>sid</code> (signature ID), and can optionally include other keywords. For information about Suricata compatible keywords, see <a href="https://suricata.readthedocs.io/en/suricata-8.0.3/rules/intro.html#rule-options">Rule options</a> in the Suricata documentation.</p>
+   * @public
+   */
+  Keyword: string | undefined;
+
+  /**
+   * <p>The settings of the Suricata compatible rule option. Rule options have zero or more setting values, and the number of possible and required settings depends on the <code>Keyword</code>. For more information about the settings for specific options, see <a href="https://suricata.readthedocs.io/en/suricata-8.0.3/rules/intro.html#rule-options">Rule options</a>.</p>
+   * @public
+   */
+  Settings?: string[] | undefined;
+}
+
+/**
+ * <p>A single structured firewall engine rule, for use in a firewall engine rule group or as an embedded rule in a Next Generation policy. A firewall rule accepts, drops, or rejects traffic at a connection-state hook. For more information about authoring firewall engine rules, see <a href="https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-v2.html">Rule groups for a firewall using a Next Generation policy</a> in the <i>Network Firewall Developer Guide</i>.</p>
+ * @public
+ */
+export interface FirewallRule {
+  /**
+   * <p>The action that the firewall engine takes on traffic that matches the rule. The firewall engine supports the following actions:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>ACCEPT</code> - Allow the traffic.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DROP</code> - Block the traffic and discontinue inspection.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>REJECT</code> - Block the traffic and send a TCP reset packet back to the client.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>REJECT_DST</code> - Block the traffic and send a TCP reset packet to the destination.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>REJECT_BOTH</code> - Block the traffic and send a TCP reset packet to both the client and the destination.</p>
+   *             </li>
+   *          </ul>
+   *          <p>You combine the action with an action scope, for example <code>accept:flow</code>. To send accepted traffic straight to its destination and skip the IPS engine, pair an accept action with the <code>BypassIPSEnabled</code> setting. For more information, see <a href="https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-v2.html">Rule groups for a firewall using a Next Generation policy</a> in the <i>Network Firewall Developer Guide</i>.</p>
+   * @public
+   */
+  Action: FirewallRuleAction | undefined;
+
+  /**
+   * <p>The scope that controls how much of the matched traffic the action applies to. The valid scopes depend on the action: <code>ACCEPT</code> supports all four scopes, and <code>DROP</code>, <code>REJECT</code>, <code>REJECT_DST</code>, and <code>REJECT_BOTH</code> support only <code>PACKET</code> and <code>FLOW</code>.</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>PACKET</code> - The current packet only.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>HOOK</code> - The current hook only. The firewall engine evaluates the connection again at the next hook.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>TX</code> - The current transaction. The firewall engine continues to evaluate later transactions on the connection.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FLOW</code> - The entire connection. For an accept action, the connection skips the firewall engine's remaining hooks and advances to the IPS engine.</p>
+   *             </li>
+   *          </ul>
+   *          <p>In a Suricata-compatible rule string, you write the scope in lowercase, for example <code>accept:flow</code>.</p>
+   * @public
+   */
+  ActionScope: ActionScope | undefined;
+
+  /**
+   * <p>The connection-state hook at which the firewall engine evaluates the rule. The hook encodes both the protocol and the connection state, for example a TCP hook or a TLS <code>client_hello</code> hook. For the hooks that the firewall engine supports and how they map to the connection lifecycle, see <a href="https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-v2.html">Rule groups for a firewall using a Next Generation policy</a> in the <i>Network Firewall Developer Guide</i> and the <a href="https://suricata.readthedocs.io/en/suricata-8.0.3/firewall/firewall-design.html">Suricata firewall mode documentation</a>.</p>
+   * @public
+   */
+  Hook: HookKey | undefined;
+
+  /**
+   * <p>The protocol of the rule's hook. The protocol is derived from the hook and must match the hook's protocol prefix. Network Firewall rejects a rule whose protocol doesn't match its hook.</p>
+   * @public
+   */
+  Protocol: FirewallRuleProtocol | undefined;
+
+  /**
+   * <p>The source IP addresses and address ranges to inspect for, in CIDR notation. A firewall rule always compiles to a forward-direction rule, so you express inbound compared to outbound traffic through the source and destination addresses.</p>
+   * @public
+   */
+  SourceIPs?: string | undefined;
+
+  /**
+   * <p>The destination IP addresses and address ranges to inspect for, in CIDR notation. A firewall rule always compiles to a forward-direction rule, so you express inbound compared to outbound traffic through the source and destination addresses.</p>
+   * @public
+   */
+  DestIPs?: string | undefined;
+
+  /**
+   * <p>The source ports to inspect for.</p>
+   * @public
+   */
+  SourcePorts?: string | undefined;
+
+  /**
+   * <p>The destination ports to inspect for.</p>
+   * @public
+   */
+  DestPorts?: string | undefined;
+
+  /**
+   * <p>Additional options for the rule. These are the Suricata <code>RuleOptions</code> settings, such as the signature ID (<code>sid</code>) and match keywords.</p>
+   * @public
+   */
+  RuleOptions?: RuleOption[] | undefined;
+
+  /**
+   * <p>Whether Network Firewall automatically accepts the earlier application-layer hooks that a connection must pass to reach this rule's hook. Because the firewall engine is drop by default, accepting prior hooks lets you author a single rule for the hook you care about, instead of also authoring a rule for each earlier hook. This setting accepts the earlier application-layer hooks only; it doesn't accept the TCP layer. For more information, see <a href="https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-v2.html">Rule groups for a firewall using a Next Generation policy</a> in the <i>Network Firewall Developer Guide</i>.</p>
+   * @public
+   */
+  AcceptPriorHooks?: boolean | undefined;
+
+  /**
+   * <p>Specifies whether the rule also generates an alert log for the traffic that it matches. Turning on alerting adds a secondary alert action to the rule, so that Network Firewall logs the match in addition to taking the rule's primary action.</p>
+   * @public
+   */
+  AlertEnabled?: boolean | undefined;
+
+  /**
+   * <p>Specifies whether an accepted connection bypasses the IPS engine. By default, traffic that the firewall engine accepts advances to the IPS engine for threat inspection. When you turn on this setting for an accept rule, the accepted traffic goes straight to its destination without IPS inspection. You can set the bypass only on accept rules, and it uses the same scope as the rule's accept action; only the <code>flow</code> and <code>packet</code> scopes support a bypass. For more information, see <a href="https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-v2.html">Rule groups for a firewall using a Next Generation policy</a> in the <i>Network Firewall Developer Guide</i>.</p>
+   * @public
+   */
+  BypassIPSEnabled?: boolean | undefined;
+
+  /**
+   * <p>Optional metadata for the rule: whether the rule is enabled and a description. Metadata doesn't change how the rule matches or acts on traffic.</p>
+   * @public
+   */
+  RuleMetadata?: RuleMetadata | undefined;
 }
 
 /**
@@ -3123,11 +2826,11 @@ export interface RulesSourceList {
    *             </li>
    *          </ul>
    *          <p>
-   *             <code>AWS_ROUTE_53_RESOLVED_DOMAIN</code> matches on how the destination IP address was resolved, rather than on the domain that the client asserts in its TLS SNI or HTTP <code>Host</code> header. This target type takes effect when you configure resolved IP validation on the firewall policy. For more information, see <a>Route53ResolvedIPValidation</a>.</p>
+   *             <code>AWS_ROUTE_53_RESOLVED_DOMAIN</code> matches on how the destination IP address was resolved, rather than on the domain that the client asserts in its TLS SNI or HTTP <code>Host</code> header. This target type takes effect when you configure resolved IP validation on the firewall policy. For more information, see the <code>Route53ResolvedIPValidation</code> firewall policy setting.</p>
    *          <p>Whether you include <code>AWS_ROUTE_53_RESOLVED_DOMAIN</code> changes what the generated rules match, together with <code>GeneratedRulesType</code>:</p>
    *          <ul>
    *             <li>
-   *                <p>Combining <code>AWS_ROUTE_53_RESOLVED_DOMAIN</code> with <code>TLS_SNI</code> or <code>HTTP_HOST</code> in an <code>ALLOWLIST</code> requires both conditions to match. The SNI or <code>Host</code> header must match the domain, <b>and</b> the Route 53 Resolver must have resolved the destination IP address for that domain. Network Firewall allows traffic only in that case. Traffic that matches one condition, such as a spoofed <code>Host</code> header sent to an unresolved IP address, is not allowed.</p>
+   *                <p>In an <code>ALLOWLIST</code>, combining <code>AWS_ROUTE_53_RESOLVED_DOMAIN</code> with <code>TLS_SNI</code> or <code>HTTP_HOST</code> requires both conditions to match: the SNI or <code>Host</code> header matches the domain, <b>and</b> the Route 53 Resolver resolved the destination IP address for that domain. Network Firewall allows the traffic only when both conditions match, so it blocks traffic that matches just one—for example, a spoofed <code>Host</code> header sent to an unresolved IP address.</p>
    *             </li>
    *             <li>
    *                <p>In a <code>DENYLIST</code>, or when <code>AWS_ROUTE_53_RESOLVED_DOMAIN</code> is the only target type, Network Firewall evaluates each condition independently: a match on either the domain (SNI or <code>Host</code>) or the resolved destination IP address triggers the rule.</p>
@@ -3150,6 +2853,441 @@ export interface RulesSourceList {
    * @public
    */
   GeneratedRulesType: GeneratedRulesType | undefined;
+}
+
+/**
+ * <p>The source of the rules for a firewall engine rule group. You provide the rules as a single Suricata-compatible rule string, as a list of structured firewall rules, or as a list of domain names to generate rules from.</p>
+ * @public
+ */
+export interface FirewallRulesSource {
+  /**
+   * <p>Firewall engine rules, provided as a single Suricata-compatible rule string in firewall mode. Use this to provide rules that you've already written in the Suricata firewall-mode format. For the rule format, see <a href="https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-v2.html">Rule groups for a firewall using a Next Generation policy</a> in the <i>Network Firewall Developer Guide</i>.</p>
+   * @public
+   */
+  RulesString?: string | undefined;
+
+  /**
+   * <p>An array of individual firewall engine rules, provided as structured rules rather than as a rule string.</p>
+   * @public
+   */
+  FirewallRules?: FirewallRule[] | undefined;
+
+  /**
+   * <p>Stateful inspection criteria for a domain list, specified as the list of domain names that Network Firewall generates firewall engine rules from.</p>
+   * @public
+   */
+  RulesSourceList?: RulesSourceList | undefined;
+}
+
+/**
+ * <p>A set of port ranges for use in the rules in a rule group. </p>
+ * @public
+ */
+export interface PortSet {
+  /**
+   * <p>The set of port ranges.
+   *       </p>
+   * @public
+   */
+  Definition?: string[] | undefined;
+}
+
+/**
+ * <p>Settings that are available for use in the rules in the <a>RuleGroup</a>
+ *          where this is defined. See <a>CreateRuleGroup</a> or <a>UpdateRuleGroup</a> for usage.</p>
+ * @public
+ */
+export interface RuleVariables {
+  /**
+   * <p>A list of IP addresses and address ranges, in CIDR notation. </p>
+   * @public
+   */
+  IPSets?: Record<string, IPSet> | undefined;
+
+  /**
+   * <p>A list of port ranges. </p>
+   * @public
+   */
+  PortSets?: Record<string, PortSet> | undefined;
+
+  /**
+   * <p>A list of context sets. Each context set lists resources from the context store that is associated with the firewall. </p>
+   * @public
+   */
+  ContextSets?: Record<string, ContextSet> | undefined;
+}
+
+/**
+ * <p>The object that defines a firewall engine rule group, for use in a Next Generation policy. A firewall engine rule group provides access-control rules that the firewall engine evaluates at connection-state hooks. You provide the rules as a Suricata-compatible rule string, as structured firewall rules, or generated from a list of domain names. For more information, see <a href="https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-v2.html">Rule groups for a firewall using a Next Generation policy</a> in the <i>Network Firewall Developer Guide</i>.</p>
+ * @public
+ */
+export interface FirewallRuleGroup {
+  /**
+   * <p>The stateful inspection criteria for the firewall engine rule group.</p>
+   * @public
+   */
+  RulesSource: FirewallRulesSource | undefined;
+
+  /**
+   * <p>Settings that are available for use in the rules in the firewall engine rule group, such as IP set and port variables that the rules reference.</p>
+   * @public
+   */
+  RuleVariables?: RuleVariables | undefined;
+
+  /**
+   * <p>The list of a rule group's reference sets. Firewall engine rule groups don't support IP set references (reference sets); this setting applies to IPS engine rule groups. To use CIDR ranges in firewall engine rules, use rule variables instead.</p>
+   * @public
+   */
+  ReferenceSets?: ReferenceSets | undefined;
+}
+
+/**
+ * <p>A single entry in the firewall section of a Next Generation policy. An entry either references an existing firewall engine rule group by ARN or embeds a rule group directly in the policy, and it carries the priority that sets the rule group's evaluation order within the firewall section.</p>
+ * @public
+ */
+export interface FirewallRuleGroupEntry {
+  /**
+   * <p>The priority of the rule group entry within the firewall section. Network Firewall evaluates the firewall section's entries in order of increasing priority value. Each entry in the firewall section must have a unique priority.</p>
+   * @public
+   */
+  Priority?: number | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of an existing firewall engine rule group to reference in this entry. Provide either <code>ResourceArn</code> to reference an existing rule group or <code>InlineRuleGroup</code> to embed a rule group in the policy.</p>
+   * @public
+   */
+  ResourceArn?: string | undefined;
+
+  /**
+   * <p>A firewall engine rule group defined directly in the policy, instead of referenced by ARN. Provide either <code>InlineRuleGroup</code> to embed a rule group or <code>ResourceArn</code> to reference an existing rule group. An embedded rule group can't use a domain list rules source; to filter on a domain list, reference a standalone rule group by ARN instead.</p>
+   * @public
+   */
+  InlineRuleGroup?: FirewallRuleGroup | undefined;
+}
+
+/**
+ * <p>The source of the rules for an IPS engine rule group.</p>
+ * @public
+ */
+export interface IpsRulesSource {
+  /**
+   * <p>IPS engine rules, provided as a single Suricata-compatible rule string. For the rule format, see <a href="https://suricata.readthedocs.io/en/suricata-8.0.3/rules/intro.html">Rules Format</a> on the Suricata website.</p>
+   * @public
+   */
+  RulesString?: string | undefined;
+}
+
+/**
+ * <p>The object that defines an IPS engine rule group, for use in a Next Generation policy. An IPS engine rule group provides threat-detection rules that the IPS engine evaluates in the context of the traffic flow. You provide the rules as a Suricata-compatible rule string. For more information, see <a href="https://docs.aws.amazon.com/network-firewall/latest/developerguide/rule-groups-v2.html">Rule groups for a firewall using a Next Generation policy</a> in the <i>Network Firewall Developer Guide</i>.</p>
+ * @public
+ */
+export interface IpsRuleGroup {
+  /**
+   * <p>The stateful inspection criteria for the IPS engine rule group.</p>
+   * @public
+   */
+  RulesSource: IpsRulesSource | undefined;
+
+  /**
+   * <p>Settings that are available for use in the rules in the IPS engine rule group.</p>
+   * @public
+   */
+  RuleVariables?: RuleVariables | undefined;
+
+  /**
+   * <p>The list of a rule group's reference sets.</p>
+   * @public
+   */
+  ReferenceSets?: ReferenceSets | undefined;
+}
+
+/**
+ * <p>The setting that allows the policy owner to change the behavior of an IPS engine rule group within a Next Generation policy.</p>
+ * @public
+ */
+export interface IpsRuleGroupOverride {
+  /**
+   * <p>The action that changes the rule group from <code>DROP</code> to <code>ALERT</code>. This only applies to managed rule groups.</p>
+   * @public
+   */
+  Action?: OverrideAction | undefined;
+}
+
+/**
+ * <p>A single entry in the IPS section of a Next Generation policy. An entry either references an existing IPS engine rule group by ARN or embeds a rule group directly in the policy. IPS section entries don't use a priority.</p>
+ * @public
+ */
+export interface IpsRuleGroupEntry {
+  /**
+   * <p>The Amazon Resource Name (ARN) of an existing IPS engine rule group to reference in this entry. Provide either <code>ResourceArn</code> to reference an existing rule group or <code>InlineRuleGroup</code> to embed a rule group in the policy.</p>
+   * @public
+   */
+  ResourceArn?: string | undefined;
+
+  /**
+   * <p>An IPS engine rule group defined directly in the policy, instead of referenced by ARN. Provide either <code>InlineRuleGroup</code> to embed a rule group or <code>ResourceArn</code> to reference an existing rule group.</p>
+   * @public
+   */
+  InlineRuleGroup?: IpsRuleGroup | undefined;
+
+  /**
+   * <p>The setting that allows the policy owner to change the behavior of the IPS engine rule group within this policy, such as changing a managed rule group's action from <code>DROP</code> to <code>ALERT</code>.</p>
+   * @public
+   */
+  Override?: IpsRuleGroupOverride | undefined;
+}
+
+/**
+ * <p>Configuration settings for the handling of stateful traffic in a Next Generation policy.</p>
+ * @public
+ */
+export interface StatefulEngineOptionsV2 {
+  /**
+   * <p>How Network Firewall handles traffic on a network connection that breaks midstream. A Next Generation policy supports <code>DROP</code> and <code>REJECT</code>. For more information, see <a href="https://docs.aws.amazon.com/network-firewall/latest/developerguide/stream-exception-policy.html">Stream exception policy options in your firewall policy</a> in the <i>Network Firewall Developer Guide</i>.</p>
+   * @public
+   */
+  StreamExceptionPolicy?: StreamExceptionPolicyV2 | undefined;
+
+  /**
+   * <p>The amount of time that can pass without any traffic sent through the firewall before the firewall determines that the connection is idle.</p>
+   * @public
+   */
+  FlowTimeouts?: FlowTimeouts | undefined;
+}
+
+/**
+ * <p>The object that defines a Next Generation policy. This, along with the <a>FirewallPolicyV2Response</a>, define the policy.</p>
+ *          <p>A Next Generation policy defines how the firewall engine and IPS engine inspect and control your VPC network traffic. You define the policy as a firewall section and an IPS section, each a collection of rule groups, along with policy-wide settings such as the policy mode and default actions. For more information, see <a href="https://docs.aws.amazon.com/network-firewall/latest/developerguide/firewall-policies-v2.html">Next Generation policies</a> in the <i>Network Firewall Developer Guide</i>.</p>
+ * @public
+ */
+export interface FirewallPolicyV2 {
+  /**
+   * <p>The firewall section of the policy—the rule groups that the firewall engine evaluates. Each entry references an existing firewall engine rule group or embeds a rule group directly in the policy, and each entry has a unique priority that sets its evaluation order within the section.</p>
+   * @public
+   */
+  FirewallRuleGroupEntries?: FirewallRuleGroupEntry[] | undefined;
+
+  /**
+   * <p>The IPS section of the policy—the rule groups that the IPS engine evaluates. Each entry references an existing IPS engine rule group or embeds a rule group directly in the policy. IPS section entries don't use a priority.</p>
+   * @public
+   */
+  IpsRuleGroupEntries?: IpsRuleGroupEntry[] | undefined;
+
+  /**
+   * <p>Indicates whether the policy's engines enforce their verdicts or only report them. In <code>ENFORCE</code> mode, the firewall engine and IPS engine apply their verdicts to traffic. In <code>MONITOR</code> mode, the engines evaluate traffic and generate logs and metrics, but don't block traffic, so you can observe how a policy would behave before you enforce it. For more information, see <a href="https://docs.aws.amazon.com/network-firewall/latest/developerguide/firewall-policies-v2.html">Next Generation policies</a> in the <i>Network Firewall Developer Guide</i>.</p>
+   * @public
+   */
+  PolicyMode?: PolicyMode | undefined;
+
+  /**
+   * <p>The action that the firewall engine takes on traffic that doesn't match any firewall engine rule at a hook. The firewall engine is drop by default. You can set the default action to one of the following:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>DROP</code> - Block the traffic.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ACCEPT</code> - Allow the traffic.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>REJECT</code> - Block the traffic and send a TCP reset packet back to the client.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ALERT</code> - Allow the traffic and generate an alert log for the traffic that reaches the default action at every hook. This is distinct from setting the policy mode to <code>MONITOR</code>.</p>
+   *             </li>
+   *          </ul>
+   *          <p>For more information, see <a href="https://docs.aws.amazon.com/network-firewall/latest/developerguide/firewall-policies-v2.html">Next Generation policies</a> in the <i>Network Firewall Developer Guide</i>.</p>
+   * @public
+   */
+  FirewallDefaultAction?: PolicyDefaultAction | undefined;
+
+  /**
+   * <p>Additional options governing how the engines handle stateful traffic, such as the stream exception policy and flow timeouts.</p>
+   * @public
+   */
+  StatefulEngineOptions?: StatefulEngineOptionsV2 | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the TLS inspection configuration to use to decrypt traffic for inspection. Next Generation policies support session holding only. For more information, see <a href="https://docs.aws.amazon.com/network-firewall/latest/developerguide/tls-inspection.html">Inspecting SSL/TLS traffic with TLS inspection configurations</a> in the <i>Network Firewall Developer Guide</i>.</p>
+   * @public
+   */
+  TLSInspectionConfigurationArn?: string | undefined;
+
+  /**
+   * <p>Contains variables that you can use to override default Suricata settings in your Next Generation policy.</p>
+   * @public
+   */
+  PolicyVariables?: PolicyVariables | undefined;
+
+  /**
+   * <p>The settings that enable resolved IP validation for the Next Generation policy.
+   *          Resolved IP validation verifies that a connection's destination IP address is one that the
+   *          Amazon Route 53 Resolver returned in a DNS response for a domain. A VPC that's associated with
+   *          the Route 53 Resolver DNS Firewall rule group that you specify must send the response.
+   *          This checks how the destination IP address was obtained, instead of relying only on the
+   *          domain that the client asserts in its TLS Server Name Indication (SNI) or HTTP
+   *          <code>Host</code> header. For more information, see
+   *          <a>Route53ResolvedIPValidation</a>.</p>
+   * @public
+   */
+  Route53ResolvedIPValidation?: Route53ResolvedIPValidation | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateFirewallPolicyV2Request {
+  /**
+   * <p>The descriptive name of the Next Generation policy. You can't change the name of a firewall policy after you create it.</p>
+   * @public
+   */
+  FirewallPolicyV2Name: string | undefined;
+
+  /**
+   * <p>The rule groups and other settings that define the Next Generation policy.</p>
+   * @public
+   */
+  FirewallPolicyV2: FirewallPolicyV2 | undefined;
+
+  /**
+   * <p>A description of the firewall policy.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The key:value pairs to associate with the resource.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+
+  /**
+   * <p>Indicates whether you want Network Firewall to just check the validity of the request, rather than run the request. </p>
+   *          <p>If set to <code>TRUE</code>, Network Firewall checks whether the request can run successfully,
+   *          but doesn't actually make the requested changes. The call returns the value that the request would return if you ran it with
+   *          dry run set to <code>FALSE</code>, but doesn't make additions or changes to your resources. This option allows you to make sure that you have
+   *          the required permissions to run the request and that your request parameters are valid. </p>
+   *          <p>If set to <code>FALSE</code>, Network Firewall makes the requested changes to your resources. </p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>A complex type that contains settings for encryption of your firewall policy resources.</p>
+   * @public
+   */
+  EncryptionConfiguration?: EncryptionConfiguration | undefined;
+}
+
+/**
+ * <p>The high-level properties of a Next Generation policy. This includes the policy's identity, status, consumed capacity, and association count. Network Firewall returns this object in response to the Next Generation policy operations. To retrieve the policy's rule groups and settings, use the <code>FirewallPolicyV2</code> object.</p>
+ * @public
+ */
+export interface FirewallPolicyV2Response {
+  /**
+   * <p>The descriptive name of the Next Generation policy. You can't change the name of a firewall policy after you create it.</p>
+   * @public
+   */
+  FirewallPolicyV2Name: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Next Generation policy.</p>
+   * @public
+   */
+  FirewallPolicyV2Arn: string | undefined;
+
+  /**
+   * <p>The unique identifier of the Next Generation policy. Network Firewall assigns this identifier when you create the policy.</p>
+   * @public
+   */
+  FirewallPolicyV2Id: string | undefined;
+
+  /**
+   * <p>A description of the Next Generation policy.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The current status of the Next Generation policy. A policy must be in the <code>ACTIVE</code> state before you can use it in a firewall.</p>
+   * @public
+   */
+  FirewallPolicyV2Status?: ResourceStatus | undefined;
+
+  /**
+   * <p>Additional information about the current status of the Next Generation policy.</p>
+   * @public
+   */
+  StatusMessage?: string | undefined;
+
+  /**
+   * <p>The key-value tag pairs that are associated with the Next Generation policy.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+
+  /**
+   * <p>The number of firewall engine rule capacity units that the policy's firewall section currently consumes.</p>
+   * @public
+   */
+  ConsumedFirewallRuleCapacity?: number | undefined;
+
+  /**
+   * <p>The number of IPS engine rule capacity units that the policy's IPS section currently consumes.</p>
+   * @public
+   */
+  ConsumedIpsRuleCapacity?: number | undefined;
+
+  /**
+   * <p>The number of IPS domain list capacity units that the policy's IPS section currently consumes.</p>
+   * @public
+   */
+  ConsumedIpsDomainCapacity?: number | undefined;
+
+  /**
+   * <p>The number of firewalls that are associated with the Next Generation policy.</p>
+   * @public
+   */
+  NumberOfAssociations?: number | undefined;
+
+  /**
+   * <p>A complex type that contains the Amazon Web Services KMS encryption configuration settings for your Next Generation policy.</p>
+   * @public
+   */
+  EncryptionConfiguration?: EncryptionConfiguration | undefined;
+
+  /**
+   * <p>Any configuration errors that apply to the Next Generation policy. Network Firewall detects these errors asynchronously, after you create or update the policy, so an error can appear after the request that caused it has already succeeded. Each entry describes the problem and how to resolve it, and Network Firewall clears it automatically after you resolve the problem.</p>
+   * @public
+   */
+  Errors?: FirewallPolicyError[] | undefined;
+
+  /**
+   * <p>The last time that the Next Generation policy was changed.</p>
+   * @public
+   */
+  LastModifiedTime?: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateFirewallPolicyV2Response {
+  /**
+   * <p>A token used for optimistic locking. Network Firewall returns a token to your requests that access the firewall policy. The token marks the state of the policy resource at the time of the request. </p>
+   *          <p>To make changes to the policy, you provide the token in your request. Network Firewall uses the token to ensure that the policy hasn't changed since you last retrieved it. If it has changed, the operation fails with an <code>InvalidTokenException</code>. If this happens, retrieve the firewall policy again to get a current copy of it with current token. Reapply your changes as needed, then try the operation again using the new token. </p>
+   * @public
+   */
+  UpdateToken: string | undefined;
+
+  /**
+   * <p>The high-level properties of the Next Generation policy. This, along with the <a>FirewallPolicyV2</a>, define the policy. You can retrieve all objects for a Next Generation policy by calling <a>DescribeFirewallPolicyV2</a>.</p>
+   * @public
+   */
+  FirewallPolicyV2Response: FirewallPolicyV2Response | undefined;
 }
 
 /**
@@ -3242,28 +3380,10 @@ export interface Header {
 }
 
 /**
- * <p>Additional settings for a stateful rule. This is part of the <a>StatefulRule</a> configuration.</p>
- * @public
- */
-export interface RuleOption {
-  /**
-   * <p>The keyword for the Suricata compatible rule option. You must include a <code>sid</code> (signature ID), and can optionally include other keywords. For information about Suricata compatible keywords, see <a href="https://suricata.readthedocs.io/en/suricata-8.0.3/rules/intro.html#rule-options">Rule options</a> in the Suricata documentation.</p>
-   * @public
-   */
-  Keyword: string | undefined;
-
-  /**
-   * <p>The settings of the Suricata compatible rule option. Rule options have zero or more setting values, and the number of possible and required settings depends on the <code>Keyword</code>. For more information about the settings for specific options, see <a href="https://suricata.readthedocs.io/en/suricata-8.0.3/rules/intro.html#rule-options">Rule options</a>.</p>
-   * @public
-   */
-  Settings?: string[] | undefined;
-}
-
-/**
  * <p>A single Suricata rules specification, for use in a stateful rule group.
  *        Use this option to specify a simple Suricata rule with protocol, source and destination, ports, direction, and rule options.
  *        For information about the Suricata <code>Rules</code> format, see
- *                                         <a href="https://suricata.readthedocs.io/en/suricata-8.0.3/rules/intro.html">Rules Format</a>. </p>
+ *                                         <a href="https://suricata.readthedocs.io/en/suricata-8.0.3/rules/intro.html">Rules Format</a> on the Suricata website. </p>
  * @public
  */
 export interface StatefulRule {
@@ -3556,7 +3676,7 @@ export interface RulesSource {
    * <p>An array of individual stateful rules inspection criteria to be used together in a stateful rule group.
    *        Use this option to specify simple Suricata rules with protocol, source and destination, ports, direction, and rule options.
    *        For information about the Suricata <code>Rules</code> format, see
-   *                                         <a href="https://suricata.readthedocs.io/en/suricata-8.0.3/rules/intro.html">Rules Format</a>. </p>
+   *                                         <a href="https://suricata.readthedocs.io/en/suricata-8.0.3/rules/intro.html">Rules Format</a> on the Suricata website. </p>
    * @public
    */
   StatefulRules?: StatefulRule[] | undefined;
@@ -3566,38 +3686,6 @@ export interface RulesSource {
    * @public
    */
   StatelessRulesAndCustomActions?: StatelessRulesAndCustomActions | undefined;
-}
-
-/**
- * <p>A set of port ranges for use in the rules in a rule group. </p>
- * @public
- */
-export interface PortSet {
-  /**
-   * <p>The set of port ranges.
-   *       </p>
-   * @public
-   */
-  Definition?: string[] | undefined;
-}
-
-/**
- * <p>Settings that are available for use in the rules in the <a>RuleGroup</a>
- *          where this is defined. See <a>CreateRuleGroup</a> or <a>UpdateRuleGroup</a> for usage.</p>
- * @public
- */
-export interface RuleVariables {
-  /**
-   * <p>A list of IP addresses and address ranges, in CIDR notation. </p>
-   * @public
-   */
-  IPSets?: Record<string, IPSet> | undefined;
-
-  /**
-   * <p>A list of port ranges. </p>
-   * @public
-   */
-  PortSets?: Record<string, PortSet> | undefined;
 }
 
 /**
@@ -3710,6 +3798,18 @@ export interface CreateRuleGroupRequest {
   RuleGroup?: RuleGroup | undefined;
 
   /**
+   * <p>An object that defines the rules in a firewall engine rule group, for use in a Next Generation policy.</p>
+   * @public
+   */
+  FirewallRuleGroup?: FirewallRuleGroup | undefined;
+
+  /**
+   * <p>An object that defines the rules in an IPS engine rule group, for use in a Next Generation policy.</p>
+   * @public
+   */
+  IpsRuleGroup?: IpsRuleGroup | undefined;
+
+  /**
    * <p>A string containing stateful rule group rules specifications in Suricata flat format, with one rule
    * per line. Use this to import your existing Suricata compatible rule groups. </p>
    *          <note>
@@ -3722,8 +3822,25 @@ export interface CreateRuleGroupRequest {
   Rules?: string | undefined;
 
   /**
-   * <p>Indicates whether the rule group is stateless or stateful. If the rule group is stateless, it contains
-   * stateless rules. If it is stateful, it contains stateful rules. </p>
+   * <p>Indicates the type of the rule group. Valid values are:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>STATELESS</code> - Stateless rules, for use in a Classic Network Firewall policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>STATEFUL</code> - Stateful rules, for use in a Classic Network Firewall policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FIREWALL</code> - Firewall engine rules, for use in a Next Generation policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>IPS</code> - IPS engine rules, for use in a Next Generation policy.</p>
+   *             </li>
+   *          </ul>
    * @public
    */
   Type: RuleGroupType | undefined;
@@ -3873,8 +3990,25 @@ export interface RuleGroupResponse {
   Description?: string | undefined;
 
   /**
-   * <p>Indicates whether the rule group is stateless or stateful. If the rule group is stateless, it contains
-   * stateless rules. If it is stateful, it contains stateful rules. </p>
+   * <p>Indicates the type of the rule group. Valid values are:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>STATELESS</code> - Stateless rules, for use in a Classic Network Firewall policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>STATEFUL</code> - Stateful rules, for use in a Classic Network Firewall policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FIREWALL</code> - Firewall engine rules, for use in a Next Generation policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>IPS</code> - IPS engine rules, for use in a Next Generation policy.</p>
+   *             </li>
+   *          </ul>
    * @public
    */
   Type?: RuleGroupType | undefined;
@@ -3981,6 +4115,18 @@ export interface CreateRuleGroupResponse {
 }
 
 /**
+ * <p>The domains that a <a>ServerCertificateScope</a> matches for SSL/TLS inspection on a proxy mode firewall.</p>
+ * @public
+ */
+export interface DomainMatch {
+  /**
+   * <p>The domains to match. You can specify an exact domain, such as <code>example.com</code>, or a domain with a single leading wildcard label, such as <code>*.example.com</code>. You can specify from 1 to 50 domains, and each domain can be up to 255 characters long.</p>
+   * @public
+   */
+  Domains: string[] | undefined;
+}
+
+/**
  * <p>Settings that define the Secure Sockets Layer/Transport Layer Security (SSL/TLS) traffic that Network Firewall should decrypt for inspection by the stateful rule engine.</p>
  * @public
  */
@@ -4020,6 +4166,48 @@ export interface ServerCertificateScope {
    * @public
    */
   Protocols?: number[] | undefined;
+
+  /**
+   * <p>The domains that this scope matches, based on the host name in the client's HTTP CONNECT request. Domain matching applies only to proxy mode firewalls. If you specify <code>DomainMatch</code>, you must set <code>DeploymentMode</code> to <code>EXPLICIT_PROXY_ONLY</code>. If you don't specify <code>DomainMatch</code>, the scope matches traffic by its source, destination, ports, and protocols only.</p>
+   * @public
+   */
+  DomainMatch?: DomainMatch | undefined;
+
+  /**
+   * <p>Whether the firewall decrypts traffic that matches this scope. You can choose from the following values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>DECRYPT</code> - The firewall decrypts the traffic for inspection.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>BYPASS</code> - The firewall doesn't decrypt the traffic.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  DecryptionAction?: DecryptionAction | undefined;
+
+  /**
+   * <p>The type of firewall that this scope applies to. If you don't specify a value, the scope applies to both types, the same as <code>ALL</code>. You can choose from the following values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>ALL</code> - The scope applies to both transparent firewalls and proxy mode firewalls.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>TRANSPARENT_FIREWALL_ONLY</code> - The scope applies only to transparent firewalls.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>EXPLICIT_PROXY_ONLY</code> - The scope applies only to proxy mode firewalls. A scope that specifies <code>DomainMatch</code> must use this value.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  DeploymentMode?: TLSInspectionScopeDeploymentMode | undefined;
 }
 
 /**
@@ -4076,6 +4264,22 @@ export interface ServerCertificateConfiguration {
    * @public
    */
   CheckCertificateRevocationStatus?: CheckCertificateRevocationStatusActions | undefined;
+
+  /**
+   * <p>What the firewall does with SSL/TLS traffic that doesn't match any scope in this server certificate configuration. This setting applies only to proxy mode firewalls. If you don't specify a value, the firewall uses <code>BYPASS</code>. You can choose from the following values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>BYPASS</code> - The firewall doesn't decrypt the traffic.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DECRYPT</code> - The firewall decrypts the traffic for inspection. You can use <code>DECRYPT</code> only if every scope in the configuration sets <code>DeploymentMode</code> to <code>EXPLICIT_PROXY_ONLY</code>.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  DefaultDecryptionBehavior?: DecryptionAction | undefined;
 }
 
 /**
@@ -4241,7 +4445,7 @@ export interface CreateVpcEndpointAssociationRequest {
 
   /**
    * <p>The ID for a subnet that's used in an association with a firewall. This is used in
-   *       <a>CreateFirewall</a>, <a>AssociateSubnets</a>, and <a>CreateVpcEndpointAssociation</a>. Network Firewall
+   *       <code>CreateFirewall</code>, <code>AssociateSubnets</code>, and <code>CreateVpcEndpointAssociation</code>. Network Firewall
    *          creates an instance of the associated firewall in each subnet that you specify, to filter
    *          traffic in the subnet's Availability Zone.</p>
    * @public
@@ -4318,7 +4522,7 @@ export interface VpcEndpointAssociation {
 
   /**
    * <p>The ID for a subnet that's used in an association with a firewall. This is used in
-   *       <a>CreateFirewall</a>, <a>AssociateSubnets</a>, and <a>CreateVpcEndpointAssociation</a>. Network Firewall
+   *       <code>CreateFirewall</code>, <code>AssociateSubnets</code>, and <code>CreateVpcEndpointAssociation</code>. Network Firewall
    *          creates an instance of the associated firewall in each subnet that you specify, to filter
    *          traffic in the subnet's Availability Zone.</p>
    * @public
@@ -4434,6 +4638,40 @@ export interface DeleteFirewallRequest {
    * @public
    */
   FirewallArn?: string | undefined;
+
+  /**
+   * <p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FIREWALL</code> - A standard Network Firewall firewall.</p>
+   *             </li>
+   *          </ul>
+   *          <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>
+   * @public
+   */
+  FirewallType?: FirewallType | undefined;
+
+  /**
+   * <p>Specifies whether to delete the NAT gateways that Network Firewall created for a proxy mode firewall when you delete the firewall. You can choose from the following values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>FALSE</code> - Network Firewall detaches the NAT gateways from the firewall and keeps them. This is the default.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>TRUE</code> - Network Firewall also deletes the NAT gateways. The firewall status stays <code>DELETING</code> until they're deleted. You need permission to call the Amazon EC2 <code>DeleteNatGateway</code> action.</p>
+   *             </li>
+   *          </ul>
+   *          <p>You can't specify <code>TRUE</code> for a firewall that isn't a proxy mode firewall.</p>
+   * @public
+   */
+  DeleteAssociatedNatGateways?: boolean | undefined;
 }
 
 /**
@@ -4487,6 +4725,36 @@ export interface DeleteFirewallPolicyResponse {
    * @public
    */
   FirewallPolicyResponse: FirewallPolicyResponse | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteFirewallPolicyV2Request {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Next Generation policy.</p>
+   *          <p>You must specify the ARN or the name, and you can specify both. </p>
+   * @public
+   */
+  FirewallPolicyV2Arn?: string | undefined;
+
+  /**
+   * <p>The descriptive name of the Next Generation policy. You can't change the name of a firewall policy after you create it.</p>
+   *          <p>You must specify the ARN or the name, and you can specify both. </p>
+   * @public
+   */
+  FirewallPolicyV2Name?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteFirewallPolicyV2Response {
+  /**
+   * <p>The high-level properties of the Next Generation policy that you asked to delete.</p>
+   * @public
+   */
+  FirewallPolicyV2Response: FirewallPolicyV2Response | undefined;
 }
 
 /**
@@ -4607,114 +4875,6 @@ export interface DeleteProxyResponse {
 /**
  * @public
  */
-export interface DeleteProxyConfigurationRequest {
-  /**
-   * <p>The descriptive name of the proxy configuration. You can't change the name of a proxy configuration after you create it.</p>
-   *          <p>You must specify the ARN or the name, and you can specify both. </p>
-   * @public
-   */
-  ProxyConfigurationName?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of a proxy configuration.</p>
-   *          <p>You must specify the ARN or the name, and you can specify both. </p>
-   * @public
-   */
-  ProxyConfigurationArn?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteProxyConfigurationResponse {
-  /**
-   * <p>The descriptive name of the proxy configuration. You can't change the name of a proxy configuration after you create it.</p>
-   * @public
-   */
-  ProxyConfigurationName?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of a proxy configuration.</p>
-   * @public
-   */
-  ProxyConfigurationArn?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteProxyRuleGroupRequest {
-  /**
-   * <p>The descriptive name of the proxy rule group. You can't change the name of a proxy rule group after you create it.</p>
-   *          <p>You must specify the ARN or the name, and you can specify both. </p>
-   * @public
-   */
-  ProxyRuleGroupName?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of a proxy rule group.</p>
-   *          <p>You must specify the ARN or the name, and you can specify both. </p>
-   * @public
-   */
-  ProxyRuleGroupArn?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteProxyRuleGroupResponse {
-  /**
-   * <p>The descriptive name of the proxy rule group. You can't change the name of a proxy rule group after you create it.</p>
-   * @public
-   */
-  ProxyRuleGroupName?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of a proxy rule group.</p>
-   * @public
-   */
-  ProxyRuleGroupArn?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteProxyRulesRequest {
-  /**
-   * <p>The Amazon Resource Name (ARN) of a proxy rule group.</p>
-   *          <p>You must specify the ARN or the name, and you can specify both. </p>
-   * @public
-   */
-  ProxyRuleGroupArn?: string | undefined;
-
-  /**
-   * <p>The descriptive name of the proxy rule group. You can't change the name of a proxy rule group after you create it.</p>
-   *          <p>You must specify the ARN or the name, and you can specify both. </p>
-   * @public
-   */
-  ProxyRuleGroupName?: string | undefined;
-
-  /**
-   * <p>The proxy rule(s) to remove from the existing proxy rule group. </p>
-   * @public
-   */
-  Rules: string[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteProxyRulesResponse {
-  /**
-   * <p>The properties that define the proxy rule group with the newly created proxy rule(s). </p>
-   * @public
-   */
-  ProxyRuleGroup?: ProxyRuleGroup | undefined;
-}
-
-/**
- * @public
- */
 export interface DeleteResourcePolicyRequest {
   /**
    * <p>The Amazon Resource Name (ARN) of the rule group or firewall policy whose resource policy you want to delete. </p>
@@ -4747,8 +4907,25 @@ export interface DeleteRuleGroupRequest {
   RuleGroupArn?: string | undefined;
 
   /**
-   * <p>Indicates whether the rule group is stateless or stateful. If the rule group is stateless, it contains
-   * stateless rules. If it is stateful, it contains stateful rules. </p>
+   * <p>Indicates the type of the rule group. Valid values are:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>STATELESS</code> - Stateless rules, for use in a Classic Network Firewall policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>STATEFUL</code> - Stateful rules, for use in a Classic Network Firewall policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FIREWALL</code> - Firewall engine rules, for use in a Next Generation policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>IPS</code> - IPS engine rules, for use in a Next Generation policy.</p>
+   *             </li>
+   *          </ul>
    *          <note>
    *             <p>This setting is required for requests that do not include the <code>RuleGroupARN</code>.</p>
    *          </note>
@@ -4943,6 +5120,23 @@ export interface DescribeFirewallRequest {
    * @public
    */
   FirewallArn?: string | undefined;
+
+  /**
+   * <p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FIREWALL</code> - A standard Network Firewall firewall.</p>
+   *             </li>
+   *          </ul>
+   *          <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>
+   * @public
+   */
+  FirewallType?: FirewallType | undefined;
 }
 
 /**
@@ -5011,6 +5205,9 @@ export interface DescribeFirewallMetadataResponse {
    *             <code>Attachment</code>
    *             <code>Status</code> values for all of the configured subnets are <code>READY</code>.
    *       </p>
+   *          <p>For an internet gateway firewall, this setting is <code>STANDBY</code> while no Availability Zone in the VPC has resources
+   *          that need the firewall. Network Firewall provisions the firewall in an Availability Zone when the first resource is
+   *          launched there.</p>
    * @public
    */
   Status?: FirewallStatusValue | undefined;
@@ -5070,6 +5267,55 @@ export interface DescribeFirewallPolicyResponse {
    * @public
    */
   FirewallPolicy?: FirewallPolicy | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeFirewallPolicyV2Request {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Next Generation policy.</p>
+   *          <p>You must specify the ARN or the name, and you can specify both. </p>
+   * @public
+   */
+  FirewallPolicyV2Arn?: string | undefined;
+
+  /**
+   * <p>The descriptive name of the Next Generation policy. You can't change the name of a firewall policy after you create it.</p>
+   *          <p>You must specify the ARN or the name, and you can specify both. </p>
+   * @public
+   */
+  FirewallPolicyV2Name?: string | undefined;
+
+  /**
+   * <p>The format in which to return the rules of any firewall engine rule groups that are embedded in the policy. Specify <code>FIREWALL_RULES</code> for structured <code>FirewallRule</code> objects or <code>RULES_STRING</code> for a Suricata-compatible firewall-mode rule string. If you don't specify a format, Network Firewall returns each embedded rule group in the format you provided it in. Referenced rule groups aren't affected.</p>
+   * @public
+   */
+  RuleOutputFormat?: RuleOutputFormat | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeFirewallPolicyV2Response {
+  /**
+   * <p>A token used for optimistic locking. Network Firewall returns a token to your requests that access the firewall policy. The token marks the state of the policy resource at the time of the request. </p>
+   *          <p>To make changes to the policy, you provide the token in your request. Network Firewall uses the token to ensure that the policy hasn't changed since you last retrieved it. If it has changed, the operation fails with an <code>InvalidTokenException</code>. If this happens, retrieve the firewall policy again to get a current copy of it with current token. Reapply your changes as needed, then try the operation again using the new token. </p>
+   * @public
+   */
+  UpdateToken: string | undefined;
+
+  /**
+   * <p>The high-level properties of the Next Generation policy. This, along with the <a>FirewallPolicyV2</a>, define the policy.</p>
+   * @public
+   */
+  FirewallPolicyV2Response: FirewallPolicyV2Response | undefined;
+
+  /**
+   * <p>The rule groups and other settings that define the specified Next Generation policy.</p>
+   * @public
+   */
+  FirewallPolicyV2?: FirewallPolicyV2 | undefined;
 }
 
 /**
@@ -5268,6 +5514,23 @@ export interface DescribeLoggingConfigurationRequest {
    * @public
    */
   FirewallName?: string | undefined;
+
+  /**
+   * <p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FIREWALL</code> - A standard Network Firewall firewall.</p>
+   *             </li>
+   *          </ul>
+   *          <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>
+   * @public
+   */
+  FirewallType?: FirewallType | undefined;
 }
 
 /**
@@ -5403,6 +5666,24 @@ export interface DescribeProxyRequest {
 }
 
 /**
+ * <p>TLS decryption on traffic to filter on attributes in the HTTP header. </p>
+ * @public
+ */
+export interface TlsInterceptProperties {
+  /**
+   * <p>Private Certificate Authority (PCA) used to issue private TLS certificates so that the proxy can present PCA-signed certificates which applications trust through the same root, establishing a secure and consistent trust model for encrypted communication.</p>
+   * @public
+   */
+  PcaArn?: string | undefined;
+
+  /**
+   * <p>Specifies whether to enable or disable TLS Intercept Mode. </p>
+   * @public
+   */
+  TlsInterceptMode?: TlsInterceptMode | undefined;
+}
+
+/**
  * <p>Proxy attached to a NAT gateway. </p>
  * @public
  */
@@ -5531,123 +5812,6 @@ export interface DescribeProxyResponse {
 /**
  * @public
  */
-export interface DescribeProxyConfigurationRequest {
-  /**
-   * <p>The descriptive name of the proxy configuration. You can't change the name of a proxy configuration after you create it.</p>
-   *          <p>You must specify the ARN or the name, and you can specify both. </p>
-   * @public
-   */
-  ProxyConfigurationName?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of a proxy configuration.</p>
-   *          <p>You must specify the ARN or the name, and you can specify both. </p>
-   * @public
-   */
-  ProxyConfigurationArn?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeProxyConfigurationResponse {
-  /**
-   * <p>The configuration for the specified proxy configuration. </p>
-   * @public
-   */
-  ProxyConfiguration?: ProxyConfiguration | undefined;
-
-  /**
-   * <p>A token used for optimistic locking. Network Firewall returns a token to your requests that access the proxy configuration. The token marks the state of the proxy configuration resource at the time of the request. </p>
-   *          <p>To make changes to the proxy configuration, you provide the token in your request. Network Firewall uses the token to ensure that the proxy configuration hasn't changed since you last retrieved it. If it has changed, the operation fails with an <code>InvalidTokenException</code>. If this happens, retrieve the proxy configuration again to get a current copy of it with a current token. Reapply your changes as needed, then try the operation again using the new token. </p>
-   * @public
-   */
-  UpdateToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeProxyRuleRequest {
-  /**
-   * <p>The descriptive name of the proxy rule. You can't change the name of a proxy rule after you create it.</p>
-   * @public
-   */
-  ProxyRuleName: string | undefined;
-
-  /**
-   * <p>The descriptive name of the proxy rule group. You can't change the name of a proxy rule group after you create it.</p>
-   *          <p>You must specify the ARN or the name, and you can specify both. </p>
-   * @public
-   */
-  ProxyRuleGroupName?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of a proxy rule group.</p>
-   *          <p>You must specify the ARN or the name, and you can specify both. </p>
-   * @public
-   */
-  ProxyRuleGroupArn?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeProxyRuleResponse {
-  /**
-   * <p>The configuration for the specified proxy rule. </p>
-   * @public
-   */
-  ProxyRule?: ProxyRule | undefined;
-
-  /**
-   * <p>A token used for optimistic locking. Network Firewall returns a token to your requests that access the proxy rule. The token marks the state of the proxy rule resource at the time of the request. </p>
-   *          <p>To make changes to the proxy rule, you provide the token in your request. Network Firewall uses the token to ensure that the proxy rule hasn't changed since you last retrieved it. If it has changed, the operation fails with an <code>InvalidTokenException</code>. If this happens, retrieve the proxy rule again to get a current copy of it with a current token. Reapply your changes as needed, then try the operation again using the new token. </p>
-   * @public
-   */
-  UpdateToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeProxyRuleGroupRequest {
-  /**
-   * <p>The descriptive name of the proxy rule group. You can't change the name of a proxy rule group after you create it.</p>
-   *          <p>You must specify the ARN or the name, and you can specify both. </p>
-   * @public
-   */
-  ProxyRuleGroupName?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of a proxy rule group.</p>
-   *          <p>You must specify the ARN or the name, and you can specify both. </p>
-   * @public
-   */
-  ProxyRuleGroupArn?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeProxyRuleGroupResponse {
-  /**
-   * <p>The configuration for the specified proxy rule group. </p>
-   * @public
-   */
-  ProxyRuleGroup?: ProxyRuleGroup | undefined;
-
-  /**
-   * <p>A token used for optimistic locking. Network Firewall returns a token to your requests that access the proxy rule group. The token marks the state of the proxy rule group resource at the time of the request. </p>
-   *          <p>To make changes to the proxy rule group, you provide the token in your request. Network Firewall uses the token to ensure that the proxy rule group hasn't changed since you last retrieved it. If it has changed, the operation fails with an <code>InvalidTokenException</code>. If this happens, retrieve the proxy rule group again to get a current copy of it with a current token. Reapply your changes as needed, then try the operation again using the new token. </p>
-   * @public
-   */
-  UpdateToken?: string | undefined;
-}
-
-/**
- * @public
- */
 export interface DescribeResourcePolicyRequest {
   /**
    * <p>The Amazon Resource Name (ARN) of the rule group or firewall policy whose resource policy you want to retrieve. </p>
@@ -5686,8 +5850,25 @@ export interface DescribeRuleGroupRequest {
   RuleGroupArn?: string | undefined;
 
   /**
-   * <p>Indicates whether the rule group is stateless or stateful. If the rule group is stateless, it contains
-   * stateless rules. If it is stateful, it contains stateful rules. </p>
+   * <p>Indicates the type of the rule group. Valid values are:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>STATELESS</code> - Stateless rules, for use in a Classic Network Firewall policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>STATEFUL</code> - Stateful rules, for use in a Classic Network Firewall policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FIREWALL</code> - Firewall engine rules, for use in a Next Generation policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>IPS</code> - IPS engine rules, for use in a Next Generation policy.</p>
+   *             </li>
+   *          </ul>
    *          <note>
    *             <p>This setting is required for requests that do not include the <code>RuleGroupARN</code>.</p>
    *          </note>
@@ -5700,6 +5881,23 @@ export interface DescribeRuleGroupRequest {
    * @public
    */
   AnalyzeRuleGroup?: boolean | undefined;
+
+  /**
+   * <p>For a firewall engine rule group, the format in which to return the rules. Specify one of the following values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>FIREWALL_RULES</code> - Returns the rules as structured <code>FirewallRule</code> objects.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>RULES_STRING</code> - Returns the rules as a Suricata-compatible firewall-mode rule string.</p>
+   *             </li>
+   *          </ul>
+   *          <p>If you don't specify a format, Network Firewall returns the rules in the format you provided them in. This setting applies only to <code>FIREWALL</code> and <code>IPS</code> rule groups; IPS engine rule groups support only <code>RULES_STRING</code>.</p>
+   * @public
+   */
+  RuleOutputFormat?: RuleOutputFormat | undefined;
 }
 
 /**
@@ -5723,6 +5921,18 @@ export interface DescribeRuleGroupResponse {
    * @public
    */
   RuleGroup?: RuleGroup | undefined;
+
+  /**
+   * <p>The object that defines the rules in a firewall engine rule group, for use in a Next Generation policy.</p>
+   * @public
+   */
+  FirewallRuleGroup?: FirewallRuleGroup | undefined;
+
+  /**
+   * <p>The object that defines the rules in an IPS engine rule group, for use in a Next Generation policy.</p>
+   * @public
+   */
+  IpsRuleGroup?: IpsRuleGroup | undefined;
 
   /**
    * <p>The high-level properties of a rule group. This, along with the <a>RuleGroup</a>, define the rule group. You can retrieve all objects for a rule group by calling <a>DescribeRuleGroup</a>. </p>
@@ -5750,8 +5960,25 @@ export interface DescribeRuleGroupMetadataRequest {
   RuleGroupArn?: string | undefined;
 
   /**
-   * <p>Indicates whether the rule group is stateless or stateful. If the rule group is stateless, it contains
-   * stateless rules. If it is stateful, it contains stateful rules. </p>
+   * <p>Indicates the type of the rule group. Valid values are:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>STATELESS</code> - Stateless rules, for use in a Classic Network Firewall policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>STATEFUL</code> - Stateful rules, for use in a Classic Network Firewall policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FIREWALL</code> - Firewall engine rules, for use in a Next Generation policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>IPS</code> - IPS engine rules, for use in a Next Generation policy.</p>
+   *             </li>
+   *          </ul>
    *          <note>
    *             <p>This setting is required for requests that do not include the <code>RuleGroupARN</code>.</p>
    *          </note>
@@ -5786,8 +6013,25 @@ export interface DescribeRuleGroupMetadataResponse {
   Description?: string | undefined;
 
   /**
-   * <p>Indicates whether the rule group is stateless or stateful. If the rule group is stateless, it contains
-   * stateless rules. If it is stateful, it contains stateful rules. </p>
+   * <p>Indicates the type of the rule group. Valid values are:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>STATELESS</code> - Stateless rules, for use in a Classic Network Firewall policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>STATEFUL</code> - Stateful rules, for use in a Classic Network Firewall policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FIREWALL</code> - Firewall engine rules, for use in a Next Generation policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>IPS</code> - IPS engine rules, for use in a Next Generation policy.</p>
+   *             </li>
+   *          </ul>
    *          <note>
    *             <p>This setting is required for requests that do not include the <code>RuleGroupARN</code>.</p>
    *          </note>
@@ -6032,62 +6276,6 @@ export interface DescribeVpcEndpointAssociationResponse {
 /**
  * @public
  */
-export interface DetachRuleGroupsFromProxyConfigurationRequest {
-  /**
-   * <p>The descriptive name of the proxy configuration. You can't change the name of a proxy configuration after you create it.</p>
-   *          <p>You must specify the ARN or the name, and you can specify both. </p>
-   * @public
-   */
-  ProxyConfigurationName?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of a proxy configuration.</p>
-   *          <p>You must specify the ARN or the name, and you can specify both. </p>
-   * @public
-   */
-  ProxyConfigurationArn?: string | undefined;
-
-  /**
-   * <p>The proxy rule group names to detach from the proxy configuration</p>
-   * @public
-   */
-  RuleGroupNames?: string[] | undefined;
-
-  /**
-   * <p>The proxy rule group arns to detach from the proxy configuration</p>
-   * @public
-   */
-  RuleGroupArns?: string[] | undefined;
-
-  /**
-   * <p>A token used for optimistic locking. Network Firewall returns a token to your requests that access the proxy configuration. The token marks the state of the proxy configuration resource at the time of the request. </p>
-   *          <p>To make changes to the proxy configuration, you provide the token in your request. Network Firewall uses the token to ensure that the proxy configuration hasn't changed since you last retrieved it. If it has changed, the operation fails with an <code>InvalidTokenException</code>. If this happens, retrieve the proxy configuration again to get a current copy of it with a current token. Reapply your changes as needed, then try the operation again using the new token. </p>
-   * @public
-   */
-  UpdateToken: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DetachRuleGroupsFromProxyConfigurationResponse {
-  /**
-   * <p>The updated proxy configuration resource that reflects the updates from the request.</p>
-   * @public
-   */
-  ProxyConfiguration?: ProxyConfiguration | undefined;
-
-  /**
-   * <p>A token used for optimistic locking. Network Firewall returns a token to your requests that access the proxy configuration. The token marks the state of the proxy configuration resource at the time of the request. </p>
-   *          <p>To make changes to the proxy configuration, you provide the token in your request. Network Firewall uses the token to ensure that the proxy configuration hasn't changed since you last retrieved it. If it has changed, the operation fails with an <code>InvalidTokenException</code>. If this happens, retrieve the proxy configuration again to get a current copy of it with a current token. Reapply your changes as needed, then try the operation again using the new token. </p>
-   * @public
-   */
-  UpdateToken?: string | undefined;
-}
-
-/**
- * @public
- */
 export interface DisassociateAvailabilityZonesRequest {
   /**
    * <p>An optional token that you can use for optimistic locking. Network Firewall returns a token to your requests that access the firewall. The token marks the state of the firewall resource at the time of the request. </p>
@@ -6116,6 +6304,23 @@ export interface DisassociateAvailabilityZonesRequest {
    * @public
    */
   AvailabilityZoneMappings: AvailabilityZoneMapping[] | undefined;
+
+  /**
+   * <p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FIREWALL</code> - A standard Network Firewall firewall.</p>
+   *             </li>
+   *          </ul>
+   *          <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>
+   * @public
+   */
+  FirewallType?: FirewallType | undefined;
 }
 
 /**
@@ -6254,6 +6459,24 @@ export interface FirewallPolicyMetadata {
 
   /**
    * <p>The Amazon Resource Name (ARN) of the firewall policy.</p>
+   * @public
+   */
+  Arn?: string | undefined;
+}
+
+/**
+ * <p>High-level information about a Next Generation policy, returned in a list of policies. To retrieve the policy's full properties, rule groups, and settings, use the Next Generation policy describe operation.</p>
+ * @public
+ */
+export interface FirewallPolicyV2Metadata {
+  /**
+   * <p>The descriptive name of the Next Generation policy. You can't change the name of a firewall policy after you create it.</p>
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Next Generation policy.</p>
    * @public
    */
   Arn?: string | undefined;
@@ -6540,6 +6763,46 @@ export interface ListContainerAssociationsResponse {
 /**
  * @public
  */
+export interface ListContextStoresRequest {
+  /**
+   * <p>When you request a list of objects with a <code>MaxResults</code> setting, if the number of objects that are still available
+   *          for retrieval exceeds the maximum you requested, Network Firewall returns a <code>NextToken</code>
+   *          value in the response. To retrieve the next batch of objects, use the token returned from the prior request in your next request.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of objects that you want Network Firewall to return for this request. If more
+   *           objects are available, in the response, Network Firewall provides a
+   *          <code>NextToken</code> value that you can use in a subsequent call to get the next batch of objects.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListContextStoresResponse {
+  /**
+   * <p>When you request a list of objects with a <code>MaxResults</code> setting, if the number of objects that are still available
+   *          for retrieval exceeds the maximum you requested, Network Firewall returns a <code>NextToken</code>
+   *          value in the response. To retrieve the next batch of objects, use the token returned from the prior request in your next request.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The context stores that are associated with your firewalls.</p>
+   * @public
+   */
+  ContextStores: ContextStore[] | undefined;
+}
+
+/**
+ * @public
+ */
 export interface ListFirewallPoliciesRequest {
   /**
    * <p>When you request a list of objects with a <code>MaxResults</code> setting, if the number of objects that are still available
@@ -6581,6 +6844,46 @@ export interface ListFirewallPoliciesResponse {
 /**
  * @public
  */
+export interface ListFirewallPoliciesV2Request {
+  /**
+   * <p>When you request a list of objects with a <code>MaxResults</code> setting, if the number of objects that are still available
+   *          for retrieval exceeds the maximum you requested, Network Firewall returns a <code>NextToken</code>
+   *          value in the response. To retrieve the next batch of objects, use the token returned from the prior request in your next request.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of objects that you want Network Firewall to return for this request. If more
+   *           objects are available, in the response, Network Firewall provides a
+   *          <code>NextToken</code> value that you can use in a subsequent call to get the next batch of objects.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListFirewallPoliciesV2Response {
+  /**
+   * <p>When you request a list of objects with a <code>MaxResults</code> setting, if the number of objects that are still available
+   *          for retrieval exceeds the maximum you requested, Network Firewall returns a <code>NextToken</code>
+   *          value in the response. To retrieve the next batch of objects, use the token returned from the prior request in your next request.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The metadata for the Next Generation policies. Depending on your setting for max results and the number of firewall policies that you have, this might not be the full list.</p>
+   * @public
+   */
+  FirewallPoliciesV2: FirewallPolicyV2Metadata[] | undefined;
+}
+
+/**
+ * @public
+ */
 export interface ListFirewallsRequest {
   /**
    * <p>When you request a list of objects with a <code>MaxResults</code> setting, if the number of objects that are still available
@@ -6604,6 +6907,23 @@ export interface ListFirewallsRequest {
    * @public
    */
   MaxResults?: number | undefined;
+
+  /**
+   * <p>Specifies the firewall type to filter the results by. You can specify one of the following values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>IGW_FIREWALL</code> - Returns only internet gateway firewalls, which Amazon Web Services Network Security Manager creates and manages for your VPCs.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FIREWALL</code> - Returns only standard Network Firewall firewalls.</p>
+   *             </li>
+   *          </ul>
+   *          <p>If you don't specify a type, the default is to return firewalls of both types.</p>
+   * @public
+   */
+  FirewallType?: FirewallType | undefined;
 }
 
 /**
@@ -6845,14 +7165,20 @@ export interface ListFlowOperationsResponse {
 /**
  * @public
  */
-export interface ListProxiesRequest {
+export interface ListResourcesInContextStoreRequest {
   /**
-   * <p>When you request a list of objects with a <code>MaxResults</code> setting, if the number of objects that are still available
-   *          for retrieval exceeds the maximum you requested, Network Firewall returns a <code>NextToken</code>
-   *          value in the response. To retrieve the next batch of objects, use the token returned from the prior request in your next request.</p>
+   * <p>The unique identifier of the context store. To get the identifiers of the context stores that are associated
+   *       with your firewalls, call <code>ListContextStores</code>.</p>
    * @public
    */
-  NextToken?: string | undefined;
+  ContextStoreId: string | undefined;
+
+  /**
+   * <p>Optional filters that limit the results to resources in a specific Region, of a specific resource type, or
+   *       both. If you specify both filters, Network Firewall returns only the resources that match both.</p>
+   * @public
+   */
+  Filters?: ContextFilters | undefined;
 
   /**
    * <p>The maximum number of objects that you want Network Firewall to return for this request. If more
@@ -6861,160 +7187,82 @@ export interface ListProxiesRequest {
    * @public
    */
   MaxResults?: number | undefined;
-}
-
-/**
- * <p>High-level information about a proxy, returned by operations like create and
- *             describe. You can use the information provided in the metadata to retrieve and manage a
- *             proxy. You can retrieve all objects for a proxy by calling <a>DescribeProxy</a>. </p>
- * @public
- */
-export interface ProxyMetadata {
-  /**
-   * <p>The descriptive name of the proxy. You can't change the name of a proxy after you create it.</p>
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of a proxy.</p>
-   * @public
-   */
-  Arn?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListProxiesResponse {
-  /**
-   * <p>The metadata for the proxies. Depending on your setting for max results and
-   *             the number of proxies that you have, this might not be the full list. </p>
-   * @public
-   */
-  Proxies?: ProxyMetadata[] | undefined;
 
   /**
    * <p>When you request a list of objects with a <code>MaxResults</code> setting, if the number of objects that are still available
    *          for retrieval exceeds the maximum you requested, Network Firewall returns a <code>NextToken</code>
    *          value in the response. To retrieve the next batch of objects, use the token returned from the prior request in your next request.</p>
+   *          <p>A token is valid only for the same <code>ContextStoreId</code> and filters as the request that returned it.</p>
    * @public
    */
   NextToken?: string | undefined;
 }
 
 /**
+ * <p>A resource that a context store records, which <code>ListResourcesInContextStore</code> returns.</p>
  * @public
  */
-export interface ListProxyConfigurationsRequest {
+export interface ResourceContext {
   /**
-   * <p>When you request a list of objects with a <code>MaxResults</code> setting, if the number of objects that are still available
-   *          for retrieval exceeds the maximum you requested, Network Firewall returns a <code>NextToken</code>
-   *          value in the response. To retrieve the next batch of objects, use the token returned from the prior request in your next request.</p>
+   * <p>The kind of context that the context store records for the resource. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>ResourceId</code> - A VPC.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SegmentId</code> - A security group.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>Subnet</code> - A subnet.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>Attachment</code> - A transit gateway attachment.</p>
+   *             </li>
+   *          </ul>
    * @public
    */
-  NextToken?: string | undefined;
+  ContextType?: ContextType | undefined;
 
   /**
-   * <p>The maximum number of objects that you want Network Firewall to return for this request. If more
-   *           objects are available, in the response, Network Firewall provides a
-   *          <code>NextToken</code> value that you can use in a subsequent call to get the next batch of objects.</p>
+   * <p>The Amazon Web Services Region of the resource.</p>
    * @public
    */
-  MaxResults?: number | undefined;
-}
-
-/**
- * <p>High-level information about a proxy configuration, returned by operations like create and
- *             describe. You can use the information provided in the metadata to retrieve and manage a
- *             proxy configuration. You can retrieve all objects for a proxy configuration by calling <a>DescribeProxyConfiguration</a>. </p>
- * @public
- */
-export interface ProxyConfigurationMetadata {
-  /**
-   * <p>The descriptive name of the proxy configuration. You can't change the name of a proxy configuration after you create it.</p>
-   * @public
-   */
-  Name?: string | undefined;
+  Region?: string | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of a proxy configuration.</p>
+   * <p>The Availability Zone of the resource. Present for subnets.</p>
    * @public
    */
-  Arn?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListProxyConfigurationsResponse {
-  /**
-   * <p>The metadata for the proxy configurations. Depending on your setting for max results and
-   *             the number of proxy configurations that you have, this might not be the full list. </p>
-   * @public
-   */
-  ProxyConfigurations?: ProxyConfigurationMetadata[] | undefined;
+  AvailabilityZone?: string | undefined;
 
   /**
-   * <p>When you request a list of objects with a <code>MaxResults</code> setting, if the number of objects that are still available
-   *          for retrieval exceeds the maximum you requested, Network Firewall returns a <code>NextToken</code>
-   *          value in the response. To retrieve the next batch of objects, use the token returned from the prior request in your next request.</p>
+   * <p>The type of the transit gateway attachment. Present for attachments.</p>
    * @public
    */
-  NextToken?: string | undefined;
+  AttachmentType?: string | undefined;
+
+  /**
+   * <p>The identifier of the resource, for example <code>vpc-1234567890abcdef0</code>,
+   *       <code>subnet-1234567890abcdef0</code>, <code>sg-1234567890abcdef0</code>, or
+   *       <code>tgw-attach-1234567890abcdef0</code>.</p>
+   * @public
+   */
+  PublicId: string | undefined;
 }
 
 /**
  * @public
  */
-export interface ListProxyRuleGroupsRequest {
+export interface ListResourcesInContextStoreResponse {
   /**
-   * <p>When you request a list of objects with a <code>MaxResults</code> setting, if the number of objects that are still available
-   *          for retrieval exceeds the maximum you requested, Network Firewall returns a <code>NextToken</code>
-   *          value in the response. To retrieve the next batch of objects, use the token returned from the prior request in your next request.</p>
+   * <p>The resources that the context store records and that match your filters.</p>
    * @public
    */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of objects that you want Network Firewall to return for this request. If more
-   *           objects are available, in the response, Network Firewall provides a
-   *          <code>NextToken</code> value that you can use in a subsequent call to get the next batch of objects.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-}
-
-/**
- * <p>High-level information about a proxy rule group, returned by operations like create and
- *             describe. You can use the information provided in the metadata to retrieve and manage a
- *             proxy rule group. You can retrieve all objects for a proxy rule group by calling <a>DescribeProxyRuleGroup</a>. </p>
- * @public
- */
-export interface ProxyRuleGroupMetadata {
-  /**
-   * <p>The descriptive name of the proxy rule group. You can't change the name of a proxy rule group after you create it.</p>
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of a proxy rule group.</p>
-   * @public
-   */
-  Arn?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListProxyRuleGroupsResponse {
-  /**
-   * <p>The metadata for the proxy rule groups. Depending on your setting for max results and
-   *             the number of proxy rule groups that you have, this might not be the full list. </p>
-   * @public
-   */
-  ProxyRuleGroups?: ProxyRuleGroupMetadata[] | undefined;
+  ResourceContexts: ResourceContext[] | undefined;
 
   /**
    * <p>When you request a list of objects with a <code>MaxResults</code> setting, if the number of objects that are still available
@@ -7873,6 +8121,23 @@ export interface UpdateFirewallAnalysisSettingsRequest {
    * @public
    */
   UpdateToken?: string | undefined;
+
+  /**
+   * <p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FIREWALL</code> - A standard Network Firewall firewall.</p>
+   *             </li>
+   *          </ul>
+   *          <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>
+   * @public
+   */
+  FirewallType?: FirewallType | undefined;
 }
 
 /**
@@ -7941,6 +8206,23 @@ export interface UpdateFirewallDeleteProtectionRequest {
    * @public
    */
   DeleteProtection: boolean | undefined;
+
+  /**
+   * <p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FIREWALL</code> - A standard Network Firewall firewall.</p>
+   *             </li>
+   *          </ul>
+   *          <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>
+   * @public
+   */
+  FirewallType?: FirewallType | undefined;
 }
 
 /**
@@ -8008,6 +8290,23 @@ export interface UpdateFirewallDescriptionRequest {
    * @public
    */
   Description?: string | undefined;
+
+  /**
+   * <p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FIREWALL</code> - A standard Network Firewall firewall.</p>
+   *             </li>
+   *          </ul>
+   *          <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>
+   * @public
+   */
+  FirewallType?: FirewallType | undefined;
 }
 
 /**
@@ -8070,6 +8369,23 @@ export interface UpdateFirewallEncryptionConfigurationRequest {
    * @public
    */
   EncryptionConfiguration?: EncryptionConfiguration | undefined;
+
+  /**
+   * <p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FIREWALL</code> - A standard Network Firewall firewall.</p>
+   *             </li>
+   *          </ul>
+   *          <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>
+   * @public
+   */
+  FirewallType?: FirewallType | undefined;
 }
 
 /**
@@ -8209,6 +8525,23 @@ export interface UpdateFirewallPolicyChangeProtectionRequest {
    * @public
    */
   FirewallPolicyChangeProtection: boolean | undefined;
+
+  /**
+   * <p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FIREWALL</code> - A standard Network Firewall firewall.</p>
+   *             </li>
+   *          </ul>
+   *          <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>
+   * @public
+   */
+  FirewallType?: FirewallType | undefined;
 }
 
 /**
@@ -8247,6 +8580,79 @@ export interface UpdateFirewallPolicyChangeProtectionResponse {
 /**
  * @public
  */
+export interface UpdateFirewallPolicyV2Request {
+  /**
+   * <p>A token used for optimistic locking. Network Firewall returns a token to your requests that access the firewall policy. The token marks the state of the policy resource at the time of the request. </p>
+   *          <p>To make changes to the policy, you provide the token in your request. Network Firewall uses the token to ensure that the policy hasn't changed since you last retrieved it. If it has changed, the operation fails with an <code>InvalidTokenException</code>. If this happens, retrieve the firewall policy again to get a current copy of it with current token. Reapply your changes as needed, then try the operation again using the new token. </p>
+   * @public
+   */
+  UpdateToken: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Next Generation policy.</p>
+   *          <p>You must specify the ARN or the name, and you can specify both. </p>
+   * @public
+   */
+  FirewallPolicyV2Arn?: string | undefined;
+
+  /**
+   * <p>The descriptive name of the Next Generation policy. You can't change the name of a firewall policy after you create it.</p>
+   *          <p>You must specify the ARN or the name, and you can specify both. </p>
+   * @public
+   */
+  FirewallPolicyV2Name?: string | undefined;
+
+  /**
+   * <p>The updated rule groups and other settings that define the Next Generation policy.</p>
+   * @public
+   */
+  FirewallPolicyV2: FirewallPolicyV2 | undefined;
+
+  /**
+   * <p>A description of the firewall policy.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>Indicates whether you want Network Firewall to just check the validity of the request, rather than run the request. </p>
+   *          <p>If set to <code>TRUE</code>, Network Firewall checks whether the request can run successfully,
+   *          but doesn't actually make the requested changes. The call returns the value that the request would return if you ran it with
+   *          dry run set to <code>FALSE</code>, but doesn't make additions or changes to your resources. This option allows you to make sure that you have
+   *          the required permissions to run the request and that your request parameters are valid. </p>
+   *          <p>If set to <code>FALSE</code>, Network Firewall makes the requested changes to your resources. </p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>A complex type that contains settings for encryption of your firewall policy resources.</p>
+   * @public
+   */
+  EncryptionConfiguration?: EncryptionConfiguration | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateFirewallPolicyV2Response {
+  /**
+   * <p>A token used for optimistic locking. Network Firewall returns a token to your requests that access the firewall policy. The token marks the state of the policy resource at the time of the request. </p>
+   *          <p>To make changes to the policy, you provide the token in your request. Network Firewall uses the token to ensure that the policy hasn't changed since you last retrieved it. If it has changed, the operation fails with an <code>InvalidTokenException</code>. If this happens, retrieve the firewall policy again to get a current copy of it with current token. Reapply your changes as needed, then try the operation again using the new token. </p>
+   * @public
+   */
+  UpdateToken: string | undefined;
+
+  /**
+   * <p>The high-level properties of the Next Generation policy. This, along with the <a>FirewallPolicyV2</a>, define the policy. You can retrieve all objects for a Next Generation policy by calling <a>DescribeFirewallPolicyV2</a>.</p>
+   * @public
+   */
+  FirewallPolicyV2Response: FirewallPolicyV2Response | undefined;
+}
+
+/**
+ * @public
+ */
 export interface UpdateLoggingConfigurationRequest {
   /**
    * <p>The Amazon Resource Name (ARN) of the firewall.</p>
@@ -8261,6 +8667,23 @@ export interface UpdateLoggingConfigurationRequest {
    * @public
    */
   FirewallName?: string | undefined;
+
+  /**
+   * <p>The type of firewall that the request targets. Network Firewall supports the following firewall types:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>IGW_FIREWALL</code> - An internet gateway firewall, which Amazon Web Services Network Security Manager creates and manages for a VPC.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FIREWALL</code> - A standard Network Firewall firewall.</p>
+   *             </li>
+   *          </ul>
+   *          <p>If you specify the firewall ARN, the type must match the resource type in the ARN. If you specify only the firewall name, Network Firewall uses this value to identify the firewall. If you don't specify a type, the default is <code>FIREWALL</code>.</p>
+   * @public
+   */
+  FirewallType?: FirewallType | undefined;
 
   /**
    * <p>Defines how Network Firewall performs logging for a firewall. If you omit this setting,
@@ -8318,382 +8741,6 @@ export interface UpdateLoggingConfigurationResponse {
 /**
  * @public
  */
-export interface UpdateProxyRequest {
-  /**
-   * <p>The NAT Gateway the proxy is attached to. </p>
-   * @public
-   */
-  NatGatewayId: string | undefined;
-
-  /**
-   * <p>The descriptive name of the proxy. You can't change the name of a proxy after you create it.</p>
-   *          <p>You must specify the ARN or the name, and you can specify both. </p>
-   * @public
-   */
-  ProxyName?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of a proxy.</p>
-   *          <p>You must specify the ARN or the name, and you can specify both. </p>
-   * @public
-   */
-  ProxyArn?: string | undefined;
-
-  /**
-   * <p>Listener properties for HTTP and HTTPS traffic to add. </p>
-   * @public
-   */
-  ListenerPropertiesToAdd?: ListenerPropertyRequest[] | undefined;
-
-  /**
-   * <p>Listener properties for HTTP and HTTPS traffic to remove. </p>
-   * @public
-   */
-  ListenerPropertiesToRemove?: ListenerPropertyRequest[] | undefined;
-
-  /**
-   * <p>TLS decryption on traffic to filter on attributes in the HTTP header. </p>
-   * @public
-   */
-  TlsInterceptProperties?: TlsInterceptPropertiesRequest | undefined;
-
-  /**
-   * <p>A token used for optimistic locking. Network Firewall returns a token to your requests that access the proxy. The token marks the state of the proxy resource at the time of the request. </p>
-   *          <p>To make changes to the proxy, you provide the token in your request. Network Firewall uses the token to ensure that the proxy hasn't changed since you last retrieved it. If it has changed, the operation fails with an <code>InvalidTokenException</code>. If this happens, retrieve the proxy again to get a current copy of it with a current token. Reapply your changes as needed, then try the operation again using the new token. </p>
-   * @public
-   */
-  UpdateToken: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateProxyResponse {
-  /**
-   * <p>The updated proxy resource that reflects the updates from the request.</p>
-   * @public
-   */
-  Proxy?: Proxy | undefined;
-
-  /**
-   * <p>A token used for optimistic locking. Network Firewall returns a token to your requests that access the proxy. The token marks the state of the proxy resource at the time of the request. </p>
-   *          <p>To make changes to the proxy, you provide the token in your request. Network Firewall uses the token to ensure that the proxy hasn't changed since you last retrieved it. If it has changed, the operation fails with an <code>InvalidTokenException</code>. If this happens, retrieve the proxy again to get a current copy of it with a current token. Reapply your changes as needed, then try the operation again using the new token. </p>
-   * @public
-   */
-  UpdateToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateProxyConfigurationRequest {
-  /**
-   * <p>The descriptive name of the proxy configuration. You can't change the name of a proxy configuration after you create it.</p>
-   *          <p>You must specify the ARN or the name, and you can specify both. </p>
-   * @public
-   */
-  ProxyConfigurationName?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of a proxy configuration.</p>
-   *          <p>You must specify the ARN or the name, and you can specify both. </p>
-   * @public
-   */
-  ProxyConfigurationArn?: string | undefined;
-
-  /**
-   * <p>Evaluation points in the traffic flow where rules are applied. There are three phases in a traffic where the rule match is applied. </p>
-   * @public
-   */
-  DefaultRulePhaseActions: ProxyConfigDefaultRulePhaseActionsRequest | undefined;
-
-  /**
-   * <p>A token used for optimistic locking. Network Firewall returns a token to your requests that access the proxy configuration. The token marks the state of the proxy configuration resource at the time of the request. </p>
-   *          <p>To make changes to the proxy configuration, you provide the token in your request. Network Firewall uses the token to ensure that the proxy configuration hasn't changed since you last retrieved it. If it has changed, the operation fails with an <code>InvalidTokenException</code>. If this happens, retrieve the proxy configuration again to get a current copy of it with a current token. Reapply your changes as needed, then try the operation again using the new token. </p>
-   * @public
-   */
-  UpdateToken: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateProxyConfigurationResponse {
-  /**
-   * <p>The updated proxy configuration resource that reflects the updates from the request.</p>
-   * @public
-   */
-  ProxyConfiguration?: ProxyConfiguration | undefined;
-
-  /**
-   * <p>A token used for optimistic locking. Network Firewall returns a token to your requests that access the proxy configuration. The token marks the state of the proxy configuration resource at the time of the request. </p>
-   *          <p>To make changes to the proxy configuration, you provide the token in your request. Network Firewall uses the token to ensure that the proxy configuration hasn't changed since you last retrieved it. If it has changed, the operation fails with an <code>InvalidTokenException</code>. If this happens, retrieve the proxy configuration again to get a current copy of it with a current token. Reapply your changes as needed, then try the operation again using the new token. </p>
-   * @public
-   */
-  UpdateToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateProxyRuleRequest {
-  /**
-   * <p>The descriptive name of the proxy rule group. You can't change the name of a proxy rule group after you create it.</p>
-   *          <p>You must specify the ARN or the name, and you can specify both. </p>
-   * @public
-   */
-  ProxyRuleGroupName?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of a proxy rule group.</p>
-   *          <p>You must specify the ARN or the name, and you can specify both. </p>
-   * @public
-   */
-  ProxyRuleGroupArn?: string | undefined;
-
-  /**
-   * <p>The descriptive name of the proxy rule. You can't change the name of a proxy rule after you create it.</p>
-   * @public
-   */
-  ProxyRuleName: string | undefined;
-
-  /**
-   * <p>A description of the proxy rule. </p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>Depending on the match action, the proxy either stops the evaluation (if the action is terminal - allow or deny), or continues it (if the action is alert) until it matches a rule with a terminal action. </p>
-   * @public
-   */
-  Action?: ProxyRulePhaseAction | undefined;
-
-  /**
-   * <p>Proxy rule conditions to add. Match criteria that specify what traffic attributes to examine. Conditions include operators (StringEquals, StringLike) and values to match against.  </p>
-   * @public
-   */
-  AddConditions?: ProxyRuleCondition[] | undefined;
-
-  /**
-   * <p>Proxy rule conditions to remove. Match criteria that specify what traffic attributes to examine. Conditions include operators (StringEquals, StringLike) and values to match against.  </p>
-   * @public
-   */
-  RemoveConditions?: ProxyRuleCondition[] | undefined;
-
-  /**
-   * <p>A token used for optimistic locking. Network Firewall returns a token to your requests that access the proxy rule. The token marks the state of the proxy rule resource at the time of the request. </p>
-   *          <p>To make changes to the proxy rule, you provide the token in your request. Network Firewall uses the token to ensure that the proxy rule hasn't changed since you last retrieved it. If it has changed, the operation fails with an <code>InvalidTokenException</code>. If this happens, retrieve the proxy rule again to get a current copy of it with a current token. Reapply your changes as needed, then try the operation again using the new token. </p>
-   * @public
-   */
-  UpdateToken: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateProxyRuleResponse {
-  /**
-   * <p>The updated proxy rule resource that reflects the updates from the request.</p>
-   * @public
-   */
-  ProxyRule?: ProxyRule | undefined;
-
-  /**
-   * <p>Proxy rule conditions removed from the rule. </p>
-   * @public
-   */
-  RemovedConditions?: ProxyRuleCondition[] | undefined;
-
-  /**
-   * <p>A token used for optimistic locking. Network Firewall returns a token to your requests that access the proxy rule. The token marks the state of the proxy rule resource at the time of the request. </p>
-   *          <p>To make changes to the proxy rule, you provide the token in your request. Network Firewall uses the token to ensure that the proxy rule hasn't changed since you last retrieved it. If it has changed, the operation fails with an <code>InvalidTokenException</code>. If this happens, retrieve the proxy rule again to get a current copy of it with a current token. Reapply your changes as needed, then try the operation again using the new token. </p>
-   * @public
-   */
-  UpdateToken?: string | undefined;
-}
-
-/**
- * <p>Proxy rule group name and new desired position. </p>
- * @public
- */
-export interface ProxyRuleGroupPriority {
-  /**
-   * <p>The descriptive name of the proxy rule group. You can't change the name of a proxy rule group after you create it.</p>
-   * @public
-   */
-  ProxyRuleGroupName?: string | undefined;
-
-  /**
-   * <p>Where to move a proxy rule group in a proxy configuration. </p>
-   * @public
-   */
-  NewPosition?: number | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateProxyRuleGroupPrioritiesRequest {
-  /**
-   * <p>The descriptive name of the proxy configuration. You can't change the name of a proxy configuration after you create it.</p>
-   *          <p>You must specify the ARN or the name, and you can specify both. </p>
-   * @public
-   */
-  ProxyConfigurationName?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of a proxy configuration.</p>
-   *          <p>You must specify the ARN or the name, and you can specify both. </p>
-   * @public
-   */
-  ProxyConfigurationArn?: string | undefined;
-
-  /**
-   * <p>proxy rule group resources to update to new positions. </p>
-   * @public
-   */
-  RuleGroups: ProxyRuleGroupPriority[] | undefined;
-
-  /**
-   * <p>A token used for optimistic locking. Network Firewall returns a token to your requests that access the proxy configuration. The token marks the state of the proxy configuration resource at the time of the request. </p>
-   *          <p>To make changes to the proxy configuration, you provide the token in your request. Network Firewall uses the token to ensure that the proxy configuration hasn't changed since you last retrieved it. If it has changed, the operation fails with an <code>InvalidTokenException</code>. If this happens, retrieve the proxy configuration again to get a current copy of it with a current token. Reapply your changes as needed, then try the operation again using the new token. </p>
-   * @public
-   */
-  UpdateToken: string | undefined;
-}
-
-/**
- * <p>Proxy rule group along with its priority. </p>
- * @public
- */
-export interface ProxyRuleGroupPriorityResult {
-  /**
-   * <p>The descriptive name of the proxy rule group. You can't change the name of a proxy rule group after you create it.</p>
-   * @public
-   */
-  ProxyRuleGroupName?: string | undefined;
-
-  /**
-   * <p>Priority of the proxy rule group in the proxy configuration. </p>
-   * @public
-   */
-  Priority?: number | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateProxyRuleGroupPrioritiesResponse {
-  /**
-   * <p>The updated proxy rule group hierarchy that reflects the updates from the request.</p>
-   * @public
-   */
-  ProxyRuleGroups?: ProxyRuleGroupPriorityResult[] | undefined;
-
-  /**
-   * <p>A token used for optimistic locking. Network Firewall returns a token to your requests that access the proxy configuration. The token marks the state of the proxy configuration resource at the time of the request. </p>
-   *          <p>To make changes to the proxy configuration, you provide the token in your request. Network Firewall uses the token to ensure that the proxy configuration hasn't changed since you last retrieved it. If it has changed, the operation fails with an <code>InvalidTokenException</code>. If this happens, retrieve the proxy configuration again to get a current copy of it with a current token. Reapply your changes as needed, then try the operation again using the new token. </p>
-   * @public
-   */
-  UpdateToken?: string | undefined;
-}
-
-/**
- * <p>Proxy rule name and new desired position. </p>
- * @public
- */
-export interface ProxyRulePriority {
-  /**
-   * <p>The descriptive name of the proxy rule. You can't change the name of a proxy rule after you create it.</p>
-   * @public
-   */
-  ProxyRuleName?: string | undefined;
-
-  /**
-   * <p>Where to move a proxy rule in a proxy rule group. </p>
-   * @public
-   */
-  NewPosition?: number | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateProxyRulePrioritiesRequest {
-  /**
-   * <p>The descriptive name of the proxy rule group. You can't change the name of a proxy rule group after you create it.</p>
-   *          <p>You must specify the ARN or the name, and you can specify both. </p>
-   * @public
-   */
-  ProxyRuleGroupName?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of a proxy rule group.</p>
-   *          <p>You must specify the ARN or the name, and you can specify both. </p>
-   * @public
-   */
-  ProxyRuleGroupArn?: string | undefined;
-
-  /**
-   * <p>Evaluation points in the traffic flow where rules are applied. There are three phases in a traffic where the rule match is applied. </p>
-   * @public
-   */
-  RuleGroupRequestPhase: RuleGroupRequestPhase | undefined;
-
-  /**
-   * <p>proxy rule resources to update to new positions. </p>
-   * @public
-   */
-  Rules: ProxyRulePriority[] | undefined;
-
-  /**
-   * <p>A token used for optimistic locking. Network Firewall returns a token to your requests that access the proxy rule group. The token marks the state of the proxy rule group resource at the time of the request. </p>
-   *          <p>To make changes to the proxy rule group, you provide the token in your request. Network Firewall uses the token to ensure that the proxy rule group hasn't changed since you last retrieved it. If it has changed, the operation fails with an <code>InvalidTokenException</code>. If this happens, retrieve the proxy rule group again to get a current copy of it with a current token. Reapply your changes as needed, then try the operation again using the new token. </p>
-   * @public
-   */
-  UpdateToken: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateProxyRulePrioritiesResponse {
-  /**
-   * <p>The descriptive name of the proxy rule group. You can't change the name of a proxy rule group after you create it.</p>
-   * @public
-   */
-  ProxyRuleGroupName?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of a proxy rule group.</p>
-   * @public
-   */
-  ProxyRuleGroupArn?: string | undefined;
-
-  /**
-   * <p>Evaluation points in the traffic flow where rules are applied. There are three phases in a traffic where the rule match is applied. </p>
-   * @public
-   */
-  RuleGroupRequestPhase?: RuleGroupRequestPhase | undefined;
-
-  /**
-   * <p>The updated proxy rule hierarchy that reflects the updates from the request.</p>
-   * @public
-   */
-  Rules?: ProxyRulePriority[] | undefined;
-
-  /**
-   * <p>A token used for optimistic locking. Network Firewall returns a token to your requests that access the proxy rule group. The token marks the state of the proxy rule group resource at the time of the request. </p>
-   *          <p>To make changes to the proxy rule group, you provide the token in your request. Network Firewall uses the token to ensure that the proxy rule group hasn't changed since you last retrieved it. If it has changed, the operation fails with an <code>InvalidTokenException</code>. If this happens, retrieve the proxy rule group again to get a current copy of it with a current token. Reapply your changes as needed, then try the operation again using the new token. </p>
-   * @public
-   */
-  UpdateToken?: string | undefined;
-}
-
-/**
- * @public
- */
 export interface UpdateProxySettingsRequest {
   /**
    * <p>The Amazon Resource Name (ARN) of the firewall.</p>
@@ -8718,7 +8765,7 @@ export interface UpdateProxySettingsRequest {
   UpdateToken?: string | undefined;
 
   /**
-   * <p>The proxy listener configuration to set on the firewall. This specifies the ports and protocols on which the firewall's proxy listens for traffic. </p>
+   * <p>The proxy settings to set on the firewall. These replace the current proxy settings. Specify at least one listener, and at most one HTTP listener and one HTTPS listener, on different ports. If the firewall uses your own <code>CertificateArn</code> and <code>DomainName</code>, specify the same values that you used to create the firewall.</p>
    * @public
    */
   ProxySettings?: ProxySettings | undefined;
@@ -8749,7 +8796,7 @@ export interface UpdateProxySettingsResponse {
   UpdateToken?: string | undefined;
 
   /**
-   * <p>The updated proxy listener configuration on the firewall. </p>
+   * <p>The updated proxy settings for the firewall. </p>
    * @public
    */
   ProxySettings?: ProxySettings | undefined;
@@ -8790,6 +8837,18 @@ export interface UpdateRuleGroupRequest {
   RuleGroup?: RuleGroup | undefined;
 
   /**
+   * <p>An object that defines the rules in a firewall engine rule group, for use in a Next Generation policy.</p>
+   * @public
+   */
+  FirewallRuleGroup?: FirewallRuleGroup | undefined;
+
+  /**
+   * <p>An object that defines the rules in an IPS engine rule group, for use in a Next Generation policy.</p>
+   * @public
+   */
+  IpsRuleGroup?: IpsRuleGroup | undefined;
+
+  /**
    * <p>A string containing stateful rule group rules specifications in Suricata flat format, with one rule
    * per line. Use this to import your existing Suricata compatible rule groups. </p>
    *          <note>
@@ -8802,8 +8861,25 @@ export interface UpdateRuleGroupRequest {
   Rules?: string | undefined;
 
   /**
-   * <p>Indicates whether the rule group is stateless or stateful. If the rule group is stateless, it contains
-   * stateless rules. If it is stateful, it contains stateful rules. </p>
+   * <p>Indicates the type of the rule group. Valid values are:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>STATELESS</code> - Stateless rules, for use in a Classic Network Firewall policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>STATEFUL</code> - Stateful rules, for use in a Classic Network Firewall policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FIREWALL</code> - Firewall engine rules, for use in a Next Generation policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>IPS</code> - IPS engine rules, for use in a Next Generation policy.</p>
+   *             </li>
+   *          </ul>
    *          <note>
    *             <p>This setting is required for requests that do not include the <code>RuleGroupARN</code>.</p>
    *          </note>

@@ -1,0 +1,341 @@
+======================== minimal response ========================
+[status] 200
+  
+content-type: application/xml
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (xml)]
+<DescribeVirtualEdgeNetworkGatewayRouteTableFibResult xmlns="https://placeholder.amazonaws.com"/>
+
+
+--- [output object] ---
+{
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+
+======================== w/ optional fields ========================
+[status] 200
+  
+content-type: application/xml
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (xml)]
+<DescribeVirtualEdgeNetworkGatewayRouteTableFibResult xmlns="https://placeholder.amazonaws.com">
+    <virtualEdgeNetworkGatewayRouteSet>
+        <item>
+            <ipv4DestinationCidrBlock>
+                __Ipv4DestinationCidrBlock__
+            </ipv4DestinationCidrBlock>
+            <ipv6DestinationCidrBlock>
+                __Ipv6DestinationCidrBlock__
+            </ipv6DestinationCidrBlock>
+            <targetType>
+                __TargetType__
+            </targetType>
+            <targetSet>
+                <item>
+                    <secondarySubnetId>
+                        __SecondarySubnetId__
+                    </secondarySubnetId>
+                    <secondaryInterfaceId>
+                        __SecondaryInterfaceId__
+                    </secondaryInterfaceId>
+                    <ipv4Address>
+                        __Ipv4Address__
+                    </ipv4Address>
+                    <ipv6Address>
+                        __Ipv6Address__
+                    </ipv6Address>
+                    <weight>
+                        0
+                    </weight>
+                </item>
+                <item>
+                    <secondarySubnetId>
+                        __SecondarySubnetId__
+                    </secondarySubnetId>
+                    <secondaryInterfaceId>
+                        __SecondaryInterfaceId__
+                    </secondaryInterfaceId>
+                    <ipv4Address>
+                        __Ipv4Address__
+                    </ipv4Address>
+                    <ipv6Address>
+                        __Ipv6Address__
+                    </ipv6Address>
+                    <weight>
+                        0
+                    </weight>
+                </item>
+                <item>
+                    <secondarySubnetId>
+                        __SecondarySubnetId__
+                    </secondarySubnetId>
+                    <secondaryInterfaceId>
+                        __SecondaryInterfaceId__
+                    </secondaryInterfaceId>
+                    <ipv4Address>
+                        __Ipv4Address__
+                    </ipv4Address>
+                    <ipv6Address>
+                        __Ipv6Address__
+                    </ipv6Address>
+                    <weight>
+                        0
+                    </weight>
+                </item>
+            </targetSet>
+            <mtu>
+                0
+            </mtu>
+        </item>
+        <item>
+            <ipv4DestinationCidrBlock>
+                __Ipv4DestinationCidrBlock__
+            </ipv4DestinationCidrBlock>
+            <ipv6DestinationCidrBlock>
+                __Ipv6DestinationCidrBlock__
+            </ipv6DestinationCidrBlock>
+            <targetType>
+                __TargetType__
+            </targetType>
+            <targetSet>
+                <item>
+                    <secondarySubnetId>
+                        __SecondarySubnetId__
+                    </secondarySubnetId>
+                    <secondaryInterfaceId>
+                        __SecondaryInterfaceId__
+                    </secondaryInterfaceId>
+                    <ipv4Address>
+                        __Ipv4Address__
+                    </ipv4Address>
+                    <ipv6Address>
+                        __Ipv6Address__
+                    </ipv6Address>
+                    <weight>
+                        0
+                    </weight>
+                </item>
+                <item>
+                    <secondarySubnetId>
+                        __SecondarySubnetId__
+                    </secondarySubnetId>
+                    <secondaryInterfaceId>
+                        __SecondaryInterfaceId__
+                    </secondaryInterfaceId>
+                    <ipv4Address>
+                        __Ipv4Address__
+                    </ipv4Address>
+                    <ipv6Address>
+                        __Ipv6Address__
+                    </ipv6Address>
+                    <weight>
+                        0
+                    </weight>
+                </item>
+                <item>
+                    <secondarySubnetId>
+                        __SecondarySubnetId__
+                    </secondarySubnetId>
+                    <secondaryInterfaceId>
+                        __SecondaryInterfaceId__
+                    </secondaryInterfaceId>
+                    <ipv4Address>
+                        __Ipv4Address__
+                    </ipv4Address>
+                    <ipv6Address>
+                        __Ipv6Address__
+                    </ipv6Address>
+                    <weight>
+                        0
+                    </weight>
+                </item>
+            </targetSet>
+            <mtu>
+                0
+            </mtu>
+        </item>
+        <item>
+            <ipv4DestinationCidrBlock>
+                __Ipv4DestinationCidrBlock__
+            </ipv4DestinationCidrBlock>
+            <ipv6DestinationCidrBlock>
+                __Ipv6DestinationCidrBlock__
+            </ipv6DestinationCidrBlock>
+            <targetType>
+                __TargetType__
+            </targetType>
+            <targetSet>
+                <item>
+                    <secondarySubnetId>
+                        __SecondarySubnetId__
+                    </secondarySubnetId>
+                    <secondaryInterfaceId>
+                        __SecondaryInterfaceId__
+                    </secondaryInterfaceId>
+                    <ipv4Address>
+                        __Ipv4Address__
+                    </ipv4Address>
+                    <ipv6Address>
+                        __Ipv6Address__
+                    </ipv6Address>
+                    <weight>
+                        0
+                    </weight>
+                </item>
+                <item>
+                    <secondarySubnetId>
+                        __SecondarySubnetId__
+                    </secondarySubnetId>
+                    <secondaryInterfaceId>
+                        __SecondaryInterfaceId__
+                    </secondaryInterfaceId>
+                    <ipv4Address>
+                        __Ipv4Address__
+                    </ipv4Address>
+                    <ipv6Address>
+                        __Ipv6Address__
+                    </ipv6Address>
+                    <weight>
+                        0
+                    </weight>
+                </item>
+                <item>
+                    <secondarySubnetId>
+                        __SecondarySubnetId__
+                    </secondarySubnetId>
+                    <secondaryInterfaceId>
+                        __SecondaryInterfaceId__
+                    </secondaryInterfaceId>
+                    <ipv4Address>
+                        __Ipv4Address__
+                    </ipv4Address>
+                    <ipv6Address>
+                        __Ipv6Address__
+                    </ipv6Address>
+                    <weight>
+                        0
+                    </weight>
+                </item>
+            </targetSet>
+            <mtu>
+                0
+            </mtu>
+        </item>
+    </virtualEdgeNetworkGatewayRouteSet>
+    <nextToken>
+        __NextToken__
+    </nextToken>
+</DescribeVirtualEdgeNetworkGatewayRouteTableFibResult>
+
+
+--- [output object] ---
+{
+  VirtualEdgeNetworkGatewayRoutes: [
+    {
+      Ipv4DestinationCidrBlock: "__Ipv4DestinationCidrBlock__",
+      Ipv6DestinationCidrBlock: "__Ipv6DestinationCidrBlock__",
+      TargetType: "__TargetType__",
+      Targets: [
+        {
+          SecondarySubnetId: "__SecondarySubnetId__",
+          SecondaryInterfaceId: "__SecondaryInterfaceId__",
+          Ipv4Address: "__Ipv4Address__",
+          Ipv6Address: "__Ipv6Address__",
+          Weight: (number) 0
+        },
+        {
+          SecondarySubnetId: "__SecondarySubnetId__",
+          SecondaryInterfaceId: "__SecondaryInterfaceId__",
+          Ipv4Address: "__Ipv4Address__",
+          Ipv6Address: "__Ipv6Address__",
+          Weight: (number) 0
+        },
+        {
+          SecondarySubnetId: "__SecondarySubnetId__",
+          SecondaryInterfaceId: "__SecondaryInterfaceId__",
+          Ipv4Address: "__Ipv4Address__",
+          Ipv6Address: "__Ipv6Address__",
+          Weight: (number) 0
+        }
+      ],
+      Mtu: (number) 0
+    },
+    {
+      Ipv4DestinationCidrBlock: "__Ipv4DestinationCidrBlock__",
+      Ipv6DestinationCidrBlock: "__Ipv6DestinationCidrBlock__",
+      TargetType: "__TargetType__",
+      Targets: [
+        {
+          SecondarySubnetId: "__SecondarySubnetId__",
+          SecondaryInterfaceId: "__SecondaryInterfaceId__",
+          Ipv4Address: "__Ipv4Address__",
+          Ipv6Address: "__Ipv6Address__",
+          Weight: (number) 0
+        },
+        {
+          SecondarySubnetId: "__SecondarySubnetId__",
+          SecondaryInterfaceId: "__SecondaryInterfaceId__",
+          Ipv4Address: "__Ipv4Address__",
+          Ipv6Address: "__Ipv6Address__",
+          Weight: (number) 0
+        },
+        {
+          SecondarySubnetId: "__SecondarySubnetId__",
+          SecondaryInterfaceId: "__SecondaryInterfaceId__",
+          Ipv4Address: "__Ipv4Address__",
+          Ipv6Address: "__Ipv6Address__",
+          Weight: (number) 0
+        }
+      ],
+      Mtu: (number) 0
+    },
+    {
+      Ipv4DestinationCidrBlock: "__Ipv4DestinationCidrBlock__",
+      Ipv6DestinationCidrBlock: "__Ipv6DestinationCidrBlock__",
+      TargetType: "__TargetType__",
+      Targets: [
+        {
+          SecondarySubnetId: "__SecondarySubnetId__",
+          SecondaryInterfaceId: "__SecondaryInterfaceId__",
+          Ipv4Address: "__Ipv4Address__",
+          Ipv6Address: "__Ipv6Address__",
+          Weight: (number) 0
+        },
+        {
+          SecondarySubnetId: "__SecondarySubnetId__",
+          SecondaryInterfaceId: "__SecondaryInterfaceId__",
+          Ipv4Address: "__Ipv4Address__",
+          Ipv6Address: "__Ipv6Address__",
+          Weight: (number) 0
+        },
+        {
+          SecondarySubnetId: "__SecondarySubnetId__",
+          SecondaryInterfaceId: "__SecondaryInterfaceId__",
+          Ipv4Address: "__Ipv4Address__",
+          Ipv6Address: "__Ipv6Address__",
+          Weight: (number) 0
+        }
+      ],
+      Mtu: (number) 0
+    }
+  ],
+  NextToken: "__NextToken__",
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+

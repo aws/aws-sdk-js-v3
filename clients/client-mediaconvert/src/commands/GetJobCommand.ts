@@ -50,7 +50,7 @@ export interface GetJobCommandOutput extends GetJobResponse, __MetadataBearer {}
  * //     CurrentPhase: "PROBING" || "TRANSCODING" || "UPLOADING",
  * //     ElementalInferenceConfiguration: { // ElementalInferenceConfiguration
  * //       Features: [ // __listOfElementalInferenceFeature
- * //         "SMART_CROP",
+ * //         "SMART_CROP" || "SMART_SUBTITLE",
  * //       ],
  * //       Feeds: [ // __listOfElementalInferenceFeed
  * //         { // ElementalInferenceFeed
@@ -58,6 +58,11 @@ export interface GetJobCommandOutput extends GetJobResponse, __MetadataBearer {}
  * //           FeedManagementState: "CREATED" || "ASSOCIATED" || "PENDING_DELETION" || "DELETED",
  * //         },
  * //       ],
+ * //     },
+ * //     ElementalInferenceSettings: { // ElementalInferenceSettings
+ * //       FeedConfigurationSource: { // ElementalInferenceFeedConfigurationSource
+ * //         FeedArn: "STRING_VALUE",
+ * //       },
  * //     },
  * //     ErrorCode: Number("int"),
  * //     ErrorMessage: "STRING_VALUE",
@@ -962,7 +967,16 @@ export interface GetJobCommandOutput extends GetJobResponse, __MetadataBearer {}
  * //                       Channels: Number("int"),
  * //                       SampleRate: Number("int"),
  * //                     },
- * //                     Codec: "AAC" || "MP2" || "MP3" || "WAV" || "AIFF" || "AC3" || "AC4" || "EAC3" || "EAC3_ATMOS" || "VORBIS" || "OPUS" || "PASSTHROUGH" || "FLAC",
+ * //                     Codec: "AAC" || "MP2" || "MP3" || "WAV" || "AIFF" || "AC3" || "AC4" || "DTSX" || "DTSC" || "EAC3" || "EAC3_ATMOS" || "VORBIS" || "OPUS" || "PASSTHROUGH" || "FLAC",
+ * //                     DtscSettings: { // DtscSettings
+ * //                       Bitrate: Number("int"),
+ * //                       SampleRate: Number("int"),
+ * //                     },
+ * //                     DtsxSettings: { // DtsxSettings
+ * //                       Bitrate: Number("int"),
+ * //                       CodingMode: "CODING_MODE_5_1" || "CODING_MODE_5_1_4",
+ * //                       SampleRate: Number("int"),
+ * //                     },
  * //                     Eac3AtmosSettings: { // Eac3AtmosSettings
  * //                       Bitrate: Number("int"),
  * //                       BitstreamMode: "COMPLETE_MAIN",
@@ -1049,6 +1063,7 @@ export interface GetJobCommandOutput extends GetJobResponse, __MetadataBearer {}
  * //               ],
  * //               CaptionDescriptions: [ // __listOfCaptionDescription
  * //                 { // CaptionDescription
+ * //                   AudioSourceNames: "<__listOf__stringMin1>",
  * //                   CaptionSelectorName: "STRING_VALUE",
  * //                   CustomLanguageCode: "STRING_VALUE",
  * //                   DestinationSettings: { // CaptionDestinationSettings
@@ -1152,6 +1167,7 @@ export interface GetJobCommandOutput extends GetJobResponse, __MetadataBearer {}
  * //                   },
  * //                   LanguageCode: "ENG" || "SPA" || "FRA" || "DEU" || "GER" || "ZHO" || "ARA" || "HIN" || "JPN" || "RUS" || "POR" || "ITA" || "URD" || "VIE" || "KOR" || "PAN" || "ABK" || "AAR" || "AFR" || "AKA" || "SQI" || "AMH" || "ARG" || "HYE" || "ASM" || "AVA" || "AVE" || "AYM" || "AZE" || "BAM" || "BAK" || "EUS" || "BEL" || "BEN" || "BIH" || "BIS" || "BOS" || "BRE" || "BUL" || "MYA" || "CAT" || "KHM" || "CHA" || "CHE" || "NYA" || "CHU" || "CHV" || "COR" || "COS" || "CRE" || "HRV" || "CES" || "DAN" || "DIV" || "NLD" || "DZO" || "ENM" || "EPO" || "EST" || "EWE" || "FAO" || "FIJ" || "FIN" || "FRM" || "FUL" || "GLA" || "GLG" || "LUG" || "KAT" || "ELL" || "GRN" || "GUJ" || "HAT" || "HAU" || "HEB" || "HER" || "HMO" || "HUN" || "ISL" || "IDO" || "IBO" || "IND" || "INA" || "ILE" || "IKU" || "IPK" || "GLE" || "JAV" || "KAL" || "KAN" || "KAU" || "KAS" || "KAZ" || "KIK" || "KIN" || "KIR" || "KOM" || "KON" || "KUA" || "KUR" || "LAO" || "LAT" || "LAV" || "LIM" || "LIN" || "LIT" || "LUB" || "LTZ" || "MKD" || "MLG" || "MSA" || "MAL" || "MLT" || "GLV" || "MRI" || "MAR" || "MAH" || "MON" || "NAU" || "NAV" || "NDE" || "NBL" || "NDO" || "NEP" || "SME" || "NOR" || "NOB" || "NNO" || "OCI" || "OJI" || "ORI" || "ORM" || "OSS" || "PLI" || "FAS" || "POL" || "PUS" || "QUE" || "QAA" || "RON" || "ROH" || "RUN" || "SMO" || "SAG" || "SAN" || "SRD" || "SRB" || "SNA" || "III" || "SND" || "SIN" || "SLK" || "SLV" || "SOM" || "SOT" || "SUN" || "SWA" || "SSW" || "SWE" || "TGL" || "TAH" || "TGK" || "TAM" || "TAT" || "TEL" || "THA" || "BOD" || "TIR" || "TON" || "TSO" || "TSN" || "TUR" || "TUK" || "TWI" || "UIG" || "UKR" || "UZB" || "VEN" || "VOL" || "WLN" || "CYM" || "FRY" || "WOL" || "XHO" || "YID" || "YOR" || "ZHA" || "ZUL" || "ORJ" || "QPC" || "TNG" || "SRP",
  * //                   LanguageDescription: "STRING_VALUE",
+ * //                   Source: "INPUT_CAPTION_SELECTOR" || "SMART_SUBTITLE",
  * //                 },
  * //               ],
  * //               ContainerSettings: { // ContainerSettings
@@ -1331,15 +1347,17 @@ export interface GetJobCommandOutput extends GetJobResponse, __MetadataBearer {}
  * //                 ChromaPositionMode: "AUTO" || "FORCE_CENTER" || "FORCE_TOP_LEFT",
  * //                 CodecSettings: { // VideoCodecSettings
  * //                   Av1Settings: { // Av1Settings
- * //                     AdaptiveQuantization: "OFF" || "LOW" || "MEDIUM" || "HIGH" || "HIGHER" || "MAX",
+ * //                     AdaptiveQuantization: "OFF" || "AUTO" || "LOW" || "MEDIUM" || "HIGH" || "HIGHER" || "MAX",
  * //                     BitDepth: "BIT_8" || "BIT_10",
  * //                     Bitrate: Number("int"),
+ * //                     FastDecode: "DISABLED" || "ENABLED",
  * //                     FilmGrainSynthesis: "DISABLED" || "ENABLED",
  * //                     FramerateControl: "INITIALIZE_FROM_SOURCE" || "SPECIFIED",
  * //                     FramerateConversionAlgorithm: "DUPLICATE_DROP" || "INTERPOLATE" || "FRAMEFORMER" || "MAINTAIN_FRAME_COUNT",
  * //                     FramerateDenominator: Number("int"),
  * //                     FramerateNumerator: Number("int"),
  * //                     GopSize: Number("double"),
+ * //                     GopSizeUnits: "FRAMES" || "SECONDS",
  * //                     MaxBitrate: Number("int"),
  * //                     NumberBFramesBetweenReferenceFrames: Number("int"),
  * //                     PerFrameMetrics: [
@@ -1355,6 +1373,7 @@ export interface GetJobCommandOutput extends GetJobResponse, __MetadataBearer {}
  * //                     SlidingWindowMs: Number("int"),
  * //                     SlidingWindowPeakBitrate: Number("int"),
  * //                     SpatialAdaptiveQuantization: "DISABLED" || "ENABLED",
+ * //                     TemporalAdaptiveQuantization: "DISABLED" || "ENABLED",
  * //                   },
  * //                   AvcIntraSettings: { // AvcIntraSettings
  * //                     AvcIntraClass: "CLASS_50" || "CLASS_100" || "CLASS_200" || "CLASS_4K_2K",
@@ -1676,14 +1695,15 @@ export interface GetJobCommandOutput extends GetJobResponse, __MetadataBearer {}
  * //                   Y: Number("int"),
  * //                 },
  * //                 DropFrameTimecode: "DISABLED" || "ENABLED",
+ * //                 DynamicMultiviewSettings: { // DynamicMultiviewSettings
+ * //                   Enabled: "DISABLED" || "ENABLED",
+ * //                   Regions: [ // __listOfRectangle
+ * //                     "<Rectangle>",
+ * //                   ],
+ * //                 },
  * //                 FixedAfd: Number("int"),
  * //                 Height: Number("int"),
- * //                 Position: {
- * //                   Height: Number("int"),
- * //                   Width: Number("int"),
- * //                   X: Number("int"),
- * //                   Y: Number("int"),
- * //                 },
+ * //                 Position: "<Rectangle>",
  * //                 RespondToAfd: "NONE" || "RESPOND" || "PASSTHROUGH",
  * //                 ScalingBehavior: "DEFAULT" || "STRETCH_TO_OUTPUT" || "FIT" || "FIT_NO_UPSCALE" || "FILL" || "SMART_CROP",
  * //                 Sharpness: Number("int"),

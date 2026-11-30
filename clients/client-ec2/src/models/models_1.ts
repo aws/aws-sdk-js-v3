@@ -6,6 +6,7 @@ import type {
   AcceleratorType,
   AddressFamily,
   AmdSevSnpSpecification,
+  ApplyCancellationCharges,
   AttachmentStatus,
   AutoProvisionZonesState,
   AutoScalingIpsState,
@@ -14,7 +15,12 @@ import type {
   BlockPublicAccessMode,
   BootModeOverrideValues,
   BurstablePerformance,
+  CapacityReservationCancellationQuoteState,
+  CapacityReservationFleetState,
+  CapacityReservationInstancePlatform,
+  CapacityReservationModificationQuoteState,
   CapacityReservationPreference,
+  CarrierGatewayState,
   ClientVpnAuthenticationType,
   ClientVpnDeviceTrustProviderType,
   ClientVpnEndpointStatusCode,
@@ -29,9 +35,13 @@ import type {
   EndpointIpAddressType,
   ExportEnvironment,
   ExportTaskState,
+  FirewallMode,
+  FirewallOnboardingStatus,
+  FleetCapacityReservationTenancy,
   FleetCapacityReservationUsageStrategy,
   FleetExcessCapacityTerminationPolicy,
   FleetHttpTokensState,
+  FleetInstanceMatchCriteria,
   FleetInstanceMetadataEndpointState,
   FleetOnDemandAllocationStrategy,
   FleetReplacementStrategy,
@@ -92,16 +102,15 @@ import type {
   NatGatewayApplianceType,
   NatGatewayState,
   NestedVirtualizationSpecification,
-  NetworkInterfaceCreationType,
+  NetworkFirewallConnectivityType,
   PlatformValues,
   PrefixListState,
-  Protocol,
   ReservedCapacityAllocationStrategy,
   ReservedCapacityFallbackMarketType,
   ResourceType,
   Rir,
-  RuleAction,
   SecondaryInterfaceType,
+  SecondaryInterfaceVlanMode,
   SelfServicePortal,
   ShutdownBehavior,
   SnapshotLocationEnum,
@@ -129,16 +138,12 @@ import type {
   AcceleratorCountRequest,
   AcceleratorTotalMemoryMiB,
   AcceleratorTotalMemoryMiBRequest,
-  AccessScopePath,
-  AccessScopePathRequest,
   AddIpamOperatingRegion,
   AddPrefixListEntry,
-  CarrierGateway,
   InstanceEventWindow,
   IpamRoutingPolicyRegistrationDelta,
   NatGatewayAddress,
   OperatorResponse,
-  PortRange,
   SubnetIpv6CidrBlockAssociation,
   Tag,
   TagSpecification,
@@ -146,6 +151,1465 @@ import type {
   VpcCidrBlockAssociation,
   VpcIpv6CidrBlockAssociation,
 } from "./models_0";
+
+/**
+ * <p>Describes the cancellation terms for cancelling a future-dated Capacity Reservation
+ * 			during its commitment duration.</p>
+ * @public
+ */
+export interface CancellationTerms {
+  /**
+   * <p>The type of cancellation charge. Possible values include
+   * 			<code>commitment-wind-down</code>.</p>
+   * @public
+   */
+  CancellationType?: ApplyCancellationCharges | undefined;
+
+  /**
+   * <p>The state that the Capacity Reservation will transition to after
+   * 			cancellation.</p>
+   * @public
+   */
+  ReservationState?: string | undefined;
+
+  /**
+   * <p>The number of instances under commitment after cancellation.</p>
+   * @public
+   */
+  CommittedInstanceCount?: number | undefined;
+
+  /**
+   * <p>The number of hours for which cancellation charges will apply.</p>
+   * @public
+   */
+  ChargeCommitmentDurationHours?: number | undefined;
+
+  /**
+   * <p>The date and time at which cancellation charges will stop.</p>
+   * @public
+   */
+  ChargeEndDate?: Date | undefined;
+}
+
+/**
+ * <p>Describes the configuration of a Capacity Reservation.</p>
+ * @public
+ */
+export interface CapacityReservationConfiguration {
+  /**
+   * <p>The number of instances in the Capacity Reservation.</p>
+   * @public
+   */
+  InstanceCount?: number | undefined;
+
+  /**
+   * <p>The current state of the Capacity Reservation.</p>
+   * @public
+   */
+  ReservationState?: string | undefined;
+}
+
+/**
+ * <p>Describes a Capacity Reservation cancellation quote, which provides the cancellation
+ * 			terms for cancelling a future-dated Capacity Reservation during its commitment
+ * 			duration.</p>
+ * @public
+ */
+export interface CapacityReservationCancellationQuote {
+  /**
+   * <p>The ID of the cancellation quote.</p>
+   * @public
+   */
+  CapacityReservationCancellationQuoteId?: string | undefined;
+
+  /**
+   * <p>The ID of the Capacity Reservation associated with the cancellation quote.</p>
+   * @public
+   */
+  CapacityReservationId?: string | undefined;
+
+  /**
+   * <p>The date and time at which the cancellation quote was created.</p>
+   * @public
+   */
+  CreateTime?: Date | undefined;
+
+  /**
+   * <p>The date and time at which the cancellation quote expires.</p>
+   * @public
+   */
+  ExpirationTime?: Date | undefined;
+
+  /**
+   * <p>The state of the cancellation quote. Possible values include
+   * 			<code>pending</code>, <code>active</code>, and <code>expired</code>.</p>
+   * @public
+   */
+  QuoteState?: CapacityReservationCancellationQuoteState | undefined;
+
+  /**
+   * <p>The current configuration of the Capacity Reservation.</p>
+   * @public
+   */
+  CurrentConfiguration?: CapacityReservationConfiguration | undefined;
+
+  /**
+   * <p>The cancellation terms associated with the quote, including the fee type and
+   * 			charge details.</p>
+   * @public
+   */
+  CancellationTerms?: CancellationTerms[] | undefined;
+
+  /**
+   * <p>The tags assigned to the cancellation quote.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateCapacityReservationCancellationQuoteResult {
+  /**
+   * <p>Information about the Capacity Reservation cancellation quote.</p>
+   * @public
+   */
+  CapacityReservationCancellationQuote?: CapacityReservationCancellationQuote | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateCapacityReservationDateChangeQuoteRequest {
+  /**
+   * <p>The ID of the Capacity Reservation.</p>
+   * @public
+   */
+  CapacityReservationId: string | undefined;
+
+  /**
+   * <p>The requested new start date for the Capacity Reservation, in the ISO8601 format in the
+   * 			UTC time zone (<code>YYYY-MM-DDThh:mm:ss.sssZ</code>). The new start date must be later
+   * 			than the current start date and within the cumulative 30-day pushout limit.</p>
+   * @public
+   */
+  NewStartDate: Date | undefined;
+
+  /**
+   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensure Idempotency</a>.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+
+  /**
+   * <p>The tags to apply to the date change quote.</p>
+   * @public
+   */
+  TagSpecifications?: TagSpecification[] | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * <p>Describes the configuration that a Capacity Reservation has at the time a modification
+ * 			quote is generated.</p>
+ * @public
+ */
+export interface ModificationQuoteCurrentConfiguration {
+  /**
+   * <p>The number of instances in the Capacity Reservation.</p>
+   * @public
+   */
+  InstanceCount?: number | undefined;
+
+  /**
+   * <p>The current state of the Capacity Reservation.</p>
+   * @public
+   */
+  ReservationState?: string | undefined;
+
+  /**
+   * <p>The start date that the Capacity Reservation has before the quoted modification is
+   * 			applied.</p>
+   * @public
+   */
+  StartDate?: Date | undefined;
+
+  /**
+   * <p>The start date that the Capacity Reservation was originally requested with. This value
+   * 			does not change when you push out the start date.</p>
+   * @public
+   */
+  OriginalStartDate?: Date | undefined;
+}
+
+/**
+ * <p>Describes the changes that a Capacity Reservation modification quote will apply to a
+ * 			Capacity Reservation.</p>
+ * @public
+ */
+export interface ModificationReservationUpdate {
+  /**
+   * <p>The date and time at which the commitment duration will expire after the modification,
+   * 			in the ISO8601 format in the UTC time zone
+   * 			(<code>YYYY-MM-DDThh:mm:ss.sssZ</code>).</p>
+   * @public
+   */
+  NewCommitmentEndDate?: Date | undefined;
+
+  /**
+   * <p>The start date that the Capacity Reservation will have after the modification, in the
+   * 			ISO8601 format in the UTC time zone (<code>YYYY-MM-DDThh:mm:ss.sssZ</code>).</p>
+   * @public
+   */
+  NewStartDate?: Date | undefined;
+
+  /**
+   * <p>The commitment duration, in seconds, that the Capacity Reservation will have after the
+   * 			modification.</p>
+   * @public
+   */
+  NewCommitmentDuration?: number | undefined;
+}
+
+/**
+ * <p>Describes the terms of a Capacity Reservation modification quote.</p>
+ * @public
+ */
+export interface ModificationTerms {
+  /**
+   * <p>The changes that will be applied to the Capacity Reservation if you accept the
+   * 			modification terms.</p>
+   * @public
+   */
+  ReservationUpdate?: ModificationReservationUpdate | undefined;
+}
+
+/**
+ * <p>Describes a Capacity Reservation modification quote, which provides the terms for
+ * 			changing the start date or the commitment of a future-dated Capacity Reservation.</p>
+ * @public
+ */
+export interface CapacityReservationModificationQuote {
+  /**
+   * <p>The ID of the modification quote.</p>
+   * @public
+   */
+  CapacityReservationModificationQuoteId?: string | undefined;
+
+  /**
+   * <p>The ID of the Capacity Reservation associated with the modification quote.</p>
+   * @public
+   */
+  CapacityReservationId?: string | undefined;
+
+  /**
+   * <p>The date and time at which the modification quote was created.</p>
+   * @public
+   */
+  CreateTime?: Date | undefined;
+
+  /**
+   * <p>The date and time at which the modification quote expires.</p>
+   * @public
+   */
+  ExpirationTime?: Date | undefined;
+
+  /**
+   * <p>The state of the modification quote itself. Possible values are:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>active</code> - The quote can still be used.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>expired</code> - The quote can no longer be used. A quote becomes
+   * 					<code>expired</code> at its <code>expirationTime</code>.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  QuoteState?: CapacityReservationModificationQuoteState | undefined;
+
+  /**
+   * <p>The configuration that the Capacity Reservation has at the time the quote was
+   * 			generated.</p>
+   * @public
+   */
+  CurrentConfiguration?: ModificationQuoteCurrentConfiguration | undefined;
+
+  /**
+   * <p>The terms of the modification, including the configuration that the Capacity Reservation
+   * 			will have if you accept them by using <code>ModifyCapacityReservation</code>.</p>
+   * @public
+   */
+  ModificationTerms?: ModificationTerms | undefined;
+
+  /**
+   * <p>The tags assigned to the modification quote.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateCapacityReservationDateChangeQuoteResult {
+  /**
+   * <p>Information about the Capacity Reservation date change quote.</p>
+   * @public
+   */
+  CapacityReservationModificationQuote?: CapacityReservationModificationQuote | undefined;
+}
+
+/**
+ * <p>The minimum and maximum baseline bandwidth to Amazon EBS, in Mbps. For more information, see
+ *             <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-optimized.html">Amazon
+ *             EBS–optimized instances</a> in the <i>Amazon EC2 User Guide</i>.</p>
+ * @public
+ */
+export interface BaselineEbsBandwidthMbpsRequest {
+  /**
+   * <p>The minimum baseline bandwidth, in Mbps. To specify no minimum limit, omit
+   *          this parameter.</p>
+   * @public
+   */
+  Min?: number | undefined;
+
+  /**
+   * <p>The maximum baseline bandwidth, in Mbps. To specify no maximum limit, omit
+   *          this parameter.</p>
+   * @public
+   */
+  Max?: number | undefined;
+}
+
+/**
+ * <p>Specify an instance family to use as the baseline reference for CPU performance. All
+ *          instance types that match your specified attributes will be compared against the CPU
+ *          performance of the referenced instance family, regardless of CPU manufacturer or
+ *          architecture.</p>
+ *          <note>
+ *             <p>Currently, only one instance family can be specified in the list.</p>
+ *          </note>
+ * @public
+ */
+export interface PerformanceFactorReferenceRequest {
+  /**
+   * <p>The instance family to use as a baseline reference.</p>
+   *          <note>
+   *             <p>Ensure that you specify the correct value for the instance family. The instance
+   *             family is everything before the period (<code>.</code>) in the instance type name. For
+   *             example, in the instance type <code>c6i.large</code>, the instance family is
+   *             <code>c6i</code>, not <code>c6</code>. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html">Amazon EC2
+   *                instance type naming conventions</a> in <i>Amazon EC2 Instance
+   *                   Types</i>.</p>
+   *          </note>
+   *          <p>The following instance families are <i>not supported</i> for performance
+   *          protection:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>c1</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>g3</code> | <code>g3s</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>hpc7g</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>m1</code> | <code>m2</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>mac1</code> | <code>mac2</code> | <code>mac2-m1ultra</code> |
+   *                <code>mac2-m2</code> | <code>mac2-m2pro</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>p3dn</code> | <code>p4d</code> | <code>p5</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>t1</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>u-12tb1</code> | <code>u-18tb1</code> | <code>u-24tb1</code> |
+   *                <code>u-3tb1</code> | <code>u-6tb1</code> | <code>u-9tb1</code> |
+   *                <code>u7i-12tb</code> | <code>u7in-16tb</code> | <code>u7in-24tb</code> |
+   *                <code>u7in-32tb</code>
+   *                </p>
+   *             </li>
+   *          </ul>
+   *          <p>If you enable performance protection by specifying a supported instance family, the
+   *          returned instance types will exclude the above unsupported instance families.</p>
+   *          <p>If you specify an unsupported instance family as a value for baseline performance, the
+   *          API returns an empty response for <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetInstanceTypesFromInstanceRequirements">GetInstanceTypesFromInstanceRequirements</a> and an exception for <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateFleet">CreateFleet</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RequestSpotFleet">RequestSpotFleet</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ModifyFleet">ModifyFleet</a>, and <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ModifySpotFleetRequest">ModifySpotFleetRequest</a>.</p>
+   * @public
+   */
+  InstanceFamily?: string | undefined;
+}
+
+/**
+ * <p>The CPU performance to consider, using an instance family as the baseline reference.</p>
+ * @public
+ */
+export interface CpuPerformanceFactorRequest {
+  /**
+   * <p>Specify an instance family to use as the baseline reference for CPU performance. All
+   *          instance types that match your specified attributes will be compared against the CPU
+   *          performance of the referenced instance family, regardless of CPU manufacturer or
+   *          architecture differences.</p>
+   *          <note>
+   *             <p>Currently, only one instance family can be specified in the list.</p>
+   *          </note>
+   * @public
+   */
+  References?: PerformanceFactorReferenceRequest[] | undefined;
+}
+
+/**
+ * <p>The baseline performance to consider, using an instance family as a baseline reference.
+ *          The instance family establishes the lowest acceptable level of performance. Amazon EC2 uses this
+ *          baseline to guide instance type selection, but there is no guarantee that the selected
+ *          instance types will always exceed the baseline for every application.</p>
+ *          <p>Currently, this parameter only supports CPU performance as a baseline performance
+ *          factor. For example, specifying <code>c6i</code> would use the CPU performance of the
+ *          <code>c6i</code> family as the baseline reference.</p>
+ * @public
+ */
+export interface BaselinePerformanceFactorsRequest {
+  /**
+   * <p>The CPU performance to consider, using an instance family as the baseline reference.</p>
+   * @public
+   */
+  Cpu?: CpuPerformanceFactorRequest | undefined;
+}
+
+/**
+ * <p>The minimum and maximum amount of memory per vCPU, in GiB.</p>
+ * @public
+ */
+export interface MemoryGiBPerVCpuRequest {
+  /**
+   * <p>The minimum amount of memory per vCPU, in GiB. To specify no minimum limit, omit this
+   *          parameter.</p>
+   * @public
+   */
+  Min?: number | undefined;
+
+  /**
+   * <p>The maximum amount of memory per vCPU, in GiB. To specify no maximum limit, omit this
+   *          parameter.</p>
+   * @public
+   */
+  Max?: number | undefined;
+}
+
+/**
+ * <p>The minimum and maximum amount of memory, in MiB.</p>
+ * @public
+ */
+export interface MemoryMiBRequest {
+  /**
+   * <p>The minimum amount of memory, in MiB. To specify no minimum limit, specify
+   *          <code>0</code>.</p>
+   * @public
+   */
+  Min: number | undefined;
+
+  /**
+   * <p>The maximum amount of memory, in MiB. To specify no maximum limit, omit this
+   *          parameter.</p>
+   * @public
+   */
+  Max?: number | undefined;
+}
+
+/**
+ * <p>The minimum and maximum amount of network bandwidth, in gigabits per second (Gbps).</p>
+ *          <note>
+ *             <p>Setting the minimum bandwidth does not guarantee that your instance will achieve the
+ *             minimum bandwidth. Amazon EC2 will identify instance types that support the specified minimum
+ *             bandwidth, but the actual bandwidth of your instance might go below the specified minimum
+ *             at times. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-network-bandwidth.html#available-instance-bandwidth">Available instance bandwidth</a> in the
+ *             <i>Amazon EC2 User Guide</i>.</p>
+ *          </note>
+ * @public
+ */
+export interface NetworkBandwidthGbpsRequest {
+  /**
+   * <p>The minimum amount of network bandwidth, in Gbps. To specify no minimum limit, omit this
+   *          parameter.</p>
+   * @public
+   */
+  Min?: number | undefined;
+
+  /**
+   * <p>The maximum amount of network bandwidth, in Gbps. To specify no maximum limit, omit this
+   *          parameter.</p>
+   * @public
+   */
+  Max?: number | undefined;
+}
+
+/**
+ * <p>The minimum and maximum number of network interfaces.</p>
+ * @public
+ */
+export interface NetworkInterfaceCountRequest {
+  /**
+   * <p>The minimum number of network interfaces. To specify no minimum limit, omit this
+   *          parameter.</p>
+   * @public
+   */
+  Min?: number | undefined;
+
+  /**
+   * <p>The maximum number of network interfaces. To specify no maximum limit, omit this
+   *          parameter.</p>
+   * @public
+   */
+  Max?: number | undefined;
+}
+
+/**
+ * <p>The minimum and maximum amount of total local storage, in GB.</p>
+ * @public
+ */
+export interface TotalLocalStorageGBRequest {
+  /**
+   * <p>The minimum amount of total local storage, in GB. To specify no minimum limit, omit this
+   *          parameter.</p>
+   * @public
+   */
+  Min?: number | undefined;
+
+  /**
+   * <p>The maximum amount of total local storage, in GB. To specify no maximum limit, omit this
+   *          parameter.</p>
+   * @public
+   */
+  Max?: number | undefined;
+}
+
+/**
+ * <p>The minimum and maximum number of vCPUs.</p>
+ * @public
+ */
+export interface VCpuCountRangeRequest {
+  /**
+   * <p>The minimum number of vCPUs. To specify no minimum limit, specify <code>0</code>.</p>
+   * @public
+   */
+  Min: number | undefined;
+
+  /**
+   * <p>The maximum number of vCPUs. To specify no maximum limit, omit this parameter.</p>
+   * @public
+   */
+  Max?: number | undefined;
+}
+
+/**
+ * <p>The attributes for the instance types. When you specify instance attributes, Amazon EC2 will
+ *          identify instance types with these attributes.</p>
+ *          <p>You must specify <code>VCpuCount</code> and <code>MemoryMiB</code>. All other attributes
+ *          are optional. Any unspecified optional attribute is set to its default.</p>
+ *          <p>When you specify multiple attributes, you get instance types that satisfy all of the
+ *          specified attributes. If you specify multiple values for an attribute, you get instance
+ *          types that satisfy any of the specified values.</p>
+ *          <p>To limit the list of instance types from which Amazon EC2 can identify matching instance types,
+ *          you can use one of the following parameters, but not both in the same request:</p>
+ *          <ul>
+ *             <li>
+ *                <p>
+ *                   <code>AllowedInstanceTypes</code> - The instance types to include in the list. All
+ *                other instance types are ignored, even if they match your specified attributes.</p>
+ *             </li>
+ *             <li>
+ *                <p>
+ *                   <code>ExcludedInstanceTypes</code> - The instance types to exclude from the list,
+ *                even if they match your specified attributes.</p>
+ *             </li>
+ *          </ul>
+ *          <note>
+ *             <p>If you specify <code>InstanceRequirements</code>, you can't specify
+ *             <code>InstanceType</code>.</p>
+ *             <p>Attribute-based instance type selection is only supported when using Auto Scaling
+ *             groups, EC2 Fleet, and Spot Fleet to launch instances. If you plan to use the launch template in
+ *             the <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-instance-wizard.html">launch instance
+ *                wizard</a>, or with the <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances.html">RunInstances</a> API or
+ *                <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-instance.html">AWS::EC2::Instance</a> Amazon Web Services CloudFormation resource, you can't specify
+ *                <code>InstanceRequirements</code>.</p>
+ *          </note>
+ *          <p>For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-fleet-attribute-based-instance-type-selection.html">Specify attributes for instance type selection for EC2 Fleet or Spot Fleet</a> and <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-placement-score.html">Spot
+ *             placement score</a> in the <i>Amazon EC2 User Guide</i>.</p>
+ * @public
+ */
+export interface InstanceRequirementsRequest {
+  /**
+   * <p>The minimum and maximum number of vCPUs.</p>
+   * @public
+   */
+  VCpuCount: VCpuCountRangeRequest | undefined;
+
+  /**
+   * <p>The minimum and maximum amount of memory, in MiB.</p>
+   * @public
+   */
+  MemoryMiB: MemoryMiBRequest | undefined;
+
+  /**
+   * <p>The CPU manufacturers to include.</p>
+   *          <ul>
+   *             <li>
+   *                <p>For instance types with Intel CPUs, specify <code>intel</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>For instance types with AMD CPUs, specify <code>amd</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>For instance types with Amazon Web Services CPUs, specify <code>amazon-web-services</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>For instance types with Apple CPUs, specify <code>apple</code>.</p>
+   *             </li>
+   *          </ul>
+   *          <note>
+   *             <p>Don't confuse the CPU manufacturer with the CPU architecture. Instances will
+   *          be launched with a compatible CPU architecture based on the Amazon Machine Image (AMI) that you
+   *          specify in your launch template.</p>
+   *          </note>
+   *          <p>Default: Any manufacturer</p>
+   * @public
+   */
+  CpuManufacturers?: CpuManufacturer[] | undefined;
+
+  /**
+   * <p>The minimum and maximum amount of memory per vCPU, in GiB.</p>
+   *          <p>Default: No minimum or maximum limits</p>
+   * @public
+   */
+  MemoryGiBPerVCpu?: MemoryGiBPerVCpuRequest | undefined;
+
+  /**
+   * <p>The instance types to exclude.</p>
+   *          <p>You can use strings with one or more wild cards, represented by
+   *          an asterisk (<code>*</code>), to exclude an instance family, type, size, or generation. The
+   *          following are examples: <code>m5.8xlarge</code>, <code>c5*.*</code>, <code>m5a.*</code>,
+   *             <code>r*</code>, <code>*3*</code>.</p>
+   *          <p>For example, if you specify <code>c5*</code>,Amazon EC2 will exclude the entire C5 instance
+   *       family, which includes all C5a and C5n instance types. If you specify
+   *       <code>m5a.*</code>, Amazon EC2 will exclude all the M5a instance types, but not the M5n
+   *       instance types.</p>
+   *          <note>
+   *             <p>If you specify <code>ExcludedInstanceTypes</code>, you can't specify <code>AllowedInstanceTypes</code>.</p>
+   *          </note>
+   *          <p>Default: No excluded instance types</p>
+   * @public
+   */
+  ExcludedInstanceTypes?: string[] | undefined;
+
+  /**
+   * <p>Indicates whether current or previous generation instance types are included. The
+   *       current generation instance types are recommended for use. Current generation instance types are
+   *       typically the latest two to three generations in each instance family. For more
+   *       information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html">Instance types</a> in the
+   *       <i>Amazon EC2 User Guide</i>.</p>
+   *          <p>For current generation instance types, specify <code>current</code>.</p>
+   *          <p>For previous generation instance types, specify <code>previous</code>.</p>
+   *          <p>Default: Current and previous generation instance types</p>
+   * @public
+   */
+  InstanceGenerations?: InstanceGeneration[] | undefined;
+
+  /**
+   * <p>[Price protection] The price protection threshold for Spot Instances, as a percentage higher than
+   *          an identified Spot price. The identified Spot price is the Spot price of the lowest priced
+   *          current generation C, M, or R instance type with your specified attributes. If no current
+   *          generation C, M, or R instance type matches your attributes, then the identified Spot price
+   *          is from the lowest priced current generation instance types, and failing that, from the
+   *          lowest priced previous generation instance types that match your attributes. When Amazon EC2
+   *          selects instance types with your attributes, it will exclude instance types whose Spot
+   *          price exceeds your specified threshold.</p>
+   *          <p>The parameter accepts an integer, which Amazon EC2 interprets as a percentage.</p>
+   *          <p>If you set <code>TargetCapacityUnitType</code> to <code>vcpu</code> or
+   *          <code>memory-mib</code>, the price protection threshold is applied based on the
+   *          per-vCPU or per-memory price instead of the per-instance price.</p>
+   *          <p>This parameter is not supported for <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetSpotPlacementScores.html">GetSpotPlacementScores</a> and <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetInstanceTypesFromInstanceRequirements.html">GetInstanceTypesFromInstanceRequirements</a>.</p>
+   *          <note>
+   *             <p>Only one of <code>SpotMaxPricePercentageOverLowestPrice</code> or
+   *                <code>MaxSpotPriceAsPercentageOfOptimalOnDemandPrice</code> can be specified. If you
+   *             don't specify either, Amazon EC2 will automatically apply optimal price protection to
+   *             consistently select from a wide range of instance types. To indicate no price protection
+   *             threshold for Spot Instances, meaning you want to consider all instance types that match your
+   *             attributes, include one of these parameters and specify a high value, such as
+   *                <code>999999</code>.</p>
+   *          </note>
+   *          <p>Default: <code>100</code>
+   *          </p>
+   * @public
+   */
+  SpotMaxPricePercentageOverLowestPrice?: number | undefined;
+
+  /**
+   * <p>[Price protection] The price protection threshold for On-Demand Instances, as a percentage higher than
+   *          an identified On-Demand price. The identified On-Demand price is the price of the lowest
+   *          priced current generation C, M, or R instance type with your specified attributes. When
+   *          Amazon EC2 selects instance types with your attributes, it will exclude instance types whose
+   *          price exceeds your specified threshold.</p>
+   *          <p>The parameter accepts an integer, which Amazon EC2 interprets as a percentage.</p>
+   *          <p>To indicate no price protection threshold, specify a high value, such as
+   *             <code>999999</code>.</p>
+   *          <p>This parameter is not supported for <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetSpotPlacementScores.html">GetSpotPlacementScores</a> and <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetInstanceTypesFromInstanceRequirements.html">GetInstanceTypesFromInstanceRequirements</a>.</p>
+   *          <note>
+   *             <p>If you set <code>TargetCapacityUnitType</code> to <code>vcpu</code> or
+   *          <code>memory-mib</code>, the price protection threshold is applied based on the
+   *          per-vCPU or per-memory price instead of the per-instance price.</p>
+   *          </note>
+   *          <p>Default: <code>20</code>
+   *          </p>
+   * @public
+   */
+  OnDemandMaxPricePercentageOverLowestPrice?: number | undefined;
+
+  /**
+   * <p>Indicates whether bare metal instance types must be included, excluded, or required.</p>
+   *          <ul>
+   *             <li>
+   *                <p>To include bare metal instance types, specify <code>included</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>To require only bare metal instance types, specify <code>required</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>To exclude bare metal instance types, specify <code>excluded</code>.</p>
+   *             </li>
+   *          </ul>
+   *          <p>Default: <code>excluded</code>
+   *          </p>
+   * @public
+   */
+  BareMetal?: BareMetal | undefined;
+
+  /**
+   * <p>Indicates whether burstable performance T instance types are included, excluded, or required. For more information, see
+   *       <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances.html">Burstable performance instances</a>.</p>
+   *          <ul>
+   *             <li>
+   *                <p>To include burstable performance instance types, specify <code>included</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>To require only burstable performance instance types, specify <code>required</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>To exclude burstable performance instance types, specify <code>excluded</code>.</p>
+   *             </li>
+   *          </ul>
+   *          <p>Default: <code>excluded</code>
+   *          </p>
+   * @public
+   */
+  BurstablePerformance?: BurstablePerformance | undefined;
+
+  /**
+   * <p>Indicates whether instance types must support hibernation for On-Demand Instances.</p>
+   *          <p>This parameter is not supported for <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetSpotPlacementScores.html">GetSpotPlacementScores</a>.</p>
+   *          <p>Default: <code>false</code>
+   *          </p>
+   * @public
+   */
+  RequireHibernateSupport?: boolean | undefined;
+
+  /**
+   * <p>The minimum and maximum number of network interfaces.</p>
+   *          <p>Default: No minimum or maximum limits</p>
+   * @public
+   */
+  NetworkInterfaceCount?: NetworkInterfaceCountRequest | undefined;
+
+  /**
+   * <p>Indicates whether instance types with instance store volumes are included, excluded, or required. For more information,
+   *       <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html">Amazon
+   *          EC2 instance store</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   *          <ul>
+   *             <li>
+   *                <p>To include instance types with instance store volumes, specify
+   *                   <code>included</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>To require only instance types with instance store volumes, specify
+   *                   <code>required</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>To exclude instance types with instance store volumes, specify
+   *                   <code>excluded</code>.</p>
+   *             </li>
+   *          </ul>
+   *          <p>Default: <code>included</code>
+   *          </p>
+   * @public
+   */
+  LocalStorage?: LocalStorage | undefined;
+
+  /**
+   * <p>The type of local storage that is required.</p>
+   *          <ul>
+   *             <li>
+   *                <p>For instance types with hard disk drive (HDD) storage, specify <code>hdd</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>For instance types with solid state drive (SSD) storage, specify
+   *                <code>ssd</code>.</p>
+   *             </li>
+   *          </ul>
+   *          <p>Default: <code>hdd</code> and <code>ssd</code>
+   *          </p>
+   * @public
+   */
+  LocalStorageTypes?: LocalStorageType[] | undefined;
+
+  /**
+   * <p>The minimum and maximum amount of total local storage, in GB.</p>
+   *          <p>Default: No minimum or maximum limits</p>
+   * @public
+   */
+  TotalLocalStorageGB?: TotalLocalStorageGBRequest | undefined;
+
+  /**
+   * <p>The minimum and maximum baseline bandwidth to Amazon EBS, in Mbps. For more information, see
+   *             <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-optimized.html">Amazon
+   *             EBS–optimized instances</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   *          <p>Default: No minimum or maximum limits</p>
+   * @public
+   */
+  BaselineEbsBandwidthMbps?: BaselineEbsBandwidthMbpsRequest | undefined;
+
+  /**
+   * <p>The accelerator types that must be on the instance type.</p>
+   *          <ul>
+   *             <li>
+   *                <p>For instance types with FPGA accelerators, specify <code>fpga</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>For instance types with GPU accelerators, specify <code>gpu</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>For instance types with Inference accelerators, specify <code>inference</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>For instance types with Media accelerators, specify <code>media</code>.</p>
+   *             </li>
+   *          </ul>
+   *          <p>Default: Any accelerator type</p>
+   * @public
+   */
+  AcceleratorTypes?: AcceleratorType[] | undefined;
+
+  /**
+   * <p>The minimum and maximum number of accelerators (GPUs, FPGAs, or Amazon Web Services Inferentia chips) on
+   *          an instance.</p>
+   *          <p>To exclude accelerator-enabled instance types, set <code>Max</code> to <code>0</code>.</p>
+   *          <p>Default: No minimum or maximum limits</p>
+   * @public
+   */
+  AcceleratorCount?: AcceleratorCountRequest | undefined;
+
+  /**
+   * <p>Indicates whether instance types must have accelerators by specific manufacturers.</p>
+   *          <ul>
+   *             <li>
+   *                <p>For instance types with Amazon Web Services devices, specify <code>amazon-web-services</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>For instance types with AMD devices, specify <code>amd</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>For instance types with Habana devices, specify <code>habana</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>For instance types with NVIDIA devices, specify <code>nvidia</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>For instance types with Xilinx devices, specify <code>xilinx</code>.</p>
+   *             </li>
+   *          </ul>
+   *          <p>Default: Any manufacturer</p>
+   * @public
+   */
+  AcceleratorManufacturers?: AcceleratorManufacturer[] | undefined;
+
+  /**
+   * <p>The accelerators that must be on the instance type.</p>
+   *          <ul>
+   *             <li>
+   *                <p>For instance types with NVIDIA A10G GPUs, specify <code>a10g</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>For instance types with NVIDIA A100 GPUs, specify <code>a100</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>For instance types with NVIDIA H100 GPUs, specify <code>h100</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>For instance types with Amazon Web Services Inferentia chips, specify <code>inferentia</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>For instance types with Amazon Web Services Inferentia2 chips, specify <code>inferentia2</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>For instance types with Habana Gaudi HL-205 GPUs, specify <code>gaudi-hl-205</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>For instance types with NVIDIA GRID K520 GPUs, specify <code>k520</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>For instance types with NVIDIA K80 GPUs, specify <code>k80</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>For instance types with NVIDIA L4 GPUs, specify <code>l4</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>For instance types with NVIDIA L40S GPUs, specify <code>l40s</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>For instance types with NVIDIA M60 GPUs, specify <code>m60</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>For instance types with AMD Radeon Pro V520 GPUs, specify <code>radeon-pro-v520</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>For instance types with Amazon Web Services Trainium chips, specify <code>trainium</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>For instance types with Amazon Web Services Trainium2 chips, specify <code>trainium2</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>For instance types with NVIDIA T4 GPUs, specify <code>t4</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>For instance types with NVIDIA T4G GPUs, specify <code>t4g</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>For instance types with Xilinx U30 cards, specify <code>u30</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>For instance types with Xilinx VU9P FPGAs, specify <code>vu9p</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>For instance types with NVIDIA V100 GPUs, specify <code>v100</code>.</p>
+   *             </li>
+   *          </ul>
+   *          <p>Default: Any accelerator</p>
+   * @public
+   */
+  AcceleratorNames?: AcceleratorName[] | undefined;
+
+  /**
+   * <p>The minimum and maximum amount of total accelerator memory, in MiB.</p>
+   *          <p>Default: No minimum or maximum limits</p>
+   * @public
+   */
+  AcceleratorTotalMemoryMiB?: AcceleratorTotalMemoryMiBRequest | undefined;
+
+  /**
+   * <p>The minimum and maximum amount of baseline network bandwidth, in gigabits per second
+   *           (Gbps). For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-network-bandwidth.html">Amazon EC2 instance network bandwidth</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   *          <p>Default: No minimum or maximum limits</p>
+   * @public
+   */
+  NetworkBandwidthGbps?: NetworkBandwidthGbpsRequest | undefined;
+
+  /**
+   * <p>The instance types to apply your specified attributes against. All other instance types
+   *          are ignored, even if they match your specified attributes.</p>
+   *          <p>You can use strings with one or more wild cards, represented by
+   *          an asterisk (<code>*</code>), to allow an instance type, size, or generation. The
+   *          following are examples: <code>m5.8xlarge</code>, <code>c5*.*</code>, <code>m5a.*</code>,
+   *          <code>r*</code>, <code>*3*</code>.</p>
+   *          <p>For example, if you specify <code>c5*</code>,Amazon EC2 will allow the entire C5 instance
+   *          family, which includes all C5a and C5n instance types. If you specify
+   *          <code>m5a.*</code>, Amazon EC2 will allow all the M5a instance types, but not the M5n
+   *          instance types.</p>
+   *          <note>
+   *             <p>If you specify <code>AllowedInstanceTypes</code>, you can't specify <code>ExcludedInstanceTypes</code>.</p>
+   *          </note>
+   *          <p>Default: All instance types</p>
+   * @public
+   */
+  AllowedInstanceTypes?: string[] | undefined;
+
+  /**
+   * <p>[Price protection] The price protection threshold for Spot Instances, as a percentage of an
+   *          identified On-Demand price. The identified On-Demand price is the price of the lowest
+   *          priced current generation C, M, or R instance type with your specified attributes. If no
+   *          current generation C, M, or R instance type matches your attributes, then the identified
+   *          price is from the lowest priced current generation instance types, and failing that, from
+   *          the lowest priced previous generation instance types that match your attributes. When Amazon EC2
+   *          selects instance types with your attributes, it will exclude instance types whose price
+   *          exceeds your specified threshold.</p>
+   *          <p>The parameter accepts an integer, which Amazon EC2 interprets as a percentage.</p>
+   *          <p>If you set <code>TargetCapacityUnitType</code> to <code>vcpu</code> or
+   *          <code>memory-mib</code>, the price protection threshold is based on the per vCPU or per
+   *          memory price instead of the per instance price.</p>
+   *          <note>
+   *             <p>Only one of <code>SpotMaxPricePercentageOverLowestPrice</code> or
+   *                <code>MaxSpotPriceAsPercentageOfOptimalOnDemandPrice</code> can be specified. If you
+   *             don't specify either, Amazon EC2 will automatically apply optimal price protection to
+   *             consistently select from a wide range of instance types. To indicate no price protection
+   *             threshold for Spot Instances, meaning you want to consider all instance types that match your
+   *             attributes, include one of these parameters and specify a high value, such as
+   *                <code>999999</code>.</p>
+   *          </note>
+   * @public
+   */
+  MaxSpotPriceAsPercentageOfOptimalOnDemandPrice?: number | undefined;
+
+  /**
+   * <p>The baseline performance to consider, using an instance family as a baseline reference.
+   *          The instance family establishes the lowest acceptable level of performance. Amazon EC2 uses this
+   *          baseline to guide instance type selection, but there is no guarantee that the selected
+   *          instance types will always exceed the baseline for every application. Currently, this
+   *          parameter only supports CPU performance as a baseline performance factor. For more
+   *          information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-fleet-attribute-based-instance-type-selection.html#ec2fleet-abis-performance-protection">Performance protection</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   * @public
+   */
+  BaselinePerformanceFactors?: BaselinePerformanceFactorsRequest | undefined;
+
+  /**
+   * <p>Specifies whether instance types must support encrypting in-transit traffic between
+   *          instances. For more information, including the supported instance types, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/data-protection.html#encryption-transit">Encryption in
+   *             transit</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   *          <p>Default: <code>false</code>
+   *          </p>
+   * @public
+   */
+  RequireEncryptionInTransit?: boolean | undefined;
+}
+
+/**
+ * <p>Information about an instance type to use in a Capacity Reservation Fleet.</p>
+ * @public
+ */
+export interface ReservationFleetInstanceSpecification {
+  /**
+   * <p>The instance type for which the Capacity Reservation Fleet reserves capacity.</p>
+   * @public
+   */
+  InstanceType?: _InstanceType | undefined;
+
+  /**
+   * <p>The type of operating system for which the Capacity Reservation Fleet reserves
+   * 			capacity.</p>
+   * @public
+   */
+  InstancePlatform?: CapacityReservationInstancePlatform | undefined;
+
+  /**
+   * <p>The number of capacity units provided by the specified instance type. This value,
+   * 			together with the total target capacity that you specify for the Fleet determine the
+   * 			number of instances for which the Fleet reserves capacity. Both values are based on
+   * 			units that make sense for your workload. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/crfleet-concepts.html#target-capacity">Total target
+   * 				capacity</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   * @public
+   */
+  Weight?: number | undefined;
+
+  /**
+   * <p>The Availability Zone in which the Capacity Reservation Fleet reserves the capacity. A
+   * 			Capacity Reservation Fleet can't span Availability Zones. All instance type
+   * 			specifications that you specify for the Fleet must use the same Availability
+   * 			Zone.</p>
+   * @public
+   */
+  AvailabilityZone?: string | undefined;
+
+  /**
+   * <p>The ID of the Availability Zone in which the Capacity Reservation Fleet reserves the
+   * 			capacity. A Capacity Reservation Fleet can't span Availability Zones. All instance type
+   * 			specifications that you specify for the Fleet must use the same Availability
+   * 			Zone.</p>
+   * @public
+   */
+  AvailabilityZoneId?: string | undefined;
+
+  /**
+   * <p>Indicates whether the Capacity Reservation Fleet supports EBS-optimized instances
+   * 			types. This optimization provides dedicated throughput to Amazon EBS and an
+   * 			optimized configuration stack to provide optimal I/O performance. This optimization
+   * 			isn't available with all instance types. Additional usage charges apply when using
+   * 			EBS-optimized instance types.</p>
+   * @public
+   */
+  EbsOptimized?: boolean | undefined;
+
+  /**
+   * <p>The priority to assign to the instance type. This value is used to determine which of
+   * 			the instance types specified for the Fleet should be prioritized for use. A lower value
+   * 			indicates a high priority. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/crfleet-concepts.html#instance-priority">Instance type
+   * 				priority</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   * @public
+   */
+  Priority?: number | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateCapacityReservationFleetRequest {
+  /**
+   * <p>The strategy used by the Capacity Reservation Fleet to determine which of the
+   * 			specified instance types to use. Currently, only the <code>prioritized</code> allocation
+   * 			strategy is supported. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/crfleet-concepts.html#allocation-strategy"> Allocation
+   * 				strategy</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   *          <p>Valid values: <code>prioritized</code>
+   *          </p>
+   * @public
+   */
+  AllocationStrategy?: string | undefined;
+
+  /**
+   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensure Idempotency</a>.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+
+  /**
+   * <p>Information about the instance types for which to reserve the capacity.</p>
+   * @public
+   */
+  InstanceTypeSpecifications?: ReservationFleetInstanceSpecification[] | undefined;
+
+  /**
+   * <p>Reserved for internal use.</p>
+   * @public
+   */
+  InstanceRequirements?: InstanceRequirementsRequest | undefined;
+
+  /**
+   * <p>Reserved for internal use.</p>
+   * @public
+   */
+  AvailabilityZone?: string | undefined;
+
+  /**
+   * <p>Reserved for internal use.</p>
+   * @public
+   */
+  AvailabilityZoneId?: string | undefined;
+
+  /**
+   * <p>Indicates the tenancy of the Capacity Reservation Fleet. All Capacity Reservations in
+   * 			the Fleet inherit this tenancy. The Capacity Reservation Fleet can have one of the
+   * 			following tenancy settings:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>default</code> - The Capacity Reservation Fleet is created on hardware
+   * 					that is shared with other Amazon Web Services accounts.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>dedicated</code> - The Capacity Reservations are created on single-tenant
+   * 					hardware that is dedicated to a single Amazon Web Services account.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Tenancy?: FleetCapacityReservationTenancy | undefined;
+
+  /**
+   * <p>The total number of capacity units to be reserved by the Capacity Reservation Fleet.
+   * 			This value, together with the instance type weights that you assign to each instance
+   * 			type used by the Fleet determine the number of instances for which the Fleet reserves
+   * 			capacity. Both values are based on units that make sense for your workload. For more
+   * 			information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/crfleet-concepts.html#target-capacity">Total target
+   * 				capacity</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   * @public
+   */
+  TotalTargetCapacity: number | undefined;
+
+  /**
+   * <p>The date and time at which the Capacity Reservation Fleet expires. When the Capacity
+   * 			Reservation Fleet expires, its state changes to <code>expired</code> and all of the
+   * 			Capacity Reservations in the Fleet expire.</p>
+   *          <p>The Capacity Reservation Fleet expires within an hour after the specified time. For
+   * 			example, if you specify <code>5/31/2019</code>, <code>13:30:55</code>, the Capacity
+   * 			Reservation Fleet is guaranteed to expire between <code>13:30:55</code> and
+   * 				<code>14:30:55</code> on <code>5/31/2019</code>. </p>
+   * @public
+   */
+  EndDate?: Date | undefined;
+
+  /**
+   * <p>Indicates the type of instance launches that the Capacity Reservation Fleet accepts.
+   * 			All Capacity Reservations in the Fleet inherit this instance matching criteria.</p>
+   *          <p>Currently, Capacity Reservation Fleets support <code>open</code> instance matching
+   * 			criteria only. This means that instances that have matching attributes (instance type,
+   * 			platform, and Availability Zone) run in the Capacity Reservations automatically.
+   * 			Instances do not need to explicitly target a Capacity Reservation Fleet to use its
+   * 			reserved capacity.</p>
+   * @public
+   */
+  InstanceMatchCriteria?: FleetInstanceMatchCriteria | undefined;
+
+  /**
+   * <p>The tags to assign to the Capacity Reservation Fleet. The tags are automatically
+   * 			assigned to the Capacity Reservations in the Fleet.</p>
+   * @public
+   */
+  TagSpecifications?: TagSpecification[] | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * <p>Information about a Capacity Reservation in a Capacity Reservation Fleet.</p>
+ * @public
+ */
+export interface FleetCapacityReservation {
+  /**
+   * <p>The ID of the Capacity Reservation.</p>
+   * @public
+   */
+  CapacityReservationId?: string | undefined;
+
+  /**
+   * <p>The ID of the Availability Zone in which the Capacity Reservation reserves
+   * 			capacity.</p>
+   * @public
+   */
+  AvailabilityZoneId?: string | undefined;
+
+  /**
+   * <p>The instance type for which the Capacity Reservation reserves capacity.</p>
+   * @public
+   */
+  InstanceType?: _InstanceType | undefined;
+
+  /**
+   * <p>The type of operating system for which the Capacity Reservation reserves
+   * 			capacity.</p>
+   * @public
+   */
+  InstancePlatform?: CapacityReservationInstancePlatform | undefined;
+
+  /**
+   * <p>The Availability Zone in which the Capacity Reservation reserves capacity.</p>
+   * @public
+   */
+  AvailabilityZone?: string | undefined;
+
+  /**
+   * <p>The total number of instances for which the Capacity Reservation reserves
+   * 			capacity.</p>
+   * @public
+   */
+  TotalInstanceCount?: number | undefined;
+
+  /**
+   * <p>The number of capacity units fulfilled by the Capacity Reservation. For more
+   * 			information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/crfleet-concepts.html#target-capacity">Total target
+   * 				capacity</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   * @public
+   */
+  FulfilledCapacity?: number | undefined;
+
+  /**
+   * <p>Indicates whether the Capacity Reservation reserves capacity for EBS-optimized
+   * 			instance types.</p>
+   * @public
+   */
+  EbsOptimized?: boolean | undefined;
+
+  /**
+   * <p>The date and time at which the Capacity Reservation was created.</p>
+   * @public
+   */
+  CreateDate?: Date | undefined;
+
+  /**
+   * <p>The weight of the instance type in the Capacity Reservation Fleet. For more
+   * 			information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/crfleet-concepts.html#instance-weight">Instance type
+   * 				weight</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   * @public
+   */
+  Weight?: number | undefined;
+
+  /**
+   * <p>The priority of the instance type in the Capacity Reservation Fleet. For more
+   * 			information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/crfleet-concepts.html#instance-priority">Instance type
+   * 				priority</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   * @public
+   */
+  Priority?: number | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateCapacityReservationFleetResult {
+  /**
+   * <p>The ID of the Capacity Reservation Fleet.</p>
+   * @public
+   */
+  CapacityReservationFleetId?: string | undefined;
+
+  /**
+   * <p>The status of the Capacity Reservation Fleet.</p>
+   * @public
+   */
+  State?: CapacityReservationFleetState | undefined;
+
+  /**
+   * <p>The total number of capacity units for which the Capacity Reservation Fleet reserves
+   * 			capacity.</p>
+   * @public
+   */
+  TotalTargetCapacity?: number | undefined;
+
+  /**
+   * <p>The requested capacity units that have been successfully reserved.</p>
+   * @public
+   */
+  TotalFulfilledCapacity?: number | undefined;
+
+  /**
+   * <p>The instance matching criteria for the Capacity Reservation Fleet.</p>
+   * @public
+   */
+  InstanceMatchCriteria?: FleetInstanceMatchCriteria | undefined;
+
+  /**
+   * <p>The allocation strategy used by the Capacity Reservation Fleet.</p>
+   * @public
+   */
+  AllocationStrategy?: string | undefined;
+
+  /**
+   * <p>The date and time at which the Capacity Reservation Fleet was created.</p>
+   * @public
+   */
+  CreateTime?: Date | undefined;
+
+  /**
+   * <p>The date and time at which the Capacity Reservation Fleet expires.</p>
+   * @public
+   */
+  EndDate?: Date | undefined;
+
+  /**
+   * <p>Indicates the tenancy of Capacity Reservation Fleet.</p>
+   * @public
+   */
+  Tenancy?: FleetCapacityReservationTenancy | undefined;
+
+  /**
+   * <p>Information about the individual Capacity Reservations in the Capacity Reservation
+   * 			Fleet.</p>
+   * @public
+   */
+  FleetCapacityReservations?: FleetCapacityReservation[] | undefined;
+
+  /**
+   * <p>The tags assigned to the Capacity Reservation Fleet.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateCarrierGatewayRequest {
+  /**
+   * <p>The ID of the VPC to associate with the carrier gateway.</p>
+   * @public
+   */
+  VpcId: string | undefined;
+
+  /**
+   * <p>The tags to associate with the carrier gateway.</p>
+   * @public
+   */
+  TagSpecifications?: TagSpecification[] | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the
+   *             request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">How to ensure
+   *                 idempotency</a>.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * <p>Describes a carrier gateway.</p>
+ * @public
+ */
+export interface CarrierGateway {
+  /**
+   * <p>The ID of the carrier gateway.</p>
+   * @public
+   */
+  CarrierGatewayId?: string | undefined;
+
+  /**
+   * <p>The ID of the VPC associated with the carrier gateway.</p>
+   * @public
+   */
+  VpcId?: string | undefined;
+
+  /**
+   * <p>The state of the carrier gateway.</p>
+   * @public
+   */
+  State?: CarrierGatewayState | undefined;
+
+  /**
+   * <p>The Amazon Web Services account ID of the owner of the carrier gateway.</p>
+   * @public
+   */
+  OwnerId?: string | undefined;
+
+  /**
+   * <p>The tags assigned to the carrier gateway.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
 
 /**
  * @public
@@ -1265,6 +2729,34 @@ export interface Subnet {
   Type?: string | undefined;
 
   /**
+   * <p>The internet connectivity treatment that the Automated Internet Firewall applies to the subnet. The response includes this value only if the subnet is in a VPC that has a firewall. Possible values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>az-unsupported</code>: The firewall doesn't support the subnet's Availability Zone, so it doesn't inspect traffic for the subnet.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>bidirectional</code>: Provides bidirectional internet connectivity to every network interface that has a public IP association. Any network interface without a public IP cannot communicate with the internet unless a NAT device is explicitly inserted in the path. All inbound and outbound traffic is inspected against your firewall rules.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>exclude</code>: The firewall doesn't inspect traffic for the subnet. The subnet bypasses the firewall, and its traffic passes directly through the internet gateway.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>flexible</code>: Sets the connectivity for each network interface in the subnet based on whether it is associated with a public IP address. A network interface with a public IP address gets bidirectional internet connectivity. A network interface without a public IP address gets outbound-only connectivity. All traffic is inspected against your firewall rules.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>outbound-only</code>: Provides egress-only connectivity for all network interfaces in the subnet. All outbound traffic and inbound responses are inspected against your firewall rules. Unsolicited inbound connections are dropped. For IPv4 traffic, the firewall performs NAT.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  NetworkFirewallConnectivityType?: NetworkFirewallConnectivityType | undefined;
+
+  /**
    * <p>The ID of the subnet.</p>
    * @public
    */
@@ -1424,6 +2916,18 @@ export interface VpcEncryptionControlExclusions {
    * @public
    */
   ElasticFileSystem?: VpcEncryptionControlExclusion | undefined;
+
+  /**
+   * <p>The exclusion configuration for Amazon Web Services Global Accelerator traffic.</p>
+   * @public
+   */
+  GlobalAccelerator?: VpcEncryptionControlExclusion | undefined;
+
+  /**
+   * <p>The exclusion configuration for Amazon API Gateway V2 traffic.</p>
+   * @public
+   */
+  ApiGatewayV2?: VpcEncryptionControlExclusion | undefined;
 }
 
 /**
@@ -1473,6 +2977,54 @@ export interface VpcEncryptionControl {
    * @public
    */
   Tags?: Tag[] | undefined;
+}
+
+/**
+ * <p>Describes an Automated Internet Firewall that inspects traffic between a VPC and its internet gateway or egress-only internet gateway.</p>
+ * @public
+ */
+export interface NetworkFirewallAssociation {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the firewall.</p>
+   * @public
+   */
+  FirewallArn?: string | undefined;
+
+  /**
+   * <p>The status of the firewall for the VPC. Possible values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>active</code>: The firewall inspects traffic for the VPC.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>disabling</code>: Amazon Web Services is removing the firewall from the VPC.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>pending</code>: Amazon Web Services is setting up the firewall for the VPC. The firewall might not inspect traffic yet.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  FirewallOnboardingStatus?: FirewallOnboardingStatus | undefined;
+
+  /**
+   * <p>The mode of the firewall. Possible values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>enforce</code>: The firewall applies its policy to traffic.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>monitor</code>: The firewall logs traffic that its policy would act on, but doesn't block it.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  FirewallMode?: FirewallMode | undefined;
 }
 
 /**
@@ -1528,6 +3080,12 @@ export interface Vpc {
    * @public
    */
   BlockPublicAccessStates?: BlockPublicAccessStates | undefined;
+
+  /**
+   * <p>Information about the firewall associations for the VPC. Automated Internet Firewall, a feature of Amazon Virtual Private Cloud (Amazon VPC), inspects traffic between the VPC and its internet gateway or egress-only internet gateway. This list is empty if the VPC doesn't have a firewall.</p>
+   * @public
+   */
+  NetworkFirewallAssociations?: NetworkFirewallAssociation[] | undefined;
 
   /**
    * <p>The ID of the VPC.</p>
@@ -2247,744 +3805,6 @@ export interface FleetIamInstanceProfileSpecificationRequest {
    * @public
    */
   Name?: string | undefined;
-}
-
-/**
- * <p>The minimum and maximum baseline bandwidth to Amazon EBS, in Mbps. For more information, see
- *             <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-optimized.html">Amazon
- *             EBS–optimized instances</a> in the <i>Amazon EC2 User Guide</i>.</p>
- * @public
- */
-export interface BaselineEbsBandwidthMbpsRequest {
-  /**
-   * <p>The minimum baseline bandwidth, in Mbps. To specify no minimum limit, omit
-   *          this parameter.</p>
-   * @public
-   */
-  Min?: number | undefined;
-
-  /**
-   * <p>The maximum baseline bandwidth, in Mbps. To specify no maximum limit, omit
-   *          this parameter.</p>
-   * @public
-   */
-  Max?: number | undefined;
-}
-
-/**
- * <p>Specify an instance family to use as the baseline reference for CPU performance. All
- *          instance types that match your specified attributes will be compared against the CPU
- *          performance of the referenced instance family, regardless of CPU manufacturer or
- *          architecture.</p>
- *          <note>
- *             <p>Currently, only one instance family can be specified in the list.</p>
- *          </note>
- * @public
- */
-export interface PerformanceFactorReferenceRequest {
-  /**
-   * <p>The instance family to use as a baseline reference.</p>
-   *          <note>
-   *             <p>Ensure that you specify the correct value for the instance family. The instance
-   *             family is everything before the period (<code>.</code>) in the instance type name. For
-   *             example, in the instance type <code>c6i.large</code>, the instance family is
-   *             <code>c6i</code>, not <code>c6</code>. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-type-names.html">Amazon EC2
-   *                instance type naming conventions</a> in <i>Amazon EC2 Instance
-   *                   Types</i>.</p>
-   *          </note>
-   *          <p>The following instance families are <i>not supported</i> for performance
-   *          protection:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>c1</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>g3</code> | <code>g3s</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>hpc7g</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>m1</code> | <code>m2</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>mac1</code> | <code>mac2</code> | <code>mac2-m1ultra</code> |
-   *                <code>mac2-m2</code> | <code>mac2-m2pro</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>p3dn</code> | <code>p4d</code> | <code>p5</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>t1</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>u-12tb1</code> | <code>u-18tb1</code> | <code>u-24tb1</code> |
-   *                <code>u-3tb1</code> | <code>u-6tb1</code> | <code>u-9tb1</code> |
-   *                <code>u7i-12tb</code> | <code>u7in-16tb</code> | <code>u7in-24tb</code> |
-   *                <code>u7in-32tb</code>
-   *                </p>
-   *             </li>
-   *          </ul>
-   *          <p>If you enable performance protection by specifying a supported instance family, the
-   *          returned instance types will exclude the above unsupported instance families.</p>
-   *          <p>If you specify an unsupported instance family as a value for baseline performance, the
-   *          API returns an empty response for <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetInstanceTypesFromInstanceRequirements">GetInstanceTypesFromInstanceRequirements</a> and an exception for <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateFleet">CreateFleet</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RequestSpotFleet">RequestSpotFleet</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ModifyFleet">ModifyFleet</a>, and <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_ModifySpotFleetRequest">ModifySpotFleetRequest</a>.</p>
-   * @public
-   */
-  InstanceFamily?: string | undefined;
-}
-
-/**
- * <p>The CPU performance to consider, using an instance family as the baseline reference.</p>
- * @public
- */
-export interface CpuPerformanceFactorRequest {
-  /**
-   * <p>Specify an instance family to use as the baseline reference for CPU performance. All
-   *          instance types that match your specified attributes will be compared against the CPU
-   *          performance of the referenced instance family, regardless of CPU manufacturer or
-   *          architecture differences.</p>
-   *          <note>
-   *             <p>Currently, only one instance family can be specified in the list.</p>
-   *          </note>
-   * @public
-   */
-  References?: PerformanceFactorReferenceRequest[] | undefined;
-}
-
-/**
- * <p>The baseline performance to consider, using an instance family as a baseline reference.
- *          The instance family establishes the lowest acceptable level of performance. Amazon EC2 uses this
- *          baseline to guide instance type selection, but there is no guarantee that the selected
- *          instance types will always exceed the baseline for every application.</p>
- *          <p>Currently, this parameter only supports CPU performance as a baseline performance
- *          factor. For example, specifying <code>c6i</code> would use the CPU performance of the
- *          <code>c6i</code> family as the baseline reference.</p>
- * @public
- */
-export interface BaselinePerformanceFactorsRequest {
-  /**
-   * <p>The CPU performance to consider, using an instance family as the baseline reference.</p>
-   * @public
-   */
-  Cpu?: CpuPerformanceFactorRequest | undefined;
-}
-
-/**
- * <p>The minimum and maximum amount of memory per vCPU, in GiB.</p>
- * @public
- */
-export interface MemoryGiBPerVCpuRequest {
-  /**
-   * <p>The minimum amount of memory per vCPU, in GiB. To specify no minimum limit, omit this
-   *          parameter.</p>
-   * @public
-   */
-  Min?: number | undefined;
-
-  /**
-   * <p>The maximum amount of memory per vCPU, in GiB. To specify no maximum limit, omit this
-   *          parameter.</p>
-   * @public
-   */
-  Max?: number | undefined;
-}
-
-/**
- * <p>The minimum and maximum amount of memory, in MiB.</p>
- * @public
- */
-export interface MemoryMiBRequest {
-  /**
-   * <p>The minimum amount of memory, in MiB. To specify no minimum limit, specify
-   *          <code>0</code>.</p>
-   * @public
-   */
-  Min: number | undefined;
-
-  /**
-   * <p>The maximum amount of memory, in MiB. To specify no maximum limit, omit this
-   *          parameter.</p>
-   * @public
-   */
-  Max?: number | undefined;
-}
-
-/**
- * <p>The minimum and maximum amount of network bandwidth, in gigabits per second (Gbps).</p>
- *          <note>
- *             <p>Setting the minimum bandwidth does not guarantee that your instance will achieve the
- *             minimum bandwidth. Amazon EC2 will identify instance types that support the specified minimum
- *             bandwidth, but the actual bandwidth of your instance might go below the specified minimum
- *             at times. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-network-bandwidth.html#available-instance-bandwidth">Available instance bandwidth</a> in the
- *             <i>Amazon EC2 User Guide</i>.</p>
- *          </note>
- * @public
- */
-export interface NetworkBandwidthGbpsRequest {
-  /**
-   * <p>The minimum amount of network bandwidth, in Gbps. To specify no minimum limit, omit this
-   *          parameter.</p>
-   * @public
-   */
-  Min?: number | undefined;
-
-  /**
-   * <p>The maximum amount of network bandwidth, in Gbps. To specify no maximum limit, omit this
-   *          parameter.</p>
-   * @public
-   */
-  Max?: number | undefined;
-}
-
-/**
- * <p>The minimum and maximum number of network interfaces.</p>
- * @public
- */
-export interface NetworkInterfaceCountRequest {
-  /**
-   * <p>The minimum number of network interfaces. To specify no minimum limit, omit this
-   *          parameter.</p>
-   * @public
-   */
-  Min?: number | undefined;
-
-  /**
-   * <p>The maximum number of network interfaces. To specify no maximum limit, omit this
-   *          parameter.</p>
-   * @public
-   */
-  Max?: number | undefined;
-}
-
-/**
- * <p>The minimum and maximum amount of total local storage, in GB.</p>
- * @public
- */
-export interface TotalLocalStorageGBRequest {
-  /**
-   * <p>The minimum amount of total local storage, in GB. To specify no minimum limit, omit this
-   *          parameter.</p>
-   * @public
-   */
-  Min?: number | undefined;
-
-  /**
-   * <p>The maximum amount of total local storage, in GB. To specify no maximum limit, omit this
-   *          parameter.</p>
-   * @public
-   */
-  Max?: number | undefined;
-}
-
-/**
- * <p>The minimum and maximum number of vCPUs.</p>
- * @public
- */
-export interface VCpuCountRangeRequest {
-  /**
-   * <p>The minimum number of vCPUs. To specify no minimum limit, specify <code>0</code>.</p>
-   * @public
-   */
-  Min: number | undefined;
-
-  /**
-   * <p>The maximum number of vCPUs. To specify no maximum limit, omit this parameter.</p>
-   * @public
-   */
-  Max?: number | undefined;
-}
-
-/**
- * <p>The attributes for the instance types. When you specify instance attributes, Amazon EC2 will
- *          identify instance types with these attributes.</p>
- *          <p>You must specify <code>VCpuCount</code> and <code>MemoryMiB</code>. All other attributes
- *          are optional. Any unspecified optional attribute is set to its default.</p>
- *          <p>When you specify multiple attributes, you get instance types that satisfy all of the
- *          specified attributes. If you specify multiple values for an attribute, you get instance
- *          types that satisfy any of the specified values.</p>
- *          <p>To limit the list of instance types from which Amazon EC2 can identify matching instance types,
- *          you can use one of the following parameters, but not both in the same request:</p>
- *          <ul>
- *             <li>
- *                <p>
- *                   <code>AllowedInstanceTypes</code> - The instance types to include in the list. All
- *                other instance types are ignored, even if they match your specified attributes.</p>
- *             </li>
- *             <li>
- *                <p>
- *                   <code>ExcludedInstanceTypes</code> - The instance types to exclude from the list,
- *                even if they match your specified attributes.</p>
- *             </li>
- *          </ul>
- *          <note>
- *             <p>If you specify <code>InstanceRequirements</code>, you can't specify
- *             <code>InstanceType</code>.</p>
- *             <p>Attribute-based instance type selection is only supported when using Auto Scaling
- *             groups, EC2 Fleet, and Spot Fleet to launch instances. If you plan to use the launch template in
- *             the <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-instance-wizard.html">launch instance
- *                wizard</a>, or with the <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances.html">RunInstances</a> API or
- *                <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-ec2-instance.html">AWS::EC2::Instance</a> Amazon Web Services CloudFormation resource, you can't specify
- *                <code>InstanceRequirements</code>.</p>
- *          </note>
- *          <p>For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-fleet-attribute-based-instance-type-selection.html">Specify attributes for instance type selection for EC2 Fleet or Spot Fleet</a> and <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-placement-score.html">Spot
- *             placement score</a> in the <i>Amazon EC2 User Guide</i>.</p>
- * @public
- */
-export interface InstanceRequirementsRequest {
-  /**
-   * <p>The minimum and maximum number of vCPUs.</p>
-   * @public
-   */
-  VCpuCount: VCpuCountRangeRequest | undefined;
-
-  /**
-   * <p>The minimum and maximum amount of memory, in MiB.</p>
-   * @public
-   */
-  MemoryMiB: MemoryMiBRequest | undefined;
-
-  /**
-   * <p>The CPU manufacturers to include.</p>
-   *          <ul>
-   *             <li>
-   *                <p>For instance types with Intel CPUs, specify <code>intel</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>For instance types with AMD CPUs, specify <code>amd</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>For instance types with Amazon Web Services CPUs, specify <code>amazon-web-services</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>For instance types with Apple CPUs, specify <code>apple</code>.</p>
-   *             </li>
-   *          </ul>
-   *          <note>
-   *             <p>Don't confuse the CPU manufacturer with the CPU architecture. Instances will
-   *          be launched with a compatible CPU architecture based on the Amazon Machine Image (AMI) that you
-   *          specify in your launch template.</p>
-   *          </note>
-   *          <p>Default: Any manufacturer</p>
-   * @public
-   */
-  CpuManufacturers?: CpuManufacturer[] | undefined;
-
-  /**
-   * <p>The minimum and maximum amount of memory per vCPU, in GiB.</p>
-   *          <p>Default: No minimum or maximum limits</p>
-   * @public
-   */
-  MemoryGiBPerVCpu?: MemoryGiBPerVCpuRequest | undefined;
-
-  /**
-   * <p>The instance types to exclude.</p>
-   *          <p>You can use strings with one or more wild cards, represented by
-   *          an asterisk (<code>*</code>), to exclude an instance family, type, size, or generation. The
-   *          following are examples: <code>m5.8xlarge</code>, <code>c5*.*</code>, <code>m5a.*</code>,
-   *             <code>r*</code>, <code>*3*</code>.</p>
-   *          <p>For example, if you specify <code>c5*</code>,Amazon EC2 will exclude the entire C5 instance
-   *       family, which includes all C5a and C5n instance types. If you specify
-   *       <code>m5a.*</code>, Amazon EC2 will exclude all the M5a instance types, but not the M5n
-   *       instance types.</p>
-   *          <note>
-   *             <p>If you specify <code>ExcludedInstanceTypes</code>, you can't specify <code>AllowedInstanceTypes</code>.</p>
-   *          </note>
-   *          <p>Default: No excluded instance types</p>
-   * @public
-   */
-  ExcludedInstanceTypes?: string[] | undefined;
-
-  /**
-   * <p>Indicates whether current or previous generation instance types are included. The
-   *       current generation instance types are recommended for use. Current generation instance types are
-   *       typically the latest two to three generations in each instance family. For more
-   *       information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html">Instance types</a> in the
-   *       <i>Amazon EC2 User Guide</i>.</p>
-   *          <p>For current generation instance types, specify <code>current</code>.</p>
-   *          <p>For previous generation instance types, specify <code>previous</code>.</p>
-   *          <p>Default: Current and previous generation instance types</p>
-   * @public
-   */
-  InstanceGenerations?: InstanceGeneration[] | undefined;
-
-  /**
-   * <p>[Price protection] The price protection threshold for Spot Instances, as a percentage higher than
-   *          an identified Spot price. The identified Spot price is the Spot price of the lowest priced
-   *          current generation C, M, or R instance type with your specified attributes. If no current
-   *          generation C, M, or R instance type matches your attributes, then the identified Spot price
-   *          is from the lowest priced current generation instance types, and failing that, from the
-   *          lowest priced previous generation instance types that match your attributes. When Amazon EC2
-   *          selects instance types with your attributes, it will exclude instance types whose Spot
-   *          price exceeds your specified threshold.</p>
-   *          <p>The parameter accepts an integer, which Amazon EC2 interprets as a percentage.</p>
-   *          <p>If you set <code>TargetCapacityUnitType</code> to <code>vcpu</code> or
-   *          <code>memory-mib</code>, the price protection threshold is applied based on the
-   *          per-vCPU or per-memory price instead of the per-instance price.</p>
-   *          <p>This parameter is not supported for <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetSpotPlacementScores.html">GetSpotPlacementScores</a> and <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetInstanceTypesFromInstanceRequirements.html">GetInstanceTypesFromInstanceRequirements</a>.</p>
-   *          <note>
-   *             <p>Only one of <code>SpotMaxPricePercentageOverLowestPrice</code> or
-   *                <code>MaxSpotPriceAsPercentageOfOptimalOnDemandPrice</code> can be specified. If you
-   *             don't specify either, Amazon EC2 will automatically apply optimal price protection to
-   *             consistently select from a wide range of instance types. To indicate no price protection
-   *             threshold for Spot Instances, meaning you want to consider all instance types that match your
-   *             attributes, include one of these parameters and specify a high value, such as
-   *                <code>999999</code>.</p>
-   *          </note>
-   *          <p>Default: <code>100</code>
-   *          </p>
-   * @public
-   */
-  SpotMaxPricePercentageOverLowestPrice?: number | undefined;
-
-  /**
-   * <p>[Price protection] The price protection threshold for On-Demand Instances, as a percentage higher than
-   *          an identified On-Demand price. The identified On-Demand price is the price of the lowest
-   *          priced current generation C, M, or R instance type with your specified attributes. When
-   *          Amazon EC2 selects instance types with your attributes, it will exclude instance types whose
-   *          price exceeds your specified threshold.</p>
-   *          <p>The parameter accepts an integer, which Amazon EC2 interprets as a percentage.</p>
-   *          <p>To indicate no price protection threshold, specify a high value, such as
-   *             <code>999999</code>.</p>
-   *          <p>This parameter is not supported for <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetSpotPlacementScores.html">GetSpotPlacementScores</a> and <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetInstanceTypesFromInstanceRequirements.html">GetInstanceTypesFromInstanceRequirements</a>.</p>
-   *          <note>
-   *             <p>If you set <code>TargetCapacityUnitType</code> to <code>vcpu</code> or
-   *          <code>memory-mib</code>, the price protection threshold is applied based on the
-   *          per-vCPU or per-memory price instead of the per-instance price.</p>
-   *          </note>
-   *          <p>Default: <code>20</code>
-   *          </p>
-   * @public
-   */
-  OnDemandMaxPricePercentageOverLowestPrice?: number | undefined;
-
-  /**
-   * <p>Indicates whether bare metal instance types must be included, excluded, or required.</p>
-   *          <ul>
-   *             <li>
-   *                <p>To include bare metal instance types, specify <code>included</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>To require only bare metal instance types, specify <code>required</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>To exclude bare metal instance types, specify <code>excluded</code>.</p>
-   *             </li>
-   *          </ul>
-   *          <p>Default: <code>excluded</code>
-   *          </p>
-   * @public
-   */
-  BareMetal?: BareMetal | undefined;
-
-  /**
-   * <p>Indicates whether burstable performance T instance types are included, excluded, or required. For more information, see
-   *       <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-performance-instances.html">Burstable performance instances</a>.</p>
-   *          <ul>
-   *             <li>
-   *                <p>To include burstable performance instance types, specify <code>included</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>To require only burstable performance instance types, specify <code>required</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>To exclude burstable performance instance types, specify <code>excluded</code>.</p>
-   *             </li>
-   *          </ul>
-   *          <p>Default: <code>excluded</code>
-   *          </p>
-   * @public
-   */
-  BurstablePerformance?: BurstablePerformance | undefined;
-
-  /**
-   * <p>Indicates whether instance types must support hibernation for On-Demand Instances.</p>
-   *          <p>This parameter is not supported for <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetSpotPlacementScores.html">GetSpotPlacementScores</a>.</p>
-   *          <p>Default: <code>false</code>
-   *          </p>
-   * @public
-   */
-  RequireHibernateSupport?: boolean | undefined;
-
-  /**
-   * <p>The minimum and maximum number of network interfaces.</p>
-   *          <p>Default: No minimum or maximum limits</p>
-   * @public
-   */
-  NetworkInterfaceCount?: NetworkInterfaceCountRequest | undefined;
-
-  /**
-   * <p>Indicates whether instance types with instance store volumes are included, excluded, or required. For more information,
-   *       <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html">Amazon
-   *          EC2 instance store</a> in the <i>Amazon EC2 User Guide</i>.</p>
-   *          <ul>
-   *             <li>
-   *                <p>To include instance types with instance store volumes, specify
-   *                   <code>included</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>To require only instance types with instance store volumes, specify
-   *                   <code>required</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>To exclude instance types with instance store volumes, specify
-   *                   <code>excluded</code>.</p>
-   *             </li>
-   *          </ul>
-   *          <p>Default: <code>included</code>
-   *          </p>
-   * @public
-   */
-  LocalStorage?: LocalStorage | undefined;
-
-  /**
-   * <p>The type of local storage that is required.</p>
-   *          <ul>
-   *             <li>
-   *                <p>For instance types with hard disk drive (HDD) storage, specify <code>hdd</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>For instance types with solid state drive (SSD) storage, specify
-   *                <code>ssd</code>.</p>
-   *             </li>
-   *          </ul>
-   *          <p>Default: <code>hdd</code> and <code>ssd</code>
-   *          </p>
-   * @public
-   */
-  LocalStorageTypes?: LocalStorageType[] | undefined;
-
-  /**
-   * <p>The minimum and maximum amount of total local storage, in GB.</p>
-   *          <p>Default: No minimum or maximum limits</p>
-   * @public
-   */
-  TotalLocalStorageGB?: TotalLocalStorageGBRequest | undefined;
-
-  /**
-   * <p>The minimum and maximum baseline bandwidth to Amazon EBS, in Mbps. For more information, see
-   *             <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-optimized.html">Amazon
-   *             EBS–optimized instances</a> in the <i>Amazon EC2 User Guide</i>.</p>
-   *          <p>Default: No minimum or maximum limits</p>
-   * @public
-   */
-  BaselineEbsBandwidthMbps?: BaselineEbsBandwidthMbpsRequest | undefined;
-
-  /**
-   * <p>The accelerator types that must be on the instance type.</p>
-   *          <ul>
-   *             <li>
-   *                <p>For instance types with FPGA accelerators, specify <code>fpga</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>For instance types with GPU accelerators, specify <code>gpu</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>For instance types with Inference accelerators, specify <code>inference</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>For instance types with Media accelerators, specify <code>media</code>.</p>
-   *             </li>
-   *          </ul>
-   *          <p>Default: Any accelerator type</p>
-   * @public
-   */
-  AcceleratorTypes?: AcceleratorType[] | undefined;
-
-  /**
-   * <p>The minimum and maximum number of accelerators (GPUs, FPGAs, or Amazon Web Services Inferentia chips) on
-   *          an instance.</p>
-   *          <p>To exclude accelerator-enabled instance types, set <code>Max</code> to <code>0</code>.</p>
-   *          <p>Default: No minimum or maximum limits</p>
-   * @public
-   */
-  AcceleratorCount?: AcceleratorCountRequest | undefined;
-
-  /**
-   * <p>Indicates whether instance types must have accelerators by specific manufacturers.</p>
-   *          <ul>
-   *             <li>
-   *                <p>For instance types with Amazon Web Services devices, specify <code>amazon-web-services</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>For instance types with AMD devices, specify <code>amd</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>For instance types with Habana devices, specify <code>habana</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>For instance types with NVIDIA devices, specify <code>nvidia</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>For instance types with Xilinx devices, specify <code>xilinx</code>.</p>
-   *             </li>
-   *          </ul>
-   *          <p>Default: Any manufacturer</p>
-   * @public
-   */
-  AcceleratorManufacturers?: AcceleratorManufacturer[] | undefined;
-
-  /**
-   * <p>The accelerators that must be on the instance type.</p>
-   *          <ul>
-   *             <li>
-   *                <p>For instance types with NVIDIA A10G GPUs, specify <code>a10g</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>For instance types with NVIDIA A100 GPUs, specify <code>a100</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>For instance types with NVIDIA H100 GPUs, specify <code>h100</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>For instance types with Amazon Web Services Inferentia chips, specify <code>inferentia</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>For instance types with Amazon Web Services Inferentia2 chips, specify <code>inferentia2</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>For instance types with Habana Gaudi HL-205 GPUs, specify <code>gaudi-hl-205</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>For instance types with NVIDIA GRID K520 GPUs, specify <code>k520</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>For instance types with NVIDIA K80 GPUs, specify <code>k80</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>For instance types with NVIDIA L4 GPUs, specify <code>l4</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>For instance types with NVIDIA L40S GPUs, specify <code>l40s</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>For instance types with NVIDIA M60 GPUs, specify <code>m60</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>For instance types with AMD Radeon Pro V520 GPUs, specify <code>radeon-pro-v520</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>For instance types with Amazon Web Services Trainium chips, specify <code>trainium</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>For instance types with Amazon Web Services Trainium2 chips, specify <code>trainium2</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>For instance types with NVIDIA T4 GPUs, specify <code>t4</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>For instance types with NVIDIA T4G GPUs, specify <code>t4g</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>For instance types with Xilinx U30 cards, specify <code>u30</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>For instance types with Xilinx VU9P FPGAs, specify <code>vu9p</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>For instance types with NVIDIA V100 GPUs, specify <code>v100</code>.</p>
-   *             </li>
-   *          </ul>
-   *          <p>Default: Any accelerator</p>
-   * @public
-   */
-  AcceleratorNames?: AcceleratorName[] | undefined;
-
-  /**
-   * <p>The minimum and maximum amount of total accelerator memory, in MiB.</p>
-   *          <p>Default: No minimum or maximum limits</p>
-   * @public
-   */
-  AcceleratorTotalMemoryMiB?: AcceleratorTotalMemoryMiBRequest | undefined;
-
-  /**
-   * <p>The minimum and maximum amount of baseline network bandwidth, in gigabits per second
-   *           (Gbps). For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-network-bandwidth.html">Amazon EC2 instance network bandwidth</a> in the <i>Amazon EC2 User Guide</i>.</p>
-   *          <p>Default: No minimum or maximum limits</p>
-   * @public
-   */
-  NetworkBandwidthGbps?: NetworkBandwidthGbpsRequest | undefined;
-
-  /**
-   * <p>The instance types to apply your specified attributes against. All other instance types
-   *          are ignored, even if they match your specified attributes.</p>
-   *          <p>You can use strings with one or more wild cards, represented by
-   *          an asterisk (<code>*</code>), to allow an instance type, size, or generation. The
-   *          following are examples: <code>m5.8xlarge</code>, <code>c5*.*</code>, <code>m5a.*</code>,
-   *          <code>r*</code>, <code>*3*</code>.</p>
-   *          <p>For example, if you specify <code>c5*</code>,Amazon EC2 will allow the entire C5 instance
-   *          family, which includes all C5a and C5n instance types. If you specify
-   *          <code>m5a.*</code>, Amazon EC2 will allow all the M5a instance types, but not the M5n
-   *          instance types.</p>
-   *          <note>
-   *             <p>If you specify <code>AllowedInstanceTypes</code>, you can't specify <code>ExcludedInstanceTypes</code>.</p>
-   *          </note>
-   *          <p>Default: All instance types</p>
-   * @public
-   */
-  AllowedInstanceTypes?: string[] | undefined;
-
-  /**
-   * <p>[Price protection] The price protection threshold for Spot Instances, as a percentage of an
-   *          identified On-Demand price. The identified On-Demand price is the price of the lowest
-   *          priced current generation C, M, or R instance type with your specified attributes. If no
-   *          current generation C, M, or R instance type matches your attributes, then the identified
-   *          price is from the lowest priced current generation instance types, and failing that, from
-   *          the lowest priced previous generation instance types that match your attributes. When Amazon EC2
-   *          selects instance types with your attributes, it will exclude instance types whose price
-   *          exceeds your specified threshold.</p>
-   *          <p>The parameter accepts an integer, which Amazon EC2 interprets as a percentage.</p>
-   *          <p>If you set <code>TargetCapacityUnitType</code> to <code>vcpu</code> or
-   *          <code>memory-mib</code>, the price protection threshold is based on the per vCPU or per
-   *          memory price instead of the per instance price.</p>
-   *          <note>
-   *             <p>Only one of <code>SpotMaxPricePercentageOverLowestPrice</code> or
-   *                <code>MaxSpotPriceAsPercentageOfOptimalOnDemandPrice</code> can be specified. If you
-   *             don't specify either, Amazon EC2 will automatically apply optimal price protection to
-   *             consistently select from a wide range of instance types. To indicate no price protection
-   *             threshold for Spot Instances, meaning you want to consider all instance types that match your
-   *             attributes, include one of these parameters and specify a high value, such as
-   *                <code>999999</code>.</p>
-   *          </note>
-   * @public
-   */
-  MaxSpotPriceAsPercentageOfOptimalOnDemandPrice?: number | undefined;
-
-  /**
-   * <p>The baseline performance to consider, using an instance family as a baseline reference.
-   *          The instance family establishes the lowest acceptable level of performance. Amazon EC2 uses this
-   *          baseline to guide instance type selection, but there is no guarantee that the selected
-   *          instance types will always exceed the baseline for every application. Currently, this
-   *          parameter only supports CPU performance as a baseline performance factor. For more
-   *          information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-fleet-attribute-based-instance-type-selection.html#ec2fleet-abis-performance-protection">Performance protection</a> in the <i>Amazon EC2 User Guide</i>.</p>
-   * @public
-   */
-  BaselinePerformanceFactors?: BaselinePerformanceFactorsRequest | undefined;
-
-  /**
-   * <p>Specifies whether instance types must support encrypting in-transit traffic between
-   *          instances. For more information, including the supported instance types, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/data-protection.html#encryption-transit">Encryption in
-   *             transit</a> in the <i>Amazon EC2 User Guide</i>.</p>
-   *          <p>Default: <code>false</code>
-   *          </p>
-   * @public
-   */
-  RequireEncryptionInTransit?: boolean | undefined;
 }
 
 /**
@@ -5238,8 +6058,8 @@ export interface CreateFlowLogsRequest {
 
   /**
    * <p>The type of traffic to monitor (accepted traffic, rejected traffic, or all traffic).
-   *             This parameter is not supported for transit gateway resource types. It is required for
-   *             the other resource types.</p>
+   *             This parameter is not supported for transit gateway or Cloud WAN resource types. It is
+   *             required for the other resource types.</p>
    * @public
    */
   TrafficType?: TrafficType | undefined;
@@ -5281,8 +6101,10 @@ export interface CreateFlowLogsRequest {
    *             they should appear. If you omit this parameter, the flow log is created using the
    *             default format. If you specify this parameter, you must include at least one
    *             field. For more information about the available fields, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/flow-log-records.html">Flow log records</a>
-   *             in the <i>Amazon VPC User Guide</i> or <a href="https://docs.aws.amazon.com/vpc/latest/tgw/tgw-flow-logs.html#flow-log-records">Transit Gateway Flow Log
-   *                     records</a> in the <i>Amazon Web Services Transit Gateway Guide</i>.</p>
+   *             in the <i>Amazon VPC User Guide</i>, <a href="https://docs.aws.amazon.com/vpc/latest/tgw/tgw-flow-logs.html#flow-log-records">Transit Gateway Flow Log
+   *                     records</a> in the <i>Amazon Web Services Transit Gateway Guide</i>,
+   *             or <a href="https://docs.aws.amazon.com/network-manager/latest/cloudwan/cwan-flow-logs.html">Cloud WAN Flow Log
+   *                     records</a> in the <i>Amazon Web Services Cloud WAN User Guide</i>.</p>
    *          <p>Specify the fields using the <code>$\{field-id\}</code> format, separated by spaces.</p>
    * @public
    */
@@ -5297,7 +6119,7 @@ export interface CreateFlowLogsRequest {
   /**
    * <p>The maximum interval of time during which a flow of packets is captured and aggregated into a flow log record.
    *             The possible values are 60 seconds (1 minute) or 600 seconds (10 minutes).
-   *             This parameter must be 60 seconds for transit gateway resource types.</p>
+   *             This parameter must be 60 seconds for transit gateway and Cloud WAN resource types.</p>
    *          <p>When a network interface is attached to a <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html">Nitro-based
    *                 instance</a>, the aggregation interval is always 60 seconds or less, regardless
    *             of the value that you specify.</p>
@@ -5890,7 +6712,8 @@ export interface ImageUsageResourceTypeOptionRequest {
 export interface ImageUsageResourceTypeRequest {
   /**
    * <p>The resource type.</p>
-   *          <p>Valid values: <code>ec2:Instance</code> | <code>ec2:LaunchTemplate</code>
+   *          <p>Valid values: <code>ec2:Instance</code> | <code>ec2:LaunchTemplate</code> |
+   *       <code>imagebuilder:ImageRecipe</code> | <code>imagebuilder:ContainerRecipe</code>
    *          </p>
    * @public
    */
@@ -7027,7 +7850,7 @@ export interface CreateIpamInternetRegistryAssociationRequest {
   IpamId: string | undefined;
 
   /**
-   * <p>The Regional Internet Registry to associate with. Possible values:</p>
+   * <p>The internet registry to associate with. Possible values:</p>
    *          <ul>
    *             <li>
    *                <p>
@@ -7044,6 +7867,10 @@ export interface CreateIpamInternetRegistryAssociationRequest {
    *             <li>
    *                <p>
    *                   <code>lacnic</code> - LACNIC (Latin America and the Caribbean).</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>nicbr</code> - NIC.br (Brazil).</p>
    *             </li>
    *          </ul>
    * @public
@@ -7111,7 +7938,7 @@ export interface IpamInternetRegistryAssociation {
   IpamRegion?: string | undefined;
 
   /**
-   * <p>The Regional Internet Registry. Possible values:</p>
+   * <p>The internet registry. Possible values:</p>
    *          <ul>
    *             <li>
    *                <p>
@@ -7128,6 +7955,10 @@ export interface IpamInternetRegistryAssociation {
    *             <li>
    *                <p>
    *                   <code>lacnic</code> - LACNIC (Latin America and the Caribbean).</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>nicbr</code> - NIC.br (Brazil).</p>
    *             </li>
    *          </ul>
    * @public
@@ -7147,7 +7978,7 @@ export interface IpamInternetRegistryAssociation {
   Description?: string | undefined;
 
   /**
-   * <p>The state of the internet registry association. Valid values: <code>pending-activation</code> | <code>pending-enable</code> | <code>create-in-progress</code> | <code>create-failed</code> | <code>enable-in-progress</code> | <code>enable-complete</code> | <code>enable-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>.</p>
+   * <p>The state of the internet registry association. Valid values: <code>pending-enable</code> | <code>create-in-progress</code> | <code>create-failed</code> | <code>enable-in-progress</code> | <code>enable-complete</code> | <code>enable-failed</code> | <code>disable-in-progress</code> | <code>disable-complete</code> | <code>disable-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>.</p>
    * @public
    */
   State?: IpamInternetRegistryAssociationState | undefined;
@@ -9328,6 +10159,13 @@ export interface LaunchTemplatesMonitoringRequest {
    * @public
    */
   Enabled?: boolean | undefined;
+
+  /**
+   * <p>The IDs of the metric categories to associate with the instance. To specify metric
+   *             categories, you must also enable detailed monitoring.</p>
+   * @public
+   */
+  MetricCategoryIds?: string[] | undefined;
 }
 
 /**
@@ -9785,6 +10623,18 @@ export interface LaunchTemplatePrivateDnsNameOptionsRequest {
 }
 
 /**
+ * <p>Describes an IPv6 address to assign to a secondary interface in a launch template.</p>
+ * @public
+ */
+export interface LaunchTemplateSecondaryInterfaceIpv6AddressRequest {
+  /**
+   * <p>The IPv6 address.</p>
+   * @public
+   */
+  Ipv6Address?: string | undefined;
+}
+
+/**
  * <p>Describes a private IPv4 address specification for a secondary interface request.</p>
  * @public
  */
@@ -9843,6 +10693,30 @@ export interface LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest {
    * @public
    */
   NetworkCardIndex?: number | undefined;
+
+  /**
+   * <p>The IPv6 addresses to assign to the secondary interface. When you launch an instance from the launch template, the same rules apply as for <code>Ipv6Addresses</code> in <a>InstanceSecondaryInterfaceSpecificationRequest</a>.</p>
+   * @public
+   */
+  Ipv6Addresses?: LaunchTemplateSecondaryInterfaceIpv6AddressRequest[] | undefined;
+
+  /**
+   * <p>The number of IPv6 addresses to assign to the secondary interface. When you launch an instance from the launch template, the same rules apply as for <code>Ipv6AddressCount</code> in <a>InstanceSecondaryInterfaceSpecificationRequest</a>.</p>
+   * @public
+   */
+  Ipv6AddressCount?: number | undefined;
+
+  /**
+   * <p>The number of ENA queues to create for the secondary interface. When you launch an instance from the launch template, the same rules apply as for <code>EnaQueueCount</code> in <a>InstanceSecondaryInterfaceSpecificationRequest</a>.</p>
+   * @public
+   */
+  EnaQueueCount?: number | undefined;
+
+  /**
+   * <p>The VLAN mode of the secondary interface. When you launch an instance from the launch template, the same rules apply as for <code>VlanMode</code> in <a>InstanceSecondaryInterfaceSpecificationRequest</a>.</p>
+   * @public
+   */
+  VlanMode?: SecondaryInterfaceVlanMode | undefined;
 }
 
 /**
@@ -10958,6 +11832,12 @@ export interface LaunchTemplatesMonitoring {
    * @public
    */
   Enabled?: boolean | undefined;
+
+  /**
+   * <p>The IDs of the metric categories to associate with the instance.</p>
+   * @public
+   */
+  MetricCategoryIds?: string[] | undefined;
 }
 
 /**
@@ -11355,6 +12235,18 @@ export interface LaunchTemplatePrivateDnsNameOptions {
 }
 
 /**
+ * <p>Describes an IPv6 address assigned to a secondary interface in a launch template.</p>
+ * @public
+ */
+export interface LaunchTemplateSecondaryInterfaceIpv6Address {
+  /**
+   * <p>The IPv6 address.</p>
+   * @public
+   */
+  Ipv6Address?: string | undefined;
+}
+
+/**
  * <p>Describes a private IPv4 address specification for a secondary interface.</p>
  * @public
  */
@@ -11417,6 +12309,30 @@ export interface LaunchTemplateInstanceSecondaryInterfaceSpecification {
    * @public
    */
   NetworkCardIndex?: number | undefined;
+
+  /**
+   * <p>The IPv6 addresses to assign to the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>
+   * @public
+   */
+  Ipv6Addresses?: LaunchTemplateSecondaryInterfaceIpv6Address[] | undefined;
+
+  /**
+   * <p>The number of IPv6 addresses to assign to the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>
+   * @public
+   */
+  Ipv6AddressCount?: number | undefined;
+
+  /**
+   * <p>The number of ENA queues to create for the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>
+   * @public
+   */
+  EnaQueueCount?: number | undefined;
+
+  /**
+   * <p>The VLAN mode of the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>
+   * @public
+   */
+  VlanMode?: SecondaryInterfaceVlanMode | undefined;
 }
 
 /**
@@ -12869,6 +13785,77 @@ export interface CreateManagedPrefixListResult {
 }
 
 /**
+ * @public
+ */
+export interface CreateMetricCategoryRequest {
+  /**
+   * <p>The names of the metrics to include in the metric category.</p>
+   *          <p>Specify each metric by its Amazon CloudWatch metric name or its OpenTelemetry metric name. The two
+   *   names for a measurement are separate entries, and you can include both.</p>
+   *          <p>In Regions where Amazon CloudWatch OpenTelemetry metrics aren't available, you can't specify
+   *   OpenTelemetry metric names.</p>
+   * @public
+   */
+  Metrics: string[] | undefined;
+
+  /**
+   * <p>The tags to apply to the metric category during creation.</p>
+   * @public
+   */
+  TagSpecifications?: TagSpecification[] | undefined;
+
+  /**
+   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensure Idempotency</a>.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the operation, without actually making the
+   *   request, and provides an error response. If you have the required permissions, the error response is
+   *   <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * <p>Describes a metric category. A metric category is a set of additional metrics that
+ *             you can associate with an instance that has detailed monitoring enabled.</p>
+ * @public
+ */
+export interface MetricCategory {
+  /**
+   * <p>The ID of the metric category.</p>
+   * @public
+   */
+  MetricCategoryId?: string | undefined;
+
+  /**
+   * <p>The names of the metrics in the metric category.</p>
+   * @public
+   */
+  Metrics?: string[] | undefined;
+
+  /**
+   * <p>Any tags assigned to the metric category.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateMetricCategoryResult {
+  /**
+   * <p>Information about the metric category.</p>
+   * @public
+   */
+  MetricCategory?: MetricCategory | undefined;
+}
+
+/**
  * <p>For regional NAT gateways only: The configuration specifying which Elastic IP address (EIP) to use for handling outbound NAT traffic from a specific Availability Zone. </p>
  *          <p>A regional NAT gateway is a single NAT Gateway that works across multiple availability zones (AZs) in your VPC, providing redundancy, scalability and availability across all the AZs in a Region.</p>
  *          <p>For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html">Regional NAT gateways for automatic multi-AZ expansion</a> in the <i>Amazon VPC User Guide</i>.</p>
@@ -13241,921 +14228,4 @@ export interface NatGateway {
    * @public
    */
   RouteTableId?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateNatGatewayResult {
-  /**
-   * <p>Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-
-  /**
-   * <p>Information about the NAT gateway.</p>
-   * @public
-   */
-  NatGateway?: NatGateway | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateNetworkAclRequest {
-  /**
-   * <p>The tags to assign to the network ACL.</p>
-   * @public
-   */
-  TagSpecifications?: TagSpecification[] | undefined;
-
-  /**
-   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the
-   *             request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensuring idempotency</a>.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The ID of the VPC.</p>
-   * @public
-   */
-  VpcId: string | undefined;
-}
-
-/**
- * <p>Describes an association between a network ACL and a subnet.</p>
- * @public
- */
-export interface NetworkAclAssociation {
-  /**
-   * <p>The ID of the association between a network ACL and a subnet.</p>
-   * @public
-   */
-  NetworkAclAssociationId?: string | undefined;
-
-  /**
-   * <p>The ID of the network ACL.</p>
-   * @public
-   */
-  NetworkAclId?: string | undefined;
-
-  /**
-   * <p>The ID of the subnet.</p>
-   * @public
-   */
-  SubnetId?: string | undefined;
-}
-
-/**
- * <p>Describes the ICMP type and code.</p>
- * @public
- */
-export interface IcmpTypeCode {
-  /**
-   * <p>The ICMP code. A value of -1 means all codes for the specified ICMP type.</p>
-   * @public
-   */
-  Code?: number | undefined;
-
-  /**
-   * <p>The ICMP type. A value of -1 means all types.</p>
-   * @public
-   */
-  Type?: number | undefined;
-}
-
-/**
- * <p>Describes an entry in a network ACL.</p>
- * @public
- */
-export interface NetworkAclEntry {
-  /**
-   * <p>The IPv4 network range to allow or deny, in CIDR notation.</p>
-   * @public
-   */
-  CidrBlock?: string | undefined;
-
-  /**
-   * <p>Indicates whether the rule is an egress rule (applied to traffic leaving the subnet).</p>
-   * @public
-   */
-  Egress?: boolean | undefined;
-
-  /**
-   * <p>ICMP protocol: The ICMP type and code.</p>
-   * @public
-   */
-  IcmpTypeCode?: IcmpTypeCode | undefined;
-
-  /**
-   * <p>The IPv6 network range to allow or deny, in CIDR notation.</p>
-   * @public
-   */
-  Ipv6CidrBlock?: string | undefined;
-
-  /**
-   * <p>TCP or UDP protocols: The range of ports the rule applies to.</p>
-   * @public
-   */
-  PortRange?: PortRange | undefined;
-
-  /**
-   * <p>The protocol number. A value of "-1" means all protocols.</p>
-   * @public
-   */
-  Protocol?: string | undefined;
-
-  /**
-   * <p>Indicates whether to allow or deny the traffic that matches the rule.</p>
-   * @public
-   */
-  RuleAction?: RuleAction | undefined;
-
-  /**
-   * <p>The rule number for the entry. ACL entries are processed in ascending order by rule number.</p>
-   * @public
-   */
-  RuleNumber?: number | undefined;
-}
-
-/**
- * <p>Describes a network ACL.</p>
- * @public
- */
-export interface NetworkAcl {
-  /**
-   * <p>Any associations between the network ACL and your subnets</p>
-   * @public
-   */
-  Associations?: NetworkAclAssociation[] | undefined;
-
-  /**
-   * <p>The entries (rules) in the network ACL.</p>
-   * @public
-   */
-  Entries?: NetworkAclEntry[] | undefined;
-
-  /**
-   * <p>Indicates whether this is the default network ACL for the VPC.</p>
-   * @public
-   */
-  IsDefault?: boolean | undefined;
-
-  /**
-   * <p>The ID of the network ACL.</p>
-   * @public
-   */
-  NetworkAclId?: string | undefined;
-
-  /**
-   * <p>Any tags assigned to the network ACL.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-
-  /**
-   * <p>The ID of the VPC for the network ACL.</p>
-   * @public
-   */
-  VpcId?: string | undefined;
-
-  /**
-   * <p>The ID of the Amazon Web Services account that owns the network ACL.</p>
-   * @public
-   */
-  OwnerId?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateNetworkAclResult {
-  /**
-   * <p>Information about the network ACL.</p>
-   * @public
-   */
-  NetworkAcl?: NetworkAcl | undefined;
-
-  /**
-   * <p>Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateNetworkAclEntryRequest {
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The ID of the network ACL.</p>
-   * @public
-   */
-  NetworkAclId: string | undefined;
-
-  /**
-   * <p>The rule number for the entry (for example, 100). ACL entries are processed in ascending order by rule number.</p>
-   *          <p>Constraints: Positive integer from 1 to 32766. The range 32767 to 65535 is reserved for internal use.</p>
-   * @public
-   */
-  RuleNumber: number | undefined;
-
-  /**
-   * <p>The protocol number. A value of "-1" means all protocols. If you specify "-1" or a
-   *   			protocol number other than "6" (TCP), "17" (UDP), or "1" (ICMP), traffic on all ports is
-   * 			allowed, regardless of any ports or ICMP types or codes that you specify. If you specify
-   * 			protocol "58" (ICMPv6) and specify an IPv4 CIDR block, traffic for all ICMP types and
-   * 			codes allowed, regardless of any that you specify. If you specify protocol "58" (ICMPv6)
-   * 			and specify an IPv6 CIDR block, you must specify an ICMP type and code.</p>
-   * @public
-   */
-  Protocol: string | undefined;
-
-  /**
-   * <p>Indicates whether to allow or deny the traffic that matches the rule.</p>
-   * @public
-   */
-  RuleAction: RuleAction | undefined;
-
-  /**
-   * <p>Indicates whether this is an egress rule (rule is applied to traffic leaving the subnet).</p>
-   * @public
-   */
-  Egress: boolean | undefined;
-
-  /**
-   * <p>The IPv4 network range to allow or deny, in CIDR notation (for example
-   * 		        <code>172.16.0.0/24</code>). We modify the specified CIDR block to its canonical form; for example, if you specify <code>100.68.0.18/18</code>, we modify it to <code>100.68.0.0/18</code>.</p>
-   * @public
-   */
-  CidrBlock?: string | undefined;
-
-  /**
-   * <p>The IPv6 network range to allow or deny, in CIDR notation (for example
-   *                 <code>2001:db8:1234:1a00::/64</code>).</p>
-   * @public
-   */
-  Ipv6CidrBlock?: string | undefined;
-
-  /**
-   * <p>ICMP protocol: The ICMP or ICMPv6 type and code. Required if specifying protocol
-   * 		        1 (ICMP) or protocol 58 (ICMPv6) with an IPv6 CIDR block.</p>
-   * @public
-   */
-  IcmpTypeCode?: IcmpTypeCode | undefined;
-
-  /**
-   * <p>TCP or UDP protocols: The range of ports the rule applies to.
-   * 		        Required if specifying protocol 6 (TCP) or 17 (UDP).</p>
-   * @public
-   */
-  PortRange?: PortRange | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateNetworkInsightsAccessScopeRequest {
-  /**
-   * <p>The paths to match.</p>
-   * @public
-   */
-  MatchPaths?: AccessScopePathRequest[] | undefined;
-
-  /**
-   * <p>The paths to exclude.</p>
-   * @public
-   */
-  ExcludePaths?: AccessScopePathRequest[] | undefined;
-
-  /**
-   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information,
-   *    see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">How to ensure idempotency</a>.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-
-  /**
-   * <p>The tags to apply.</p>
-   * @public
-   */
-  TagSpecifications?: TagSpecification[] | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * <p>Describes a Network Access Scope.</p>
- * @public
- */
-export interface NetworkInsightsAccessScope {
-  /**
-   * <p>The ID of the Network Access Scope.</p>
-   * @public
-   */
-  NetworkInsightsAccessScopeId?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the Network Access Scope.</p>
-   * @public
-   */
-  NetworkInsightsAccessScopeArn?: string | undefined;
-
-  /**
-   * <p>The creation date.</p>
-   * @public
-   */
-  CreatedDate?: Date | undefined;
-
-  /**
-   * <p>The last updated date.</p>
-   * @public
-   */
-  UpdatedDate?: Date | undefined;
-
-  /**
-   * <p>The tags.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-}
-
-/**
- * <p>Describes the Network Access Scope content.</p>
- * @public
- */
-export interface NetworkInsightsAccessScopeContent {
-  /**
-   * <p>The ID of the Network Access Scope.</p>
-   * @public
-   */
-  NetworkInsightsAccessScopeId?: string | undefined;
-
-  /**
-   * <p>The paths to match.</p>
-   * @public
-   */
-  MatchPaths?: AccessScopePath[] | undefined;
-
-  /**
-   * <p>The paths to exclude.</p>
-   * @public
-   */
-  ExcludePaths?: AccessScopePath[] | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateNetworkInsightsAccessScopeResult {
-  /**
-   * <p>The Network Access Scope.</p>
-   * @public
-   */
-  NetworkInsightsAccessScope?: NetworkInsightsAccessScope | undefined;
-
-  /**
-   * <p>The Network Access Scope content.</p>
-   * @public
-   */
-  NetworkInsightsAccessScopeContent?: NetworkInsightsAccessScopeContent | undefined;
-}
-
-/**
- * <p>Describes a port range.</p>
- * @public
- */
-export interface RequestFilterPortRange {
-  /**
-   * <p>The first port in the range.</p>
-   * @public
-   */
-  FromPort?: number | undefined;
-
-  /**
-   * <p>The last port in the range.</p>
-   * @public
-   */
-  ToPort?: number | undefined;
-}
-
-/**
- * <p>Describes a set of filters for a path analysis. Use path filters to scope the analysis when
- *          there can be multiple resulting paths.</p>
- * @public
- */
-export interface PathRequestFilter {
-  /**
-   * <p>The source IPv4 address.</p>
-   * @public
-   */
-  SourceAddress?: string | undefined;
-
-  /**
-   * <p>The source port range.</p>
-   * @public
-   */
-  SourcePortRange?: RequestFilterPortRange | undefined;
-
-  /**
-   * <p>The destination IPv4 address.</p>
-   * @public
-   */
-  DestinationAddress?: string | undefined;
-
-  /**
-   * <p>The destination port range.</p>
-   * @public
-   */
-  DestinationPortRange?: RequestFilterPortRange | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateNetworkInsightsPathRequest {
-  /**
-   * <p>The IP address of the source.</p>
-   * @public
-   */
-  SourceIp?: string | undefined;
-
-  /**
-   * <p>The IP address of the destination.</p>
-   * @public
-   */
-  DestinationIp?: string | undefined;
-
-  /**
-   * <p>The ID or ARN of the source. If the resource is in another account, you must specify an ARN.</p>
-   * @public
-   */
-  Source: string | undefined;
-
-  /**
-   * <p>The ID or ARN of the destination. If the resource is in another account, you must specify an ARN.</p>
-   * @public
-   */
-  Destination?: string | undefined;
-
-  /**
-   * <p>The protocol.</p>
-   * @public
-   */
-  Protocol: Protocol | undefined;
-
-  /**
-   * <p>The destination port.</p>
-   * @public
-   */
-  DestinationPort?: number | undefined;
-
-  /**
-   * <p>The tags to add to the path.</p>
-   * @public
-   */
-  TagSpecifications?: TagSpecification[] | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information,
-   *    see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">How to ensure idempotency</a>.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-
-  /**
-   * <p>Scopes the analysis to network paths that match specific filters at the source. If you specify
-   *           this parameter, you can't specify the parameters for the source IP address or the destination port.</p>
-   * @public
-   */
-  FilterAtSource?: PathRequestFilter | undefined;
-
-  /**
-   * <p>Scopes the analysis to network paths that match specific filters at the destination. If you specify
-   *           this parameter, you can't specify the parameter for the destination IP address.</p>
-   * @public
-   */
-  FilterAtDestination?: PathRequestFilter | undefined;
-}
-
-/**
- * <p>Describes a port range.</p>
- * @public
- */
-export interface FilterPortRange {
-  /**
-   * <p>The first port in the range.</p>
-   * @public
-   */
-  FromPort?: number | undefined;
-
-  /**
-   * <p>The last port in the range.</p>
-   * @public
-   */
-  ToPort?: number | undefined;
-}
-
-/**
- * <p>Describes a set of filters for a path analysis. Use path filters to scope the analysis when
- *           there can be multiple resulting paths.</p>
- * @public
- */
-export interface PathFilter {
-  /**
-   * <p>The source IPv4 address.</p>
-   * @public
-   */
-  SourceAddress?: string | undefined;
-
-  /**
-   * <p>The source port range.</p>
-   * @public
-   */
-  SourcePortRange?: FilterPortRange | undefined;
-
-  /**
-   * <p>The destination IPv4 address.</p>
-   * @public
-   */
-  DestinationAddress?: string | undefined;
-
-  /**
-   * <p>The destination port range.</p>
-   * @public
-   */
-  DestinationPortRange?: FilterPortRange | undefined;
-}
-
-/**
- * <p>Describes a path.</p>
- * @public
- */
-export interface NetworkInsightsPath {
-  /**
-   * <p>The ID of the path.</p>
-   * @public
-   */
-  NetworkInsightsPathId?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the path.</p>
-   * @public
-   */
-  NetworkInsightsPathArn?: string | undefined;
-
-  /**
-   * <p>The time stamp when the path was created.</p>
-   * @public
-   */
-  CreatedDate?: Date | undefined;
-
-  /**
-   * <p>The ID of the source.</p>
-   * @public
-   */
-  Source?: string | undefined;
-
-  /**
-   * <p>The ID of the destination.</p>
-   * @public
-   */
-  Destination?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the source.</p>
-   * @public
-   */
-  SourceArn?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the destination.</p>
-   * @public
-   */
-  DestinationArn?: string | undefined;
-
-  /**
-   * <p>The IP address of the source.</p>
-   * @public
-   */
-  SourceIp?: string | undefined;
-
-  /**
-   * <p>The IP address of the destination.</p>
-   * @public
-   */
-  DestinationIp?: string | undefined;
-
-  /**
-   * <p>The protocol.</p>
-   * @public
-   */
-  Protocol?: Protocol | undefined;
-
-  /**
-   * <p>The destination port.</p>
-   * @public
-   */
-  DestinationPort?: number | undefined;
-
-  /**
-   * <p>The tags associated with the path.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-
-  /**
-   * <p>Scopes the analysis to network paths that match specific filters at the source.</p>
-   * @public
-   */
-  FilterAtSource?: PathFilter | undefined;
-
-  /**
-   * <p>Scopes the analysis to network paths that match specific filters at the destination.</p>
-   * @public
-   */
-  FilterAtDestination?: PathFilter | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateNetworkInsightsPathResult {
-  /**
-   * <p>Information about the path.</p>
-   * @public
-   */
-  NetworkInsightsPath?: NetworkInsightsPath | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateNetworkInterfaceRequest {
-  /**
-   * <p>The IPv4 prefixes assigned to the network interface.</p>
-   *          <p>You can't specify IPv4 prefixes if you've specified one of the following: a count of
-   *             IPv4 prefixes, specific private IPv4 addresses, or a count of private IPv4
-   *             addresses.</p>
-   * @public
-   */
-  Ipv4Prefixes?: Ipv4PrefixSpecificationRequest[] | undefined;
-
-  /**
-   * <p>The number of IPv4 prefixes that Amazon Web Services automatically assigns to the
-   *             network interface.</p>
-   *          <p>You can't specify a count of IPv4 prefixes if you've specified one of the following:
-   *             specific IPv4 prefixes, specific private IPv4 addresses, or a count of private IPv4
-   *             addresses.</p>
-   * @public
-   */
-  Ipv4PrefixCount?: number | undefined;
-
-  /**
-   * <p>The IPv6 prefixes assigned to the network interface.</p>
-   *          <p>You can't specify IPv6 prefixes if you've specified one of the following: a count of
-   *             IPv6 prefixes, specific IPv6 addresses, or a count of IPv6 addresses.</p>
-   * @public
-   */
-  Ipv6Prefixes?: Ipv6PrefixSpecificationRequest[] | undefined;
-
-  /**
-   * <p>The number of IPv6 prefixes that Amazon Web Services automatically assigns to the
-   *             network interface.</p>
-   *          <p>You can't specify a count of IPv6 prefixes if you've specified one of the following:
-   *             specific IPv6 prefixes, specific IPv6 addresses, or a count of IPv6 addresses.</p>
-   * @public
-   */
-  Ipv6PrefixCount?: number | undefined;
-
-  /**
-   * <p>The type of network interface. The default is <code>interface</code>.</p>
-   *          <p>If you specify <code>efa-only</code>, do not assign any IP addresses to the network
-   *             interface. EFA-only network interfaces do not support IP addresses.</p>
-   *          <p>The only supported values are <code>interface</code>, <code>efa</code>,
-   *                 <code>efa-only</code>, and <code>trunk</code>.</p>
-   * @public
-   */
-  InterfaceType?: NetworkInterfaceCreationType | undefined;
-
-  /**
-   * <p>The tags to apply to the new network interface.</p>
-   * @public
-   */
-  TagSpecifications?: TagSpecification[] | undefined;
-
-  /**
-   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensuring idempotency</a>.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-
-  /**
-   * <p>If you’re creating a network interface in a dual-stack or IPv6-only subnet, you have
-   *             the option to assign a primary IPv6 IP address. A primary IPv6 address is an IPv6 GUA
-   *             address associated with an ENI that you have enabled to use a primary IPv6 address. Use
-   *             this option if the instance that this ENI will be attached to relies on its IPv6 address
-   *             not changing. Amazon Web Services will automatically assign an IPv6 address associated
-   *             with the ENI attached to your instance to be the primary IPv6 address. Once you enable
-   *             an IPv6 GUA address to be a primary IPv6, you cannot disable it. When you enable an IPv6
-   *             GUA address to be a primary IPv6, the first IPv6 GUA will be made the primary IPv6
-   *             address until the instance is terminated or the network interface is detached. If you
-   *             have multiple IPv6 addresses associated with an ENI attached to your instance and you
-   *             enable a primary IPv6 address, the first IPv6 GUA address associated with the ENI
-   *             becomes the primary IPv6 address.</p>
-   * @public
-   */
-  EnablePrimaryIpv6?: boolean | undefined;
-
-  /**
-   * <p>A connection tracking specification for the network interface.</p>
-   * @public
-   */
-  ConnectionTrackingSpecification?: ConnectionTrackingSpecificationRequest | undefined;
-
-  /**
-   * <p>Reserved for internal use.</p>
-   * @public
-   */
-  Operator?: OperatorRequest | undefined;
-
-  /**
-   * <p>The ID of the subnet to associate with the network interface.</p>
-   * @public
-   */
-  SubnetId: string | undefined;
-
-  /**
-   * <p>A description for the network interface.</p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>The primary private IPv4 address of the network interface. If you don't specify an
-   *             IPv4 address, Amazon EC2 selects one for you from the subnet's IPv4 CIDR range. If you
-   *             specify an IP address, you cannot indicate any IP addresses specified in
-   *                 <code>privateIpAddresses</code> as primary (only one IP address can be designated as
-   *             primary).</p>
-   * @public
-   */
-  PrivateIpAddress?: string | undefined;
-
-  /**
-   * <p>The IDs of the security groups.</p>
-   * @public
-   */
-  Groups?: string[] | undefined;
-
-  /**
-   * <p>The private IPv4 addresses.</p>
-   *          <p>You can't specify private IPv4 addresses if you've specified one of the following: a
-   *             count of private IPv4 addresses, specific IPv4 prefixes, or a count of IPv4
-   *             prefixes.</p>
-   * @public
-   */
-  PrivateIpAddresses?: PrivateIpAddressSpecification[] | undefined;
-
-  /**
-   * <p>The number of secondary private IPv4 addresses to assign to a network interface. When
-   *             you specify a number of secondary IPv4 addresses, Amazon EC2 selects these IP addresses
-   *             within the subnet's IPv4 CIDR range. You can't specify this option and specify more than
-   *             one private IP address using <code>privateIpAddresses</code>.</p>
-   *          <p>You can't specify a count of private IPv4 addresses if you've specified one of the
-   *             following: specific private IPv4 addresses, specific IPv4 prefixes, or a count of IPv4
-   *             prefixes.</p>
-   * @public
-   */
-  SecondaryPrivateIpAddressCount?: number | undefined;
-
-  /**
-   * <p>The IPv6 addresses from the IPv6 CIDR block range of your subnet.</p>
-   *          <p>You can't specify IPv6 addresses using this parameter if you've specified one of the
-   *             following: a count of IPv6 addresses, specific IPv6 prefixes, or a count of IPv6
-   *             prefixes.</p>
-   * @public
-   */
-  Ipv6Addresses?: InstanceIpv6Address[] | undefined;
-
-  /**
-   * <p>The number of IPv6 addresses to assign to a network interface. Amazon EC2
-   *             automatically selects the IPv6 addresses from the subnet range.</p>
-   *          <p>You can't specify a count of IPv6 addresses using this parameter if you've specified
-   *             one of the following: specific IPv6 addresses, specific IPv6 prefixes, or a count of
-   *             IPv6 prefixes.</p>
-   *          <p>If your subnet has the <code>AssignIpv6AddressOnCreation</code> attribute set, you can
-   *             override that setting by specifying 0 as the IPv6 address count.</p>
-   * @public
-   */
-  Ipv6AddressCount?: number | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually
-   *             making the request, and provides an error response. If you have the required
-   *             permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is
-   *                 <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * <p>Describes association information for an Elastic IP address (IPv4 only), or a Carrier
- *             IP address (for a network interface which resides in a subnet in a Wavelength
- *             Zone).</p>
- * @public
- */
-export interface NetworkInterfaceAssociation {
-  /**
-   * <p>The allocation ID.</p>
-   * @public
-   */
-  AllocationId?: string | undefined;
-
-  /**
-   * <p>The association ID.</p>
-   * @public
-   */
-  AssociationId?: string | undefined;
-
-  /**
-   * <p>The ID of the Elastic IP address owner.</p>
-   * @public
-   */
-  IpOwnerId?: string | undefined;
-
-  /**
-   * <p>The public DNS name.</p>
-   * @public
-   */
-  PublicDnsName?: string | undefined;
-
-  /**
-   * <p>The address of the Elastic IP address bound to the network interface.</p>
-   * @public
-   */
-  PublicIp?: string | undefined;
-
-  /**
-   * <p>The customer-owned IP address associated with the network interface.</p>
-   * @public
-   */
-  CustomerOwnedIp?: string | undefined;
-
-  /**
-   * <p>The carrier IP address associated with the network interface.</p>
-   *          <p>This option is only available when the network interface is in a subnet which is
-   *             associated with a Wavelength Zone.</p>
-   * @public
-   */
-  CarrierIp?: string | undefined;
-}
-
-/**
- * <p>ENA Express is compatible with both TCP and UDP transport protocols. When it's enabled, TCP traffic
- * 			automatically uses it. However, some UDP-based applications are designed to handle network packets that are
- * 			out of order, without a need for retransmission, such as live video broadcasting or other near-real-time
- * 			applications. For UDP traffic, you can specify whether to use ENA Express, based on your application
- * 			environment needs.</p>
- * @public
- */
-export interface AttachmentEnaSrdUdpSpecification {
-  /**
-   * <p>Indicates whether UDP traffic to and from the instance uses ENA Express. To specify this setting,
-   * 			you must first enable ENA Express.</p>
-   * @public
-   */
-  EnaSrdUdpEnabled?: boolean | undefined;
 }

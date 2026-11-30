@@ -49,6 +49,8 @@ export interface GetResourcePaymentTokenCommandOutput extends GetResourcePayment
  *       requestBody: "STRING_VALUE", // required
  *       includeAuthorizationSignature: true || false,
  *     },
+ *     stripeTokenRequest: {},
+ *     payPalTokenRequest: {},
  *   },
  * };
  * const command = new GetResourcePaymentTokenCommand(input);
@@ -64,6 +66,16 @@ export interface GetResourcePaymentTokenCommandOutput extends GetResourcePayment
  * //       requestExpiry: Number("long"),
  * //       appId: "STRING_VALUE", // required
  * //       basicAuthToken: "STRING_VALUE", // required
+ * //     },
+ * //     stripeTokenResponse: { // StripeTokenResponseOutput
+ * //       bearerToken: "STRING_VALUE", // required
+ * //       publishableKey: "STRING_VALUE",
+ * //     },
+ * //     payPalTokenResponse: { // PayPalTokenResponseOutput
+ * //       bearerToken: "STRING_VALUE", // required
+ * //       tokenExpiry: Number("long"),
+ * //       scope: "STRING_VALUE",
+ * //       environment: "LIVE" || "SANDBOX",
  * //     },
  * //   },
  * // };

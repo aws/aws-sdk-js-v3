@@ -40,13 +40,9 @@ import type {
   IntervalPeriod,
   LexVersion,
   ListFlowAssociationResourceType,
-  LocaleCode,
   MediaType,
   MetricStatus,
   MetricType,
-  NotificationPriority,
-  NotificationSource,
-  NotificationStatus,
   OperationalStatus,
   ParticipantRole,
   PhoneNumberCountryCode,
@@ -61,6 +57,7 @@ import type {
   RealTimeContactAnalysisSentimentLabel,
   RealTimeContactAnalysisStatus,
   RealTimeContactAnalysisSupportedChannel,
+  RecordType,
   ReferenceStatus,
   ReferenceType,
   RuleCapabilityTier,
@@ -72,11 +69,7 @@ import type {
   TaskTemplateStatus,
   TestCaseExecutionStatus,
   TestCaseStatus,
-  TrafficDistributionGroupStatus,
   Unit,
-  UseCaseType,
-  ViewStatus,
-  ViewType,
   VocabularyLanguageCode,
 } from "./enums";
 import type {
@@ -92,32 +85,440 @@ import type {
   CreatedByInfo,
   DataTableLockVersion,
   Distribution,
+  FailedBatchAssociationSummary,
   FlowAssociationSummary,
   FlowModule,
   InstanceStorageConfig,
   LexBot,
   LexV2Bot,
   OverrideTimeSlice,
+  PrimaryValue,
   PrimaryValueResponse,
   QueueReference,
+  RoutingProfileQueueReference,
   SecurityProfileItem,
-  UserProficiency,
+  SuccessfulBatchAssociationSummary,
+  TagCondition,
+  TaskTemplateConstraints,
+  TaskTemplateContactHooks,
 } from "./models_0";
 import type {
   Attribute,
   DataTableAttribute,
-  DataTableEvaluatedValue,
   EvaluationContactParticipant,
   EvaluationScore,
   ExtensionConfiguration,
-  HierarchyGroupSummary,
   HoursOfOperationOverride,
   HoursOfOperationsIdentifier,
   Notification,
-  TaskTemplateConstraints,
   TaskTemplateDefaults,
   TaskTemplateField,
 } from "./models_1";
+
+/**
+ * @public
+ */
+export interface DisassociatePhoneNumberContactFlowRequest {
+  /**
+   * <p>A unique identifier for the phone number.</p>
+   * @public
+   */
+  PhoneNumberId: string | undefined;
+
+  /**
+   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisassociateQueueEmailAddressesRequest {
+  /**
+   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The identifier for the queue.</p>
+   * @public
+   */
+  QueueId: string | undefined;
+
+  /**
+   * <p>List of email address identifiers to disassociate from the queue. These are the unique identifiers of email addresses that should no longer be routed to this queue.</p>
+   * @public
+   */
+  EmailAddressesId: string[] | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the
+   *             request. If not provided, the Amazon Web Services
+   *             SDK populates this field. For more information about idempotency, see
+   *             <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisassociateQueueQuickConnectsRequest {
+  /**
+   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The identifier for the queue.</p>
+   * @public
+   */
+  QueueId: string | undefined;
+
+  /**
+   * <p>The quick connects to disassociate from the queue.</p>
+   * @public
+   */
+  QuickConnectIds: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisassociateRoutingProfileQueuesRequest {
+  /**
+   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The identifier of the routing profile.</p>
+   * @public
+   */
+  RoutingProfileId: string | undefined;
+
+  /**
+   * <p>The queues to disassociate from this routing profile.</p>
+   * @public
+   */
+  QueueReferences?: RoutingProfileQueueReference[] | undefined;
+
+  /**
+   * <p>The manual assignment queues to disassociate with this routing profile.</p>
+   * @public
+   */
+  ManualAssignmentQueueReferences?: RoutingProfileQueueReference[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisassociateSecurityKeyRequest {
+  /**
+   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The existing association identifier that uniquely identifies the resource type and storage config for the given instance ID.</p>
+   * @public
+   */
+  AssociationId: string | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the
+   *             request. If not provided, the Amazon Web Services
+   *             SDK populates this field. For more information about idempotency, see
+   *             <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisassociateSecurityProfilesRequest {
+  /**
+   * <p> The identifier of the Amazon Connect instance. You can find the instance ID in the Amazon Resource Name (ARN)
+   *    of the instance. </p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p> List of Security Profile Object. </p>
+   * @public
+   */
+  SecurityProfiles: SecurityProfileItem[] | undefined;
+
+  /**
+   * <p> Only supported type is AI_AGENT. </p>
+   * @public
+   */
+  EntityType: EntityType | undefined;
+
+  /**
+   * <p> ARN of a Q in Connect AI Agent. </p>
+   * @public
+   */
+  EntityArn: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisassociateTrafficDistributionGroupUserRequest {
+  /**
+   * <p>The identifier of the traffic distribution group.
+   * This can be the ID or the ARN of the traffic distribution group.</p>
+   * @public
+   */
+  TrafficDistributionGroupId: string | undefined;
+
+  /**
+   * <p>The identifier for the user. This can be the ID or the ARN of the user.</p>
+   * @public
+   */
+  UserId: string | undefined;
+
+  /**
+   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisassociateTrafficDistributionGroupUserResponse {}
+
+/**
+ * <p>Information about proficiency to be disassociated from the user.</p>
+ * @public
+ */
+export interface UserProficiencyDisassociate {
+  /**
+   * <p>The name of user's proficiency.</p>
+   * @public
+   */
+  AttributeName: string | undefined;
+
+  /**
+   * <p>The value of user's proficiency.</p>
+   * @public
+   */
+  AttributeValue: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisassociateUserProficienciesRequest {
+  /**
+   * <p>The identifier of the Connect Customer instance. You can find the instance ID in the Amazon Resource Name (ARN) of the
+   *    instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The identifier of the user account.</p>
+   * @public
+   */
+  UserId: string | undefined;
+
+  /**
+   * <p>The proficiencies to disassociate from the user.</p>
+   * @public
+   */
+  UserProficiencies: UserProficiencyDisassociate[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisassociateWorkspaceRequest {
+  /**
+   * <p>The identifier of the Amazon Connect instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in
+   *    the Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The identifier of the workspace.</p>
+   * @public
+   */
+  WorkspaceId: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Names (ARNs) of the resources to disassociate from the workspace.</p>
+   * @public
+   */
+  ResourceArns: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisassociateWorkspaceResponse {
+  /**
+   * <p>A list of resources that were successfully disassociated from the workspace.</p>
+   * @public
+   */
+  SuccessfulList?: SuccessfulBatchAssociationSummary[] | undefined;
+
+  /**
+   * <p>A list of resources that failed to be disassociated from the workspace, including error details.</p>
+   * @public
+   */
+  FailedList?: FailedBatchAssociationSummary[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DismissUserContactRequest {
+  /**
+   * <p>The identifier of the user account.</p>
+   * @public
+   */
+  UserId: string | undefined;
+
+  /**
+   * <p>The identifier of the Connect Customer instance. You can find the instanceId in the ARN of the instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The identifier of the contact.</p>
+   * @public
+   */
+  ContactId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DismissUserContactResponse {}
+
+/**
+ * <p>A data table value evaluation set.</p>
+ * @public
+ */
+export interface DataTableValueEvaluationSet {
+  /**
+   * <p>The set's primary values.</p>
+   * @public
+   */
+  PrimaryValues?: PrimaryValue[] | undefined;
+
+  /**
+   * <p>The set's attribute names.</p>
+   * @public
+   */
+  AttributeNames: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface EvaluateDataTableValuesRequest {
+  /**
+   * <p>The unique identifier for the Amazon Connect instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The unique identifier for the data table. Must also accept the table ARN with or without a version alias.</p>
+   * @public
+   */
+  DataTableId: string | undefined;
+
+  /**
+   * <p>A list of value evaluation sets specifying which primary values and attributes to evaluate.</p>
+   * @public
+   */
+  Values: DataTableValueEvaluationSet[] | undefined;
+
+  /**
+   * <p>Optional IANA timezone identifier to use when resolving time based dynamic values. Defaults to the data table
+   *    time zone if not provided.</p>
+   * @public
+   */
+  TimeZone?: string | undefined;
+
+  /**
+   * <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of data table values to return in one page of results.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+}
+
+/**
+ * <p>A data table evaluated value.</p>
+ * @public
+ */
+export interface DataTableEvaluatedValue {
+  /**
+   * <p>The value's record ID.</p>
+   * @public
+   */
+  RecordId: string | undefined;
+
+  /**
+   * <p>The value's primary values.</p>
+   * @public
+   */
+  PrimaryValues: PrimaryValue[] | undefined;
+
+  /**
+   * <p>The value's attribute name.</p>
+   * @public
+   */
+  AttributeName: string | undefined;
+
+  /**
+   * <p>The value's value type.</p>
+   * @public
+   */
+  ValueType: DataTableAttributeValueType | undefined;
+
+  /**
+   * <p>The value's found.</p>
+   * @public
+   */
+  Found: boolean | undefined;
+
+  /**
+   * <p>The value's error.</p>
+   * @public
+   */
+  Error: boolean | undefined;
+
+  /**
+   * <p>The value's evaluated value.</p>
+   * @public
+   */
+  EvaluatedValue: string | undefined;
+}
 
 /**
  * @public
@@ -2853,6 +3254,14 @@ export interface GetMetricDataV2Request {
    *        score</a>
    *                </p>
    *             </dd>
+   *             <dt>AVG_EVALUATION_SCORE_BY_SUBMIT_TIME</dt>
+   *             <dd>
+   *                <p>Unit: Percent</p>
+   *                <p>Valid groupings and filters: Agent, Agent Hierarchy, Channel, Evaluation Form ID, Evaluation Source, Form Version, Queue, Routing Profile</p>
+   *                <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-evaluation-score-by-submit-time">Average evaluation
+   *        score (Submit time)</a>
+   *                </p>
+   *             </dd>
    *             <dt>AVG_FIRST_RESPONSE_TIME_AGENT</dt>
    *             <dd>
    *                <p>Unit: Seconds</p>
@@ -3821,6 +4230,15 @@ export interface GetMetricDataV2Request {
    *       performed</a>
    *                </p>
    *             </dd>
+   *             <dt>EVALUATIONS_PERFORMED_BY_SUBMIT_TIME</dt>
+   *             <dd>
+   *                <p>Unit: Count</p>
+   *                <p>Valid groupings and filters: Agent, Agent Hierarchy, Channel, Evaluation Form ID, Evaluation Source, Form Version, Queue,
+   *       Routing Profile</p>
+   *                <p>UI name: <a href="https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#evaluations-performed-by-submit-time">Evaluations
+   *       performed (Submit time)</a>
+   *                </p>
+   *             </dd>
    *             <dt>FLOWS_OUTCOME</dt>
    *             <dd>
    *                <p>Unit: Count</p>
@@ -4445,6 +4863,12 @@ export interface GetTaskTemplateResponse {
    * @public
    */
   SelfAssignFlowId?: string | undefined;
+
+  /**
+   * <p>The event hooks that are set on tasks created by using this template.</p>
+   * @public
+   */
+  ContactHooks?: TaskTemplateContactHooks | undefined;
 
   /**
    * <p>Constraints that are applicable to the fields listed.
@@ -6246,6 +6670,68 @@ export interface UrlReference {
 }
 
 /**
+ * <p>Information about a reference when the <code>referenceType</code> is <code>VOICEMAIL_ANALYSIS</code> or
+ *    <code>VOICEMAIL_ANALYSIS_REDACTED</code>. Otherwise, null.</p>
+ * @public
+ */
+export interface VoicemailAnalysisReference {
+  /**
+   * <p>Identifier of the voicemail analysis reference.</p>
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * <p>The location path of the voicemail analysis reference.</p>
+   * @public
+   */
+  Value?: string | undefined;
+
+  /**
+   * <p>Status of the voicemail analysis reference type.</p>
+   * @public
+   */
+  Status?: ReferenceStatus | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the voicemail analysis reference.</p>
+   * @public
+   */
+  Arn?: string | undefined;
+}
+
+/**
+ * <p>Information about a reference when the <code>referenceType</code> is <code>VOICEMAIL_RECORDING</code> or
+ *    <code>VOICEMAIL_RECORDING_REDACTED</code>. Otherwise, null.</p>
+ * @public
+ */
+export interface VoicemailRecordingReference {
+  /**
+   * <p>Identifier of the voicemail recording reference.</p>
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * <p>The location path of the voicemail recording reference.</p>
+   * @public
+   */
+  Value?: string | undefined;
+
+  /**
+   * <p>Status of the voicemail recording reference type.</p>
+   * @public
+   */
+  Status?: ReferenceStatus | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the voicemail recording reference.</p>
+   * @public
+   */
+  Arn?: string | undefined;
+}
+
+/**
  * <p>Contains summary information about a reference. <code>ReferenceSummary</code> contains only one non null field
  *    between the URL and attachment based on the reference type.</p>
  * @public
@@ -6262,6 +6748,10 @@ export type ReferenceSummary =
   | ReferenceSummary.NumberMember
   | ReferenceSummary.StringMember
   | ReferenceSummary.UrlMember
+  | ReferenceSummary.VoicemailAnalysisMember
+  | ReferenceSummary.VoicemailAnalysisRedactedMember
+  | ReferenceSummary.VoicemailRecordingMember
+  | ReferenceSummary.VoicemailRecordingRedactedMember
   | ReferenceSummary.$UnknownMember;
 
 /**
@@ -6284,6 +6774,10 @@ export namespace ReferenceSummary {
     Date?: never;
     Email?: never;
     ContactAnalysis?: never;
+    VoicemailRecording?: never;
+    VoicemailRecordingRedacted?: never;
+    VoicemailAnalysis?: never;
+    VoicemailAnalysisRedacted?: never;
     $unknown?: never;
   }
 
@@ -6304,6 +6798,10 @@ export namespace ReferenceSummary {
     Date?: never;
     Email?: never;
     ContactAnalysis?: never;
+    VoicemailRecording?: never;
+    VoicemailRecordingRedacted?: never;
+    VoicemailAnalysis?: never;
+    VoicemailAnalysisRedacted?: never;
     $unknown?: never;
   }
 
@@ -6323,6 +6821,10 @@ export namespace ReferenceSummary {
     Date?: never;
     Email?: never;
     ContactAnalysis?: never;
+    VoicemailRecording?: never;
+    VoicemailRecordingRedacted?: never;
+    VoicemailAnalysis?: never;
+    VoicemailAnalysisRedacted?: never;
     $unknown?: never;
   }
 
@@ -6342,6 +6844,10 @@ export namespace ReferenceSummary {
     Date?: never;
     Email?: never;
     ContactAnalysis?: never;
+    VoicemailRecording?: never;
+    VoicemailRecordingRedacted?: never;
+    VoicemailAnalysis?: never;
+    VoicemailAnalysisRedacted?: never;
     $unknown?: never;
   }
 
@@ -6361,6 +6867,10 @@ export namespace ReferenceSummary {
     Date?: never;
     Email?: never;
     ContactAnalysis?: never;
+    VoicemailRecording?: never;
+    VoicemailRecordingRedacted?: never;
+    VoicemailAnalysis?: never;
+    VoicemailAnalysisRedacted?: never;
     $unknown?: never;
   }
 
@@ -6380,6 +6890,10 @@ export namespace ReferenceSummary {
     Date?: never;
     Email?: never;
     ContactAnalysis?: never;
+    VoicemailRecording?: never;
+    VoicemailRecordingRedacted?: never;
+    VoicemailAnalysis?: never;
+    VoicemailAnalysisRedacted?: never;
     $unknown?: never;
   }
 
@@ -6400,6 +6914,10 @@ export namespace ReferenceSummary {
     Date?: never;
     Email?: never;
     ContactAnalysis?: never;
+    VoicemailRecording?: never;
+    VoicemailRecordingRedacted?: never;
+    VoicemailAnalysis?: never;
+    VoicemailAnalysisRedacted?: never;
     $unknown?: never;
   }
 
@@ -6420,6 +6938,10 @@ export namespace ReferenceSummary {
     Date?: never;
     Email?: never;
     ContactAnalysis?: never;
+    VoicemailRecording?: never;
+    VoicemailRecordingRedacted?: never;
+    VoicemailAnalysis?: never;
+    VoicemailAnalysisRedacted?: never;
     $unknown?: never;
   }
 
@@ -6439,6 +6961,10 @@ export namespace ReferenceSummary {
     Date: DateReference;
     Email?: never;
     ContactAnalysis?: never;
+    VoicemailRecording?: never;
+    VoicemailRecordingRedacted?: never;
+    VoicemailAnalysis?: never;
+    VoicemailAnalysisRedacted?: never;
     $unknown?: never;
   }
 
@@ -6458,6 +6984,10 @@ export namespace ReferenceSummary {
     Date?: never;
     Email: EmailReference;
     ContactAnalysis?: never;
+    VoicemailRecording?: never;
+    VoicemailRecordingRedacted?: never;
+    VoicemailAnalysis?: never;
+    VoicemailAnalysisRedacted?: never;
     $unknown?: never;
   }
 
@@ -6478,6 +7008,106 @@ export namespace ReferenceSummary {
     Date?: never;
     Email?: never;
     ContactAnalysis: ContactAnalysisReference;
+    VoicemailRecording?: never;
+    VoicemailRecordingRedacted?: never;
+    VoicemailAnalysis?: never;
+    VoicemailAnalysisRedacted?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Information about the reference when the <code>referenceType</code> is <code>VOICEMAIL_RECORDING</code>.
+   *    Otherwise, null.</p>
+   * @public
+   */
+  export interface VoicemailRecordingMember {
+    Url?: never;
+    Attachment?: never;
+    EmailMessage?: never;
+    EmailMessageRedacted?: never;
+    EmailMessagePlainText?: never;
+    EmailMessagePlainTextRedacted?: never;
+    String?: never;
+    Number?: never;
+    Date?: never;
+    Email?: never;
+    ContactAnalysis?: never;
+    VoicemailRecording: VoicemailRecordingReference;
+    VoicemailRecordingRedacted?: never;
+    VoicemailAnalysis?: never;
+    VoicemailAnalysisRedacted?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Information about the reference when the <code>referenceType</code> is
+   *    <code>VOICEMAIL_RECORDING_REDACTED</code>. Otherwise, null.</p>
+   * @public
+   */
+  export interface VoicemailRecordingRedactedMember {
+    Url?: never;
+    Attachment?: never;
+    EmailMessage?: never;
+    EmailMessageRedacted?: never;
+    EmailMessagePlainText?: never;
+    EmailMessagePlainTextRedacted?: never;
+    String?: never;
+    Number?: never;
+    Date?: never;
+    Email?: never;
+    ContactAnalysis?: never;
+    VoicemailRecording?: never;
+    VoicemailRecordingRedacted: VoicemailRecordingReference;
+    VoicemailAnalysis?: never;
+    VoicemailAnalysisRedacted?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Information about the reference when the <code>referenceType</code> is <code>VOICEMAIL_ANALYSIS</code>.
+   *    Otherwise, null.</p>
+   * @public
+   */
+  export interface VoicemailAnalysisMember {
+    Url?: never;
+    Attachment?: never;
+    EmailMessage?: never;
+    EmailMessageRedacted?: never;
+    EmailMessagePlainText?: never;
+    EmailMessagePlainTextRedacted?: never;
+    String?: never;
+    Number?: never;
+    Date?: never;
+    Email?: never;
+    ContactAnalysis?: never;
+    VoicemailRecording?: never;
+    VoicemailRecordingRedacted?: never;
+    VoicemailAnalysis: VoicemailAnalysisReference;
+    VoicemailAnalysisRedacted?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Information about the reference when the <code>referenceType</code> is
+   *    <code>VOICEMAIL_ANALYSIS_REDACTED</code>. Otherwise, null.</p>
+   * @public
+   */
+  export interface VoicemailAnalysisRedactedMember {
+    Url?: never;
+    Attachment?: never;
+    EmailMessage?: never;
+    EmailMessageRedacted?: never;
+    EmailMessagePlainText?: never;
+    EmailMessagePlainTextRedacted?: never;
+    String?: never;
+    Number?: never;
+    Date?: never;
+    Email?: never;
+    ContactAnalysis?: never;
+    VoicemailRecording?: never;
+    VoicemailRecordingRedacted?: never;
+    VoicemailAnalysis?: never;
+    VoicemailAnalysisRedacted: VoicemailAnalysisReference;
     $unknown?: never;
   }
 
@@ -6496,6 +7126,10 @@ export namespace ReferenceSummary {
     Date?: never;
     Email?: never;
     ContactAnalysis?: never;
+    VoicemailRecording?: never;
+    VoicemailRecordingRedacted?: never;
+    VoicemailAnalysis?: never;
+    VoicemailAnalysisRedacted?: never;
     $unknown: [string, any];
   }
 
@@ -6515,6 +7149,10 @@ export namespace ReferenceSummary {
     Date: (value: DateReference) => T;
     Email: (value: EmailReference) => T;
     ContactAnalysis: (value: ContactAnalysisReference) => T;
+    VoicemailRecording: (value: VoicemailRecordingReference) => T;
+    VoicemailRecordingRedacted: (value: VoicemailRecordingReference) => T;
+    VoicemailAnalysis: (value: VoicemailAnalysisReference) => T;
+    VoicemailAnalysisRedacted: (value: VoicemailAnalysisReference) => T;
     _: (name: string, value: any) => T;
   }
 }
@@ -7905,6 +8543,18 @@ export interface IntegrationAssociationSummary {
    * @public
    */
   SourceType?: SourceType | undefined;
+
+  /**
+   * <p>The timestamp when the integration association was last modified.</p>
+   * @public
+   */
+  LastModifiedTime?: Date | undefined;
+
+  /**
+   * <p>The Amazon Web Services Region where the integration association was last modified.</p>
+   * @public
+   */
+  LastModifiedRegion?: string | undefined;
 }
 
 /**
@@ -8835,6 +9485,66 @@ export interface ListQuickConnectsResponse {
 }
 
 /**
+ * <p>A list of tag conditions that the filter evaluates together using AND logic. A category
+ *    segment matches only when the tags on its rule satisfy every tag condition in the list.</p>
+ * @public
+ */
+export interface CategoriesAttributeAndCondition {
+  /**
+   * <p>A list of tag conditions. All of the tag conditions must be met for the condition to
+   *    match.</p>
+   * @public
+   */
+  TagConditions?: TagCondition[] | undefined;
+}
+
+/**
+ * <p>A filter that matches category segments based on the tags assigned to the rules that create
+ *    the categories. Provide exactly one of <code>OrConditions</code>, <code>AndCondition</code>, or
+ *     <code>TagCondition</code>.</p>
+ * @public
+ */
+export interface CategoriesAttributeFilter {
+  /**
+   * <p>A list of conditions that the filter evaluates using OR logic. A category segment matches
+   *    when at least one of the conditions in the list is met.</p>
+   * @public
+   */
+  OrConditions?: CategoriesAttributeAndCondition[] | undefined;
+
+  /**
+   * <p>A condition that the filter evaluates using AND logic. A category segment matches only when
+   *    all of the tag conditions in the condition are met.</p>
+   * @public
+   */
+  AndCondition?: CategoriesAttributeAndCondition | undefined;
+
+  /**
+   * <p>A single tag condition that a category segment must match. The category's rule must have the
+   *    specified tag key and value.</p>
+   * @public
+   */
+  TagCondition?: TagCondition | undefined;
+}
+
+/**
+ * <p>A filter that restricts the segments returned by
+ *     <code>ListRealtimeContactAnalysisSegmentsV2</code>. It currently supports filtering category
+ *    segments by the tags on the rules that create them, which enforces tag-based access control on
+ *    the categories a caller can view.</p>
+ * @public
+ */
+export interface RealTimeContactAnalysisSegmentsFilter {
+  /**
+   * <p>A filter applied to category segments based on the tags of the rules that create the
+   *    matched categories. This filter applies only when <code>SegmentTypes</code> includes
+   *     <code>Categories</code>.</p>
+   * @public
+   */
+  CategoriesAttributeFilter?: CategoriesAttributeFilter | undefined;
+}
+
+/**
  * @public
  */
 export interface ListRealtimeContactAnalysisSegmentsV2Request {
@@ -8876,6 +9586,15 @@ export interface ListRealtimeContactAnalysisSegmentsV2Request {
    * @public
    */
   SegmentTypes: RealTimeContactAnalysisSegmentType[] | undefined;
+
+  /**
+   * <p>A filter that restricts the segments returned by the API. When <code>SegmentTypes</code> includes
+   *     <code>Categories</code>, use <code>CategoriesAttributeFilter</code> to return only the category segments whose
+   *    rules have tags that match the filter. This enforces tag-based access control on the categories a caller can
+   *    view.</p>
+   * @public
+   */
+  ListFilter?: RealTimeContactAnalysisSegmentsFilter | undefined;
 }
 
 /**
@@ -9047,6 +9766,12 @@ export interface RealTimeContactAnalysisPointOfInterest {
  * @public
  */
 export interface RealTimeContactAnalysisCategoryDetails {
+  /**
+   * <p>The unique identifier of the rule that created the matched category.</p>
+   * @public
+   */
+  RuleId?: string | undefined;
+
   /**
    * <p>List of PointOfInterest - objects describing a single match of a rule.</p>
    * @public
@@ -10716,6 +11441,37 @@ export interface ExecutionRecord {
    * @public
    */
   Record?: string | undefined;
+
+  /**
+   * <p>The type of the execution record. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>INITIATION</code> - The test case execution was requested. If the execution couldn't start, the
+   *     record includes an error message.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>EXECUTION_START</code> - The test case execution started.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>OBSERVATION</code> - An observation in the test case was evaluated.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>MESSAGE</code> - A message was exchanged during the test, such as a turn between the synthetic
+   *     customer and your flow.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>COMPLETION</code> - The test case execution ended. This includes executions that passed, failed,
+   *     timed out, or were stopped. The record includes the final status.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  RecordType?: RecordType | undefined;
 }
 
 /**
@@ -10926,632 +11682,6 @@ export interface ListTestCasesResponse {
 
   /**
    * <p>If there are additional results, this is the token for the next set of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListTrafficDistributionGroupsRequest {
-  /**
-   * <p>The maximum number of results to return per page.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token for the next set of results. Use the value returned in the previous
-   * response in the next request to retrieve the next set of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId?: string | undefined;
-}
-
-/**
- * <p>Information about traffic distribution groups.</p>
- * @public
- */
-export interface TrafficDistributionGroupSummary {
-  /**
-   * <p>The identifier of the traffic distribution group.
-   * This can be the ID or the ARN if the API is being called in the Region where the traffic distribution group was created.
-   * The ARN must be provided if the call is from the replicated Region.</p>
-   * @public
-   */
-  Id?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the traffic distribution group.</p>
-   * @public
-   */
-  Arn?: string | undefined;
-
-  /**
-   * <p>The name of the traffic distribution group.</p>
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceArn?: string | undefined;
-
-  /**
-   * <p>The status of the traffic distribution group. </p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>CREATION_IN_PROGRESS</code> means the previous <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateTrafficDistributionGroup.html">CreateTrafficDistributionGroup</a>
-   *      operation is still in progress and has not yet completed.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ACTIVE</code> means the previous <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateTrafficDistributionGroup.html">CreateTrafficDistributionGroup</a>
-   *      operation has succeeded.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>CREATION_FAILED</code> indicates that the previous <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateTrafficDistributionGroup.html">CreateTrafficDistributionGroup</a>
-   *      operation has failed.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>PENDING_DELETION</code> means the previous <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteTrafficDistributionGroup.html">DeleteTrafficDistributionGroup</a>
-   *      operation is still in progress and has not yet completed.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>DELETION_FAILED</code> means the previous <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteTrafficDistributionGroup.html">DeleteTrafficDistributionGroup</a>
-   *      operation has failed.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>UPDATE_IN_PROGRESS</code> means the previous <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateTrafficDistributionGroup.html">UpdateTrafficDistributionGroup</a>
-   *      operation is still in progress and has not yet completed.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Status?: TrafficDistributionGroupStatus | undefined;
-
-  /**
-   * <p>Whether this is the default traffic distribution group created during instance
-   *    replication. The default traffic distribution group cannot be deleted by the
-   *    <code>DeleteTrafficDistributionGroup</code> API. The default traffic distribution group is deleted as
-   *    part of the process for deleting a replica.</p>
-   * @public
-   */
-  IsDefault?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface ListTrafficDistributionGroupsResponse {
-  /**
-   * <p>If there are additional results, this is the token for the next set of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>A list of traffic distribution groups.</p>
-   * @public
-   */
-  TrafficDistributionGroupSummaryList?: TrafficDistributionGroupSummary[] | undefined;
-}
-
-/**
- * @public
- */
-export interface ListTrafficDistributionGroupUsersRequest {
-  /**
-   * <p>The identifier of the traffic distribution group.
-   * This can be the ID or the ARN if the API is being called in the Region where the traffic distribution group was created.
-   * The ARN must be provided if the call is from the replicated Region.</p>
-   * @public
-   */
-  TrafficDistributionGroupId: string | undefined;
-
-  /**
-   * <p>The maximum number of results to return per page.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token for the next set of results. Use the value returned in the previous
-   * response in the next request to retrieve the next set of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * <p>Summary information about a traffic distribution group user.</p>
- * @public
- */
-export interface TrafficDistributionGroupUserSummary {
-  /**
-   * <p>The identifier for the user. This can be the ID or the ARN of the user.</p>
-   * @public
-   */
-  UserId?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListTrafficDistributionGroupUsersResponse {
-  /**
-   * <p>If there are additional results, this is the token for the next set of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>A list of traffic distribution group users.</p>
-   * @public
-   */
-  TrafficDistributionGroupUserSummaryList?: TrafficDistributionGroupUserSummary[] | undefined;
-}
-
-/**
- * <p>Provides summary information about the use cases for the specified integration association.</p>
- * @public
- */
-export interface ListUseCasesRequest {
-  /**
-   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The identifier for the integration association.</p>
-   * @public
-   */
-  IntegrationAssociationId: string | undefined;
-
-  /**
-   * <p>The token for the next set of results. Use the value returned in the previous
-   * response in the next request to retrieve the next set of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of results to return per page.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-}
-
-/**
- * <p>Contains the
- *    use
- *    case.</p>
- * @public
- */
-export interface UseCase {
-  /**
-   * <p>The identifier for the use case.</p>
-   * @public
-   */
-  UseCaseId?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) for the use case.</p>
-   * @public
-   */
-  UseCaseArn?: string | undefined;
-
-  /**
-   * <p>The type of use case to associate to the integration association. Each integration association can have only one
-   *    of each use case type.</p>
-   * @public
-   */
-  UseCaseType?: UseCaseType | undefined;
-}
-
-/**
- * @public
- */
-export interface ListUseCasesResponse {
-  /**
-   * <p>The use cases.</p>
-   * @public
-   */
-  UseCaseSummaryList?: UseCase[] | undefined;
-
-  /**
-   * <p>If there are additional results, this is the token for the next set of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListUserHierarchyGroupsRequest {
-  /**
-   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The token for the next set of results. Use the value returned in the previous
-   * response in the next request to retrieve the next set of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of results to return per page. The default MaxResult size is 100.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-}
-
-/**
- * @public
- */
-export interface ListUserHierarchyGroupsResponse {
-  /**
-   * <p>Information about the hierarchy groups.</p>
-   * @public
-   */
-  UserHierarchyGroupSummaryList?: HierarchyGroupSummary[] | undefined;
-
-  /**
-   * <p>If there are additional results, this is the token for the next set of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListUserNotificationsRequest {
-  /**
-   * <p>The identifier of the Amazon Connect instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The token for the next set of results. Use the value returned in the previous response to retrieve the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of results to return per page. Valid range is 1-1000.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The identifier of the user.</p>
-   * @public
-   */
-  UserId: string | undefined;
-}
-
-/**
- * <p>Summary information about a notification for a specific user, including the user's read status.</p>
- * @public
- */
-export interface UserNotificationSummary {
-  /**
-   * <p>The unique identifier for the notification.</p>
-   * @public
-   */
-  NotificationId?: string | undefined;
-
-  /**
-   * <p>The status of the notification for this user. Valid values are READ, UNREAD, and HIDDEN.</p>
-   * @public
-   */
-  NotificationStatus?: NotificationStatus | undefined;
-
-  /**
-   * <p>The identifier of the Amazon Connect instance.</p>
-   * @public
-   */
-  InstanceId?: string | undefined;
-
-  /**
-   * <p>The identifier of the recipient user.</p>
-   * @public
-   */
-  RecipientId?: string | undefined;
-
-  /**
-   * <p>The localized content of the notification.</p>
-   * @public
-   */
-  Content?: Partial<Record<LocaleCode, string>> | undefined;
-
-  /**
-   * <p>The priority level of the notification.</p>
-   * @public
-   */
-  Priority?: NotificationPriority | undefined;
-
-  /**
-   * <p>The source that created the notification. Valid values are CUSTOMER, RULES, and SYSTEM.</p>
-   * @public
-   */
-  Source?: NotificationSource | undefined;
-
-  /**
-   * <p>The timestamp when the notification was created.</p>
-   * @public
-   */
-  CreatedAt?: Date | undefined;
-
-  /**
-   * <p>The timestamp when the notification expires.</p>
-   * @public
-   */
-  ExpiresAt?: Date | undefined;
-}
-
-/**
- * @public
- */
-export interface ListUserNotificationsResponse {
-  /**
-   * <p>A list of notifications sent to the specified user.</p>
-   * @public
-   */
-  UserNotifications?: UserNotificationSummary[] | undefined;
-
-  /**
-   * <p>The token for the next set of results. If present, there are more results available.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListUserProficienciesRequest {
-  /**
-   * <p>The identifier of the Connect Customer instance. You can find the instance ID in the Amazon Resource Name (ARN) of the
-   *    instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The identifier of the user account.</p>
-   * @public
-   */
-  UserId: string | undefined;
-
-  /**
-   * <p>The token for the next set of results. Use the value returned in the previous response in the next request to
-   *    retrieve the next set of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of results to return per page.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-}
-
-/**
- * @public
- */
-export interface ListUserProficienciesResponse {
-  /**
-   * <p>If there are additional results, this is the token for the next set of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>Information about the user proficiencies.</p>
-   * @public
-   */
-  UserProficiencyList?: UserProficiency[] | undefined;
-
-  /**
-   * <p>The last time that the user's proficiencies are were modified.</p>
-   * @public
-   */
-  LastModifiedTime?: Date | undefined;
-
-  /**
-   * <p>The region in which a user's proficiencies were last modified.</p>
-   * @public
-   */
-  LastModifiedRegion?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListUsersRequest {
-  /**
-   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The token for the next set of results. Use the value returned in the previous
-   * response in the next request to retrieve the next set of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of results to return per page. The default MaxResult size is 100.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-}
-
-/**
- * <p>Contains summary information about a user.</p>
- * @public
- */
-export interface UserSummary {
-  /**
-   * <p>The identifier of the user account.</p>
-   * @public
-   */
-  Id?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the user account.</p>
-   * @public
-   */
-  Arn?: string | undefined;
-
-  /**
-   * <p>The Connect Customer user name of the user account.</p>
-   * @public
-   */
-  Username?: string | undefined;
-
-  /**
-   * <p>The timestamp when this resource was last modified.</p>
-   * @public
-   */
-  LastModifiedTime?: Date | undefined;
-
-  /**
-   * <p>The Amazon Web Services Region where this resource was last modified.</p>
-   * @public
-   */
-  LastModifiedRegion?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListUsersResponse {
-  /**
-   * <p>Information about the users.</p>
-   * @public
-   */
-  UserSummaryList?: UserSummary[] | undefined;
-
-  /**
-   * <p>If there are additional results, this is the token for the next set of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListViewsRequest {
-  /**
-   * <p>The identifier of the Connect Customer instance. You can find the instanceId in the ARN of the
-   *    instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The type of the view.</p>
-   * @public
-   */
-  Type?: ViewType | undefined;
-
-  /**
-   * <p>The token for the next set of results. Use the value returned in the previous response in the next request to
-   *    retrieve the next set of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of results to return per page. The default MaxResult size is 100.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-}
-
-/**
- * <p>A summary of a view's metadata.</p>
- * @public
- */
-export interface ViewSummary {
-  /**
-   * <p>The identifier of the view.</p>
-   * @public
-   */
-  Id?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the view.</p>
-   * @public
-   */
-  Arn?: string | undefined;
-
-  /**
-   * <p>The name of the view.</p>
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * <p>The type of the view.</p>
-   * @public
-   */
-  Type?: ViewType | undefined;
-
-  /**
-   * <p>Indicates the view status as either <code>SAVED</code> or <code>PUBLISHED</code>. The <code>PUBLISHED</code>
-   *    status will initiate validation on the content.</p>
-   * @public
-   */
-  Status?: ViewStatus | undefined;
-
-  /**
-   * <p>The description of the view.</p>
-   * @public
-   */
-  Description?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListViewsResponse {
-  /**
-   * <p>A list of view summaries.</p>
-   * @public
-   */
-  ViewsSummaryList?: ViewSummary[] | undefined;
-
-  /**
-   * <p>The token for the next set of results. Use the value returned in the previous response in the next request to
-   *    retrieve the next set of results.</p>
    * @public
    */
   NextToken?: string | undefined;

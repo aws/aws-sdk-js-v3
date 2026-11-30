@@ -18,12 +18,15 @@ import type {
   GroupSearchType,
   InventorySearchScope,
   ManagedPolicyType,
+  MetadataGenerationRunStatus,
+  MetadataGenerationRunType,
   NetworkAccessType,
   NotebookExportStatus,
   NotebookRunStatus,
   NotebookStatus,
   NotebookType,
   NotifyOnState,
+  ProjectProfileAction,
   ProjectStatus,
   RejectRuleBehavior,
   RelationDirection,
@@ -70,7 +73,6 @@ import type {
   Deployment,
   DeploymentProperties,
   EnvironmentConfig,
-  EnvironmentConfiguration,
   EnvironmentConfigurationUserParameter,
   EnvironmentDeploymentDetails,
   EnvironmentParameter,
@@ -87,7 +89,6 @@ import type {
   ProvisioningProperties,
   Resource,
   ResourceTag,
-  ResourceTagParameter,
   RowFilterExpression,
   SubscribedListing,
   SubscribedPrincipal,
@@ -98,9 +99,12 @@ import type {
   DataProductListingItem,
   DataProductResultItem,
   EncryptionConfiguration,
+  EnvironmentConfiguration,
   FailureCause,
   GrantedEntity,
   Import,
+  MetadataGenerationRunTarget,
+  ResourceTagParameter,
   RuleDetail,
   RuleScope,
   RuleTarget,
@@ -108,6 +112,126 @@ import type {
   SubscriptionTargetForm,
   TimeSeriesDataPointFormOutput,
 } from "./models_1";
+
+/**
+ * @public
+ */
+export interface StartMetadataGenerationRunInput {
+  /**
+   * <p>The ID of the Amazon DataZone domain where you want to start a metadata generation run.</p>
+   * @public
+   */
+  domainIdentifier: string | undefined;
+
+  /**
+   * <p>The type of the metadata generation run.</p>
+   *
+   * @deprecated (since 2025-11-21) This field is going to be deprecated, please use the 'types' field to provide the MetadataGenerationRun types.
+   * @public
+   */
+  type?: MetadataGenerationRunType | undefined;
+
+  /**
+   * <p>The types of the metadata generation run.</p>
+   * @public
+   */
+  types?: MetadataGenerationRunType[] | undefined;
+
+  /**
+   * <p>The asset for which you want to start a metadata generation run.</p>
+   * @public
+   */
+  target: MetadataGenerationRunTarget | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier to ensure idempotency of the request. This field is automatically populated if not provided.</p>
+   * @public
+   */
+  clientToken?: string | undefined;
+
+  /**
+   * <p>The ID of the project that owns the asset for which you want to start a metadata generation run.</p>
+   * @public
+   */
+  owningProjectIdentifier: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface StartMetadataGenerationRunOutput {
+  /**
+   * <p>The ID of the Amazon DataZone domain in which the metadata generation run was started.</p>
+   * @public
+   */
+  domainId: string | undefined;
+
+  /**
+   * <p>The ID of the metadata generation run.</p>
+   * @public
+   */
+  id: string | undefined;
+
+  /**
+   * <p>The status of the metadata generation run.</p>
+   * @public
+   */
+  status?: MetadataGenerationRunStatus | undefined;
+
+  /**
+   * <p>The type of the metadata generation run.</p>
+   *
+   * @deprecated (since 2025-11-21) This field is going to be deprecated, please use the 'types' field to provide the MetadataGenerationRun types.
+   * @public
+   */
+  type?: MetadataGenerationRunType | undefined;
+
+  /**
+   * <p>The types of the metadata generation run.</p>
+   * @public
+   */
+  types?: MetadataGenerationRunType[] | undefined;
+
+  /**
+   * <p>The timestamp at which the metadata generation run was started.</p>
+   * @public
+   */
+  createdAt?: Date | undefined;
+
+  /**
+   * <p>The ID of the user who started the metadata generation run.</p>
+   * @public
+   */
+  createdBy?: string | undefined;
+
+  /**
+   * <p>The ID of the project that owns the asset for which the metadata generation run was started.</p>
+   * @public
+   */
+  owningProjectId?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteNotebookInput {
+  /**
+   * <p>The identifier of the Amazon SageMaker Unified Studio domain in which the notebook exists.</p>
+   * @public
+   */
+  domainIdentifier: string | undefined;
+
+  /**
+   * <p>The identifier of the notebook to delete.</p>
+   * @public
+   */
+  identifier: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteNotebookOutput {}
 
 /**
  * @public
@@ -4166,13 +4290,13 @@ export interface UpdateDesignationInput {
   description?: string | undefined;
 
   /**
-   * The updated Cedar permit policy.
+   * <p>The updated Cedar permit policy. Omit to keep the existing policy.</p>
    * @public
    */
   policy?: string | undefined;
 
   /**
-   * Whether deletion protection is enabled for this designation. Omit to keep the existing value.
+   * <p>Specifies whether deletion protection is enabled for this designation. Omit to keep the existing value.</p>
    * @public
    */
   deletionProtection?: boolean | undefined;
@@ -4209,22 +4333,19 @@ export interface UpdateDesignationOutput {
   description?: string | undefined;
 
   /**
-   * The classification of this designation. MANAGED designations are
-   * system-defined and cannot be modified or deleted.
+   * <p>The classification of this designation. Valid values:</p> <ul> <li> <p> <code>MANAGED</code> — System-defined designations that cannot be modified or deleted.</p> </li> <li> <p> <code>USER_CREATED</code> — Designations created through <code>CreateDesignation</code>.</p> </li> </ul>
    * @public
    */
   designationType: DesignationType | undefined;
 
   /**
-   * The Cedar permit policy that governs what actions holders of this
-   * designation are allowed to perform.
+   * <p>The Cedar permit policy that governs the actions holders of this designation are allowed to perform.</p>
    * @public
    */
   policy: string | undefined;
 
   /**
-   * Whether deletion protection is enabled for this designation. When true,
-   * DeleteDesignation is rejected until protection is disabled via UpdateDesignation.
+   * <p>Specifies whether deletion protection is enabled for this designation. When <code>true</code>, <code>DeleteDesignation</code> is rejected until protection is disabled through <code>UpdateDesignation</code>.</p>
    * @public
    */
   deletionProtection: boolean | undefined;
@@ -4889,6 +5010,12 @@ export interface UpdateProjectInput {
    * @public
    */
   projectProfileVersion?: string | undefined;
+
+  /**
+   * <p>The action to perform on the project profile of the project. Specify <code>DISASSOCIATE</code> to disassociate the project from its project profile.</p>
+   * @public
+   */
+  projectProfileAction?: ProjectProfileAction | undefined;
 }
 
 /**

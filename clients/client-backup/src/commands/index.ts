@@ -7,6 +7,7 @@ export * from "./CreateBackupSelectionCommand";
 export * from "./CreateBackupVaultCommand";
 export * from "./CreateFrameworkCommand";
 export * from "./CreateLegalHoldCommand";
+export * from "./CreateLocalBackupVaultCommand";
 export * from "./CreateLogicallyAirGappedBackupVaultCommand";
 export * from "./CreateReportPlanCommand";
 export * from "./CreateRestoreAccessBackupVaultCommand";

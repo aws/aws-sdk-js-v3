@@ -84,6 +84,69 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+
+
+
+
+
+
+
+
+# 3.972.90 (2026-11-24)
+### Chores
+* **middleware-user-agent:** update dependencies.
+
+
+
+# 3.972.89 (2026-11-21)
+### Chores
+* **middleware-user-agent:** update dependencies.
+
+
+
+# 3.972.88 (2026-11-10)
+### Chores
+* **middleware-user-agent:** update dependencies.
+
+
+
+# 3.972.87 (2026-11-09)
+### Chores
+* **middleware-user-agent:** update dependencies.
+
+
+
+# 3.972.86 (2026-11-06)
+### Chores
+* **middleware-user-agent:** update dependencies.
+
+
+
+# 3.972.85 (2026-11-04)
+### Chores
+* **middleware-user-agent:** update dependencies.
+
+
+
+# 3.972.84 (2026-10-30)
+### Chores
+* **middleware-user-agent:** update dependencies.
+
+
+
+# 3.972.83 (2026-10-29)
+### Chores
+* **middleware-user-agent:** update dependencies.
+
+
+
+# 3.972.82 (2026-10-28)
+### Chores
+* **middleware-user-agent:** update dependencies.
+
+
+
 # 3.972.81 (2026-10-26)
 ### Chores
 * **middleware-user-agent:** update dependencies.

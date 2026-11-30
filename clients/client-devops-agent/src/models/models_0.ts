@@ -6,7 +6,9 @@ import type {
   ApprovalActionType,
   ApprovalStatus,
   AuthFlow,
+  AwsSourceMode,
   CapabilityType,
+  ChatArchiveStatus,
   DayOfWeek,
   EventChannelType,
   ExecutionStatus,
@@ -20,6 +22,7 @@ import type {
   MonitorAccountType,
   NewRelicRegion,
   OrderType,
+  OrgSourceAccountReasonCode,
   PostRegisterServiceSupportedService,
   Priority,
   PrivateConnectionStatus,
@@ -912,6 +915,12 @@ export interface AgentSpace {
    * @public
    */
   preferences?: Partial<Record<AgentSpacePreferenceKey, boolean>> | undefined;
+
+  /**
+   * <p>The Amazon Web Services source mode for the AgentSpace, indicating whether its Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization.</p>
+   * @public
+   */
+  awsSourceMode?: AwsSourceMode | undefined;
 }
 
 /**
@@ -996,6 +1005,12 @@ export interface AWSConfiguration {
    * @public
    */
   agentElevatedRoleArnStatus?: ValidationStatus | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Organizations service-managed role that AIDevOps uses to deploy and manage resources across the accounts in your Amazon Web Services Organization.</p>
+   * @public
+   */
+  serviceManagementRoleArn?: string | undefined;
 }
 
 /**
@@ -1267,6 +1282,24 @@ export interface MCPServerSigV4Configuration {
 export interface MCPServerSplunkConfiguration {}
 
 /**
+ * <p>Configuration for bidirectional communication with a Microsoft Teams channel. When enabled, the agent receives and responds to mentions in the configured channel in addition to sending notifications.</p>
+ * @public
+ */
+export interface MSTeamsBidirectionalConfiguration {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM role that the agent assumes to exchange messages with the Microsoft Teams team for this association.</p>
+   * @public
+   */
+  roleArn: string | undefined;
+
+  /**
+   * <p>Specifies whether bidirectional communication is enabled for this association. If you set this value to <code>true</code>, you can mention the agent in the configured Microsoft Teams channel and it responds in that channel. If you omit this parameter or set it to <code>false</code>, the agent only sends one-way notifications.</p>
+   * @public
+   */
+  enabled?: boolean | undefined;
+}
+
+/**
  * <p>Represents a channel in a Microsoft Teams team that the DevOps Agent service can send notifications to.</p>
  * @public
  */
@@ -1324,6 +1357,12 @@ export interface MSTeamsConfiguration {
    * @public
    */
   transmissionTarget: MSTeamsTransmissionTarget | undefined;
+
+  /**
+   * <p>The bidirectional communication configuration for the Microsoft Teams integration. Provide this configuration with <code>enabled</code> set to <code>true</code> to allow users to interact with the agent directly from Microsoft Teams.</p>
+   * @public
+   */
+  bidirectional?: MSTeamsBidirectionalConfiguration | undefined;
 }
 
 /**
@@ -1576,6 +1615,102 @@ export interface SourceAwsConfiguration {
 }
 
 /**
+ * <p>Describes an issue encountered while deploying or evaluating an Amazon Web Services Organization source configuration.</p>
+ * @public
+ */
+export interface OrgSourceIssue {
+  /**
+   * <p>A code that identifies the reason for the issue.</p>
+   * @public
+   */
+  reasonCode: OrgSourceAccountReasonCode | undefined;
+
+  /**
+   * <p>The number of accounts affected by this issue.</p>
+   * @public
+   */
+  accountCount: number | undefined;
+
+  /**
+   * <p>The Amazon Web Services account IDs affected by this issue.</p>
+   * @public
+   */
+  accountIds: string[] | undefined;
+
+  /**
+   * <p>A description of the issue.</p>
+   * @public
+   */
+  message?: string | undefined;
+}
+
+/**
+ * <p>Describes the current rollout state of an Amazon Web Services Organization source configuration, including the number of accounts that have been deployed to and any issues encountered during deployment.</p>
+ * @public
+ */
+export interface OrgSourceDeploymentState {
+  /**
+   * <p>The number of accounts in the targeted Amazon Web Services Organization or organizational unit that have successfully been deployed to.</p>
+   * @public
+   */
+  deployedAccountCount?: number | undefined;
+
+  /**
+   * <p>The issues encountered while deploying the source configuration across the accounts in the Amazon Web Services Organization.</p>
+   * @public
+   */
+  issues?: OrgSourceIssue[] | undefined;
+
+  /**
+   * <p>The timestamp of the most recent evaluation of the organization-wide deployment state.</p>
+   * @public
+   */
+  lastEvaluatedAt?: Date | undefined;
+}
+
+/**
+ * <p>Identifies an Organizations organizational unit and its member accounts that are targeted for source monitoring.</p>
+ * @public
+ */
+export interface SourceAwsOrgUnit {
+  /**
+   * <p>The identifier of the Organizations organizational unit.</p>
+   * @public
+   */
+  organizationalUnitId: string | undefined;
+
+  /**
+   * <p>The Amazon Web Services account IDs that belong to this organizational unit and are targeted for source monitoring.</p>
+   * @public
+   */
+  accountIds?: string[] | undefined;
+}
+
+/**
+ * <p>Configuration for Amazon Web Services Organization-wide source account integration. Use this configuration to monitor Amazon Web Services resources across multiple accounts within an organization or within targeted organizational units.</p>
+ * @public
+ */
+export interface SourceAwsOrgConfiguration {
+  /**
+   * <p>The account type for this configuration. For Amazon Web Services Organization-level configurations, this value is <code>source</code>.</p>
+   * @public
+   */
+  accountType: SourceAccountType | undefined;
+
+  /**
+   * <p>The organizational units within the Amazon Web Services Organization that are targeted for source monitoring.</p>
+   * @public
+   */
+  organizationalUnit: SourceAwsOrgUnit | undefined;
+
+  /**
+   * <p>The current deployment state of the Amazon Web Services Organization-wide source configuration.</p>
+   * @public
+   */
+  deploymentState?: OrgSourceDeploymentState | undefined;
+}
+
+/**
  * <p>Union of all supported service configuration types. Each service has its own specific configuration structure.</p>
  * @public
  */
@@ -1601,6 +1736,7 @@ export type ServiceConfiguration =
   | ServiceConfiguration.ServicenowMember
   | ServiceConfiguration.SlackMember
   | ServiceConfiguration.SourceAwsMember
+  | ServiceConfiguration.SourceAwsOrgMember
   | ServiceConfiguration.$UnknownMember;
 
 /**
@@ -1613,6 +1749,37 @@ export namespace ServiceConfiguration {
    */
   export interface SourceAwsMember {
     sourceAws: SourceAwsConfiguration;
+    sourceAwsOrg?: never;
+    aws?: never;
+    github?: never;
+    slack?: never;
+    dynatrace?: never;
+    servicenow?: never;
+    mcpservernewrelic?: never;
+    mcpserverdatadog?: never;
+    mcpserver?: never;
+    gitlab?: never;
+    mcpserversplunk?: never;
+    eventChannel?: never;
+    azure?: never;
+    azuredevops?: never;
+    mcpservergrafana?: never;
+    pagerduty?: never;
+    mcpserversigv4?: never;
+    remoteagent?: never;
+    remoteagentsigv4?: never;
+    msteams?: never;
+    releaseManagement?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The Amazon Web Services Organization source configuration used to monitor resources across an entire Amazon Web Services Organization or specified organizational units.</p>
+   * @public
+   */
+  export interface SourceAwsOrgMember {
+    sourceAws?: never;
+    sourceAwsOrg: SourceAwsOrgConfiguration;
     aws?: never;
     github?: never;
     slack?: never;
@@ -1642,6 +1809,7 @@ export namespace ServiceConfiguration {
    */
   export interface AwsMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws: AWSConfiguration;
     github?: never;
     slack?: never;
@@ -1671,6 +1839,7 @@ export namespace ServiceConfiguration {
    */
   export interface GithubMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github: GitHubConfiguration;
     slack?: never;
@@ -1700,6 +1869,7 @@ export namespace ServiceConfiguration {
    */
   export interface SlackMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack: SlackConfiguration;
@@ -1729,6 +1899,7 @@ export namespace ServiceConfiguration {
    */
   export interface DynatraceMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -1758,6 +1929,7 @@ export namespace ServiceConfiguration {
    */
   export interface ServicenowMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -1787,6 +1959,7 @@ export namespace ServiceConfiguration {
    */
   export interface McpservernewrelicMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -1816,6 +1989,7 @@ export namespace ServiceConfiguration {
    */
   export interface McpserverdatadogMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -1845,6 +2019,7 @@ export namespace ServiceConfiguration {
    */
   export interface McpserverMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -1874,6 +2049,7 @@ export namespace ServiceConfiguration {
    */
   export interface GitlabMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -1903,6 +2079,7 @@ export namespace ServiceConfiguration {
    */
   export interface McpserversplunkMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -1932,6 +2109,7 @@ export namespace ServiceConfiguration {
    */
   export interface EventChannelMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -1961,6 +2139,7 @@ export namespace ServiceConfiguration {
    */
   export interface AzureMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -1990,6 +2169,7 @@ export namespace ServiceConfiguration {
    */
   export interface AzuredevopsMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -2019,6 +2199,7 @@ export namespace ServiceConfiguration {
    */
   export interface McpservergrafanaMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -2048,6 +2229,7 @@ export namespace ServiceConfiguration {
    */
   export interface PagerdutyMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -2077,6 +2259,7 @@ export namespace ServiceConfiguration {
    */
   export interface Mcpserversigv4Member {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -2106,6 +2289,7 @@ export namespace ServiceConfiguration {
    */
   export interface RemoteagentMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -2135,6 +2319,7 @@ export namespace ServiceConfiguration {
    */
   export interface Remoteagentsigv4Member {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -2164,6 +2349,7 @@ export namespace ServiceConfiguration {
    */
   export interface MsteamsMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -2193,6 +2379,7 @@ export namespace ServiceConfiguration {
    */
   export interface ReleaseManagementMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -2221,6 +2408,7 @@ export namespace ServiceConfiguration {
    */
   export interface $UnknownMember {
     sourceAws?: never;
+    sourceAwsOrg?: never;
     aws?: never;
     github?: never;
     slack?: never;
@@ -2250,6 +2438,7 @@ export namespace ServiceConfiguration {
    */
   export interface Visitor<T> {
     sourceAws: (value: SourceAwsConfiguration) => T;
+    sourceAwsOrg: (value: SourceAwsOrgConfiguration) => T;
     aws: (value: AWSConfiguration) => T;
     github: (value: GitHubConfiguration) => T;
     slack: (value: SlackConfiguration) => T;
@@ -2698,6 +2887,12 @@ export interface CreateAgentSpaceInput {
    * @public
    */
   preferences?: Partial<Record<AgentSpacePreferenceKey, boolean>> | undefined;
+
+  /**
+   * <p>Specifies whether the AgentSpace's Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization.</p>
+   * @public
+   */
+  awsSourceMode?: AwsSourceMode | undefined;
 }
 
 /**
@@ -3100,6 +3295,12 @@ export interface UpdateAgentSpaceInput {
    * @public
    */
   preferences?: Partial<Record<AgentSpacePreferenceKey, boolean>> | undefined;
+
+  /**
+   * <p>Specifies whether the AgentSpace's Amazon Web Services source configuration targets an individual Amazon Web Services account or an Amazon Web Services Organization. Use this parameter to switch an existing AgentSpace between source modes.</p>
+   * @public
+   */
+  awsSourceMode?: AwsSourceMode | undefined;
 }
 
 /**
@@ -3617,6 +3818,12 @@ export interface ChatExecution {
    * @public
    */
   summary?: string | undefined;
+
+  /**
+   * <p>Indicates whether the chat execution is archived or active.</p>
+   * @public
+   */
+  archiveStatus?: ChatArchiveStatus | undefined;
 }
 
 /**
@@ -5097,6 +5304,58 @@ export interface GetBacklogTaskResponse {
 }
 
 /**
+ * @public
+ */
+export interface GetChatRequest {
+  /**
+   * <p>The unique identifier of the agent space that contains the chat execution.</p>
+   * @public
+   */
+  agentSpaceId: string | undefined;
+
+  /**
+   * <p>The unique identifier of the chat execution to retrieve.</p>
+   * @public
+   */
+  executionId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetChatResponse {
+  /**
+   * <p>The unique identifier of the chat execution.</p>
+   * @public
+   */
+  executionId: string | undefined;
+
+  /**
+   * <p>The summary of the chat execution.</p>
+   * @public
+   */
+  summary?: string | undefined;
+
+  /**
+   * <p>The date and time at which the chat execution was created.</p>
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * <p>The date and time at which the chat execution was last updated.</p>
+   * @public
+   */
+  updatedAt: Date | undefined;
+
+  /**
+   * <p>Indicates whether the chat execution is archived or active.</p>
+   * @public
+   */
+  archiveStatus: ChatArchiveStatus | undefined;
+}
+
+/**
  * <p>Request structure for retrieving a specific recommendation</p>
  * @public
  */
@@ -5606,6 +5865,12 @@ export interface ListChatsRequest {
    * @public
    */
   nextToken?: string | undefined;
+
+  /**
+   * <p>The archive status to filter by. Use this parameter to list only archived chat executions or only active ones.</p>
+   * @public
+   */
+  archiveStatus?: ChatArchiveStatus | undefined;
 }
 
 /**
@@ -9029,6 +9294,70 @@ export interface UpdateBacklogTaskResponse {
    * @public
    */
   task: Task | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateChatRequest {
+  /**
+   * <p>The unique identifier of the agent space that contains the chat execution to update.</p>
+   * @public
+   */
+  agentSpaceId: string | undefined;
+
+  /**
+   * <p>The unique identifier of the chat execution to update.</p>
+   * @public
+   */
+  executionId: string | undefined;
+
+  /**
+   * <p>The new summary to set for the chat execution.</p>
+   * @public
+   */
+  summary?: string | undefined;
+
+  /**
+   * <p>The archive status to set for the chat execution. Use this parameter to archive the chat execution, hiding it from the default chat list, or to unarchive it, restoring it to the default chat list.</p>
+   * @public
+   */
+  archiveStatus?: ChatArchiveStatus | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
+   * @public
+   */
+  clientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateChatResponse {
+  /**
+   * <p>The unique identifier of the updated chat execution.</p>
+   * @public
+   */
+  executionId: string | undefined;
+
+  /**
+   * <p>The summary of the chat execution after the update.</p>
+   * @public
+   */
+  summary?: string | undefined;
+
+  /**
+   * <p>The date and time at which the chat execution was last updated.</p>
+   * @public
+   */
+  updatedAt: Date | undefined;
+
+  /**
+   * <p>The archive status of the chat execution after the update.</p>
+   * @public
+   */
+  archiveStatus: ChatArchiveStatus | undefined;
 }
 
 /**

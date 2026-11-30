@@ -693,6 +693,17 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             <enabled>
                 false
             </enabled>
+            <metricCategoryIdSet>
+                <item>
+                    __member__
+                </item>
+                <item>
+                    __member__
+                </item>
+                <item>
+                    __member__
+                </item>
+            </metricCategoryIdSet>
         </monitoring>
         <placement>
             <availabilityZone>
@@ -1278,6 +1289,32 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                 <networkCardIndex>
                     0
                 </networkCardIndex>
+                <ipv6AddressSet>
+                    <item>
+                        <ipv6Address>
+                            __Ipv6Address__
+                        </ipv6Address>
+                    </item>
+                    <item>
+                        <ipv6Address>
+                            __Ipv6Address__
+                        </ipv6Address>
+                    </item>
+                    <item>
+                        <ipv6Address>
+                            __Ipv6Address__
+                        </ipv6Address>
+                    </item>
+                </ipv6AddressSet>
+                <ipv6AddressCount>
+                    0
+                </ipv6AddressCount>
+                <enaQueueCount>
+                    0
+                </enaQueueCount>
+                <vlanMode>
+                    __VlanMode__
+                </vlanMode>
             </item>
             <item>
                 <deleteOnTermination>
@@ -1315,6 +1352,32 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                 <networkCardIndex>
                     0
                 </networkCardIndex>
+                <ipv6AddressSet>
+                    <item>
+                        <ipv6Address>
+                            __Ipv6Address__
+                        </ipv6Address>
+                    </item>
+                    <item>
+                        <ipv6Address>
+                            __Ipv6Address__
+                        </ipv6Address>
+                    </item>
+                    <item>
+                        <ipv6Address>
+                            __Ipv6Address__
+                        </ipv6Address>
+                    </item>
+                </ipv6AddressSet>
+                <ipv6AddressCount>
+                    0
+                </ipv6AddressCount>
+                <enaQueueCount>
+                    0
+                </enaQueueCount>
+                <vlanMode>
+                    __VlanMode__
+                </vlanMode>
             </item>
             <item>
                 <deleteOnTermination>
@@ -1352,6 +1415,32 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                 <networkCardIndex>
                     0
                 </networkCardIndex>
+                <ipv6AddressSet>
+                    <item>
+                        <ipv6Address>
+                            __Ipv6Address__
+                        </ipv6Address>
+                    </item>
+                    <item>
+                        <ipv6Address>
+                            __Ipv6Address__
+                        </ipv6Address>
+                    </item>
+                    <item>
+                        <ipv6Address>
+                            __Ipv6Address__
+                        </ipv6Address>
+                    </item>
+                </ipv6AddressSet>
+                <ipv6AddressCount>
+                    0
+                </ipv6AddressCount>
+                <enaQueueCount>
+                    0
+                </enaQueueCount>
+                <vlanMode>
+                    __VlanMode__
+                </vlanMode>
             </item>
         </secondaryInterfaceSet>
     </launchTemplateData>
@@ -1678,7 +1767,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
     InstanceType: "__InstanceType__",
     KeyName: "__KeyName__",
     Monitoring: {
-      Enabled: (boolean) false
+      Enabled: (boolean) false,
+      MetricCategoryIds: [
+        "__member__",
+        "__member__",
+        "__member__"
+      ]
     },
     Placement: {
       AvailabilityZone: "__AvailabilityZone__",
@@ -1971,7 +2065,21 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         PrivateIpAddressCount: (number) 0,
         SecondarySubnetId: "__SecondarySubnetId__",
         InterfaceType: "__InterfaceType__",
-        NetworkCardIndex: (number) 0
+        NetworkCardIndex: (number) 0,
+        Ipv6Addresses: [
+          {
+            Ipv6Address: "__Ipv6Address__"
+          },
+          {
+            Ipv6Address: "__Ipv6Address__"
+          },
+          {
+            Ipv6Address: "__Ipv6Address__"
+          }
+        ],
+        Ipv6AddressCount: (number) 0,
+        EnaQueueCount: (number) 0,
+        VlanMode: "__VlanMode__"
       },
       {
         DeleteOnTermination: (boolean) false,
@@ -1990,7 +2098,21 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         PrivateIpAddressCount: (number) 0,
         SecondarySubnetId: "__SecondarySubnetId__",
         InterfaceType: "__InterfaceType__",
-        NetworkCardIndex: (number) 0
+        NetworkCardIndex: (number) 0,
+        Ipv6Addresses: [
+          {
+            Ipv6Address: "__Ipv6Address__"
+          },
+          {
+            Ipv6Address: "__Ipv6Address__"
+          },
+          {
+            Ipv6Address: "__Ipv6Address__"
+          }
+        ],
+        Ipv6AddressCount: (number) 0,
+        EnaQueueCount: (number) 0,
+        VlanMode: "__VlanMode__"
       },
       {
         DeleteOnTermination: (boolean) false,
@@ -2009,7 +2131,21 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         PrivateIpAddressCount: (number) 0,
         SecondarySubnetId: "__SecondarySubnetId__",
         InterfaceType: "__InterfaceType__",
-        NetworkCardIndex: (number) 0
+        NetworkCardIndex: (number) 0,
+        Ipv6Addresses: [
+          {
+            Ipv6Address: "__Ipv6Address__"
+          },
+          {
+            Ipv6Address: "__Ipv6Address__"
+          },
+          {
+            Ipv6Address: "__Ipv6Address__"
+          }
+        ],
+        Ipv6AddressCount: (number) 0,
+        EnaQueueCount: (number) 0,
+        VlanMode: "__VlanMode__"
       }
     ]
   },

@@ -5,7 +5,7 @@ import { _ep0, _mw0, command } from "../commandBuilder";
 import type {
   DisableTransitGatewayRouteTablePropagationRequest,
   DisableTransitGatewayRouteTablePropagationResult,
-} from "../models/models_5";
+} from "../models/models_6";
 import { DisableTransitGatewayRouteTablePropagation$ } from "../schemas/schemas_0";
 
 /**
@@ -48,7 +48,7 @@ export interface DisableTransitGatewayRouteTablePropagationCommandOutput extends
  * //   Propagation: { // TransitGatewayPropagation
  * //     TransitGatewayAttachmentId: "STRING_VALUE",
  * //     ResourceId: "STRING_VALUE",
- * //     ResourceType: "vpc" || "vpn" || "vpn-concentrator" || "direct-connect-gateway" || "connect" || "peering" || "tgw-peering" || "network-function" || "client-vpn",
+ * //     ResourceType: "vpc" || "vpn" || "vpn-concentrator" || "direct-connect-gateway" || "connect" || "peering" || "tgw-peering" || "network-function" || "client-vpn" || "sse-connect",
  * //     TransitGatewayRouteTableId: "STRING_VALUE",
  * //     State: "enabling" || "enabled" || "disabling" || "disabled",
  * //     TransitGatewayRouteTableAnnouncementId: "STRING_VALUE",

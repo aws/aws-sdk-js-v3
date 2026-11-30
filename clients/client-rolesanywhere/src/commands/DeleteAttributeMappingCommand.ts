@@ -70,6 +70,14 @@ export interface DeleteAttributeMappingCommandOutput extends DeleteAttributeMapp
  * //         ],
  * //       },
  * //     ],
+ * //     aliasName: "STRING_VALUE",
+ * //     aliasArn: "STRING_VALUE",
+ * //     tipConfiguration: { // TipConfiguration
+ * //       status: "STRING_VALUE", // required
+ * //       subjectType: "STRING_VALUE",
+ * //       subjectSource: "STRING_VALUE",
+ * //     },
+ * //     previousAliasName: "STRING_VALUE",
  * //   },
  * // };
  *
@@ -86,6 +94,9 @@ export interface DeleteAttributeMappingCommandOutput extends DeleteAttributeMapp
  *
  * @throws {@link ResourceNotFoundException} (client fault)
  *  <p>The resource could not be found.</p>
+ *
+ * @throws {@link ServiceUnavailableException} (server fault)
+ *  <p>The request has failed due to a temporary failure of the service.</p>
  *
  * @throws {@link ValidationException} (client fault)
  *  <p>Validation exception error.</p>

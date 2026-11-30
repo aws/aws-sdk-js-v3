@@ -549,6 +549,11 @@ import {
   ListRecommendationsCommand,
 } from "./commands/ListRecommendationsCommand";
 import {
+  type ModifyAccountAttributesCommandInput,
+  type ModifyAccountAttributesCommandOutput,
+  ModifyAccountAttributesCommand,
+} from "./commands/ModifyAccountAttributesCommand";
+import {
   type ModifyAquaConfigurationCommandInput,
   type ModifyAquaConfigurationCommandOutput,
   ModifyAquaConfigurationCommand,
@@ -890,6 +895,7 @@ const commands = {
   GetReservedNodeExchangeOfferingsCommand,
   GetResourcePolicyCommand,
   ListRecommendationsCommand,
+  ModifyAccountAttributesCommand,
   ModifyAquaConfigurationCommand,
   ModifyAuthenticationProfileCommand,
   ModifyClusterCommand,
@@ -2856,6 +2862,24 @@ export interface Redshift {
     args: ListRecommendationsCommandInput,
     options: RedshiftRequestOptions,
     cb: (err: any, data?: ListRecommendationsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ModifyAccountAttributesCommand}
+   */
+  modifyAccountAttributes(): Promise<ModifyAccountAttributesCommandOutput>;
+  modifyAccountAttributes(
+    args: ModifyAccountAttributesCommandInput,
+    options?: RedshiftRequestOptions
+  ): Promise<ModifyAccountAttributesCommandOutput>;
+  modifyAccountAttributes(
+    args: ModifyAccountAttributesCommandInput,
+    cb: (err: any, data?: ModifyAccountAttributesCommandOutput) => void
+  ): void;
+  modifyAccountAttributes(
+    args: ModifyAccountAttributesCommandInput,
+    options: RedshiftRequestOptions,
+    cb: (err: any, data?: ModifyAccountAttributesCommandOutput) => void
   ): void;
 
   /**

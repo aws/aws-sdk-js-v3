@@ -127,6 +127,7 @@ export type AllowedOperators = (typeof AllowedOperators)[keyof typeof AllowedOpe
  * @enum
  */
 export const ConfigurationPolicyAssociationStatus = {
+  DISABLED: "DISABLED",
   FAILED: "FAILED",
   PENDING: "PENDING",
   SUCCESS: "SUCCESS",
@@ -436,6 +437,7 @@ export type Partition = (typeof Partition)[keyof typeof Partition];
 export const CloudProviderName = {
   AWS: "AWS",
   AZURE: "Azure",
+  GCP: "GCP",
 } as const;
 /**
  * @public
@@ -546,6 +548,7 @@ export type ScopeType = (typeof ScopeType)[keyof typeof ScopeType];
 export const StandardsProvider = {
   AWS: "AWS",
   Azure: "Azure",
+  GCP: "GCP",
 } as const;
 /**
  * @public
@@ -630,6 +633,7 @@ export type ParameterValueType = (typeof ParameterValueType)[keyof typeof Parame
 export const SecurityControlsProvider = {
   AWS: "AWS",
   Azure: "Azure",
+  GCP: "GCP",
 } as const;
 /**
  * @public
@@ -918,6 +922,7 @@ export type ConnectorAuthStatus = (typeof ConnectorAuthStatus)[keyof typeof Conn
  */
 export const ConnectorProviderName = {
   AZURE: "AZURE",
+  GCP: "GCP",
   JIRA_CLOUD: "JIRA_CLOUD",
   SERVICENOW: "SERVICENOW",
 } as const;
@@ -960,6 +965,19 @@ export const EnablementStatus = {
  * @public
  */
 export type EnablementStatus = (typeof EnablementStatus)[keyof typeof EnablementStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const GcpScopeType = {
+  ORGANIZATION: "ORGANIZATION",
+  PROJECT: "PROJECT",
+} as const;
+/**
+ * @public
+ */
+export type GcpScopeType = (typeof GcpScopeType)[keyof typeof GcpScopeType];
 
 /**
  * @public
@@ -1107,6 +1125,8 @@ export type TicketCreationMode = (typeof TicketCreationMode)[keyof typeof Ticket
  */
 export const CriticalitySourceType = {
   AUTOMATION_RULE: "AutomationRule",
+  CLOUDWATCH_TELEMETRY_INFERENCE: "CloudWatchTelemetryInference",
+  INSTALLED_SOFTWARE_AND_PACKAGE_INFERENCE: "InstalledSoftwareAndPackageInference",
   RESOURCE_NAME: "ResourceName",
   TAG_INFERENCE: "TagInference",
 } as const;
@@ -1121,6 +1141,7 @@ export type CriticalitySourceType = (typeof CriticalitySourceType)[keyof typeof 
  */
 export const CspmConnectorProviderName = {
   AZURE: "AZURE",
+  GCP: "GCP",
 } as const;
 /**
  * @public
@@ -1176,6 +1197,7 @@ export type OrganizationConfigurationConfigurationType =
  * @enum
  */
 export const OrganizationConfigurationStatus = {
+  DISABLED: "DISABLED",
   ENABLED: "ENABLED",
   FAILED: "FAILED",
   PENDING: "PENDING",
@@ -1759,3 +1781,49 @@ export const RegionAvailabilityStatus = {
  * @public
  */
 export type RegionAvailabilityStatus = (typeof RegionAvailabilityStatus)[keyof typeof RegionAvailabilityStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const SoftwareStringField = {
+  ACCOUNT_ID: "AccountId",
+  PACKAGE_NAME: "PackageName",
+  PACKAGE_TYPE: "PackageType",
+  PACKAGE_VERSION: "PackageVersion",
+  REGION: "Region",
+  RESOURCE_CLOUD_PARTITION: "ResourceCloudPartition",
+  RESOURCE_ID: "ResourceId",
+  RESOURCE_OWNER_ACCOUNT_ID: "ResourceOwnerAccountId",
+  RESOURCE_OWNER_ORG_ID: "ResourceOwnerOrgId",
+  RESOURCE_PROVIDER: "ResourceProvider",
+  RESOURCE_REGION: "ResourceRegion",
+  RESOURCE_TYPE: "ResourceType",
+} as const;
+/**
+ * @public
+ */
+export type SoftwareStringField = (typeof SoftwareStringField)[keyof typeof SoftwareStringField];
+
+/**
+ * @public
+ * @enum
+ */
+export const SoftwareGroupByField = {
+  ACCOUNT_ID: "AccountId",
+  PACKAGE_NAME: "PackageName",
+  PACKAGE_TYPE: "PackageType",
+  PACKAGE_VERSION: "PackageVersion",
+  REGION: "Region",
+  RESOURCE_CLOUD_PARTITION: "ResourceCloudPartition",
+  RESOURCE_ID: "ResourceId",
+  RESOURCE_OWNER_ACCOUNT_ID: "ResourceOwnerAccountId",
+  RESOURCE_OWNER_ORG_ID: "ResourceOwnerOrgId",
+  RESOURCE_PROVIDER: "ResourceProvider",
+  RESOURCE_REGION: "ResourceRegion",
+  RESOURCE_TYPE: "ResourceType",
+} as const;
+/**
+ * @public
+ */
+export type SoftwareGroupByField = (typeof SoftwareGroupByField)[keyof typeof SoftwareGroupByField];

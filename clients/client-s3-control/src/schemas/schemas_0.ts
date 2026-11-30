@@ -82,6 +82,7 @@ const _CAPFOLR = "CreateAccessPointForObjectLambdaRequest";
 const _CAPFOLRr = "CreateAccessPointForObjectLambdaResult";
 const _CAPR = "CreateAccessPointRequest";
 const _CAPRr = "CreateAccessPointResult";
+const _CAURP = "CostAndUsageReportsPublish";
 const _CAh = "ChecksumAlgorithm";
 const _CAr = "CreatedAfter";
 const _CB = "CreatedBefore";
@@ -324,6 +325,7 @@ const _HED = "HttpExpiresDate";
 const _HR = "HomeRegion";
 const _I = "Include";
 const _IAMRA = "IAMRoleArn";
+const _IAT = "IntAccessTiers";
 const _ICA = "IdentityCenterArn";
 const _ICAA = "IdentityCenterApplicationArn";
 const _ICIA = "IdentityCenterInstanceArn";
@@ -334,6 +336,7 @@ const _INTE = "InvalidNextTokenException";
 const _IP = "IsPublic";
 const _IPA = "IgnorePublicAcls";
 const _IRE = "InvalidRequestException";
+const _IS = "InstanceScope";
 const _ISE = "InternalServiceException";
 const _ISV = "InvocationSchemaVersion";
 const _Id = "Id";
@@ -431,12 +434,14 @@ const _MAT = "MatchAnyTag";
 const _MD = "MfaDelete";
 const _MDa = "MaxDepth";
 const _MDe = "MetadataDirective";
+const _MDi = "MinDepth";
 const _ME = "ManifestEncryption";
 const _MF = "ManifestFormat";
 const _MFA = "MFA";
 const _MFAD = "MFADelete";
 const _MG = "ManifestGenerator";
 const _MGT = "MatchedGrantTarget";
+const _MIA = "MatchedInstanceArn";
 const _MOA = "MatchObjectAge";
 const _MOL = "ManifestOutputLocation";
 const _MOS = "MatchObjectSize";
@@ -629,6 +634,9 @@ const _SKEO = "SseKmsEncryptedObjects";
 const _SLA = "StorageLensArn";
 const _SLAO = "StorageLensAwsOrg";
 const _SLC = "StorageLensConfiguration";
+const _SLCAURP = "StorageLensCostAndUsageReportsPublish";
+const _SLCAURPL = "StorageLensCostAndUsageReportsPrefixLevel";
+const _SLCAURSC = "StorageLensCostAndUsageReportsSelectionCriteria";
 const _SLCL = "StorageLensConfigurationList";
 const _SLDE = "StorageLensDataExport";
 const _SLDEE = "StorageLensDataExportEncryption";
@@ -762,6 +770,7 @@ const _hH = "httpHeader";
 const _hL = "hostLabel";
 const _hP = "httpPayload";
 const _hQ = "httpQuery";
+const _iS = "instanceScope";
 const _jS = "jobStatuses";
 const _l = "locationscope";
 const _mR = "maxResults";
@@ -1476,13 +1485,13 @@ export var GetBucketVersioningResult$: StaticStructureSchema = [3, n0, _GBVRe,
 ];
 export var GetDataAccessRequest$: StaticStructureSchema = [3, n0, _GDAR,
   0,
-  [_Ta, _P, _AI, _DS, _Pri, _TT, _AC],
-  [[0, { [_hQ]: _t }], [0, { [_hQ]: _p }], [0, { [_hL]: 1, [_hH]: _xaai }], [1, { [_hQ]: _dS }], [0, { [_hQ]: _pr }], [0, { [_hQ]: _tT }], [0, { [_hQ]: _aC }]], 2
+  [_Ta, _P, _AI, _DS, _Pri, _TT, _AC, _IS],
+  [[0, { [_hQ]: _t }], [0, { [_hQ]: _p }], [0, { [_hL]: 1, [_hH]: _xaai }], [1, { [_hQ]: _dS }], [0, { [_hQ]: _pr }], [0, { [_hQ]: _tT }], [0, { [_hQ]: _aC }], [0, { [_hQ]: _iS }]], 2
 ];
 export var GetDataAccessResult$: StaticStructureSchema = [3, n0, _GDARe,
   0,
-  [_Cr, _MGT, _G],
-  [[() => Credentials$, 0], 0, () => Grantee$]
+  [_Cr, _MGT, _G, _MIA],
+  [[() => Credentials$, 0], 0, () => Grantee$, 0]
 ];
 export var GetJobTaggingRequest$: StaticStructureSchema = [3, n0, _GJTR,
   0,
@@ -1583,6 +1592,11 @@ export var Include$: StaticStructureSchema = [3, n0, _I,
   0,
   [_Bu, _Reg],
   [[() => Buckets, 0], [() => Regions, 0]]
+];
+export var IntAccessTiers$: StaticStructureSchema = [3, n0, _IAT,
+  0,
+  [_IEs],
+  [2]
 ];
 export var JobDescriptor$: StaticStructureSchema = [3, n0, _JD,
   0,
@@ -1751,13 +1765,13 @@ export var ListAccessPointsResult$: StaticStructureSchema = [3, n0, _LAPRi,
 ];
 export var ListCallerAccessGrantsEntry$: StaticStructureSchema = [3, n0, _LCAGE,
   0,
-  [_P, _GS, _AA],
-  [0, 0, 0]
+  [_P, _GS, _AA, _AGIA],
+  [0, 0, 0, 0]
 ];
 export var ListCallerAccessGrantsRequest$: StaticStructureSchema = [3, n0, _LCAGR,
   0,
-  [_AI, _GS, _NT, _MR, _ABA],
-  [[0, { [_hL]: 1, [_hH]: _xaai }], [0, { [_hQ]: _gra }], [0, { [_hQ]: _nT }], [1, { [_hQ]: _mR }], [2, { [_hQ]: _aBA }]]
+  [_AI, _GS, _NT, _MR, _ABA, _IS],
+  [[0, { [_hL]: 1, [_hH]: _xaai }], [0, { [_hQ]: _gra }], [0, { [_hQ]: _nT }], [1, { [_hQ]: _mR }], [2, { [_hQ]: _aBA }], [0, { [_hQ]: _iS }]]
 ];
 export var ListCallerAccessGrantsResult$: StaticStructureSchema = [3, n0, _LCAGRi,
   0,
@@ -2281,8 +2295,23 @@ export var StorageLensAwsOrg$: StaticStructureSchema = [3, n0, _SLAO,
 ];
 export var StorageLensConfiguration$: StaticStructureSchema = [3, n0, _SLC,
   0,
-  [_Id, _AL, _IEs, _I, _Ex, _DE, _EPDE, _AOw, _SLA, _PD],
-  [0, [() => AccountLevel$, 0], 2, [() => Include$, 0], [() => _Exclude$, 0], [() => StorageLensDataExport$, 0], [() => StorageLensExpandedPrefixesDataExport$, 0], () => StorageLensAwsOrg$, 0, 0], 3
+  [_Id, _AL, _IEs, _I, _Ex, _DE, _EPDE, _CAURP, _AOw, _SLA, _PD, _IAT],
+  [0, [() => AccountLevel$, 0], 2, [() => Include$, 0], [() => _Exclude$, 0], [() => StorageLensDataExport$, 0], [() => StorageLensExpandedPrefixesDataExport$, 0], () => StorageLensCostAndUsageReportsPublish$, () => StorageLensAwsOrg$, 0, 0, () => IntAccessTiers$], 3
+];
+export var StorageLensCostAndUsageReportsPrefixLevel$: StaticStructureSchema = [3, n0, _SLCAURPL,
+  0,
+  [_IEs, _SCe],
+  [2, () => StorageLensCostAndUsageReportsSelectionCriteria$], 1
+];
+export var StorageLensCostAndUsageReportsPublish$: StaticStructureSchema = [3, n0, _SLCAURP,
+  0,
+  [_PL],
+  [() => StorageLensCostAndUsageReportsPrefixLevel$]
+];
+export var StorageLensCostAndUsageReportsSelectionCriteria$: StaticStructureSchema = [3, n0, _SLCAURSC,
+  0,
+  [_MDi, _MDa],
+  [1, 1]
 ];
 export var StorageLensDataExport$: StaticStructureSchema = [3, n0, _SLDE,
   0,

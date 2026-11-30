@@ -21,6 +21,19 @@ export type ActionValue = (typeof ActionValue)[keyof typeof ActionValue];
  * @public
  * @enum
  */
+export const AnalyticsMode = {
+  CROSS_REGION: "CROSS_REGION",
+  DISABLED: "DISABLED",
+} as const;
+/**
+ * @public
+ */
+export type AnalyticsMode = (typeof AnalyticsMode)[keyof typeof AnalyticsMode];
+
+/**
+ * @public
+ * @enum
+ */
 export const FallbackBehavior = {
   MATCH: "MATCH",
   NO_MATCH: "NO_MATCH",
@@ -553,12 +566,28 @@ export type SensitivityLevel = (typeof SensitivityLevel)[keyof typeof Sensitivit
  * @public
  * @enum
  */
+export const Confidence = {
+  HIGH: "HIGH",
+  LOW: "LOW",
+  MEDIUM: "MEDIUM",
+} as const;
+/**
+ * @public
+ */
+export type Confidence = (typeof Confidence)[keyof typeof Confidence];
+
+/**
+ * @public
+ * @enum
+ */
 export const AssociatedResourceType = {
   AGENTCORE_GATEWAY: "AGENTCORE_GATEWAY",
   API_GATEWAY: "API_GATEWAY",
+  APPLICATION_LOAD_BALANCER: "APPLICATION_LOAD_BALANCER",
   APP_RUNNER_SERVICE: "APP_RUNNER_SERVICE",
   CLOUDFRONT: "CLOUDFRONT",
   COGNITO_USER_POOL: "COGNITO_USER_POOL",
+  ELB_PROXY: "ELB_PROXY",
   VERIFIED_ACCESS_INSTANCE: "VERIFIED_ACCESS_INSTANCE",
 } as const;
 /**
@@ -576,9 +605,11 @@ export const ParameterExceptionField = {
   ASSOCIABLE_RESOURCE: "ASSOCIABLE_RESOURCE",
   ASSOCIATED_RESOURCE_TYPE: "ASSOCIATED_RESOURCE_TYPE",
   ATP_RULE_SET_RESPONSE_INSPECTION: "ATP_RULE_SET_RESPONSE_INSPECTION",
+  BEDROCK_GUARDRAILS: "BEDROCK_GUARDRAILS",
   BODY_PARSING_FALLBACK_BEHAVIOR: "BODY_PARSING_FALLBACK_BEHAVIOR",
   BYTE_MATCH_STATEMENT: "BYTE_MATCH_STATEMENT",
   CHALLENGE_CONFIG: "CHALLENGE_CONFIG",
+  CHALLENGE_JAVASCRIPT_SDK_INJECTION_CONFIG: "CHALLENGE_JAVASCRIPT_SDK_INJECTION_CONFIG",
   CHANGE_PROPAGATION_STATUS: "CHANGE_PROPAGATION_STATUS",
   COOKIE_MATCH_PATTERN: "COOKIE_MATCH_PATTERN",
   CUSTOM_KEYS: "CUSTOM_KEYS",
@@ -630,6 +661,7 @@ export const ParameterExceptionField = {
   RESOURCE_ARN: "RESOURCE_ARN",
   RESOURCE_TYPE: "RESOURCE_TYPE",
   RESPONSE_CONTENT_TYPE: "RESPONSE_CONTENT_TYPE",
+  ROLE_ARN: "ROLE_ARN",
   RULE: "RULE",
   RULE_ACTION: "RULE_ACTION",
   RULE_GROUP: "RULE_GROUP",
@@ -663,6 +695,7 @@ export const SizeInspectionLimit = {
   KB_32: "KB_32",
   KB_48: "KB_48",
   KB_64: "KB_64",
+  KB_8: "KB_8",
 } as const;
 /**
  * @public
@@ -713,16 +746,14 @@ export type ResponseContentType = (typeof ResponseContentType)[keyof typeof Resp
  * @public
  * @enum
  */
-export const BlockchainChain = {
+export const ConnectedAccountChain = {
   BASE: "BASE",
-  BASE_SEPOLIA: "BASE_SEPOLIA",
   SOLANA: "SOLANA",
-  SOLANA_DEVNET: "SOLANA_DEVNET",
 } as const;
 /**
  * @public
  */
-export type BlockchainChain = (typeof BlockchainChain)[keyof typeof BlockchainChain];
+export type ConnectedAccountChain = (typeof ConnectedAccountChain)[keyof typeof ConnectedAccountChain];
 
 /**
  * @public
@@ -735,6 +766,21 @@ export const CryptoCurrency = {
  * @public
  */
 export type CryptoCurrency = (typeof CryptoCurrency)[keyof typeof CryptoCurrency];
+
+/**
+ * @public
+ * @enum
+ */
+export const BlockchainChain = {
+  BASE: "BASE",
+  BASE_SEPOLIA: "BASE_SEPOLIA",
+  SOLANA: "SOLANA",
+  SOLANA_DEVNET: "SOLANA_DEVNET",
+} as const;
+/**
+ * @public
+ */
+export type BlockchainChain = (typeof BlockchainChain)[keyof typeof BlockchainChain];
 
 /**
  * @public
@@ -829,6 +875,33 @@ export const Platform = {
  * @public
  */
 export type Platform = (typeof Platform)[keyof typeof Platform];
+
+/**
+ * @public
+ * @enum
+ */
+export const EventCategory = {
+  API_SECURITY: "API_SECURITY",
+} as const;
+/**
+ * @public
+ */
+export type EventCategory = (typeof EventCategory)[keyof typeof EventCategory];
+
+/**
+ * @public
+ * @enum
+ */
+export const EventStatus = {
+  EVENT_COMPLETED: "EVENT_COMPLETED",
+  EVENT_ENDED: "EVENT_ENDED",
+  EVENT_IN_PROGRESS: "EVENT_IN_PROGRESS",
+  EVENT_STARTED: "EVENT_STARTED",
+} as const;
+/**
+ * @public
+ */
+export type EventStatus = (typeof EventStatus)[keyof typeof EventStatus];
 
 /**
  * @public
@@ -971,6 +1044,57 @@ export type FailureReason = (typeof FailureReason)[keyof typeof FailureReason];
  * @public
  * @enum
  */
+export const EventActorSortBy = {
+  EVENT_COUNT: "EVENT_COUNT",
+} as const;
+/**
+ * @public
+ */
+export type EventActorSortBy = (typeof EventActorSortBy)[keyof typeof EventActorSortBy];
+
+/**
+ * @public
+ * @enum
+ */
+export const EventFilterKey = {
+  EVENT_CATEGORY: "EVENT_CATEGORY",
+  RESOURCE_ARN: "RESOURCE_ARN",
+} as const;
+/**
+ * @public
+ */
+export type EventFilterKey = (typeof EventFilterKey)[keyof typeof EventFilterKey];
+
+/**
+ * @public
+ * @enum
+ */
+export const EventIncludeField = {
+  TIMELINE: "TIMELINE",
+} as const;
+/**
+ * @public
+ */
+export type EventIncludeField = (typeof EventIncludeField)[keyof typeof EventIncludeField];
+
+/**
+ * @public
+ * @enum
+ */
+export const EventSortBy = {
+  CONFIDENCE: "CONFIDENCE",
+  END_TIME: "END_TIME",
+  START_TIME: "START_TIME",
+} as const;
+/**
+ * @public
+ */
+export type EventSortBy = (typeof EventSortBy)[keyof typeof EventSortBy];
+
+/**
+ * @public
+ * @enum
+ */
 export const ResourceType = {
   AGENTCORE_GATEWAY: "AGENTCORE_GATEWAY",
   AMPLIFY: "AMPLIFY",
@@ -979,6 +1103,7 @@ export const ResourceType = {
   APPSYNC: "APPSYNC",
   APP_RUNNER_SERVICE: "APP_RUNNER_SERVICE",
   COGNITIO_USER_POOL: "COGNITO_USER_POOL",
+  ELB_PROXY: "ELB_PROXY",
   VERIFIED_ACCESS_INSTANCE: "VERIFIED_ACCESS_INSTANCE",
 } as const;
 /**

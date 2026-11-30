@@ -36,7 +36,7 @@ export interface UpdateWorkspaceVisibilityCommandOutput extends UpdateWorkspaceV
  * const input = { // UpdateWorkspaceVisibilityRequest
  *   InstanceId: "STRING_VALUE", // required
  *   WorkspaceId: "STRING_VALUE", // required
- *   Visibility: "ALL" || "ASSIGNED" || "NONE", // required
+ *   Visibility: "ALL" || "ASSIGNED" || "PUBLIC" || "NONE", // required
  * };
  * const command = new UpdateWorkspaceVisibilityCommand(input);
  * const response = await client.send(command);

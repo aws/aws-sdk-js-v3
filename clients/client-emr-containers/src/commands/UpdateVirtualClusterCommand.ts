@@ -50,7 +50,7 @@ export interface UpdateVirtualClusterCommandOutput extends UpdateVirtualClusterR
  * //     id: "STRING_VALUE",
  * //     name: "STRING_VALUE",
  * //     arn: "STRING_VALUE",
- * //     state: "RUNNING" || "TERMINATING" || "TERMINATED" || "ARRESTED",
+ * //     state: "RUNNING" || "TERMINATING" || "TERMINATED" || "ARRESTED" || "SUBMITTED" || "BOOTSTRAPPING" || "TERMINATED_WITH_ERRORS",
  * //     containerProvider: { // ContainerProvider
  * //       type: "EKS", // required
  * //       id: "STRING_VALUE", // required
@@ -75,6 +75,8 @@ export interface UpdateVirtualClusterCommandOutput extends UpdateVirtualClusterR
  * //       currentInQueueJobRuns: Number("int"),
  * //       currentConcurrentJobRuns: Number("int"),
  * //     },
+ * //     stateDetails: "STRING_VALUE",
+ * //     failureReason: "INTERNAL_ERROR" || "USER_ERROR" || "VALIDATION_ERROR" || "CLUSTER_UNAVAILABLE",
  * //   },
  * // };
  *

@@ -89,6 +89,7 @@ import {
   CloudConnectorFilter$,
   CloudConnectorFilterKey,
   CloudConnectorSummary$,
+  CloudProvider,
   CloudWatchOutputConfig$,
   Command$,
   CommandFilter$,
@@ -211,6 +212,10 @@ import {
   DeleteResourcePolicyRequest$,
   DeleteResourcePolicyResponse$,
   DeletionMode,
+  DeregisterDefaultHostManagementConfiguration$,
+  DeregisterDefaultHostManagementConfigurationCommand,
+  DeregisterDefaultHostManagementConfigurationRequest$,
+  DeregisterDefaultHostManagementConfigurationResult$,
   DeregisterManagedInstance$,
   DeregisterManagedInstanceCommand,
   DeregisterManagedInstanceRequest$,
@@ -361,6 +366,7 @@ import {
   DescribeSessionsCommand,
   DescribeSessionsRequest$,
   DescribeSessionsResponse$,
+  DHMCPermissionModel,
   DisassociateOpsItemRelatedItem$,
   DisassociateOpsItemRelatedItemCommand,
   DisassociateOpsItemRelatedItemRequest$,
@@ -414,6 +420,9 @@ import {
   Fault,
   FeatureNotAvailableException,
   FeatureNotAvailableException$,
+  GcpConfiguration$,
+  GcpConfigurationTargets$,
+  GcpProject$,
   GetAccessToken$,
   GetAccessTokenCommand,
   GetAccessTokenRequest$,
@@ -960,6 +969,7 @@ import {
   PoliciesLimitExceededException,
   PoliciesLimitExceededException$,
   ProgressCounters$,
+  Provider,
   PutComplianceItems$,
   PutComplianceItemsCommand,
   PutComplianceItemsRequest$,
@@ -977,6 +987,10 @@ import {
   PutResourcePolicyRequest$,
   PutResourcePolicyResponse$,
   RebootOption,
+  RegisterDefaultHostManagementConfiguration$,
+  RegisterDefaultHostManagementConfigurationCommand,
+  RegisterDefaultHostManagementConfigurationRequest$,
+  RegisterDefaultHostManagementConfigurationResult$,
   RegisterDefaultPatchBaseline$,
   RegisterDefaultPatchBaselineCommand,
   RegisterDefaultPatchBaselineRequest$,
@@ -1119,6 +1133,7 @@ import {
   TargetNotConnected,
   TargetNotConnected$,
   TargetPreview$,
+  TargetsSummary$,
   TerminateSession$,
   TerminateSessionCommand,
   TerminateSessionRequest$,
@@ -1284,6 +1299,8 @@ assert(typeof DeleteResourceDataSyncCommand === "function");
 assert(typeof DeleteResourceDataSync$ === "object");
 assert(typeof DeleteResourcePolicyCommand === "function");
 assert(typeof DeleteResourcePolicy$ === "object");
+assert(typeof DeregisterDefaultHostManagementConfigurationCommand === "function");
+assert(typeof DeregisterDefaultHostManagementConfiguration$ === "object");
 assert(typeof DeregisterManagedInstanceCommand === "function");
 assert(typeof DeregisterManagedInstance$ === "object");
 assert(typeof DeregisterPatchBaselineForPatchGroupCommand === "function");
@@ -1466,6 +1483,8 @@ assert(typeof PutParameterCommand === "function");
 assert(typeof PutParameter$ === "object");
 assert(typeof PutResourcePolicyCommand === "function");
 assert(typeof PutResourcePolicy$ === "object");
+assert(typeof RegisterDefaultHostManagementConfigurationCommand === "function");
+assert(typeof RegisterDefaultHostManagementConfiguration$ === "object");
 assert(typeof RegisterDefaultPatchBaselineCommand === "function");
 assert(typeof RegisterDefaultPatchBaseline$ === "object");
 assert(typeof RegisterPatchBaselineForPatchGroupCommand === "function");
@@ -1632,6 +1651,8 @@ assert(typeof DeleteResourceDataSyncRequest$ === "object");
 assert(typeof DeleteResourceDataSyncResult$ === "object");
 assert(typeof DeleteResourcePolicyRequest$ === "object");
 assert(typeof DeleteResourcePolicyResponse$ === "object");
+assert(typeof DeregisterDefaultHostManagementConfigurationRequest$ === "object");
+assert(typeof DeregisterDefaultHostManagementConfigurationResult$ === "object");
 assert(typeof DeregisterManagedInstanceRequest$ === "object");
 assert(typeof DeregisterManagedInstanceResult$ === "object");
 assert(typeof DeregisterPatchBaselineForPatchGroupRequest$ === "object");
@@ -1726,6 +1747,9 @@ assert(typeof ExecutionInputs$ === "object");
 assert(typeof ExecutionPreview$ === "object");
 assert(typeof FailedCreateAssociation$ === "object");
 assert(typeof FailureDetails$ === "object");
+assert(typeof GcpConfiguration$ === "object");
+assert(typeof GcpConfigurationTargets$ === "object");
+assert(typeof GcpProject$ === "object");
 assert(typeof GetAccessTokenRequest$ === "object");
 assert(typeof GetAccessTokenResponse$ === "object");
 assert(typeof GetAutomationExecutionRequest$ === "object");
@@ -1918,6 +1942,8 @@ assert(typeof PutParameterRequest$ === "object");
 assert(typeof PutParameterResult$ === "object");
 assert(typeof PutResourcePolicyRequest$ === "object");
 assert(typeof PutResourcePolicyResponse$ === "object");
+assert(typeof RegisterDefaultHostManagementConfigurationRequest$ === "object");
+assert(typeof RegisterDefaultHostManagementConfigurationResult$ === "object");
 assert(typeof RegisterDefaultPatchBaselineRequest$ === "object");
 assert(typeof RegisterDefaultPatchBaselineResult$ === "object");
 assert(typeof RegisterPatchBaselineForPatchGroupRequest$ === "object");
@@ -1978,6 +2004,7 @@ assert(typeof Tag$ === "object");
 assert(typeof Target$ === "object");
 assert(typeof TargetLocation$ === "object");
 assert(typeof TargetPreview$ === "object");
+assert(typeof TargetsSummary$ === "object");
 assert(typeof TerminateSessionRequest$ === "object");
 assert(typeof TerminateSessionResponse$ === "object");
 assert(typeof UnlabelParameterVersionRequest$ === "object");
@@ -2034,6 +2061,7 @@ assert(typeof AutomationSubtype === "object");
 assert(typeof AutomationType === "object");
 assert(typeof CalendarState === "object");
 assert(typeof CloudConnectorFilterKey === "object");
+assert(typeof CloudProvider === "object");
 assert(typeof CommandFilterKey === "object");
 assert(typeof CommandInvocationStatus === "object");
 assert(typeof CommandPluginStatus === "object");
@@ -2045,6 +2073,7 @@ assert(typeof ComplianceUploadType === "object");
 assert(typeof ConnectionStatus === "object");
 assert(typeof DeletionMode === "object");
 assert(typeof DescribeActivationsFilterKeys === "object");
+assert(typeof DHMCPermissionModel === "object");
 assert(typeof DocumentFilterKey === "object");
 assert(typeof DocumentFormat === "object");
 assert(typeof DocumentHashType === "object");
@@ -2105,6 +2134,7 @@ assert(typeof PatchProperty === "object");
 assert(typeof PatchSet === "object");
 assert(typeof PingStatus === "object");
 assert(typeof PlatformType === "object");
+assert(typeof Provider === "object");
 assert(typeof RebootOption === "object");
 assert(typeof ResourceDataSyncS3Format === "object");
 assert(typeof ResourceType === "object");

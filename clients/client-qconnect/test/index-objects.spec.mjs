@@ -42,6 +42,7 @@ import {
   AssistantCapabilityConfiguration$,
   AssistantCapabilityType,
   AssistantData$,
+  AssistantGlobalResiliencyStatus,
   AssistantIntegrationConfiguration$,
   AssistantStatus,
   AssistantSummary$,
@@ -73,6 +74,11 @@ import {
   ContentReference$,
   ContentStatus,
   ContentSummary$,
+  ContextConfiguration$,
+  ContextConfigurationEntry$,
+  ContextDataDestinationConfiguration$,
+  ContextFulfillmentConfiguration$,
+  ContextFulfillmentTiming,
   ConversationContext$,
   ConversationState$,
   ConversationStatus,
@@ -143,8 +149,11 @@ import {
   CreateSessionResponse$,
   CrossRegionStatus,
   CustomerProfileAttributes$,
+  DataConfiguration$,
   DataDetails$,
   DataReference$,
+  DataRequestFulfillmentConfiguration$,
+  DataRequestType,
   DataSummary$,
   DeactivateMessageTemplate$,
   DeactivateMessageTemplateCommand,
@@ -213,6 +222,9 @@ import {
   DeleteQuickResponseResponse$,
   DependencyFailedException,
   DependencyFailedException$,
+  DestinationConfiguration$,
+  DestinationType,
+  DestinationTypeConfiguration$,
   Document$,
   DocumentText$,
   EmailGenerativeAnswerAIAgentConfiguration$,
@@ -297,6 +309,7 @@ import {
   GetSessionCommand,
   GetSessionRequest$,
   GetSessionResponse$,
+  GlobalResiliencyStatus,
   GroupingConfiguration$,
   GuardrailAction,
   GuardrailContentFilterConfig$,
@@ -484,6 +497,8 @@ import {
   PreconditionFailedException$,
   Priority,
   ProactiveRecommendationDataDetails$,
+  ProfileCatalogItem$,
+  ProfileRecommendation$,
   PushADMMessageTemplateContent$,
   PushAPNSMessageTemplateContent$,
   PushBaiduMessageTemplateContent$,
@@ -530,6 +545,14 @@ import {
   RecommendationTriggerType,
   RecommendationType,
   ReferenceType,
+  RegisterAssistantReplicaKey$,
+  RegisterAssistantReplicaKeyCommand,
+  RegisterAssistantReplicaKeyRequest$,
+  RegisterAssistantReplicaKeyResponse$,
+  RegisterKnowledgeBaseReplicaKey$,
+  RegisterKnowledgeBaseReplicaKeyCommand,
+  RegisterKnowledgeBaseReplicaKeyRequest$,
+  RegisterKnowledgeBaseReplicaKeyResponse$,
   Relevance,
   RelevanceLevel,
   RemoveAssistantAIAgent$,
@@ -545,6 +568,7 @@ import {
   RenderMessageTemplateCommand,
   RenderMessageTemplateRequest$,
   RenderMessageTemplateResponse$,
+  ReplicaKmsKey$,
   RequestTimeoutException,
   RequestTimeoutException$,
   ResourceNotFoundException,
@@ -653,6 +677,7 @@ import {
   UnauthorizedException$,
   UnprocessableContentException,
   UnprocessableContentException$,
+  UnprocessableContentReason,
   UntagResource$,
   UntagResourceCommand,
   UntagResourceRequest$,
@@ -860,6 +885,10 @@ assert(typeof PutFeedbackCommand === "function");
 assert(typeof PutFeedback$ === "object");
 assert(typeof QueryAssistantCommand === "function");
 assert(typeof QueryAssistant$ === "object");
+assert(typeof RegisterAssistantReplicaKeyCommand === "function");
+assert(typeof RegisterAssistantReplicaKey$ === "object");
+assert(typeof RegisterKnowledgeBaseReplicaKeyCommand === "function");
+assert(typeof RegisterKnowledgeBaseReplicaKey$ === "object");
 assert(typeof RemoveAssistantAIAgentCommand === "function");
 assert(typeof RemoveAssistantAIAgent$ === "object");
 assert(typeof RemoveKnowledgeBaseTemplateUriCommand === "function");
@@ -963,6 +992,10 @@ assert(typeof ContentDataDetails$ === "object");
 assert(typeof ContentFeedbackData$ === "object");
 assert(typeof ContentReference$ === "object");
 assert(typeof ContentSummary$ === "object");
+assert(typeof ContextConfiguration$ === "object");
+assert(typeof ContextConfigurationEntry$ === "object");
+assert(typeof ContextDataDestinationConfiguration$ === "object");
+assert(typeof ContextFulfillmentConfiguration$ === "object");
 assert(typeof ConversationContext$ === "object");
 assert(typeof ConversationState$ === "object");
 assert(typeof CreateAIAgentRequest$ === "object");
@@ -998,8 +1031,10 @@ assert(typeof CreateQuickResponseResponse$ === "object");
 assert(typeof CreateSessionRequest$ === "object");
 assert(typeof CreateSessionResponse$ === "object");
 assert(typeof CustomerProfileAttributes$ === "object");
+assert(typeof DataConfiguration$ === "object");
 assert(typeof DataDetails$ === "object");
 assert(typeof DataReference$ === "object");
+assert(typeof DataRequestFulfillmentConfiguration$ === "object");
 assert(typeof DataSummary$ === "object");
 assert(typeof DeactivateMessageTemplateRequest$ === "object");
 assert(typeof DeactivateMessageTemplateResponse$ === "object");
@@ -1034,6 +1069,8 @@ assert(typeof DeleteMessageTemplateRequest$ === "object");
 assert(typeof DeleteMessageTemplateResponse$ === "object");
 assert(typeof DeleteQuickResponseRequest$ === "object");
 assert(typeof DeleteQuickResponseResponse$ === "object");
+assert(typeof DestinationConfiguration$ === "object");
+assert(typeof DestinationTypeConfiguration$ === "object");
 assert(typeof Document$ === "object");
 assert(typeof DocumentText$ === "object");
 assert(typeof EmailGenerativeAnswerAIAgentConfiguration$ === "object");
@@ -1180,6 +1217,8 @@ assert(typeof OrCondition$ === "object");
 assert(typeof ParsingConfiguration$ === "object");
 assert(typeof ParsingPrompt$ === "object");
 assert(typeof ProactiveRecommendationDataDetails$ === "object");
+assert(typeof ProfileCatalogItem$ === "object");
+assert(typeof ProfileRecommendation$ === "object");
 assert(typeof PushADMMessageTemplateContent$ === "object");
 assert(typeof PushAPNSMessageTemplateContent$ === "object");
 assert(typeof PushBaiduMessageTemplateContent$ === "object");
@@ -1208,6 +1247,10 @@ assert(typeof RankingData$ === "object");
 assert(typeof RecommendationData$ === "object");
 assert(typeof RecommendationTrigger$ === "object");
 assert(typeof RecommendationTriggerData$ === "object");
+assert(typeof RegisterAssistantReplicaKeyRequest$ === "object");
+assert(typeof RegisterAssistantReplicaKeyResponse$ === "object");
+assert(typeof RegisterKnowledgeBaseReplicaKeyRequest$ === "object");
+assert(typeof RegisterKnowledgeBaseReplicaKeyResponse$ === "object");
 assert(typeof RemoveAssistantAIAgentRequest$ === "object");
 assert(typeof RemoveAssistantAIAgentResponse$ === "object");
 assert(typeof RemoveKnowledgeBaseTemplateUriRequest$ === "object");
@@ -1215,6 +1258,7 @@ assert(typeof RemoveKnowledgeBaseTemplateUriResponse$ === "object");
 assert(typeof RenderingConfiguration$ === "object");
 assert(typeof RenderMessageTemplateRequest$ === "object");
 assert(typeof RenderMessageTemplateResponse$ === "object");
+assert(typeof ReplicaKmsKey$ === "object");
 assert(typeof ResultData$ === "object");
 assert(typeof RetrievalConfiguration$ === "object");
 assert(typeof RetrievalFilterConfiguration$ === "object");
@@ -1319,6 +1363,7 @@ assert(typeof AIPromptAPIFormat === "object");
 assert(typeof AIPromptTemplateType === "object");
 assert(typeof AIPromptType === "object");
 assert(typeof AssistantCapabilityType === "object");
+assert(typeof AssistantGlobalResiliencyStatus === "object");
 assert(typeof AssistantStatus === "object");
 assert(typeof AssistantType === "object");
 assert(typeof AssociationType === "object");
@@ -1327,12 +1372,16 @@ assert(typeof ChunkingStrategy === "object");
 assert(typeof ContentAssociationType === "object");
 assert(typeof ContentDisposition === "object");
 assert(typeof ContentStatus === "object");
+assert(typeof ContextFulfillmentTiming === "object");
 assert(typeof ConversationStatus === "object");
 assert(typeof ConversationStatusReason === "object");
 assert(typeof CrossRegionStatus === "object");
+assert(typeof DataRequestType === "object");
+assert(typeof DestinationType === "object");
 assert(typeof ExternalSource === "object");
 assert(typeof FilterField === "object");
 assert(typeof FilterOperator === "object");
+assert(typeof GlobalResiliencyStatus === "object");
 assert(typeof GuardrailAction === "object");
 assert(typeof GuardrailContentFilterType === "object");
 assert(typeof GuardrailContextualGroundingFilterType === "object");
@@ -1384,6 +1433,7 @@ assert(typeof SyncStatus === "object");
 assert(typeof TargetType === "object");
 assert(typeof ToolOverrideInputValueType === "object");
 assert(typeof ToolType === "object");
+assert(typeof UnprocessableContentReason === "object");
 assert(typeof VisibilityStatus === "object");
 assert(typeof WebScopeType === "object");
 assert(typeof WhatsAppSourceConfigurationStatus === "object");

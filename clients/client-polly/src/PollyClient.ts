@@ -67,18 +67,25 @@ import {
   defaultPollyHttpAuthSchemeParametersProvider,
   resolveHttpAuthSchemeConfig,
 } from "./auth/httpAuthSchemeProvider";
+import type { CreateVoiceCommandInput, CreateVoiceCommandOutput } from "./commands/CreateVoiceCommand";
 import type { DeleteLexiconCommandInput, DeleteLexiconCommandOutput } from "./commands/DeleteLexiconCommand";
+import type { DeleteVoiceCommandInput, DeleteVoiceCommandOutput } from "./commands/DeleteVoiceCommand";
 import type { DescribeVoicesCommandInput, DescribeVoicesCommandOutput } from "./commands/DescribeVoicesCommand";
 import type { GetLexiconCommandInput, GetLexiconCommandOutput } from "./commands/GetLexiconCommand";
 import type {
   GetSpeechSynthesisTaskCommandInput,
   GetSpeechSynthesisTaskCommandOutput,
 } from "./commands/GetSpeechSynthesisTaskCommand";
+import type { GetVoiceCommandInput, GetVoiceCommandOutput } from "./commands/GetVoiceCommand";
 import type { ListLexiconsCommandInput, ListLexiconsCommandOutput } from "./commands/ListLexiconsCommand";
 import type {
   ListSpeechSynthesisTasksCommandInput,
   ListSpeechSynthesisTasksCommandOutput,
 } from "./commands/ListSpeechSynthesisTasksCommand";
+import type {
+  ListTagsForResourceCommandInput,
+  ListTagsForResourceCommandOutput,
+} from "./commands/ListTagsForResourceCommand";
 import type { PutLexiconCommandInput, PutLexiconCommandOutput } from "./commands/PutLexiconCommand";
 import type {
   StartSpeechSynthesisStreamCommandInput,
@@ -89,6 +96,8 @@ import type {
   StartSpeechSynthesisTaskCommandOutput,
 } from "./commands/StartSpeechSynthesisTaskCommand";
 import type { SynthesizeSpeechCommandInput, SynthesizeSpeechCommandOutput } from "./commands/SynthesizeSpeechCommand";
+import type { TagResourceCommandInput, TagResourceCommandOutput } from "./commands/TagResourceCommand";
+import type { UntagResourceCommandInput, UntagResourceCommandOutput } from "./commands/UntagResourceCommand";
 import {
   type ClientInputEndpointParameters,
   type ClientResolvedEndpointParameters,
@@ -104,31 +113,43 @@ export { __Client };
  * @public
  */
 export type ServiceInputTypes =
+  | CreateVoiceCommandInput
   | DeleteLexiconCommandInput
+  | DeleteVoiceCommandInput
   | DescribeVoicesCommandInput
   | GetLexiconCommandInput
   | GetSpeechSynthesisTaskCommandInput
+  | GetVoiceCommandInput
   | ListLexiconsCommandInput
   | ListSpeechSynthesisTasksCommandInput
+  | ListTagsForResourceCommandInput
   | PutLexiconCommandInput
   | StartSpeechSynthesisStreamCommandInput
   | StartSpeechSynthesisTaskCommandInput
-  | SynthesizeSpeechCommandInput;
+  | SynthesizeSpeechCommandInput
+  | TagResourceCommandInput
+  | UntagResourceCommandInput;
 
 /**
  * @public
  */
 export type ServiceOutputTypes =
+  | CreateVoiceCommandOutput
   | DeleteLexiconCommandOutput
+  | DeleteVoiceCommandOutput
   | DescribeVoicesCommandOutput
   | GetLexiconCommandOutput
   | GetSpeechSynthesisTaskCommandOutput
+  | GetVoiceCommandOutput
   | ListLexiconsCommandOutput
   | ListSpeechSynthesisTasksCommandOutput
+  | ListTagsForResourceCommandOutput
   | PutLexiconCommandOutput
   | StartSpeechSynthesisStreamCommandOutput
   | StartSpeechSynthesisTaskCommandOutput
-  | SynthesizeSpeechCommandOutput;
+  | SynthesizeSpeechCommandOutput
+  | TagResourceCommandOutput
+  | UntagResourceCommandOutput;
 
 /**
  * @public

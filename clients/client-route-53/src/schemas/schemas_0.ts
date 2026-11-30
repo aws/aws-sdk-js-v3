@@ -12,16 +12,20 @@ const _AVPCWHZ = "AssociateVPCWithHostedZone";
 const _AVPCWHZR = "AssociateVPCWithHostedZoneRequest";
 const _AVPCWHZRs = "AssociateVPCWithHostedZoneResponse";
 const _AWSR = "AWSRegion";
+const _AZA = "AZAffinity";
+const _AZI = "AvailabilityZoneId";
 const _Ar = "Arn";
 const _B = "Bias";
 const _C = "Comment";
 const _CB = "ChangeBatch";
 const _CBIUE = "CidrBlockInUseException";
-const _CBS = "CidrBlockSummary";
-const _CBSi = "CidrBlockSummaries";
+const _CBS = "ChangeBatchSummary";
+const _CBSh = "ChangeBatchSummaries";
+const _CBSi = "CidrBlockSummary";
+const _CBSid = "CidrBlockSummaries";
 const _CBi = "CidrBlock";
 const _CBid = "CidrBlocks";
-const _CC = "CidrCollection";
+const _CC = "ChangeCount";
 const _CCAEE = "CidrCollectionAlreadyExistsException";
 const _CCC = "CidrCollectionChange";
 const _CCCR = "ChangeCidrCollectionRequest";
@@ -33,22 +37,31 @@ const _CCCi = "CidrCollectionChanges";
 const _CCCr = "CreateCidrCollection";
 const _CCIUE = "CidrCollectionInUseException";
 const _CCVME = "CidrCollectionVersionMismatchException";
-const _CCi = "CidrCollections";
+const _CCi = "CidrCollection";
+const _CCid = "CidrCollections";
 const _CCo = "ContinentCode";
 const _CCou = "CountryCode";
 const _CD = "CreatedDate";
 const _CDE = "ConflictingDomainExists";
+const _CG = "ChangeGuardrail";
+const _CGh = "ChangeGuardrails";
+const _CH = "ChangeHistory";
 const _CHC = "ChildHealthChecks";
 const _CHCL = "ChildHealthCheckList";
 const _CHCR = "CreateHealthCheckRequest";
 const _CHCRr = "CreateHealthCheckResponse";
+const _CHCS = "CreateHealthCheckSource";
+const _CHCSR = "CreateHealthCheckSourceRequest";
+const _CHCSRr = "CreateHealthCheckSourceResponse";
 const _CHCh = "ChildHealthCheck";
 const _CHCr = "CreateHealthCheck";
+const _CHF = "ChangeHistoryFeature";
 const _CHZ = "CreateHostedZone";
 const _CHZR = "CreateHostedZoneRequest";
 const _CHZRr = "CreateHostedZoneResponse";
 const _CI = "ChangeInfo";
 const _CIR = "CheckerIpRanges";
+const _CIh = "ChangeId";
 const _CIo = "CollectionId";
 const _CKSK = "CreateKeySigningKey";
 const _CKSKR = "CreateKeySigningKeyRequest";
@@ -68,6 +81,9 @@ const _CRDS = "CreateReusableDelegationSet";
 const _CRDSR = "CreateReusableDelegationSetRequest";
 const _CRDSRr = "CreateReusableDelegationSetResponse";
 const _CRRS = "ChangeResourceRecordSets";
+const _CRRSP = "CreateResourceRecordSetProtections";
+const _CRRSPR = "CreateResourceRecordSetProtectionsRequest";
+const _CRRSPRr = "CreateResourceRecordSetProtectionsResponse";
 const _CRRSR = "ChangeResourceRecordSetsRequest";
 const _CRRSRh = "ChangeResourceRecordSetsResponse";
 const _CS = "CollectionSummary";
@@ -96,6 +112,7 @@ const _Ch = "Change";
 const _Cha = "Changes";
 const _Ci = "Cidr";
 const _Co = "Coordinates";
+const _Cod = "Code";
 const _Col = "Collection";
 const _Con = "Config";
 const _Cou = "Count";
@@ -108,6 +125,9 @@ const _DCCRe = "DeleteCidrCollectionResponse";
 const _DHC = "DeleteHealthCheck";
 const _DHCR = "DeleteHealthCheckRequest";
 const _DHCRe = "DeleteHealthCheckResponse";
+const _DHCS = "DeleteHealthCheckSource";
+const _DHCSR = "DeleteHealthCheckSourceRequest";
+const _DHCSRe = "DeleteHealthCheckSourceResponse";
 const _DHZ = "DeleteHostedZone";
 const _DHZDNSSEC = "DisableHostedZoneDNSSEC";
 const _DHZDNSSECR = "DisableHostedZoneDNSSECRequest";
@@ -128,9 +148,13 @@ const _DNSSECS = "DNSSECStatus";
 const _DQLC = "DeleteQueryLoggingConfig";
 const _DQLCR = "DeleteQueryLoggingConfigRequest";
 const _DQLCRe = "DeleteQueryLoggingConfigResponse";
+const _DR = "DryRun";
 const _DRDS = "DeleteReusableDelegationSet";
 const _DRDSR = "DeleteReusableDelegationSetRequest";
 const _DRDSRe = "DeleteReusableDelegationSetResponse";
+const _DRRSP = "DeleteResourceRecordSetProtections";
+const _DRRSPR = "DeleteResourceRecordSetProtectionsRequest";
+const _DRRSPRe = "DeleteResourceRecordSetProtectionsResponse";
 const _DS = "DelegationSet";
 const _DSAC = "DelegationSetAlreadyCreated";
 const _DSAR = "DelegationSetAlreadyReusable";
@@ -158,6 +182,7 @@ const _De = "Description";
 const _Di = "Dimension";
 const _Dis = "Disabled";
 const _Do = "Document";
+const _E = "Errors";
 const _EAR = "EnableAcceleratedRecovery";
 const _EDNSCSIP = "EDNS0ClientSubnetIP";
 const _EDNSCSM = "EDNS0ClientSubnetMask";
@@ -166,9 +191,12 @@ const _EHZDNSSECR = "EnableHostedZoneDNSSECRequest";
 const _EHZDNSSECRn = "EnableHostedZoneDNSSECResponse";
 const _EM = "ErrorMessages";
 const _EP = "EvaluationPeriods";
+const _EPDNSF = "EnablePublicDNSFallback";
 const _ESNI = "EnableSNI";
+const _ET = "EndpointType";
 const _ETH = "EvaluateTargetHealth";
 const _F = "Features";
+const _FNE = "FeatureNotEnabled";
 const _FQDN = "FullyQualifiedDomainName";
 const _FR = "FailureReasons";
 const _FT = "FailureThreshold";
@@ -198,11 +226,17 @@ const _GHCLFRR = "GetHealthCheckLastFailureReasonRequest";
 const _GHCLFRRe = "GetHealthCheckLastFailureReasonResponse";
 const _GHCR = "GetHealthCheckRequest";
 const _GHCRe = "GetHealthCheckResponse";
-const _GHCS = "GetHealthCheckStatus";
-const _GHCSR = "GetHealthCheckStatusRequest";
-const _GHCSRe = "GetHealthCheckStatusResponse";
+const _GHCS = "GetHealthCheckSource";
+const _GHCSR = "GetHealthCheckSourceRequest";
+const _GHCSRe = "GetHealthCheckSourceResponse";
+const _GHCSRet = "GetHealthCheckStatusRequest";
+const _GHCSRete = "GetHealthCheckStatusResponse";
+const _GHCSe = "GetHealthCheckStatus";
 const _GHZ = "GetHostedZone";
 const _GHZC = "GetHostedZoneCount";
+const _GHZCB = "GetHostedZoneChangeBatch";
+const _GHZCBR = "GetHostedZoneChangeBatchRequest";
+const _GHZCBRe = "GetHostedZoneChangeBatchResponse";
 const _GHZCR = "GetHostedZoneCountRequest";
 const _GHZCRe = "GetHostedZoneCountResponse";
 const _GHZL = "GetHostedZoneLimit";
@@ -241,6 +275,12 @@ const _HCIU = "HealthCheckInUse";
 const _HCO = "HealthCheckObservations";
 const _HCOe = "HealthCheckObservation";
 const _HCRL = "HealthCheckRegionList";
+const _HCS = "HealthCheckSource";
+const _HCSAE = "HealthCheckSourceAlreadyExists";
+const _HCSC = "HealthCheckSourceConfig";
+const _HCSI = "HealthCheckSourceId";
+const _HCSS = "HealthCheckSourceStatus";
+const _HCSe = "HealthCheckSources";
 const _HCV = "HealthCheckVersion";
 const _HCVM = "HealthCheckVersionMismatch";
 const _HCe = "HealthChecks";
@@ -261,7 +301,8 @@ const _HZO = "HostedZoneOwner";
 const _HZPD = "HostedZonePartiallyDelegated";
 const _HZS = "HostedZoneSummary";
 const _HZSo = "HostedZoneSummaries";
-const _HZT = "HostedZoneType";
+const _HZT = "HostedZoneTier";
+const _HZTo = "HostedZoneType";
 const _HZo = "HostedZones";
 const _I = "Id";
 const _IA = "InvalidArgument";
@@ -275,6 +316,7 @@ const _IKSKN = "InvalidKeySigningKeyName";
 const _IKSKS = "InvalidKeySigningKeyStatus";
 const _IPA = "IPAddress";
 const _IPT = "InvalidPaginationToken";
+const _IRRSPB = "InvalidResourceRecordSetProtectionBatch";
 const _ISS = "InvalidSigningStatus";
 const _IT = "IsTruncated";
 const _ITPD = "InvalidTrafficPolicyDocument";
@@ -306,8 +348,14 @@ const _LGL = "ListGeoLocations";
 const _LGLR = "ListGeoLocationsRequest";
 const _LGLRi = "ListGeoLocationsResponse";
 const _LHC = "ListHealthChecks";
+const _LHCBS = "ListHealthChecksBySource";
+const _LHCBSR = "ListHealthChecksBySourceRequest";
+const _LHCBSRi = "ListHealthChecksBySourceResponse";
 const _LHCR = "ListHealthChecksRequest";
 const _LHCRi = "ListHealthChecksResponse";
+const _LHCS = "ListHealthCheckSources";
+const _LHCSR = "ListHealthCheckSourcesRequest";
+const _LHCSRi = "ListHealthCheckSourcesResponse";
 const _LHZ = "ListHostedZones";
 const _LHZBN = "ListHostedZonesByName";
 const _LHZBNR = "ListHostedZonesByNameRequest";
@@ -315,8 +363,12 @@ const _LHZBNRi = "ListHostedZonesByNameResponse";
 const _LHZBVPC = "ListHostedZonesByVPC";
 const _LHZBVPCR = "ListHostedZonesByVPCRequest";
 const _LHZBVPCRi = "ListHostedZonesByVPCResponse";
+const _LHZCB = "ListHostedZoneChangeBatches";
+const _LHZCBR = "ListHostedZoneChangeBatchesRequest";
+const _LHZCBRi = "ListHostedZoneChangeBatchesResponse";
 const _LHZR = "ListHostedZonesRequest";
 const _LHZRi = "ListHostedZonesResponse";
+const _LI = "LocationId";
 const _LMD = "LastModifiedDate";
 const _LN = "LocationName";
 const _LQLC = "ListQueryLoggingConfigs";
@@ -326,11 +378,18 @@ const _LRDS = "ListReusableDelegationSets";
 const _LRDSR = "ListReusableDelegationSetsRequest";
 const _LRDSRi = "ListReusableDelegationSetsResponse";
 const _LRRS = "ListResourceRecordSets";
+const _LRRSC = "ListResourceRecordSetChanges";
+const _LRRSCR = "ListResourceRecordSetChangesRequest";
+const _LRRSCRi = "ListResourceRecordSetChangesResponse";
+const _LRRSP = "ListResourceRecordSetProtections";
+const _LRRSPR = "ListResourceRecordSetProtectionsRequest";
+const _LRRSPRi = "ListResourceRecordSetProtectionsResponse";
 const _LRRSR = "ListResourceRecordSetsRequest";
 const _LRRSRi = "ListResourceRecordSetsResponse";
 const _LS = "LinkedService";
 const _LSo = "LocationSummary";
 const _LSoc = "LocationSummaries";
+const _LT = "LocationType";
 const _LTFR = "ListTagsForResource";
 const _LTFRR = "ListTagsForResourceRequest";
 const _LTFRRi = "ListTagsForResourceResponse";
@@ -387,6 +446,7 @@ const _NSCe = "NextSubdivisionCode";
 const _NSDS = "NoSuchDelegationSet";
 const _NSGL = "NoSuchGeoLocation";
 const _NSHC = "NoSuchHealthCheck";
+const _NSHCS = "NoSuchHealthCheckSource";
 const _NSHZ = "NoSuchHostedZone";
 const _NSKSK = "NoSuchKeySigningKey";
 const _NSQLC = "NoSuchQueryLoggingConfig";
@@ -396,16 +456,22 @@ const _NSa = "NameServer";
 const _NT = "NextToken";
 const _Na = "Namespace";
 const _Nam = "Nameserver";
-const _O = "Owner";
+const _O = "Operation";
 const _OA = "OwningAccount";
 const _OS = "OwningService";
+const _Ow = "Owner";
 const _P = "Period";
+const _PAE = "ProtectionAlreadyExists";
+const _PDNSFS = "PublicDNSFallbackStatus";
+const _PE = "ProtectionError";
+const _PEr = "ProtectionErrors";
 const _PK = "PublicKey";
 const _PRNC = "PriorRequestNotComplete";
 const _PZ = "PrivateZone";
 const _PZVPCA = "PublicZoneVPCAssociation";
 const _Po = "Port";
-const _Pr = "Protocol";
+const _Pr = "Protections";
+const _Pro = "Protocol";
 const _QLC = "QueryLoggingConfig";
 const _QLCAE = "QueryLoggingConfigAlreadyExists";
 const _QLCu = "QueryLoggingConfigs";
@@ -418,17 +484,27 @@ const _RDSL = "ReusableDelegationSetLimit";
 const _RE = "ResetElements";
 const _REN = "ResettableElementName";
 const _RENL = "ResettableElementNameList";
-const _RI = "ResourceId";
+const _RI = "RequestId";
 const _RIP = "ResolverIP";
-const _RIe = "RequestInterval";
+const _RIe = "ResourceId";
+const _RIeq = "RequestInterval";
 const _RIes = "ResourceIds";
 const _RN = "RecordName";
 const _RP = "ResourcePath";
 const _RR = "ResourceRecord";
 const _RRS = "ResourceRecordSet";
 const _RRSC = "ResourceRecordSetCount";
+const _RRSCe = "ResourceRecordSetChanges";
+const _RRSCes = "ResourceRecordSetChange";
+const _RRSP = "ResourceRecordSetProtections";
+const _RRSPC = "ResourceRecordSetProtectionConfig";
+const _RRSPCB = "ResourceRecordSetProtectionConfigBatch";
+const _RRSPK = "ResourceRecordSetProtectionKey";
+const _RRSPKB = "ResourceRecordSetProtectionKeyBatch";
+const _RRSPe = "ResourceRecordSetProtection";
 const _RRSe = "ResourceRecordSets";
 const _RRe = "ResourceRecords";
+const _RSA = "RetentionStartsAt";
 const _RT = "ResourceType";
 const _RTK = "RemoveTagKeys";
 const _RTS = "ResourceTagSet";
@@ -438,19 +514,31 @@ const _RTe = "RecordType";
 const _Re = "Regions";
 const _S = "Status";
 const _SA = "SubmittedAt";
+const _SACI = "StartAfterChangeId";
 const _SAM = "SigningAlgorithmMnemonic";
 const _SAT = "SigningAlgorithmType";
+const _SAu = "SubmittedAfter";
+const _SB = "SubmittedBy";
+const _SBu = "SubmittedBefore";
 const _SC = "SubdivisionCode";
 const _SCC = "StartContinentCode";
 const _SCCt = "StartCountryCode";
+const _SCL = "SubnetConfigurationList";
+const _SCu = "SubnetConfiguration";
+const _SGI = "SecurityGroupId";
+const _SGIL = "SecurityGroupIdList";
 const _SI = "SetIdentifier";
+const _SIu = "SubnetId";
 const _SM = "StatusMessage";
 const _SN = "SubdivisionName";
+const _SO = "SortOrder";
 const _SP = "ServicePrincipal";
 const _SR = "StatusReport";
+const _SRC = "StatusReasonCode";
 const _SRI = "StartRecordIdentifier";
 const _SRN = "StartRecordName";
 const _SRT = "StartRecordType";
+const _SRt = "StatusReason";
 const _SS = "ServeSignature";
 const _SSC = "StartSubdivisionCode";
 const _SSe = "SearchString";
@@ -464,6 +552,7 @@ const _TE = "ThrottlingException";
 const _TKL = "TagKeyList";
 const _TL = "TagList";
 const _TMHC = "TooManyHealthChecks";
+const _TMHCS = "TooManyHealthCheckSources";
 const _TMHZ = "TooManyHostedZones";
 const _TMKSK = "TooManyKeySigningKeys";
 const _TMTP = "TooManyTrafficPolicies";
@@ -503,6 +592,9 @@ const _UHZCRp = "UpdateHostedZoneCommentResponse";
 const _UHZF = "UpdateHostedZoneFeatures";
 const _UHZFR = "UpdateHostedZoneFeaturesRequest";
 const _UHZFRp = "UpdateHostedZoneFeaturesResponse";
+const _UHZT = "UpdateHostedZoneTier";
+const _UHZTR = "UpdateHostedZoneTierRequest";
+const _UHZTRp = "UpdateHostedZoneTierResponse";
 const _UTPC = "UpdateTrafficPolicyComment";
 const _UTPCR = "UpdateTrafficPolicyCommentRequest";
 const _UTPCRp = "UpdateTrafficPolicyCommentResponse";
@@ -510,6 +602,7 @@ const _UTPI = "UpdateTrafficPolicyInstance";
 const _UTPIR = "UpdateTrafficPolicyInstanceRequest";
 const _UTPIRp = "UpdateTrafficPolicyInstanceResponse";
 const _V = "Value";
+const _VI = "VpcId";
 const _VPC = "VPC";
 const _VPCAANF = "VPCAssociationAuthorizationNotFound";
 const _VPCANF = "VPCAssociationNotFound";
@@ -518,6 +611,7 @@ const _VPCR = "VPCRegion";
 const _VPCs = "VPCs";
 const _Ve = "Version";
 const _W = "Weight";
+const _aQE = "awsQueryError";
 const _c = "client";
 const _co = "continentcode";
 const _cou = "countrycode";
@@ -546,10 +640,14 @@ const _r = "recordname";
 const _re = "recordtype";
 const _res = "resolverip";
 const _s = "smithy.ts.sdk.synthetic.com.amazonaws.route53";
+const _so = "sortorder";
 const _st = "startcontinentcode";
 const _sta = "startcountrycode";
 const _star = "startsubdivisioncode";
+const _start = "startafterchangeid";
 const _su = "subdivisioncode";
+const _sub = "submittedafter";
+const _subm = "submittedbefore";
 const _t = "type";
 const _tr = "trafficpolicyid";
 const _tra = "trafficpolicyinstancename";
@@ -579,8 +677,10 @@ import {
   DelegationSetNotAvailable,
   DelegationSetNotReusable,
   DNSSECNotFound,
+  FeatureNotEnabled,
   HealthCheckAlreadyExists,
   HealthCheckInUse,
+  HealthCheckSourceAlreadyExists,
   HealthCheckVersionMismatch,
   HostedZoneAlreadyExists,
   HostedZoneNotEmpty,
@@ -597,6 +697,7 @@ import {
   InvalidKeySigningKeyStatus,
   InvalidKMSArn,
   InvalidPaginationToken,
+  InvalidResourceRecordSetProtectionBatch,
   InvalidSigningStatus,
   InvalidTrafficPolicyDocument,
   InvalidVPCId,
@@ -613,6 +714,7 @@ import {
   NoSuchDelegationSet,
   NoSuchGeoLocation,
   NoSuchHealthCheck,
+  NoSuchHealthCheckSource,
   NoSuchHostedZone,
   NoSuchKeySigningKey,
   NoSuchQueryLoggingConfig,
@@ -620,10 +722,12 @@ import {
   NoSuchTrafficPolicyInstance,
   NotAuthorizedException,
   PriorRequestNotComplete,
+  ProtectionAlreadyExists,
   PublicZoneVPCAssociation,
   QueryLoggingConfigAlreadyExists,
   ThrottlingException,
   TooManyHealthChecks,
+  TooManyHealthCheckSources,
   TooManyHostedZones,
   TooManyKeySigningKeys,
   TooManyTrafficPolicies,
@@ -721,6 +825,12 @@ export var DNSSECNotFound$: StaticErrorSchema = [-3, n0, _DNSSECNF,
   [0]
 ];
 n0_registry.registerError(DNSSECNotFound$, DNSSECNotFound);
+export var FeatureNotEnabled$: StaticErrorSchema = [-3, n0, _FNE,
+  { [_e]: _c, [_hE]: 403 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(FeatureNotEnabled$, FeatureNotEnabled);
 export var HealthCheckAlreadyExists$: StaticErrorSchema = [-3, n0, _HCAE,
   { [_e]: _c, [_hE]: 409 },
   [_m],
@@ -733,6 +843,12 @@ export var HealthCheckInUse$: StaticErrorSchema = [-3, n0, _HCIU,
   [0]
 ];
 n0_registry.registerError(HealthCheckInUse$, HealthCheckInUse);
+export var HealthCheckSourceAlreadyExists$: StaticErrorSchema = [-3, n0, _HCSAE,
+  { [_e]: _c, [_hE]: 409 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(HealthCheckSourceAlreadyExists$, HealthCheckSourceAlreadyExists);
 export var HealthCheckVersionMismatch$: StaticErrorSchema = [-3, n0, _HCVM,
   { [_e]: _c, [_hE]: 409 },
   [_m],
@@ -829,6 +945,12 @@ export var InvalidPaginationToken$: StaticErrorSchema = [-3, n0, _IPT,
   [0]
 ];
 n0_registry.registerError(InvalidPaginationToken$, InvalidPaginationToken);
+export var InvalidResourceRecordSetProtectionBatch$: StaticErrorSchema = [-3, n0, _IRRSPB,
+  { [_aQE]: [`InvalidResourceRecordSetProtectionBatch`, 400], [_e]: _c, [_hE]: 400 },
+  [_E, _M],
+  [[() => ProtectionErrors, 0], 0], 1
+];
+n0_registry.registerError(InvalidResourceRecordSetProtectionBatch$, InvalidResourceRecordSetProtectionBatch);
 export var InvalidSigningStatus$: StaticErrorSchema = [-3, n0, _ISS,
   { [_e]: _c },
   [_m],
@@ -925,6 +1047,12 @@ export var NoSuchHealthCheck$: StaticErrorSchema = [-3, n0, _NSHC,
   [0]
 ];
 n0_registry.registerError(NoSuchHealthCheck$, NoSuchHealthCheck);
+export var NoSuchHealthCheckSource$: StaticErrorSchema = [-3, n0, _NSHCS,
+  { [_e]: _c, [_hE]: 404 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(NoSuchHealthCheckSource$, NoSuchHealthCheckSource);
 export var NoSuchHostedZone$: StaticErrorSchema = [-3, n0, _NSHZ,
   { [_e]: _c, [_hE]: 404 },
   [_m],
@@ -967,6 +1095,12 @@ export var PriorRequestNotComplete$: StaticErrorSchema = [-3, n0, _PRNC,
   [0]
 ];
 n0_registry.registerError(PriorRequestNotComplete$, PriorRequestNotComplete);
+export var ProtectionAlreadyExists$: StaticErrorSchema = [-3, n0, _PAE,
+  { [_aQE]: [`ProtectionAlreadyExists`, 409], [_e]: _c, [_hE]: 409 },
+  [_E, _M],
+  [[() => ProtectionErrors, 0], 0], 1
+];
+n0_registry.registerError(ProtectionAlreadyExists$, ProtectionAlreadyExists);
 export var PublicZoneVPCAssociation$: StaticErrorSchema = [-3, n0, _PZVPCA,
   { [_e]: _c, [_hE]: 400 },
   [_m],
@@ -991,6 +1125,12 @@ export var TooManyHealthChecks$: StaticErrorSchema = [-3, n0, _TMHC,
   [0]
 ];
 n0_registry.registerError(TooManyHealthChecks$, TooManyHealthChecks);
+export var TooManyHealthCheckSources$: StaticErrorSchema = [-3, n0, _TMHCS,
+  { [_e]: _c },
+  [_m],
+  [0]
+];
+n0_registry.registerError(TooManyHealthCheckSources$, TooManyHealthCheckSources);
 export var TooManyHostedZones$: StaticErrorSchema = [-3, n0, _TMHZ,
   { [_e]: _c, [_hE]: 400 },
   [_m],
@@ -1101,6 +1241,11 @@ export var AssociateVPCWithHostedZoneResponse$: StaticStructureSchema = [3, n0, 
   [_CI],
   [() => ChangeInfo$], 1
 ];
+export var AZAffinity$: StaticStructureSchema = [3, n0, _AZA,
+  0,
+  [_LT, _LI],
+  [0, 0]
+];
 export var Change$: StaticStructureSchema = [3, n0, _Ch,
   0,
   [_A, _RRS],
@@ -1111,6 +1256,11 @@ export var ChangeBatch$: StaticStructureSchema = [3, n0, _CB,
   [_Cha, _C],
   [[() => Changes, 0], 0], 1
 ];
+export var ChangeBatchSummary$: StaticStructureSchema = [3, n0, _CBS,
+  0,
+  [_CIh, _O, _SA, _CC, _SB, _RI, _C],
+  [0, 0, 4, 1, 0, 0, 0], 4
+];
 export var ChangeCidrCollectionRequest$: StaticStructureSchema = [3, n0, _CCCR,
   0,
   [_I, _Cha, _CV],
@@ -1120,6 +1270,16 @@ export var ChangeCidrCollectionResponse$: StaticStructureSchema = [3, n0, _CCCRh
   0,
   [_I],
   [0], 1
+];
+export var ChangeGuardrail$: StaticStructureSchema = [3, n0, _CG,
+  0,
+  [_N, _S],
+  [0, 0], 2
+];
+export var ChangeHistoryFeature$: StaticStructureSchema = [3, n0, _CHF,
+  0,
+  [_S, _RSA],
+  [0, 4]
 ];
 export var ChangeInfo$: StaticStructureSchema = [3, n0, _CI,
   0,
@@ -1138,7 +1298,7 @@ export var ChangeResourceRecordSetsResponse$: StaticStructureSchema = [3, n0, _C
 ];
 export var ChangeTagsForResourceRequest$: StaticStructureSchema = [3, n0, _CTFRR,
   0,
-  [_RT, _RI, _ATd, _RTK],
+  [_RT, _RIe, _ATd, _RTK],
   [[0, 1], [0, 1], [() => TagList, 0], [() => TagKeyList, 0]], 2
 ];
 export var ChangeTagsForResourceResponse$: StaticStructureSchema = [3, n0, _CTFRRh,
@@ -1146,12 +1306,12 @@ export var ChangeTagsForResourceResponse$: StaticStructureSchema = [3, n0, _CTFR
   [],
   []
 ];
-export var CidrBlockSummary$: StaticStructureSchema = [3, n0, _CBS,
+export var CidrBlockSummary$: StaticStructureSchema = [3, n0, _CBSi,
   0,
   [_CBi, _LN],
   [0, 0]
 ];
-export var CidrCollection$: StaticStructureSchema = [3, n0, _CC,
+export var CidrCollection$: StaticStructureSchema = [3, n0, _CCi,
   0,
   [_Ar, _I, _N, _Ve],
   [0, 0, 0, 1]
@@ -1201,15 +1361,25 @@ export var CreateHealthCheckResponse$: StaticStructureSchema = [3, n0, _CHCRr,
   [_HC, _Loc],
   [[() => HealthCheck$, 0], [0, { [_hH]: _Loc }]], 2
 ];
+export var CreateHealthCheckSourceRequest$: StaticStructureSchema = [3, n0, _CHCSR,
+  0,
+  [_HCSC, _CR, _Ta],
+  [[() => HealthCheckSourceConfig$, 0], [0, 4], [() => TagList, 0]], 1
+];
+export var CreateHealthCheckSourceResponse$: StaticStructureSchema = [3, n0, _CHCSRr,
+  0,
+  [_HCSI, _HCSS, _Loc],
+  [0, 0, [0, { [_hH]: _Loc }]], 3
+];
 export var CreateHostedZoneRequest$: StaticStructureSchema = [3, n0, _CHZR,
   0,
-  [_N, _CR, _VPC, _HZC, _DSI],
-  [0, 0, () => VPC$, () => HostedZoneConfig$, 0], 2
+  [_N, _CR, _VPC, _HZC, _DSI, _EPDNSF, _CGh],
+  [0, 0, () => VPC$, () => HostedZoneConfig$, 0, 2, [() => ChangeGuardrails, 0]], 2
 ];
 export var CreateHostedZoneResponse$: StaticStructureSchema = [3, n0, _CHZRr,
   0,
   [_HZ, _CI, _DS, _Loc, _VPC],
-  [() => HostedZone$, () => ChangeInfo$, [() => DelegationSet$, 0], [0, { [_hH]: _Loc }], () => VPC$], 4
+  [[() => HostedZone$, 0], () => ChangeInfo$, [() => DelegationSet$, 0], [0, { [_hH]: _Loc }], () => VPC$], 4
 ];
 export var CreateKeySigningKeyRequest$: StaticStructureSchema = [3, n0, _CKSKR,
   0,
@@ -1230,6 +1400,16 @@ export var CreateQueryLoggingConfigResponse$: StaticStructureSchema = [3, n0, _C
   0,
   [_QLC, _Loc],
   [() => QueryLoggingConfig$, [0, { [_hH]: _Loc }]], 2
+];
+export var CreateResourceRecordSetProtectionsRequest$: StaticStructureSchema = [3, n0, _CRRSPR,
+  0,
+  [_HZI, _Pr],
+  [[0, 1], [() => ResourceRecordSetProtectionConfigBatch, 0]], 2
+];
+export var CreateResourceRecordSetProtectionsResponse$: StaticStructureSchema = [3, n0, _CRRSPRr,
+  0,
+  [],
+  []
 ];
 export var CreateReusableDelegationSetRequest$: StaticStructureSchema = [3, n0, _CRDSR,
   0,
@@ -1316,6 +1496,16 @@ export var DeleteHealthCheckResponse$: StaticStructureSchema = [3, n0, _DHCRe,
   [],
   []
 ];
+export var DeleteHealthCheckSourceRequest$: StaticStructureSchema = [3, n0, _DHCSR,
+  0,
+  [_HCSI],
+  [[0, 1]], 1
+];
+export var DeleteHealthCheckSourceResponse$: StaticStructureSchema = [3, n0, _DHCSRe,
+  0,
+  [_HCSI, _HCSS],
+  [0, 0], 2
+];
 export var DeleteHostedZoneRequest$: StaticStructureSchema = [3, n0, _DHZR,
   0,
   [_I],
@@ -1342,6 +1532,16 @@ export var DeleteQueryLoggingConfigRequest$: StaticStructureSchema = [3, n0, _DQ
   [[0, 1]], 1
 ];
 export var DeleteQueryLoggingConfigResponse$: StaticStructureSchema = [3, n0, _DQLCRe,
+  0,
+  [],
+  []
+];
+export var DeleteResourceRecordSetProtectionsRequest$: StaticStructureSchema = [3, n0, _DRRSPR,
+  0,
+  [_HZI, _Pr],
+  [[0, 1], [() => ResourceRecordSetProtectionKeyBatch, 0]], 2
+];
+export var DeleteResourceRecordSetProtectionsResponse$: StaticStructureSchema = [3, n0, _DRRSPRe,
   0,
   [],
   []
@@ -1521,15 +1721,35 @@ export var GetHealthCheckResponse$: StaticStructureSchema = [3, n0, _GHCRe,
   [_HC],
   [[() => HealthCheck$, 0]], 1
 ];
-export var GetHealthCheckStatusRequest$: StaticStructureSchema = [3, n0, _GHCSR,
+export var GetHealthCheckSourceRequest$: StaticStructureSchema = [3, n0, _GHCSR,
+  0,
+  [_HCSI],
+  [[0, 1]], 1
+];
+export var GetHealthCheckSourceResponse$: StaticStructureSchema = [3, n0, _GHCSRe,
+  0,
+  [_HCS],
+  [[() => HealthCheckSource$, 0]], 1
+];
+export var GetHealthCheckStatusRequest$: StaticStructureSchema = [3, n0, _GHCSRet,
   0,
   [_HCI],
   [[0, 1]], 1
 ];
-export var GetHealthCheckStatusResponse$: StaticStructureSchema = [3, n0, _GHCSRe,
+export var GetHealthCheckStatusResponse$: StaticStructureSchema = [3, n0, _GHCSRete,
   0,
   [_HCO],
   [[() => HealthCheckObservations, 0]], 1
+];
+export var GetHostedZoneChangeBatchRequest$: StaticStructureSchema = [3, n0, _GHZCBR,
+  0,
+  [_HZI, _CIh],
+  [[0, 1], [0, 1]], 2
+];
+export var GetHostedZoneChangeBatchResponse$: StaticStructureSchema = [3, n0, _GHZCBRe,
+  0,
+  [_CBS, _CB],
+  [() => ChangeBatchSummary$, [() => ChangeBatch$, 0]], 2
 ];
 export var GetHostedZoneCountRequest$: StaticStructureSchema = [3, n0, _GHZCR,
   0,
@@ -1559,7 +1779,7 @@ export var GetHostedZoneRequest$: StaticStructureSchema = [3, n0, _GHZR,
 export var GetHostedZoneResponse$: StaticStructureSchema = [3, n0, _GHZRe,
   0,
   [_HZ, _DS, _VPCs],
-  [() => HostedZone$, [() => DelegationSet$, 0], [() => VPCs, 0]], 1
+  [[() => HostedZone$, 0], [() => DelegationSet$, 0], [() => VPCs, 0]], 1
 ];
 export var GetQueryLoggingConfigRequest$: StaticStructureSchema = [3, n0, _GQLCR,
   0,
@@ -1628,23 +1848,33 @@ export var HealthCheck$: StaticStructureSchema = [3, n0, _HC,
 ];
 export var HealthCheckConfig$: StaticStructureSchema = [3, n0, _HCC,
   0,
-  [_T, _IPA, _Po, _RP, _FQDN, _SSe, _RIe, _FT, _ML, _In, _Dis, _HT, _CHC, _ESNI, _Re, _AI, _IDHS, _RCA],
-  [0, 0, 1, 0, 0, 0, 1, 1, 2, 2, 2, 1, [() => ChildHealthCheckList, 0], 2, [() => HealthCheckRegionList, 0], () => AlarmIdentifier$, 0, 0], 1
+  [_T, _IPA, _Po, _RP, _FQDN, _SSe, _RIeq, _FT, _ML, _In, _Dis, _HT, _CHC, _ESNI, _Re, _AI, _IDHS, _RCA, _ET, _HCSI],
+  [0, 0, 1, 0, 0, 0, 1, 1, 2, 2, 2, 1, [() => ChildHealthCheckList, 0], 2, [() => HealthCheckRegionList, 0], () => AlarmIdentifier$, 0, 0, 0, 0], 1
 ];
 export var HealthCheckObservation$: StaticStructureSchema = [3, n0, _HCOe,
   0,
   [_R, _IPA, _SR],
   [0, 0, () => StatusReport$]
 ];
+export var HealthCheckSource$: StaticStructureSchema = [3, n0, _HCS,
+  0,
+  [_HCSI, _HCSS, _HCSC, _SRC, _SRt],
+  [0, 0, [() => HealthCheckSourceConfig$, 0], 0, 0], 3
+];
+export var HealthCheckSourceConfig$: StaticStructureSchema = [3, n0, _HCSC,
+  0,
+  [_VI, _SCL],
+  [0, [() => SubnetConfigurationList, 0]], 2
+];
 export var HostedZone$: StaticStructureSchema = [3, n0, _HZ,
   0,
   [_I, _N, _CR, _Con, _RRSC, _LS, _F],
-  [0, 0, 0, () => HostedZoneConfig$, 1, () => LinkedService$, () => HostedZoneFeatures$], 3
+  [0, 0, 0, () => HostedZoneConfig$, 1, () => LinkedService$, [() => HostedZoneFeatures$, 0]], 3
 ];
 export var HostedZoneConfig$: StaticStructureSchema = [3, n0, _HZC,
   0,
-  [_C, _PZ],
-  [0, 2]
+  [_C, _PZ, _HZT],
+  [0, 2, 0]
 ];
 export var HostedZoneFailureReasons$: StaticStructureSchema = [3, n0, _HZFR,
   0,
@@ -1653,8 +1883,8 @@ export var HostedZoneFailureReasons$: StaticStructureSchema = [3, n0, _HZFR,
 ];
 export var HostedZoneFeatures$: StaticStructureSchema = [3, n0, _HZF,
   0,
-  [_ARS, _FR],
-  [0, () => HostedZoneFailureReasons$]
+  [_ARS, _PDNSFS, _CH, _FR, _CGh],
+  [0, 0, () => ChangeHistoryFeature$, () => HostedZoneFailureReasons$, [() => ChangeGuardrails, 0]]
 ];
 export var HostedZoneLimit$: StaticStructureSchema = [3, n0, _HZL,
   0,
@@ -1668,7 +1898,7 @@ export var HostedZoneOwner$: StaticStructureSchema = [3, n0, _HZO,
 ];
 export var HostedZoneSummary$: StaticStructureSchema = [3, n0, _HZS,
   0,
-  [_HZI, _N, _O],
+  [_HZI, _N, _Ow],
   [0, 0, () => HostedZoneOwner$], 3
 ];
 export var KeySigningKey$: StaticStructureSchema = [3, n0, _KSK,
@@ -1698,7 +1928,7 @@ export var ListCidrCollectionsRequest$: StaticStructureSchema = [3, n0, _LCCR,
 ];
 export var ListCidrCollectionsResponse$: StaticStructureSchema = [3, n0, _LCCRi,
   0,
-  [_NT, _CCi],
+  [_NT, _CCid],
   [0, () => CollectionSummaries]
 ];
 export var ListCidrLocationsRequest$: StaticStructureSchema = [3, n0, _LCLR,
@@ -1721,6 +1951,26 @@ export var ListGeoLocationsResponse$: StaticStructureSchema = [3, n0, _LGLRi,
   [_GLDL, _IT, _MI, _NCC, _NCCe, _NSCe],
   [[() => GeoLocationDetailsList, 0], 2, 1, 0, 0, 0], 3
 ];
+export var ListHealthChecksBySourceRequest$: StaticStructureSchema = [3, n0, _LHCBSR,
+  0,
+  [_HCSI, _Ma, _MI],
+  [[0, 1], [0, { [_hQ]: _mar }], [1, { [_hQ]: _max }]], 1
+];
+export var ListHealthChecksBySourceResponse$: StaticStructureSchema = [3, n0, _LHCBSRi,
+  0,
+  [_HCe, _IT, _MI, _Ma, _NM],
+  [[() => HealthChecks, 0], 2, 1, 0, 0], 3
+];
+export var ListHealthCheckSourcesRequest$: StaticStructureSchema = [3, n0, _LHCSR,
+  0,
+  [_NT, _MR],
+  [[0, { [_hQ]: _n }], [1, { [_hQ]: _ma }]]
+];
+export var ListHealthCheckSourcesResponse$: StaticStructureSchema = [3, n0, _LHCSRi,
+  0,
+  [_HCSe, _NT],
+  [[() => HealthCheckSources, 0], 0], 1
+];
 export var ListHealthChecksRequest$: StaticStructureSchema = [3, n0, _LHCR,
   0,
   [_Ma, _MI],
@@ -1730,6 +1980,16 @@ export var ListHealthChecksResponse$: StaticStructureSchema = [3, n0, _LHCRi,
   0,
   [_HCe, _Ma, _IT, _MI, _NM],
   [[() => HealthChecks, 0], 0, 2, 1, 0], 4
+];
+export var ListHostedZoneChangeBatchesRequest$: StaticStructureSchema = [3, n0, _LHZCBR,
+  0,
+  [_HZI, _SAu, _SBu, _SACI, _SO, _MR, _NT],
+  [[0, 1], [0, { [_hQ]: _sub }], [0, { [_hQ]: _subm }], [0, { [_hQ]: _start }], [0, { [_hQ]: _so }], [1, { [_hQ]: _ma }], [0, { [_hQ]: _n }]], 1
+];
+export var ListHostedZoneChangeBatchesResponse$: StaticStructureSchema = [3, n0, _LHZCBRi,
+  0,
+  [_CBSh, _NT],
+  [[() => ChangeBatchSummaries, 0], 0], 1
 ];
 export var ListHostedZonesByNameRequest$: StaticStructureSchema = [3, n0, _LHZBNR,
   0,
@@ -1753,7 +2013,7 @@ export var ListHostedZonesByVPCResponse$: StaticStructureSchema = [3, n0, _LHZBV
 ];
 export var ListHostedZonesRequest$: StaticStructureSchema = [3, n0, _LHZR,
   0,
-  [_Ma, _MI, _DSI, _HZT],
+  [_Ma, _MI, _DSI, _HZTo],
   [[0, { [_hQ]: _mar }], [1, { [_hQ]: _max }], [0, { [_hQ]: _de }], [0, { [_hQ]: _ho }]]
 ];
 export var ListHostedZonesResponse$: StaticStructureSchema = [3, n0, _LHZRi,
@@ -1770,6 +2030,26 @@ export var ListQueryLoggingConfigsResponse$: StaticStructureSchema = [3, n0, _LQ
   0,
   [_QLCu, _NT],
   [[() => QueryLoggingConfigs, 0], 0], 1
+];
+export var ListResourceRecordSetChangesRequest$: StaticStructureSchema = [3, n0, _LRRSCR,
+  0,
+  [_HZI, _RN, _RTe, _SAu, _SBu, _SO, _MR, _NT],
+  [[0, 1], [0, { [_hQ]: _r }], [0, { [_hQ]: _re }], [0, { [_hQ]: _sub }], [0, { [_hQ]: _subm }], [0, { [_hQ]: _so }], [1, { [_hQ]: _ma }], [0, { [_hQ]: _n }]], 1
+];
+export var ListResourceRecordSetChangesResponse$: StaticStructureSchema = [3, n0, _LRRSCRi,
+  0,
+  [_RRSCe, _NT],
+  [[() => ResourceRecordSetChanges, 0], 0], 1
+];
+export var ListResourceRecordSetProtectionsRequest$: StaticStructureSchema = [3, n0, _LRRSPR,
+  0,
+  [_HZI, _SRN, _SRT, _MR, _NT],
+  [[0, 1], [0, { [_hQ]: _na }], [0, { [_hQ]: _t }], [1, { [_hQ]: _ma }], [0, { [_hQ]: _n }]], 1
+];
+export var ListResourceRecordSetProtectionsResponse$: StaticStructureSchema = [3, n0, _LRRSPRi,
+  0,
+  [_RRSP, _NT],
+  [[() => ResourceRecordSetProtections, 0], 0], 1
 ];
 export var ListResourceRecordSetsRequest$: StaticStructureSchema = [3, n0, _LRRSR,
   0,
@@ -1793,7 +2073,7 @@ export var ListReusableDelegationSetsResponse$: StaticStructureSchema = [3, n0, 
 ];
 export var ListTagsForResourceRequest$: StaticStructureSchema = [3, n0, _LTFRR,
   0,
-  [_RT, _RI],
+  [_RT, _RIe],
   [[0, 1], [0, 1]], 2
 ];
 export var ListTagsForResourceResponse$: StaticStructureSchema = [3, n0, _LTFRRi,
@@ -1876,6 +2156,11 @@ export var LocationSummary$: StaticStructureSchema = [3, n0, _LSo,
   [_LN],
   [0]
 ];
+export var ProtectionError$: StaticStructureSchema = [3, n0, _PE,
+  0,
+  [_RN, _RTe, _Cod, _M],
+  [0, 0, 0, 0], 4
+];
 export var QueryLoggingConfig$: StaticStructureSchema = [3, n0, _QLC,
   0,
   [_I, _HZI, _CWLLGA],
@@ -1888,12 +2173,32 @@ export var ResourceRecord$: StaticStructureSchema = [3, n0, _RR,
 ];
 export var ResourceRecordSet$: StaticStructureSchema = [3, n0, _RRS,
   0,
-  [_N, _T, _SI, _W, _R, _GL, _Fa, _MVA, _TTL, _RRe, _AT, _HCI, _TPII, _CRC, _GPL],
-  [0, 0, 0, 1, 0, () => GeoLocation$, 0, 2, 1, [() => ResourceRecords, 0], () => AliasTarget$, 0, 0, () => CidrRoutingConfig$, () => GeoProximityLocation$], 2
+  [_N, _T, _SI, _W, _R, _GL, _Fa, _MVA, _TTL, _RRe, _AT, _HCI, _TPII, _CRC, _GPL, _AZA],
+  [0, 0, 0, 1, 0, () => GeoLocation$, 0, 2, 1, [() => ResourceRecords, 0], () => AliasTarget$, 0, 0, () => CidrRoutingConfig$, () => GeoProximityLocation$, () => AZAffinity$], 2
+];
+export var ResourceRecordSetChange$: StaticStructureSchema = [3, n0, _RRSCes,
+  0,
+  [_CIh, _O, _SA, _A, _RRS, _SB, _RI],
+  [0, 0, 4, 0, [() => ResourceRecordSet$, 0], 0, 0], 5
+];
+export var ResourceRecordSetProtection$: StaticStructureSchema = [3, n0, _RRSPe,
+  0,
+  [_RN, _RTe, _C],
+  [0, 0, 0], 2
+];
+export var ResourceRecordSetProtectionConfig$: StaticStructureSchema = [3, n0, _RRSPC,
+  0,
+  [_RN, _RTe, _C],
+  [0, 0, 0], 2
+];
+export var ResourceRecordSetProtectionKey$: StaticStructureSchema = [3, n0, _RRSPK,
+  0,
+  [_RN, _RTe],
+  [0, 0], 2
 ];
 export var ResourceTagSet$: StaticStructureSchema = [3, n0, _RTS,
   0,
-  [_RT, _RI, _Ta],
+  [_RT, _RIe, _Ta],
   [0, 0, [() => TagList, 0]]
 ];
 export var ReusableDelegationSetLimit$: StaticStructureSchema = [3, n0, _RDSL,
@@ -1905,6 +2210,11 @@ export var StatusReport$: StaticStructureSchema = [3, n0, _SR,
   0,
   [_S, _CTh],
   [0, 4]
+];
+export var SubnetConfiguration$: StaticStructureSchema = [3, n0, _SCu,
+  0,
+  [_SIu, _AZI, _SGIL],
+  [0, 0, [() => SecurityGroupIdList, 0]], 3
 ];
 export var Tag$: StaticStructureSchema = [3, n0, _Tag,
   0,
@@ -1918,7 +2228,7 @@ export var TestDNSAnswerRequest$: StaticStructureSchema = [3, n0, _TDNSAR,
 ];
 export var TestDNSAnswerResponse$: StaticStructureSchema = [3, n0, _TDNSARe,
   0,
-  [_Nam, _RN, _RTe, _RD, _RC, _Pr],
+  [_Nam, _RN, _RTe, _RD, _RC, _Pro],
   [0, 0, 0, [() => RecordData, 0], 0, 0], 6
 ];
 export var TrafficPolicy$: StaticStructureSchema = [3, n0, _TP,
@@ -1938,8 +2248,8 @@ export var TrafficPolicySummary$: StaticStructureSchema = [3, n0, _TPSr,
 ];
 export var UpdateHealthCheckRequest$: StaticStructureSchema = [3, n0, _UHCR,
   0,
-  [_HCI, _HCV, _IPA, _Po, _RP, _FQDN, _SSe, _FT, _In, _Dis, _HT, _CHC, _ESNI, _Re, _AI, _IDHS, _RE],
-  [[0, 1], 1, 0, 1, 0, 0, 0, 1, 2, 2, 1, [() => ChildHealthCheckList, 0], 2, [() => HealthCheckRegionList, 0], () => AlarmIdentifier$, 0, [() => ResettableElementNameList, 0]], 1
+  [_HCI, _HCV, _IPA, _Po, _RP, _FQDN, _SSe, _FT, _In, _Dis, _HT, _CHC, _ESNI, _Re, _AI, _IDHS, _RE, _HCSI],
+  [[0, 1], 1, 0, 1, 0, 0, 0, 1, 2, 2, 1, [() => ChildHealthCheckList, 0], 2, [() => HealthCheckRegionList, 0], () => AlarmIdentifier$, 0, [() => ResettableElementNameList, 0], 0], 1
 ];
 export var UpdateHealthCheckResponse$: StaticStructureSchema = [3, n0, _UHCRp,
   0,
@@ -1954,14 +2264,24 @@ export var UpdateHostedZoneCommentRequest$: StaticStructureSchema = [3, n0, _UHZ
 export var UpdateHostedZoneCommentResponse$: StaticStructureSchema = [3, n0, _UHZCRp,
   0,
   [_HZ],
-  [() => HostedZone$], 1
+  [[() => HostedZone$, 0]], 1
 ];
 export var UpdateHostedZoneFeaturesRequest$: StaticStructureSchema = [3, n0, _UHZFR,
   0,
-  [_HZI, _EAR],
-  [[0, 1], 2], 1
+  [_HZI, _EAR, _EPDNSF, _CGh, _DR],
+  [[0, 1], 2, 2, [() => ChangeGuardrails, 0], 2], 1
 ];
 export var UpdateHostedZoneFeaturesResponse$: StaticStructureSchema = [3, n0, _UHZFRp,
+  0,
+  [],
+  []
+];
+export var UpdateHostedZoneTierRequest$: StaticStructureSchema = [3, n0, _UHZTR,
+  0,
+  [_HZI, _HZT, _DR],
+  [[0, 1], 0, 2], 2
+];
+export var UpdateHostedZoneTierResponse$: StaticStructureSchema = [3, n0, _UHZTRp,
   0,
   [],
   []
@@ -1991,6 +2311,14 @@ export var VPC$: StaticStructureSchema = [3, n0, _VPC,
   [_VPCR, _VPCI],
   [0, 0]
 ];
+var ChangeBatchSummaries: StaticListSchema = [1, n0, _CBSh,
+  0, [() => ChangeBatchSummary$,
+    { [_xN]: _CBS }]
+];
+var ChangeGuardrails: StaticListSchema = [1, n0, _CGh,
+  0, [() => ChangeGuardrail$,
+    { [_xN]: _CG }]
+];
 var Changes: StaticListSchema = [1, n0, _Cha,
   0, [() => Change$,
     { [_xN]: _Ch }]
@@ -2000,7 +2328,7 @@ var ChildHealthCheckList: StaticListSchema = [1, n0, _CHCL,
   0, [0,
     { [_xN]: _CHCh }]
 ];
-var CidrBlockSummaries: StaticListSchema = [1, n0, _CBSi,
+var CidrBlockSummaries: StaticListSchema = [1, n0, _CBSid,
   0, () => CidrBlockSummary$
 ];
 var CidrCollectionChanges: StaticListSchema = [1, n0, _CCCi,
@@ -2046,6 +2374,10 @@ var HealthChecks: StaticListSchema = [1, n0, _HCe,
   0, [() => HealthCheck$,
     { [_xN]: _HC }]
 ];
+var HealthCheckSources: StaticListSchema = [1, n0, _HCSe,
+  0, [() => HealthCheckSource$,
+    { [_xN]: _HCS }]
+];
 var HostedZones: StaticListSchema = [1, n0, _HZo,
   0, [() => HostedZone$,
     { [_xN]: _HZ }]
@@ -2059,6 +2391,10 @@ var KeySigningKeys: StaticListSchema = [1, n0, _KSKe,
 ];
 var LocationSummaries: StaticListSchema = [1, n0, _LSoc,
   0, () => LocationSummary$
+];
+var ProtectionErrors: StaticListSchema = [1, n0, _PEr,
+  0, [() => ProtectionError$,
+    { [_xN]: _PE }]
 ];
 var QueryLoggingConfigs: StaticListSchema = [1, n0, _QLCu,
   0, [() => QueryLoggingConfig$,
@@ -2076,6 +2412,22 @@ var ResourceRecords: StaticListSchema = [1, n0, _RRe,
   0, [() => ResourceRecord$,
     { [_xN]: _RR }]
 ];
+var ResourceRecordSetChanges: StaticListSchema = [1, n0, _RRSCe,
+  0, [() => ResourceRecordSetChange$,
+    { [_xN]: _RRSCes }]
+];
+var ResourceRecordSetProtectionConfigBatch: StaticListSchema = [1, n0, _RRSPCB,
+  0, [() => ResourceRecordSetProtectionConfig$,
+    { [_xN]: _RRSPC }]
+];
+var ResourceRecordSetProtectionKeyBatch: StaticListSchema = [1, n0, _RRSPKB,
+  0, [() => ResourceRecordSetProtectionKey$,
+    { [_xN]: _RRSPK }]
+];
+var ResourceRecordSetProtections: StaticListSchema = [1, n0, _RRSP,
+  0, [() => ResourceRecordSetProtection$,
+    { [_xN]: _RRSPe }]
+];
 var ResourceRecordSets: StaticListSchema = [1, n0, _RRSe,
   0, [() => ResourceRecordSet$,
     { [_xN]: _RRS }]
@@ -2083,6 +2435,14 @@ var ResourceRecordSets: StaticListSchema = [1, n0, _RRSe,
 var ResourceTagSetList: StaticListSchema = [1, n0, _RTSL,
   0, [() => ResourceTagSet$,
     { [_xN]: _RTS }]
+];
+var SecurityGroupIdList: StaticListSchema = [1, n0, _SGIL,
+  0, [0,
+    { [_xN]: _SGI }]
+];
+var SubnetConfigurationList: StaticListSchema = [1, n0, _SCL,
+  0, [() => SubnetConfiguration$,
+    { [_xN]: _SCu }]
 ];
 var TagKeyList: StaticListSchema = [1, n0, _TKL,
   0, [0,
@@ -2094,7 +2454,7 @@ var TagList: StaticListSchema = [1, n0, _TL,
 ];
 var TagResourceIdList: StaticListSchema = [1, n0, _TRIL,
   0, [0,
-    { [_xN]: _RI }]
+    { [_xN]: _RIe }]
 ];
 var TrafficPolicies: StaticListSchema = [1, n0, _TPr,
   0, [() => TrafficPolicy$,
@@ -2133,6 +2493,9 @@ export var CreateCidrCollection$: StaticOperationSchema = [9, n0, _CCCr,
 export var CreateHealthCheck$: StaticOperationSchema = [9, n0, _CHCr,
   { [_ht]: ["POST", "/2013-04-01/healthcheck", 201] }, () => CreateHealthCheckRequest$, () => CreateHealthCheckResponse$
 ];
+export var CreateHealthCheckSource$: StaticOperationSchema = [9, n0, _CHCS,
+  { [_ht]: ["POST", "/2013-04-01/healthchecksource", 201] }, () => CreateHealthCheckSourceRequest$, () => CreateHealthCheckSourceResponse$
+];
 export var CreateHostedZone$: StaticOperationSchema = [9, n0, _CHZ,
   { [_ht]: ["POST", "/2013-04-01/hostedzone", 201] }, () => CreateHostedZoneRequest$, () => CreateHostedZoneResponse$
 ];
@@ -2141,6 +2504,9 @@ export var CreateKeySigningKey$: StaticOperationSchema = [9, n0, _CKSK,
 ];
 export var CreateQueryLoggingConfig$: StaticOperationSchema = [9, n0, _CQLC,
   { [_ht]: ["POST", "/2013-04-01/queryloggingconfig", 201] }, () => CreateQueryLoggingConfigRequest$, () => CreateQueryLoggingConfigResponse$
+];
+export var CreateResourceRecordSetProtections$: StaticOperationSchema = [9, n0, _CRRSP,
+  { [_ht]: ["POST", "/2013-04-01/hostedzone/{HostedZoneId}/rrsetprotection", 200] }, () => CreateResourceRecordSetProtectionsRequest$, () => CreateResourceRecordSetProtectionsResponse$
 ];
 export var CreateReusableDelegationSet$: StaticOperationSchema = [9, n0, _CRDS,
   { [_ht]: ["POST", "/2013-04-01/delegationset", 201] }, () => CreateReusableDelegationSetRequest$, () => CreateReusableDelegationSetResponse$
@@ -2166,6 +2532,9 @@ export var DeleteCidrCollection$: StaticOperationSchema = [9, n0, _DCC,
 export var DeleteHealthCheck$: StaticOperationSchema = [9, n0, _DHC,
   { [_ht]: ["DELETE", "/2013-04-01/healthcheck/{HealthCheckId}", 200] }, () => DeleteHealthCheckRequest$, () => DeleteHealthCheckResponse$
 ];
+export var DeleteHealthCheckSource$: StaticOperationSchema = [9, n0, _DHCS,
+  { [_ht]: ["DELETE", "/2013-04-01/healthchecksource/{HealthCheckSourceId}", 200] }, () => DeleteHealthCheckSourceRequest$, () => DeleteHealthCheckSourceResponse$
+];
 export var DeleteHostedZone$: StaticOperationSchema = [9, n0, _DHZ,
   { [_ht]: ["DELETE", "/2013-04-01/hostedzone/{Id}", 200] }, () => DeleteHostedZoneRequest$, () => DeleteHostedZoneResponse$
 ];
@@ -2174,6 +2543,9 @@ export var DeleteKeySigningKey$: StaticOperationSchema = [9, n0, _DKSKe,
 ];
 export var DeleteQueryLoggingConfig$: StaticOperationSchema = [9, n0, _DQLC,
   { [_ht]: ["DELETE", "/2013-04-01/queryloggingconfig/{Id}", 200] }, () => DeleteQueryLoggingConfigRequest$, () => DeleteQueryLoggingConfigResponse$
+];
+export var DeleteResourceRecordSetProtections$: StaticOperationSchema = [9, n0, _DRRSP,
+  { [_ht]: ["POST", "/2013-04-01/hostedzone/{HostedZoneId}/rrsetprotection/delete", 200] }, () => DeleteResourceRecordSetProtectionsRequest$, () => DeleteResourceRecordSetProtectionsResponse$
 ];
 export var DeleteReusableDelegationSet$: StaticOperationSchema = [9, n0, _DRDS,
   { [_ht]: ["DELETE", "/2013-04-01/delegationset/{Id}", 200] }, () => DeleteReusableDelegationSetRequest$, () => DeleteReusableDelegationSetResponse$
@@ -2220,11 +2592,17 @@ export var GetHealthCheckCount$: StaticOperationSchema = [9, n0, _GHCC,
 export var GetHealthCheckLastFailureReason$: StaticOperationSchema = [9, n0, _GHCLFR,
   { [_ht]: ["GET", "/2013-04-01/healthcheck/{HealthCheckId}/lastfailurereason", 200] }, () => GetHealthCheckLastFailureReasonRequest$, () => GetHealthCheckLastFailureReasonResponse$
 ];
-export var GetHealthCheckStatus$: StaticOperationSchema = [9, n0, _GHCS,
+export var GetHealthCheckSource$: StaticOperationSchema = [9, n0, _GHCS,
+  { [_ht]: ["GET", "/2013-04-01/healthchecksource/{HealthCheckSourceId}", 200] }, () => GetHealthCheckSourceRequest$, () => GetHealthCheckSourceResponse$
+];
+export var GetHealthCheckStatus$: StaticOperationSchema = [9, n0, _GHCSe,
   { [_ht]: ["GET", "/2013-04-01/healthcheck/{HealthCheckId}/status", 200] }, () => GetHealthCheckStatusRequest$, () => GetHealthCheckStatusResponse$
 ];
 export var GetHostedZone$: StaticOperationSchema = [9, n0, _GHZ,
   { [_ht]: ["GET", "/2013-04-01/hostedzone/{Id}", 200] }, () => GetHostedZoneRequest$, () => GetHostedZoneResponse$
+];
+export var GetHostedZoneChangeBatch$: StaticOperationSchema = [9, n0, _GHZCB,
+  { [_ht]: ["GET", "/2013-04-01/hostedzone/{HostedZoneId}/changebatches/{ChangeId}", 200] }, () => GetHostedZoneChangeBatchRequest$, () => GetHostedZoneChangeBatchResponse$
 ];
 export var GetHostedZoneCount$: StaticOperationSchema = [9, n0, _GHZC,
   { [_ht]: ["GET", "/2013-04-01/hostedzonecount", 200] }, () => GetHostedZoneCountRequest$, () => GetHostedZoneCountResponse$
@@ -2265,6 +2643,15 @@ export var ListGeoLocations$: StaticOperationSchema = [9, n0, _LGL,
 export var ListHealthChecks$: StaticOperationSchema = [9, n0, _LHC,
   { [_ht]: ["GET", "/2013-04-01/healthcheck", 200] }, () => ListHealthChecksRequest$, () => ListHealthChecksResponse$
 ];
+export var ListHealthChecksBySource$: StaticOperationSchema = [9, n0, _LHCBS,
+  { [_ht]: ["GET", "/2013-04-01/healthchecks/source/{HealthCheckSourceId}", 200] }, () => ListHealthChecksBySourceRequest$, () => ListHealthChecksBySourceResponse$
+];
+export var ListHealthCheckSources$: StaticOperationSchema = [9, n0, _LHCS,
+  { [_ht]: ["GET", "/2013-04-01/healthchecksource", 200] }, () => ListHealthCheckSourcesRequest$, () => ListHealthCheckSourcesResponse$
+];
+export var ListHostedZoneChangeBatches$: StaticOperationSchema = [9, n0, _LHZCB,
+  { [_ht]: ["GET", "/2013-04-01/hostedzone/{HostedZoneId}/changebatches", 200] }, () => ListHostedZoneChangeBatchesRequest$, () => ListHostedZoneChangeBatchesResponse$
+];
 export var ListHostedZones$: StaticOperationSchema = [9, n0, _LHZ,
   { [_ht]: ["GET", "/2013-04-01/hostedzone", 200] }, () => ListHostedZonesRequest$, () => ListHostedZonesResponse$
 ];
@@ -2276,6 +2663,12 @@ export var ListHostedZonesByVPC$: StaticOperationSchema = [9, n0, _LHZBVPC,
 ];
 export var ListQueryLoggingConfigs$: StaticOperationSchema = [9, n0, _LQLC,
   { [_ht]: ["GET", "/2013-04-01/queryloggingconfig", 200] }, () => ListQueryLoggingConfigsRequest$, () => ListQueryLoggingConfigsResponse$
+];
+export var ListResourceRecordSetChanges$: StaticOperationSchema = [9, n0, _LRRSC,
+  { [_ht]: ["GET", "/2013-04-01/hostedzone/{HostedZoneId}/rrsetchanges", 200] }, () => ListResourceRecordSetChangesRequest$, () => ListResourceRecordSetChangesResponse$
+];
+export var ListResourceRecordSetProtections$: StaticOperationSchema = [9, n0, _LRRSP,
+  { [_ht]: ["GET", "/2013-04-01/hostedzone/{HostedZoneId}/rrsetprotection", 200] }, () => ListResourceRecordSetProtectionsRequest$, () => ListResourceRecordSetProtectionsResponse$
 ];
 export var ListResourceRecordSets$: StaticOperationSchema = [9, n0, _LRRS,
   { [_ht]: ["GET", "/2013-04-01/hostedzone/{HostedZoneId}/rrset", 200] }, () => ListResourceRecordSetsRequest$, () => ListResourceRecordSetsResponse$
@@ -2318,6 +2711,9 @@ export var UpdateHostedZoneComment$: StaticOperationSchema = [9, n0, _UHZC,
 ];
 export var UpdateHostedZoneFeatures$: StaticOperationSchema = [9, n0, _UHZF,
   { [_ht]: ["POST", "/2013-04-01/hostedzone/{HostedZoneId}/features", 200] }, () => UpdateHostedZoneFeaturesRequest$, () => UpdateHostedZoneFeaturesResponse$
+];
+export var UpdateHostedZoneTier$: StaticOperationSchema = [9, n0, _UHZT,
+  { [_ht]: ["POST", "/2013-04-01/hostedzone/{HostedZoneId}/tier", 200] }, () => UpdateHostedZoneTierRequest$, () => UpdateHostedZoneTierResponse$
 ];
 export var UpdateTrafficPolicyComment$: StaticOperationSchema = [9, n0, _UTPC,
   { [_ht]: ["POST", "/2013-04-01/trafficpolicy/{Id}/{Version}", 200] }, () => UpdateTrafficPolicyCommentRequest$, () => UpdateTrafficPolicyCommentResponse$

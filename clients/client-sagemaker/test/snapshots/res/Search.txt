@@ -1707,7 +1707,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   "UsedByCurrentEndpoint": 0
                 }
               ]
-            }
+            },
+            "AcceleratorPartitionLayouts": [
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           },
           {
             "VariantName": "__VariantName__",
@@ -1816,7 +1839,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   "UsedByCurrentEndpoint": 0
                 }
               ]
-            }
+            },
+            "AcceleratorPartitionLayouts": [
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           },
           {
             "VariantName": "__VariantName__",
@@ -1925,7 +1971,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   "UsedByCurrentEndpoint": 0
                 }
               ]
-            }
+            },
+            "AcceleratorPartitionLayouts": [
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           }
         ],
         "DataCaptureConfig": {
@@ -2735,7 +2804,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   "UsedByCurrentEndpoint": 0
                 }
               ]
-            }
+            },
+            "AcceleratorPartitionLayouts": [
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           },
           {
             "VariantName": "__VariantName__",
@@ -2844,7 +2936,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   "UsedByCurrentEndpoint": 0
                 }
               ]
-            }
+            },
+            "AcceleratorPartitionLayouts": [
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           },
           {
             "VariantName": "__VariantName__",
@@ -2953,7 +3068,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   "UsedByCurrentEndpoint": 0
                 }
               ]
-            }
+            },
+            "AcceleratorPartitionLayouts": [
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -4773,7 +4911,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         },
         "LastExecutedPipelineExecutionArn": "__LastExecutedPipelineExecutionArn__",
         "LastExecutedPipelineExecutionDisplayName": "__LastExecutedPipelineExecutionDisplayName__",
-        "LastExecutedPipelineExecutionStatus": "__LastExecutedPipelineExecutionStatus__"
+        "LastExecutedPipelineExecutionStatus": "__LastExecutedPipelineExecutionStatus__",
+        "PipelineVersionAliases": [
+          "__member__",
+          "__member__",
+          "__member__"
+        ]
       },
       "FeatureGroup": {
         "FeatureGroupArn": "__FeatureGroupArn__",
@@ -5033,6 +5176,17 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             "PrincipalId": "__PrincipalId__",
             "SourceIdentity": "__SourceIdentity__"
           }
+        },
+        "ProjectType": "__ProjectType__",
+        "ProjectConfigDetails": {
+          "RepositoryConfig": {
+            "CodeCommitConfig": {
+              "RepositoryName": "__RepositoryName__"
+            }
+          },
+          "RepositoryUrl": "__RepositoryUrl__",
+          "LeaderboardArn": "__LeaderboardArn__",
+          "StatusMessage": "__StatusMessage__"
         }
       },
       "HyperParameterTuningJob": {
@@ -8358,6 +8512,26 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         ],
         "FailureReason": "__FailureReason__",
         "LastModifiedTime": 946702799.999,
+        "CreatedBy": {
+          "UserProfileArn": "__UserProfileArn__",
+          "UserProfileName": "__UserProfileName__",
+          "DomainId": "__DomainId__",
+          "IamIdentity": {
+            "Arn": "__Arn__",
+            "PrincipalId": "__PrincipalId__",
+            "SourceIdentity": "__SourceIdentity__"
+          }
+        },
+        "LastModifiedBy": {
+          "UserProfileArn": "__UserProfileArn__",
+          "UserProfileName": "__UserProfileName__",
+          "DomainId": "__DomainId__",
+          "IamIdentity": {
+            "Arn": "__Arn__",
+            "PrincipalId": "__PrincipalId__",
+            "SourceIdentity": "__SourceIdentity__"
+          }
+        },
         "Tags": [
           {
             "Key": "__Key__",
@@ -10052,7 +10226,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   "UsedByCurrentEndpoint": 0
                 }
               ]
-            }
+            },
+            "AcceleratorPartitionLayouts": [
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           },
           {
             "VariantName": "__VariantName__",
@@ -10161,7 +10358,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   "UsedByCurrentEndpoint": 0
                 }
               ]
-            }
+            },
+            "AcceleratorPartitionLayouts": [
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           },
           {
             "VariantName": "__VariantName__",
@@ -10270,7 +10490,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   "UsedByCurrentEndpoint": 0
                 }
               ]
-            }
+            },
+            "AcceleratorPartitionLayouts": [
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           }
         ],
         "DataCaptureConfig": {
@@ -11080,7 +11323,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   "UsedByCurrentEndpoint": 0
                 }
               ]
-            }
+            },
+            "AcceleratorPartitionLayouts": [
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           },
           {
             "VariantName": "__VariantName__",
@@ -11189,7 +11455,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   "UsedByCurrentEndpoint": 0
                 }
               ]
-            }
+            },
+            "AcceleratorPartitionLayouts": [
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           },
           {
             "VariantName": "__VariantName__",
@@ -11298,7 +11587,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   "UsedByCurrentEndpoint": 0
                 }
               ]
-            }
+            },
+            "AcceleratorPartitionLayouts": [
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -13118,7 +13430,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         },
         "LastExecutedPipelineExecutionArn": "__LastExecutedPipelineExecutionArn__",
         "LastExecutedPipelineExecutionDisplayName": "__LastExecutedPipelineExecutionDisplayName__",
-        "LastExecutedPipelineExecutionStatus": "__LastExecutedPipelineExecutionStatus__"
+        "LastExecutedPipelineExecutionStatus": "__LastExecutedPipelineExecutionStatus__",
+        "PipelineVersionAliases": [
+          "__member__",
+          "__member__",
+          "__member__"
+        ]
       },
       "FeatureGroup": {
         "FeatureGroupArn": "__FeatureGroupArn__",
@@ -13378,6 +13695,17 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             "PrincipalId": "__PrincipalId__",
             "SourceIdentity": "__SourceIdentity__"
           }
+        },
+        "ProjectType": "__ProjectType__",
+        "ProjectConfigDetails": {
+          "RepositoryConfig": {
+            "CodeCommitConfig": {
+              "RepositoryName": "__RepositoryName__"
+            }
+          },
+          "RepositoryUrl": "__RepositoryUrl__",
+          "LeaderboardArn": "__LeaderboardArn__",
+          "StatusMessage": "__StatusMessage__"
         }
       },
       "HyperParameterTuningJob": {
@@ -16703,6 +17031,26 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         ],
         "FailureReason": "__FailureReason__",
         "LastModifiedTime": 946702799.999,
+        "CreatedBy": {
+          "UserProfileArn": "__UserProfileArn__",
+          "UserProfileName": "__UserProfileName__",
+          "DomainId": "__DomainId__",
+          "IamIdentity": {
+            "Arn": "__Arn__",
+            "PrincipalId": "__PrincipalId__",
+            "SourceIdentity": "__SourceIdentity__"
+          }
+        },
+        "LastModifiedBy": {
+          "UserProfileArn": "__UserProfileArn__",
+          "UserProfileName": "__UserProfileName__",
+          "DomainId": "__DomainId__",
+          "IamIdentity": {
+            "Arn": "__Arn__",
+            "PrincipalId": "__PrincipalId__",
+            "SourceIdentity": "__SourceIdentity__"
+          }
+        },
         "Tags": [
           {
             "Key": "__Key__",
@@ -18397,7 +18745,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   "UsedByCurrentEndpoint": 0
                 }
               ]
-            }
+            },
+            "AcceleratorPartitionLayouts": [
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           },
           {
             "VariantName": "__VariantName__",
@@ -18506,7 +18877,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   "UsedByCurrentEndpoint": 0
                 }
               ]
-            }
+            },
+            "AcceleratorPartitionLayouts": [
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           },
           {
             "VariantName": "__VariantName__",
@@ -18615,7 +19009,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   "UsedByCurrentEndpoint": 0
                 }
               ]
-            }
+            },
+            "AcceleratorPartitionLayouts": [
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           }
         ],
         "DataCaptureConfig": {
@@ -19425,7 +19842,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   "UsedByCurrentEndpoint": 0
                 }
               ]
-            }
+            },
+            "AcceleratorPartitionLayouts": [
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           },
           {
             "VariantName": "__VariantName__",
@@ -19534,7 +19974,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   "UsedByCurrentEndpoint": 0
                 }
               ]
-            }
+            },
+            "AcceleratorPartitionLayouts": [
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           },
           {
             "VariantName": "__VariantName__",
@@ -19643,7 +20106,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   "UsedByCurrentEndpoint": 0
                 }
               ]
-            }
+            },
+            "AcceleratorPartitionLayouts": [
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                "AcceleratorPartitionTypes": [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -21463,7 +21949,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         },
         "LastExecutedPipelineExecutionArn": "__LastExecutedPipelineExecutionArn__",
         "LastExecutedPipelineExecutionDisplayName": "__LastExecutedPipelineExecutionDisplayName__",
-        "LastExecutedPipelineExecutionStatus": "__LastExecutedPipelineExecutionStatus__"
+        "LastExecutedPipelineExecutionStatus": "__LastExecutedPipelineExecutionStatus__",
+        "PipelineVersionAliases": [
+          "__member__",
+          "__member__",
+          "__member__"
+        ]
       },
       "FeatureGroup": {
         "FeatureGroupArn": "__FeatureGroupArn__",
@@ -21723,6 +22214,17 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             "PrincipalId": "__PrincipalId__",
             "SourceIdentity": "__SourceIdentity__"
           }
+        },
+        "ProjectType": "__ProjectType__",
+        "ProjectConfigDetails": {
+          "RepositoryConfig": {
+            "CodeCommitConfig": {
+              "RepositoryName": "__RepositoryName__"
+            }
+          },
+          "RepositoryUrl": "__RepositoryUrl__",
+          "LeaderboardArn": "__LeaderboardArn__",
+          "StatusMessage": "__StatusMessage__"
         }
       },
       "HyperParameterTuningJob": {
@@ -25048,6 +25550,26 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         ],
         "FailureReason": "__FailureReason__",
         "LastModifiedTime": 946702799.999,
+        "CreatedBy": {
+          "UserProfileArn": "__UserProfileArn__",
+          "UserProfileName": "__UserProfileName__",
+          "DomainId": "__DomainId__",
+          "IamIdentity": {
+            "Arn": "__Arn__",
+            "PrincipalId": "__PrincipalId__",
+            "SourceIdentity": "__SourceIdentity__"
+          }
+        },
+        "LastModifiedBy": {
+          "UserProfileArn": "__UserProfileArn__",
+          "UserProfileName": "__UserProfileName__",
+          "DomainId": "__DomainId__",
+          "IamIdentity": {
+            "Arn": "__Arn__",
+            "PrincipalId": "__PrincipalId__",
+            "SourceIdentity": "__SourceIdentity__"
+          }
+        },
         "Tags": [
           {
             "Key": "__Key__",
@@ -26754,7 +27276,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   UsedByCurrentEndpoint: (number) 0
                 }
               ]
-            }
+            },
+            AcceleratorPartitionLayouts: [
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           },
           {
             VariantName: "__VariantName__",
@@ -26863,7 +27408,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   UsedByCurrentEndpoint: (number) 0
                 }
               ]
-            }
+            },
+            AcceleratorPartitionLayouts: [
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           },
           {
             VariantName: "__VariantName__",
@@ -26972,7 +27540,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   UsedByCurrentEndpoint: (number) 0
                 }
               ]
-            }
+            },
+            AcceleratorPartitionLayouts: [
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           }
         ],
         DataCaptureConfig: {
@@ -27782,7 +28373,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   UsedByCurrentEndpoint: (number) 0
                 }
               ]
-            }
+            },
+            AcceleratorPartitionLayouts: [
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           },
           {
             VariantName: "__VariantName__",
@@ -27891,7 +28505,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   UsedByCurrentEndpoint: (number) 0
                 }
               ]
-            }
+            },
+            AcceleratorPartitionLayouts: [
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           },
           {
             VariantName: "__VariantName__",
@@ -28000,7 +28637,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   UsedByCurrentEndpoint: (number) 0
                 }
               ]
-            }
+            },
+            AcceleratorPartitionLayouts: [
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -29820,7 +30480,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         },
         LastExecutedPipelineExecutionArn: "__LastExecutedPipelineExecutionArn__",
         LastExecutedPipelineExecutionDisplayName: "__LastExecutedPipelineExecutionDisplayName__",
-        LastExecutedPipelineExecutionStatus: "__LastExecutedPipelineExecutionStatus__"
+        LastExecutedPipelineExecutionStatus: "__LastExecutedPipelineExecutionStatus__",
+        PipelineVersionAliases: [
+          "__member__",
+          "__member__",
+          "__member__"
+        ]
       },
       FeatureGroup: {
         FeatureGroupArn: "__FeatureGroupArn__",
@@ -30080,6 +30745,17 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             PrincipalId: "__PrincipalId__",
             SourceIdentity: "__SourceIdentity__"
           }
+        },
+        ProjectType: "__ProjectType__",
+        ProjectConfigDetails: {
+          RepositoryConfig: {
+            CodeCommitConfig: {
+              RepositoryName: "__RepositoryName__"
+            }
+          },
+          RepositoryUrl: "__RepositoryUrl__",
+          LeaderboardArn: "__LeaderboardArn__",
+          StatusMessage: "__StatusMessage__"
         }
       },
       HyperParameterTuningJob: {
@@ -33405,6 +34081,26 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         ],
         FailureReason: "__FailureReason__",
         LastModifiedTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+        CreatedBy: {
+          UserProfileArn: "__UserProfileArn__",
+          UserProfileName: "__UserProfileName__",
+          DomainId: "__DomainId__",
+          IamIdentity: {
+            Arn: "__Arn__",
+            PrincipalId: "__PrincipalId__",
+            SourceIdentity: "__SourceIdentity__"
+          }
+        },
+        LastModifiedBy: {
+          UserProfileArn: "__UserProfileArn__",
+          UserProfileName: "__UserProfileName__",
+          DomainId: "__DomainId__",
+          IamIdentity: {
+            Arn: "__Arn__",
+            PrincipalId: "__PrincipalId__",
+            SourceIdentity: "__SourceIdentity__"
+          }
+        },
         Tags: [
           {
             Key: "__Key__",
@@ -35099,7 +35795,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   UsedByCurrentEndpoint: (number) 0
                 }
               ]
-            }
+            },
+            AcceleratorPartitionLayouts: [
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           },
           {
             VariantName: "__VariantName__",
@@ -35208,7 +35927,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   UsedByCurrentEndpoint: (number) 0
                 }
               ]
-            }
+            },
+            AcceleratorPartitionLayouts: [
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           },
           {
             VariantName: "__VariantName__",
@@ -35317,7 +36059,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   UsedByCurrentEndpoint: (number) 0
                 }
               ]
-            }
+            },
+            AcceleratorPartitionLayouts: [
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           }
         ],
         DataCaptureConfig: {
@@ -36127,7 +36892,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   UsedByCurrentEndpoint: (number) 0
                 }
               ]
-            }
+            },
+            AcceleratorPartitionLayouts: [
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           },
           {
             VariantName: "__VariantName__",
@@ -36236,7 +37024,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   UsedByCurrentEndpoint: (number) 0
                 }
               ]
-            }
+            },
+            AcceleratorPartitionLayouts: [
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           },
           {
             VariantName: "__VariantName__",
@@ -36345,7 +37156,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   UsedByCurrentEndpoint: (number) 0
                 }
               ]
-            }
+            },
+            AcceleratorPartitionLayouts: [
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -38165,7 +38999,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         },
         LastExecutedPipelineExecutionArn: "__LastExecutedPipelineExecutionArn__",
         LastExecutedPipelineExecutionDisplayName: "__LastExecutedPipelineExecutionDisplayName__",
-        LastExecutedPipelineExecutionStatus: "__LastExecutedPipelineExecutionStatus__"
+        LastExecutedPipelineExecutionStatus: "__LastExecutedPipelineExecutionStatus__",
+        PipelineVersionAliases: [
+          "__member__",
+          "__member__",
+          "__member__"
+        ]
       },
       FeatureGroup: {
         FeatureGroupArn: "__FeatureGroupArn__",
@@ -38425,6 +39264,17 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             PrincipalId: "__PrincipalId__",
             SourceIdentity: "__SourceIdentity__"
           }
+        },
+        ProjectType: "__ProjectType__",
+        ProjectConfigDetails: {
+          RepositoryConfig: {
+            CodeCommitConfig: {
+              RepositoryName: "__RepositoryName__"
+            }
+          },
+          RepositoryUrl: "__RepositoryUrl__",
+          LeaderboardArn: "__LeaderboardArn__",
+          StatusMessage: "__StatusMessage__"
         }
       },
       HyperParameterTuningJob: {
@@ -41750,6 +42600,26 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         ],
         FailureReason: "__FailureReason__",
         LastModifiedTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+        CreatedBy: {
+          UserProfileArn: "__UserProfileArn__",
+          UserProfileName: "__UserProfileName__",
+          DomainId: "__DomainId__",
+          IamIdentity: {
+            Arn: "__Arn__",
+            PrincipalId: "__PrincipalId__",
+            SourceIdentity: "__SourceIdentity__"
+          }
+        },
+        LastModifiedBy: {
+          UserProfileArn: "__UserProfileArn__",
+          UserProfileName: "__UserProfileName__",
+          DomainId: "__DomainId__",
+          IamIdentity: {
+            Arn: "__Arn__",
+            PrincipalId: "__PrincipalId__",
+            SourceIdentity: "__SourceIdentity__"
+          }
+        },
         Tags: [
           {
             Key: "__Key__",
@@ -43444,7 +44314,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   UsedByCurrentEndpoint: (number) 0
                 }
               ]
-            }
+            },
+            AcceleratorPartitionLayouts: [
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           },
           {
             VariantName: "__VariantName__",
@@ -43553,7 +44446,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   UsedByCurrentEndpoint: (number) 0
                 }
               ]
-            }
+            },
+            AcceleratorPartitionLayouts: [
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           },
           {
             VariantName: "__VariantName__",
@@ -43662,7 +44578,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   UsedByCurrentEndpoint: (number) 0
                 }
               ]
-            }
+            },
+            AcceleratorPartitionLayouts: [
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           }
         ],
         DataCaptureConfig: {
@@ -44472,7 +45411,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   UsedByCurrentEndpoint: (number) 0
                 }
               ]
-            }
+            },
+            AcceleratorPartitionLayouts: [
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           },
           {
             VariantName: "__VariantName__",
@@ -44581,7 +45543,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   UsedByCurrentEndpoint: (number) 0
                 }
               ]
-            }
+            },
+            AcceleratorPartitionLayouts: [
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           },
           {
             VariantName: "__VariantName__",
@@ -44690,7 +45675,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                   UsedByCurrentEndpoint: (number) 0
                 }
               ]
-            }
+            },
+            AcceleratorPartitionLayouts: [
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              },
+              {
+                AcceleratorPartitionTypes: [
+                  "__member__",
+                  "__member__",
+                  "__member__"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -46510,7 +47518,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         },
         LastExecutedPipelineExecutionArn: "__LastExecutedPipelineExecutionArn__",
         LastExecutedPipelineExecutionDisplayName: "__LastExecutedPipelineExecutionDisplayName__",
-        LastExecutedPipelineExecutionStatus: "__LastExecutedPipelineExecutionStatus__"
+        LastExecutedPipelineExecutionStatus: "__LastExecutedPipelineExecutionStatus__",
+        PipelineVersionAliases: [
+          "__member__",
+          "__member__",
+          "__member__"
+        ]
       },
       FeatureGroup: {
         FeatureGroupArn: "__FeatureGroupArn__",
@@ -46770,6 +47783,17 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             PrincipalId: "__PrincipalId__",
             SourceIdentity: "__SourceIdentity__"
           }
+        },
+        ProjectType: "__ProjectType__",
+        ProjectConfigDetails: {
+          RepositoryConfig: {
+            CodeCommitConfig: {
+              RepositoryName: "__RepositoryName__"
+            }
+          },
+          RepositoryUrl: "__RepositoryUrl__",
+          LeaderboardArn: "__LeaderboardArn__",
+          StatusMessage: "__StatusMessage__"
         }
       },
       HyperParameterTuningJob: {
@@ -50095,6 +51119,26 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         ],
         FailureReason: "__FailureReason__",
         LastModifiedTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+        CreatedBy: {
+          UserProfileArn: "__UserProfileArn__",
+          UserProfileName: "__UserProfileName__",
+          DomainId: "__DomainId__",
+          IamIdentity: {
+            Arn: "__Arn__",
+            PrincipalId: "__PrincipalId__",
+            SourceIdentity: "__SourceIdentity__"
+          }
+        },
+        LastModifiedBy: {
+          UserProfileArn: "__UserProfileArn__",
+          UserProfileName: "__UserProfileName__",
+          DomainId: "__DomainId__",
+          IamIdentity: {
+            Arn: "__Arn__",
+            PrincipalId: "__PrincipalId__",
+            SourceIdentity: "__SourceIdentity__"
+          }
+        },
         Tags: [
           {
             Key: "__Key__",

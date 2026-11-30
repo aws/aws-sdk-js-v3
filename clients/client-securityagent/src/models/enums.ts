@@ -452,6 +452,10 @@ export const ErrorCode = {
    */
   INTERNAL_ERROR: "INTERNAL_ERROR",
   /**
+   * <p>Pentest job was paused by the user.</p>
+   */
+  PAUSED_BY_USER: "PAUSED_BY_USER",
+  /**
    * <p>Pentest job was stopped by the user.</p>
    */
   STOPPED_BY_USER: "STOPPED_BY_USER",
@@ -522,6 +526,14 @@ export const JobStatus = {
    * <p>Pentest job is currently running.</p>
    */
   IN_PROGRESS: "IN_PROGRESS",
+  /**
+   * <p>Pentest job is paused. A paused job can be resumed from its last saved checkpoint within 7 days of the job's creation.</p>
+   */
+  PAUSED: "PAUSED",
+  /**
+   * <p>Pentest job is being paused.</p>
+   */
+  PAUSING: "PAUSING",
   /**
    * <p>Pentest job was stopped by the user.</p>
    */
@@ -639,6 +651,22 @@ export const CodeRemediationTaskStatus = {
  * @public
  */
 export type CodeRemediationTaskStatus = (typeof CodeRemediationTaskStatus)[keyof typeof CodeRemediationTaskStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const CodeRemediationJobStatus = {
+  COMPLETED: "COMPLETED",
+  FAILED: "FAILED",
+  IN_PROGRESS: "IN_PROGRESS",
+  NO_CHANGE_REQUIRED: "NO_CHANGE_REQUIRED",
+  UNKNOWN: "UNKNOWN",
+} as const;
+/**
+ * @public
+ */
+export type CodeRemediationJobStatus = (typeof CodeRemediationJobStatus)[keyof typeof CodeRemediationJobStatus];
 
 /**
  * @public
@@ -867,6 +895,10 @@ export type UserRole = (typeof UserRole)[keyof typeof UserRole];
  */
 export const MembershipType = {
   /**
+   * <p>IAM Identity Center group member. All members of the group have access to the agent space.</p>
+   */
+  GROUP: "GROUP",
+  /**
    * <p>Human user member.</p>
    */
   USER: "USER",
@@ -1049,6 +1081,10 @@ export const MembershipTypeFilter = {
    * <p>Show all member types.</p>
    */
   ALL: "ALL",
+  /**
+   * <p>Show only group members.</p>
+   */
+  GROUP: "GROUP",
   /**
    * <p>Show only user members.</p>
    */

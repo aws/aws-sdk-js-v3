@@ -16,7 +16,7 @@ export const command = makeBuilder<SigninClientResolvedConfig, ServiceInputTypes
  * @internal
  */
 export const _ep0: EndpointParameterInstructions = {
-  IsControlPlane: { type: "staticContextParams", value: false },
+  IsControlPlane: { type: "staticContextParams", value: true },
 };
 
 /**
@@ -30,7 +30,7 @@ export const _ep1: EndpointParameterInstructions = {
  * @internal
  */
 export const _ep2: EndpointParameterInstructions = {
-  IsControlPlane: { type: "staticContextParams", value: true },
+  IsControlPlane: { type: "staticContextParams", value: false },
 };
 
 /**

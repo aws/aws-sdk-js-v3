@@ -148,6 +148,21 @@ export type ListingStatus = (typeof ListingStatus)[keyof typeof ListingStatus];
  * @public
  * @enum
  */
+export const AssetOwnershipTransferStatus = {
+  FAILED: "FAILED",
+  IN_PROGRESS: "IN_PROGRESS",
+  SUCCEEDED: "SUCCEEDED",
+} as const;
+/**
+ * @public
+ */
+export type AssetOwnershipTransferStatus =
+  (typeof AssetOwnershipTransferStatus)[keyof typeof AssetOwnershipTransferStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const FilterStatus = {
   INVALID: "INVALID",
   VALID: "VALID",
@@ -346,6 +361,14 @@ export const GlueConnectionType = {
   SQLSERVER: "SQLSERVER",
   TERADATA: "TERADATA",
   VERTICA: "VERTICA",
+  /**
+   * <p>A Workday Data Connect (Iceberg REST) catalog connection type.</p>
+   */
+  WORKDAYICEBERGRESTCATALOG: "WORKDAYICEBERGRESTCATALOG",
+  /**
+   * <p>A Workday Live Data Query connection type.</p>
+   */
+  WORKDAYLDQ: "WORKDAYLDQ",
 } as const;
 /**
  * @public
@@ -528,6 +551,14 @@ export const ConnectionType = {
   TERADATA: "TERADATA",
   VERTICA: "VERTICA",
   VPC: "VPC",
+  /**
+   * <p>A Workday Data Connect (Iceberg REST) catalog connection type.</p>
+   */
+  WORKDAYICEBERGRESTCATALOG: "WORKDAYICEBERGRESTCATALOG",
+  /**
+   * <p>A Workday Live Data Query connection type.</p>
+   */
+  WORKDAYLDQ: "WORKDAYLDQ",
   WORKFLOWS_MWAA: "WORKFLOWS_MWAA",
 } as const;
 /**
@@ -1763,3 +1794,15 @@ export const UserSearchType = {
  * @public
  */
 export type UserSearchType = (typeof UserSearchType)[keyof typeof UserSearchType];
+
+/**
+ * @public
+ * @enum
+ */
+export const ProjectProfileAction = {
+  DISASSOCIATE: "DISASSOCIATE",
+} as const;
+/**
+ * @public
+ */
+export type ProjectProfileAction = (typeof ProjectProfileAction)[keyof typeof ProjectProfileAction];

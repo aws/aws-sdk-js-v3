@@ -67,6 +67,10 @@ import {
   CreateLegalHoldCommand,
   CreateLegalHoldInput$,
   CreateLegalHoldOutput$,
+  CreateLocalBackupVault$,
+  CreateLocalBackupVaultCommand,
+  CreateLocalBackupVaultInput$,
+  CreateLocalBackupVaultOutput$,
   CreateLogicallyAirGappedBackupVault$,
   CreateLogicallyAirGappedBackupVaultCommand,
   CreateLogicallyAirGappedBackupVaultInput$,
@@ -414,6 +418,7 @@ import {
   ListTieringConfigurationsCommand,
   ListTieringConfigurationsInput$,
   ListTieringConfigurationsOutput$,
+  LocalBackupConfiguration$,
   MalwareScanner,
   MissingParameterValueException,
   MissingParameterValueException$,
@@ -476,6 +481,7 @@ import {
   ReportJob$,
   ReportPlan$,
   ReportSetting$,
+  ReportsInS3Configuration$,
   ResourceNotFoundException,
   ResourceNotFoundException$,
   ResourceSelection$,
@@ -615,6 +621,8 @@ assert(typeof CreateFrameworkCommand === "function");
 assert(typeof CreateFramework$ === "object");
 assert(typeof CreateLegalHoldCommand === "function");
 assert(typeof CreateLegalHold$ === "object");
+assert(typeof CreateLocalBackupVaultCommand === "function");
+assert(typeof CreateLocalBackupVault$ === "object");
 assert(typeof CreateLogicallyAirGappedBackupVaultCommand === "function");
 assert(typeof CreateLogicallyAirGappedBackupVault$ === "object");
 assert(typeof CreateReportPlanCommand === "function");
@@ -867,6 +875,8 @@ assert(typeof CreateFrameworkInput$ === "object");
 assert(typeof CreateFrameworkOutput$ === "object");
 assert(typeof CreateLegalHoldInput$ === "object");
 assert(typeof CreateLegalHoldOutput$ === "object");
+assert(typeof CreateLocalBackupVaultInput$ === "object");
+assert(typeof CreateLocalBackupVaultOutput$ === "object");
 assert(typeof CreateLogicallyAirGappedBackupVaultInput$ === "object");
 assert(typeof CreateLogicallyAirGappedBackupVaultOutput$ === "object");
 assert(typeof CreateReportPlanInput$ === "object");
@@ -1031,6 +1041,7 @@ assert(typeof ListTagsInput$ === "object");
 assert(typeof ListTagsOutput$ === "object");
 assert(typeof ListTieringConfigurationsInput$ === "object");
 assert(typeof ListTieringConfigurationsOutput$ === "object");
+assert(typeof LocalBackupConfiguration$ === "object");
 assert(typeof ProtectedResource$ === "object");
 assert(typeof ProtectedResourceConditions$ === "object");
 assert(typeof PutBackupVaultAccessPolicyInput$ === "object");
@@ -1047,6 +1058,7 @@ assert(typeof ReportDestination$ === "object");
 assert(typeof ReportJob$ === "object");
 assert(typeof ReportPlan$ === "object");
 assert(typeof ReportSetting$ === "object");
+assert(typeof ReportsInS3Configuration$ === "object");
 assert(typeof ResourceSelection$ === "object");
 assert(typeof RestoreAccessBackupVaultListMember$ === "object");
 assert(typeof RestoreJobCreator$ === "object");

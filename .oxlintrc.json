@@ -22,6 +22,7 @@
     "unicorn/no-useless-spread": "off",
     "unicorn/no-useless-fallback-in-spread": "off",
     "unicorn/prefer-node-protocol": "error",
+    "curly": ["error", "all"],
     "no-restricted-imports": [
       "error",
       {
@@ -154,6 +155,12 @@
   },
   "overrides": [
     {
+      "files": ["clients/**", "private/**"],
+      "rules": {
+        "curly": "off"
+      }
+    },
+    {
       "files": ["clients/*/src/**/*.ts"],
       "rules": {
         "@typescript-eslint/consistent-type-imports": "off",
@@ -170,12 +177,6 @@
       "files": ["clients/client-s3-control/src/S3ControlClient.ts"],
       "rules": {
         "unicorn/prefer-node-protocol": "off"
-      }
-    },
-    {
-      "files": ["clients/client-s3/src/S3Client.ts"],
-      "rules": {
-        "no-useless-rename": "off"
       }
     }
   ],

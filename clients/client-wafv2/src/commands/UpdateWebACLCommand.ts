@@ -41,7 +41,7 @@ export interface UpdateWebACLCommandOutput extends UpdateWebACLResponse, __Metad
  *                </li>
  *             </ol>
  *          </note>
- *          <p> A web ACL defines a collection of rules to use to inspect and control web requests. Each rule has a statement that defines what to look for in web requests and an action that WAF applies to requests that match the statement. In the web ACL, you assign a default action to take (allow, block) for any request that does not match any of the rules. The rules in a web ACL can be a combination of the types <a>Rule</a>, <a>RuleGroup</a>, and managed rule group. You can associate a web ACL with one or more Amazon Web Services resources to protect. The resource types include Amazon CloudFront distribution, Amazon API Gateway REST API, Application Load Balancer, AppSync GraphQL API, Amazon Cognito user pool, App Runner service, Amplify application, Amazon Web Services Verified Access instance, and Amazon Bedrock AgentCore Gateway.  </p>
+ *          <p> A web ACL defines a collection of rules to use to inspect and control web requests. Each rule has a statement that defines what to look for in web requests and an action that WAF applies to requests that match the statement. In the web ACL, you assign a default action to take (allow, block) for any request that does not match any of the rules. The rules in a web ACL can be a combination of the types <a>Rule</a>, <a>RuleGroup</a>, and managed rule group. You can associate a web ACL with one or more Amazon Web Services resources to protect. The resource types include Amazon CloudFront distribution, Amazon API Gateway REST API, Application Load Balancer, Elastic Load Balancing for Envoy proxy, AppSync GraphQL API, Amazon Cognito user pool, App Runner service, Amplify application, Amazon Web Services Verified Access instance, and Amazon Bedrock AgentCore Gateway.  </p>
  *          <p>
  *             <b>Temporary inconsistencies during updates</b>
  *          </p>
@@ -846,6 +846,17 @@ export interface UpdateWebACLCommandOutput extends UpdateWebACLResponse, __Metad
  *                     },
  *                     SensitivityToBlock: "LOW" || "MEDIUM" || "HIGH",
  *                   },
+ *                   AWSManagedRulesAISecurityRuleSet: { // AWSManagedRulesAISecurityRuleSet
+ *                     BedrockGuardrails: { // BedrockGuardrails
+ *                       Disable: {},
+ *                       ProtectRequestOnly: { // BedrockGuardrailsRequestOnly
+ *                         RoleArn: "STRING_VALUE", // required
+ *                       },
+ *                       ProtectRequestAndResponse: { // BedrockGuardrailsRequestAndResponse
+ *                         RoleArn: "STRING_VALUE", // required
+ *                       },
+ *                     },
+ *                   },
  *                 },
  *               ],
  *               RuleActionOverrides: [
@@ -1081,6 +1092,17 @@ export interface UpdateWebACLCommandOutput extends UpdateWebACLResponse, __Metad
  *                 },
  *                 SensitivityToBlock: "LOW" || "MEDIUM" || "HIGH",
  *               },
+ *               AWSManagedRulesAISecurityRuleSet: {
+ *                 BedrockGuardrails: {
+ *                   Disable: {},
+ *                   ProtectRequestOnly: {
+ *                     RoleArn: "STRING_VALUE", // required
+ *                   },
+ *                   ProtectRequestAndResponse: {
+ *                     RoleArn: "STRING_VALUE", // required
+ *                   },
+ *                 },
+ *               },
  *             },
  *           ],
  *           RuleActionOverrides: [
@@ -1192,8 +1214,11 @@ export interface UpdateWebACLCommandOutput extends UpdateWebACLResponse, __Metad
  *   AssociationConfig: { // AssociationConfig
  *     RequestBody: { // RequestBody
  *       "<keys>": { // RequestBodyAssociatedResourceTypeConfig
- *         DefaultSizeInspectionLimit: "KB_16" || "KB_32" || "KB_48" || "KB_64", // required
+ *         DefaultSizeInspectionLimit: "KB_8" || "KB_16" || "KB_32" || "KB_48" || "KB_64", // required
  *       },
+ *     },
+ *     ChallengeJavascriptSdkInjection: { // ChallengeJavascriptSdkInjection
+ *       "<keys>": {},
  *     },
  *   },
  *   OnSourceDDoSProtectionConfig: { // OnSourceDDoSProtectionConfig
@@ -1224,7 +1249,26 @@ export interface UpdateWebACLCommandOutput extends UpdateWebACLResponse, __Metad
  *         },
  *       ],
  *     },
+ *     ConnectedAccountConfigs: [ // ConnectedAccountConfigs
+ *       { // ConnectedAccountConfig
+ *         ConnectedAccountArn: "STRING_VALUE", // required
+ *         PaymentNetworks: [ // ConnectedAccountPaymentNetworks // required
+ *           { // ConnectedAccountChainConfig
+ *             Chain: "BASE" || "SOLANA", // required
+ *             Prices: [ // ConnectedAccountPrices // required
+ *               { // ConnectedAccountPrice
+ *                 Amount: "STRING_VALUE", // required
+ *                 Currency: "USDC", // required
+ *               },
+ *             ],
+ *           },
+ *         ],
+ *       },
+ *     ],
  *     CurrencyMode: "REAL" || "TEST",
+ *   },
+ *   AnalyticsConfig: { // AnalyticsConfig
+ *     Mode: "CROSS_REGION" || "DISABLED", // required
  *   },
  * };
  * const command = new UpdateWebACLCommand(input);

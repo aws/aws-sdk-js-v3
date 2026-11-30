@@ -1,0 +1,82 @@
+PUT https://s3tables.us-east-1.amazonaws.com 
+/storagelens/__storageLensId__
+
+content-type: application/json
+content-length: 918
+x-amz-user-agent: aws-sdk-js/3.___._
+user-agent: aws-sdk-js/3.___._ ua/2.1 lang/js md/nodejs#_.__ api/s3tables#_.__ m/E,e
+host: s3tables.us-east-1.amazonaws.com
+amz-sdk-invocation-id: 1111abcd-uuid-uuid-uuid-000000001111
+amz-sdk-request: attempt=1; max=3
+x-amz-date: 19991231T235959Z
+x-amz-content-sha256: 69d1ed547f78d79fe1c8b802bd5ea42577717527ccf4423c7b06efb6462b3899
+authorization: AWS4-HMAC-SHA256 Credential=***/19991231/us-east-1/s3tables/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=***
+
+[Uint8Array (json)]
+{
+  "storageLensConfiguration": {
+    "id": "__id__",
+    "advancedMetricsCategories": [
+      "__member__",
+      "__member__",
+      "__member__"
+    ],
+    "isEnabled": false,
+    "include": {
+      "tableBuckets": [
+        "__member__",
+        "__member__",
+        "__member__"
+      ],
+      "regions": [
+        "__member__",
+        "__member__",
+        "__member__"
+      ]
+    },
+    "exclude": {
+      "tableBuckets": [
+        "__member__",
+        "__member__",
+        "__member__"
+      ],
+      "regions": [
+        "__member__",
+        "__member__",
+        "__member__"
+      ]
+    },
+    "dataExport": {
+      "cloudWatchMetrics": {
+        "isEnabled": false
+      },
+      "s3BucketDestination": {
+        "format": "__format__",
+        "outputSchemaVersion": "__outputSchemaVersion__",
+        "accountId": "123456789012",
+        "arn": "__arn__",
+        "prefix": "__prefix__",
+        "encryption": {
+          "sseAlgorithm": "__sseAlgorithm__",
+          "kmsKeyArn": "__kmsKeyArn__"
+        }
+      },
+      "storageLensTableDestination": {
+        "isEnabled": false,
+        "encryption": {
+          "sseAlgorithm": "__sseAlgorithm__",
+          "kmsKeyArn": "__kmsKeyArn__"
+        }
+      }
+    },
+    "awsOrg": {
+      "arn": "__arn__"
+    },
+    "storageLensArn": "__storageLensArn__"
+  },
+  "tags": {
+    "key1": "__value__",
+    "key2": "__value__",
+    "key3": "__value__"
+  }
+}

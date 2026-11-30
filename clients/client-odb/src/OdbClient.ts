@@ -63,6 +63,10 @@ import type {
   AssociateIamRoleToResourceCommandOutput,
 } from "./commands/AssociateIamRoleToResourceCommand";
 import type {
+  AssociateVirtualMachinesToCloudVmClusterCommandInput,
+  AssociateVirtualMachinesToCloudVmClusterCommandOutput,
+} from "./commands/AssociateVirtualMachinesToCloudVmClusterCommand";
+import type {
   AssociateVirtualMachinesToExadbVmClusterCommandInput,
   AssociateVirtualMachinesToExadbVmClusterCommandOutput,
 } from "./commands/AssociateVirtualMachinesToExadbVmClusterCommand";
@@ -141,6 +145,10 @@ import type {
   DisassociateIamRoleFromResourceCommandOutput,
 } from "./commands/DisassociateIamRoleFromResourceCommand";
 import type {
+  DisassociateVirtualMachinesFromCloudVmClusterCommandInput,
+  DisassociateVirtualMachinesFromCloudVmClusterCommandOutput,
+} from "./commands/DisassociateVirtualMachinesFromCloudVmClusterCommand";
+import type {
   DisassociateVirtualMachinesFromExadbVmClusterCommandInput,
   DisassociateVirtualMachinesFromExadbVmClusterCommandOutput,
 } from "./commands/DisassociateVirtualMachinesFromExadbVmClusterCommand";
@@ -215,6 +223,10 @@ import type {
   ListAutonomousDatabasePeersCommandInput,
   ListAutonomousDatabasePeersCommandOutput,
 } from "./commands/ListAutonomousDatabasePeersCommand";
+import type {
+  ListAutonomousDatabaseRefreshableClonesCommandInput,
+  ListAutonomousDatabaseRefreshableClonesCommandOutput,
+} from "./commands/ListAutonomousDatabaseRefreshableClonesCommand";
 import type {
   ListAutonomousDatabasesCommandInput,
   ListAutonomousDatabasesCommandOutput,
@@ -292,6 +304,10 @@ import type {
   StartAutonomousDatabaseCommandInput,
   StartAutonomousDatabaseCommandOutput,
 } from "./commands/StartAutonomousDatabaseCommand";
+import type {
+  StartAutonomousDatabaseRefreshCommandInput,
+  StartAutonomousDatabaseRefreshCommandOutput,
+} from "./commands/StartAutonomousDatabaseRefreshCommand";
 import type { StartDbNodeCommandInput, StartDbNodeCommandOutput } from "./commands/StartDbNodeCommand";
 import type {
   StopAutonomousDatabaseCommandInput,
@@ -313,9 +329,21 @@ import type {
   UpdateAutonomousDatabaseCommandOutput,
 } from "./commands/UpdateAutonomousDatabaseCommand";
 import type {
+  UpdateCloudAutonomousVmClusterCommandInput,
+  UpdateCloudAutonomousVmClusterCommandOutput,
+} from "./commands/UpdateCloudAutonomousVmClusterCommand";
+import type {
   UpdateCloudExadataInfrastructureCommandInput,
   UpdateCloudExadataInfrastructureCommandOutput,
 } from "./commands/UpdateCloudExadataInfrastructureCommand";
+import type {
+  UpdateCloudExadataInfrastructureStorageCapacityCommandInput,
+  UpdateCloudExadataInfrastructureStorageCapacityCommandOutput,
+} from "./commands/UpdateCloudExadataInfrastructureStorageCapacityCommand";
+import type {
+  UpdateCloudVmClusterCommandInput,
+  UpdateCloudVmClusterCommandOutput,
+} from "./commands/UpdateCloudVmClusterCommand";
 import type {
   UpdateExadbVmClusterCommandInput,
   UpdateExadbVmClusterCommandOutput,
@@ -350,6 +378,7 @@ export { __Client };
 export type ServiceInputTypes =
   | AcceptMarketplaceRegistrationCommandInput
   | AssociateIamRoleToResourceCommandInput
+  | AssociateVirtualMachinesToCloudVmClusterCommandInput
   | AssociateVirtualMachinesToExadbVmClusterCommandInput
   | CreateAutonomousDatabaseBackupCommandInput
   | CreateAutonomousDatabaseCommandInput
@@ -371,6 +400,7 @@ export type ServiceInputTypes =
   | DeleteOdbNetworkCommandInput
   | DeleteOdbPeeringConnectionCommandInput
   | DisassociateIamRoleFromResourceCommandInput
+  | DisassociateVirtualMachinesFromCloudVmClusterCommandInput
   | DisassociateVirtualMachinesFromExadbVmClusterCommandInput
   | FailoverAutonomousDatabaseCommandInput
   | GetAutonomousDatabaseBackupCommandInput
@@ -392,6 +422,7 @@ export type ServiceInputTypes =
   | ListAutonomousDatabaseCharacterSetsCommandInput
   | ListAutonomousDatabaseClonesCommandInput
   | ListAutonomousDatabasePeersCommandInput
+  | ListAutonomousDatabaseRefreshableClonesCommandInput
   | ListAutonomousDatabaseVersionsCommandInput
   | ListAutonomousDatabasesCommandInput
   | ListAutonomousVirtualMachinesCommandInput
@@ -415,6 +446,7 @@ export type ServiceInputTypes =
   | RestoreAutonomousDatabaseCommandInput
   | ShrinkAutonomousDatabaseCommandInput
   | StartAutonomousDatabaseCommandInput
+  | StartAutonomousDatabaseRefreshCommandInput
   | StartDbNodeCommandInput
   | StopAutonomousDatabaseCommandInput
   | StopDbNodeCommandInput
@@ -423,7 +455,10 @@ export type ServiceInputTypes =
   | UntagResourceCommandInput
   | UpdateAutonomousDatabaseBackupCommandInput
   | UpdateAutonomousDatabaseCommandInput
+  | UpdateCloudAutonomousVmClusterCommandInput
   | UpdateCloudExadataInfrastructureCommandInput
+  | UpdateCloudExadataInfrastructureStorageCapacityCommandInput
+  | UpdateCloudVmClusterCommandInput
   | UpdateExadbVmClusterCommandInput
   | UpdateExascaleCloudExadataInfrastructureCommandInput
   | UpdateExascaleDbStorageVaultCommandInput
@@ -436,6 +471,7 @@ export type ServiceInputTypes =
 export type ServiceOutputTypes =
   | AcceptMarketplaceRegistrationCommandOutput
   | AssociateIamRoleToResourceCommandOutput
+  | AssociateVirtualMachinesToCloudVmClusterCommandOutput
   | AssociateVirtualMachinesToExadbVmClusterCommandOutput
   | CreateAutonomousDatabaseBackupCommandOutput
   | CreateAutonomousDatabaseCommandOutput
@@ -457,6 +493,7 @@ export type ServiceOutputTypes =
   | DeleteOdbNetworkCommandOutput
   | DeleteOdbPeeringConnectionCommandOutput
   | DisassociateIamRoleFromResourceCommandOutput
+  | DisassociateVirtualMachinesFromCloudVmClusterCommandOutput
   | DisassociateVirtualMachinesFromExadbVmClusterCommandOutput
   | FailoverAutonomousDatabaseCommandOutput
   | GetAutonomousDatabaseBackupCommandOutput
@@ -478,6 +515,7 @@ export type ServiceOutputTypes =
   | ListAutonomousDatabaseCharacterSetsCommandOutput
   | ListAutonomousDatabaseClonesCommandOutput
   | ListAutonomousDatabasePeersCommandOutput
+  | ListAutonomousDatabaseRefreshableClonesCommandOutput
   | ListAutonomousDatabaseVersionsCommandOutput
   | ListAutonomousDatabasesCommandOutput
   | ListAutonomousVirtualMachinesCommandOutput
@@ -501,6 +539,7 @@ export type ServiceOutputTypes =
   | RestoreAutonomousDatabaseCommandOutput
   | ShrinkAutonomousDatabaseCommandOutput
   | StartAutonomousDatabaseCommandOutput
+  | StartAutonomousDatabaseRefreshCommandOutput
   | StartDbNodeCommandOutput
   | StopAutonomousDatabaseCommandOutput
   | StopDbNodeCommandOutput
@@ -509,7 +548,10 @@ export type ServiceOutputTypes =
   | UntagResourceCommandOutput
   | UpdateAutonomousDatabaseBackupCommandOutput
   | UpdateAutonomousDatabaseCommandOutput
+  | UpdateCloudAutonomousVmClusterCommandOutput
   | UpdateCloudExadataInfrastructureCommandOutput
+  | UpdateCloudExadataInfrastructureStorageCapacityCommandOutput
+  | UpdateCloudVmClusterCommandOutput
   | UpdateExadbVmClusterCommandOutput
   | UpdateExascaleCloudExadataInfrastructureCommandOutput
   | UpdateExascaleDbStorageVaultCommandOutput

@@ -18,6 +18,11 @@ import {
   CreateFileSystemCommand,
 } from "./commands/CreateFileSystemCommand";
 import {
+  type CreateMountSessionCommandInput,
+  type CreateMountSessionCommandOutput,
+  CreateMountSessionCommand,
+} from "./commands/CreateMountSessionCommand";
+import {
   type CreateMountTargetCommandInput,
   type CreateMountTargetCommandOutput,
   CreateMountTargetCommand,
@@ -121,6 +126,7 @@ import { S3FilesClient } from "./S3FilesClient";
 const commands = {
   CreateAccessPointCommand,
   CreateFileSystemCommand,
+  CreateMountSessionCommand,
   CreateMountTargetCommand,
   DeleteAccessPointCommand,
   DeleteFileSystemCommand,
@@ -188,6 +194,23 @@ export interface S3Files {
     args: CreateFileSystemCommandInput,
     options: S3FilesRequestOptions,
     cb: (err: any, data?: CreateFileSystemCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateMountSessionCommand}
+   */
+  createMountSession(
+    args: CreateMountSessionCommandInput,
+    options?: S3FilesRequestOptions
+  ): Promise<CreateMountSessionCommandOutput>;
+  createMountSession(
+    args: CreateMountSessionCommandInput,
+    cb: (err: any, data?: CreateMountSessionCommandOutput) => void
+  ): void;
+  createMountSession(
+    args: CreateMountSessionCommandInput,
+    options: S3FilesRequestOptions,
+    cb: (err: any, data?: CreateMountSessionCommandOutput) => void
   ): void;
 
   /**

@@ -139,6 +139,17 @@ export interface UpdateAgentRuntimeCommandOutput extends UpdateAgentRuntimeRespo
  *           },
  *         },
  *       ],
+ *       certificateConfigurations: [ // CertificateConfigurationList
+ *         { // CertificateConfiguration Union: only one key present
+ *           s3: { // S3CertificateConfiguration
+ *             uri: "STRING_VALUE", // required
+ *             bucketOwnerAccountId: "STRING_VALUE",
+ *           },
+ *           secretsManager: { // SecretsManagerCertificateConfiguration
+ *             secretArn: "STRING_VALUE", // required
+ *           },
+ *         },
+ *       ],
  *       allowedWorkloadConfiguration: { // AllowedWorkloadConfiguration
  *         hostingEnvironments: [ // HostingEnvironmentListType
  *           { // HostingEnvironment
@@ -158,10 +169,24 @@ export interface UpdateAgentRuntimeCommandOutput extends UpdateAgentRuntimeRespo
  *   },
  *   protocolConfiguration: { // ProtocolConfiguration
  *     serverProtocol: "MCP" || "HTTP" || "A2A" || "AGUI", // required
+ *     port: Number("int"),
+ *     path: "STRING_VALUE",
  *   },
  *   lifecycleConfiguration: { // LifecycleConfiguration
  *     idleRuntimeSessionTimeout: Number("int"),
  *     maxLifetime: Number("int"),
+ *   },
+ *   hooksConfiguration: { // RuntimeHooksConfiguration
+ *     build: { // BuildLifecycleHooks
+ *       warmup: { // LifecycleHook
+ *         action: { // LifecycleHookAction Union: only one key present
+ *           httpPost: { // HttpPostLifecycleHookAction
+ *             path: "STRING_VALUE", // required
+ *             port: Number("int"),
+ *           },
+ *         },
+ *       },
+ *     },
  *   },
  *   metadataConfiguration: { // RuntimeMetadataConfiguration
  *     requireMMDSV2: true || false, // required
@@ -186,13 +211,44 @@ export interface UpdateAgentRuntimeCommandOutput extends UpdateAgentRuntimeRespo
  *         volumeName: "STRING_VALUE", // required
  *         mountPath: "STRING_VALUE", // required
  *       },
+ *       s3BucketMount: { // S3BucketMountConfiguration
+ *         bucket: "STRING_VALUE", // required
+ *         mountPath: "STRING_VALUE", // required
+ *         prefix: "STRING_VALUE",
+ *         s3BucketOwner: "STRING_VALUE",
+ *         s3BucketRegion: "STRING_VALUE",
+ *       },
  *     },
  *   ],
  *   capacityProviderConfiguration: { // CapacityProviderConfiguration
  *     capacityProviderArn: "STRING_VALUE", // required
+ *     operatingSystemConfiguration: { // OperatingSystemConfiguration Union: only one key present
+ *       linux: { // LinuxOperatingSystemConfiguration
+ *         privilegeMode: "STANDARD" || "PRIVILEGED",
+ *       },
+ *     },
  *   },
  *   platformVersion: "STRING_VALUE",
+ *   allowedPorts: [ // AllowedPorts
+ *     { // AllowedPort Union: only one key present
+ *       port: Number("int"),
+ *       portRange: { // PortRange
+ *         from: Number("int"), // required
+ *         to: Number("int"), // required
+ *       },
+ *     },
+ *   ],
+ *   resourceConfigurations: [ // ResourceConfigurations
+ *     { // ResourceConfiguration
+ *       minimumMemoryInMiB: Number("int"), // required
+ *     },
+ *   ],
  *   clientToken: "STRING_VALUE",
+ *   cpuConfigurations: [ // CpuConfigurations
+ *     { // CpuConfiguration
+ *       architecture: "ARM64" || "X86_64", // required
+ *     },
+ *   ],
  * };
  * const command = new UpdateAgentRuntimeCommand(input);
  * const response = await client.send(command);

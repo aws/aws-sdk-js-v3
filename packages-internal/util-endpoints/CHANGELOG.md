@@ -53,6 +53,69 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+
+
+
+
+
+
+
+
+# 3.996.59 (2026-11-23)
+### Chores
+* **codegen:** smithy-aws-typescript-codegen 0.56.0 ([#8437](https://github.com/aws/aws-sdk-js-v3/issues/8437)) ([31e0007](https://github.com/aws/aws-sdk-js-v3/commit/31e0007f8f2ab1d64ee41229a383f6916a02b6b2))
+
+
+
+# 3.996.58 (2026-11-21)
+### Chores
+* **util-endpoints:** update dependencies.
+
+
+
+# 3.996.57 (2026-11-10)
+### Chores
+* **codegen:** sync for 2026 retry defaults ([#8415](https://github.com/aws/aws-sdk-js-v3/issues/8415)) ([4fd26c2](https://github.com/aws/aws-sdk-js-v3/commit/4fd26c205f8b01b7755b426c7149e4038690563f))
+
+
+
+# 3.996.56 (2026-11-08)
+### Chores
+* **codegen:** Upgrade to Smithy 1.74.1 ([#8407](https://github.com/aws/aws-sdk-js-v3/issues/8407)) ([bb818ca](https://github.com/aws/aws-sdk-js-v3/commit/bb818ca944e735d449b6f061141b91d92290f161))
+
+
+
+# 3.996.55 (2026-11-06)
+### Chores
+* **util-endpoints:** update aws partitions.json ([4acce3e](https://github.com/aws/aws-sdk-js-v3/commit/4acce3eb3aca80b119e27c3324a31f6a9d6ebb19))
+
+
+
+# 3.996.54 (2026-11-04)
+### Chores
+* **util-endpoints:** update dependencies.
+
+
+
+# 3.996.53 (2026-10-29)
+### Chores
+* **codegen:** sync to new smithy handler changes ([#8390](https://github.com/aws/aws-sdk-js-v3/issues/8390)) ([f393101](https://github.com/aws/aws-sdk-js-v3/commit/f393101c0e651bd0c9fda6ff24b7ede3b5e96869))
+
+
+
+# 3.996.52 (2026-10-29)
+### Chores
+* **util-endpoints:** update dependencies.
+
+
+
+# 3.996.51 (2026-10-28)
+### Chores
+* **util-endpoints:** update dependencies.
+
+
+
 # 3.996.50 (2026-10-26)
 ### Chores
 * **codegen:** sync for service default socket timeout and RPC v2 JSON ([#8378](https://github.com/aws/aws-sdk-js-v3/issues/8378)) ([f9d9119](https://github.com/aws/aws-sdk-js-v3/commit/f9d9119f02ea9ed0e0c2ab486b308cac15139651))

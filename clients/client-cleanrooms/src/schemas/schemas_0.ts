@@ -454,6 +454,7 @@ const _MTPC = "ModelTrainingPaymentConfig";
 const _OCT = "OutputColumnThreshold";
 const _OCTL = "OutputColumnThresholdList";
 const _PAC = "PopulationAnalysisConfiguration";
+const _PAJP = "PopulationAnalysisJobParameters";
 const _PASP = "PopulationAnalysisSqlParameters";
 const _PB = "PrivacyBudget";
 const _PBS = "PrivacyBudgetSummary";
@@ -527,6 +528,7 @@ const _QCPC = "QueryComputePaymentConfig";
 const _QCRO = "QueryConstraintRequireOverlap";
 const _RC = "ReceiverConfiguration";
 const _RCL = "ReceiverConfigurationsList";
+const _RI = "RetryInfo";
 const _RNFE = "ResourceNotFoundException";
 const _S = "Schema";
 const _SALE = "StartAnalysisLogExport";
@@ -813,6 +815,7 @@ const _iTS = "intermediateTableSummaries";
 const _iTV = "intermediateTableVersion";
 const _iTVS = "intermediateTableVersionSummaries";
 const _jC = "joinColumns";
+const _jCC = "jobComputeConfiguration";
 const _jCPAI = "jobComputePayerAccountId";
 const _jCo = "jobCompute";
 const _jLS = "jobLogStatus";
@@ -913,6 +916,8 @@ const _rTe = "referencedTables";
 const _re = "reasons";
 const _reg = "region";
 const _res = "result";
+const _ret = "retry";
+const _retr = "retryable";
 const _s = "smithy.ts.sdk.synthetic.com.amazonaws.cleanrooms";
 const _sA = "secretArn";
 const _sAI = "sourceAccountId";
@@ -2586,6 +2591,11 @@ export var PopulateIntermediateTableOutput$: StaticStructureSchema = [3, n0, _PI
   [_aI, _aT, _vI],
   [0, 0, 0], 3
 ];
+export var PopulationAnalysisJobParameters$: StaticStructureSchema = [3, n0, _PAJP,
+  0,
+  [_aTAn],
+  [0], 1
+];
 export var PopulationAnalysisSqlParameters$: StaticStructureSchema = [3, n0, _PASP,
   8,
   [_qS, _aTAn],
@@ -2628,8 +2638,8 @@ export var ProtectedJobDirectAnalysisConfigurationDetails$: StaticStructureSchem
 ];
 export var ProtectedJobError$: StaticStructureSchema = [3, n0, _PJE,
   0,
-  [_m, _co],
-  [0, 0], 2
+  [_m, _co, _ret],
+  [0, 0, () => RetryInfo$], 2
 ];
 export var ProtectedJobMemberOutputConfigurationInput$: StaticStructureSchema = [3, n0, _PJMOCI,
   0,
@@ -2673,8 +2683,8 @@ export var ProtectedJobS3Output$: StaticStructureSchema = [3, n0, _PJSO,
 ];
 export var ProtectedJobS3OutputConfigurationInput$: StaticStructureSchema = [3, n0, _PJSOCI,
   0,
-  [_bu, _kP],
-  [0, 0], 1
+  [_bu, _rF, _kP],
+  [0, 0, 0], 1
 ];
 export var ProtectedJobS3OutputConfigurationOutput$: StaticStructureSchema = [3, n0, _PJSOCO,
   0,
@@ -2693,8 +2703,8 @@ export var ProtectedJobStatistics$: StaticStructureSchema = [3, n0, _PJS,
 ];
 export var ProtectedJobSummary$: StaticStructureSchema = [3, n0, _PJSr,
   0,
-  [_i, _mI, _mA, _cT, _st, _rCec, _jCPAI],
-  [0, 0, 0, 4, 0, () => ProtectedJobReceiverConfigurations, 0], 6
+  [_i, _mI, _mA, _cT, _st, _rCec, _jCPAI, _iTC],
+  [0, 0, 0, 4, 0, () => ProtectedJobReceiverConfigurations, 0, () => IntermediateTableOutputConfiguration$], 6
 ];
 export var ProtectedJobWorkerComputeConfiguration$: StaticStructureSchema = [3, n0, _PJWCC,
   0,
@@ -2718,8 +2728,8 @@ export var ProtectedQueryDistributeOutputConfiguration$: StaticStructureSchema =
 ];
 export var ProtectedQueryError$: StaticStructureSchema = [3, n0, _PQE,
   0,
-  [_m, _co],
-  [0, 0], 2
+  [_m, _co, _ret],
+  [0, 0, () => RetryInfo$], 2
 ];
 export var ProtectedQueryMemberOutputConfiguration$: StaticStructureSchema = [3, n0, _PQMOC,
   0,
@@ -2780,6 +2790,11 @@ export var ReceiverConfiguration$: StaticStructureSchema = [3, n0, _RC,
   0,
   [_aT, _cD],
   [0, () => ConfigurationDetails$], 1
+];
+export var RetryInfo$: StaticStructureSchema = [3, n0, _RI,
+  0,
+  [_retr],
+  [2]
 ];
 export var S3Location$: StaticStructureSchema = [3, n0, _SL,
   0,
@@ -3383,8 +3398,8 @@ export var IntermediateTableAnalysisRulePolicyV1$: StaticUnionSchema = [4, n0, _
 ];
 export var IntermediateTableComputeConfiguration$: StaticUnionSchema = [4, n0, _ITCC,
   0,
-  [_qCC],
-  [() => WorkerComputeConfiguration$]
+  [_qCC, _jCC],
+  [() => WorkerComputeConfiguration$, () => ProtectedJobComputeConfiguration$]
 ];
 export var MembershipProtectedJobOutputConfiguration$: StaticUnionSchema = [4, n0, _MPJOC,
   0,
@@ -3398,8 +3413,8 @@ export var MembershipProtectedQueryOutputConfiguration$: StaticUnionSchema = [4,
 ];
 export var PopulationAnalysisConfiguration$: StaticUnionSchema = [4, n0, _PAC,
   0,
-  [_sPq],
-  [[() => PopulationAnalysisSqlParameters$, 0]]
+  [_sPq, _jP],
+  [[() => PopulationAnalysisSqlParameters$, 0], () => PopulationAnalysisJobParameters$]
 ];
 export var PreviewPrivacyImpactParametersInput$: StaticUnionSchema = [4, n0, _PPIPI,
   0,
@@ -3453,8 +3468,8 @@ export var ProtectedJobOutputConfigurationInput$: StaticUnionSchema = [4, n0, _P
 ];
 export var ProtectedJobOutputConfigurationOutput$: StaticUnionSchema = [4, n0, _PJOCO,
   0,
-  [_s_, _memb],
-  [() => ProtectedJobS3OutputConfigurationOutput$, () => ProtectedJobMemberOutputConfigurationOutput$]
+  [_s_, _memb, _iT],
+  [() => ProtectedJobS3OutputConfigurationOutput$, () => ProtectedJobMemberOutputConfigurationOutput$, () => IntermediateTableOutputConfiguration$]
 ];
 export var ProtectedQueryDistributeOutputConfigurationLocation$: StaticUnionSchema = [4, n0, _PQDOCLr,
   0,

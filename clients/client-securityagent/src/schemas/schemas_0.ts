@@ -120,11 +120,13 @@ const _CASI = "CreateAgentSpaceInput";
 const _CASO = "CreateAgentSpaceOutput";
 const _CC = "CertificateChain";
 const _CCC = "CiCdConfiguration";
+const _CCL = "ClientCertificateList";
 const _CCP = "CaCertificatePem";
 const _CCR = "CreateCodeReview";
 const _CCRI = "CreateCodeReviewInput";
 const _CCRO = "CreateCodeReviewOutput";
 const _CCS = "CaCertificateSource";
+const _CCl = "ClientCertificate";
 const _CDM = "ConfluenceDocumentMetadata";
 const _CDR = "ConfluenceDocumentResource";
 const _CE = "ConflictException";
@@ -243,6 +245,7 @@ const _GLII = "GitLabIntegrationInput";
 const _GLRC = "GitLabResourceCapabilities";
 const _GLRM = "GitLabRepositoryMetadata";
 const _GLRR = "GitLabRepositoryResource";
+const _GM = "GroupMetadata";
 const _GSRP = "GetSecurityRequirementPack";
 const _GSRPI = "GetSecurityRequirementPackInput";
 const _GSRPO = "GetSecurityRequirementPackOutput";
@@ -371,6 +374,9 @@ const _PSL = "PentestSummaryList";
 const _RD = "ReportDestination";
 const _RF = "ReportFilters";
 const _RNFE = "ResourceNotFoundException";
+const _RPJ = "ResumePentestJob";
+const _RPJI = "ResumePentestJobInput";
+const _RPJO = "ResumePentestJobOutput";
 const _S = "Step";
 const _SC = "ScopeChange";
 const _SCL = "ScopeChangeList";
@@ -544,7 +550,9 @@ const _br = "branch";
 const _c = "client";
 const _cA = "createdAt";
 const _cB = "createdBy";
-const _cC = "cicdConfiguration";
+const _cC = "clientCertificates";
+const _cCFP = "copyConfigFromPentest";
+const _cCi = "cicdConfiguration";
 const _cD = "createDocument";
 const _cDL = "codeDiffLink";
 const _cDo = "confluenceDocument";
@@ -639,12 +647,13 @@ const _fi = "findings";
 const _fil = "filter";
 const _filt = "filters";
 const _fo = "format";
-const _g = "github";
+const _g = "group";
 const _gI = "groupId";
 const _gPS = "generalPurposeScanning";
 const _gR = "githubRepository";
 const _gRi = "gitlabRepository";
-const _gi = "gitlab";
+const _gi = "github";
+const _git = "gitlab";
 const _h = "http";
 const _hA = "hostAddress";
 const _hCS = "headCommitSha";
@@ -719,6 +728,7 @@ const _o = "organization";
 const _oFI = "originalFindingId";
 const _oN = "organizationName";
 const _op = "operation";
+const _or = "origins";
 const _ov = "overview";
 const _ow = "owner";
 const _p = "project";
@@ -745,6 +755,7 @@ const _pT = "providerType";
 const _pa = "pattern";
 const _pat = "path";
 const _patt = "patterns";
+const _pau = "pause";
 const _pe = "pentests";
 const _pr = "provider";
 const _pre = "prerequisites";
@@ -781,11 +792,13 @@ const _ro = "role";
 const _ru = "rules";
 const _s = "smithy.ts.sdk.synthetic.com.amazonaws.securityagent";
 const _sA = "secretArns";
+const _sAe = "secretArn";
 const _sAu = "subnetArns";
 const _sB = "s3Buckets";
 const _sC = "serviceCode";
 const _sCc = "scopeChanges";
 const _sCo = "sourceCode";
+const _sCt = "statusCode";
 const _sD = "scopeDocs";
 const _sFI = "selectedFindingIds";
 const _sGA = "securityGroupArns";
@@ -886,6 +899,7 @@ const _vS = "verificationStatus";
 const _vSR = "verificationStatusReason";
 const _vSa = "validationStatus";
 const _vSe = "verificationScript";
+const _ve = "version";
 const _vp = "vpcs";
 const _w = "workspace";
 const _wA = "webhookAction";
@@ -1033,8 +1047,8 @@ export var ArtifactSummary$: StaticStructureSchema = [3, n0, _ASr,
 ];
 export var Assets$: StaticStructureSchema = [3, n0, _As,
   0,
-  [_en, _ac, _doc, _sCo, _iR, _tCC],
-  [() => EndpointList, [() => ActorList, 0], () => DocumentList, () => SourceCodeRepositoryList, () => IntegratedRepositoryList, [() => TrustedCaCertificateList, 0]]
+  [_en, _ac, _doc, _sCo, _iR, _tCC, _cC],
+  [() => EndpointList, [() => ActorList, 0], () => DocumentList, () => SourceCodeRepositoryList, () => IntegratedRepositoryList, [() => TrustedCaCertificateList, 0], () => ClientCertificateList]
 ];
 export var Authentication$: StaticStructureSchema = [3, n0, _Au,
   0,
@@ -1361,6 +1375,11 @@ export var CiCdConfiguration$: StaticStructureSchema = [3, n0, _CCC,
   [_ena],
   [2]
 ];
+export var ClientCertificate$: StaticStructureSchema = [3, n0, _CCl,
+  0,
+  [_n, _sAe, _or],
+  [0, 0, 64 | 0], 3
+];
 export var CloudWatchLog$: StaticStructureSchema = [3, n0, _CWL,
   0,
   [_lGo, _lS],
@@ -1378,8 +1397,8 @@ export var CodeRemediationTask$: StaticStructureSchema = [3, n0, _CRT,
 ];
 export var CodeRemediationTaskDetails$: StaticStructureSchema = [3, n0, _CRTD,
   0,
-  [_rN, _cDL, _pRL],
-  [0, 0, 0]
+  [_rN, _cDL, _pRL, _sta, _sCt, _sRt],
+  [0, 0, 0, 0, 0, 0]
 ];
 export var CodeReview$: StaticStructureSchema = [3, n0, _CR,
   0,
@@ -1488,12 +1507,12 @@ export var CreateMembershipResponse$: StaticStructureSchema = [3, n0, _CMRr,
 ];
 export var CreatePentestInput$: StaticStructureSchema = [3, n0, _CPI,
   0,
-  [_ti, _aSI, _as, _eRT, _sRe, _lCo, _vC, _nTC, _cRSo, _dMS, _mTH, _rD, _rF, _cC, _tS],
-  [0, 0, [() => Assets$, 0], 64 | 0, 0, () => CloudWatchLog$, () => VpcConfig$, () => NetworkTrafficConfig$, 0, 64 | 0, 1, () => ReportDestination$, () => ReportFilters$, () => CiCdConfiguration$, () => TestScope$], 2
+  [_ti, _aSI, _as, _eRT, _sRe, _lCo, _vC, _nTC, _cRSo, _cUS, _dMS, _mTH, _rD, _rF, _cCi, _tS],
+  [0, 0, [() => Assets$, 0], 64 | 0, 0, () => CloudWatchLog$, () => VpcConfig$, () => NetworkTrafficConfig$, 0, 0, 64 | 0, 1, () => ReportDestination$, () => ReportFilters$, () => CiCdConfiguration$, () => TestScope$], 2
 ];
 export var CreatePentestOutput$: StaticStructureSchema = [3, n0, _CPO,
   0,
-  [_pIen, _ti, _cA, _uA, _as, _eRT, _sRe, _lCo, _aSI, _rD, _rF, _cC, _tS],
+  [_pIen, _ti, _cA, _uA, _as, _eRT, _sRe, _lCo, _aSI, _rD, _rF, _cCi, _tS],
   [0, 0, 5, 5, [() => Assets$, 0], 64 | 0, 0, () => CloudWatchLog$, 0, () => ReportDestination$, () => ReportFilters$, () => CiCdConfiguration$, () => TestScope$]
 ];
 export var CreatePrivateConnectionInput$: StaticStructureSchema = [3, n0, _CPCI,
@@ -1775,6 +1794,11 @@ export var GitLabResourceCapabilities$: StaticStructureSchema = [3, n0, _GLRC,
   0,
   [_tFG, _lC, _rC],
   [() => TriggerFilterGroups, 2, 2]
+];
+export var GroupMetadata$: StaticStructureSchema = [3, n0, _GM,
+  0,
+  [_dNi, _d],
+  [0, 0]
 ];
 export var HttpVerification$: StaticStructureSchema = [3, n0, _HV,
   0,
@@ -2128,18 +2152,18 @@ export var NetworkTrafficRule$: StaticStructureSchema = [3, n0, _NTR,
 ];
 export var Pentest$: StaticStructureSchema = [3, n0, _P,
   0,
-  [_pIen, _aSI, _ti, _as, _eRT, _sRe, _lCo, _vC, _nTC, _cRSo, _cUS, _dMS, _mTH, _rD, _rF, _cC, _tS, _cA, _uA],
+  [_pIen, _aSI, _ti, _as, _eRT, _sRe, _lCo, _vC, _nTC, _cRSo, _cUS, _dMS, _mTH, _rD, _rF, _cCi, _tS, _cA, _uA],
   [0, 0, 0, [() => Assets$, 0], 64 | 0, 0, () => CloudWatchLog$, () => VpcConfig$, () => NetworkTrafficConfig$, 0, 0, 64 | 0, 1, () => ReportDestination$, () => ReportFilters$, () => CiCdConfiguration$, () => TestScope$, 5, 5], 4
 ];
 export var PentestJob$: StaticStructureSchema = [3, n0, _PJ,
   0,
-  [_pJI, _pIen, _ti, _ov, _sta, _en, _ac, _doc, _sCo, _eP, _aD, _eRT, _ste, _eC, _sRe, _lCo, _vC, _nTC, _eI, _iR, _tCC, _cRSo, _cUS, _dMS, _mTH, _jT, _sFI, _rD, _rU, _sRc, _sCc, _cC, _tS, _cA, _uA],
-  [0, 0, 0, 0, 0, () => EndpointList, [() => ActorList, 0], () => DocumentList, () => SourceCodeRepositoryList, () => EndpointList, () => EndpointList, 64 | 0, () => StepList, () => ExecutionContextList, 0, () => CloudWatchLog$, () => VpcConfig$, () => NetworkTrafficConfig$, () => ErrorInformation$, () => IntegratedRepositoryList, [() => TrustedCaCertificateList, 0], 0, 0, 64 | 0, 1, 0, 64 | 0, () => ReportDestination$, 0, () => ScopeResult$, () => ScopeChangeList, () => CiCdConfiguration$, () => TestScope$, 5, 5]
+  [_pJI, _pIen, _ti, _ov, _sta, _en, _ac, _doc, _sCo, _eP, _aD, _eRT, _ste, _eC, _sRe, _lCo, _vC, _nTC, _eI, _iR, _tCC, _cC, _cRSo, _cUS, _dMS, _mTH, _jT, _sFI, _rD, _rU, _sRc, _sCc, _cCi, _tS, _ve, _cA, _uA],
+  [0, 0, 0, 0, 0, () => EndpointList, [() => ActorList, 0], () => DocumentList, () => SourceCodeRepositoryList, () => EndpointList, () => EndpointList, 64 | 0, () => StepList, () => ExecutionContextList, 0, () => CloudWatchLog$, () => VpcConfig$, () => NetworkTrafficConfig$, () => ErrorInformation$, () => IntegratedRepositoryList, [() => TrustedCaCertificateList, 0], () => ClientCertificateList, 0, 0, 64 | 0, 1, 0, 64 | 0, () => ReportDestination$, 0, () => ScopeResult$, () => ScopeChangeList, () => CiCdConfiguration$, () => TestScope$, 0, 5, 5]
 ];
 export var PentestJobSummary$: StaticStructureSchema = [3, n0, _PJS,
   0,
-  [_pJI, _pIen, _ti, _sta, _cA, _uA, _jT, _rU],
-  [0, 0, 0, 0, 5, 5, 0, 0], 2
+  [_pJI, _pIen, _ti, _sta, _cA, _uA, _jT, _rU, _ve],
+  [0, 0, 0, 0, 5, 5, 0, 0, 0], 2
 ];
 export var PentestSummary$: StaticStructureSchema = [3, n0, _PS,
   0,
@@ -2160,6 +2184,16 @@ export var ReportFilters$: StaticStructureSchema = [3, n0, _RF,
   0,
   [_rLi, _cLo, _statu, _rTi, _fT, _tSas, _aNn, _cRo],
   [64 | 0, 64 | 0, 64 | 0, 64 | 0, 64 | 0, 64 | 0, 2, 2]
+];
+export var ResumePentestJobInput$: StaticStructureSchema = [3, n0, _RPJI,
+  0,
+  [_aSI, _pJI, _ac, _nTC, _vC, _mTH, _cCFP],
+  [0, 0, [() => ActorList, 0], () => NetworkTrafficConfig$, () => VpcConfig$, 1, 2]
+];
+export var ResumePentestJobOutput$: StaticStructureSchema = [3, n0, _RPJO,
+  0,
+  [_ti, _sta, _cA, _uA, _pIen, _pJI, _ve],
+  [0, 0, 5, 5, 0, 0, 0]
 ];
 export var ScopeChange$: StaticStructureSchema = [3, n0, _SC,
   0,
@@ -2258,8 +2292,8 @@ export var StopCodeReviewJobOutput$: StaticStructureSchema = [3, n0, _SCRJOt,
 ];
 export var StopPentestJobInput$: StaticStructureSchema = [3, n0, _SPJIt,
   0,
-  [_aSI, _pJI],
-  [0, 0], 2
+  [_aSI, _pJI, _pau],
+  [0, 0, 2], 2
 ];
 export var StopPentestJobOutput$: StaticStructureSchema = [3, n0, _SPJOt,
   0,
@@ -2448,12 +2482,12 @@ export var UpdateIntegrationOutput$: StaticStructureSchema = [3, n0, _UIO,
 ];
 export var UpdatePentestInput$: StaticStructureSchema = [3, n0, _UPI,
   0,
-  [_pIen, _aSI, _ti, _as, _eRT, _sRe, _lCo, _vC, _nTC, _cRSo, _dMS, _mTH, _rD, _rF, _cC, _tS],
-  [0, 0, 0, [() => Assets$, 0], 64 | 0, 0, () => CloudWatchLog$, () => VpcConfig$, () => NetworkTrafficConfig$, 0, 64 | 0, 1, () => ReportDestination$, () => ReportFilters$, () => CiCdConfiguration$, () => TestScope$], 2
+  [_pIen, _aSI, _ti, _as, _eRT, _sRe, _lCo, _vC, _nTC, _cRSo, _cUS, _dMS, _mTH, _rD, _rF, _cCi, _tS],
+  [0, 0, 0, [() => Assets$, 0], 64 | 0, 0, () => CloudWatchLog$, () => VpcConfig$, () => NetworkTrafficConfig$, 0, 0, 64 | 0, 1, () => ReportDestination$, () => ReportFilters$, () => CiCdConfiguration$, () => TestScope$], 2
 ];
 export var UpdatePentestOutput$: StaticStructureSchema = [3, n0, _UPO,
   0,
-  [_pIen, _ti, _cA, _uA, _as, _eRT, _sRe, _lCo, _aSI, _rD, _rF, _cC, _tS],
+  [_pIen, _ti, _cA, _uA, _as, _eRT, _sRe, _lCo, _aSI, _rD, _rF, _cCi, _tS],
   [0, 0, 5, 5, [() => Assets$, 0], 64 | 0, 0, () => CloudWatchLog$, 0, () => ReportDestination$, () => ReportFilters$, () => CiCdConfiguration$, () => TestScope$]
 ];
 export var UpdatePrivateConnectionCertificateInput$: StaticStructureSchema = [3, n0, _UPCCI,
@@ -2603,6 +2637,10 @@ var BatchSecurityRequirementErrors: StaticListSchema = [1, n0, _BSREa,
 var CategoryList: StaticListSchema = [1, n0, _CLa,
   0, () => Category$
 ];
+var ClientCertificateList: StaticListSchema = [1, n0, _CCL,
+  0, () => ClientCertificate$
+];
+var ClientCertificateOriginList = 64 | 0;
 var CodeLocationList: StaticListSchema = [1, n0, _CLL,
   0, () => CodeLocation$
 ];
@@ -2845,8 +2883,8 @@ export var IntegrationFilter$: StaticUnionSchema = [4, n0, _IF,
 ];
 export var MemberMetadata$: StaticUnionSchema = [4, n0, _MM,
   0,
-  [_use],
-  [() => UserMetadata$]
+  [_use, _g],
+  [() => UserMetadata$, () => GroupMetadata$]
 ];
 export var MembershipConfig$: StaticUnionSchema = [4, n0, _MC,
   0,
@@ -2860,12 +2898,12 @@ export var PrivateConnectionMode$: StaticUnionSchema = [4, n0, _PCM,
 ];
 export var ProviderInput$: StaticUnionSchema = [4, n0, _PI,
   0,
-  [_g, _gi, _bi, _confl, _aDO, _bDC, _j],
+  [_gi, _git, _bi, _confl, _aDO, _bDC, _j],
   [() => GitHubIntegrationInput$, [() => GitLabIntegrationInput$, 0], () => BitbucketIntegrationInput$, () => ConfluenceIntegrationInput$, () => AzureDevOpsIntegrationInput$, () => BitbucketDataCenterIntegrationInput$, () => JiraIntegrationInput$]
 ];
 export var ProviderResourceCapabilities$: StaticUnionSchema = [4, n0, _PRC,
   0,
-  [_g, _gi, _bi, _confl, _aDO, _j],
+  [_gi, _git, _bi, _confl, _aDO, _j],
   [() => GitHubResourceCapabilities$, () => GitLabResourceCapabilities$, () => BitbucketResourceCapabilities$, () => ConfluenceResourceCapabilities$, () => AzureDevOpsResourceCapabilities$, () => JiraResourceCapabilities$]
 ];
 export var AddArtifact$: StaticOperationSchema = [9, n0, _AA,
@@ -3089,6 +3127,9 @@ export var ListThreatModels$: StaticOperationSchema = [9, n0, _LTM,
 ];
 export var ListThreats$: StaticOperationSchema = [9, n0, _LT,
   { [_h]: ["POST", "/ListThreats", 200] }, () => ListThreatsInput$, () => ListThreatsOutput$
+];
+export var ResumePentestJob$: StaticOperationSchema = [9, n0, _RPJ,
+  { [_h]: ["POST", "/ResumePentestJob", 200] }, () => ResumePentestJobInput$, () => ResumePentestJobOutput$
 ];
 export var StartCodeRemediation$: StaticOperationSchema = [9, n0, _SCRt,
   { [_h]: ["POST", "/StartCodeRemediation", 200] }, () => StartCodeRemediationInput$, () => StartCodeRemediationOutput$

@@ -151,6 +151,19 @@ export interface ListFindingsCommandOutput extends ListFindingsResponse, __Metad
  *         sourceLayerHash: "<StringFilter>",
  *         sourceLambdaLayerArn: "<StringFilter>",
  *         filePath: "<StringFilter>",
+ *         runtimeReachability: { // RuntimeReachabilityFilter
+ *           comparison: "STRING_VALUE", // required
+ *           value: "STRING_VALUE", // required
+ *         },
+ *         runtimeReachabilityReason: { // RuntimeReachabilityReasonFilter
+ *           comparison: "STRING_VALUE", // required
+ *           value: "STRING_VALUE", // required
+ *         },
+ *         purlQualifier: { // PurlQualifierFilter
+ *           comparison: "STRING_VALUE", // required
+ *           key: "STRING_VALUE", // required
+ *           value: "STRING_VALUE",
+ *         },
  *       },
  *     ],
  *     relatedVulnerabilities: "<StringFilterList>",
@@ -172,6 +185,10 @@ export interface ListFindingsCommandOutput extends ListFindingsResponse, __Metad
  *     ],
  *     codeRepositoryProjectName: "<StringFilterList>",
  *     codeRepositoryProviderType: "<StringFilterList>",
+ *     machineImageId: "<StringFilterList>",
+ *     machineImageName: "<StringFilterList>",
+ *     machineImageOwnerAccountId: "<StringFilterList>",
+ *     machineImagePlatform: "<StringFilterList>",
  *     cloudProvider: "<StringFilterList>",
  *     cloudProviderRegion: "<StringFilterList>",
  *     cloudProviderAccountId: "<StringFilterList>",
@@ -293,6 +310,19 @@ export interface ListFindingsCommandOutput extends ListFindingsResponse, __Metad
  * //               integrationArn: "STRING_VALUE",
  * //               providerType: "STRING_VALUE",
  * //             },
+ * //             machineImage: { // MachineImageDetails
+ * //               machineImageId: "STRING_VALUE", // required
+ * //               name: "STRING_VALUE",
+ * //               ownerAccountId: "STRING_VALUE",
+ * //               platform: "STRING_VALUE",
+ * //               architecture: "STRING_VALUE",
+ * //               creationDate: new Date("TIMESTAMP"),
+ * //               state: "STRING_VALUE",
+ * //               isPublic: true || false,
+ * //               rootDeviceType: "STRING_VALUE",
+ * //               virtualizationType: "STRING_VALUE",
+ * //               sourceResourceId: "STRING_VALUE",
+ * //             },
  * //             vm: { // Vm
  * //               type: "STRING_VALUE",
  * //               vmName: "STRING_VALUE",
@@ -404,6 +434,9 @@ export interface ListFindingsCommandOutput extends ListFindingsResponse, __Metad
  * //             fixedInVersion: "STRING_VALUE",
  * //             remediation: "STRING_VALUE",
  * //             sourceLambdaLayerArn: "STRING_VALUE",
+ * //             runtimeReachability: "STRING_VALUE",
+ * //             runtimeReachabilityReason: "STRING_VALUE",
+ * //             purl: "STRING_VALUE",
  * //           },
  * //         ],
  * //         source: "STRING_VALUE", // required
@@ -474,8 +507,7 @@ export interface ListFindingsCommandOutput extends ListFindingsResponse, __Metad
  *  <p>The limit on the number of requests per second was exceeded.</p>
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request has failed validation due to missing required fields or having invalid
- *          inputs.</p>
+ *  <p>The request has failed validation due to missing required fields or having invalid inputs.</p>
  *
  * @throws {@link Inspector2ServiceException}
  * <p>Base exception class for all service exceptions from Inspector2 service.</p>

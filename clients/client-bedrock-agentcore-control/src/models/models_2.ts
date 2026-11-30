@@ -1,14 +1,20 @@
 // smithy-typescript generated code
 import type {
+  AmazonPayEnvironmentType,
+  AmazonPayRegionType,
   CoinbaseCdpSecret,
   DescriptorType,
   EnforcementMode,
   FindingType,
+  OnlineEvaluationConfigStatus,
+  OnlineEvaluationExecutionStatus,
   PaymentConnectorProvisionMode,
   PaymentConnectorStatus,
   PaymentConnectorType,
+  PaymentCredentialProviderVendorType,
   PaymentManagerStatus,
   PaymentsAuthorizerType,
+  PayPalEnvironmentType,
   PolicyEngineStatus,
   PolicyGenerationStatus,
   PolicyStatus,
@@ -19,6 +25,7 @@ import type {
   RegistryRecordStatus,
   RegistryStatus,
   SchemaType,
+  SecretSourceType,
   SynchronizationType,
   TargetProtocolType,
   TargetStatus,
@@ -27,7 +34,10 @@ import type {
   A2aDescriptor,
   AgentSkillsDescriptor,
   AuthorizerConfiguration,
+  CertificateConfiguration,
   PrivateEndpoint,
+  Secret,
+  SecretReference,
   SkillDefinition,
   SkillMdDefinition,
   UpdatedDescription,
@@ -37,18 +47,1552 @@ import type {
   ApiGatewayTargetConfiguration,
   ApiSchemaConfiguration,
   AuthorizationData,
-  CertificateConfiguration,
+  ClusteringConfig,
   ConnectorTargetConfiguration,
   CredentialProviderConfiguration,
+  DataSourceConfig,
+  EvaluatorReference,
   HttpTargetConfiguration,
   InferenceTargetConfiguration,
+  Insight,
   KmsConfiguration,
   ManagedResourceDetails,
   McpServerTargetConfiguration,
   MetadataConfiguration,
+  OutputConfig,
+  Rule,
   S3Configuration,
   UpdatedAuthorizerConfiguration,
 } from "./models_1";
+
+/**
+ * @public
+ */
+export interface CreateOnlineEvaluationConfigResponse {
+  /**
+   * <p> The Amazon Resource Name (ARN) of the created online evaluation configuration. </p>
+   * @public
+   */
+  onlineEvaluationConfigArn: string | undefined;
+
+  /**
+   * <p> The unique identifier of the created online evaluation configuration. </p>
+   * @public
+   */
+  onlineEvaluationConfigId: string | undefined;
+
+  /**
+   * <p> The timestamp when the online evaluation configuration was created. </p>
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * <p> The configuration that specifies where evaluation results should be written for monitoring and analysis. </p>
+   * @public
+   */
+  outputConfig?: OutputConfig | undefined;
+
+  /**
+   * <p> The status of the online evaluation configuration. </p>
+   * @public
+   */
+  status: OnlineEvaluationConfigStatus | undefined;
+
+  /**
+   * <p> The execution status indicating whether the online evaluation is currently running. </p>
+   * @public
+   */
+  executionStatus: OnlineEvaluationExecutionStatus | undefined;
+
+  /**
+   * <p> The reason for failure if the online evaluation configuration creation or execution failed. </p>
+   * @public
+   */
+  failureReason?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteOnlineEvaluationConfigRequest {
+  /**
+   * <p> The unique identifier of the online evaluation configuration to delete. </p>
+   * @public
+   */
+  onlineEvaluationConfigId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteOnlineEvaluationConfigResponse {
+  /**
+   * <p> The Amazon Resource Name (ARN) of the deleted online evaluation configuration. </p>
+   * @public
+   */
+  onlineEvaluationConfigArn: string | undefined;
+
+  /**
+   * <p> The unique identifier of the deleted online evaluation configuration. </p>
+   * @public
+   */
+  onlineEvaluationConfigId: string | undefined;
+
+  /**
+   * <p> The status of the online evaluation configuration deletion operation. </p>
+   * @public
+   */
+  status: OnlineEvaluationConfigStatus | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetOnlineEvaluationConfigRequest {
+  /**
+   * <p> The unique identifier of the online evaluation configuration to retrieve. </p>
+   * @public
+   */
+  onlineEvaluationConfigId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetOnlineEvaluationConfigResponse {
+  /**
+   * <p> The Amazon Resource Name (ARN) of the online evaluation configuration. </p>
+   * @public
+   */
+  onlineEvaluationConfigArn: string | undefined;
+
+  /**
+   * <p> The unique identifier of the online evaluation configuration. </p>
+   * @public
+   */
+  onlineEvaluationConfigId: string | undefined;
+
+  /**
+   * <p> The name of the online evaluation configuration. </p>
+   * @public
+   */
+  onlineEvaluationConfigName: string | undefined;
+
+  /**
+   * <p> The description of the online evaluation configuration. </p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p> The evaluation rule containing sampling configuration, filters, and session settings. </p>
+   * @public
+   */
+  rule: Rule | undefined;
+
+  /**
+   * <p> The data source configuration specifying CloudWatch log groups and service names to monitor. </p>
+   * @public
+   */
+  dataSourceConfig: DataSourceConfig | undefined;
+
+  /**
+   * <p> The list of evaluators applied during online evaluation. </p>
+   * @public
+   */
+  evaluators?: EvaluatorReference[] | undefined;
+
+  /**
+   * <p>The list of insight types configured for this evaluation.</p>
+   * @public
+   */
+  insights?: Insight[] | undefined;
+
+  /**
+   * <p>The clustering configuration for periodic batch evaluation.</p>
+   * @public
+   */
+  clusteringConfig?: ClusteringConfig | undefined;
+
+  /**
+   * <p> The output configuration specifying where evaluation results are written. </p>
+   * @public
+   */
+  outputConfig?: OutputConfig | undefined;
+
+  /**
+   * <p> The Amazon Resource Name (ARN) of the IAM role used for evaluation execution. </p>
+   * @public
+   */
+  evaluationExecutionRoleArn?: string | undefined;
+
+  /**
+   * <p> The status of the online evaluation configuration. </p>
+   * @public
+   */
+  status: OnlineEvaluationConfigStatus | undefined;
+
+  /**
+   * <p> The execution status indicating whether the online evaluation is currently running. </p>
+   * @public
+   */
+  executionStatus: OnlineEvaluationExecutionStatus | undefined;
+
+  /**
+   * <p> The timestamp when the online evaluation configuration was created. </p>
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * <p> The timestamp when the online evaluation configuration was last updated. </p>
+   * @public
+   */
+  updatedAt: Date | undefined;
+
+  /**
+   * <p> The reason for failure if the online evaluation configuration execution failed. </p>
+   * @public
+   */
+  failureReason?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListOnlineEvaluationConfigsRequest {
+  /**
+   * <p> The pagination token from a previous request to retrieve the next page of results. </p>
+   * @public
+   */
+  nextToken?: string | undefined;
+
+  /**
+   * <p> The maximum number of online evaluation configurations to return in a single response. </p>
+   * @public
+   */
+  maxResults?: number | undefined;
+}
+
+/**
+ * <p> The summary information about an online evaluation configuration, including basic metadata and execution status. </p>
+ * @public
+ */
+export interface OnlineEvaluationConfigSummary {
+  /**
+   * <p> The Amazon Resource Name (ARN) of the online evaluation configuration. </p>
+   * @public
+   */
+  onlineEvaluationConfigArn: string | undefined;
+
+  /**
+   * <p> The unique identifier of the online evaluation configuration. </p>
+   * @public
+   */
+  onlineEvaluationConfigId: string | undefined;
+
+  /**
+   * <p> The name of the online evaluation configuration. </p>
+   * @public
+   */
+  onlineEvaluationConfigName: string | undefined;
+
+  /**
+   * <p> The description of the online evaluation configuration. </p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p> The status of the online evaluation configuration. </p>
+   * @public
+   */
+  status: OnlineEvaluationConfigStatus | undefined;
+
+  /**
+   * <p> The execution status indicating whether the online evaluation is currently running. </p>
+   * @public
+   */
+  executionStatus: OnlineEvaluationExecutionStatus | undefined;
+
+  /**
+   * <p> The timestamp when the online evaluation configuration was created. </p>
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * <p> The timestamp when the online evaluation configuration was last updated. </p>
+   * @public
+   */
+  updatedAt: Date | undefined;
+
+  /**
+   * <p> The reason for failure if the online evaluation configuration execution failed. </p>
+   * @public
+   */
+  failureReason?: string | undefined;
+
+  /**
+   * <p>The list of insight types configured for this evaluation.</p>
+   * @public
+   */
+  insights?: Insight[] | undefined;
+
+  /**
+   * <p>The clustering configuration for periodic batch evaluation.</p>
+   * @public
+   */
+  clusteringConfig?: ClusteringConfig | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListOnlineEvaluationConfigsResponse {
+  /**
+   * <p> The list of online evaluation configuration summaries containing basic information about each configuration. </p>
+   * @public
+   */
+  onlineEvaluationConfigs: OnlineEvaluationConfigSummary[] | undefined;
+
+  /**
+   * <p> The pagination token to use in a subsequent request to retrieve the next page of results. </p>
+   * @public
+   */
+  nextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateOnlineEvaluationConfigRequest {
+  /**
+   * <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+   * @public
+   */
+  clientToken?: string | undefined;
+
+  /**
+   * <p> The unique identifier of the online evaluation configuration to update. </p>
+   * @public
+   */
+  onlineEvaluationConfigId: string | undefined;
+
+  /**
+   * <p> The updated description of the online evaluation configuration. </p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p> The updated evaluation rule containing sampling configuration, filters, and session settings. </p>
+   * @public
+   */
+  rule?: Rule | undefined;
+
+  /**
+   * <p> The updated data source configuration specifying CloudWatch log groups and service names to monitor. </p>
+   * @public
+   */
+  dataSourceConfig?: DataSourceConfig | undefined;
+
+  /**
+   * <p> The updated list of evaluators to apply during online evaluation. </p>
+   * @public
+   */
+  evaluators?: EvaluatorReference[] | undefined;
+
+  /**
+   * <p>The updated list of insight types to run against agent sessions.</p>
+   * @public
+   */
+  insights?: Insight[] | undefined;
+
+  /**
+   * <p>The updated clustering configuration for periodic batch evaluation.</p>
+   * @public
+   */
+  clusteringConfig?: ClusteringConfig | undefined;
+
+  /**
+   * <p> The configuration that specifies where evaluation results should be written for monitoring and analysis. </p>
+   * @public
+   */
+  outputConfig?: OutputConfig | undefined;
+
+  /**
+   * <p> The updated Amazon Resource Name (ARN) of the IAM role used for evaluation execution. </p>
+   * @public
+   */
+  evaluationExecutionRoleArn?: string | undefined;
+
+  /**
+   * <p> The updated execution status to enable or disable the online evaluation. </p>
+   * @public
+   */
+  executionStatus?: OnlineEvaluationExecutionStatus | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateOnlineEvaluationConfigResponse {
+  /**
+   * <p> The Amazon Resource Name (ARN) of the updated online evaluation configuration. </p>
+   * @public
+   */
+  onlineEvaluationConfigArn: string | undefined;
+
+  /**
+   * <p> The unique identifier of the updated online evaluation configuration. </p>
+   * @public
+   */
+  onlineEvaluationConfigId: string | undefined;
+
+  /**
+   * <p> The timestamp when the online evaluation configuration was last updated. </p>
+   * @public
+   */
+  updatedAt: Date | undefined;
+
+  /**
+   * <p> The status of the online evaluation configuration. </p>
+   * @public
+   */
+  status: OnlineEvaluationConfigStatus | undefined;
+
+  /**
+   * <p> The execution status indicating whether the online evaluation is currently running. </p>
+   * @public
+   */
+  executionStatus: OnlineEvaluationExecutionStatus | undefined;
+
+  /**
+   * <p> The reason for failure if the online evaluation configuration update or execution failed. </p>
+   * @public
+   */
+  failureReason?: string | undefined;
+}
+
+/**
+ * Amazon Pay configuration - AgentCore is a hosted Solution Provider (SP). The merchant grants SP
+ * access in Seller Central out of band, then shares merchantId, storeId, and authorizationToken:
+ * either the MWSAuthToken (amzn.mws.) from the grant, or the delegated token from the V2
+ * authorization-token exchange. The vend exchanges an MWSAuthToken with the AgentCore Payments
+ * live SP key, signs each call (AMZN-PAY-RSASSA-PSS-V2) with the SP KMS key named on the vend
+ * request, and sends the delegated token in the X-Amz-Pay-AuthToken header.
+ * https://developer.amazon.com/docs/amazon-pay-registration/token-exchange.html
+ * @public
+ */
+export interface AmazonPayConfigurationInput {
+  /**
+   * Amazon Pay merchant ID (Seller ID) of the merchant account.
+   * @public
+   */
+  merchantId: string | undefined;
+
+  /**
+   * Amazon Pay client store ID of the merchant's store.
+   * @public
+   */
+  storeId: string | undefined;
+
+  /**
+   * Inline MWSAuthToken or delegated authorization token (MANAGED). Mutually exclusive with
+   * authorizationTokenConfig. AgentCore stores it as given and exchanges an MWSAuthToken at vend.
+   * @public
+   */
+  authorizationToken?: string | undefined;
+
+  /**
+   * Where the authorization token is stored: MANAGED by AgentCore or EXTERNAL in your Secrets Manager secret.
+   * @public
+   */
+  authorizationTokenSource?: SecretSourceType | undefined;
+
+  /**
+   * Reference to your Secrets Manager secret that holds the authorization token (EXTERNAL). Mutually
+   * exclusive with authorizationToken.
+   * @public
+   */
+  authorizationTokenConfig?: SecretReference | undefined;
+
+  /**
+   * Amazon Pay environment: LIVE or SANDBOX.
+   * @public
+   */
+  environment: AmazonPayEnvironmentType | undefined;
+
+  /**
+   * The Amazon Pay region the merchant's authorization token belongs to (NA or EU). AgentCore
+   * uses it to pick the Amazon Pay API host and the x-amz-pay-region value.
+   * @public
+   */
+  amazonPayRegion: AmazonPayRegionType | undefined;
+}
+
+/**
+ * <p>Coinbase CDP configuration — credentials provided by Coinbase Developer Platform.</p>
+ * @public
+ */
+export interface CoinbaseCdpConfigurationInput {
+  /**
+   * <p>The API key identifier provided by Coinbase Developer Platform.</p>
+   * @public
+   */
+  apiKeyId: string | undefined;
+
+  /**
+   * <p>The API key secret provided by Coinbase Developer Platform.</p>
+   * @public
+   */
+  apiKeySecret?: string | undefined;
+
+  /**
+   * <p>The source type of the API key secret for the Coinbase Developer Platform. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>
+   * @public
+   */
+  apiKeySecretSource?: SecretSourceType | undefined;
+
+  /**
+   * <p>A reference to the Amazon Web Services Secrets Manager secret that stores the API key secret. This includes the secret ID and the JSON key used to extract the API key secret value from the secret. Required when <code>apiKeySecretSource</code> is set to <code>EXTERNAL</code>.</p>
+   * @public
+   */
+  apiKeySecretConfig?: SecretReference | undefined;
+
+  /**
+   * <p>The wallet secret provided by Coinbase Developer Platform.</p>
+   * @public
+   */
+  walletSecret?: string | undefined;
+
+  /**
+   * <p>The source type of the wallet secret for the Coinbase Developer Platform. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>
+   * @public
+   */
+  walletSecretSource?: SecretSourceType | undefined;
+
+  /**
+   * <p>A reference to the Amazon Web Services Secrets Manager secret that stores the wallet secret. This includes the secret ID and the JSON key used to extract the wallet secret value from the secret. Required when <code>walletSecretSource</code> is set to <code>EXTERNAL</code>.</p>
+   * @public
+   */
+  walletSecretConfig?: SecretReference | undefined;
+}
+
+/**
+ * PayPal configuration - the merchant's own PayPal REST app (clientId/clientSecret created in the
+ * PayPal Developer Dashboard). AgentCore mints a short-lived OAuth2 access token from these
+ * credentials when you request a token. https://developer.paypal.com/api/rest/
+ * @public
+ */
+export interface PayPalConfigurationInput {
+  /**
+   * PayPal REST app client ID.
+   * @public
+   */
+  clientId: string | undefined;
+
+  /**
+   * Inline client secret. AgentCore stores it for you (clientSecretSource MANAGED). Mutually
+   * exclusive with clientSecretConfig.
+   * @public
+   */
+  clientSecret?: string | undefined;
+
+  /**
+   * Where the client secret is stored: MANAGED (inline) or EXTERNAL (Secrets Manager reference).
+   * @public
+   */
+  clientSecretSource?: SecretSourceType | undefined;
+
+  /**
+   * Reference to your Secrets Manager secret that holds the client secret (EXTERNAL). Mutually
+   * exclusive with clientSecret.
+   * @public
+   */
+  clientSecretConfig?: SecretReference | undefined;
+
+  /**
+   * PayPal environment: LIVE or SANDBOX.
+   * @public
+   */
+  environment: PayPalEnvironmentType | undefined;
+}
+
+/**
+ * Stripe configuration - a restricted key the merchant creates in the Stripe Dashboard.
+ * Stripe documents these as restricted API keys: https://docs.stripe.com/keys/restricted-api-keys
+ *
+ * The key is supplied only as a Secrets Manager reference. AgentCore accepts a restricted key
+ * (`rk_live_*` or `rk_test_*`) and rejects a secret key (`sk_*`) or a publishable key (`pk_*`).
+ * Rotate by pointing restrictedKeyConfig at a new secret version.
+ * @public
+ */
+export interface StripeConfigurationInput {
+  /**
+   * The restricted key value, supplied inline. Use this when AgentCore should own the secret
+   * (MANAGED): the service stores the value in a service-linked Secrets Manager secret.
+   * Mutually exclusive with restrictedKeyConfig.
+   * @public
+   */
+  restrictedKey?: string | undefined;
+
+  /**
+   * Who owns the Secrets Manager secret: MANAGED for AgentCore, EXTERNAL for the merchant.
+   * Optional — supply restrictedKey inline and MANAGED is implied, matching CoinbaseCDP
+   * and StripePrivy.
+   * @public
+   */
+  restrictedKeySource?: SecretSourceType | undefined;
+
+  /**
+   * Secrets Manager reference to a restricted key the merchant owns (EXTERNAL). Preferred over
+   * restrictedKey: the value never travels through this API, so it stays out of the CloudTrail
+   * request body and out of shell history. Mutually exclusive with restrictedKey.
+   * @public
+   */
+  restrictedKeyConfig?: SecretReference | undefined;
+
+  /**
+   * Stripe publishable key (pk_live_* or pk_test_*). Optional. Public by Stripe's design, so it
+   * is stored as a plain attribute on the provider record, never in Secrets Manager. Its mode
+   * must match the restricted key's (pk_test_ with rk_test_, pk_live_ with rk_live_).
+   * @public
+   */
+  publishableKey?: string | undefined;
+}
+
+/**
+ * <p>Stripe Privy configuration — credentials provided by Stripe and Privy.</p>
+ * @public
+ */
+export interface StripePrivyConfigurationInput {
+  /**
+   * <p>The app ID provided by Privy.</p>
+   * @public
+   */
+  appId: string | undefined;
+
+  /**
+   * <p>The app secret provided by Privy.</p>
+   * @public
+   */
+  appSecret?: string | undefined;
+
+  /**
+   * <p>The source type of the app secret. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>
+   * @public
+   */
+  appSecretSource?: SecretSourceType | undefined;
+
+  /**
+   * <p>A reference to the Amazon Web Services Secrets Manager secret that stores the app secret. This includes the secret ID and the JSON key used to extract the app secret value from the secret. Required when <code>appSecretSource</code> is set to <code>EXTERNAL</code>.</p>
+   * @public
+   */
+  appSecretConfig?: SecretReference | undefined;
+
+  /**
+   * <p>The authorization private key for the Stripe Privy integration.</p>
+   * @public
+   */
+  authorizationPrivateKey?: string | undefined;
+
+  /**
+   * <p>The source type of the authorization private key. Use <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if you manage the secret yourself in Amazon Web Services Secrets Manager.</p>
+   * @public
+   */
+  authorizationPrivateKeySource?: SecretSourceType | undefined;
+
+  /**
+   * <p>A reference to the Amazon Web Services Secrets Manager secret that stores the authorization private key. This includes the secret ID and the JSON key used to extract the authorization private key value from the secret. Required when <code>authorizationPrivateKeySource</code> is set to <code>EXTERNAL</code>.</p>
+   * @public
+   */
+  authorizationPrivateKeyConfig?: SecretReference | undefined;
+
+  /**
+   * <p>The authorization ID for the Stripe Privy integration.</p>
+   * @public
+   */
+  authorizationId: string | undefined;
+}
+
+/**
+ * <p>Provider configuration input — contains secrets for creation and update. Varies by vendor type.</p>
+ * @public
+ */
+export type PaymentProviderConfigurationInput =
+  | PaymentProviderConfigurationInput.AmazonPayConfigurationMember
+  | PaymentProviderConfigurationInput.CoinbaseCdpConfigurationMember
+  | PaymentProviderConfigurationInput.PayPalConfigurationMember
+  | PaymentProviderConfigurationInput.StripeConfigurationMember
+  | PaymentProviderConfigurationInput.StripePrivyConfigurationMember
+  | PaymentProviderConfigurationInput.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace PaymentProviderConfigurationInput {
+  /**
+   * <p>The Coinbase CDP configuration.</p>
+   * @public
+   */
+  export interface CoinbaseCdpConfigurationMember {
+    coinbaseCdpConfiguration: CoinbaseCdpConfigurationInput;
+    stripePrivyConfiguration?: never;
+    stripeConfiguration?: never;
+    payPalConfiguration?: never;
+    amazonPayConfiguration?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The Stripe Privy configuration.</p>
+   * @public
+   */
+  export interface StripePrivyConfigurationMember {
+    coinbaseCdpConfiguration?: never;
+    stripePrivyConfiguration: StripePrivyConfigurationInput;
+    stripeConfiguration?: never;
+    payPalConfiguration?: never;
+    amazonPayConfiguration?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Configuration for a Stripe payment credential provider.
+   * @public
+   */
+  export interface StripeConfigurationMember {
+    coinbaseCdpConfiguration?: never;
+    stripePrivyConfiguration?: never;
+    stripeConfiguration: StripeConfigurationInput;
+    payPalConfiguration?: never;
+    amazonPayConfiguration?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Configuration for a PayPal payment credential provider.
+   * @public
+   */
+  export interface PayPalConfigurationMember {
+    coinbaseCdpConfiguration?: never;
+    stripePrivyConfiguration?: never;
+    stripeConfiguration?: never;
+    payPalConfiguration: PayPalConfigurationInput;
+    amazonPayConfiguration?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Configuration for an Amazon Pay payment credential provider.
+   * @public
+   */
+  export interface AmazonPayConfigurationMember {
+    coinbaseCdpConfiguration?: never;
+    stripePrivyConfiguration?: never;
+    stripeConfiguration?: never;
+    payPalConfiguration?: never;
+    amazonPayConfiguration: AmazonPayConfigurationInput;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    coinbaseCdpConfiguration?: never;
+    stripePrivyConfiguration?: never;
+    stripeConfiguration?: never;
+    payPalConfiguration?: never;
+    amazonPayConfiguration?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    coinbaseCdpConfiguration: (value: CoinbaseCdpConfigurationInput) => T;
+    stripePrivyConfiguration: (value: StripePrivyConfigurationInput) => T;
+    stripeConfiguration: (value: StripeConfigurationInput) => T;
+    payPalConfiguration: (value: PayPalConfigurationInput) => T;
+    amazonPayConfiguration: (value: AmazonPayConfigurationInput) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * @public
+ */
+export interface CreatePaymentCredentialProviderRequest {
+  /**
+   * <p>Unique name for the payment credential provider.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The vendor type for the payment credential provider (e.g., CoinbaseCDP, StripePrivy).</p>
+   * @public
+   */
+  credentialProviderVendor: PaymentCredentialProviderVendorType | undefined;
+
+  /**
+   * <p>Configuration specific to the vendor, including API credentials.</p>
+   * @public
+   */
+  providerConfigurationInput: PaymentProviderConfigurationInput | undefined;
+
+  /**
+   * <p>Optional tags for resource organization.</p>
+   * @public
+   */
+  tags?: Record<string, string> | undefined;
+}
+
+/**
+ * Amazon Pay configuration output with secret ARNs. No SP key pair (service-owned) and no raw
+ * token value.
+ * @public
+ */
+export interface AmazonPayConfigurationOutput {
+  /**
+   * Amazon Pay merchant ID (Seller ID) of the merchant account.
+   * @public
+   */
+  merchantId: string | undefined;
+
+  /**
+   * Amazon Pay client store ID of the merchant's store.
+   * @public
+   */
+  storeId: string | undefined;
+
+  /**
+   * ARN of the secret that holds the authorization token.
+   * @public
+   */
+  authorizationTokenArn: Secret | undefined;
+
+  /**
+   * JSON key of the authorization token inside the secret value, for an EXTERNAL secret.
+   * @public
+   */
+  authorizationTokenJsonKey?: string | undefined;
+
+  /**
+   * Where the authorization token is stored: MANAGED by AgentCore or EXTERNAL in your Secrets Manager secret.
+   * @public
+   */
+  authorizationTokenSource?: SecretSourceType | undefined;
+
+  /**
+   * Amazon Pay environment: LIVE or SANDBOX.
+   * @public
+   */
+  environment: AmazonPayEnvironmentType | undefined;
+
+  /**
+   * The Amazon Pay region the merchant's authorization token belongs to (NA or EU).
+   * @public
+   */
+  amazonPayRegion?: AmazonPayRegionType | undefined;
+}
+
+/**
+ * <p>Coinbase CDP configuration output with secret ARNs.</p>
+ * @public
+ */
+export interface CoinbaseCdpConfigurationOutput {
+  /**
+   * <p>The API key identifier provided by Coinbase Developer Platform.</p>
+   * @public
+   */
+  apiKeyId: string | undefined;
+
+  /**
+   * <p>Contains information about a secret in Amazon Web Services Secrets Manager.</p>
+   * @public
+   */
+  apiKeySecretArn: Secret | undefined;
+
+  /**
+   * <p>The JSON key used to extract the API key secret value from the Amazon Web Services Secrets Manager secret.</p>
+   * @public
+   */
+  apiKeySecretJsonKey?: string | undefined;
+
+  /**
+   * <p>The source type of the API key secret. Either <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if managed by the user in Amazon Web Services Secrets Manager.</p>
+   * @public
+   */
+  apiKeySecretSource?: SecretSourceType | undefined;
+
+  /**
+   * <p>Contains information about a secret in Amazon Web Services Secrets Manager.</p>
+   * @public
+   */
+  walletSecretArn: Secret | undefined;
+
+  /**
+   * <p>The JSON key used to extract the wallet secret value from the Amazon Web Services Secrets Manager secret.</p>
+   * @public
+   */
+  walletSecretJsonKey?: string | undefined;
+
+  /**
+   * <p>The source type of the wallet secret. Either <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if managed by the user in Amazon Web Services Secrets Manager.</p>
+   * @public
+   */
+  walletSecretSource?: SecretSourceType | undefined;
+}
+
+/**
+ * PayPal configuration output with secret ARNs
+ * @public
+ */
+export interface PayPalConfigurationOutput {
+  /**
+   * PayPal REST app client ID.
+   * @public
+   */
+  clientId: string | undefined;
+
+  /**
+   * ARN of the secret that holds the client secret.
+   * @public
+   */
+  clientSecretArn: Secret | undefined;
+
+  /**
+   * The key within the Secrets Manager secret's JSON payload that holds the client secret.
+   * Present only when the secret stores the value under a named key rather than as the whole payload.
+   * @public
+   */
+  clientSecretJsonKey?: string | undefined;
+
+  /**
+   * Where the client secret is stored: MANAGED (inline) or EXTERNAL (Secrets Manager reference).
+   * @public
+   */
+  clientSecretSource?: SecretSourceType | undefined;
+
+  /**
+   * PayPal environment: LIVE or SANDBOX.
+   * @public
+   */
+  environment: PayPalEnvironmentType | undefined;
+}
+
+/**
+ * Stripe configuration output with secret ARNs
+ * Stripe configuration output for a MANUAL provider.
+ *
+ * Scoped to MANUAL on purpose. A QUICK_CREATE provider holds an OAuth access and refresh token and
+ * no restricted key, so it needs its own output shape rather than reusing this one — sharing it
+ * would leave a caller unable to tell which credential members to expect, since neither shape
+ * carries a mode discriminator.
+ * @public
+ */
+export interface StripeConfigurationOutput {
+  /**
+   * Secrets Manager ARN of the restricted key. Always present: a MANUAL provider either points at
+   * the merchant's own secret (EXTERNAL) or at the service-linked secret AgentCore wrote (MANAGED).
+   * @public
+   */
+  restrictedKeyArn: Secret | undefined;
+
+  /**
+   * The key within the Secrets Manager secret's JSON payload that holds the restricted key.
+   * Present only when the secret stores the value under a named key rather than as the whole payload.
+   * @public
+   */
+  restrictedKeyJsonKey?: string | undefined;
+
+  /**
+   * Where the restricted key is stored: MANAGED (inline) or EXTERNAL (Secrets Manager reference).
+   * @public
+   */
+  restrictedKeySource?: SecretSourceType | undefined;
+
+  /**
+   * The Stripe account the restricted key belongs to.
+   *
+   * Reserved, and not populated yet: resolving it needs a Stripe GET /v1/account call the service
+   * does not make. Treat it as server-written and immutable — no request member sets it, and an
+   * update carries the stored value forward untouched. The check that a rotated key still belongs
+   * to the same Stripe account is NOT implemented, so do not rely on this field as a control.
+   * @public
+   */
+  connectedAccountId?: string | undefined;
+
+  /**
+   * Stripe publishable key stored on the provider record. Present only when the merchant supplied
+   * one at create/update. Public by design, so it is echoed in plaintext, not as a secret ARN.
+   * @public
+   */
+  publishableKey?: string | undefined;
+}
+
+/**
+ * <p>Stripe Privy configuration output with secret ARNs.</p>
+ * @public
+ */
+export interface StripePrivyConfigurationOutput {
+  /**
+   * <p>The app ID provided by Privy.</p>
+   * @public
+   */
+  appId: string | undefined;
+
+  /**
+   * <p>Contains information about a secret in Amazon Web Services Secrets Manager.</p>
+   * @public
+   */
+  appSecretArn: Secret | undefined;
+
+  /**
+   * <p>The JSON key used to extract the app secret value from the Amazon Web Services Secrets Manager secret.</p>
+   * @public
+   */
+  appSecretJsonKey?: string | undefined;
+
+  /**
+   * <p>The source type of the app secret. Either <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if managed by the user in Amazon Web Services Secrets Manager.</p>
+   * @public
+   */
+  appSecretSource?: SecretSourceType | undefined;
+
+  /**
+   * <p>Contains information about a secret in Amazon Web Services Secrets Manager.</p>
+   * @public
+   */
+  authorizationPrivateKeyArn: Secret | undefined;
+
+  /**
+   * <p>The JSON key used to extract the authorization private key value from the Amazon Web Services Secrets Manager secret.</p>
+   * @public
+   */
+  authorizationPrivateKeyJsonKey?: string | undefined;
+
+  /**
+   * <p>The source type of the authorization private key. Either <code>MANAGED</code> if the secret is managed by the service, or <code>EXTERNAL</code> if managed by the user in Amazon Web Services Secrets Manager.</p>
+   * @public
+   */
+  authorizationPrivateKeySource?: SecretSourceType | undefined;
+
+  /**
+   * <p>The authorization ID for the Stripe Privy integration.</p>
+   * @public
+   */
+  authorizationId: string | undefined;
+}
+
+/**
+ * <p>Provider configuration output — no raw secrets, only ARNs. Varies by vendor type.</p>
+ * @public
+ */
+export type PaymentProviderConfigurationOutput =
+  | PaymentProviderConfigurationOutput.AmazonPayConfigurationMember
+  | PaymentProviderConfigurationOutput.CoinbaseCdpConfigurationMember
+  | PaymentProviderConfigurationOutput.PayPalConfigurationMember
+  | PaymentProviderConfigurationOutput.StripeConfigurationMember
+  | PaymentProviderConfigurationOutput.StripePrivyConfigurationMember
+  | PaymentProviderConfigurationOutput.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace PaymentProviderConfigurationOutput {
+  /**
+   * <p>The Coinbase CDP configuration.</p>
+   * @public
+   */
+  export interface CoinbaseCdpConfigurationMember {
+    coinbaseCdpConfiguration: CoinbaseCdpConfigurationOutput;
+    stripePrivyConfiguration?: never;
+    stripeConfiguration?: never;
+    payPalConfiguration?: never;
+    amazonPayConfiguration?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The Stripe Privy configuration.</p>
+   * @public
+   */
+  export interface StripePrivyConfigurationMember {
+    coinbaseCdpConfiguration?: never;
+    stripePrivyConfiguration: StripePrivyConfigurationOutput;
+    stripeConfiguration?: never;
+    payPalConfiguration?: never;
+    amazonPayConfiguration?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Configuration of a Stripe payment credential provider.
+   * @public
+   */
+  export interface StripeConfigurationMember {
+    coinbaseCdpConfiguration?: never;
+    stripePrivyConfiguration?: never;
+    stripeConfiguration: StripeConfigurationOutput;
+    payPalConfiguration?: never;
+    amazonPayConfiguration?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Configuration of a PayPal payment credential provider.
+   * @public
+   */
+  export interface PayPalConfigurationMember {
+    coinbaseCdpConfiguration?: never;
+    stripePrivyConfiguration?: never;
+    stripeConfiguration?: never;
+    payPalConfiguration: PayPalConfigurationOutput;
+    amazonPayConfiguration?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Configuration of an Amazon Pay payment credential provider.
+   * @public
+   */
+  export interface AmazonPayConfigurationMember {
+    coinbaseCdpConfiguration?: never;
+    stripePrivyConfiguration?: never;
+    stripeConfiguration?: never;
+    payPalConfiguration?: never;
+    amazonPayConfiguration: AmazonPayConfigurationOutput;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    coinbaseCdpConfiguration?: never;
+    stripePrivyConfiguration?: never;
+    stripeConfiguration?: never;
+    payPalConfiguration?: never;
+    amazonPayConfiguration?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    coinbaseCdpConfiguration: (value: CoinbaseCdpConfigurationOutput) => T;
+    stripePrivyConfiguration: (value: StripePrivyConfigurationOutput) => T;
+    stripeConfiguration: (value: StripeConfigurationOutput) => T;
+    payPalConfiguration: (value: PayPalConfigurationOutput) => T;
+    amazonPayConfiguration: (value: AmazonPayConfigurationOutput) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * @public
+ */
+export interface CreatePaymentCredentialProviderResponse {
+  /**
+   * <p>The name of the created payment credential provider.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The vendor type for the created payment credential provider.</p>
+   * @public
+   */
+  credentialProviderVendor: PaymentCredentialProviderVendorType | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the created payment credential provider.</p>
+   * @public
+   */
+  credentialProviderArn: string | undefined;
+
+  /**
+   * <p>Output configuration (contains secret ARNs, excludes actual secret values).</p>
+   * @public
+   */
+  providerConfigurationOutput: PaymentProviderConfigurationOutput | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeletePaymentCredentialProviderRequest {
+  /**
+   * <p>The name of the payment credential provider to delete.</p>
+   * @public
+   */
+  name: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeletePaymentCredentialProviderResponse {}
+
+/**
+ * @public
+ */
+export interface GetPaymentCredentialProviderRequest {
+  /**
+   * <p>The name of the payment credential provider to retrieve.</p>
+   * @public
+   */
+  name: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetPaymentCredentialProviderResponse {
+  /**
+   * <p>The name of the payment credential provider.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the payment credential provider.</p>
+   * @public
+   */
+  credentialProviderArn: string | undefined;
+
+  /**
+   * <p>The vendor type for the payment credential provider.</p>
+   * @public
+   */
+  credentialProviderVendor: PaymentCredentialProviderVendorType | undefined;
+
+  /**
+   * <p>Output configuration (contains secret ARNs, excludes actual secret values).</p>
+   * @public
+   */
+  providerConfigurationOutput: PaymentProviderConfigurationOutput | undefined;
+
+  /**
+   * <p>The timestamp when the payment credential provider was created.</p>
+   * @public
+   */
+  createdTime: Date | undefined;
+
+  /**
+   * <p>The timestamp when the payment credential provider was last updated.</p>
+   * @public
+   */
+  lastUpdatedTime: Date | undefined;
+
+  /**
+   * <p>The tags associated with the payment credential provider.</p>
+   * @public
+   */
+  tags?: Record<string, string> | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListPaymentCredentialProvidersRequest {
+  /**
+   * <p>Pagination token.</p>
+   * @public
+   */
+  nextToken?: string | undefined;
+
+  /**
+   * <p>Maximum number of results to return.</p>
+   * @public
+   */
+  maxResults?: number | undefined;
+}
+
+/**
+ * <p>Contains summary information about a payment credential provider.</p>
+ * @public
+ */
+export interface PaymentCredentialProviderItem {
+  /**
+   * <p>The name of the payment credential provider.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The vendor type for the payment credential provider.</p>
+   * @public
+   */
+  credentialProviderVendor: PaymentCredentialProviderVendorType | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the payment credential provider.</p>
+   * @public
+   */
+  credentialProviderArn: string | undefined;
+
+  /**
+   * <p>The timestamp when the payment credential provider was created.</p>
+   * @public
+   */
+  createdTime: Date | undefined;
+
+  /**
+   * <p>The timestamp when the payment credential provider was last updated.</p>
+   * @public
+   */
+  lastUpdatedTime: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListPaymentCredentialProvidersResponse {
+  /**
+   * <p>The list of payment credential providers.</p>
+   * @public
+   */
+  credentialProviders: PaymentCredentialProviderItem[] | undefined;
+
+  /**
+   * <p>Pagination token for the next page of results.</p>
+   * @public
+   */
+  nextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdatePaymentCredentialProviderRequest {
+  /**
+   * <p>The name of the payment credential provider to update.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The vendor type for the payment credential provider (e.g., CoinbaseCDP, StripePrivy).</p>
+   * @public
+   */
+  credentialProviderVendor: PaymentCredentialProviderVendorType | undefined;
+
+  /**
+   * <p>Configuration specific to the vendor, including API credentials.</p>
+   * @public
+   */
+  providerConfigurationInput: PaymentProviderConfigurationInput | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdatePaymentCredentialProviderResponse {
+  /**
+   * <p>The name of the updated payment credential provider.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The vendor type for the updated payment credential provider.</p>
+   * @public
+   */
+  credentialProviderVendor: PaymentCredentialProviderVendorType | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the updated payment credential provider.</p>
+   * @public
+   */
+  credentialProviderArn: string | undefined;
+
+  /**
+   * <p>Output configuration (contains secret ARNs, excludes actual secret values).</p>
+   * @public
+   */
+  providerConfigurationOutput: PaymentProviderConfigurationOutput | undefined;
+
+  /**
+   * <p>The timestamp when the payment credential provider was created.</p>
+   * @public
+   */
+  createdTime: Date | undefined;
+
+  /**
+   * <p>The timestamp when the payment credential provider was last updated.</p>
+   * @public
+   */
+  lastUpdatedTime: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreatePaymentManagerRequest {
+  /**
+   * <p>The name of the payment manager.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>A description of the payment manager.</p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p>The type of authorizer to use for the payment manager.</p> <ul> <li> <p> <code>CUSTOM_JWT</code> - Authorize with a bearer token.</p> </li> <li> <p> <code>AWS_IAM</code> - Authorize with your Amazon Web Services IAM credentials.</p> </li> </ul>
+   * @public
+   */
+  authorizerType: PaymentsAuthorizerType | undefined;
+
+  /**
+   * <p>The authorizer configuration for the payment manager.</p>
+   * @public
+   */
+  authorizerConfiguration?: AuthorizerConfiguration | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM role that the payment manager assumes to access resources on your behalf.</p>
+   * @public
+   */
+  roleArn: string | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+   * @public
+   */
+  clientToken?: string | undefined;
+
+  /**
+   * <p>A map of tag keys and values to assign to the payment manager.</p>
+   * @public
+   */
+  tags?: Record<string, string> | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the customer managed KMS key to use for encrypting sensitive payment manager data at rest. If you don't specify a key, the data is encrypted with an Amazon Web Services owned key.</p>
+   * @public
+   */
+  kmsKeyArn?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreatePaymentManagerResponse {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the created payment manager.</p>
+   * @public
+   */
+  paymentManagerArn: string | undefined;
+
+  /**
+   * <p>The unique identifier of the created payment manager.</p>
+   * @public
+   */
+  paymentManagerId: string | undefined;
+
+  /**
+   * <p>The name of the created payment manager.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The type of authorizer for the created payment manager.</p>
+   * @public
+   */
+  authorizerType: PaymentsAuthorizerType | undefined;
+
+  /**
+   * <p>Represents inbound authorization configuration options used to authenticate incoming requests. </p>
+   * @public
+   */
+  authorizerConfiguration?: AuthorizerConfiguration | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM role associated with the created payment manager.</p>
+   * @public
+   */
+  roleArn: string | undefined;
+
+  /**
+   * <p>The information about the workload identity.</p>
+   * @public
+   */
+  workloadIdentityDetails?: WorkloadIdentityDetails | undefined;
+
+  /**
+   * <p>The timestamp when the payment manager was created.</p>
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * <p>The current status of the payment manager. Possible values include <code>CREATING</code>, <code>READY</code>, <code>UPDATING</code>, <code>DELETING</code>, <code>CREATE_FAILED</code>, <code>UPDATE_FAILED</code>, and <code>DELETE_FAILED</code>.</p>
+   * @public
+   */
+  status: PaymentManagerStatus | undefined;
+
+  /**
+   * <p>The tags associated with the created payment manager.</p>
+   * @public
+   */
+  tags?: Record<string, string> | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt sensitive payment manager data at rest, if configured.</p>
+   * @public
+   */
+  kmsKeyArn?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeletePaymentManagerRequest {
+  /**
+   * <p>The unique identifier of the payment manager to delete.</p>
+   * @public
+   */
+  paymentManagerId: string | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+   * @public
+   */
+  clientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeletePaymentManagerResponse {
+  /**
+   * <p>The current status of the payment manager, set to <code>DELETING</code> when deletion is initiated. Possible values include <code>CREATING</code>, <code>READY</code>, <code>UPDATING</code>, <code>DELETING</code>, <code>CREATE_FAILED</code>, <code>UPDATE_FAILED</code>, and <code>DELETE_FAILED</code>.</p>
+   * @public
+   */
+  status: PaymentManagerStatus | undefined;
+
+  /**
+   * <p>The unique identifier of the deleted payment manager.</p>
+   * @public
+   */
+  paymentManagerId?: string | undefined;
+}
 
 /**
  * @public
@@ -257,11 +1801,27 @@ export interface PaymentCredentialProviderConfiguration {
 }
 
 /**
- * <p>The credential provider configuration for a payment connector. Specifies the payment provider type and its associated credential provider.</p>
+ * <p>The configuration for an Amazon Web Services Billing payment connector. Payments made through an Amazon Web Services Billing payment connector are charged to the Amazon Web Services account that owns the payment manager, and appear on that account's Amazon Web Services bill as Amazon Web Services Marketplace charges.</p>
+ * @public
+ */
+export interface AwsBillingConnectorConfiguration {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Amazon Web Services Marketplace service-linked role in the account that owns the payment manager. The service sets this value when it creates the connector.</p>
+   * @public
+   */
+  iamRoleArn: string | undefined;
+}
+
+/**
+ * <p>The configuration for a payment connector. Specifies the payment provider type and either its associated credential provider or, for an Amazon Web Services Billing payment connector, its billing configuration.</p>
  * @public
  */
 export type CredentialsProviderConfiguration =
+  | CredentialsProviderConfiguration.AmazonPayMember
+  | CredentialsProviderConfiguration.AwsBillingMember
   | CredentialsProviderConfiguration.CoinbaseCDPMember
+  | CredentialsProviderConfiguration.PayPalMember
+  | CredentialsProviderConfiguration.StripeMember
   | CredentialsProviderConfiguration.StripePrivyMember
   | CredentialsProviderConfiguration.$UnknownMember;
 
@@ -276,6 +1836,10 @@ export namespace CredentialsProviderConfiguration {
   export interface CoinbaseCDPMember {
     coinbaseCDP: PaymentCredentialProviderConfiguration;
     stripePrivy?: never;
+    stripe?: never;
+    payPal?: never;
+    amazonPay?: never;
+    awsBilling?: never;
     $unknown?: never;
   }
 
@@ -286,6 +1850,66 @@ export namespace CredentialsProviderConfiguration {
   export interface StripePrivyMember {
     coinbaseCDP?: never;
     stripePrivy: PaymentCredentialProviderConfiguration;
+    stripe?: never;
+    payPal?: never;
+    amazonPay?: never;
+    awsBilling?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Configuration for a payment credential provider that stores authentication credentials for a payment provider.</p>
+   * @public
+   */
+  export interface StripeMember {
+    coinbaseCDP?: never;
+    stripePrivy?: never;
+    stripe: PaymentCredentialProviderConfiguration;
+    payPal?: never;
+    amazonPay?: never;
+    awsBilling?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Configuration for a payment credential provider that stores authentication credentials for a payment provider.</p>
+   * @public
+   */
+  export interface PayPalMember {
+    coinbaseCDP?: never;
+    stripePrivy?: never;
+    stripe?: never;
+    payPal: PaymentCredentialProviderConfiguration;
+    amazonPay?: never;
+    awsBilling?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Configuration for a payment credential provider that stores authentication credentials for a payment provider.</p>
+   * @public
+   */
+  export interface AmazonPayMember {
+    coinbaseCDP?: never;
+    stripePrivy?: never;
+    stripe?: never;
+    payPal?: never;
+    amazonPay: PaymentCredentialProviderConfiguration;
+    awsBilling?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The configuration for an Amazon Web Services Billing payment connector. The service sets this configuration when it creates the connector and returns it in responses. Don't specify it when you create an Amazon Web Services Billing payment connector.</p>
+   * @public
+   */
+  export interface AwsBillingMember {
+    coinbaseCDP?: never;
+    stripePrivy?: never;
+    stripe?: never;
+    payPal?: never;
+    amazonPay?: never;
+    awsBilling: AwsBillingConnectorConfiguration;
     $unknown?: never;
   }
 
@@ -295,6 +1919,10 @@ export namespace CredentialsProviderConfiguration {
   export interface $UnknownMember {
     coinbaseCDP?: never;
     stripePrivy?: never;
+    stripe?: never;
+    payPal?: never;
+    amazonPay?: never;
+    awsBilling?: never;
     $unknown: [string, any];
   }
 
@@ -305,6 +1933,10 @@ export namespace CredentialsProviderConfiguration {
   export interface Visitor<T> {
     coinbaseCDP: (value: PaymentCredentialProviderConfiguration) => T;
     stripePrivy: (value: PaymentCredentialProviderConfiguration) => T;
+    stripe: (value: PaymentCredentialProviderConfiguration) => T;
+    payPal: (value: PaymentCredentialProviderConfiguration) => T;
+    amazonPay: (value: PaymentCredentialProviderConfiguration) => T;
+    awsBilling: (value: AwsBillingConnectorConfiguration) => T;
     _: (name: string, value: any) => T;
   }
 }
@@ -338,10 +1970,10 @@ export interface CreatePaymentConnectorRequest {
   type: PaymentConnectorType | undefined;
 
   /**
-   * <p>The credential provider configurations for the payment connector. These configurations specify how the connector authenticates with the payment provider.</p>
+   * <p>The credential provider configurations for the payment connector. These configurations specify how the connector authenticates with the payment provider.</p> <p>For an <code>AwsBilling</code> payment connector, omit this parameter or specify an empty list. The service uses the Amazon Web Services Marketplace service-linked role in your account, which must exist before you create the connector, and you must have permission to call <code>iam:GetRole</code> on it.</p>
    * @public
    */
-  credentialProviderConfigurations: CredentialsProviderConfiguration[] | undefined;
+  credentialProviderConfigurations?: CredentialsProviderConfiguration[] | undefined;
 
   /**
    * <p>The provision mode for creating the payment connector. If you don't specify a value, the default is <code>MANUAL</code>.</p> <ul> <li> <p> <code>MANUAL</code> - You provide the credential provider configurations directly.</p> </li> <li> <p> <code>QUICK_CREATE</code> - The service orchestrates OAuth consent and provisions the credential provider for you.</p> </li> </ul>
@@ -4384,6 +6016,40 @@ export interface UpdateRegistryResponse {
    * @public
    */
   updatedAt: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ResetTokenVaultKeyMaterialRequest {
+  /**
+   * <p>The unique identifier of the token vault to reset. To reset your account's default token vault, specify <code>default</code>.</p>
+   * @public
+   */
+  tokenVaultId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ResetTokenVaultKeyMaterialResponse {
+  /**
+   * <p>The ID of the token vault.</p>
+   * @public
+   */
+  tokenVaultId: string | undefined;
+
+  /**
+   * <p>The KMS configuration for the token vault after the reset. The token vault uses an Amazon Web Services managed key.</p>
+   * @public
+   */
+  kmsConfiguration: KmsConfiguration | undefined;
+
+  /**
+   * <p>The timestamp when the token vault was last modified.</p>
+   * @public
+   */
+  lastModifiedDate: Date | undefined;
 }
 
 /**

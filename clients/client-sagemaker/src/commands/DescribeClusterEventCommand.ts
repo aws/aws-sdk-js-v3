@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { DescribeClusterEventRequest, DescribeClusterEventResponse } from "../models/models_2";
+import type { DescribeClusterEventRequest, DescribeClusterEventResponse } from "../models/models_3";
 import { DescribeClusterEvent$ } from "../schemas/schemas_0";
 
 /**
@@ -114,6 +114,7 @@ export interface DescribeClusterEventCommandOutput extends DescribeClusterEventR
  * //     },
  * //     Description: "STRING_VALUE",
  * //     EventLevel: "Info" || "Warn" || "Error",
+ * //     OperationId: "STRING_VALUE",
  * //   },
  * // };
  *

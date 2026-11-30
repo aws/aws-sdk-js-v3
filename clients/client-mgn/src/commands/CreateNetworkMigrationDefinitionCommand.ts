@@ -33,6 +33,7 @@ export interface CreateNetworkMigrationDefinitionCommandOutput extends NetworkMi
  * const config = {}; // type is MgnClientConfig
  * const client = new MgnClient(config);
  * const input = { // CreateNetworkMigrationDefinitionRequest
+ *   clientToken: "STRING_VALUE",
  *   name: "STRING_VALUE", // required
  *   description: "STRING_VALUE",
  *   sourceConfigurations: [ // SourceConfigurationList
@@ -45,6 +46,7 @@ export interface CreateNetworkMigrationDefinitionCommandOutput extends NetworkMi
  *       },
  *     },
  *   ],
+ *   definitionType: "STRING_VALUE",
  *   targetS3Configuration: { // TargetS3Configuration
  *     s3Bucket: "STRING_VALUE", // required
  *     s3BucketOwner: "STRING_VALUE", // required
@@ -87,6 +89,7 @@ export interface CreateNetworkMigrationDefinitionCommandOutput extends NetworkMi
  * //       },
  * //     },
  * //   ],
+ * //   definitionType: "STRING_VALUE",
  * //   targetS3Configuration: { // TargetS3Configuration
  * //     s3Bucket: "STRING_VALUE", // required
  * //     s3BucketOwner: "STRING_VALUE", // required

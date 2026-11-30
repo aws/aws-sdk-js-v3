@@ -33,6 +33,7 @@ import type {
   GeneratedTemplateStatus,
   GeneratedTemplateUpdateReplacePolicy,
   HandlerErrorCode,
+  HookCategory,
   HookFailureMode,
   HookInvocationPoint,
   HookStatus,
@@ -78,6 +79,7 @@ import type {
   StackSetOperationStatus,
   StackSetStatus,
   StackStatus,
+  StageStatus,
   TemplateFormat,
   TemplateStage,
   ThirdPartyType,
@@ -1909,19 +1911,19 @@ export interface CreateChangeSetInput {
    *          <ul>
    *             <li>
    *                <p>
-   *                   <code>DELETE</code> - Deletes the change set if the stack creation fails. This is only
+   *                   <code>DELETE</code> – Deletes the stack if the stack creation fails. This is only
    *           valid when the <code>ChangeSetType</code> parameter is set to <code>CREATE</code>. If the
    *           deletion of the stack fails, the status of the stack is <code>DELETE_FAILED</code>.</p>
    *             </li>
    *             <li>
    *                <p>
-   *                   <code>DO_NOTHING</code> - if the stack creation fails, do nothing. This is equivalent
+   *                   <code>DO_NOTHING</code> – If the stack creation fails, do nothing. This is equivalent
    *           to specifying <code>true</code> for the <code>DisableRollback</code> parameter to the
    *             <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html">ExecuteChangeSet</a> API operation.</p>
    *             </li>
    *             <li>
    *                <p>
-   *                   <code>ROLLBACK</code> - if the stack creation fails, roll back the stack. This is
+   *                   <code>ROLLBACK</code> – If the stack creation fails, roll back the stack. This is
    *           equivalent to specifying <code>false</code> for the <code>DisableRollback</code> parameter
    *           to the <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html">ExecuteChangeSet</a> API operation.</p>
    *             </li>
@@ -3026,10 +3028,17 @@ export interface CreateStackSetInput {
    *           acknowledge this capability. For more information, see <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-macros.html">Perform custom processing
    *             on CloudFormation templates with template macros</a>.</p>
    *                <important>
-   *                   <p>StackSets with service-managed permissions don't currently support the use of macros
-   *             in templates. (This includes the <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-include.html">AWS::Include</a> and <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-serverless.html">AWS::Serverless</a> transforms, which are macros hosted by CloudFormation.) Even if
-   *             you specify this capability for a StackSet with service-managed permissions, if you
-   *             reference a macro in your template the StackSet operation will fail.</p>
+   *                   <p>With service-managed permissions, CloudFormation can process macros, nested stacks, and
+   *             transforms in your StackSet template only when you provide a custom execution role
+   *             template. (Macros include the <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-include.html">AWS::Include</a> and <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-serverless.html">AWS::Serverless</a> transforms, which are macros hosted by CloudFormation.) The
+   *             default service-managed execution role can't provision them: if you reference a macro
+   *             in your template, the StackSet operation fails even when you specify this
+   *             capability.</p>
+   *                   <p>To use macros, nested stacks, or transforms with service-managed permissions,
+   *             specify a custom execution role template in
+   *               <code>ExecutionRoleTemplateBody</code> or <code>ExecutionRoleTemplateUrl</code>, and
+   *             specify both <code>CAPABILITY_NAMED_IAM</code> and
+   *               <code>CAPABILITY_AUTO_EXPAND</code>.</p>
    *                </important>
    *             </li>
    *          </ul>
@@ -3061,12 +3070,16 @@ export interface CreateStackSetInput {
   AdministrationRoleARN?: string | undefined;
 
   /**
-   * <p>The name of the IAM execution role to use to create the StackSet. If you do not specify
-   *       an execution role, CloudFormation uses the <code>AWSCloudFormationStackSetExecutionRole</code>
-   *       role for the StackSet operation.</p>
-   *          <p>Specify an IAM role only if you are using customized execution roles to control which
-   *       stack resources users and groups can include in their StackSets.</p>
-   *          <p>Valid only if the permissions model is <code>SELF_MANAGED</code>.</p>
+   * <p>The name of the IAM execution role that CloudFormation uses for StackSet operations in your
+   *       target accounts.</p>
+   *          <p>[Self-managed permissions] If you do not specify an execution role, CloudFormation uses the
+   *         <code>AWSCloudFormationStackSetExecutionRole</code> role for the StackSet operation. Specify
+   *       an IAM role only if you are using customized execution roles to control which stack
+   *       resources users and groups can include in their StackSets.</p>
+   *          <p>[Service-managed permissions] Set this name when you use custom execution roles. The role
+   *       that your custom execution role template provisions in your target accounts must have this
+   *       same name, and the name must begin with
+   *       <code>stacksets-exec-custom-</code>.</p>
    * @public
    */
   ExecutionRoleName?: string | undefined;
@@ -3139,6 +3152,30 @@ export interface CreateStackSetInput {
    * @public
    */
   ManagedExecution?: ManagedExecution | undefined;
+
+  /**
+   * <p>The body of the template that creates a custom execution role in target accounts. This parameter applies only when the permissions model is <code>SERVICE_MANAGED</code>.</p>
+   *          <p>Conditional: Specify either <code>ExecutionRoleTemplateBody</code> or
+   *       <code>ExecutionRoleTemplateUrl</code>, but not both. If you don't specify either, CloudFormation
+   *       uses the default service-managed execution role in target accounts.</p>
+   * @public
+   */
+  ExecutionRoleTemplateBody?: string | undefined;
+
+  /**
+   * <p>The URL of an Amazon S3 object that contains the template that creates a custom execution role in target accounts. This parameter applies only when the permissions model is <code>SERVICE_MANAGED</code>.</p>
+   *          <p>Conditional: Specify either <code>ExecutionRoleTemplateBody</code> or
+   *       <code>ExecutionRoleTemplateUrl</code>, but not both. If you don't specify either, CloudFormation
+   *       uses the default service-managed execution role in target accounts.</p>
+   * @public
+   */
+  ExecutionRoleTemplateUrl?: string | undefined;
+
+  /**
+   * <p>The name of the Amazon S3 bucket that stores the execution role stack template body. CloudFormation uses this bucket only when you specify a custom execution role template.</p>
+   * @public
+   */
+  StackSetOutputBucket?: string | undefined;
 }
 
 /**
@@ -3717,19 +3754,19 @@ export interface DescribeChangeSetOutput {
    *          <ul>
    *             <li>
    *                <p>
-   *                   <code>DELETE</code> - Deletes the change set if the stack creation fails. This is only
+   *                   <code>DELETE</code> – Deletes the stack if the stack creation fails. This is only
    *           valid when the <code>ChangeSetType</code> parameter is set to <code>CREATE</code>. If the
    *           deletion of the stack fails, the status of the stack is <code>DELETE_FAILED</code>.</p>
    *             </li>
    *             <li>
    *                <p>
-   *                   <code>DO_NOTHING</code> - if the stack creation fails, do nothing. This is equivalent
+   *                   <code>DO_NOTHING</code> – If the stack creation fails, do nothing. This is equivalent
    *           to specifying <code>true</code> for the <code>DisableRollback</code> parameter to the
    *             <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html">ExecuteChangeSet</a> API operation.</p>
    *             </li>
    *             <li>
    *                <p>
-   *                   <code>ROLLBACK</code> - if the stack creation fails, roll back the stack. This is
+   *                   <code>ROLLBACK</code> – If the stack creation fails, roll back the stack. This is
    *           equivalent to specifying <code>false</code> for the <code>DisableRollback</code> parameter
    *           to the <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html">ExecuteChangeSet</a> API operation.</p>
    *             </li>
@@ -6193,6 +6230,14 @@ export interface Stack {
    * @public
    */
   LastOperations?: OperationEntry[] | undefined;
+
+  /**
+   * <p>The alias assigned to the stack, if one has been set. An alias is an alternative name that
+   *    can be used in place of the stack name in any CloudFormation API call that accepts the
+   *    <code>StackName</code> parameter.</p>
+   * @public
+   */
+  AliasName?: string | undefined;
 }
 
 /**
@@ -6512,6 +6557,12 @@ export interface StackSet {
    * @public
    */
   Regions?: string[] | undefined;
+
+  /**
+   * <p>The Amazon S3 bucket path where CloudFormation stores the execution role stack template body. CloudFormation uses this bucket only when you specify a custom execution role template.</p>
+   * @public
+   */
+  StackSetOutputBucketPath?: string | undefined;
 }
 
 /**
@@ -6565,10 +6616,304 @@ export interface DescribeStackSetOperationInput {
 }
 
 /**
+ * <p>Provides visibility into the stack instances deployment stage for a single Region, including per-stack-instance progress counts and a completion percentage for that Region.</p>
+ * @public
+ */
+export interface RegionalStackInstancesDeployment {
+  /**
+   * <p>The status of the stack instances deployment stage can be one of the following values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>NOT_APPLICABLE</code>: The operation does not deploy stack instances, such as a drift detection operation.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>NOT_STARTED</code>: Stack instances deployment has not started. The operation is still provisioning roles, has not begun, or failed before this stage was reached.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>IN_PROGRESS</code>: At least one stack instance has started deploying.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SUCCEEDED</code>: Deployment finished and succeeded for all stack instances that were not skipped.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>PARTIAL_SUCCESS</code>: Deployment finished with a mix of succeeded, failed, and canceled stack instances.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FAILED</code>: Deployment finished and every stack instance that was not skipped failed or was canceled.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Status?: StageStatus | undefined;
+
+  /**
+   * <p>The number of stack instances that deployed successfully in this Region.</p>
+   * @public
+   */
+  SucceededStackInstancesCount?: number | undefined;
+
+  /**
+   * <p>The number of stack instances that failed to deploy in this Region.</p>
+   * @public
+   */
+  FailedStackInstancesCount?: number | undefined;
+
+  /**
+   * <p>The number of stack instances in this Region that have reached a final state. This count includes stack instances that succeeded, failed, were skipped, or were canceled.</p>
+   * @public
+   */
+  CompletedStackInstancesCount?: number | undefined;
+
+  /**
+   * <p>The number of stack instances in this Region that have not reached a final state. This is the total number of stack instances in this Region minus the completed count.</p>
+   * @public
+   */
+  PendingStackInstancesCount?: number | undefined;
+
+  /**
+   * <p>The number of stack instances in this Region that were canceled because the operation exceeded its failure tolerance or was stopped.</p>
+   * @public
+   */
+  CancelledStackInstancesCount?: number | undefined;
+
+  /**
+   * <p>The number of stack instances in this Region that were skipped because role provisioning failed for their target account.</p>
+   * @public
+   */
+  SkippedStackInstancesCount?: number | undefined;
+
+  /**
+   * <p>The total number of stack instances targeted by this operation in this Region.</p>
+   * @public
+   */
+  TotalStackInstancesCount?: number | undefined;
+
+  /**
+   * <p>The percentage of stack instances in this Region that have reached a final state.</p>
+   * @public
+   */
+  PercentageCompleted?: number | undefined;
+}
+
+/**
+ * <p>Contains the progress information for the individual stages of a StackSet operation in a single Region. Currently reports the stack instances deployment stage for the Region.</p>
+ * @public
+ */
+export interface RegionalStages {
+  /**
+   * <p>The progress detail for the stack instances deployment stage in this Region.</p>
+   * @public
+   */
+  RegionalStackInstancesDeployment?: RegionalStackInstancesDeployment | undefined;
+}
+
+/**
+ * <p>Contains the progress detail for a single Region of a StackSet operation. This information is returned only by <a>DescribeStackSetOperation</a>.</p>
+ * @public
+ */
+export interface RegionalStatusDetail {
+  /**
+   * <p>The progress information for the individual stages of the operation in this Region.</p>
+   * @public
+   */
+  Stages?: RegionalStages | undefined;
+}
+
+/**
+ * <p>Provides visibility into the role provisioning stage of a StackSet operation, including per-account progress counts and a completion percentage. For operations that do not provision IAM roles in target accounts, the <code>Status</code> is <code>NOT_APPLICABLE</code> and the progress counts are omitted.</p>
+ * @public
+ */
+export interface RoleProvisioning {
+  /**
+   * <p>The status of the role provisioning stage can be one of the following values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>NOT_APPLICABLE</code>: The operation does not provision roles. This includes self-managed operations and service-managed operations whose configuration does not require role provisioning.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>NOT_STARTED</code>: Role provisioning has not started. The operation has not begun resolving target accounts, or it failed or stopped before the total number of target accounts was resolved.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>IN_PROGRESS</code>: Role provisioning is actively processing target accounts.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SUCCEEDED</code>: Role provisioning finished and succeeded for all target accounts.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>PARTIAL_SUCCESS</code>: Role provisioning finished, but succeeded for only a subset of target accounts; one or more accounts failed.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FAILED</code>: Role provisioning finished and failed for all target accounts.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Status?: StageStatus | undefined;
+
+  /**
+   * <p>The number of accounts for which role provisioning succeeded.</p>
+   * @public
+   */
+  SucceededAccountsCount?: number | undefined;
+
+  /**
+   * <p>The number of accounts for which role provisioning failed.</p>
+   * @public
+   */
+  FailedAccountsCount?: number | undefined;
+
+  /**
+   * <p>The number of accounts that have finished role provisioning, including both succeeded and failed accounts.</p>
+   * @public
+   */
+  CompletedAccountsCount?: number | undefined;
+
+  /**
+   * <p>The number of accounts that are still awaiting role provisioning.</p>
+   * @public
+   */
+  PendingAccountsCount?: number | undefined;
+
+  /**
+   * <p>The percentage of accounts that have completed role provisioning.</p>
+   * @public
+   */
+  PercentageCompleted?: number | undefined;
+}
+
+/**
+ * <p>Provides visibility into the stack instances deployment stage of a StackSet operation, including per-stack-instance progress counts and a completion percentage. For service-managed operations that provision roles, this stage begins after role provisioning finishes.</p>
+ * @public
+ */
+export interface StackInstancesDeployment {
+  /**
+   * <p>The status of the stack instances deployment stage can be one of the following values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>NOT_APPLICABLE</code>: The operation does not deploy stack instances, such as a drift detection operation.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>NOT_STARTED</code>: Stack instances deployment has not started. The operation is still provisioning roles, has not begun, or failed before this stage was reached.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>IN_PROGRESS</code>: At least one stack instance has started deploying.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SUCCEEDED</code>: Deployment finished and succeeded for all stack instances that were not skipped.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>PARTIAL_SUCCESS</code>: Deployment finished with a mix of succeeded, failed, and canceled stack instances.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FAILED</code>: Deployment finished and every stack instance that was not skipped failed or was canceled.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Status?: StageStatus | undefined;
+
+  /**
+   * <p>The number of stack instances that deployed successfully.</p>
+   * @public
+   */
+  SucceededStackInstancesCount?: number | undefined;
+
+  /**
+   * <p>The number of stack instances that failed to deploy.</p>
+   * @public
+   */
+  FailedStackInstancesCount?: number | undefined;
+
+  /**
+   * <p>The number of stack instances that have reached a final state. This count includes stack instances that succeeded, failed, were skipped, or were canceled.</p>
+   * @public
+   */
+  CompletedStackInstancesCount?: number | undefined;
+
+  /**
+   * <p>The number of stack instances that have not reached a final state. This is the total number of stack instances minus the completed count.</p>
+   * @public
+   */
+  PendingStackInstancesCount?: number | undefined;
+
+  /**
+   * <p>The number of stack instances that were canceled because the operation exceeded its failure tolerance or was stopped.</p>
+   * @public
+   */
+  CancelledStackInstancesCount?: number | undefined;
+
+  /**
+   * <p>The number of stack instances that were skipped because role provisioning failed for their target account.</p>
+   * @public
+   */
+  SkippedStackInstancesCount?: number | undefined;
+
+  /**
+   * <p>The percentage of stack instances that have reached a final state.</p>
+   * @public
+   */
+  PercentageCompleted?: number | undefined;
+}
+
+/**
+ * <p>Contains detailed progress information for the individual stages of a StackSet operation: the role provisioning stage and the stack instances deployment stage.</p>
+ * @public
+ */
+export interface Stages {
+  /**
+   * <p>The progress detail for the role provisioning stage. For operations that do not provision roles, this stage is present with a <code>Status</code> of <code>NOT_APPLICABLE</code>.</p>
+   * @public
+   */
+  RoleProvisioning?: RoleProvisioning | undefined;
+
+  /**
+   * <p>The progress detail for the stack instances deployment stage. This stage reports the deployment of stack instances to the target accounts and Amazon Web Services Regions, after any role provisioning has finished.</p>
+   * @public
+   */
+  StackInstancesDeployment?: StackInstancesDeployment | undefined;
+}
+
+/**
  * <p>Detailed information about the StackSet operation.</p>
  * @public
  */
 export interface StackSetOperationStatusDetails {
+  /**
+   * <p>The detailed progress information for the individual stages of the StackSet operation: the role provisioning stage and the stack instances deployment stage.</p>
+   * @public
+   */
+  Stages?: Stages | undefined;
+
+  /**
+   * <p>The total number of accounts targeted by this StackSet operation. Self-managed operations and service-managed operations that do not provision roles also report this value when it is known. CloudFormation populates this value after it resolves the target accounts. Until then, this field is not present.</p>
+   * @public
+   */
+  TotalAccountsCount?: number | undefined;
+
+  /**
+   * <p>The total number of stack instances targeted by this StackSet operation. CloudFormation populates this value after it resolves the target stack instances. Until then, this field is not present.</p>
+   * @public
+   */
+  TotalStackInstancesCount?: number | undefined;
+
   /**
    * <p>The number of stack instances for which the StackSet operation failed.</p>
    * @public
@@ -6721,6 +7066,12 @@ export interface StackSetOperation {
    * @public
    */
   StatusDetails?: StackSetOperationStatusDetails | undefined;
+
+  /**
+   * <p>The progress detail for each Region of the operation, keyed by Region. Each entry reports the stack instances deployment progress for that Region. This field is returned only by <a>DescribeStackSetOperation</a>. It is not included in the <a>ListStackSetOperations</a> summary.</p>
+   * @public
+   */
+  RegionalStatusDetails?: Record<string, RegionalStatusDetail> | undefined;
 }
 
 /**
@@ -8386,6 +8737,33 @@ export interface ListHookResultsInput {
    * @public
    */
   NextToken?: string | undefined;
+
+  /**
+   * <p>Filters results by Hook category. Can be used alone or with a <code>CHANGE_SET</code>
+   *       target. Can't be used with <code>TypeArn</code> or <code>Status</code>. Valid values
+   *       are:</p>
+   *          <dl>
+   *             <dt>
+   *
+   *             MANAGED
+   *
+   *         </dt>
+   *             <dd>
+   *                <p>Results from Hooks managed by Amazon Web Services.</p>
+   *             </dd>
+   *             <dt>
+   *
+   *             CUSTOM
+   *
+   *         </dt>
+   *             <dd>
+   *                <p>Results from all other Hooks, including Amazon Web Services published Hooks that you
+   *             activate.</p>
+   *             </dd>
+   *          </dl>
+   * @public
+   */
+  HookCategory?: HookCategory | undefined;
 }
 
 /**
@@ -8494,6 +8872,12 @@ export interface HookResultSummary {
    * @public
    */
   HookExecutionTarget?: string | undefined;
+
+  /**
+   * <p>The category of the Hook, either <code>MANAGED</code> or <code>CUSTOM</code>.</p>
+   * @public
+   */
+  HookCategory?: HookCategory | undefined;
 }
 
 /**
@@ -10590,21 +10974,30 @@ export interface ListTypeRegistrationsOutput {
 export interface TypeFilters {
   /**
    * <p>The category of extensions to return.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>REGISTERED</code>: Private extensions that have been registered for this account and
-   *      Region.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ACTIVATED</code>: Public extensions that have been activated for this account and
-   *      Region.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>THIRD_PARTY</code>: Extensions available for use from publishers other than Amazon.
-   *      This includes:</p>
+   *          <dl>
+   *             <dt>
+   *
+   *       REGISTERED
+   *
+   *     </dt>
+   *             <dd>
+   *                <p>Private extensions that have been registered for this account and Region.</p>
+   *             </dd>
+   *             <dt>
+   *
+   *       ACTIVATED
+   *
+   *     </dt>
+   *             <dd>
+   *                <p>Public extensions that have been activated for this account and Region.</p>
+   *             </dd>
+   *             <dt>
+   *
+   *       THIRD_PARTY
+   *
+   *     </dt>
+   *             <dd>
+   *                <p>Extensions available for use from publishers other than Amazon. This includes:</p>
    *                <ul>
    *                   <li>
    *                      <p>Private extensions registered in the account.</p>
@@ -10613,12 +11006,25 @@ export interface TypeFilters {
    *                      <p>Public extensions from publishers other than Amazon, whether activated or not.</p>
    *                   </li>
    *                </ul>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>AWS_TYPES</code>: Extensions available for use from Amazon.</p>
-   *             </li>
-   *          </ul>
+   *             </dd>
+   *             <dt>
+   *
+   *       AWS_TYPES
+   *
+   *     </dt>
+   *             <dd>
+   *                <p>Extensions available for use from Amazon.</p>
+   *             </dd>
+   *             <dt>
+   *
+   *       AWS_MANAGED
+   *
+   *     </dt>
+   *             <dd>
+   *                <p>Hooks managed by Amazon. Use with <code>Type</code> set to <code>HOOK</code> and
+   *        <code>Visibility</code> set to <code>PUBLIC</code>.</p>
+   *             </dd>
+   *          </dl>
    * @public
    */
   Category?: Category | undefined;
@@ -11336,6 +11742,18 @@ export interface RegisterTypeOutput {
 }
 
 /**
+ * <p>The input for the <a>RemoveAlias</a> action.</p>
+ * @public
+ */
+export interface RemoveAliasInput {
+  /**
+   * <p>The alias name to remove.</p>
+   * @public
+   */
+  AliasName: string | undefined;
+}
+
+/**
  * @public
  */
 export interface RollbackStackInput {
@@ -11392,6 +11810,31 @@ export interface RollbackStackOutput {
    * @public
    */
   OperationId?: string | undefined;
+}
+
+/**
+ * <p>The input for the <a>SetAlias</a> action.</p>
+ * @public
+ */
+export interface SetAliasInput {
+  /**
+   * <p>The name or unique stack ID of the stack to assign an alias to.</p>
+   * @public
+   */
+  StackName: string | undefined;
+
+  /**
+   * <p>The alias to assign to the stack. The alias can then be used in place of the stack name in
+   *       any API call that accepts <code>StackName</code>.</p>
+   *          <p>The name must be unique within the same account and Region. It cannot match an
+   *       existing stack name or another active alias.</p>
+   *          <note>
+   *             <p>An alias name can contain only alphanumeric characters (case-sensitive) and hyphens. It
+   *       must start with an alphabetic character and can't be longer than 128 characters.</p>
+   *          </note>
+   * @public
+   */
+  AliasName: string | undefined;
 }
 
 /**
@@ -12379,10 +12822,17 @@ export interface UpdateStackSetInput {
    *           acknowledge this capability. For more information, see <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-macros.html">Perform custom processing
    *             on CloudFormation templates with template macros</a>.</p>
    *                <important>
-   *                   <p>StackSets with service-managed permissions do not currently support the use of
-   *             macros in templates. (This includes the <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-include.html">AWS::Include</a> and <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-serverless.html">AWS::Serverless</a> transforms, which are macros hosted by CloudFormation.) Even if
-   *             you specify this capability for a StackSet with service-managed permissions, if you
-   *             reference a macro in your template the StackSet operation will fail.</p>
+   *                   <p>With service-managed permissions, CloudFormation can process macros, nested stacks, and
+   *             transforms in your StackSet template only when you provide a custom execution role
+   *             template. (Macros include the <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-include.html">AWS::Include</a> and <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/transform-aws-serverless.html">AWS::Serverless</a> transforms, which are macros hosted by CloudFormation.) The
+   *             default service-managed execution role can't provision them: if you reference a macro
+   *             in your template, the StackSet operation fails even when you specify this
+   *             capability.</p>
+   *                   <p>To use macros, nested stacks, or transforms with service-managed permissions,
+   *             specify a custom execution role template in
+   *               <code>ExecutionRoleTemplateBody</code> or <code>ExecutionRoleTemplateUrl</code>, and
+   *             specify both <code>CAPABILITY_NAMED_IAM</code> and
+   *               <code>CAPABILITY_AUTO_EXPAND</code>.</p>
    *                </important>
    *             </li>
    *          </ul>
@@ -12445,15 +12895,22 @@ export interface UpdateStackSetInput {
   AdministrationRoleARN?: string | undefined;
 
   /**
-   * <p>[Self-managed permissions] The name of the IAM execution role to use to update the stack
+   * <p>The name of the IAM execution role that CloudFormation uses for StackSet operations in your
+   *       target accounts.</p>
+   *          <p>[Self-managed permissions] The name of the IAM execution role to use to update the stack
    *       set. If you do not specify an execution role, CloudFormation uses the
-   *         <code>AWSCloudFormationStackSetExecutionRole</code> role for the StackSet operation.</p>
-   *          <p>Specify an IAM role only if you are using customized execution roles to control which
-   *       stack resources users and groups can include in their StackSets.</p>
+   *         <code>AWSCloudFormationStackSetExecutionRole</code> role for the StackSet operation. Specify
+   *       an IAM role only if you are using customized execution roles to control which stack
+   *       resources users and groups can include in their StackSets.</p>
    *          <p>If you specify a customized execution role, CloudFormation uses that role to update the stack.
    *       If you do not specify a customized execution role, CloudFormation performs the update using the
    *       role previously associated with the StackSet, so long as you have permissions to perform
    *       operations on the StackSet.</p>
+   *          <p>[Service-managed permissions] Set this name when you use custom execution roles. The role
+   *       that your custom execution role template provisions in your target accounts must have this
+   *       same name, and the name must begin with
+   *         <code>stacksets-exec-custom-</code>. You don't need to specify this parameter if an
+   *       execution role name is already configured for the StackSet and you aren't changing it.</p>
    * @public
    */
   ExecutionRoleName?: string | undefined;
@@ -12579,6 +13036,37 @@ export interface UpdateStackSetInput {
    * @public
    */
   ManagedExecution?: ManagedExecution | undefined;
+
+  /**
+   * <p>The body of the template that creates or updates a custom execution role in target accounts. This parameter applies only when the permissions model is <code>SERVICE_MANAGED</code>.</p>
+   *          <p>Conditional: Specify either <code>ExecutionRoleTemplateBody</code> or
+   *         <code>ExecutionRoleTemplateUrl</code>, but not both. If you don't specify either, CloudFormation
+   *       uses the default service-managed execution role in target accounts.</p>
+   * @public
+   */
+  ExecutionRoleTemplateBody?: string | undefined;
+
+  /**
+   * <p>The URL of an Amazon S3 object that contains the template that creates or updates a custom execution role in target accounts. This parameter applies only when the permissions model is <code>SERVICE_MANAGED</code>.</p>
+   *          <p>Conditional: Specify either <code>ExecutionRoleTemplateBody</code> or
+   *         <code>ExecutionRoleTemplateUrl</code>, but not both. If you don't specify either, CloudFormation
+   *       uses the default service-managed execution role in target accounts.</p>
+   * @public
+   */
+  ExecutionRoleTemplateUrl?: string | undefined;
+
+  /**
+   * <p>Specifies whether CloudFormation uses the default service-managed execution role instead of a custom execution role in target accounts.
+   *       If you set this to <code>true</code>, CloudFormation ignores any custom execution role template specified in <code>ExecutionRoleTemplateBody</code> or <code>ExecutionRoleTemplateUrl</code>.</p>
+   * @public
+   */
+  UseAdminExecutionRole?: boolean | undefined;
+
+  /**
+   * <p>The name of the Amazon S3 bucket that stores the execution role stack template body. CloudFormation uses this bucket only when you specify a custom execution role template.</p>
+   * @public
+   */
+  StackSetOutputBucket?: string | undefined;
 }
 
 /**

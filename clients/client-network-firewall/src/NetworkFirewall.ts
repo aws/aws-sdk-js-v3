@@ -29,11 +29,6 @@ import {
   AssociateSubnetsCommand,
 } from "./commands/AssociateSubnetsCommand";
 import {
-  type AttachRuleGroupsToProxyConfigurationCommandInput,
-  type AttachRuleGroupsToProxyConfigurationCommandOutput,
-  AttachRuleGroupsToProxyConfigurationCommand,
-} from "./commands/AttachRuleGroupsToProxyConfigurationCommand";
-import {
   type CreateContainerAssociationCommandInput,
   type CreateContainerAssociationCommandOutput,
   CreateContainerAssociationCommand,
@@ -49,25 +44,10 @@ import {
   CreateFirewallPolicyCommand,
 } from "./commands/CreateFirewallPolicyCommand";
 import {
-  type CreateProxyCommandInput,
-  type CreateProxyCommandOutput,
-  CreateProxyCommand,
-} from "./commands/CreateProxyCommand";
-import {
-  type CreateProxyConfigurationCommandInput,
-  type CreateProxyConfigurationCommandOutput,
-  CreateProxyConfigurationCommand,
-} from "./commands/CreateProxyConfigurationCommand";
-import {
-  type CreateProxyRuleGroupCommandInput,
-  type CreateProxyRuleGroupCommandOutput,
-  CreateProxyRuleGroupCommand,
-} from "./commands/CreateProxyRuleGroupCommand";
-import {
-  type CreateProxyRulesCommandInput,
-  type CreateProxyRulesCommandOutput,
-  CreateProxyRulesCommand,
-} from "./commands/CreateProxyRulesCommand";
+  type CreateFirewallPolicyV2CommandInput,
+  type CreateFirewallPolicyV2CommandOutput,
+  CreateFirewallPolicyV2Command,
+} from "./commands/CreateFirewallPolicyV2Command";
 import {
   type CreateRuleGroupCommandInput,
   type CreateRuleGroupCommandOutput,
@@ -99,6 +79,11 @@ import {
   DeleteFirewallPolicyCommand,
 } from "./commands/DeleteFirewallPolicyCommand";
 import {
+  type DeleteFirewallPolicyV2CommandInput,
+  type DeleteFirewallPolicyV2CommandOutput,
+  DeleteFirewallPolicyV2Command,
+} from "./commands/DeleteFirewallPolicyV2Command";
+import {
   type DeleteNetworkFirewallTransitGatewayAttachmentCommandInput,
   type DeleteNetworkFirewallTransitGatewayAttachmentCommandOutput,
   DeleteNetworkFirewallTransitGatewayAttachmentCommand,
@@ -108,21 +93,6 @@ import {
   type DeleteProxyCommandOutput,
   DeleteProxyCommand,
 } from "./commands/DeleteProxyCommand";
-import {
-  type DeleteProxyConfigurationCommandInput,
-  type DeleteProxyConfigurationCommandOutput,
-  DeleteProxyConfigurationCommand,
-} from "./commands/DeleteProxyConfigurationCommand";
-import {
-  type DeleteProxyRuleGroupCommandInput,
-  type DeleteProxyRuleGroupCommandOutput,
-  DeleteProxyRuleGroupCommand,
-} from "./commands/DeleteProxyRuleGroupCommand";
-import {
-  type DeleteProxyRulesCommandInput,
-  type DeleteProxyRulesCommandOutput,
-  DeleteProxyRulesCommand,
-} from "./commands/DeleteProxyRulesCommand";
 import {
   type DeleteResourcePolicyCommandInput,
   type DeleteResourcePolicyCommandOutput,
@@ -164,6 +134,11 @@ import {
   DescribeFirewallPolicyCommand,
 } from "./commands/DescribeFirewallPolicyCommand";
 import {
+  type DescribeFirewallPolicyV2CommandInput,
+  type DescribeFirewallPolicyV2CommandOutput,
+  DescribeFirewallPolicyV2Command,
+} from "./commands/DescribeFirewallPolicyV2Command";
+import {
   type DescribeFlowOperationCommandInput,
   type DescribeFlowOperationCommandOutput,
   DescribeFlowOperationCommand,
@@ -178,21 +153,6 @@ import {
   type DescribeProxyCommandOutput,
   DescribeProxyCommand,
 } from "./commands/DescribeProxyCommand";
-import {
-  type DescribeProxyConfigurationCommandInput,
-  type DescribeProxyConfigurationCommandOutput,
-  DescribeProxyConfigurationCommand,
-} from "./commands/DescribeProxyConfigurationCommand";
-import {
-  type DescribeProxyRuleCommandInput,
-  type DescribeProxyRuleCommandOutput,
-  DescribeProxyRuleCommand,
-} from "./commands/DescribeProxyRuleCommand";
-import {
-  type DescribeProxyRuleGroupCommandInput,
-  type DescribeProxyRuleGroupCommandOutput,
-  DescribeProxyRuleGroupCommand,
-} from "./commands/DescribeProxyRuleGroupCommand";
 import {
   type DescribeResourcePolicyCommandInput,
   type DescribeResourcePolicyCommandOutput,
@@ -224,11 +184,6 @@ import {
   DescribeVpcEndpointAssociationCommand,
 } from "./commands/DescribeVpcEndpointAssociationCommand";
 import {
-  type DetachRuleGroupsFromProxyConfigurationCommandInput,
-  type DetachRuleGroupsFromProxyConfigurationCommandOutput,
-  DetachRuleGroupsFromProxyConfigurationCommand,
-} from "./commands/DetachRuleGroupsFromProxyConfigurationCommand";
-import {
   type DisassociateAvailabilityZonesCommandInput,
   type DisassociateAvailabilityZonesCommandOutput,
   DisassociateAvailabilityZonesCommand,
@@ -254,10 +209,20 @@ import {
   ListContainerAssociationsCommand,
 } from "./commands/ListContainerAssociationsCommand";
 import {
+  type ListContextStoresCommandInput,
+  type ListContextStoresCommandOutput,
+  ListContextStoresCommand,
+} from "./commands/ListContextStoresCommand";
+import {
   type ListFirewallPoliciesCommandInput,
   type ListFirewallPoliciesCommandOutput,
   ListFirewallPoliciesCommand,
 } from "./commands/ListFirewallPoliciesCommand";
+import {
+  type ListFirewallPoliciesV2CommandInput,
+  type ListFirewallPoliciesV2CommandOutput,
+  ListFirewallPoliciesV2Command,
+} from "./commands/ListFirewallPoliciesV2Command";
 import {
   type ListFirewallsCommandInput,
   type ListFirewallsCommandOutput,
@@ -274,20 +239,10 @@ import {
   ListFlowOperationsCommand,
 } from "./commands/ListFlowOperationsCommand";
 import {
-  type ListProxiesCommandInput,
-  type ListProxiesCommandOutput,
-  ListProxiesCommand,
-} from "./commands/ListProxiesCommand";
-import {
-  type ListProxyConfigurationsCommandInput,
-  type ListProxyConfigurationsCommandOutput,
-  ListProxyConfigurationsCommand,
-} from "./commands/ListProxyConfigurationsCommand";
-import {
-  type ListProxyRuleGroupsCommandInput,
-  type ListProxyRuleGroupsCommandOutput,
-  ListProxyRuleGroupsCommand,
-} from "./commands/ListProxyRuleGroupsCommand";
+  type ListResourcesInContextStoreCommandInput,
+  type ListResourcesInContextStoreCommandOutput,
+  ListResourcesInContextStoreCommand,
+} from "./commands/ListResourcesInContextStoreCommand";
 import {
   type ListRuleGroupsCommandInput,
   type ListRuleGroupsCommandOutput,
@@ -384,35 +339,15 @@ import {
   UpdateFirewallPolicyCommand,
 } from "./commands/UpdateFirewallPolicyCommand";
 import {
+  type UpdateFirewallPolicyV2CommandInput,
+  type UpdateFirewallPolicyV2CommandOutput,
+  UpdateFirewallPolicyV2Command,
+} from "./commands/UpdateFirewallPolicyV2Command";
+import {
   type UpdateLoggingConfigurationCommandInput,
   type UpdateLoggingConfigurationCommandOutput,
   UpdateLoggingConfigurationCommand,
 } from "./commands/UpdateLoggingConfigurationCommand";
-import {
-  type UpdateProxyCommandInput,
-  type UpdateProxyCommandOutput,
-  UpdateProxyCommand,
-} from "./commands/UpdateProxyCommand";
-import {
-  type UpdateProxyConfigurationCommandInput,
-  type UpdateProxyConfigurationCommandOutput,
-  UpdateProxyConfigurationCommand,
-} from "./commands/UpdateProxyConfigurationCommand";
-import {
-  type UpdateProxyRuleCommandInput,
-  type UpdateProxyRuleCommandOutput,
-  UpdateProxyRuleCommand,
-} from "./commands/UpdateProxyRuleCommand";
-import {
-  type UpdateProxyRuleGroupPrioritiesCommandInput,
-  type UpdateProxyRuleGroupPrioritiesCommandOutput,
-  UpdateProxyRuleGroupPrioritiesCommand,
-} from "./commands/UpdateProxyRuleGroupPrioritiesCommand";
-import {
-  type UpdateProxyRulePrioritiesCommandInput,
-  type UpdateProxyRulePrioritiesCommandOutput,
-  UpdateProxyRulePrioritiesCommand,
-} from "./commands/UpdateProxyRulePrioritiesCommand";
 import {
   type UpdateProxySettingsCommandInput,
   type UpdateProxySettingsCommandOutput,
@@ -438,13 +373,13 @@ import { NetworkFirewallClient } from "./NetworkFirewallClient";
 import { paginateGetAnalysisReportResults } from "./pagination/GetAnalysisReportResultsPaginator";
 import { paginateListAnalysisReports } from "./pagination/ListAnalysisReportsPaginator";
 import { paginateListContainerAssociations } from "./pagination/ListContainerAssociationsPaginator";
+import { paginateListContextStores } from "./pagination/ListContextStoresPaginator";
 import { paginateListFirewallPolicies } from "./pagination/ListFirewallPoliciesPaginator";
+import { paginateListFirewallPoliciesV2 } from "./pagination/ListFirewallPoliciesV2Paginator";
 import { paginateListFirewalls } from "./pagination/ListFirewallsPaginator";
 import { paginateListFlowOperationResults } from "./pagination/ListFlowOperationResultsPaginator";
 import { paginateListFlowOperations } from "./pagination/ListFlowOperationsPaginator";
-import { paginateListProxies } from "./pagination/ListProxiesPaginator";
-import { paginateListProxyConfigurations } from "./pagination/ListProxyConfigurationsPaginator";
-import { paginateListProxyRuleGroups } from "./pagination/ListProxyRuleGroupsPaginator";
+import { paginateListResourcesInContextStore } from "./pagination/ListResourcesInContextStorePaginator";
 import { paginateListRuleGroups } from "./pagination/ListRuleGroupsPaginator";
 import { paginateListTagsForResource } from "./pagination/ListTagsForResourcePaginator";
 import { paginateListTLSInspectionConfigurations } from "./pagination/ListTLSInspectionConfigurationsPaginator";
@@ -456,25 +391,19 @@ const commands = {
   AssociateAvailabilityZonesCommand,
   AssociateFirewallPolicyCommand,
   AssociateSubnetsCommand,
-  AttachRuleGroupsToProxyConfigurationCommand,
   CreateContainerAssociationCommand,
   CreateFirewallCommand,
   CreateFirewallPolicyCommand,
-  CreateProxyCommand,
-  CreateProxyConfigurationCommand,
-  CreateProxyRuleGroupCommand,
-  CreateProxyRulesCommand,
+  CreateFirewallPolicyV2Command,
   CreateRuleGroupCommand,
   CreateTLSInspectionConfigurationCommand,
   CreateVpcEndpointAssociationCommand,
   DeleteContainerAssociationCommand,
   DeleteFirewallCommand,
   DeleteFirewallPolicyCommand,
+  DeleteFirewallPolicyV2Command,
   DeleteNetworkFirewallTransitGatewayAttachmentCommand,
   DeleteProxyCommand,
-  DeleteProxyConfigurationCommand,
-  DeleteProxyRuleGroupCommand,
-  DeleteProxyRulesCommand,
   DeleteResourcePolicyCommand,
   DeleteRuleGroupCommand,
   DeleteTLSInspectionConfigurationCommand,
@@ -483,31 +412,28 @@ const commands = {
   DescribeFirewallCommand,
   DescribeFirewallMetadataCommand,
   DescribeFirewallPolicyCommand,
+  DescribeFirewallPolicyV2Command,
   DescribeFlowOperationCommand,
   DescribeLoggingConfigurationCommand,
   DescribeProxyCommand,
-  DescribeProxyConfigurationCommand,
-  DescribeProxyRuleCommand,
-  DescribeProxyRuleGroupCommand,
   DescribeResourcePolicyCommand,
   DescribeRuleGroupCommand,
   DescribeRuleGroupMetadataCommand,
   DescribeRuleGroupSummaryCommand,
   DescribeTLSInspectionConfigurationCommand,
   DescribeVpcEndpointAssociationCommand,
-  DetachRuleGroupsFromProxyConfigurationCommand,
   DisassociateAvailabilityZonesCommand,
   DisassociateSubnetsCommand,
   GetAnalysisReportResultsCommand,
   ListAnalysisReportsCommand,
   ListContainerAssociationsCommand,
+  ListContextStoresCommand,
   ListFirewallPoliciesCommand,
+  ListFirewallPoliciesV2Command,
   ListFirewallsCommand,
   ListFlowOperationResultsCommand,
   ListFlowOperationsCommand,
-  ListProxiesCommand,
-  ListProxyConfigurationsCommand,
-  ListProxyRuleGroupsCommand,
+  ListResourcesInContextStoreCommand,
   ListRuleGroupsCommand,
   ListTagsForResourceCommand,
   ListTLSInspectionConfigurationsCommand,
@@ -527,12 +453,8 @@ const commands = {
   UpdateFirewallEncryptionConfigurationCommand,
   UpdateFirewallPolicyCommand,
   UpdateFirewallPolicyChangeProtectionCommand,
+  UpdateFirewallPolicyV2Command,
   UpdateLoggingConfigurationCommand,
-  UpdateProxyCommand,
-  UpdateProxyConfigurationCommand,
-  UpdateProxyRuleCommand,
-  UpdateProxyRuleGroupPrioritiesCommand,
-  UpdateProxyRulePrioritiesCommand,
   UpdateProxySettingsCommand,
   UpdateRuleGroupCommand,
   UpdateSubnetChangeProtectionCommand,
@@ -542,13 +464,13 @@ const paginators = {
   paginateGetAnalysisReportResults,
   paginateListAnalysisReports,
   paginateListContainerAssociations,
+  paginateListContextStores,
   paginateListFirewallPolicies,
+  paginateListFirewallPoliciesV2,
   paginateListFirewalls,
   paginateListFlowOperationResults,
   paginateListFlowOperations,
-  paginateListProxies,
-  paginateListProxyConfigurations,
-  paginateListProxyRuleGroups,
+  paginateListResourcesInContextStore,
   paginateListRuleGroups,
   paginateListTagsForResource,
   paginateListTLSInspectionConfigurations,
@@ -635,23 +557,6 @@ export interface NetworkFirewall {
   ): void;
 
   /**
-   * @see {@link AttachRuleGroupsToProxyConfigurationCommand}
-   */
-  attachRuleGroupsToProxyConfiguration(
-    args: AttachRuleGroupsToProxyConfigurationCommandInput,
-    options?: NetworkFirewallRequestOptions
-  ): Promise<AttachRuleGroupsToProxyConfigurationCommandOutput>;
-  attachRuleGroupsToProxyConfiguration(
-    args: AttachRuleGroupsToProxyConfigurationCommandInput,
-    cb: (err: any, data?: AttachRuleGroupsToProxyConfigurationCommandOutput) => void
-  ): void;
-  attachRuleGroupsToProxyConfiguration(
-    args: AttachRuleGroupsToProxyConfigurationCommandInput,
-    options: NetworkFirewallRequestOptions,
-    cb: (err: any, data?: AttachRuleGroupsToProxyConfigurationCommandOutput) => void
-  ): void;
-
-  /**
    * @see {@link CreateContainerAssociationCommand}
    */
   createContainerAssociation(
@@ -703,71 +608,20 @@ export interface NetworkFirewall {
   ): void;
 
   /**
-   * @see {@link CreateProxyCommand}
+   * @see {@link CreateFirewallPolicyV2Command}
    */
-  createProxy(
-    args: CreateProxyCommandInput,
+  createFirewallPolicyV2(
+    args: CreateFirewallPolicyV2CommandInput,
     options?: NetworkFirewallRequestOptions
-  ): Promise<CreateProxyCommandOutput>;
-  createProxy(
-    args: CreateProxyCommandInput,
-    cb: (err: any, data?: CreateProxyCommandOutput) => void
+  ): Promise<CreateFirewallPolicyV2CommandOutput>;
+  createFirewallPolicyV2(
+    args: CreateFirewallPolicyV2CommandInput,
+    cb: (err: any, data?: CreateFirewallPolicyV2CommandOutput) => void
   ): void;
-  createProxy(
-    args: CreateProxyCommandInput,
+  createFirewallPolicyV2(
+    args: CreateFirewallPolicyV2CommandInput,
     options: NetworkFirewallRequestOptions,
-    cb: (err: any, data?: CreateProxyCommandOutput) => void
-  ): void;
-
-  /**
-   * @see {@link CreateProxyConfigurationCommand}
-   */
-  createProxyConfiguration(
-    args: CreateProxyConfigurationCommandInput,
-    options?: NetworkFirewallRequestOptions
-  ): Promise<CreateProxyConfigurationCommandOutput>;
-  createProxyConfiguration(
-    args: CreateProxyConfigurationCommandInput,
-    cb: (err: any, data?: CreateProxyConfigurationCommandOutput) => void
-  ): void;
-  createProxyConfiguration(
-    args: CreateProxyConfigurationCommandInput,
-    options: NetworkFirewallRequestOptions,
-    cb: (err: any, data?: CreateProxyConfigurationCommandOutput) => void
-  ): void;
-
-  /**
-   * @see {@link CreateProxyRuleGroupCommand}
-   */
-  createProxyRuleGroup(
-    args: CreateProxyRuleGroupCommandInput,
-    options?: NetworkFirewallRequestOptions
-  ): Promise<CreateProxyRuleGroupCommandOutput>;
-  createProxyRuleGroup(
-    args: CreateProxyRuleGroupCommandInput,
-    cb: (err: any, data?: CreateProxyRuleGroupCommandOutput) => void
-  ): void;
-  createProxyRuleGroup(
-    args: CreateProxyRuleGroupCommandInput,
-    options: NetworkFirewallRequestOptions,
-    cb: (err: any, data?: CreateProxyRuleGroupCommandOutput) => void
-  ): void;
-
-  /**
-   * @see {@link CreateProxyRulesCommand}
-   */
-  createProxyRules(
-    args: CreateProxyRulesCommandInput,
-    options?: NetworkFirewallRequestOptions
-  ): Promise<CreateProxyRulesCommandOutput>;
-  createProxyRules(
-    args: CreateProxyRulesCommandInput,
-    cb: (err: any, data?: CreateProxyRulesCommandOutput) => void
-  ): void;
-  createProxyRules(
-    args: CreateProxyRulesCommandInput,
-    options: NetworkFirewallRequestOptions,
-    cb: (err: any, data?: CreateProxyRulesCommandOutput) => void
+    cb: (err: any, data?: CreateFirewallPolicyV2CommandOutput) => void
   ): void;
 
   /**
@@ -876,6 +730,24 @@ export interface NetworkFirewall {
   ): void;
 
   /**
+   * @see {@link DeleteFirewallPolicyV2Command}
+   */
+  deleteFirewallPolicyV2(): Promise<DeleteFirewallPolicyV2CommandOutput>;
+  deleteFirewallPolicyV2(
+    args: DeleteFirewallPolicyV2CommandInput,
+    options?: NetworkFirewallRequestOptions
+  ): Promise<DeleteFirewallPolicyV2CommandOutput>;
+  deleteFirewallPolicyV2(
+    args: DeleteFirewallPolicyV2CommandInput,
+    cb: (err: any, data?: DeleteFirewallPolicyV2CommandOutput) => void
+  ): void;
+  deleteFirewallPolicyV2(
+    args: DeleteFirewallPolicyV2CommandInput,
+    options: NetworkFirewallRequestOptions,
+    cb: (err: any, data?: DeleteFirewallPolicyV2CommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DeleteNetworkFirewallTransitGatewayAttachmentCommand}
    */
   deleteNetworkFirewallTransitGatewayAttachment(
@@ -907,59 +779,6 @@ export interface NetworkFirewall {
     args: DeleteProxyCommandInput,
     options: NetworkFirewallRequestOptions,
     cb: (err: any, data?: DeleteProxyCommandOutput) => void
-  ): void;
-
-  /**
-   * @see {@link DeleteProxyConfigurationCommand}
-   */
-  deleteProxyConfiguration(): Promise<DeleteProxyConfigurationCommandOutput>;
-  deleteProxyConfiguration(
-    args: DeleteProxyConfigurationCommandInput,
-    options?: NetworkFirewallRequestOptions
-  ): Promise<DeleteProxyConfigurationCommandOutput>;
-  deleteProxyConfiguration(
-    args: DeleteProxyConfigurationCommandInput,
-    cb: (err: any, data?: DeleteProxyConfigurationCommandOutput) => void
-  ): void;
-  deleteProxyConfiguration(
-    args: DeleteProxyConfigurationCommandInput,
-    options: NetworkFirewallRequestOptions,
-    cb: (err: any, data?: DeleteProxyConfigurationCommandOutput) => void
-  ): void;
-
-  /**
-   * @see {@link DeleteProxyRuleGroupCommand}
-   */
-  deleteProxyRuleGroup(): Promise<DeleteProxyRuleGroupCommandOutput>;
-  deleteProxyRuleGroup(
-    args: DeleteProxyRuleGroupCommandInput,
-    options?: NetworkFirewallRequestOptions
-  ): Promise<DeleteProxyRuleGroupCommandOutput>;
-  deleteProxyRuleGroup(
-    args: DeleteProxyRuleGroupCommandInput,
-    cb: (err: any, data?: DeleteProxyRuleGroupCommandOutput) => void
-  ): void;
-  deleteProxyRuleGroup(
-    args: DeleteProxyRuleGroupCommandInput,
-    options: NetworkFirewallRequestOptions,
-    cb: (err: any, data?: DeleteProxyRuleGroupCommandOutput) => void
-  ): void;
-
-  /**
-   * @see {@link DeleteProxyRulesCommand}
-   */
-  deleteProxyRules(
-    args: DeleteProxyRulesCommandInput,
-    options?: NetworkFirewallRequestOptions
-  ): Promise<DeleteProxyRulesCommandOutput>;
-  deleteProxyRules(
-    args: DeleteProxyRulesCommandInput,
-    cb: (err: any, data?: DeleteProxyRulesCommandOutput) => void
-  ): void;
-  deleteProxyRules(
-    args: DeleteProxyRulesCommandInput,
-    options: NetworkFirewallRequestOptions,
-    cb: (err: any, data?: DeleteProxyRulesCommandOutput) => void
   ): void;
 
   /**
@@ -1105,6 +924,24 @@ export interface NetworkFirewall {
   ): void;
 
   /**
+   * @see {@link DescribeFirewallPolicyV2Command}
+   */
+  describeFirewallPolicyV2(): Promise<DescribeFirewallPolicyV2CommandOutput>;
+  describeFirewallPolicyV2(
+    args: DescribeFirewallPolicyV2CommandInput,
+    options?: NetworkFirewallRequestOptions
+  ): Promise<DescribeFirewallPolicyV2CommandOutput>;
+  describeFirewallPolicyV2(
+    args: DescribeFirewallPolicyV2CommandInput,
+    cb: (err: any, data?: DescribeFirewallPolicyV2CommandOutput) => void
+  ): void;
+  describeFirewallPolicyV2(
+    args: DescribeFirewallPolicyV2CommandInput,
+    options: NetworkFirewallRequestOptions,
+    cb: (err: any, data?: DescribeFirewallPolicyV2CommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DescribeFlowOperationCommand}
    */
   describeFlowOperation(
@@ -1155,59 +992,6 @@ export interface NetworkFirewall {
     args: DescribeProxyCommandInput,
     options: NetworkFirewallRequestOptions,
     cb: (err: any, data?: DescribeProxyCommandOutput) => void
-  ): void;
-
-  /**
-   * @see {@link DescribeProxyConfigurationCommand}
-   */
-  describeProxyConfiguration(): Promise<DescribeProxyConfigurationCommandOutput>;
-  describeProxyConfiguration(
-    args: DescribeProxyConfigurationCommandInput,
-    options?: NetworkFirewallRequestOptions
-  ): Promise<DescribeProxyConfigurationCommandOutput>;
-  describeProxyConfiguration(
-    args: DescribeProxyConfigurationCommandInput,
-    cb: (err: any, data?: DescribeProxyConfigurationCommandOutput) => void
-  ): void;
-  describeProxyConfiguration(
-    args: DescribeProxyConfigurationCommandInput,
-    options: NetworkFirewallRequestOptions,
-    cb: (err: any, data?: DescribeProxyConfigurationCommandOutput) => void
-  ): void;
-
-  /**
-   * @see {@link DescribeProxyRuleCommand}
-   */
-  describeProxyRule(
-    args: DescribeProxyRuleCommandInput,
-    options?: NetworkFirewallRequestOptions
-  ): Promise<DescribeProxyRuleCommandOutput>;
-  describeProxyRule(
-    args: DescribeProxyRuleCommandInput,
-    cb: (err: any, data?: DescribeProxyRuleCommandOutput) => void
-  ): void;
-  describeProxyRule(
-    args: DescribeProxyRuleCommandInput,
-    options: NetworkFirewallRequestOptions,
-    cb: (err: any, data?: DescribeProxyRuleCommandOutput) => void
-  ): void;
-
-  /**
-   * @see {@link DescribeProxyRuleGroupCommand}
-   */
-  describeProxyRuleGroup(): Promise<DescribeProxyRuleGroupCommandOutput>;
-  describeProxyRuleGroup(
-    args: DescribeProxyRuleGroupCommandInput,
-    options?: NetworkFirewallRequestOptions
-  ): Promise<DescribeProxyRuleGroupCommandOutput>;
-  describeProxyRuleGroup(
-    args: DescribeProxyRuleGroupCommandInput,
-    cb: (err: any, data?: DescribeProxyRuleGroupCommandOutput) => void
-  ): void;
-  describeProxyRuleGroup(
-    args: DescribeProxyRuleGroupCommandInput,
-    options: NetworkFirewallRequestOptions,
-    cb: (err: any, data?: DescribeProxyRuleGroupCommandOutput) => void
   ): void;
 
   /**
@@ -1317,23 +1101,6 @@ export interface NetworkFirewall {
   ): void;
 
   /**
-   * @see {@link DetachRuleGroupsFromProxyConfigurationCommand}
-   */
-  detachRuleGroupsFromProxyConfiguration(
-    args: DetachRuleGroupsFromProxyConfigurationCommandInput,
-    options?: NetworkFirewallRequestOptions
-  ): Promise<DetachRuleGroupsFromProxyConfigurationCommandOutput>;
-  detachRuleGroupsFromProxyConfiguration(
-    args: DetachRuleGroupsFromProxyConfigurationCommandInput,
-    cb: (err: any, data?: DetachRuleGroupsFromProxyConfigurationCommandOutput) => void
-  ): void;
-  detachRuleGroupsFromProxyConfiguration(
-    args: DetachRuleGroupsFromProxyConfigurationCommandInput,
-    options: NetworkFirewallRequestOptions,
-    cb: (err: any, data?: DetachRuleGroupsFromProxyConfigurationCommandOutput) => void
-  ): void;
-
-  /**
    * @see {@link DisassociateAvailabilityZonesCommand}
    */
   disassociateAvailabilityZones(
@@ -1421,6 +1188,24 @@ export interface NetworkFirewall {
   ): void;
 
   /**
+   * @see {@link ListContextStoresCommand}
+   */
+  listContextStores(): Promise<ListContextStoresCommandOutput>;
+  listContextStores(
+    args: ListContextStoresCommandInput,
+    options?: NetworkFirewallRequestOptions
+  ): Promise<ListContextStoresCommandOutput>;
+  listContextStores(
+    args: ListContextStoresCommandInput,
+    cb: (err: any, data?: ListContextStoresCommandOutput) => void
+  ): void;
+  listContextStores(
+    args: ListContextStoresCommandInput,
+    options: NetworkFirewallRequestOptions,
+    cb: (err: any, data?: ListContextStoresCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListFirewallPoliciesCommand}
    */
   listFirewallPolicies(): Promise<ListFirewallPoliciesCommandOutput>;
@@ -1436,6 +1221,24 @@ export interface NetworkFirewall {
     args: ListFirewallPoliciesCommandInput,
     options: NetworkFirewallRequestOptions,
     cb: (err: any, data?: ListFirewallPoliciesCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListFirewallPoliciesV2Command}
+   */
+  listFirewallPoliciesV2(): Promise<ListFirewallPoliciesV2CommandOutput>;
+  listFirewallPoliciesV2(
+    args: ListFirewallPoliciesV2CommandInput,
+    options?: NetworkFirewallRequestOptions
+  ): Promise<ListFirewallPoliciesV2CommandOutput>;
+  listFirewallPoliciesV2(
+    args: ListFirewallPoliciesV2CommandInput,
+    cb: (err: any, data?: ListFirewallPoliciesV2CommandOutput) => void
+  ): void;
+  listFirewallPoliciesV2(
+    args: ListFirewallPoliciesV2CommandInput,
+    options: NetworkFirewallRequestOptions,
+    cb: (err: any, data?: ListFirewallPoliciesV2CommandOutput) => void
   ): void;
 
   /**
@@ -1491,57 +1294,20 @@ export interface NetworkFirewall {
   ): void;
 
   /**
-   * @see {@link ListProxiesCommand}
+   * @see {@link ListResourcesInContextStoreCommand}
    */
-  listProxies(): Promise<ListProxiesCommandOutput>;
-  listProxies(
-    args: ListProxiesCommandInput,
+  listResourcesInContextStore(
+    args: ListResourcesInContextStoreCommandInput,
     options?: NetworkFirewallRequestOptions
-  ): Promise<ListProxiesCommandOutput>;
-  listProxies(
-    args: ListProxiesCommandInput,
-    cb: (err: any, data?: ListProxiesCommandOutput) => void
+  ): Promise<ListResourcesInContextStoreCommandOutput>;
+  listResourcesInContextStore(
+    args: ListResourcesInContextStoreCommandInput,
+    cb: (err: any, data?: ListResourcesInContextStoreCommandOutput) => void
   ): void;
-  listProxies(
-    args: ListProxiesCommandInput,
+  listResourcesInContextStore(
+    args: ListResourcesInContextStoreCommandInput,
     options: NetworkFirewallRequestOptions,
-    cb: (err: any, data?: ListProxiesCommandOutput) => void
-  ): void;
-
-  /**
-   * @see {@link ListProxyConfigurationsCommand}
-   */
-  listProxyConfigurations(): Promise<ListProxyConfigurationsCommandOutput>;
-  listProxyConfigurations(
-    args: ListProxyConfigurationsCommandInput,
-    options?: NetworkFirewallRequestOptions
-  ): Promise<ListProxyConfigurationsCommandOutput>;
-  listProxyConfigurations(
-    args: ListProxyConfigurationsCommandInput,
-    cb: (err: any, data?: ListProxyConfigurationsCommandOutput) => void
-  ): void;
-  listProxyConfigurations(
-    args: ListProxyConfigurationsCommandInput,
-    options: NetworkFirewallRequestOptions,
-    cb: (err: any, data?: ListProxyConfigurationsCommandOutput) => void
-  ): void;
-
-  /**
-   * @see {@link ListProxyRuleGroupsCommand}
-   */
-  listProxyRuleGroups(): Promise<ListProxyRuleGroupsCommandOutput>;
-  listProxyRuleGroups(
-    args: ListProxyRuleGroupsCommandInput,
-    options?: NetworkFirewallRequestOptions
-  ): Promise<ListProxyRuleGroupsCommandOutput>;
-  listProxyRuleGroups(
-    args: ListProxyRuleGroupsCommandInput,
-    cb: (err: any, data?: ListProxyRuleGroupsCommandOutput) => void
-  ): void;
-  listProxyRuleGroups(
-    args: ListProxyRuleGroupsCommandInput,
-    options: NetworkFirewallRequestOptions,
-    cb: (err: any, data?: ListProxyRuleGroupsCommandOutput) => void
+    cb: (err: any, data?: ListResourcesInContextStoreCommandOutput) => void
   ): void;
 
   /**
@@ -1874,6 +1640,23 @@ export interface NetworkFirewall {
   ): void;
 
   /**
+   * @see {@link UpdateFirewallPolicyV2Command}
+   */
+  updateFirewallPolicyV2(
+    args: UpdateFirewallPolicyV2CommandInput,
+    options?: NetworkFirewallRequestOptions
+  ): Promise<UpdateFirewallPolicyV2CommandOutput>;
+  updateFirewallPolicyV2(
+    args: UpdateFirewallPolicyV2CommandInput,
+    cb: (err: any, data?: UpdateFirewallPolicyV2CommandOutput) => void
+  ): void;
+  updateFirewallPolicyV2(
+    args: UpdateFirewallPolicyV2CommandInput,
+    options: NetworkFirewallRequestOptions,
+    cb: (err: any, data?: UpdateFirewallPolicyV2CommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link UpdateLoggingConfigurationCommand}
    */
   updateLoggingConfiguration(): Promise<UpdateLoggingConfigurationCommandOutput>;
@@ -1889,91 +1672,6 @@ export interface NetworkFirewall {
     args: UpdateLoggingConfigurationCommandInput,
     options: NetworkFirewallRequestOptions,
     cb: (err: any, data?: UpdateLoggingConfigurationCommandOutput) => void
-  ): void;
-
-  /**
-   * @see {@link UpdateProxyCommand}
-   */
-  updateProxy(
-    args: UpdateProxyCommandInput,
-    options?: NetworkFirewallRequestOptions
-  ): Promise<UpdateProxyCommandOutput>;
-  updateProxy(
-    args: UpdateProxyCommandInput,
-    cb: (err: any, data?: UpdateProxyCommandOutput) => void
-  ): void;
-  updateProxy(
-    args: UpdateProxyCommandInput,
-    options: NetworkFirewallRequestOptions,
-    cb: (err: any, data?: UpdateProxyCommandOutput) => void
-  ): void;
-
-  /**
-   * @see {@link UpdateProxyConfigurationCommand}
-   */
-  updateProxyConfiguration(
-    args: UpdateProxyConfigurationCommandInput,
-    options?: NetworkFirewallRequestOptions
-  ): Promise<UpdateProxyConfigurationCommandOutput>;
-  updateProxyConfiguration(
-    args: UpdateProxyConfigurationCommandInput,
-    cb: (err: any, data?: UpdateProxyConfigurationCommandOutput) => void
-  ): void;
-  updateProxyConfiguration(
-    args: UpdateProxyConfigurationCommandInput,
-    options: NetworkFirewallRequestOptions,
-    cb: (err: any, data?: UpdateProxyConfigurationCommandOutput) => void
-  ): void;
-
-  /**
-   * @see {@link UpdateProxyRuleCommand}
-   */
-  updateProxyRule(
-    args: UpdateProxyRuleCommandInput,
-    options?: NetworkFirewallRequestOptions
-  ): Promise<UpdateProxyRuleCommandOutput>;
-  updateProxyRule(
-    args: UpdateProxyRuleCommandInput,
-    cb: (err: any, data?: UpdateProxyRuleCommandOutput) => void
-  ): void;
-  updateProxyRule(
-    args: UpdateProxyRuleCommandInput,
-    options: NetworkFirewallRequestOptions,
-    cb: (err: any, data?: UpdateProxyRuleCommandOutput) => void
-  ): void;
-
-  /**
-   * @see {@link UpdateProxyRuleGroupPrioritiesCommand}
-   */
-  updateProxyRuleGroupPriorities(
-    args: UpdateProxyRuleGroupPrioritiesCommandInput,
-    options?: NetworkFirewallRequestOptions
-  ): Promise<UpdateProxyRuleGroupPrioritiesCommandOutput>;
-  updateProxyRuleGroupPriorities(
-    args: UpdateProxyRuleGroupPrioritiesCommandInput,
-    cb: (err: any, data?: UpdateProxyRuleGroupPrioritiesCommandOutput) => void
-  ): void;
-  updateProxyRuleGroupPriorities(
-    args: UpdateProxyRuleGroupPrioritiesCommandInput,
-    options: NetworkFirewallRequestOptions,
-    cb: (err: any, data?: UpdateProxyRuleGroupPrioritiesCommandOutput) => void
-  ): void;
-
-  /**
-   * @see {@link UpdateProxyRulePrioritiesCommand}
-   */
-  updateProxyRulePriorities(
-    args: UpdateProxyRulePrioritiesCommandInput,
-    options?: NetworkFirewallRequestOptions
-  ): Promise<UpdateProxyRulePrioritiesCommandOutput>;
-  updateProxyRulePriorities(
-    args: UpdateProxyRulePrioritiesCommandInput,
-    cb: (err: any, data?: UpdateProxyRulePrioritiesCommandOutput) => void
-  ): void;
-  updateProxyRulePriorities(
-    args: UpdateProxyRulePrioritiesCommandInput,
-    options: NetworkFirewallRequestOptions,
-    cb: (err: any, data?: UpdateProxyRulePrioritiesCommandOutput) => void
   ): void;
 
   /**
@@ -2079,6 +1777,17 @@ export interface NetworkFirewall {
   ): Paginator<ListContainerAssociationsCommandOutput>;
 
   /**
+   * @see {@link ListContextStoresCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListContextStoresCommandOutput}.
+   */
+  paginateListContextStores(
+    args?: ListContextStoresCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListContextStoresCommandOutput>;
+
+  /**
    * @see {@link ListFirewallPoliciesCommand}
    * @param args - command input.
    * @param paginationConfig - optional pagination config.
@@ -2088,6 +1797,17 @@ export interface NetworkFirewall {
     args?: ListFirewallPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<ListFirewallPoliciesCommandOutput>;
+
+  /**
+   * @see {@link ListFirewallPoliciesV2Command}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListFirewallPoliciesV2CommandOutput}.
+   */
+  paginateListFirewallPoliciesV2(
+    args?: ListFirewallPoliciesV2CommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListFirewallPoliciesV2CommandOutput>;
 
   /**
    * @see {@link ListFirewallsCommand}
@@ -2123,37 +1843,15 @@ export interface NetworkFirewall {
   ): Paginator<ListFlowOperationsCommandOutput>;
 
   /**
-   * @see {@link ListProxiesCommand}
+   * @see {@link ListResourcesInContextStoreCommand}
    * @param args - command input.
    * @param paginationConfig - optional pagination config.
-   * @returns AsyncIterable of {@link ListProxiesCommandOutput}.
+   * @returns AsyncIterable of {@link ListResourcesInContextStoreCommandOutput}.
    */
-  paginateListProxies(
-    args?: ListProxiesCommandInput,
+  paginateListResourcesInContextStore(
+    args: ListResourcesInContextStoreCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProxiesCommandOutput>;
-
-  /**
-   * @see {@link ListProxyConfigurationsCommand}
-   * @param args - command input.
-   * @param paginationConfig - optional pagination config.
-   * @returns AsyncIterable of {@link ListProxyConfigurationsCommandOutput}.
-   */
-  paginateListProxyConfigurations(
-    args?: ListProxyConfigurationsCommandInput,
-    paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProxyConfigurationsCommandOutput>;
-
-  /**
-   * @see {@link ListProxyRuleGroupsCommand}
-   * @param args - command input.
-   * @param paginationConfig - optional pagination config.
-   * @returns AsyncIterable of {@link ListProxyRuleGroupsCommandOutput}.
-   */
-  paginateListProxyRuleGroups(
-    args?: ListProxyRuleGroupsCommandInput,
-    paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProxyRuleGroupsCommandOutput>;
+  ): Paginator<ListResourcesInContextStoreCommandOutput>;
 
   /**
    * @see {@link ListRuleGroupsCommand}

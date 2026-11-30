@@ -1,10 +1,25 @@
 import {
+  AccessDeniedException,
+  AccessDeniedException$,
   AudioEvent$,
+  AudioFormat,
   CloseStreamEvent$,
+  ConflictException,
+  ConflictException$,
+  CreateVoice$,
+  CreateVoiceCommand,
+  CreateVoiceInput$,
+  CreateVoiceOutput$,
+  CustomerManagedEncryption$,
+  CustomVoiceLanguageCode,
   DeleteLexicon$,
   DeleteLexiconCommand,
   DeleteLexiconInput$,
   DeleteLexiconOutput$,
+  DeleteVoice$,
+  DeleteVoiceCommand,
+  DeleteVoiceInput$,
+  DeleteVoiceOutput$,
   DescribeVoices$,
   DescribeVoicesCommand,
   DescribeVoicesInput$,
@@ -22,6 +37,10 @@ import {
   GetSpeechSynthesisTaskCommand,
   GetSpeechSynthesisTaskInput$,
   GetSpeechSynthesisTaskOutput$,
+  GetVoice$,
+  GetVoiceCommand,
+  GetVoiceInput$,
+  GetVoiceOutput$,
   InvalidLexiconException,
   InvalidLexiconException$,
   InvalidNextTokenException,
@@ -36,6 +55,8 @@ import {
   InvalidSnsTopicArnException$,
   InvalidSsmlException,
   InvalidSsmlException$,
+  InvalidTagParameterException,
+  InvalidTagParameterException$,
   InvalidTaskIdException,
   InvalidTaskIdException$,
   LanguageCode,
@@ -56,6 +77,10 @@ import {
   ListSpeechSynthesisTasksCommand,
   ListSpeechSynthesisTasksInput$,
   ListSpeechSynthesisTasksOutput$,
+  ListTagsForResource$,
+  ListTagsForResourceCommand,
+  ListTagsForResourceInput$,
+  ListTagsForResourceOutput$,
   MarksNotSupportedForFormatException,
   MarksNotSupportedForFormatException$,
   MaxLexemeLengthExceededException,
@@ -72,6 +97,11 @@ import {
   PutLexiconInput$,
   PutLexiconOutput$,
   QuotaCode,
+  Recording$,
+  RecordingData$,
+  ResourceNotFoundException,
+  ResourceNotFoundException$,
+  ResourceType,
   ServiceCode,
   ServiceFailureException,
   ServiceFailureException$,
@@ -98,6 +128,10 @@ import {
   SynthesizeSpeechCommand,
   SynthesizeSpeechInput$,
   SynthesizeSpeechOutput$,
+  TagResource$,
+  TagResourceCommand,
+  TagResourceInput$,
+  TagResourceOutput$,
   TaskStatus,
   TextEvent$,
   TextLengthExceededException,
@@ -106,34 +140,53 @@ import {
   ThrottlingException,
   ThrottlingException$,
   ThrottlingReason$,
+  TooManyTagsException,
+  TooManyTagsException$,
   UnsupportedPlsAlphabetException,
   UnsupportedPlsAlphabetException$,
   UnsupportedPlsLanguageException,
   UnsupportedPlsLanguageException$,
+  UntagResource$,
+  UntagResourceCommand,
+  UntagResourceInput$,
+  UntagResourceOutput$,
   ValidationException,
   ValidationException$,
   ValidationExceptionField$,
   ValidationExceptionReason,
   Voice$,
+  VoiceCreationData$,
   VoiceId,
+  VoiceOrigin,
+  VoiceStatus,
+  waitForVoiceActive,
+  waitUntilVoiceActive,
 } from "../dist-cjs/index.js";
 import assert from "node:assert";
 // clients
 assert(typeof PollyClient === "function");
 assert(typeof Polly === "function");
 // commands
+assert(typeof CreateVoiceCommand === "function");
+assert(typeof CreateVoice$ === "object");
 assert(typeof DeleteLexiconCommand === "function");
 assert(typeof DeleteLexicon$ === "object");
+assert(typeof DeleteVoiceCommand === "function");
+assert(typeof DeleteVoice$ === "object");
 assert(typeof DescribeVoicesCommand === "function");
 assert(typeof DescribeVoices$ === "object");
 assert(typeof GetLexiconCommand === "function");
 assert(typeof GetLexicon$ === "object");
 assert(typeof GetSpeechSynthesisTaskCommand === "function");
 assert(typeof GetSpeechSynthesisTask$ === "object");
+assert(typeof GetVoiceCommand === "function");
+assert(typeof GetVoice$ === "object");
 assert(typeof ListLexiconsCommand === "function");
 assert(typeof ListLexicons$ === "object");
 assert(typeof ListSpeechSynthesisTasksCommand === "function");
 assert(typeof ListSpeechSynthesisTasks$ === "object");
+assert(typeof ListTagsForResourceCommand === "function");
+assert(typeof ListTagsForResource$ === "object");
 assert(typeof PutLexiconCommand === "function");
 assert(typeof PutLexicon$ === "object");
 assert(typeof StartSpeechSynthesisStreamCommand === "function");
@@ -142,11 +195,20 @@ assert(typeof StartSpeechSynthesisTaskCommand === "function");
 assert(typeof StartSpeechSynthesisTask$ === "object");
 assert(typeof SynthesizeSpeechCommand === "function");
 assert(typeof SynthesizeSpeech$ === "object");
+assert(typeof TagResourceCommand === "function");
+assert(typeof TagResource$ === "object");
+assert(typeof UntagResourceCommand === "function");
+assert(typeof UntagResource$ === "object");
 // structural schemas
 assert(typeof AudioEvent$ === "object");
 assert(typeof CloseStreamEvent$ === "object");
+assert(typeof CreateVoiceInput$ === "object");
+assert(typeof CreateVoiceOutput$ === "object");
+assert(typeof CustomerManagedEncryption$ === "object");
 assert(typeof DeleteLexiconInput$ === "object");
 assert(typeof DeleteLexiconOutput$ === "object");
+assert(typeof DeleteVoiceInput$ === "object");
+assert(typeof DeleteVoiceOutput$ === "object");
 assert(typeof DescribeVoicesInput$ === "object");
 assert(typeof DescribeVoicesOutput$ === "object");
 assert(typeof FlushStreamConfiguration$ === "object");
@@ -154,6 +216,8 @@ assert(typeof GetLexiconInput$ === "object");
 assert(typeof GetLexiconOutput$ === "object");
 assert(typeof GetSpeechSynthesisTaskInput$ === "object");
 assert(typeof GetSpeechSynthesisTaskOutput$ === "object");
+assert(typeof GetVoiceInput$ === "object");
+assert(typeof GetVoiceOutput$ === "object");
 assert(typeof Lexicon$ === "object");
 assert(typeof LexiconAttributes$ === "object");
 assert(typeof LexiconDescription$ === "object");
@@ -161,8 +225,12 @@ assert(typeof ListLexiconsInput$ === "object");
 assert(typeof ListLexiconsOutput$ === "object");
 assert(typeof ListSpeechSynthesisTasksInput$ === "object");
 assert(typeof ListSpeechSynthesisTasksOutput$ === "object");
+assert(typeof ListTagsForResourceInput$ === "object");
+assert(typeof ListTagsForResourceOutput$ === "object");
 assert(typeof PutLexiconInput$ === "object");
 assert(typeof PutLexiconOutput$ === "object");
+assert(typeof Recording$ === "object");
+assert(typeof RecordingData$ === "object");
 assert(typeof StartSpeechSynthesisStreamActionStream$ === "object");
 assert(typeof StartSpeechSynthesisStreamEventStream$ === "object");
 assert(typeof StartSpeechSynthesisStreamInput$ === "object");
@@ -173,23 +241,37 @@ assert(typeof StreamClosedEvent$ === "object");
 assert(typeof SynthesisTask$ === "object");
 assert(typeof SynthesizeSpeechInput$ === "object");
 assert(typeof SynthesizeSpeechOutput$ === "object");
+assert(typeof TagResourceInput$ === "object");
+assert(typeof TagResourceOutput$ === "object");
 assert(typeof TextEvent$ === "object");
 assert(typeof ThrottlingReason$ === "object");
+assert(typeof UntagResourceInput$ === "object");
+assert(typeof UntagResourceOutput$ === "object");
 assert(typeof ValidationExceptionField$ === "object");
 assert(typeof Voice$ === "object");
+assert(typeof VoiceCreationData$ === "object");
 // enums
+assert(typeof AudioFormat === "object");
+assert(typeof CustomVoiceLanguageCode === "object");
 assert(typeof Engine === "object");
 assert(typeof Gender === "object");
 assert(typeof LanguageCode === "object");
 assert(typeof OutputFormat === "object");
 assert(typeof QuotaCode === "object");
+assert(typeof ResourceType === "object");
 assert(typeof ServiceCode === "object");
 assert(typeof SpeechMarkType === "object");
 assert(typeof TaskStatus === "object");
 assert(typeof TextType === "object");
 assert(typeof ValidationExceptionReason === "object");
 assert(typeof VoiceId === "object");
+assert(typeof VoiceOrigin === "object");
+assert(typeof VoiceStatus === "object");
 // errors
+assert(AccessDeniedException.prototype instanceof PollyServiceException);
+assert(typeof AccessDeniedException$ === "object");
+assert(ConflictException.prototype instanceof PollyServiceException);
+assert(typeof ConflictException$ === "object");
 assert(EngineNotSupportedException.prototype instanceof PollyServiceException);
 assert(typeof EngineNotSupportedException$ === "object");
 assert(InvalidLexiconException.prototype instanceof PollyServiceException);
@@ -206,6 +288,8 @@ assert(InvalidSnsTopicArnException.prototype instanceof PollyServiceException);
 assert(typeof InvalidSnsTopicArnException$ === "object");
 assert(InvalidSsmlException.prototype instanceof PollyServiceException);
 assert(typeof InvalidSsmlException$ === "object");
+assert(InvalidTagParameterException.prototype instanceof PollyServiceException);
+assert(typeof InvalidTagParameterException$ === "object");
 assert(InvalidTaskIdException.prototype instanceof PollyServiceException);
 assert(typeof InvalidTaskIdException$ === "object");
 assert(LanguageNotSupportedException.prototype instanceof PollyServiceException);
@@ -220,6 +304,8 @@ assert(MaxLexemeLengthExceededException.prototype instanceof PollyServiceExcepti
 assert(typeof MaxLexemeLengthExceededException$ === "object");
 assert(MaxLexiconsNumberExceededException.prototype instanceof PollyServiceException);
 assert(typeof MaxLexiconsNumberExceededException$ === "object");
+assert(ResourceNotFoundException.prototype instanceof PollyServiceException);
+assert(typeof ResourceNotFoundException$ === "object");
 assert(ServiceFailureException.prototype instanceof PollyServiceException);
 assert(typeof ServiceFailureException$ === "object");
 assert(ServiceQuotaExceededException.prototype instanceof PollyServiceException);
@@ -232,6 +318,8 @@ assert(TextLengthExceededException.prototype instanceof PollyServiceException);
 assert(typeof TextLengthExceededException$ === "object");
 assert(ThrottlingException.prototype instanceof PollyServiceException);
 assert(typeof ThrottlingException$ === "object");
+assert(TooManyTagsException.prototype instanceof PollyServiceException);
+assert(typeof TooManyTagsException$ === "object");
 assert(UnsupportedPlsAlphabetException.prototype instanceof PollyServiceException);
 assert(typeof UnsupportedPlsAlphabetException$ === "object");
 assert(UnsupportedPlsLanguageException.prototype instanceof PollyServiceException);
@@ -239,6 +327,9 @@ assert(typeof UnsupportedPlsLanguageException$ === "object");
 assert(ValidationException.prototype instanceof PollyServiceException);
 assert(typeof ValidationException$ === "object");
 assert(PollyServiceException.prototype instanceof Error);
+// waiters
+assert(typeof waitForVoiceActive === "function");
+assert(typeof waitUntilVoiceActive === "function");
 // paginators
 assert(typeof paginateListSpeechSynthesisTasks === "function");
 console.log(`Polly index test passed.`);

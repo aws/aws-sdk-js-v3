@@ -14,10 +14,15 @@ import {
   AmazonRedshiftNodeData$,
   AmazonRedshiftSource$,
   AmazonRedshiftTarget$,
+  AnalysisType,
   AnnotationError$,
   ApplyMapping$,
   AssetFormEntry$,
-  AssetTypeFormReference$,
+  AssetFormInput$,
+  AssetsExport$,
+  AssetsExportResult$,
+  AssetsSyncConfiguration$,
+  AssetTypeFormOutput$,
   AssetTypeItem$,
   AssociateGlossaryTerms$,
   AssociateGlossaryTermsCommand,
@@ -31,6 +36,8 @@ import {
   AuthenticationType,
   AuthorizationCodeProperties$,
   AutoDataQuality$,
+  AutoUpgradeMetadata$,
+  AutoUpgradeStatus,
   BackfillError$,
   BackfillErrorCode,
   BasicAuthenticationCredentials$,
@@ -154,6 +161,8 @@ import {
   Capabilities$,
   Catalog$,
   CatalogDeltaSource$,
+  CatalogDiscoveryError$,
+  CatalogDiscoveryMode,
   CatalogEncryptionMode,
   CatalogEntry$,
   CatalogHudiSource$,
@@ -246,6 +255,7 @@ import {
   CrawlerNodeDetails$,
   CrawlerNotRunningException,
   CrawlerNotRunningException$,
+  CrawlerProvisioningStatus,
   CrawlerRunningException,
   CrawlerRunningException$,
   CrawlerState,
@@ -287,6 +297,10 @@ import {
   CreateDatabaseCommand,
   CreateDatabaseRequest$,
   CreateDatabaseResponse$,
+  CreateDataQualityEvaluationConfig$,
+  CreateDataQualityEvaluationConfigCommand,
+  CreateDataQualityEvaluationConfigRequest$,
+  CreateDataQualityEvaluationConfigResponse$,
   CreateDataQualityRuleset$,
   CreateDataQualityRulesetCommand,
   CreateDataQualityRulesetRequest$,
@@ -383,6 +397,7 @@ import {
   CreateWorkflowRequest$,
   CreateWorkflowResponse$,
   CreateXMLClassifierRequest$,
+  CredentialBrokerProperties$,
   CsvClassifier$,
   CsvHeaderOption,
   CsvSerdeOption,
@@ -407,7 +422,19 @@ import {
   DataQualityEncryption$,
   DataQualityEncryptionMode,
   DataQualityEngine,
+  DataQualityEvaluationConfigAdditionalRunOptions$,
+  DataQualityEvaluationConfigDataSource$,
+  DataQualityEvaluationConfigGlueTables$,
+  DataQualityEvaluationConfigLevel,
+  DataQualityEvaluationConfigListDataSource$,
+  DataQualityEvaluationConfigListDetails$,
+  DataQualityEvaluationConfigListGlueTables$,
+  DataQualityEvaluationConfigManagedRuleset,
+  DataQualityEvaluationConfigTrigger,
   DataQualityEvaluationRunAdditionalRunOptions$,
+  DataQualityEvaluationRunMode,
+  DataQualityExport$,
+  DataQualityExportResult$,
   DataQualityGlueTable$,
   DataQualityMetricValues$,
   DataQualityModelStatus,
@@ -443,10 +470,6 @@ import {
   DeleteAssetCommand,
   DeleteAssetRequest$,
   DeleteAssetResponse$,
-  DeleteAssetType$,
-  DeleteAssetTypeCommand,
-  DeleteAssetTypeRequest$,
-  DeleteAssetTypeResponse$,
   DeleteAttachment$,
   DeleteAttachmentCommand,
   DeleteAttachmentRequest$,
@@ -496,6 +519,10 @@ import {
   DeleteDatabaseCommand,
   DeleteDatabaseRequest$,
   DeleteDatabaseResponse$,
+  DeleteDataQualityEvaluationConfig$,
+  DeleteDataQualityEvaluationConfigCommand,
+  DeleteDataQualityEvaluationConfigRequest$,
+  DeleteDataQualityEvaluationConfigResponse$,
   DeleteDataQualityRuleset$,
   DeleteDataQualityRulesetCommand,
   DeleteDataQualityRulesetRequest$,
@@ -721,6 +748,10 @@ import {
   GetBlueprintRunsResponse$,
   GetCatalog$,
   GetCatalogCommand,
+  GetCatalogDiscovery$,
+  GetCatalogDiscoveryCommand,
+  GetCatalogDiscoveryInput$,
+  GetCatalogDiscoveryOutput$,
   GetCatalogImportStatus$,
   GetCatalogImportStatusCommand,
   GetCatalogImportStatusRequest$,
@@ -808,6 +839,10 @@ import {
   GetDataflowGraphCommand,
   GetDataflowGraphRequest$,
   GetDataflowGraphResponse$,
+  GetDataQualityEvaluationConfig$,
+  GetDataQualityEvaluationConfigCommand,
+  GetDataQualityEvaluationConfigRequest$,
+  GetDataQualityEvaluationConfigResponse$,
   GetDataQualityModel$,
   GetDataQualityModelCommand,
   GetDataQualityModelRequest$,
@@ -892,6 +927,14 @@ import {
   GetJobsCommand,
   GetJobsRequest$,
   GetJobsResponse$,
+  GetJobUpgradeAnalysis$,
+  GetJobUpgradeAnalysisCommand,
+  GetJobUpgradeAnalysisRequest$,
+  GetJobUpgradeAnalysisResponse$,
+  GetLineageNode$,
+  GetLineageNodeCommand,
+  GetLineageNodeRequest$,
+  GetLineageNodeResponse$,
   GetMapping$,
   GetMappingCommand,
   GetMappingRequest$,
@@ -988,6 +1031,10 @@ import {
   GetSystemLogsForSessionCommand,
   GetSystemLogsForSessionRequest$,
   GetSystemLogsForSessionResponse$,
+  GetSystemTable$,
+  GetSystemTableCommand,
+  GetSystemTableRequest$,
+  GetSystemTableResponse$,
   GetTable$,
   GetTableCommand,
   GetTableOptimizer$,
@@ -1073,6 +1120,7 @@ import {
   GlueServiceException,
   GlueStudioSchemaColumn$,
   GlueTable$,
+  GovernanceMode,
   GovernedCatalogSource$,
   GovernedCatalogTarget$,
   GrokClassifier$,
@@ -1186,6 +1234,12 @@ import {
   LastCrawlStatus,
   LastRefreshType,
   LineageConfiguration$,
+  LineageExport$,
+  LineageExportResult$,
+  LineageForm$,
+  LineageNodeReference$,
+  LineageSyncConfiguration$,
+  LineageTarget$,
   ListAssetTypes$,
   ListAssetTypesCommand,
   ListAssetTypesRequest$,
@@ -1214,6 +1268,10 @@ import {
   ListCustomEntityTypesCommand,
   ListCustomEntityTypesRequest$,
   ListCustomEntityTypesResponse$,
+  ListDataQualityEvaluationConfigs$,
+  ListDataQualityEvaluationConfigsCommand,
+  ListDataQualityEvaluationConfigsRequest$,
+  ListDataQualityEvaluationConfigsResponse$,
   ListDataQualityResults$,
   ListDataQualityResultsCommand,
   ListDataQualityResultsRequest$,
@@ -1326,6 +1384,7 @@ import {
   Logical,
   LogicalOperator,
   LongColumnStatisticsData$,
+  ManagedCrawlerDetails$,
   Mapping$,
   MappingEntry$,
   MaterializedViewRefreshState,
@@ -1414,6 +1473,7 @@ import {
   paginateListConnectionTypes,
   paginateListCrawlers,
   paginateListCustomEntityTypes,
+  paginateListDataQualityEvaluationConfigs,
   paginateListDataQualityResults,
   paginateListDataQualityResultsV2,
   paginateListDataQualityRuleRecommendationRuns,
@@ -1457,6 +1517,10 @@ import {
   PiiType,
   PostgreSQLCatalogSource$,
   PostgreSQLCatalogTarget$,
+  PostLineageEvent$,
+  PostLineageEventCommand,
+  PostLineageEventRequest$,
+  PostLineageEventResponse$,
   Predecessor$,
   Predicate$,
   PrincipalPermissions$,
@@ -1475,14 +1539,14 @@ import {
   PutAssetCommand,
   PutAssetRequest$,
   PutAssetResponse$,
-  PutAssetType$,
-  PutAssetTypeCommand,
-  PutAssetTypeRequest$,
-  PutAssetTypeResponse$,
   PutAttachment$,
   PutAttachmentCommand,
   PutAttachmentRequest$,
   PutAttachmentResponse$,
+  PutCatalogDiscovery$,
+  PutCatalogDiscoveryCommand,
+  PutCatalogDiscoveryInput$,
+  PutCatalogDiscoveryOutput$,
   PutDataCatalogEncryptionSettings$,
   PutDataCatalogEncryptionSettingsCommand,
   PutDataCatalogEncryptionSettingsRequest$,
@@ -1601,6 +1665,9 @@ import {
   S3JsonSource$,
   S3ParquetSource$,
   S3SourceAdditionalOptions$,
+  S3TablesConfiguration$,
+  S3TablesConfigurationResult$,
+  S3TablesExportState$,
   S3Target$,
   Schedule$,
   SchedulerNotRunningException,
@@ -1628,7 +1695,7 @@ import {
   SearchAssetsOutput$,
   SearchAttributeFilter$,
   SearchFilterClause$,
-  SearchFilterOperator,
+  SearchFilterComparator,
   SearchFilterValue$,
   SearchMapFilter$,
   SearchMapFilterValue$,
@@ -1714,6 +1781,10 @@ import {
   StartJobRunCommand,
   StartJobRunRequest$,
   StartJobRunResponse$,
+  StartJobUpgradeAnalysis$,
+  StartJobUpgradeAnalysisCommand,
+  StartJobUpgradeAnalysisRequest$,
+  StartJobUpgradeAnalysisResponse$,
   StartMaterializedViewRefreshTaskRun$,
   StartMaterializedViewRefreshTaskRunCommand,
   StartMaterializedViewRefreshTaskRunRequest$,
@@ -1742,6 +1813,7 @@ import {
   StatisticEvaluationLevel,
   StatisticModelResult$,
   StatisticSummary$,
+  Status,
   StatusDetails$,
   StopColumnStatisticsTaskRun$,
   StopColumnStatisticsTaskRunCommand,
@@ -1759,6 +1831,10 @@ import {
   StopCrawlerScheduleCommand,
   StopCrawlerScheduleRequest$,
   StopCrawlerScheduleResponse$,
+  StopJobUpgradeAnalysis$,
+  StopJobUpgradeAnalysisCommand,
+  StopJobUpgradeAnalysisRequest$,
+  StopJobUpgradeAnalysisResponse$,
   StopMaterializedViewRefreshTaskRun$,
   StopMaterializedViewRefreshTaskRunCommand,
   StopMaterializedViewRefreshTaskRunRequest$,
@@ -1781,6 +1857,9 @@ import {
   SubObjectSourceType,
   SubObjectStatistics$,
   SupportedDialect$,
+  SyncConfiguration$,
+  SyncStatus,
+  SystemTableEncryptionConfiguration$,
   Table$,
   TableAttributes,
   TableError$,
@@ -1891,6 +1970,10 @@ import {
   UpdateDatabaseCommand,
   UpdateDatabaseRequest$,
   UpdateDatabaseResponse$,
+  UpdateDataQualityEvaluationConfig$,
+  UpdateDataQualityEvaluationConfigCommand,
+  UpdateDataQualityEvaluationConfigRequest$,
+  UpdateDataQualityEvaluationConfigResponse$,
   UpdateDataQualityRuleset$,
   UpdateDataQualityRulesetCommand,
   UpdateDataQualityRulesetRequest$,
@@ -1952,6 +2035,10 @@ import {
   UpdateSourceControlFromJobCommand,
   UpdateSourceControlFromJobRequest$,
   UpdateSourceControlFromJobResponse$,
+  UpdateSystemTable$,
+  UpdateSystemTableCommand,
+  UpdateSystemTableRequest$,
+  UpdateSystemTableResponse$,
   UpdateTable$,
   UpdateTableCommand,
   UpdateTableOptimizer$,
@@ -1977,6 +2064,7 @@ import {
   UpdateWorkflowRequest$,
   UpdateWorkflowResponse$,
   UpdateXMLClassifierRequest$,
+  UpgradeConsent,
   UpsertRedshiftTargetOptions$,
   UsageProfileDefinition$,
   UserDefinedFunction$,
@@ -2075,6 +2163,8 @@ assert(typeof CreateCustomEntityTypeCommand === "function");
 assert(typeof CreateCustomEntityType$ === "object");
 assert(typeof CreateDatabaseCommand === "function");
 assert(typeof CreateDatabase$ === "object");
+assert(typeof CreateDataQualityEvaluationConfigCommand === "function");
+assert(typeof CreateDataQualityEvaluationConfig$ === "object");
 assert(typeof CreateDataQualityRulesetCommand === "function");
 assert(typeof CreateDataQualityRuleset$ === "object");
 assert(typeof CreateDevEndpointCommand === "function");
@@ -2123,8 +2213,6 @@ assert(typeof CreateWorkflowCommand === "function");
 assert(typeof CreateWorkflow$ === "object");
 assert(typeof DeleteAssetCommand === "function");
 assert(typeof DeleteAsset$ === "object");
-assert(typeof DeleteAssetTypeCommand === "function");
-assert(typeof DeleteAssetType$ === "object");
 assert(typeof DeleteAttachmentCommand === "function");
 assert(typeof DeleteAttachment$ === "object");
 assert(typeof DeleteBlueprintCommand === "function");
@@ -2149,6 +2237,8 @@ assert(typeof DeleteCustomEntityTypeCommand === "function");
 assert(typeof DeleteCustomEntityType$ === "object");
 assert(typeof DeleteDatabaseCommand === "function");
 assert(typeof DeleteDatabase$ === "object");
+assert(typeof DeleteDataQualityEvaluationConfigCommand === "function");
+assert(typeof DeleteDataQualityEvaluationConfig$ === "object");
 assert(typeof DeleteDataQualityRulesetCommand === "function");
 assert(typeof DeleteDataQualityRuleset$ === "object");
 assert(typeof DeleteDevEndpointCommand === "function");
@@ -2223,6 +2313,8 @@ assert(typeof GetBlueprintRunsCommand === "function");
 assert(typeof GetBlueprintRuns$ === "object");
 assert(typeof GetCatalogCommand === "function");
 assert(typeof GetCatalog$ === "object");
+assert(typeof GetCatalogDiscoveryCommand === "function");
+assert(typeof GetCatalogDiscovery$ === "object");
 assert(typeof GetCatalogImportStatusCommand === "function");
 assert(typeof GetCatalogImportStatus$ === "object");
 assert(typeof GetCatalogsCommand === "function");
@@ -2265,6 +2357,8 @@ assert(typeof GetDataCatalogExportConfigurationCommand === "function");
 assert(typeof GetDataCatalogExportConfiguration$ === "object");
 assert(typeof GetDataflowGraphCommand === "function");
 assert(typeof GetDataflowGraph$ === "object");
+assert(typeof GetDataQualityEvaluationConfigCommand === "function");
+assert(typeof GetDataQualityEvaluationConfig$ === "object");
 assert(typeof GetDataQualityModelCommand === "function");
 assert(typeof GetDataQualityModel$ === "object");
 assert(typeof GetDataQualityModelResultCommand === "function");
@@ -2307,6 +2401,10 @@ assert(typeof GetJobRunsCommand === "function");
 assert(typeof GetJobRuns$ === "object");
 assert(typeof GetJobsCommand === "function");
 assert(typeof GetJobs$ === "object");
+assert(typeof GetJobUpgradeAnalysisCommand === "function");
+assert(typeof GetJobUpgradeAnalysis$ === "object");
+assert(typeof GetLineageNodeCommand === "function");
+assert(typeof GetLineageNode$ === "object");
 assert(typeof GetMappingCommand === "function");
 assert(typeof GetMapping$ === "object");
 assert(typeof GetMaterializedViewRefreshTaskRunCommand === "function");
@@ -2355,6 +2453,8 @@ assert(typeof GetSystemLogsForJobRunCommand === "function");
 assert(typeof GetSystemLogsForJobRun$ === "object");
 assert(typeof GetSystemLogsForSessionCommand === "function");
 assert(typeof GetSystemLogsForSession$ === "object");
+assert(typeof GetSystemTableCommand === "function");
+assert(typeof GetSystemTable$ === "object");
 assert(typeof GetTableCommand === "function");
 assert(typeof GetTable$ === "object");
 assert(typeof GetTableOptimizerCommand === "function");
@@ -2407,6 +2507,8 @@ assert(typeof ListCrawlsCommand === "function");
 assert(typeof ListCrawls$ === "object");
 assert(typeof ListCustomEntityTypesCommand === "function");
 assert(typeof ListCustomEntityTypes$ === "object");
+assert(typeof ListDataQualityEvaluationConfigsCommand === "function");
+assert(typeof ListDataQualityEvaluationConfigs$ === "object");
 assert(typeof ListDataQualityResultsCommand === "function");
 assert(typeof ListDataQualityResults$ === "object");
 assert(typeof ListDataQualityResultsV2Command === "function");
@@ -2463,14 +2565,16 @@ assert(typeof ListWorkflowsCommand === "function");
 assert(typeof ListWorkflows$ === "object");
 assert(typeof ModifyIntegrationCommand === "function");
 assert(typeof ModifyIntegration$ === "object");
+assert(typeof PostLineageEventCommand === "function");
+assert(typeof PostLineageEvent$ === "object");
 assert(typeof PublishDataQualityResultV2Command === "function");
 assert(typeof PublishDataQualityResultV2$ === "object");
 assert(typeof PutAssetCommand === "function");
 assert(typeof PutAsset$ === "object");
-assert(typeof PutAssetTypeCommand === "function");
-assert(typeof PutAssetType$ === "object");
 assert(typeof PutAttachmentCommand === "function");
 assert(typeof PutAttachment$ === "object");
+assert(typeof PutCatalogDiscoveryCommand === "function");
+assert(typeof PutCatalogDiscovery$ === "object");
 assert(typeof PutDataCatalogEncryptionSettingsCommand === "function");
 assert(typeof PutDataCatalogEncryptionSettings$ === "object");
 assert(typeof PutDataCatalogExportConfigurationCommand === "function");
@@ -2523,6 +2627,8 @@ assert(typeof StartImportLabelsTaskRunCommand === "function");
 assert(typeof StartImportLabelsTaskRun$ === "object");
 assert(typeof StartJobRunCommand === "function");
 assert(typeof StartJobRun$ === "object");
+assert(typeof StartJobUpgradeAnalysisCommand === "function");
+assert(typeof StartJobUpgradeAnalysis$ === "object");
 assert(typeof StartMaterializedViewRefreshTaskRunCommand === "function");
 assert(typeof StartMaterializedViewRefreshTaskRun$ === "object");
 assert(typeof StartMLEvaluationTaskRunCommand === "function");
@@ -2541,6 +2647,8 @@ assert(typeof StopCrawlerCommand === "function");
 assert(typeof StopCrawler$ === "object");
 assert(typeof StopCrawlerScheduleCommand === "function");
 assert(typeof StopCrawlerSchedule$ === "object");
+assert(typeof StopJobUpgradeAnalysisCommand === "function");
+assert(typeof StopJobUpgradeAnalysis$ === "object");
 assert(typeof StopMaterializedViewRefreshTaskRunCommand === "function");
 assert(typeof StopMaterializedViewRefreshTaskRun$ === "object");
 assert(typeof StopSessionCommand === "function");
@@ -2577,6 +2685,8 @@ assert(typeof UpdateCrawlerScheduleCommand === "function");
 assert(typeof UpdateCrawlerSchedule$ === "object");
 assert(typeof UpdateDatabaseCommand === "function");
 assert(typeof UpdateDatabase$ === "object");
+assert(typeof UpdateDataQualityEvaluationConfigCommand === "function");
+assert(typeof UpdateDataQualityEvaluationConfig$ === "object");
 assert(typeof UpdateDataQualityRulesetCommand === "function");
 assert(typeof UpdateDataQualityRuleset$ === "object");
 assert(typeof UpdateDevEndpointCommand === "function");
@@ -2605,6 +2715,8 @@ assert(typeof UpdateSchemaCommand === "function");
 assert(typeof UpdateSchema$ === "object");
 assert(typeof UpdateSourceControlFromJobCommand === "function");
 assert(typeof UpdateSourceControlFromJob$ === "object");
+assert(typeof UpdateSystemTableCommand === "function");
+assert(typeof UpdateSystemTable$ === "object");
 assert(typeof UpdateTableCommand === "function");
 assert(typeof UpdateTable$ === "object");
 assert(typeof UpdateTableOptimizerCommand === "function");
@@ -2629,7 +2741,11 @@ assert(typeof AmazonRedshiftTarget$ === "object");
 assert(typeof AnnotationError$ === "object");
 assert(typeof ApplyMapping$ === "object");
 assert(typeof AssetFormEntry$ === "object");
-assert(typeof AssetTypeFormReference$ === "object");
+assert(typeof AssetFormInput$ === "object");
+assert(typeof AssetsExport$ === "object");
+assert(typeof AssetsExportResult$ === "object");
+assert(typeof AssetsSyncConfiguration$ === "object");
+assert(typeof AssetTypeFormOutput$ === "object");
 assert(typeof AssetTypeItem$ === "object");
 assert(typeof AssociateGlossaryTermsRequest$ === "object");
 assert(typeof AssociateGlossaryTermsResponse$ === "object");
@@ -2640,6 +2756,7 @@ assert(typeof AuthenticationConfiguration$ === "object");
 assert(typeof AuthenticationConfigurationInput$ === "object");
 assert(typeof AuthorizationCodeProperties$ === "object");
 assert(typeof AutoDataQuality$ === "object");
+assert(typeof AutoUpgradeMetadata$ === "object");
 assert(typeof BackfillError$ === "object");
 assert(typeof BasicAuthenticationCredentials$ === "object");
 assert(typeof BasicAuthenticationProperties$ === "object");
@@ -2710,6 +2827,7 @@ assert(typeof CancelStatementResponse$ === "object");
 assert(typeof Capabilities$ === "object");
 assert(typeof Catalog$ === "object");
 assert(typeof CatalogDeltaSource$ === "object");
+assert(typeof CatalogDiscoveryError$ === "object");
 assert(typeof CatalogEntry$ === "object");
 assert(typeof CatalogHudiSource$ === "object");
 assert(typeof CatalogIcebergSource$ === "object");
@@ -2785,6 +2903,8 @@ assert(typeof CreateCustomEntityTypeRequest$ === "object");
 assert(typeof CreateCustomEntityTypeResponse$ === "object");
 assert(typeof CreateDatabaseRequest$ === "object");
 assert(typeof CreateDatabaseResponse$ === "object");
+assert(typeof CreateDataQualityEvaluationConfigRequest$ === "object");
+assert(typeof CreateDataQualityEvaluationConfigResponse$ === "object");
 assert(typeof CreateDataQualityRulesetRequest$ === "object");
 assert(typeof CreateDataQualityRulesetResponse$ === "object");
 assert(typeof CreateDevEndpointRequest$ === "object");
@@ -2835,6 +2955,7 @@ assert(typeof CreateUserDefinedFunctionResponse$ === "object");
 assert(typeof CreateWorkflowRequest$ === "object");
 assert(typeof CreateWorkflowResponse$ === "object");
 assert(typeof CreateXMLClassifierRequest$ === "object");
+assert(typeof CredentialBrokerProperties$ === "object");
 assert(typeof CsvClassifier$ === "object");
 assert(typeof CursorConfiguration$ === "object");
 assert(typeof CustomAuthenticationProperties$ === "object");
@@ -2852,7 +2973,15 @@ assert(typeof DataQualityAggregatedMetrics$ === "object");
 assert(typeof DataQualityAnalyzerResult$ === "object");
 assert(typeof DataQualityConfigurationV2$ === "object");
 assert(typeof DataQualityEncryption$ === "object");
+assert(typeof DataQualityEvaluationConfigAdditionalRunOptions$ === "object");
+assert(typeof DataQualityEvaluationConfigDataSource$ === "object");
+assert(typeof DataQualityEvaluationConfigGlueTables$ === "object");
+assert(typeof DataQualityEvaluationConfigListDataSource$ === "object");
+assert(typeof DataQualityEvaluationConfigListDetails$ === "object");
+assert(typeof DataQualityEvaluationConfigListGlueTables$ === "object");
 assert(typeof DataQualityEvaluationRunAdditionalRunOptions$ === "object");
+assert(typeof DataQualityExport$ === "object");
+assert(typeof DataQualityExportResult$ === "object");
 assert(typeof DataQualityGlueTable$ === "object");
 assert(typeof DataQualityMetricValues$ === "object");
 assert(typeof DataQualityObservation$ === "object");
@@ -2883,8 +3012,6 @@ assert(typeof DecimalColumnStatisticsData$ === "object");
 assert(typeof DecimalNumber$ === "object");
 assert(typeof DeleteAssetRequest$ === "object");
 assert(typeof DeleteAssetResponse$ === "object");
-assert(typeof DeleteAssetTypeRequest$ === "object");
-assert(typeof DeleteAssetTypeResponse$ === "object");
 assert(typeof DeleteAttachmentRequest$ === "object");
 assert(typeof DeleteAttachmentResponse$ === "object");
 assert(typeof DeleteBlueprintRequest$ === "object");
@@ -2909,6 +3036,8 @@ assert(typeof DeleteCustomEntityTypeRequest$ === "object");
 assert(typeof DeleteCustomEntityTypeResponse$ === "object");
 assert(typeof DeleteDatabaseRequest$ === "object");
 assert(typeof DeleteDatabaseResponse$ === "object");
+assert(typeof DeleteDataQualityEvaluationConfigRequest$ === "object");
+assert(typeof DeleteDataQualityEvaluationConfigResponse$ === "object");
 assert(typeof DeleteDataQualityRulesetRequest$ === "object");
 assert(typeof DeleteDataQualityRulesetResponse$ === "object");
 assert(typeof DeleteDevEndpointRequest$ === "object");
@@ -3032,6 +3161,8 @@ assert(typeof GetBlueprintRunRequest$ === "object");
 assert(typeof GetBlueprintRunResponse$ === "object");
 assert(typeof GetBlueprintRunsRequest$ === "object");
 assert(typeof GetBlueprintRunsResponse$ === "object");
+assert(typeof GetCatalogDiscoveryInput$ === "object");
+assert(typeof GetCatalogDiscoveryOutput$ === "object");
 assert(typeof GetCatalogImportStatusRequest$ === "object");
 assert(typeof GetCatalogImportStatusResponse$ === "object");
 assert(typeof GetCatalogRequest$ === "object");
@@ -3077,6 +3208,8 @@ assert(typeof GetDataCatalogExportConfigurationInput$ === "object");
 assert(typeof GetDataCatalogExportConfigurationOutput$ === "object");
 assert(typeof GetDataflowGraphRequest$ === "object");
 assert(typeof GetDataflowGraphResponse$ === "object");
+assert(typeof GetDataQualityEvaluationConfigRequest$ === "object");
+assert(typeof GetDataQualityEvaluationConfigResponse$ === "object");
 assert(typeof GetDataQualityModelRequest$ === "object");
 assert(typeof GetDataQualityModelResponse$ === "object");
 assert(typeof GetDataQualityModelResultRequest$ === "object");
@@ -3119,6 +3252,10 @@ assert(typeof GetJobRunsRequest$ === "object");
 assert(typeof GetJobRunsResponse$ === "object");
 assert(typeof GetJobsRequest$ === "object");
 assert(typeof GetJobsResponse$ === "object");
+assert(typeof GetJobUpgradeAnalysisRequest$ === "object");
+assert(typeof GetJobUpgradeAnalysisResponse$ === "object");
+assert(typeof GetLineageNodeRequest$ === "object");
+assert(typeof GetLineageNodeResponse$ === "object");
 assert(typeof GetMappingRequest$ === "object");
 assert(typeof GetMappingResponse$ === "object");
 assert(typeof GetMaterializedViewRefreshTaskRunRequest$ === "object");
@@ -3167,6 +3304,8 @@ assert(typeof GetSystemLogsForJobRunRequest$ === "object");
 assert(typeof GetSystemLogsForJobRunResponse$ === "object");
 assert(typeof GetSystemLogsForSessionRequest$ === "object");
 assert(typeof GetSystemLogsForSessionResponse$ === "object");
+assert(typeof GetSystemTableRequest$ === "object");
+assert(typeof GetSystemTableResponse$ === "object");
 assert(typeof GetTableOptimizerRequest$ === "object");
 assert(typeof GetTableOptimizerResponse$ === "object");
 assert(typeof GetTableRequest$ === "object");
@@ -3273,6 +3412,12 @@ assert(typeof LakeFormationConfiguration$ === "object");
 assert(typeof LastActiveDefinition$ === "object");
 assert(typeof LastCrawlInfo$ === "object");
 assert(typeof LineageConfiguration$ === "object");
+assert(typeof LineageExport$ === "object");
+assert(typeof LineageExportResult$ === "object");
+assert(typeof LineageForm$ === "object");
+assert(typeof LineageNodeReference$ === "object");
+assert(typeof LineageSyncConfiguration$ === "object");
+assert(typeof LineageTarget$ === "object");
 assert(typeof ListAssetTypesRequest$ === "object");
 assert(typeof ListAssetTypesResponse$ === "object");
 assert(typeof ListBlueprintsRequest$ === "object");
@@ -3287,6 +3432,8 @@ assert(typeof ListCrawlsRequest$ === "object");
 assert(typeof ListCrawlsResponse$ === "object");
 assert(typeof ListCustomEntityTypesRequest$ === "object");
 assert(typeof ListCustomEntityTypesResponse$ === "object");
+assert(typeof ListDataQualityEvaluationConfigsRequest$ === "object");
+assert(typeof ListDataQualityEvaluationConfigsResponse$ === "object");
 assert(typeof ListDataQualityResultsRequest$ === "object");
 assert(typeof ListDataQualityResultsResponse$ === "object");
 assert(typeof ListDataQualityResultsV2Request$ === "object");
@@ -3343,6 +3490,7 @@ assert(typeof ListWorkflowsRequest$ === "object");
 assert(typeof ListWorkflowsResponse$ === "object");
 assert(typeof Location$ === "object");
 assert(typeof LongColumnStatisticsData$ === "object");
+assert(typeof ManagedCrawlerDetails$ === "object");
 assert(typeof Mapping$ === "object");
 assert(typeof MappingEntry$ === "object");
 assert(typeof MaterializedViewRefreshTaskRun$ === "object");
@@ -3388,6 +3536,8 @@ assert(typeof PhysicalConnectionRequirements$ === "object");
 assert(typeof PIIDetection$ === "object");
 assert(typeof PostgreSQLCatalogSource$ === "object");
 assert(typeof PostgreSQLCatalogTarget$ === "object");
+assert(typeof PostLineageEventRequest$ === "object");
+assert(typeof PostLineageEventResponse$ === "object");
 assert(typeof Predecessor$ === "object");
 assert(typeof Predicate$ === "object");
 assert(typeof PrincipalPermissions$ === "object");
@@ -3399,10 +3549,10 @@ assert(typeof PublishDataQualityResultV2Request$ === "object");
 assert(typeof PublishDataQualityResultV2Response$ === "object");
 assert(typeof PutAssetRequest$ === "object");
 assert(typeof PutAssetResponse$ === "object");
-assert(typeof PutAssetTypeRequest$ === "object");
-assert(typeof PutAssetTypeResponse$ === "object");
 assert(typeof PutAttachmentRequest$ === "object");
 assert(typeof PutAttachmentResponse$ === "object");
+assert(typeof PutCatalogDiscoveryInput$ === "object");
+assert(typeof PutCatalogDiscoveryOutput$ === "object");
 assert(typeof PutDataCatalogEncryptionSettingsRequest$ === "object");
 assert(typeof PutDataCatalogEncryptionSettingsResponse$ === "object");
 assert(typeof PutDataCatalogExportConfigurationInput$ === "object");
@@ -3477,6 +3627,9 @@ assert(typeof S3IcebergDirectTarget$ === "object");
 assert(typeof S3JsonSource$ === "object");
 assert(typeof S3ParquetSource$ === "object");
 assert(typeof S3SourceAdditionalOptions$ === "object");
+assert(typeof S3TablesConfiguration$ === "object");
+assert(typeof S3TablesConfigurationResult$ === "object");
+assert(typeof S3TablesExportState$ === "object");
 assert(typeof S3Target$ === "object");
 assert(typeof Schedule$ === "object");
 assert(typeof SchemaChangePolicy$ === "object");
@@ -3542,6 +3695,8 @@ assert(typeof StartImportLabelsTaskRunResponse$ === "object");
 assert(typeof StartingEventBatchCondition$ === "object");
 assert(typeof StartJobRunRequest$ === "object");
 assert(typeof StartJobRunResponse$ === "object");
+assert(typeof StartJobUpgradeAnalysisRequest$ === "object");
+assert(typeof StartJobUpgradeAnalysisResponse$ === "object");
 assert(typeof StartMaterializedViewRefreshTaskRunRequest$ === "object");
 assert(typeof StartMaterializedViewRefreshTaskRunResponse$ === "object");
 assert(typeof StartMLEvaluationTaskRunRequest$ === "object");
@@ -3567,6 +3722,8 @@ assert(typeof StopCrawlerRequest$ === "object");
 assert(typeof StopCrawlerResponse$ === "object");
 assert(typeof StopCrawlerScheduleRequest$ === "object");
 assert(typeof StopCrawlerScheduleResponse$ === "object");
+assert(typeof StopJobUpgradeAnalysisRequest$ === "object");
+assert(typeof StopJobUpgradeAnalysisResponse$ === "object");
 assert(typeof StopMaterializedViewRefreshTaskRunRequest$ === "object");
 assert(typeof StopMaterializedViewRefreshTaskRunResponse$ === "object");
 assert(typeof StopSessionRequest$ === "object");
@@ -3580,6 +3737,8 @@ assert(typeof StreamingDataPreviewOptions$ === "object");
 assert(typeof StringColumnStatisticsData$ === "object");
 assert(typeof SubObjectStatistics$ === "object");
 assert(typeof SupportedDialect$ === "object");
+assert(typeof SyncConfiguration$ === "object");
+assert(typeof SystemTableEncryptionConfiguration$ === "object");
 assert(typeof Table$ === "object");
 assert(typeof TableError$ === "object");
 assert(typeof TableIdentifier$ === "object");
@@ -3641,6 +3800,8 @@ assert(typeof UpdateCrawlerScheduleResponse$ === "object");
 assert(typeof UpdateCsvClassifierRequest$ === "object");
 assert(typeof UpdateDatabaseRequest$ === "object");
 assert(typeof UpdateDatabaseResponse$ === "object");
+assert(typeof UpdateDataQualityEvaluationConfigRequest$ === "object");
+assert(typeof UpdateDataQualityEvaluationConfigResponse$ === "object");
 assert(typeof UpdateDataQualityRulesetRequest$ === "object");
 assert(typeof UpdateDataQualityRulesetResponse$ === "object");
 assert(typeof UpdateDevEndpointRequest$ === "object");
@@ -3674,6 +3835,8 @@ assert(typeof UpdateSchemaInput$ === "object");
 assert(typeof UpdateSchemaResponse$ === "object");
 assert(typeof UpdateSourceControlFromJobRequest$ === "object");
 assert(typeof UpdateSourceControlFromJobResponse$ === "object");
+assert(typeof UpdateSystemTableRequest$ === "object");
+assert(typeof UpdateSystemTableResponse$ === "object");
 assert(typeof UpdateTableOptimizerRequest$ === "object");
 assert(typeof UpdateTableOptimizerResponse$ === "object");
 assert(typeof UpdateTableRequest$ === "object");
@@ -3705,10 +3868,13 @@ assert(typeof XMLClassifier$ === "object");
 assert(typeof AdditionalOptionKeys === "object");
 assert(typeof AggFunction === "object");
 assert(typeof AllowFullTableExternalDataAccessEnum === "object");
+assert(typeof AnalysisType === "object");
 assert(typeof AuthenticationType === "object");
+assert(typeof AutoUpgradeStatus === "object");
 assert(typeof BackfillErrorCode === "object");
 assert(typeof BlueprintRunState === "object");
 assert(typeof BlueprintStatus === "object");
+assert(typeof CatalogDiscoveryMode === "object");
 assert(typeof CatalogEncryptionMode === "object");
 assert(typeof CloudWatchEncryptionMode === "object");
 assert(typeof ColumnStatisticsState === "object");
@@ -3727,6 +3893,7 @@ assert(typeof ConnectorOAuth2GrantType === "object");
 assert(typeof ContentType === "object");
 assert(typeof CrawlerHistoryState === "object");
 assert(typeof CrawlerLineageSettings === "object");
+assert(typeof CrawlerProvisioningStatus === "object");
 assert(typeof CrawlerState === "object");
 assert(typeof CrawlState === "object");
 assert(typeof CsvHeaderOption === "object");
@@ -3736,6 +3903,10 @@ assert(typeof DataFormat === "object");
 assert(typeof DataOperation === "object");
 assert(typeof DataQualityEncryptionMode === "object");
 assert(typeof DataQualityEngine === "object");
+assert(typeof DataQualityEvaluationConfigLevel === "object");
+assert(typeof DataQualityEvaluationConfigManagedRuleset === "object");
+assert(typeof DataQualityEvaluationConfigTrigger === "object");
+assert(typeof DataQualityEvaluationRunMode === "object");
 assert(typeof DataQualityModelStatus === "object");
 assert(typeof DataQualityRuleResultStatus === "object");
 assert(typeof DdbExportType === "object");
@@ -3762,6 +3933,7 @@ assert(typeof FilterValueType === "object");
 assert(typeof FunctionType === "object");
 assert(typeof GlueRecordType === "object");
 assert(typeof GlueResourceType === "object");
+assert(typeof GovernanceMode === "object");
 assert(typeof HTTPMethod === "object");
 assert(typeof HudiTargetCompressionType === "object");
 assert(typeof HyperTargetCompressionType === "object");
@@ -3818,7 +3990,7 @@ assert(typeof ScheduleType === "object");
 assert(typeof SchemaDiffType === "object");
 assert(typeof SchemaStatus === "object");
 assert(typeof SchemaVersionStatus === "object");
-assert(typeof SearchFilterOperator === "object");
+assert(typeof SearchFilterComparator === "object");
 assert(typeof SearchSortOrder === "object");
 assert(typeof Separator === "object");
 assert(typeof SessionStatus === "object");
@@ -3831,7 +4003,9 @@ assert(typeof SourceControlProvider === "object");
 assert(typeof StartingPosition === "object");
 assert(typeof StatementState === "object");
 assert(typeof StatisticEvaluationLevel === "object");
+assert(typeof Status === "object");
 assert(typeof SubObjectSourceType === "object");
+assert(typeof SyncStatus === "object");
 assert(typeof TableAttributes === "object");
 assert(typeof TableOptimizerEventType === "object");
 assert(typeof TableOptimizerType === "object");
@@ -3849,6 +4023,7 @@ assert(typeof UnionType === "object");
 assert(typeof UnnestSpec === "object");
 assert(typeof UpdateBehavior === "object");
 assert(typeof UpdateCatalogBehavior === "object");
+assert(typeof UpgradeConsent === "object");
 assert(typeof ViewDialect === "object");
 assert(typeof ViewUpdateAction === "object");
 assert(typeof WorkerType === "object");
@@ -3983,6 +4158,7 @@ assert(typeof paginateListColumnStatisticsTaskRuns === "function");
 assert(typeof paginateListConnectionTypes === "function");
 assert(typeof paginateListCrawlers === "function");
 assert(typeof paginateListCustomEntityTypes === "function");
+assert(typeof paginateListDataQualityEvaluationConfigs === "function");
 assert(typeof paginateListDataQualityResults === "function");
 assert(typeof paginateListDataQualityResultsV2 === "function");
 assert(typeof paginateListDataQualityRuleRecommendationRuns === "function");

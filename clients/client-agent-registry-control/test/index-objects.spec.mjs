@@ -13,8 +13,18 @@ import {
   AgentSkillsAdditionalData$,
   AgentSkillsDefinitionDescriptor$,
   AgentSkillsMdDescriptor$,
+  AgentSkillsPackageDescriptor$,
+  AgentSkillsRepositoryProvider,
+  AgentSkillsSourceConfiguration$,
   AgUiDescriptor$,
   ApprovalConfiguration$,
+  AssociatePublisher$,
+  AssociatePublisherCommand,
+  AssociatePublisherRequest$,
+  AssociatePublisherResponse$,
+  AssociationApprovalStatus,
+  AssociationStatus,
+  AuthorizationData$,
   AuthorizerConfiguration$,
   AuthorizingClaimMatchValueType$,
   AutoApprovalRule,
@@ -22,10 +32,15 @@ import {
   AutoDetectionConfiguration$,
   AutoDetectionScope,
   AutoDetectionStatus,
+  BotCategory,
   ClaimMatchOperatorType,
   ClaimMatchValueType$,
   ConflictException,
   ConflictException$,
+  CreatePublisher$,
+  CreatePublisherCommand,
+  CreatePublisherRequest$,
+  CreatePublisherResponse$,
   CreateRegistry$,
   CreateRegistryCommand,
   CreateRegistryRecord$,
@@ -39,6 +54,9 @@ import {
   CustomJWTAuthorizerConfiguration$,
   CustomMetadataSchemaComplianceStatus,
   CustomMetadataSchemaConfiguration$,
+  DeletePublisher$,
+  DeletePublisherCommand,
+  DeletePublisherRequest$,
   DeleteRegistry$,
   DeleteRegistryCommand,
   DeleteRegistryRecord$,
@@ -47,12 +65,21 @@ import {
   DeleteRegistryRecordResponse$,
   DeleteRegistryRequest$,
   DeleteRegistryResponse$,
+  DependencyException,
+  DependencyException$,
   Descriptors$,
   DescriptorSource$,
   DescriptorSourceFromUrl$,
+  DisassociatePublisher$,
+  DisassociatePublisherCommand,
+  DisassociatePublisherRequest$,
   DiscoveryConfiguration$,
+  DomainChallenge$,
   EncryptionConfiguration$,
   EndpointIpAddressType,
+  GetPublisher$,
+  GetPublisherCommand,
+  GetPublisherRequest$,
   GetRegistry$,
   GetRegistryCommand,
   GetRegistryRecord$,
@@ -61,10 +88,21 @@ import {
   GetRegistryRecordResponse$,
   GetRegistryRequest$,
   GetRegistryResponse$,
+  GitHubSynchronizedSource$,
   HttpDescriptor$,
+  Identifier$,
+  IdentifierType,
   InboundTokenClaimValueType,
   InternalServerException,
   InternalServerException$,
+  ListPublisherAssociations$,
+  ListPublisherAssociationsCommand,
+  ListPublisherAssociationsRequest$,
+  ListPublisherAssociationsResponse$,
+  ListPublishers$,
+  ListPublishersCommand,
+  ListPublishersRequest$,
+  ListPublishersResponse$,
   ListRegistries$,
   ListRegistriesCommand,
   ListRegistriesRequest$,
@@ -81,6 +119,9 @@ import {
   McpServerAdditionalData$,
   McpServerDescriptor$,
   McpToolsDescriptor$,
+  OAuth2AuthorizationData$,
+  paginateListPublisherAssociations,
+  paginateListPublishers,
   paginateListRegistries,
   paginateListRegistryRecords,
   PrivateEndpoint$,
@@ -88,11 +129,16 @@ import {
   Provenance$,
   ProvenanceRelation,
   ProvenanceSummary$,
+  Publisher$,
+  PublisherAssociation$,
+  PublisherSummary$,
   RecordType,
   RecordTypeSchemaOverride$,
   RegistryAuthorizerType,
   RegistryFilter$,
   RegistryFilterName,
+  RegistryRecordArtifactDownload$,
+  RegistryRecordArtifactUpload$,
   RegistryRecordCredentialProviderConfiguration$,
   RegistryRecordCredentialProviderType,
   RegistryRecordCredentialProviderUnion$,
@@ -103,13 +149,18 @@ import {
   RegistryRecordOAuthGrantType,
   RegistryRecordStatus,
   RegistryRecordSummary$,
+  RegistryRecordSynchronizedSource$,
   RegistryStatus,
   RegistrySummary$,
   ResourceNotFoundException,
   ResourceNotFoundException$,
+  S3SourceConfiguration$,
+  S3SynchronizedSource$,
   SelfManagedLatticeResource$,
   ServiceQuotaExceededException,
   ServiceQuotaExceededException$,
+  SignatureAgentCardAdditionalData$,
+  SignatureAgentCardDescriptor$,
   SourceDetails$,
   SourceType,
   SubmitRegistryRecordForApproval$,
@@ -134,11 +185,15 @@ import {
   UpdatedAgentSkillsDefinitionDescriptorFields$,
   UpdatedAgentSkillsMdDescriptor$,
   UpdatedAgentSkillsMdDescriptorFields$,
+  UpdatedAgentSkillsPackageDescriptor$,
+  UpdatedAgentSkillsRepositoryProvider$,
+  UpdatedAgentSkillsSourceConfiguration$,
   UpdatedAgUiDescriptor$,
   UpdatedAgUiDescriptorFields$,
   UpdatedApprovalConfiguration$,
   UpdatedAuthorizerConfiguration$,
   UpdatedAutoDetectionConfiguration$,
+  UpdatedBotCategory$,
   UpdatedCustomDescriptor$,
   UpdatedCustomDescriptorFields$,
   UpdatedCustomMetadataMap$,
@@ -159,6 +214,15 @@ import {
   UpdatedMcpServerDescriptorFields$,
   UpdatedMcpToolsDescriptor$,
   UpdatedMcpToolsDescriptorFields$,
+  UpdatedRegistryRecordArtifact$,
+  UpdatedSignatureAgentCardAdditionalData$,
+  UpdatedSignatureAgentCardAdditionalDataFields$,
+  UpdatedSignatureAgentCardDescriptor$,
+  UpdatedSignatureAgentCardDescriptorFields$,
+  UpdatePublisherAssociationApprovalStatus$,
+  UpdatePublisherAssociationApprovalStatusCommand,
+  UpdatePublisherAssociationApprovalStatusRequest$,
+  UpdatePublisherAssociationApprovalStatusResponse$,
   UpdateRegistry$,
   UpdateRegistryCommand,
   UpdateRegistryRecord$,
@@ -171,10 +235,15 @@ import {
   UpdateRegistryRecordStatusResponse$,
   UpdateRegistryRequest$,
   UpdateRegistryResponse$,
+  ValidatePublisher$,
+  ValidatePublisherCommand,
+  ValidatePublisherRequest$,
+  ValidatePublisherResponse$,
   ValidationException,
   ValidationException$,
   ValidationExceptionField$,
   ValidationExceptionReason,
+  VerificationStatus,
   waitForRegistryReady,
   waitForRegistryRecordApproved,
   waitUntilRegistryReady,
@@ -186,18 +255,32 @@ import assert from "node:assert";
 assert(typeof AgentRegistryControlClient === "function");
 assert(typeof AgentRegistryControl === "function");
 // commands
+assert(typeof AssociatePublisherCommand === "function");
+assert(typeof AssociatePublisher$ === "object");
+assert(typeof CreatePublisherCommand === "function");
+assert(typeof CreatePublisher$ === "object");
 assert(typeof CreateRegistryCommand === "function");
 assert(typeof CreateRegistry$ === "object");
 assert(typeof CreateRegistryRecordCommand === "function");
 assert(typeof CreateRegistryRecord$ === "object");
+assert(typeof DeletePublisherCommand === "function");
+assert(typeof DeletePublisher$ === "object");
 assert(typeof DeleteRegistryCommand === "function");
 assert(typeof DeleteRegistry$ === "object");
 assert(typeof DeleteRegistryRecordCommand === "function");
 assert(typeof DeleteRegistryRecord$ === "object");
+assert(typeof DisassociatePublisherCommand === "function");
+assert(typeof DisassociatePublisher$ === "object");
+assert(typeof GetPublisherCommand === "function");
+assert(typeof GetPublisher$ === "object");
 assert(typeof GetRegistryCommand === "function");
 assert(typeof GetRegistry$ === "object");
 assert(typeof GetRegistryRecordCommand === "function");
 assert(typeof GetRegistryRecord$ === "object");
+assert(typeof ListPublisherAssociationsCommand === "function");
+assert(typeof ListPublisherAssociations$ === "object");
+assert(typeof ListPublishersCommand === "function");
+assert(typeof ListPublishers$ === "object");
 assert(typeof ListRegistriesCommand === "function");
 assert(typeof ListRegistries$ === "object");
 assert(typeof ListRegistryRecordsCommand === "function");
@@ -210,12 +293,16 @@ assert(typeof TagResourceCommand === "function");
 assert(typeof TagResource$ === "object");
 assert(typeof UntagResourceCommand === "function");
 assert(typeof UntagResource$ === "object");
+assert(typeof UpdatePublisherAssociationApprovalStatusCommand === "function");
+assert(typeof UpdatePublisherAssociationApprovalStatus$ === "object");
 assert(typeof UpdateRegistryCommand === "function");
 assert(typeof UpdateRegistry$ === "object");
 assert(typeof UpdateRegistryRecordCommand === "function");
 assert(typeof UpdateRegistryRecord$ === "object");
 assert(typeof UpdateRegistryRecordStatusCommand === "function");
 assert(typeof UpdateRegistryRecordStatus$ === "object");
+assert(typeof ValidatePublisherCommand === "function");
+assert(typeof ValidatePublisher$ === "object");
 // structural schemas
 assert(typeof A2aAgentCardDescriptor$ === "object");
 assert(typeof AgentCoreGatewaySourceDetails$ === "object");
@@ -224,13 +311,20 @@ assert(typeof AgentCoreRuntimeSourceDetails$ === "object");
 assert(typeof AgentSkillsAdditionalData$ === "object");
 assert(typeof AgentSkillsDefinitionDescriptor$ === "object");
 assert(typeof AgentSkillsMdDescriptor$ === "object");
+assert(typeof AgentSkillsPackageDescriptor$ === "object");
+assert(typeof AgentSkillsSourceConfiguration$ === "object");
 assert(typeof AgUiDescriptor$ === "object");
 assert(typeof ApprovalConfiguration$ === "object");
+assert(typeof AssociatePublisherRequest$ === "object");
+assert(typeof AssociatePublisherResponse$ === "object");
+assert(typeof AuthorizationData$ === "object");
 assert(typeof AuthorizerConfiguration$ === "object");
 assert(typeof AuthorizingClaimMatchValueType$ === "object");
 assert(typeof AutoDetection$ === "object");
 assert(typeof AutoDetectionConfiguration$ === "object");
 assert(typeof ClaimMatchValueType$ === "object");
+assert(typeof CreatePublisherRequest$ === "object");
+assert(typeof CreatePublisherResponse$ === "object");
 assert(typeof CreateRegistryRecordRequest$ === "object");
 assert(typeof CreateRegistryRecordResponse$ === "object");
 assert(typeof CreateRegistryRequest$ === "object");
@@ -239,6 +333,7 @@ assert(typeof CustomClaimValidationType$ === "object");
 assert(typeof CustomDescriptor$ === "object");
 assert(typeof CustomJWTAuthorizerConfiguration$ === "object");
 assert(typeof CustomMetadataSchemaConfiguration$ === "object");
+assert(typeof DeletePublisherRequest$ === "object");
 assert(typeof DeleteRegistryRecordRequest$ === "object");
 assert(typeof DeleteRegistryRecordResponse$ === "object");
 assert(typeof DeleteRegistryRequest$ === "object");
@@ -246,13 +341,22 @@ assert(typeof DeleteRegistryResponse$ === "object");
 assert(typeof Descriptors$ === "object");
 assert(typeof DescriptorSource$ === "object");
 assert(typeof DescriptorSourceFromUrl$ === "object");
+assert(typeof DisassociatePublisherRequest$ === "object");
 assert(typeof DiscoveryConfiguration$ === "object");
+assert(typeof DomainChallenge$ === "object");
 assert(typeof EncryptionConfiguration$ === "object");
+assert(typeof GetPublisherRequest$ === "object");
 assert(typeof GetRegistryRecordRequest$ === "object");
 assert(typeof GetRegistryRecordResponse$ === "object");
 assert(typeof GetRegistryRequest$ === "object");
 assert(typeof GetRegistryResponse$ === "object");
+assert(typeof GitHubSynchronizedSource$ === "object");
 assert(typeof HttpDescriptor$ === "object");
+assert(typeof Identifier$ === "object");
+assert(typeof ListPublisherAssociationsRequest$ === "object");
+assert(typeof ListPublisherAssociationsResponse$ === "object");
+assert(typeof ListPublishersRequest$ === "object");
+assert(typeof ListPublishersResponse$ === "object");
 assert(typeof ListRegistriesRequest$ === "object");
 assert(typeof ListRegistriesResponse$ === "object");
 assert(typeof ListRegistryRecordsRequest$ === "object");
@@ -263,20 +367,31 @@ assert(typeof ManagedVpcResource$ === "object");
 assert(typeof McpServerAdditionalData$ === "object");
 assert(typeof McpServerDescriptor$ === "object");
 assert(typeof McpToolsDescriptor$ === "object");
+assert(typeof OAuth2AuthorizationData$ === "object");
 assert(typeof PrivateEndpoint$ === "object");
 assert(typeof PrivateEndpointOverride$ === "object");
 assert(typeof Provenance$ === "object");
 assert(typeof ProvenanceSummary$ === "object");
+assert(typeof Publisher$ === "object");
+assert(typeof PublisherAssociation$ === "object");
+assert(typeof PublisherSummary$ === "object");
 assert(typeof RecordTypeSchemaOverride$ === "object");
 assert(typeof RegistryFilter$ === "object");
+assert(typeof RegistryRecordArtifactDownload$ === "object");
+assert(typeof RegistryRecordArtifactUpload$ === "object");
 assert(typeof RegistryRecordCredentialProviderConfiguration$ === "object");
 assert(typeof RegistryRecordCredentialProviderUnion$ === "object");
 assert(typeof RegistryRecordFilter$ === "object");
 assert(typeof RegistryRecordIamCredentialProvider$ === "object");
 assert(typeof RegistryRecordOAuthCredentialProvider$ === "object");
 assert(typeof RegistryRecordSummary$ === "object");
+assert(typeof RegistryRecordSynchronizedSource$ === "object");
 assert(typeof RegistrySummary$ === "object");
+assert(typeof S3SourceConfiguration$ === "object");
+assert(typeof S3SynchronizedSource$ === "object");
 assert(typeof SelfManagedLatticeResource$ === "object");
+assert(typeof SignatureAgentCardAdditionalData$ === "object");
+assert(typeof SignatureAgentCardDescriptor$ === "object");
 assert(typeof SourceDetails$ === "object");
 assert(typeof SubmitRegistryRecordForApprovalRequest$ === "object");
 assert(typeof SubmitRegistryRecordForApprovalResponse$ === "object");
@@ -292,11 +407,15 @@ assert(typeof UpdatedAgentSkillsDefinitionDescriptor$ === "object");
 assert(typeof UpdatedAgentSkillsDefinitionDescriptorFields$ === "object");
 assert(typeof UpdatedAgentSkillsMdDescriptor$ === "object");
 assert(typeof UpdatedAgentSkillsMdDescriptorFields$ === "object");
+assert(typeof UpdatedAgentSkillsPackageDescriptor$ === "object");
+assert(typeof UpdatedAgentSkillsRepositoryProvider$ === "object");
+assert(typeof UpdatedAgentSkillsSourceConfiguration$ === "object");
 assert(typeof UpdatedAgUiDescriptor$ === "object");
 assert(typeof UpdatedAgUiDescriptorFields$ === "object");
 assert(typeof UpdatedApprovalConfiguration$ === "object");
 assert(typeof UpdatedAuthorizerConfiguration$ === "object");
 assert(typeof UpdatedAutoDetectionConfiguration$ === "object");
+assert(typeof UpdatedBotCategory$ === "object");
 assert(typeof UpdatedCustomDescriptor$ === "object");
 assert(typeof UpdatedCustomDescriptorFields$ === "object");
 assert(typeof UpdatedCustomMetadataMap$ === "object");
@@ -317,23 +436,37 @@ assert(typeof UpdatedMcpServerDescriptor$ === "object");
 assert(typeof UpdatedMcpServerDescriptorFields$ === "object");
 assert(typeof UpdatedMcpToolsDescriptor$ === "object");
 assert(typeof UpdatedMcpToolsDescriptorFields$ === "object");
+assert(typeof UpdatedRegistryRecordArtifact$ === "object");
+assert(typeof UpdatedSignatureAgentCardAdditionalData$ === "object");
+assert(typeof UpdatedSignatureAgentCardAdditionalDataFields$ === "object");
+assert(typeof UpdatedSignatureAgentCardDescriptor$ === "object");
+assert(typeof UpdatedSignatureAgentCardDescriptorFields$ === "object");
+assert(typeof UpdatePublisherAssociationApprovalStatusRequest$ === "object");
+assert(typeof UpdatePublisherAssociationApprovalStatusResponse$ === "object");
 assert(typeof UpdateRegistryRecordRequest$ === "object");
 assert(typeof UpdateRegistryRecordResponse$ === "object");
 assert(typeof UpdateRegistryRecordStatusRequest$ === "object");
 assert(typeof UpdateRegistryRecordStatusResponse$ === "object");
 assert(typeof UpdateRegistryRequest$ === "object");
 assert(typeof UpdateRegistryResponse$ === "object");
+assert(typeof ValidatePublisherRequest$ === "object");
+assert(typeof ValidatePublisherResponse$ === "object");
 assert(typeof ValidationExceptionField$ === "object");
 assert(typeof WorkloadIdentityDetails$ === "object");
 // enums
 assert(typeof AgentCoreGatewayProtocolType === "object");
 assert(typeof AgentCoreRuntimeServerProtocol === "object");
+assert(typeof AgentSkillsRepositoryProvider === "object");
+assert(typeof AssociationApprovalStatus === "object");
+assert(typeof AssociationStatus === "object");
 assert(typeof AutoApprovalRule === "object");
 assert(typeof AutoDetectionScope === "object");
 assert(typeof AutoDetectionStatus === "object");
+assert(typeof BotCategory === "object");
 assert(typeof ClaimMatchOperatorType === "object");
 assert(typeof CustomMetadataSchemaComplianceStatus === "object");
 assert(typeof EndpointIpAddressType === "object");
+assert(typeof IdentifierType === "object");
 assert(typeof InboundTokenClaimValueType === "object");
 assert(typeof ProvenanceRelation === "object");
 assert(typeof RecordType === "object");
@@ -346,11 +479,14 @@ assert(typeof RegistryRecordStatus === "object");
 assert(typeof RegistryStatus === "object");
 assert(typeof SourceType === "object");
 assert(typeof ValidationExceptionReason === "object");
+assert(typeof VerificationStatus === "object");
 // errors
 assert(AccessDeniedException.prototype instanceof AgentRegistryControlServiceException);
 assert(typeof AccessDeniedException$ === "object");
 assert(ConflictException.prototype instanceof AgentRegistryControlServiceException);
 assert(typeof ConflictException$ === "object");
+assert(DependencyException.prototype instanceof AgentRegistryControlServiceException);
+assert(typeof DependencyException$ === "object");
 assert(InternalServerException.prototype instanceof AgentRegistryControlServiceException);
 assert(typeof InternalServerException$ === "object");
 assert(ResourceNotFoundException.prototype instanceof AgentRegistryControlServiceException);
@@ -368,6 +504,8 @@ assert(typeof waitForRegistryRecordApproved === "function");
 assert(typeof waitUntilRegistryReady === "function");
 assert(typeof waitUntilRegistryRecordApproved === "function");
 // paginators
+assert(typeof paginateListPublisherAssociations === "function");
+assert(typeof paginateListPublishers === "function");
 assert(typeof paginateListRegistries === "function");
 assert(typeof paginateListRegistryRecords === "function");
 console.log(`AgentRegistryControl index test passed.`);

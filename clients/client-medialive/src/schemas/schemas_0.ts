@@ -271,6 +271,7 @@ const _CRI = "ConnectionRetryInterval";
 const _CRIo = "ConnectedRouterInputs";
 const _CRr = "CropRectangle";
 const _CS = "ContainerSettings";
+const _CSC = "CaptionServiceChannel";
 const _CSG = "ChannelSecurityGroups";
 const _CSM = "CaptionSynchronizationMode";
 const _CSMR = "CreateSignalMapRequest";
@@ -492,6 +493,7 @@ const _EIM = "EventIdMode";
 const _ELM = "EbpLookaheadMs";
 const _ELS = "EpochLockingSettings";
 const _EM = "ErrorMessage";
+const _EMm = "EmbeddedMode";
 const _EMn = "EnrichmentMethods";
 const _EP = "EvaluationPeriods";
 const _EPP = "EtvPlatformPid";
@@ -726,6 +728,7 @@ const _In = "Input";
 const _Inp = "Inputs";
 const _Ip = "Ip";
 const _JST = "JamSyncTime";
+const _JXIS = "JpegXsInputSpecification";
 const _K = "Klv";
 const _KB = "KlvBehavior";
 const _KDP = "KlvDataPids";
@@ -1285,6 +1288,7 @@ const _SSI = "Scte35SpliceInsert";
 const _SSIS = "Scte35SpliceInsertSettings";
 const _SSISAS = "Scte35SpliceInsertScheduleActionSettings";
 const _SSId = "SdiSourceId";
+const _SSIe = "SecondarySourceIp";
 const _SSM = "SdiSourceMappings";
 const _SSMUR = "SdiSourceMappingUpdateRequest";
 const _SSMURd = "SdiSourceMappingsUpdateRequest";
@@ -1324,7 +1328,8 @@ const _SUSM = "StartUpdateSignalMap";
 const _SUSMR = "StartUpdateSignalMapRequest";
 const _SUSMRt = "StartUpdateSignalMapResponse";
 const _SUT = "SegmentationUpidType";
-const _SUe = "SegmentationUpid";
+const _SUe = "SecondaryUrl";
+const _SUeg = "SegmentationUpid";
 const _SV = "ServerValidation";
 const _SXO = "ShadowXOffset";
 const _SYO = "ShadowYOffset";
@@ -1506,6 +1511,7 @@ const _WDS = "WebvttDestinationSettings";
 const _WIL = "WatermarkIdLength";
 const _WR = "WhitelistRules";
 const _WS = "WavSettings";
+const _WSS = "WebvttSourceSettings";
 const _WSa = "WatermarkingSettings";
 const _X = "X";
 const _XP = "XPosition";
@@ -1679,6 +1685,7 @@ const _cR = "cropRectangle";
 const _cRI = "connectionRetryInterval";
 const _cRIo = "connectedRouterInputs";
 const _cS = "containerSettings";
+const _cSC = "captionServiceChannel";
 const _cSG = "channelSecurityGroups";
 const _cSM = "captionSynchronizationMode";
 const _cSN = "captionSelectorName";
@@ -1775,6 +1782,7 @@ const _eIM = "eventIdMode";
 const _eLM = "ebpLookaheadMs";
 const _eLS = "epochLockingSettings";
 const _eM = "errorMessage";
+const _eMm = "embeddedMode";
 const _eMn = "enrichmentMethods";
 const _eP = "evaluationPeriods";
 const _ePP = "etvPlatformPid";
@@ -1951,6 +1959,7 @@ const _inp = "inputs";
 const _ip = "ip";
 const _jN = "jsonName";
 const _jST = "jamSyncTime";
+const _jXIS = "jpegXsInputSpecification";
 const _k = "klv";
 const _kB = "klvBehavior";
 const _kDP = "klvDataPids";
@@ -2410,6 +2419,7 @@ const _sS = "selectorSettings";
 const _sSE = "subSegmentsExpected";
 const _sSI = "scte35SpliceInsert";
 const _sSIS = "scte35SpliceInsertSettings";
+const _sSIe = "secondarySourceIp";
 const _sSM = "sdiSourceMappings";
 const _sSN = "subSegmentNum";
 const _sSS = "scte35SegmentationScope";
@@ -2440,7 +2450,8 @@ const _sTu = "surroundTrim";
 const _sTy = "syncThreshold";
 const _sU = "sdpUrl";
 const _sUT = "segmentationUpidType";
-const _sUe = "segmentationUpid";
+const _sUe = "secondaryUrl";
+const _sUeg = "segmentationUpid";
 const _sV = "serverValidation";
 const _sXO = "shadowXOffset";
 const _sYO = "shadowYOffset";
@@ -2548,6 +2559,7 @@ const _wDS = "webvttDestinationSettings";
 const _wIL = "watermarkIdLength";
 const _wR = "whitelistRules";
 const _wS = "wavSettings";
+const _wSS = "webvttSourceSettings";
 const _wSa = "watermarkingSettings";
 const _x = "x";
 const _xP = "xPosition";
@@ -2983,8 +2995,8 @@ export var CaptionSelector$: StaticStructureSchema = [3, n0, _CSa,
 ];
 export var CaptionSelectorSettings$: StaticStructureSchema = [3, n0, _CSSa,
   0,
-  [_ASS, _ASSri, _DSSS, _ESS, _SSSc, _SSSct, _TSS, _SSSS],
-  [[() => AncillarySourceSettings$, { [_jN]: _aSSn }], [() => AribSourceSettings$, { [_jN]: _aSSr }], [() => DvbSubSourceSettings$, { [_jN]: _dSSS }], [() => EmbeddedSourceSettings$, { [_jN]: _eSS }], [() => Scte20SourceSettings$, { [_jN]: _sSSc }], [() => Scte27SourceSettings$, { [_jN]: _sSSct }], [() => TeletextSourceSettings$, { [_jN]: _tSS }], [() => SmartSubtitleSourceSettings$, { [_jN]: _sSSS }]]
+  [_ASS, _ASSri, _DSSS, _ESS, _SSSc, _SSSct, _TSS, _SSSS, _WSS],
+  [[() => AncillarySourceSettings$, { [_jN]: _aSSn }], [() => AribSourceSettings$, { [_jN]: _aSSr }], [() => DvbSubSourceSettings$, { [_jN]: _dSSS }], [() => EmbeddedSourceSettings$, { [_jN]: _eSS }], [() => Scte20SourceSettings$, { [_jN]: _sSSc }], [() => Scte27SourceSettings$, { [_jN]: _sSSct }], [() => TeletextSourceSettings$, { [_jN]: _tSS }], [() => SmartSubtitleSourceSettings$, { [_jN]: _sSSS }], [() => WebvttSourceSettings$, { [_jN]: _wSS }]]
 ];
 export var CdiInputSpecification$: StaticStructureSchema = [3, n0, _CIS,
   0,
@@ -2993,8 +3005,8 @@ export var CdiInputSpecification$: StaticStructureSchema = [3, n0, _CIS,
 ];
 export var Channel$: StaticStructureSchema = [3, n0, _Ch,
   0,
-  [_Ar, _CIS, _CCh, _Des, _EE, _ESn, _I, _IA, _IS, _LL, _Ma, _N, _PDi, _PRC, _RA, _St, _Ta, _V, _ASn, _CEV, _LCS, _CSG, _ISn],
-  [[0, { [_jN]: _ar }], [() => CdiInputSpecification$, { [_jN]: _cIS }], [0, { [_jN]: _cCh }], [() => __listOfOutputDestination, { [_jN]: _des }], [() => __listOfChannelEgressEndpoint, { [_jN]: _eE }], [() => EncoderSettings$, { [_jN]: _eSn }], [0, { [_jN]: _i }], [() => __listOfInputAttachment, { [_jN]: _iA }], [() => InputSpecification$, { [_jN]: _iS }], [0, { [_jN]: _lL }], [() => MaintenanceStatus$, { [_jN]: _ma }], [0, { [_jN]: _n }], [() => __listOfPipelineDetail, { [_jN]: _pDi }], [1, { [_jN]: _pRC }], [0, { [_jN]: _rA }], [0, { [_jN]: _sta }], [128 | 0, { [_jN]: _ta }], [() => VpcOutputSettingsDescription$, { [_jN]: _v }], [() => DescribeAnywhereSettings$, { [_jN]: _aSn }], [() => ChannelEngineVersionResponse$, { [_jN]: _cEV }], [() => DescribeLinkedChannelSettings$, { [_jN]: _lCS }], [64 | 0, { [_jN]: _cSG }], [() => DescribeInferenceSettings$, { [_jN]: _iSn }]]
+  [_Ar, _CIS, _CCh, _Des, _EE, _ESn, _I, _IA, _IS, _LL, _Ma, _N, _PDi, _PRC, _RA, _St, _Ta, _V, _ASn, _CEV, _LCS, _CSG, _ISn, _JXIS],
+  [[0, { [_jN]: _ar }], [() => CdiInputSpecification$, { [_jN]: _cIS }], [0, { [_jN]: _cCh }], [() => __listOfOutputDestination, { [_jN]: _des }], [() => __listOfChannelEgressEndpoint, { [_jN]: _eE }], [() => EncoderSettings$, { [_jN]: _eSn }], [0, { [_jN]: _i }], [() => __listOfInputAttachment, { [_jN]: _iA }], [() => InputSpecification$, { [_jN]: _iS }], [0, { [_jN]: _lL }], [() => MaintenanceStatus$, { [_jN]: _ma }], [0, { [_jN]: _n }], [() => __listOfPipelineDetail, { [_jN]: _pDi }], [1, { [_jN]: _pRC }], [0, { [_jN]: _rA }], [0, { [_jN]: _sta }], [128 | 0, { [_jN]: _ta }], [() => VpcOutputSettingsDescription$, { [_jN]: _v }], [() => DescribeAnywhereSettings$, { [_jN]: _aSn }], [() => ChannelEngineVersionResponse$, { [_jN]: _cEV }], [() => DescribeLinkedChannelSettings$, { [_jN]: _lCS }], [64 | 0, { [_jN]: _cSG }], [() => DescribeInferenceSettings$, { [_jN]: _iSn }], [() => JpegXsInputSpecification$, { [_jN]: _jXIS }]]
 ];
 export var ChannelAlert$: StaticStructureSchema = [3, n0, _CAh,
   0,
@@ -3018,8 +3030,8 @@ export var ChannelEngineVersionResponse$: StaticStructureSchema = [3, n0, _CEVRh
 ];
 export var ChannelSummary$: StaticStructureSchema = [3, n0, _CSh,
   0,
-  [_Ar, _CIS, _CCh, _Des, _EE, _I, _IA, _IS, _LL, _Ma, _N, _PRC, _RA, _St, _Ta, _V, _ASn, _CEV, _UCEV, _LCS, _CSG, _ISn],
-  [[0, { [_jN]: _ar }], [() => CdiInputSpecification$, { [_jN]: _cIS }], [0, { [_jN]: _cCh }], [() => __listOfOutputDestination, { [_jN]: _des }], [() => __listOfChannelEgressEndpoint, { [_jN]: _eE }], [0, { [_jN]: _i }], [() => __listOfInputAttachment, { [_jN]: _iA }], [() => InputSpecification$, { [_jN]: _iS }], [0, { [_jN]: _lL }], [() => MaintenanceStatus$, { [_jN]: _ma }], [0, { [_jN]: _n }], [1, { [_jN]: _pRC }], [0, { [_jN]: _rA }], [0, { [_jN]: _sta }], [128 | 0, { [_jN]: _ta }], [() => VpcOutputSettingsDescription$, { [_jN]: _v }], [() => DescribeAnywhereSettings$, { [_jN]: _aSn }], [() => ChannelEngineVersionResponse$, { [_jN]: _cEV }], [() => __listOfChannelEngineVersionResponse, { [_jN]: _uCEV }], [() => DescribeLinkedChannelSettings$, { [_jN]: _lCS }], [64 | 0, { [_jN]: _cSG }], [() => DescribeInferenceSettings$, { [_jN]: _iSn }]]
+  [_Ar, _CIS, _CCh, _Des, _EE, _I, _IA, _IS, _LL, _Ma, _N, _PRC, _RA, _St, _Ta, _V, _ASn, _CEV, _UCEV, _LCS, _CSG, _ISn, _JXIS],
+  [[0, { [_jN]: _ar }], [() => CdiInputSpecification$, { [_jN]: _cIS }], [0, { [_jN]: _cCh }], [() => __listOfOutputDestination, { [_jN]: _des }], [() => __listOfChannelEgressEndpoint, { [_jN]: _eE }], [0, { [_jN]: _i }], [() => __listOfInputAttachment, { [_jN]: _iA }], [() => InputSpecification$, { [_jN]: _iS }], [0, { [_jN]: _lL }], [() => MaintenanceStatus$, { [_jN]: _ma }], [0, { [_jN]: _n }], [1, { [_jN]: _pRC }], [0, { [_jN]: _rA }], [0, { [_jN]: _sta }], [128 | 0, { [_jN]: _ta }], [() => VpcOutputSettingsDescription$, { [_jN]: _v }], [() => DescribeAnywhereSettings$, { [_jN]: _aSn }], [() => ChannelEngineVersionResponse$, { [_jN]: _cEV }], [() => __listOfChannelEngineVersionResponse, { [_jN]: _uCEV }], [() => DescribeLinkedChannelSettings$, { [_jN]: _lCS }], [64 | 0, { [_jN]: _cSG }], [() => DescribeInferenceSettings$, { [_jN]: _iSn }], [() => JpegXsInputSpecification$, { [_jN]: _jXIS }]]
 ];
 export var ClaimDeviceRequest$: StaticStructureSchema = [3, n0, _CDRl,
   0,
@@ -3113,8 +3125,8 @@ export var CreateChannelPlacementGroupResponse$: StaticStructureSchema = [3, n0,
 ];
 export var CreateChannelRequest$: StaticStructureSchema = [3, n0, _CCR,
   0,
-  [_CIS, _CCh, _Des, _ESn, _IA, _IS, _LL, _Ma, _N, _RIe, _Re, _RA, _Ta, _V, _ASn, _CEV, _DRr, _LCS, _CSG, _ISn],
-  [[() => CdiInputSpecification$, { [_jN]: _cIS }], [0, { [_jN]: _cCh }], [() => __listOfOutputDestination, { [_jN]: _des }], [() => EncoderSettings$, { [_jN]: _eSn }], [() => __listOfInputAttachment, { [_jN]: _iA }], [() => InputSpecification$, { [_jN]: _iS }], [0, { [_jN]: _lL }], [() => MaintenanceCreateSettings$, { [_jN]: _ma }], [0, { [_jN]: _n }], [0, { [_iTd]: 1, [_jN]: _rIe }], [0, { [_jN]: _re }], [0, { [_jN]: _rA }], [128 | 0, { [_jN]: _ta }], [() => VpcOutputSettings$, { [_jN]: _v }], [() => AnywhereSettings$, { [_jN]: _aSn }], [() => ChannelEngineVersionRequest$, { [_jN]: _cEV }], [2, { [_jN]: _dRr }], [() => LinkedChannelSettings$, { [_jN]: _lCS }], [64 | 0, { [_jN]: _cSG }], [() => InferenceSettings$, { [_jN]: _iSn }]]
+  [_CIS, _CCh, _Des, _ESn, _IA, _IS, _LL, _Ma, _N, _RIe, _Re, _RA, _Ta, _V, _ASn, _CEV, _DRr, _LCS, _CSG, _ISn, _JXIS],
+  [[() => CdiInputSpecification$, { [_jN]: _cIS }], [0, { [_jN]: _cCh }], [() => __listOfOutputDestination, { [_jN]: _des }], [() => EncoderSettings$, { [_jN]: _eSn }], [() => __listOfInputAttachment, { [_jN]: _iA }], [() => InputSpecification$, { [_jN]: _iS }], [0, { [_jN]: _lL }], [() => MaintenanceCreateSettings$, { [_jN]: _ma }], [0, { [_jN]: _n }], [0, { [_iTd]: 1, [_jN]: _rIe }], [0, { [_jN]: _re }], [0, { [_jN]: _rA }], [128 | 0, { [_jN]: _ta }], [() => VpcOutputSettings$, { [_jN]: _v }], [() => AnywhereSettings$, { [_jN]: _aSn }], [() => ChannelEngineVersionRequest$, { [_jN]: _cEV }], [2, { [_jN]: _dRr }], [() => LinkedChannelSettings$, { [_jN]: _lCS }], [64 | 0, { [_jN]: _cSG }], [() => InferenceSettings$, { [_jN]: _iSn }], [() => JpegXsInputSpecification$, { [_jN]: _jXIS }]]
 ];
 export var CreateChannelResponse$: StaticStructureSchema = [3, n0, _CCRr,
   0,
@@ -3293,8 +3305,8 @@ export var DeleteChannelRequest$: StaticStructureSchema = [3, n0, _DCR,
 ];
 export var DeleteChannelResponse$: StaticStructureSchema = [3, n0, _DCRe,
   0,
-  [_Ar, _CIS, _CCh, _Des, _EE, _ESn, _I, _IA, _IS, _LL, _Ma, _N, _PDi, _PRC, _RA, _St, _Ta, _V, _ASn, _CEV, _LCS, _CSG, _ISn],
-  [[0, { [_jN]: _ar }], [() => CdiInputSpecification$, { [_jN]: _cIS }], [0, { [_jN]: _cCh }], [() => __listOfOutputDestination, { [_jN]: _des }], [() => __listOfChannelEgressEndpoint, { [_jN]: _eE }], [() => EncoderSettings$, { [_jN]: _eSn }], [0, { [_jN]: _i }], [() => __listOfInputAttachment, { [_jN]: _iA }], [() => InputSpecification$, { [_jN]: _iS }], [0, { [_jN]: _lL }], [() => MaintenanceStatus$, { [_jN]: _ma }], [0, { [_jN]: _n }], [() => __listOfPipelineDetail, { [_jN]: _pDi }], [1, { [_jN]: _pRC }], [0, { [_jN]: _rA }], [0, { [_jN]: _sta }], [128 | 0, { [_jN]: _ta }], [() => VpcOutputSettingsDescription$, { [_jN]: _v }], [() => DescribeAnywhereSettings$, { [_jN]: _aSn }], [() => ChannelEngineVersionResponse$, { [_jN]: _cEV }], [() => DescribeLinkedChannelSettings$, { [_jN]: _lCS }], [64 | 0, { [_jN]: _cSG }], [() => DescribeInferenceSettings$, { [_jN]: _iSn }]]
+  [_Ar, _CIS, _CCh, _Des, _EE, _ESn, _I, _IA, _IS, _LL, _Ma, _N, _PDi, _PRC, _RA, _St, _Ta, _V, _ASn, _CEV, _LCS, _CSG, _ISn, _JXIS],
+  [[0, { [_jN]: _ar }], [() => CdiInputSpecification$, { [_jN]: _cIS }], [0, { [_jN]: _cCh }], [() => __listOfOutputDestination, { [_jN]: _des }], [() => __listOfChannelEgressEndpoint, { [_jN]: _eE }], [() => EncoderSettings$, { [_jN]: _eSn }], [0, { [_jN]: _i }], [() => __listOfInputAttachment, { [_jN]: _iA }], [() => InputSpecification$, { [_jN]: _iS }], [0, { [_jN]: _lL }], [() => MaintenanceStatus$, { [_jN]: _ma }], [0, { [_jN]: _n }], [() => __listOfPipelineDetail, { [_jN]: _pDi }], [1, { [_jN]: _pRC }], [0, { [_jN]: _rA }], [0, { [_jN]: _sta }], [128 | 0, { [_jN]: _ta }], [() => VpcOutputSettingsDescription$, { [_jN]: _v }], [() => DescribeAnywhereSettings$, { [_jN]: _aSn }], [() => ChannelEngineVersionResponse$, { [_jN]: _cEV }], [() => DescribeLinkedChannelSettings$, { [_jN]: _lCS }], [64 | 0, { [_jN]: _cSG }], [() => DescribeInferenceSettings$, { [_jN]: _iSn }], [() => JpegXsInputSpecification$, { [_jN]: _jXIS }]]
 ];
 export var DeleteCloudWatchAlarmTemplateGroupRequest$: StaticStructureSchema = [3, n0, _DCWATGR,
   0,
@@ -3463,8 +3475,8 @@ export var DescribeChannelRequest$: StaticStructureSchema = [3, n0, _DCRes,
 ];
 export var DescribeChannelResponse$: StaticStructureSchema = [3, n0, _DCResc,
   0,
-  [_Ar, _CIS, _CCh, _Des, _EE, _ESn, _I, _IA, _IS, _LL, _Ma, _N, _PDi, _PRC, _RA, _St, _Ta, _V, _ASn, _CEV, _LCS, _CSG, _ISn],
-  [[0, { [_jN]: _ar }], [() => CdiInputSpecification$, { [_jN]: _cIS }], [0, { [_jN]: _cCh }], [() => __listOfOutputDestination, { [_jN]: _des }], [() => __listOfChannelEgressEndpoint, { [_jN]: _eE }], [() => EncoderSettings$, { [_jN]: _eSn }], [0, { [_jN]: _i }], [() => __listOfInputAttachment, { [_jN]: _iA }], [() => InputSpecification$, { [_jN]: _iS }], [0, { [_jN]: _lL }], [() => MaintenanceStatus$, { [_jN]: _ma }], [0, { [_jN]: _n }], [() => __listOfPipelineDetail, { [_jN]: _pDi }], [1, { [_jN]: _pRC }], [0, { [_jN]: _rA }], [0, { [_jN]: _sta }], [128 | 0, { [_jN]: _ta }], [() => VpcOutputSettingsDescription$, { [_jN]: _v }], [() => DescribeAnywhereSettings$, { [_jN]: _aSn }], [() => ChannelEngineVersionResponse$, { [_jN]: _cEV }], [() => DescribeLinkedChannelSettings$, { [_jN]: _lCS }], [64 | 0, { [_jN]: _cSG }], [() => DescribeInferenceSettings$, { [_jN]: _iSn }]]
+  [_Ar, _CIS, _CCh, _Des, _EE, _ESn, _I, _IA, _IS, _LL, _Ma, _N, _PDi, _PRC, _RA, _St, _Ta, _V, _ASn, _CEV, _LCS, _CSG, _ISn, _JXIS],
+  [[0, { [_jN]: _ar }], [() => CdiInputSpecification$, { [_jN]: _cIS }], [0, { [_jN]: _cCh }], [() => __listOfOutputDestination, { [_jN]: _des }], [() => __listOfChannelEgressEndpoint, { [_jN]: _eE }], [() => EncoderSettings$, { [_jN]: _eSn }], [0, { [_jN]: _i }], [() => __listOfInputAttachment, { [_jN]: _iA }], [() => InputSpecification$, { [_jN]: _iS }], [0, { [_jN]: _lL }], [() => MaintenanceStatus$, { [_jN]: _ma }], [0, { [_jN]: _n }], [() => __listOfPipelineDetail, { [_jN]: _pDi }], [1, { [_jN]: _pRC }], [0, { [_jN]: _rA }], [0, { [_jN]: _sta }], [128 | 0, { [_jN]: _ta }], [() => VpcOutputSettingsDescription$, { [_jN]: _v }], [() => DescribeAnywhereSettings$, { [_jN]: _aSn }], [() => ChannelEngineVersionResponse$, { [_jN]: _cEV }], [() => DescribeLinkedChannelSettings$, { [_jN]: _lCS }], [64 | 0, { [_jN]: _cSG }], [() => DescribeInferenceSettings$, { [_jN]: _iSn }], [() => JpegXsInputSpecification$, { [_jN]: _jXIS }]]
 ];
 export var DescribeClusterRequest$: StaticStructureSchema = [3, n0, _DCRescr,
   0,
@@ -3698,8 +3710,8 @@ export var EmbeddedCaptionPositionSettings$: StaticStructureSchema = [3, n0, _EC
 ];
 export var EmbeddedDestinationSettings$: StaticStructureSchema = [3, n0, _EDS,
   0,
-  [_Po, _SCt],
-  [[() => EmbeddedCaptionPositionSettings$, { [_jN]: _po }], [0, { [_jN]: _sCt }]]
+  [_Po, _SCt, _CSC, _EMm],
+  [[() => EmbeddedCaptionPositionSettings$, { [_jN]: _po }], [0, { [_jN]: _sCt }], [1, { [_jN]: _cSC }], [0, { [_jN]: _eMm }]]
 ];
 export var EmbeddedPlusScte20DestinationSettings$: StaticStructureSchema = [3, n0, _EPSDS,
   0,
@@ -4186,6 +4198,11 @@ export var IpPoolUpdateRequest$: StaticStructureSchema = [3, n0, _IPUR,
   [_Ci],
   [[0, { [_jN]: _ci }]]
 ];
+export var JpegXsInputSpecification$: StaticStructureSchema = [3, n0, _JXIS,
+  0,
+  [_Cod, _MBa, _R],
+  [[0, { [_jN]: _cod }], [0, { [_jN]: _mBa }], [0, { [_jN]: _r }]]
+];
 export var KeyProviderSettings$: StaticStructureSchema = [3, n0, _KPS,
   0,
   [_SKS],
@@ -4533,8 +4550,8 @@ export var MediaPackageV2DestinationSettings$: StaticStructureSchema = [3, n0, _
 ];
 export var MediaPackageV2GroupSettings$: StaticStructureSchema = [3, n0, _MPVGS,
   0,
-  [_CLMa, _IB, _KB, _NIB, _STc, _SL, _SLU, _TMIF, _TMIP, _TMP, _AD, _WSa],
-  [[() => __listOfCaptionLanguageMapping, { [_jN]: _cLM }], [0, { [_jN]: _iB }], [0, { [_jN]: _kB }], [0, { [_jN]: _nIB }], [0, { [_jN]: _sTc }], [1, { [_jN]: _sL }], [0, { [_jN]: _sLU }], [0, { [_jN]: _tMIF }], [1, { [_jN]: _tMIP }], [0, { [_jN]: _tMP }], [() => __listOfMediaPackageAdditionalDestinations, { [_jN]: _aDd }], [() => MediaPackageV2WatermarkingSettings$, { [_jN]: _wSa }]]
+  [_CLMa, _IB, _KB, _NIB, _STc, _SL, _SLU, _TMIF, _TMIP, _TMP, _AD, _WSa, _CLS],
+  [[() => __listOfCaptionLanguageMapping, { [_jN]: _cLM }], [0, { [_jN]: _iB }], [0, { [_jN]: _kB }], [0, { [_jN]: _nIB }], [0, { [_jN]: _sTc }], [1, { [_jN]: _sL }], [0, { [_jN]: _sLU }], [0, { [_jN]: _tMIF }], [1, { [_jN]: _tMIP }], [0, { [_jN]: _tMP }], [() => __listOfMediaPackageAdditionalDestinations, { [_jN]: _aDd }], [() => MediaPackageV2WatermarkingSettings$, { [_jN]: _wSa }], [0, { [_jN]: _cLS }]]
 ];
 export var MediaPackageV2WatermarkingSettings$: StaticStructureSchema = [3, n0, _MPVWS,
   0,
@@ -4623,18 +4640,18 @@ export var MulticastSettingsUpdateRequest$: StaticStructureSchema = [3, n0, _MSU
 ];
 export var MulticastSource$: StaticStructureSchema = [3, n0, _MSult,
   0,
-  [_Ur, _SI],
-  [[0, { [_jN]: _ur }], [0, { [_jN]: _sI }]], 1
+  [_Ur, _SI, _SSIe, _SUe],
+  [[0, { [_jN]: _ur }], [0, { [_jN]: _sI }], [0, { [_jN]: _sSIe }], [0, { [_jN]: _sUe }]], 1
 ];
 export var MulticastSourceCreateRequest$: StaticStructureSchema = [3, n0, _MSCRu,
   0,
-  [_Ur, _SI],
-  [[0, { [_jN]: _ur }], [0, { [_jN]: _sI }]], 1
+  [_Ur, _SI, _SSIe, _SUe],
+  [[0, { [_jN]: _ur }], [0, { [_jN]: _sI }], [0, { [_jN]: _sSIe }], [0, { [_jN]: _sUe }]], 1
 ];
 export var MulticastSourceUpdateRequest$: StaticStructureSchema = [3, n0, _MSURu,
   0,
-  [_Ur, _SI],
-  [[0, { [_jN]: _ur }], [0, { [_jN]: _sI }]], 1
+  [_Ur, _SI, _SSIe, _SUe],
+  [[0, { [_jN]: _ur }], [0, { [_jN]: _sI }], [0, { [_jN]: _sSIe }], [0, { [_jN]: _sUe }]], 1
 ];
 export var Multiplex$: StaticStructureSchema = [3, n0, _Mu,
   0,
@@ -4933,8 +4950,8 @@ export var RestartChannelPipelinesRequest$: StaticStructureSchema = [3, n0, _RCP
 ];
 export var RestartChannelPipelinesResponse$: StaticStructureSchema = [3, n0, _RCPRe,
   0,
-  [_Ar, _CIS, _CCh, _Des, _EE, _ESn, _I, _IA, _IS, _LL, _Ma, _MSa, _N, _PDi, _PRC, _RA, _St, _Ta, _V, _ASn, _CEV, _LCS, _CSG, _ISn],
-  [[0, { [_jN]: _ar }], [() => CdiInputSpecification$, { [_jN]: _cIS }], [0, { [_jN]: _cCh }], [() => __listOfOutputDestination, { [_jN]: _des }], [() => __listOfChannelEgressEndpoint, { [_jN]: _eE }], [() => EncoderSettings$, { [_jN]: _eSn }], [0, { [_jN]: _i }], [() => __listOfInputAttachment, { [_jN]: _iA }], [() => InputSpecification$, { [_jN]: _iS }], [0, { [_jN]: _lL }], [() => MaintenanceStatus$, { [_jN]: _ma }], [0, { [_jN]: _mSa }], [0, { [_jN]: _n }], [() => __listOfPipelineDetail, { [_jN]: _pDi }], [1, { [_jN]: _pRC }], [0, { [_jN]: _rA }], [0, { [_jN]: _sta }], [128 | 0, { [_jN]: _ta }], [() => VpcOutputSettingsDescription$, { [_jN]: _v }], [() => DescribeAnywhereSettings$, { [_jN]: _aSn }], [() => ChannelEngineVersionResponse$, { [_jN]: _cEV }], [() => DescribeLinkedChannelSettings$, { [_jN]: _lCS }], [64 | 0, { [_jN]: _cSG }], [() => DescribeInferenceSettings$, { [_jN]: _iSn }]]
+  [_Ar, _CIS, _CCh, _Des, _EE, _ESn, _I, _IA, _IS, _LL, _Ma, _MSa, _N, _PDi, _PRC, _RA, _St, _Ta, _V, _ASn, _CEV, _LCS, _CSG, _ISn, _JXIS],
+  [[0, { [_jN]: _ar }], [() => CdiInputSpecification$, { [_jN]: _cIS }], [0, { [_jN]: _cCh }], [() => __listOfOutputDestination, { [_jN]: _des }], [() => __listOfChannelEgressEndpoint, { [_jN]: _eE }], [() => EncoderSettings$, { [_jN]: _eSn }], [0, { [_jN]: _i }], [() => __listOfInputAttachment, { [_jN]: _iA }], [() => InputSpecification$, { [_jN]: _iS }], [0, { [_jN]: _lL }], [() => MaintenanceStatus$, { [_jN]: _ma }], [0, { [_jN]: _mSa }], [0, { [_jN]: _n }], [() => __listOfPipelineDetail, { [_jN]: _pDi }], [1, { [_jN]: _pRC }], [0, { [_jN]: _rA }], [0, { [_jN]: _sta }], [128 | 0, { [_jN]: _ta }], [() => VpcOutputSettingsDescription$, { [_jN]: _v }], [() => DescribeAnywhereSettings$, { [_jN]: _aSn }], [() => ChannelEngineVersionResponse$, { [_jN]: _cEV }], [() => DescribeLinkedChannelSettings$, { [_jN]: _lCS }], [64 | 0, { [_jN]: _cSG }], [() => DescribeInferenceSettings$, { [_jN]: _iSn }], [() => JpegXsInputSpecification$, { [_jN]: _jXIS }]]
 ];
 export var Route$: StaticStructureSchema = [3, n0, _Rou,
   0,
@@ -5048,8 +5065,8 @@ export var Scte35ReturnToNetworkScheduleActionSettings$: StaticStructureSchema =
 ];
 export var Scte35SegmentationDescriptor$: StaticStructureSchema = [3, n0, _SSD,
   0,
-  [_SCI, _SEIe, _DRel, _SNeg, _SDeg, _STI, _SUe, _SUT, _SE, _SSN, _SSE],
-  [[0, { [_jN]: _sCI }], [1, { [_jN]: _sEIe }], [() => Scte35DeliveryRestrictions$, { [_jN]: _dRel }], [1, { [_jN]: _sNeg }], [1, { [_jN]: _sDeg }], [1, { [_jN]: _sTI }], [0, { [_jN]: _sUe }], [1, { [_jN]: _sUT }], [1, { [_jN]: _sE }], [1, { [_jN]: _sSN }], [1, { [_jN]: _sSE }]], 2
+  [_SCI, _SEIe, _DRel, _SNeg, _SDeg, _STI, _SUeg, _SUT, _SE, _SSN, _SSE],
+  [[0, { [_jN]: _sCI }], [1, { [_jN]: _sEIe }], [() => Scte35DeliveryRestrictions$, { [_jN]: _dRel }], [1, { [_jN]: _sNeg }], [1, { [_jN]: _sDeg }], [1, { [_jN]: _sTI }], [0, { [_jN]: _sUeg }], [1, { [_jN]: _sUT }], [1, { [_jN]: _sE }], [1, { [_jN]: _sSN }], [1, { [_jN]: _sSE }]], 2
 ];
 export var Scte35SpliceInsert$: StaticStructureSchema = [3, n0, _SSI,
   0,
@@ -5203,8 +5220,8 @@ export var StartChannelRequest$: StaticStructureSchema = [3, n0, _SCR,
 ];
 export var StartChannelResponse$: StaticStructureSchema = [3, n0, _SCRt,
   0,
-  [_Ar, _CIS, _CCh, _Des, _EE, _ESn, _I, _IA, _IS, _LL, _Ma, _N, _PDi, _PRC, _RA, _St, _Ta, _V, _ASn, _CEV, _LCS, _CSG, _ISn],
-  [[0, { [_jN]: _ar }], [() => CdiInputSpecification$, { [_jN]: _cIS }], [0, { [_jN]: _cCh }], [() => __listOfOutputDestination, { [_jN]: _des }], [() => __listOfChannelEgressEndpoint, { [_jN]: _eE }], [() => EncoderSettings$, { [_jN]: _eSn }], [0, { [_jN]: _i }], [() => __listOfInputAttachment, { [_jN]: _iA }], [() => InputSpecification$, { [_jN]: _iS }], [0, { [_jN]: _lL }], [() => MaintenanceStatus$, { [_jN]: _ma }], [0, { [_jN]: _n }], [() => __listOfPipelineDetail, { [_jN]: _pDi }], [1, { [_jN]: _pRC }], [0, { [_jN]: _rA }], [0, { [_jN]: _sta }], [128 | 0, { [_jN]: _ta }], [() => VpcOutputSettingsDescription$, { [_jN]: _v }], [() => DescribeAnywhereSettings$, { [_jN]: _aSn }], [() => ChannelEngineVersionResponse$, { [_jN]: _cEV }], [() => DescribeLinkedChannelSettings$, { [_jN]: _lCS }], [64 | 0, { [_jN]: _cSG }], [() => DescribeInferenceSettings$, { [_jN]: _iSn }]]
+  [_Ar, _CIS, _CCh, _Des, _EE, _ESn, _I, _IA, _IS, _LL, _Ma, _N, _PDi, _PRC, _RA, _St, _Ta, _V, _ASn, _CEV, _LCS, _CSG, _ISn, _JXIS],
+  [[0, { [_jN]: _ar }], [() => CdiInputSpecification$, { [_jN]: _cIS }], [0, { [_jN]: _cCh }], [() => __listOfOutputDestination, { [_jN]: _des }], [() => __listOfChannelEgressEndpoint, { [_jN]: _eE }], [() => EncoderSettings$, { [_jN]: _eSn }], [0, { [_jN]: _i }], [() => __listOfInputAttachment, { [_jN]: _iA }], [() => InputSpecification$, { [_jN]: _iS }], [0, { [_jN]: _lL }], [() => MaintenanceStatus$, { [_jN]: _ma }], [0, { [_jN]: _n }], [() => __listOfPipelineDetail, { [_jN]: _pDi }], [1, { [_jN]: _pRC }], [0, { [_jN]: _rA }], [0, { [_jN]: _sta }], [128 | 0, { [_jN]: _ta }], [() => VpcOutputSettingsDescription$, { [_jN]: _v }], [() => DescribeAnywhereSettings$, { [_jN]: _aSn }], [() => ChannelEngineVersionResponse$, { [_jN]: _cEV }], [() => DescribeLinkedChannelSettings$, { [_jN]: _lCS }], [64 | 0, { [_jN]: _cSG }], [() => DescribeInferenceSettings$, { [_jN]: _iSn }], [() => JpegXsInputSpecification$, { [_jN]: _jXIS }]]
 ];
 export var StartDeleteMonitorDeploymentRequest$: StaticStructureSchema = [3, n0, _SDMDR,
   0,
@@ -5303,8 +5320,8 @@ export var StopChannelRequest$: StaticStructureSchema = [3, n0, _SCRto,
 ];
 export var StopChannelResponse$: StaticStructureSchema = [3, n0, _SCRtop,
   0,
-  [_Ar, _CIS, _CCh, _Des, _EE, _ESn, _I, _IA, _IS, _LL, _Ma, _N, _PDi, _PRC, _RA, _St, _Ta, _V, _ASn, _CEV, _LCS, _CSG, _ISn],
-  [[0, { [_jN]: _ar }], [() => CdiInputSpecification$, { [_jN]: _cIS }], [0, { [_jN]: _cCh }], [() => __listOfOutputDestination, { [_jN]: _des }], [() => __listOfChannelEgressEndpoint, { [_jN]: _eE }], [() => EncoderSettings$, { [_jN]: _eSn }], [0, { [_jN]: _i }], [() => __listOfInputAttachment, { [_jN]: _iA }], [() => InputSpecification$, { [_jN]: _iS }], [0, { [_jN]: _lL }], [() => MaintenanceStatus$, { [_jN]: _ma }], [0, { [_jN]: _n }], [() => __listOfPipelineDetail, { [_jN]: _pDi }], [1, { [_jN]: _pRC }], [0, { [_jN]: _rA }], [0, { [_jN]: _sta }], [128 | 0, { [_jN]: _ta }], [() => VpcOutputSettingsDescription$, { [_jN]: _v }], [() => DescribeAnywhereSettings$, { [_jN]: _aSn }], [() => ChannelEngineVersionResponse$, { [_jN]: _cEV }], [() => DescribeLinkedChannelSettings$, { [_jN]: _lCS }], [64 | 0, { [_jN]: _cSG }], [() => DescribeInferenceSettings$, { [_jN]: _iSn }]]
+  [_Ar, _CIS, _CCh, _Des, _EE, _ESn, _I, _IA, _IS, _LL, _Ma, _N, _PDi, _PRC, _RA, _St, _Ta, _V, _ASn, _CEV, _LCS, _CSG, _ISn, _JXIS],
+  [[0, { [_jN]: _ar }], [() => CdiInputSpecification$, { [_jN]: _cIS }], [0, { [_jN]: _cCh }], [() => __listOfOutputDestination, { [_jN]: _des }], [() => __listOfChannelEgressEndpoint, { [_jN]: _eE }], [() => EncoderSettings$, { [_jN]: _eSn }], [0, { [_jN]: _i }], [() => __listOfInputAttachment, { [_jN]: _iA }], [() => InputSpecification$, { [_jN]: _iS }], [0, { [_jN]: _lL }], [() => MaintenanceStatus$, { [_jN]: _ma }], [0, { [_jN]: _n }], [() => __listOfPipelineDetail, { [_jN]: _pDi }], [1, { [_jN]: _pRC }], [0, { [_jN]: _rA }], [0, { [_jN]: _sta }], [128 | 0, { [_jN]: _ta }], [() => VpcOutputSettingsDescription$, { [_jN]: _v }], [() => DescribeAnywhereSettings$, { [_jN]: _aSn }], [() => ChannelEngineVersionResponse$, { [_jN]: _cEV }], [() => DescribeLinkedChannelSettings$, { [_jN]: _lCS }], [64 | 0, { [_jN]: _cSG }], [() => DescribeInferenceSettings$, { [_jN]: _iSn }], [() => JpegXsInputSpecification$, { [_jN]: _jXIS }]]
 ];
 export var StopInputDeviceRequest$: StaticStructureSchema = [3, n0, _SIDRto,
   0,
@@ -5453,8 +5470,8 @@ export var UpdateChannelPlacementGroupResponse$: StaticStructureSchema = [3, n0,
 ];
 export var UpdateChannelRequest$: StaticStructureSchema = [3, n0, _UCR,
   0,
-  [_CIha, _CIS, _Des, _ESn, _IA, _IS, _LL, _Ma, _N, _RA, _CEV, _DRr, _ASn, _LCS, _CSG, _ISn, _SRS],
-  [[0, 1], [() => CdiInputSpecification$, { [_jN]: _cIS }], [() => __listOfOutputDestination, { [_jN]: _des }], [() => EncoderSettings$, { [_jN]: _eSn }], [() => __listOfInputAttachment, { [_jN]: _iA }], [() => InputSpecification$, { [_jN]: _iS }], [0, { [_jN]: _lL }], [() => MaintenanceUpdateSettings$, { [_jN]: _ma }], [0, { [_jN]: _n }], [0, { [_jN]: _rA }], [() => ChannelEngineVersionRequest$, { [_jN]: _cEV }], [2, { [_jN]: _dRr }], [() => AnywhereSettings$, { [_jN]: _aSn }], [() => LinkedChannelSettings$, { [_jN]: _lCS }], [64 | 0, { [_jN]: _cSG }], [() => InferenceSettings$, { [_jN]: _iSn }], [() => SpecialRouterSettings$, { [_jN]: _sRS }]], 1
+  [_CIha, _CIS, _Des, _ESn, _IA, _IS, _LL, _Ma, _N, _RA, _CEV, _DRr, _ASn, _LCS, _CSG, _ISn, _SRS, _JXIS],
+  [[0, 1], [() => CdiInputSpecification$, { [_jN]: _cIS }], [() => __listOfOutputDestination, { [_jN]: _des }], [() => EncoderSettings$, { [_jN]: _eSn }], [() => __listOfInputAttachment, { [_jN]: _iA }], [() => InputSpecification$, { [_jN]: _iS }], [0, { [_jN]: _lL }], [() => MaintenanceUpdateSettings$, { [_jN]: _ma }], [0, { [_jN]: _n }], [0, { [_jN]: _rA }], [() => ChannelEngineVersionRequest$, { [_jN]: _cEV }], [2, { [_jN]: _dRr }], [() => AnywhereSettings$, { [_jN]: _aSn }], [() => LinkedChannelSettings$, { [_jN]: _lCS }], [64 | 0, { [_jN]: _cSG }], [() => InferenceSettings$, { [_jN]: _iSn }], [() => SpecialRouterSettings$, { [_jN]: _sRS }], [() => JpegXsInputSpecification$, { [_jN]: _jXIS }]], 1
 ];
 export var UpdateChannelResponse$: StaticStructureSchema = [3, n0, _UCRp,
   0,
@@ -5680,6 +5697,11 @@ export var WebvttDestinationSettings$: StaticStructureSchema = [3, n0, _WDS,
   0,
   [_SCt, _Po],
   [[0, { [_jN]: _sCt }], [() => TextCaptionPositionSettings$, { [_jN]: _po }]]
+];
+export var WebvttSourceSettings$: StaticStructureSchema = [3, n0, _WSS,
+  0,
+  [_GI, _N],
+  [[0, { [_jN]: _gI }], [0, { [_jN]: _n }]]
 ];
 var __Unit = "unit" as const;
 var __listOf__integer = 64 | 1;

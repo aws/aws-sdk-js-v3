@@ -18,6 +18,11 @@ import {
   AssociateIamRoleToResourceCommand,
 } from "./commands/AssociateIamRoleToResourceCommand";
 import {
+  type AssociateVirtualMachinesToCloudVmClusterCommandInput,
+  type AssociateVirtualMachinesToCloudVmClusterCommandOutput,
+  AssociateVirtualMachinesToCloudVmClusterCommand,
+} from "./commands/AssociateVirtualMachinesToCloudVmClusterCommand";
+import {
   type AssociateVirtualMachinesToExadbVmClusterCommandInput,
   type AssociateVirtualMachinesToExadbVmClusterCommandOutput,
   AssociateVirtualMachinesToExadbVmClusterCommand,
@@ -123,6 +128,11 @@ import {
   DisassociateIamRoleFromResourceCommand,
 } from "./commands/DisassociateIamRoleFromResourceCommand";
 import {
+  type DisassociateVirtualMachinesFromCloudVmClusterCommandInput,
+  type DisassociateVirtualMachinesFromCloudVmClusterCommandOutput,
+  DisassociateVirtualMachinesFromCloudVmClusterCommand,
+} from "./commands/DisassociateVirtualMachinesFromCloudVmClusterCommand";
+import {
   type DisassociateVirtualMachinesFromExadbVmClusterCommandInput,
   type DisassociateVirtualMachinesFromExadbVmClusterCommandOutput,
   DisassociateVirtualMachinesFromExadbVmClusterCommand,
@@ -223,6 +233,11 @@ import {
   type ListAutonomousDatabasePeersCommandOutput,
   ListAutonomousDatabasePeersCommand,
 } from "./commands/ListAutonomousDatabasePeersCommand";
+import {
+  type ListAutonomousDatabaseRefreshableClonesCommandInput,
+  type ListAutonomousDatabaseRefreshableClonesCommandOutput,
+  ListAutonomousDatabaseRefreshableClonesCommand,
+} from "./commands/ListAutonomousDatabaseRefreshableClonesCommand";
 import {
   type ListAutonomousDatabasesCommandInput,
   type ListAutonomousDatabasesCommandOutput,
@@ -339,6 +354,11 @@ import {
   StartAutonomousDatabaseCommand,
 } from "./commands/StartAutonomousDatabaseCommand";
 import {
+  type StartAutonomousDatabaseRefreshCommandInput,
+  type StartAutonomousDatabaseRefreshCommandOutput,
+  StartAutonomousDatabaseRefreshCommand,
+} from "./commands/StartAutonomousDatabaseRefreshCommand";
+import {
   type StartDbNodeCommandInput,
   type StartDbNodeCommandOutput,
   StartDbNodeCommand,
@@ -379,10 +399,25 @@ import {
   UpdateAutonomousDatabaseCommand,
 } from "./commands/UpdateAutonomousDatabaseCommand";
 import {
+  type UpdateCloudAutonomousVmClusterCommandInput,
+  type UpdateCloudAutonomousVmClusterCommandOutput,
+  UpdateCloudAutonomousVmClusterCommand,
+} from "./commands/UpdateCloudAutonomousVmClusterCommand";
+import {
   type UpdateCloudExadataInfrastructureCommandInput,
   type UpdateCloudExadataInfrastructureCommandOutput,
   UpdateCloudExadataInfrastructureCommand,
 } from "./commands/UpdateCloudExadataInfrastructureCommand";
+import {
+  type UpdateCloudExadataInfrastructureStorageCapacityCommandInput,
+  type UpdateCloudExadataInfrastructureStorageCapacityCommandOutput,
+  UpdateCloudExadataInfrastructureStorageCapacityCommand,
+} from "./commands/UpdateCloudExadataInfrastructureStorageCapacityCommand";
+import {
+  type UpdateCloudVmClusterCommandInput,
+  type UpdateCloudVmClusterCommandOutput,
+  UpdateCloudVmClusterCommand,
+} from "./commands/UpdateCloudVmClusterCommand";
 import {
   type UpdateExadbVmClusterCommandInput,
   type UpdateExadbVmClusterCommandOutput,
@@ -413,6 +448,9 @@ import { paginateListAutonomousDatabaseBackups } from "./pagination/ListAutonomo
 import { paginateListAutonomousDatabaseCharacterSets } from "./pagination/ListAutonomousDatabaseCharacterSetsPaginator";
 import { paginateListAutonomousDatabaseClones } from "./pagination/ListAutonomousDatabaseClonesPaginator";
 import { paginateListAutonomousDatabasePeers } from "./pagination/ListAutonomousDatabasePeersPaginator";
+import {
+  paginateListAutonomousDatabaseRefreshableClones,
+} from "./pagination/ListAutonomousDatabaseRefreshableClonesPaginator";
 import { paginateListAutonomousDatabases } from "./pagination/ListAutonomousDatabasesPaginator";
 import { paginateListAutonomousDatabaseVersions } from "./pagination/ListAutonomousDatabaseVersionsPaginator";
 import { paginateListAutonomousVirtualMachines } from "./pagination/ListAutonomousVirtualMachinesPaginator";
@@ -434,6 +472,7 @@ import { paginateListSystemVersions } from "./pagination/ListSystemVersionsPagin
 const commands = {
   AcceptMarketplaceRegistrationCommand,
   AssociateIamRoleToResourceCommand,
+  AssociateVirtualMachinesToCloudVmClusterCommand,
   AssociateVirtualMachinesToExadbVmClusterCommand,
   CreateAutonomousDatabaseCommand,
   CreateAutonomousDatabaseBackupCommand,
@@ -455,6 +494,7 @@ const commands = {
   DeleteOdbNetworkCommand,
   DeleteOdbPeeringConnectionCommand,
   DisassociateIamRoleFromResourceCommand,
+  DisassociateVirtualMachinesFromCloudVmClusterCommand,
   DisassociateVirtualMachinesFromExadbVmClusterCommand,
   FailoverAutonomousDatabaseCommand,
   GetAutonomousDatabaseCommand,
@@ -476,6 +516,7 @@ const commands = {
   ListAutonomousDatabaseCharacterSetsCommand,
   ListAutonomousDatabaseClonesCommand,
   ListAutonomousDatabasePeersCommand,
+  ListAutonomousDatabaseRefreshableClonesCommand,
   ListAutonomousDatabasesCommand,
   ListAutonomousDatabaseVersionsCommand,
   ListAutonomousVirtualMachinesCommand,
@@ -499,6 +540,7 @@ const commands = {
   RestoreAutonomousDatabaseCommand,
   ShrinkAutonomousDatabaseCommand,
   StartAutonomousDatabaseCommand,
+  StartAutonomousDatabaseRefreshCommand,
   StartDbNodeCommand,
   StopAutonomousDatabaseCommand,
   StopDbNodeCommand,
@@ -507,7 +549,10 @@ const commands = {
   UntagResourceCommand,
   UpdateAutonomousDatabaseCommand,
   UpdateAutonomousDatabaseBackupCommand,
+  UpdateCloudAutonomousVmClusterCommand,
   UpdateCloudExadataInfrastructureCommand,
+  UpdateCloudExadataInfrastructureStorageCapacityCommand,
+  UpdateCloudVmClusterCommand,
   UpdateExadbVmClusterCommand,
   UpdateExascaleCloudExadataInfrastructureCommand,
   UpdateExascaleDbStorageVaultCommand,
@@ -519,6 +564,7 @@ const paginators = {
   paginateListAutonomousDatabaseCharacterSets,
   paginateListAutonomousDatabaseClones,
   paginateListAutonomousDatabasePeers,
+  paginateListAutonomousDatabaseRefreshableClones,
   paginateListAutonomousDatabases,
   paginateListAutonomousDatabaseVersions,
   paginateListAutonomousVirtualMachines,
@@ -578,6 +624,23 @@ export interface Odb {
     args: AssociateIamRoleToResourceCommandInput,
     options: OdbRequestOptions,
     cb: (err: any, data?: AssociateIamRoleToResourceCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link AssociateVirtualMachinesToCloudVmClusterCommand}
+   */
+  associateVirtualMachinesToCloudVmCluster(
+    args: AssociateVirtualMachinesToCloudVmClusterCommandInput,
+    options?: OdbRequestOptions
+  ): Promise<AssociateVirtualMachinesToCloudVmClusterCommandOutput>;
+  associateVirtualMachinesToCloudVmCluster(
+    args: AssociateVirtualMachinesToCloudVmClusterCommandInput,
+    cb: (err: any, data?: AssociateVirtualMachinesToCloudVmClusterCommandOutput) => void
+  ): void;
+  associateVirtualMachinesToCloudVmCluster(
+    args: AssociateVirtualMachinesToCloudVmClusterCommandInput,
+    options: OdbRequestOptions,
+    cb: (err: any, data?: AssociateVirtualMachinesToCloudVmClusterCommandOutput) => void
   ): void;
 
   /**
@@ -939,6 +1002,23 @@ export interface Odb {
   ): void;
 
   /**
+   * @see {@link DisassociateVirtualMachinesFromCloudVmClusterCommand}
+   */
+  disassociateVirtualMachinesFromCloudVmCluster(
+    args: DisassociateVirtualMachinesFromCloudVmClusterCommandInput,
+    options?: OdbRequestOptions
+  ): Promise<DisassociateVirtualMachinesFromCloudVmClusterCommandOutput>;
+  disassociateVirtualMachinesFromCloudVmCluster(
+    args: DisassociateVirtualMachinesFromCloudVmClusterCommandInput,
+    cb: (err: any, data?: DisassociateVirtualMachinesFromCloudVmClusterCommandOutput) => void
+  ): void;
+  disassociateVirtualMachinesFromCloudVmCluster(
+    args: DisassociateVirtualMachinesFromCloudVmClusterCommandInput,
+    options: OdbRequestOptions,
+    cb: (err: any, data?: DisassociateVirtualMachinesFromCloudVmClusterCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DisassociateVirtualMachinesFromExadbVmClusterCommand}
    */
   disassociateVirtualMachinesFromExadbVmCluster(
@@ -1296,6 +1376,23 @@ export interface Odb {
     args: ListAutonomousDatabasePeersCommandInput,
     options: OdbRequestOptions,
     cb: (err: any, data?: ListAutonomousDatabasePeersCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListAutonomousDatabaseRefreshableClonesCommand}
+   */
+  listAutonomousDatabaseRefreshableClones(
+    args: ListAutonomousDatabaseRefreshableClonesCommandInput,
+    options?: OdbRequestOptions
+  ): Promise<ListAutonomousDatabaseRefreshableClonesCommandOutput>;
+  listAutonomousDatabaseRefreshableClones(
+    args: ListAutonomousDatabaseRefreshableClonesCommandInput,
+    cb: (err: any, data?: ListAutonomousDatabaseRefreshableClonesCommandOutput) => void
+  ): void;
+  listAutonomousDatabaseRefreshableClones(
+    args: ListAutonomousDatabaseRefreshableClonesCommandInput,
+    options: OdbRequestOptions,
+    cb: (err: any, data?: ListAutonomousDatabaseRefreshableClonesCommandOutput) => void
   ): void;
 
   /**
@@ -1703,6 +1800,23 @@ export interface Odb {
   ): void;
 
   /**
+   * @see {@link StartAutonomousDatabaseRefreshCommand}
+   */
+  startAutonomousDatabaseRefresh(
+    args: StartAutonomousDatabaseRefreshCommandInput,
+    options?: OdbRequestOptions
+  ): Promise<StartAutonomousDatabaseRefreshCommandOutput>;
+  startAutonomousDatabaseRefresh(
+    args: StartAutonomousDatabaseRefreshCommandInput,
+    cb: (err: any, data?: StartAutonomousDatabaseRefreshCommandOutput) => void
+  ): void;
+  startAutonomousDatabaseRefresh(
+    args: StartAutonomousDatabaseRefreshCommandInput,
+    options: OdbRequestOptions,
+    cb: (err: any, data?: StartAutonomousDatabaseRefreshCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link StartDbNodeCommand}
    */
   startDbNode(
@@ -1839,6 +1953,23 @@ export interface Odb {
   ): void;
 
   /**
+   * @see {@link UpdateCloudAutonomousVmClusterCommand}
+   */
+  updateCloudAutonomousVmCluster(
+    args: UpdateCloudAutonomousVmClusterCommandInput,
+    options?: OdbRequestOptions
+  ): Promise<UpdateCloudAutonomousVmClusterCommandOutput>;
+  updateCloudAutonomousVmCluster(
+    args: UpdateCloudAutonomousVmClusterCommandInput,
+    cb: (err: any, data?: UpdateCloudAutonomousVmClusterCommandOutput) => void
+  ): void;
+  updateCloudAutonomousVmCluster(
+    args: UpdateCloudAutonomousVmClusterCommandInput,
+    options: OdbRequestOptions,
+    cb: (err: any, data?: UpdateCloudAutonomousVmClusterCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link UpdateCloudExadataInfrastructureCommand}
    */
   updateCloudExadataInfrastructure(
@@ -1853,6 +1984,40 @@ export interface Odb {
     args: UpdateCloudExadataInfrastructureCommandInput,
     options: OdbRequestOptions,
     cb: (err: any, data?: UpdateCloudExadataInfrastructureCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UpdateCloudExadataInfrastructureStorageCapacityCommand}
+   */
+  updateCloudExadataInfrastructureStorageCapacity(
+    args: UpdateCloudExadataInfrastructureStorageCapacityCommandInput,
+    options?: OdbRequestOptions
+  ): Promise<UpdateCloudExadataInfrastructureStorageCapacityCommandOutput>;
+  updateCloudExadataInfrastructureStorageCapacity(
+    args: UpdateCloudExadataInfrastructureStorageCapacityCommandInput,
+    cb: (err: any, data?: UpdateCloudExadataInfrastructureStorageCapacityCommandOutput) => void
+  ): void;
+  updateCloudExadataInfrastructureStorageCapacity(
+    args: UpdateCloudExadataInfrastructureStorageCapacityCommandInput,
+    options: OdbRequestOptions,
+    cb: (err: any, data?: UpdateCloudExadataInfrastructureStorageCapacityCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UpdateCloudVmClusterCommand}
+   */
+  updateCloudVmCluster(
+    args: UpdateCloudVmClusterCommandInput,
+    options?: OdbRequestOptions
+  ): Promise<UpdateCloudVmClusterCommandOutput>;
+  updateCloudVmCluster(
+    args: UpdateCloudVmClusterCommandInput,
+    cb: (err: any, data?: UpdateCloudVmClusterCommandOutput) => void
+  ): void;
+  updateCloudVmCluster(
+    args: UpdateCloudVmClusterCommandInput,
+    options: OdbRequestOptions,
+    cb: (err: any, data?: UpdateCloudVmClusterCommandOutput) => void
   ): void;
 
   /**
@@ -1983,6 +2148,17 @@ export interface Odb {
     args: ListAutonomousDatabasePeersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<ListAutonomousDatabasePeersCommandOutput>;
+
+  /**
+   * @see {@link ListAutonomousDatabaseRefreshableClonesCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListAutonomousDatabaseRefreshableClonesCommandOutput}.
+   */
+  paginateListAutonomousDatabaseRefreshableClones(
+    args: ListAutonomousDatabaseRefreshableClonesCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListAutonomousDatabaseRefreshableClonesCommandOutput>;
 
   /**
    * @see {@link ListAutonomousDatabasesCommand}

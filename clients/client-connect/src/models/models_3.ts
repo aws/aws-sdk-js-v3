@@ -25,6 +25,7 @@ import type {
   DateTimeComparisonType,
   DecimalComparisonType,
   EmailHeaderType,
+  EvaluationFormAutomatedParticipantRole,
   EvaluationFormLanguageCode,
   EvaluationFormVersionStatus,
   EvaluationStatus,
@@ -33,23 +34,19 @@ import type {
   FileUseCaseType,
   HierarchyGroupMatchType,
   InboundMessageSourceType,
-  InstanceAttributeType,
-  InstanceStorageResourceType,
   IvrRecordingTrack,
   LocaleCode,
   MaskMode,
   MediaType,
   MeetingFeatureStatus,
-  MetricUnit,
   MonitorCapability,
   NotificationPriority,
+  NotificationSource,
+  NotificationStatus,
   NotificationType,
   NumberComparisonType,
   OutboundMessageSourceType,
-  OverrideType,
   ParticipantRole,
-  ParticipantTimerAction,
-  ParticipantTimerType,
   PerformanceCategoryName,
   PhoneNumberCountryCode,
   PhoneNumberType,
@@ -68,10 +65,10 @@ import type {
   SummaryMode,
   TargetListType,
   TestCaseExecutionStatus,
-  TimerEligibleParticipantRoles,
+  TrafficDistributionGroupStatus,
   TrafficType,
-  TrendIndicator,
-  UpdateOutboundEmailMessageSourceType,
+  UseCaseType,
+  ViewStatus,
   ViewType,
   Visibility,
   VocabularyLanguageCode,
@@ -91,18 +88,14 @@ import type {
   DataTableLockVersion,
   ExtractionConfiguration,
   ExtractionDefinitionDisplay,
-  HoursOfOperationConfig,
-  HoursOfOperationOverrideConfig,
-  InstanceStorageConfig,
-  MetricCalculation,
   OutboundStrategy,
   PreEvaluationFilters,
   PrimaryValue,
-  RecurrenceConfig,
   Reference,
   RuleTriggerEventSource,
   StringCondition,
   TagCondition,
+  UserProficiency,
   Validation,
 } from "./models_0";
 import type {
@@ -111,9 +104,11 @@ import type {
   ContactFlowModule,
   DataTable,
   EvaluationAnswerData,
+  EvaluationContactParticipant,
   EvaluationNote,
   ExtensionConfiguration,
   HierarchyGroup,
+  HierarchyGroupSummary,
   HoursOfOperation,
   HoursOfOperationOverride,
   MetricDefinition,
@@ -129,6 +124,632 @@ import type {
   View,
   VoiceEnhancementConfig,
 } from "./models_1";
+
+/**
+ * @public
+ */
+export interface ListTrafficDistributionGroupsRequest {
+  /**
+   * <p>The maximum number of results to return per page.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token for the next set of results. Use the value returned in the previous
+   * response in the next request to retrieve the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceId?: string | undefined;
+}
+
+/**
+ * <p>Information about traffic distribution groups.</p>
+ * @public
+ */
+export interface TrafficDistributionGroupSummary {
+  /**
+   * <p>The identifier of the traffic distribution group.
+   * This can be the ID or the ARN if the API is being called in the Region where the traffic distribution group was created.
+   * The ARN must be provided if the call is from the replicated Region.</p>
+   * @public
+   */
+  Id?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the traffic distribution group.</p>
+   * @public
+   */
+  Arn?: string | undefined;
+
+  /**
+   * <p>The name of the traffic distribution group.</p>
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceArn?: string | undefined;
+
+  /**
+   * <p>The status of the traffic distribution group. </p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>CREATION_IN_PROGRESS</code> means the previous <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateTrafficDistributionGroup.html">CreateTrafficDistributionGroup</a>
+   *      operation is still in progress and has not yet completed.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ACTIVE</code> means the previous <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateTrafficDistributionGroup.html">CreateTrafficDistributionGroup</a>
+   *      operation has succeeded.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>CREATION_FAILED</code> indicates that the previous <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateTrafficDistributionGroup.html">CreateTrafficDistributionGroup</a>
+   *      operation has failed.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>PENDING_DELETION</code> means the previous <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteTrafficDistributionGroup.html">DeleteTrafficDistributionGroup</a>
+   *      operation is still in progress and has not yet completed.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DELETION_FAILED</code> means the previous <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteTrafficDistributionGroup.html">DeleteTrafficDistributionGroup</a>
+   *      operation has failed.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>UPDATE_IN_PROGRESS</code> means the previous <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateTrafficDistributionGroup.html">UpdateTrafficDistributionGroup</a>
+   *      operation is still in progress and has not yet completed.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Status?: TrafficDistributionGroupStatus | undefined;
+
+  /**
+   * <p>Whether this is the default traffic distribution group created during instance
+   *    replication. The default traffic distribution group cannot be deleted by the
+   *    <code>DeleteTrafficDistributionGroup</code> API. The default traffic distribution group is deleted as
+   *    part of the process for deleting a replica.</p>
+   * @public
+   */
+  IsDefault?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListTrafficDistributionGroupsResponse {
+  /**
+   * <p>If there are additional results, this is the token for the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>A list of traffic distribution groups.</p>
+   * @public
+   */
+  TrafficDistributionGroupSummaryList?: TrafficDistributionGroupSummary[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListTrafficDistributionGroupUsersRequest {
+  /**
+   * <p>The identifier of the traffic distribution group.
+   * This can be the ID or the ARN if the API is being called in the Region where the traffic distribution group was created.
+   * The ARN must be provided if the call is from the replicated Region.</p>
+   * @public
+   */
+  TrafficDistributionGroupId: string | undefined;
+
+  /**
+   * <p>The maximum number of results to return per page.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token for the next set of results. Use the value returned in the previous
+   * response in the next request to retrieve the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * <p>Summary information about a traffic distribution group user.</p>
+ * @public
+ */
+export interface TrafficDistributionGroupUserSummary {
+  /**
+   * <p>The identifier for the user. This can be the ID or the ARN of the user.</p>
+   * @public
+   */
+  UserId?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListTrafficDistributionGroupUsersResponse {
+  /**
+   * <p>If there are additional results, this is the token for the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>A list of traffic distribution group users.</p>
+   * @public
+   */
+  TrafficDistributionGroupUserSummaryList?: TrafficDistributionGroupUserSummary[] | undefined;
+}
+
+/**
+ * <p>Provides summary information about the use cases for the specified integration association.</p>
+ * @public
+ */
+export interface ListUseCasesRequest {
+  /**
+   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The identifier for the integration association.</p>
+   * @public
+   */
+  IntegrationAssociationId: string | undefined;
+
+  /**
+   * <p>The token for the next set of results. Use the value returned in the previous
+   * response in the next request to retrieve the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of results to return per page.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+}
+
+/**
+ * <p>Contains the
+ *    use
+ *    case.</p>
+ * @public
+ */
+export interface UseCase {
+  /**
+   * <p>The identifier for the use case.</p>
+   * @public
+   */
+  UseCaseId?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) for the use case.</p>
+   * @public
+   */
+  UseCaseArn?: string | undefined;
+
+  /**
+   * <p>The type of use case to associate to the integration association. Each integration association can have only one
+   *    of each use case type.</p>
+   * @public
+   */
+  UseCaseType?: UseCaseType | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListUseCasesResponse {
+  /**
+   * <p>The use cases.</p>
+   * @public
+   */
+  UseCaseSummaryList?: UseCase[] | undefined;
+
+  /**
+   * <p>If there are additional results, this is the token for the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListUserHierarchyGroupsRequest {
+  /**
+   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The token for the next set of results. Use the value returned in the previous
+   * response in the next request to retrieve the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of results to return per page. The default MaxResult size is 100.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListUserHierarchyGroupsResponse {
+  /**
+   * <p>Information about the hierarchy groups.</p>
+   * @public
+   */
+  UserHierarchyGroupSummaryList?: HierarchyGroupSummary[] | undefined;
+
+  /**
+   * <p>If there are additional results, this is the token for the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListUserNotificationsRequest {
+  /**
+   * <p>The identifier of the Amazon Connect instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The token for the next set of results. Use the value returned in the previous response to retrieve the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of results to return per page. Valid range is 1-1000.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The identifier of the user.</p>
+   * @public
+   */
+  UserId: string | undefined;
+}
+
+/**
+ * <p>Summary information about a notification for a specific user, including the user's read status.</p>
+ * @public
+ */
+export interface UserNotificationSummary {
+  /**
+   * <p>The unique identifier for the notification.</p>
+   * @public
+   */
+  NotificationId?: string | undefined;
+
+  /**
+   * <p>The status of the notification for this user. Valid values are READ, UNREAD, and HIDDEN.</p>
+   * @public
+   */
+  NotificationStatus?: NotificationStatus | undefined;
+
+  /**
+   * <p>The identifier of the Amazon Connect instance.</p>
+   * @public
+   */
+  InstanceId?: string | undefined;
+
+  /**
+   * <p>The identifier of the recipient user.</p>
+   * @public
+   */
+  RecipientId?: string | undefined;
+
+  /**
+   * <p>The localized content of the notification.</p>
+   * @public
+   */
+  Content?: Partial<Record<LocaleCode, string>> | undefined;
+
+  /**
+   * <p>The priority level of the notification.</p>
+   * @public
+   */
+  Priority?: NotificationPriority | undefined;
+
+  /**
+   * <p>The source that created the notification. Valid values are CUSTOMER, RULES, and SYSTEM.</p>
+   * @public
+   */
+  Source?: NotificationSource | undefined;
+
+  /**
+   * <p>The timestamp when the notification was created.</p>
+   * @public
+   */
+  CreatedAt?: Date | undefined;
+
+  /**
+   * <p>The timestamp when the notification expires.</p>
+   * @public
+   */
+  ExpiresAt?: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListUserNotificationsResponse {
+  /**
+   * <p>A list of notifications sent to the specified user.</p>
+   * @public
+   */
+  UserNotifications?: UserNotificationSummary[] | undefined;
+
+  /**
+   * <p>The token for the next set of results. If present, there are more results available.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListUserProficienciesRequest {
+  /**
+   * <p>The identifier of the Connect Customer instance. You can find the instance ID in the Amazon Resource Name (ARN) of the
+   *    instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The identifier of the user account.</p>
+   * @public
+   */
+  UserId: string | undefined;
+
+  /**
+   * <p>The token for the next set of results. Use the value returned in the previous response in the next request to
+   *    retrieve the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of results to return per page.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListUserProficienciesResponse {
+  /**
+   * <p>If there are additional results, this is the token for the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>Information about the user proficiencies.</p>
+   * @public
+   */
+  UserProficiencyList?: UserProficiency[] | undefined;
+
+  /**
+   * <p>The last time that the user's proficiencies are were modified.</p>
+   * @public
+   */
+  LastModifiedTime?: Date | undefined;
+
+  /**
+   * <p>The region in which a user's proficiencies were last modified.</p>
+   * @public
+   */
+  LastModifiedRegion?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListUsersRequest {
+  /**
+   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The token for the next set of results. Use the value returned in the previous
+   * response in the next request to retrieve the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of results to return per page. The default MaxResult size is 100.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+}
+
+/**
+ * <p>Contains summary information about a user.</p>
+ * @public
+ */
+export interface UserSummary {
+  /**
+   * <p>The identifier of the user account.</p>
+   * @public
+   */
+  Id?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the user account.</p>
+   * @public
+   */
+  Arn?: string | undefined;
+
+  /**
+   * <p>The Connect Customer user name of the user account.</p>
+   * @public
+   */
+  Username?: string | undefined;
+
+  /**
+   * <p>The timestamp when this resource was last modified.</p>
+   * @public
+   */
+  LastModifiedTime?: Date | undefined;
+
+  /**
+   * <p>The Amazon Web Services Region where this resource was last modified.</p>
+   * @public
+   */
+  LastModifiedRegion?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListUsersResponse {
+  /**
+   * <p>Information about the users.</p>
+   * @public
+   */
+  UserSummaryList?: UserSummary[] | undefined;
+
+  /**
+   * <p>If there are additional results, this is the token for the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListViewsRequest {
+  /**
+   * <p>The identifier of the Connect Customer instance. You can find the instanceId in the ARN of the
+   *    instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The type of the view.</p>
+   * @public
+   */
+  Type?: ViewType | undefined;
+
+  /**
+   * <p>The token for the next set of results. Use the value returned in the previous response in the next request to
+   *    retrieve the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of results to return per page. The default MaxResult size is 100.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+}
+
+/**
+ * <p>A summary of a view's metadata.</p>
+ * @public
+ */
+export interface ViewSummary {
+  /**
+   * <p>The identifier of the view.</p>
+   * @public
+   */
+  Id?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the view.</p>
+   * @public
+   */
+  Arn?: string | undefined;
+
+  /**
+   * <p>The name of the view.</p>
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * <p>The type of the view.</p>
+   * @public
+   */
+  Type?: ViewType | undefined;
+
+  /**
+   * <p>Indicates the view status as either <code>SAVED</code> or <code>PUBLISHED</code>. The <code>PUBLISHED</code>
+   *    status will initiate validation on the content.</p>
+   * @public
+   */
+  Status?: ViewStatus | undefined;
+
+  /**
+   * <p>The description of the view.</p>
+   * @public
+   */
+  Description?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListViewsResponse {
+  /**
+   * <p>A list of view summaries.</p>
+   * @public
+   */
+  ViewsSummaryList?: ViewSummary[] | undefined;
+
+  /**
+   * <p>The token for the next set of results. Use the value returned in the previous response in the next request to
+   *    retrieve the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
 
 /**
  * @public
@@ -2176,6 +2797,12 @@ export interface EvaluationFormSearchSummary {
    * @public
    */
   ContactInteractionType?: ContactInteractionType | undefined;
+
+  /**
+   * <p>The role of the automated participant that this evaluation form targets. This applies when the <code>ContactInteractionType</code> is <code>AUTOMATED</code>, and identifies which automated participant the evaluation is for, such as an Amazon Lex bot (<code>LEX_BOT</code>), an AI agent (<code>AI_AGENT</code>), or the system (<code>SYSTEM</code>).</p>
+   * @public
+   */
+  AutomatedParticipantRole?: EvaluationFormAutomatedParticipantRole | undefined;
 
   /**
    * <p>The tags used to organize, track, or control access for this resource. For example, \{ "Tags": \{"key1":"value1", "key2":"value2"\} \}.</p>
@@ -4938,6 +5565,12 @@ export interface StartContactEvaluationRequest {
   EvaluationFormId: string | undefined;
 
   /**
+   * <p>The target contact participant in this evaluation. Specify this when you need to evaluate a particular automated participant, such as an AI agent or an Amazon Lex bot.</p>
+   * @public
+   */
+  ContactParticipant?: EvaluationContactParticipant | undefined;
+
+  /**
    * <p>Whether automated evaluations are enabled.</p>
    * @public
    */
@@ -6397,7 +7030,8 @@ export interface UpdateAuthenticationProfileRequest {
 }
 
 /**
- * Additional recipients for UpdateContact, allowing an empty list to clear CC recipients.
+ * <p>The additional recipients of an outbound email that you can update. An empty list of
+ *    <code>CcEmailAddresses</code> clears the existing CC recipients.</p>
  * @public
  */
 export interface NullableAdditionalRecipients {
@@ -7194,587 +7828,4 @@ export interface UpdateExtractionDefinitionRequest {
    * @public
    */
   Display?: ExtractionDefinitionDisplay | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateExtractionDefinitionResponse {}
-
-/**
- * @public
- */
-export interface UpdateHoursOfOperationRequest {
-  /**
-   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The identifier of the hours of operation.</p>
-   * @public
-   */
-  HoursOfOperationId: string | undefined;
-
-  /**
-   * <p>The name of the hours of operation.</p>
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * <p>The description of the hours of operation.</p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>The time zone of the hours of operation.</p>
-   * @public
-   */
-  TimeZone?: string | undefined;
-
-  /**
-   * <p>Configuration information of the hours of operation.</p>
-   * @public
-   */
-  Config?: HoursOfOperationConfig[] | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateHoursOfOperationOverrideRequest {
-  /**
-   * <p>The identifier of the Connect Customer instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The identifier for the hours of operation.</p>
-   * @public
-   */
-  HoursOfOperationId: string | undefined;
-
-  /**
-   * <p>The identifier for the hours of operation override.</p>
-   * @public
-   */
-  HoursOfOperationOverrideId: string | undefined;
-
-  /**
-   * <p>The name of the hours of operation override.</p>
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * <p>The description of the hours of operation override.</p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>Configuration information for the hours of operation override: day, start time, and end time.</p>
-   * @public
-   */
-  Config?: HoursOfOperationOverrideConfig[] | undefined;
-
-  /**
-   * <p>The date from when the hours of operation override would be effective.</p>
-   * @public
-   */
-  EffectiveFrom?: string | undefined;
-
-  /**
-   * <p>The date until the hours of operation override is effective.</p>
-   * @public
-   */
-  EffectiveTill?: string | undefined;
-
-  /**
-   * <p>Configuration for a recurring event.</p>
-   * @public
-   */
-  RecurrenceConfig?: RecurrenceConfig | undefined;
-
-  /**
-   * <p>Whether the override will be defined as a <i>standard</i> or as a <i>recurring event</i>.</p>
-   *          <p>For more information about how override types are applied, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/hours-of-operation-overrides.html">Build your list of overrides</a> in the
-   *      <i> Administrator Guide</i>.</p>
-   * @public
-   */
-  OverrideType?: OverrideType | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateInstanceAttributeRequest {
-  /**
-   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The type of attribute.</p>
-   *          <note>
-   *             <p>Only allowlisted customers can consume USE_CUSTOM_TTS_VOICES. To access this feature, contact Amazon Web Services Support for allowlisting.</p>
-   *          </note>
-   *          <note>
-   *             <p>If you set the attribute type as <code>MESSAGE_STREAMING</code>, you need to update the Lex bot alias resource
-   *     based policy to include the <code>lex:RecognizeMessageAsync</code> action for the connect instance ARN
-   *     resource.</p>
-   *          </note>
-   *          <note>
-   *             <p>If you set the attribute type <code>AUTO_MUTE_AGENT_ON_HOLD</code> to <code>true</code>, the system
-   *     automatically mutes agents while they're on hold and unmutes them when they resume the contact. Agents can't
-   *     change their mute state while on hold.</p>
-   *          </note>
-   * @public
-   */
-  AttributeType: InstanceAttributeType | undefined;
-
-  /**
-   * <p>The value for the attribute. Maximum character limit is 100. </p>
-   * @public
-   */
-  Value: string | undefined;
-
-  /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the
-   *             request. If not provided, the Amazon Web Services
-   *             SDK populates this field. For more information about idempotency, see
-   *             <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateInstanceStorageConfigRequest {
-  /**
-   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The existing association identifier that uniquely identifies the resource type and storage config for the given instance ID.</p>
-   * @public
-   */
-  AssociationId: string | undefined;
-
-  /**
-   * <p>A valid resource type.</p>
-   * @public
-   */
-  ResourceType: InstanceStorageResourceType | undefined;
-
-  /**
-   * <p>The storage configuration for the instance.</p>
-   * @public
-   */
-  StorageConfig: InstanceStorageConfig | undefined;
-
-  /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the
-   *             request. If not provided, the Amazon Web Services
-   *             SDK populates this field. For more information about idempotency, see
-   *             <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateMetricContentRequest {
-  /**
-   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The identifier of the metric to update. Adding the <code>$SAVED</code> qualifier will update the saved version of the metric. Adding <code>$LATEST</code> or omitting a qualifier will update the published version.</p>
-   * @public
-   */
-  MetricId: string | undefined;
-
-  /**
-   * <p>The updated calculation definition for the metric.</p>
-   * @public
-   */
-  MetricCalculation?: MetricCalculation | undefined;
-
-  /**
-   * <p>The updated display unit for the metric.</p>
-   * @public
-   */
-  Unit?: MetricUnit | undefined;
-
-  /**
-   * <p>How an increase in the metric value should be interpreted. Valid values: <code>POSITIVE</code>, <code>NEUTRAL</code>, <code>NEGATIVE</code>.</p>
-   * @public
-   */
-  PositiveTrendIndicator?: TrendIndicator | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateMetricContentResponse {}
-
-/**
- * @public
- */
-export interface UpdateMetricMetadataRequest {
-  /**
-   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The identifier of the metric to update. Adding the <code>$SAVED</code> qualifier will update the saved version of the metric. Adding <code>$LATEST</code> or omitting a qualifier will update the published version.</p>
-   * @public
-   */
-  MetricId: string | undefined;
-
-  /**
-   * <p>The updated name of the metric.</p>
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * <p>The updated description of the metric.</p>
-   * @public
-   */
-  Description?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateMetricMetadataResponse {}
-
-/**
- * @public
- */
-export interface UpdateNotificationContentRequest {
-  /**
-   * <p>The identifier of the Amazon Connect instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The unique identifier for the notification to update.</p>
-   * @public
-   */
-  NotificationId: string | undefined;
-
-  /**
-   * <p>The updated localized content of the notification. A map of locale codes and values. Maximum 500 visible
-   *    characters per locale.</p>
-   * @public
-   */
-  Content: Partial<Record<LocaleCode, string>> | undefined;
-}
-
-/**
- * <p>The response from updating notification content.</p>
- * @public
- */
-export interface UpdateNotificationContentResponse {}
-
-/**
- * <p>Contains the raw body content of an outbound email draft.</p>
- * @public
- */
-export interface UpdateOutboundRawMessage {
-  /**
-   * <p>The email message body.</p>
-   * @public
-   */
-  Body: string | undefined;
-
-  /**
-   * <p>The content type of the email body. Valid values:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>text/plain</code> – Plain text content.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>text/html</code> – HTML-formatted content.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  ContentType: string | undefined;
-}
-
-/**
- * <p>Contains the updated body content for an outbound email draft.</p>
- * @public
- */
-export interface UpdateOutboundEmailContent {
-  /**
-   * <p>The message source type. The only supported value is <code>RAW</code>.</p>
-   * @public
-   */
-  MessageSourceType: UpdateOutboundEmailMessageSourceType | undefined;
-
-  /**
-   * <p>The raw email body content.</p>
-   * @public
-   */
-  RawMessage: UpdateOutboundRawMessage | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateOutboundEmailContactMessageRequest {
-  /**
-   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The identifier of the contact in this instance of Connect Customer. </p>
-   * @public
-   */
-  ContactId: string | undefined;
-
-  /**
-   * <p>The email message body to update on the outbound email draft.</p>
-   * @public
-   */
-  EmailMessage: UpdateOutboundEmailContent | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateOutboundEmailContactMessageResponse {
-  /**
-   * <p>The identifier of the contact in this instance of Connect Customer. </p>
-   * @public
-   */
-  ContactId: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateParticipantAuthenticationRequest {
-  /**
-   * <p>The <code>state</code> query parameter that was provided by Cognito in the <code>redirectUri</code>. This will
-   *    also match the <code>state</code> parameter provided in the <code>AuthenticationUrl</code> from the <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_GetAuthenticationUrl.html">GetAuthenticationUrl</a>
-   *    response.</p>
-   * @public
-   */
-  State: string | undefined;
-
-  /**
-   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The <code>code</code> query parameter provided by Cognito in the <code>redirectUri</code>.</p>
-   * @public
-   */
-  Code?: string | undefined;
-
-  /**
-   * <p>The <code>error</code> query parameter provided by Cognito in the <code>redirectUri</code>.</p>
-   * @public
-   */
-  Error?: string | undefined;
-
-  /**
-   * <p>The <code>error_description</code> parameter provided by Cognito in the <code>redirectUri</code>.</p>
-   * @public
-   */
-  ErrorDescription?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateParticipantAuthenticationResponse {}
-
-/**
- * <p>The value of the timer. Either the timer action (<code>Unset</code> to delete the timer), or the duration of the
- *    timer in minutes. Only one value can be set.</p>
- *          <p>For more information about how chat timeouts work, see
- *    <a href="https://docs.aws.amazon.com/connect/latest/adminguide/setup-chat-timeouts.html">Set up chat timeouts for human participants</a>. </p>
- * @public
- */
-export type ParticipantTimerValue =
-  | ParticipantTimerValue.ParticipantTimerActionMember
-  | ParticipantTimerValue.ParticipantTimerDurationInMinutesMember
-  | ParticipantTimerValue.$UnknownMember;
-
-/**
- * @public
- */
-export namespace ParticipantTimerValue {
-  /**
-   * <p>The timer action. Currently only one value is allowed: <code>Unset</code>. It deletes a timer.</p>
-   * @public
-   */
-  export interface ParticipantTimerActionMember {
-    ParticipantTimerAction: ParticipantTimerAction;
-    ParticipantTimerDurationInMinutes?: never;
-    $unknown?: never;
-  }
-
-  /**
-   * <p>The duration of a timer, in minutes. </p>
-   * @public
-   */
-  export interface ParticipantTimerDurationInMinutesMember {
-    ParticipantTimerAction?: never;
-    ParticipantTimerDurationInMinutes: number;
-    $unknown?: never;
-  }
-
-  /**
-   * @public
-   */
-  export interface $UnknownMember {
-    ParticipantTimerAction?: never;
-    ParticipantTimerDurationInMinutes?: never;
-    $unknown: [string, any];
-  }
-
-  /**
-   * @deprecated unused in schema-serde mode.
-   *
-   */
-  export interface Visitor<T> {
-    ParticipantTimerAction: (value: ParticipantTimerAction) => T;
-    ParticipantTimerDurationInMinutes: (value: number) => T;
-    _: (name: string, value: any) => T;
-  }
-}
-
-/**
- * <p>Configuration information for the timer. After the timer configuration is set, it persists for the duration of
- *    the chat. It persists across new contacts in the chain, for example, transfer contacts.</p>
- *          <p>For more information about how chat timeouts work, see
- *    <a href="https://docs.aws.amazon.com/connect/latest/adminguide/setup-chat-timeouts.html">Set up chat timeouts for human participants</a>. </p>
- * @public
- */
-export interface ParticipantTimerConfiguration {
-  /**
-   * <p>The role of the participant in the chat conversation.</p>
-   * @public
-   */
-  ParticipantRole: TimerEligibleParticipantRoles | undefined;
-
-  /**
-   * <p>The type of timer. <code>IDLE</code> indicates the timer applies for considering a human chat participant as
-   *    idle. <code>DISCONNECT_NONCUSTOMER</code> indicates the timer applies to automatically disconnecting a chat
-   *    participant due to idleness.</p>
-   * @public
-   */
-  TimerType: ParticipantTimerType | undefined;
-
-  /**
-   * <p>The value of the timer. Either the timer action (Unset to delete the timer), or the duration of the timer in
-   *    minutes. Only one value can be set.</p>
-   * @public
-   */
-  TimerValue: ParticipantTimerValue | undefined;
-}
-
-/**
- * <p>Configuration information for the chat participant role.</p>
- * @public
- */
-export interface ChatParticipantRoleConfig {
-  /**
-   * <p>A list of participant timers. You can specify any unique combination of role and timer type. Duplicate entries
-   *    error out the request with a 400.</p>
-   * @public
-   */
-  ParticipantTimerConfigList: ParticipantTimerConfiguration[] | undefined;
-}
-
-/**
- * <p>Configuration information for the chat participant role.</p>
- * @public
- */
-export type UpdateParticipantRoleConfigChannelInfo =
-  | UpdateParticipantRoleConfigChannelInfo.ChatMember
-  | UpdateParticipantRoleConfigChannelInfo.$UnknownMember;
-
-/**
- * @public
- */
-export namespace UpdateParticipantRoleConfigChannelInfo {
-  /**
-   * <p>Configuration information for the chat participant role.</p>
-   * @public
-   */
-  export interface ChatMember {
-    Chat: ChatParticipantRoleConfig;
-    $unknown?: never;
-  }
-
-  /**
-   * @public
-   */
-  export interface $UnknownMember {
-    Chat?: never;
-    $unknown: [string, any];
-  }
-
-  /**
-   * @deprecated unused in schema-serde mode.
-   *
-   */
-  export interface Visitor<T> {
-    Chat: (value: ChatParticipantRoleConfig) => T;
-    _: (name: string, value: any) => T;
-  }
-}
-
-/**
- * @public
- */
-export interface UpdateParticipantRoleConfigRequest {
-  /**
-   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The identifier of the contact in this instance of Connect Customer. </p>
-   * @public
-   */
-  ContactId: string | undefined;
-
-  /**
-   * <p>The Connect Customer channel you want to configure.</p>
-   * @public
-   */
-  ChannelConfiguration: UpdateParticipantRoleConfigChannelInfo | undefined;
 }

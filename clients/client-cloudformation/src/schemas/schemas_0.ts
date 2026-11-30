@@ -10,6 +10,7 @@ const _ALL = "AccountLimitList";
 const _ALc = "AccountLimits";
 const _ALn = "AnnotationList";
 const _AN = "AnnotationName";
+const _ANl = "AliasName";
 const _AOA = "ActivateOrganizationsAccess";
 const _AOAI = "ActivateOrganizationsAccessInput";
 const _AOAO = "ActivateOrganizationsAccessOutput";
@@ -45,6 +46,7 @@ const _BV = "BeforeValue";
 const _BVF = "BeforeValueFrom";
 const _C = "Change";
 const _CA = "CallAs";
+const _CAC = "CompletedAccountsCount";
 const _CAo = "ConnectionArn";
 const _CAon = "ConfigurationAlias";
 const _CAonf = "ConfigurationArn";
@@ -68,6 +70,8 @@ const _CSHRTD = "ChangeSetHookResourceTargetDetails";
 const _CSHTD = "ChangeSetHookTargetDetails";
 const _CSHh = "ChangeSetHooks";
 const _CSI = "ChangeSetId";
+const _CSIC = "CompletedStackInstancesCount";
+const _CSICa = "CancelledStackInstancesCount";
 const _CSII = "CreateStackInstancesInput";
 const _CSIO = "CreateStackInstancesOutput";
 const _CSIr = "CreateStackInput";
@@ -232,6 +236,8 @@ const _EN = "ExportName";
 const _EP = "ExpectedProperties";
 const _ERA = "ExecutionRoleArn";
 const _ERN = "ExecutionRoleName";
+const _ERTB = "ExecutionRoleTemplateBody";
+const _ERTU = "ExecutionRoleTemplateUrl";
 const _ES = "ExecutionStatus";
 const _ESC = "EnableStackCreation";
 const _ESF = "ExecutionStatusFilter";
@@ -253,6 +259,7 @@ const _Ev = "Evaluation";
 const _Ex = "Export";
 const _Exp = "Exports";
 const _F = "Filters";
+const _FAC = "FailedAccountsCount";
 const _FE = "FailedEvents";
 const _FM = "FailureMode";
 const _FR = "ForceRollback";
@@ -279,6 +286,7 @@ const _GTS = "GetTemplateSummary";
 const _GTSI = "GetTemplateSummaryInput";
 const _GTSO = "GetTemplateSummaryOutput";
 const _H = "Hooks";
+const _HC = "HookCategory";
 const _HET = "HookExecutionTarget";
 const _HFM = "HookFailureMode";
 const _HIC = "HookInvocationCount";
@@ -437,6 +445,7 @@ const _OV = "OutputValue";
 const _Ou = "Outputs";
 const _P = "Parameters";
 const _PA = "PolicyAction";
+const _PAC = "PendingAccountsCount";
 const _PC = "PercentageCompleted";
 const _PCSI = "ParentChangeSetId";
 const _PCa = "ParameterConstraints";
@@ -458,6 +467,7 @@ const _PRI = "PhysicalResourceId";
 const _PRIC = "PhysicalResourceIdContext";
 const _PRICKVP = "PhysicalResourceIdContextKeyValuePair";
 const _PS = "PublisherStatus";
+const _PSIC = "PendingStackInstancesCount";
 const _PSr = "ProgressStatus";
 const _PT = "ProvisioningType";
 const _PTA = "PublicTypeArn";
@@ -474,10 +484,12 @@ const _Pr = "Progress";
 const _Pro = "Properties";
 const _R = "Resources";
 const _RA = "ResourceAction";
+const _RAI = "RemoveAliasInput";
 const _RAR = "RefreshAllResources";
 const _RARN = "RoleARN";
 const _RAT = "RequiredActivatedTypes";
 const _RATe = "RequiredActivatedType";
+const _RAe = "RemoveAlias";
 const _RC = "ResourceChange";
 const _RCD = "ResourceChangeDetail";
 const _RCDe = "ResourceChangeDetails";
@@ -514,14 +526,18 @@ const _RPO = "RegisterPublisherOutput";
 const _RPe = "ResourcesProcessing";
 const _RPeg = "RegisterPublisher";
 const _RPes = "ResourcesPending";
+const _RPo = "RoleProvisioning";
 const _RR = "RetainResources";
 const _RRe = "ResourcesRead";
 const _RRel = "RelatedResources";
 const _RRem = "RemoveResources";
 const _RReq = "RequiresRecreation";
 const _RS = "RetainStacks";
+const _RSD = "RegionalStatusDetail";
+const _RSDe = "RegionalStatusDetails";
 const _RSF = "RegistrationStatusFilter";
 const _RSI = "ResourceScanId";
+const _RSID = "RegionalStackInstancesDeployment";
 const _RSIPE = "ResourceScanInProgressException";
 const _RSIo = "RollbackStackInput";
 const _RSLEE = "ResourceScanLimitExceededException";
@@ -532,6 +548,7 @@ const _RSR = "ResourceStatusReason";
 const _RSS = "ResourceScanSummaries";
 const _RSSe = "ResourceScanSummary";
 const _RSe = "ResourcesScanned";
+const _RSeg = "RegionalStages";
 const _RSes = "ResourceStatus";
 const _RSeso = "ResourcesSucceeded";
 const _RSo = "RollbackStack";
@@ -558,6 +575,9 @@ const _Rep = "Replacement";
 const _Req = "Required";
 const _S = "Status";
 const _SA = "StagesAvailable";
+const _SAC = "SucceededAccountsCount";
+const _SAI = "SetAliasInput";
+const _SAe = "SetAlias";
 const _SD = "StackDefinitions";
 const _SDDI = "StackDriftDetectionId";
 const _SDI = "StackDriftInformation";
@@ -573,6 +593,7 @@ const _SHP = "SchemaHandlerPackage";
 const _SI = "StackId";
 const _SIA = "StackInstanceAccount";
 const _SICS = "StackInstanceComprehensiveStatus";
+const _SID = "StackInstancesDeployment";
 const _SIF = "StackInstanceFilter";
 const _SIFt = "StackInstanceFilters";
 const _SINFE = "StackInstanceNotFoundException";
@@ -631,10 +652,14 @@ const _SSARN = "StackSetARN";
 const _SSDDD = "StackSetDriftDetectionDetails";
 const _SSF = "StackStatusFilter";
 const _SSI = "StackSetId";
+const _SSIC = "SucceededStackInstancesCount";
+const _SSICk = "SkippedStackInstancesCount";
 const _SSN = "StackSetName";
 const _SSNEE = "StackSetNotEmptyException";
 const _SSNFE = "StackSetNotFoundException";
 const _SSO = "StackSetOperation";
+const _SSOB = "StackSetOutputBucket";
+const _SSOBP = "StackSetOutputBucketPath";
 const _SSOP = "StackSetOperationPreferences";
 const _SSORS = "StackSetOperationResultSummary";
 const _SSORSt = "StackSetOperationResultSummaries";
@@ -666,10 +691,12 @@ const _Sc = "Schema";
 const _Sco = "Scope";
 const _So = "Source";
 const _St = "Stacks";
-const _Sta = "Stack";
+const _Sta = "Stages";
+const _Stac = "Stack";
 const _Su = "Summaries";
 const _T = "Type";
 const _TA = "TypeArn";
+const _TAC = "TotalAccountsCount";
 const _TAEE = "TokenAlreadyExistsException";
 const _TB = "TemplateBody";
 const _TC = "TypeConfigurations";
@@ -726,6 +753,7 @@ const _Tar = "Target";
 const _Ti = "Timestamp";
 const _Ty = "Types";
 const _U = "Url";
+const _UAER = "UseAdminExecutionRole";
 const _UGT = "UpdateGeneratedTemplate";
 const _UGTI = "UpdateGeneratedTemplateInput";
 const _UGTO = "UpdateGeneratedTemplateOutput";
@@ -1152,8 +1180,8 @@ export var CreateStackRefactorOutput$: StaticStructureSchema = [3, n0, _CSRO,
 ];
 export var CreateStackSetInput$: StaticStructureSchema = [3, n0, _CSSI,
   0,
-  [_SSN, _D, _TB, _TURL, _SI, _P, _Ca, _Ta, _ARARN, _ERN, _PM, _AD, _CA, _CRT, _ME],
-  [0, 0, 0, 0, 0, () => _Parameters, 64 | 0, () => Tags, 0, 0, 0, () => AutoDeployment$, 0, [0, 4], () => ManagedExecution$], 1
+  [_SSN, _D, _TB, _TURL, _SI, _P, _Ca, _Ta, _ARARN, _ERN, _PM, _AD, _CA, _CRT, _ME, _ERTB, _ERTU, _SSOB],
+  [0, 0, 0, 0, 0, () => _Parameters, 64 | 0, () => Tags, 0, 0, 0, () => AutoDeployment$, 0, [0, 4], () => ManagedExecution$, 0, 0, 0], 1
 ];
 export var CreateStackSetOutput$: StaticStructureSchema = [3, n0, _CSSO,
   0,
@@ -1557,8 +1585,8 @@ export var GetTemplateSummaryOutput$: StaticStructureSchema = [3, n0, _GTSO,
 ];
 export var HookResultSummary$: StaticStructureSchema = [3, n0, _HRS,
   0,
-  [_HRI, _IP, _FM, _TN, _TVI, _TCVI, _S, _HSR, _IAn, _TT, _TI, _TA, _HET],
-  [0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0]
+  [_HRI, _IP, _FM, _TN, _TVI, _TCVI, _S, _HSR, _IAn, _TT, _TI, _TA, _HET, _HC],
+  [0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0]
 ];
 export var HookTarget$: StaticStructureSchema = [3, n0, _HT,
   0,
@@ -1607,8 +1635,8 @@ export var ListGeneratedTemplatesOutput$: StaticStructureSchema = [3, n0, _LGTO,
 ];
 export var ListHookResultsInput$: StaticStructureSchema = [3, n0, _LHRI,
   0,
-  [_TT, _TI, _TA, _S, _NT],
-  [0, 0, 0, 0, 0]
+  [_TT, _TI, _TA, _S, _NT, _HC],
+  [0, 0, 0, 0, 0, 0]
 ];
 export var ListHookResultsOutput$: StaticStructureSchema = [3, n0, _LHRO,
   0,
@@ -1870,6 +1898,21 @@ export var RecordHandlerProgressOutput$: StaticStructureSchema = [3, n0, _RHPO,
   [],
   []
 ];
+export var RegionalStackInstancesDeployment$: StaticStructureSchema = [3, n0, _RSID,
+  0,
+  [_S, _SSIC, _FSIC, _CSIC, _PSIC, _CSICa, _SSICk, _TSIC, _PC],
+  [0, 1, 1, 1, 1, 1, 1, 1, 1]
+];
+export var RegionalStages$: StaticStructureSchema = [3, n0, _RSeg,
+  0,
+  [_RSID],
+  [() => RegionalStackInstancesDeployment$]
+];
+export var RegionalStatusDetail$: StaticStructureSchema = [3, n0, _RSD,
+  0,
+  [_Sta],
+  [() => RegionalStages$]
+];
 export var RegisterPublisherInput$: StaticStructureSchema = [3, n0, _RPI,
   0,
   [_ATAC, _CAo],
@@ -1889,6 +1932,11 @@ export var RegisterTypeOutput$: StaticStructureSchema = [3, n0, _RTO,
   0,
   [_RTeg],
   [0]
+];
+export var RemoveAliasInput$: StaticStructureSchema = [3, n0, _RAI,
+  0,
+  [_ANl],
+  [0], 1
 ];
 export var RequiredActivatedType$: StaticStructureSchema = [3, n0, _RATe,
   0,
@@ -1950,6 +1998,11 @@ export var ResourceToImport$: StaticStructureSchema = [3, n0, _RTIes,
   [_RT, _LRI, _RI],
   [0, 0, 128 | 0], 3
 ];
+export var RoleProvisioning$: StaticStructureSchema = [3, n0, _RPo,
+  0,
+  [_S, _SAC, _FAC, _CAC, _PAC, _PC],
+  [0, 1, 1, 1, 1, 1]
+];
 export var RollbackConfiguration$: StaticStructureSchema = [3, n0, _RCo,
   0,
   [_RTo, _MTIM],
@@ -1985,6 +2038,11 @@ export var ScannedResourceIdentifier$: StaticStructureSchema = [3, n0, _SRIc,
   [_RT, _RI],
   [0, 128 | 0], 2
 ];
+export var SetAliasInput$: StaticStructureSchema = [3, n0, _SAI,
+  0,
+  [_SN, _ANl],
+  [0, 0], 2
+];
 export var SetStackPolicyInput$: StaticStructureSchema = [3, n0, _SSPI,
   0,
   [_SN, _SPB, _SPURL],
@@ -2015,10 +2073,10 @@ export var SignalResourceInput$: StaticStructureSchema = [3, n0, _SRIi,
   [_SN, _LRI, _UI, _S],
   [0, 0, 0, 0], 4
 ];
-export var Stack$: StaticStructureSchema = [3, n0, _Sta,
+export var Stack$: StaticStructureSchema = [3, n0, _Stac,
   0,
-  [_SN, _CT, _SSta, _SI, _CSI, _D, _P, _DTel, _LUT, _RCo, _SSR, _DR, _DC, _NARN, _TIM, _Ca, _Ou, _RARN, _Ta, _ETP, _PIa, _RIo, _DI, _REOC, _DMe, _DSet, _LO],
-  [0, 4, 0, 0, 0, 0, () => _Parameters, 4, 4, () => RollbackConfiguration$, 0, 2, () => DeploymentConfig$, 64 | 0, 1, 64 | 0, () => Outputs, 0, () => Tags, 2, 0, 0, () => StackDriftInformation$, 2, 0, 0, () => LastOperations], 3
+  [_SN, _CT, _SSta, _SI, _CSI, _D, _P, _DTel, _LUT, _RCo, _SSR, _DR, _DC, _NARN, _TIM, _Ca, _Ou, _RARN, _Ta, _ETP, _PIa, _RIo, _DI, _REOC, _DMe, _DSet, _LO, _ANl],
+  [0, 4, 0, 0, 0, 0, () => _Parameters, 4, 4, () => RollbackConfiguration$, 0, 2, () => DeploymentConfig$, 64 | 0, 1, 64 | 0, () => Outputs, 0, () => Tags, 2, 0, 0, () => StackDriftInformation$, 2, 0, 0, () => LastOperations, 0], 3
 ];
 export var StackDefinition$: StaticStructureSchema = [3, n0, _SDt,
   0,
@@ -2059,6 +2117,11 @@ export var StackInstanceResourceDriftsSummary$: StaticStructureSchema = [3, n0, 
   0,
   [_SI, _LRI, _RT, _SRDS, _Ti, _PRI, _PRIC, _PDro],
   [0, 0, 0, 0, 4, 0, () => PhysicalResourceIdContext, () => PropertyDifferences], 5
+];
+export var StackInstancesDeployment$: StaticStructureSchema = [3, n0, _SID,
+  0,
+  [_S, _SSIC, _FSIC, _CSIC, _PSIC, _CSICa, _SSICk, _PC],
+  [0, 1, 1, 1, 1, 1, 1, 1]
 ];
 export var StackInstanceSummary$: StaticStructureSchema = [3, n0, _SISt,
   0,
@@ -2107,8 +2170,8 @@ export var StackResourceSummary$: StaticStructureSchema = [3, n0, _SRStac,
 ];
 export var StackSet$: StaticStructureSchema = [3, n0, _SS,
   0,
-  [_SSN, _SSI, _D, _S, _TB, _P, _Ca, _Ta, _SSARN, _ARARN, _ERN, _SSDDD, _AD, _PM, _OUI, _ME, _Re],
-  [0, 0, 0, 0, 0, () => _Parameters, 64 | 0, () => Tags, 0, 0, 0, () => StackSetDriftDetectionDetails$, () => AutoDeployment$, 0, 64 | 0, () => ManagedExecution$, 64 | 0]
+  [_SSN, _SSI, _D, _S, _TB, _P, _Ca, _Ta, _SSARN, _ARARN, _ERN, _SSDDD, _AD, _PM, _OUI, _ME, _Re, _SSOBP],
+  [0, 0, 0, 0, 0, () => _Parameters, 64 | 0, () => Tags, 0, 0, 0, () => StackSetDriftDetectionDetails$, () => AutoDeployment$, 0, 64 | 0, () => ManagedExecution$, 64 | 0, 0]
 ];
 export var StackSetAutoDeploymentTargetSummary$: StaticStructureSchema = [3, n0, _SSADTS,
   0,
@@ -2122,8 +2185,8 @@ export var StackSetDriftDetectionDetails$: StaticStructureSchema = [3, n0, _SSDD
 ];
 export var StackSetOperation$: StaticStructureSchema = [3, n0, _SSO,
   0,
-  [_OI, _SSI, _Act, _S, _OP, _RS, _ARARN, _ERN, _CTr, _ETn, _DT, _SSDDD, _SR, _SDta],
-  [0, 0, 0, 0, () => StackSetOperationPreferences$, 2, 0, 0, 4, 4, () => DeploymentTargets$, () => StackSetDriftDetectionDetails$, 0, () => StackSetOperationStatusDetails$]
+  [_OI, _SSI, _Act, _S, _OP, _RS, _ARARN, _ERN, _CTr, _ETn, _DT, _SSDDD, _SR, _SDta, _RSDe],
+  [0, 0, 0, 0, () => StackSetOperationPreferences$, 2, 0, 0, 4, 4, () => DeploymentTargets$, () => StackSetDriftDetectionDetails$, 0, () => StackSetOperationStatusDetails$, () => RegionalStatusDetails]
 ];
 export var StackSetOperationPreferences$: StaticStructureSchema = [3, n0, _SSOP,
   0,
@@ -2137,8 +2200,8 @@ export var StackSetOperationResultSummary$: StaticStructureSchema = [3, n0, _SSO
 ];
 export var StackSetOperationStatusDetails$: StaticStructureSchema = [3, n0, _SSOSD,
   0,
-  [_FSIC],
-  [1]
+  [_Sta, _TAC, _TSIC, _FSIC],
+  [() => Stages$, 1, 1, 1]
 ];
 export var StackSetOperationSummary$: StaticStructureSchema = [3, n0, _SSOS,
   0,
@@ -2154,6 +2217,11 @@ export var StackSummary$: StaticStructureSchema = [3, n0, _SStac,
   0,
   [_SN, _CT, _SSta, _SI, _TDe, _LUT, _DTel, _SSR, _PIa, _RIo, _DI, _LO],
   [0, 4, 0, 0, 0, 4, 4, 0, 0, 0, () => StackDriftInformationSummary$, () => LastOperations], 3
+];
+export var Stages$: StaticStructureSchema = [3, n0, _Sta,
+  0,
+  [_RPo, _SID],
+  [() => RoleProvisioning$, () => StackInstancesDeployment$]
 ];
 export var StartResourceScanInput$: StaticStructureSchema = [3, n0, _SRSI,
   0,
@@ -2272,8 +2340,8 @@ export var UpdateStackOutput$: StaticStructureSchema = [3, n0, _USO,
 ];
 export var UpdateStackSetInput$: StaticStructureSchema = [3, n0, _USSI,
   0,
-  [_SSN, _D, _TB, _TURL, _UPT, _P, _Ca, _Ta, _OP, _ARARN, _ERN, _DT, _PM, _AD, _OI, _Ac, _Re, _CA, _ME],
-  [0, 0, 0, 0, 2, () => _Parameters, 64 | 0, () => Tags, () => StackSetOperationPreferences$, 0, 0, () => DeploymentTargets$, 0, () => AutoDeployment$, [0, 4], 64 | 0, 64 | 0, 0, () => ManagedExecution$], 1
+  [_SSN, _D, _TB, _TURL, _UPT, _P, _Ca, _Ta, _OP, _ARARN, _ERN, _DT, _PM, _AD, _OI, _Ac, _Re, _CA, _ME, _ERTB, _ERTU, _UAER, _SSOB],
+  [0, 0, 0, 0, 2, () => _Parameters, 64 | 0, () => Tags, () => StackSetOperationPreferences$, 0, 0, () => DeploymentTargets$, 0, () => AutoDeployment$, [0, 4], 64 | 0, 64 | 0, 0, () => ManagedExecution$, 0, 0, 2, 0], 1
 ];
 export var UpdateStackSetOutput$: StaticStructureSchema = [3, n0, _USSO,
   0,
@@ -2514,6 +2582,9 @@ var WarningProperties: StaticListSchema = [1, n0, _WPa,
   0, () => WarningProperty$
 ];
 var JazzResourceIdentifierProperties = 128 | 0;
+var RegionalStatusDetails: StaticMapSchema = [2, n0, _RSDe,
+  0, 0, () => RegionalStatusDetail$
+];
 var ResourceIdentifierProperties = 128 | 0;
 export var ActivateOrganizationsAccess$: StaticOperationSchema = [9, n0, _AOA,
   0, () => ActivateOrganizationsAccessInput$, () => ActivateOrganizationsAccessOutput$
@@ -2743,8 +2814,14 @@ export var RegisterPublisher$: StaticOperationSchema = [9, n0, _RPeg,
 export var RegisterType$: StaticOperationSchema = [9, n0, _RTegi,
   2, () => RegisterTypeInput$, () => RegisterTypeOutput$
 ];
+export var RemoveAlias$: StaticOperationSchema = [9, n0, _RAe,
+  0, () => RemoveAliasInput$, () => __Unit
+];
 export var RollbackStack$: StaticOperationSchema = [9, n0, _RSo,
   0, () => RollbackStackInput$, () => RollbackStackOutput$
+];
+export var SetAlias$: StaticOperationSchema = [9, n0, _SAe,
+  0, () => SetAliasInput$, () => __Unit
 ];
 export var SetStackPolicy$: StaticOperationSchema = [9, n0, _SSP,
   0, () => SetStackPolicyInput$, () => __Unit

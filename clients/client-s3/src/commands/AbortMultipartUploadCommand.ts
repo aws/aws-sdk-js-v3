@@ -129,6 +129,7 @@ export interface AbortMultipartUploadCommandOutput extends AbortMultipartUploadO
  * const response = await client.send(command);
  * // { // AbortMultipartUploadOutput
  * //   RequestCharged: "requester",
+ * //   VersionId: "STRING_VALUE",
  * // };
  *
  * ```
@@ -140,7 +141,8 @@ export interface AbortMultipartUploadCommandOutput extends AbortMultipartUploadO
  * @see {@link S3ClientResolvedConfig | config} for S3Client's `config` shape.
  *
  * @throws {@link NoSuchUpload} (client fault)
- *  <p>The specified multipart upload does not exist.</p>
+ *  <p>The specified multipart upload does not exist. The upload ID might be invalid, or the multipart
+ *       upload might have been aborted or completed.</p>
  *
  * @throws {@link S3ServiceException}
  * <p>Base exception class for all service exceptions from S3 service.</p>

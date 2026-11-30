@@ -58,7 +58,7 @@ const _DPTCRe = "DescribePullThroughCacheRules";
 const _DPTUE = "DeregisterPullTimeUpdateExclusion";
 const _DPTUER = "DeregisterPullTimeUpdateExclusionRequest";
 const _DPTUERe = "DeregisterPullTimeUpdateExclusionResponse";
-const _DR = "DeleteRepository";
+const _DR = "DeleteReplication";
 const _DRBR = "DescribeReplicationBackfillResults";
 const _DRBRR = "DescribeReplicationBackfillResultsRequest";
 const _DRBRRe = "DescribeReplicationBackfillResultsResponse";
@@ -80,8 +80,9 @@ const _DRRes = "DescribeRegistryRequest";
 const _DRResc = "DescribeRegistryResponse";
 const _DRRescr = "DescribeRepositoriesRequest";
 const _DRRescri = "DescribeRepositoriesResponse";
-const _DRe = "DescribeRegistry";
-const _DRes = "DescribeRepositories";
+const _DRe = "DeleteRepository";
+const _DRes = "DescribeRegistry";
+const _DResc = "DescribeRepositories";
 const _DSC = "DeleteSigningConfiguration";
 const _DSCR = "DeleteSigningConfigurationRequest";
 const _DSCRe = "DeleteSigningConfigurationResponse";
@@ -358,6 +359,7 @@ const _cRA = "customRoleArn";
 const _cRC = "completedReplicationCount";
 const _cv = "cvss";
 const _d = "description";
+const _dR = "deleteReplication";
 const _dU = "downloadUrl";
 const _de = "destination";
 const _des = "destinations";
@@ -373,6 +375,7 @@ const _eITC = "expiringImageTotalCount";
 const _eRP = "ecrRepositoryPrefix";
 const _eRPc = "ecrRepositoryPrefixes";
 const _eT = "encryptionType";
+const _en = "enabled";
 const _ep = "epoch";
 const _f = "failures";
 const _fA = "findingArn";
@@ -527,6 +530,7 @@ const _u = "uri";
 const _uA = "updatedAt";
 const _uI = "uploadId";
 const _uR = "upstreamRegistry";
+const _uRA = "upstreamRoleArn";
 const _uRP = "upstreamRepositoryPrefix";
 const _uRU = "upstreamRegistryUrl";
 const _ur = "url";
@@ -985,13 +989,13 @@ export var CompleteLayerUploadResponse$: StaticStructureSchema = [3, n0, _CLURo,
 ];
 export var CreatePullThroughCacheRuleRequest$: StaticStructureSchema = [3, n0, _CPTCRR,
   0,
-  [_eRP, _uRU, _rI, _uR, _cA, _cRA, _uRP],
-  [0, 0, 0, 0, 0, 0, 0], 2
+  [_eRP, _uRU, _rI, _uR, _cA, _cRA, _uRA, _uRP],
+  [0, 0, 0, 0, 0, 0, 0, 0], 2
 ];
 export var CreatePullThroughCacheRuleResponse$: StaticStructureSchema = [3, n0, _CPTCRRr,
   0,
-  [_eRP, _uRU, _cAr, _rI, _uR, _cA, _cRA, _uRP],
-  [0, 0, 4, 0, 0, 0, 0, 0]
+  [_eRP, _uRU, _cAr, _rI, _uR, _cA, _cRA, _uRA, _uRP],
+  [0, 0, 4, 0, 0, 0, 0, 0, 0]
 ];
 export var CreateRepositoryCreationTemplateRequest$: StaticStructureSchema = [3, n0, _CRCTR,
   0,
@@ -1045,8 +1049,8 @@ export var DeletePullThroughCacheRuleRequest$: StaticStructureSchema = [3, n0, _
 ];
 export var DeletePullThroughCacheRuleResponse$: StaticStructureSchema = [3, n0, _DPTCRRe,
   0,
-  [_eRP, _uRU, _cAr, _rI, _cA, _cRA, _uRP],
-  [0, 0, 4, 0, 0, 0, 0]
+  [_eRP, _uRU, _cAr, _rI, _cA, _cRA, _uRA, _uRP],
+  [0, 0, 4, 0, 0, 0, 0, 0]
 ];
 export var DeleteRegistryPolicyRequest$: StaticStructureSchema = [3, n0, _DRPR,
   0,
@@ -1057,6 +1061,11 @@ export var DeleteRegistryPolicyResponse$: StaticStructureSchema = [3, n0, _DRPRe
   0,
   [_rI, _pT],
   [0, 0]
+];
+export var DeleteReplication$: StaticStructureSchema = [3, n0, _DR,
+  0,
+  [_en],
+  [2], 1
 ];
 export var DeleteRepositoryCreationTemplateRequest$: StaticStructureSchema = [3, n0, _DRCTR,
   0,
@@ -1480,8 +1489,8 @@ export var PackageVulnerabilityDetails$: StaticStructureSchema = [3, n0, _PVD,
 ];
 export var PullThroughCacheRule$: StaticStructureSchema = [3, n0, _PTCR,
   0,
-  [_eRP, _uRU, _cAr, _rI, _cA, _cRA, _uRP, _uR, _uA],
-  [0, 0, 4, 0, 0, 0, 0, 0, 4]
+  [_eRP, _uRU, _cAr, _rI, _cA, _cRA, _uRA, _uRP, _uR, _uA],
+  [0, 0, 4, 0, 0, 0, 0, 0, 0, 4]
 ];
 export var PutAccountSettingRequest$: StaticStructureSchema = [3, n0, _PASR,
   0,
@@ -1630,8 +1639,8 @@ export var ReplicationDestination$: StaticStructureSchema = [3, n0, _RD,
 ];
 export var ReplicationRule$: StaticStructureSchema = [3, n0, _RR,
   0,
-  [_des, _rF],
-  [() => ReplicationDestinationList, () => RepositoryFilterList], 1
+  [_des, _rF, _dR],
+  [() => ReplicationDestinationList, () => RepositoryFilterList, () => DeleteReplication$], 1
 ];
 export var Repository$: StaticStructureSchema = [3, n0, _Rep,
   0,
@@ -1790,13 +1799,13 @@ export var UpdateImageStorageClassResponse$: StaticStructureSchema = [3, n0, _UI
 ];
 export var UpdatePullThroughCacheRuleRequest$: StaticStructureSchema = [3, n0, _UPTCRR,
   0,
-  [_eRP, _rI, _cA, _cRA],
-  [0, 0, 0, 0], 1
+  [_eRP, _rI, _cA, _cRA, _uRA],
+  [0, 0, 0, 0, 0], 1
 ];
 export var UpdatePullThroughCacheRuleResponse$: StaticStructureSchema = [3, n0, _UPTCRRp,
   0,
-  [_eRP, _rI, _uA, _cA, _cRA, _uRP],
-  [0, 0, 4, 0, 0, 0]
+  [_eRP, _rI, _uA, _cA, _cRA, _uRA, _uRP],
+  [0, 0, 4, 0, 0, 0, 0]
 ];
 export var UpdateRepositoryCreationTemplateRequest$: StaticStructureSchema = [3, n0, _URCTR,
   0,
@@ -1825,8 +1834,8 @@ export var ValidatePullThroughCacheRuleRequest$: StaticStructureSchema = [3, n0,
 ];
 export var ValidatePullThroughCacheRuleResponse$: StaticStructureSchema = [3, n0, _VPTCRRa,
   0,
-  [_eRP, _rI, _uRU, _cA, _cRA, _uRP, _iV, _fa],
-  [0, 0, 0, 0, 0, 0, 2, 0]
+  [_eRP, _rI, _uRU, _cA, _cRA, _uRA, _uRP, _iV, _fa],
+  [0, 0, 0, 0, 0, 0, 0, 2, 0]
 ];
 export var VulnerablePackage$: StaticStructureSchema = [3, n0, _VP,
   0,
@@ -1991,7 +2000,7 @@ export var DeletePullThroughCacheRule$: StaticOperationSchema = [9, n0, _DPTCR,
 export var DeleteRegistryPolicy$: StaticOperationSchema = [9, n0, _DRP,
   0, () => DeleteRegistryPolicyRequest$, () => DeleteRegistryPolicyResponse$
 ];
-export var DeleteRepository$: StaticOperationSchema = [9, n0, _DR,
+export var DeleteRepository$: StaticOperationSchema = [9, n0, _DRe,
   0, () => DeleteRepositoryRequest$, () => DeleteRepositoryResponse$
 ];
 export var DeleteRepositoryCreationTemplate$: StaticOperationSchema = [9, n0, _DRCT,
@@ -2021,13 +2030,13 @@ export var DescribeImageSigningStatus$: StaticOperationSchema = [9, n0, _DISS,
 export var DescribePullThroughCacheRules$: StaticOperationSchema = [9, n0, _DPTCRe,
   0, () => DescribePullThroughCacheRulesRequest$, () => DescribePullThroughCacheRulesResponse$
 ];
-export var DescribeRegistry$: StaticOperationSchema = [9, n0, _DRe,
+export var DescribeRegistry$: StaticOperationSchema = [9, n0, _DRes,
   0, () => DescribeRegistryRequest$, () => DescribeRegistryResponse$
 ];
 export var DescribeReplicationBackfillResults$: StaticOperationSchema = [9, n0, _DRBR,
   0, () => DescribeReplicationBackfillResultsRequest$, () => DescribeReplicationBackfillResultsResponse$
 ];
-export var DescribeRepositories$: StaticOperationSchema = [9, n0, _DRes,
+export var DescribeRepositories$: StaticOperationSchema = [9, n0, _DResc,
   0, () => DescribeRepositoriesRequest$, () => DescribeRepositoriesResponse$
 ];
 export var DescribeRepositoryCreationTemplates$: StaticOperationSchema = [9, n0, _DRCTe,

@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { DescribeVpcsRequest, DescribeVpcsResult } from "../models/models_5";
+import type { DescribeVpcsRequest, DescribeVpcsResult } from "../models/models_6";
 import { DescribeVpcs$ } from "../schemas/schemas_0";
 
 /**
@@ -113,6 +113,8 @@ export interface DescribeVpcsCommandOutput extends DescribeVpcsResult, __Metadat
  * //           Lambda: "<VpcEncryptionControlExclusion>",
  * //           VpcLattice: "<VpcEncryptionControlExclusion>",
  * //           ElasticFileSystem: "<VpcEncryptionControlExclusion>",
+ * //           GlobalAccelerator: "<VpcEncryptionControlExclusion>",
+ * //           ApiGatewayV2: "<VpcEncryptionControlExclusion>",
  * //         },
  * //         Tags: [ // TagList
  * //           { // Tag
@@ -130,6 +132,13 @@ export interface DescribeVpcsCommandOutput extends DescribeVpcsResult, __Metadat
  * //       BlockPublicAccessStates: { // BlockPublicAccessStates
  * //         InternetGatewayBlockMode: "off" || "block-bidirectional" || "block-ingress",
  * //       },
+ * //       NetworkFirewallAssociations: [ // NetworkFirewallAssociationSet
+ * //         { // NetworkFirewallAssociation
+ * //           FirewallArn: "STRING_VALUE",
+ * //           FirewallOnboardingStatus: "pending" || "active" || "disabling",
+ * //           FirewallMode: "monitor" || "enforce",
+ * //         },
+ * //       ],
  * //       VpcId: "STRING_VALUE",
  * //       State: "pending" || "available" || "deleting",
  * //       CidrBlock: "STRING_VALUE",

@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { DescribeIpamPoolsRequest, DescribeIpamPoolsResult } from "../models/models_4";
+import type { DescribeIpamPoolsRequest, DescribeIpamPoolsResult } from "../models/models_5";
 import { DescribeIpamPools$ } from "../schemas/schemas_0";
 
 /**
@@ -85,7 +85,7 @@ export interface DescribeIpamPoolsCommandOutput extends DescribeIpamPoolsResult,
  * //           Value: "STRING_VALUE",
  * //         },
  * //       ],
- * //       AwsService: "ec2" || "global-services",
+ * //       AwsService: "ec2" || "global-services" || "virtual-edge-network",
  * //       PublicIpSource: "amazon" || "byoip",
  * //       SourceResource: { // IpamPoolSourceResource
  * //         ResourceId: "STRING_VALUE",

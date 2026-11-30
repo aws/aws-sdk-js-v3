@@ -5,7 +5,8 @@ import type { IntelligentTieringAccessTier, StorageClass } from "./enums";
 import { S3ServiceException as __BaseException } from "./S3ServiceException";
 
 /**
- * <p>The specified multipart upload does not exist.</p>
+ * <p>The specified multipart upload does not exist. The upload ID might be invalid, or the multipart
+ *       upload might have been aborted or completed.</p>
  * @public
  */
 export class NoSuchUpload extends __BaseException {
@@ -159,7 +160,8 @@ export class NoSuchKey extends __BaseException {
 }
 
 /**
- * <p>Object is archived and inaccessible until restored.</p>
+ * <p>Object is archived and inaccessible until restored. Use <code>GetObject</code> to retrieve once
+ *       restored.</p>
  *          <p>If the object you are retrieving is stored in the S3 Glacier Flexible Retrieval storage class, the
  *       S3 Glacier Deep Archive storage class, the S3 Intelligent-Tiering Archive Access tier, or the
  *       S3 Intelligent-Tiering Deep Archive Access tier, before you can retrieve the object you must first restore a copy
@@ -207,6 +209,28 @@ export class NoSuchAnnotation extends __BaseException {
       ...opts,
     });
     Object.setPrototypeOf(this, NoSuchAnnotation.prototype);
+  }
+}
+
+/**
+ * <p>The specified multipart upload part does not exist. Either the part has not been
+ *       uploaded, or the part number exceeds the number of parts in the completed object.</p>
+ * @public
+ */
+export class NoSuchPart extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.s3#NoSuchPart";
+  readonly name = "NoSuchPart" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<NoSuchPart, __BaseException>) {
+    super({
+      name: "NoSuchPart",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, NoSuchPart.prototype);
   }
 }
 

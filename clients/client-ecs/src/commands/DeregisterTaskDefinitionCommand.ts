@@ -201,8 +201,14 @@ export interface DeregisterTaskDefinitionCommandOutput extends DeregisterTaskDef
  * //         ],
  * //         resourceRequirements: [ // ResourceRequirements
  * //           { // ResourceRequirement
- * //             value: "STRING_VALUE", // required
+ * //             value: "STRING_VALUE",
  * //             type: "GPU" || "InferenceAccelerator" || "NeuronDevice", // required
+ * //             sharingStrategy: { // SharingStrategy Union: only one key present
+ * //               nvidiaMps: { // NvidiaMpsAllocation
+ * //                 memory: Number("int"), // required
+ * //                 maxComputePercent: Number("int"),
+ * //               },
+ * //             },
  * //           },
  * //         ],
  * //         firelensConfiguration: { // FirelensConfiguration
@@ -316,6 +322,10 @@ export interface DeregisterTaskDefinitionCommandOutput extends DeregisterTaskDef
  * //       sizeInGiB: Number("int"), // required
  * //     },
  * //     enableFaultInjection: true || false,
+ * //     trustedExecutionConfiguration: { // TrustedExecutionConfiguration
+ * //       isolationMode: "SHARED" || "ISOLATED_SANDBOX" || "CONFIDENTIAL_SANDBOX", // required
+ * //       attestationPolicy: "STRING_VALUE",
+ * //     },
  * //   },
  * // };
  *

@@ -569,6 +569,7 @@ import {
   PopulateIntermediateTableInput$,
   PopulateIntermediateTableOutput$,
   PopulationAnalysisConfiguration$,
+  PopulationAnalysisJobParameters$,
   PopulationAnalysisSqlParameters$,
   PreviewPrivacyImpact$,
   PreviewPrivacyImpactCommand,
@@ -638,6 +639,7 @@ import {
   ResourceStatus,
   ResourceType,
   ResultFormat,
+  RetryInfo$,
   S3Location$,
   ScalarFunctions,
   Schema$,
@@ -1298,6 +1300,7 @@ assert(typeof PopulateIdMappingTableOutput$ === "object");
 assert(typeof PopulateIntermediateTableInput$ === "object");
 assert(typeof PopulateIntermediateTableOutput$ === "object");
 assert(typeof PopulationAnalysisConfiguration$ === "object");
+assert(typeof PopulationAnalysisJobParameters$ === "object");
 assert(typeof PopulationAnalysisSqlParameters$ === "object");
 assert(typeof PreviewPrivacyImpactInput$ === "object");
 assert(typeof PreviewPrivacyImpactOutput$ === "object");
@@ -1352,6 +1355,7 @@ assert(typeof QueryComputePaymentConfig$ === "object");
 assert(typeof QueryConstraint$ === "object");
 assert(typeof QueryConstraintRequireOverlap$ === "object");
 assert(typeof ReceiverConfiguration$ === "object");
+assert(typeof RetryInfo$ === "object");
 assert(typeof S3Location$ === "object");
 assert(typeof Schema$ === "object");
 assert(typeof SchemaAnalysisRuleRequest$ === "object");

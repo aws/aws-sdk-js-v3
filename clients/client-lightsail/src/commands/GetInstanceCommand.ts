@@ -35,6 +35,7 @@ export interface GetInstanceCommandOutput extends GetInstanceResult, __MetadataB
  * const client = new LightsailClient(config);
  * const input = { // GetInstanceRequest
  *   instanceName: "STRING_VALUE", // required
+ *   includeHealthStatus: true || false,
  * };
  * const command = new GetInstanceCommand(input);
  * const response = await client.send(command);
@@ -48,7 +49,7 @@ export interface GetInstanceCommandOutput extends GetInstanceResult, __MetadataB
  * //       availabilityZone: "STRING_VALUE",
  * //       regionName: "us-east-1" || "us-east-2" || "us-west-1" || "us-west-2" || "eu-west-1" || "eu-west-2" || "eu-west-3" || "eu-central-1" || "eu-north-1" || "eu-south-2" || "ca-central-1" || "ap-east-1" || "ap-south-1" || "ap-southeast-1" || "ap-southeast-2" || "ap-northeast-1" || "ap-northeast-2" || "ap-southeast-3" || "ap-southeast-5" || "sa-east-1",
  * //     },
- * //     resourceType: "ContainerService" || "Instance" || "StaticIp" || "KeyPair" || "InstanceSnapshot" || "Domain" || "PeeredVpc" || "LoadBalancer" || "LoadBalancerTlsCertificate" || "Disk" || "DiskSnapshot" || "RelationalDatabase" || "RelationalDatabaseSnapshot" || "ExportSnapshotRecord" || "CloudFormationStackRecord" || "Alarm" || "ContactMethod" || "Distribution" || "Certificate" || "Bucket",
+ * //     resourceType: "ContainerService" || "Instance" || "StaticIp" || "KeyPair" || "InstanceSnapshot" || "Domain" || "PeeredVpc" || "LoadBalancer" || "LoadBalancerTlsCertificate" || "Disk" || "DiskSnapshot" || "RelationalDatabase" || "RelationalDatabaseSnapshot" || "ExportSnapshotRecord" || "CloudFormationStackRecord" || "Alarm" || "ContactMethod" || "Distribution" || "Certificate" || "Bucket" || "Subdomain",
  * //     tags: [ // TagList
  * //       { // Tag
  * //         key: "STRING_VALUE",
@@ -87,7 +88,7 @@ export interface GetInstanceCommandOutput extends GetInstanceResult, __MetadataB
  * //             availabilityZone: "STRING_VALUE",
  * //             regionName: "us-east-1" || "us-east-2" || "us-west-1" || "us-west-2" || "eu-west-1" || "eu-west-2" || "eu-west-3" || "eu-central-1" || "eu-north-1" || "eu-south-2" || "ca-central-1" || "ap-east-1" || "ap-south-1" || "ap-southeast-1" || "ap-southeast-2" || "ap-northeast-1" || "ap-northeast-2" || "ap-southeast-3" || "ap-southeast-5" || "sa-east-1",
  * //           },
- * //           resourceType: "ContainerService" || "Instance" || "StaticIp" || "KeyPair" || "InstanceSnapshot" || "Domain" || "PeeredVpc" || "LoadBalancer" || "LoadBalancerTlsCertificate" || "Disk" || "DiskSnapshot" || "RelationalDatabase" || "RelationalDatabaseSnapshot" || "ExportSnapshotRecord" || "CloudFormationStackRecord" || "Alarm" || "ContactMethod" || "Distribution" || "Certificate" || "Bucket",
+ * //           resourceType: "ContainerService" || "Instance" || "StaticIp" || "KeyPair" || "InstanceSnapshot" || "Domain" || "PeeredVpc" || "LoadBalancer" || "LoadBalancerTlsCertificate" || "Disk" || "DiskSnapshot" || "RelationalDatabase" || "RelationalDatabaseSnapshot" || "ExportSnapshotRecord" || "CloudFormationStackRecord" || "Alarm" || "ContactMethod" || "Distribution" || "Certificate" || "Bucket" || "Subdomain",
  * //           tags: [
  * //             {
  * //               key: "STRING_VALUE",
@@ -155,6 +156,26 @@ export interface GetInstanceCommandOutput extends GetInstanceResult, __MetadataB
  * //       httpEndpoint: "disabled" || "enabled",
  * //       httpPutResponseHopLimit: Number("int"),
  * //       httpProtocolIpv6: "disabled" || "enabled",
+ * //     },
+ * //     instanceStatus: { // InstanceHealthStatus
+ * //       status: "ok" || "impaired" || "initializing" || "insufficient-data" || "not-applicable",
+ * //       details: [ // InstanceHealthStatusDetailList
+ * //         { // InstanceHealthStatusDetail
+ * //           name: "reachability",
+ * //           status: "passed" || "failed" || "insufficient-data" || "initializing",
+ * //           impairedSince: new Date("TIMESTAMP"),
+ * //         },
+ * //       ],
+ * //     },
+ * //     systemStatus: {
+ * //       status: "ok" || "impaired" || "initializing" || "insufficient-data" || "not-applicable",
+ * //       details: [
+ * //         {
+ * //           name: "reachability",
+ * //           status: "passed" || "failed" || "insufficient-data" || "initializing",
+ * //           impairedSince: new Date("TIMESTAMP"),
+ * //         },
+ * //       ],
  * //     },
  * //   },
  * // };

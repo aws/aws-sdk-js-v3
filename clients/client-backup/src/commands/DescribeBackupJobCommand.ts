@@ -45,7 +45,7 @@ export interface DescribeBackupJobCommandOutput extends DescribeBackupJobOutput,
  * //     MoveToColdStorageAfterDays: Number("long"),
  * //     DeleteAfterDays: Number("long"),
  * //     OptInToArchiveForSupportedResources: true || false,
- * //     DeleteAfterEvent: "DELETE_AFTER_COPY",
+ * //     DeleteAfterEvent: "DELETE_AFTER_COPY" || "DELETE_AFTER_NEXT_BACKUP",
  * //   },
  * //   BackupVaultArn: "STRING_VALUE",
  * //   VaultType: "STRING_VALUE",
@@ -88,6 +88,7 @@ export interface DescribeBackupJobCommandOutput extends DescribeBackupJobOutput,
  * //   ResourceName: "STRING_VALUE",
  * //   InitiationDate: new Date("TIMESTAMP"),
  * //   MessageCategory: "STRING_VALUE",
+ * //   JobStatusCode: "STRING_VALUE",
  * // };
  *
  * ```

@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { DescribeEndpointConfigInput, DescribeEndpointConfigOutput } from "../models/models_2";
+import type { DescribeEndpointConfigInput, DescribeEndpointConfigOutput } from "../models/models_3";
 import { DescribeEndpointConfig$ } from "../schemas/schemas_0";
 
 /**
@@ -80,7 +80,7 @@ export interface DescribeEndpointConfigCommandOutput extends DescribeEndpointCon
  * //         },
  * //       },
  * //       RoutingConfig: { // ProductionVariantRoutingConfig
- * //         RoutingStrategy: "LEAST_OUTSTANDING_REQUESTS" || "RANDOM" || "PREFIX_AWARE", // required
+ * //         RoutingStrategy: "LEAST_OUTSTANDING_REQUESTS" || "RANDOM" || "PREFIX_AWARE" || "KV_AWARE", // required
  * //         PrefixAwareRoutingConfig: { // PrefixAwareRoutingConfig
  * //           PrefixLength: Number("int"),
  * //           ConcurrencyThreshold: Number("int"),
@@ -91,6 +91,13 @@ export interface DescribeEndpointConfigCommandOutput extends DescribeEndpointCon
  * //         CapacityReservationPreference: "capacity-reservations-only",
  * //         MlReservationArn: "STRING_VALUE",
  * //       },
+ * //       AcceleratorPartitionLayouts: [ // AcceleratorPartitionLayouts
+ * //         { // AcceleratorPartitionLayout
+ * //           AcceleratorPartitionTypes: [ // AcceleratorPartitionTypeList
+ * //             "STRING_VALUE",
+ * //           ],
+ * //         },
+ * //       ],
  * //     },
  * //   ],
  * //   DataCaptureConfig: { // DataCaptureConfig
@@ -209,7 +216,7 @@ export interface DescribeEndpointConfigCommandOutput extends DescribeEndpointCon
  * //         },
  * //       },
  * //       RoutingConfig: {
- * //         RoutingStrategy: "LEAST_OUTSTANDING_REQUESTS" || "RANDOM" || "PREFIX_AWARE", // required
+ * //         RoutingStrategy: "LEAST_OUTSTANDING_REQUESTS" || "RANDOM" || "PREFIX_AWARE" || "KV_AWARE", // required
  * //         PrefixAwareRoutingConfig: {
  * //           PrefixLength: Number("int"),
  * //           ConcurrencyThreshold: Number("int"),
@@ -220,6 +227,13 @@ export interface DescribeEndpointConfigCommandOutput extends DescribeEndpointCon
  * //         CapacityReservationPreference: "capacity-reservations-only",
  * //         MlReservationArn: "STRING_VALUE",
  * //       },
+ * //       AcceleratorPartitionLayouts: [
+ * //         {
+ * //           AcceleratorPartitionTypes: [
+ * //             "STRING_VALUE",
+ * //           ],
+ * //         },
+ * //       ],
  * //     },
  * //   ],
  * //   ExecutionRoleArn: "STRING_VALUE",
@@ -236,6 +250,16 @@ export interface DescribeEndpointConfigCommandOutput extends DescribeEndpointCon
  * //     EnableEnhancedMetrics: true || false,
  * //     EnableDetailedObservability: true || false,
  * //     MetricPublishFrequencyInSeconds: 10 || 30 || 60 || 120 || 180 || 240 || 300,
+ * //   },
+ * //   TracingConfig: { // TracingConfig
+ * //     EnableTracing: true || false, // required
+ * //     InitialSamplingPercentage: Number("int"), // required
+ * //     LargePayloadDeliveryS3Uri: "STRING_VALUE",
+ * //     KmsKeyId: "STRING_VALUE",
+ * //   },
+ * //   CrossRegionTrafficConfig: { // CrossRegionTrafficConfig
+ * //     MaxInvocationsPerSecondPerInstance: Number("int"), // required
+ * //     MaxCrossRegionPercentPerEndpoint: Number("int"), // required
  * //   },
  * // };
  *

@@ -5,7 +5,7 @@ import { _ep0, _mw0, command } from "../commandBuilder";
 import type {
   CreatePaymentCredentialProviderRequest,
   CreatePaymentCredentialProviderResponse,
-} from "../models/models_1";
+} from "../models/models_2";
 import { CreatePaymentCredentialProvider$ } from "../schemas/schemas_0";
 
 /**
@@ -37,7 +37,7 @@ export interface CreatePaymentCredentialProviderCommandOutput extends CreatePaym
  * const client = new BedrockAgentCoreControlClient(config);
  * const input = { // CreatePaymentCredentialProviderRequest
  *   name: "STRING_VALUE", // required
- *   credentialProviderVendor: "CoinbaseCDP" || "StripePrivy", // required
+ *   credentialProviderVendor: "CoinbaseCDP" || "StripePrivy" || "Stripe" || "PayPal" || "AmazonPay", // required
  *   providerConfigurationInput: { // PaymentProviderConfigurationInput Union: only one key present
  *     coinbaseCdpConfiguration: { // CoinbaseCdpConfigurationInput
  *       apiKeyId: "STRING_VALUE", // required
@@ -70,6 +70,31 @@ export interface CreatePaymentCredentialProviderCommandOutput extends CreatePaym
  *       },
  *       authorizationId: "STRING_VALUE", // required
  *     },
+ *     stripeConfiguration: { // StripeConfigurationInput
+ *       restrictedKey: "STRING_VALUE",
+ *       restrictedKeySource: "MANAGED" || "EXTERNAL",
+ *       restrictedKeyConfig: {
+ *         secretId: "STRING_VALUE", // required
+ *         jsonKey: "STRING_VALUE", // required
+ *       },
+ *       publishableKey: "STRING_VALUE",
+ *     },
+ *     payPalConfiguration: { // PayPalConfigurationInput
+ *       clientId: "STRING_VALUE", // required
+ *       clientSecret: "STRING_VALUE",
+ *       clientSecretSource: "MANAGED" || "EXTERNAL",
+ *       clientSecretConfig: "<SecretReference>",
+ *       environment: "LIVE" || "SANDBOX", // required
+ *     },
+ *     amazonPayConfiguration: { // AmazonPayConfigurationInput
+ *       merchantId: "STRING_VALUE", // required
+ *       storeId: "STRING_VALUE", // required
+ *       authorizationToken: "STRING_VALUE",
+ *       authorizationTokenSource: "MANAGED" || "EXTERNAL",
+ *       authorizationTokenConfig: "<SecretReference>",
+ *       environment: "LIVE" || "SANDBOX", // required
+ *       amazonPayRegion: "NA" || "EU", // required
+ *     },
  *   },
  *   tags: { // TagsMap
  *     "<keys>": "STRING_VALUE",
@@ -79,7 +104,7 @@ export interface CreatePaymentCredentialProviderCommandOutput extends CreatePaym
  * const response = await client.send(command);
  * // { // CreatePaymentCredentialProviderResponse
  * //   name: "STRING_VALUE", // required
- * //   credentialProviderVendor: "CoinbaseCDP" || "StripePrivy", // required
+ * //   credentialProviderVendor: "CoinbaseCDP" || "StripePrivy" || "Stripe" || "PayPal" || "AmazonPay", // required
  * //   credentialProviderArn: "STRING_VALUE", // required
  * //   providerConfigurationOutput: { // PaymentProviderConfigurationOutput Union: only one key present
  * //     coinbaseCdpConfiguration: { // CoinbaseCdpConfigurationOutput
@@ -108,6 +133,31 @@ export interface CreatePaymentCredentialProviderCommandOutput extends CreatePaym
  * //       authorizationPrivateKeyJsonKey: "STRING_VALUE",
  * //       authorizationPrivateKeySource: "MANAGED" || "EXTERNAL",
  * //       authorizationId: "STRING_VALUE", // required
+ * //     },
+ * //     stripeConfiguration: { // StripeConfigurationOutput
+ * //       restrictedKeyArn: {
+ * //         secretArn: "STRING_VALUE", // required
+ * //       },
+ * //       restrictedKeyJsonKey: "STRING_VALUE",
+ * //       restrictedKeySource: "MANAGED" || "EXTERNAL",
+ * //       connectedAccountId: "STRING_VALUE",
+ * //       publishableKey: "STRING_VALUE",
+ * //     },
+ * //     payPalConfiguration: { // PayPalConfigurationOutput
+ * //       clientId: "STRING_VALUE", // required
+ * //       clientSecretArn: "<Secret>", // required
+ * //       clientSecretJsonKey: "STRING_VALUE",
+ * //       clientSecretSource: "MANAGED" || "EXTERNAL",
+ * //       environment: "LIVE" || "SANDBOX", // required
+ * //     },
+ * //     amazonPayConfiguration: { // AmazonPayConfigurationOutput
+ * //       merchantId: "STRING_VALUE", // required
+ * //       storeId: "STRING_VALUE", // required
+ * //       authorizationTokenArn: "<Secret>", // required
+ * //       authorizationTokenJsonKey: "STRING_VALUE",
+ * //       authorizationTokenSource: "MANAGED" || "EXTERNAL",
+ * //       environment: "LIVE" || "SANDBOX", // required
+ * //       amazonPayRegion: "NA" || "EU",
  * //     },
  * //   },
  * // };

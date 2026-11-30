@@ -262,6 +262,19 @@ export type ClusterInstanceType = (typeof ClusterInstanceType)[keyof typeof Clus
  * @public
  * @enum
  */
+export const AccessControlStatus = {
+  DISABLED: "DISABLED",
+  ENABLED: "ENABLED",
+} as const;
+/**
+ * @public
+ */
+export type AccessControlStatus = (typeof AccessControlStatus)[keyof typeof AccessControlStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const AccountDefaultStatus = {
   DISABLED: "DISABLED",
   ENABLED: "ENABLED",
@@ -328,6 +341,54 @@ export const AssociationEdgeType = {
  * @public
  */
 export type AssociationEdgeType = (typeof AssociationEdgeType)[keyof typeof AssociationEdgeType];
+
+/**
+ * @public
+ * @enum
+ */
+export const LeaderboardCandidateProducer = {
+  /**
+   * <p>The result was produced by a source other than MLflow.</p>
+   */
+  EXTERNAL: "EXTERNAL",
+  /**
+   * <p>The result was produced by MLflow.</p>
+   */
+  MLFLOW: "MLFLOW",
+} as const;
+/**
+ * @public
+ */
+export type LeaderboardCandidateProducer =
+  (typeof LeaderboardCandidateProducer)[keyof typeof LeaderboardCandidateProducer];
+
+/**
+ * @public
+ * @enum
+ */
+export const GlobalInferenceGatewayMemberStatus = {
+  /**
+   * <p>The in-cluster inference gateway is added and receives requests.</p>
+   */
+  ACTIVE: "ACTIVE",
+  /**
+   * <p>The in-cluster inference gateway is being added and doesn't receive requests yet.</p>
+   */
+  ADDING: "ADDING",
+  /**
+   * <p>Adding or removing the in-cluster inference gateway failed. For details, see <code>FailureReason</code>. After you fix the cause, remove the in-cluster inference gateway and add it again.</p>
+   */
+  FAILED: "FAILED",
+  /**
+   * <p>The in-cluster inference gateway is being removed.</p>
+   */
+  REMOVING: "REMOVING",
+} as const;
+/**
+ * @public
+ */
+export type GlobalInferenceGatewayMemberStatus =
+  (typeof GlobalInferenceGatewayMemberStatus)[keyof typeof GlobalInferenceGatewayMemberStatus];
 
 /**
  * @public
@@ -2192,7 +2253,9 @@ export type BatchAddClusterNodesErrorCode =
  * @enum
  */
 export const ClusterInstanceStatus = {
+  ATTACH_IN_PROGRESS: "AttachInProgress",
   DEEP_HEALTH_CHECK_IN_PROGRESS: "DeepHealthCheckInProgress",
+  DETACH_IN_PROGRESS: "DetachInProgress",
   FAILURE: "Failure",
   NOT_FOUND: "NotFound",
   PENDING: "Pending",
@@ -2407,6 +2470,90 @@ export type CapacityReservationType = (typeof CapacityReservationType)[keyof typ
  * @public
  * @enum
  */
+export const CapacityReservationStatus = {
+  ACTIVE: "Active",
+  EXPIRED: "Expired",
+  SCHEDULED: "Scheduled",
+} as const;
+/**
+ * @public
+ */
+export type CapacityReservationStatus = (typeof CapacityReservationStatus)[keyof typeof CapacityReservationStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const CapacityReservationEndpointSharing = {
+  MULTIPLE_ENDPOINTS: "MultipleEndpoints",
+  SINGLE_ENDPOINT: "SingleEndpoint",
+} as const;
+/**
+ * @public
+ */
+export type CapacityReservationEndpointSharing =
+  (typeof CapacityReservationEndpointSharing)[keyof typeof CapacityReservationEndpointSharing];
+
+/**
+ * @public
+ * @enum
+ */
+export const CapacityReservationMatchCriteria = {
+  OPEN: "Open",
+  TARGETED: "Targeted",
+} as const;
+/**
+ * @public
+ */
+export type CapacityReservationMatchCriteria =
+  (typeof CapacityReservationMatchCriteria)[keyof typeof CapacityReservationMatchCriteria];
+
+/**
+ * @public
+ * @enum
+ */
+export const CapacityReservationOptInStatus = {
+  ACTIVE: "Active",
+  INACTIVE: "Inactive",
+  PENDING: "Pending",
+} as const;
+/**
+ * @public
+ */
+export type CapacityReservationOptInStatus =
+  (typeof CapacityReservationOptInStatus)[keyof typeof CapacityReservationOptInStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const CapacityReservationFilterName = {
+  STATUS: "Status",
+} as const;
+/**
+ * @public
+ */
+export type CapacityReservationFilterName =
+  (typeof CapacityReservationFilterName)[keyof typeof CapacityReservationFilterName];
+
+/**
+ * @public
+ * @enum
+ */
+export const CapacityReservationResourceType = {
+  ENDPOINTS: "Endpoints",
+  HYPERPOD_CLUSTERS: "HyperPodClusters",
+} as const;
+/**
+ * @public
+ */
+export type CapacityReservationResourceType =
+  (typeof CapacityReservationResourceType)[keyof typeof CapacityReservationResourceType];
+
+/**
+ * @public
+ * @enum
+ */
 export const CapacityReservationPreference = {
   CAPACITY_RESERVATIONS_ONLY: "capacity-reservations-only",
 } as const;
@@ -2572,7 +2719,21 @@ export type CleanupFailureErrorCode = (typeof CleanupFailureErrorCode)[keyof typ
  * @public
  * @enum
  */
+export const ClusterOnDrainTimeout = {
+  FORCE: "Force",
+  SKIP: "Skip",
+} as const;
+/**
+ * @public
+ */
+export type ClusterOnDrainTimeout = (typeof ClusterOnDrainTimeout)[keyof typeof ClusterOnDrainTimeout];
+
+/**
+ * @public
+ * @enum
+ */
 export const ClusterPatchingStrategy = {
+  DRAIN_FIRST: "DrainFirst",
   WHEN_ALL_IDLE: "WhenAllIdle",
   WHEN_IDLE: "WhenIdle",
 } as const;
@@ -2821,6 +2982,7 @@ export type ClusterSlurmNodeType = (typeof ClusterSlurmNodeType)[keyof typeof Cl
 export const SoftwareUpdateStatus = {
   FAILED: "Failed",
   IN_PROGRESS: "InProgress",
+  PARTIALLY_SUCCEEDED: "PartiallySucceeded",
   PENDING: "Pending",
   ROLLBACK_COMPLETE: "RollbackComplete",
   ROLLBACK_IN_PROGRESS: "RollbackInProgress",
@@ -2874,6 +3036,45 @@ export const ClusterNodeRecovery = {
  * @public
  */
 export type ClusterNodeRecovery = (typeof ClusterNodeRecovery)[keyof typeof ClusterNodeRecovery];
+
+/**
+ * @public
+ * @enum
+ */
+export const ClusterOperationStatus = {
+  DONE: "Done",
+  IN_PROGRESS: "InProgress",
+  SUPERSEDED: "Superseded",
+} as const;
+/**
+ * @public
+ */
+export type ClusterOperationStatus = (typeof ClusterOperationStatus)[keyof typeof ClusterOperationStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const ClusterOperationSortBy = {
+  CREATION_TIME: "CreationTime",
+} as const;
+/**
+ * @public
+ */
+export type ClusterOperationSortBy = (typeof ClusterOperationSortBy)[keyof typeof ClusterOperationSortBy];
+
+/**
+ * @public
+ * @enum
+ */
+export const ClusterOperationType = {
+  DHC: "DeepHealthCheck",
+  SCALING: "Scaling",
+} as const;
+/**
+ * @public
+ */
+export type ClusterOperationType = (typeof ClusterOperationType)[keyof typeof ClusterOperationType];
 
 /**
  * @public
@@ -3631,6 +3832,7 @@ export const MlTools = {
   LAKERA_GUARD: "LakeraGuard",
   MODELS: "Models",
   MODEL_EVALUATION: "ModelEvaluation",
+  OPTIMIZER: "Optimizer",
   PERFORMANCE_EVALUATION: "PerformanceEvaluation",
   PIPELINES: "Pipelines",
   PROJECTS: "Projects",
@@ -3802,6 +4004,7 @@ export type ManagedInstanceScalingStatus =
  * @enum
  */
 export const RoutingStrategy = {
+  KV_AWARE: "KV_AWARE",
   LEAST_OUTSTANDING_REQUESTS: "LEAST_OUTSTANDING_REQUESTS",
   PREFIX_AWARE: "PREFIX_AWARE",
   RANDOM: "RANDOM",
@@ -3881,6 +4084,38 @@ export const ThroughputMode = {
  * @public
  */
 export type ThroughputMode = (typeof ThroughputMode)[keyof typeof ThroughputMode];
+
+/**
+ * @public
+ * @enum
+ */
+export const GlobalInferenceGatewayStatus = {
+  /**
+   * <p>The global inference gateway is serving requests, and no operation is in progress.</p>
+   */
+  ACTIVE: "ACTIVE",
+  /**
+   * <p>The global inference gateway is being created. Don't send inference requests to it yet.</p>
+   */
+  CREATING: "CREATING",
+  /**
+   * <p>The global inference gateway is being deleted.</p>
+   */
+  DELETING: "DELETING",
+  /**
+   * <p>The global inference gateway failed. For details, see <code>FailureReason</code>.</p>
+   */
+  FAILED: "FAILED",
+  /**
+   * <p>An update, add, or remove operation is in progress. The global inference gateway continues to serve requests.</p>
+   */
+  UPDATING: "UPDATING",
+} as const;
+/**
+ * @public
+ */
+export type GlobalInferenceGatewayStatus =
+  (typeof GlobalInferenceGatewayStatus)[keyof typeof GlobalInferenceGatewayStatus];
 
 /**
  * @public
@@ -4092,14 +4327,77 @@ export type FlatInvocations = (typeof FlatInvocations)[keyof typeof FlatInvocati
  * @public
  * @enum
  */
+export const RoutingStatus = {
+  /**
+   * <p>The destination is serving, and the inference router can send it requests.</p>
+   */
+  ROUTABLE: "Routable",
+  /**
+   * <p>SageMaker AI couldn't check the destination. The destination might be serving.</p>
+   */
+  UNKNOWN: "Unknown",
+  /**
+   * <p>The destination can't serve requests now, or it doesn't exist in your account.</p>
+   */
+  UNROUTABLE: "Unroutable",
+} as const;
+/**
+ * @public
+ */
+export type RoutingStatus = (typeof RoutingStatus)[keyof typeof RoutingStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const InferenceRouterRoutingPreference = {
+  /**
+   * <p>Prefer destinations by instance type first and by Region second. Supported only for asynchronous routing targets.</p>
+   */
+  INSTANCE_POOL_ORDER: "InstancePoolOrder",
+  /**
+   * <p>Use destinations in the inference router's own Region first. When the request leaves the Region, the router spreads it across healthy destinations in other Regions.</p>
+   */
+  LOCAL_REGION_FIRST: "LocalRegionFirst",
+} as const;
+/**
+ * @public
+ */
+export type InferenceRouterRoutingPreference =
+  (typeof InferenceRouterRoutingPreference)[keyof typeof InferenceRouterRoutingPreference];
+
+/**
+ * @public
+ * @enum
+ */
 export const JobCategory = {
   AGENT_RFT: "AgentRFT",
   AGENT_RFT_EVALUATION: "AgentRFTEvaluation",
+  DATA_QUALITY_EVALUATION: "DataQualityEvaluation",
+  DATA_TRANSFORMATION: "DataTransformation",
+  GAP_ANALYSIS: "GapAnalysis",
+  GEN_AI_EVALUATION: "GenAIEvaluation",
+  SYNTHETIC_DATA_GENERATION: "SyntheticDataGeneration",
 } as const;
 /**
  * @public
  */
 export type JobCategory = (typeof JobCategory)[keyof typeof JobCategory];
+
+/**
+ * @public
+ * @enum
+ */
+export const LeaderboardType = {
+  /**
+   * <p>A leaderboard that ranks your own models. Each candidate has a <code>CustomerModelConfig</code>.</p>
+   */
+  CUSTOMER_MODEL: "CUSTOMER_MODEL",
+} as const;
+/**
+ * @public
+ */
+export type LeaderboardType = (typeof LeaderboardType)[keyof typeof LeaderboardType];
 
 /**
  * @public
@@ -4895,6 +5193,44 @@ export type StageStatus = (typeof StageStatus)[keyof typeof StageStatus];
  * @public
  * @enum
  */
+export const ExtensionStatus = {
+  ACTIVE: "Active",
+  CREATE_FAILED: "CreateFailed",
+  CREATING: "Creating",
+  DEGRADED: "Degraded",
+  DELETE_FAILED: "DeleteFailed",
+  DELETING: "Deleting",
+  UPDATE_FAILED: "UpdateFailed",
+  UPDATING: "Updating",
+} as const;
+/**
+ * @public
+ */
+export type ExtensionStatus = (typeof ExtensionStatus)[keyof typeof ExtensionStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const ExtensionHealthIssueCode = {
+  ACCESS_DENIED: "AccessDenied",
+  CONFIGURATION_CONFLICT: "ConfigurationConflict",
+  DEPENDENCY_UNREACHABLE: "DependencyUnreachable",
+  EXTENSION_UNHEALTHY: "ExtensionUnhealthy",
+  INTERNAL_FAILURE: "InternalFailure",
+  INVALID_CONFIGURATION: "InvalidConfiguration",
+  OTHER: "Other",
+  RESOURCE_NOT_FOUND: "ResourceNotFound",
+} as const;
+/**
+ * @public
+ */
+export type ExtensionHealthIssueCode = (typeof ExtensionHealthIssueCode)[keyof typeof ExtensionHealthIssueCode];
+
+/**
+ * @public
+ * @enum
+ */
 export const SchedulerConfigComponent = {
   FAIR_SHARE: "FairShare",
   IDLE_RESOURCE_SHARING: "IdleResourceSharing",
@@ -5269,6 +5605,37 @@ export type RecommendationJobStatus = (typeof RecommendationJobStatus)[keyof typ
  * @public
  * @enum
  */
+export const InferenceRouterStatus = {
+  /**
+   * <p>The inference router is being created.</p>
+   */
+  CREATING: "Creating",
+  /**
+   * <p>The inference router is being deleted.</p>
+   */
+  DELETING: "Deleting",
+  /**
+   * <p>The inference router's latest change couldn't be applied. For the reason, see <code>StatusReason</code>.</p>
+   */
+  FAILED: "Failed",
+  /**
+   * <p>The inference router's latest change has been applied, and the router is ready.</p>
+   */
+  IN_SERVICE: "InService",
+  /**
+   * <p>An update to the inference router is being applied.</p>
+   */
+  UPDATING: "Updating",
+} as const;
+/**
+ * @public
+ */
+export type InferenceRouterStatus = (typeof InferenceRouterStatus)[keyof typeof InferenceRouterStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const JobStatus = {
   COMPLETED: "Completed",
   DELETE_FAILED: "DeleteFailed",
@@ -5293,16 +5660,24 @@ export const JobSecondaryStatus = {
   DELETING: "Deleting",
   DOWNLOADING: "Downloading",
   EVALUATING: "Evaluating",
+  EXECUTING: "Executing",
   FAILED: "Failed",
+  FINALIZING: "Finalizing",
+  GENERATING: "Generating",
   INTERRUPTED: "Interrupted",
   MAX_RUNTIME_EXCEEDED: "MaxRuntimeExceeded",
+  PARTIAL_GENERATION: "PartialGeneration",
   PENDING: "Pending",
+  PREPARING: "Preparing",
+  PUBLISHING: "Publishing",
   RESTARTING: "Restarting",
   STARTING: "Starting",
   STOPPED: "Stopped",
   STOPPING: "Stopping",
   TRAINING: "Training",
+  TRANSFORMING: "Transforming",
   UPLOADING: "Uploading",
+  VALIDATING: "Validating",
 } as const;
 /**
  * @public
@@ -5649,6 +6024,25 @@ export const ProjectStatus = {
  * @public
  */
 export type ProjectStatus = (typeof ProjectStatus)[keyof typeof ProjectStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const ProjectType = {
+  /**
+   * <p>A project that provisions resources from an Amazon Web Services Service Catalog product or from template providers.</p>
+   */
+  CLASSIC: "CLASSIC",
+  /**
+   * <p>A project that SageMaker sets up with an Amazon Web Services CodeCommit repository and a leaderboard.</p>
+   */
+  STANDARD: "STANDARD",
+} as const;
+/**
+ * @public
+ */
+export type ProjectType = (typeof ProjectType)[keyof typeof ProjectType];
 
 /**
  * @public
@@ -6015,6 +6409,125 @@ export type ForEachStatus = (typeof ForEachStatus)[keyof typeof ForEachStatus];
  * @public
  * @enum
  */
+export const ModelMonitorConfigStatus = {
+  /**
+   * <p>The configuration is enabled and runs on its schedule.</p>
+   */
+  ACTIVE: "Active",
+  /**
+   * <p>The configuration is being created.</p>
+   */
+  CREATING: "Creating",
+  /**
+   * <p>The configuration couldn't be deleted. For details, see <code>StatusReason</code>.</p>
+   */
+  DELETE_FAILED: "DeleteFailed",
+  /**
+   * <p>The configuration is being deleted.</p>
+   */
+  DELETING: "Deleting",
+  /**
+   * <p>The configuration failed. For details, see <code>StatusReason</code>.</p>
+   */
+  FAILED: "Failed",
+  /**
+   * <p>The configuration is paused. Its schedule is kept, but the configuration doesn't run.</p>
+   */
+  INACTIVE: "Inactive",
+  /**
+   * <p>The configuration is being updated.</p>
+   */
+  UPDATING: "Updating",
+} as const;
+/**
+ * @public
+ */
+export type ModelMonitorConfigStatus = (typeof ModelMonitorConfigStatus)[keyof typeof ModelMonitorConfigStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const ModelMonitorExecutionReasonCode = {
+  /**
+   * <p>Every sampled trace reached a scorer, but every scorer abstained, so there's no gradeable score.</p>
+   */
+  ALL_UNEVALUABLE: "AllUnevaluable",
+  /**
+   * <p>Most of the records in the window couldn't be parsed, so too few usable spans remained to score.</p>
+   */
+  MOSTLY_UNPARSABLE: "MostlyUnparsable",
+  /**
+   * <p>No traces were found in the window.</p>
+   */
+  NO_TRAFFIC: "NoTraffic",
+  /**
+   * <p>The records were parsed, but they produced no usable span content for the window.</p>
+   */
+  NO_USABLE_SPANS: "NoUsableSpans",
+  /**
+   * <p>Complete traces were available, but sampling excluded all of them for the window.</p>
+   */
+  SAMPLING_EXCLUDED_ALL: "SamplingExcludedAll",
+  /**
+   * <p>Spans were received, but none had a trace ID, so none could be grouped into a trace.</p>
+   */
+  SPANS_MISSING_TRACE_ID: "SpansMissingTraceId",
+  /**
+   * <p>Traces were assembled, but none had a captured response, so none could be sampled.</p>
+   */
+  TRACES_INCOMPLETE: "TracesIncomplete",
+  /**
+   * <p>None of the records in the window could be parsed in the configured trace format.</p>
+   */
+  TRACE_FORMAT_NOT_SUPPORTED: "TraceFormatNotSupported",
+} as const;
+/**
+ * @public
+ */
+export type ModelMonitorExecutionReasonCode =
+  (typeof ModelMonitorExecutionReasonCode)[keyof typeof ModelMonitorExecutionReasonCode];
+
+/**
+ * @public
+ * @enum
+ */
+export const ModelMonitorExecutionStatus = {
+  /**
+   * <p>The execution completed.</p>
+   */
+  COMPLETED: "Completed",
+  /**
+   * <p>The execution failed.</p>
+   */
+  FAILED: "Failed",
+  /**
+   * <p>The execution is in progress.</p>
+   */
+  IN_PROGRESS: "InProgress",
+  /**
+   * <p>The execution is pending.</p>
+   */
+  PENDING: "Pending",
+  /**
+   * <p>The execution stopped.</p>
+   */
+  STOPPED: "Stopped",
+  /**
+   * <p>The execution is stopping.</p>
+   */
+  STOPPING: "Stopping",
+} as const;
+/**
+ * @public
+ */
+export type ModelMonitorExecutionStatus =
+  (typeof ModelMonitorExecutionStatus)[keyof typeof ModelMonitorExecutionStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const SagemakerServicecatalogStatus = {
   DISABLED: "Disabled",
   ENABLED: "Enabled",
@@ -6055,6 +6568,42 @@ export const ResourceType = {
  * @public
  */
 export type ResourceType = (typeof ResourceType)[keyof typeof ResourceType];
+
+/**
+ * @public
+ * @enum
+ */
+export const GlobalInferenceGatewayFilterName = {
+  /**
+   * <p>Filter by the status of the global inference gateway.</p>
+   */
+  STATUS: "Status",
+} as const;
+/**
+ * @public
+ */
+export type GlobalInferenceGatewayFilterName =
+  (typeof GlobalInferenceGatewayFilterName)[keyof typeof GlobalInferenceGatewayFilterName];
+
+/**
+ * @public
+ * @enum
+ */
+export const GlobalInferenceGatewayMemberFilterName = {
+  /**
+   * <p>Filter by the Amazon Resource Name (ARN) of the SageMaker HyperPod cluster.</p>
+   */
+  CLUSTER_ARN: "ClusterArn",
+  /**
+   * <p>Filter by the status of the in-cluster inference gateway.</p>
+   */
+  STATUS: "Status",
+} as const;
+/**
+ * @public
+ */
+export type GlobalInferenceGatewayMemberFilterName =
+  (typeof GlobalInferenceGatewayMemberFilterName)[keyof typeof GlobalInferenceGatewayMemberFilterName];
 
 /**
  * @public
@@ -6193,6 +6742,44 @@ export const RecommendationStepType = {
  * @public
  */
 export type RecommendationStepType = (typeof RecommendationStepType)[keyof typeof RecommendationStepType];
+
+/**
+ * @public
+ * @enum
+ */
+export const LeaderboardSortBy = {
+  /**
+   * <p>Sort by when the candidate was added to the leaderboard.</p>
+   */
+  CREATION_TIME: "CREATION_TIME",
+  /**
+   * <p>Sort by the value of the metric in <code>SortMetric</code> from each candidate's most recent evaluation run.</p>
+   */
+  METRIC: "METRIC",
+} as const;
+/**
+ * @public
+ */
+export type LeaderboardSortBy = (typeof LeaderboardSortBy)[keyof typeof LeaderboardSortBy];
+
+/**
+ * @public
+ * @enum
+ */
+export const LeaderboardSortOrder = {
+  /**
+   * <p>Ascending order.</p>
+   */
+  ASCENDING: "ASCENDING",
+  /**
+   * <p>Descending order.</p>
+   */
+  DESCENDING: "DESCENDING",
+} as const;
+/**
+ * @public
+ */
+export type LeaderboardSortOrder = (typeof LeaderboardSortOrder)[keyof typeof LeaderboardSortOrder];
 
 /**
  * @public
@@ -6632,6 +7219,25 @@ export type ModelMetadataFilterType = (typeof ModelMetadataFilterType)[keyof typ
  * @public
  * @enum
  */
+export const ModelMonitorTargetType = {
+  /**
+   * <p>An Amazon Bedrock model.</p>
+   */
+  BEDROCK_MODEL: "BedrockModel",
+  /**
+   * <p>A SageMaker AI endpoint.</p>
+   */
+  SAGEMAKER_ENDPOINT: "SageMakerEndpoint",
+} as const;
+/**
+ * @public
+ */
+export type ModelMonitorTargetType = (typeof ModelMonitorTargetType)[keyof typeof ModelMonitorTargetType];
+
+/**
+ * @public
+ * @enum
+ */
 export const ModelPackageGroupSortBy = {
   CREATION_TIME: "CreationTime",
   NAME: "Name",
@@ -6835,6 +7441,19 @@ export const StepStatus = {
  * @public
  */
 export type StepStatus = (typeof StepStatus)[keyof typeof StepStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const PipelineManagedBy = {
+  AWS: "AWS",
+  CUSTOMER: "CUSTOMER",
+} as const;
+/**
+ * @public
+ */
+export type PipelineManagedBy = (typeof PipelineManagedBy)[keyof typeof PipelineManagedBy];
 
 /**
  * @public
@@ -7075,6 +7694,21 @@ export const ModelVariantAction = {
  * @public
  */
 export type ModelVariantAction = (typeof ModelVariantAction)[keyof typeof ModelVariantAction];
+
+/**
+ * @public
+ * @enum
+ */
+export const MoveClusterNodesErrorCode = {
+  INVALID_NODE_STATUS: "InvalidNodeStatus",
+  NODE_ID_IN_USE: "NodeIdInUse",
+  NODE_ID_NOT_FOUND: "NodeIdNotFound",
+  NODE_INSTANCE_TYPE_MISMATCH: "NodeInstanceTypeMismatch",
+} as const;
+/**
+ * @public
+ */
+export type MoveClusterNodesErrorCode = (typeof MoveClusterNodesErrorCode)[keyof typeof MoveClusterNodesErrorCode];
 
 /**
  * @public

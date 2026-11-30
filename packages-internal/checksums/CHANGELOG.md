@@ -37,6 +37,69 @@
 
 
 
+
+
+
+
+
+
+
+
+
+# 3.1002.7 (2026-11-23)
+### Chores
+* **codegen:** smithy-aws-typescript-codegen 0.56.0 ([#8437](https://github.com/aws/aws-sdk-js-v3/issues/8437)) ([31e0007](https://github.com/aws/aws-sdk-js-v3/commit/31e0007f8f2ab1d64ee41229a383f6916a02b6b2))
+
+
+
+# 3.1002.6 (2026-11-21)
+### Chores
+* **checksums:** update dependencies.
+
+
+
+# 3.1002.5 (2026-11-10)
+### Chores
+* **codegen:** sync for 2026 retry defaults ([#8415](https://github.com/aws/aws-sdk-js-v3/issues/8415)) ([4fd26c2](https://github.com/aws/aws-sdk-js-v3/commit/4fd26c205f8b01b7755b426c7149e4038690563f))
+
+
+
+# 3.1002.4 (2026-11-08)
+### Chores
+* **codegen:** Upgrade to Smithy 1.74.1 ([#8407](https://github.com/aws/aws-sdk-js-v3/issues/8407)) ([bb818ca](https://github.com/aws/aws-sdk-js-v3/commit/bb818ca944e735d449b6f061141b91d92290f161))
+
+
+
+# 3.1002.3 (2026-11-06)
+### Chores
+* **checksums:** update dependencies.
+
+
+
+# 3.1002.2 (2026-11-04)
+### Chores
+* **checksums:** update dependencies.
+
+
+
+# 3.1002.1 (2026-10-29)
+### Chores
+* **codegen:** sync to new smithy handler changes ([#8390](https://github.com/aws/aws-sdk-js-v3/issues/8390)) ([f393101](https://github.com/aws/aws-sdk-js-v3/commit/f393101c0e651bd0c9fda6ff24b7ede3b5e96869))
+
+
+
+# 3.1002.0 (2026-10-29)
+### Features
+* **checksums:** add xxHash and SHA-512 checksum algorithms ([#8383](https://github.com/aws/aws-sdk-js-v3/issues/8383)) ([3aa504f](https://github.com/aws/aws-sdk-js-v3/commit/3aa504f3d94963a3f728e424089dc1197a5e8c84))
+
+
+
+# 3.1001.7 (2026-10-28)
+### Chores
+* readability, require braces for control flow ([#8389](https://github.com/aws/aws-sdk-js-v3/issues/8389)) ([2a16014](https://github.com/aws/aws-sdk-js-v3/commit/2a160140cbf5822f1a33bf93145d288ecf734597))
+
+
+
 # 3.1001.6 (2026-10-26)
 ### Chores
 * **codegen:** sync for service default socket timeout and RPC v2 JSON ([#8378](https://github.com/aws/aws-sdk-js-v3/issues/8378)) ([f9d9119](https://github.com/aws/aws-sdk-js-v3/commit/f9d9119f02ea9ed0e0c2ab486b308cac15139651))

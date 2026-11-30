@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { CreateGatewayRequest, CreateGatewayResponse } from "../models/models_0";
+import type { CreateGatewayRequest, CreateGatewayResponse } from "../models/models_1";
 import { CreateGateway$ } from "../schemas/schemas_0";
 
 /**
@@ -128,6 +128,17 @@ export interface CreateGatewayCommandOutput extends CreateGatewayResponse, __Met
  *           },
  *         },
  *       ],
+ *       certificateConfigurations: [ // CertificateConfigurationList
+ *         { // CertificateConfiguration Union: only one key present
+ *           s3: { // S3CertificateConfiguration
+ *             uri: "STRING_VALUE", // required
+ *             bucketOwnerAccountId: "STRING_VALUE",
+ *           },
+ *           secretsManager: { // SecretsManagerCertificateConfiguration
+ *             secretArn: "STRING_VALUE", // required
+ *           },
+ *         },
+ *       ],
  *       allowedWorkloadConfiguration: { // AllowedWorkloadConfiguration
  *         hostingEnvironments: [ // HostingEnvironmentListType
  *           { // HostingEnvironment
@@ -161,6 +172,10 @@ export interface CreateGatewayCommandOutput extends CreateGatewayResponse, __Met
  *           ],
  *         },
  *       },
+ *       responseInterceptionMode: "BUFFERED" || "STREAM",
+ *       responseStreamingConfiguration: { // ResponseStreamingConfiguration
+ *         maxEventsPerInvocation: Number("int"),
+ *       },
  *     },
  *   ],
  *   policyEngineConfiguration: { // GatewayPolicyEngineConfiguration
@@ -169,6 +184,12 @@ export interface CreateGatewayCommandOutput extends CreateGatewayResponse, __Met
  *   },
  *   exceptionLevel: "DEBUG",
  *   tags: "<TagsMap>",
+ *   domainOverride: { // DomainOverride
+ *     defaultDomain: "STRING_VALUE", // required
+ *     alternateDomains: [ // PublicDomainNameList
+ *       "STRING_VALUE",
+ *     ],
+ *   },
  * };
  * const command = new CreateGatewayCommand(input);
  * const response = await client.send(command);
@@ -276,6 +297,17 @@ export interface CreateGatewayCommandOutput extends CreateGatewayResponse, __Met
  * //           },
  * //         },
  * //       ],
+ * //       certificateConfigurations: [ // CertificateConfigurationList
+ * //         { // CertificateConfiguration Union: only one key present
+ * //           s3: { // S3CertificateConfiguration
+ * //             uri: "STRING_VALUE", // required
+ * //             bucketOwnerAccountId: "STRING_VALUE",
+ * //           },
+ * //           secretsManager: { // SecretsManagerCertificateConfiguration
+ * //             secretArn: "STRING_VALUE", // required
+ * //           },
+ * //         },
+ * //       ],
  * //       allowedWorkloadConfiguration: { // AllowedWorkloadConfiguration
  * //         hostingEnvironments: [ // HostingEnvironmentListType
  * //           { // HostingEnvironment
@@ -314,6 +346,10 @@ export interface CreateGatewayCommandOutput extends CreateGatewayResponse, __Met
  * //           ],
  * //         },
  * //       },
+ * //       responseInterceptionMode: "BUFFERED" || "STREAM",
+ * //       responseStreamingConfiguration: { // ResponseStreamingConfiguration
+ * //         maxEventsPerInvocation: Number("int"),
+ * //       },
  * //     },
  * //   ],
  * //   policyEngineConfiguration: { // GatewayPolicyEngineConfiguration
@@ -327,6 +363,12 @@ export interface CreateGatewayCommandOutput extends CreateGatewayResponse, __Met
  * //   webAclArn: "STRING_VALUE",
  * //   wafConfiguration: { // WafConfiguration
  * //     failureMode: "FAIL_CLOSE" || "FAIL_OPEN",
+ * //   },
+ * //   domainOverride: { // DomainOverride
+ * //     defaultDomain: "STRING_VALUE", // required
+ * //     alternateDomains: [ // PublicDomainNameList
+ * //       "STRING_VALUE",
+ * //     ],
  * //   },
  * // };
  *

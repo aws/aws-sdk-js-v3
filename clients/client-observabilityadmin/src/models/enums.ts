@@ -20,6 +20,33 @@ export type Action = (typeof Action)[keyof typeof Action];
  * @public
  * @enum
  */
+export const AzureEventHubTier = {
+  PREMIUM: "Premium",
+  STANDARD: "Standard",
+} as const;
+/**
+ * @public
+ */
+export type AzureEventHubTier = (typeof AzureEventHubTier)[keyof typeof AzureEventHubTier];
+
+/**
+ * @public
+ * @enum
+ */
+export const AzureTelemetryType = {
+  FLOW_LOGS: "FlowLogs",
+  METRICS: "Metrics",
+  RESOURCE_LOGS: "ResourceLogs",
+} as const;
+/**
+ * @public
+ */
+export type AzureTelemetryType = (typeof AzureTelemetryType)[keyof typeof AzureTelemetryType];
+
+/**
+ * @public
+ * @enum
+ */
 export const CentralizationFailureReason = {
   DESTINATION_ACCOUNT_NOT_IN_ORGANIZATION: "DESTINATION_ACCOUNT_NOT_IN_ORGANIZATION",
   INTERNAL_SERVER_ERROR: "INTERNAL_SERVER_ERROR",
@@ -108,6 +135,20 @@ export type TagConflictResolutionStrategy =
  * @public
  * @enum
  */
+export const CentralizeWithDataProtection = {
+  DISABLED: "DISABLED",
+  ENABLED: "ENABLED",
+} as const;
+/**
+ * @public
+ */
+export type CentralizeWithDataProtection =
+  (typeof CentralizeWithDataProtection)[keyof typeof CentralizeWithDataProtection];
+
+/**
+ * @public
+ * @enum
+ */
 export const EncryptedLogGroupStrategy = {
   ALLOW: "ALLOW",
   SKIP: "SKIP",
@@ -176,6 +217,18 @@ export type TagPropagationStatus = (typeof TagPropagationStatus)[keyof typeof Ta
  * @public
  * @enum
  */
+export const ConnectorProvider = {
+  AZURE: "AZURE",
+} as const;
+/**
+ * @public
+ */
+export type ConnectorProvider = (typeof ConnectorProvider)[keyof typeof ConnectorProvider];
+
+/**
+ * @public
+ * @enum
+ */
 export const SSEAlgorithm = {
   SSE_KMS: "aws:kms",
   SSE_S3: "AES256",
@@ -219,10 +272,13 @@ export const LogType = {
   ALB_ACCESS: "ALB_ACCESS_LOGS",
   ALB_CONNECTION: "ALB_CONNECTION_LOGS",
   ALB_HEALTH_CHECK: "ALB_HEALTH_CHECK_LOGS",
+  ALERT: "ALERT_LOGS",
   APPLICATION: "APPLICATION_LOGS",
   CONNECTION: "CONNECTION_LOGS",
+  FLOW: "FLOW_LOGS",
   S3_SERVER_ACCESS: "S3_SERVER_ACCESS_LOGS",
   SECURITY_FINDING: "SECURITY_FINDING_LOGS",
+  TLS: "TLS_LOGS",
   USAGE: "USAGE_LOGS",
 } as const;
 /**
@@ -298,12 +354,14 @@ export const ResourceType = {
   AWS_BEDROCK_KNOWLEDGEBASE: "AWS::Bedrock::KnowledgeBase",
   AWS_CLOUDFRONT_DISTRIBUTION: "AWS::CloudFront::Distribution",
   AWS_CLOUDTRAIL: "AWS::CloudTrail",
+  AWS_CLOUDWATCH_OMNI: "AWS::CloudWatchOmni",
   AWS_EC2_INSTANCE: "AWS::EC2::Instance",
   AWS_EC2_VPC: "AWS::EC2::VPC",
   AWS_EKS_CLUSTER: "AWS::EKS::Cluster",
   AWS_ELB_LOADBALANCER: "AWS::ElasticLoadBalancingV2::LoadBalancer",
   AWS_LAMDBA_FUNCTION: "AWS::Lambda::Function",
   AWS_MSK_CLUSTER: "AWS::MSK::Cluster",
+  AWS_NETWORK_FIREWALL_FIREWALL: "AWS::NetworkFirewall::Firewall",
   AWS_OTEL_ENRICHMENT: "AWS::CloudWatch::OTelEnrichment",
   AWS_ROUTE53_RESOLVER_RESOLVER_ENDPOINT: "AWS::Route53Resolver::ResolverEndpoint",
   AWS_S3_BUCKET: "AWS::S3::Bucket",
@@ -349,6 +407,18 @@ export const TelemetryType = {
  * @public
  */
 export type TelemetryType = (typeof TelemetryType)[keyof typeof TelemetryType];
+
+/**
+ * @public
+ * @enum
+ */
+export const SetupFormat = {
+  BICEP: "BICEP",
+} as const;
+/**
+ * @public
+ */
+export type SetupFormat = (typeof SetupFormat)[keyof typeof SetupFormat];
 
 /**
  * @public
@@ -416,6 +486,34 @@ export type TelemetryPipelineStatus = (typeof TelemetryPipelineStatus)[keyof typ
  * @public
  * @enum
  */
+export const ThirdPartyTelemetryEnrichmentStatus = {
+  /**
+   * <p>The enrichment has a problem that prevents it from working as expected. <code>StatusReason</code> describes the problem.</p>
+   */
+  IMPAIRED: "Impaired",
+  /**
+   * <p>CloudWatch is setting up the enrichment. Some telemetry can be enriched before setup completes.</p>
+   */
+  INITIALIZING: "Initializing",
+  /**
+   * <p>The enrichment is active. CloudWatch adds resource metadata from the telemetry source to your telemetry.</p>
+   */
+  RUNNING: "Running",
+  /**
+   * <p>The enrichment is stopped. CloudWatch no longer adds resource metadata from the telemetry source to your telemetry.</p>
+   */
+  STOPPED: "Stopped",
+} as const;
+/**
+ * @public
+ */
+export type ThirdPartyTelemetryEnrichmentStatus =
+  (typeof ThirdPartyTelemetryEnrichmentStatus)[keyof typeof ThirdPartyTelemetryEnrichmentStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const TelemetryState = {
   DISABLED: "Disabled",
   ENABLED: "Enabled",
@@ -425,6 +523,21 @@ export const TelemetryState = {
  * @public
  */
 export type TelemetryState = (typeof TelemetryState)[keyof typeof TelemetryState];
+
+/**
+ * @public
+ * @enum
+ */
+export const ThirdPartyTelemetrySource = {
+  /**
+   * <p> <code>AZURE</code> - Microsoft Azure.</p>
+   */
+  AZURE: "Azure",
+} as const;
+/**
+ * @public
+ */
+export type ThirdPartyTelemetrySource = (typeof ThirdPartyTelemetrySource)[keyof typeof ThirdPartyTelemetrySource];
 
 /**
  * @public

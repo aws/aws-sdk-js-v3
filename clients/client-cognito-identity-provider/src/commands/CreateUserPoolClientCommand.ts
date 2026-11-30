@@ -79,7 +79,7 @@ export interface CreateUserPoolClientCommandOutput extends CreateUserPoolClientR
  *     "STRING_VALUE",
  *   ],
  *   ExplicitAuthFlows: [ // ExplicitAuthFlowsListType
- *     "ADMIN_NO_SRP_AUTH" || "CUSTOM_AUTH_FLOW_ONLY" || "USER_PASSWORD_AUTH" || "ALLOW_ADMIN_USER_PASSWORD_AUTH" || "ALLOW_CUSTOM_AUTH" || "ALLOW_USER_PASSWORD_AUTH" || "ALLOW_USER_SRP_AUTH" || "ALLOW_REFRESH_TOKEN_AUTH" || "ALLOW_USER_AUTH",
+ *     "ADMIN_NO_SRP_AUTH" || "CUSTOM_AUTH_FLOW_ONLY" || "USER_PASSWORD_AUTH" || "ALLOW_ADMIN_USER_PASSWORD_AUTH" || "ALLOW_CUSTOM_AUTH" || "ALLOW_USER_PASSWORD_AUTH" || "ALLOW_USER_SRP_AUTH" || "ALLOW_REFRESH_TOKEN_AUTH" || "ALLOW_USER_AUTH" || "ALLOW_TOKEN_EXCHANGE_DELEGATION" || "ALLOW_TOKEN_EXCHANGE_IMPERSONATION",
  *   ],
  *   SupportedIdentityProviders: [ // SupportedIdentityProvidersListType
  *     "STRING_VALUE",
@@ -113,6 +113,7 @@ export interface CreateUserPoolClientCommandOutput extends CreateUserPoolClientR
  *     Feature: "ENABLED" || "DISABLED", // required
  *     RetryGracePeriodSeconds: Number("int"),
  *   },
+ *   PublishSecretsInAWSSecretsManager: true || false,
  * };
  * const command = new CreateUserPoolClientCommand(input);
  * const response = await client.send(command);
@@ -122,6 +123,7 @@ export interface CreateUserPoolClientCommandOutput extends CreateUserPoolClientR
  * //     ClientName: "STRING_VALUE",
  * //     ClientId: "STRING_VALUE",
  * //     ClientSecret: "STRING_VALUE",
+ * //     ClientSecretArn: "STRING_VALUE",
  * //     LastModifiedDate: new Date("TIMESTAMP"),
  * //     CreationDate: new Date("TIMESTAMP"),
  * //     RefreshTokenValidity: Number("int"),
@@ -139,7 +141,7 @@ export interface CreateUserPoolClientCommandOutput extends CreateUserPoolClientR
  * //       "STRING_VALUE",
  * //     ],
  * //     ExplicitAuthFlows: [ // ExplicitAuthFlowsListType
- * //       "ADMIN_NO_SRP_AUTH" || "CUSTOM_AUTH_FLOW_ONLY" || "USER_PASSWORD_AUTH" || "ALLOW_ADMIN_USER_PASSWORD_AUTH" || "ALLOW_CUSTOM_AUTH" || "ALLOW_USER_PASSWORD_AUTH" || "ALLOW_USER_SRP_AUTH" || "ALLOW_REFRESH_TOKEN_AUTH" || "ALLOW_USER_AUTH",
+ * //       "ADMIN_NO_SRP_AUTH" || "CUSTOM_AUTH_FLOW_ONLY" || "USER_PASSWORD_AUTH" || "ALLOW_ADMIN_USER_PASSWORD_AUTH" || "ALLOW_CUSTOM_AUTH" || "ALLOW_USER_PASSWORD_AUTH" || "ALLOW_USER_SRP_AUTH" || "ALLOW_REFRESH_TOKEN_AUTH" || "ALLOW_USER_AUTH" || "ALLOW_TOKEN_EXCHANGE_DELEGATION" || "ALLOW_TOKEN_EXCHANGE_IMPERSONATION",
  * //     ],
  * //     SupportedIdentityProviders: [ // SupportedIdentityProvidersListType
  * //       "STRING_VALUE",
@@ -173,6 +175,7 @@ export interface CreateUserPoolClientCommandOutput extends CreateUserPoolClientR
  * //       Feature: "ENABLED" || "DISABLED", // required
  * //       RetryGracePeriodSeconds: Number("int"),
  * //     },
+ * //     ClientType: "REGULAR" || "DCR",
  * //   },
  * // };
  *

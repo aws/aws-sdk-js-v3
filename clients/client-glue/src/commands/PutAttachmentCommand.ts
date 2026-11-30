@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { PutAttachmentRequest, PutAttachmentResponse } from "../models/models_2";
+import type { PutAttachmentRequest, PutAttachmentResponse } from "../models/models_3";
 import { PutAttachment$ } from "../schemas/schemas_0";
 
 /**
@@ -38,16 +38,17 @@ export interface PutAttachmentCommandOutput extends PutAttachmentResponse, __Met
  *   ItemIdentifier: "STRING_VALUE",
  *   AttachmentName: "STRING_VALUE", // required
  *   Content: "STRING_VALUE", // required
- *   FormTypeId: "STRING_VALUE", // required
+ *   FormTypeIdentifier: "STRING_VALUE",
  *   ClientToken: "STRING_VALUE",
  * };
  * const command = new PutAttachmentCommand(input);
  * const response = await client.send(command);
  * // { // PutAttachmentResponse
- * //   AssetIdentifier: "STRING_VALUE",
+ * //   AssetId: "STRING_VALUE",
  * //   IterableFormName: "STRING_VALUE",
- * //   ItemIdentifier: "STRING_VALUE",
+ * //   ItemId: "STRING_VALUE",
  * //   AttachmentName: "STRING_VALUE",
+ * //   Content: "STRING_VALUE",
  * //   FormTypeId: "STRING_VALUE",
  * // };
  *

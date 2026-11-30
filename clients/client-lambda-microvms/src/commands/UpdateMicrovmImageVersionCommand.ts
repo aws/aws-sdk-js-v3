@@ -59,7 +59,7 @@ export interface UpdateMicrovmImageVersionCommandOutput extends UpdateMicrovmIma
  * //   ],
  * //   cpuConfigurations: [ // CpuConfigurationList
  * //     { // CpuConfiguration
- * //       architecture: "ARM_64", // required
+ * //       architecture: "ARM_64" || "X86_64", // required
  * //     },
  * //   ],
  * //   resources: [ // ResourcesList
@@ -92,6 +92,7 @@ export interface UpdateMicrovmImageVersionCommandOutput extends UpdateMicrovmIma
  * //   environmentVariables: { // EnvironmentVariableMap
  * //     "<keys>": "STRING_VALUE",
  * //   },
+ * //   kmsKeyIdentifier: "STRING_VALUE",
  * //   imageArn: "STRING_VALUE", // required
  * //   imageVersion: "STRING_VALUE", // required
  * //   state: "PENDING" || "IN_PROGRESS" || "SUCCESSFUL" || "FAILED" || "DELETING" || "DELETED" || "DELETE_FAILED", // required

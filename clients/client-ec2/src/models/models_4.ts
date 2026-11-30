@@ -5,31 +5,52 @@ import type {
   AllowsMultipleInstanceTypes,
   AmdSevSnp,
   AmdSevSnpSpecification,
-  AnalysisStatus,
   ArchitectureType,
   ArchitectureValues,
+  AssociatedNetworkType,
   AttachmentLimitType,
   AttachmentStatus,
   AutoPlacement,
   BandwidthWeightingType,
   BootModeType,
   BootModeValues,
+  CallerRole,
+  CapacityBlockInterconnectStatus,
+  CapacityBlockResourceState,
+  CapacityManagerDataExportStatus,
+  CapacityReservationBillingRequestStatus,
+  CapacityReservationFleetState,
   CapacityReservationPreference,
+  CapacityReservationTenancy,
+  ClientVpnAuthenticationType,
+  ClientVpnConnectionStatusCode,
+  ClientVpnDeviceTrustProviderType,
+  ClientVpnEndpointAttributeStatusCode,
+  ConversionTaskState,
   CurrencyCodeValues,
   DefaultTargetCapacityType,
   DestinationFileFormat,
   DeviceType,
+  DiskImageFormat,
   DiskType,
   EbsEncryptionSupport,
   EbsNvmeSupport,
   EbsOptimizedSupport,
+  ElasticGpuState,
+  ElasticGpuStatus,
   EnaSupport,
+  EndpointIpAddressType,
   EphemeralNvmeSupport,
   EventCode,
-  FindingsFound,
+  FastLaunchResourceType,
+  FastLaunchStateCode,
+  FastSnapshotRestoreStateCode,
   FleetActivityStatus,
+  FleetCapacityReservationTenancy,
   FleetCapacityReservationUsageStrategy,
+  FleetEventType,
   FleetExcessCapacityTerminationPolicy,
+  FleetInstanceMatchCriteria,
   FleetOnDemandAllocationStrategy,
   FleetReplacementStrategy,
   FleetReservationType,
@@ -64,20 +85,15 @@ import type {
   InstanceStateName,
   InstanceStorageEncryptionSupport,
   InstanceTypeHypervisor,
-  KeyType,
   LocationType,
-  LockState,
   LogDestinationType,
   MonitoringState,
-  MoveStatus,
   NestedVirtualizationSpecification,
   NetworkCardInterfaceType,
-  NetworkInterfaceAttribute,
   NetworkInterfaceStatus,
   NitroEnclavesSupport,
   NitroTpmSupport,
-  OfferingClassType,
-  OfferingTypeValues,
+  OutputFormat,
   PaymentOption,
   PermissionGroup,
   PhcSupport,
@@ -85,16 +101,16 @@ import type {
   PlatformValues,
   ProductCodeValues,
   RebootMigrationSupport,
-  RecurringChargeFrequency,
+  ReportState,
   ReservationState,
   ReservedCapacityAllocationStrategy,
   ReservedCapacityFallbackMarketType,
-  ReservedInstanceState,
-  RIProductDescription,
   RootDeviceType,
-  Scope,
+  Schedule,
   SecondaryInterfaceStatus,
   SecondaryInterfaceType,
+  SecondaryInterfaceVlanMode,
+  SeverityLabel,
   SpotAllocationStrategy,
   SpotInstanceInterruptionBehavior,
   SqlServerLicenseUsage,
@@ -104,70 +120,4538 @@ import type {
   SupportedAdditionalProcessorFeature,
   TaggableResourceType,
   TargetCapacityUnitType,
-  Tenancy,
   TpmSupportValues,
+  TrafficIpAddressType,
   TrafficType,
+  TransportProtocol,
   UsageClassType,
   VirtualizationType,
+  VpnProtocol,
 } from "./enums";
 import type {
   ActiveInstance,
-  AlternatePathHint,
-  Explanation,
+  AssociationStatus,
+  CapacityReservation,
+  ClientVpnAuthorizationRuleStatus,
   IamInstanceProfile,
   IamInstanceProfileAssociation,
   InstanceEventWindow,
-  IpamPoolAllocation,
-  IpamResourceDiscoveryAssociation,
   OperatorResponse,
-  PathComponent,
-  ReservedInstancesListing,
   Tag,
 } from "./models_0";
 import type {
   AttributeValue,
   BlockDeviceMapping,
+  CapacityReservationCancellationQuote,
+  CapacityReservationModificationQuote,
   CapacityReservationTargetResponse,
+  CarrierGateway,
+  ClientVpnEndpointStatus,
+  ClientVpnRouteStatus,
+  CoipPool,
+  CustomerGateway,
+  DhcpOptions,
   Ec2InstanceConnectEndpoint,
+  EgressOnlyInternetGateway,
+  ExportTask,
+  FleetCapacityReservation,
   FleetLaunchTemplateOverrides,
   FleetLaunchTemplateSpecification,
   InstanceIpv6Address,
+  InstanceRequirementsRequest,
   InternetGateway,
-  Ipam,
   IpamExternalResourceVerificationToken,
-  IpamInternetRegistryAssociation,
-  IpamPolicy,
-  IpamPool,
-  IpamPrefixListResolver,
-  IpamPrefixListResolverTarget,
-  IpamResourceDiscovery,
-  IpamScope,
-  LaunchTemplate,
   LaunchTemplateAndOverridesResponse,
-  LaunchTemplateVersion,
-  LocalGatewayRouteTable,
-  LocalGatewayRouteTableVirtualInterfaceGroupAssociation,
-  LocalGatewayRouteTableVpcAssociation,
-  LocalGatewayVirtualInterface,
-  LocalGatewayVirtualInterfaceGroup,
-  MacModificationTask,
-  ManagedPrefixList,
-  NatGateway,
-  NetworkAcl,
-  NetworkInsightsAccessScope,
-  NetworkInsightsPath,
   Placement,
   StateReason,
 } from "./models_1";
+import type { GroupIdentifier } from "./models_2";
 import type {
-  GroupIdentifier,
-  NetworkInterface,
-  NetworkInterfaceAttachment,
-  NetworkInterfacePermission,
-  PlacementGroup,
-  ReplaceRootVolumeTask,
-} from "./models_2";
-import type { Byoasn, Filter, HistoryRecordEntry, IdFormat, InstanceTagNotificationAttribute } from "./models_3";
+  Byoasn,
+  CapacityBlockExtensionOffering,
+  Filter,
+  IdFormat,
+  InstanceTagNotificationAttribute,
+} from "./models_3";
+
+/**
+ * @public
+ */
+export interface DescribeCapacityBlockExtensionOfferingsResult {
+  /**
+   * <p>The recommended Capacity Block extension offerings for the dates specified.</p>
+   * @public
+   */
+  CapacityBlockExtensionOfferings?: CapacityBlockExtensionOffering[] | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * <p>Instance type preference for a Capacity Block search. Specifies one or more instance
+ * 			types to evaluate when searching for available Capacity Blocks.</p>
+ * @public
+ */
+export interface CapacityBlockInstanceTypePreference {
+  /**
+   * <p>The instance type to consider in the Capacity Block search.</p>
+   * @public
+   */
+  InstanceType?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeCapacityBlockOfferingsRequest {
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The type of instance for which the Capacity Block offering reserves capacity.</p>
+   * @public
+   */
+  InstanceType?: string | undefined;
+
+  /**
+   * <p>The number of instances for which to reserve capacity. Each Capacity Block can have up
+   * 			to 64 instances, and you can have up to 256 instances across Capacity Blocks.</p>
+   * @public
+   */
+  InstanceCount?: number | undefined;
+
+  /**
+   * <p>The earliest start date for the Capacity Block offering.</p>
+   * @public
+   */
+  StartDateRange?: Date | undefined;
+
+  /**
+   * <p>The latest end date for the Capacity Block offering.</p>
+   * @public
+   */
+  EndDateRange?: Date | undefined;
+
+  /**
+   * <p>The reservation duration for the Capacity Block, in hours. You must specify the
+   * 			duration in 1-day increments up 14 days, and in 7-day increments up to 182 days.</p>
+   * @public
+   */
+  CapacityDurationHours: number | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information,
+   *     see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The EC2 UltraServer type of the Capacity Block offerings.</p>
+   * @public
+   */
+  UltraserverType?: string | undefined;
+
+  /**
+   * <p>The number of EC2 UltraServers in the offerings.</p>
+   * @public
+   */
+  UltraserverCount?: number | undefined;
+
+  /**
+   * <p>
+   * 			Include all Availability Zones and Local Zones, regardless of your opt-in status.
+   * 			If you do not use this parameter, the results include available offerings from all
+   * 			Availability Zones in the Amazon Web Services Region and Local Zones you are opted into.
+   * 		</p>
+   * @public
+   */
+  AllAvailabilityZones?: boolean | undefined;
+
+  /**
+   * <p>List of instance type preferences for the Capacity Block offering search. Accepts one
+   * 			or more instance type names. Either this or the legacy <code>InstanceType</code> parameter is
+   * 			required.</p>
+   * @public
+   */
+  InstanceTypePreferences?: CapacityBlockInstanceTypePreference[] | undefined;
+}
+
+/**
+ * <p>Describes an individual segment within a Capacity Block offering. Each segment
+ * 			represents a distinct block of capacity with its own Availability Zone, instance type,
+ * 			duration, pricing, and schedule.</p>
+ * @public
+ */
+export interface CapacityBlockOfferingSegment {
+  /**
+   * <p>The instance type of the Capacity Block offering segment.</p>
+   * @public
+   */
+  InstanceType?: string | undefined;
+
+  /**
+   * <p>The Availability Zone of the Capacity Block offering segment.</p>
+   * @public
+   */
+  AvailabilityZone?: string | undefined;
+
+  /**
+   * <p>The ID of the Availability Zone for the Capacity Block offering segment.</p>
+   * @public
+   */
+  AvailabilityZoneId?: string | undefined;
+
+  /**
+   * <p>The number of instances in the Capacity Block offering segment.</p>
+   * @public
+   */
+  InstanceCount?: number | undefined;
+
+  /**
+   * <p>The start date of the Capacity Block offering segment.</p>
+   * @public
+   */
+  StartDate?: Date | undefined;
+
+  /**
+   * <p>The end date of the Capacity Block offering segment.</p>
+   * @public
+   */
+  EndDate?: Date | undefined;
+
+  /**
+   * <p>The number of hours for the duration of the Capacity Block offering segment.</p>
+   * @public
+   */
+  CapacityBlockDurationHours?: number | undefined;
+
+  /**
+   * <p>The number of minutes for the duration of the Capacity Block offering segment.</p>
+   * @public
+   */
+  CapacityBlockDurationMinutes?: number | undefined;
+
+  /**
+   * <p>The total price to be paid up front for the Capacity Block offering segment.</p>
+   * @public
+   */
+  UpfrontFee?: string | undefined;
+
+  /**
+   * <p>The currency of the payment for the Capacity Block offering segment.</p>
+   * @public
+   */
+  CurrencyCode?: string | undefined;
+
+  /**
+   * <p>The type of zone where the Capacity Block offering segment is available.</p>
+   * @public
+   */
+  ZoneType?: string | undefined;
+}
+
+/**
+ * <p>The recommended Capacity Block that fits your search requirements.</p>
+ * @public
+ */
+export interface CapacityBlockOffering {
+  /**
+   * <p>The ID of the Capacity Block offering.</p>
+   * @public
+   */
+  CapacityBlockOfferingId?: string | undefined;
+
+  /**
+   * <p>The instance type of the Capacity Block offering.</p>
+   * @public
+   */
+  InstanceType?: string | undefined;
+
+  /**
+   * <p>The Availability Zone of the Capacity Block offering.</p>
+   * @public
+   */
+  AvailabilityZone?: string | undefined;
+
+  /**
+   * <p>The number of instances in the Capacity Block offering.</p>
+   * @public
+   */
+  InstanceCount?: number | undefined;
+
+  /**
+   * <p>The start date of the Capacity Block offering.</p>
+   * @public
+   */
+  StartDate?: Date | undefined;
+
+  /**
+   * <p>The end date of the Capacity Block offering.</p>
+   * @public
+   */
+  EndDate?: Date | undefined;
+
+  /**
+   * <p>The number of hours (in addition to <code>capacityBlockDurationMinutes</code>) for the
+   * 			duration of the Capacity Block reservation. For example, if a Capacity Block starts at
+   * 				<b>04:55</b> and ends at <b>11:30</b>, the hours field would be <b>6</b>.</p>
+   * @public
+   */
+  CapacityBlockDurationHours?: number | undefined;
+
+  /**
+   * <p>The total price to be paid up front.</p>
+   * @public
+   */
+  UpfrontFee?: string | undefined;
+
+  /**
+   * <p>The currency of the payment for the Capacity Block.</p>
+   * @public
+   */
+  CurrencyCode?: string | undefined;
+
+  /**
+   * <p>The tenancy of the Capacity Block.</p>
+   * @public
+   */
+  Tenancy?: CapacityReservationTenancy | undefined;
+
+  /**
+   * <p>The EC2 UltraServer type of the Capacity Block offering.</p>
+   * @public
+   */
+  UltraserverType?: string | undefined;
+
+  /**
+   * <p>The number of EC2 UltraServers in the offering.</p>
+   * @public
+   */
+  UltraserverCount?: number | undefined;
+
+  /**
+   * <p>The number of minutes (in addition to <code>capacityBlockDurationHours</code>) for the
+   * 			duration of the Capacity Block reservation. For example, if a Capacity Block starts at
+   * 				<b>08:55</b> and ends at <b>11:30</b>, the minutes field would be <b>35</b>.</p>
+   * @public
+   */
+  CapacityBlockDurationMinutes?: number | undefined;
+
+  /**
+   * <p>The type of zone where the Capacity Block offering is available.</p>
+   * @public
+   */
+  ZoneType?: string | undefined;
+
+  /**
+   * <p>The individual segments that compose the Capacity Block offering. Each segment
+   * 			describes a distinct block of capacity with its own Availability Zone, instance type,
+   * 			schedule, and pricing.</p>
+   * @public
+   */
+  CapacityBlockOfferingSegments?: CapacityBlockOfferingSegment[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeCapacityBlockOfferingsResult {
+  /**
+   * <p>The recommended Capacity Block offering for the dates specified.</p>
+   * @public
+   */
+  CapacityBlockOfferings?: CapacityBlockOffering[] | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeCapacityBlocksRequest {
+  /**
+   * <p>The IDs of the Capacity Blocks.</p>
+   * @public
+   */
+  CapacityBlockIds?: string[] | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information,
+   *     see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p> One or more filters. </p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>capacity-block-id</code> - The ID of the Capacity Block.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ultraserver-type</code> - The Capacity Block type. The type can be
+   * 					<code>instances</code> or <code>ultraservers</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>availability-zone</code> - The Availability Zone of the Capacity
+   * 					Block.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>start-date</code> - The date and time at which the Capacity Block was
+   * 					started.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>end-date</code> - The date and time at which the Capacity Block expires.
+   * 					When a Capacity Block expires, all instances in the Capacity Block are
+   * 					terminated.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>create-date</code> - The date and time at which the Capacity Block was
+   * 					created.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>state</code> - The state of the Capacity Block (<code>active</code> |
+   * 					<code>expired</code> | <code>unavailable</code> | <code>cancelled</code> |
+   * 					<code>failed</code> | <code>scheduled</code> | <code>payment-pending</code> |
+   * 					<code>payment-failed</code>).</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>tags</code> - The tags assigned to the Capacity Block.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * <p>Reserve powerful GPU instances on a future date to support your short duration machine learning (ML) workloads. Instances that run inside a Capacity Block are automatically placed close together inside <a href="http://aws.amazon.com/ec2/ultraclusters/">Amazon EC2 UltraClusters</a>, for low-latency, petabit-scale, non-blocking networking.</p>
+ *          <p>You can also reserve Amazon EC2 UltraServers. UltraServers connect multiple EC2 instances using a low-latency, high-bandwidth accelerator interconnect (NeuronLink). They are built to tackle very large-scale AI/ML workloads that require significant processing power. For more information, see Amazon EC2 UltraServers.</p>
+ * @public
+ */
+export interface CapacityBlock {
+  /**
+   * <p>The ID of the Capacity Block.</p>
+   * @public
+   */
+  CapacityBlockId?: string | undefined;
+
+  /**
+   * <p>The EC2 UltraServer type of the Capacity Block.</p>
+   * @public
+   */
+  UltraserverType?: string | undefined;
+
+  /**
+   * <p>The Availability Zone of the Capacity Block.</p>
+   * @public
+   */
+  AvailabilityZone?: string | undefined;
+
+  /**
+   * <p>The Availability Zone ID of the Capacity Block.</p>
+   * @public
+   */
+  AvailabilityZoneId?: string | undefined;
+
+  /**
+   * <p>The ID of the Capacity Reservation.</p>
+   * @public
+   */
+  CapacityReservationIds?: string[] | undefined;
+
+  /**
+   * <p>The date and time at which the Capacity Block was started.</p>
+   * @public
+   */
+  StartDate?: Date | undefined;
+
+  /**
+   * <p>The date and time at which the Capacity Block expires. When a Capacity Block expires,
+   * 			all instances in the Capacity Block are terminated.</p>
+   * @public
+   */
+  EndDate?: Date | undefined;
+
+  /**
+   * <p>The date and time at which the Capacity Block was created.</p>
+   * @public
+   */
+  CreateDate?: Date | undefined;
+
+  /**
+   * <p>The state of the Capacity Block.</p>
+   * @public
+   */
+  State?: CapacityBlockResourceState | undefined;
+
+  /**
+   * <p>The tags assigned to the Capacity Block.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeCapacityBlocksResult {
+  /**
+   * <p>The Capacity Blocks.</p>
+   * @public
+   */
+  CapacityBlocks?: CapacityBlock[] | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeCapacityBlockStatusRequest {
+  /**
+   * <p>The ID of the Capacity Block.</p>
+   * @public
+   */
+  CapacityBlockIds?: string[] | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information,
+   *     see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>One or more filters. </p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>interconnect-status</code> - The status of the interconnect for the Capacity Block (<code>ok</code> | <code>impaired</code> | <code>insufficient-data</code>).</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * <p>Describes the availability of capacity for a Capacity Reservation.</p>
+ * @public
+ */
+export interface CapacityReservationStatus {
+  /**
+   * <p>The ID of the Capacity Reservation.</p>
+   * @public
+   */
+  CapacityReservationId?: string | undefined;
+
+  /**
+   * <p>The combined amount of <code>Available</code> and <code>Unavailable</code> capacity in the Capacity Reservation.</p>
+   * @public
+   */
+  TotalCapacity?: number | undefined;
+
+  /**
+   * <p>The remaining capacity. Indicates the amount of resources that can be launched into the Capacity Reservation.</p>
+   * @public
+   */
+  TotalAvailableCapacity?: number | undefined;
+
+  /**
+   * <p>The used capacity. Indicates that the capacity is in use by resources that are running in the Capacity Reservation.</p>
+   * @public
+   */
+  TotalUnavailableCapacity?: number | undefined;
+}
+
+/**
+ * <p>Describes the availability of capacity for a Capacity Block.</p>
+ * @public
+ */
+export interface CapacityBlockStatus {
+  /**
+   * <p>The ID of the Capacity Block.</p>
+   * @public
+   */
+  CapacityBlockId?: string | undefined;
+
+  /**
+   * <p>The status of the high-bandwidth accelerator interconnect. Possible states include:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>ok</code> the accelerator interconnect is healthy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>impaired</code> - accelerator interconnect communication is impaired.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>insufficient-data</code> - insufficient data to determine accelerator interconnect status.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  InterconnectStatus?: CapacityBlockInterconnectStatus | undefined;
+
+  /**
+   * <p>The combined amount of <code>Available</code> and <code>Unavailable</code> capacity in the Capacity Block.</p>
+   * @public
+   */
+  TotalCapacity?: number | undefined;
+
+  /**
+   * <p>The remaining capacity. Indicates the number of resources that can be launched into the Capacity Block.</p>
+   * @public
+   */
+  TotalAvailableCapacity?: number | undefined;
+
+  /**
+   * <p>The unavailable capacity. Indicates the instance capacity that is unavailable for use
+   * 			due to a system status check failure.</p>
+   * @public
+   */
+  TotalUnavailableCapacity?: number | undefined;
+
+  /**
+   * <p>The availability of capacity for the Capacity Block reservations.</p>
+   * @public
+   */
+  CapacityReservationStatuses?: CapacityReservationStatus[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeCapacityBlockStatusResult {
+  /**
+   * <p>The availability of capacity for a Capacity Block.</p>
+   * @public
+   */
+  CapacityBlockStatuses?: CapacityBlockStatus[] | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeCapacityManagerDataExportsRequest {
+  /**
+   * <p>
+   * The IDs of the data export configurations to describe. If not specified, all export configurations are returned.
+   * </p>
+   * @public
+   */
+  CapacityManagerDataExportIds?: string[] | undefined;
+
+  /**
+   * <p>
+   * The maximum number of results to return in a single call. If not specified, up to 1000 results are returned.
+   * </p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>
+   * The token for the next page of results. Use this value in a subsequent call to retrieve additional results.
+   * </p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.
+   * </p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>
+   * One or more filters to narrow the results. Supported filters include export status, creation date, and S3 bucket name.
+   * </p>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+}
+
+/**
+ * <p>
+ * Contains information about a Capacity Manager data export configuration, including export settings, delivery status, and recent export activity.
+ * </p>
+ * @public
+ */
+export interface CapacityManagerDataExportResponse {
+  /**
+   * <p>
+   * The unique identifier for the data export configuration.
+   * </p>
+   * @public
+   */
+  CapacityManagerDataExportId?: string | undefined;
+
+  /**
+   * <p>
+   * The name of the S3 bucket where export files are delivered.
+   * </p>
+   * @public
+   */
+  S3BucketName?: string | undefined;
+
+  /**
+   * <p>
+   * The S3 key prefix used for organizing export files within the bucket.
+   * </p>
+   * @public
+   */
+  S3BucketPrefix?: string | undefined;
+
+  /**
+   * <p>
+   * The frequency at which data exports are generated.
+   * </p>
+   * @public
+   */
+  Schedule?: Schedule | undefined;
+
+  /**
+   * <p>
+   * The file format of the exported data.
+   * </p>
+   * @public
+   */
+  OutputFormat?: OutputFormat | undefined;
+
+  /**
+   * <p>
+   * The timestamp when the data export configuration was created.
+   * </p>
+   * @public
+   */
+  CreateTime?: Date | undefined;
+
+  /**
+   * <p>
+   * The status of the most recent export delivery.
+   * </p>
+   * @public
+   */
+  LatestDeliveryStatus?: CapacityManagerDataExportStatus | undefined;
+
+  /**
+   * <p>
+   * A message describing the status of the most recent export delivery, including any error details if the delivery failed.
+   * </p>
+   * @public
+   */
+  LatestDeliveryStatusMessage?: string | undefined;
+
+  /**
+   * <p>
+   * The S3 URI of the most recently delivered export file.
+   * </p>
+   * @public
+   */
+  LatestDeliveryS3LocationUri?: string | undefined;
+
+  /**
+   * <p>
+   * The timestamp when the most recent export was delivered to S3.
+   * </p>
+   * @public
+   */
+  LatestDeliveryTime?: Date | undefined;
+
+  /**
+   * <p>
+   * The tags associated with the data export configuration.
+   * </p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeCapacityManagerDataExportsResult {
+  /**
+   * <p>
+   * Information about the data export configurations, including export settings, delivery status, and recent activity.
+   * </p>
+   * @public
+   */
+  CapacityManagerDataExports?: CapacityManagerDataExportResponse[] | undefined;
+
+  /**
+   * <p>
+   * The token to use to retrieve the next page of results. This value is null when there are no more results to return.
+   * </p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeCapacityReservationBillingRequestsRequest {
+  /**
+   * <p>The ID of the Capacity Reservation.</p>
+   * @public
+   */
+  CapacityReservationIds?: string[] | undefined;
+
+  /**
+   * <p>Specify one of the following:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>odcr-owner</code> - If you are the Capacity Reservation owner, specify
+   * 					this value to view requests that you have initiated. Not supported with the
+   * 						<code>requested-by</code> filter.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>unused-reservation-billing-owner</code> - If you are the consumer
+   * 					account, specify this value to view requests that have been sent to you. Not
+   * 					supported with the <code>unused-reservation-billing-owner</code> filter.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Role: CallerRole | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information,
+   *     see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>One or more filters.</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>status</code> - The state of the request (<code>pending</code> |
+   * 						<code>accepted</code> | <code>rejected</code> | <code>cancelled</code> |
+   * 						<code>revoked</code> | <code>expired</code>).</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>requested-by</code> - The account ID of the Capacity Reservation owner
+   * 					that initiated the request. Not supported if you specify
+   * 						<code>requested-by</code> for <b>Role</b>.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>unused-reservation-billing-owner</code> - The ID of the consumer account
+   * 					to which the request was sent. Not supported if you specify
+   * 						<code>unused-reservation-billing-owner</code> for <b>Role</b>.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * <p>Information about a Capacity Reservation.</p>
+ * @public
+ */
+export interface CapacityReservationInfo {
+  /**
+   * <p>The instance type for the Capacity Reservation.</p>
+   * @public
+   */
+  InstanceType?: string | undefined;
+
+  /**
+   * <p>The Availability Zone for the Capacity Reservation.</p>
+   * @public
+   */
+  AvailabilityZone?: string | undefined;
+
+  /**
+   * <p>The tenancy of the Capacity Reservation.</p>
+   * @public
+   */
+  Tenancy?: CapacityReservationTenancy | undefined;
+
+  /**
+   * <p>The ID of the Availability Zone.</p>
+   * @public
+   */
+  AvailabilityZoneId?: string | undefined;
+}
+
+/**
+ * <p>Information about a request to assign billing of the unused capacity of a Capacity
+ * 			Reservation.</p>
+ * @public
+ */
+export interface CapacityReservationBillingRequest {
+  /**
+   * <p>The ID of the Capacity Reservation.</p>
+   * @public
+   */
+  CapacityReservationId?: string | undefined;
+
+  /**
+   * <p>The ID of the Amazon Web Services account that initiated the request.</p>
+   * @public
+   */
+  RequestedBy?: string | undefined;
+
+  /**
+   * <p>The ID of the Amazon Web Services account to which the request was sent.</p>
+   * @public
+   */
+  UnusedReservationBillingOwnerId?: string | undefined;
+
+  /**
+   * <p>The date and time, in UTC time format, at which the request was initiated.</p>
+   * @public
+   */
+  LastUpdateTime?: Date | undefined;
+
+  /**
+   * <p>The status of the request. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/view-billing-transfers.html"> View billing assignment
+   * 				requests for a shared Amazon EC2 Capacity Reservation</a>.</p>
+   * @public
+   */
+  Status?: CapacityReservationBillingRequestStatus | undefined;
+
+  /**
+   * <p>Information about the status.</p>
+   * @public
+   */
+  StatusMessage?: string | undefined;
+
+  /**
+   * <p>Information about the Capacity Reservation.</p>
+   * @public
+   */
+  CapacityReservationInfo?: CapacityReservationInfo | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeCapacityReservationBillingRequestsResult {
+  /**
+   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>Information about the request.</p>
+   * @public
+   */
+  CapacityReservationBillingRequests?: CapacityReservationBillingRequest[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeCapacityReservationCancellationQuotesRequest {
+  /**
+   * <p>The IDs of the cancellation quotes to describe.</p>
+   * @public
+   */
+  CapacityReservationCancellationQuoteIds?: string[] | undefined;
+
+  /**
+   * <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information,
+   *     see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>One or more filters. Filter names and values are case-sensitive.</p>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeCapacityReservationCancellationQuotesResult {
+  /**
+   * <p>Information about the Capacity Reservation cancellation quotes.</p>
+   * @public
+   */
+  CapacityReservationCancellationQuotes?: CapacityReservationCancellationQuote[] | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeCapacityReservationDateChangeQuotesRequest {
+  /**
+   * <p>The IDs of the date change quotes to describe.</p>
+   * @public
+   */
+  CapacityReservationModificationQuoteIds?: string[] | undefined;
+
+  /**
+   * <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information,
+   *     see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>One or more filters. Filter names and values are case-sensitive.</p>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeCapacityReservationDateChangeQuotesResult {
+  /**
+   * <p>Information about the Capacity Reservation date change quotes.</p>
+   * @public
+   */
+  CapacityReservationModificationQuotes?: CapacityReservationModificationQuote[] | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeCapacityReservationFleetsRequest {
+  /**
+   * <p>The IDs of the Capacity Reservation Fleets to describe.</p>
+   * @public
+   */
+  CapacityReservationFleetIds?: string[] | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information,
+   *     see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>One or more filters.</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>state</code> - The state of the Fleet (<code>submitted</code> |
+   * 						<code>modifying</code> | <code>active</code> |
+   * 						<code>partially_fulfilled</code> | <code>expiring</code> |
+   * 						<code>expired</code> | <code>cancelling</code> | <code>cancelled</code> |
+   * 						<code>failed</code>).</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>instance-match-criteria</code> - The instance matching criteria for the
+   * 					Fleet. Only <code>open</code> is supported.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>tenancy</code> - The tenancy of the Fleet (<code>default</code> |
+   * 						<code>dedicated</code>).</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>allocation-strategy</code> - The allocation strategy used by the Fleet.
+   * 					Only <code>prioritized</code> is supported.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * <p>Information about a Capacity Reservation Fleet.</p>
+ * @public
+ */
+export interface CapacityReservationFleet {
+  /**
+   * <p>The ID of the Capacity Reservation Fleet.</p>
+   * @public
+   */
+  CapacityReservationFleetId?: string | undefined;
+
+  /**
+   * <p>The ARN of the Capacity Reservation Fleet.</p>
+   * @public
+   */
+  CapacityReservationFleetArn?: string | undefined;
+
+  /**
+   * <p>The state of the Capacity Reservation Fleet. Possible states include:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>submitted</code> - The Capacity Reservation Fleet request has been
+   * 					submitted and Amazon Elastic Compute Cloud is preparing to create the Capacity
+   * 					Reservations.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>modifying</code> - The Capacity Reservation Fleet is being modified. The
+   * 					Fleet remains in this state until the modification is complete.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>active</code> - The Capacity Reservation Fleet has fulfilled its total
+   * 					target capacity and it is attempting to maintain this capacity. The Fleet
+   * 					remains in this state until it is modified or deleted.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>partially_fulfilled</code> - The Capacity Reservation Fleet has
+   * 					partially fulfilled its total target capacity. There is insufficient Amazon EC2 to fulfill the total target capacity. The Fleet is attempting to
+   * 					asynchronously fulfill its total target capacity.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>expiring</code> - The Capacity Reservation Fleet has reach its end date
+   * 					and it is in the process of expiring. One or more of its Capacity reservations
+   * 					might still be active.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>expired</code> - The Capacity Reservation Fleet has reach its end date.
+   * 					The Fleet and its Capacity Reservations are expired. The Fleet can't create new
+   * 					Capacity Reservations.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>cancelling</code> - The Capacity Reservation Fleet is in the process of
+   * 					being cancelled. One or more of its Capacity reservations might still be
+   * 					active.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>cancelled</code> - The Capacity Reservation Fleet has been manually
+   * 					cancelled. The Fleet and its Capacity Reservations are cancelled and the Fleet
+   * 					can't create new Capacity Reservations.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>failed</code> - The Capacity Reservation Fleet failed to reserve
+   * 					capacity for the specified instance types.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  State?: CapacityReservationFleetState | undefined;
+
+  /**
+   * <p>The total number of capacity units for which the Capacity Reservation Fleet reserves
+   * 			capacity. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/crfleet-concepts.html#target-capacity">Total target
+   * 				capacity</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   * @public
+   */
+  TotalTargetCapacity?: number | undefined;
+
+  /**
+   * <p>The capacity units that have been fulfilled.</p>
+   * @public
+   */
+  TotalFulfilledCapacity?: number | undefined;
+
+  /**
+   * <p>The tenancy of the Capacity Reservation Fleet. Tenancies include:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>default</code> - The Capacity Reservation Fleet is created on hardware
+   * 					that is shared with other Amazon Web Services accounts.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>dedicated</code> - The Capacity Reservation Fleet is created on
+   * 					single-tenant hardware that is dedicated to a single Amazon Web Services account.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Tenancy?: FleetCapacityReservationTenancy | undefined;
+
+  /**
+   * <p>The date and time at which the Capacity Reservation Fleet expires.</p>
+   * @public
+   */
+  EndDate?: Date | undefined;
+
+  /**
+   * <p>The date and time at which the Capacity Reservation Fleet was created.</p>
+   * @public
+   */
+  CreateTime?: Date | undefined;
+
+  /**
+   * <p>Indicates the type of instance launches that the Capacity Reservation Fleet accepts.
+   * 			All Capacity Reservations in the Fleet inherit this instance matching criteria.</p>
+   *          <p>Currently, Capacity Reservation Fleets support <code>open</code> instance matching
+   * 			criteria only. This means that instances that have matching attributes (instance type,
+   * 			platform, and Availability Zone) run in the Capacity Reservations automatically.
+   * 			Instances do not need to explicitly target a Capacity Reservation Fleet to use its
+   * 			reserved capacity.</p>
+   * @public
+   */
+  InstanceMatchCriteria?: FleetInstanceMatchCriteria | undefined;
+
+  /**
+   * <p>The strategy used by the Capacity Reservation Fleet to determine which of the
+   * 			specified instance types to use. For more information, see For more information, see
+   * 				<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/crfleet-concepts.html#allocation-strategy">Allocation
+   * 				strategy</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   * @public
+   */
+  AllocationStrategy?: string | undefined;
+
+  /**
+   * <p>Information about the instance types for which to reserve the capacity.</p>
+   * @public
+   */
+  InstanceTypeSpecifications?: FleetCapacityReservation[] | undefined;
+
+  /**
+   * <p>Reserved for internal use.</p>
+   * @public
+   */
+  InstanceRequirements?: InstanceRequirementsRequest | undefined;
+
+  /**
+   * <p>Reserved for internal use.</p>
+   * @public
+   */
+  AvailabilityZone?: string | undefined;
+
+  /**
+   * <p>Reserved for internal use.</p>
+   * @public
+   */
+  AvailabilityZoneId?: string | undefined;
+
+  /**
+   * <p>The tags assigned to the Capacity Reservation Fleet.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeCapacityReservationFleetsResult {
+  /**
+   * <p>Information about the Capacity Reservation Fleets.</p>
+   * @public
+   */
+  CapacityReservationFleets?: CapacityReservationFleet[] | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeCapacityReservationsRequest {
+  /**
+   * <p>The ID of the Capacity Reservation.</p>
+   * @public
+   */
+  CapacityReservationIds?: string[] | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information,
+   *     see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>One or more filters.</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>instance-type</code> - The type of instance for which the Capacity
+   * 					Reservation reserves capacity.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>owner-id</code> - The ID of the Amazon Web Services account that owns the
+   * 					Capacity Reservation.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>instance-platform</code> - The type of operating system for which the
+   * 					Capacity Reservation reserves capacity.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>availability-zone</code> - The Availability Zone of the Capacity
+   * 					Reservation.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>tenancy</code> - Indicates the tenancy of the Capacity Reservation. A
+   * 					Capacity Reservation can have one of the following tenancy settings:</p>
+   *                <ul>
+   *                   <li>
+   *                      <p>
+   *                         <code>default</code> - The Capacity Reservation is created on hardware
+   * 							that is shared with other Amazon Web Services accounts.</p>
+   *                   </li>
+   *                   <li>
+   *                      <p>
+   *                         <code>dedicated</code> - The Capacity Reservation is created on
+   * 							single-tenant hardware that is dedicated to a single Amazon Web Services account.</p>
+   *                   </li>
+   *                </ul>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>outpost-arn</code> - The Amazon Resource Name (ARN) of the Outpost on
+   * 					which the Capacity Reservation was created.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>state</code> - The current state of the Capacity Reservation. A Capacity
+   * 					Reservation can be in one of the following states:</p>
+   *                <ul>
+   *                   <li>
+   *                      <p>
+   *                         <code>active</code>- The Capacity Reservation is active and the
+   * 							capacity is available for your use.</p>
+   *                   </li>
+   *                   <li>
+   *                      <p>
+   *                         <code>expired</code> - The Capacity Reservation expired automatically
+   * 							at the date and time specified in your request. The reserved capacity is
+   * 							no longer available for your use.</p>
+   *                   </li>
+   *                   <li>
+   *                      <p>
+   *                         <code>cancelled</code> - The Capacity Reservation was cancelled. The
+   * 							reserved capacity is no longer available for your use.</p>
+   *                   </li>
+   *                   <li>
+   *                      <p>
+   *                         <code>pending</code> - The Capacity Reservation request was successful
+   * 							but the capacity provisioning is still pending.</p>
+   *                   </li>
+   *                   <li>
+   *                      <p>
+   *                         <code>failed</code> - The Capacity Reservation request has failed. A
+   * 							request might fail due to invalid request parameters, capacity
+   * 							constraints, or instance limit constraints. Failed requests are retained
+   * 							for 60 minutes.</p>
+   *                   </li>
+   *                </ul>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>start-date</code> - The date and time at which the Capacity Reservation
+   * 					was started.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>end-date</code> - The date and time at which the Capacity Reservation
+   * 					expires. When a Capacity Reservation expires, the reserved capacity is released
+   * 					and you can no longer launch instances into it. The Capacity Reservation's state
+   * 					changes to expired when it reaches its end date and time.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>end-date-type</code> - Indicates the way in which the Capacity
+   * 					Reservation ends. A Capacity Reservation can have one of the following end
+   * 					types:</p>
+   *                <ul>
+   *                   <li>
+   *                      <p>
+   *                         <code>unlimited</code> - The Capacity Reservation remains active until
+   * 							you explicitly cancel it.</p>
+   *                   </li>
+   *                   <li>
+   *                      <p>
+   *                         <code>limited</code> - The Capacity Reservation expires automatically
+   * 							at a specified date and time.</p>
+   *                   </li>
+   *                </ul>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>instance-match-criteria</code> - Indicates the type of instance launches
+   * 					that the Capacity Reservation accepts. The options include:</p>
+   *                <ul>
+   *                   <li>
+   *                      <p>
+   *                         <code>open</code> - The Capacity Reservation accepts all instances
+   * 							that have matching attributes (instance type, platform, and Availability
+   * 							Zone). Instances that have matching attributes launch into the Capacity
+   * 							Reservation automatically without specifying any additional
+   * 							parameters.</p>
+   *                   </li>
+   *                   <li>
+   *                      <p>
+   *                         <code>targeted</code> - The Capacity Reservation only accepts
+   * 							instances that have matching attributes (instance type, platform, and
+   * 							Availability Zone), and explicitly target the Capacity Reservation. This
+   * 							ensures that only permitted instances can use the reserved
+   * 							capacity.</p>
+   *                   </li>
+   *                </ul>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>placement-group-arn</code> - The ARN of the cluster placement group in
+   * 					which the Capacity Reservation was created.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeCapacityReservationsResult {
+  /**
+   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>Information about the Capacity Reservations.</p>
+   * @public
+   */
+  CapacityReservations?: CapacityReservation[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeCapacityReservationTopologyRequest {
+  /**
+   * <p>Checks whether you have the required permissions for the operation, without actually making the
+   *   request, and provides an error response. If you have the required permissions, the error response is
+   *   <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of items to return for this request.
+   *          To get the next page of items, make another request with the token returned in the output.
+   * 	        For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   *          <p>You can't specify this parameter and the Capacity Reservation IDs parameter in the
+   *             same request.</p>
+   *          <p>Default: <code>10</code>
+   *          </p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The Capacity Reservation IDs.</p>
+   *          <p>Default: Describes all your Capacity Reservations.</p>
+   *          <p>Constraints: Maximum 10 explicitly specified Capacity Reservation IDs.</p>
+   * @public
+   */
+  CapacityReservationIds?: string[] | undefined;
+
+  /**
+   * <p>The filters.</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>availability-zone</code> - The name of the Availability Zone (for
+   *                     example, <code>us-west-2a</code>) or Local Zone (for example,
+   *                         <code>us-west-2-lax-1b</code>) that the Capacity Reservation is in.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>instance-type</code> - The instance type (for example,
+   *                         <code>p4d.24xlarge</code>) or instance family (for example,
+   *                         <code>p4d*</code>). You can use the <code>*</code> wildcard to match zero or
+   *                     more characters, or the <code>?</code> wildcard to match zero or one
+   *                     character.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+}
+
+/**
+ * <p>Information about the Capacity Reservation topology.</p>
+ * @public
+ */
+export interface CapacityReservationTopology {
+  /**
+   * <p>The ID of the Capacity Reservation.</p>
+   * @public
+   */
+  CapacityReservationId?: string | undefined;
+
+  /**
+   * <p>The ID of the Capacity Block. This parameter is only supported for UltraServer
+   *             instances and identifies instances within the UltraServer domain.</p>
+   * @public
+   */
+  CapacityBlockId?: string | undefined;
+
+  /**
+   * <p>The current state of the Capacity Reservation. For the list of possible states, see
+   *                 <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeCapacityReservations.html">DescribeCapacityReservations</a>.</p>
+   * @public
+   */
+  State?: string | undefined;
+
+  /**
+   * <p>The instance type.</p>
+   * @public
+   */
+  InstanceType?: string | undefined;
+
+  /**
+   * <p>The name of the placement group that the Capacity Reservation is in.</p>
+   * @public
+   */
+  GroupName?: string | undefined;
+
+  /**
+   * <p>The network nodes. The nodes are hashed based on your account. Capacity Reservations
+   *             from different accounts running under the same server will return a different hashed
+   *             list of strings.</p>
+   *          <p>The value is <code>null</code> or empty if:</p>
+   *          <ul>
+   *             <li>
+   *                <p>The instance type is not supported.</p>
+   *             </li>
+   *             <li>
+   *                <p>The Capacity Reservation is in a state other than <code>active</code> or
+   *                         <code>pending</code>.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  NetworkNodes?: string[] | undefined;
+
+  /**
+   * <p>The ID of the Availability Zone or Local Zone that the Capacity Reservation is
+   *             in.</p>
+   * @public
+   */
+  AvailabilityZoneId?: string | undefined;
+
+  /**
+   * <p>The name of the Availability Zone or Local Zone that the Capacity Reservation is
+   *             in.</p>
+   * @public
+   */
+  AvailabilityZone?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeCapacityReservationTopologyResult {
+  /**
+   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there
+   *          are no more items to return.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>Information about the topology of each Capacity Reservation.</p>
+   * @public
+   */
+  CapacityReservations?: CapacityReservationTopology[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeCarrierGatewaysRequest {
+  /**
+   * <p>One or more carrier gateway IDs.</p>
+   * @public
+   */
+  CarrierGatewayIds?: string[] | undefined;
+
+  /**
+   * <p>One or more filters.</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>carrier-gateway-id</code> - The ID of the carrier gateway.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>state</code> - The state of the carrier gateway (<code>pending</code> |
+   *                     <code>failed</code> | <code>available</code> | <code>deleting</code> | <code>deleted</code>).</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>owner-id</code> - The Amazon Web Services account ID of the owner of the carrier gateway.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.
+   *     For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>vpc-id</code> - The ID of the VPC associated with the carrier gateway.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+
+  /**
+   * <p>The maximum number of results to return with a single call.
+   * 	To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token for the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeCarrierGatewaysResult {
+  /**
+   * <p>Information about the carrier gateway.</p>
+   * @public
+   */
+  CarrierGateways?: CarrierGateway[] | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeClassicLinkInstancesRequest {
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The instance IDs. Must be instances linked to a VPC through ClassicLink.</p>
+   * @public
+   */
+  InstanceIds?: string[] | undefined;
+
+  /**
+   * <p>The filters.</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>group-id</code> - The ID of a VPC security group that's associated with the instance.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>instance-id</code> - The ID of the instance.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>tag</code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.
+   *     For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>vpc-id</code> - The ID of the VPC to which the instance is linked.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+
+  /**
+   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of items to return for this request.
+   * 	To get the next page of items, make another request with the token returned in the output.
+   * 	For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   *          <p>Constraint: If the value is greater than 1000, we return only 1000 items.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+}
+
+/**
+ * <note>
+ *             <p>Deprecated.</p>
+ *          </note>
+ *          <p>Describes a linked EC2-Classic instance.</p>
+ * @public
+ */
+export interface ClassicLinkInstance {
+  /**
+   * <p>The security groups.</p>
+   * @public
+   */
+  Groups?: GroupIdentifier[] | undefined;
+
+  /**
+   * <p>The ID of the instance.</p>
+   * @public
+   */
+  InstanceId?: string | undefined;
+
+  /**
+   * <p>Any tags assigned to the instance.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+
+  /**
+   * <p>The ID of the VPC.</p>
+   * @public
+   */
+  VpcId?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeClassicLinkInstancesResult {
+  /**
+   * <p>Information about one or more linked EC2-Classic instances.</p>
+   * @public
+   */
+  Instances?: ClassicLinkInstance[] | undefined;
+
+  /**
+   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there are no more items to return.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeClientVpnAuthorizationRulesRequest {
+  /**
+   * <p>The ID of the Client VPN endpoint.</p>
+   * @public
+   */
+  ClientVpnEndpointId: string | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The token to retrieve the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>One or more filters. Filter names and values are case-sensitive.</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>description</code> - The description of the authorization rule.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>destination-cidr</code> - The CIDR of the network to which the authorization rule
+   *                     applies.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>group-id</code> - The ID of the Active Directory group to which the authorization rule grants access.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+
+  /**
+   * <p>The maximum number of results to return for the request in a single page. The remaining results can be seen by sending another request with the nextToken value.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+}
+
+/**
+ * <p>Information about an authorization rule.</p>
+ * @public
+ */
+export interface AuthorizationRule {
+  /**
+   * <p>The ID of the Client VPN endpoint with which the authorization rule is associated.</p>
+   * @public
+   */
+  ClientVpnEndpointId?: string | undefined;
+
+  /**
+   * <p>A brief description of the authorization rule.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The ID of the Active Directory group to which the authorization rule grants access.</p>
+   * @public
+   */
+  GroupId?: string | undefined;
+
+  /**
+   * <p>Indicates whether the authorization rule grants access to all clients.</p>
+   * @public
+   */
+  AccessAll?: boolean | undefined;
+
+  /**
+   * <p>The IPv4 address range, in CIDR notation, of the network to which the authorization rule applies.</p>
+   * @public
+   */
+  DestinationCidr?: string | undefined;
+
+  /**
+   * <p>The current state of the authorization rule.</p>
+   * @public
+   */
+  Status?: ClientVpnAuthorizationRuleStatus | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeClientVpnAuthorizationRulesResult {
+  /**
+   * <p>Information about the authorization rules.</p>
+   * @public
+   */
+  AuthorizationRules?: AuthorizationRule[] | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeClientVpnConnectionsRequest {
+  /**
+   * <p>The ID of the Client VPN endpoint.</p>
+   * @public
+   */
+  ClientVpnEndpointId: string | undefined;
+
+  /**
+   * <p>One or more filters. Filter names and values are case-sensitive.</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>connection-id</code> - The ID of the connection.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>username</code> - For Active Directory client authentication, the user name of the
+   *                     client who established the client connection.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+
+  /**
+   * <p>The token to retrieve the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of results to return for the request in a single page. The remaining results can be seen by sending another request with the nextToken value.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * <p>Describes the status of a client connection.</p>
+ * @public
+ */
+export interface ClientVpnConnectionStatus {
+  /**
+   * <p>The state of the client connection.</p>
+   * @public
+   */
+  Code?: ClientVpnConnectionStatusCode | undefined;
+
+  /**
+   * <p>A message about the status of the client connection, if applicable.</p>
+   * @public
+   */
+  Message?: string | undefined;
+}
+
+/**
+ * <p>Describes a client connection.</p>
+ * @public
+ */
+export interface ClientVpnConnection {
+  /**
+   * <p>The ID of the Client VPN endpoint to which the client is connected.</p>
+   * @public
+   */
+  ClientVpnEndpointId?: string | undefined;
+
+  /**
+   * <p>The current date and time.</p>
+   * @public
+   */
+  Timestamp?: string | undefined;
+
+  /**
+   * <p>The ID of the client connection.</p>
+   * @public
+   */
+  ConnectionId?: string | undefined;
+
+  /**
+   * <p>The username of the client who established the client connection. This information is only provided
+   * 			if Active Directory client authentication is used.</p>
+   * @public
+   */
+  Username?: string | undefined;
+
+  /**
+   * <p>The date and time the client connection was established.</p>
+   * @public
+   */
+  ConnectionEstablishedTime?: string | undefined;
+
+  /**
+   * <p>The number of bytes sent by the client.</p>
+   * @public
+   */
+  IngressBytes?: string | undefined;
+
+  /**
+   * <p>The number of bytes received by the client.</p>
+   * @public
+   */
+  EgressBytes?: string | undefined;
+
+  /**
+   * <p>The number of packets sent by the client.</p>
+   * @public
+   */
+  IngressPackets?: string | undefined;
+
+  /**
+   * <p>The number of packets received by the client.</p>
+   * @public
+   */
+  EgressPackets?: string | undefined;
+
+  /**
+   * <p>The IP address of the client.</p>
+   * @public
+   */
+  ClientIp?: string | undefined;
+
+  /**
+   * <p>The IPv6 address assigned to the client connection when using a dual-stack Client VPN endpoint. This field is only populated when the endpoint is configured for dual-stack addressing, and the client is using IPv6 for connectivity.</p>
+   * @public
+   */
+  ClientIpv6Address?: string | undefined;
+
+  /**
+   * <p>The common name associated with the client. This is either the name of the client certificate,
+   * 			or the Active Directory user name.</p>
+   * @public
+   */
+  CommonName?: string | undefined;
+
+  /**
+   * <p>The current state of the client connection.</p>
+   * @public
+   */
+  Status?: ClientVpnConnectionStatus | undefined;
+
+  /**
+   * <p>The date and time the client connection was terminated.</p>
+   * @public
+   */
+  ConnectionEndTime?: string | undefined;
+
+  /**
+   * <p>The statuses returned by the client connect handler for posture compliance, if applicable.</p>
+   * @public
+   */
+  PostureComplianceStatuses?: string[] | undefined;
+
+  /**
+   * <p>The date and time the authorization policy was last evaluated for the client connection, if applicable.</p>
+   * @public
+   */
+  AuthorizationPolicyLastEvaluatedTime?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeClientVpnConnectionsResult {
+  /**
+   * <p>Information about the active and terminated client connections.</p>
+   * @public
+   */
+  Connections?: ClientVpnConnection[] | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeClientVpnEndpointsRequest {
+  /**
+   * <p>The ID of the Client VPN endpoint.</p>
+   * @public
+   */
+  ClientVpnEndpointIds?: string[] | undefined;
+
+  /**
+   * <p>The maximum number of results to return for the request in a single page. The remaining results can be seen by sending another request with the nextToken value.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token to retrieve the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>One or more filters. Filter names and values are case-sensitive.</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>endpoint-id</code> - The ID of the Client VPN endpoint.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>transport-protocol</code> - The transport protocol (<code>tcp</code> |
+   *                     <code>udp</code>).</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * <p>Describes a target network that is associated with a Client VPN endpoint. A target network is a subnet in a VPC.</p>
+ * @public
+ */
+export interface AssociatedTargetNetwork {
+  /**
+   * <p>The ID of the subnet.</p>
+   * @public
+   */
+  NetworkId?: string | undefined;
+
+  /**
+   * <p>The target network type.</p>
+   * @public
+   */
+  NetworkType?: AssociatedNetworkType | undefined;
+}
+
+/**
+ * <p>Describes an Active Directory.</p>
+ * @public
+ */
+export interface DirectoryServiceAuthentication {
+  /**
+   * <p>The ID of the Active Directory used for authentication.</p>
+   * @public
+   */
+  DirectoryId?: string | undefined;
+}
+
+/**
+ * <p>Describes the IAM SAML identity providers used for federated authentication.</p>
+ * @public
+ */
+export interface FederatedAuthentication {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM SAML identity provider.</p>
+   * @public
+   */
+  SamlProviderArn?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM SAML identity provider for the self-service portal.</p>
+   * @public
+   */
+  SelfServiceSamlProviderArn?: string | undefined;
+}
+
+/**
+ * <p>Information about the client certificate used for authentication.</p>
+ * @public
+ */
+export interface CertificateAuthentication {
+  /**
+   * <p>The ARN of the client certificate. </p>
+   * @public
+   */
+  ClientRootCertificateChain?: string | undefined;
+}
+
+/**
+ * <p>Describes the authentication methods used by a Client VPN endpoint. For more information, see <a href="https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/client-authentication.html">Authentication</a>
+ * 			in the <i>Client VPN Administrator Guide</i>.</p>
+ * @public
+ */
+export interface ClientVpnAuthentication {
+  /**
+   * <p>The authentication type used.</p>
+   * @public
+   */
+  Type?: ClientVpnAuthenticationType | undefined;
+
+  /**
+   * <p>Information about the Active Directory, if applicable.</p>
+   * @public
+   */
+  ActiveDirectory?: DirectoryServiceAuthentication | undefined;
+
+  /**
+   * <p>Information about the authentication certificates, if applicable.</p>
+   * @public
+   */
+  MutualAuthentication?: CertificateAuthentication | undefined;
+
+  /**
+   * <p>Information about the IAM SAML identity provider, if applicable.</p>
+   * @public
+   */
+  FederatedAuthentication?: FederatedAuthentication | undefined;
+}
+
+/**
+ * <p>Describes the status of the Client VPN endpoint attribute.</p>
+ * @public
+ */
+export interface ClientVpnEndpointAttributeStatus {
+  /**
+   * <p>The status code.</p>
+   * @public
+   */
+  Code?: ClientVpnEndpointAttributeStatusCode | undefined;
+
+  /**
+   * <p>The status message.</p>
+   * @public
+   */
+  Message?: string | undefined;
+}
+
+/**
+ * <p>The options for managing connection authorization for new client connections.</p>
+ * @public
+ */
+export interface ClientConnectResponseOptions {
+  /**
+   * <p>Indicates whether client connect options are enabled.</p>
+   * @public
+   */
+  Enabled?: boolean | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Lambda function used for connection authorization.</p>
+   * @public
+   */
+  LambdaFunctionArn?: string | undefined;
+
+  /**
+   * <p>The status of any updates to the client connect options.</p>
+   * @public
+   */
+  Status?: ClientVpnEndpointAttributeStatus | undefined;
+}
+
+/**
+ * <p>Current state of options for customizable text banner that will be displayed on
+ * 			Amazon Web Services provided clients when a VPN session is established.</p>
+ * @public
+ */
+export interface ClientLoginBannerResponseOptions {
+  /**
+   * <p>Current state of text banner feature.</p>
+   *          <p>Valid values: <code>true | false</code>
+   *          </p>
+   * @public
+   */
+  Enabled?: boolean | undefined;
+
+  /**
+   * <p>Customizable text that will be displayed in a banner on Amazon Web Services provided
+   * 			clients when a VPN session is established. UTF-8 encoded
+   * 			characters only. Maximum of 1400 characters.</p>
+   * @public
+   */
+  BannerText?: string | undefined;
+}
+
+/**
+ * <p>The current status of Client Route Enforcement. </p>
+ * @public
+ */
+export interface ClientRouteEnforcementResponseOptions {
+  /**
+   * <p>Status of the client route enforcement feature, indicating whether Client Route Enforcement
+   * 			is <code>true</code> (enabled) or <code>false</code> (disabled).</p>
+   *          <p>Valid values: <code>true | false</code>
+   *          </p>
+   *          <p>Default value: <code>false</code>
+   *          </p>
+   * @public
+   */
+  Enforced?: boolean | undefined;
+}
+
+/**
+ * <p>Information about the client connection logging options for a Client VPN endpoint.</p>
+ * @public
+ */
+export interface ConnectionLogResponseOptions {
+  /**
+   * <p>Indicates whether client connection logging is enabled for the Client VPN endpoint.</p>
+   * @public
+   */
+  Enabled?: boolean | undefined;
+
+  /**
+   * <p>The name of the Amazon CloudWatch Logs log group to which connection logging data is published.</p>
+   * @public
+   */
+  CloudwatchLogGroup?: string | undefined;
+
+  /**
+   * <p>The name of the Amazon CloudWatch Logs log stream to which connection logging data is published.</p>
+   * @public
+   */
+  CloudwatchLogStream?: string | undefined;
+
+  /**
+   * <p>Specifies whether the authorization policy evaluation context is included in the connection logs for the Client VPN endpoint.</p>
+   * @public
+   */
+  IncludeAuthorizationPolicyContext?: boolean | undefined;
+}
+
+/**
+ * <p>Information about a device trust provider configured for a Client VPN endpoint.</p>
+ * @public
+ */
+export interface ClientVpnTrustProvider {
+  /**
+   * <p>The type of the device trust provider. Possible values include:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>crowdstrike</code> - CrowdStrike device trust provider.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>jamf</code> - Jamf device trust provider.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>jumpcloud</code> - JumpCloud device trust provider.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  TrustProviderType?: ClientVpnDeviceTrustProviderType | undefined;
+
+  /**
+   * <p>The tenant ID associated with your device trust provider account.</p>
+   * @public
+   */
+  TenantId?: string | undefined;
+
+  /**
+   * <p>The URL of the public signing key that is used to verify the identity token issued by the device trust provider.</p>
+   * @public
+   */
+  PublicSigningKeyUrl?: string | undefined;
+}
+
+/**
+ * <p>Information about the device posture options for a Client VPN endpoint.</p>
+ * @public
+ */
+export interface DevicePostureResponseOptions {
+  /**
+   * <p>The device trust providers configured for the Client VPN endpoint.</p>
+   * @public
+   */
+  TrustProviders?: ClientVpnTrustProvider[] | undefined;
+}
+
+/**
+ * <p>Describes the Transit Gateway configuration for a Client VPN endpoint.</p>
+ * @public
+ */
+export interface TransitGatewayConfigurationDescribeEndpointStructure {
+  /**
+   * <p>The ID of the Transit Gateway.</p>
+   * @public
+   */
+  TransitGatewayId?: string | undefined;
+
+  /**
+   * <p>The ID of the Transit Gateway attachment.</p>
+   * @public
+   */
+  TransitGatewayAttachmentId?: string | undefined;
+
+  /**
+   * <p>The Availability Zone names for the Transit Gateway association.</p>
+   * @public
+   */
+  AvailabilityZones?: string[] | undefined;
+
+  /**
+   * <p>The Availability Zone IDs for the Transit Gateway association.</p>
+   * @public
+   */
+  AvailabilityZoneIds?: string[] | undefined;
+}
+
+/**
+ * <p>Describes a Client VPN endpoint.</p>
+ * @public
+ */
+export interface ClientVpnEndpoint {
+  /**
+   * <p>The ID of the Client VPN endpoint.</p>
+   * @public
+   */
+  ClientVpnEndpointId?: string | undefined;
+
+  /**
+   * <p>A brief description of the endpoint.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The current state of the Client VPN endpoint.</p>
+   * @public
+   */
+  Status?: ClientVpnEndpointStatus | undefined;
+
+  /**
+   * <p>The date and time the Client VPN endpoint was created.</p>
+   * @public
+   */
+  CreationTime?: string | undefined;
+
+  /**
+   * <p>The date and time the Client VPN endpoint was deleted, if applicable.</p>
+   * @public
+   */
+  DeletionTime?: string | undefined;
+
+  /**
+   * <p>The DNS name to be used by clients when connecting to the Client VPN endpoint.</p>
+   * @public
+   */
+  DnsName?: string | undefined;
+
+  /**
+   * <p>The IPv4 address range, in CIDR notation, from which client IP addresses are assigned.</p>
+   * @public
+   */
+  ClientCidrBlock?: string | undefined;
+
+  /**
+   * <p>Information about the DNS servers to be used for DNS resolution. </p>
+   * @public
+   */
+  DnsServers?: string[] | undefined;
+
+  /**
+   * <p>Indicates whether split-tunnel is enabled in the Client VPN endpoint.</p>
+   *          <p>For information about split-tunnel VPN endpoints, see <a href="https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/split-tunnel-vpn.html">Split-Tunnel Client VPN endpoint</a>
+   * 			in the <i>Client VPN Administrator Guide</i>.</p>
+   * @public
+   */
+  SplitTunnel?: boolean | undefined;
+
+  /**
+   * <p>The protocol used by the VPN session.</p>
+   * @public
+   */
+  VpnProtocol?: VpnProtocol | undefined;
+
+  /**
+   * <p>The transport protocol used by the Client VPN endpoint.</p>
+   * @public
+   */
+  TransportProtocol?: TransportProtocol | undefined;
+
+  /**
+   * <p>The port number for the  Client VPN endpoint.</p>
+   * @public
+   */
+  VpnPort?: number | undefined;
+
+  /**
+   * <p>Information about the associated target networks. A target network is a subnet in a VPC.</p>
+   *
+   * @deprecated This property is deprecated. To view the target networks associated with a Client VPN endpoint, call DescribeClientVpnTargetNetworks and inspect the clientVpnTargetNetworks response element.
+   * @public
+   */
+  AssociatedTargetNetworks?: AssociatedTargetNetwork[] | undefined;
+
+  /**
+   * <p>The ARN of the server certificate.</p>
+   * @public
+   */
+  ServerCertificateArn?: string | undefined;
+
+  /**
+   * <p>Information about the authentication method used by the Client VPN endpoint.</p>
+   * @public
+   */
+  AuthenticationOptions?: ClientVpnAuthentication[] | undefined;
+
+  /**
+   * <p>Information about the client connection logging options for the Client VPN endpoint.</p>
+   * @public
+   */
+  ConnectionLogOptions?: ConnectionLogResponseOptions | undefined;
+
+  /**
+   * <p>Any tags assigned to the Client VPN endpoint.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+
+  /**
+   * <p>The IDs of the security groups for the target network.</p>
+   * @public
+   */
+  SecurityGroupIds?: string[] | undefined;
+
+  /**
+   * <p>The ID of the VPC.</p>
+   * @public
+   */
+  VpcId?: string | undefined;
+
+  /**
+   * <p>The URL of the self-service portal.</p>
+   * @public
+   */
+  SelfServicePortalUrl?: string | undefined;
+
+  /**
+   * <p>The options for managing connection authorization for new client connections.</p>
+   * @public
+   */
+  ClientConnectOptions?: ClientConnectResponseOptions | undefined;
+
+  /**
+   * <p>The maximum VPN session duration time in hours.</p>
+   *          <p>Valid values: <code>8 | 10 | 12 | 24</code>
+   *          </p>
+   *          <p>Default value: <code>24</code>
+   *          </p>
+   * @public
+   */
+  SessionTimeoutHours?: number | undefined;
+
+  /**
+   * <p>Options for enabling a customizable text banner that will be displayed on Amazon Web Services provided clients when a VPN session is
+   * 			established.</p>
+   * @public
+   */
+  ClientLoginBannerOptions?: ClientLoginBannerResponseOptions | undefined;
+
+  /**
+   * <p>Client route enforcement is a feature of the Client VPN service that helps enforce administrator defined routes on devices connected through the VPN. T
+   * 		his feature helps improve your security posture by ensuring that network traffic originating from a connected client is not inadvertently sent outside the VPN tunnel.</p>
+   *          <p>Client route enforcement works by monitoring the route table of a connected device for routing policy changes to the VPN connection. If the feature detects any VPN routing policy modifications, it will automatically force an update to the route table,
+   * 			reverting it back to the expected route configurations.</p>
+   * @public
+   */
+  ClientRouteEnforcementOptions?: ClientRouteEnforcementResponseOptions | undefined;
+
+  /**
+   * <p>Indicates whether the client VPN session is disconnected after the maximum <code>sessionTimeoutHours</code> is reached. If <code>true</code>, users are prompted to reconnect client VPN. If <code>false</code>, client VPN attempts to reconnect automatically. The default value is <code>true</code>.</p>
+   * @public
+   */
+  DisconnectOnSessionTimeout?: boolean | undefined;
+
+  /**
+   * <p>The IP address type of the Client VPN endpoint. Possible values are <code>ipv4</code> for IPv4 addressing only, <code>ipv6</code> for IPv6 addressing only, or <code>dual-stack </code>for both IPv4 and IPv6 addressing.</p>
+   * @public
+   */
+  EndpointIpAddressType?: EndpointIpAddressType | undefined;
+
+  /**
+   * <p>The IP address type of the Client VPN endpoint. Possible values are either <code>ipv4</code> for IPv4 addressing only, <code>ipv6</code> for IPv6 addressing only, or <code>dual-stack</code> for both IPv4 and IPv6 addressing.</p>
+   * @public
+   */
+  TrafficIpAddressType?: TrafficIpAddressType | undefined;
+
+  /**
+   * <p>The Transit Gateway configuration for the Client VPN endpoint.</p>
+   * @public
+   */
+  TransitGatewayConfiguration?: TransitGatewayConfigurationDescribeEndpointStructure | undefined;
+
+  /**
+   * <p>The device trust providers configured for the Client VPN endpoint, if applicable.</p>
+   * @public
+   */
+  DevicePostureOptions?: DevicePostureResponseOptions | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeClientVpnEndpointsResult {
+  /**
+   * <p>Information about the Client VPN endpoints.</p>
+   * @public
+   */
+  ClientVpnEndpoints?: ClientVpnEndpoint[] | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeClientVpnRoutesRequest {
+  /**
+   * <p>The ID of the Client VPN endpoint.</p>
+   * @public
+   */
+  ClientVpnEndpointId: string | undefined;
+
+  /**
+   * <p>One or more filters. Filter names and values are case-sensitive.</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>destination-cidr</code> - The CIDR of the route destination.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>origin</code> - How the route was associated with the Client VPN endpoint (<code>associate</code> | <code>add-route</code>).</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>target-subnet</code> - The ID of the subnet through which traffic is routed.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+
+  /**
+   * <p>The maximum number of results to return for the request in a single page. The remaining results can be seen by sending another request with the nextToken value.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token to retrieve the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * <p>Information about a Client VPN endpoint route.</p>
+ * @public
+ */
+export interface ClientVpnRoute {
+  /**
+   * <p>The ID of the Client VPN endpoint with which the route is associated.</p>
+   * @public
+   */
+  ClientVpnEndpointId?: string | undefined;
+
+  /**
+   * <p>The IPv4 address range, in CIDR notation, of the route destination.</p>
+   * @public
+   */
+  DestinationCidr?: string | undefined;
+
+  /**
+   * <p>The ID of the subnet through which traffic is routed.</p>
+   * @public
+   */
+  TargetSubnet?: string | undefined;
+
+  /**
+   * <p>The route type.</p>
+   * @public
+   */
+  Type?: string | undefined;
+
+  /**
+   * <p>Indicates how the route was associated with the Client VPN endpoint.
+   * 			<code>associate</code> indicates that the route was automatically added when the target network
+   * 			was associated with the Client VPN endpoint. <code>add-route</code> indicates that the route
+   * 			was manually added using the <b>CreateClientVpnRoute</b> action.</p>
+   * @public
+   */
+  Origin?: string | undefined;
+
+  /**
+   * <p>The current state of the route.</p>
+   * @public
+   */
+  Status?: ClientVpnRouteStatus | undefined;
+
+  /**
+   * <p>A brief description of the route.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The ID of the Transit Gateway attachment, if the route targets a Transit Gateway.</p>
+   * @public
+   */
+  TransitGatewayAttachmentId?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeClientVpnRoutesResult {
+  /**
+   * <p>Information about the Client VPN endpoint routes.</p>
+   * @public
+   */
+  Routes?: ClientVpnRoute[] | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeClientVpnTargetNetworksRequest {
+  /**
+   * <p>The ID of the Client VPN endpoint.</p>
+   * @public
+   */
+  ClientVpnEndpointId: string | undefined;
+
+  /**
+   * <p>The IDs of the target network associations.</p>
+   * @public
+   */
+  AssociationIds?: string[] | undefined;
+
+  /**
+   * <p>The maximum number of results to return for the request in a single page. The remaining results can be seen by sending another request with the nextToken value.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token to retrieve the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>One or more filters. Filter names and values are case-sensitive.</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>association-id</code> - The ID of the association.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>target-network-id</code> - The ID of the subnet specified as the target network.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>vpc-id</code> - The ID of the VPC in which the target network is located.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * <p>Describes a target network associated with a Client VPN endpoint.</p>
+ * @public
+ */
+export interface TargetNetwork {
+  /**
+   * <p>The ID of the association.</p>
+   * @public
+   */
+  AssociationId?: string | undefined;
+
+  /**
+   * <p>The ID of the VPC in which the target network (subnet) is located.</p>
+   * @public
+   */
+  VpcId?: string | undefined;
+
+  /**
+   * <p>The ID of the subnet specified as the target network.</p>
+   * @public
+   */
+  TargetNetworkId?: string | undefined;
+
+  /**
+   * <p>The ID of the Client VPN endpoint with which the target network is associated.</p>
+   * @public
+   */
+  ClientVpnEndpointId?: string | undefined;
+
+  /**
+   * <p>The current state of the target network association.</p>
+   * @public
+   */
+  Status?: AssociationStatus | undefined;
+
+  /**
+   * <p>The IDs of the security groups applied to the target network association.</p>
+   * @public
+   */
+  SecurityGroups?: string[] | undefined;
+
+  /**
+   * <p>The Availability Zone names for the target network association, if the Client VPN endpoint uses a Transit Gateway.</p>
+   * @public
+   */
+  AvailabilityZones?: string[] | undefined;
+
+  /**
+   * <p>The Availability Zone IDs for the target network association, if the Client VPN endpoint uses a Transit Gateway.</p>
+   * @public
+   */
+  AvailabilityZoneIds?: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeClientVpnTargetNetworksResult {
+  /**
+   * <p>Information about the associated target networks.</p>
+   * @public
+   */
+  ClientVpnTargetNetworks?: TargetNetwork[] | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeCoipPoolsRequest {
+  /**
+   * <p>The IDs of the address pools.</p>
+   * @public
+   */
+  PoolIds?: string[] | undefined;
+
+  /**
+   * <p>One or more filters.</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>coip-pool.local-gateway-route-table-id</code> - The ID of the local gateway route table.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>coip-pool.pool-id</code> - The ID of the address pool.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+
+  /**
+   * <p>The maximum number of results to return with a single call.
+   * 	To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token for the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeCoipPoolsResult {
+  /**
+   * <p>Information about the address pools.</p>
+   * @public
+   */
+  CoipPools?: CoipPool[] | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeConversionTasksRequest {
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The conversion task IDs.</p>
+   * @public
+   */
+  ConversionTaskIds?: string[] | undefined;
+}
+
+/**
+ * <p>Describes a disk image.</p>
+ * @public
+ */
+export interface DiskImageDescription {
+  /**
+   * <p>The checksum computed for the disk image.</p>
+   * @public
+   */
+  Checksum?: string | undefined;
+
+  /**
+   * <p>The disk image format.</p>
+   * @public
+   */
+  Format?: DiskImageFormat | undefined;
+
+  /**
+   * <p>A presigned URL for the import manifest stored in Amazon S3. For information about creating a presigned URL for
+   *    an Amazon S3 object, read the "Query String Request Authentication Alternative" section of the <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/RESTAuthentication.html">Authenticating REST Requests</a> topic in
+   *    the <i>Amazon Simple Storage Service Developer Guide</i>.</p>
+   *          <p>For information about the import manifest referenced by this API action, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/manifest.html">VM Import Manifest</a>.</p>
+   * @public
+   */
+  ImportManifestUrl?: string | undefined;
+
+  /**
+   * <p>The size of the disk image, in GiB.</p>
+   * @public
+   */
+  Size?: number | undefined;
+}
+
+/**
+ * <p>Describes a disk image volume.</p>
+ * @public
+ */
+export interface DiskImageVolumeDescription {
+  /**
+   * <p>The volume identifier.</p>
+   * @public
+   */
+  Id?: string | undefined;
+
+  /**
+   * <p>The size of the volume, in GiB.</p>
+   * @public
+   */
+  Size?: number | undefined;
+}
+
+/**
+ * <p>Describes an import volume task.</p>
+ * @public
+ */
+export interface ImportInstanceVolumeDetailItem {
+  /**
+   * <p>The Availability Zone where the resulting instance will reside.</p>
+   * @public
+   */
+  AvailabilityZone?: string | undefined;
+
+  /**
+   * <p>The ID of the Availability Zone where the resulting instance will reside.</p>
+   * @public
+   */
+  AvailabilityZoneId?: string | undefined;
+
+  /**
+   * <p>The number of bytes converted so far.</p>
+   * @public
+   */
+  BytesConverted?: number | undefined;
+
+  /**
+   * <p>A description of the task.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The image.</p>
+   * @public
+   */
+  Image?: DiskImageDescription | undefined;
+
+  /**
+   * <p>The status of the import of this particular disk image.</p>
+   * @public
+   */
+  Status?: string | undefined;
+
+  /**
+   * <p>The status information or errors related to the disk image.</p>
+   * @public
+   */
+  StatusMessage?: string | undefined;
+
+  /**
+   * <p>The volume.</p>
+   * @public
+   */
+  Volume?: DiskImageVolumeDescription | undefined;
+}
+
+/**
+ * <p>Describes an import instance task.</p>
+ * @public
+ */
+export interface ImportInstanceTaskDetails {
+  /**
+   * <p>A description of the task.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The ID of the instance.</p>
+   * @public
+   */
+  InstanceId?: string | undefined;
+
+  /**
+   * <p>The instance operating system.</p>
+   * @public
+   */
+  Platform?: PlatformValues | undefined;
+
+  /**
+   * <p>The volumes.</p>
+   * @public
+   */
+  Volumes?: ImportInstanceVolumeDetailItem[] | undefined;
+}
+
+/**
+ * <p>Describes an import volume task.</p>
+ * @public
+ */
+export interface ImportVolumeTaskDetails {
+  /**
+   * <p>The Availability Zone where the resulting volume will reside.</p>
+   * @public
+   */
+  AvailabilityZone?: string | undefined;
+
+  /**
+   * <p>The ID of the Availability Zone where the resulting volume will reside.</p>
+   * @public
+   */
+  AvailabilityZoneId?: string | undefined;
+
+  /**
+   * <p>The number of bytes converted so far.</p>
+   * @public
+   */
+  BytesConverted?: number | undefined;
+
+  /**
+   * <p>The description you provided when starting the import volume task.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The image.</p>
+   * @public
+   */
+  Image?: DiskImageDescription | undefined;
+
+  /**
+   * <p>The volume.</p>
+   * @public
+   */
+  Volume?: DiskImageVolumeDescription | undefined;
+}
+
+/**
+ * <p>Describes a conversion task.</p>
+ * @public
+ */
+export interface ConversionTask {
+  /**
+   * <p>The ID of the conversion task.</p>
+   * @public
+   */
+  ConversionTaskId?: string | undefined;
+
+  /**
+   * <p>The time when the task expires. If the upload isn't complete before the expiration time, we automatically cancel
+   *    the task.</p>
+   * @public
+   */
+  ExpirationTime?: string | undefined;
+
+  /**
+   * <p>If the task is for importing an instance, this contains information about the import instance task.</p>
+   * @public
+   */
+  ImportInstance?: ImportInstanceTaskDetails | undefined;
+
+  /**
+   * <p>If the task is for importing a volume, this contains information about the import volume task.</p>
+   * @public
+   */
+  ImportVolume?: ImportVolumeTaskDetails | undefined;
+
+  /**
+   * <p>The state of the conversion task.</p>
+   * @public
+   */
+  State?: ConversionTaskState | undefined;
+
+  /**
+   * <p>The status message related to the conversion task.</p>
+   * @public
+   */
+  StatusMessage?: string | undefined;
+
+  /**
+   * <p>Any tags assigned to the task.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeConversionTasksResult {
+  /**
+   * <p>Information about the conversion tasks.</p>
+   * @public
+   */
+  ConversionTasks?: ConversionTask[] | undefined;
+}
+
+/**
+ * <p>Contains the parameters for DescribeCustomerGateways.</p>
+ * @public
+ */
+export interface DescribeCustomerGatewaysRequest {
+  /**
+   * <p>One or more customer gateway IDs.</p>
+   *          <p>Default: Describes all your customer gateways.</p>
+   * @public
+   */
+  CustomerGatewayIds?: string[] | undefined;
+
+  /**
+   * <p>One or more filters.</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>bgp-asn</code> - The customer gateway's Border Gateway Protocol (BGP)
+   *                     Autonomous System Number (ASN).</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>customer-gateway-id</code> - The ID of the customer gateway.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ip-address</code> - The IP address of the customer gateway
+   *                     device's external interface.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>state</code> - The state of the customer gateway (<code>pending</code> |
+   *                         <code>available</code> | <code>deleting</code> |
+   *                     <code>deleted</code>).</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>type</code> - The type of customer gateway. Currently, the only
+   *                     supported type is <code>ipsec.1</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.
+   *     For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually
+   *             making the request, and provides an error response. If you have the required
+   *             permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is
+   *                 <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * <p>Contains the output of DescribeCustomerGateways.</p>
+ * @public
+ */
+export interface DescribeCustomerGatewaysResult {
+  /**
+   * <p>Information about one or more customer gateways.</p>
+   * @public
+   */
+  CustomerGateways?: CustomerGateway[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeDeclarativePoliciesReportsRequest {
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of items to return for this request.
+   * 	To get the next page of items, make another request with the token returned in the output.
+   * 	For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>One or more report IDs.</p>
+   * @public
+   */
+  ReportIds?: string[] | undefined;
+}
+
+/**
+ * <p>Describes the metadata of the account status report.</p>
+ * @public
+ */
+export interface DeclarativePoliciesReport {
+  /**
+   * <p>The ID of the report.</p>
+   * @public
+   */
+  ReportId?: string | undefined;
+
+  /**
+   * <p>The name of the Amazon S3 bucket where the report is located.</p>
+   * @public
+   */
+  S3Bucket?: string | undefined;
+
+  /**
+   * <p>The prefix for your S3 object.</p>
+   * @public
+   */
+  S3Prefix?: string | undefined;
+
+  /**
+   * <p>The root ID, organizational unit ID, or account ID.</p>
+   *          <p>Format:</p>
+   *          <ul>
+   *             <li>
+   *                <p>For root: <code>r-ab12</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>For OU: <code>ou-ab12-cdef1234</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>For account: <code>123456789012</code>
+   *                </p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  TargetId?: string | undefined;
+
+  /**
+   * <p>The time when the report generation started.</p>
+   * @public
+   */
+  StartTime?: Date | undefined;
+
+  /**
+   * <p>The time when the report generation ended.</p>
+   * @public
+   */
+  EndTime?: Date | undefined;
+
+  /**
+   * <p>The current status of the report.</p>
+   * @public
+   */
+  Status?: ReportState | undefined;
+
+  /**
+   * <p>Any tags assigned to the report.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeDeclarativePoliciesReportsResult {
+  /**
+   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there are no more items to return.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The report metadata.</p>
+   * @public
+   */
+  Reports?: DeclarativePoliciesReport[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeDhcpOptionsRequest {
+  /**
+   * <p>The IDs of DHCP option sets.</p>
+   * @public
+   */
+  DhcpOptionsIds?: string[] | undefined;
+
+  /**
+   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of items to return for this request.
+   * 	To get the next page of items, make another request with the token returned in the output.
+   * 	For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The filters.</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>dhcp-options-id</code> - The ID of a DHCP options set.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>key</code> - The key for one of the options (for example, <code>domain-name</code>).</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>value</code> - The value for one of the options.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>owner-id</code> - The ID of the Amazon Web Services account that owns the DHCP options set.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>tag</code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.
+   *     For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeDhcpOptionsResult {
+  /**
+   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there are no more items to return.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>Information about the DHCP options sets.</p>
+   * @public
+   */
+  DhcpOptions?: DhcpOptions[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeEgressOnlyInternetGatewaysRequest {
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The IDs of the egress-only internet gateways.</p>
+   * @public
+   */
+  EgressOnlyInternetGatewayIds?: string[] | undefined;
+
+  /**
+   * <p>The maximum number of items to return for this request.
+   * 	To get the next page of items, make another request with the token returned in the output.
+   * 	For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The filters.</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>tag</code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.
+   *     For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeEgressOnlyInternetGatewaysResult {
+  /**
+   * <p>Information about the egress-only internet gateways.</p>
+   * @public
+   */
+  EgressOnlyInternetGateways?: EgressOnlyInternetGateway[] | undefined;
+
+  /**
+   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there are no more items to return.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeElasticGpusRequest {
+  /**
+   * <p>The Elastic Graphics accelerator IDs.</p>
+   * @public
+   */
+  ElasticGpuIds?: string[] | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   *             and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *             Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The filters.</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>availability-zone</code> - The Availability Zone in which the
+   *                     Elastic Graphics accelerator resides.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>elastic-gpu-health</code> - The status of the Elastic Graphics accelerator
+   *                         (<code>OK</code> | <code>IMPAIRED</code>).</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>elastic-gpu-state</code> - The state of the Elastic Graphics accelerator
+   *                         (<code>ATTACHED</code>).</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>elastic-gpu-type</code> - The type of Elastic Graphics accelerator; for example,
+   *                         <code>eg1.medium</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>instance-id</code> - The ID of the instance to which the
+   *                     Elastic Graphics accelerator is associated.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+
+  /**
+   * <p>The maximum number of results to return in a single call. To retrieve the remaining
+   *             results, make another call with the returned <code>NextToken</code> value. This value
+   *             can be between 5 and 1000.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token to request the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * <note>
+ *             <p>Amazon Elastic Graphics reached end of life on January 8, 2024.</p>
+ *          </note>
+ *          <p>Describes the status of an Elastic Graphics accelerator.</p>
+ * @public
+ */
+export interface ElasticGpuHealth {
+  /**
+   * <p>The health status.</p>
+   * @public
+   */
+  Status?: ElasticGpuStatus | undefined;
+}
+
+/**
+ * <note>
+ *             <p>Amazon Elastic Graphics reached end of life on January 8, 2024.</p>
+ *          </note>
+ *          <p>Describes an Elastic Graphics accelerator.</p>
+ * @public
+ */
+export interface ElasticGpus {
+  /**
+   * <p>The ID of the Elastic Graphics accelerator.</p>
+   * @public
+   */
+  ElasticGpuId?: string | undefined;
+
+  /**
+   * <p>The Availability Zone in the which the Elastic Graphics accelerator resides.</p>
+   * @public
+   */
+  AvailabilityZone?: string | undefined;
+
+  /**
+   * <p>The type of Elastic Graphics accelerator.</p>
+   * @public
+   */
+  ElasticGpuType?: string | undefined;
+
+  /**
+   * <p>The status of the Elastic Graphics accelerator.</p>
+   * @public
+   */
+  ElasticGpuHealth?: ElasticGpuHealth | undefined;
+
+  /**
+   * <p>The state of the Elastic Graphics accelerator.</p>
+   * @public
+   */
+  ElasticGpuState?: ElasticGpuState | undefined;
+
+  /**
+   * <p>The ID of the instance to which the Elastic Graphics accelerator is attached.</p>
+   * @public
+   */
+  InstanceId?: string | undefined;
+
+  /**
+   * <p>The tags assigned to the Elastic Graphics accelerator.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeElasticGpusResult {
+  /**
+   * <p>Information about the Elastic Graphics accelerators.</p>
+   * @public
+   */
+  ElasticGpuSet?: ElasticGpus[] | undefined;
+
+  /**
+   * <p>The total number of items to return. If the total number of items available is more
+   *             than the value specified in max-items then a Next-Token will be provided in the output
+   *             that you can use to resume pagination.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results. This value is
+   *                 <code>null</code> when there are no more results to return.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeExportImageTasksRequest {
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>Filter tasks using the <code>task-state</code> filter and one of the following values: <code>active</code>,
+   *     <code>completed</code>, <code>deleting</code>, or <code>deleted</code>.</p>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+
+  /**
+   * <p>The IDs of the export image tasks.</p>
+   * @public
+   */
+  ExportImageTaskIds?: string[] | undefined;
+
+  /**
+   * <p>The maximum number of results to return in a single call.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>A token that indicates the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * <p>Describes the destination for an export image task.</p>
+ * @public
+ */
+export interface ExportTaskS3Location {
+  /**
+   * <p>The destination Amazon S3 bucket.</p>
+   * @public
+   */
+  S3Bucket?: string | undefined;
+
+  /**
+   * <p>The prefix (logical hierarchy) in the bucket.</p>
+   * @public
+   */
+  S3Prefix?: string | undefined;
+}
+
+/**
+ * <p>Describes an export image task.</p>
+ * @public
+ */
+export interface ExportImageTask {
+  /**
+   * <p>A description of the image being exported.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The ID of the export image task.</p>
+   * @public
+   */
+  ExportImageTaskId?: string | undefined;
+
+  /**
+   * <p>The ID of the image.</p>
+   * @public
+   */
+  ImageId?: string | undefined;
+
+  /**
+   * <p>The percent complete of the export image task.</p>
+   * @public
+   */
+  Progress?: string | undefined;
+
+  /**
+   * <p>Information about the destination Amazon S3 bucket.</p>
+   * @public
+   */
+  S3ExportLocation?: ExportTaskS3Location | undefined;
+
+  /**
+   * <p>The status of the export image task. The possible values are <code>active</code>, <code>completed</code>,
+   *     <code>deleting</code>, and <code>deleted</code>.</p>
+   * @public
+   */
+  Status?: string | undefined;
+
+  /**
+   * <p>The status message for the export image task.</p>
+   * @public
+   */
+  StatusMessage?: string | undefined;
+
+  /**
+   * <p>Any tags assigned to the export image task.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeExportImageTasksResult {
+  /**
+   * <p>Information about the export image tasks.</p>
+   * @public
+   */
+  ExportImageTasks?: ExportImageTask[] | undefined;
+
+  /**
+   * <p>The token to use to get the next page of results. This value is <code>null</code> when there are no more results
+   *    to return.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeExportTasksRequest {
+  /**
+   * <p>the filters for the export tasks.</p>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+
+  /**
+   * <p>The export task IDs.</p>
+   * @public
+   */
+  ExportTaskIds?: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeExportTasksResult {
+  /**
+   * <p>Information about the export tasks.</p>
+   * @public
+   */
+  ExportTasks?: ExportTask[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeFastLaunchImagesRequest {
+  /**
+   * <p>Specify one or more Windows AMI image IDs for the request.</p>
+   * @public
+   */
+  ImageIds?: string[] | undefined;
+
+  /**
+   * <p>Use the following filters to streamline results.</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>resource-type</code> - The resource type for pre-provisioning.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>owner-id</code> - The owner ID for the pre-provisioning resource.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>state</code> - The current state of fast launching for the Windows AMI.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+
+  /**
+   * <p>The maximum number of items to return for this request.
+   *          To get the next page of items, make another request with the token returned in the output.
+   * 	        For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   * 			and provides an error response. If you have the required permissions, the error response is
+   * 			<code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * <p>Identifies the launch template that the AMI uses for Windows fast launch.</p>
+ * @public
+ */
+export interface FastLaunchLaunchTemplateSpecificationResponse {
+  /**
+   * <p>The ID of the launch template that the AMI uses for Windows fast launch.</p>
+   * @public
+   */
+  LaunchTemplateId?: string | undefined;
+
+  /**
+   * <p>The name of the launch template that the AMI uses for Windows fast launch.</p>
+   * @public
+   */
+  LaunchTemplateName?: string | undefined;
+
+  /**
+   * <p>The version of the launch template that the AMI uses for Windows fast launch.</p>
+   * @public
+   */
+  Version?: string | undefined;
+}
+
+/**
+ * <p>Configuration settings for creating and managing pre-provisioned snapshots for a Windows
+ *       fast launch enabled Windows AMI.</p>
+ * @public
+ */
+export interface FastLaunchSnapshotConfigurationResponse {
+  /**
+   * <p>The number of pre-provisioned snapshots requested to keep on hand for a Windows fast
+   *       launch enabled AMI.</p>
+   * @public
+   */
+  TargetResourceCount?: number | undefined;
+}
+
+/**
+ * <p>Describe details about a Windows image with Windows fast launch enabled that meets the
+ *       requested criteria. Criteria are defined by the <code>DescribeFastLaunchImages</code> action
+ *       filters.</p>
+ * @public
+ */
+export interface DescribeFastLaunchImagesSuccessItem {
+  /**
+   * <p>The image ID that identifies the Windows fast launch enabled image.</p>
+   * @public
+   */
+  ImageId?: string | undefined;
+
+  /**
+   * <p>The resource type that Amazon EC2 uses for pre-provisioning the Windows AMI. Supported values
+   *       include: <code>snapshot</code>.</p>
+   * @public
+   */
+  ResourceType?: FastLaunchResourceType | undefined;
+
+  /**
+   * <p>A group of parameters that are used for pre-provisioning the associated Windows AMI using
+   *       snapshots.</p>
+   * @public
+   */
+  SnapshotConfiguration?: FastLaunchSnapshotConfigurationResponse | undefined;
+
+  /**
+   * <p>The launch template that the Windows fast launch enabled AMI uses when it launches Windows
+   *       instances from pre-provisioned snapshots.</p>
+   * @public
+   */
+  LaunchTemplate?: FastLaunchLaunchTemplateSpecificationResponse | undefined;
+
+  /**
+   * <p>The maximum number of instances that Amazon EC2 can launch at the same time to create
+   *       pre-provisioned snapshots for Windows fast launch.</p>
+   * @public
+   */
+  MaxParallelLaunches?: number | undefined;
+
+  /**
+   * <p>The owner ID for the Windows fast launch enabled AMI.</p>
+   * @public
+   */
+  OwnerId?: string | undefined;
+
+  /**
+   * <p>The current state of Windows fast launch for the specified Windows AMI.</p>
+   * @public
+   */
+  State?: FastLaunchStateCode | undefined;
+
+  /**
+   * <p>The reason that Windows fast launch for the AMI changed to the current state.</p>
+   * @public
+   */
+  StateTransitionReason?: string | undefined;
+
+  /**
+   * <p>The time that Windows fast launch for the AMI changed to the current state.</p>
+   * @public
+   */
+  StateTransitionTime?: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeFastLaunchImagesResult {
+  /**
+   * <p>A collection of details about the fast-launch enabled Windows images that meet the
+   *       requested criteria.</p>
+   * @public
+   */
+  FastLaunchImages?: DescribeFastLaunchImagesSuccessItem[] | undefined;
+
+  /**
+   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there
+   *          are no more items to return.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeFastSnapshotRestoresRequest {
+  /**
+   * <p>The filters. The possible values are:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>availability-zone</code>: The Availability Zone of the snapshot. For example, <code>us-east-2a</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>availability-zone-id</code>: The ID of the Availability Zone of the snapshot. For example, <code>use2-az1</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>owner-id</code>: The ID of the Amazon Web Services account that enabled fast snapshot restore on the snapshot.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>snapshot-id</code>: The ID of the snapshot.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>state</code>: The state of fast snapshot restores for the snapshot
+   *          (<code>enabling</code> |
+   *           <code>optimizing</code> |
+   *           <code>enabled</code> |
+   *           <code>disabling</code> |
+   *           <code>disabled</code>).</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+
+  /**
+   * <p>The maximum number of items to return for this request.
+   * 	To get the next page of items, make another request with the token returned in the output.
+   * 	For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token returned from a previous paginated request.
+   *   Pagination continues from the end of the items returned by the previous request.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * <p>Describes fast snapshot restores for a snapshot.</p>
+ * @public
+ */
+export interface DescribeFastSnapshotRestoreSuccessItem {
+  /**
+   * <p>The ID of the snapshot.</p>
+   * @public
+   */
+  SnapshotId?: string | undefined;
+
+  /**
+   * <p>The Availability Zone.</p>
+   * @public
+   */
+  AvailabilityZone?: string | undefined;
+
+  /**
+   * <p>The ID of the Availability Zone.</p>
+   * @public
+   */
+  AvailabilityZoneId?: string | undefined;
+
+  /**
+   * <p>The state of fast snapshot restores.</p>
+   * @public
+   */
+  State?: FastSnapshotRestoreStateCode | undefined;
+
+  /**
+   * <p>The reason for the state transition. The possible values are as follows:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>Client.UserInitiated</code> - The state successfully transitioned to <code>enabling</code> or
+   *           <code>disabling</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>Client.UserInitiated - Lifecycle state transition</code> - The state successfully transitioned
+   *           to <code>optimizing</code>, <code>enabled</code>, or <code>disabled</code>.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  StateTransitionReason?: string | undefined;
+
+  /**
+   * <p>The ID of the Amazon Web Services account that enabled fast snapshot restores on the snapshot.</p>
+   * @public
+   */
+  OwnerId?: string | undefined;
+
+  /**
+   * <p>The Amazon Web Services owner alias that enabled fast snapshot restores on the snapshot. This is intended for future use.</p>
+   * @public
+   */
+  OwnerAlias?: string | undefined;
+
+  /**
+   * <p>The time at which fast snapshot restores entered the <code>enabling</code> state.</p>
+   * @public
+   */
+  EnablingTime?: Date | undefined;
+
+  /**
+   * <p>The time at which fast snapshot restores entered the <code>optimizing</code> state.</p>
+   * @public
+   */
+  OptimizingTime?: Date | undefined;
+
+  /**
+   * <p>The time at which fast snapshot restores entered the <code>enabled</code> state.</p>
+   * @public
+   */
+  EnabledTime?: Date | undefined;
+
+  /**
+   * <p>The time at which fast snapshot restores entered the <code>disabling</code> state.</p>
+   * @public
+   */
+  DisablingTime?: Date | undefined;
+
+  /**
+   * <p>The time at which fast snapshot restores entered the <code>disabled</code> state.</p>
+   * @public
+   */
+  DisabledTime?: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeFastSnapshotRestoresResult {
+  /**
+   * <p>Information about the state of fast snapshot restores.</p>
+   * @public
+   */
+  FastSnapshotRestores?: DescribeFastSnapshotRestoreSuccessItem[] | undefined;
+
+  /**
+   * <p>The token to include in another request to get the next page of items.
+   *   This value is <code>null</code> when there are no more items to return.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeFleetHistoryRequest {
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The type of events to describe. By default, all events are described.</p>
+   * @public
+   */
+  EventType?: FleetEventType | undefined;
+
+  /**
+   * <p>The maximum number of items to return for this request.
+   *          To get the next page of items, make another request with the token returned in the output.
+   * 	        For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The ID of the EC2 Fleet.</p>
+   * @public
+   */
+  FleetId: string | undefined;
+
+  /**
+   * <p>The start date and time for the events, in UTC format (for example,
+   *             <i>YYYY</i>-<i>MM</i>-<i>DD</i>T<i>HH</i>:<i>MM</i>:<i>SS</i>Z).</p>
+   * @public
+   */
+  StartTime: Date | undefined;
+}
+
+/**
+ * <p>Describes an EC2 Fleet or Spot Fleet event.</p>
+ * @public
+ */
+export interface EventInformation {
+  /**
+   * <p>The description of the event.</p>
+   * @public
+   */
+  EventDescription?: string | undefined;
+
+  /**
+   * <p>The event.</p>
+   *          <p>
+   *             <code>error</code> events:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>iamFleetRoleInvalid</code> - The EC2 Fleet or Spot Fleet does not have the required
+   *                permissions either to launch or terminate an instance.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>allLaunchSpecsTemporarilyBlacklisted</code> - None of the configurations
+   *                are valid, and several attempts to launch instances have failed. For more
+   *                information, see the description of the event.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>spotInstanceCountLimitExceeded</code> - You've reached the limit on the
+   *                number of Spot Instances that you can launch.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>spotFleetRequestConfigurationInvalid</code> - The configuration is not
+   *                valid. For more information, see the description of the event.</p>
+   *             </li>
+   *          </ul>
+   *          <p>
+   *             <code>fleetRequestChange</code> events:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>active</code> - The EC2 Fleet or Spot Fleet request has been validated and Amazon EC2 is
+   *                attempting to maintain the target number of running instances.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>deleted</code> (EC2 Fleet) / <code>cancelled</code> (Spot Fleet) - The EC2 Fleet is deleted or the Spot Fleet request is canceled and has no running
+   *                instances. The EC2 Fleet or Spot Fleet will be deleted two days after its instances are
+   *                terminated.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>deleted_running</code> (EC2 Fleet) / <code>cancelled_running</code> (Spot Fleet) - The EC2 Fleet is deleted or the Spot Fleet request is canceled and does
+   *                not launch additional instances. Its existing instances continue to run until
+   *                they are interrupted or terminated. The request remains in this state until all
+   *                instances are interrupted or terminated.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>deleted_terminating</code> (EC2 Fleet) / <code>cancelled_terminating</code> (Spot Fleet) - The EC2 Fleet is deleted or the Spot Fleet request is canceled and
+   *                its instances are terminating. The request remains in this state until all
+   *                instances are terminated.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>expired</code> - The EC2 Fleet or Spot Fleet request has expired. If the request was
+   *                created with <code>TerminateInstancesWithExpiration</code> set, a subsequent
+   *                <code>terminated</code> event indicates that the instances are
+   *                terminated.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>modify_in_progress</code> - The EC2 Fleet or Spot Fleet request is being modified.
+   *                The request remains in this state until the modification is fully
+   *                processed.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>modify_succeeded</code> - The EC2 Fleet or Spot Fleet request was modified.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>submitted</code> - The EC2 Fleet or Spot Fleet request is being evaluated and Amazon EC2
+   *                is preparing to launch the target number of instances.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>progress</code> - The EC2 Fleet or Spot Fleet request is in the process of being fulfilled.</p>
+   *             </li>
+   *          </ul>
+   *          <p>
+   *             <code>instanceChange</code> events:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>launched</code> - A new instance was launched.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>terminated</code> - An instance was terminated by the user.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>termination_notified</code> - An instance termination notification was
+   *                sent when a Spot Instance was terminated by Amazon EC2 during scale-down, when the target
+   *                capacity of the fleet was modified down, for example, from a target capacity of
+   *                4 to a target capacity of 3.</p>
+   *             </li>
+   *          </ul>
+   *          <p>
+   *             <code>Information</code> events:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>fleetProgressHalted</code> - The price in every launch specification is
+   *                not valid because it is below the Spot price (all the launch specifications have
+   *                produced <code>launchSpecUnusable</code> events). A launch specification might
+   *                become valid if the Spot price changes.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>launchSpecTemporarilyBlacklisted</code> - The configuration is not valid
+   *                and several attempts to launch instances have failed. For more information, see
+   *                the description of the event.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>launchSpecUnusable</code> - The price specified in a launch specification
+   *                is not valid because it is below the Spot price for the requested Spot pools.</p>
+   *                <p>Note: Even if a fleet with the <code>maintain</code> request type is in the process
+   *                of being canceled, it may still publish a <code>launchSpecUnusable</code> event. This
+   *                does not mean that the canceled fleet is attempting to launch a new instance.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>registerWithLoadBalancersFailed</code> - An attempt to register
+   *                instances with load balancers failed. For more information, see the description
+   *                of the event.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  EventSubType?: string | undefined;
+
+  /**
+   * <p>The ID of the instance. This information is available only for
+   *          <code>instanceChange</code> events.</p>
+   * @public
+   */
+  InstanceId?: string | undefined;
+}
+
+/**
+ * <p>Describes an event in the history of an EC2 Fleet.</p>
+ * @public
+ */
+export interface HistoryRecordEntry {
+  /**
+   * <p>Information about the event.</p>
+   * @public
+   */
+  EventInformation?: EventInformation | undefined;
+
+  /**
+   * <p>The event type.</p>
+   * @public
+   */
+  EventType?: FleetEventType | undefined;
+
+  /**
+   * <p>The date and time of the event, in UTC format (for example,
+   *             <i>YYYY</i>-<i>MM</i>-<i>DD</i>T<i>HH</i>:<i>MM</i>:<i>SS</i>Z).</p>
+   * @public
+   */
+  Timestamp?: Date | undefined;
+}
 
 /**
  * @public
@@ -3070,6 +7554,73 @@ export interface DescribeImagesRequest {
    *             </li>
    *             <li>
    *                <p>
+   *                   <code>scan-result.critical-fix-available-since</code> - The earliest date and time, in
+   *           the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon
+   *           Inspector reported a fix as available for a <code>critical</code> severity finding on the
+   *           AMI.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>scan-result.finding-scan-date</code> - The date and time, in the ISO 8601
+   *           format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), of the most recent Amazon
+   *           Inspector scan of the AMI.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>scan-result.high-fix-available-since</code> - The earliest date and time, in the
+   *           ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector
+   *           reported a fix as available for a <code>high</code> severity finding on the AMI.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>scan-result.highest-finding-severity-label</code> - The highest severity among
+   *           the AMI's Amazon Inspector findings, whether or not a fix is available. The valid values
+   *           are the following Amazon Inspector severity levels:</p>
+   *                <ul>
+   *                   <li>
+   *                      <p>
+   *                         <code>informational</code> - CVSS score of 0.</p>
+   *                   </li>
+   *                   <li>
+   *                      <p>
+   *                         <code>low</code> - CVSS score of 0.1 to 3.9.</p>
+   *                   </li>
+   *                   <li>
+   *                      <p>
+   *                         <code>medium</code> - CVSS score of 4.0 to 6.9.</p>
+   *                   </li>
+   *                   <li>
+   *                      <p>
+   *                         <code>high</code> - CVSS score of 7.0 to 8.9.</p>
+   *                   </li>
+   *                   <li>
+   *                      <p>
+   *                         <code>critical</code> - CVSS score of 9.0 to 10.0.</p>
+   *                   </li>
+   *                </ul>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>scan-result.informational-fix-available-since</code> - The earliest date and
+   *           time, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which
+   *           Amazon Inspector reported a fix as available for an <code>informational</code> severity
+   *           finding on the AMI.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>scan-result.low-fix-available-since</code> - The earliest date and time, in the
+   *           ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector
+   *           reported a fix as available for a <code>low</code> severity finding on the AMI.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>scan-result.medium-fix-available-since</code> - The earliest date and time, in
+   *           the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon
+   *           Inspector reported a fix as available for a <code>medium</code> severity finding on the
+   *           AMI.</p>
+   *             </li>
+   *             <li>
+   *                <p>
    *                   <code>source-image-id</code> - The ID of the source AMI from which the AMI was
    *           created.</p>
    *             </li>
@@ -3192,6 +7743,111 @@ export interface InstanceTypeSpecification {
    * @public
    */
   UnsupportedInstanceTypes?: InstanceTypeItem[] | undefined;
+}
+
+/**
+ * <p>The Amazon Inspector scan results for an AMI. This information is present only for AMIs
+ *       that Amazon Inspector has scanned.</p>
+ *          <p>When you share an AMI with other accounts, organizations, or organizational units
+ *       (OUs), or make it public, its scan results are available to the accounts that can use the
+ *       AMI.</p>
+ *          <p>The fix-available dates are specific to the AMI. Each date reflects when a fix became
+ *       available for a finding on that AMI, not when the vendor released the fix. As a result, a date
+ *       can be later than the vendor's release date, and AMIs with the same vulnerability can have
+ *       different dates.</p>
+ * @public
+ */
+export interface ScanResults {
+  /**
+   * <p>The highest severity among the AMI's Amazon Inspector findings, whether or not a fix is
+   *       available.</p>
+   *          <p>The valid values are the following Amazon Inspector severity levels, which correspond to
+   *       CVSS score ranges:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>informational</code> - CVSS score of 0.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>low</code> - CVSS score of 0.1 to 3.9.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>medium</code> - CVSS score of 4.0 to 6.9.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>high</code> - CVSS score of 7.0 to 8.9.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>critical</code> - CVSS score of 9.0 to 10.0.</p>
+   *             </li>
+   *          </ul>
+   *          <p>For more information, see <a href="https://docs.aws.amazon.com/inspector/latest/user/findings-understanding-severity.html#findings-understanding-package-score">Software
+   *         package vulnerability severity</a> in the <i>Amazon Inspector User Guide</i>.</p>
+   *          <p>This value is present only if the AMI has at least one finding.</p>
+   * @public
+   */
+  HighestFindingSeverityLabel?: SeverityLabel | undefined;
+
+  /**
+   * <p>The date and time, in the ISO 8601 format in the UTC time zone
+   *       (YYYY-MM-DDThh:mm:ss.sssZ), of the most recent Amazon Inspector scan of the AMI.</p>
+   * @public
+   */
+  FindingScanDate?: Date | undefined;
+
+  /**
+   * <p>The earliest date and time, in the ISO 8601 format in the UTC time zone
+   *       (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for an
+   *       <code>informational</code> severity finding on the AMI. This value is present only if the AMI
+   *       has at least one <code>informational</code> severity finding with a fix available. Amazon
+   *       Inspector recomputes this value on each scan.</p>
+   * @public
+   */
+  InformationalFixAvailableSince?: Date | undefined;
+
+  /**
+   * <p>The earliest date and time, in the ISO 8601 format in the UTC time zone
+   *       (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a
+   *       <code>low</code> severity finding on the AMI. This value is present only if the AMI has at
+   *       least one <code>low</code> severity finding with a fix available. Amazon Inspector recomputes
+   *       this value on each scan.</p>
+   * @public
+   */
+  LowFixAvailableSince?: Date | undefined;
+
+  /**
+   * <p>The earliest date and time, in the ISO 8601 format in the UTC time zone
+   *       (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a
+   *       <code>medium</code> severity finding on the AMI. This value is present only if the AMI has at
+   *       least one <code>medium</code> severity finding with a fix available. Amazon Inspector
+   *       recomputes this value on each scan.</p>
+   * @public
+   */
+  MediumFixAvailableSince?: Date | undefined;
+
+  /**
+   * <p>The earliest date and time, in the ISO 8601 format in the UTC time zone
+   *       (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a
+   *       <code>high</code> severity finding on the AMI. This value is present only if the AMI has at
+   *       least one <code>high</code> severity finding with a fix available. Amazon Inspector recomputes
+   *       this value on each scan.</p>
+   * @public
+   */
+  HighFixAvailableSince?: Date | undefined;
+
+  /**
+   * <p>The earliest date and time, in the ISO 8601 format in the UTC time zone
+   *       (YYYY-MM-DDThh:mm:ss.sssZ), at which Amazon Inspector reported a fix as available for a
+   *       <code>critical</code> severity finding on the AMI. This value is present only if the AMI has
+   *       at least one <code>critical</code> severity finding with a fix available. Amazon Inspector
+   *       recomputes this value on each scan.</p>
+   * @public
+   */
+  CriticalFixAvailableSince?: Date | undefined;
 }
 
 /**
@@ -3405,6 +8061,16 @@ export interface Image {
   ImageWatermarks?: ImageWatermark[] | undefined;
 
   /**
+   * <p>The Amazon Inspector scan results for the AMI. This information is present only for AMIs
+   *       that Amazon Inspector has scanned.</p>
+   *          <p>When you share an AMI with other accounts, organizations, or organizational units
+   *       (OUs), or make it public, its scan results are available to the accounts that can use the
+   *       AMI.</p>
+   * @public
+   */
+  ScanResults?: ScanResults | undefined;
+
+  /**
    * <p>The instance type specification for the AMI, which defines which instance types are
    *       compatible with this image.</p>
    * @public
@@ -3545,7 +8211,8 @@ export interface DescribeImageUsageReportEntriesRequest {
    *             <li>
    *                <p>
    *                   <code>resource-type</code> - The resource type (<code>ec2:Instance</code> |
-   *           <code>ec2:LaunchTemplate</code>).</p>
+   *           <code>ec2:LaunchTemplate</code> | <code>imagebuilder:ImageRecipe</code> |
+   *           <code>imagebuilder:ContainerRecipe</code>).</p>
    *             </li>
    *          </ul>
    * @public
@@ -3576,8 +8243,8 @@ export interface DescribeImageUsageReportEntriesRequest {
  */
 export interface ImageUsageReportEntry {
   /**
-   * <p>The type of resource (<code>ec2:Instance</code> or
-   *       <code>ec2:LaunchTemplate</code>).</p>
+   * <p>The type of resource (<code>ec2:Instance</code> | <code>ec2:LaunchTemplate</code> |
+   *       <code>imagebuilder:ImageRecipe</code> | <code>imagebuilder:ContainerRecipe</code>).</p>
    * @public
    */
   ResourceType?: string | undefined;
@@ -3726,7 +8393,8 @@ export interface ImageUsageResourceTypeOption {
 export interface ImageUsageResourceType {
   /**
    * <p>The resource type.</p>
-   *          <p>Valid values: <code>ec2:Instance</code> | <code>ec2:LaunchTemplate</code>
+   *          <p>Valid values: <code>ec2:Instance</code> | <code>ec2:LaunchTemplate</code> |
+   *       <code>imagebuilder:ImageRecipe</code> | <code>imagebuilder:ContainerRecipe</code>
    *          </p>
    * @public
    */
@@ -6185,6 +10853,12 @@ export interface InstanceMetadataOptionsResponse {
  */
 export interface Monitoring {
   /**
+   * <p>The IDs of the metric categories that are associated with the instance.</p>
+   * @public
+   */
+  MetricCategoryIds?: string[] | undefined;
+
+  /**
    * <p>Indicates whether detailed monitoring is enabled. Otherwise, basic monitoring is
    *             enabled.</p>
    * @public
@@ -6633,6 +11307,24 @@ export interface InstanceSecondaryInterfaceAttachment {
    * @public
    */
   NetworkCardIndex?: number | undefined;
+
+  /**
+   * <p>The number of ENA queues for the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>
+   * @public
+   */
+  EnaQueueCount?: number | undefined;
+}
+
+/**
+ * <p>Describes an IPv6 address assigned to a secondary interface.</p>
+ * @public
+ */
+export interface InstanceSecondaryInterfaceIpv6Address {
+  /**
+   * <p>The IPv6 address.</p>
+   * @public
+   */
+  Ipv6Address?: string | undefined;
 }
 
 /**
@@ -6711,6 +11403,18 @@ export interface InstanceSecondaryInterface {
    * @public
    */
   InterfaceType?: SecondaryInterfaceType | undefined;
+
+  /**
+   * <p>The IPv6 addresses associated with the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks. A secondary interface in an IPv6 secondary subnet has only IPv6 addresses.</p>
+   * @public
+   */
+  Ipv6Addresses?: InstanceSecondaryInterfaceIpv6Address[] | undefined;
+
+  /**
+   * <p>The VLAN mode of the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>
+   * @public
+   */
+  VlanMode?: SecondaryInterfaceVlanMode | undefined;
 }
 
 /**
@@ -9872,4427 +14576,4 @@ export interface DescribeIpamInternetRegistryAssociationsRequest {
    * @public
    */
   Filters?: Filter[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeIpamInternetRegistryAssociationsResult {
-  /**
-   * <p>The token to use to retrieve the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The internet registry associations.</p>
-   * @public
-   */
-  IpamInternetRegistryAssociations?: IpamInternetRegistryAssociation[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeIpamPoliciesRequest {
-  /**
-   * <p>A check for whether you have the required permissions for the action without actually making the request
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>One or more filters for the IPAM policy description.</p>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of results to return in a single call.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The IDs of the IPAM policies to describe.</p>
-   * @public
-   */
-  IpamPolicyIds?: string[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeIpamPoliciesResult {
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>Information about the IPAM policies.</p>
-   *          <p>An IPAM policy is a set of rules that define how public IPv4 addresses from IPAM pools are allocated to Amazon Web Services resources. Each rule maps an Amazon Web Services service to IPAM pools that the service will use to get IP addresses. A single policy can have multiple rules and be applied to multiple Amazon Web Services Regions. If the IPAM pool run out of addresses then the services fallback to Amazon-provided IP addresses. A policy can be applied to an individual Amazon Web Services account or an entity within Amazon Web Services Organizations.</p>
-   * @public
-   */
-  IpamPolicies?: IpamPolicy[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeIpamPoolAllocationsRequest {
-  /**
-   * <p>A check for whether you have the required permissions for the action without actually making the request
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The IDs of the IPAM pool allocations you want to describe.</p>
-   * @public
-   */
-  IpamPoolAllocationIds?: string[] | undefined;
-
-  /**
-   * <p>One or more filters for the request. For more information about filtering, see <a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html">Filtering CLI output</a>.</p>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeIpamPoolAllocationsResult {
-  /**
-   * <p>Information about the IPAM pool allocations.</p>
-   * @public
-   */
-  IpamPoolAllocations?: IpamPoolAllocation[] | undefined;
-
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeIpamPoolsRequest {
-  /**
-   * <p>A check for whether you have the required permissions for the action without actually making the request
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>One or more filters for the request. For more information about filtering, see <a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html">Filtering CLI output</a>.</p>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The IDs of the IPAM pools you would like information on.</p>
-   * @public
-   */
-  IpamPoolIds?: string[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeIpamPoolsResult {
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>Information about the IPAM pools.</p>
-   * @public
-   */
-  IpamPools?: IpamPool[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeIpamPrefixListResolversRequest {
-  /**
-   * <p>A check for whether you have the required permissions for the action without actually making the request
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>One or more filters to limit the results.</p>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The IDs of the IPAM prefix list resolvers to describe. If not specified, all resolvers in your account are described.</p>
-   * @public
-   */
-  IpamPrefixListResolverIds?: string[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeIpamPrefixListResolversResult {
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>Information about the IPAM prefix list resolvers.</p>
-   * @public
-   */
-  IpamPrefixListResolvers?: IpamPrefixListResolver[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeIpamPrefixListResolverTargetsRequest {
-  /**
-   * <p>A check for whether you have the required permissions for the action without actually making the request
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>One or more filters to limit the results.</p>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The IDs of the IPAM prefix list resolver Targets to describe. If not specified, all targets in your account are described.</p>
-   * @public
-   */
-  IpamPrefixListResolverTargetIds?: string[] | undefined;
-
-  /**
-   * <p>The ID of the IPAM prefix list resolver to filter targets by. Only targets associated with this resolver will be returned.</p>
-   * @public
-   */
-  IpamPrefixListResolverId?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeIpamPrefixListResolverTargetsResult {
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>Information about the IPAM prefix list resolver Targets.</p>
-   * @public
-   */
-  IpamPrefixListResolverTargets?: IpamPrefixListResolverTarget[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeIpamResourceDiscoveriesRequest {
-  /**
-   * <p>A check for whether you have the required permissions for the action without actually making the request
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The IPAM resource discovery IDs.</p>
-   * @public
-   */
-  IpamResourceDiscoveryIds?: string[] | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of resource discoveries to return in one page of results.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The resource discovery filters.</p>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeIpamResourceDiscoveriesResult {
-  /**
-   * <p>The resource discoveries.</p>
-   * @public
-   */
-  IpamResourceDiscoveries?: IpamResourceDiscovery[] | undefined;
-
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeIpamResourceDiscoveryAssociationsRequest {
-  /**
-   * <p>A check for whether you have the required permissions for the action without actually making the request
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The resource discovery association IDs.</p>
-   * @public
-   */
-  IpamResourceDiscoveryAssociationIds?: string[] | undefined;
-
-  /**
-   * <p>Specify the pagination token from a previous request to retrieve the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of resource discovery associations to return in one page of results.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The resource discovery association filters.</p>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeIpamResourceDiscoveryAssociationsResult {
-  /**
-   * <p>The resource discovery associations.</p>
-   * @public
-   */
-  IpamResourceDiscoveryAssociations?: IpamResourceDiscoveryAssociation[] | undefined;
-
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeIpamsRequest {
-  /**
-   * <p>A check for whether you have the required permissions for the action without actually making the request
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>One or more filters for the request. For more information about filtering, see <a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html">Filtering CLI output</a>.</p>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The IDs of the IPAMs you want information on.</p>
-   * @public
-   */
-  IpamIds?: string[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeIpamsResult {
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>Information about the IPAMs.</p>
-   * @public
-   */
-  Ipams?: Ipam[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeIpamScopesRequest {
-  /**
-   * <p>A check for whether you have the required permissions for the action without actually making the request
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>One or more filters for the request. For more information about filtering, see <a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html">Filtering CLI output</a>.</p>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The IDs of the scopes you want information on.</p>
-   * @public
-   */
-  IpamScopeIds?: string[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeIpamScopesResult {
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The scopes you want information on.</p>
-   * @public
-   */
-  IpamScopes?: IpamScope[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeIpv6PoolsRequest {
-  /**
-   * <p>The IDs of the IPv6 address pools.</p>
-   * @public
-   */
-  PoolIds?: string[] | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of results to return with a single call.
-   * 	To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>One or more filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.
-   *     For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-}
-
-/**
- * <p>Describes a CIDR block for an address pool.</p>
- * @public
- */
-export interface PoolCidrBlock {
-  /**
-   * <p>The CIDR block.</p>
-   * @public
-   */
-  Cidr?: string | undefined;
-}
-
-/**
- * <p>Describes an IPv6 address pool.</p>
- * @public
- */
-export interface Ipv6Pool {
-  /**
-   * <p>The ID of the address pool.</p>
-   * @public
-   */
-  PoolId?: string | undefined;
-
-  /**
-   * <p>The description for the address pool.</p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>The CIDR blocks for the address pool.</p>
-   * @public
-   */
-  PoolCidrBlocks?: PoolCidrBlock[] | undefined;
-
-  /**
-   * <p>Any tags for the address pool.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeIpv6PoolsResult {
-  /**
-   * <p>Information about the IPv6 address pools.</p>
-   * @public
-   */
-  Ipv6Pools?: Ipv6Pool[] | undefined;
-
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeKeyPairsRequest {
-  /**
-   * <p>The key pair names.</p>
-   *          <p>Default: Describes all of your key pairs.</p>
-   * @public
-   */
-  KeyNames?: string[] | undefined;
-
-  /**
-   * <p>The IDs of the key pairs.</p>
-   * @public
-   */
-  KeyPairIds?: string[] | undefined;
-
-  /**
-   * <p>If <code>true</code>, the public key material is included in the response.</p>
-   *          <p>Default: <code>false</code>
-   *          </p>
-   * @public
-   */
-  IncludePublicKey?: boolean | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>key-pair-id</code> - The ID of the key pair.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>fingerprint</code> - The fingerprint of the key pair.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>key-name</code> - The name of the key pair.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.
-   *     For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-}
-
-/**
- * <p>Describes a key pair.</p>
- * @public
- */
-export interface KeyPairInfo {
-  /**
-   * <p>The ID of the key pair.</p>
-   * @public
-   */
-  KeyPairId?: string | undefined;
-
-  /**
-   * <p>The type of key pair.</p>
-   * @public
-   */
-  KeyType?: KeyType | undefined;
-
-  /**
-   * <p>Any tags applied to the key pair.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-
-  /**
-   * <p>The public key material.</p>
-   * @public
-   */
-  PublicKey?: string | undefined;
-
-  /**
-   * <p>If you used Amazon EC2 to create the key pair, this is the date and time when the key
-   *             was created, in <a href="https://www.iso.org/iso-8601-date-and-time-format.html">ISO
-   *                 8601 date-time format</a>, in the UTC time zone.</p>
-   *          <p>If you imported an existing key pair to Amazon EC2, this is the date and time the key
-   *             was imported, in <a href="https://www.iso.org/iso-8601-date-and-time-format.html">ISO
-   *                 8601 date-time format</a>, in the UTC time zone.</p>
-   * @public
-   */
-  CreateTime?: Date | undefined;
-
-  /**
-   * <p>The name of the key pair.</p>
-   * @public
-   */
-  KeyName?: string | undefined;
-
-  /**
-   * <p>If you used <a>CreateKeyPair</a> to create the key pair:</p>
-   *          <ul>
-   *             <li>
-   *                <p>For RSA key pairs, the key fingerprint is the SHA-1 digest of the DER encoded private key.</p>
-   *             </li>
-   *             <li>
-   *                <p>For ED25519 key pairs, the key fingerprint is the base64-encoded SHA-256 digest, which
-   *                    is the default for OpenSSH, starting with <a href="http://www.openssh.com/txt/release-6.8">OpenSSH 6.8</a>.</p>
-   *             </li>
-   *          </ul>
-   *          <p>If you used <a>ImportKeyPair</a> to provide Amazon Web Services the public key:</p>
-   *          <ul>
-   *             <li>
-   *                <p>For RSA key pairs, the key fingerprint is the MD5 public key fingerprint as specified in section 4 of RFC4716.</p>
-   *             </li>
-   *             <li>
-   *                <p>For ED25519 key pairs, the key fingerprint is the base64-encoded SHA-256
-   *                     digest, which is the default for OpenSSH, starting with <a href="http://www.openssh.com/txt/release-6.8">OpenSSH 6.8</a>.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  KeyFingerprint?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeKeyPairsResult {
-  /**
-   * <p>Information about the key pairs.</p>
-   * @public
-   */
-  KeyPairs?: KeyPairInfo[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeLaunchTemplatesRequest {
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually
-   *             making the request, and provides an error response. If you have the required
-   *             permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is
-   *                 <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>One or more launch template IDs.</p>
-   * @public
-   */
-  LaunchTemplateIds?: string[] | undefined;
-
-  /**
-   * <p>One or more launch template names.</p>
-   * @public
-   */
-  LaunchTemplateNames?: string[] | undefined;
-
-  /**
-   * <p>One or more filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>create-time</code> - The time the launch template was created.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>launch-template-name</code> - The name of the launch template.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.
-   *     For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The token to request the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of results to return in a single call. To retrieve the remaining
-   *             results, make another call with the returned <code>NextToken</code> value. This value
-   *             can be between 1 and 200.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>Indicates whether to include managed resources in the output. If this parameter is set to <code>true</code>, the output includes resources that are managed by Amazon Web Services services, even if managed resource visibility is set to hidden.</p>
-   * @public
-   */
-  IncludeManagedResources?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeLaunchTemplatesResult {
-  /**
-   * <p>Information about the launch templates.</p>
-   * @public
-   */
-  LaunchTemplates?: LaunchTemplate[] | undefined;
-
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code>
-   *             when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeLaunchTemplateVersionsRequest {
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually
-   *             making the request, and provides an error response. If you have the required
-   *             permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is
-   *                 <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The ID of the launch template.</p>
-   *          <p>To describe one or more versions of a specified launch template, you must specify
-   *             either the launch template ID or the launch template name, but not both.</p>
-   *          <p>To describe all the latest or default launch template versions in your account, you
-   *             must omit this parameter.</p>
-   * @public
-   */
-  LaunchTemplateId?: string | undefined;
-
-  /**
-   * <p>The name of the launch template.</p>
-   *          <p>To describe one or more versions of a specified launch template, you must specify
-   *             either the launch template name or the launch template ID, but not both.</p>
-   *          <p>To describe all the latest or default launch template versions in your account, you
-   *             must omit this parameter.</p>
-   * @public
-   */
-  LaunchTemplateName?: string | undefined;
-
-  /**
-   * <p>One or more versions of the launch template. Valid values depend on whether you are
-   *             describing a specified launch template (by ID or name) or all launch templates in your
-   *             account.</p>
-   *          <p>To describe one or more versions of a specified launch template, valid values are
-   *                 <code>$Latest</code>, <code>$Default</code>, and numbers.</p>
-   *          <p>To describe all launch templates in your account that are defined as the latest
-   *             version, the valid value is <code>$Latest</code>. To describe all launch templates in
-   *             your account that are defined as the default version, the valid value is
-   *                 <code>$Default</code>. You can specify <code>$Latest</code> and
-   *                 <code>$Default</code> in the same request. You cannot specify numbers.</p>
-   * @public
-   */
-  Versions?: string[] | undefined;
-
-  /**
-   * <p>The version number after which to describe launch template versions.</p>
-   * @public
-   */
-  MinVersion?: string | undefined;
-
-  /**
-   * <p>The version number up to which to describe launch template versions.</p>
-   * @public
-   */
-  MaxVersion?: string | undefined;
-
-  /**
-   * <p>The token to request the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of results to return in a single call. To retrieve the remaining
-   *             results, make another call with the returned <code>NextToken</code> value. This value
-   *             can be between 1 and 200.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>One or more filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>create-time</code> - The time the launch template version was
-   *                     created.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ebs-optimized</code> - A boolean that indicates whether the instance is
-   *                     optimized for Amazon EBS I/O.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>http-endpoint</code> - Indicates whether the HTTP metadata endpoint on
-   *                     your instances is enabled (<code>enabled</code> | <code>disabled</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>http-protocol-ipv4</code> - Indicates whether the IPv4 endpoint for the
-   *                     instance metadata service is enabled (<code>enabled</code> |
-   *                         <code>disabled</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>host-resource-group-arn</code> - The ARN of the host resource group in
-   *                     which to launch the instances.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>http-tokens</code> - The state of token usage for your instance metadata
-   *                     requests (<code>optional</code> | <code>required</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>iam-instance-profile</code> - The ARN of the IAM instance
-   *                     profile.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>image-id</code> - The ID of the AMI.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-type</code> - The instance type.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>is-default-version</code> - A boolean that indicates whether the launch
-   *                     template version is the default version.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>kernel-id</code> - The kernel ID.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>license-configuration-arn</code> - The ARN of the license
-   *                     configuration.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-card-index</code> - The index of the network card.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ram-disk-id</code> - The RAM disk ID.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>If <code>true</code>, and if a Systems Manager parameter is specified for
-   *                 <code>ImageId</code>, the AMI ID is displayed in the response for
-   *                 <code>imageId</code>.</p>
-   *          <p>If <code>false</code>, and if a Systems Manager parameter is specified for
-   *                 <code>ImageId</code>, the parameter is displayed in the response for
-   *                 <code>imageId</code>.</p>
-   *          <p>For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/create-launch-template.html#use-an-ssm-parameter-instead-of-an-ami-id">Use a Systems Manager parameter instead of an AMI ID</a> in the
-   *                 <i>Amazon EC2 User Guide</i>.</p>
-   *          <p>Default: <code>false</code>
-   *          </p>
-   * @public
-   */
-  ResolveAlias?: boolean | undefined;
-
-  /**
-   * <p>Indicates whether to include managed resources in the output. If this parameter is set to <code>true</code>, the output includes resources that are managed by Amazon Web Services services, even if managed resource visibility is set to hidden.</p>
-   * @public
-   */
-  IncludeManagedResources?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeLaunchTemplateVersionsResult {
-  /**
-   * <p>Information about the launch template versions.</p>
-   * @public
-   */
-  LaunchTemplateVersions?: LaunchTemplateVersion[] | undefined;
-
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code>
-   *             when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeLocalGatewayRouteTablesRequest {
-  /**
-   * <p>The IDs of the local gateway route tables.</p>
-   * @public
-   */
-  LocalGatewayRouteTableIds?: string[] | undefined;
-
-  /**
-   * <p>One or more filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>local-gateway-id</code> - The ID of a local gateway.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>local-gateway-route-table-arn</code> - The Amazon Resource Name (ARN) of the
-   *                local gateway route table.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>local-gateway-route-table-id</code> - The ID of a local gateway route table.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>outpost-arn</code> - The Amazon Resource Name (ARN) of the Outpost.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>owner-id</code> - The ID of the Amazon Web Services account that owns the local gateway route table.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>state</code> - The state of the local gateway route table.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of results to return with a single call.
-   * 	To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeLocalGatewayRouteTablesResult {
-  /**
-   * <p>Information about the local gateway route tables.</p>
-   * @public
-   */
-  LocalGatewayRouteTables?: LocalGatewayRouteTable[] | undefined;
-
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsRequest {
-  /**
-   * <p>The IDs of the associations.</p>
-   * @public
-   */
-  LocalGatewayRouteTableVirtualInterfaceGroupAssociationIds?: string[] | undefined;
-
-  /**
-   * <p>One or more filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>local-gateway-id</code> - The ID of a local gateway.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>local-gateway-route-table-arn</code> - The Amazon Resource Name (ARN) of the local
-   *                gateway route table for the virtual interface group.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>local-gateway-route-table-id</code> - The ID of the local gateway route table.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>local-gateway-route-table-virtual-interface-group-association-id</code> - The ID of the association.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>local-gateway-route-table-virtual-interface-group-id</code> - The ID of the virtual interface group.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>owner-id</code> - The ID of the Amazon Web Services account that owns the local gateway virtual
-   *                interface group association.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>state</code> - The state of the association.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of results to return with a single call.
-   * 	To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsResult {
-  /**
-   * <p>Information about the associations.</p>
-   * @public
-   */
-  LocalGatewayRouteTableVirtualInterfaceGroupAssociations?: LocalGatewayRouteTableVirtualInterfaceGroupAssociation[] | undefined;
-
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeLocalGatewayRouteTableVpcAssociationsRequest {
-  /**
-   * <p>The IDs of the associations.</p>
-   * @public
-   */
-  LocalGatewayRouteTableVpcAssociationIds?: string[] | undefined;
-
-  /**
-   * <p>One or more filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>local-gateway-id</code> - The ID of a local gateway.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>local-gateway-route-table-arn</code> - The Amazon Resource Name (ARN) of the local
-   *                gateway route table for the association.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>local-gateway-route-table-id</code> - The ID of the local gateway route table.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>local-gateway-route-table-vpc-association-id</code> - The ID of the association.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>owner-id</code> - The ID of the Amazon Web Services account that owns the local gateway route table
-   *                for the association.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>state</code> - The state of the association.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>vpc-id</code> - The ID of the VPC.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of results to return with a single call.
-   * 	To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeLocalGatewayRouteTableVpcAssociationsResult {
-  /**
-   * <p>Information about the associations.</p>
-   * @public
-   */
-  LocalGatewayRouteTableVpcAssociations?: LocalGatewayRouteTableVpcAssociation[] | undefined;
-
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeLocalGatewaysRequest {
-  /**
-   * <p>The IDs of the local gateways.</p>
-   * @public
-   */
-  LocalGatewayIds?: string[] | undefined;
-
-  /**
-   * <p>One or more filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>local-gateway-id</code> - The ID of a local gateway.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>outpost-arn</code> - The Amazon Resource Name (ARN) of the Outpost.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>owner-id</code> - The ID of the Amazon Web Services account that owns the local gateway.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>state</code> - The state of the association.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of results to return with a single call.
-   * 	To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * <p>Describes a local gateway.</p>
- * @public
- */
-export interface LocalGateway {
-  /**
-   * <p>The ID of the local gateway.</p>
-   * @public
-   */
-  LocalGatewayId?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the Outpost.</p>
-   * @public
-   */
-  OutpostArn?: string | undefined;
-
-  /**
-   * <p>The ID of the Amazon Web Services account that owns the local gateway.</p>
-   * @public
-   */
-  OwnerId?: string | undefined;
-
-  /**
-   * <p>The state of the local gateway.</p>
-   * @public
-   */
-  State?: string | undefined;
-
-  /**
-   * <p>The tags assigned to the local gateway.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeLocalGatewaysResult {
-  /**
-   * <p>Information about the local gateways.</p>
-   * @public
-   */
-  LocalGateways?: LocalGateway[] | undefined;
-
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeLocalGatewayVirtualInterfaceGroupsRequest {
-  /**
-   * <p>The IDs of the virtual interface groups.</p>
-   * @public
-   */
-  LocalGatewayVirtualInterfaceGroupIds?: string[] | undefined;
-
-  /**
-   * <p>One or more filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>local-gateway-id</code> - The ID of a local gateway.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>local-gateway-virtual-interface-group-id</code> - The ID of the virtual interface group.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>local-gateway-virtual-interface-id</code> - The ID of the virtual interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>owner-id</code> - The ID of the Amazon Web Services account that owns the local gateway virtual interface group.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of results to return with a single call.
-   * 	To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeLocalGatewayVirtualInterfaceGroupsResult {
-  /**
-   * <p>The virtual interface groups.</p>
-   * @public
-   */
-  LocalGatewayVirtualInterfaceGroups?: LocalGatewayVirtualInterfaceGroup[] | undefined;
-
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeLocalGatewayVirtualInterfacesRequest {
-  /**
-   * <p>The IDs of the virtual interfaces.</p>
-   * @public
-   */
-  LocalGatewayVirtualInterfaceIds?: string[] | undefined;
-
-  /**
-   * <p>One or more filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>local-address</code> - The local address.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>local-bgp-asn</code> - The Border Gateway Protocol (BGP) Autonomous System Number (ASN)
-   *                of the local gateway.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>local-gateway-id</code> - The ID of the local gateway.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>local-gateway-virtual-interface-id</code> - The ID of the virtual interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>owner-id</code> - The ID of the Amazon Web Services account that owns the local gateway virtual interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>peer-address</code> - The peer address.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>peer-bgp-asn</code> - The peer BGP ASN.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>vlan</code> - The ID of the VLAN.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of results to return with a single call.
-   * 	To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeLocalGatewayVirtualInterfacesResult {
-  /**
-   * <p>Information about the virtual interfaces.</p>
-   * @public
-   */
-  LocalGatewayVirtualInterfaces?: LocalGatewayVirtualInterface[] | undefined;
-
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeLockedSnapshotsRequest {
-  /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>lock-state</code> - The state of the snapshot lock (<code>compliance-cooloff</code> |
-   *           <code>governance</code> | <code>compliance</code> | <code>expired</code>).</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of items to return for this request.
-   * 	To get the next page of items, make another request with the token returned in the output.
-   * 	For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token returned from a previous paginated request.
-   *   Pagination continues from the end of the items returned by the previous request.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The IDs of the snapshots for which to view the lock status.</p>
-   * @public
-   */
-  SnapshotIds?: string[] | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * <p>Information about a locked snapshot.</p>
- * @public
- */
-export interface LockedSnapshotsInfo {
-  /**
-   * <p>The account ID of the Amazon Web Services account that owns the snapshot.</p>
-   * @public
-   */
-  OwnerId?: string | undefined;
-
-  /**
-   * <p>The ID of the snapshot.</p>
-   * @public
-   */
-  SnapshotId?: string | undefined;
-
-  /**
-   * <p>The state of the snapshot lock. Valid states include:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>compliance-cooloff</code> - The snapshot has been locked in
-   *           compliance mode but it is still within the cooling-off period. The snapshot can't be
-   *           deleted, but it can be unlocked and the lock settings can be modified by users with
-   *           appropriate permissions.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>governance</code> - The snapshot is locked in governance mode. The
-   *           snapshot can't be deleted, but it can be unlocked and the lock settings can be
-   *           modified by users with appropriate permissions.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>compliance</code> - The snapshot is locked in compliance mode and the
-   *           cooling-off period has expired. The snapshot can't be unlocked or deleted. The lock
-   *           duration can only be increased by users with appropriate permissions.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>expired</code> - The snapshot was locked in compliance or governance
-   *           mode but the lock duration has expired. The snapshot is not locked and can be deleted.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  LockState?: LockState | undefined;
-
-  /**
-   * <p>The period of time for which the snapshot is locked, in days.</p>
-   * @public
-   */
-  LockDuration?: number | undefined;
-
-  /**
-   * <p>The compliance mode cooling-off period, in hours.</p>
-   * @public
-   */
-  CoolOffPeriod?: number | undefined;
-
-  /**
-   * <p>The date and time at which the compliance mode cooling-off period expires, in the UTC time zone
-   *       (<code>YYYY-MM-DDThh:mm:ss.sssZ</code>).</p>
-   * @public
-   */
-  CoolOffPeriodExpiresOn?: Date | undefined;
-
-  /**
-   * <p>The date and time at which the snapshot was locked, in the UTC time zone (<code>YYYY-MM-DDThh:mm:ss.sssZ</code>).</p>
-   * @public
-   */
-  LockCreatedOn?: Date | undefined;
-
-  /**
-   * <p>The date and time at which the lock duration started, in the UTC time zone (<code>YYYY-MM-DDThh:mm:ss.sssZ</code>).</p>
-   *          <p>If you lock a snapshot that is in the <code>pending</code> state, the lock duration
-   *       starts only once the snapshot enters the <code>completed</code> state.</p>
-   * @public
-   */
-  LockDurationStartTime?: Date | undefined;
-
-  /**
-   * <p>The date and time at which the lock will expire, in the UTC time zone (<code>YYYY-MM-DDThh:mm:ss.sssZ</code>).</p>
-   * @public
-   */
-  LockExpiresOn?: Date | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeLockedSnapshotsResult {
-  /**
-   * <p>Information about the snapshots.</p>
-   * @public
-   */
-  Snapshots?: LockedSnapshotsInfo[] | undefined;
-
-  /**
-   * <p>The token to include in another request to get the next page of items.
-   *   This value is <code>null</code> when there are no more items to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeMacHostsRequest {
-  /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>availability-zone</code> - The Availability Zone of the EC2 Mac Dedicated Host.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-type</code> - The instance type size that the EC2 Mac Dedicated Host is
-   *                         configured to support.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>
-   *             The IDs of the EC2 Mac Dedicated Hosts.
-   *         </p>
-   * @public
-   */
-  HostIds?: string[] | undefined;
-
-  /**
-   * <p>The maximum number of results to return for the request in a single page. The remaining results can be seen by sending another request with the returned <code>nextToken</code> value. This value can be between 5 and 500. If <code>maxResults</code> is given a larger value than 500, you receive an error.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token to use to retrieve the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * <p>
- *             Information about the EC2 Mac Dedicated Host.
- *         </p>
- * @public
- */
-export interface MacHost {
-  /**
-   * <p>
-   *             The EC2 Mac Dedicated Host ID.
-   *         </p>
-   * @public
-   */
-  HostId?: string | undefined;
-
-  /**
-   * <p>
-   *             The latest macOS versions that the EC2 Mac Dedicated Host can launch without being upgraded.
-   *         </p>
-   * @public
-   */
-  MacOSLatestSupportedVersions?: string[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeMacHostsResult {
-  /**
-   * <p>
-   *             Information about the EC2 Mac Dedicated Hosts.
-   *         </p>
-   * @public
-   */
-  MacHosts?: MacHost[] | undefined;
-
-  /**
-   * <p>The token to use to retrieve the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeMacModificationTasksRequest {
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>Specifies one or more filters for the request:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>instance-id</code> - The ID of the instance for which the task was created.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>task-state</code> - The state of the task (<code>successful</code> | <code>failed</code> |
-   *                <code>in-progress</code> | <code>pending</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>mac-system-integrity-protection-configuration.sip-status</code> - The overall SIP
-   *                state requested in the task (<code>enabled</code> | <code>disabled</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>start-time</code> - The date and time the task was created.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>task-type</code> - The type of task (<code>sip-modification</code> | <code>volume-ownership-delegation</code>).</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The ID of task.</p>
-   * @public
-   */
-  MacModificationTaskIds?: string[] | undefined;
-
-  /**
-   * <p>The maximum number of results to return for the request in a single page. The remaining results can be seen by sending another request with the returned <code>nextToken</code> value. This value can be between 5 and 500. If <code>maxResults</code> is given a larger value than 500, you receive an error.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token to use to retrieve the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeMacModificationTasksResult {
-  /**
-   * <p>Information about the tasks.</p>
-   * @public
-   */
-  MacModificationTasks?: MacModificationTask[] | undefined;
-
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeManagedPrefixListsRequest {
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>One or more filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>owner-id</code> - The ID of the prefix list owner.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>prefix-list-id</code> - The ID of the prefix list.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>prefix-list-name</code> - The name of the prefix list.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of results to return with a single call.
-   * 	To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>One or more prefix list IDs.</p>
-   * @public
-   */
-  PrefixListIds?: string[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeManagedPrefixListsResult {
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>Information about the prefix lists.</p>
-   * @public
-   */
-  PrefixLists?: ManagedPrefixList[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeMovingAddressesRequest {
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>One or more Elastic IP addresses.</p>
-   * @public
-   */
-  PublicIps?: string[] | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>One or more filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>moving-status</code> - The status of the Elastic IP address
-   *           (<code>MovingToVpc</code> | <code>RestoringToClassic</code>).</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of results to return for the request in a single page. The remaining
-   *       results of the initial request can be seen by sending another request with the returned
-   *       <code>NextToken</code> value. This value can be between 5 and 1000; if
-   *       <code>MaxResults</code> is given a value outside of this range, an error is returned.</p>
-   *          <p>Default: If no value is provided, the default is 1000.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-}
-
-/**
- * <note>
- *             <p>This action is deprecated.</p>
- *          </note>
- *          <p>Describes the status of a moving Elastic IP address.</p>
- * @public
- */
-export interface MovingAddressStatus {
-  /**
-   * <p>The status of the Elastic IP address that's being moved or restored.</p>
-   * @public
-   */
-  MoveStatus?: MoveStatus | undefined;
-
-  /**
-   * <p>The Elastic IP address.</p>
-   * @public
-   */
-  PublicIp?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeMovingAddressesResult {
-  /**
-   * <p>The status for each Elastic IP address.</p>
-   * @public
-   */
-  MovingAddressStatuses?: MovingAddressStatus[] | undefined;
-
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeNatGatewaysRequest {
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>nat-gateway-id</code> - The ID of the NAT gateway.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>state</code> - The state of the NAT gateway (<code>pending</code> |
-   *               <code>failed</code> | <code>available</code> | <code>deleting</code> | <code>deleted</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>subnet-id</code> - The ID of the subnet in which the NAT gateway resides.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag</code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.
-   *     For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>vpc-id</code> - The ID of the VPC in which the NAT gateway resides.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filter?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of items to return for this request.
-   * 	To get the next page of items, make another request with the token returned in the output.
-   * 	For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The IDs of the NAT gateways.</p>
-   * @public
-   */
-  NatGatewayIds?: string[] | undefined;
-
-  /**
-   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeNatGatewaysResult {
-  /**
-   * <p>Information about the NAT gateways.</p>
-   * @public
-   */
-  NatGateways?: NatGateway[] | undefined;
-
-  /**
-   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there are no more items to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeNetworkAclsRequest {
-  /**
-   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of items to return for this request.
-   * 	To get the next page of items, make another request with the token returned in the output.
-   * 	For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The IDs of the network ACLs.</p>
-   * @public
-   */
-  NetworkAclIds?: string[] | undefined;
-
-  /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>association.association-id</code> - The ID of an association ID for the ACL.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>association.network-acl-id</code> - The ID of the network ACL involved in the association.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>association.subnet-id</code> - The ID of the subnet involved in the association.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>default</code> - Indicates whether the ACL is the default network ACL for the VPC.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>entry.cidr</code> - The IPv4 CIDR range specified in the entry.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>entry.icmp.code</code> - The ICMP code specified in the entry, if any.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>entry.icmp.type</code> - The ICMP type specified in the entry, if any.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>entry.ipv6-cidr</code> - The IPv6 CIDR range specified in the entry.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>entry.port-range.from</code> - The start of the port range specified in the entry. </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>entry.port-range.to</code> - The end of the port range specified in the entry. </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>entry.protocol</code> - The protocol specified in the entry (<code>tcp</code> | <code>udp</code> | <code>icmp</code> or a protocol number).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>entry.rule-action</code> - Allows or denies the matching traffic (<code>allow</code> | <code>deny</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>entry.egress</code> - A Boolean that indicates the type of rule. Specify <code>true</code>
-   * 		                for egress rules, or <code>false</code> for ingress rules.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>entry.rule-number</code> - The number of an entry (in other words, rule) in
-   *                     the set of ACL entries.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-acl-id</code> - The ID of the network ACL.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>owner-id</code> - The ID of the Amazon Web Services account that owns the network ACL.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag</code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.
-   *     For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>vpc-id</code> - The ID of the VPC for the network ACL.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeNetworkAclsResult {
-  /**
-   * <p>Information about the network ACLs.</p>
-   * @public
-   */
-  NetworkAcls?: NetworkAcl[] | undefined;
-
-  /**
-   * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there are no more items to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeNetworkInsightsAccessScopeAnalysesRequest {
-  /**
-   * <p>The IDs of the Network Access Scope analyses.</p>
-   * @public
-   */
-  NetworkInsightsAccessScopeAnalysisIds?: string[] | undefined;
-
-  /**
-   * <p>The ID of the Network Access Scope.</p>
-   * @public
-   */
-  NetworkInsightsAccessScopeId?: string | undefined;
-
-  /**
-   * <p>Filters the results based on the start time. The analysis must have started on or after this time.</p>
-   * @public
-   */
-  AnalysisStartTimeBegin?: Date | undefined;
-
-  /**
-   * <p>Filters the results based on the start time. The analysis must have started on or before this time.</p>
-   * @public
-   */
-  AnalysisStartTimeEnd?: Date | undefined;
-
-  /**
-   * <p>There are no supported filters.</p>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of results to return with a single call.
-   *    To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * <p>Describes a Network Access Scope analysis.</p>
- * @public
- */
-export interface NetworkInsightsAccessScopeAnalysis {
-  /**
-   * <p>The ID of the Network Access Scope analysis.</p>
-   * @public
-   */
-  NetworkInsightsAccessScopeAnalysisId?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the Network Access Scope analysis.</p>
-   * @public
-   */
-  NetworkInsightsAccessScopeAnalysisArn?: string | undefined;
-
-  /**
-   * <p>The ID of the Network Access Scope.</p>
-   * @public
-   */
-  NetworkInsightsAccessScopeId?: string | undefined;
-
-  /**
-   * <p>The status.</p>
-   * @public
-   */
-  Status?: AnalysisStatus | undefined;
-
-  /**
-   * <p>The status message.</p>
-   * @public
-   */
-  StatusMessage?: string | undefined;
-
-  /**
-   * <p>The warning message.</p>
-   * @public
-   */
-  WarningMessage?: string | undefined;
-
-  /**
-   * <p>The analysis start date.</p>
-   * @public
-   */
-  StartDate?: Date | undefined;
-
-  /**
-   * <p>The analysis end date.</p>
-   * @public
-   */
-  EndDate?: Date | undefined;
-
-  /**
-   * <p>Indicates whether there are findings.</p>
-   * @public
-   */
-  FindingsFound?: FindingsFound | undefined;
-
-  /**
-   * <p>The number of network interfaces analyzed.</p>
-   * @public
-   */
-  AnalyzedEniCount?: number | undefined;
-
-  /**
-   * <p>The tags.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeNetworkInsightsAccessScopeAnalysesResult {
-  /**
-   * <p>The Network Access Scope analyses.</p>
-   * @public
-   */
-  NetworkInsightsAccessScopeAnalyses?: NetworkInsightsAccessScopeAnalysis[] | undefined;
-
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeNetworkInsightsAccessScopesRequest {
-  /**
-   * <p>The IDs of the Network Access Scopes.</p>
-   * @public
-   */
-  NetworkInsightsAccessScopeIds?: string[] | undefined;
-
-  /**
-   * <p>There are no supported filters.</p>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of results to return with a single call.
-   *    To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeNetworkInsightsAccessScopesResult {
-  /**
-   * <p>The Network Access Scopes.</p>
-   * @public
-   */
-  NetworkInsightsAccessScopes?: NetworkInsightsAccessScope[] | undefined;
-
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeNetworkInsightsAnalysesRequest {
-  /**
-   * <p>The ID of the network insights analyses. You must specify either analysis IDs or a path ID.</p>
-   * @public
-   */
-  NetworkInsightsAnalysisIds?: string[] | undefined;
-
-  /**
-   * <p>The ID of the path. You must specify either a path ID or analysis IDs.</p>
-   * @public
-   */
-  NetworkInsightsPathId?: string | undefined;
-
-  /**
-   * <p>The time when the network insights analyses started.</p>
-   * @public
-   */
-  AnalysisStartTime?: Date | undefined;
-
-  /**
-   * <p>The time when the network insights analyses ended.</p>
-   * @public
-   */
-  AnalysisEndTime?: Date | undefined;
-
-  /**
-   * <p>The filters. The following are the possible values:</p>
-   *          <ul>
-   *             <li>
-   *                <p>path-found - A Boolean value that indicates whether a feasible path is found.</p>
-   *             </li>
-   *             <li>
-   *                <p>status - The status of the analysis (running | succeeded | failed).</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of results to return with a single call.
-   *    To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * <p>Describes a network insights analysis.</p>
- * @public
- */
-export interface NetworkInsightsAnalysis {
-  /**
-   * <p>The ID of the network insights analysis.</p>
-   * @public
-   */
-  NetworkInsightsAnalysisId?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the network insights analysis.</p>
-   * @public
-   */
-  NetworkInsightsAnalysisArn?: string | undefined;
-
-  /**
-   * <p>The ID of the path.</p>
-   * @public
-   */
-  NetworkInsightsPathId?: string | undefined;
-
-  /**
-   * <p>The member accounts that contain resources that the path can traverse.</p>
-   * @public
-   */
-  AdditionalAccounts?: string[] | undefined;
-
-  /**
-   * <p>The Amazon Resource Names (ARN) of the resources that the path must traverse.</p>
-   * @public
-   */
-  FilterInArns?: string[] | undefined;
-
-  /**
-   * <p>The Amazon Resource Names (ARN) of the resources that the path must ignore.</p>
-   * @public
-   */
-  FilterOutArns?: string[] | undefined;
-
-  /**
-   * <p>The time the analysis started.</p>
-   * @public
-   */
-  StartDate?: Date | undefined;
-
-  /**
-   * <p>The status of the network insights analysis.</p>
-   * @public
-   */
-  Status?: AnalysisStatus | undefined;
-
-  /**
-   * <p>The status message, if the status is <code>failed</code>.</p>
-   * @public
-   */
-  StatusMessage?: string | undefined;
-
-  /**
-   * <p>The warning message.</p>
-   * @public
-   */
-  WarningMessage?: string | undefined;
-
-  /**
-   * <p>Indicates whether the destination is reachable from the source.</p>
-   * @public
-   */
-  NetworkPathFound?: boolean | undefined;
-
-  /**
-   * <p>The components in the path from source to destination.</p>
-   * @public
-   */
-  ForwardPathComponents?: PathComponent[] | undefined;
-
-  /**
-   * <p>The components in the path from destination to source.</p>
-   * @public
-   */
-  ReturnPathComponents?: PathComponent[] | undefined;
-
-  /**
-   * <p>The explanations. For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/reachability/explanation-codes.html">Reachability Analyzer explanation codes</a>.</p>
-   * @public
-   */
-  Explanations?: Explanation[] | undefined;
-
-  /**
-   * <p>Potential intermediate components.</p>
-   * @public
-   */
-  AlternatePathHints?: AlternatePathHint[] | undefined;
-
-  /**
-   * <p>Potential intermediate accounts.</p>
-   * @public
-   */
-  SuggestedAccounts?: string[] | undefined;
-
-  /**
-   * <p>The tags.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeNetworkInsightsAnalysesResult {
-  /**
-   * <p>Information about the network insights analyses.</p>
-   * @public
-   */
-  NetworkInsightsAnalyses?: NetworkInsightsAnalysis[] | undefined;
-
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeNetworkInsightsPathsRequest {
-  /**
-   * <p>The IDs of the paths.</p>
-   * @public
-   */
-  NetworkInsightsPathIds?: string[] | undefined;
-
-  /**
-   * <p>The filters. The following are the possible values:</p>
-   *          <ul>
-   *             <li>
-   *                <p>destination - The ID of the resource.</p>
-   *             </li>
-   *             <li>
-   *                <p>filter-at-source.source-address - The source IPv4 address at the source.</p>
-   *             </li>
-   *             <li>
-   *                <p>filter-at-source.source-port-range - The source port range at the source.</p>
-   *             </li>
-   *             <li>
-   *                <p>filter-at-source.destination-address - The destination IPv4 address at the source.</p>
-   *             </li>
-   *             <li>
-   *                <p>filter-at-source.destination-port-range - The destination port range at the source.</p>
-   *             </li>
-   *             <li>
-   *                <p>filter-at-destination.source-address - The source IPv4 address at the destination.</p>
-   *             </li>
-   *             <li>
-   *                <p>filter-at-destination.source-port-range - The source port range at the destination.</p>
-   *             </li>
-   *             <li>
-   *                <p>filter-at-destination.destination-address - The destination IPv4 address at the destination.</p>
-   *             </li>
-   *             <li>
-   *                <p>filter-at-destination.destination-port-range - The destination port range at the destination.</p>
-   *             </li>
-   *             <li>
-   *                <p>protocol - The protocol.</p>
-   *             </li>
-   *             <li>
-   *                <p>source - The ID of the resource.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of results to return with a single call.
-   *    To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeNetworkInsightsPathsResult {
-  /**
-   * <p>Information about the paths.</p>
-   * @public
-   */
-  NetworkInsightsPaths?: NetworkInsightsPath[] | undefined;
-
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * <p>Contains the parameters for DescribeNetworkInterfaceAttribute.</p>
- * @public
- */
-export interface DescribeNetworkInterfaceAttributeRequest {
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually
-   *             making the request, and provides an error response. If you have the required
-   *             permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is
-   *                 <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The ID of the network interface.</p>
-   * @public
-   */
-  NetworkInterfaceId: string | undefined;
-
-  /**
-   * <p>The attribute of the network interface. This parameter is required.</p>
-   * @public
-   */
-  Attribute?: NetworkInterfaceAttribute | undefined;
-}
-
-/**
- * <p>Contains the output of DescribeNetworkInterfaceAttribute.</p>
- * @public
- */
-export interface DescribeNetworkInterfaceAttributeResult {
-  /**
-   * <p>The attachment (if any) of the network interface.</p>
-   * @public
-   */
-  Attachment?: NetworkInterfaceAttachment | undefined;
-
-  /**
-   * <p>The description of the network interface.</p>
-   * @public
-   */
-  Description?: AttributeValue | undefined;
-
-  /**
-   * <p>The security groups associated with the network interface.</p>
-   * @public
-   */
-  Groups?: GroupIdentifier[] | undefined;
-
-  /**
-   * <p>The ID of the network interface.</p>
-   * @public
-   */
-  NetworkInterfaceId?: string | undefined;
-
-  /**
-   * <p>Indicates whether source/destination checking is enabled.</p>
-   * @public
-   */
-  SourceDestCheck?: AttributeBooleanValue | undefined;
-
-  /**
-   * <p>Indicates whether to assign a public IPv4 address to a network interface. This option
-   *             can be enabled for any network interface but will only apply to the primary network
-   *             interface (eth0).</p>
-   * @public
-   */
-  AssociatePublicIpAddress?: boolean | undefined;
-}
-
-/**
- * <p>Contains the parameters for DescribeNetworkInterfacePermissions.</p>
- * @public
- */
-export interface DescribeNetworkInterfacePermissionsRequest {
-  /**
-   * <p>The network interface permission IDs.</p>
-   * @public
-   */
-  NetworkInterfacePermissionIds?: string[] | undefined;
-
-  /**
-   * <p>One or more filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface-permission.network-interface-permission-id</code> -
-   *                     The ID of the permission.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface-permission.network-interface-id</code> - The ID of the
-   *                     network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface-permission.aws-account-id</code> - The Amazon Web Services account ID.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface-permission.aws-service</code> - The Amazon Web Services
-   *                     service.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface-permission.permission</code> - The type of permission
-   *                         (<code>INSTANCE-ATTACH</code> | <code>EIP-ASSOCIATE</code>).</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The token returned from a previous paginated request. Pagination continues from the
-   *             end of the items returned by the previous request.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of items to return for this request. To get the next page of items,
-   *             make another request with the token returned in the output. If this parameter is not
-   *             specified, up to 50 results are returned by default. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-}
-
-/**
- * <p>Contains the output for DescribeNetworkInterfacePermissions.</p>
- * @public
- */
-export interface DescribeNetworkInterfacePermissionsResult {
-  /**
-   * <p>The network interface permissions.</p>
-   * @public
-   */
-  NetworkInterfacePermissions?: NetworkInterfacePermission[] | undefined;
-
-  /**
-   * <p>The token to include in another request to get the next page of items. This value is
-   *                 <code>null</code> when there are no more items to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * <p>Contains the parameters for DescribeNetworkInterfaces.</p>
- * @public
- */
-export interface DescribeNetworkInterfacesRequest {
-  /**
-   * <p>The token returned from a previous paginated request. Pagination continues from the
-   *             end of the items returned by the previous request.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of items to return for this request. To get the next page of items,
-   *             make another request with the token returned in the output. You cannot specify this
-   *             parameter and the network interface IDs parameter in the same request. For more
-   *             information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>Indicates whether to include managed resources in the output. If this parameter is set
-   *             to <code>true</code>, the output includes resources that are managed by Amazon Web Services services,
-   *             even if managed resource visibility is set to hidden.</p>
-   * @public
-   */
-  IncludeManagedResources?: boolean | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually
-   *             making the request, and provides an error response. If you have the required
-   *             permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is
-   *                 <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The network interface IDs.</p>
-   *          <p>Default: Describes all your network interfaces.</p>
-   * @public
-   */
-  NetworkInterfaceIds?: string[] | undefined;
-
-  /**
-   * <p>One or more filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>association.allocation-id</code> - The allocation ID returned when you
-   *                     allocated the Elastic IP address (IPv4) for your network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>association.association-id</code> - The association ID returned when the
-   *                     network interface was associated with an IPv4 address.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>addresses.association.owner-id</code> - The owner ID of the addresses
-   *                     associated with the network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>addresses.association.public-ip</code> - The association ID returned
-   *                     when the network interface was associated with the Elastic IP address
-   *                     (IPv4).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>addresses.primary</code> - Whether the private IPv4 address is the
-   *                     primary IP address associated with the network interface. </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>addresses.private-ip-address</code> - The private IPv4 addresses
-   *                     associated with the network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>association.ip-owner-id</code> - The owner of the Elastic IP address
-   *                     (IPv4) associated with the network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>association.public-ip</code> - The address of the Elastic IP address
-   *                     (IPv4) bound to the network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>association.public-dns-name</code> - The public DNS name for the network
-   *                     interface (IPv4).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>attachment.attach-time</code> - The time that the network interface was
-   *                     attached to an instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>attachment.attachment-id</code> - The ID of the interface
-   *                     attachment.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>attachment.delete-on-termination</code> - Indicates whether the
-   *                     attachment is deleted when an instance is terminated.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>attachment.device-index</code> - The device index to which the network
-   *                     interface is attached.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>attachment.instance-id</code> - The ID of the instance to which the
-   *                     network interface is attached.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>attachment.instance-owner-id</code> - The owner ID of the instance to
-   *                     which the network interface is attached.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>attachment.status</code> - The status of the attachment
-   *                         (<code>attaching</code> | <code>attached</code> | <code>detaching</code> |
-   *                         <code>detached</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>availability-zone</code> - The Availability Zone of the network
-   *                     interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>availability-zone-id</code> - The ID of the Availability Zone of the
-   *                     network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>description</code> - The description of the network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>group-id</code> - The ID of a security group associated with the network
-   *                     interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ipv6-addresses.ipv6-address</code> - An IPv6 address associated with the
-   *                     network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>interface-type</code> - The type of network interface
-   *                         (<code>api_gateway_managed</code> |
-   *                         <code>aws_codestar_connections_managed</code> | <code>branch</code> |
-   *                         <code>ec2_instance_connect_endpoint</code> | <code>efa</code> |
-   *                         <code>efa-only</code> | <code>efs</code> |
-   *                         <code>evs</code> |
-   *                         <code>gateway_load_balancer</code> |
-   *                         <code>gateway_load_balancer_endpoint</code> |
-   *                         <code>global_accelerator_managed</code> | <code>interface</code> |
-   *                         <code>iot_rules_managed</code> | <code>lambda</code> |
-   *                         <code>load_balancer</code> | <code>nat_gateway</code> |
-   *                         <code>network_load_balancer</code> | <code>quicksight</code> |
-   *                         <code>transit_gateway</code> | <code>trunk</code> |
-   *                         <code>vpc_endpoint</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>mac-address</code> - The MAC address of the network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>network-interface-id</code> - The ID of the network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>operator.managed</code> - A Boolean that indicates whether this is a
-   *                     managed network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>operator.principal</code> - The principal that manages the network
-   *                     interface. Only valid for managed network interfaces, where <code>managed</code>
-   *                     is <code>true</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>owner-id</code> - The Amazon Web Services account ID of the network
-   *                     interface owner.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>private-dns-name</code> - The private DNS name of the network interface
-   *                     (IPv4).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>private-ip-address</code> - The private IPv4 address or addresses of the
-   *                     network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>requester-id</code> - The alias or Amazon Web Services account ID of the
-   *                     principal or service that created the network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>requester-managed</code> - Indicates whether the network interface is
-   *                     being managed by an Amazon Web Services service (for example, Amazon Web Services Management Console, Auto Scaling, and so on).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>source-dest-check</code> - Indicates whether the network interface
-   *                     performs source/destination checking. A value of <code>true</code> means
-   *                     checking is enabled, and <code>false</code> means checking is disabled. The
-   *                     value must be <code>false</code> for the network interface to perform network
-   *                     address translation (NAT) in your VPC. </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>status</code> - The status of the network interface. If the network
-   *                     interface is not attached to an instance, the status is <code>available</code>;
-   *                     if a network interface is attached to an instance the status is
-   *                         <code>in-use</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>subnet-id</code> - The ID of the subnet for the network
-   *                     interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.
-   *     For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>vpc-id</code> - The ID of the VPC for the network interface.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeNetworkInterfacesResult {
-  /**
-   * <p>Information about the network interfaces.</p>
-   * @public
-   */
-  NetworkInterfaces?: NetworkInterface[] | undefined;
-
-  /**
-   * <p>The token to include in another request to get the next page of items. This value is
-   *                 <code>null</code> when there are no more items to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeOutpostLagsRequest {
-  /**
-   * <p>The IDs of the Outpost LAGs.</p>
-   * @public
-   */
-  OutpostLagIds?: string[] | undefined;
-
-  /**
-   * <p>The filters to use for narrowing down the request. The following filters are
-   *          supported:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>service-link-virtual-interface-id</code> - The ID of the service link virtual interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>service-link-virtual-interface-arn</code> - The ARN of the service link virtual interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>outpost-id</code> - The Outpost ID.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>outpost-arn</code> - The Outpost ARN.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>owner-id</code> - The ID of the Amazon Web Services account that owns the service link virtual interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>vlan</code> - The ID of the address pool.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>local-address</code> - The local address.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>peer-address</code> - The peer address.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>peer-bgp-asn</code> - The peer BGP ASN.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>outpost-lag-id</code> - The Outpost LAG ID.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>configuration-state</code> - The configuration state of the service link virtual interface.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of results to return with a single call.
-   * 	To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * <p>Describes an Outpost link aggregation group (LAG).</p>
- * @public
- */
-export interface OutpostLag {
-  /**
-   * <p>The Amazon Resource Number (ARN) of the Outpost LAG.</p>
-   * @public
-   */
-  OutpostArn?: string | undefined;
-
-  /**
-   * <p>The ID of the Outpost LAG owner.</p>
-   * @public
-   */
-  OwnerId?: string | undefined;
-
-  /**
-   * <p>The current state of the Outpost LAG.</p>
-   * @public
-   */
-  State?: string | undefined;
-
-  /**
-   * <p>The ID of the Outpost LAG.</p>
-   * @public
-   */
-  OutpostLagId?: string | undefined;
-
-  /**
-   * <p>The IDs of the local gateway virtual interfaces associated with the Outpost LAG.</p>
-   * @public
-   */
-  LocalGatewayVirtualInterfaceIds?: string[] | undefined;
-
-  /**
-   * <p>The service link virtual interface IDs associated with the Outpost LAG.</p>
-   * @public
-   */
-  ServiceLinkVirtualInterfaceIds?: string[] | undefined;
-
-  /**
-   * <p>The tags associated with the Outpost LAG.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeOutpostLagsResult {
-  /**
-   * <p>The Outpost LAGs.</p>
-   * @public
-   */
-  OutpostLags?: OutpostLag[] | undefined;
-
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribePlacementGroupsRequest {
-  /**
-   * <p>The IDs of the placement groups.</p>
-   * @public
-   */
-  GroupIds?: string[] | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the operation, without actually making the
-   *   request, and provides an error response. If you have the required permissions, the error response is
-   *   <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The names of the placement groups.</p>
-   *          <p>Constraints:</p>
-   *          <ul>
-   *             <li>
-   *                <p>You can specify a name only if the placement group is owned by your
-   *                     account.</p>
-   *             </li>
-   *             <li>
-   *                <p>If a placement group is <i>shared</i> with your account,
-   *                     specifying the name results in an error. You must use the <code>GroupId</code>
-   *                     parameter instead.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  GroupNames?: string[] | undefined;
-
-  /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>group-name</code> - The name of the placement group.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>group-arn</code> - The Amazon Resource Name (ARN) of the placement
-   *                     group.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>spread-level</code> - The spread level for the placement group
-   *                         (<code>host</code> | <code>rack</code>). </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>state</code> - The state of the placement group (<code>pending</code> |
-   *                         <code>available</code> | <code>deleting</code> |
-   *                     <code>deleted</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>strategy</code> - The strategy of the placement group
-   *                         (<code>cluster</code> | <code>spread</code> |
-   *                     <code>partition</code> | <code>precision-time</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag:<key></code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.
-   *     For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources that have a tag with a specific key, regardless of the tag value.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribePlacementGroupsResult {
-  /**
-   * <p>Information about the placement groups.</p>
-   * @public
-   */
-  PlacementGroups?: PlacementGroup[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribePrefixListsRequest {
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>One or more filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>prefix-list-id</code>: The ID of a prefix list.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>prefix-list-name</code>: The name of a prefix list.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of results to return with a single call.
-   * 	To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>One or more prefix list IDs.</p>
-   * @public
-   */
-  PrefixListIds?: string[] | undefined;
-}
-
-/**
- * <p>Describes prefixes for Amazon Web Services services.</p>
- * @public
- */
-export interface PrefixList {
-  /**
-   * <p>The IP address range of the Amazon Web Services service.</p>
-   * @public
-   */
-  Cidrs?: string[] | undefined;
-
-  /**
-   * <p>The ID of the prefix.</p>
-   * @public
-   */
-  PrefixListId?: string | undefined;
-
-  /**
-   * <p>The name of the prefix.</p>
-   * @public
-   */
-  PrefixListName?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribePrefixListsResult {
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>All available prefix lists.</p>
-   * @public
-   */
-  PrefixLists?: PrefixList[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribePrincipalIdFormatRequest {
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The type of resource: <code>bundle</code> |
-   *             <code>conversion-task</code> | <code>customer-gateway</code> | <code>dhcp-options</code> |
-   *             <code>elastic-ip-allocation</code> | <code>elastic-ip-association</code> |
-   *             <code>export-task</code> | <code>flow-log</code> | <code>image</code> |
-   *             <code>import-task</code> | <code>instance</code> | <code>internet-gateway</code> |
-   *             <code>network-acl</code> | <code>network-acl-association</code> |
-   *             <code>network-interface</code> | <code>network-interface-attachment</code> |
-   *             <code>prefix-list</code> | <code>reservation</code> | <code>route-table</code> |
-   *             <code>route-table-association</code> | <code>security-group</code> |
-   *             <code>snapshot</code> | <code>subnet</code> |
-   *             <code>subnet-cidr-block-association</code> | <code>volume</code> | <code>vpc</code>
-   *             | <code>vpc-cidr-block-association</code> | <code>vpc-endpoint</code> |
-   *             <code>vpc-peering-connection</code> | <code>vpn-connection</code> | <code>vpn-gateway</code>
-   *          </p>
-   * @public
-   */
-  Resources?: string[] | undefined;
-
-  /**
-   * <p>The maximum number of results to return in a single call. To retrieve the remaining
-   *             results, make another call with the returned NextToken value. </p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token to request the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * <p>PrincipalIdFormat description</p>
- * @public
- */
-export interface PrincipalIdFormat {
-  /**
-   * <p>PrincipalIdFormatARN description</p>
-   * @public
-   */
-  Arn?: string | undefined;
-
-  /**
-   * <p>PrincipalIdFormatStatuses description</p>
-   * @public
-   */
-  Statuses?: IdFormat[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribePrincipalIdFormatResult {
-  /**
-   * <p>Information about the ID format settings for the ARN.</p>
-   * @public
-   */
-  Principals?: PrincipalIdFormat[] | undefined;
-
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is null when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribePublicIpv4PoolsRequest {
-  /**
-   * <p>The IDs of the address pools.</p>
-   * @public
-   */
-  PoolIds?: string[] | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of results to return with a single call.
-   * 	To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>One or more filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>tag</code>:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.
-   *     For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-}
-
-/**
- * <p>Describes an address range of an IPv4 address pool.</p>
- * @public
- */
-export interface PublicIpv4PoolRange {
-  /**
-   * <p>The first IP address in the range.</p>
-   * @public
-   */
-  FirstAddress?: string | undefined;
-
-  /**
-   * <p>The last IP address in the range.</p>
-   * @public
-   */
-  LastAddress?: string | undefined;
-
-  /**
-   * <p>The number of addresses in the range.</p>
-   * @public
-   */
-  AddressCount?: number | undefined;
-
-  /**
-   * <p>The number of available addresses in the range.</p>
-   * @public
-   */
-  AvailableAddressCount?: number | undefined;
-}
-
-/**
- * <p>Describes an IPv4 address pool.</p>
- * @public
- */
-export interface PublicIpv4Pool {
-  /**
-   * <p>The ID of the address pool.</p>
-   * @public
-   */
-  PoolId?: string | undefined;
-
-  /**
-   * <p>A description of the address pool.</p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>The address ranges.</p>
-   * @public
-   */
-  PoolAddressRanges?: PublicIpv4PoolRange[] | undefined;
-
-  /**
-   * <p>The total number of addresses.</p>
-   * @public
-   */
-  TotalAddressCount?: number | undefined;
-
-  /**
-   * <p>The total number of available addresses.</p>
-   * @public
-   */
-  TotalAvailableAddressCount?: number | undefined;
-
-  /**
-   * <p>The name of the location from which the address pool is advertised.
-   *             A network border group is a unique set of Availability Zones or Local Zones
-   *             from where Amazon Web Services advertises public IP addresses.</p>
-   * @public
-   */
-  NetworkBorderGroup?: string | undefined;
-
-  /**
-   * <p>Any tags for the address pool.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribePublicIpv4PoolsResult {
-  /**
-   * <p>Information about the address pools.</p>
-   * @public
-   */
-  PublicIpv4Pools?: PublicIpv4Pool[] | undefined;
-
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeRegionsRequest {
-  /**
-   * <p>The names of the Regions. You can specify any Regions, whether they are enabled and disabled for your account.</p>
-   * @public
-   */
-  RegionNames?: string[] | undefined;
-
-  /**
-   * <p>Indicates whether to display all Regions, including Regions that are disabled for your account.</p>
-   * @public
-   */
-  AllRegions?: boolean | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>endpoint</code> - The endpoint of the Region (for example, <code>ec2.us-east-1.amazonaws.com</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>opt-in-status</code> - The opt-in status of the Region (<code>opt-in-not-required</code> | <code>opted-in</code> |
-   *                  <code>not-opted-in</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>region-name</code> - The name of the Region (for example, <code>us-east-1</code>).</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-}
-
-/**
- * <p>Describes the geography information for a Region.</p>
- * @public
- */
-export interface RegionGeography {
-  /**
-   * <p>The name of the geography, for example, <code>United States of America</code>.</p>
-   * @public
-   */
-  Name?: string | undefined;
-}
-
-/**
- * <p>Describes a Region.</p>
- * @public
- */
-export interface Region {
-  /**
-   * <p>The Region opt-in status. The possible values are <code>opt-in-not-required</code>, <code>opted-in</code>, and
-   *         <code>not-opted-in</code>.</p>
-   * @public
-   */
-  OptInStatus?: string | undefined;
-
-  /**
-   * <p>The geography information for the Region. The geography is returned as a list.</p>
-   * @public
-   */
-  Geography?: RegionGeography[] | undefined;
-
-  /**
-   * <p>The name of the Region.</p>
-   * @public
-   */
-  RegionName?: string | undefined;
-
-  /**
-   * <p>The Region service endpoint.</p>
-   * @public
-   */
-  Endpoint?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeRegionsResult {
-  /**
-   * <p>Information about the Regions.</p>
-   * @public
-   */
-  Regions?: Region[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeReplaceRootVolumeTasksRequest {
-  /**
-   * <p>The ID of the root volume replacement task to view.</p>
-   * @public
-   */
-  ReplaceRootVolumeTaskIds?: string[] | undefined;
-
-  /**
-   * <p>Filter to use:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>instance-id</code> - The ID of the instance for which the root volume replacement task was created.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of items to return for this request.
-   * 	To get the next page of items, make another request with the token returned in the output.
-   * 	For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token returned from a previous paginated request.
-   *   Pagination continues from the end of the items returned by the previous request.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeReplaceRootVolumeTasksResult {
-  /**
-   * <p>Information about the root volume replacement task.</p>
-   * @public
-   */
-  ReplaceRootVolumeTasks?: ReplaceRootVolumeTask[] | undefined;
-
-  /**
-   * <p>The token to include in another request to get the next page of items.
-   *   This value is <code>null</code> when there are no more items to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * <p>Contains the parameters for DescribeReservedInstances.</p>
- * @public
- */
-export interface DescribeReservedInstancesRequest {
-  /**
-   * <p>Describes whether the Reserved Instance is Standard or Convertible.</p>
-   * @public
-   */
-  OfferingClass?: OfferingClassType | undefined;
-
-  /**
-   * <p>One or more Reserved Instance IDs.</p>
-   *          <p>Default: Describes all your Reserved Instances, or only those otherwise specified.</p>
-   * @public
-   */
-  ReservedInstancesIds?: string[] | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making
-   *       the request, and provides an error response. If you have the required permissions, the error
-   *       response is <code>DryRunOperation</code>. Otherwise, it is
-   *       <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>One or more filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>availability-zone</code> - The Availability Zone where the Reserved Instance can
-   *           be used.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>availability-zone-id</code> - The ID of the Availability Zone where the Reserved
-   *           Instance can be used.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>duration</code> - The duration of the Reserved Instance (one year or three
-   *           years), in seconds (<code>31536000</code> | <code>94608000</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>end</code> - The time when the Reserved Instance expires (for example,
-   *           2015-08-07T11:54:42.000Z).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>fixed-price</code> - The purchase price of the Reserved Instance (for example,
-   *           9800.0).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-type</code> - The instance type that is covered by the
-   *           reservation.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>scope</code> - The scope of the Reserved Instance (<code>Region</code> or
-   *             <code>Availability Zone</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>product-description</code> - The Reserved Instance product platform description
-   *             (<code>Linux/UNIX</code> | <code>Linux with SQL Server Standard</code> | <code>Linux
-   *             with SQL Server Web</code> | <code>Linux with SQL Server Enterprise</code> | <code>SUSE
-   *             Linux</code> | <code>Red Hat Enterprise Linux</code> | <code>Red Hat Enterprise Linux
-   *             with HA</code> | <code>Windows</code> | <code>Windows with SQL Server Standard</code> |
-   *             <code>Windows with SQL Server Web</code> | <code>Windows with SQL Server
-   *             Enterprise</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>reserved-instances-id</code> - The ID of the Reserved Instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>start</code> - The time at which the Reserved Instance purchase request was
-   *           placed (for example, 2014-08-07T11:54:42.000Z).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>state</code> - The state of the Reserved Instance (<code>payment-pending</code>
-   *           | <code>active</code> | <code>payment-failed</code> | <code>retired</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag:<key></code> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value.
-   *     For example, to find all resources that have a tag with the key <code>Owner</code> and the value <code>TeamA</code>, specify <code>tag:Owner</code> for the filter name and <code>TeamA</code> for the filter value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>usage-price</code> - The usage price of the Reserved Instance, per hour (for
-   *           example, 0.84).</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The Reserved Instance offering type. If you are using tools that predate the 2011-11-01
-   *       API version, you only have access to the <code>Medium Utilization</code> Reserved Instance
-   *       offering type.</p>
-   * @public
-   */
-  OfferingType?: OfferingTypeValues | undefined;
-}
-
-/**
- * <p>Describes a recurring charge.</p>
- * @public
- */
-export interface RecurringCharge {
-  /**
-   * <p>The amount of the recurring charge.</p>
-   * @public
-   */
-  Amount?: number | undefined;
-
-  /**
-   * <p>The frequency of the recurring charge.</p>
-   * @public
-   */
-  Frequency?: RecurringChargeFrequency | undefined;
-}
-
-/**
- * <p>Describes a Reserved Instance.</p>
- * @public
- */
-export interface ReservedInstances {
-  /**
-   * <p>The currency of the Reserved Instance. It's specified using ISO 4217 standard currency
-   *       codes. At this time, the only supported currency is <code>USD</code>.</p>
-   * @public
-   */
-  CurrencyCode?: CurrencyCodeValues | undefined;
-
-  /**
-   * <p>The tenancy of the instance.</p>
-   * @public
-   */
-  InstanceTenancy?: Tenancy | undefined;
-
-  /**
-   * <p>The offering class of the Reserved Instance.</p>
-   * @public
-   */
-  OfferingClass?: OfferingClassType | undefined;
-
-  /**
-   * <p>The Reserved Instance offering type.</p>
-   * @public
-   */
-  OfferingType?: OfferingTypeValues | undefined;
-
-  /**
-   * <p>The recurring charge tag assigned to the resource.</p>
-   * @public
-   */
-  RecurringCharges?: RecurringCharge[] | undefined;
-
-  /**
-   * <p>The scope of the Reserved Instance.</p>
-   * @public
-   */
-  Scope?: Scope | undefined;
-
-  /**
-   * <p>Any tags assigned to the resource.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-
-  /**
-   * <p>The ID of the Availability Zone.</p>
-   * @public
-   */
-  AvailabilityZoneId?: string | undefined;
-
-  /**
-   * <p>The ID of the Reserved Instance.</p>
-   * @public
-   */
-  ReservedInstancesId?: string | undefined;
-
-  /**
-   * <p>The instance type on which the Reserved Instance can be used.</p>
-   * @public
-   */
-  InstanceType?: _InstanceType | undefined;
-
-  /**
-   * <p>The Availability Zone in which the Reserved Instance can be used.</p>
-   * @public
-   */
-  AvailabilityZone?: string | undefined;
-
-  /**
-   * <p>The date and time the Reserved Instance started.</p>
-   * @public
-   */
-  Start?: Date | undefined;
-
-  /**
-   * <p>The time when the Reserved Instance expires.</p>
-   * @public
-   */
-  End?: Date | undefined;
-
-  /**
-   * <p>The duration of the Reserved Instance, in seconds.</p>
-   * @public
-   */
-  Duration?: number | undefined;
-
-  /**
-   * <p>The usage price of the Reserved Instance, per hour.</p>
-   * @public
-   */
-  UsagePrice?: number | undefined;
-
-  /**
-   * <p>The purchase price of the Reserved Instance.</p>
-   * @public
-   */
-  FixedPrice?: number | undefined;
-
-  /**
-   * <p>The number of reservations purchased.</p>
-   * @public
-   */
-  InstanceCount?: number | undefined;
-
-  /**
-   * <p>The Reserved Instance product platform description.</p>
-   * @public
-   */
-  ProductDescription?: RIProductDescription | undefined;
-
-  /**
-   * <p>The state of the Reserved Instance purchase.</p>
-   * @public
-   */
-  State?: ReservedInstanceState | undefined;
-}
-
-/**
- * <p>Contains the output for DescribeReservedInstances.</p>
- * @public
- */
-export interface DescribeReservedInstancesResult {
-  /**
-   * <p>A list of Reserved Instances.</p>
-   * @public
-   */
-  ReservedInstances?: ReservedInstances[] | undefined;
-}
-
-/**
- * <p>Contains the parameters for DescribeReservedInstancesListings.</p>
- * @public
- */
-export interface DescribeReservedInstancesListingsRequest {
-  /**
-   * <p>One or more Reserved Instance IDs.</p>
-   * @public
-   */
-  ReservedInstancesId?: string | undefined;
-
-  /**
-   * <p>One or more Reserved Instance listing IDs.</p>
-   * @public
-   */
-  ReservedInstancesListingId?: string | undefined;
-
-  /**
-   * <p>One or more filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>reserved-instances-id</code> - The ID of the Reserved Instances.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>reserved-instances-listing-id</code> - The ID of the Reserved Instances
-   *           listing.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>status</code> - The status of the Reserved Instance listing (<code>pending</code> |
-   *             <code>active</code> | <code>cancelled</code> | <code>closed</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>status-message</code> - The reason for the status.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-}
-
-/**
- * <p>Contains the output of DescribeReservedInstancesListings.</p>
- * @public
- */
-export interface DescribeReservedInstancesListingsResult {
-  /**
-   * <p>Information about the Reserved Instance listing.</p>
-   * @public
-   */
-  ReservedInstancesListings?: ReservedInstancesListing[] | undefined;
-}
-
-/**
- * <p>Contains the parameters for DescribeReservedInstancesModifications.</p>
- * @public
- */
-export interface DescribeReservedInstancesModificationsRequest {
-  /**
-   * <p>IDs for the submitted modification request.</p>
-   * @public
-   */
-  ReservedInstancesModificationIds?: string[] | undefined;
-
-  /**
-   * <p>The token to retrieve the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>One or more filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>client-token</code> - The idempotency token for the modification request.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>create-date</code> - The time when the modification request was created.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>effective-date</code> - The time when the modification becomes effective.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>modification-result.reserved-instances-id</code> - The ID for the Reserved Instances
-   *           created as part of the modification request. This ID is only available when the status of
-   *           the modification is <code>fulfilled</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>modification-result.target-configuration.availability-zone</code> - The Availability
-   *           Zone for the new Reserved Instances.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>modification-result.target-configuration.availability-zone-id</code> - The ID of the
-   *           Availability Zone for the new Reserved Instances.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>modification-result.target-configuration.instance-count </code> - The number of new
-   *           Reserved Instances.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>modification-result.target-configuration.instance-type</code> - The instance type of
-   *           the new Reserved Instances.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>reserved-instances-id</code> - The ID of the Reserved Instances modified.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>reserved-instances-modification-id</code> - The ID of the modification
-   *           request.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>status</code> - The status of the Reserved Instances modification request
-   *             (<code>processing</code> | <code>fulfilled</code> | <code>failed</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>status-message</code> - The reason for the status.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>update-date</code> - The time when the modification request was last updated.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-}
-
-/**
- * <p>Describes the configuration settings for the modified Reserved Instances.</p>
- * @public
- */
-export interface ReservedInstancesConfiguration {
-  /**
-   * <p>The Availability Zone for the modified Reserved Instances.</p>
-   * @public
-   */
-  AvailabilityZone?: string | undefined;
-
-  /**
-   * <p>The number of modified Reserved Instances.</p>
-   *          <note>
-   *             <p>This is a required field for a request.</p>
-   *          </note>
-   * @public
-   */
-  InstanceCount?: number | undefined;
-
-  /**
-   * <p>The instance type for the modified Reserved Instances.</p>
-   * @public
-   */
-  InstanceType?: _InstanceType | undefined;
-
-  /**
-   * <p>The network platform of the modified Reserved Instances.</p>
-   * @public
-   */
-  Platform?: string | undefined;
-
-  /**
-   * <p>Whether the Reserved Instance is applied to instances in a Region or instances in a
-   *       specific Availability Zone.</p>
-   * @public
-   */
-  Scope?: Scope | undefined;
-
-  /**
-   * <p>The ID of the Availability Zone.</p>
-   * @public
-   */
-  AvailabilityZoneId?: string | undefined;
-}
-
-/**
- * <p>Describes the modification request/s.</p>
- * @public
- */
-export interface ReservedInstancesModificationResult {
-  /**
-   * <p>The ID for the Reserved Instances that were created as part of the modification request.
-   *       This field is only available when the modification is fulfilled.</p>
-   * @public
-   */
-  ReservedInstancesId?: string | undefined;
-
-  /**
-   * <p>The target Reserved Instances configurations supplied as part of the modification
-   *       request.</p>
-   * @public
-   */
-  TargetConfiguration?: ReservedInstancesConfiguration | undefined;
-}
-
-/**
- * <p>Describes the ID of a Reserved Instance.</p>
- * @public
- */
-export interface ReservedInstancesId {
-  /**
-   * <p>The ID of the Reserved Instance.</p>
-   * @public
-   */
-  ReservedInstancesId?: string | undefined;
-}
-
-/**
- * <p>Describes a Reserved Instance modification.</p>
- * @public
- */
-export interface ReservedInstancesModification {
-  /**
-   * <p>A unique, case-sensitive key supplied by the client to ensure that the request is
-   *       idempotent. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring
-   *       Idempotency</a>.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-
-  /**
-   * <p>The time when the modification request was created.</p>
-   * @public
-   */
-  CreateDate?: Date | undefined;
-
-  /**
-   * <p>The time for the modification to become effective.</p>
-   * @public
-   */
-  EffectiveDate?: Date | undefined;
-
-  /**
-   * <p>Contains target configurations along with their corresponding new Reserved Instance
-   *       IDs.</p>
-   * @public
-   */
-  ModificationResults?: ReservedInstancesModificationResult[] | undefined;
-
-  /**
-   * <p>The IDs of one or more Reserved Instances.</p>
-   * @public
-   */
-  ReservedInstancesIds?: ReservedInstancesId[] | undefined;
-
-  /**
-   * <p>A unique ID for the Reserved Instance modification.</p>
-   * @public
-   */
-  ReservedInstancesModificationId?: string | undefined;
-
-  /**
-   * <p>The status of the Reserved Instances modification request.</p>
-   * @public
-   */
-  Status?: string | undefined;
-
-  /**
-   * <p>The reason for the status.</p>
-   * @public
-   */
-  StatusMessage?: string | undefined;
-
-  /**
-   * <p>The time when the modification request was last updated.</p>
-   * @public
-   */
-  UpdateDate?: Date | undefined;
 }

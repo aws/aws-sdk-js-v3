@@ -91,6 +91,76 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+
+
+
+
+
+
+
+
+
+# 3.972.98 (2026-11-24)
+### Chores
+* **karma-credential-loader:** update dependencies.
+
+
+
+# 3.972.97 (2026-11-21)
+### Chores
+* **karma-credential-loader:** update dependencies.
+
+
+
+# 3.972.96 (2026-11-11)
+### Chores
+* **karma-credential-loader:** update dependencies.
+
+
+
+# 3.972.95 (2026-11-10)
+### Chores
+* **karma-credential-loader:** update dependencies.
+
+
+
+# 3.972.94 (2026-11-09)
+### Chores
+* **karma-credential-loader:** update dependencies.
+
+
+
+# 3.972.93 (2026-11-06)
+### Chores
+* **karma-credential-loader:** update dependencies.
+
+
+
+# 3.972.92 (2026-11-04)
+### Chores
+* **karma-credential-loader:** update dependencies.
+
+
+
+# 3.972.91 (2026-10-30)
+### Chores
+* **karma-credential-loader:** update dependencies.
+
+
+
+# 3.972.90 (2026-10-29)
+### Chores
+* **karma-credential-loader:** update dependencies.
+
+
+
+# 3.972.89 (2026-10-28)
+### Chores
+* **karma-credential-loader:** update dependencies.
+
+
+
 # 3.972.88 (2026-10-26)
 ### Chores
 * **karma-credential-loader:** update dependencies.

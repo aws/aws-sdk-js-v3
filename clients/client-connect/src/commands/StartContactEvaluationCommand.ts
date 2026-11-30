@@ -38,6 +38,10 @@ export interface StartContactEvaluationCommandOutput extends StartContactEvaluat
  *   InstanceId: "STRING_VALUE", // required
  *   ContactId: "STRING_VALUE", // required
  *   EvaluationFormId: "STRING_VALUE", // required
+ *   ContactParticipant: { // EvaluationContactParticipant
+ *     ContactParticipantRole: "AGENT" || "SYSTEM" || "CUSTOM_BOT" || "CUSTOMER" || "LEX_BOT" || "AI_AGENT",
+ *     ContactParticipantId: "STRING_VALUE",
+ *   },
  *   AutoEvaluationConfiguration: { // AutoEvaluationConfiguration
  *     Enabled: true || false, // required
  *   },

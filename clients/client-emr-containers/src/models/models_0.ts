@@ -690,8 +690,7 @@ export interface CreateSecurityConfigurationResponse {
 
 /**
  * <p>The scheduler configuration for a virtual cluster on Amazon EMR on EKS. It controls how
- *          many job runs can run concurrently and how many can wait in the queue. When not set, no
- *          concurrency or queue limits are applied.</p>
+ *          many job runs can run concurrently and how many can wait in the queue. If you omit this configuration, the service applies a default limit of 1,000 concurrent job runs and does not limit queue depth.</p>
  * @public
  */
 export interface SchedulerConfiguration {
@@ -706,8 +705,7 @@ export interface SchedulerConfiguration {
 
   /**
    * <p>The maximum number of job runs that can be in the <code>RUNNING</code> state at any time
-   *          for the virtual cluster. As running slots free up, queued job runs start automatically. If
-   *          you omit this field, the service applies no concurrency limit.</p>
+   *          for the virtual cluster. As running slots free up, queued job runs start automatically. If you omit this field, the service applies a default limit of 1,000 concurrent job runs to the virtual cluster.</p>
    * @public
    */
   maxConcurrentJobRuns?: number | undefined;
@@ -755,7 +753,8 @@ export interface CreateVirtualClusterRequest {
 
   /**
    * <p>The scheduler configuration (concurrency and queue limits) to apply to the virtual
-   *          cluster at creation time. When omitted, no limits are applied.</p>
+   *          cluster at creation time. If you omit this field, the service applies a default limit of
+   * 	         1,000 concurrent job runs and does not limit queue depth.</p>
    * @public
    */
   schedulerConfiguration?: SchedulerConfiguration | undefined;
@@ -1105,7 +1104,25 @@ export interface VirtualCluster {
   arn?: string | undefined;
 
   /**
-   * <p>The state of the virtual cluster.</p>
+   * <p>The state of the virtual cluster. Virtual clusters that are created asynchronously start in
+   *    <code>SUBMITTED</code> and move through <code>BOOTSTRAPPING</code> to <code>RUNNING</code>.
+   *    Valid values:</p>
+   * <ul>
+   *    <li><p><code>SUBMITTED</code> - The service accepted the request to create the virtual
+   *       cluster, and creation hasn't started yet.</p></li>
+   *    <li><p><code>BOOTSTRAPPING</code> - The service is provisioning the virtual
+   *       cluster.</p></li>
+   *    <li><p><code>RUNNING</code> - The virtual cluster is ready.</p></li>
+   *    <li><p><code>TERMINATING</code> - The virtual cluster is being deleted, or is being cleaned
+   *       up after its creation failed.</p></li>
+   *    <li><p><code>TERMINATED</code> - The virtual cluster is deleted. This is a terminal
+   *       state.</p></li>
+   *    <li><p><code>TERMINATED_WITH_ERRORS</code> - The virtual cluster terminated with errors. This
+   *       is a terminal state. For the cause, see <code>stateDetails</code> and
+   *       <code>failureReason</code>.</p></li>
+   *    <li><p><code>ARRESTED</code> - The virtual cluster can't be used, and action is required
+   *       before it can return to service.</p></li>
+   * </ul>
    * @public
    */
   state?: VirtualClusterState | undefined;
@@ -1152,6 +1169,18 @@ export interface VirtualCluster {
    * @public
    */
   schedulerStatus?: SchedulerStatus | undefined;
+
+  /**
+   * <p>The details about the current state of the virtual cluster.</p>
+   * @public
+   */
+  stateDetails?: string | undefined;
+
+  /**
+   * <p>The reason for the virtual cluster to be in its current state.</p>
+   * @public
+   */
+  failureReason?: FailureReason | undefined;
 }
 
 /**
@@ -1632,7 +1661,9 @@ export interface UpdateVirtualClusterRequest {
 
   /**
    * <p>The scheduler configuration to apply to the virtual cluster. The new configuration fully
-   *          replaces the existing one. If you omit a field, the corresponding limit is removed.</p>
+   *          replaces the existing one. If you omit <code>maxInQueueJobRuns</code>, the service removes
+   * 	         the queue-depth limit. If you omit <code>maxConcurrentJobRuns</code>, the service applies
+   * 	         the default limit of 1,000 concurrent job runs.</p>
    * @public
    */
   schedulerConfiguration?: SchedulerConfiguration | undefined;

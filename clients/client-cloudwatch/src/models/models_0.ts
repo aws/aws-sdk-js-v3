@@ -12,6 +12,7 @@ import type {
   HistoryItemType,
   MetricStreamOutputFormat,
   OTelEnrichmentStatus,
+  QueryType,
   RecentlyActive,
   ScanBy,
   StandardUnit,
@@ -1330,6 +1331,22 @@ export interface DeleteInsightRulesOutput {
    */
   Failures?: PartialFailure[] | undefined;
 }
+
+/**
+ * @public
+ */
+export interface DeleteMetricDataQueryDefinitionInput {
+  /**
+   * <p>The ID of the metric data query definition to delete.</p>
+   * @public
+   */
+  Id: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteMetricDataQueryDefinitionOutput {}
 
 /**
  * @public
@@ -3643,6 +3660,79 @@ export interface GetMetricDataOutput {
 /**
  * @public
  */
+export interface GetMetricDataQueryDefinitionInput {
+  /**
+   * <p>The ID of the metric data query definition to retrieve.</p>
+   * @public
+   */
+  Id: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetMetricDataQueryDefinitionOutput {
+  /**
+   * <p>The ID of the metric data query definition.</p>
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the metric data query definition.</p>
+   * @public
+   */
+  Arn: string | undefined;
+
+  /**
+   * <p>The path of the metric data query definition.</p>
+   * @public
+   */
+  Path: string | undefined;
+
+  /**
+   * <p>The query expression.</p>
+   * @public
+   */
+  Expression: string | undefined;
+
+  /**
+   * <p>The language of the expression. Valid values are the following:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>PROMQL</code> – A PromQL query.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SQL</code> – A CloudWatch Metrics Insights query.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>METRIC_MATH</code> – A metric math expression.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Type: QueryType | undefined;
+
+  /**
+   * <p>The date and time when you created the metric data query definition.</p>
+   * @public
+   */
+  CreatedAt: Date | undefined;
+
+  /**
+   * <p>The date and time when you last updated the metric data query
+   *             definition.</p>
+   * @public
+   */
+  UpdatedAt: Date | undefined;
+}
+
+/**
+ * @public
+ */
 export interface GetMetricStatisticsInput {
   /**
    * <p>The namespace of the metric, with or without spaces.</p>
@@ -4117,6 +4207,13 @@ export interface GetOTelEnrichmentOutput {
    * @public
    */
   UpdatedAt?: Date | undefined;
+
+  /**
+   * <p>Specifies whether enriched metrics include resource tag labels for the account.
+   *             This parameter is omitted when enrichment is stopped.</p>
+   * @public
+   */
+  EnableTagEnrichment?: boolean | undefined;
 }
 
 /**
@@ -4330,6 +4427,89 @@ export interface ListManagedInsightRulesOutput {
 /**
  * @public
  */
+export interface ListMetricDataQueryDefinitionsInput {
+  /**
+   * <p>The maximum number of metric data query definitions to return in one call. The
+   *             default is 100.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token returned by a previous call to indicate where to continue retrieving
+   *             results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * <p>Summary information about a metric data query definition. To get the expression,
+ *             call <code>GetMetricDataQueryDefinition</code>.</p>
+ * @public
+ */
+export interface MetricDataQueryDefinitionSummary {
+  /**
+   * <p>The ID of the metric data query definition.</p>
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * <p>The path of the metric data query definition.</p>
+   * @public
+   */
+  Path: string | undefined;
+
+  /**
+   * <p>The language of the expression. Valid values are the following:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>PROMQL</code> – A PromQL query.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SQL</code> – A CloudWatch Metrics Insights query.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>METRIC_MATH</code> – A metric math expression.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Type: QueryType | undefined;
+
+  /**
+   * <p>The date and time when you last updated the metric data query
+   *             definition.</p>
+   * @public
+   */
+  UpdatedAt?: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListMetricDataQueryDefinitionsOutput {
+  /**
+   * <p>A list of metric data query definition summaries.</p>
+   * @public
+   */
+  Items: MetricDataQueryDefinitionSummary[] | undefined;
+
+  /**
+   * <p>The token to use when requesting the next set of results. If this field is absent,
+   *             there are no more results to retrieve.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
 export interface ListMetricsInput {
   /**
    * <p>The metric namespace to filter against. Only the namespace that matches exactly
@@ -4367,6 +4547,13 @@ export interface ListMetricsInput {
    *          <p>The results that are returned are an approximation of the value you specify. There is
    *             a low probability that the returned results include metrics with last published data as
    *             much as 50 minutes more than the specified time interval.</p>
+   *          <p>A namespace can contain many metrics that published data in the past two weeks but not
+   *             in the past three hours. In this case, a page of results can contain few or no
+   *             metrics and still include a <code>NextToken</code>. You need to continue making calls
+   *             with the returned <code>NextToken</code> until no token is returned. If you need a
+   *             continuous feed of active metrics across namespaces, use metric streams. For more
+   *             information, see <a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Metric-Streams.html">Use metric
+   *                 streams</a>.</p>
    * @public
    */
   RecentlyActive?: RecentlyActive | undefined;
@@ -6212,6 +6399,126 @@ export interface PutMetricDataInput {
 /**
  * @public
  */
+export interface PutMetricDataQueryDefinitionInput {
+  /**
+   * <p>The ID of the metric data query definition to update. Omit this parameter to
+   *             create a definition. CloudWatch then generates the ID and returns it in the
+   *             response.</p>
+   * @public
+   */
+  Id?: string | undefined;
+
+  /**
+   * <p>The name of the metric data query definition. Use slashes (<code>/</code>) to
+   *             organize definitions into folders, for example <code>team/web/latency</code>. The path
+   *             must meet the following requirements:</p>
+   *          <ul>
+   *             <li>
+   *                <p>It must be unique in your account and Region.</p>
+   *             </li>
+   *             <li>
+   *                <p>It can't start or end with a slash.</p>
+   *             </li>
+   *             <li>
+   *                <p>It can't contain an empty folder name (<code>//</code>).</p>
+   *             </li>
+   *             <li>
+   *                <p>It can be at most 1,015 bytes when encoded as UTF-8.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Path: string | undefined;
+
+  /**
+   * <p>The query expression, in the language that <code>Type</code> specifies.
+   *                 CloudWatch doesn't validate or run the expression when you save it.</p>
+   * @public
+   */
+  Expression: string | undefined;
+
+  /**
+   * <p>The language of the expression. Valid values are the following:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>PROMQL</code> – A PromQL query.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SQL</code> – A CloudWatch Metrics Insights query.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>METRIC_MATH</code> – A metric math expression.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Type: QueryType | undefined;
+
+  /**
+   * <p>A list of key-value pairs to associate with the metric data query definition. You
+   *             can use tags to categorize definitions and to control access to them. Tags are applied
+   *             only when the request creates a definition, that is, when you omit <code>Id</code>. To
+   *             change the tags of an existing definition, use <code>TagResource</code> and
+   *                 <code>UntagResource</code>.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PutMetricDataQueryDefinitionOutput {
+  /**
+   * <p>The ID of the metric data query definition.</p>
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the metric data query definition.</p>
+   * @public
+   */
+  Arn: string | undefined;
+
+  /**
+   * <p>The path of the metric data query definition.</p>
+   * @public
+   */
+  Path: string | undefined;
+
+  /**
+   * <p>The query expression.</p>
+   * @public
+   */
+  Expression: string | undefined;
+
+  /**
+   * <p>The language of the expression.</p>
+   * @public
+   */
+  Type: QueryType | undefined;
+
+  /**
+   * <p>The date and time when you created the metric data query definition.</p>
+   * @public
+   */
+  CreatedAt: Date | undefined;
+
+  /**
+   * <p>The date and time when you last updated the metric data query
+   *             definition.</p>
+   * @public
+   */
+  UpdatedAt: Date | undefined;
+}
+
+/**
+ * @public
+ */
 export interface PutMetricStreamInput {
   /**
    * <p>If you are creating a new metric stream, this is the name for the new stream. The name
@@ -6399,6 +6706,19 @@ export interface StartOTelEnrichmentInput {
    * @public
    */
   ExcludeFilters?: OTelEnrichmentMetricSelector[] | undefined;
+
+  /**
+   * <p>Specifies whether enriched metrics include resource tag labels. If
+   *                 <code>true</code>, enriched metrics include resource tag labels. If
+   *                 <code>false</code>, they include resource ARN labels but no resource tag labels. If
+   *             you omit this parameter, the default is <code>true</code>.</p>
+   *          <p>When <code>EnableTagEnrichment</code> is <code>true</code>, enriched metrics that
+   *             carry resource tag labels are charged at the OTel enrichment rate. For more information,
+   *             see <a href="https://aws.amazon.com/cloudwatch/pricing/">Amazon CloudWatch
+   *                 Pricing</a>.</p>
+   * @public
+   */
+  EnableTagEnrichment?: boolean | undefined;
 }
 
 /**
@@ -6429,6 +6749,13 @@ export interface StartOTelEnrichmentOutput {
    * @public
    */
   UpdatedAt?: Date | undefined;
+
+  /**
+   * <p>Specifies whether enriched metrics include resource tag labels for the
+   *             account.</p>
+   * @public
+   */
+  EnableTagEnrichment?: boolean | undefined;
 }
 
 /**
@@ -6565,6 +6892,22 @@ export interface UpdateOTelEnrichmentInput {
    * @public
    */
   ExcludeFilters?: OTelEnrichmentMetricSelector[] | undefined;
+
+  /**
+   * <p>Specifies whether enriched metrics include resource tag labels. If
+   *                 <code>true</code>, enriched metrics include resource tag labels. If
+   *                 <code>false</code>, they include resource ARN labels but no resource tag labels. If
+   *             you omit this parameter, the stored value is not changed. The operation also replaces
+   *             the stored filters, so to change only this setting, specify the current
+   *                 <code>IncludeFilters</code> and <code>ExcludeFilters</code> in the same
+   *             request.</p>
+   *          <p>When <code>EnableTagEnrichment</code> is <code>true</code>, enriched metrics that
+   *             carry resource tag labels are charged at the OTel enrichment rate. For more information,
+   *             see <a href="https://aws.amazon.com/cloudwatch/pricing/">Amazon CloudWatch
+   *                 Pricing</a>.</p>
+   * @public
+   */
+  EnableTagEnrichment?: boolean | undefined;
 }
 
 /**
@@ -6599,6 +6942,14 @@ export interface UpdateOTelEnrichmentOutput {
    * @public
    */
   UpdatedAt?: Date | undefined;
+
+  /**
+   * <p>Specifies whether enriched metrics include resource tag labels for the account
+   *             after the update. If the request omits <code>EnableTagEnrichment</code>, this is the
+   *             value that was already stored.</p>
+   * @public
+   */
+  EnableTagEnrichment?: boolean | undefined;
 }
 
 /**

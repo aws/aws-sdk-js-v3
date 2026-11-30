@@ -184,6 +184,20 @@ see LICENSE for more information.
 
 <details>
 <summary>
+BatchGetOmniSloReport
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/BatchGetOmniSloReportCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/BatchGetOmniSloReportCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/BatchGetOmniSloReportCommandOutput/)
+</details>
+<details>
+<summary>
+CompleteExperimentRun
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/CompleteExperimentRunCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/CompleteExperimentRunCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/CompleteExperimentRunCommandOutput/)
+</details>
+<details>
+<summary>
 CreateAccessGrant
 </summary>
 
@@ -226,10 +240,24 @@ CreateDomainForOrganization
 </details>
 <details>
 <summary>
+CreateExperiment
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/CreateExperimentCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/CreateExperimentCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/CreateExperimentCommandOutput/)
+</details>
+<details>
+<summary>
 CreateIntegration
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/CreateIntegrationCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/CreateIntegrationCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/CreateIntegrationCommandOutput/)
+</details>
+<details>
+<summary>
+CreateLookup
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/CreateLookupCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/CreateLookupCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/CreateLookupCommandOutput/)
 </details>
 <details>
 <summary>
@@ -240,10 +268,24 @@ CreateOmniDashboard
 </details>
 <details>
 <summary>
+CreateOmniSlo
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/CreateOmniSloCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/CreateOmniSloCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/CreateOmniSloCommandOutput/)
+</details>
+<details>
+<summary>
 CreateOneTimeDeepLinkCode
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/CreateOneTimeDeepLinkCodeCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/CreateOneTimeDeepLinkCodeCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/CreateOneTimeDeepLinkCodeCommandOutput/)
+</details>
+<details>
+<summary>
+CreateProvisioningRolesForOrganization
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/CreateProvisioningRolesForOrganizationCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/CreateProvisioningRolesForOrganizationCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/CreateProvisioningRolesForOrganizationCommandOutput/)
 </details>
 <details>
 <summary>
@@ -303,6 +345,20 @@ DeleteDomainForOrganization
 </details>
 <details>
 <summary>
+DeleteExperiment
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/DeleteExperimentCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/DeleteExperimentCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/DeleteExperimentCommandOutput/)
+</details>
+<details>
+<summary>
+DeleteExperimentRun
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/DeleteExperimentRunCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/DeleteExperimentRunCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/DeleteExperimentRunCommandOutput/)
+</details>
+<details>
+<summary>
 DeleteIntegration
 </summary>
 
@@ -310,10 +366,24 @@ DeleteIntegration
 </details>
 <details>
 <summary>
+DeleteLookup
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/DeleteLookupCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/DeleteLookupCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/DeleteLookupCommandOutput/)
+</details>
+<details>
+<summary>
 DeleteOmniDashboard
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/DeleteOmniDashboardCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/DeleteOmniDashboardCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/DeleteOmniDashboardCommandOutput/)
+</details>
+<details>
+<summary>
+DeleteOmniSlo
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/DeleteOmniSloCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/DeleteOmniSloCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/DeleteOmniSloCommandOutput/)
 </details>
 <details>
 <summary>
@@ -380,6 +450,20 @@ GetDomainForOrganization
 </details>
 <details>
 <summary>
+GetExperiment
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/GetExperimentCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/GetExperimentCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/GetExperimentCommandOutput/)
+</details>
+<details>
+<summary>
+GetExperimentRun
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/GetExperimentRunCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/GetExperimentRunCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/GetExperimentRunCommandOutput/)
+</details>
+<details>
+<summary>
 GetIntegration
 </summary>
 
@@ -394,10 +478,31 @@ GetIntelligenceConfiguration
 </details>
 <details>
 <summary>
+GetLookup
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/GetLookupCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/GetLookupCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/GetLookupCommandOutput/)
+</details>
+<details>
+<summary>
+GetLookupData
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/GetLookupDataCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/GetLookupDataCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/GetLookupDataCommandOutput/)
+</details>
+<details>
+<summary>
 GetOmniDashboard
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/GetOmniDashboardCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/GetOmniDashboardCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/GetOmniDashboardCommandOutput/)
+</details>
+<details>
+<summary>
+GetOmniSlo
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/GetOmniSloCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/GetOmniSloCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/GetOmniSloCommandOutput/)
 </details>
 <details>
 <summary>
@@ -412,6 +517,13 @@ GetSpaceCredentialsForOrganization
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/GetSpaceCredentialsForOrganizationCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/GetSpaceCredentialsForOrganizationCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/GetSpaceCredentialsForOrganizationCommandOutput/)
+</details>
+<details>
+<summary>
+GetSpaceDataAccess
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/GetSpaceDataAccessCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/GetSpaceDataAccessCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/GetSpaceDataAccessCommandOutput/)
 </details>
 <details>
 <summary>
@@ -450,6 +562,13 @@ ListAlerts
 </details>
 <details>
 <summary>
+ListAnomalies
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/ListAnomaliesCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/ListAnomaliesCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/ListAnomaliesCommandOutput/)
+</details>
+<details>
+<summary>
 ListDomainAccessGrantsForOrganization
 </summary>
 
@@ -464,6 +583,20 @@ ListDomains
 </details>
 <details>
 <summary>
+ListExperimentRuns
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/ListExperimentRunsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/ListExperimentRunsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/ListExperimentRunsCommandOutput/)
+</details>
+<details>
+<summary>
+ListExperiments
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/ListExperimentsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/ListExperimentsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/ListExperimentsCommandOutput/)
+</details>
+<details>
+<summary>
 ListIntegrations
 </summary>
 
@@ -471,10 +604,31 @@ ListIntegrations
 </details>
 <details>
 <summary>
+ListLookups
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/ListLookupsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/ListLookupsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/ListLookupsCommandOutput/)
+</details>
+<details>
+<summary>
+ListObservations
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/ListObservationsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/ListObservationsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/ListObservationsCommandOutput/)
+</details>
+<details>
+<summary>
 ListOmniDashboards
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/ListOmniDashboardsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/ListOmniDashboardsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/ListOmniDashboardsCommandOutput/)
+</details>
+<details>
+<summary>
+ListOmniSlos
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/ListOmniSlosCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/ListOmniSlosCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/ListOmniSlosCommandOutput/)
 </details>
 <details>
 <summary>
@@ -513,6 +667,13 @@ ListViews
 </details>
 <details>
 <summary>
+PutExperimentRunResults
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/PutExperimentRunResultsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/PutExperimentRunResultsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/PutExperimentRunResultsCommandOutput/)
+</details>
+<details>
+<summary>
 PutIntelligenceConfiguration
 </summary>
 
@@ -524,6 +685,13 @@ SearchPrincipals
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/SearchPrincipalsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/SearchPrincipalsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/SearchPrincipalsCommandOutput/)
+</details>
+<details>
+<summary>
+StartExperimentRun
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/StartExperimentRunCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/StartExperimentRunCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/StartExperimentRunCommandOutput/)
 </details>
 <details>
 <summary>
@@ -541,6 +709,13 @@ StartTelemetryQuerySession
 </details>
 <details>
 <summary>
+StopExperimentRun
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/StopExperimentRunCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/StopExperimentRunCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/StopExperimentRunCommandOutput/)
+</details>
+<details>
+<summary>
 StopTelemetryQuery
 </summary>
 
@@ -552,6 +727,13 @@ StopTelemetryQuerySession
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/StopTelemetryQuerySessionCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/StopTelemetryQuerySessionCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/StopTelemetryQuerySessionCommandOutput/)
+</details>
+<details>
+<summary>
+SubmitFeedback
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/SubmitFeedbackCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/SubmitFeedbackCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/SubmitFeedbackCommandOutput/)
 </details>
 <details>
 <summary>
@@ -583,6 +765,13 @@ UpdateDomainForOrganization
 </details>
 <details>
 <summary>
+UpdateExperiment
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/UpdateExperimentCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/UpdateExperimentCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/UpdateExperimentCommandOutput/)
+</details>
+<details>
+<summary>
 UpdateIntegration
 </summary>
 
@@ -590,10 +779,24 @@ UpdateIntegration
 </details>
 <details>
 <summary>
+UpdateLookup
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/UpdateLookupCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/UpdateLookupCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/UpdateLookupCommandOutput/)
+</details>
+<details>
+<summary>
 UpdateOmniDashboard
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/UpdateOmniDashboardCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/UpdateOmniDashboardCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/UpdateOmniDashboardCommandOutput/)
+</details>
+<details>
+<summary>
+UpdateOmniSlo
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/cloudwatchomni/command/UpdateOmniSloCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/UpdateOmniSloCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-cloudwatchomni/Interface/UpdateOmniSloCommandOutput/)
 </details>
 <details>
 <summary>

@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { GetGatewayRequest, GetGatewayResponse } from "../models/models_0";
+import type { GetGatewayRequest, GetGatewayResponse } from "../models/models_1";
 import { GetGateway$ } from "../schemas/schemas_0";
 
 /**
@@ -141,6 +141,17 @@ export interface GetGatewayCommandOutput extends GetGatewayResponse, __MetadataB
  * //           },
  * //         },
  * //       ],
+ * //       certificateConfigurations: [ // CertificateConfigurationList
+ * //         { // CertificateConfiguration Union: only one key present
+ * //           s3: { // S3CertificateConfiguration
+ * //             uri: "STRING_VALUE", // required
+ * //             bucketOwnerAccountId: "STRING_VALUE",
+ * //           },
+ * //           secretsManager: { // SecretsManagerCertificateConfiguration
+ * //             secretArn: "STRING_VALUE", // required
+ * //           },
+ * //         },
+ * //       ],
  * //       allowedWorkloadConfiguration: { // AllowedWorkloadConfiguration
  * //         hostingEnvironments: [ // HostingEnvironmentListType
  * //           { // HostingEnvironment
@@ -179,6 +190,10 @@ export interface GetGatewayCommandOutput extends GetGatewayResponse, __MetadataB
  * //           ],
  * //         },
  * //       },
+ * //       responseInterceptionMode: "BUFFERED" || "STREAM",
+ * //       responseStreamingConfiguration: { // ResponseStreamingConfiguration
+ * //         maxEventsPerInvocation: Number("int"),
+ * //       },
  * //     },
  * //   ],
  * //   policyEngineConfiguration: { // GatewayPolicyEngineConfiguration
@@ -192,6 +207,12 @@ export interface GetGatewayCommandOutput extends GetGatewayResponse, __MetadataB
  * //   webAclArn: "STRING_VALUE",
  * //   wafConfiguration: { // WafConfiguration
  * //     failureMode: "FAIL_CLOSE" || "FAIL_OPEN",
+ * //   },
+ * //   domainOverride: { // DomainOverride
+ * //     defaultDomain: "STRING_VALUE", // required
+ * //     alternateDomains: [ // PublicDomainNameList
+ * //       "STRING_VALUE",
+ * //     ],
  * //   },
  * // };
  *

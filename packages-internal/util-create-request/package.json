@@ -1,6 +1,6 @@
 {
   "name": "@aws-sdk/util-create-request",
-  "version": "3.972.46",
+  "version": "3.972.50",
   "homepage": "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/util-create-request",
   "license": "Apache-2.0",
   "author": {
@@ -39,9 +39,9 @@
     "test:watch": "yarn g:vitest watch"
   },
   "dependencies": {
-    "@aws-sdk/types": "workspace:^3.975.0",
-    "@smithy/core": "^3.37.0",
-    "@smithy/types": "^4.19.0",
+    "@aws-sdk/types": "workspace:^3.975.1",
+    "@smithy/core": "^3.41.1",
+    "@smithy/types": "^4.20.0",
     "tslib": "^2.6.2"
   },
   "devDependencies": {

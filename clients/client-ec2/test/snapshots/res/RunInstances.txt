@@ -1375,6 +1375,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <networkCardIndex>
                             0
                         </networkCardIndex>
+                        <enaQueueCount>
+                            0
+                        </enaQueueCount>
                     </attachment>
                     <macAddress>
                         __MacAddress__
@@ -1417,6 +1420,26 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     <interfaceType>
                         __InterfaceType__
                     </interfaceType>
+                    <ipv6AddressSet>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                    </ipv6AddressSet>
+                    <vlanMode>
+                        __VlanMode__
+                    </vlanMode>
                 </item>
                 <item>
                     <attachment>
@@ -1438,6 +1461,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <networkCardIndex>
                             0
                         </networkCardIndex>
+                        <enaQueueCount>
+                            0
+                        </enaQueueCount>
                     </attachment>
                     <macAddress>
                         __MacAddress__
@@ -1480,6 +1506,26 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     <interfaceType>
                         __InterfaceType__
                     </interfaceType>
+                    <ipv6AddressSet>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                    </ipv6AddressSet>
+                    <vlanMode>
+                        __VlanMode__
+                    </vlanMode>
                 </item>
                 <item>
                     <attachment>
@@ -1501,6 +1547,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <networkCardIndex>
                             0
                         </networkCardIndex>
+                        <enaQueueCount>
+                            0
+                        </enaQueueCount>
                     </attachment>
                     <macAddress>
                         __MacAddress__
@@ -1543,6 +1592,26 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     <interfaceType>
                         __InterfaceType__
                     </interfaceType>
+                    <ipv6AddressSet>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                    </ipv6AddressSet>
+                    <vlanMode>
+                        __VlanMode__
+                    </vlanMode>
                 </item>
             </secondaryInterfaceSet>
             <instanceId>
@@ -1648,6 +1717,17 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                 __Platform__
             </platform>
             <monitoring>
+                <metricCategoryIdSet>
+                    <item>
+                        __member__
+                    </item>
+                    <item>
+                        __member__
+                    </item>
+                    <item>
+                        __member__
+                    </item>
+                </metricCategoryIdSet>
                 <state>
                     __State__
                 </state>
@@ -2976,6 +3056,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <networkCardIndex>
                             0
                         </networkCardIndex>
+                        <enaQueueCount>
+                            0
+                        </enaQueueCount>
                     </attachment>
                     <macAddress>
                         __MacAddress__
@@ -3018,6 +3101,26 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     <interfaceType>
                         __InterfaceType__
                     </interfaceType>
+                    <ipv6AddressSet>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                    </ipv6AddressSet>
+                    <vlanMode>
+                        __VlanMode__
+                    </vlanMode>
                 </item>
                 <item>
                     <attachment>
@@ -3039,6 +3142,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <networkCardIndex>
                             0
                         </networkCardIndex>
+                        <enaQueueCount>
+                            0
+                        </enaQueueCount>
                     </attachment>
                     <macAddress>
                         __MacAddress__
@@ -3081,6 +3187,26 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     <interfaceType>
                         __InterfaceType__
                     </interfaceType>
+                    <ipv6AddressSet>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                    </ipv6AddressSet>
+                    <vlanMode>
+                        __VlanMode__
+                    </vlanMode>
                 </item>
                 <item>
                     <attachment>
@@ -3102,6 +3228,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <networkCardIndex>
                             0
                         </networkCardIndex>
+                        <enaQueueCount>
+                            0
+                        </enaQueueCount>
                     </attachment>
                     <macAddress>
                         __MacAddress__
@@ -3144,6 +3273,26 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     <interfaceType>
                         __InterfaceType__
                     </interfaceType>
+                    <ipv6AddressSet>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                    </ipv6AddressSet>
+                    <vlanMode>
+                        __VlanMode__
+                    </vlanMode>
                 </item>
             </secondaryInterfaceSet>
             <instanceId>
@@ -3249,6 +3398,17 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                 __Platform__
             </platform>
             <monitoring>
+                <metricCategoryIdSet>
+                    <item>
+                        __member__
+                    </item>
+                    <item>
+                        __member__
+                    </item>
+                    <item>
+                        __member__
+                    </item>
+                </metricCategoryIdSet>
                 <state>
                     __State__
                 </state>
@@ -4577,6 +4737,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <networkCardIndex>
                             0
                         </networkCardIndex>
+                        <enaQueueCount>
+                            0
+                        </enaQueueCount>
                     </attachment>
                     <macAddress>
                         __MacAddress__
@@ -4619,6 +4782,26 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     <interfaceType>
                         __InterfaceType__
                     </interfaceType>
+                    <ipv6AddressSet>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                    </ipv6AddressSet>
+                    <vlanMode>
+                        __VlanMode__
+                    </vlanMode>
                 </item>
                 <item>
                     <attachment>
@@ -4640,6 +4823,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <networkCardIndex>
                             0
                         </networkCardIndex>
+                        <enaQueueCount>
+                            0
+                        </enaQueueCount>
                     </attachment>
                     <macAddress>
                         __MacAddress__
@@ -4682,6 +4868,26 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     <interfaceType>
                         __InterfaceType__
                     </interfaceType>
+                    <ipv6AddressSet>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                    </ipv6AddressSet>
+                    <vlanMode>
+                        __VlanMode__
+                    </vlanMode>
                 </item>
                 <item>
                     <attachment>
@@ -4703,6 +4909,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <networkCardIndex>
                             0
                         </networkCardIndex>
+                        <enaQueueCount>
+                            0
+                        </enaQueueCount>
                     </attachment>
                     <macAddress>
                         __MacAddress__
@@ -4745,6 +4954,26 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     <interfaceType>
                         __InterfaceType__
                     </interfaceType>
+                    <ipv6AddressSet>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                        <item>
+                            <ipv6Address>
+                                __Ipv6Address__
+                            </ipv6Address>
+                        </item>
+                    </ipv6AddressSet>
+                    <vlanMode>
+                        __VlanMode__
+                    </vlanMode>
                 </item>
             </secondaryInterfaceSet>
             <instanceId>
@@ -4850,6 +5079,17 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                 __Platform__
             </platform>
             <monitoring>
+                <metricCategoryIdSet>
+                    <item>
+                        __member__
+                    </item>
+                    <item>
+                        __member__
+                    </item>
+                    <item>
+                        __member__
+                    </item>
+                </metricCategoryIdSet>
                 <state>
                     __State__
                 </state>
@@ -5507,7 +5747,8 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             DeleteOnTermination: (boolean) false,
             DeviceIndex: (number) 0,
             Status: "__Status__",
-            NetworkCardIndex: (number) 0
+            NetworkCardIndex: (number) 0,
+            EnaQueueCount: (number) 0
           },
           MacAddress: "__MacAddress__",
           SecondaryInterfaceId: "__SecondaryInterfaceId__",
@@ -5527,7 +5768,19 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           Status: "__Status__",
           SecondarySubnetId: "__SecondarySubnetId__",
           SecondaryNetworkId: "__SecondaryNetworkId__",
-          InterfaceType: "__InterfaceType__"
+          InterfaceType: "__InterfaceType__",
+          Ipv6Addresses: [
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            }
+          ],
+          VlanMode: "__VlanMode__"
         },
         {
           Attachment: {
@@ -5536,7 +5789,8 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             DeleteOnTermination: (boolean) false,
             DeviceIndex: (number) 0,
             Status: "__Status__",
-            NetworkCardIndex: (number) 0
+            NetworkCardIndex: (number) 0,
+            EnaQueueCount: (number) 0
           },
           MacAddress: "__MacAddress__",
           SecondaryInterfaceId: "__SecondaryInterfaceId__",
@@ -5556,7 +5810,19 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           Status: "__Status__",
           SecondarySubnetId: "__SecondarySubnetId__",
           SecondaryNetworkId: "__SecondaryNetworkId__",
-          InterfaceType: "__InterfaceType__"
+          InterfaceType: "__InterfaceType__",
+          Ipv6Addresses: [
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            }
+          ],
+          VlanMode: "__VlanMode__"
         },
         {
           Attachment: {
@@ -5565,7 +5831,8 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             DeleteOnTermination: (boolean) false,
             DeviceIndex: (number) 0,
             Status: "__Status__",
-            NetworkCardIndex: (number) 0
+            NetworkCardIndex: (number) 0,
+            EnaQueueCount: (number) 0
           },
           MacAddress: "__MacAddress__",
           SecondaryInterfaceId: "__SecondaryInterfaceId__",
@@ -5585,7 +5852,19 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           Status: "__Status__",
           SecondarySubnetId: "__SecondarySubnetId__",
           SecondaryNetworkId: "__SecondaryNetworkId__",
-          InterfaceType: "__InterfaceType__"
+          InterfaceType: "__InterfaceType__",
+          Ipv6Addresses: [
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            }
+          ],
+          VlanMode: "__VlanMode__"
         }
       ],
       InstanceId: "__InstanceId__",
@@ -5631,6 +5910,11 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
       RamdiskId: "__RamdiskId__",
       Platform: "__Platform__",
       Monitoring: {
+        MetricCategoryIds: [
+          "__member__",
+          "__member__",
+          "__member__"
+        ],
         State: "__State__"
       },
       SubnetId: "__SubnetId__",
@@ -6254,7 +6538,8 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             DeleteOnTermination: (boolean) false,
             DeviceIndex: (number) 0,
             Status: "__Status__",
-            NetworkCardIndex: (number) 0
+            NetworkCardIndex: (number) 0,
+            EnaQueueCount: (number) 0
           },
           MacAddress: "__MacAddress__",
           SecondaryInterfaceId: "__SecondaryInterfaceId__",
@@ -6274,7 +6559,19 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           Status: "__Status__",
           SecondarySubnetId: "__SecondarySubnetId__",
           SecondaryNetworkId: "__SecondaryNetworkId__",
-          InterfaceType: "__InterfaceType__"
+          InterfaceType: "__InterfaceType__",
+          Ipv6Addresses: [
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            }
+          ],
+          VlanMode: "__VlanMode__"
         },
         {
           Attachment: {
@@ -6283,7 +6580,8 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             DeleteOnTermination: (boolean) false,
             DeviceIndex: (number) 0,
             Status: "__Status__",
-            NetworkCardIndex: (number) 0
+            NetworkCardIndex: (number) 0,
+            EnaQueueCount: (number) 0
           },
           MacAddress: "__MacAddress__",
           SecondaryInterfaceId: "__SecondaryInterfaceId__",
@@ -6303,7 +6601,19 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           Status: "__Status__",
           SecondarySubnetId: "__SecondarySubnetId__",
           SecondaryNetworkId: "__SecondaryNetworkId__",
-          InterfaceType: "__InterfaceType__"
+          InterfaceType: "__InterfaceType__",
+          Ipv6Addresses: [
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            }
+          ],
+          VlanMode: "__VlanMode__"
         },
         {
           Attachment: {
@@ -6312,7 +6622,8 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             DeleteOnTermination: (boolean) false,
             DeviceIndex: (number) 0,
             Status: "__Status__",
-            NetworkCardIndex: (number) 0
+            NetworkCardIndex: (number) 0,
+            EnaQueueCount: (number) 0
           },
           MacAddress: "__MacAddress__",
           SecondaryInterfaceId: "__SecondaryInterfaceId__",
@@ -6332,7 +6643,19 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           Status: "__Status__",
           SecondarySubnetId: "__SecondarySubnetId__",
           SecondaryNetworkId: "__SecondaryNetworkId__",
-          InterfaceType: "__InterfaceType__"
+          InterfaceType: "__InterfaceType__",
+          Ipv6Addresses: [
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            }
+          ],
+          VlanMode: "__VlanMode__"
         }
       ],
       InstanceId: "__InstanceId__",
@@ -6378,6 +6701,11 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
       RamdiskId: "__RamdiskId__",
       Platform: "__Platform__",
       Monitoring: {
+        MetricCategoryIds: [
+          "__member__",
+          "__member__",
+          "__member__"
+        ],
         State: "__State__"
       },
       SubnetId: "__SubnetId__",
@@ -7001,7 +7329,8 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             DeleteOnTermination: (boolean) false,
             DeviceIndex: (number) 0,
             Status: "__Status__",
-            NetworkCardIndex: (number) 0
+            NetworkCardIndex: (number) 0,
+            EnaQueueCount: (number) 0
           },
           MacAddress: "__MacAddress__",
           SecondaryInterfaceId: "__SecondaryInterfaceId__",
@@ -7021,7 +7350,19 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           Status: "__Status__",
           SecondarySubnetId: "__SecondarySubnetId__",
           SecondaryNetworkId: "__SecondaryNetworkId__",
-          InterfaceType: "__InterfaceType__"
+          InterfaceType: "__InterfaceType__",
+          Ipv6Addresses: [
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            }
+          ],
+          VlanMode: "__VlanMode__"
         },
         {
           Attachment: {
@@ -7030,7 +7371,8 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             DeleteOnTermination: (boolean) false,
             DeviceIndex: (number) 0,
             Status: "__Status__",
-            NetworkCardIndex: (number) 0
+            NetworkCardIndex: (number) 0,
+            EnaQueueCount: (number) 0
           },
           MacAddress: "__MacAddress__",
           SecondaryInterfaceId: "__SecondaryInterfaceId__",
@@ -7050,7 +7392,19 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           Status: "__Status__",
           SecondarySubnetId: "__SecondarySubnetId__",
           SecondaryNetworkId: "__SecondaryNetworkId__",
-          InterfaceType: "__InterfaceType__"
+          InterfaceType: "__InterfaceType__",
+          Ipv6Addresses: [
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            }
+          ],
+          VlanMode: "__VlanMode__"
         },
         {
           Attachment: {
@@ -7059,7 +7413,8 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             DeleteOnTermination: (boolean) false,
             DeviceIndex: (number) 0,
             Status: "__Status__",
-            NetworkCardIndex: (number) 0
+            NetworkCardIndex: (number) 0,
+            EnaQueueCount: (number) 0
           },
           MacAddress: "__MacAddress__",
           SecondaryInterfaceId: "__SecondaryInterfaceId__",
@@ -7079,7 +7434,19 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           Status: "__Status__",
           SecondarySubnetId: "__SecondarySubnetId__",
           SecondaryNetworkId: "__SecondaryNetworkId__",
-          InterfaceType: "__InterfaceType__"
+          InterfaceType: "__InterfaceType__",
+          Ipv6Addresses: [
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            },
+            {
+              Ipv6Address: "__Ipv6Address__"
+            }
+          ],
+          VlanMode: "__VlanMode__"
         }
       ],
       InstanceId: "__InstanceId__",
@@ -7125,6 +7492,11 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
       RamdiskId: "__RamdiskId__",
       Platform: "__Platform__",
       Monitoring: {
+        MetricCategoryIds: [
+          "__member__",
+          "__member__",
+          "__member__"
+        ],
         State: "__State__"
       },
       SubnetId: "__SubnetId__",

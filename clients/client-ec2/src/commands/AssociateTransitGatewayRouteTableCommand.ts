@@ -48,7 +48,7 @@ export interface AssociateTransitGatewayRouteTableCommandOutput extends Associat
  * //     TransitGatewayRouteTableId: "STRING_VALUE",
  * //     TransitGatewayAttachmentId: "STRING_VALUE",
  * //     ResourceId: "STRING_VALUE",
- * //     ResourceType: "vpc" || "vpn" || "vpn-concentrator" || "direct-connect-gateway" || "connect" || "peering" || "tgw-peering" || "network-function" || "client-vpn",
+ * //     ResourceType: "vpc" || "vpn" || "vpn-concentrator" || "direct-connect-gateway" || "connect" || "peering" || "tgw-peering" || "network-function" || "client-vpn" || "sse-connect",
  * //     State: "associating" || "associated" || "disassociating" || "disassociated",
  * //   },
  * // };

@@ -49,6 +49,69 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+
+
+
+
+
+
+
+
+# 3.972.55 (2026-11-24)
+### Chores
+* **crc64-nvme:** update dependencies.
+
+
+
+# 3.972.54 (2026-11-21)
+### Chores
+* **crc64-nvme:** update dependencies.
+
+
+
+# 3.972.53 (2026-11-10)
+### Chores
+* **crc64-nvme:** update dependencies.
+
+
+
+# 3.972.52 (2026-11-09)
+### Chores
+* **crc64-nvme:** update dependencies.
+
+
+
+# 3.972.51 (2026-11-06)
+### Chores
+* **crc64-nvme:** update dependencies.
+
+
+
+# 3.972.50 (2026-11-04)
+### Chores
+* **crc64-nvme:** update dependencies.
+
+
+
+# 3.972.49 (2026-10-30)
+### Chores
+* **crc64-nvme:** update dependencies.
+
+
+
+# 3.972.48 (2026-10-29)
+### Chores
+* **crc64-nvme:** update dependencies.
+
+
+
+# 3.972.47 (2026-10-28)
+### Chores
+* **crc64-nvme:** update dependencies.
+
+
+
 # 3.972.46 (2026-10-26)
 ### Chores
 * **crc64-nvme:** update dependencies.

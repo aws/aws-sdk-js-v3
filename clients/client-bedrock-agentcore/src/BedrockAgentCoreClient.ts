@@ -62,6 +62,10 @@ import {
   resolveHttpAuthSchemeConfig,
 } from "./auth/httpAuthSchemeProvider";
 import type {
+  AuthorizePaymentIntentCommandInput,
+  AuthorizePaymentIntentCommandOutput,
+} from "./commands/AuthorizePaymentIntentCommand";
+import type {
   BatchCreateMemoryRecordsCommandInput,
   BatchCreateMemoryRecordsCommandOutput,
 } from "./commands/BatchCreateMemoryRecordsCommand";
@@ -74,15 +78,31 @@ import type {
   BatchUpdateMemoryRecordsCommandOutput,
 } from "./commands/BatchUpdateMemoryRecordsCommand";
 import type {
+  CancelPaymentIntentCommandInput,
+  CancelPaymentIntentCommandOutput,
+} from "./commands/CancelPaymentIntentCommand";
+import type {
+  CapturePaymentIntentCommandInput,
+  CapturePaymentIntentCommandOutput,
+} from "./commands/CapturePaymentIntentCommand";
+import type {
   CompleteResourceTokenAuthCommandInput,
   CompleteResourceTokenAuthCommandOutput,
 } from "./commands/CompleteResourceTokenAuthCommand";
 import type { CreateABTestCommandInput, CreateABTestCommandOutput } from "./commands/CreateABTestCommand";
+import type {
+  CreateBuyerApprovalUrlCommandInput,
+  CreateBuyerApprovalUrlCommandOutput,
+} from "./commands/CreateBuyerApprovalUrlCommand";
 import type { CreateEventCommandInput, CreateEventCommandOutput } from "./commands/CreateEventCommand";
 import type {
   CreatePaymentInstrumentCommandInput,
   CreatePaymentInstrumentCommandOutput,
 } from "./commands/CreatePaymentInstrumentCommand";
+import type {
+  CreatePaymentIntentCommandInput,
+  CreatePaymentIntentCommandOutput,
+} from "./commands/CreatePaymentIntentCommand";
 import type {
   CreatePaymentSessionCommandInput,
   CreatePaymentSessionCommandOutput,
@@ -96,6 +116,10 @@ import type {
   DeleteCapacityProviderSessionCommandInput,
   DeleteCapacityProviderSessionCommandOutput,
 } from "./commands/DeleteCapacityProviderSessionCommand";
+import type {
+  DeleteDatasetGenerationCommandInput,
+  DeleteDatasetGenerationCommandOutput,
+} from "./commands/DeleteDatasetGenerationCommand";
 import type { DeleteEventCommandInput, DeleteEventCommandOutput } from "./commands/DeleteEventCommand";
 import type {
   DeleteMemoryRecordCommandInput,
@@ -116,6 +140,7 @@ import type {
 import type { EvaluateCommandInput, EvaluateCommandOutput } from "./commands/EvaluateCommand";
 import type { GetABTestCommandInput, GetABTestCommandOutput } from "./commands/GetABTestCommand";
 import type { GetAgentCardCommandInput, GetAgentCardCommandOutput } from "./commands/GetAgentCardCommand";
+import type { GetAgentInsightCommandInput, GetAgentInsightCommandOutput } from "./commands/GetAgentInsightCommand";
 import type {
   GetBatchEvaluationCommandInput,
   GetBatchEvaluationCommandOutput,
@@ -128,6 +153,10 @@ import type {
   GetCodeInterpreterSessionCommandInput,
   GetCodeInterpreterSessionCommandOutput,
 } from "./commands/GetCodeInterpreterSessionCommand";
+import type {
+  GetDatasetGenerationCommandInput,
+  GetDatasetGenerationCommandOutput,
+} from "./commands/GetDatasetGenerationCommand";
 import type { GetEventCommandInput, GetEventCommandOutput } from "./commands/GetEventCommand";
 import type { GetMemoryRecordCommandInput, GetMemoryRecordCommandOutput } from "./commands/GetMemoryRecordCommand";
 import type {
@@ -138,6 +167,7 @@ import type {
   GetPaymentInstrumentCommandInput,
   GetPaymentInstrumentCommandOutput,
 } from "./commands/GetPaymentInstrumentCommand";
+import type { GetPaymentIntentCommandInput, GetPaymentIntentCommandOutput } from "./commands/GetPaymentIntentCommand";
 import type {
   GetPaymentSessionCommandInput,
   GetPaymentSessionCommandOutput,
@@ -172,6 +202,10 @@ import type {
 } from "./commands/GetWorkloadAccessTokenForUserIdCommand";
 import type { IngestDataCommandInput, IngestDataCommandOutput } from "./commands/IngestDataCommand";
 import type {
+  InitiatePaymentIntentCommandInput,
+  InitiatePaymentIntentCommandOutput,
+} from "./commands/InitiatePaymentIntentCommand";
+import type {
   InvokeAgentRuntimeCommandInput,
   InvokeAgentRuntimeCommandOutput,
 } from "./commands/InvokeAgentRuntimeCommand";
@@ -185,8 +219,13 @@ import type {
   InvokeCodeInterpreterCommandOutput,
 } from "./commands/InvokeCodeInterpreterCommand";
 import type { InvokeHarnessCommandInput, InvokeHarnessCommandOutput } from "./commands/InvokeHarnessCommand";
+import type { InvokeWebSearchCommandInput, InvokeWebSearchCommandOutput } from "./commands/InvokeWebSearchCommand";
 import type { ListABTestsCommandInput, ListABTestsCommandOutput } from "./commands/ListABTestsCommand";
 import type { ListActorsCommandInput, ListActorsCommandOutput } from "./commands/ListActorsCommand";
+import type {
+  ListAgentInsightsCommandInput,
+  ListAgentInsightsCommandOutput,
+} from "./commands/ListAgentInsightsCommand";
 import type {
   ListBatchEvaluationsCommandInput,
   ListBatchEvaluationsCommandOutput,
@@ -199,6 +238,10 @@ import type {
   ListCodeInterpreterSessionsCommandInput,
   ListCodeInterpreterSessionsCommandOutput,
 } from "./commands/ListCodeInterpreterSessionsCommand";
+import type {
+  ListDatasetGenerationsCommandInput,
+  ListDatasetGenerationsCommandOutput,
+} from "./commands/ListDatasetGenerationsCommand";
 import type { ListEventsCommandInput, ListEventsCommandOutput } from "./commands/ListEventsCommand";
 import type {
   ListMemoryExtractionJobsCommandInput,
@@ -247,6 +290,10 @@ import type {
   StartCodeInterpreterSessionCommandOutput,
 } from "./commands/StartCodeInterpreterSessionCommand";
 import type {
+  StartDatasetGenerationCommandInput,
+  StartDatasetGenerationCommandOutput,
+} from "./commands/StartDatasetGenerationCommand";
+import type {
   StartMemoryExtractionJobCommandInput,
   StartMemoryExtractionJobCommandOutput,
 } from "./commands/StartMemoryExtractionJobCommand";
@@ -272,6 +319,10 @@ import type {
 } from "./commands/StopRuntimeSessionCommand";
 import type { UpdateABTestCommandInput, UpdateABTestCommandOutput } from "./commands/UpdateABTestCommand";
 import type {
+  UpdateAgentInsightCommandInput,
+  UpdateAgentInsightCommandOutput,
+} from "./commands/UpdateAgentInsightCommand";
+import type {
   UpdateBrowserStreamCommandInput,
   UpdateBrowserStreamCommandOutput,
 } from "./commands/UpdateBrowserStreamCommand";
@@ -290,17 +341,23 @@ export { __Client };
  * @public
  */
 export type ServiceInputTypes =
+  | AuthorizePaymentIntentCommandInput
   | BatchCreateMemoryRecordsCommandInput
   | BatchDeleteMemoryRecordsCommandInput
   | BatchUpdateMemoryRecordsCommandInput
+  | CancelPaymentIntentCommandInput
+  | CapturePaymentIntentCommandInput
   | CompleteResourceTokenAuthCommandInput
   | CreateABTestCommandInput
+  | CreateBuyerApprovalUrlCommandInput
   | CreateEventCommandInput
   | CreatePaymentInstrumentCommandInput
+  | CreatePaymentIntentCommandInput
   | CreatePaymentSessionCommandInput
   | DeleteABTestCommandInput
   | DeleteBatchEvaluationCommandInput
   | DeleteCapacityProviderSessionCommandInput
+  | DeleteDatasetGenerationCommandInput
   | DeleteEventCommandInput
   | DeleteMemoryRecordCommandInput
   | DeletePaymentInstrumentCommandInput
@@ -309,13 +366,16 @@ export type ServiceInputTypes =
   | EvaluateCommandInput
   | GetABTestCommandInput
   | GetAgentCardCommandInput
+  | GetAgentInsightCommandInput
   | GetBatchEvaluationCommandInput
   | GetBrowserSessionCommandInput
   | GetCodeInterpreterSessionCommandInput
+  | GetDatasetGenerationCommandInput
   | GetEventCommandInput
   | GetMemoryRecordCommandInput
   | GetPaymentInstrumentBalanceCommandInput
   | GetPaymentInstrumentCommandInput
+  | GetPaymentIntentCommandInput
   | GetPaymentSessionCommandInput
   | GetRecommendationCommandInput
   | GetResourceApiKeyCommandInput
@@ -325,16 +385,20 @@ export type ServiceInputTypes =
   | GetWorkloadAccessTokenForJWTCommandInput
   | GetWorkloadAccessTokenForUserIdCommandInput
   | IngestDataCommandInput
+  | InitiatePaymentIntentCommandInput
   | InvokeAgentRuntimeCommandCommandInput
   | InvokeAgentRuntimeCommandInput
   | InvokeBrowserCommandInput
   | InvokeCodeInterpreterCommandInput
   | InvokeHarnessCommandInput
+  | InvokeWebSearchCommandInput
   | ListABTestsCommandInput
   | ListActorsCommandInput
+  | ListAgentInsightsCommandInput
   | ListBatchEvaluationsCommandInput
   | ListBrowserSessionsCommandInput
   | ListCodeInterpreterSessionsCommandInput
+  | ListDatasetGenerationsCommandInput
   | ListEventsCommandInput
   | ListMemoryExtractionJobsCommandInput
   | ListMemoryRecordsCommandInput
@@ -349,6 +413,7 @@ export type ServiceInputTypes =
   | StartBatchEvaluationCommandInput
   | StartBrowserSessionCommandInput
   | StartCodeInterpreterSessionCommandInput
+  | StartDatasetGenerationCommandInput
   | StartMemoryExtractionJobCommandInput
   | StartRecommendationCommandInput
   | StopBatchEvaluationCommandInput
@@ -356,23 +421,30 @@ export type ServiceInputTypes =
   | StopCodeInterpreterSessionCommandInput
   | StopRuntimeSessionCommandInput
   | UpdateABTestCommandInput
+  | UpdateAgentInsightCommandInput
   | UpdateBrowserStreamCommandInput;
 
 /**
  * @public
  */
 export type ServiceOutputTypes =
+  | AuthorizePaymentIntentCommandOutput
   | BatchCreateMemoryRecordsCommandOutput
   | BatchDeleteMemoryRecordsCommandOutput
   | BatchUpdateMemoryRecordsCommandOutput
+  | CancelPaymentIntentCommandOutput
+  | CapturePaymentIntentCommandOutput
   | CompleteResourceTokenAuthCommandOutput
   | CreateABTestCommandOutput
+  | CreateBuyerApprovalUrlCommandOutput
   | CreateEventCommandOutput
   | CreatePaymentInstrumentCommandOutput
+  | CreatePaymentIntentCommandOutput
   | CreatePaymentSessionCommandOutput
   | DeleteABTestCommandOutput
   | DeleteBatchEvaluationCommandOutput
   | DeleteCapacityProviderSessionCommandOutput
+  | DeleteDatasetGenerationCommandOutput
   | DeleteEventCommandOutput
   | DeleteMemoryRecordCommandOutput
   | DeletePaymentInstrumentCommandOutput
@@ -381,13 +453,16 @@ export type ServiceOutputTypes =
   | EvaluateCommandOutput
   | GetABTestCommandOutput
   | GetAgentCardCommandOutput
+  | GetAgentInsightCommandOutput
   | GetBatchEvaluationCommandOutput
   | GetBrowserSessionCommandOutput
   | GetCodeInterpreterSessionCommandOutput
+  | GetDatasetGenerationCommandOutput
   | GetEventCommandOutput
   | GetMemoryRecordCommandOutput
   | GetPaymentInstrumentBalanceCommandOutput
   | GetPaymentInstrumentCommandOutput
+  | GetPaymentIntentCommandOutput
   | GetPaymentSessionCommandOutput
   | GetRecommendationCommandOutput
   | GetResourceApiKeyCommandOutput
@@ -397,16 +472,20 @@ export type ServiceOutputTypes =
   | GetWorkloadAccessTokenForJWTCommandOutput
   | GetWorkloadAccessTokenForUserIdCommandOutput
   | IngestDataCommandOutput
+  | InitiatePaymentIntentCommandOutput
   | InvokeAgentRuntimeCommandCommandOutput
   | InvokeAgentRuntimeCommandOutput
   | InvokeBrowserCommandOutput
   | InvokeCodeInterpreterCommandOutput
   | InvokeHarnessCommandOutput
+  | InvokeWebSearchCommandOutput
   | ListABTestsCommandOutput
   | ListActorsCommandOutput
+  | ListAgentInsightsCommandOutput
   | ListBatchEvaluationsCommandOutput
   | ListBrowserSessionsCommandOutput
   | ListCodeInterpreterSessionsCommandOutput
+  | ListDatasetGenerationsCommandOutput
   | ListEventsCommandOutput
   | ListMemoryExtractionJobsCommandOutput
   | ListMemoryRecordsCommandOutput
@@ -421,6 +500,7 @@ export type ServiceOutputTypes =
   | StartBatchEvaluationCommandOutput
   | StartBrowserSessionCommandOutput
   | StartCodeInterpreterSessionCommandOutput
+  | StartDatasetGenerationCommandOutput
   | StartMemoryExtractionJobCommandOutput
   | StartRecommendationCommandOutput
   | StopBatchEvaluationCommandOutput
@@ -428,6 +508,7 @@ export type ServiceOutputTypes =
   | StopCodeInterpreterSessionCommandOutput
   | StopRuntimeSessionCommandOutput
   | UpdateABTestCommandOutput
+  | UpdateAgentInsightCommandOutput
   | UpdateBrowserStreamCommandOutput;
 
 /**

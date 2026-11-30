@@ -83,6 +83,75 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+
+
+
+
+
+
+
+
+# 3.981.2 (2026-11-23)
+### Chores
+* **codegen:** smithy-aws-typescript-codegen 0.56.0 ([#8437](https://github.com/aws/aws-sdk-js-v3/issues/8437)) ([31e0007](https://github.com/aws/aws-sdk-js-v3/commit/31e0007f8f2ab1d64ee41229a383f6916a02b6b2))
+
+
+
+# 3.981.1 (2026-11-20)
+### Bug Fixes
+* **core/client:** skip object traversal when NoOpLogger is present ([#8433](https://github.com/aws/aws-sdk-js-v3/issues/8433)) ([6588aa0](https://github.com/aws/aws-sdk-js-v3/commit/6588aa0b025ad04c83de984799271a25d34c438e))
+
+
+
+# 3.981.0 (2026-11-10)
+### Features
+* **clients:** enable 2026 new retry behavior by default ([#8413](https://github.com/aws/aws-sdk-js-v3/issues/8413)) ([4123c92](https://github.com/aws/aws-sdk-js-v3/commit/4123c92b58b4f92bda6075e762fd12260289b8be))
+### Chores
+* **codegen:** sync for 2026 retry defaults ([#8415](https://github.com/aws/aws-sdk-js-v3/issues/8415)) ([4fd26c2](https://github.com/aws/aws-sdk-js-v3/commit/4fd26c205f8b01b7755b426c7149e4038690563f))
+
+
+
+# 3.980.2 (2026-11-09)
+### Bug Fixes
+* **core/httpAuthSchemes:** ignore invalid date when calculating offset ([#8409](https://github.com/aws/aws-sdk-js-v3/issues/8409)) ([2b73e89](https://github.com/aws/aws-sdk-js-v3/commit/2b73e8984461d3f59a89a68058e50d1f201eb8e0))
+### Chores
+* **codegen:** Upgrade to Smithy 1.74.1 ([#8407](https://github.com/aws/aws-sdk-js-v3/issues/8407)) ([bb818ca](https://github.com/aws/aws-sdk-js-v3/commit/bb818ca944e735d449b6f061141b91d92290f161))
+
+
+
+# 3.980.1 (2026-11-06)
+### Chores
+* **util-endpoints:** update aws partitions.json ([616248b](https://github.com/aws/aws-sdk-js-v3/commit/616248b7da687d9f8c0bebba75c9d4f64883bb5b))
+
+
+
+# 3.980.0 (2026-11-04)
+### Features
+* **codegen:** add a default socket timeout per service ([#8396](https://github.com/aws/aws-sdk-js-v3/issues/8396)) ([8f62478](https://github.com/aws/aws-sdk-js-v3/commit/8f62478cf179dc3e0807dae1721a669e08d98074))
+
+
+
+# 3.979.1 (2026-10-30)
+### Bug Fixes
+* **clock-skew:** exclude server processing time from skew correction ([#8391](https://github.com/aws/aws-sdk-js-v3/issues/8391)) ([2dd7086](https://github.com/aws/aws-sdk-js-v3/commit/2dd708685af5c3b3dde3695062758b72b762a392))
+### Chores
+* **codegen:** sync to new smithy handler changes ([#8390](https://github.com/aws/aws-sdk-js-v3/issues/8390)) ([f393101](https://github.com/aws/aws-sdk-js-v3/commit/f393101c0e651bd0c9fda6ff24b7ede3b5e96869))
+
+
+
+# 3.979.0 (2026-10-29)
+### Features
+* **codegen:** add Smithy RPCv2 JSON protocol ([#8386](https://github.com/aws/aws-sdk-js-v3/issues/8386)) ([ee519d0](https://github.com/aws/aws-sdk-js-v3/commit/ee519d0224f58085db4fe4b0c5458fd6ee514525))
+
+
+
+# 3.978.7 (2026-10-28)
+### Chores
+* readability, require braces for control flow ([#8389](https://github.com/aws/aws-sdk-js-v3/issues/8389)) ([2a16014](https://github.com/aws/aws-sdk-js-v3/commit/2a160140cbf5822f1a33bf93145d288ecf734597))
+
+
+
 # 3.978.6 (2026-10-26)
 ### Chores
 * **codegen:** sync for service default socket timeout and RPC v2 JSON ([#8378](https://github.com/aws/aws-sdk-js-v3/issues/8378)) ([f9d9119](https://github.com/aws/aws-sdk-js-v3/commit/f9d9119f02ea9ed0e0c2ab486b308cac15139651))

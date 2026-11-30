@@ -172,6 +172,7 @@ export type Capability = (typeof Capability)[keyof typeof Capability];
  */
 export const Category = {
   ACTIVATED: "ACTIVATED",
+  AWS_MANAGED: "AWS_MANAGED",
   AWS_TYPES: "AWS_TYPES",
   REGISTERED: "REGISTERED",
   THIRD_PARTY: "THIRD_PARTY",
@@ -1014,6 +1015,24 @@ export type StackSetOperationAction = (typeof StackSetOperationAction)[keyof typ
  * @public
  * @enum
  */
+export const StageStatus = {
+  FAILED: "FAILED",
+  IN_PROGRESS: "IN_PROGRESS",
+  NOT_APPLICABLE: "NOT_APPLICABLE",
+  NOT_STARTED: "NOT_STARTED",
+  PARTIAL_SUCCESS: "PARTIAL_SUCCESS",
+  PENDING: "PENDING",
+  SUCCEEDED: "SUCCEEDED",
+} as const;
+/**
+ * @public
+ */
+export type StageStatus = (typeof StageStatus)[keyof typeof StageStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const StackSetOperationStatus = {
   FAILED: "FAILED",
   QUEUED: "QUEUED",
@@ -1136,6 +1155,19 @@ export const TemplateStage = {
  * @public
  */
 export type TemplateStage = (typeof TemplateStage)[keyof typeof TemplateStage];
+
+/**
+ * @public
+ * @enum
+ */
+export const HookCategory = {
+  CUSTOM: "CUSTOM",
+  MANAGED: "MANAGED",
+} as const;
+/**
+ * @public
+ */
+export type HookCategory = (typeof HookCategory)[keyof typeof HookCategory];
 
 /**
  * @public

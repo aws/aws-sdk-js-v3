@@ -17,6 +17,7 @@ import {
   AssociateGatewayWithClusterResponse$,
   Attachment$,
   AttachmentStateChange$,
+  AttestationPolicyStatus,
   Attribute$,
   AttributeLimitExceededException,
   AttributeLimitExceededException$,
@@ -345,6 +346,7 @@ import {
   GatewayConnectionAlbResources$,
   GatewayConnectionResources$,
   GatewayConnector$,
+  GatewayConnectorDeregistrationDelay$,
   GatewayConnectorFilters$,
   GatewayConnectorHealthCheck$,
   GatewayConnectorHealthCheckMatcher$,
@@ -374,6 +376,8 @@ import {
   GetTaskProtectionCommand,
   GetTaskProtectionRequest$,
   GetTaskProtectionResponse$,
+  GpuDevice$,
+  GpuSharingMode,
   HealthCheck$,
   HealthStatus,
   HostEntry$,
@@ -393,6 +397,7 @@ import {
   InvalidParameterException,
   InvalidParameterException$,
   IpcMode,
+  IsolationMode,
   KernelCapabilities$,
   KeyValuePair$,
   LaunchType,
@@ -473,6 +478,7 @@ import {
   LocalStorageType,
   LogConfiguration$,
   LogDriver,
+  LogDriverVolumeConfiguration$,
   ManagedAgent$,
   ManagedAgentName,
   ManagedAgentStateChange$,
@@ -516,6 +522,7 @@ import {
   NetworkMode,
   NoUpdateAvailableException,
   NoUpdateAvailableException$,
+  NvidiaMpsAllocation$,
   OSFamily,
   paginateListAccountSettings,
   paginateListAttributes,
@@ -644,6 +651,7 @@ import {
   Setting$,
   SettingName,
   SettingType,
+  SharingStrategy$,
   SortOrder,
   StabilityStatus,
   StartTask$,
@@ -707,6 +715,8 @@ import {
   Tmpfs$,
   TotalLocalStorageGBRequest$,
   TransportProtocol,
+  TrustedExecutionConfiguration$,
+  TrustedExecutionSummary$,
   Ulimit$,
   UlimitName,
   UnsupportedFeatureException,
@@ -1156,6 +1166,7 @@ assert(typeof GatewayConnection$ === "object");
 assert(typeof GatewayConnectionAlbResources$ === "object");
 assert(typeof GatewayConnectionResources$ === "object");
 assert(typeof GatewayConnector$ === "object");
+assert(typeof GatewayConnectorDeregistrationDelay$ === "object");
 assert(typeof GatewayConnectorFilters$ === "object");
 assert(typeof GatewayConnectorHealthCheck$ === "object");
 assert(typeof GatewayConnectorHealthCheckMatcher$ === "object");
@@ -1176,6 +1187,7 @@ assert(typeof GatewaySummary$ === "object");
 assert(typeof GatewayTestTrafficHeader$ === "object");
 assert(typeof GetTaskProtectionRequest$ === "object");
 assert(typeof GetTaskProtectionResponse$ === "object");
+assert(typeof GpuDevice$ === "object");
 assert(typeof HealthCheck$ === "object");
 assert(typeof HostEntry$ === "object");
 assert(typeof HostSharedAlbConfiguration$ === "object");
@@ -1228,6 +1240,7 @@ assert(typeof ListTasksRequest$ === "object");
 assert(typeof ListTasksResponse$ === "object");
 assert(typeof LoadBalancer$ === "object");
 assert(typeof LogConfiguration$ === "object");
+assert(typeof LogDriverVolumeConfiguration$ === "object");
 assert(typeof ManagedAgent$ === "object");
 assert(typeof ManagedAgentStateChange$ === "object");
 assert(typeof ManagedApplicationAutoScalingPolicy$ === "object");
@@ -1258,6 +1271,7 @@ assert(typeof NetworkBinding$ === "object");
 assert(typeof NetworkConfiguration$ === "object");
 assert(typeof NetworkInterface$ === "object");
 assert(typeof NetworkInterfaceCountRequest$ === "object");
+assert(typeof NvidiaMpsAllocation$ === "object");
 assert(typeof PlacementConstraint$ === "object");
 assert(typeof PlacementStrategy$ === "object");
 assert(typeof PlatformDevice$ === "object");
@@ -1318,6 +1332,7 @@ assert(typeof ServiceRevisionVpcLatticeConfiguration$ === "object");
 assert(typeof ServiceVolumeConfiguration$ === "object");
 assert(typeof Session$ === "object");
 assert(typeof Setting$ === "object");
+assert(typeof SharingStrategy$ === "object");
 assert(typeof StartTaskRequest$ === "object");
 assert(typeof StartTaskResponse$ === "object");
 assert(typeof StopServiceDeploymentRequest$ === "object");
@@ -1347,6 +1362,8 @@ assert(typeof ThresholdConfiguration$ === "object");
 assert(typeof TimeoutConfiguration$ === "object");
 assert(typeof Tmpfs$ === "object");
 assert(typeof TotalLocalStorageGBRequest$ === "object");
+assert(typeof TrustedExecutionConfiguration$ === "object");
+assert(typeof TrustedExecutionSummary$ === "object");
 assert(typeof Ulimit$ === "object");
 assert(typeof UntagResourceRequest$ === "object");
 assert(typeof UntagResourceResponse$ === "object");
@@ -1393,6 +1410,7 @@ assert(typeof AccessType === "object");
 assert(typeof AgentUpdateStatus === "object");
 assert(typeof ApplicationProtocol === "object");
 assert(typeof AssignPublicIp === "object");
+assert(typeof AttestationPolicyStatus === "object");
 assert(typeof AutoRepairActionsStatus === "object");
 assert(typeof AvailabilityZoneRebalancing === "object");
 assert(typeof BareMetal === "object");
@@ -1448,11 +1466,13 @@ assert(typeof GatewayElbIpAddressType === "object");
 assert(typeof GatewayElbScheme === "object");
 assert(typeof GatewayRouteStatus === "object");
 assert(typeof GatewayStatus === "object");
+assert(typeof GpuSharingMode === "object");
 assert(typeof HealthStatus === "object");
 assert(typeof InstanceGeneration === "object");
 assert(typeof InstanceHealthCheckState === "object");
 assert(typeof InstanceHealthCheckType === "object");
 assert(typeof IpcMode === "object");
+assert(typeof IsolationMode === "object");
 assert(typeof LaunchType === "object");
 assert(typeof LocalStorage === "object");
 assert(typeof LocalStorageType === "object");

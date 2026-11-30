@@ -3,6 +3,7 @@ import type {
   AIAgentType,
   AIPromptType,
   ChannelSubtype,
+  ContentDisposition,
   ExternalSource,
   ImportJobStatus,
   ImportJobType,
@@ -25,33 +26,31 @@ import type {
   ReturnReason,
   SpanStatus,
   SpanType,
+  WhatsAppSourceConfigurationStatus,
 } from "./enums";
 import type {
+  AgentAttributes,
   CaseSummarizationChunkDataDetails,
   Configuration,
   ContentDataDetails,
   ContentSummary,
+  CustomerProfileAttributes,
   DataReference,
   Document,
   EmailOverviewChunkDataDetails,
   EmailResponseChunkDataDetails,
   FilterAttribute,
-  GroupingConfiguration,
   IntentDetectedDataDetails,
   KnowledgeBaseData,
   KnowledgeSource,
-  MessageTemplateAttachment,
-  MessageTemplateAttributes,
   MessageTemplateContentProvider,
-  MessageTemplateData,
-  MessageTemplateSourceConfiguration,
-  MessageTemplateSourceConfigurationSummary,
   NotesChunkDataDetails,
   NotesDataDetails,
   ProactiveRecommendationDataDetails,
   RankingData,
   RecommendationTrigger,
   RenderingConfiguration,
+  ReplicaKmsKey,
   SearchExpression,
   ServerSideEncryptionConfiguration,
   SourceConfiguration,
@@ -63,6 +62,531 @@ import type {
   SuggestedMessageDataDetails,
   VectorIngestionConfiguration,
 } from "./models_0";
+
+/**
+ * <p>The system endpoint attributes that are used with the message template.</p>
+ * @public
+ */
+export interface SystemEndpointAttributes {
+  /**
+   * <p>The customer's phone number if used with <code>customerEndpoint</code>, or the number the customer dialed to call your contact center if used with <code>systemEndpoint</code>.</p>
+   * @public
+   */
+  address?: string | undefined;
+}
+
+/**
+ * <p>The system attributes that are used with the message template.</p>
+ * @public
+ */
+export interface SystemAttributes {
+  /**
+   * <p>The name of the task.</p>
+   * @public
+   */
+  name?: string | undefined;
+
+  /**
+   * <p>The CustomerEndpoint attribute.</p>
+   * @public
+   */
+  customerEndpoint?: SystemEndpointAttributes | undefined;
+
+  /**
+   * <p>The SystemEndpoint attribute.</p>
+   * @public
+   */
+  systemEndpoint?: SystemEndpointAttributes | undefined;
+}
+
+/**
+ * <p>The attributes that are used with the message template.</p>
+ * @public
+ */
+export interface MessageTemplateAttributes {
+  /**
+   * <p>The system attributes that are used with the message template.</p>
+   * @public
+   */
+  systemAttributes?: SystemAttributes | undefined;
+
+  /**
+   * <p>The agent attributes that are used with the message template.</p>
+   * @public
+   */
+  agentAttributes?: AgentAttributes | undefined;
+
+  /**
+   * <p>The customer profile attributes that are used with the message template.</p>
+   * @public
+   */
+  customerProfileAttributes?: CustomerProfileAttributes | undefined;
+
+  /**
+   * <p>The custom attributes that are used with the message template.</p>
+   * @public
+   */
+  customAttributes?: Record<string, string> | undefined;
+
+  /**
+   * <p>The case attributes that are used with the message template.</p>
+   * @public
+   */
+  caseAttributes?: Record<string, string> | undefined;
+}
+
+/**
+ * <p>The configuration information of the grouping of Amazon Q in Connect users.</p>
+ * @public
+ */
+export interface GroupingConfiguration {
+  /**
+   * <p>The criteria used for grouping Amazon Q in Connect users.</p> <p>The following is the list of supported criteria values.</p> <ul> <li> <p> <code>RoutingProfileArn</code>: Grouping the users by their <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_RoutingProfile.html">Amazon Connect routing profile ARN</a>. User should have <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchRoutingProfiles.html">SearchRoutingProfile</a> and <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeRoutingProfile.html">DescribeRoutingProfile</a> permissions when setting criteria to this value.</p> </li> </ul>
+   * @public
+   */
+  criteria?: string | undefined;
+
+  /**
+   * <p>The list of values that define different groups of Amazon Q in Connect users.</p> <ul> <li> <p>When setting <code>criteria</code> to <code>RoutingProfileArn</code>, you need to provide a list of ARNs of <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_RoutingProfile.html">Connect Customer routing profiles</a> as values of this parameter.</p> </li> </ul>
+   * @public
+   */
+  values?: string[] | undefined;
+}
+
+/**
+ * <p>Configuration information about the external data source.</p>
+ * @public
+ */
+export interface WhatsAppMessageTemplateSourceConfiguration {
+  /**
+   * <p>The ID of the End User Messaging WhatsApp Business Account to associate with this template.</p>
+   * @public
+   */
+  businessAccountId: string | undefined;
+
+  /**
+   * <p>The WhatsApp template ID.</p>
+   * @public
+   */
+  templateId: string | undefined;
+
+  /**
+   * <p>The list of component mapping from WhatsApp template parameters to Message Template attributes.</p>
+   * @public
+   */
+  components?: string[] | undefined;
+}
+
+/**
+ * <p>The container of message template source configuration.</p>
+ * @public
+ */
+export type MessageTemplateSourceConfiguration =
+  | MessageTemplateSourceConfiguration.WhatsAppMember
+  | MessageTemplateSourceConfiguration.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace MessageTemplateSourceConfiguration {
+  /**
+   * <p>The sourceConfiguration of the message template that applies to the WHATSAPP channel subtype.</p>
+   * @public
+   */
+  export interface WhatsAppMember {
+    whatsApp: WhatsAppMessageTemplateSourceConfiguration;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    whatsApp?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    whatsApp: (value: WhatsAppMessageTemplateSourceConfiguration) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * @public
+ */
+export interface CreateMessageTemplateRequest {
+  /**
+   * <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+   * @public
+   */
+  knowledgeBaseId: string | undefined;
+
+  /**
+   * <p>The name of the message template.</p>
+   * @public
+   */
+  name?: string | undefined;
+
+  /**
+   * <p>The content of the message template.</p>
+   * @public
+   */
+  content?: MessageTemplateContentProvider | undefined;
+
+  /**
+   * <p>The description of the message template.</p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p>The channel subtype this message template applies to.</p>
+   * @public
+   */
+  channelSubtype: ChannelSubtype | undefined;
+
+  /**
+   * <p>The language code value for the language in which the quick response is written. The supported language codes include <code>de_DE</code>, <code>en_US</code>, <code>es_ES</code>, <code>fr_FR</code>, <code>id_ID</code>, <code>it_IT</code>, <code>ja_JP</code>, <code>ko_KR</code>, <code>pt_BR</code>, <code>zh_CN</code>, <code>zh_TW</code> </p>
+   * @public
+   */
+  language?: string | undefined;
+
+  /**
+   * <p>The source configuration of the message template. Only set this argument for WHATSAPP channel subtype.</p>
+   * @public
+   */
+  sourceConfiguration?: MessageTemplateSourceConfiguration | undefined;
+
+  /**
+   * <p>An object that specifies the default values to use for variables in the message template. This object contains different categories of key-value pairs. Each key defines a variable or placeholder in the message template. The corresponding value defines the default value for that variable.</p>
+   * @public
+   */
+  defaultAttributes?: MessageTemplateAttributes | undefined;
+
+  /**
+   * <p>The configuration information of the grouping of Amazon Q in Connect users.</p>
+   * @public
+   */
+  groupingConfiguration?: GroupingConfiguration | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+   * @public
+   */
+  clientToken?: string | undefined;
+
+  /**
+   * <p>The tags used to organize, track, or control access for this resource.</p>
+   * @public
+   */
+  tags?: Record<string, string> | undefined;
+}
+
+/**
+ * <p>Configuration information about the external data source.</p>
+ * @public
+ */
+export interface WhatsAppMessageTemplateSourceConfigurationSummary {
+  /**
+   * <p>The ID of the End User Messaging WhatsApp Business Account to associate with this template.</p>
+   * @public
+   */
+  businessAccountId: string | undefined;
+
+  /**
+   * <p>The ID of WhatsApp template.</p>
+   * @public
+   */
+  templateId: string | undefined;
+
+  /**
+   * <p>The name of the WhatsApp template.</p>
+   * @public
+   */
+  name?: string | undefined;
+
+  /**
+   * <p>The language of the WhatsApp template.</p>
+   * @public
+   */
+  language?: string | undefined;
+
+  /**
+   * <p>The list of component mapping from WhatsApp template parameters to Message Template attributes.</p>
+   * @public
+   */
+  components?: string[] | undefined;
+
+  /**
+   * <p>The status of the message template.</p>
+   * @public
+   */
+  status?: WhatsAppSourceConfigurationStatus | undefined;
+
+  /**
+   * <p>The status reason of the message template.</p>
+   * @public
+   */
+  statusReason?: string | undefined;
+}
+
+/**
+ * <p>The container of message template source configuration summary.</p>
+ * @public
+ */
+export type MessageTemplateSourceConfigurationSummary =
+  | MessageTemplateSourceConfigurationSummary.WhatsAppMember
+  | MessageTemplateSourceConfigurationSummary.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace MessageTemplateSourceConfigurationSummary {
+  /**
+   * <p>The sourceConfiguration summary of the message template that applies to the WHATSAPP channel subtype.</p>
+   * @public
+   */
+  export interface WhatsAppMember {
+    whatsApp: WhatsAppMessageTemplateSourceConfigurationSummary;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    whatsApp?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    whatsApp: (value: WhatsAppMessageTemplateSourceConfigurationSummary) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>The data of a message template.</p>
+ * @public
+ */
+export interface MessageTemplateData {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the message template.</p>
+   * @public
+   */
+  messageTemplateArn: string | undefined;
+
+  /**
+   * <p>The identifier of the message template.</p>
+   * @public
+   */
+  messageTemplateId: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the knowledge base.</p>
+   * @public
+   */
+  knowledgeBaseArn: string | undefined;
+
+  /**
+   * <p>The identifier of the knowledge base.</p>
+   * @public
+   */
+  knowledgeBaseId: string | undefined;
+
+  /**
+   * <p>The name of the message template.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The channel of the message template.</p>
+   * @public
+   */
+  channel?: string | undefined;
+
+  /**
+   * <p>The channel subtype this message template applies to.</p>
+   * @public
+   */
+  channelSubtype: ChannelSubtype | undefined;
+
+  /**
+   * <p>The timestamp when the message template was created.</p>
+   * @public
+   */
+  createdTime: Date | undefined;
+
+  /**
+   * <p>The timestamp when the message template data was last modified.</p>
+   * @public
+   */
+  lastModifiedTime: Date | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the user who last updated the message template data.</p>
+   * @public
+   */
+  lastModifiedBy: string | undefined;
+
+  /**
+   * <p>The content of the message template.</p>
+   * @public
+   */
+  content?: MessageTemplateContentProvider | undefined;
+
+  /**
+   * <p>The description of the message template.</p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p>The language code value for the language in which the quick response is written. The supported language codes include <code>de_DE</code>, <code>en_US</code>, <code>es_ES</code>, <code>fr_FR</code>, <code>id_ID</code>, <code>it_IT</code>, <code>ja_JP</code>, <code>ko_KR</code>, <code>pt_BR</code>, <code>zh_CN</code>, <code>zh_TW</code> </p>
+   * @public
+   */
+  language?: string | undefined;
+
+  /**
+   * <p>The source configuration summary of the message template.</p>
+   * @public
+   */
+  sourceConfigurationSummary?: MessageTemplateSourceConfigurationSummary | undefined;
+
+  /**
+   * <p>The configuration information of the grouping of Amazon Q in Connect users.</p>
+   * @public
+   */
+  groupingConfiguration?: GroupingConfiguration | undefined;
+
+  /**
+   * <p>An object that specifies the default values to use for variables in the message template. This object contains different categories of key-value pairs. Each key defines a variable or placeholder in the message template. The corresponding value defines the default value for that variable.</p>
+   * @public
+   */
+  defaultAttributes?: MessageTemplateAttributes | undefined;
+
+  /**
+   * <p>The types of attributes that the message template contains.</p>
+   * @public
+   */
+  attributeTypes?: MessageTemplateAttributeType[] | undefined;
+
+  /**
+   * <p>The checksum value of the message template content that is referenced by the <code>$LATEST</code> qualifier. It can be returned in <code>MessageTemplateData</code> or <code>ExtendedMessageTemplateData</code>. It’s calculated by content, language, <code>defaultAttributes</code> and <code>Attachments</code> of the message template.</p>
+   * @public
+   */
+  messageTemplateContentSha256: string | undefined;
+
+  /**
+   * <p>The tags used to organize, track, or control access for this resource.</p>
+   * @public
+   */
+  tags?: Record<string, string> | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateMessageTemplateResponse {
+  /**
+   * <p>The message template.</p>
+   * @public
+   */
+  messageTemplate?: MessageTemplateData | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateMessageTemplateAttachmentRequest {
+  /**
+   * <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+   * @public
+   */
+  knowledgeBaseId: string | undefined;
+
+  /**
+   * <p>The identifier of the message template. Can be either the ID or the ARN. It cannot contain any qualifier.</p>
+   * @public
+   */
+  messageTemplateId: string | undefined;
+
+  /**
+   * <p>The presentation information for the attachment file.</p>
+   * @public
+   */
+  contentDisposition: ContentDisposition | undefined;
+
+  /**
+   * <p>The name of the attachment file being uploaded. The name should include the file extension.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The body of the attachment file being uploaded. It should be encoded using base64 encoding.</p>
+   * @public
+   */
+  body: string | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+   * @public
+   */
+  clientToken?: string | undefined;
+}
+
+/**
+ * <p>Information about the message template attachment.</p>
+ * @public
+ */
+export interface MessageTemplateAttachment {
+  /**
+   * <p>The presentation information for the attachment file.</p>
+   * @public
+   */
+  contentDisposition: ContentDisposition | undefined;
+
+  /**
+   * <p>The name of the attachment file being uploaded. The name should include the file extension.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The timestamp when the attachment file was uploaded.</p>
+   * @public
+   */
+  uploadedTime: Date | undefined;
+
+  /**
+   * <p>A pre-signed Amazon S3 URL that can be used to download the attachment file.</p>
+   * @public
+   */
+  url: string | undefined;
+
+  /**
+   * <p>The expiration time of the pre-signed Amazon S3 URL.</p>
+   * @public
+   */
+  urlExpiry: Date | undefined;
+
+  /**
+   * <p>The identifier of the attachment file.</p>
+   * @public
+   */
+  attachmentId: string | undefined;
+}
 
 /**
  * @public
@@ -478,6 +1002,12 @@ export interface QuickResponseData {
    * @public
    */
   lastModifiedTime: Date | undefined;
+
+  /**
+   * <p>The Amazon Web Services Region where the quick response was last modified.</p>
+   * @public
+   */
+  lastModifiedRegion?: string | undefined;
 
   /**
    * <p>The contents of the quick response.</p>
@@ -1102,6 +1632,18 @@ export interface KnowledgeBaseSummary {
    * @public
    */
   tags?: Record<string, string> | undefined;
+
+  /**
+   * <p>The timestamp when the knowledge base was last modified.</p>
+   * @public
+   */
+  lastModifiedTime?: Date | undefined;
+
+  /**
+   * <p>The Amazon Web Services Region where the knowledge base was last modified.</p>
+   * @public
+   */
+  lastModifiedRegion?: string | undefined;
 }
 
 /**
@@ -1590,6 +2132,12 @@ export interface QuickResponseSummary {
   lastModifiedTime: Date | undefined;
 
   /**
+   * <p>The Amazon Web Services Region where the quick response was last modified.</p>
+   * @public
+   */
+  lastModifiedRegion?: string | undefined;
+
+  /**
    * <p>The description of the quick response.</p>
    * @public
    */
@@ -1735,6 +2283,40 @@ export interface UpdateQuickResponseResponse {
    * @public
    */
   quickResponse?: QuickResponseData | undefined;
+}
+
+/**
+ * @public
+ */
+export interface RegisterKnowledgeBaseReplicaKeyRequest {
+  /**
+   * <p>The identifier of the knowledge base.</p>
+   * @public
+   */
+  knowledgeBaseId: string | undefined;
+
+  /**
+   * <p>The replica Region KMS key to register for the knowledge base.</p>
+   * @public
+   */
+  replicaKmsKey: ReplicaKmsKey | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>..</p>
+   * @public
+   */
+  clientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface RegisterKnowledgeBaseReplicaKeyResponse {
+  /**
+   * <p>Information about the knowledge base.</p>
+   * @public
+   */
+  knowledgeBase: KnowledgeBaseData | undefined;
 }
 
 /**
@@ -2268,6 +2850,12 @@ export interface QuickResponseSearchResultData {
    * @public
    */
   lastModifiedTime: Date | undefined;
+
+  /**
+   * <p>The Amazon Web Services Region where the quick response was last modified.</p>
+   * @public
+   */
+  lastModifiedRegion?: string | undefined;
 
   /**
    * <p>Whether the quick response is active.</p>

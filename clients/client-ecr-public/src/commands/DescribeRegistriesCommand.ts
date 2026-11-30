@@ -53,6 +53,8 @@ export interface DescribeRegistriesCommandOutput extends DescribeRegistriesRespo
  * //           defaultRegistryAlias: true || false, // required
  * //         },
  * //       ],
+ * //       premiumStatus: "ENABLED" || "DISABLED",
+ * //       premiumRegistryUri: "STRING_VALUE",
  * //     },
  * //   ],
  * //   nextToken: "STRING_VALUE",
@@ -71,10 +73,12 @@ export interface DescribeRegistriesCommandOutput extends DescribeRegistriesRespo
  *          request.</p>
  *
  * @throws {@link ServerException} (server fault)
- *  <p>These errors are usually caused by a server-side issue.</p>
+ *  <p>These errors are usually caused by a server-side issue. Retry the request. If it
+ *          continues to fail, contact Amazon Web Services Support.</p>
  *
  * @throws {@link UnsupportedCommandException} (client fault)
- *  <p>The action isn't supported in this Region.</p>
+ *  <p>The action isn't supported in this Region. Check that the action is available in the
+ *          Amazon Web Services Region that you're using, and try again in a supported Region.</p>
  *
  * @throws {@link ECRPUBLICServiceException}
  * <p>Base exception class for all service exceptions from ECRPUBLIC service.</p>

@@ -95,6 +95,25 @@ export type ActionType = (typeof ActionType)[keyof typeof ActionType];
  * @public
  * @enum
  */
+export const ReplicationStatus = {
+  ACTIVE: "ACTIVE",
+  DETACHED: "DETACHED",
+  EJECTED: "EJECTED",
+  FAILED: "FAILED",
+  FAILING_OVER: "FAILING_OVER",
+  PENDING_REMOVAL: "PENDING_REMOVAL",
+  PENDING_SETUP: "PENDING_SETUP",
+  SWITCHING_OVER: "SWITCHING_OVER",
+} as const;
+/**
+ * @public
+ */
+export type ReplicationStatus = (typeof ReplicationStatus)[keyof typeof ReplicationStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const NaturalLanguageQueryGenerationDesiredState = {
   Disabled: "DISABLED",
   Enabled: "ENABLED",
@@ -209,6 +228,31 @@ export const DeploymentStatus = {
  * @public
  */
 export type DeploymentStatus = (typeof DeploymentStatus)[keyof typeof DeploymentStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const DiffFieldPolicy = {
+  REDACTED: "redacted",
+} as const;
+/**
+ * @public
+ */
+export type DiffFieldPolicy = (typeof DiffFieldPolicy)[keyof typeof DiffFieldPolicy];
+
+/**
+ * @public
+ * @enum
+ */
+export const DiffStatus = {
+  COMPARED: "compared",
+  ERROR: "error",
+} as const;
+/**
+ * @public
+ */
+export type DiffStatus = (typeof DiffStatus)[keyof typeof DiffStatus];
 
 /**
  * @public
@@ -791,6 +835,20 @@ export type AutoTuneType = (typeof AutoTuneType)[keyof typeof AutoTuneType];
  * @public
  * @enum
  */
+export const ClonedBlueGreenScheduledActionType = {
+  AUTOMATIC_CUTOVER_TO_PRIMARY: "AutomaticCutoverToPrimaryCluster",
+  DELETE_PRIMARY_CLUSTER: "DeletePrimaryCluster",
+} as const;
+/**
+ * @public
+ */
+export type ClonedBlueGreenScheduledActionType =
+  (typeof ClonedBlueGreenScheduledActionType)[keyof typeof ClonedBlueGreenScheduledActionType];
+
+/**
+ * @public
+ * @enum
+ */
 export const OverallChangeStatus = {
   COMPLETED: "COMPLETED",
   FAILED: "FAILED",
@@ -912,6 +970,19 @@ export const NodeType = {
  * @public
  */
 export type NodeType = (typeof NodeType)[keyof typeof NodeType];
+
+/**
+ * @public
+ * @enum
+ */
+export const ReplicationRole = {
+  PRIMARY: "PRIMARY",
+  SECONDARY: "SECONDARY",
+} as const;
+/**
+ * @public
+ */
+export type ReplicationRole = (typeof ReplicationRole)[keyof typeof ReplicationRole];
 
 /**
  * @public
@@ -1221,6 +1292,72 @@ export type ScheduleAt = (typeof ScheduleAt)[keyof typeof ScheduleAt];
  * @public
  * @enum
  */
+export const CutoverTarget = {
+  CLONED_CLUSTER: "ClonedCluster",
+  PRIMARY_CLUSTER: "PrimaryCluster",
+} as const;
+/**
+ * @public
+ */
+export type CutoverTarget = (typeof CutoverTarget)[keyof typeof CutoverTarget];
+
+/**
+ * @public
+ * @enum
+ */
+export const RetentionAction = {
+  DELETE_PRIMARY_CLUSTER: "DeletePrimaryCluster",
+  ROLLBACK_TO_PRIMARY_CLUSTER: "RollbackToPrimaryCluster",
+} as const;
+/**
+ * @public
+ */
+export type RetentionAction = (typeof RetentionAction)[keyof typeof RetentionAction];
+
+/**
+ * @public
+ * @enum
+ */
+export const TrafficStrategy = {
+  SHIFT_READ_TRAFFIC_PERCENT: "ShiftReadTrafficPercent",
+} as const;
+/**
+ * @public
+ */
+export type TrafficStrategy = (typeof TrafficStrategy)[keyof typeof TrafficStrategy];
+
+/**
+ * @public
+ * @enum
+ */
+export const CutoverStatus = {
+  COMPLETED: "Completed",
+  FAILED: "Failed",
+  IN_PROGRESS: "InProgress",
+} as const;
+/**
+ * @public
+ */
+export type CutoverStatus = (typeof CutoverStatus)[keyof typeof CutoverStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const TrafficSplitStatus = {
+  COMPLETED: "Completed",
+  FAILED: "Failed",
+  IN_PROGRESS: "InProgress",
+} as const;
+/**
+ * @public
+ */
+export type TrafficSplitStatus = (typeof TrafficSplitStatus)[keyof typeof TrafficSplitStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const DryRunMode = {
   Basic: "Basic",
   Verbose: "Verbose",
@@ -1243,3 +1380,15 @@ export const PackageScopeOperationEnum = {
  * @public
  */
 export type PackageScopeOperationEnum = (typeof PackageScopeOperationEnum)[keyof typeof PackageScopeOperationEnum];
+
+/**
+ * @public
+ * @enum
+ */
+export const DeploymentStrategyOverride = {
+  CLONED_BLUE_GREEN: "ClonedBlueGreen",
+} as const;
+/**
+ * @public
+ */
+export type DeploymentStrategyOverride = (typeof DeploymentStrategyOverride)[keyof typeof DeploymentStrategyOverride];

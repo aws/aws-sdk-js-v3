@@ -66,6 +66,9 @@ export interface CreateOauth2CredentialProviderCommandOutput extends CreateOauth
  *             "STRING_VALUE",
  *           ],
  *         },
+ *         onBehalfOfAuthenticationConfig: { // OnBehalfOfAuthenticationConfig
+ *           clientAuthenticationMethod: "NO_CLIENT", // required
+ *         },
  *       },
  *       clientAuthenticationMethod: "CLIENT_SECRET_BASIC" || "CLIENT_SECRET_POST" || "AWS_IAM_ID_TOKEN_JWT" || "PRIVATE_KEY_JWT",
  *       privateKeyJwtConfig: { // PrivateKeyJwtConfig
@@ -122,6 +125,17 @@ export interface CreateOauth2CredentialProviderCommandOutput extends CreateOauth
  *               },
  *               routingDomain: "STRING_VALUE",
  *             },
+ *           },
+ *         },
+ *       ],
+ *       certificateConfigurations: [ // CertificateConfigurationList
+ *         { // CertificateConfiguration Union: only one key present
+ *           s3: { // S3CertificateConfiguration
+ *             uri: "STRING_VALUE", // required
+ *             bucketOwnerAccountId: "STRING_VALUE",
+ *           },
+ *           secretsManager: { // SecretsManagerCertificateConfiguration
+ *             secretArn: "STRING_VALUE", // required
  *           },
  *         },
  *       ],
@@ -229,6 +243,9 @@ export interface CreateOauth2CredentialProviderCommandOutput extends CreateOauth
  * //             "STRING_VALUE",
  * //           ],
  * //         },
+ * //         onBehalfOfAuthenticationConfig: { // OnBehalfOfAuthenticationConfig
+ * //           clientAuthenticationMethod: "NO_CLIENT", // required
+ * //         },
  * //       },
  * //       clientAuthenticationMethod: "CLIENT_SECRET_BASIC" || "CLIENT_SECRET_POST" || "AWS_IAM_ID_TOKEN_JWT" || "PRIVATE_KEY_JWT",
  * //       privateEndpoint: { // PrivateEndpoint Union: only one key present
@@ -271,6 +288,17 @@ export interface CreateOauth2CredentialProviderCommandOutput extends CreateOauth
  * //               },
  * //               routingDomain: "STRING_VALUE",
  * //             },
+ * //           },
+ * //         },
+ * //       ],
+ * //       certificateConfigurations: [ // CertificateConfigurationList
+ * //         { // CertificateConfiguration Union: only one key present
+ * //           s3: { // S3CertificateConfiguration
+ * //             uri: "STRING_VALUE", // required
+ * //             bucketOwnerAccountId: "STRING_VALUE",
+ * //           },
+ * //           secretsManager: { // SecretsManagerCertificateConfiguration
+ * //             secretArn: "STRING_VALUE", // required
  * //           },
  * //         },
  * //       ],

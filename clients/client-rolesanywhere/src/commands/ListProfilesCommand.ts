@@ -69,6 +69,14 @@ export interface ListProfilesCommandOutput extends ListProfilesResponse, __Metad
  * //           ],
  * //         },
  * //       ],
+ * //       aliasName: "STRING_VALUE",
+ * //       aliasArn: "STRING_VALUE",
+ * //       tipConfiguration: { // TipConfiguration
+ * //         status: "STRING_VALUE", // required
+ * //         subjectType: "STRING_VALUE",
+ * //         subjectSource: "STRING_VALUE",
+ * //       },
+ * //       previousAliasName: "STRING_VALUE",
  * //     },
  * //   ],
  * // };
@@ -83,6 +91,9 @@ export interface ListProfilesCommandOutput extends ListProfilesResponse, __Metad
  *
  * @throws {@link AccessDeniedException} (client fault)
  *  <p>You do not have sufficient access to perform this action.</p>
+ *
+ * @throws {@link ServiceUnavailableException} (server fault)
+ *  <p>The request has failed due to a temporary failure of the service.</p>
  *
  * @throws {@link ValidationException} (client fault)
  *  <p>Validation exception error.</p>

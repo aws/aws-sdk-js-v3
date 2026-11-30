@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { ModifySelfservicePermissionsRequest, ModifySelfservicePermissionsResult } from "../models/models_0";
+import type { ModifySelfservicePermissionsRequest, ModifySelfservicePermissionsResult } from "../models/models_1";
 import { ModifySelfservicePermissions$ } from "../schemas/schemas_0";
 
 /**
@@ -41,6 +41,8 @@ export interface ModifySelfservicePermissionsCommandOutput extends ModifySelfser
  *     ChangeComputeType: "ENABLED" || "DISABLED",
  *     SwitchRunningMode: "ENABLED" || "DISABLED",
  *     RebuildWorkspace: "ENABLED" || "DISABLED",
+ *     NestedVirtualization: "ENABLED" || "DISABLED",
+ *     EnableEndUserAdvisor: "ENABLED" || "DISABLED",
  *   },
  * };
  * const command = new ModifySelfservicePermissionsCommand(input);

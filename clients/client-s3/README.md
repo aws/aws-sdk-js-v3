@@ -19,9 +19,9 @@ to fetch objects, as long as they are anonymously readable.</p>
 <p>The current version of the Amazon S3 API is <code>2006-03-01</code>.</p>
 <p>Amazon S3 supports the REST API.</p>
 <note>
-<p>Support for SOAP over HTTP is deprecated, but it is still available over HTTPS.
-However, new Amazon S3 features will not be supported for SOAP. We recommend that
-you use either this REST API or the Amazon Web Services SDKs.</p>
+<p>As announced on May 5, 2025, SOAP API support is discontinued. Requests that use the
+SOAP API return an HTTP <code>400 Bad Request</code> error. Use this REST API or the
+Amazon Web Services SDKs instead.</p>
 </note>
 
 ## Installing
@@ -428,6 +428,13 @@ GetBucketCors
 </details>
 <details>
 <summary>
+GetBucketDefaultStorageClass
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/s3/command/GetBucketDefaultStorageClassCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-s3/Interface/GetBucketDefaultStorageClassCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-s3/Interface/GetBucketDefaultStorageClassCommandOutput/)
+</details>
+<details>
+<summary>
 GetBucketEncryption
 </summary>
 
@@ -617,6 +624,13 @@ GetObjectTorrent
 </details>
 <details>
 <summary>
+GetPart
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/s3/command/GetPartCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-s3/Interface/GetPartCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-s3/Interface/GetPartCommandOutput/)
+</details>
+<details>
+<summary>
 GetPublicAccessBlock
 </summary>
 
@@ -754,6 +768,13 @@ PutBucketCors
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/s3/command/PutBucketCorsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-s3/Interface/PutBucketCorsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-s3/Interface/PutBucketCorsCommandOutput/)
+</details>
+<details>
+<summary>
+PutBucketDefaultStorageClass
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/s3/command/PutBucketDefaultStorageClassCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-s3/Interface/PutBucketDefaultStorageClassCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-s3/Interface/PutBucketDefaultStorageClassCommandOutput/)
 </details>
 <details>
 <summary>

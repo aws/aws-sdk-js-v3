@@ -36,6 +36,7 @@ export interface UpdateCrlCommandOutput extends CrlDetailResponse, __MetadataBea
  *   crlId: "STRING_VALUE", // required
  *   name: "STRING_VALUE",
  *   crlData: new Uint8Array(), // e.g. Buffer.from("") or new TextEncoder().encode("")
+ *   aliasName: "STRING_VALUE",
  * };
  * const command = new UpdateCrlCommand(input);
  * const response = await client.send(command);
@@ -49,6 +50,9 @@ export interface UpdateCrlCommandOutput extends CrlDetailResponse, __MetadataBea
  * //     trustAnchorArn: "STRING_VALUE",
  * //     createdAt: new Date("TIMESTAMP"),
  * //     updatedAt: new Date("TIMESTAMP"),
+ * //     aliasName: "STRING_VALUE",
+ * //     aliasArn: "STRING_VALUE",
+ * //     previousAliasName: "STRING_VALUE",
  * //   },
  * // };
  *
@@ -65,6 +69,9 @@ export interface UpdateCrlCommandOutput extends CrlDetailResponse, __MetadataBea
  *
  * @throws {@link ResourceNotFoundException} (client fault)
  *  <p>The resource could not be found.</p>
+ *
+ * @throws {@link ServiceUnavailableException} (server fault)
+ *  <p>The request has failed due to a temporary failure of the service.</p>
  *
  * @throws {@link ValidationException} (client fault)
  *  <p>Validation exception error.</p>

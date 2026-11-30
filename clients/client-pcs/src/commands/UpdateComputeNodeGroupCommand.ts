@@ -33,12 +33,17 @@ export interface UpdateComputeNodeGroupCommandOutput extends UpdateComputeNodeGr
  * const config = {}; // type is PCSClientConfig
  * const client = new PCSClient(config);
  * const input = { // UpdateComputeNodeGroupRequest
+ *   amiId: "STRING_VALUE",
+ *   securityGroupIds: [ // SecurityGroupIdListOrEmpty
+ *     "STRING_VALUE",
+ *   ],
+ *   sshKeyName: "STRING_VALUE",
  *   clusterIdentifier: "STRING_VALUE", // required
  *   computeNodeGroupIdentifier: "STRING_VALUE", // required
- *   amiId: "STRING_VALUE",
  *   subnetIds: [ // StringList
  *     "STRING_VALUE",
  *   ],
+ *   launchTemplateMode: "CUSTOM" || "MANAGED",
  *   customLaunchTemplate: { // CustomLaunchTemplate
  *     id: "STRING_VALUE", // required
  *     version: "STRING_VALUE", // required
@@ -101,12 +106,29 @@ export interface UpdateComputeNodeGroupCommandOutput extends UpdateComputeNodeGr
  *     },
  *     scriptCachingPolicy: "CACHE_ONCE" || "REFRESH_ON_REBOOT",
  *   },
+ *   instanceHealthChecks: { // UpdateInstanceHealthChecksRequest
+ *     healthMonitoring: { // HealthMonitoring
+ *       mode: "NONE" || "STANDARD",
+ *       repairAction: "AUTO" || "REPLACE" || "ISOLATE" || "NONE",
+ *     },
+ *     deepHealthChecks: { // DeepHealthChecks
+ *       onStart: { // DeepHealthCheckOnStart
+ *         profile: "NONE" || "QUICK" || "MEDIUM" || "LONG",
+ *         repairAction: "AUTO" || "REPLACE" || "ISOLATE" || "NONE",
+ *       },
+ *     },
+ *   },
  *   clientToken: "STRING_VALUE",
  * };
  * const command = new UpdateComputeNodeGroupCommand(input);
  * const response = await client.send(command);
  * // { // UpdateComputeNodeGroupResponse
  * //   computeNodeGroup: { // ComputeNodeGroup
+ * //     amiId: "STRING_VALUE",
+ * //     securityGroupIds: [ // SecurityGroupIdList
+ * //       "STRING_VALUE",
+ * //     ],
+ * //     sshKeyName: "STRING_VALUE",
  * //     name: "STRING_VALUE", // required
  * //     id: "STRING_VALUE", // required
  * //     arn: "STRING_VALUE", // required
@@ -114,11 +136,11 @@ export interface UpdateComputeNodeGroupCommandOutput extends UpdateComputeNodeGr
  * //     createdAt: new Date("TIMESTAMP"), // required
  * //     modifiedAt: new Date("TIMESTAMP"), // required
  * //     status: "CREATING" || "ACTIVE" || "UPDATING" || "DELETING" || "CREATE_FAILED" || "DELETE_FAILED" || "UPDATE_FAILED" || "DELETED" || "SUSPENDING" || "SUSPENDED" || "RESUMING", // required
- * //     amiId: "STRING_VALUE",
  * //     subnetIds: [ // SubnetIdList // required
  * //       "STRING_VALUE",
  * //     ],
  * //     purchaseOption: "ONDEMAND" || "SPOT" || "CAPACITY_BLOCK" || "INTERRUPTIBLE_CAPACITY_RESERVATION",
+ * //     launchTemplateMode: "CUSTOM" || "MANAGED",
  * //     customLaunchTemplate: { // CustomLaunchTemplate
  * //       id: "STRING_VALUE", // required
  * //       version: "STRING_VALUE", // required
@@ -184,6 +206,18 @@ export interface UpdateComputeNodeGroupCommandOutput extends UpdateComputeNodeGr
  * //         ],
  * //       },
  * //       scriptCachingPolicy: "CACHE_ONCE" || "REFRESH_ON_REBOOT",
+ * //     },
+ * //     instanceHealthChecks: { // InstanceHealthChecks
+ * //       healthMonitoring: { // HealthMonitoring
+ * //         mode: "NONE" || "STANDARD",
+ * //         repairAction: "AUTO" || "REPLACE" || "ISOLATE" || "NONE",
+ * //       },
+ * //       deepHealthChecks: { // DeepHealthChecks
+ * //         onStart: { // DeepHealthCheckOnStart
+ * //           profile: "NONE" || "QUICK" || "MEDIUM" || "LONG",
+ * //           repairAction: "AUTO" || "REPLACE" || "ISOLATE" || "NONE",
+ * //         },
+ * //       },
  * //     },
  * //     errorInfo: [ // ErrorInfoList
  * //       { // ErrorInfo

@@ -9,6 +9,7 @@ import type {
   DiskImageFormat,
   EbsVolumeType,
   ImageConfigurationStep,
+  ImageScanningType,
   ImageScanStatus,
   ImageSource,
   ImageStatus,
@@ -22,6 +23,7 @@ import type {
   LifecyclePolicyStatus,
   LifecyclePolicyTimeUnit,
   MarketplaceResourceType,
+  MaximumSeverityLabel,
   OnWorkflowFailure,
   Ownership,
   PipelineExecutionStartCondition,
@@ -2172,17 +2174,49 @@ export interface EcrConfiguration {
 }
 
 /**
+ * <p>A condition that sets which findings from an on-demand AMI scan fail the
+ * 			image. Image Builder checks the output AMI's findings against this condition during
+ * 			the test phase.</p>
+ * @public
+ */
+export interface ScanResultCondition {
+  /**
+   * <p>The maximum severity allowed for findings on the output AMI.
+   * 			A finding above this severity fails the image, unless
+   * 			<code>fixAvailable</code> excludes it. Valid values are
+   * 			<code>INFORMATIONAL</code>, <code>LOW</code>, <code>MEDIUM</code>,
+   * 			and <code>HIGH</code>. A <code>CRITICAL</code> finding that counts
+   * 			always fails the image.</p>
+   * @public
+   */
+  maximumSeverityLabel: MaximumSeverityLabel | undefined;
+
+  /**
+   * <p>Specifies whether only findings that have a fix available count toward
+   * 			<code>maximumSeverityLabel</code>. When <code>false</code>, Image Builder counts
+   * 			every finding. The default is <code>true</code>.</p>
+   * @public
+   */
+  fixAvailable?: boolean | undefined;
+}
+
+/**
  * <p>Contains settings for Image Builder image resource and container image scans.</p>
  * @public
  */
 export interface ImageScanningConfiguration {
   /**
    * <p>Specifies whether Amazon Inspector scans for vulnerabilities when you create a new
-   * 			image, and whether Image Builder saves the findings. Amazon Inspector must be enabled in the
-   * 			account. Image tests must also be enabled. For AMI output, Amazon Inspector scans the
-   * 			test instance. For container output, Amazon Inspector scans the container image that
+   * 			image. You must also enable image tests. For AMI output,
+   * 			<code>imageScanningTypes</code> sets whether Amazon Inspector scans the test instance or
+   * 			the output AMI. For container output, Amazon Inspector scans the container image that
    * 			Image Builder pushes to the Amazon ECR repository from your <code>ecrConfiguration</code>
    * 			settings.</p>
+   *          <p>To use container image scans, you must activate Amazon Inspector for Amazon ECR
+   * 			scanning in the account and Amazon Web Services Region where the build runs. Amazon Inspector
+   * 			activation is Regional. The Image Builder
+   * 			<code>ListImageScanFindings</code> operation returns the findings of these
+   * 			scans.</p>
    * @public
    */
   imageScanningEnabled?: boolean | undefined;
@@ -2192,6 +2226,47 @@ export interface ImageScanningConfiguration {
    * @public
    */
   ecrConfiguration?: EcrConfiguration | undefined;
+
+  /**
+   * <p>The type of vulnerability scan that Image Builder runs for AMI output when
+   * 			<code>imageScanningEnabled</code> is <code>true</code>. Specify a single
+   * 			value. If you omit <code>imageScanningTypes</code>, Image Builder uses
+   * 			<code>TEST_INSTANCE_CVE</code>. The scan types work as follows:</p>
+   *          <ul>
+   *             <li>
+   *                <p>With <code>TEST_INSTANCE_CVE</code>, Amazon Inspector scans the test instance
+   * 					during image tests. To use this scan, you must activate Amazon Inspector for Amazon EC2
+   * 					scanning in the account and Amazon Web Services Region where the build runs. The Image Builder
+   * 					<code>ListImageScanFindings</code> operation returns the
+   * 					findings.</p>
+   *             </li>
+   *             <li>
+   *                <p>With <code>ON_DEMAND_AMI_CVE</code>, Amazon Inspector starts an on-demand scan of
+   * 					the output AMI during image tests. To use this scan, you must build from
+   * 					an image recipe, but you do not need to activate Amazon Inspector in your
+   * 					account. The Amazon EC2 <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetImageFindings.html">GetImageFindings</a>
+   * 					operation returns the findings.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  imageScanningTypes?: ImageScanningType[] | undefined;
+
+  /**
+   * <p>The condition that the output AMI's scan results must meet for the image
+   * 			to pass. You can set <code>scanResultCondition</code> only when
+   * 			<code>imageScanningTypes</code> is <code>ON_DEMAND_AMI_CVE</code>. If you
+   * 			omit it, Image Builder starts the scan but does not wait for it or use its results
+   * 			to pass or fail the image.</p>
+   *          <p>When you set <code>scanResultCondition</code>, the test phase waits for
+   * 			the scan to finish. Then Image Builder checks the findings against the condition.
+   * 			By default, Image Builder counts only findings that have a fix available. To count
+   * 			every finding, set <code>fixAvailable</code> to <code>false</code>. If a counted
+   * 			finding exceeds <code>maximumSeverityLabel</code>, Image Builder fails the image in
+   * 			the test phase and does not distribute the AMI.</p>
+   * @public
+   */
+  scanResultCondition?: ScanResultCondition | undefined;
 }
 
 /**
@@ -2359,10 +2434,8 @@ export interface CreateImageRequest {
   clientToken?: string | undefined;
 
   /**
-   * <p>Settings for vulnerability scans that Amazon Inspector runs during image
-   * 			creation. For AMI output, Amazon Inspector scans the test instance. For container
-   * 			output, Amazon Inspector scans the container image that Image Builder pushes to the Amazon ECR
-   * 			repository specified in <code>ecrConfiguration</code>.</p>
+   * <p>The settings that determine whether and how Amazon Inspector scans the image
+   * 			for vulnerabilities.</p>
    * @public
    */
   imageScanningConfiguration?: ImageScanningConfiguration | undefined;
@@ -2626,16 +2699,19 @@ export interface CreateImagePipelineRequest {
   clientToken?: string | undefined;
 
   /**
-   * <p>Contains settings for vulnerability scans that Amazon Inspector runs against the test instance
-   * 			during image creation.</p>
+   * <p>The settings that determine whether and how Amazon Inspector scans the images that
+   * 			this pipeline creates.</p>
    * @public
    */
   imageScanningConfiguration?: ImageScanningConfiguration | undefined;
 
   /**
    * <p>The array of workflow configuration objects for builds that this pipeline
-   * 			starts. You must also specify <code>executionRole</code> when you provide
-   * 			workflows.</p>
+   * 			starts. If you specify workflows, they replace the default workflows that
+   * 			Image Builder otherwise runs for the pipeline's builds. For example, if your
+   * 			list doesn't include a test workflow, the pipeline's builds
+   * 			don't run one. You must also specify <code>executionRole</code> when
+   * 			you provide workflows.</p>
    * @public
    */
   workflows?: WorkflowConfiguration[] | undefined;
@@ -4224,12 +4300,22 @@ export interface DistributionConfigurationSummary {
 export interface Filter {
   /**
    * <p>The name of the filter. Filter names are case-sensitive.</p>
+   *          <p>The <code>name</code> filter matches the name that you gave the resource
+   * 			when you created it, exactly as you entered it. It doesn't match the name
+   * 			segment of the resource ARN, which Image Builder converts to lowercase with hyphens
+   * 			in place of spaces and underscores. For example, a resource named <code>My Image</code> has
+   * 			an ARN that contains <code>my-image</code> – filter on
+   * 			<code>My Image</code> to find it.</p>
    * @public
    */
   name?: string | undefined;
 
   /**
    * <p>The filter values. Filter values are case-sensitive.</p>
+   *          <p>The <code>name</code> filter can use a wildcard: <code>web*</code> matches names that
+   * 			begin with <code>web</code>, and <code>*web*</code> matches names that contain
+   * 			<code>web</code>. The wildcard isn't supported in other positions or in other
+   * 			filters.</p>
    * @public
    */
   values?: string[] | undefined;
@@ -4928,10 +5014,8 @@ export interface Image {
   scanState?: ImageScanState | undefined;
 
   /**
-   * <p>Settings for the vulnerability scans that Amazon Inspector runs for this
-   * 			image. For AMI output, Amazon Inspector scans the test instance during image creation.
-   * 			For container output, Amazon Inspector scans the container image in its Amazon ECR
-   * 			repository.</p>
+   * <p>The settings that determine whether and how Amazon Inspector scans this
+   * 			image.</p>
    * @public
    */
   imageScanningConfiguration?: ImageScanningConfiguration | undefined;
@@ -5134,8 +5218,8 @@ export interface ImagePipeline {
   tags?: Record<string, string> | undefined;
 
   /**
-   * <p>Contains settings for vulnerability scans that Amazon Inspector runs against the test instance
-   * 			during image creation.</p>
+   * <p>The settings that determine whether and how Amazon Inspector scans the images that
+   * 			the pipeline creates.</p>
    * @public
    */
   imageScanningConfiguration?: ImageScanningConfiguration | undefined;
@@ -6484,12 +6568,16 @@ export interface ListComponentBuildVersionsRequest {
    * 			must specify an exact version, without a build number suffix. If you
    * 			don't specify an ARN, Image Builder returns build versions for the components
    * 			that your account owns.</p>
+   *          <p>If the ARN that you specify doesn't exist, Image Builder returns an empty list
+   * 			rather than a <code>ResourceNotFoundException</code> error.</p>
    * @public
    */
   componentVersionArn?: string | undefined;
 
   /**
-   * <p>The maximum number of items to return in a single request.</p>
+   * <p>The maximum number of items to return in a single request. If you don't specify
+   * 	a value, Image Builder returns up to 25 items. The largest page size that you can request is 100 items.
+   * 	A page can contain fewer items than the maximum, with a <code>nextToken</code> to continue paging.</p>
    * @public
    */
   maxResults?: number | undefined;
@@ -6602,7 +6690,9 @@ export interface ListComponentsRequest {
   byName?: boolean | undefined;
 
   /**
-   * <p>The maximum number of items to return in a single request.</p>
+   * <p>The maximum number of items to return in a single request. If you don't specify
+   * 	a value, Image Builder returns up to 25 items. The largest page size that you can request is 100 items.
+   * 	A page can contain fewer items than the maximum, with a <code>nextToken</code> to continue paging.</p>
    * @public
    */
   maxResults?: number | undefined;
@@ -6686,7 +6776,9 @@ export interface ListContainerRecipesRequest {
   filters?: Filter[] | undefined;
 
   /**
-   * <p>The maximum number of items to return in a single request.</p>
+   * <p>The maximum number of items to return in a single request. If you don't specify
+   * 	a value, Image Builder returns up to 25 items. The largest page size that you can request is 100 items.
+   * 	A page can contain fewer items than the maximum, with a <code>nextToken</code> to continue paging.</p>
    * @public
    */
   maxResults?: number | undefined;
@@ -6735,7 +6827,9 @@ export interface ListDistributionConfigurationsRequest {
   filters?: Filter[] | undefined;
 
   /**
-   * <p>The maximum number of items to return in a single request.</p>
+   * <p>The maximum number of items to return in a single request. If you don't specify
+   * 	a value, Image Builder returns up to 25 items. The largest page size that you can request is 100 items.
+   * 	A page can contain fewer items than the maximum, with a <code>nextToken</code> to continue paging.</p>
    * @public
    */
   maxResults?: number | undefined;
@@ -6783,6 +6877,8 @@ export interface ListImageBuildVersionsRequest {
    * 			(<code><major>.<minor>.<patch></code>) - wildcards aren't allowed.
    * 			This parameter is optional. If you don't specify it, Image Builder returns build
    * 			versions for all of the images in your account.</p>
+   *          <p>If the ARN that you specify doesn't exist, Image Builder returns an empty list
+   * 			rather than a <code>ResourceNotFoundException</code> error.</p>
    * @public
    */
   imageVersionArn?: string | undefined;
@@ -6821,7 +6917,9 @@ export interface ListImageBuildVersionsRequest {
   filters?: Filter[] | undefined;
 
   /**
-   * <p>The maximum number of items to return in a single request.</p>
+   * <p>The maximum number of items to return in a single request. If you don't specify
+   * 	a value, Image Builder returns up to 25 items. The largest page size that you can request is 100 items.
+   * 	A page can contain fewer items than the maximum, with a <code>nextToken</code> to continue paging.</p>
    * @public
    */
   maxResults?: number | undefined;
@@ -6997,7 +7095,9 @@ export interface ListImagePackagesRequest {
   imageBuildVersionArn: string | undefined;
 
   /**
-   * <p>The maximum number of items to return in a single request.</p>
+   * <p>The maximum number of items to return in a single request. If you don't specify
+   * 	a value, Image Builder returns up to 25 items. The largest page size that you can request is 100 items.
+   * 	A page can contain fewer items than the maximum, with a <code>nextToken</code> to continue paging.</p>
    * @public
    */
   maxResults?: number | undefined;
@@ -7064,6 +7164,8 @@ export interface ListImagePipelineImagesRequest {
   /**
    * <p>The Amazon Resource Name (ARN) of the image pipeline whose images you want to
    * 			view.</p>
+   *          <p>If the ARN that you specify doesn't exist, Image Builder returns an empty list
+   * 			rather than a <code>ResourceNotFoundException</code> error.</p>
    * @public
    */
   imagePipelineArn: string | undefined;
@@ -7087,7 +7189,9 @@ export interface ListImagePipelineImagesRequest {
   filters?: Filter[] | undefined;
 
   /**
-   * <p>The maximum number of items to return in a single request.</p>
+   * <p>The maximum number of items to return in a single request. If you don't specify
+   * 	a value, Image Builder returns up to 25 items. The largest page size that you can request is 100 items.
+   * 	A page can contain fewer items than the maximum, with a <code>nextToken</code> to continue paging.</p>
    * @public
    */
   maxResults?: number | undefined;
@@ -7168,7 +7272,9 @@ export interface ListImagePipelinesRequest {
   filters?: Filter[] | undefined;
 
   /**
-   * <p>The maximum number of items to return in a single request.</p>
+   * <p>The maximum number of items to return in a single request. If you don't specify
+   * 	a value, Image Builder returns up to 25 items. The largest page size that you can request is 100 items.
+   * 	A page can contain fewer items than the maximum, with a <code>nextToken</code> to continue paging.</p>
    * @public
    */
   maxResults?: number | undefined;
@@ -7242,7 +7348,9 @@ export interface ListImageRecipesRequest {
   filters?: Filter[] | undefined;
 
   /**
-   * <p>The maximum number of items to return in a single request.</p>
+   * <p>The maximum number of items to return in a single request. If you don't specify
+   * 	a value, Image Builder returns up to 25 items. The largest page size that you can request is 100 items.
+   * 	A page can contain fewer items than the maximum, with a <code>nextToken</code> to continue paging.</p>
    * @public
    */
   maxResults?: number | undefined;
@@ -7383,7 +7491,9 @@ export interface ListImagesRequest {
   byName?: boolean | undefined;
 
   /**
-   * <p>The maximum number of items to return in a single request.</p>
+   * <p>The maximum number of items to return in a single request. If you don't specify
+   * 	a value, Image Builder returns up to 25 items. The largest page size that you can request is 100 items.
+   * 	A page can contain fewer items than the maximum, with a <code>nextToken</code> to continue paging.</p>
    * @public
    */
   maxResults?: number | undefined;
@@ -7797,7 +7907,9 @@ export interface ListImageScanFindingsRequest {
   filters?: ImageScanFindingsFilter[] | undefined;
 
   /**
-   * <p>The maximum number of items to return in a single request.</p>
+   * <p>The maximum number of items to return in a single request. If you don't specify
+   * 	a value, Image Builder returns up to 25 items. The largest page size that you can request is 100 items.
+   * 	A page can contain fewer items than the maximum, with a <code>nextToken</code> to continue paging.</p>
    * @public
    */
   maxResults?: number | undefined;
@@ -8144,7 +8256,9 @@ export interface ListInfrastructureConfigurationsRequest {
   filters?: Filter[] | undefined;
 
   /**
-   * <p>The maximum number of items to return in a single request.</p>
+   * <p>The maximum number of items to return in a single request. If you don't specify
+   * 	a value, Image Builder returns up to 25 items. The largest page size that you can request is 100 items.
+   * 	A page can contain fewer items than the maximum, with a <code>nextToken</code> to continue paging.</p>
    * @public
    */
   maxResults?: number | undefined;
@@ -8275,7 +8389,9 @@ export interface ListLifecycleExecutionResourcesRequest {
   parentResourceId?: string | undefined;
 
   /**
-   * <p>The maximum number of items to return in a single request.</p>
+   * <p>The maximum number of items to return in a single request. If you don't specify
+   * 	a value, Image Builder returns up to 25 items. The largest page size that you can request is 100 items.
+   * 	A page can contain fewer items than the maximum, with a <code>nextToken</code> to continue paging.</p>
    * @public
    */
   maxResults?: number | undefined;
@@ -8456,7 +8572,9 @@ export interface ListLifecycleExecutionResourcesResponse {
  */
 export interface ListLifecycleExecutionsRequest {
   /**
-   * <p>The maximum number of items to return in a single request.</p>
+   * <p>The maximum number of items to return in a single request. If you don't specify
+   * 	a value, Image Builder returns up to 25 items. The largest page size that you can request is 100 items.
+   * 	A page can contain fewer items than the maximum, with a <code>nextToken</code> to continue paging.</p>
    * @public
    */
   maxResults?: number | undefined;
@@ -8511,7 +8629,9 @@ export interface ListLifecyclePoliciesRequest {
   filters?: Filter[] | undefined;
 
   /**
-   * <p>The maximum number of items to return in a single request.</p>
+   * <p>The maximum number of items to return in a single request. If you don't specify
+   * 	a value, Image Builder returns up to 25 items. The largest page size that you can request is 100 items.
+   * 	A page can contain fewer items than the maximum, with a <code>nextToken</code> to continue paging.</p>
    * @public
    */
   maxResults?: number | undefined;
@@ -8639,7 +8759,9 @@ export interface ListTagsForResourceResponse {
  */
 export interface ListWaitingWorkflowStepsRequest {
   /**
-   * <p>The maximum number of items to return in a single request.</p>
+   * <p>The maximum number of items to return in a single request. If you don't specify
+   * 	a value, Image Builder returns up to 25 items. The largest page size that you can request is 100 items.
+   * 	A page can contain fewer items than the maximum, with a <code>nextToken</code> to continue paging.</p>
    * @public
    */
   maxResults?: number | undefined;
@@ -8739,7 +8861,9 @@ export interface ListWorkflowBuildVersionsRequest {
   workflowVersionArn?: string | undefined;
 
   /**
-   * <p>The maximum number of items to return in a single request.</p>
+   * <p>The maximum number of items to return in a single request. If you don't specify
+   * 	a value, Image Builder returns up to 25 items. The largest page size that you can request is 100 items.
+   * 	A page can contain fewer items than the maximum, with a <code>nextToken</code> to continue paging.</p>
    * @public
    */
   maxResults?: number | undefined;
@@ -8843,7 +8967,9 @@ export interface ListWorkflowBuildVersionsResponse {
  */
 export interface ListWorkflowExecutionsRequest {
   /**
-   * <p>The maximum number of items to return in a single request.</p>
+   * <p>The maximum number of items to return in a single request. If you don't specify
+   * 	a value, Image Builder returns up to 25 items. The largest page size that you can request is 100 items.
+   * 	A page can contain fewer items than the maximum, with a <code>nextToken</code> to continue paging.</p>
    * @public
    */
   maxResults?: number | undefined;
@@ -9028,7 +9154,9 @@ export interface ListWorkflowsRequest {
   byName?: boolean | undefined;
 
   /**
-   * <p>The maximum number of items to return in a single request.</p>
+   * <p>The maximum number of items to return in a single request. If you don't specify
+   * 	a value, Image Builder returns up to 25 items. The largest page size that you can request is 100 items.
+   * 	A page can contain fewer items than the maximum, with a <code>nextToken</code> to continue paging.</p>
    * @public
    */
   maxResults?: number | undefined;
@@ -9113,7 +9241,9 @@ export interface ListWorkflowsResponse {
  */
 export interface ListWorkflowStepExecutionsRequest {
   /**
-   * <p>The maximum number of items to return in a single request.</p>
+   * <p>The maximum number of items to return in a single request. If you don't specify
+   * 	a value, Image Builder returns up to 25 items. The largest page size that you can request is 100 items.
+   * 	A page can contain fewer items than the maximum, with a <code>nextToken</code> to continue paging.</p>
    * @public
    */
   maxResults?: number | undefined;
@@ -9935,16 +10065,19 @@ export interface UpdateImagePipelineRequest {
   clientToken?: string | undefined;
 
   /**
-   * <p>Contains settings for vulnerability scans that Amazon Inspector runs against the test instance
-   * 			during image creation.</p>
+   * <p>The updated settings that determine whether and how Amazon Inspector scans the
+   * 			images that this pipeline creates.</p>
    * @public
    */
   imageScanningConfiguration?: ImageScanningConfiguration | undefined;
 
   /**
    * <p>The array of workflow configuration objects for builds that this pipeline
-   * 			starts. You must also specify <code>executionRole</code> when you provide
-   * 			workflows.</p>
+   * 			starts. If you specify workflows, they replace the default workflows that
+   * 			Image Builder otherwise runs for the pipeline's builds. For example, if your
+   * 			list doesn't include a test workflow, the pipeline's builds
+   * 			don't run one. You must also specify <code>executionRole</code> when
+   * 			you provide workflows.</p>
    * @public
    */
   workflows?: WorkflowConfiguration[] | undefined;

@@ -44,7 +44,7 @@ export interface ListTaxRegistrationsCommandOutput extends ListTaxRegistrationsR
  * //       accountId: "STRING_VALUE",
  * //       taxRegistration: { // TaxRegistrationWithJurisdiction
  * //         registrationId: "STRING_VALUE", // required
- * //         registrationType: "VAT" || "GST" || "CPF" || "CNPJ" || "SST" || "TIN" || "NRIC" || "PAN" || "NIP", // required
+ * //         registrationType: "VAT" || "GST" || "CPF" || "CNPJ" || "SST" || "TIN" || "NRIC" || "PAN" || "NIP" || "CUIT" || "CDI" || "RUT" || "NIE" || "CI", // required
  * //         legalName: "STRING_VALUE", // required
  * //         status: "Verified" || "Pending" || "Deleted" || "Rejected", // required
  * //         sector: "Business" || "Individual" || "Government",
@@ -134,6 +134,7 @@ export interface ListTaxRegistrationsCommandOutput extends ListTaxRegistrationsR
  * //             electronicTransactionCodeNumber: "STRING_VALUE",
  * //             paymentVoucherNumber: "STRING_VALUE",
  * //             paymentVoucherNumberDate: "STRING_VALUE",
+ * //             vatCreditMethod: true || false,
  * //           },
  * //           egyptAdditionalInfo: { // EgyptAdditionalInfo
  * //             uniqueIdentificationNumber: "STRING_VALUE",
@@ -173,6 +174,30 @@ export interface ListTaxRegistrationsCommandOutput extends ListTaxRegistrationsR
  * //             taxRegimeFullName: "STRING_VALUE",
  * //             cfdiUsageCode: "STRING_VALUE",
  * //           },
+ * //           colombiaAdditionalInfo: { // ColombiaAdditionalInfo
+ * //             responsibilityCodes: [ // ColombiaResponsabilidadesList
+ * //               "STRING_VALUE",
+ * //             ],
+ * //             taxpayerTypeCode: "STRING_VALUE",
+ * //             issueDate: "STRING_VALUE",
+ * //           },
+ * //           unitedArabEmiratesAdditionalInfo: { // UnitedArabEmiratesAdditionalInfo
+ * //             taxRegistrationNumberType: "VATTaxRegistrationNumber" || "LocalTaxRegistrationNumber",
+ * //             peppolId: "STRING_VALUE",
+ * //             tradeLicenseNumber: "STRING_VALUE",
+ * //             emiratesId: "STRING_VALUE",
+ * //           },
+ * //           norwayAdditionalInfo: { // NorwayAdditionalInfo
+ * //             taxRegistrationNumberType: "TaxRegistrationNumber" || "LocalRegistrationNumber",
+ * //             peppolId: "STRING_VALUE",
+ * //           },
+ * //           newZealandAdditionalInfo: { // NewZealandAdditionalInfo
+ * //             peppolId: "STRING_VALUE",
+ * //           },
+ * //         },
+ * //         statusReason: { // TaxRegistrationStatusReason
+ * //           code: "STRING_VALUE",
+ * //           message: "STRING_VALUE",
  * //         },
  * //         jurisdiction: { // Jurisdiction
  * //           stateOrRegion: "STRING_VALUE",

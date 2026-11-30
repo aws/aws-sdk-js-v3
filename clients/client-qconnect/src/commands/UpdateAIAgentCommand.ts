@@ -245,6 +245,30 @@ export interface UpdateAIAgentCommandOutput extends UpdateAIAgentResponse, __Met
  *           },
  *         },
  *       ],
+ *       contextConfiguration: { // ContextConfiguration
+ *         entries: [ // ContextConfigurationList // required
+ *           { // ContextConfigurationEntry
+ *             destinationConfiguration: { // DestinationConfiguration
+ *               destinationType: "STRING_VALUE", // required
+ *               destination: { // DestinationTypeConfiguration Union: only one key present
+ *                 contextData: { // ContextDataDestinationConfiguration
+ *                   key: "STRING_VALUE", // required
+ *                 },
+ *               },
+ *             },
+ *             dataConfiguration: { // DataConfiguration
+ *               contextFulfillmentTiming: "STRING_VALUE", // required
+ *               contextFulfillmentConfiguration: { // ContextFulfillmentConfiguration Union: only one key present
+ *                 dataRequestFulfillmentConfiguration: { // DataRequestFulfillmentConfiguration
+ *                   dataRequestType: "STRING_VALUE", // required
+ *                   maxSingleContextCharacters: Number("int"),
+ *                 },
+ *               },
+ *             },
+ *           },
+ *         ],
+ *         maxMergedContextCharacters: Number("int"),
+ *       },
  *       multiAgentConfigurations: [ // MultiAgentConfigurationList
  *         { // MultiAgentConfiguration Union: only one key present
  *           delegateAgentConfiguration: { // DelegateAgentConfiguration
@@ -515,6 +539,30 @@ export interface UpdateAIAgentCommandOutput extends UpdateAIAgentResponse, __Met
  * //             },
  * //           },
  * //         ],
+ * //         contextConfiguration: { // ContextConfiguration
+ * //           entries: [ // ContextConfigurationList // required
+ * //             { // ContextConfigurationEntry
+ * //               destinationConfiguration: { // DestinationConfiguration
+ * //                 destinationType: "STRING_VALUE", // required
+ * //                 destination: { // DestinationTypeConfiguration Union: only one key present
+ * //                   contextData: { // ContextDataDestinationConfiguration
+ * //                     key: "STRING_VALUE", // required
+ * //                   },
+ * //                 },
+ * //               },
+ * //               dataConfiguration: { // DataConfiguration
+ * //                 contextFulfillmentTiming: "STRING_VALUE", // required
+ * //                 contextFulfillmentConfiguration: { // ContextFulfillmentConfiguration Union: only one key present
+ * //                   dataRequestFulfillmentConfiguration: { // DataRequestFulfillmentConfiguration
+ * //                     dataRequestType: "STRING_VALUE", // required
+ * //                     maxSingleContextCharacters: Number("int"),
+ * //                   },
+ * //                 },
+ * //               },
+ * //             },
+ * //           ],
+ * //           maxMergedContextCharacters: Number("int"),
+ * //         },
  * //         multiAgentConfigurations: [ // MultiAgentConfigurationList
  * //           { // MultiAgentConfiguration Union: only one key present
  * //             delegateAgentConfiguration: { // DelegateAgentConfiguration
@@ -566,6 +614,8 @@ export interface UpdateAIAgentCommandOutput extends UpdateAIAgentResponse, __Met
  * //       },
  * //     },
  * //     modifiedTime: new Date("TIMESTAMP"),
+ * //     lastModifiedTime: new Date("TIMESTAMP"),
+ * //     lastModifiedRegion: "STRING_VALUE",
  * //     description: "STRING_VALUE",
  * //     visibilityStatus: "STRING_VALUE", // required
  * //     tags: { // Tags

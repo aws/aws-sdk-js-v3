@@ -1,13 +1,26 @@
 const _A = "Amount";
+const _ABPO = "AwsBillingPaymentOptions";
+const _ABPT = "AwsBillingPaymentToken";
 const _ABTEC = "ABTestEvaluationConfig";
 const _ABTR = "ABTestResults";
 const _ABTS = "ABTestSummary";
 const _ABTSL = "ABTestSummaryList";
+const _ABXPI = "AwsBillingX402PaymentInput";
+const _ABXPO = "AwsBillingX402PaymentOutput";
 const _ACD = "AgentCardDefinition";
+const _ACRI = "AgentCoreRuntimeInvocation";
+const _ACRID = "AgentCoreRuntimeInvocationDetails";
 const _AD = "A2aDescriptor";
 const _ADE = "AccessDeniedException";
+const _AIC = "AgentInvocationConfig";
+const _AID = "AgentInvocationDetails";
+const _AIS = "AgentInsightSummary";
+const _AISL = "AgentInsightSummaryList";
 const _AKT = "ApiKeyType";
 const _AL = "AvailableLimits";
+const _API = "AuthorizePaymentIntent";
+const _APIR = "AuthorizePaymentIntentRequest";
+const _APIRu = "AuthorizePaymentIntentResponse";
 const _AS = "ActorSummary";
 const _ASD = "AgentSkillsDescriptor";
 const _ASL = "ActorSummaryList";
@@ -22,6 +35,7 @@ const _Ac = "Accept";
 const _B = "Body";
 const _BA = "BasicAuth";
 const _BAR = "BrowserActionResult";
+const _BAU = "BuyerApprovalUrl";
 const _BAr = "BrowserAction";
 const _BCMR = "BatchCreateMemoryRecords";
 const _BCMRI = "BatchCreateMemoryRecordsInput";
@@ -33,6 +47,7 @@ const _BE = "BrowserExtension";
 const _BEP = "BrowserEnterprisePolicy";
 const _BEPr = "BrowserEnterprisePolicies";
 const _BES = "BatchEvaluationSummary";
+const _BESC = "BatchEvaluationSourceConfig";
 const _BESL = "BatchEvaluationSummaryList";
 const _BETC = "BatchEvaluationTraceConfig";
 const _BEr = "BrowserExtensions";
@@ -45,11 +60,14 @@ const _BUMR = "BatchUpdateMemoryRecords";
 const _BUMRI = "BatchUpdateMemoryRecordsInput";
 const _BUMRO = "BatchUpdateMemoryRecordsOutput";
 const _Br = "Branch";
-const _C = "Certificate";
+const _C = "Capture";
 const _CABT = "CreateABTest";
 const _CABTR = "CreateABTestRequest";
 const _CABTRr = "CreateABTestResponse";
 const _CB = "ContentBlock";
+const _CBAU = "CreateBuyerApprovalUrl";
+const _CBAUR = "CreateBuyerApprovalUrlRequest";
+const _CBAURr = "CreateBuyerApprovalUrlResponse";
 const _CBL = "ContentBlockList";
 const _CBR = "ConfigurationBundleRef";
 const _CBTE = "ConfigurationBundleToolEntry";
@@ -59,6 +77,8 @@ const _CCTRI = "CoinbaseCdpTokenRequestInput";
 const _CCTRO = "CoinbaseCdpTokenResponseOutput";
 const _CD = "CustomDescriptor";
 const _CDE = "ContentDeltaEvent";
+const _CDI = "CustomDataIdentifier";
+const _CDIL = "CustomDataIdentifierList";
 const _CE = "ConflictException";
 const _CEI = "CreateEventInput";
 const _CEO = "CreateEventOutput";
@@ -68,10 +88,20 @@ const _CIR = "CodeInterpreterResult";
 const _CISO = "CodeInterpreterStreamOutput";
 const _CISS = "CodeInterpreterSessionSummary";
 const _CISSo = "CodeInterpreterSessionSummaries";
-const _CL = "CertificateLocation";
-const _CPI = "CreatePaymentInstrument";
-const _CPIR = "CreatePaymentInstrumentRequest";
-const _CPIRr = "CreatePaymentInstrumentResponse";
+const _CL = "CaptureList";
+const _CLe = "CertificateLocation";
+const _CPI = "CancelPaymentIntent";
+const _CPIR = "CancelPaymentIntentRequest";
+const _CPIRa = "CancelPaymentIntentResponse";
+const _CPIRap = "CapturePaymentIntentRequest";
+const _CPIRapt = "CapturePaymentIntentResponse";
+const _CPIRr = "CreatePaymentInstrumentRequest";
+const _CPIRre = "CreatePaymentInstrumentResponse";
+const _CPIRrea = "CreatePaymentIntentRequest";
+const _CPIRreat = "CreatePaymentIntentResponse";
+const _CPIa = "CapturePaymentIntent";
+const _CPIr = "CreatePaymentInstrument";
+const _CPIre = "CreatePaymentIntent";
 const _CPS = "CreatePaymentSession";
 const _CPSR = "CreatePaymentSessionRequest";
 const _CPSRr = "CreatePaymentSessionResponse";
@@ -90,11 +120,13 @@ const _CWLF = "CloudWatchLogsFilter";
 const _CWLFL = "CloudWatchLogsFilterList";
 const _CWLR = "CloudWatchLogsRule";
 const _CWLS = "CloudWatchLogsSource";
+const _CWLSC = "CloudWatchLogsSourceConfig";
 const _CWLTC = "CloudWatchLogsTraceConfig";
 const _CWOC = "CloudWatchOutputConfig";
 const _CXPI = "CryptoX402PaymentInput";
 const _CXPO = "CryptoX402PaymentOutput";
-const _Ce = "Certificates";
+const _Ce = "Certificate";
+const _Cer = "Certificates";
 const _Co = "Conversational";
 const _Con = "Content";
 const _Cont = "Context";
@@ -108,10 +140,20 @@ const _DBERe = "DeleteBatchEvaluationResponse";
 const _DCPS = "DeleteCapacityProviderSession";
 const _DCPSR = "DeleteCapacityProviderSessionRequest";
 const _DCPSRe = "DeleteCapacityProviderSessionResponse";
+const _DD = "DatasetDetails";
+const _DDG = "DeleteDatasetGeneration";
+const _DDGR = "DeleteDatasetGenerationRequest";
+const _DDGRe = "DeleteDatasetGenerationResponse";
 const _DE = "DeleteEvent";
+const _DEC = "DatasetExecutionConfig";
+const _DED = "DatasetExecutionDetails";
 const _DEI = "DeleteEventInput";
 const _DEO = "DeleteEventOutput";
+const _DF = "DomainFilter";
+const _DGS = "DatasetGenerationSummary";
+const _DGSL = "DatasetGenerationSummaryList";
 const _DIE = "DuplicateIdException";
+const _DJ = "DpopJwk";
 const _DMR = "DeleteMemoryRecord";
 const _DMRI = "DeleteMemoryRecordInput";
 const _DMRO = "DeleteMemoryRecordOutput";
@@ -124,6 +166,7 @@ const _DPSRe = "DeletePaymentSessionResponse";
 const _DR = "DeleteRecommendation";
 const _DRR = "DeleteRecommendationRequest";
 const _DRRe = "DeleteRecommendationResponse";
+const _DS = "DatasetSource";
 const _DSC = "DataSourceConfig";
 const _De = "Descriptors";
 const _E = "Email";
@@ -134,6 +177,8 @@ const _ECv = "EvaluationContent";
 const _ECx = "ExtractionConfig";
 const _EE = "EvaluationExplanation";
 const _EET = "EvaluationExpectedTrajectory";
+const _EF = "EvaluatorFilter";
+const _EFL = "EvaluatorFilterList";
 const _EI = "EvaluationInput";
 const _EJ = "ExtractionJob";
 const _EJFI = "ExtractionJobFilterInput";
@@ -183,6 +228,11 @@ const _GABTRe = "GetABTestResponse";
 const _GAC = "GetAgentCard";
 const _GACR = "GetAgentCardRequest";
 const _GACRe = "GetAgentCardResponse";
+const _GAF = "GenerationAttributeFilter";
+const _GAFL = "GenerationAttributeFilterList";
+const _GAI = "GetAgentInsight";
+const _GAIR = "GetAgentInsightRequest";
+const _GAIRe = "GetAgentInsightResponse";
 const _GBE = "GetBatchEvaluation";
 const _GBER = "GetBatchEvaluationRequest";
 const _GBERe = "GetBatchEvaluationResponse";
@@ -192,10 +242,19 @@ const _GBSRe = "GetBrowserSessionResponse";
 const _GCIS = "GetCodeInterpreterSession";
 const _GCISR = "GetCodeInterpreterSessionRequest";
 const _GCISRe = "GetCodeInterpreterSessionResponse";
+const _GDG = "GetDatasetGeneration";
+const _GDGR = "GetDatasetGenerationRequest";
+const _GDGRe = "GetDatasetGenerationResponse";
 const _GE = "GetEvent";
+const _GED = "GenerationErrorDetail";
+const _GEDL = "GenerationErrorDetailsList";
 const _GEI = "GetEventInput";
 const _GEO = "GetEventOutput";
 const _GF = "GatewayFilter";
+const _GFV = "GenerationFilterValue";
+const _GFe = "GenerationFilters";
+const _GI = "GenerationIdentifiers";
+const _GIC = "GenerationIdentifierCounts";
 const _GMR = "GetMemoryRecord";
 const _GMRI = "GetMemoryRecordInput";
 const _GMRO = "GetMemoryRecordOutput";
@@ -205,10 +264,13 @@ const _GPIBR = "GetPaymentInstrumentBalanceRequest";
 const _GPIBRe = "GetPaymentInstrumentBalanceResponse";
 const _GPIR = "GetPaymentInstrumentRequest";
 const _GPIRe = "GetPaymentInstrumentResponse";
+const _GPIRet = "GetPaymentIntentRequest";
+const _GPIReta = "GetPaymentIntentResponse";
+const _GPIe = "GetPaymentIntent";
 const _GPS = "GetPaymentSession";
 const _GPSR = "GetPaymentSessionRequest";
 const _GPSRe = "GetPaymentSessionResponse";
-const _GR = "GetRecommendation";
+const _GR = "GenerationResults";
 const _GRAK = "GetResourceApiKey";
 const _GRAKR = "GetResourceApiKeyRequest";
 const _GRAKRe = "GetResourceApiKeyResponse";
@@ -220,6 +282,13 @@ const _GRPTR = "GetResourcePaymentTokenRequest";
 const _GRPTRe = "GetResourcePaymentTokenResponse";
 const _GRR = "GetRecommendationRequest";
 const _GRRe = "GetRecommendationResponse";
+const _GRe = "GetRecommendation";
+const _GS = "GenerationSelection";
+const _GSC = "GenerationSamplingConfig";
+const _GSR = "GenerationSelectionRecord";
+const _GSRe = "GenerationSourceRecord";
+const _GSe = "GenerationSource";
+const _GTC = "GroundTruthConfig";
 const _GTS = "GroundTruthSource";
 const _GTT = "GroundTruthTurn";
 const _GTTI = "GroundTruthTurnInput";
@@ -263,6 +332,7 @@ const _HOAMC = "HarnessOpenAiModelConfig";
 const _HRCB = "HarnessReasoningContentBlock";
 const _HRCBD = "HarnessReasoningContentBlockDelta";
 const _HRMC = "HarnessRemoteMcpConfig";
+const _HRMOA = "HarnessRemoteMcpOutboundAuth";
 const _HRMU = "HarnessRemoteMcpUrl";
 const _HRTB = "HarnessReasoningTextBlock";
 const _HS = "HarnessSkills";
@@ -305,6 +375,7 @@ const _ICBL = "InputContentBlockList";
 const _ICI = "InvokeCodeInterpreter";
 const _ICIR = "InvokeCodeInterpreterRequest";
 const _ICIRn = "InvokeCodeInterpreterResponse";
+const _ICP = "IamCredentialProvider";
 const _ID = "InsightDescription";
 const _IDI = "IngestDataInput";
 const _IDO = "IngestDataOutput";
@@ -320,6 +391,9 @@ const _IIE = "InvalidInputException";
 const _IL = "InsightList";
 const _IMC = "InlineMemoryContent";
 const _IN = "InsightName";
+const _IPI = "InitiatePaymentIntent";
+const _IPIR = "InitiatePaymentIntentRequest";
+const _IPIRn = "InitiatePaymentIntentResponse";
 const _IPL = "IngestPayloadList";
 const _IPT = "IngestPayloadType";
 const _IR = "InsightResult";
@@ -328,6 +402,9 @@ const _IRCL = "InsightRootCauseList";
 const _IRL = "InsightResultList";
 const _ISE = "InternalServerException";
 const _ISSL = "InsightSampleSessionList";
+const _IWS = "InvokeWebSearch";
+const _IWSI = "InvokeWebSearchInput";
+const _IWSO = "InvokeWebSearchOutput";
 const _KPA = "KeyPressArguments";
 const _KPR = "KeyPressResult";
 const _KSA = "KeyShortcutArguments";
@@ -341,6 +418,9 @@ const _LABTRi = "ListABTestsResponse";
 const _LADJ = "LinkedAccountDeveloperJwt";
 const _LAE = "LinkedAccountEmail";
 const _LAI = "ListActorsInput";
+const _LAIR = "ListAgentInsightsRequest";
+const _LAIRi = "ListAgentInsightsResponse";
+const _LAIi = "ListAgentInsights";
 const _LAL = "LinkedAccountList";
 const _LAO = "ListActorsOutput";
 const _LAOA = "LinkedAccountOAuth2";
@@ -355,6 +435,9 @@ const _LBSRi = "ListBrowserSessionsResponse";
 const _LCIS = "ListCodeInterpreterSessions";
 const _LCISR = "ListCodeInterpreterSessionsRequest";
 const _LCISRi = "ListCodeInterpreterSessionsResponse";
+const _LDG = "ListDatasetGenerations";
+const _LDGR = "ListDatasetGenerationsRequest";
+const _LDGRi = "ListDatasetGenerationsResponse";
 const _LE = "LeftExpression";
 const _LEI = "ListEventsInput";
 const _LEO = "ListEventsOutput";
@@ -378,6 +461,7 @@ const _LS = "ListSessions";
 const _LSI = "ListSessionsInput";
 const _LSO = "ListSessionsOutput";
 const _LVS = "LiveViewStream";
+const _M = "Merchant";
 const _MC = "MemoryContent";
 const _MCA = "MouseClickArguments";
 const _MCR = "MouseClickResult";
@@ -425,22 +509,35 @@ const _OACPV = "OAuthCustomParametersValue";
 const _OACPu = "OAuthCustomParameters";
 const _OC = "OutputConfig";
 const _OECS = "OnlineEvaluationConfigSource";
+const _OESC = "OnlineEvaluationSourceConfig";
 const _OETC = "OnlineEvaluationTraceConfig";
 const _P = "Proxies";
 const _PB = "ProxyBypass";
 const _PC = "ProxyConfiguration";
+const _PCR = "PartnerCallbackResult";
 const _PCr = "ProxyCredentials";
 const _PD = "PaymentDocument";
+const _PDF = "PublishedDateFilter";
 const _PI = "PaymentInstrument";
-const _PID = "PaymentInstrumentDetails";
+const _PIA = "PaymentIntentAmount";
+const _PIAB = "PaymentIntentAmountBreakdown";
+const _PICD = "PaymentIntentCheckoutDetails";
+const _PID = "PartnerIntentData";
+const _PIDa = "PaymentInstrumentDetails";
 const _PIS = "PaymentInstrumentSummary";
 const _PISL = "PaymentInstrumentSummaryList";
-const _PIa = "PaymentInput";
+const _PIa = "PaymentIntent";
+const _PIay = "PaymentInput";
+const _PLI = "PaymentLineItem";
+const _PLIa = "PaymentLineItems";
 const _PN = "PhoneNumber";
 const _PO = "PaymentOutput";
 const _PP = "ProcessPayment";
+const _PPBTT = "PayPalBearerTokenType";
 const _PPR = "ProcessPaymentRequest";
 const _PPRr = "ProcessPaymentResponse";
+const _PPTRI = "PayPalTokenRequestInput";
+const _PPTRO = "PayPalTokenResponseOutput";
 const _PS = "PaymentSession";
 const _PSS = "PaymentSessionSummary";
 const _PSSL = "PaymentSessionSummaryList";
@@ -451,15 +548,16 @@ const _PTRO = "PaymentTokenResponseOutput";
 const _PVOEC = "PerVariantOnlineEvaluationConfig";
 const _PVOECL = "PerVariantOnlineEvaluationConfigList";
 const _Pr = "Proxy";
-const _RC = "ResourceContent";
+const _RC = "RedactionConfiguration";
 const _RCC = "RootCauseCluster";
 const _RCCL = "RootCauseClusterList";
 const _RCE = "RetryableConflictException";
 const _RCEo = "RootCauseExplanation";
 const _RCEu = "RuntimeClientError";
 const _RCN = "RootCauseName";
-const _RCe = "ResponseChunk";
+const _RCe = "ResourceContent";
 const _RCec = "RecommendationConfig";
+const _RCes = "ResponseChunk";
 const _RE = "RightExpression";
 const _REC = "RecommendationEvaluationConfig";
 const _REL = "RecommendationEvaluatorList";
@@ -477,6 +575,7 @@ const _RRSL = "RegistryRecordSummaryList";
 const _RS = "ResponseStream";
 const _RSL = "RecommendationSummaryList";
 const _RSe = "RecommendationSummary";
+const _RSed = "RedactionSummary";
 const _S = "State";
 const _SA = "ScreenshotArguments";
 const _SBE = "StartBatchEvaluation";
@@ -494,6 +593,7 @@ const _SBSRt = "StartBrowserSessionResponse";
 const _SBSRto = "StopBrowserSessionRequest";
 const _SBSRtop = "StopBrowserSessionResponse";
 const _SBSt = "StopBrowserSession";
+const _SBTT = "StripeBearerTokenType";
 const _SC = "SearchCriteria";
 const _SCIS = "StartCodeInterpreterSession";
 const _SCISR = "StartCodeInterpreterSessionRequest";
@@ -503,6 +603,9 @@ const _SCISRtop = "StopCodeInterpreterSessionResponse";
 const _SCISt = "StopCodeInterpreterSession";
 const _SCp = "SpanContext";
 const _SD = "ServerDefinition";
+const _SDG = "StartDatasetGeneration";
+const _SDGR = "StartDatasetGenerationRequest";
+const _SDGRt = "StartDatasetGenerationResponse";
 const _SDk = "SkillDefinition";
 const _SE = "ServiceException";
 const _SF = "SuggestedFix";
@@ -550,10 +653,14 @@ const _SSe = "SessionSummary";
 const _ST = "SensitiveText";
 const _STI = "SessionTraceIds";
 const _STIL = "SessionTraceIdsList";
+const _STRI = "StripeTokenRequestInput";
+const _STRO = "StripeTokenResponseOutput";
 const _SU = "StreamUpdate";
+const _SUE = "ServiceUnavailableException";
 const _Sp = "Spans";
 const _TA = "ToolArguments";
 const _TB = "TokenBalance";
+const _TCR = "TurnCountRange";
 const _TD = "ToolsDefinition";
 const _TDC = "ToolDescriptionConfig";
 const _TDCB = "ToolDescriptionConfigurationBundle";
@@ -570,12 +677,18 @@ const _TE = "ThrottledException";
 const _TEh = "ThrottlingException";
 const _TFSC = "ToolsFileSystemConfigurations";
 const _TFSCo = "ToolsFileSystemConfiguration";
+const _TGR = "TraceGenerationRecord";
+const _TGS = "TraceGenerationSource";
 const _TR = "TargetRef";
 const _TRSC = "ToolResultStructuredContent";
+const _TSC = "TraceSourceConfig";
 const _TU = "TokenUsage";
 const _UABT = "UpdateABTest";
 const _UABTR = "UpdateABTestRequest";
 const _UABTRp = "UpdateABTestResponse";
+const _UAI = "UpdateAgentInsight";
+const _UAIR = "UpdateAgentInsightRequest";
+const _UAIRp = "UpdateAgentInsightResponse";
 const _UBS = "UpdateBrowserStream";
 const _UBSR = "UpdateBrowserStreamRequest";
 const _UBSRp = "UpdateBrowserStreamResponse";
@@ -597,39 +710,57 @@ const _VP = "ViewPort";
 const _VR = "VariantResult";
 const _VRL = "VariantResultList";
 const _WITT = "WorkloadIdentityTokenType";
+const _WSF = "WebSearchFilters";
+const _WSR = "WebSearchResult";
+const _WSRL = "WebSearchResultList";
+const _WSUL = "WebSearchUserLocation";
 const _XABAPAN = "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name";
 const _XABAPUI = "X-Amzn-Bedrock-AgentCore-Payments-User-Id";
+const _XABARSEU = "X-Amzn-Bedrock-AgentCore-Runtime-Session-Endpoint-Url";
 const _XABARSI = "X-Amzn-Bedrock-AgentCore-Runtime-Session-Id";
 const _XABARUI = "X-Amzn-Bedrock-AgentCore-Runtime-User-Id";
 const _XATI = "X-Amzn-Trace-Id";
 const _a = "a2a";
+const _aA = "authorizedAmount";
 const _aB = "apiBase";
+const _aBX = "awsBillingX402";
+const _aBm = "amountBreakdown";
 const _aC = "agentCard";
 const _aCB = "agentCoreBrowser";
 const _aCCI = "agentCoreCodeInterpreter";
 const _aCG = "agentCoreGateway";
+const _aCR = "agentCoreRuntime";
 const _aCb = "absoluteChange";
 const _aDE = "accessDeniedException";
-const _aF = "apiFormat";
+const _aF = "attributeFilters";
+const _aFp = "apiFormat";
 const _aI = "actorId";
+const _aII = "agentInsightId";
 const _aIc = "accountId";
+const _aIg = "agentInvocation";
+const _aIge = "agentInsights";
 const _aIp = "appId";
 const _aIw = "awsIam";
 const _aK = "apiKey";
 const _aKA = "apiKeyArn";
 const _aL = "availableLimits";
-const _aN = "agentName";
+const _aM = "amountMode";
+const _aN = "applicationName";
+const _aNg = "agentName";
 const _aP = "additionalParams";
 const _aPA = "accessPointArn";
 const _aRA = "agentRuntimeArn";
-const _aS = "automationStream";
+const _aREA = "agentRuntimeEndpointArn";
+const _aRV = "agentRuntimeVersion";
+const _aS = "archiveStatus";
 const _aSA = "availableSpendAmount";
 const _aSC = "affectedSessionCount";
 const _aSU = "automationStreamUpdate";
 const _aSc = "actorSummaries";
 const _aSf = "affectedSessions";
 const _aSg = "agentSkills";
-const _aSu = "authorizationSignature";
+const _aSu = "automationStream";
+const _aSut = "authorizationSignature";
 const _aSv = "averageScore";
 const _aSw = "awsSkills";
 const _aT = "analysisTimestamp";
@@ -643,6 +774,7 @@ const _aTp = "approachTaken";
 const _aU = "authorizationUrl";
 const _ac = "accept";
 const _act = "action";
+const _ag = "aggregation";
 const _am = "amount";
 const _ap = "apple";
 const _ar = "arguments";
@@ -651,7 +783,9 @@ const _au = "audiences";
 const _aut = "auth";
 const _b = "branch";
 const _bA = "bundleArn";
+const _bAS = "buyerApprovalStatus";
 const _bAT = "basicAuthToken";
+const _bAU = "buyerApprovalUrl";
 const _bAa = "basicAuth";
 const _bAr = "browserArn";
 const _bE = "batchEvaluations";
@@ -673,6 +807,9 @@ const _buc = "bucket";
 const _by = "bypass";
 const _c = "client";
 const _cA = "createdAt";
+const _cAa = "captureAmount";
+const _cAap = "capturedAmount";
+const _cAo = "completedAt";
 const _cAr = "credentialArn";
 const _cB = "configurationBundle";
 const _cBD = "contentBlockDelta";
@@ -683,21 +820,26 @@ const _cC = "clickCount";
 const _cCTR = "coinbaseCdpTokenRequest";
 const _cCTRo = "coinbaseCdpTokenResponse";
 const _cCl = "clearContext";
-const _cD = "contentDelta";
+const _cD = "checkoutDetails";
+const _cDI = "customDataIdentifiers";
+const _cDo = "contentDelta";
 const _cE = "conflictException";
-const _cI = "clusterId";
+const _cI = "captureId";
 const _cIA = "codeInterpreterArn";
 const _cII = "codeInterpreterIdentifier";
+const _cIl = "clusterId";
 const _cIo = "confidenceInterval";
 const _cL = "cloudwatchLogs";
+const _cMS = "customerMetadataStatus";
 const _cP = "customParameters";
 const _cPA = "capacityProviderArn";
 const _cPI = "capacityProviderId";
 const _cRI = "currentRunId";
 const _cRIT = "cacheReadInputTokens";
-const _cS = "controlStats";
-const _cSo = "contentStart";
-const _cSon = "contentStop";
+const _cS = "captureStrategy";
+const _cSo = "controlStats";
+const _cSon = "contentStart";
+const _cSont = "contentStop";
 const _cSu = "customState";
 const _cT = "clientToken";
 const _cTo = "contentTimestamp";
@@ -706,7 +848,9 @@ const _cWC = "cloudWatchConfig";
 const _cWIT = "cacheWriteInputTokens";
 const _cWL = "cloudWatchLogs";
 const _cX = "cryptoX402";
-const _ca = "category";
+const _ca = "capture";
+const _cap = "captures";
+const _cat = "category";
 const _ce = "certificates";
 const _ch = "chain";
 const _chu = "chunk";
@@ -717,29 +861,41 @@ const _con = "context";
 const _conf = "config";
 const _confi = "confidence";
 const _conv = "conversational";
-const _cr = "credentials";
+const _cou = "count";
+const _coun = "country";
+const _cr = "crv";
+const _cre = "credentials";
 const _cu = "currency";
 const _cus = "custom";
 const _d = "description";
-const _dJ = "developerJwt";
+const _dEC = "datasetExecutionConfig";
+const _dED = "datasetExecutionDetails";
+const _dF = "domainFilter";
+const _dG = "datasetGenerations";
+const _dI = "datasetId";
+const _dJ = "dpopJwk";
+const _dJe = "developerJwt";
 const _dP = "domainPatterns";
 const _dPi = "directoryPath";
 const _dRU = "defaultReturnUrl";
 const _dSC = "dataSourceConfig";
 const _dT = "descriptorType";
 const _dTV = "dateTimeValue";
-const _dV = "doubleValue";
+const _dV = "datasetVersion";
+const _dVo = "doubleValue";
 const _dX = "deltaX";
 const _dY = "deltaY";
 const _da = "data";
+const _dat = "dataset";
 const _de = "delta";
 const _dec = "decision";
 const _deci = "decimals";
 const _des = "descriptors";
+const _di = "discount";
 const _e = "error";
-const _eA = "evaluatorArn";
+const _eA = "expiresAt";
 const _eAm = "emailAddress";
-const _eAx = "expiresAt";
+const _eAv = "evaluatorArn";
 const _eC = "exitCode";
 const _eCW = "embeddedCryptoWallet";
 const _eCf = "efsConfiguration";
@@ -748,7 +904,8 @@ const _eCv = "evaluationConfig";
 const _eCx = "extractionConfig";
 const _eD = "errorDetails";
 const _eDN = "evaluationDimensionName";
-const _eF = "eventFilter";
+const _eF = "evaluatorFilters";
+const _eFv = "eventFilter";
 const _eI = "eventId";
 const _eIv = "evaluatorId";
 const _eIva = "evaluationInput";
@@ -775,20 +932,25 @@ const _eTv = "eventTimestamp";
 const _eTva = "evaluationTarget";
 const _eTx = "expectedTrajectory";
 const _eTxe = "executionTime";
+const _eW = "examplesWritten";
+const _eWGT = "examplesWithGroundTruth";
 const _eX = "endX";
 const _eY = "endY";
 const _em = "email";
+const _en = "environment";
 const _ev = "evaluators";
 const _eve = "event";
 const _even = "events";
 const _evi = "evidence";
 const _ex = "explanation";
+const _exc = "exclude";
 const _ext = "extensions";
 const _f = "filters";
 const _fA = "forceAuthentication";
 const _fAR = "failureAnalysisResult";
 const _fC = "filterConfig";
 const _fCi = "filesystemConfigurations";
+const _fCin = "findingCounts";
 const _fL = "fieldList";
 const _fO = "finalOutcome";
 const _fR = "failedRecords";
@@ -797,13 +959,16 @@ const _fS = "failureSpans";
 const _fSA = "fileSystemArn";
 const _fT = "fixType";
 const _fa = "failures";
-const _fi = "filter";
+const _fi = "fields";
+const _fil = "filter";
 const _fin = "findings";
 const _fo = "format";
 const _g = "git";
 const _gA = "gatewayArn";
 const _gF = "gatewayFilter";
+const _gI = "generationId";
 const _gMC = "geminiModelConfig";
+const _gR = "generationResults";
 const _gT = "grantType";
 const _gTr = "groundTruth";
 const _gi = "github";
@@ -833,8 +998,10 @@ const _iSs = "isSignificant";
 const _iT = "idempotencyToken";
 const _iTn = "inputTokens";
 const _iWAT = "includeWalletAuthToken";
-const _in = "input";
+const _id = "identifiers";
+const _in = "include";
 const _inl = "inline";
+const _inp = "input";
 const _it = "items";
 const _j = "jobs";
 const _jI = "jobId";
@@ -847,12 +1014,14 @@ const _kS = "keyShortcut";
 const _kT = "keyType";
 const _ke = "keys";
 const _ki = "kid";
+const _kt = "kty";
 const _l = "location";
 const _lA = "linkedAccounts";
 const _lGA = "logGroupArns";
 const _lGN = "logGroupNames";
 const _lGNP = "logGroupNamePrefixes";
 const _lGNo = "logGroupName";
+const _lI = "lineItems";
 const _lLMC = "liteLlmModelConfig";
 const _lM = "latencyMs";
 const _lSA = "lastSeenAt";
@@ -885,20 +1054,24 @@ const _mR = "memoryRecord";
 const _mRI = "memoryRecordId";
 const _mRS = "memoryRecordSummaries";
 const _mRa = "maxResults";
-const _mS = "mouseScroll";
+const _mS = "maxScenarios";
 const _mSA = "maxSpendAmount";
 const _mSI = "mcpSessionId";
 const _mSIe = "memoryStrategyId";
 const _mSe = "messageStart";
 const _mSes = "messageStop";
+const _mSo = "mouseScroll";
 const _mT = "mimeType";
 const _mTa = "maxTokens";
 const _mV = "metadataValue";
+const _ma = "max";
 const _mc = "mcp";
 const _me = "mean";
+const _mer = "merchant";
 const _mes = "messages";
 const _met = "metadata";
 const _metr = "metrics";
+const _mi = "min";
 const _mo = "model";
 const _mp = "mpp";
 const _n = "name";
@@ -914,7 +1087,7 @@ const _na = "namespace";
 const _nam = "namespaces";
 const _ne = "network";
 const _no = "none";
-const _o = "operator";
+const _o = "options";
 const _oA = "outboundAuth";
 const _oAMC = "openAiModelConfig";
 const _oAu = "oAuth2";
@@ -925,32 +1098,50 @@ const _oECS = "onlineEvaluationConfigSource";
 const _oF = "oauth2Flow";
 const _oT = "outputTokens";
 const _oa = "oauth";
+const _op = "operator";
 const _p = "payload";
 const _pA = "providerArn";
 const _pAL = "permit2AllowanceLimit";
+const _pAR = "partnerAuthorizationReference";
+const _pAu = "publishedAfter";
+const _pAub = "publishedAt";
+const _pB = "publishedBefore";
 const _pC = "profileConfiguration";
 const _pCI = "paymentConnectorId";
+const _pCR = "partnerCallbackResult";
+const _pCRa = "partnerCaptureReference";
 const _pCa = "paymentCredential";
 const _pCe = "percentChange";
 const _pCr = "proxyConfiguration";
-const _pI = "profileIdentifier";
+const _pDF = "publishedDateFilter";
+const _pI = "paymentIntent";
 const _pID = "paymentInstrumentDetails";
-const _pII = "paymentInstrumentId";
+const _pIDa = "partnerIntentData";
+const _pII = "paymentIntentId";
+const _pIIa = "paymentInstrumentId";
+const _pIR = "partnerIntentReference";
 const _pIT = "paymentInstrumentType";
+const _pIV = "paymentIntentVersion";
 const _pIa = "paymentInstrument";
 const _pIay = "paymentInstruments";
 const _pIaym = "paymentInput";
+const _pIr = "profileIdentifier";
+const _pK = "publishableKey";
 const _pMA = "paymentManagerArn";
 const _pN = "productName";
 const _pNh = "phoneNumber";
-const _pO = "paymentOutput";
+const _pO = "parentOrigin";
+const _pOa = "paymentOutput";
 const _pPI = "processPaymentId";
+const _pPTR = "payPalTokenRequest";
+const _pPTRa = "payPalTokenResponse";
 const _pS = "paymentSession";
 const _pSI = "paymentSessionId";
 const _pSa = "paymentSessions";
-const _pT = "paymentType";
+const _pT = "paymentToken";
 const _pTR = "paymentTokenRequest";
 const _pTRa = "paymentTokenResponse";
+const _pTa = "paymentType";
 const _pV = "protocolVersion";
 const _pVOEC = "perVariantOnlineEvaluationConfig";
 const _pVa = "pValue";
@@ -962,8 +1153,11 @@ const _pre = "prefix";
 const _pro = "proxies";
 const _prom = "prompt";
 const _q = "qualifier";
+const _qF = "qualityFilters";
+const _qu = "quantity";
 const _r = "reason";
 const _rA = "roleArn";
+const _rAS = "retryAfterSeconds";
 const _rAe = "recommendationArn";
 const _rAec = "recordArn";
 const _rAeg = "registryArn";
@@ -973,7 +1167,8 @@ const _rCE = "runtimeClientError";
 const _rCPN = "resourceCredentialProviderName";
 const _rCe = "recommendationConfig";
 const _rCea = "reasoningContent";
-const _rCed = "redactedContent";
+const _rCed = "redactionConfiguration";
+const _rCeda = "redactedContent";
 const _rCo = "rootCause";
 const _rD = "resultDestination";
 const _rE = "requestExpiry";
@@ -984,6 +1179,7 @@ const _rH = "requestHost";
 const _rI = "recommendationId";
 const _rIe = "requestIdentifier";
 const _rIec = "recordId";
+const _rIef = "referenceId";
 const _rIeg = "registryIds";
 const _rM = "requestMethod";
 const _rMe = "remoteMcp";
@@ -992,15 +1188,20 @@ const _rORU = "resourceOauth2ReturnUrl";
 const _rP = "requestPath";
 const _rR = "recommendationResult";
 const _rRe = "registryRecords";
-const _rS = "recommendationSummaries";
+const _rS = "redactionSummary";
 const _rSI = "runtimeSessionId";
 const _rSP = "recommendedSystemPrompt";
-const _rT = "reasoningText";
+const _rSe = "recommendationSummaries";
+const _rT = "requestTemplate";
 const _rTD = "recommendedToolDescription";
+const _rTe = "reasoningText";
 const _rU = "redirectUrl";
 const _rUI = "runtimeUserId";
+const _rUe = "returnUrl";
 const _re = "recommendation";
 const _rec = "records";
+const _reg = "regex";
+const _regi = "region";
 const _res = "resource";
 const _reso = "resources";
 const _resp = "response";
@@ -1016,22 +1217,29 @@ const _sAt = "startedAt";
 const _sAto = "stoppedAt";
 const _sC = "structuredContent";
 const _sCe = "searchCriteria";
+const _sCo = "sourceConfig";
 const _sCp = "spanContext";
 const _sCt = "statusCode";
 const _sCu = "subCategories";
 const _sD = "skillDefinition";
+const _sDc = "scenariosDeduplicated";
 const _sE = "streamEndpoint";
-const _sF = "suggestedFix";
+const _sEU = "sessionEndpointUrl";
+const _sF = "sessionsFailed";
 const _sFC = "s3FilesConfiguration";
 const _sFt = "statusFilter";
+const _sFu = "suggestedFix";
+const _sG = "scenariosGenerated";
 const _sI = "sessionId";
+const _sIC = "sessionIdCount";
 const _sIe = "sessionIds";
 const _sIp = "spanId";
 const _sIpa = "spanIds";
 const _sIt = "strategyId";
 const _sLV = "stringListValue";
 const _sM = "skillMd";
-const _sMe = "secretsManager";
+const _sMe = "sessionsMatched";
+const _sMec = "secretsManager";
 const _sMes = "sessionMetadata";
 const _sN = "serviceNames";
 const _sNe = "serverName";
@@ -1051,29 +1259,41 @@ const _sRt = "stopReason";
 const _sS = "streamStatus";
 const _sSa = "sampleSize";
 const _sSam = "sampleSessions";
-const _sSe = "sessionStatus";
-const _sSes = "sessionSummaries";
-const _sSess = "sessionSpans";
+const _sSc = "scenariosScanned";
+const _sSe = "sessionsSelected";
+const _sSes = "sessionStatus";
+const _sSess = "sessionSummaries";
+const _sSessi = "sessionSpans";
 const _sT = "startTime";
 const _sTI = "sessionTraceIds";
+const _sTR = "stripeTokenRequest";
+const _sTRt = "stripeTokenResponse";
 const _sTS = "sessionTimeoutSeconds";
+const _sTc = "scenarioType";
 const _sU = "subscriptionUrl";
 const _sUe = "sessionUri";
+const _sUes = "sessionsUnscored";
 const _sUt = "streamUpdate";
 const _sV = "schemaVersion";
 const _sVt = "stringValue";
 const _sX = "startX";
 const _sY = "startY";
 const _s_ = "s3";
+const _sa = "sampling";
 const _sc = "scopes";
 const _sco = "score";
+const _scop = "scope";
 const _scr = "screenshot";
 const _se = "server";
+const _sel = "selection";
 const _sen = "sensitive";
+const _ser = "service";
+const _sh = "shipping";
 const _si = "size";
 const _sig = "signals";
 const _sign = "signature";
 const _sk = "skills";
+const _sku = "sku";
 const _sm = "sms";
 const _so = "source";
 const _st = "streaming";
@@ -1086,7 +1306,9 @@ const _str = "streams";
 const _stre = "stream";
 const _su = "sub";
 const _t = "type";
+const _tA = "totalAmount";
 const _tB = "tokenBalance";
+const _tC = "turnCount";
 const _tD = "toolDescription";
 const _tDJP = "toolDescriptionJsonPath";
 const _tDRC = "toolDescriptionRecommendationConfig";
@@ -1094,8 +1316,11 @@ const _tDRR = "toolDescriptionRecommendationResult";
 const _tDT = "toolDescriptionText";
 const _tE = "totalEvaluated";
 const _tEh = "throttlingException";
+const _tEo = "tokenExpiry";
 const _tF = "totalFailed";
+const _tG = "traceGeneration";
 const _tI = "traceId";
+const _tIC = "traceIdCount";
 const _tIa = "targetId";
 const _tIas = "taskId";
 const _tIr = "traceIds";
@@ -1120,11 +1345,13 @@ const _tUI = "toolUseId";
 const _tUo = "toolUse";
 const _ta = "tags";
 const _tar = "target";
+const _tax = "tax";
 const _te = "text";
 const _tel = "telegram";
 const _tem = "temperature";
 const _ti = "timeout";
 const _tim = "timestamp";
+const _tit = "title";
 const _to = "token";
 const _too = "tools";
 const _tr = "traceparent";
@@ -1132,10 +1359,11 @@ const _tra = "tracestate";
 const _tu = "turns";
 const _u = "upper";
 const _uA = "updatedAt";
-const _uI = "userIdentifier";
+const _uI = "userId";
 const _uIR = "userIntentResult";
-const _uIs = "userId";
+const _uIs = "userIdentifier";
 const _uIse = "userIntents";
+const _uL = "userLocation";
 const _uM = "userMessages";
 const _uT = "userToken";
 const _ur = "uri";
@@ -1151,13 +1379,15 @@ const _vP = "viewPort";
 const _vR = "variantResults";
 const _va = "variants";
 const _ve = "version";
-const _w = "weight";
+const _w = "website";
 const _wA = "walletAddress";
 const _wAH = "wwwAuthenticateHeaders";
 const _wAT = "walletAuthToken";
 const _wATo = "workloadAccessToken";
 const _wIT = "workloadIdentityToken";
 const _wN = "workloadName";
+const _wSI = "webSearchId";
+const _we = "weight";
 const _wi = "width";
 const _x = "x";
 const _xabsi = "x-amzn-browser-session-id";
@@ -1189,6 +1419,7 @@ import {
   RuntimeClientError,
   ServiceException,
   ServiceQuotaExceededException,
+  ServiceUnavailableException,
   SubscriptionRequiredException,
   ThrottledException,
   ThrottlingException,
@@ -1261,6 +1492,12 @@ export var ServiceQuotaExceededException$: StaticErrorSchema = [-3, n0, _SQEE,
   [0]
 ];
 n0_registry.registerError(ServiceQuotaExceededException$, ServiceQuotaExceededException);
+export var ServiceUnavailableException$: StaticErrorSchema = [-3, n0, _SUE,
+  { [_e]: _se, [_hE]: 503 },
+  [_m, _rAS],
+  [0, 1], 1
+];
+n0_registry.registerError(ServiceUnavailableException$, ServiceUnavailableException);
 export var SubscriptionRequiredException$: StaticErrorSchema = [-3, n0, _SRE,
   { [_e]: _c, [_hE]: 403 },
   [_m, _sU, _pN],
@@ -1303,7 +1540,9 @@ export const errorTypeRegistries = [
 var AccessTokenType: StaticSimpleSchema = [0, n0, _ATT, 8, 0];
 var ApiKeyType: StaticSimpleSchema = [0, n0, _AKT, 8, 0];
 var AuthorizationUrlType: StaticSimpleSchema = [0, n0, _AUT, 8, 0];
+var AwsBillingPaymentToken: StaticSimpleSchema = [0, n0, _ABPT, 8, 0];
 var Body: StaticSimpleSchema = [0, n0, _B, 8, 21];
+var BuyerApprovalUrl: StaticSimpleSchema = [0, n0, _BAU, 8, 0];
 var CoinbaseCdpPaymentJwtTokenType: StaticSimpleSchema = [0, n0, _CCPJTT, 8, 0];
 var CustomRequestValueType: StaticSimpleSchema = [0, n0, _CRVT, 8, 0];
 var Description: StaticSimpleSchema = [0, n0, _D, 8, 0];
@@ -1320,7 +1559,10 @@ var MemoryDocument: StaticSimpleSchema = [0, n0, _MD, 8, 15];
 var MemoryJsonDataContent: StaticSimpleSchema = [0, n0, _MJDC, 8, 15];
 var MppPaymentCredential: StaticSimpleSchema = [0, n0, _MPC, 8, 0];
 var OAuthCustomParametersValue: StaticSimpleSchema = [0, n0, _OACPV, 8, 0];
+var PartnerCallbackResult: StaticSimpleSchema = [0, n0, _PCR, 8, 0];
+var PartnerIntentData: StaticSimpleSchema = [0, n0, _PID, 8, 15];
 var PaymentDocument: StaticSimpleSchema = [0, n0, _PD, 8, 15];
+var PayPalBearerTokenType: StaticSimpleSchema = [0, n0, _PPBTT, 8, 0];
 var PhoneNumber: StaticSimpleSchema = [0, n0, _PN, 8, 0];
 var ResponseStream: StaticSimpleSchema = [0, n0, _RS, { [_sen]: 1, [_st]: 1 }, 42];
 var RootCauseExplanation: StaticSimpleSchema = [0, n0, _RCEo, 8, 0];
@@ -1329,6 +1571,7 @@ var SensitiveJson: StaticSimpleSchema = [0, n0, _SJ, 8, 15];
 var SensitiveString: StaticSimpleSchema = [0, n0, _SS, 8, 0];
 var SensitiveText: StaticSimpleSchema = [0, n0, _ST, 8, 0];
 var State: StaticSimpleSchema = [0, n0, _S, 8, 0];
+var StripeBearerTokenType: StaticSimpleSchema = [0, n0, _SBTT, 8, 0];
 var StripePrivyAuthorizationSignatureType: StaticSimpleSchema = [0, n0, _SPAST, 8, 0];
 var StripePrivyBasicAuthTokenType: StaticSimpleSchema = [0, n0, _SPBATT, 8, 0];
 var StripePrivyRequestBodyType: StaticSimpleSchema = [0, n0, _SPRBT, 8, 0];
@@ -1367,6 +1610,21 @@ export var AgentCardDefinition$: StaticStructureSchema = [3, n0, _ACD,
   [_sV, _iC],
   [0, 0]
 ];
+export var AgentCoreRuntimeInvocation$: StaticStructureSchema = [3, n0, _ACRI,
+  0,
+  [_aREA, _rT],
+  [0, 0], 1
+];
+export var AgentCoreRuntimeInvocationDetails$: StaticStructureSchema = [3, n0, _ACRID,
+  0,
+  [_aREA, _aRV, _rT],
+  [0, 0, 0], 2
+];
+export var AgentInsightSummary$: StaticStructureSchema = [3, n0, _AIS,
+  0,
+  [_t, _n, _d, _cA, _aII, _aN, _cMS, _uA, _aS, _aSC, _bEI, _lSA],
+  [0, [() => InsightName, 0], [() => InsightDescription, 0], 5, 0, 0, 0, 5, 0, 1, 0, 5], 9
+];
 export var AgentSkillsDescriptor$: StaticStructureSchema = [3, n0, _ASD,
   0,
   [_sM, _sD],
@@ -1376,6 +1634,16 @@ export var Amount$: StaticStructureSchema = [3, n0, _A,
   0,
   [_v, _cu],
   [0, 0], 2
+];
+export var AuthorizePaymentIntentRequest$: StaticStructureSchema = [3, n0, _APIR,
+  0,
+  [_pMA, _pII, _uI, _aNg, _pCR, _cT],
+  [0, 0, [0, { [_hH]: _XABAPUI }], [0, { [_hH]: _XABAPAN }], [() => PartnerCallbackResult, 0], [0, 4]], 2
+];
+export var AuthorizePaymentIntentResponse$: StaticStructureSchema = [3, n0, _APIRu,
+  0,
+  [_pI, _ca],
+  [() => PaymentIntent$, () => Capture$], 1
 ];
 export var AutomationStream$: StaticStructureSchema = [3, n0, _ASu,
   0,
@@ -1391,6 +1659,21 @@ export var AvailableLimits$: StaticStructureSchema = [3, n0, _AL,
   0,
   [_aSA, _uA],
   [() => Amount$, 5]
+];
+export var AwsBillingPaymentOptions$: StaticStructureSchema = [3, n0, _ABPO,
+  0,
+  [_dJ],
+  [() => DpopJwk$]
+];
+export var AwsBillingX402PaymentInput$: StaticStructureSchema = [3, n0, _ABXPI,
+  0,
+  [_ve, _p, _o],
+  [0, [() => PaymentDocument, 0], () => AwsBillingPaymentOptions$], 2
+];
+export var AwsBillingX402PaymentOutput$: StaticStructureSchema = [3, n0, _ABXPO,
+  0,
+  [_ve, _pT],
+  [0, [() => AwsBillingPaymentToken, 0]], 2
 ];
 export var BasicAuth$: StaticStructureSchema = [3, n0, _BA,
   0,
@@ -1416,6 +1699,11 @@ export var BatchDeleteMemoryRecordsOutput$: StaticStructureSchema = [3, n0, _BDM
   0,
   [_sR, _fR],
   [() => MemoryRecordsOutputList, () => MemoryRecordsOutputList], 2
+];
+export var BatchEvaluationSourceConfig$: StaticStructureSchema = [3, n0, _BESC,
+  0,
+  [_bEA],
+  [0], 1
 ];
 export var BatchEvaluationSummary$: StaticStructureSchema = [3, n0, _BES,
   0,
@@ -1459,12 +1747,12 @@ export var BrowserExtension$: StaticStructureSchema = [3, n0, _BE,
 ];
 export var BrowserProfileConfiguration$: StaticStructureSchema = [3, n0, _BPC,
   0,
-  [_pI],
+  [_pIr],
   [0], 1
 ];
 export var BrowserSessionStream$: StaticStructureSchema = [3, n0, _BSS,
   0,
-  [_aS, _lVS],
+  [_aSu, _lVS],
   [() => AutomationStream$, () => LiveViewStream$], 1
 ];
 export var BrowserSessionSummary$: StaticStructureSchema = [3, n0, _BSSr,
@@ -1472,7 +1760,32 @@ export var BrowserSessionSummary$: StaticStructureSchema = [3, n0, _BSSr,
   [_bI, _sI, _sta, _cA, _n, _lUA],
   [0, 0, 0, 5, 0, 5], 4
 ];
-export var Certificate$: StaticStructureSchema = [3, n0, _C,
+export var CancelPaymentIntentRequest$: StaticStructureSchema = [3, n0, _CPIR,
+  0,
+  [_pMA, _pII, _uI, _aNg, _cT],
+  [0, 0, [0, { [_hH]: _XABAPUI }], [0, { [_hH]: _XABAPAN }], [0, 4]], 2
+];
+export var CancelPaymentIntentResponse$: StaticStructureSchema = [3, n0, _CPIRa,
+  0,
+  [_pI],
+  [() => PaymentIntent$], 1
+];
+export var Capture$: StaticStructureSchema = [3, n0, _C,
+  0,
+  [_cI, _cAa, _sta, _cA, _uA, _pCRa],
+  [0, () => PaymentIntentAmount$, 0, 5, 5, 0], 5
+];
+export var CapturePaymentIntentRequest$: StaticStructureSchema = [3, n0, _CPIRap,
+  0,
+  [_pMA, _pII, _uI, _aNg, _cAa, _cT],
+  [0, 0, [0, { [_hH]: _XABAPUI }], [0, { [_hH]: _XABAPAN }], () => PaymentIntentAmount$, [0, 4]], 2
+];
+export var CapturePaymentIntentResponse$: StaticStructureSchema = [3, n0, _CPIRapt,
+  0,
+  [_pI, _ca],
+  [() => PaymentIntent$, () => Capture$], 2
+];
+export var Certificate$: StaticStructureSchema = [3, n0, _Ce,
   0,
   [_l],
   [() => CertificateLocation$], 1
@@ -1484,7 +1797,7 @@ export var CloudWatchFilterConfig$: StaticStructureSchema = [3, n0, _CWFC,
 ];
 export var CloudWatchLogsFilter$: StaticStructureSchema = [3, n0, _CWLF,
   0,
-  [_k, _o, _v],
+  [_k, _op, _v],
   [0, 0, () => FilterValue$], 3
 ];
 export var CloudWatchLogsRule$: StaticStructureSchema = [3, n0, _CWLR,
@@ -1496,6 +1809,11 @@ export var CloudWatchLogsSource$: StaticStructureSchema = [3, n0, _CWLS,
   0,
   [_sN, _lGN, _lGNP, _fC],
   [64 | 0, 64 | 0, 64 | 0, () => CloudWatchFilterConfig$], 1
+];
+export var CloudWatchLogsSourceConfig$: StaticStructureSchema = [3, n0, _CWLSC,
+  0,
+  [_sN, _lGN, _lGNP, _sT, _eT],
+  [64 | 0, 64 | 0, 64 | 0, 5, 5], 1
 ];
 export var CloudWatchLogsTraceConfig$: StaticStructureSchema = [3, n0, _CWLTC,
   0,
@@ -1529,7 +1847,7 @@ export var CoinbaseCdpTokenResponseOutput$: StaticStructureSchema = [3, n0, _CCT
 ];
 export var CompleteResourceTokenAuthRequest$: StaticStructureSchema = [3, n0, _CRTAR,
   0,
-  [_uI, _sUe],
+  [_uIs, _sUe],
   [[() => UserIdentifier$, 0], 0], 2
 ];
 export var CompleteResourceTokenAuthResponse$: StaticStructureSchema = [3, n0, _CRTARo,
@@ -1592,6 +1910,16 @@ export var CreateABTestResponse$: StaticStructureSchema = [3, n0, _CABTRr,
   [_aTI, _aTA, _sta, _eS, _cA, _n],
   [0, 0, 0, 0, 4, 0], 5
 ];
+export var CreateBuyerApprovalUrlRequest$: StaticStructureSchema = [3, n0, _CBAUR,
+  0,
+  [_pMA, _pII, _pO, _uI, _aNg, _cT],
+  [0, 0, 0, [0, { [_hH]: _XABAPUI }], [0, { [_hH]: _XABAPAN }], [0, 4]], 3
+];
+export var CreateBuyerApprovalUrlResponse$: StaticStructureSchema = [3, n0, _CBAURr,
+  0,
+  [_pII, _pIV, _bAU, _eA],
+  [0, 1, [() => BuyerApprovalUrl, 0], 5], 4
+];
 export var CreateEventInput$: StaticStructureSchema = [3, n0, _CEI,
   0,
   [_mI, _aI, _eTv, _p, _sI, _b, _cT, _met, _eMx, _eCx],
@@ -1602,19 +1930,29 @@ export var CreateEventOutput$: StaticStructureSchema = [3, n0, _CEO,
   [_eve],
   [[() => Event$, 0]], 1
 ];
-export var CreatePaymentInstrumentRequest$: StaticStructureSchema = [3, n0, _CPIR,
+export var CreatePaymentInstrumentRequest$: StaticStructureSchema = [3, n0, _CPIRr,
   0,
-  [_pMA, _pCI, _pIT, _pID, _uIs, _aN, _cT],
+  [_pMA, _pCI, _pIT, _pID, _uI, _aNg, _cT],
   [0, 0, 0, [() => PaymentInstrumentDetails$, 0], [0, { [_hH]: _XABAPUI }], [0, { [_hH]: _XABAPAN }], [0, 4]], 4
 ];
-export var CreatePaymentInstrumentResponse$: StaticStructureSchema = [3, n0, _CPIRr,
+export var CreatePaymentInstrumentResponse$: StaticStructureSchema = [3, n0, _CPIRre,
   0,
   [_pIa],
   [[() => PaymentInstrument$, 0]], 1
 ];
+export var CreatePaymentIntentRequest$: StaticStructureSchema = [3, n0, _CPIRrea,
+  0,
+  [_pMA, _pCI, _cD, _cS, _uI, _aNg, _cT],
+  [0, 0, () => PaymentIntentCheckoutDetails$, 0, [0, { [_hH]: _XABAPUI }], [0, { [_hH]: _XABAPAN }], [0, 4]], 4
+];
+export var CreatePaymentIntentResponse$: StaticStructureSchema = [3, n0, _CPIRreat,
+  0,
+  [_pI],
+  [() => PaymentIntent$], 1
+];
 export var CreatePaymentSessionRequest$: StaticStructureSchema = [3, n0, _CPSR,
   0,
-  [_pMA, _eTIM, _uIs, _aN, _li, _cT],
+  [_pMA, _eTIM, _uI, _aNg, _li, _cT],
   [0, 1, [0, { [_hH]: _XABAPUI }], [0, { [_hH]: _XABAPAN }], () => SessionLimits$, [0, 4]], 2
 ];
 export var CreatePaymentSessionResponse$: StaticStructureSchema = [3, n0, _CPSRr,
@@ -1632,10 +1970,40 @@ export var CryptoX402PaymentOutput$: StaticStructureSchema = [3, n0, _CXPO,
   [_ve, _p],
   [0, [() => PaymentDocument, 0]], 2
 ];
+export var CustomDataIdentifier$: StaticStructureSchema = [3, n0, _CDI,
+  0,
+  [_n, _reg],
+  [0, 0], 2
+];
 export var CustomDescriptor$: StaticStructureSchema = [3, n0, _CD,
   0,
   [_iC],
   [0]
+];
+export var DatasetDetails$: StaticStructureSchema = [3, n0, _DD,
+  0,
+  [_dI, _dV],
+  [0, 0], 2
+];
+export var DatasetExecutionConfig$: StaticStructureSchema = [3, n0, _DEC,
+  0,
+  [_dat, _aIg],
+  [() => DatasetSource$, () => AgentInvocationConfig$], 2
+];
+export var DatasetExecutionDetails$: StaticStructureSchema = [3, n0, _DED,
+  0,
+  [_dat, _aIg],
+  [() => DatasetDetails$, () => AgentInvocationDetails$], 2
+];
+export var DatasetGenerationSummary$: StaticStructureSchema = [3, n0, _DGS,
+  0,
+  [_gI, _dI, _n, _sTc, _sta, _cA, _d, _cAo],
+  [0, 0, 0, 0, 0, 5, 0, 5], 6
+];
+export var DatasetSource$: StaticStructureSchema = [3, n0, _DS,
+  0,
+  [_dI, _dV],
+  [0, 0], 1
 ];
 export var DeleteABTestRequest$: StaticStructureSchema = [3, n0, _DABTR,
   0,
@@ -1667,6 +2035,16 @@ export var DeleteCapacityProviderSessionResponse$: StaticStructureSchema = [3, n
   [_cPA, _sI, _sta],
   [0, 0, 0], 3
 ];
+export var DeleteDatasetGenerationRequest$: StaticStructureSchema = [3, n0, _DDGR,
+  0,
+  [_dI, _gI],
+  [[0, 1], [0, 1]], 2
+];
+export var DeleteDatasetGenerationResponse$: StaticStructureSchema = [3, n0, _DDGRe,
+  0,
+  [_gI, _sta],
+  [0, 0], 2
+];
 export var DeleteEventInput$: StaticStructureSchema = [3, n0, _DEI,
   0,
   [_mI, _sI, _eI, _aI],
@@ -1689,7 +2067,7 @@ export var DeleteMemoryRecordOutput$: StaticStructureSchema = [3, n0, _DMRO,
 ];
 export var DeletePaymentInstrumentRequest$: StaticStructureSchema = [3, n0, _DPIR,
   0,
-  [_pMA, _pCI, _pII, _uIs],
+  [_pMA, _pCI, _pIIa, _uI],
   [0, 0, 0, [0, { [_hH]: _XABAPUI }]], 3
 ];
 export var DeletePaymentInstrumentResponse$: StaticStructureSchema = [3, n0, _DPIRe,
@@ -1699,7 +2077,7 @@ export var DeletePaymentInstrumentResponse$: StaticStructureSchema = [3, n0, _DP
 ];
 export var DeletePaymentSessionRequest$: StaticStructureSchema = [3, n0, _DPSR,
   0,
-  [_pMA, _pSI, _uIs],
+  [_pMA, _pSI, _uI],
   [0, 0, [0, { [_hH]: _XABAPUI }]], 2
 ];
 export var DeletePaymentSessionResponse$: StaticStructureSchema = [3, n0, _DPSRe,
@@ -1721,6 +2099,16 @@ export var Descriptors$: StaticStructureSchema = [3, n0, _De,
   0,
   [_mc, _a, _cus, _aSg],
   [() => McpDescriptor$, () => A2aDescriptor$, () => CustomDescriptor$, () => AgentSkillsDescriptor$]
+];
+export var DomainFilter$: StaticStructureSchema = [3, n0, _DF,
+  0,
+  [_in, _exc],
+  [64 | 0, 64 | 0]
+];
+export var DpopJwk$: StaticStructureSchema = [3, n0, _DJ,
+  0,
+  [_kt, _cr, _x, _y],
+  [0, 0, 0, 0], 4
 ];
 export var EfsConfiguration$: StaticStructureSchema = [3, n0, _EC,
   0,
@@ -1759,7 +2147,7 @@ export var EvaluationReferenceInput$: StaticStructureSchema = [3, n0, _ERI,
 ];
 export var EvaluationResultContent$: StaticStructureSchema = [3, n0, _ERC,
   0,
-  [_eA, _eIv, _eN, _con, _eDN, _ex, _v, _la, _tU, _eMr, _eCr, _iRIF],
+  [_eAv, _eIv, _eN, _con, _eDN, _ex, _v, _la, _tU, _eMr, _eCr, _iRIF],
   [0, 0, 0, () => Context$, 0, [() => EvaluationExplanation, 0], 1, 0, () => TokenUsage$, 0, 0, 64 | 0], 4
 ];
 export var Evaluator$: StaticStructureSchema = [3, n0, _Ev,
@@ -1767,9 +2155,14 @@ export var Evaluator$: StaticStructureSchema = [3, n0, _Ev,
   [_eIv],
   [0], 1
 ];
+export var EvaluatorFilter$: StaticStructureSchema = [3, n0, _EF,
+  0,
+  [_eIv, _op, _v, _eDN, _ag],
+  [0, 0, () => GenerationFilterValue$, 0, 0], 3
+];
 export var EvaluatorMetric$: StaticStructureSchema = [3, n0, _EM,
   0,
-  [_eA, _cS, _vR],
+  [_eAv, _cSo, _vR],
   [0, () => ControlStats$, () => VariantResultList], 3
 ];
 export var EvaluatorStatistics$: StaticStructureSchema = [3, n0, _ES,
@@ -1789,7 +2182,7 @@ export var Event$: StaticStructureSchema = [3, n0, _Eve,
 ];
 export var EventMetadataFilterExpression$: StaticStructureSchema = [3, n0, _EMFE,
   0,
-  [_le, _o, _ri],
+  [_le, _op, _ri],
   [() => LeftExpression$, 0, () => RightExpression$], 2
 ];
 export var ExecutionSummaryAffectedSession$: StaticStructureSchema = [3, n0, _ESAS,
@@ -1799,7 +2192,7 @@ export var ExecutionSummaryAffectedSession$: StaticStructureSchema = [3, n0, _ES
 ];
 export var ExecutionSummaryCluster$: StaticStructureSchema = [3, n0, _ESC,
   0,
-  [_cI, _n, _d, _aSC, _aSf],
+  [_cIl, _n, _d, _aSC, _aSf],
   [1, 0, 0, 1, () => ExecutionSummaryAffectedSessionList], 5
 ];
 export var ExecutionSummaryClusteringResultContent$: StaticStructureSchema = [3, n0, _ESCRC,
@@ -1809,7 +2202,7 @@ export var ExecutionSummaryClusteringResultContent$: StaticStructureSchema = [3,
 ];
 export var ExternalProxy$: StaticStructureSchema = [3, n0, _EP,
   0,
-  [_se, _po, _dP, _cr],
+  [_se, _po, _dP, _cre],
   [0, 1, 64 | 0, () => ProxyCredentials$], 2
 ];
 export var ExtractionConfig$: StaticStructureSchema = [3, n0, _ECx,
@@ -1839,7 +2232,7 @@ export var FailureAnalysisResultContent$: StaticStructureSchema = [3, n0, _FARC,
 ];
 export var FailureCategoryCluster$: StaticStructureSchema = [3, n0, _FCC,
   0,
-  [_cI, _n, _d, _aSC, _sCu],
+  [_cIl, _n, _d, _aSC, _sCu],
   [1, 0, 0, 1, () => FailureSubCategoryClusterList], 5
 ];
 export var FailureSpanDetail$: StaticStructureSchema = [3, n0, _FSD,
@@ -1849,7 +2242,7 @@ export var FailureSpanDetail$: StaticStructureSchema = [3, n0, _FSD,
 ];
 export var FailureSubCategoryCluster$: StaticStructureSchema = [3, n0, _FSCC,
   0,
-  [_cI, _n, _d, _aSC, _rC],
+  [_cIl, _n, _d, _aSC, _rC],
   [1, 0, 0, 1, () => RootCauseClusterList], 5
 ];
 export var FilterInput$: StaticStructureSchema = [3, n0, _FI,
@@ -1861,6 +2254,41 @@ export var GatewayFilter$: StaticStructureSchema = [3, n0, _GF,
   0,
   [_tP],
   [64 | 0]
+];
+export var GenerationAttributeFilter$: StaticStructureSchema = [3, n0, _GAF,
+  0,
+  [_k, _op, _v],
+  [0, 0, () => GenerationFilterValue$], 3
+];
+export var GenerationErrorDetail$: StaticStructureSchema = [3, n0, _GED,
+  0,
+  [_eCr, _eMr, _cou, _sIe],
+  [0, 0, 1, 64 | 0]
+];
+export var GenerationFilters$: StaticStructureSchema = [3, n0, _GFe,
+  0,
+  [_aF, _tC, _eF],
+  [() => GenerationAttributeFilterList, () => TurnCountRange$, () => EvaluatorFilterList]
+];
+export var GenerationIdentifierCounts$: StaticStructureSchema = [3, n0, _GIC,
+  0,
+  [_sIC, _tIC],
+  [1, 1]
+];
+export var GenerationIdentifiers$: StaticStructureSchema = [3, n0, _GI,
+  0,
+  [_sIe, _tIr],
+  [64 | 0, 64 | 0]
+];
+export var GenerationResults$: StaticStructureSchema = [3, n0, _GR,
+  0,
+  [_sMe, _sSe, _sUes, _sF, _sG, _sDc, _eW, _eWGT],
+  [1, 1, 1, 1, 1, 1, 1, 1]
+];
+export var GenerationSamplingConfig$: StaticStructureSchema = [3, n0, _GSC,
+  0,
+  [_mS],
+  [1]
 ];
 export var GetABTestRequest$: StaticStructureSchema = [3, n0, _GABTR,
   0,
@@ -1882,6 +2310,16 @@ export var GetAgentCardResponse$: StaticStructureSchema = [3, n0, _GACRe,
   [_aC, _rSI, _sCt],
   [[15, 16], [0, { [_hH]: _XABARSI }], [1, 32]], 1
 ];
+export var GetAgentInsightRequest$: StaticStructureSchema = [3, n0, _GAIR,
+  0,
+  [_aN, _aII],
+  [[0, { [_hQ]: _aN }], [0, 1]], 2
+];
+export var GetAgentInsightResponse$: StaticStructureSchema = [3, n0, _GAIRe,
+  0,
+  [_t, _n, _d, _cA, _aII, _aN, _cMS, _uA, _aS, _aSC, _sSam, _rC, _bEI, _lSA],
+  [0, [() => InsightName, 0], [() => InsightDescription, 0], 5, 0, 0, 0, 5, 0, 1, [() => InsightSampleSessionList, 0], [() => InsightRootCauseList, 0], 0, 5], 9
+];
 export var GetBatchEvaluationRequest$: StaticStructureSchema = [3, n0, _GBER,
   0,
   [_bEI],
@@ -1889,8 +2327,8 @@ export var GetBatchEvaluationRequest$: StaticStructureSchema = [3, n0, _GBER,
 ];
 export var GetBatchEvaluationResponse$: StaticStructureSchema = [3, n0, _GBERe,
   0,
-  [_bEI, _bEA, _bEN, _sta, _cA, _ev, _i, _dSC, _oC, _eR, _iR, _fAR, _uIR, _eSR, _eD, _d, _uA, _kKA],
-  [0, 0, 0, 0, 5, () => EvaluatorList, () => InsightList, () => DataSourceConfig$, () => OutputConfig$, () => EvaluationJobResults$, [() => InsightResultList, 0], () => FailureAnalysisResultContent$, () => UserIntentClusteringResultContent$, () => ExecutionSummaryClusteringResultContent$, 64 | 0, 0, 5, 0], 5
+  [_bEI, _bEA, _bEN, _sta, _cA, _ev, _i, _dSC, _oC, _eR, _iR, _fAR, _uIR, _eSR, _eD, _d, _uA, _kKA, _dED],
+  [0, 0, 0, 0, 5, () => EvaluatorList, () => InsightList, () => DataSourceConfig$, () => OutputConfig$, () => EvaluationJobResults$, [() => InsightResultList, 0], () => FailureAnalysisResultContent$, () => UserIntentClusteringResultContent$, () => ExecutionSummaryClusteringResultContent$, 64 | 0, 0, 5, 0, () => DatasetExecutionDetails$], 5
 ];
 export var GetBrowserSessionRequest$: StaticStructureSchema = [3, n0, _GBSR,
   0,
@@ -1911,6 +2349,16 @@ export var GetCodeInterpreterSessionResponse$: StaticStructureSchema = [3, n0, _
   0,
   [_cII, _sI, _cA, _n, _sTS, _sta, _ce, _fCi],
   [0, 0, 5, 0, 1, 0, () => Certificates, () => ToolsFileSystemConfigurations], 3
+];
+export var GetDatasetGenerationRequest$: StaticStructureSchema = [3, n0, _GDGR,
+  0,
+  [_dI, _gI],
+  [[0, 1], [0, 1]], 2
+];
+export var GetDatasetGenerationResponse$: StaticStructureSchema = [3, n0, _GDGRe,
+  0,
+  [_gI, _n, _dI, _sTc, _sta, _cA, _d, _fRa, _uA, _cAo, _so, _gR, _rS, _eD],
+  [0, 0, 0, 0, 0, 5, 0, 0, 5, 5, () => GenerationSourceRecord$, () => GenerationResults$, () => RedactionSummary$, () => GenerationErrorDetailsList], 6
 ];
 export var GetEventInput$: StaticStructureSchema = [3, n0, _GEI,
   0,
@@ -1934,17 +2382,17 @@ export var GetMemoryRecordOutput$: StaticStructureSchema = [3, n0, _GMRO,
 ];
 export var GetPaymentInstrumentBalanceRequest$: StaticStructureSchema = [3, n0, _GPIBR,
   0,
-  [_pMA, _pCI, _pII, _ch, _to, _uIs, _aN],
+  [_pMA, _pCI, _pIIa, _ch, _to, _uI, _aNg],
   [0, 0, 0, 0, 0, [0, { [_hH]: _XABAPUI }], [0, { [_hH]: _XABAPAN }]], 5
 ];
 export var GetPaymentInstrumentBalanceResponse$: StaticStructureSchema = [3, n0, _GPIBRe,
   0,
-  [_pII, _tB],
+  [_pIIa, _tB],
   [0, () => TokenBalance$], 2
 ];
 export var GetPaymentInstrumentRequest$: StaticStructureSchema = [3, n0, _GPIR,
   0,
-  [_pMA, _pII, _uIs, _aN, _pCI],
+  [_pMA, _pIIa, _uI, _aNg, _pCI],
   [0, 0, [0, { [_hH]: _XABAPUI }], [0, { [_hH]: _XABAPAN }], 0], 2
 ];
 export var GetPaymentInstrumentResponse$: StaticStructureSchema = [3, n0, _GPIRe,
@@ -1952,9 +2400,19 @@ export var GetPaymentInstrumentResponse$: StaticStructureSchema = [3, n0, _GPIRe
   [_pIa],
   [[() => PaymentInstrument$, 0]], 1
 ];
+export var GetPaymentIntentRequest$: StaticStructureSchema = [3, n0, _GPIRet,
+  0,
+  [_pMA, _pII, _uI, _aNg],
+  [0, 0, [0, { [_hH]: _XABAPUI }], [0, { [_hH]: _XABAPAN }]], 2
+];
+export var GetPaymentIntentResponse$: StaticStructureSchema = [3, n0, _GPIReta,
+  0,
+  [_pI],
+  [() => PaymentIntent$], 1
+];
 export var GetPaymentSessionRequest$: StaticStructureSchema = [3, n0, _GPSR,
   0,
-  [_pMA, _pSI, _uIs, _aN],
+  [_pMA, _pSI, _uI, _aNg],
   [0, 0, [0, { [_hH]: _XABAPUI }], [0, { [_hH]: _XABAPAN }]], 2
 ];
 export var GetPaymentSessionResponse$: StaticStructureSchema = [3, n0, _GPSRe,
@@ -1989,7 +2447,7 @@ export var GetResourceOauth2TokenRequest$: StaticStructureSchema = [3, n0, _GROT
 ];
 export var GetResourceOauth2TokenResponse$: StaticStructureSchema = [3, n0, _GROTRe,
   0,
-  [_aU, _aTc, _sUe, _sSe],
+  [_aU, _aTc, _sUe, _sSes],
   [[() => AuthorizationUrlType, 0], [() => AccessTokenType, 0], 0, 0]
 ];
 export var GetResourcePaymentTokenRequest$: StaticStructureSchema = [3, n0, _GRPTR,
@@ -2014,7 +2472,7 @@ export var GetWorkloadAccessTokenForJWTResponse$: StaticStructureSchema = [3, n0
 ];
 export var GetWorkloadAccessTokenForUserIdRequest$: StaticStructureSchema = [3, n0, _GWATFUIR,
   0,
-  [_wN, _uIs],
+  [_wN, _uI],
   [0, 0], 2
 ];
 export var GetWorkloadAccessTokenForUserIdResponse$: StaticStructureSchema = [3, n0, _GWATFUIRe,
@@ -2032,9 +2490,14 @@ export var GetWorkloadAccessTokenResponse$: StaticStructureSchema = [3, n0, _GWA
   [_wATo],
   [[() => WorkloadIdentityTokenType, 0]], 1
 ];
+export var GroundTruthConfig$: StaticStructureSchema = [3, n0, _GTC,
+  0,
+  [_fi, _qF],
+  [64 | 0, () => EvaluatorFilterList], 1
+];
 export var GroundTruthTurn$: StaticStructureSchema = [3, n0, _GTT,
   0,
-  [_in, _eRx],
+  [_inp, _eRx],
   [() => GroundTruthTurnInput$, () => EvaluationContent$]
 ];
 export var HarnessAgentCoreBrowserConfig$: StaticStructureSchema = [3, n0, _HACBC,
@@ -2054,7 +2517,7 @@ export var HarnessAgentCoreGatewayConfig$: StaticStructureSchema = [3, n0, _HACG
 ];
 export var HarnessBedrockModelConfig$: StaticStructureSchema = [3, n0, _HBMC,
   0,
-  [_mIo, _mTa, _tem, _tPo, _aF, _aP],
+  [_mIo, _mTa, _tem, _tPo, _aFp, _aP],
   [0, 1, 1, 1, 0, 15], 1
 ];
 export var HarnessContentBlockDeltaEvent$: StaticStructureSchema = [3, n0, _HCBDE,
@@ -2114,7 +2577,7 @@ export var HarnessMetadataEvent$: StaticStructureSchema = [3, n0, _HME,
 ];
 export var HarnessOpenAiModelConfig$: StaticStructureSchema = [3, n0, _HOAMC,
   0,
-  [_mIo, _aKA, _aB, _mTa, _tem, _tPo, _aF, _aP],
+  [_mIo, _aKA, _aB, _mTa, _tem, _tPo, _aFp, _aP],
   [0, 0, [() => HarnessOpenAiApiBase, 0], 1, 1, 1, 0, 15], 2
 ];
 export var HarnessReasoningTextBlock$: StaticStructureSchema = [3, n0, _HRTB,
@@ -2124,8 +2587,8 @@ export var HarnessReasoningTextBlock$: StaticStructureSchema = [3, n0, _HRTB,
 ];
 export var HarnessRemoteMcpConfig$: StaticStructureSchema = [3, n0, _HRMC,
   0,
-  [_url, _h],
-  [[() => HarnessRemoteMcpUrl, 0], [() => HttpHeadersMap, 0]], 1
+  [_url, _h, _oA],
+  [[() => HarnessRemoteMcpUrl, 0], [() => HttpHeadersMap, 0], () => HarnessRemoteMcpOutboundAuth$], 1
 ];
 export var HarnessSkillAwsSkillsSource$: StaticStructureSchema = [3, n0, _HSASS,
   0,
@@ -2179,18 +2642,23 @@ export var HarnessToolResultMetadataBlockDelta$: StaticStructureSchema = [3, n0,
 ];
 export var HarnessToolUseBlock$: StaticStructureSchema = [3, n0, _HTUB,
   0,
-  [_n, _tUI, _in, _t, _sNe],
+  [_n, _tUI, _inp, _t, _sNe],
   [0, 0, [() => SensitiveJson, 0], 0, 0], 3
 ];
 export var HarnessToolUseBlockDelta$: StaticStructureSchema = [3, n0, _HTUBD,
   0,
-  [_in],
+  [_inp],
   [[() => SensitiveText, 0]], 1
 ];
 export var HarnessToolUseBlockStart$: StaticStructureSchema = [3, n0, _HTUBS,
   0,
   [_tUI, _n, _t, _sNe],
   [0, 0, 0, 0], 2
+];
+export var IamCredentialProvider$: StaticStructureSchema = [3, n0, _ICP,
+  0,
+  [_ser, _regi],
+  [0, 0], 1
 ];
 export var IngestDataInput$: StaticStructureSchema = [3, n0, _IDI,
   0,
@@ -2201,6 +2669,16 @@ export var IngestDataOutput$: StaticStructureSchema = [3, n0, _IDO,
   0,
   [_sI],
   [0], 1
+];
+export var InitiatePaymentIntentRequest$: StaticStructureSchema = [3, n0, _IPIR,
+  0,
+  [_pMA, _pII, _uI, _aNg, _cT],
+  [0, 0, [0, { [_hH]: _XABAPUI }], [0, { [_hH]: _XABAPAN }], [0, 4]], 2
+];
+export var InitiatePaymentIntentResponse$: StaticStructureSchema = [3, n0, _IPIRn,
+  0,
+  [_pMA, _pCI, _pII, _pIR, _pIDa],
+  [0, 0, 0, 0, [() => PartnerIntentData, 0]], 5
 ];
 export var InlineGroundTruth$: StaticStructureSchema = [3, n0, _IGT,
   0,
@@ -2229,12 +2707,12 @@ export var InsightResult$: StaticStructureSchema = [3, n0, _IR,
 ];
 export var InsightRootCause$: StaticStructureSchema = [3, n0, _IRC,
   0,
-  [_n, _ex, _aSC, _sF, _sSam],
+  [_n, _ex, _aSC, _sFu, _sSam],
   [[() => RootCauseName, 0], [() => RootCauseExplanation, 0], 1, [() => SuggestedFix, 0], [() => InsightSampleSessionList, 0]], 2
 ];
 export var InsightsFailureSignal$: StaticStructureSchema = [3, n0, _IFS,
   0,
-  [_ca, _evi, _confi],
+  [_cat, _evi, _confi],
   [0, 0, 1], 3
 ];
 export var InvokeAgentRuntimeCommandRequest$: StaticStructureSchema = [3, n0, _IARCR,
@@ -2259,8 +2737,8 @@ export var InvokeAgentRuntimeRequest$: StaticStructureSchema = [3, n0, _IARR,
 ];
 export var InvokeAgentRuntimeResponse$: StaticStructureSchema = [3, n0, _IARRn,
   0,
-  [_cTon, _rSI, _mSI, _mPV, _tI, _tPr, _tS, _ba, _resp, _sCt],
-  [[0, { [_hH]: _CT }], [0, { [_hH]: _XABARSI }], [0, { [_hH]: _MSI }], [0, { [_hH]: _MPV }], [0, { [_hH]: _XATI }], [0, { [_hH]: _tr }], [0, { [_hH]: _tra }], [0, { [_hH]: _ba }], [() => ResponseStream, 16], [1, 32]], 1
+  [_cTon, _rSI, _sEU, _mSI, _mPV, _tI, _tPr, _tS, _ba, _resp, _sCt],
+  [[0, { [_hH]: _CT }], [0, { [_hH]: _XABARSI }], [0, { [_hH]: _XABARSEU }], [0, { [_hH]: _MSI }], [0, { [_hH]: _MPV }], [0, { [_hH]: _XATI }], [0, { [_hH]: _tr }], [0, { [_hH]: _tra }], [0, { [_hH]: _ba }], [() => ResponseStream, 16], [1, 32]], 1
 ];
 export var InvokeBrowserRequest$: StaticStructureSchema = [3, n0, _IBR,
   0,
@@ -2291,6 +2769,16 @@ export var InvokeHarnessResponse$: StaticStructureSchema = [3, n0, _IHRn,
   0,
   [_stre],
   [[() => InvokeHarnessStreamOutput$, 16]], 1
+];
+export var InvokeWebSearchInput$: StaticStructureSchema = [3, n0, _IWSI,
+  0,
+  [_wSI, _sQ, _mRa, _f, _uL],
+  [[0, 1], 0, 1, () => WebSearchFilters$, () => WebSearchUserLocation$], 2
+];
+export var InvokeWebSearchOutput$: StaticStructureSchema = [3, n0, _IWSO,
+  0,
+  [_resu],
+  [() => WebSearchResultList], 1
 ];
 export var KeyPressArguments$: StaticStructureSchema = [3, n0, _KPA,
   0,
@@ -2357,6 +2845,16 @@ export var ListActorsOutput$: StaticStructureSchema = [3, n0, _LAO,
   [_aSc, _nT],
   [() => ActorSummaryList, 0], 1
 ];
+export var ListAgentInsightsRequest$: StaticStructureSchema = [3, n0, _LAIR,
+  0,
+  [_aN, _bEI, _aS, _mRa, _nT],
+  [[0, { [_hQ]: _aN }], [0, { [_hQ]: _bEI }], [0, { [_hQ]: _aS }], [1, { [_hQ]: _mRa }], [0, { [_hQ]: _nT }]]
+];
+export var ListAgentInsightsResponse$: StaticStructureSchema = [3, n0, _LAIRi,
+  0,
+  [_aIge, _nT],
+  [[() => AgentInsightSummaryList, 0], 0], 1
+];
 export var ListBatchEvaluationsRequest$: StaticStructureSchema = [3, n0, _LBER,
   0,
   [_mRa, _nT],
@@ -2387,9 +2885,19 @@ export var ListCodeInterpreterSessionsResponse$: StaticStructureSchema = [3, n0,
   [_it, _nT],
   [() => CodeInterpreterSessionSummaries, 0], 1
 ];
+export var ListDatasetGenerationsRequest$: StaticStructureSchema = [3, n0, _LDGR,
+  0,
+  [_dI, _mRa, _nT],
+  [[0, 1], [1, { [_hQ]: _mRa }], [0, { [_hQ]: _nT }]], 1
+];
+export var ListDatasetGenerationsResponse$: StaticStructureSchema = [3, n0, _LDGRi,
+  0,
+  [_dG, _nT],
+  [() => DatasetGenerationSummaryList, 0], 1
+];
 export var ListEventsInput$: StaticStructureSchema = [3, n0, _LEI,
   0,
-  [_mI, _sI, _aI, _iP, _fi, _mRa, _nT],
+  [_mI, _sI, _aI, _iP, _fil, _mRa, _nT],
   [[0, 1], [0, 1], [0, 1], 2, () => FilterInput$, 1, 0], 3
 ];
 export var ListEventsOutput$: StaticStructureSchema = [3, n0, _LEO,
@@ -2399,7 +2907,7 @@ export var ListEventsOutput$: StaticStructureSchema = [3, n0, _LEO,
 ];
 export var ListMemoryExtractionJobsInput$: StaticStructureSchema = [3, n0, _LMEJI,
   0,
-  [_mI, _mRa, _fi, _nT],
+  [_mI, _mRa, _fil, _nT],
   [[0, 1], 1, () => ExtractionJobFilterInput$, 0], 1
 ];
 export var ListMemoryExtractionJobsOutput$: StaticStructureSchema = [3, n0, _LMEJO,
@@ -2419,7 +2927,7 @@ export var ListMemoryRecordsOutput$: StaticStructureSchema = [3, n0, _LMRO,
 ];
 export var ListPaymentInstrumentsRequest$: StaticStructureSchema = [3, n0, _LPIR,
   0,
-  [_pMA, _uIs, _aN, _pCI, _nT, _mRa],
+  [_pMA, _uI, _aNg, _pCI, _nT, _mRa],
   [0, [0, { [_hH]: _XABAPUI }], [0, { [_hH]: _XABAPAN }], 0, 0, 1], 1
 ];
 export var ListPaymentInstrumentsResponse$: StaticStructureSchema = [3, n0, _LPIRi,
@@ -2429,7 +2937,7 @@ export var ListPaymentInstrumentsResponse$: StaticStructureSchema = [3, n0, _LPI
 ];
 export var ListPaymentSessionsRequest$: StaticStructureSchema = [3, n0, _LPSR,
   0,
-  [_pMA, _uIs, _aN, _nT, _mRa],
+  [_pMA, _uI, _aNg, _nT, _mRa],
   [0, [0, { [_hH]: _XABAPUI }], [0, { [_hH]: _XABAPAN }], 0, 1], 1
 ];
 export var ListPaymentSessionsResponse$: StaticStructureSchema = [3, n0, _LPSRi,
@@ -2444,17 +2952,17 @@ export var ListRecommendationsRequest$: StaticStructureSchema = [3, n0, _LRR,
 ];
 export var ListRecommendationsResponse$: StaticStructureSchema = [3, n0, _LRRi,
   0,
-  [_rS, _nT],
+  [_rSe, _nT],
   [() => RecommendationSummaryList, 0], 1
 ];
 export var ListSessionsInput$: StaticStructureSchema = [3, n0, _LSI,
   0,
-  [_mI, _aI, _mRa, _nT, _fi],
+  [_mI, _aI, _mRa, _nT, _fil],
   [[0, 1], [0, 1], 1, 0, () => SessionFilter$], 2
 ];
 export var ListSessionsOutput$: StaticStructureSchema = [3, n0, _LSO,
   0,
-  [_sSes, _nT],
+  [_sSess, _nT],
   [() => SessionSummaryList, 0], 1
 ];
 export var LiveViewStream$: StaticStructureSchema = [3, n0, _LVS,
@@ -2474,12 +2982,12 @@ export var MemoryJsonData$: StaticStructureSchema = [3, n0, _MJD,
 ];
 export var MemoryMetadataFilterExpression$: StaticStructureSchema = [3, n0, _MMFE,
   0,
-  [_le, _o, _ri],
+  [_le, _op, _ri],
   [() => MemoryRecordLeftExpression$, 0, () => MemoryRecordRightExpression$], 2
 ];
 export var MemoryRecord$: StaticStructureSchema = [3, n0, _MR,
   0,
-  [_mRI, _co, _mSIe, _nam, _cA, _tim, _met, _eAx],
+  [_mRI, _co, _mSIe, _nam, _cA, _tim, _met, _eA],
   [0, [() => MemoryContent$, 0], 0, 64 | 0, 4, 4, () => MemoryRecordMetadataMap, 4], 5
 ];
 export var MemoryRecordCreateInput$: StaticStructureSchema = [3, n0, _MRCI,
@@ -2506,6 +3014,11 @@ export var MemoryRecordUpdateInput$: StaticStructureSchema = [3, n0, _MRUI,
   0,
   [_mRI, _tim, _co, _nam, _sNo, _mSIe, _met],
   [0, 4, [() => MemoryContent$, 0], 64 | 0, 64 | 0, 0, () => MemoryRecordMetadataMap], 2
+];
+export var Merchant$: StaticStructureSchema = [3, n0, _M,
+  0,
+  [_n, _w],
+  [0, 0], 1
 ];
 export var MessageMetadata$: StaticStructureSchema = [3, n0, _MMe,
   0,
@@ -2577,6 +3090,11 @@ export var OnlineEvaluationConfigSource$: StaticStructureSchema = [3, n0, _OECS,
   [_oECA, _tR],
   [0, () => SessionFilterConfig$], 1
 ];
+export var OnlineEvaluationSourceConfig$: StaticStructureSchema = [3, n0, _OESC,
+  0,
+  [_oECA, _sT, _eT],
+  [0, 5, 5], 1
+];
 export var OnlineEvaluationTraceConfig$: StaticStructureSchema = [3, n0, _OETC,
   0,
   [_oECA, _sT, _eT],
@@ -2584,23 +3102,58 @@ export var OnlineEvaluationTraceConfig$: StaticStructureSchema = [3, n0, _OETC,
 ];
 export var PaymentInstrument$: StaticStructureSchema = [3, n0, _PI,
   0,
-  [_pII, _pMA, _pCI, _uIs, _pIT, _pID, _cA, _sta, _uA],
+  [_pIIa, _pMA, _pCI, _uI, _pIT, _pID, _cA, _sta, _uA],
   [0, 0, 0, 0, 0, [() => PaymentInstrumentDetails$, 0], 5, 0, 5], 9
 ];
 export var PaymentInstrumentSummary$: StaticStructureSchema = [3, n0, _PIS,
   0,
-  [_pII, _pMA, _pCI, _uIs, _pIT, _sta, _cA, _uA],
+  [_pIIa, _pMA, _pCI, _uI, _pIT, _sta, _cA, _uA],
   [0, 0, 0, 0, 0, 0, 5, 5], 8
+];
+export var PaymentIntent$: StaticStructureSchema = [3, n0, _PIa,
+  0,
+  [_pII, _pMA, _ve, _bAS, _pCI, _cD, _sta, _cA, _uA, _cS, _aA, _cAap, _pIR, _pAR, _cap],
+  [0, 0, 1, 0, 0, () => PaymentIntentCheckoutDetails$, 0, 5, 5, 0, () => PaymentIntentAmount$, () => PaymentIntentAmount$, 0, 0, () => CaptureList], 9
+];
+export var PaymentIntentAmount$: StaticStructureSchema = [3, n0, _PIA,
+  0,
+  [_v, _cu],
+  [0, 0], 2
+];
+export var PaymentIntentAmountBreakdown$: StaticStructureSchema = [3, n0, _PIAB,
+  0,
+  [_sh, _tax, _di],
+  [() => PaymentIntentAmount$, () => PaymentIntentAmount$, () => PaymentIntentAmount$]
+];
+export var PaymentIntentCheckoutDetails$: StaticStructureSchema = [3, n0, _PICD,
+  0,
+  [_tA, _mer, _lI, _aBm, _aM, _rUe, _rIef],
+  [() => PaymentIntentAmount$, () => Merchant$, () => PaymentLineItems, () => PaymentIntentAmountBreakdown$, 0, 0, 0], 2
+];
+export var PaymentLineItem$: StaticStructureSchema = [3, n0, _PLI,
+  0,
+  [_sku, _qu, _am],
+  [0, 1, () => PaymentIntentAmount$], 3
 ];
 export var PaymentSession$: StaticStructureSchema = [3, n0, _PS,
   0,
-  [_pSI, _pMA, _uIs, _eTIM, _cA, _uA, _li, _aL],
+  [_pSI, _pMA, _uI, _eTIM, _cA, _uA, _li, _aL],
   [0, 0, 0, 1, 5, 5, () => SessionLimits$, () => AvailableLimits$], 6
 ];
 export var PaymentSessionSummary$: StaticStructureSchema = [3, n0, _PSS,
   0,
-  [_pSI, _pMA, _uIs, _eTIM, _cA, _uA],
+  [_pSI, _pMA, _uI, _eTIM, _cA, _uA],
   [0, 0, 0, 1, 5, 5], 6
+];
+export var PayPalTokenRequestInput$: StaticStructureSchema = [3, n0, _PPTRI,
+  0,
+  [],
+  []
+];
+export var PayPalTokenResponseOutput$: StaticStructureSchema = [3, n0, _PPTRO,
+  0,
+  [_bT, _tEo, _scop, _en],
+  [[() => PayPalBearerTokenType, 0], 1, 0, 0], 1
 ];
 export var PerVariantOnlineEvaluationConfig$: StaticStructureSchema = [3, n0, _PVOEC,
   0,
@@ -2609,12 +3162,12 @@ export var PerVariantOnlineEvaluationConfig$: StaticStructureSchema = [3, n0, _P
 ];
 export var ProcessPaymentRequest$: StaticStructureSchema = [3, n0, _PPR,
   0,
-  [_pMA, _pSI, _pII, _pT, _pIaym, _uIs, _aN, _cT],
+  [_pMA, _pSI, _pIIa, _pTa, _pIaym, _uI, _aNg, _cT],
   [0, 0, 0, 0, [() => PaymentInput$, 0], [0, { [_hH]: _XABAPUI }], [0, { [_hH]: _XABAPAN }], [0, 4]], 5
 ];
 export var ProcessPaymentResponse$: StaticStructureSchema = [3, n0, _PPRr,
   0,
-  [_pPI, _pMA, _pSI, _pII, _pT, _sta, _pO, _cA, _uA],
+  [_pPI, _pMA, _pSI, _pIIa, _pTa, _sta, _pOa, _cA, _uA],
   [0, 0, 0, 0, 0, 0, [() => PaymentOutput$, 0], 5, 5], 9
 ];
 export var ProxyBypass$: StaticStructureSchema = [3, n0, _PB,
@@ -2627,6 +3180,11 @@ export var ProxyConfiguration$: StaticStructureSchema = [3, n0, _PC,
   [_pro, _by],
   [() => Proxies, () => ProxyBypass$], 1
 ];
+export var PublishedDateFilter$: StaticStructureSchema = [3, n0, _PDF,
+  0,
+  [_pAu, _pB],
+  [5, 5]
+];
 export var RecommendationEvaluationConfig$: StaticStructureSchema = [3, n0, _REC,
   0,
   [_ev],
@@ -2634,7 +3192,7 @@ export var RecommendationEvaluationConfig$: StaticStructureSchema = [3, n0, _REC
 ];
 export var RecommendationEvaluatorReference$: StaticStructureSchema = [3, n0, _RER,
   0,
-  [_eA],
+  [_eAv],
   [0], 1
 ];
 export var RecommendationResultConfigurationBundle$: StaticStructureSchema = [3, n0, _RRCB,
@@ -2647,19 +3205,29 @@ export var RecommendationSummary$: StaticStructureSchema = [3, n0, _RSe,
   [_rI, _rAe, _n, _t, _sta, _cA, _uA, _d],
   [0, 0, 0, 0, 0, 5, 5, 0], 7
 ];
+export var RedactionConfiguration$: StaticStructureSchema = [3, n0, _RC,
+  0,
+  [_id, _cDI],
+  [64 | 0, () => CustomDataIdentifierList]
+];
+export var RedactionSummary$: StaticStructureSchema = [3, n0, _RSed,
+  0,
+  [_sSc, _fCin],
+  [1, 128 | 1]
+];
 export var RegistryRecordSummary$: StaticStructureSchema = [3, n0, _RRS,
   0,
   [_rAeg, _rAec, _rIec, _n, _dT, _des, _ve, _sta, _cA, _uA, _d],
   [0, 0, 0, 0, 0, () => Descriptors$, 0, 0, 5, 5, [() => Description, 0]], 10
 ];
-export var ResourceContent$: StaticStructureSchema = [3, n0, _RC,
+export var ResourceContent$: StaticStructureSchema = [3, n0, _RCe,
   0,
   [_t, _ur, _mT, _te, _bl],
   [0, 0, 0, 0, 21], 1
 ];
-export var ResponseChunk$: StaticStructureSchema = [3, n0, _RCe,
+export var ResponseChunk$: StaticStructureSchema = [3, n0, _RCes,
   0,
-  [_cSo, _cD, _cSon],
+  [_cSon, _cDo, _cSont],
   [() => ContentStartEvent$, () => ContentDeltaEvent$, () => ContentStopEvent$]
 ];
 export var RetrieveMemoryRecordsInput$: StaticStructureSchema = [3, n0, _RMRI,
@@ -2674,7 +3242,7 @@ export var RetrieveMemoryRecordsOutput$: StaticStructureSchema = [3, n0, _RMRO,
 ];
 export var RootCauseCluster$: StaticStructureSchema = [3, n0, _RCC,
   0,
-  [_cI, _n, _rCo, _re, _aSC, _aSf],
+  [_cIl, _n, _rCo, _re, _aSC, _aSf],
   [1, 0, 0, 0, 1, () => AffectedSessionList], 6
 ];
 export var S3FilesConfiguration$: StaticStructureSchema = [3, n0, _SFC,
@@ -2694,12 +3262,12 @@ export var SampleSession$: StaticStructureSchema = [3, n0, _SSa,
 ];
 export var SaveBrowserSessionProfileRequest$: StaticStructureSchema = [3, n0, _SBSPR,
   0,
-  [_pI, _bI, _sI, _tI, _tPr, _cT],
+  [_pIr, _bI, _sI, _tI, _tPr, _cT],
   [[0, 1], 0, 0, [0, { [_hH]: _XATI }], [0, { [_hH]: _tr }], [0, 4]], 3
 ];
 export var SaveBrowserSessionProfileResponse$: StaticStructureSchema = [3, n0, _SBSPRa,
   0,
-  [_pI, _bI, _sI, _lUA],
+  [_pIr, _bI, _sI, _lUA],
   [0, 0, 0, 5], 4
 ];
 export var ScreenshotArguments$: StaticStructureSchema = [3, n0, _SA,
@@ -2739,7 +3307,7 @@ export var ServerDefinition$: StaticStructureSchema = [3, n0, _SD,
 ];
 export var SessionFilter$: StaticStructureSchema = [3, n0, _SFe,
   0,
-  [_eF],
+  [_eFv],
   [0]
 ];
 export var SessionFilterConfig$: StaticStructureSchema = [3, n0, _SFCe,
@@ -2749,7 +3317,7 @@ export var SessionFilterConfig$: StaticStructureSchema = [3, n0, _SFCe,
 ];
 export var SessionFinding$: StaticStructureSchema = [3, n0, _SFes,
   0,
-  [_d, _tIa, _tTa, _ca, _confi],
+  [_d, _tIa, _tTa, _cat, _confi],
   [[() => FindingDescription, 0], 0, 0, 0, 1], 1
 ];
 export var SessionLimits$: StaticStructureSchema = [3, n0, _SLe,
@@ -2789,8 +3357,8 @@ export var SpanContext$: StaticStructureSchema = [3, n0, _SCp,
 ];
 export var StartBatchEvaluationRequest$: StaticStructureSchema = [3, n0, _SBER,
   0,
-  [_bEN, _dSC, _ev, _i, _cT, _eMva, _ta, _kKA, _d, _oC],
-  [0, () => DataSourceConfig$, () => EvaluatorList, () => InsightList, [0, 4], () => EvaluationMetadata$, 128 | 0, 0, 0, () => OutputConfig$], 2
+  [_bEN, _dSC, _ev, _i, _cT, _eMva, _ta, _kKA, _d, _oC, _dEC],
+  [0, () => DataSourceConfig$, () => EvaluatorList, () => InsightList, [0, 4], () => EvaluationMetadata$, 128 | 0, 0, 0, () => OutputConfig$, () => DatasetExecutionConfig$], 2
 ];
 export var StartBatchEvaluationResponse$: StaticStructureSchema = [3, n0, _SBERt,
   0,
@@ -2816,6 +3384,16 @@ export var StartCodeInterpreterSessionResponse$: StaticStructureSchema = [3, n0,
   0,
   [_cII, _sI, _cA],
   [0, 0, 5], 3
+];
+export var StartDatasetGenerationRequest$: StaticStructureSchema = [3, n0, _SDGR,
+  0,
+  [_dI, _n, _so, _d, _sTc, _cT],
+  [[0, 1], 0, () => GenerationSource$, 0, 0, [0, 4]], 3
+];
+export var StartDatasetGenerationResponse$: StaticStructureSchema = [3, n0, _SDGRt,
+  0,
+  [_gI, _n, _dI, _sta, _cA],
+  [0, 0, 0, 0, 5], 5
 ];
 export var StartMemoryExtractionJobInput$: StaticStructureSchema = [3, n0, _SMEJI,
   0,
@@ -2884,8 +3462,18 @@ export var StripePrivyTokenRequestInput$: StaticStructureSchema = [3, n0, _SPTRI
 ];
 export var StripePrivyTokenResponseOutput$: StaticStructureSchema = [3, n0, _SPTRO,
   0,
-  [_aIp, _bAT, _aSu, _rE],
+  [_aIp, _bAT, _aSut, _rE],
   [0, [() => StripePrivyBasicAuthTokenType, 0], [() => StripePrivyAuthorizationSignatureType, 0], 1], 2
+];
+export var StripeTokenRequestInput$: StaticStructureSchema = [3, n0, _STRI,
+  0,
+  [],
+  []
+];
+export var StripeTokenResponseOutput$: StaticStructureSchema = [3, n0, _STRO,
+  0,
+  [_bT, _pK],
+  [[() => StripeBearerTokenType, 0], 0], 1
 ];
 export var SystemPromptConfigurationBundle$: StaticStructureSchema = [3, n0, _SPCB,
   0,
@@ -2962,6 +3550,21 @@ export var ToolsDefinition$: StaticStructureSchema = [3, n0, _TD,
   [_pV, _iC],
   [0, 0]
 ];
+export var TraceGenerationRecord$: StaticStructureSchema = [3, n0, _TGR,
+  0,
+  [_sCo, _sel, _sa, _gTr, _rCed],
+  [() => TraceSourceConfig$, () => GenerationSelectionRecord$, () => GenerationSamplingConfig$, () => GroundTruthConfig$, () => RedactionConfiguration$]
+];
+export var TraceGenerationSource$: StaticStructureSchema = [3, n0, _TGS,
+  0,
+  [_sCo, _sel, _sa, _gTr, _rCed],
+  [() => TraceSourceConfig$, () => GenerationSelection$, () => GenerationSamplingConfig$, () => GroundTruthConfig$, () => RedactionConfiguration$], 1
+];
+export var TurnCountRange$: StaticStructureSchema = [3, n0, _TCR,
+  0,
+  [_mi, _ma],
+  [1, 1]
+];
 export var UpdateABTestRequest$: StaticStructureSchema = [3, n0, _UABTR,
   0,
   [_aTI, _cT, _n, _d, _va, _gF, _eCv, _rA, _eS],
@@ -2971,6 +3574,16 @@ export var UpdateABTestResponse$: StaticStructureSchema = [3, n0, _UABTRp,
   0,
   [_aTI, _aTA, _sta, _eS, _uA],
   [0, 0, 0, 0, 4], 5
+];
+export var UpdateAgentInsightRequest$: StaticStructureSchema = [3, n0, _UAIR,
+  0,
+  [_aN, _aII, _aS],
+  [[0, { [_hQ]: _aN }], [0, 1], 0], 3
+];
+export var UpdateAgentInsightResponse$: StaticStructureSchema = [3, n0, _UAIRp,
+  0,
+  [_aII, _aS, _uA],
+  [0, 0, 5], 3
 ];
 export var UpdateBrowserStreamRequest$: StaticStructureSchema = [3, n0, _UBSR,
   0,
@@ -2989,7 +3602,7 @@ export var UserIntentAffectedSession$: StaticStructureSchema = [3, n0, _UIAS,
 ];
 export var UserIntentCluster$: StaticStructureSchema = [3, n0, _UIC,
   0,
-  [_cI, _n, _d, _aSC, _aSf],
+  [_cIl, _n, _d, _aSC, _aSf],
   [1, 0, 0, 1, () => UserIntentAffectedSessionList], 5
 ];
 export var UserIntentClusteringResultContent$: StaticStructureSchema = [3, n0, _UICRC,
@@ -3004,7 +3617,7 @@ export var ValidationExceptionField$: StaticStructureSchema = [3, n0, _VEF,
 ];
 export var Variant$: StaticStructureSchema = [3, n0, _V,
   0,
-  [_n, _w, _vC],
+  [_n, _we, _vC],
   [0, 1, () => VariantConfiguration$], 3
 ];
 export var VariantConfiguration$: StaticStructureSchema = [3, n0, _VC,
@@ -3022,6 +3635,21 @@ export var ViewPort$: StaticStructureSchema = [3, n0, _VP,
   [_wi, _he],
   [1, 1], 2
 ];
+export var WebSearchFilters$: StaticStructureSchema = [3, n0, _WSF,
+  0,
+  [_dF, _pDF],
+  [() => DomainFilter$, () => PublishedDateFilter$]
+];
+export var WebSearchResult$: StaticStructureSchema = [3, n0, _WSR,
+  0,
+  [_te, _tit, _url, _pAub],
+  [0, 0, 0, 5], 1
+];
+export var WebSearchUserLocation$: StaticStructureSchema = [3, n0, _WSUL,
+  0,
+  [_coun],
+  [0]
+];
 var __Unit = "unit" as const;
 var ABTestSummaryList: StaticListSchema = [1, n0, _ABTSL,
   0, () => ABTestSummary$
@@ -3031,6 +3659,10 @@ var ActorSummaryList: StaticListSchema = [1, n0, _ASL,
 ];
 var AffectedSessionList: StaticListSchema = [1, n0, _ASLf,
   0, () => AffectedSession$
+];
+var AgentInsightSummaryList: StaticListSchema = [1, n0, _AISL,
+  0, [() => AgentInsightSummary$,
+    0]
 ];
 var AudiencesListType = 64 | 0;
 var BatchEvaluationSummaryList: StaticListSchema = [1, n0, _BESL,
@@ -3045,12 +3677,17 @@ var BrowserExtensions: StaticListSchema = [1, n0, _BEr,
 var BrowserSessionSummaries: StaticListSchema = [1, n0, _BSSro,
   0, () => BrowserSessionSummary$
 ];
-var Certificates: StaticListSchema = [1, n0, _Ce,
+var CaptureList: StaticListSchema = [1, n0, _CL,
+  0, () => Capture$
+];
+var Certificates: StaticListSchema = [1, n0, _Cer,
   0, () => Certificate$
 ];
 var CloudWatchLogsFilterList: StaticListSchema = [1, n0, _CWLFL,
   0, () => CloudWatchLogsFilter$
 ];
+var CloudWatchLogsSourceConfigLogGroupNamePrefixesList = 64 | 0;
+var CloudWatchLogsSourceConfigLogGroupNamesList = 64 | 0;
 var CodeInterpreterSessionSummaries: StaticListSchema = [1, n0, _CISSo,
   0, () => CodeInterpreterSessionSummary$
 ];
@@ -3060,6 +3697,13 @@ var ConfigurationBundleToolEntryList: StaticListSchema = [1, n0, _CBTEL,
 var ContentBlockList: StaticListSchema = [1, n0, _CBL,
   0, () => ContentBlock$
 ];
+var CustomDataIdentifierList: StaticListSchema = [1, n0, _CDIL,
+  0, () => CustomDataIdentifier$
+];
+var DatasetGenerationSummaryList: StaticListSchema = [1, n0, _DGSL,
+  0, () => DatasetGenerationSummary$
+];
+var DomainList = 64 | 0;
 var DomainPatterns = 64 | 0;
 var ErrorDetailsList = 64 | 0;
 var EvaluationContentList: StaticListSchema = [1, n0, _ECL,
@@ -3074,6 +3718,9 @@ var EvaluationResults: StaticListSchema = [1, n0, _ERva,
 ];
 var EvaluationStringList = 64 | 0;
 var EvaluationToolNames = 64 | 0;
+var EvaluatorFilterList: StaticListSchema = [1, n0, _EFL,
+  0, () => EvaluatorFilter$
+];
 var EvaluatorList: StaticListSchema = [1, n0, _EL,
   0, () => Evaluator$
 ];
@@ -3108,6 +3755,16 @@ var FailureSpanDetailList: StaticListSchema = [1, n0, _FSDL,
 var FailureSubCategoryClusterList: StaticListSchema = [1, n0, _FSCCL,
   0, () => FailureSubCategoryCluster$
 ];
+var GenerationAttributeFilterList: StaticListSchema = [1, n0, _GAFL,
+  0, () => GenerationAttributeFilter$
+];
+var GenerationErrorDetailsList: StaticListSchema = [1, n0, _GEDL,
+  0, () => GenerationErrorDetail$
+];
+var GenerationErrorSessionIdList = 64 | 0;
+var GenerationSessionIdList = 64 | 0;
+var GenerationTraceIdList = 64 | 0;
+var GroundTruthFieldList = 64 | 0;
 var GroundTruthTurnList: StaticListSchema = [1, n0, _GTTL,
   0, () => GroundTruthTurn$
 ];
@@ -3208,6 +3865,9 @@ var PayloadTypeList: StaticListSchema = [1, n0, _PTL,
 var PaymentInstrumentSummaryList: StaticListSchema = [1, n0, _PISL,
   0, () => PaymentInstrumentSummary$
 ];
+var PaymentLineItems: StaticListSchema = [1, n0, _PLIa,
+  0, () => PaymentLineItem$
+];
 var PaymentSessionSummaryList: StaticListSchema = [1, n0, _PSSL,
   0, () => PaymentSessionSummary$
 ];
@@ -3223,6 +3883,7 @@ var RecommendationEvaluatorList: StaticListSchema = [1, n0, _REL,
 var RecommendationSummaryList: StaticListSchema = [1, n0, _RSL,
   0, () => RecommendationSummary$
 ];
+var RedactionIdentifierList = 64 | 0;
 var RegistryIdList = 64 | 0;
 var RegistryRecordSummaryList: StaticListSchema = [1, n0, _RRSL,
   0, [() => RegistryRecordSummary$,
@@ -3283,6 +3944,9 @@ var VariantList: StaticListSchema = [1, n0, _VL,
 var VariantResultList: StaticListSchema = [1, n0, _VRL,
   0, () => VariantResult$
 ];
+var WebSearchResultList: StaticListSchema = [1, n0, _WSRL,
+  0, () => WebSearchResult$
+];
 var WwwAuthenticateHeaderList = 64 | 0;
 var CustomRequestParametersType: StaticMapSchema = [2, n0, _CRPT,
   0, [0,
@@ -3290,6 +3954,7 @@ var CustomRequestParametersType: StaticMapSchema = [2, n0, _CRPT,
   , [() => CustomRequestValueType,
     0]
 ];
+var FindingCountMap = 128 | 1;
 var HttpHeadersMap: StaticMapSchema = [2, n0, _HHM,
   8, 0, 0
 ];
@@ -3313,24 +3978,34 @@ export var ABTestEvaluationConfig$: StaticUnionSchema = [4, n0, _ABTEC,
   [_oECA, _pVOEC],
   [0, () => PerVariantOnlineEvaluationConfigList]
 ];
+export var AgentInvocationConfig$: StaticUnionSchema = [4, n0, _AIC,
+  0,
+  [_aCR],
+  [() => AgentCoreRuntimeInvocation$]
+];
+export var AgentInvocationDetails$: StaticUnionSchema = [4, n0, _AID,
+  0,
+  [_aCR],
+  [() => AgentCoreRuntimeInvocationDetails$]
+];
 export var AgentTracesConfig$: StaticUnionSchema = [4, n0, _ATC,
   0,
-  [_sSess, _cL, _bEa, _oE],
+  [_sSessi, _cL, _bEa, _oE],
   [[() => Spans, 0], () => CloudWatchLogsTraceConfig$, () => BatchEvaluationTraceConfig$, () => OnlineEvaluationTraceConfig$]
 ];
 export var BrowserAction$: StaticUnionSchema = [4, n0, _BAr,
   0,
-  [_mC, _mMo, _mD, _mS, _kT, _kP, _kS, _scr],
+  [_mC, _mMo, _mD, _mSo, _kT, _kP, _kS, _scr],
   [() => MouseClickArguments$, () => MouseMoveArguments$, () => MouseDragArguments$, () => MouseScrollArguments$, () => KeyTypeArguments$, () => KeyPressArguments$, () => KeyShortcutArguments$, () => ScreenshotArguments$]
 ];
 export var BrowserActionResult$: StaticUnionSchema = [4, n0, _BAR,
   0,
-  [_mC, _mMo, _mD, _mS, _kT, _kP, _kS, _scr],
+  [_mC, _mMo, _mD, _mSo, _kT, _kP, _kS, _scr],
   [() => MouseClickResult$, () => MouseMoveResult$, () => MouseDragResult$, () => MouseScrollResult$, () => KeyTypeResult$, () => KeyPressResult$, () => KeyShortcutResult$, () => ScreenshotResult$]
 ];
-export var CertificateLocation$: StaticUnionSchema = [4, n0, _CL,
+export var CertificateLocation$: StaticUnionSchema = [4, n0, _CLe,
   0,
-  [_sMe],
+  [_sMec],
   [() => SecretsManagerLocation$]
 ];
 export var CodeInterpreterStreamOutput$: StaticUnionSchema = [4, n0, _CISO,
@@ -3365,7 +4040,7 @@ export var EvaluationContent$: StaticUnionSchema = [4, n0, _ECv,
 ];
 export var EvaluationInput$: StaticUnionSchema = [4, n0, _EI,
   0,
-  [_sSess],
+  [_sSessi],
   [[() => Spans, 0]]
 ];
 export var EvaluationMetadata$: StaticUnionSchema = [4, n0, _EMv,
@@ -3385,8 +4060,33 @@ export var ExtractionJobMessages$: StaticUnionSchema = [4, n0, _EJMx,
 ];
 export var FilterValue$: StaticUnionSchema = [4, n0, _FV,
   0,
-  [_sVt, _dV, _bVo],
+  [_sVt, _dVo, _bVo],
   [0, 1, 2]
+];
+export var GenerationFilterValue$: StaticUnionSchema = [4, n0, _GFV,
+  0,
+  [_sVt, _dVo, _bVo],
+  [0, 1, 2]
+];
+export var GenerationSelection$: StaticUnionSchema = [4, n0, _GS,
+  0,
+  [_f, _id],
+  [() => GenerationFilters$, () => GenerationIdentifiers$]
+];
+export var GenerationSelectionRecord$: StaticUnionSchema = [4, n0, _GSR,
+  0,
+  [_f, _id],
+  [() => GenerationFilters$, () => GenerationIdentifierCounts$]
+];
+export var GenerationSource$: StaticUnionSchema = [4, n0, _GSe,
+  0,
+  [_tG],
+  [() => TraceGenerationSource$]
+];
+export var GenerationSourceRecord$: StaticUnionSchema = [4, n0, _GSRe,
+  0,
+  [_tG],
+  [() => TraceGenerationRecord$]
 ];
 export var GroundTruthSource$: StaticUnionSchema = [4, n0, _GTS,
   0,
@@ -3425,13 +4125,18 @@ export var HarnessModelConfiguration$: StaticUnionSchema = [4, n0, _HMC,
 ];
 export var HarnessReasoningContentBlock$: StaticUnionSchema = [4, n0, _HRCB,
   8,
-  [_rT, _rCed],
+  [_rTe, _rCeda],
   [[() => HarnessReasoningTextBlock$, 0], 21]
 ];
 export var HarnessReasoningContentBlockDelta$: StaticUnionSchema = [4, n0, _HRCBD,
   8,
-  [_te, _rCed, _sign],
+  [_te, _rCeda, _sign],
   [0, [() => Body, 0], 0]
+];
+export var HarnessRemoteMcpOutboundAuth$: StaticUnionSchema = [4, n0, _HRMOA,
+  0,
+  [_aIw, _no],
+  [() => IamCredentialProvider$, () => __Unit]
 ];
 export var HarnessSkill$: StaticUnionSchema = [4, n0, _HSa,
   0,
@@ -3480,7 +4185,7 @@ export var LeftExpression$: StaticUnionSchema = [4, n0, _LE,
 ];
 export var LinkedAccount$: StaticUnionSchema = [4, n0, _LA,
   8,
-  [_em, _sm, _dJ, _oAu],
+  [_em, _sm, _dJe, _oAu],
   [[() => LinkedAccountEmail$, 0], [() => LinkedAccountSms$, 0], () => LinkedAccountDeveloperJwt$, [() => LinkedAccountOAuth2$, 0]]
 ];
 export var LinkedAccountOAuth2$: StaticUnionSchema = [4, n0, _LAOA,
@@ -3523,30 +4228,30 @@ export var PayloadType$: StaticUnionSchema = [4, n0, _PT,
   [_conv, _bl, _js],
   [[() => Conversational$, 0], [() => MemoryDocument, 0], [() => MemoryJsonData$, 0]]
 ];
-export var PaymentInput$: StaticUnionSchema = [4, n0, _PIa,
+export var PaymentInput$: StaticUnionSchema = [4, n0, _PIay,
   0,
-  [_cX, _mp],
-  [[() => CryptoX402PaymentInput$, 0], () => MppPaymentInput$]
+  [_cX, _mp, _aBX],
+  [[() => CryptoX402PaymentInput$, 0], () => MppPaymentInput$, [() => AwsBillingX402PaymentInput$, 0]]
 ];
-export var PaymentInstrumentDetails$: StaticUnionSchema = [4, n0, _PID,
+export var PaymentInstrumentDetails$: StaticUnionSchema = [4, n0, _PIDa,
   0,
   [_eCW],
   [[() => EmbeddedCryptoWallet$, 0]]
 ];
 export var PaymentOutput$: StaticUnionSchema = [4, n0, _PO,
   0,
-  [_cX, _mp],
-  [[() => CryptoX402PaymentOutput$, 0], [() => MppPaymentOutput$, 0]]
+  [_cX, _mp, _aBX],
+  [[() => CryptoX402PaymentOutput$, 0], [() => MppPaymentOutput$, 0], [() => AwsBillingX402PaymentOutput$, 0]]
 ];
 export var PaymentTokenRequestInput$: StaticUnionSchema = [4, n0, _PTRI,
   0,
-  [_cCTR, _sPTR],
-  [() => CoinbaseCdpTokenRequestInput$, [() => StripePrivyTokenRequestInput$, 0]]
+  [_cCTR, _sPTR, _sTR, _pPTR],
+  [() => CoinbaseCdpTokenRequestInput$, [() => StripePrivyTokenRequestInput$, 0], () => StripeTokenRequestInput$, () => PayPalTokenRequestInput$]
 ];
 export var PaymentTokenResponseOutput$: StaticUnionSchema = [4, n0, _PTRO,
   0,
-  [_cCTRo, _sPTRt],
-  [[() => CoinbaseCdpTokenResponseOutput$, 0], [() => StripePrivyTokenResponseOutput$, 0]]
+  [_cCTRo, _sPTRt, _sTRt, _pPTRa],
+  [[() => CoinbaseCdpTokenResponseOutput$, 0], [() => StripePrivyTokenResponseOutput$, 0], [() => StripeTokenResponseOutput$, 0], [() => PayPalTokenResponseOutput$, 0]]
 ];
 export var Proxy$: StaticUnionSchema = [4, n0, _Pr,
   0,
@@ -3608,10 +4313,18 @@ export var ToolsFileSystemConfiguration$: StaticUnionSchema = [4, n0, _TFSCo,
   [_sFC, _eCf],
   [() => S3FilesConfiguration$, () => EfsConfiguration$]
 ];
+export var TraceSourceConfig$: StaticUnionSchema = [4, n0, _TSC,
+  0,
+  [_cWL, _oE, _bEa],
+  [() => CloudWatchLogsSourceConfig$, () => OnlineEvaluationSourceConfig$, () => BatchEvaluationSourceConfig$]
+];
 export var UserIdentifier$: StaticUnionSchema = [4, n0, _UI,
   0,
-  [_uT, _uIs],
+  [_uT, _uI],
   [[() => UserTokenType, 0], 0]
+];
+export var AuthorizePaymentIntent$: StaticOperationSchema = [9, n0, _API,
+  { [_ht]: ["POST", "/payments/authorizePaymentIntent", 200] }, () => AuthorizePaymentIntentRequest$, () => AuthorizePaymentIntentResponse$
 ];
 export var BatchCreateMemoryRecords$: StaticOperationSchema = [9, n0, _BCMR,
   { [_ht]: ["POST", "/memories/{memoryId}/memoryRecords/batchCreate", 201] }, () => BatchCreateMemoryRecordsInput$, () => BatchCreateMemoryRecordsOutput$
@@ -3622,17 +4335,29 @@ export var BatchDeleteMemoryRecords$: StaticOperationSchema = [9, n0, _BDMR,
 export var BatchUpdateMemoryRecords$: StaticOperationSchema = [9, n0, _BUMR,
   { [_ht]: ["POST", "/memories/{memoryId}/memoryRecords/batchUpdate", 200] }, () => BatchUpdateMemoryRecordsInput$, () => BatchUpdateMemoryRecordsOutput$
 ];
+export var CancelPaymentIntent$: StaticOperationSchema = [9, n0, _CPI,
+  { [_ht]: ["POST", "/payments/cancelPaymentIntent", 200] }, () => CancelPaymentIntentRequest$, () => CancelPaymentIntentResponse$
+];
+export var CapturePaymentIntent$: StaticOperationSchema = [9, n0, _CPIa,
+  { [_ht]: ["POST", "/payments/capturePaymentIntent", 200] }, () => CapturePaymentIntentRequest$, () => CapturePaymentIntentResponse$
+];
 export var CompleteResourceTokenAuth$: StaticOperationSchema = [9, n0, _CRTA,
   { [_ht]: ["POST", "/identities/CompleteResourceTokenAuth", 200] }, () => CompleteResourceTokenAuthRequest$, () => CompleteResourceTokenAuthResponse$
 ];
 export var CreateABTest$: StaticOperationSchema = [9, n0, _CABT,
   { [_ht]: ["POST", "/ab-tests", 202] }, () => CreateABTestRequest$, () => CreateABTestResponse$
 ];
+export var CreateBuyerApprovalUrl$: StaticOperationSchema = [9, n0, _CBAU,
+  { [_ht]: ["POST", "/payments/createBuyerApprovalUrl", 201] }, () => CreateBuyerApprovalUrlRequest$, () => CreateBuyerApprovalUrlResponse$
+];
 export var CreateEvent$: StaticOperationSchema = [9, n0, _CEr,
   { [_ht]: ["POST", "/memories/{memoryId}/events", 201] }, () => CreateEventInput$, () => CreateEventOutput$
 ];
-export var CreatePaymentInstrument$: StaticOperationSchema = [9, n0, _CPI,
+export var CreatePaymentInstrument$: StaticOperationSchema = [9, n0, _CPIr,
   { [_ht]: ["POST", "/payments/createPaymentInstrument", 201] }, () => CreatePaymentInstrumentRequest$, () => CreatePaymentInstrumentResponse$
+];
+export var CreatePaymentIntent$: StaticOperationSchema = [9, n0, _CPIre,
+  { [_ht]: ["POST", "/payments/createPaymentIntent", 201] }, () => CreatePaymentIntentRequest$, () => CreatePaymentIntentResponse$
 ];
 export var CreatePaymentSession$: StaticOperationSchema = [9, n0, _CPS,
   { [_ht]: ["POST", "/payments/createPaymentSession", 201] }, () => CreatePaymentSessionRequest$, () => CreatePaymentSessionResponse$
@@ -3645,6 +4370,9 @@ export var DeleteBatchEvaluation$: StaticOperationSchema = [9, n0, _DBE,
 ];
 export var DeleteCapacityProviderSession$: StaticOperationSchema = [9, n0, _DCPS,
   { [_ht]: ["DELETE", "/capacity-providers/{capacityProviderId}/sessions/{sessionId}", 202] }, () => DeleteCapacityProviderSessionRequest$, () => DeleteCapacityProviderSessionResponse$
+];
+export var DeleteDatasetGeneration$: StaticOperationSchema = [9, n0, _DDG,
+  { [_ht]: ["DELETE", "/datasets/{datasetId}/generations/{generationId}", 202] }, () => DeleteDatasetGenerationRequest$, () => DeleteDatasetGenerationResponse$
 ];
 export var DeleteEvent$: StaticOperationSchema = [9, n0, _DE,
   { [_ht]: ["DELETE", "/memories/{memoryId}/actor/{actorId}/sessions/{sessionId}/events/{eventId}", 200] }, () => DeleteEventInput$, () => DeleteEventOutput$
@@ -3670,6 +4398,9 @@ export var GetABTest$: StaticOperationSchema = [9, n0, _GABT,
 export var GetAgentCard$: StaticOperationSchema = [9, n0, _GAC,
   { [_ht]: ["GET", "/runtimes/{agentRuntimeArn}/invocations/.well-known/agent-card.json", 200] }, () => GetAgentCardRequest$, () => GetAgentCardResponse$
 ];
+export var GetAgentInsight$: StaticOperationSchema = [9, n0, _GAI,
+  { [_ht]: ["GET", "/agentinsights/{agentInsightId}", 200] }, () => GetAgentInsightRequest$, () => GetAgentInsightResponse$
+];
 export var GetBatchEvaluation$: StaticOperationSchema = [9, n0, _GBE,
   { [_ht]: ["GET", "/evaluations/batch-evaluate/{batchEvaluationId}", 200] }, () => GetBatchEvaluationRequest$, () => GetBatchEvaluationResponse$
 ];
@@ -3678,6 +4409,9 @@ export var GetBrowserSession$: StaticOperationSchema = [9, n0, _GBS,
 ];
 export var GetCodeInterpreterSession$: StaticOperationSchema = [9, n0, _GCIS,
   { [_ht]: ["GET", "/code-interpreters/{codeInterpreterIdentifier}/sessions/get", 200] }, () => GetCodeInterpreterSessionRequest$, () => GetCodeInterpreterSessionResponse$
+];
+export var GetDatasetGeneration$: StaticOperationSchema = [9, n0, _GDG,
+  { [_ht]: ["GET", "/datasets/{datasetId}/generations/{generationId}", 200] }, () => GetDatasetGenerationRequest$, () => GetDatasetGenerationResponse$
 ];
 export var GetEvent$: StaticOperationSchema = [9, n0, _GE,
   { [_ht]: ["GET", "/memories/{memoryId}/actor/{actorId}/sessions/{sessionId}/events/{eventId}", 200] }, () => GetEventInput$, () => GetEventOutput$
@@ -3691,10 +4425,13 @@ export var GetPaymentInstrument$: StaticOperationSchema = [9, n0, _GPI,
 export var GetPaymentInstrumentBalance$: StaticOperationSchema = [9, n0, _GPIB,
   { [_ht]: ["POST", "/payments/getPaymentInstrumentBalance", 200] }, () => GetPaymentInstrumentBalanceRequest$, () => GetPaymentInstrumentBalanceResponse$
 ];
+export var GetPaymentIntent$: StaticOperationSchema = [9, n0, _GPIe,
+  { [_ht]: ["POST", "/payments/getPaymentIntent", 200] }, () => GetPaymentIntentRequest$, () => GetPaymentIntentResponse$
+];
 export var GetPaymentSession$: StaticOperationSchema = [9, n0, _GPS,
   { [_ht]: ["POST", "/payments/getPaymentSession", 200] }, () => GetPaymentSessionRequest$, () => GetPaymentSessionResponse$
 ];
-export var GetRecommendation$: StaticOperationSchema = [9, n0, _GR,
+export var GetRecommendation$: StaticOperationSchema = [9, n0, _GRe,
   { [_ht]: ["GET", "/recommendations/{recommendationId}", 200] }, () => GetRecommendationRequest$, () => GetRecommendationResponse$
 ];
 export var GetResourceApiKey$: StaticOperationSchema = [9, n0, _GRAK,
@@ -3718,6 +4455,9 @@ export var GetWorkloadAccessTokenForUserId$: StaticOperationSchema = [9, n0, _GW
 export var IngestData$: StaticOperationSchema = [9, n0, _IDn,
   { [_ht]: ["POST", "/memories/{memoryId}/ingest", 202] }, () => IngestDataInput$, () => IngestDataOutput$
 ];
+export var InitiatePaymentIntent$: StaticOperationSchema = [9, n0, _IPI,
+  { [_ht]: ["POST", "/payments/initiatePaymentIntent", 200] }, () => InitiatePaymentIntentRequest$, () => InitiatePaymentIntentResponse$
+];
 export var InvokeAgentRuntime$: StaticOperationSchema = [9, n0, _IAR,
   { [_ht]: ["POST", "/runtimes/{agentRuntimeArn}/invocations", 200] }, () => InvokeAgentRuntimeRequest$, () => InvokeAgentRuntimeResponse$
 ];
@@ -3733,11 +4473,17 @@ export var InvokeCodeInterpreter$: StaticOperationSchema = [9, n0, _ICI,
 export var InvokeHarness$: StaticOperationSchema = [9, n0, _IH,
   { [_ht]: ["POST", "/harnesses/invoke", 200] }, () => InvokeHarnessRequest$, () => InvokeHarnessResponse$
 ];
+export var InvokeWebSearch$: StaticOperationSchema = [9, n0, _IWS,
+  { [_ht]: ["POST", "/web-search/{webSearchId}/invoke", 200] }, () => InvokeWebSearchInput$, () => InvokeWebSearchOutput$
+];
 export var ListABTests$: StaticOperationSchema = [9, n0, _LABT,
   { [_ht]: ["GET", "/ab-tests", 200] }, () => ListABTestsRequest$, () => ListABTestsResponse$
 ];
 export var ListActors$: StaticOperationSchema = [9, n0, _LAi,
   { [_ht]: ["POST", "/memories/{memoryId}/actors", 200] }, () => ListActorsInput$, () => ListActorsOutput$
+];
+export var ListAgentInsights$: StaticOperationSchema = [9, n0, _LAIi,
+  { [_ht]: ["GET", "/agentinsights", 200] }, () => ListAgentInsightsRequest$, () => ListAgentInsightsResponse$
 ];
 export var ListBatchEvaluations$: StaticOperationSchema = [9, n0, _LBE,
   { [_ht]: ["GET", "/evaluations/batch-evaluate", 200] }, () => ListBatchEvaluationsRequest$, () => ListBatchEvaluationsResponse$
@@ -3747,6 +4493,9 @@ export var ListBrowserSessions$: StaticOperationSchema = [9, n0, _LBS,
 ];
 export var ListCodeInterpreterSessions$: StaticOperationSchema = [9, n0, _LCIS,
   { [_ht]: ["POST", "/code-interpreters/{codeInterpreterIdentifier}/sessions/list", 200] }, () => ListCodeInterpreterSessionsRequest$, () => ListCodeInterpreterSessionsResponse$
+];
+export var ListDatasetGenerations$: StaticOperationSchema = [9, n0, _LDG,
+  { [_ht]: ["GET", "/datasets/{datasetId}/generations", 200] }, () => ListDatasetGenerationsRequest$, () => ListDatasetGenerationsResponse$
 ];
 export var ListEvents$: StaticOperationSchema = [9, n0, _LEi,
   { [_ht]: ["POST", "/memories/{memoryId}/actor/{actorId}/sessions/{sessionId}", 200] }, () => ListEventsInput$, () => ListEventsOutput$
@@ -3790,6 +4539,9 @@ export var StartBrowserSession$: StaticOperationSchema = [9, n0, _SBS,
 export var StartCodeInterpreterSession$: StaticOperationSchema = [9, n0, _SCIS,
   { [_ht]: ["PUT", "/code-interpreters/{codeInterpreterIdentifier}/sessions/start", 200] }, () => StartCodeInterpreterSessionRequest$, () => StartCodeInterpreterSessionResponse$
 ];
+export var StartDatasetGeneration$: StaticOperationSchema = [9, n0, _SDG,
+  { [_ht]: ["POST", "/datasets/{datasetId}/generations", 202] }, () => StartDatasetGenerationRequest$, () => StartDatasetGenerationResponse$
+];
 export var StartMemoryExtractionJob$: StaticOperationSchema = [9, n0, _SMEJ,
   { [_ht]: ["POST", "/memories/{memoryId}/extractionJobs/start", 200] }, () => StartMemoryExtractionJobInput$, () => StartMemoryExtractionJobOutput$
 ];
@@ -3810,6 +4562,9 @@ export var StopRuntimeSession$: StaticOperationSchema = [9, n0, _SRS,
 ];
 export var UpdateABTest$: StaticOperationSchema = [9, n0, _UABT,
   { [_ht]: ["PUT", "/ab-tests/{abTestId}", 202] }, () => UpdateABTestRequest$, () => UpdateABTestResponse$
+];
+export var UpdateAgentInsight$: StaticOperationSchema = [9, n0, _UAI,
+  { [_ht]: ["PUT", "/agentinsights/{agentInsightId}", 200] }, () => UpdateAgentInsightRequest$, () => UpdateAgentInsightResponse$
 ];
 export var UpdateBrowserStream$: StaticOperationSchema = [9, n0, _UBS,
   { [_ht]: ["PUT", "/browsers/{browserIdentifier}/sessions/streams/update", 200] }, () => UpdateBrowserStreamRequest$, () => UpdateBrowserStreamResponse$

@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { DescribeVpnConnectionsRequest, DescribeVpnConnectionsResult } from "../models/models_5";
+import type { DescribeVpnConnectionsRequest, DescribeVpnConnectionsResult } from "../models/models_6";
 import { DescribeVpnConnections$ } from "../schemas/schemas_0";
 
 /**
@@ -129,6 +129,28 @@ export interface DescribeVpnConnectionsCommandOutput extends DescribeVpnConnecti
  * //               },
  * //             },
  * //             EnableTunnelLifecycleControl: true || false,
+ * //             Phase1AdditionalKeyExchanges: [ // AdditionalKeyExchangesList
+ * //               { // VpnAdditionalKeyExchange
+ * //                 AdditionalKeyExchangeRound: Number("int"),
+ * //                 KeyExchangeMethods: [ // AdditionalKeyExchangeMethodsList
+ * //                   { // AdditionalKeyExchangeMethodsListValue
+ * //                     Value: Number("int"),
+ * //                   },
+ * //                 ],
+ * //                 Requirement: "required" || "optional",
+ * //               },
+ * //             ],
+ * //             Phase2AdditionalKeyExchanges: [
+ * //               {
+ * //                 AdditionalKeyExchangeRound: Number("int"),
+ * //                 KeyExchangeMethods: [
+ * //                   {
+ * //                     Value: Number("int"),
+ * //                   },
+ * //                 ],
+ * //                 Requirement: "required" || "optional",
+ * //               },
+ * //             ],
  * //           },
  * //         ],
  * //         TunnelBandwidth: "standard" || "large",

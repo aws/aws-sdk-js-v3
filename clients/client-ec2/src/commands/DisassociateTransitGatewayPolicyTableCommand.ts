@@ -2,8 +2,10 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { DisassociateTransitGatewayPolicyTableRequest } from "../models/models_5";
-import type { DisassociateTransitGatewayPolicyTableResult } from "../models/models_6";
+import type {
+  DisassociateTransitGatewayPolicyTableRequest,
+  DisassociateTransitGatewayPolicyTableResult,
+} from "../models/models_6";
 import { DisassociateTransitGatewayPolicyTable$ } from "../schemas/schemas_0";
 
 /**
@@ -45,7 +47,7 @@ export interface DisassociateTransitGatewayPolicyTableCommandOutput extends Disa
  * //     TransitGatewayPolicyTableId: "STRING_VALUE",
  * //     TransitGatewayAttachmentId: "STRING_VALUE",
  * //     ResourceId: "STRING_VALUE",
- * //     ResourceType: "vpc" || "vpn" || "vpn-concentrator" || "direct-connect-gateway" || "connect" || "peering" || "tgw-peering" || "network-function" || "client-vpn",
+ * //     ResourceType: "vpc" || "vpn" || "vpn-concentrator" || "direct-connect-gateway" || "connect" || "peering" || "tgw-peering" || "network-function" || "client-vpn" || "sse-connect",
  * //     State: "associating" || "associated" || "disassociating" || "disassociated",
  * //   },
  * // };

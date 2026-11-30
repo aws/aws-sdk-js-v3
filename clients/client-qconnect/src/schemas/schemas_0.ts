@@ -53,7 +53,7 @@ const _AS = "AssistantSummary";
 const _AT = "AgentTarget";
 const _BFMCFP = "BedrockFoundationModelConfigurationForParsing";
 const _C = "Channel";
-const _CA = "ContactAttributes";
+const _CA = "CalculatedAttributes";
 const _CAA = "CreateAssistantAssociation";
 const _CAAR = "CreateAssistantAssociationRequest";
 const _CAARr = "CreateAssistantAssociationResponse";
@@ -82,20 +82,28 @@ const _CAR = "CreateAssistantRequest";
 const _CARr = "CreateAssistantResponse";
 const _CAS = "ContentAssociationSummary";
 const _CASL = "ContentAssociationSummaryList";
+const _CAa = "CaseAttributes";
+const _CAo = "ContactAttributes";
 const _CAr = "CreateAssistant";
 const _CAu = "CustomAttributes";
 const _CC = "ChunkingConfiguration";
 const _CCA = "CreateContentAssociation";
 const _CCAR = "CreateContentAssociationRequest";
 const _CCARr = "CreateContentAssociationResponse";
+const _CCE = "ContextConfigurationEntry";
+const _CCL = "ContextConfigurationList";
 const _CCR = "CreateContentRequest";
 const _CCRr = "CreateContentResponse";
 const _CCo = "ConnectConfiguration";
-const _CCon = "ConversationContext";
+const _CCon = "ContextConfiguration";
+const _CConv = "ConversationContext";
 const _CCr = "CreateContent";
 const _CD = "ContentData";
 const _CDD = "ContentDataDetails";
+const _CDDC = "ContextDataDestinationConfiguration";
+const _CDDK = "ContextDataDestinationKey";
 const _CE = "ConflictException";
+const _CFC = "ContextFulfillmentConfiguration";
 const _CFD = "ContentFeedbackData";
 const _CKB = "CreateKnowledgeBase";
 const _CKBR = "CreateKnowledgeBaseRequest";
@@ -154,12 +162,14 @@ const _DAIPVR = "DeleteAIPromptVersionRequest";
 const _DAIPVRe = "DeleteAIPromptVersionResponse";
 const _DAR = "DeleteAssistantRequest";
 const _DARe = "DeleteAssistantResponse";
-const _DC = "DeleteContent";
+const _DC = "DataConfiguration";
 const _DCA = "DeleteContentAssociation";
 const _DCAR = "DeleteContentAssociationRequest";
 const _DCARe = "DeleteContentAssociationResponse";
 const _DCR = "DeleteContentRequest";
 const _DCRe = "DeleteContentResponse";
+const _DCe = "DestinationConfiguration";
+const _DCel = "DeleteContent";
 const _DD = "DataDetails";
 const _DFE = "DependencyFailedException";
 const _DIJ = "DeleteImportJob";
@@ -181,9 +191,11 @@ const _DQR = "DeleteQuickResponse";
 const _DQRR = "DeleteQuickResponseRequest";
 const _DQRRe = "DeleteQuickResponseResponse";
 const _DR = "DataReference";
+const _DRFC = "DataRequestFulfillmentConfiguration";
 const _DS = "DataSummary";
 const _DSL = "DataSummaryList";
 const _DT = "DocumentText";
+const _DTC = "DestinationTypeConfiguration";
 const _EBKBC = "ExternalBedrockKnowledgeBaseConfig";
 const _EGAAIAC = "EmailGenerativeAnswerAIAgentConfiguration";
 const _EGACDD = "EmailGenerativeAnswerChunkDataDetails";
@@ -418,6 +430,8 @@ const _PADMMTC = "PushADMMessageTemplateContent";
 const _PAPNSMTC = "PushAPNSMessageTemplateContent";
 const _PBMTC = "PushBaiduMessageTemplateContent";
 const _PC = "ParsingConfiguration";
+const _PCI = "ProfileCatalogItem";
+const _PCIA = "ProfileCatalogItemAttributes";
 const _PF = "PutFeedback";
 const _PFCMMTC = "PushFCMMessageTemplateContent";
 const _PFE = "PreconditionFailedException";
@@ -425,7 +439,10 @@ const _PFR = "PutFeedbackRequest";
 const _PFRu = "PutFeedbackResponse";
 const _PMTC = "PushMessageTemplateContent";
 const _PP = "ParsingPrompt";
+const _PR = "ProfileRecommendation";
 const _PRDD = "ProactiveRecommendationDataDetails";
+const _PRS = "ProfileRecommendationScore";
+const _PRr = "ProfileRecommendations";
 const _QA = "QueryAssistant";
 const _QAR = "QueryAssistantRequest";
 const _QARu = "QueryAssistantResponse";
@@ -456,6 +473,9 @@ const _R = "Retrieve";
 const _RAAIA = "RemoveAssistantAIAgent";
 const _RAAIAR = "RemoveAssistantAIAgentRequest";
 const _RAAIARe = "RemoveAssistantAIAgentResponse";
+const _RARK = "RegisterAssistantReplicaKey";
+const _RARKR = "RegisterAssistantReplicaKeyRequest";
+const _RARKRe = "RegisterAssistantReplicaKeyResponse";
 const _RC = "RenderingConfiguration";
 const _RCe = "RetrievalConfiguration";
 const _RD = "RankingData";
@@ -465,9 +485,14 @@ const _RE = "RetrieveError";
 const _REL = "RetrieveErrorList";
 const _RFC = "RetrievalFilterConfiguration";
 const _RFL = "RetrievalFilterList";
+const _RKBRK = "RegisterKnowledgeBaseReplicaKey";
+const _RKBRKR = "RegisterKnowledgeBaseReplicaKeyRequest";
+const _RKBRKRe = "RegisterKnowledgeBaseReplicaKeyResponse";
 const _RKBTU = "RemoveKnowledgeBaseTemplateUri";
 const _RKBTUR = "RemoveKnowledgeBaseTemplateUriRequest";
 const _RKBTURe = "RemoveKnowledgeBaseTemplateUriResponse";
+const _RKK = "ReplicaKmsKey";
+const _RKKL = "ReplicaKmsKeyList";
 const _RL = "RecommendationList";
 const _RMT = "RenderMessageTemplate";
 const _RMTR = "RenderMessageTemplateRequest";
@@ -650,6 +675,7 @@ const _aGAIGI = "answerGenerationAIGuardrailId";
 const _aGAIPI = "answerGenerationAIPromptId";
 const _aGAi = "aiGuardrailAssessment";
 const _aGI = "aiGuardrailId";
+const _aGRS = "assistantGlobalResiliencyStatus";
 const _aGS = "aiGuardrailSummary";
 const _aGSi = "aiGuardrailSummaries";
 const _aGVS = "aiGuardrailVersionSummaries";
@@ -688,7 +714,8 @@ const _addres = "address";
 const _adm = "adm";
 const _an = "annotations";
 const _ap = "apns";
-const _ar = "arguments";
+const _ar = "arn";
+const _arg = "arguments";
 const _as = "assistant";
 const _at = "attachment";
 const _att = "attachments";
@@ -724,21 +751,29 @@ const _cA = "caseArn";
 const _cAA = "contentAssociationArn";
 const _cAI = "contentAssociationId";
 const _cAS = "contentAssociationSummaries";
+const _cAa = "calculatedAttributes";
+const _cAas = "caseAttributes";
 const _cAo = "contentArn";
 const _cAon = "contentAssociation";
 const _cAont = "contactArn";
+const _cAr = "createdAt";
 const _cAu = "customAttributes";
 const _cC = "capabilityConfiguration";
 const _cCh = "chunkingConfiguration";
-const _cCo = "conversationContext";
-const _cCon = "connectConfiguration";
+const _cCo = "contextConfiguration";
+const _cCon = "conversationContext";
+const _cConn = "connectConfiguration";
 const _cD = "contentDisposition";
 const _cDo = "contentData";
+const _cDon = "contextData";
 const _cE = "customerEndpoint";
 const _cF = "contentFeedback";
+const _cFC = "contextFulfillmentConfiguration";
+const _cFT = "contextFulfillmentTiming";
 const _cGPC = "contextualGroundingPolicyConfig";
 const _cI = "contentId";
 const _cIA = "connectInstanceArn";
+const _cIa = "catalogItem";
 const _cIo = "contactId";
 const _cL = "crawlerLimits";
 const _cPA = "customerProfileAttributes";
@@ -765,6 +800,7 @@ const _cTl = "clientToken";
 const _cTo = "contentText";
 const _cTr = "createdTime";
 const _cWIT = "cacheWriteInputTokens";
+const _ca = "category";
 const _ch = "channels";
 const _cha = "channel";
 const _ci = "city";
@@ -784,11 +820,17 @@ const _cu = "custom";
 const _d = "description";
 const _dA = "defaultAttributes";
 const _dAC = "delegateAgentConfiguration";
+const _dC = "destinationConfiguration";
+const _dCa = "dataConfiguration";
 const _dH = "destructiveHint";
 const _dN = "displayName";
+const _dRFC = "dataRequestFulfillmentConfiguration";
+const _dRT = "dataRequestType";
+const _dT = "destinationType";
 const _da = "data";
 const _de = "details";
 const _def = "definition";
+const _des = "destination";
 const _do = "document";
 const _e = "error";
 const _eA = "emailAddress";
@@ -811,12 +853,14 @@ const _eT = "endTimestamp";
 const _eTr = "errorType";
 const _em = "email";
 const _en = "enabled";
+const _ent = "entries";
 const _eq = "equals";
 const _er = "errors";
 const _ex = "excerpt";
 const _exa = "examples";
 const _f = "field";
 const _fC = "filtersConfig";
+const _fH = "fileHash";
 const _fI = "flowId";
 const _fN = "firstName";
 const _fRR = "failedRecordReport";
@@ -836,6 +880,7 @@ const _gI = "generationId";
 const _gIu = "guardrailId";
 const _gN = "guardrailName";
 const _gR = "generativeReference";
+const _gRS = "globalResiliencyStatus";
 const _gT = "greaterThan";
 const _gTOE = "greaterThanOrEquals";
 const _h = "highlights";
@@ -866,6 +911,7 @@ const _iJ = "importJob";
 const _iJI = "importJobId";
 const _iJS = "importJobSummaries";
 const _iJT = "importJobType";
+const _iL = "imageLink";
 const _iLGAIPI = "intentLabelingGenerationAIPromptId";
 const _iM = "interactionMode";
 const _iMn = "inputMessages";
@@ -896,6 +942,7 @@ const _lC = "levelConfigurations";
 const _lCMT = "lastContentModificationTime";
 const _lCi = "listContains";
 const _lMB = "lastModifiedBy";
+const _lMR = "lastModifiedRegion";
 const _lMT = "lastModifiedTime";
 const _lN = "lastName";
 const _lOU = "linkOutUri";
@@ -903,6 +950,7 @@ const _lT = "legacyTimestamp";
 const _lTOE = "lessThanOrEquals";
 const _lTe = "lessThan";
 const _la = "language";
+const _li = "link";
 const _m = "message";
 const _mA = "modelArn";
 const _mAC = "multiAgentConfigurations";
@@ -916,6 +964,7 @@ const _mCai = "mailingCountry";
 const _mI = "modelId";
 const _mIe = "messageId";
 const _mL = "modelLifecycle";
+const _mMCC = "maxMergedContextCharacters";
 const _mN = "middleName";
 const _mP = "mailingProvince";
 const _mPC = "mailingPostalCode";
@@ -924,6 +973,7 @@ const _mR = "maxResults";
 const _mS = "mailingState";
 const _mSAIAC = "manualSearchAIAgentConfiguration";
 const _mSC = "managedSourceConfiguration";
+const _mSCC = "maxSingleContextCharacters";
 const _mSo = "modelSummaries";
 const _mT = "modifiedTime";
 const _mTA = "messageTemplateArn";
@@ -1005,6 +1055,7 @@ const _pa = "pattern";
 const _par = "participant";
 const _po = "policies";
 const _pr = "priority";
+const _pri = "price";
 const _pu = "push";
 const _q = "queries";
 const _qC = "queryCondition";
@@ -1032,6 +1083,8 @@ const _rIe = "recommendationId";
 const _rIec = "recommendationIds";
 const _rIeq = "requestId";
 const _rIes = "resultId";
+const _rKK = "replicaKmsKey";
+const _rKKe = "replicaKmsKeys";
 const _rL = "relevanceLevel";
 const _rLa = "rateLimit";
 const _rM = "requestModel";
@@ -1047,10 +1100,10 @@ const _rS = "relevanceScore";
 const _rSK = "removeShortcutKey";
 const _rT = "referenceType";
 const _rTe = "recommendationType";
-const _re = "reference";
+const _re = "recommendations";
 const _rea = "reasoning";
-const _rec = "recommendations";
-const _ref = "references";
+const _ref = "reference";
+const _refe = "references";
 const _rel = "relevance";
 const _res = "response";
 const _resu = "results";
@@ -1104,7 +1157,8 @@ const _sU = "seedUrls";
 const _sURL = "sourceURL";
 const _sV = "stringValue";
 const _sW = "startsWith";
-const _sc = "scope";
+const _sc = "score";
+const _sco = "scope";
 const _se = "session";
 const _si = "single";
 const _sm = "sms";
@@ -1150,6 +1204,7 @@ const _ti = "title";
 const _tim = "timestamp";
 const _tr = "triggers";
 const _u = "url";
+const _uA = "updatedAt";
 const _uC = "urlConfiguration";
 const _uE = "urlExpiry";
 const _uI = "uploadId";
@@ -1265,8 +1320,8 @@ export var UnauthorizedException$: StaticErrorSchema = [-3, n0, _UE,
 n0_registry.registerError(UnauthorizedException$, UnauthorizedException);
 export var UnprocessableContentException$: StaticErrorSchema = [-3, n0, _UCE,
   { [_e]: _c, [_hE]: 422 },
-  [_m],
-  [0]
+  [_m, _r],
+  [0, 0]
 ];
 n0_registry.registerError(UnprocessableContentException$, UnprocessableContentException);
 export var ValidationException$: StaticErrorSchema = [-3, n0, _VE,
@@ -1288,6 +1343,7 @@ var AIGuardrailBlockedMessaging: StaticSimpleSchema = [0, n0, _AIGBM, 8, 0];
 var AIGuardrailDescription: StaticSimpleSchema = [0, n0, _AIGD, 8, 0];
 var AttachmentFileName: StaticSimpleSchema = [0, n0, _AFN, 8, 0];
 var Channel: StaticSimpleSchema = [0, n0, _C, 8, 0];
+var ContextDataDestinationKey: StaticSimpleSchema = [0, n0, _CDDK, 8, 0];
 var EmailHeaderValue: StaticSimpleSchema = [0, n0, _EHV, 8, 0];
 var GroupingCriteria: StaticSimpleSchema = [0, n0, _GC, 8, 0];
 var GroupingValue: StaticSimpleSchema = [0, n0, _GV, 8, 0];
@@ -1312,6 +1368,7 @@ var MessageTemplateAttributeValue: StaticSimpleSchema = [0, n0, _MTAV, 8, 0];
 var NonEmptySensitiveString: StaticSimpleSchema = [0, n0, _NESS, 8, 0];
 var NonEmptyUnlimitedString: StaticSimpleSchema = [0, n0, _NEUS, 8, 0];
 var Probability: StaticSimpleSchema = [0, n0, _P, 8, 1];
+var ProfileRecommendationScore: StaticSimpleSchema = [0, n0, _PRS, 8, 1];
 var QueryText: StaticSimpleSchema = [0, n0, _QT, 8, 0];
 var QuickResponseContent: StaticSimpleSchema = [0, n0, _QRC, 8, 0];
 var SensitiveString: StaticSimpleSchema = [0, n0, _SS, 8, 0];
@@ -1341,13 +1398,13 @@ export var AIAgentConfigurationData$: StaticStructureSchema = [3, n0, _AIACD,
 ];
 export var AIAgentData$: StaticStructureSchema = [3, n0, _AIAD,
   0,
-  [_aI, _aA, _aAI, _aAA, _n, _t, _co, _vS, _mT, _d, _ta, _o, _st],
-  [0, 0, 0, 0, 0, 0, [() => AIAgentConfiguration$, 0], 0, 4, 0, 128 | 0, 0, 0], 8
+  [_aI, _aA, _aAI, _aAA, _n, _t, _co, _vS, _mT, _lMT, _lMR, _d, _ta, _o, _st],
+  [0, 0, 0, 0, 0, 0, [() => AIAgentConfiguration$, 0], 0, 4, 4, 0, 0, 128 | 0, 0, 0], 8
 ];
 export var AIAgentSummary$: StaticStructureSchema = [3, n0, _AIAS,
   0,
-  [_n, _aI, _aA, _aAI, _t, _aAA, _vS, _mT, _co, _o, _d, _st, _ta],
-  [0, 0, 0, 0, 0, 0, 0, 4, [() => AIAgentConfiguration$, 0], 0, 0, 0, 128 | 0], 7
+  [_n, _aI, _aA, _aAI, _t, _aAA, _vS, _mT, _lMT, _lMR, _co, _o, _d, _st, _ta],
+  [0, 0, 0, 0, 0, 0, 0, 4, 4, 0, [() => AIAgentConfiguration$, 0], 0, 0, 0, 128 | 0], 7
 ];
 export var AIAgentVersionSummary$: StaticStructureSchema = [3, n0, _AIAVS,
   0,
@@ -1371,8 +1428,8 @@ export var AIGuardrailContextualGroundingPolicyConfig$: StaticStructureSchema = 
 ];
 export var AIGuardrailData$: StaticStructureSchema = [3, n0, _AIGDu,
   0,
-  [_aI, _aA, _aGA, _aGI, _n, _vS, _bIM, _bOM, _d, _tPC, _cPC, _wPC, _sIPC, _cGPC, _ta, _st, _mT],
-  [0, 0, 0, 0, 0, 0, [() => AIGuardrailBlockedMessaging, 0], [() => AIGuardrailBlockedMessaging, 0], [() => AIGuardrailDescription, 0], [() => AIGuardrailTopicPolicyConfig$, 0], [() => AIGuardrailContentPolicyConfig$, 0], [() => AIGuardrailWordPolicyConfig$, 0], [() => AIGuardrailSensitiveInformationPolicyConfig$, 0], [() => AIGuardrailContextualGroundingPolicyConfig$, 0], 128 | 0, 0, 4], 8
+  [_aI, _aA, _aGA, _aGI, _n, _vS, _bIM, _bOM, _d, _tPC, _cPC, _wPC, _sIPC, _cGPC, _ta, _st, _mT, _lMT, _lMR],
+  [0, 0, 0, 0, 0, 0, [() => AIGuardrailBlockedMessaging, 0], [() => AIGuardrailBlockedMessaging, 0], [() => AIGuardrailDescription, 0], [() => AIGuardrailTopicPolicyConfig$, 0], [() => AIGuardrailContentPolicyConfig$, 0], [() => AIGuardrailWordPolicyConfig$, 0], [() => AIGuardrailSensitiveInformationPolicyConfig$, 0], [() => AIGuardrailContextualGroundingPolicyConfig$, 0], 128 | 0, 0, 4, 4, 0], 8
 ];
 export var AIGuardrailSensitiveInformationPolicyConfig$: StaticStructureSchema = [3, n0, _AIGSIPC,
   0,
@@ -1381,8 +1438,8 @@ export var AIGuardrailSensitiveInformationPolicyConfig$: StaticStructureSchema =
 ];
 export var AIGuardrailSummary$: StaticStructureSchema = [3, n0, _AIGS,
   0,
-  [_n, _aI, _aA, _aGI, _aGA, _vS, _mT, _d, _st, _ta],
-  [0, 0, 0, 0, 0, 0, 4, [() => AIGuardrailDescription, 0], 0, 128 | 0], 6
+  [_n, _aI, _aA, _aGI, _aGA, _vS, _mT, _lMT, _lMR, _d, _st, _ta],
+  [0, 0, 0, 0, 0, 0, 4, 4, 0, [() => AIGuardrailDescription, 0], 0, 128 | 0], 6
 ];
 export var AIGuardrailTopicPolicyConfig$: StaticStructureSchema = [3, n0, _AIGTPC,
   0,
@@ -1401,8 +1458,8 @@ export var AIGuardrailWordPolicyConfig$: StaticStructureSchema = [3, n0, _AIGWPC
 ];
 export var AIPromptData$: StaticStructureSchema = [3, n0, _AIPD,
   0,
-  [_aI, _aA, _aPI, _aPA, _n, _t, _tT, _mI, _aF, _tCe, _vS, _iC, _mT, _d, _ta, _o, _st],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0, [() => AIPromptTemplateConfiguration$, 0], 0, [() => AIPromptInferenceConfiguration$, 0], 4, 0, 128 | 0, 0, 0], 11
+  [_aI, _aA, _aPI, _aPA, _n, _t, _tT, _mI, _aF, _tCe, _vS, _iC, _mT, _lMT, _lMR, _d, _ta, _o, _st],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, [() => AIPromptTemplateConfiguration$, 0], 0, [() => AIPromptInferenceConfiguration$, 0], 4, 4, 0, 0, 128 | 0, 0, 0], 11
 ];
 export var AIPromptInferenceConfiguration$: StaticStructureSchema = [3, n0, _AIPIC,
   0,
@@ -1411,8 +1468,8 @@ export var AIPromptInferenceConfiguration$: StaticStructureSchema = [3, n0, _AIP
 ];
 export var AIPromptSummary$: StaticStructureSchema = [3, n0, _AIPS,
   0,
-  [_n, _aI, _aA, _aPI, _t, _aPA, _tT, _mI, _aF, _vS, _mT, _o, _d, _st, _ta],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 128 | 0], 10
+  [_n, _aI, _aA, _aPI, _t, _aPA, _tT, _mI, _aF, _vS, _mT, _lMT, _lMR, _o, _d, _st, _ta],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 0, 0, 0, 0, 128 | 0], 10
 ];
 export var AIPromptVersionSummary$: StaticStructureSchema = [3, n0, _AIPVS,
   0,
@@ -1441,13 +1498,13 @@ export var AppIntegrationsConfiguration$: StaticStructureSchema = [3, n0, _AIC,
 ];
 export var AssistantAssociationData$: StaticStructureSchema = [3, n0, _AAD,
   0,
-  [_aAIs, _aAAs, _aI, _aA, _aT, _aD, _ta],
-  [0, 0, 0, 0, 0, () => AssistantAssociationOutputData$, 128 | 0], 6
+  [_aAIs, _aAAs, _aI, _aA, _aT, _aD, _ta, _lMT, _lMR],
+  [0, 0, 0, 0, 0, () => AssistantAssociationOutputData$, 128 | 0, 4, 0], 6
 ];
 export var AssistantAssociationSummary$: StaticStructureSchema = [3, n0, _AAS,
   0,
-  [_aAIs, _aAAs, _aI, _aA, _aT, _aD, _ta],
-  [0, 0, 0, 0, 0, () => AssistantAssociationOutputData$, 128 | 0], 6
+  [_aAIs, _aAAs, _aI, _aA, _aT, _aD, _ta, _lMT, _lMR],
+  [0, 0, 0, 0, 0, () => AssistantAssociationOutputData$, 128 | 0, 4, 0], 6
 ];
 export var AssistantCapabilityConfiguration$: StaticStructureSchema = [3, n0, _ACC,
   0,
@@ -1456,8 +1513,8 @@ export var AssistantCapabilityConfiguration$: StaticStructureSchema = [3, n0, _A
 ];
 export var AssistantData$: StaticStructureSchema = [3, n0, _AD,
   0,
-  [_aI, _aA, _n, _t, _st, _d, _ta, _sSEC, _iCn, _cC, _aAC, _oCL],
-  [0, 0, 0, 0, 0, 0, 128 | 0, () => ServerSideEncryptionConfiguration$, () => AssistantIntegrationConfiguration$, () => AssistantCapabilityConfiguration$, () => AIAgentConfigurationMap, () => OrchestratorConfigurationList], 5
+  [_aI, _aA, _n, _t, _st, _d, _ta, _sSEC, _iCn, _cC, _aAC, _oCL, _lMT, _lMR, _aGRS],
+  [0, 0, 0, 0, 0, 0, 128 | 0, () => ServerSideEncryptionConfiguration$, () => AssistantIntegrationConfiguration$, () => AssistantCapabilityConfiguration$, () => AIAgentConfigurationMap, () => OrchestratorConfigurationList, 4, 0, 0], 5
 ];
 export var AssistantIntegrationConfiguration$: StaticStructureSchema = [3, n0, _AICs,
   0,
@@ -1466,8 +1523,8 @@ export var AssistantIntegrationConfiguration$: StaticStructureSchema = [3, n0, _
 ];
 export var AssistantSummary$: StaticStructureSchema = [3, n0, _AS,
   0,
-  [_aI, _aA, _n, _t, _st, _d, _ta, _sSEC, _iCn, _cC, _aAC, _oCL],
-  [0, 0, 0, 0, 0, 0, 128 | 0, () => ServerSideEncryptionConfiguration$, () => AssistantIntegrationConfiguration$, () => AssistantCapabilityConfiguration$, () => AIAgentConfigurationMap, () => OrchestratorConfigurationList], 5
+  [_aI, _aA, _n, _t, _st, _d, _ta, _sSEC, _iCn, _cC, _aAC, _oCL, _lMT, _lMR],
+  [0, 0, 0, 0, 0, 0, 128 | 0, () => ServerSideEncryptionConfiguration$, () => AssistantIntegrationConfiguration$, () => AssistantCapabilityConfiguration$, () => AIAgentConfigurationMap, () => OrchestratorConfigurationList, 4, 0], 5
 ];
 export var AssociationConfiguration$: StaticStructureSchema = [3, n0, _AC,
   0,
@@ -1526,8 +1583,8 @@ export var ContentAssociationSummary$: StaticStructureSchema = [3, n0, _CAS,
 ];
 export var ContentData$: StaticStructureSchema = [3, n0, _CD,
   0,
-  [_cAo, _cI, _kBA, _kBI, _n, _rI, _ti, _cT, _st, _me, _u, _uE, _ta, _lOU],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0, 128 | 0, [() => Url, 0], 7, 128 | 0, 0], 12
+  [_cAo, _cI, _kBA, _kBI, _n, _rI, _ti, _cT, _st, _me, _u, _uE, _ta, _lOU, _lMT, _lMR, _fH],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 128 | 0, [() => Url, 0], 7, 128 | 0, 0, 4, 0, 0], 12
 ];
 export var ContentDataDetails$: StaticStructureSchema = [3, n0, _CDD,
   0,
@@ -1541,10 +1598,25 @@ export var ContentReference$: StaticStructureSchema = [3, n0, _CR,
 ];
 export var ContentSummary$: StaticStructureSchema = [3, n0, _CSo,
   0,
-  [_cAo, _cI, _kBA, _kBI, _n, _rI, _ti, _cT, _st, _me, _ta],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0, 128 | 0, 128 | 0], 10
+  [_cAo, _cI, _kBA, _kBI, _n, _rI, _ti, _cT, _st, _me, _ta, _lMT, _lMR, _fH],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 128 | 0, 128 | 0, 4, 0, 0], 10
 ];
-export var ConversationContext$: StaticStructureSchema = [3, n0, _CCon,
+export var ContextConfiguration$: StaticStructureSchema = [3, n0, _CCon,
+  0,
+  [_ent, _mMCC],
+  [[() => ContextConfigurationList, 0], 1], 1
+];
+export var ContextConfigurationEntry$: StaticStructureSchema = [3, n0, _CCE,
+  0,
+  [_dC, _dCa],
+  [[() => DestinationConfiguration$, 0], () => DataConfiguration$], 2
+];
+export var ContextDataDestinationConfiguration$: StaticStructureSchema = [3, n0, _CDDC,
+  0,
+  [_k],
+  [[() => ContextDataDestinationKey, 0]], 1
+];
+export var ConversationContext$: StaticStructureSchema = [3, n0, _CConv,
   0,
   [_sSCH],
   [[() => SelfServiceConversationHistoryList, 0]], 1
@@ -1716,12 +1788,22 @@ export var CreateSessionResponse$: StaticStructureSchema = [3, n0, _CSRr,
 ];
 export var CustomerProfileAttributes$: StaticStructureSchema = [3, n0, _CPA,
   0,
-  [_pI, _pARN, _fN, _mN, _lN, _aN, _eA, _pN, _aId, _pT, _bN, _bD, _g, _mPN, _hPN, _bPN, _bEA, _ad, _add, _addr, _addre, _ci, _cou, _coun, _pC, _p, _sta, _sA, _sAh, _sAhi, _sAhip, _sCh, _sChi, _sChip, _sPC, _sP, _sS, _mAa, _mAai, _mAail, _mAaili, _mC, _mCa, _mCai, _mPC, _mP, _mS, _bA, _bAi, _bAil, _bAill, _bC, _bCi, _bCil, _bPC, _bP, _bS, _cu],
-  [[() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => CustomAttributes, 0]]
+  [_pI, _pARN, _fN, _mN, _lN, _aN, _eA, _pN, _aId, _pT, _bN, _bD, _g, _mPN, _hPN, _bPN, _bEA, _ad, _add, _addr, _addre, _ci, _cou, _coun, _pC, _p, _sta, _sA, _sAh, _sAhi, _sAhip, _sCh, _sChi, _sChip, _sPC, _sP, _sS, _mAa, _mAai, _mAail, _mAaili, _mC, _mCa, _mCai, _mPC, _mP, _mS, _bA, _bAi, _bAil, _bAill, _bC, _bCi, _bCil, _bPC, _bP, _bS, _cu, _re, _cAa],
+  [[() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => CustomAttributes, 0], [() => ProfileRecommendations, 0], [() => CalculatedAttributes, 0]]
+];
+export var DataConfiguration$: StaticStructureSchema = [3, n0, _DC,
+  0,
+  [_cFT, _cFC],
+  [0, () => ContextFulfillmentConfiguration$], 2
+];
+export var DataRequestFulfillmentConfiguration$: StaticStructureSchema = [3, n0, _DRFC,
+  0,
+  [_dRT, _mSCC],
+  [0, 1], 1
 ];
 export var DataSummary$: StaticStructureSchema = [3, n0, _DS,
   0,
-  [_re, _de],
+  [_ref, _de],
   [() => DataReference$, [() => DataDetails$, 0]], 2
 ];
 export var DeactivateMessageTemplateRequest$: StaticStructureSchema = [3, n0, _DMTR,
@@ -1889,6 +1971,11 @@ export var DeleteQuickResponseResponse$: StaticStructureSchema = [3, n0, _DQRRe,
   [],
   []
 ];
+export var DestinationConfiguration$: StaticStructureSchema = [3, n0, _DCe,
+  0,
+  [_dT, _des],
+  [0, [() => DestinationTypeConfiguration$, 0]], 2
+];
 export var Document$: StaticStructureSchema = [3, n0, _D,
   0,
   [_cR, _ti, _ex],
@@ -1906,7 +1993,7 @@ export var EmailGenerativeAnswerAIAgentConfiguration$: StaticStructureSchema = [
 ];
 export var EmailGenerativeAnswerChunkDataDetails$: StaticStructureSchema = [3, n0, _EGACDD,
   0,
-  [_com, _ref, _nCT],
+  [_com, _refe, _nCT],
   [[() => NonEmptySensitiveString, 0], [() => DataSummaryList, 0], 0]
 ];
 export var EmailHeader$: StaticStructureSchema = [3, n0, _EH,
@@ -1976,7 +2063,7 @@ export var FixedSizeChunkingConfiguration$: StaticStructureSchema = [3, n0, _FSC
 ];
 export var GenerativeChunkDataDetails$: StaticStructureSchema = [3, n0, _GCDD,
   0,
-  [_com, _ref, _nCT],
+  [_com, _refe, _nCT],
   [[() => SensitiveString, 0], [() => DataSummaryList, 0], 0]
 ];
 export var GenerativeContentFeedbackData$: StaticStructureSchema = [3, n0, _GCFD,
@@ -1986,7 +2073,7 @@ export var GenerativeContentFeedbackData$: StaticStructureSchema = [3, n0, _GCFD
 ];
 export var GenerativeDataDetails$: StaticStructureSchema = [3, n0, _GDD,
   0,
-  [_com, _ref, _rD],
+  [_com, _refe, _rD],
   [[() => SensitiveString, 0], [() => DataSummaryList, 0], () => RankingData$], 3
 ];
 export var GenerativeReference$: StaticStructureSchema = [3, n0, _GR,
@@ -2131,7 +2218,7 @@ export var GetRecommendationsRequest$: StaticStructureSchema = [3, n0, _GRR,
 ];
 export var GetRecommendationsResponse$: StaticStructureSchema = [3, n0, _GRRe,
   0,
-  [_rec, _tr],
+  [_re, _tr],
   [[() => RecommendationList, 0], [() => RecommendationTriggerList, 0]], 1
 ];
 export var GetSessionRequest$: StaticStructureSchema = [3, n0, _GSR,
@@ -2241,13 +2328,13 @@ export var KnowledgeBaseAssociationData$: StaticStructureSchema = [3, n0, _KBAD,
 ];
 export var KnowledgeBaseData$: StaticStructureSchema = [3, n0, _KBD,
   0,
-  [_kBI, _kBA, _n, _kBT, _st, _lCMT, _vIC, _sC, _rCe, _sSEC, _d, _ta, _iSn, _iFR],
-  [0, 0, 0, 0, 0, 7, () => VectorIngestionConfiguration$, [() => SourceConfiguration$, 0], () => RenderingConfiguration$, () => ServerSideEncryptionConfiguration$, 0, 128 | 0, 0, 64 | 0], 5
+  [_kBI, _kBA, _n, _kBT, _st, _lCMT, _vIC, _sC, _rCe, _sSEC, _d, _ta, _iSn, _iFR, _lMT, _lMR],
+  [0, 0, 0, 0, 0, 7, () => VectorIngestionConfiguration$, [() => SourceConfiguration$, 0], () => RenderingConfiguration$, () => ServerSideEncryptionConfiguration$, 0, 128 | 0, 0, 64 | 0, 4, 0], 5
 ];
 export var KnowledgeBaseSummary$: StaticStructureSchema = [3, n0, _KBS,
   0,
-  [_kBI, _kBA, _n, _kBT, _st, _sC, _vIC, _rCe, _sSEC, _d, _ta],
-  [0, 0, 0, 0, 0, [() => SourceConfiguration$, 0], () => VectorIngestionConfiguration$, () => RenderingConfiguration$, () => ServerSideEncryptionConfiguration$, 0, 128 | 0], 5
+  [_kBI, _kBA, _n, _kBT, _st, _sC, _vIC, _rCe, _sSEC, _d, _ta, _lMT, _lMR],
+  [0, 0, 0, 0, 0, [() => SourceConfiguration$, 0], () => VectorIngestionConfiguration$, () => RenderingConfiguration$, () => ServerSideEncryptionConfiguration$, 0, 128 | 0, 4, 0], 5
 ];
 export var ListAIAgentsRequest$: StaticStructureSchema = [3, n0, _LAIAR,
   0,
@@ -2466,8 +2553,8 @@ export var MessageTemplateAttachment$: StaticStructureSchema = [3, n0, _MTA,
 ];
 export var MessageTemplateAttributes$: StaticStructureSchema = [3, n0, _MTAe,
   0,
-  [_sAy, _aAg, _cPA, _cAu],
-  [[() => SystemAttributes$, 0], [() => AgentAttributes$, 0], [() => CustomerProfileAttributes$, 0], [() => CustomAttributes, 0]]
+  [_sAy, _aAg, _cPA, _cAu, _cAas],
+  [[() => SystemAttributes$, 0], [() => AgentAttributes$, 0], [() => CustomerProfileAttributes$, 0], [() => CustomAttributes, 0], [() => CaseAttributes, 0]]
 ];
 export var MessageTemplateData$: StaticStructureSchema = [3, n0, _MTD,
   0,
@@ -2511,8 +2598,8 @@ export var MessageTemplateVersionSummary$: StaticStructureSchema = [3, n0, _MTVS
 ];
 export var ModelSummary$: StaticStructureSchema = [3, n0, _MS,
   0,
-  [_mI, _dN, _cRS, _sPCu, _sAIPT, _mL, _lT, _eOLT],
-  [0, 0, 0, 2, 64 | 0, 0, 4, 4], 2
+  [_mI, _dN, _cRS, _sPCu, _sAIPT, _mL, _lT, _eOLT, _gRS],
+  [0, 0, 0, 2, 64 | 0, 0, 4, 4, 0], 2
 ];
 export var MultiAgentInstruction$: StaticStructureSchema = [3, n0, _MAI,
   8,
@@ -2551,8 +2638,8 @@ export var NotifyRecommendationsReceivedResponse$: StaticStructureSchema = [3, n
 ];
 export var OrchestrationAIAgentConfiguration$: StaticStructureSchema = [3, n0, _OAIAC,
   0,
-  [_oAIPI, _oAIGI, _tCo, _mAC, _cIA, _l, _iSnp, _oSu],
-  [0, 0, [() => ToolConfigurationList, 0], [() => MultiAgentConfigurationList, 0], 0, 0, [() => JSONDocumentList, 0], [() => JSONDocumentList, 0]]
+  [_oAIPI, _oAIGI, _tCo, _cCo, _mAC, _cIA, _l, _iSnp, _oSu],
+  [0, 0, [() => ToolConfigurationList, 0], [() => ContextConfiguration$, 0], [() => MultiAgentConfigurationList, 0], 0, 0, [() => JSONDocumentList, 0], [() => JSONDocumentList, 0]]
 ];
 export var OrchestratorConfigurationEntry$: StaticStructureSchema = [3, n0, _OCE,
   0,
@@ -2573,6 +2660,16 @@ export var ProactiveRecommendationDataDetails$: StaticStructureSchema = [3, n0, 
   0,
   [_nMT],
   [0], 1
+];
+export var ProfileCatalogItem$: StaticStructureSchema = [3, n0, _PCI,
+  0,
+  [_id, _n, _cod, _t, _ca, _d, _aId, _iL, _li, _cAr, _uA, _pri, _attr],
+  [[() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => MessageTemplateAttributeValue, 0], [() => ProfileCatalogItemAttributes, 0]]
+];
+export var ProfileRecommendation$: StaticStructureSchema = [3, n0, _PR,
+  0,
+  [_sc, _cIa],
+  [[() => ProfileRecommendationScore, 0], [() => ProfileCatalogItem$, 0]]
 ];
 export var PushADMMessageTemplateContent$: StaticStructureSchema = [3, n0, _PADMMTC,
   0,
@@ -2641,8 +2738,8 @@ export var QuickResponseContents$: StaticStructureSchema = [3, n0, _QRCu,
 ];
 export var QuickResponseData$: StaticStructureSchema = [3, n0, _QRD,
   0,
-  [_qRA, _qRI, _kBA, _kBI, _n, _cT, _st, _cTr, _lMT, _cont, _d, _gC, _sK, _lMB, _iA, _ch, _la, _ta],
-  [0, 0, 0, 0, 0, 0, 0, 7, 7, [() => QuickResponseContents$, 0], 0, [() => GroupingConfiguration$, 0], 0, 0, 2, [() => Channels, 0], 0, 128 | 0], 9
+  [_qRA, _qRI, _kBA, _kBI, _n, _cT, _st, _cTr, _lMT, _lMR, _cont, _d, _gC, _sK, _lMB, _iA, _ch, _la, _ta],
+  [0, 0, 0, 0, 0, 0, 0, 7, 7, 0, [() => QuickResponseContents$, 0], 0, [() => GroupingConfiguration$, 0], 0, 0, 2, [() => Channels, 0], 0, 128 | 0], 9
 ];
 export var QuickResponseFilterField$: StaticStructureSchema = [3, n0, _QRFF,
   0,
@@ -2666,13 +2763,13 @@ export var QuickResponseSearchExpression$: StaticStructureSchema = [3, n0, _QRSE
 ];
 export var QuickResponseSearchResultData$: StaticStructureSchema = [3, n0, _QRSRD,
   0,
-  [_qRA, _qRI, _kBA, _kBI, _n, _cT, _st, _cont, _cTr, _lMT, _iA, _d, _gC, _sK, _lMB, _ch, _la, _aNI, _aItt, _ta],
-  [0, 0, 0, 0, 0, 0, 0, [() => QuickResponseContents$, 0], 7, 7, 2, 0, [() => GroupingConfiguration$, 0], 0, 0, [() => Channels, 0], 0, [() => ContactAttributeKeys, 0], [() => ContactAttributeKeys, 0], 128 | 0], 11
+  [_qRA, _qRI, _kBA, _kBI, _n, _cT, _st, _cont, _cTr, _lMT, _iA, _lMR, _d, _gC, _sK, _lMB, _ch, _la, _aNI, _aItt, _ta],
+  [0, 0, 0, 0, 0, 0, 0, [() => QuickResponseContents$, 0], 7, 7, 2, 0, 0, [() => GroupingConfiguration$, 0], 0, 0, [() => Channels, 0], 0, [() => ContactAttributeKeys, 0], [() => ContactAttributeKeys, 0], 128 | 0], 11
 ];
 export var QuickResponseSummary$: StaticStructureSchema = [3, n0, _QRS,
   0,
-  [_qRA, _qRI, _kBA, _kBI, _n, _cT, _st, _cTr, _lMT, _d, _lMB, _iA, _ch, _ta],
-  [0, 0, 0, 0, 0, 0, 0, 7, 7, 0, 0, 2, [() => Channels, 0], 128 | 0], 9
+  [_qRA, _qRI, _kBA, _kBI, _n, _cT, _st, _cTr, _lMT, _lMR, _d, _lMB, _iA, _ch, _ta],
+  [0, 0, 0, 0, 0, 0, 0, 7, 7, 0, 0, 0, 2, [() => Channels, 0], 128 | 0], 9
 ];
 export var RankingData$: StaticStructureSchema = [3, n0, _RD,
   0,
@@ -2688,6 +2785,26 @@ export var RecommendationTrigger$: StaticStructureSchema = [3, n0, _RT,
   0,
   [_id, _t, _so, _da, _rIec],
   [0, 0, 0, [() => RecommendationTriggerData$, 0], 64 | 0], 5
+];
+export var RegisterAssistantReplicaKeyRequest$: StaticStructureSchema = [3, n0, _RARKR,
+  0,
+  [_aI, _rKK, _cTl],
+  [[0, 1], () => ReplicaKmsKey$, [0, 4]], 2
+];
+export var RegisterAssistantReplicaKeyResponse$: StaticStructureSchema = [3, n0, _RARKRe,
+  0,
+  [_as],
+  [() => AssistantData$], 1
+];
+export var RegisterKnowledgeBaseReplicaKeyRequest$: StaticStructureSchema = [3, n0, _RKBRKR,
+  0,
+  [_kBI, _rKK, _cTl],
+  [[0, 1], () => ReplicaKmsKey$, [0, 4]], 2
+];
+export var RegisterKnowledgeBaseReplicaKeyResponse$: StaticStructureSchema = [3, n0, _RKBRKRe,
+  0,
+  [_kB],
+  [[() => KnowledgeBaseData$, 0]], 1
 ];
 export var RemoveAssistantAIAgentRequest$: StaticStructureSchema = [3, n0, _RAAIAR,
   0,
@@ -2723,6 +2840,11 @@ export var RenderMessageTemplateResponse$: StaticStructureSchema = [3, n0, _RMTR
   0,
   [_con, _sCS, _aNI, _att],
   [[() => MessageTemplateContentProvider$, 0], [() => MessageTemplateSourceConfigurationSummary$, 0], [() => MessageTemplateAttributeKeyList, 0], [() => MessageTemplateAttachmentList, 0]]
+];
+export var ReplicaKmsKey$: StaticStructureSchema = [3, n0, _RKK,
+  0,
+  [_ar],
+  [0], 1
 ];
 export var ResultData$: StaticStructureSchema = [3, n0, _RDes,
   0,
@@ -2826,7 +2948,7 @@ export var SemanticChunkingConfiguration$: StaticStructureSchema = [3, n0, _SCC,
 ];
 export var SendMessageRequest$: StaticStructureSchema = [3, n0, _SMR,
   0,
-  [_aI, _sI, _t, _m, _aAI, _cCo, _co, _cTl, _oUC, _me, _oRI],
+  [_aI, _sI, _t, _m, _aAI, _cCon, _co, _cTl, _oUC, _me, _oRI],
   [[0, 1], [0, 1], 0, [() => MessageInput$, 0], 0, [() => ConversationContext$, 0], () => MessageConfiguration$, [0, 4], 0, 128 | 0, 0], 4
 ];
 export var SendMessageResponse$: StaticStructureSchema = [3, n0, _SMRe,
@@ -2836,8 +2958,8 @@ export var SendMessageResponse$: StaticStructureSchema = [3, n0, _SMRe,
 ];
 export var ServerSideEncryptionConfiguration$: StaticStructureSchema = [3, n0, _SSEC,
   0,
-  [_kKI],
-  [0]
+  [_kKI, _rKKe],
+  [0, () => ReplicaKmsKeyList]
 ];
 export var SessionData$: StaticStructureSchema = [3, n0, _SD,
   0,
@@ -2911,7 +3033,7 @@ export var SpanToolResultValue$: StaticStructureSchema = [3, n0, _STRV,
 ];
 export var SpanToolUseValue$: StaticStructureSchema = [3, n0, _STUV,
   0,
-  [_tUI, _n, _ar],
+  [_tUI, _n, _arg],
   [0, 0, [() => JSONDocument, 0]], 3
 ];
 export var StartContentUploadRequest$: StaticStructureSchema = [3, n0, _SCUR,
@@ -3156,7 +3278,7 @@ export var VectorIngestionConfiguration$: StaticStructureSchema = [3, n0, _VIC,
 ];
 export var WebCrawlerConfiguration$: StaticStructureSchema = [3, n0, _WCC,
   0,
-  [_uC, _cL, _iF, _eF, _sc],
+  [_uC, _cL, _iF, _eF, _sco],
   [() => UrlConfiguration$, () => WebCrawlerLimits$, [() => UrlFilterList, 0], [() => UrlFilterList, 0], 0], 1
 ];
 export var WebCrawlerLimits$: StaticStructureSchema = [3, n0, _WCL,
@@ -3231,6 +3353,10 @@ var ContentAssociationSummaryList: StaticListSchema = [1, n0, _CASL,
 ];
 var ContentSummaryList: StaticListSchema = [1, n0, _CSL,
   0, () => ContentSummary$
+];
+var ContextConfigurationList: StaticListSchema = [1, n0, _CCL,
+  0, [() => ContextConfigurationEntry$,
+    0]
 ];
 var DataSummaryList: StaticListSchema = [1, n0, _DSL,
   0, [() => DataSummary$,
@@ -3350,6 +3476,10 @@ var OrchestratorConfigurationList: StaticListSchema = [1, n0, _OCL,
 var OrConditions: StaticListSchema = [1, n0, _OC,
   0, () => OrCondition$
 ];
+var ProfileRecommendations: StaticListSchema = [1, n0, _PRr,
+  0, [() => ProfileRecommendation$,
+    0]
+];
 var QueryConditionExpression: StaticListSchema = [1, n0, _QCE,
   0, () => QueryCondition$
 ];
@@ -3381,6 +3511,9 @@ var RecommendationList: StaticListSchema = [1, n0, _RL,
 var RecommendationTriggerList: StaticListSchema = [1, n0, _RTL,
   0, [() => RecommendationTrigger$,
     0]
+];
+var ReplicaKmsKeyList: StaticListSchema = [1, n0, _RKKL,
+  0, () => ReplicaKmsKey$
 ];
 var RetrievalFilterList: StaticListSchema = [1, n0, _RFL,
   0, () => RetrievalFilterConfiguration$
@@ -3451,7 +3584,19 @@ var WhatsAppMessageTemplateComponents = 64 | 0;
 var AIAgentConfigurationMap: StaticMapSchema = [2, n0, _AIACM,
   0, 0, () => AIAgentConfigurationData$
 ];
-var ContactAttributes: StaticMapSchema = [2, n0, _CA,
+var CalculatedAttributes: StaticMapSchema = [2, n0, _CA,
+  8, [0,
+    0]
+  , [() => MessageTemplateAttributeValue,
+    0]
+];
+var CaseAttributes: StaticMapSchema = [2, n0, _CAa,
+  8, [0,
+    0]
+  , [() => MessageTemplateAttributeValue,
+    0]
+];
+var ContactAttributes: StaticMapSchema = [2, n0, _CAo,
   8, 0, 0
 ];
 var ContentMetadata = 128 | 0;
@@ -3463,6 +3608,12 @@ var CustomAttributes: StaticMapSchema = [2, n0, _CAu,
 ];
 var Headers = 128 | 0;
 var MessageMetadata = 128 | 0;
+var ProfileCatalogItemAttributes: StaticMapSchema = [2, n0, _PCIA,
+  0, [0,
+    0]
+  , [() => MessageTemplateAttributeValue,
+    0]
+];
 var Tags = 128 | 0;
 export var AgentTarget$: StaticUnionSchema = [4, n0, _AT,
   0,
@@ -3496,7 +3647,7 @@ export var AssociationConfigurationData$: StaticUnionSchema = [4, n0, _ACD,
 ];
 export var Configuration$: StaticUnionSchema = [4, n0, _Co,
   0,
-  [_cCon],
+  [_cConn],
   [() => ConnectConfiguration$]
 ];
 export var ContentAssociationContents$: StaticUnionSchema = [4, n0, _CAC,
@@ -3509,6 +3660,11 @@ export var ContentFeedbackData$: StaticUnionSchema = [4, n0, _CFD,
   [_gCFD],
   [() => GenerativeContentFeedbackData$]
 ];
+export var ContextFulfillmentConfiguration$: StaticUnionSchema = [4, n0, _CFC,
+  0,
+  [_dRFC],
+  [() => DataRequestFulfillmentConfiguration$]
+];
 export var DataDetails$: StaticUnionSchema = [4, n0, _DD,
   0,
   [_cDo, _gD, _iDD, _sCD, _gCD, _eRCD, _eOCD, _eGACD, _cSCD, _sMD, _nD, _nCD, _pRD],
@@ -3518,6 +3674,11 @@ export var DataReference$: StaticUnionSchema = [4, n0, _DR,
   0,
   [_cR, _gR, _sMR],
   [() => ContentReference$, () => GenerativeReference$, () => SuggestedMessageReference$]
+];
+export var DestinationTypeConfiguration$: StaticUnionSchema = [4, n0, _DTC,
+  0,
+  [_cDon],
+  [[() => ContextDataDestinationConfiguration$, 0]]
 ];
 export var KnowledgeSource$: StaticUnionSchema = [4, n0, _KS,
   0,
@@ -3697,7 +3858,7 @@ export var DeleteAssistant$: StaticOperationSchema = [9, n0, _DA,
 export var DeleteAssistantAssociation$: StaticOperationSchema = [9, n0, _DAA,
   { [_htt]: ["DELETE", "/assistants/{assistantId}/associations/{assistantAssociationId}", 204] }, () => DeleteAssistantAssociationRequest$, () => DeleteAssistantAssociationResponse$
 ];
-export var DeleteContent$: StaticOperationSchema = [9, n0, _DC,
+export var DeleteContent$: StaticOperationSchema = [9, n0, _DCel,
   { [_htt]: ["DELETE", "/knowledgeBases/{knowledgeBaseId}/contents/{contentId}", 204] }, () => DeleteContentRequest$, () => DeleteContentResponse$
 ];
 export var DeleteContentAssociation$: StaticOperationSchema = [9, n0, _DCA,
@@ -3828,6 +3989,12 @@ export var PutFeedback$: StaticOperationSchema = [9, n0, _PF,
 ];
 export var QueryAssistant$: StaticOperationSchema = [9, n0, _QA,
   { [_htt]: ["POST", "/assistants/{assistantId}/query", 200] }, () => QueryAssistantRequest$, () => QueryAssistantResponse$
+];
+export var RegisterAssistantReplicaKey$: StaticOperationSchema = [9, n0, _RARK,
+  { [_htt]: ["PUT", "/assistants/{assistantId}/replicaKey", 200] }, () => RegisterAssistantReplicaKeyRequest$, () => RegisterAssistantReplicaKeyResponse$
+];
+export var RegisterKnowledgeBaseReplicaKey$: StaticOperationSchema = [9, n0, _RKBRK,
+  { [_htt]: ["PUT", "/knowledgeBases/{knowledgeBaseId}/replicaKey", 200] }, () => RegisterKnowledgeBaseReplicaKeyRequest$, () => RegisterKnowledgeBaseReplicaKeyResponse$
 ];
 export var RemoveAssistantAIAgent$: StaticOperationSchema = [9, n0, _RAAIA,
   { [_htt]: ["DELETE", "/assistants/{assistantId}/aiagentConfiguration", 204] }, () => RemoveAssistantAIAgentRequest$, () => RemoveAssistantAIAgentResponse$

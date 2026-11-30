@@ -47,9 +47,13 @@ export interface CreateCentralizationRuleForOrganizationCommandOutput extends Cr
  *         LogGroupSelectionCriteria: "STRING_VALUE",
  *         DataSourceSelectionCriteria: "STRING_VALUE",
  *         EncryptedLogGroupStrategy: "ALLOW" || "SKIP", // required
+ *         CentralizeWithDataProtection: "ENABLED" || "DISABLED",
  *       },
  *       SourceMetricsConfiguration: { // SourceMetricsConfiguration
  *         MetricsSelectionCriteria: "STRING_VALUE",
+ *       },
+ *       SourceProfilesConfiguration: { // SourceProfilesConfiguration
+ *         ProfilesSelectionCriteria: "STRING_VALUE",
  *       },
  *       SourceContextGraphConfiguration: {},
  *     },
@@ -78,6 +82,11 @@ export interface CreateCentralizationRuleForOrganizationCommandOutput extends Cr
  *       },
  *       DestinationMetricsConfiguration: { // DestinationMetricsConfiguration
  *         BackupConfiguration: { // MetricsBackupConfiguration
+ *           Region: "STRING_VALUE", // required
+ *         },
+ *       },
+ *       DestinationProfilesConfiguration: { // DestinationProfilesConfiguration
+ *         BackupConfiguration: { // ProfilesBackupConfiguration
  *           Region: "STRING_VALUE", // required
  *         },
  *       },

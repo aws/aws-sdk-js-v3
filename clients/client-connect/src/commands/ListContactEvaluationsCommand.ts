@@ -69,7 +69,7 @@ export interface ListContactEvaluationsCommandOutput extends ListContactEvaluati
  * //       CreatedTime: new Date("TIMESTAMP"), // required
  * //       LastModifiedTime: new Date("TIMESTAMP"), // required
  * //       ContactParticipant: { // EvaluationContactParticipant
- * //         ContactParticipantRole: "AGENT" || "SYSTEM" || "CUSTOM_BOT" || "CUSTOMER",
+ * //         ContactParticipantRole: "AGENT" || "SYSTEM" || "CUSTOM_BOT" || "CUSTOMER" || "LEX_BOT" || "AI_AGENT",
  * //         ContactParticipantId: "STRING_VALUE",
  * //       },
  * //     },

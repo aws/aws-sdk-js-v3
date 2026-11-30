@@ -257,6 +257,7 @@ import {
   GetTemplateSummaryInput$,
   GetTemplateSummaryOutput$,
   HandlerErrorCode,
+  HookCategory,
   HookFailureMode,
   HookInvocationPoint,
   HookResultNotFoundException,
@@ -431,6 +432,9 @@ import {
   RecordHandlerProgressCommand,
   RecordHandlerProgressInput$,
   RecordHandlerProgressOutput$,
+  RegionalStackInstancesDeployment$,
+  RegionalStages$,
+  RegionalStatusDetail$,
   RegionConcurrencyType,
   RegisterPublisher$,
   RegisterPublisherCommand,
@@ -442,6 +446,9 @@ import {
   RegisterTypeOutput$,
   RegistrationStatus,
   RegistryType,
+  RemoveAlias$,
+  RemoveAliasCommand,
+  RemoveAliasInput$,
   Replacement,
   RequiredActivatedType$,
   RequiresRecreation,
@@ -466,6 +473,7 @@ import {
   ResourceStatus,
   ResourceTargetDefinition$,
   ResourceToImport$,
+  RoleProvisioning$,
   RollbackConfiguration$,
   RollbackStack$,
   RollbackStackCommand,
@@ -476,6 +484,9 @@ import {
   ScannedResource$,
   ScannedResourceIdentifier$,
   ScanType,
+  SetAlias$,
+  SetAliasCommand,
+  SetAliasInput$,
   SetStackPolicy$,
   SetStackPolicyCommand,
   SetStackPolicyInput$,
@@ -505,6 +516,7 @@ import {
   StackInstanceNotFoundException,
   StackInstanceNotFoundException$,
   StackInstanceResourceDriftsSummary$,
+  StackInstancesDeployment$,
   StackInstanceStatus,
   StackInstanceSummary$,
   StackNotFoundException,
@@ -546,6 +558,8 @@ import {
   StackSetSummary$,
   StackStatus,
   StackSummary$,
+  Stages$,
+  StageStatus,
   StaleRequestException,
   StaleRequestException$,
   StartResourceScan$,
@@ -790,8 +804,12 @@ assert(typeof RegisterPublisherCommand === "function");
 assert(typeof RegisterPublisher$ === "object");
 assert(typeof RegisterTypeCommand === "function");
 assert(typeof RegisterType$ === "object");
+assert(typeof RemoveAliasCommand === "function");
+assert(typeof RemoveAlias$ === "object");
 assert(typeof RollbackStackCommand === "function");
 assert(typeof RollbackStack$ === "object");
+assert(typeof SetAliasCommand === "function");
+assert(typeof SetAlias$ === "object");
 assert(typeof SetStackPolicyCommand === "function");
 assert(typeof SetStackPolicy$ === "object");
 assert(typeof SetTypeConfigurationCommand === "function");
@@ -992,10 +1010,14 @@ assert(typeof PublishTypeInput$ === "object");
 assert(typeof PublishTypeOutput$ === "object");
 assert(typeof RecordHandlerProgressInput$ === "object");
 assert(typeof RecordHandlerProgressOutput$ === "object");
+assert(typeof RegionalStackInstancesDeployment$ === "object");
+assert(typeof RegionalStages$ === "object");
+assert(typeof RegionalStatusDetail$ === "object");
 assert(typeof RegisterPublisherInput$ === "object");
 assert(typeof RegisterPublisherOutput$ === "object");
 assert(typeof RegisterTypeInput$ === "object");
 assert(typeof RegisterTypeOutput$ === "object");
+assert(typeof RemoveAliasInput$ === "object");
 assert(typeof RequiredActivatedType$ === "object");
 assert(typeof ResourceChange$ === "object");
 assert(typeof ResourceChangeDetail$ === "object");
@@ -1008,6 +1030,7 @@ assert(typeof ResourceMapping$ === "object");
 assert(typeof ResourceScanSummary$ === "object");
 assert(typeof ResourceTargetDefinition$ === "object");
 assert(typeof ResourceToImport$ === "object");
+assert(typeof RoleProvisioning$ === "object");
 assert(typeof RollbackConfiguration$ === "object");
 assert(typeof RollbackStackInput$ === "object");
 assert(typeof RollbackStackOutput$ === "object");
@@ -1015,6 +1038,7 @@ assert(typeof RollbackTrigger$ === "object");
 assert(typeof ScanFilter$ === "object");
 assert(typeof ScannedResource$ === "object");
 assert(typeof ScannedResourceIdentifier$ === "object");
+assert(typeof SetAliasInput$ === "object");
 assert(typeof SetStackPolicyInput$ === "object");
 assert(typeof SetTypeConfigurationInput$ === "object");
 assert(typeof SetTypeConfigurationOutput$ === "object");
@@ -1030,6 +1054,7 @@ assert(typeof StackInstance$ === "object");
 assert(typeof StackInstanceComprehensiveStatus$ === "object");
 assert(typeof StackInstanceFilter$ === "object");
 assert(typeof StackInstanceResourceDriftsSummary$ === "object");
+assert(typeof StackInstancesDeployment$ === "object");
 assert(typeof StackInstanceSummary$ === "object");
 assert(typeof StackRefactorAction$ === "object");
 assert(typeof StackRefactorSummary$ === "object");
@@ -1049,6 +1074,7 @@ assert(typeof StackSetOperationStatusDetails$ === "object");
 assert(typeof StackSetOperationSummary$ === "object");
 assert(typeof StackSetSummary$ === "object");
 assert(typeof StackSummary$ === "object");
+assert(typeof Stages$ === "object");
 assert(typeof StartResourceScanInput$ === "object");
 assert(typeof StartResourceScanOutput$ === "object");
 assert(typeof StopStackSetOperationInput$ === "object");
@@ -1115,6 +1141,7 @@ assert(typeof GeneratedTemplateResourceStatus === "object");
 assert(typeof GeneratedTemplateStatus === "object");
 assert(typeof GeneratedTemplateUpdateReplacePolicy === "object");
 assert(typeof HandlerErrorCode === "object");
+assert(typeof HookCategory === "object");
 assert(typeof HookFailureMode === "object");
 assert(typeof HookInvocationPoint === "object");
 assert(typeof HookStatus === "object");
@@ -1160,6 +1187,7 @@ assert(typeof StackSetOperationResultStatus === "object");
 assert(typeof StackSetOperationStatus === "object");
 assert(typeof StackSetStatus === "object");
 assert(typeof StackStatus === "object");
+assert(typeof StageStatus === "object");
 assert(typeof TemplateFormat === "object");
 assert(typeof TemplateStage === "object");
 assert(typeof ThirdPartyType === "object");

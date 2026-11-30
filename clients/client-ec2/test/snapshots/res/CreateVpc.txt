@@ -255,6 +255,22 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         __StateMessage__
                     </stateMessage>
                 </elasticFileSystem>
+                <globalAccelerator>
+                    <state>
+                        __State__
+                    </state>
+                    <stateMessage>
+                        __StateMessage__
+                    </stateMessage>
+                </globalAccelerator>
+                <apiGatewayV2>
+                    <state>
+                        __State__
+                    </state>
+                    <stateMessage>
+                        __StateMessage__
+                    </stateMessage>
+                </apiGatewayV2>
             </resourceExclusions>
             <tagSet>
                 <item>
@@ -314,6 +330,41 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                 __InternetGatewayBlockMode__
             </internetGatewayBlockMode>
         </blockPublicAccessStates>
+        <networkFirewallAssociationSet>
+            <item>
+                <firewallArn>
+                    __FirewallArn__
+                </firewallArn>
+                <firewallOnboardingStatus>
+                    __FirewallOnboardingStatus__
+                </firewallOnboardingStatus>
+                <firewallMode>
+                    __FirewallMode__
+                </firewallMode>
+            </item>
+            <item>
+                <firewallArn>
+                    __FirewallArn__
+                </firewallArn>
+                <firewallOnboardingStatus>
+                    __FirewallOnboardingStatus__
+                </firewallOnboardingStatus>
+                <firewallMode>
+                    __FirewallMode__
+                </firewallMode>
+            </item>
+            <item>
+                <firewallArn>
+                    __FirewallArn__
+                </firewallArn>
+                <firewallOnboardingStatus>
+                    __FirewallOnboardingStatus__
+                </firewallOnboardingStatus>
+                <firewallMode>
+                    __FirewallMode__
+                </firewallMode>
+            </item>
+        </networkFirewallAssociationSet>
         <vpcId>
             __VpcId__
         </vpcId>
@@ -438,6 +489,14 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         ElasticFileSystem: {
           State: "__State__",
           StateMessage: "__StateMessage__"
+        },
+        GlobalAccelerator: {
+          State: "__State__",
+          StateMessage: "__StateMessage__"
+        },
+        ApiGatewayV2: {
+          State: "__State__",
+          StateMessage: "__StateMessage__"
         }
       },
       Tags: [
@@ -472,6 +531,23 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
     BlockPublicAccessStates: {
       InternetGatewayBlockMode: "__InternetGatewayBlockMode__"
     },
+    NetworkFirewallAssociations: [
+      {
+        FirewallArn: "__FirewallArn__",
+        FirewallOnboardingStatus: "__FirewallOnboardingStatus__",
+        FirewallMode: "__FirewallMode__"
+      },
+      {
+        FirewallArn: "__FirewallArn__",
+        FirewallOnboardingStatus: "__FirewallOnboardingStatus__",
+        FirewallMode: "__FirewallMode__"
+      },
+      {
+        FirewallArn: "__FirewallArn__",
+        FirewallOnboardingStatus: "__FirewallOnboardingStatus__",
+        FirewallMode: "__FirewallMode__"
+      }
+    ],
     VpcId: "__VpcId__",
     State: "__State__",
     CidrBlock: "__CidrBlock__",

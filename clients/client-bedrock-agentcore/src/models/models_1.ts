@@ -2,36 +2,2265 @@
 import type { DocumentType as __DocumentType } from "@smithy/types";
 
 import type {
+  AmountMode,
   BlockchainChainId,
+  BuyerApprovalStatus,
+  CaptureStatus,
+  CaptureStrategy,
   CryptoWalletNetwork,
   Currency,
   DescriptorType,
   EventFilterCondition,
   ExtractionJobStatus,
   ExtractionMode,
+  HarnessConversationRole,
+  HarnessHookDecision,
+  HarnessHookEventType,
+  HarnessStopReason,
+  HarnessToolType,
+  HarnessToolUseStatus,
+  HarnessToolUseType,
   InstrumentBalanceToken,
+  JwkEllipticCurve,
+  JwkKeyType,
   MemoryRecordOperatorType,
+  MemoryRecordStatus,
+  OAuthGrantType,
   OperatorType,
   PaymentInstrumentStatus,
   PaymentInstrumentType,
+  PaymentIntentCurrency,
+  PaymentIntentStatus,
   PaymentSessionStatus,
   PaymentStatus,
   PaymentType,
+  RecordExpiryAction,
   RegistryRecordStatus,
+  Role,
 } from "./enums";
+import type { InternalServerException, RuntimeClientError, ValidationException } from "./errors";
 import type {
   A2aDescriptor,
   ActorSummary,
   AgentSkillsDescriptor,
-  Branch,
-  Conversational,
-  ExtractionConfig,
-  MemoryContent,
-  MemoryJsonData,
-  MemoryRecordMetadataValue,
-  MetadataValue,
-  PayloadType,
+  HarnessMessage,
+  HarnessModelConfiguration,
+  HarnessSkillAwsSkillsSource,
+  HarnessSkillGitSource,
+  Unit,
 } from "./models_0";
+
+/**
+ * <p>An S3 source for a skill.</p>
+ * @public
+ */
+export interface HarnessSkillS3Source {
+  /**
+   * <p>The S3 URI pointing to the skill directory (e.g., s3://bucket/skills/my-skill/).</p>
+   * @public
+   */
+  uri: string | undefined;
+}
+
+/**
+ * <p>A skill available to the agent.</p>
+ * @public
+ */
+export type HarnessSkill =
+  | HarnessSkill.AwsSkillsMember
+  | HarnessSkill.GitMember
+  | HarnessSkill.PathMember
+  | HarnessSkill.S3Member
+  | HarnessSkill.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace HarnessSkill {
+  /**
+   * <p>The filesystem path to the skill definition.</p>
+   * @public
+   */
+  export interface PathMember {
+    path: string;
+    s3?: never;
+    git?: never;
+    awsSkills?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>An S3 source containing the skill.</p>
+   * @public
+   */
+  export interface S3Member {
+    path?: never;
+    s3: HarnessSkillS3Source;
+    git?: never;
+    awsSkills?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>A git repository containing the skill.</p>
+   * @public
+   */
+  export interface GitMember {
+    path?: never;
+    s3?: never;
+    git: HarnessSkillGitSource;
+    awsSkills?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Amazon Web Services Skills baked into the Harness's underlying Runtime.</p>
+   * @public
+   */
+  export interface AwsSkillsMember {
+    path?: never;
+    s3?: never;
+    git?: never;
+    awsSkills: HarnessSkillAwsSkillsSource;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    path?: never;
+    s3?: never;
+    git?: never;
+    awsSkills?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    path: (value: string) => T;
+    s3: (value: HarnessSkillS3Source) => T;
+    git: (value: HarnessSkillGitSource) => T;
+    awsSkills: (value: HarnessSkillAwsSkillsSource) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>A content block in the system prompt.</p>
+ * @public
+ */
+export type HarnessSystemContentBlock =
+  | HarnessSystemContentBlock.TextMember
+  | HarnessSystemContentBlock.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace HarnessSystemContentBlock {
+  /**
+   * <p>The text content of the system prompt block.</p>
+   * @public
+   */
+  export interface TextMember {
+    text: string;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    text?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    text: (value: string) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>Configuration for AgentCore Browser.</p>
+ * @public
+ */
+export interface HarnessAgentCoreBrowserConfig {
+  /**
+   * <p>If not populated, the built-in Browser ARN is used.</p>
+   * @public
+   */
+  browserArn?: string | undefined;
+}
+
+/**
+ * <p>Configuration for AgentCore Code Interpreter.</p>
+ * @public
+ */
+export interface HarnessAgentCoreCodeInterpreterConfig {
+  /**
+   * <p>If not populated, the built-in Code Interpreter ARN is used.</p>
+   * @public
+   */
+  codeInterpreterArn?: string | undefined;
+}
+
+/**
+ * <p>Configuration for an OAuth 2.0 credential provider used to authenticate tool calls.</p>
+ * @public
+ */
+export interface OAuthCredentialProvider {
+  /**
+   * <p>The ARN of the OAuth 2.0 credential provider in AgentCore Identity.</p>
+   * @public
+   */
+  providerArn: string | undefined;
+
+  /**
+   * <p>The OAuth 2.0 scopes to request when obtaining an access token.</p>
+   * @public
+   */
+  scopes: string[] | undefined;
+
+  /**
+   * <p>Additional custom parameters to include in the OAuth 2.0 token request.</p>
+   * @public
+   */
+  customParameters?: Record<string, string> | undefined;
+
+  /**
+   * <p>The OAuth 2.0 grant type to use for authentication.</p>
+   * @public
+   */
+  grantType?: OAuthGrantType | undefined;
+
+  /**
+   * <p>The default return URL for the OAuth 2.0 authorization flow.</p>
+   * @public
+   */
+  defaultReturnUrl?: string | undefined;
+}
+
+/**
+ * <p>Authentication method for calling a Gateway.</p>
+ * @public
+ */
+export type HarnessGatewayOutboundAuth =
+  | HarnessGatewayOutboundAuth.AwsIamMember
+  | HarnessGatewayOutboundAuth.NoneMember
+  | HarnessGatewayOutboundAuth.OauthMember
+  | HarnessGatewayOutboundAuth.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace HarnessGatewayOutboundAuth {
+  /**
+   * <p>SigV4-sign requests using the agent's execution role.</p>
+   * @public
+   */
+  export interface AwsIamMember {
+    awsIam: Unit;
+    none?: never;
+    oauth?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>No authentication.</p>
+   * @public
+   */
+  export interface NoneMember {
+    awsIam?: never;
+    none: Unit;
+    oauth?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>OAuth 2.0 authentication via AgentCore Identity.</p> <p>The <code>AUTHORIZATION_CODE</code> grant type is not supported for outbound authentication from a harness to an AgentCore Gateway, even when <code>defaultReturnUrl</code> is specified.</p>
+   * @public
+   */
+  export interface OauthMember {
+    awsIam?: never;
+    none?: never;
+    oauth: OAuthCredentialProvider;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    awsIam?: never;
+    none?: never;
+    oauth?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    awsIam: (value: Unit) => T;
+    none: (value: Unit) => T;
+    oauth: (value: OAuthCredentialProvider) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>Configuration for AgentCore Gateway.</p>
+ * @public
+ */
+export interface HarnessAgentCoreGatewayConfig {
+  /**
+   * <p>The ARN of the desired AgentCore Gateway.</p>
+   * @public
+   */
+  gatewayArn: string | undefined;
+
+  /**
+   * <p>How harness authenticates to this Gateway. Defaults to AWS_IAM (SigV4) if omitted.</p>
+   * @public
+   */
+  outboundAuth?: HarnessGatewayOutboundAuth | undefined;
+}
+
+/**
+ * <p>Configuration for an inline function tool. When the agent calls this tool, the tool call is returned to the caller for external execution.</p>
+ * @public
+ */
+export interface HarnessInlineFunctionConfig {
+  /**
+   * <p>Description of what the tool does, provided to the model.</p>
+   * @public
+   */
+  description: string | undefined;
+
+  /**
+   * <p>JSON Schema describing the tool's input parameters.</p>
+   * @public
+   */
+  inputSchema: __DocumentType | undefined;
+}
+
+/**
+ * <p>An IAM credential provider for authenticating requests. This structure contains the configuration for authenticating with a target endpoint using IAM credentials and SigV4 signing.</p>
+ * @public
+ */
+export interface IamCredentialProvider {
+  /**
+   * <p>The name of the Amazon Web Services service used for SigV4 signing. This value identifies the service to authenticate with when sending requests to the target endpoint.</p>
+   * @public
+   */
+  service: string | undefined;
+
+  /**
+   * <p>The Amazon Web Services Region used for SigV4 signing. If not specified, defaults to the Region of the resource that makes the request.</p>
+   * @public
+   */
+  region?: string | undefined;
+}
+
+/**
+ * <p>Authentication method for calling a remote MCP server.</p>
+ * @public
+ */
+export type HarnessRemoteMcpOutboundAuth =
+  | HarnessRemoteMcpOutboundAuth.AwsIamMember
+  | HarnessRemoteMcpOutboundAuth.NoneMember
+  | HarnessRemoteMcpOutboundAuth.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace HarnessRemoteMcpOutboundAuth {
+  /**
+   * <p>Sign requests to the remote MCP server with Signature Version 4 (SigV4) using the harness execution role. If you don't specify a Region, the harness Region is used.</p>
+   * @public
+   */
+  export interface AwsIamMember {
+    awsIam: IamCredentialProvider;
+    none?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>No authentication.</p>
+   * @public
+   */
+  export interface NoneMember {
+    awsIam?: never;
+    none: Unit;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    awsIam?: never;
+    none?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    awsIam: (value: IamCredentialProvider) => T;
+    none: (value: Unit) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>Configuration for connecting to a remote MCP server.</p>
+ * @public
+ */
+export interface HarnessRemoteMcpConfig {
+  /**
+   * <p>URL of the MCP endpoint.</p>
+   * @public
+   */
+  url: string | undefined;
+
+  /**
+   * <p>Custom headers to include when connecting to the remote MCP server.</p>
+   * @public
+   */
+  headers?: Record<string, string> | undefined;
+
+  /**
+   * <p>How the harness authenticates to this MCP server. Defaults to no authentication.</p>
+   * @public
+   */
+  outboundAuth?: HarnessRemoteMcpOutboundAuth | undefined;
+}
+
+/**
+ * <p>Configuration union for different tool types.</p>
+ * @public
+ */
+export type HarnessToolConfiguration =
+  | HarnessToolConfiguration.AgentCoreBrowserMember
+  | HarnessToolConfiguration.AgentCoreCodeInterpreterMember
+  | HarnessToolConfiguration.AgentCoreGatewayMember
+  | HarnessToolConfiguration.InlineFunctionMember
+  | HarnessToolConfiguration.RemoteMcpMember
+  | HarnessToolConfiguration.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace HarnessToolConfiguration {
+  /**
+   * <p>Configuration for remote MCP server.</p>
+   * @public
+   */
+  export interface RemoteMcpMember {
+    remoteMcp: HarnessRemoteMcpConfig;
+    agentCoreBrowser?: never;
+    agentCoreGateway?: never;
+    inlineFunction?: never;
+    agentCoreCodeInterpreter?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Configuration for AgentCore Browser.</p>
+   * @public
+   */
+  export interface AgentCoreBrowserMember {
+    remoteMcp?: never;
+    agentCoreBrowser: HarnessAgentCoreBrowserConfig;
+    agentCoreGateway?: never;
+    inlineFunction?: never;
+    agentCoreCodeInterpreter?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Configuration for AgentCore Gateway.</p>
+   * @public
+   */
+  export interface AgentCoreGatewayMember {
+    remoteMcp?: never;
+    agentCoreBrowser?: never;
+    agentCoreGateway: HarnessAgentCoreGatewayConfig;
+    inlineFunction?: never;
+    agentCoreCodeInterpreter?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Configuration for an inline function tool.</p>
+   * @public
+   */
+  export interface InlineFunctionMember {
+    remoteMcp?: never;
+    agentCoreBrowser?: never;
+    agentCoreGateway?: never;
+    inlineFunction: HarnessInlineFunctionConfig;
+    agentCoreCodeInterpreter?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Configuration for AgentCore Code Interpreter.</p>
+   * @public
+   */
+  export interface AgentCoreCodeInterpreterMember {
+    remoteMcp?: never;
+    agentCoreBrowser?: never;
+    agentCoreGateway?: never;
+    inlineFunction?: never;
+    agentCoreCodeInterpreter: HarnessAgentCoreCodeInterpreterConfig;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    remoteMcp?: never;
+    agentCoreBrowser?: never;
+    agentCoreGateway?: never;
+    inlineFunction?: never;
+    agentCoreCodeInterpreter?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    remoteMcp: (value: HarnessRemoteMcpConfig) => T;
+    agentCoreBrowser: (value: HarnessAgentCoreBrowserConfig) => T;
+    agentCoreGateway: (value: HarnessAgentCoreGatewayConfig) => T;
+    inlineFunction: (value: HarnessInlineFunctionConfig) => T;
+    agentCoreCodeInterpreter: (value: HarnessAgentCoreCodeInterpreterConfig) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>A tool available to the agent loop.</p>
+ * @public
+ */
+export interface HarnessTool {
+  /**
+   * <p>The type of tool.</p>
+   * @public
+   */
+  type: HarnessToolType | undefined;
+
+  /**
+   * <p>Unique name for the tool. If not provided, a name will be inferred or generated.</p>
+   * @public
+   */
+  name?: string | undefined;
+
+  /**
+   * <p>Tool-specific configuration.</p>
+   * @public
+   */
+  config?: HarnessToolConfiguration | undefined;
+}
+
+/**
+ * @public
+ */
+export interface InvokeHarnessRequest {
+  /**
+   * <p>The ARN of the harness to invoke.</p>
+   * @public
+   */
+  harnessArn: string | undefined;
+
+  /**
+   * <p>The endpoint name to invoke. If omitted, the DEFAULT endpoint is used.</p>
+   * @public
+   */
+  qualifier?: string | undefined;
+
+  /**
+   * <p>The session ID for the invocation. Use the same session ID across requests to continue a conversation.</p>
+   * @public
+   */
+  runtimeSessionId: string | undefined;
+
+  /**
+   * <p>An identifier for the end user making the request. This value is passed through to the runtime container.</p>
+   * @public
+   */
+  runtimeUserId?: string | undefined;
+
+  /**
+   * <p>W3C trace context parent header containing version, trace ID, parent span ID, and trace flags.</p>
+   * @public
+   */
+  traceParent?: string | undefined;
+
+  /**
+   * <p>W3C trace context state header for vendor-specific trace information.</p>
+   * @public
+   */
+  traceState?: string | undefined;
+
+  /**
+   * <p>Trace ID for maintaining observability through the operation.</p>
+   * @public
+   */
+  traceId?: string | undefined;
+
+  /**
+   * <p>W3C Baggage header for user-defined context propagation. Format: key1=value1,key2=value2</p>
+   * @public
+   */
+  baggage?: string | undefined;
+
+  /**
+   * <p>The messages to send to the agent.</p>
+   * @public
+   */
+  messages: HarnessMessage[] | undefined;
+
+  /**
+   * <p>The model configuration to use for this invocation. If specified, overrides the harness default.</p>
+   * @public
+   */
+  model?: HarnessModelConfiguration | undefined;
+
+  /**
+   * <p>The system prompt to use for this invocation. If specified, overrides the harness default.</p>
+   * @public
+   */
+  systemPrompt?: HarnessSystemContentBlock[] | undefined;
+
+  /**
+   * <p>The tools available to the agent for this invocation. If specified, overrides the harness default.</p>
+   * @public
+   */
+  tools?: HarnessTool[] | undefined;
+
+  /**
+   * <p>The skills available to the agent for this invocation. If specified, overrides the harness default.</p>
+   * @public
+   */
+  skills?: HarnessSkill[] | undefined;
+
+  /**
+   * <p>The tools that the agent is allowed to use for this invocation. If specified, overrides the harness default.</p>
+   * @public
+   */
+  allowedTools?: string[] | undefined;
+
+  /**
+   * <p>The maximum number of iterations the agent loop can execute. If specified, overrides the harness default.</p>
+   * @public
+   */
+  maxIterations?: number | undefined;
+
+  /**
+   * <p>The maximum number of tokens the agent can generate per iteration. If specified, overrides the harness default.</p>
+   * @public
+   */
+  maxTokens?: number | undefined;
+
+  /**
+   * <p>The maximum duration in seconds for the agent loop execution. If specified, overrides the harness default.</p>
+   * @public
+   */
+  timeoutSeconds?: number | undefined;
+
+  /**
+   * <p>The actor ID for memory operations. Overrides the actor ID configured on the harness.</p>
+   * @public
+   */
+  actorId?: string | undefined;
+}
+
+/**
+ * <p>A delta update to a reasoning content block.</p>
+ * @public
+ */
+export type HarnessReasoningContentBlockDelta =
+  | HarnessReasoningContentBlockDelta.RedactedContentMember
+  | HarnessReasoningContentBlockDelta.SignatureMember
+  | HarnessReasoningContentBlockDelta.TextMember
+  | HarnessReasoningContentBlockDelta.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace HarnessReasoningContentBlockDelta {
+  /**
+   * <p>Reasoning text delta.</p>
+   * @public
+   */
+  export interface TextMember {
+    text: string;
+    redactedContent?: never;
+    signature?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Redacted reasoning content.</p>
+   * @public
+   */
+  export interface RedactedContentMember {
+    text?: never;
+    redactedContent: Uint8Array;
+    signature?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Signature for the reasoning content.</p>
+   * @public
+   */
+  export interface SignatureMember {
+    text?: never;
+    redactedContent?: never;
+    signature: string;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    text?: never;
+    redactedContent?: never;
+    signature?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    text: (value: string) => T;
+    redactedContent: (value: Uint8Array) => T;
+    signature: (value: string) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>A delta update to a tool result content block.</p>
+ * @public
+ */
+export type HarnessToolResultBlockDelta =
+  | HarnessToolResultBlockDelta.JsonMember
+  | HarnessToolResultBlockDelta.TextMember
+  | HarnessToolResultBlockDelta.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace HarnessToolResultBlockDelta {
+  /**
+   * <p>A text tool result delta.</p>
+   * @public
+   */
+  export interface TextMember {
+    text: string;
+    json?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>A JSON tool result delta.</p>
+   * @public
+   */
+  export interface JsonMember {
+    text?: never;
+    json: __DocumentType;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    text?: never;
+    json?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    text: (value: string) => T;
+    json: (value: __DocumentType) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>Delta payload for a tool result metadata.</p>
+ * @public
+ */
+export interface HarnessToolResultMetadataBlockDelta {
+  /**
+   * <p>The partial JSON-string fragment of the tool result metadata.</p>
+   * @public
+   */
+  metadata: string | undefined;
+}
+
+/**
+ * <p>Delta payload for tool use input.</p>
+ * @public
+ */
+export interface HarnessToolUseBlockDelta {
+  /**
+   * <p>The partial JSON input for the tool call.</p>
+   * @public
+   */
+  input: string | undefined;
+}
+
+/**
+ * <p>A delta update to a content block.</p>
+ * @public
+ */
+export type HarnessContentBlockDelta =
+  | HarnessContentBlockDelta.ReasoningContentMember
+  | HarnessContentBlockDelta.TextMember
+  | HarnessContentBlockDelta.ToolResultMember
+  | HarnessContentBlockDelta.ToolResultMetadataMember
+  | HarnessContentBlockDelta.ToolUseMember
+  | HarnessContentBlockDelta.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace HarnessContentBlockDelta {
+  /**
+   * <p>A text delta.</p>
+   * @public
+   */
+  export interface TextMember {
+    text: string;
+    toolUse?: never;
+    toolResult?: never;
+    reasoningContent?: never;
+    toolResultMetadata?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>A tool use input delta.</p>
+   * @public
+   */
+  export interface ToolUseMember {
+    text?: never;
+    toolUse: HarnessToolUseBlockDelta;
+    toolResult?: never;
+    reasoningContent?: never;
+    toolResultMetadata?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>A tool result delta.</p>
+   * @public
+   */
+  export interface ToolResultMember {
+    text?: never;
+    toolUse?: never;
+    toolResult: HarnessToolResultBlockDelta[];
+    reasoningContent?: never;
+    toolResultMetadata?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>A reasoning content delta.</p>
+   * @public
+   */
+  export interface ReasoningContentMember {
+    text?: never;
+    toolUse?: never;
+    toolResult?: never;
+    reasoningContent: HarnessReasoningContentBlockDelta;
+    toolResultMetadata?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>A tool result metadata delta.</p>
+   * @public
+   */
+  export interface ToolResultMetadataMember {
+    text?: never;
+    toolUse?: never;
+    toolResult?: never;
+    reasoningContent?: never;
+    toolResultMetadata: HarnessToolResultMetadataBlockDelta;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    text?: never;
+    toolUse?: never;
+    toolResult?: never;
+    reasoningContent?: never;
+    toolResultMetadata?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    text: (value: string) => T;
+    toolUse: (value: HarnessToolUseBlockDelta) => T;
+    toolResult: (value: HarnessToolResultBlockDelta[]) => T;
+    reasoningContent: (value: HarnessReasoningContentBlockDelta) => T;
+    toolResultMetadata: (value: HarnessToolResultMetadataBlockDelta) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>Event containing a delta update to a content block.</p>
+ * @public
+ */
+export interface HarnessContentBlockDeltaEvent {
+  /**
+   * <p>The index of the content block being updated.</p>
+   * @public
+   */
+  contentBlockIndex: number | undefined;
+
+  /**
+   * <p>The delta payload.</p>
+   * @public
+   */
+  delta: HarnessContentBlockDelta | undefined;
+}
+
+/**
+ * <p>Start payload for a tool result content block.</p>
+ * @public
+ */
+export interface HarnessToolResultBlockStart {
+  /**
+   * <p>The tool use ID that this result corresponds to.</p>
+   * @public
+   */
+  toolUseId: string | undefined;
+
+  /**
+   * <p>The status of the tool execution.</p>
+   * @public
+   */
+  status?: HarnessToolUseStatus | undefined;
+}
+
+/**
+ * <p>Start payload for a tool use content block.</p>
+ * @public
+ */
+export interface HarnessToolUseBlockStart {
+  /**
+   * <p>The unique ID of this tool use.</p>
+   * @public
+   */
+  toolUseId: string | undefined;
+
+  /**
+   * <p>The name of the tool being called.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The type of tool use.</p>
+   * @public
+   */
+  type?: HarnessToolUseType | undefined;
+
+  /**
+   * <p>The name of the MCP server providing this tool.</p>
+   * @public
+   */
+  serverName?: string | undefined;
+}
+
+/**
+ * <p>The start payload for a content block.</p>
+ * @public
+ */
+export type HarnessContentBlockStart =
+  | HarnessContentBlockStart.ToolResultMember
+  | HarnessContentBlockStart.ToolUseMember
+  | HarnessContentBlockStart.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace HarnessContentBlockStart {
+  /**
+   * <p>Start of a tool use content block.</p>
+   * @public
+   */
+  export interface ToolUseMember {
+    toolUse: HarnessToolUseBlockStart;
+    toolResult?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Start of a tool result content block.</p>
+   * @public
+   */
+  export interface ToolResultMember {
+    toolUse?: never;
+    toolResult: HarnessToolResultBlockStart;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    toolUse?: never;
+    toolResult?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    toolUse: (value: HarnessToolUseBlockStart) => T;
+    toolResult: (value: HarnessToolResultBlockStart) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>Event indicating the start of a content block.</p>
+ * @public
+ */
+export interface HarnessContentBlockStartEvent {
+  /**
+   * <p>The index of the content block within the message.</p>
+   * @public
+   */
+  contentBlockIndex: number | undefined;
+
+  /**
+   * <p>The content block start payload.</p>
+   * @public
+   */
+  start: HarnessContentBlockStart | undefined;
+}
+
+/**
+ * <p>Event indicating the end of a content block.</p>
+ * @public
+ */
+export interface HarnessContentBlockStopEvent {
+  /**
+   * <p>The index of the content block that ended.</p>
+   * @public
+   */
+  contentBlockIndex: number | undefined;
+}
+
+/**
+ * <p>A lifecycle hook event emitted in the invocation stream for visibility into hook decisions.</p>
+ * @public
+ */
+export interface HarnessHookEvent {
+  /**
+   * <p>The unique identifier for this hook event.</p>
+   * @public
+   */
+  hookEventId: string | undefined;
+
+  /**
+   * <p>The name of the hook that ran.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The type of lifecycle hook event.</p>
+   * @public
+   */
+  type: HarnessHookEventType | undefined;
+
+  /**
+   * <p>The decision applied to the hook event. This field is present only for blocking Lambda targets.</p>
+   * @public
+   */
+  decision?: HarnessHookDecision | undefined;
+
+  /**
+   * <p>The optional reason for the applied decision.</p>
+   * @public
+   */
+  reason?: string | undefined;
+}
+
+/**
+ * <p>Event indicating the start of a message.</p>
+ * @public
+ */
+export interface HarnessMessageStartEvent {
+  /**
+   * <p>The role of the message sender.</p>
+   * @public
+   */
+  role: HarnessConversationRole | undefined;
+}
+
+/**
+ * <p>Event indicating the end of a message.</p>
+ * @public
+ */
+export interface HarnessMessageStopEvent {
+  /**
+   * <p>The reason the agent stopped generating.</p>
+   * @public
+   */
+  stopReason: HarnessStopReason | undefined;
+}
+
+/**
+ * <p>Latency metrics for the invocation.</p>
+ * @public
+ */
+export interface HarnessStreamMetrics {
+  /**
+   * <p>The end-to-end latency of the invocation in milliseconds.</p>
+   * @public
+   */
+  latencyMs: number | undefined;
+}
+
+/**
+ * <p>Token usage counts for the invocation.</p>
+ * @public
+ */
+export interface HarnessTokenUsage {
+  /**
+   * <p>The number of input tokens consumed.</p>
+   * @public
+   */
+  inputTokens: number | undefined;
+
+  /**
+   * <p>The number of output tokens generated.</p>
+   * @public
+   */
+  outputTokens: number | undefined;
+
+  /**
+   * <p>The total number of tokens consumed.</p>
+   * @public
+   */
+  totalTokens: number | undefined;
+
+  /**
+   * <p>The number of input tokens read from cache.</p>
+   * @public
+   */
+  cacheReadInputTokens?: number | undefined;
+
+  /**
+   * <p>The number of input tokens written to cache.</p>
+   * @public
+   */
+  cacheWriteInputTokens?: number | undefined;
+}
+
+/**
+ * <p>Token usage and latency metrics for the invocation.</p>
+ * @public
+ */
+export interface HarnessMetadataEvent {
+  /**
+   * <p>Token usage counts.</p>
+   * @public
+   */
+  usage: HarnessTokenUsage | undefined;
+
+  /**
+   * <p>Latency metrics.</p>
+   * @public
+   */
+  metrics: HarnessStreamMetrics | undefined;
+}
+
+/**
+ * <p>The streaming events returned by a harness invocation.</p>
+ * @public
+ */
+export type InvokeHarnessStreamOutput =
+  | InvokeHarnessStreamOutput.ContentBlockDeltaMember
+  | InvokeHarnessStreamOutput.ContentBlockStartMember
+  | InvokeHarnessStreamOutput.ContentBlockStopMember
+  | InvokeHarnessStreamOutput.HookEventMember
+  | InvokeHarnessStreamOutput.InternalServerExceptionMember
+  | InvokeHarnessStreamOutput.MessageStartMember
+  | InvokeHarnessStreamOutput.MessageStopMember
+  | InvokeHarnessStreamOutput.MetadataMember
+  | InvokeHarnessStreamOutput.RuntimeClientErrorMember
+  | InvokeHarnessStreamOutput.ValidationExceptionMember
+  | InvokeHarnessStreamOutput.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace InvokeHarnessStreamOutput {
+  /**
+   * <p>Indicates the start of a new message from the agent.</p>
+   * @public
+   */
+  export interface MessageStartMember {
+    messageStart: HarnessMessageStartEvent;
+    contentBlockStart?: never;
+    contentBlockDelta?: never;
+    contentBlockStop?: never;
+    messageStop?: never;
+    metadata?: never;
+    internalServerException?: never;
+    validationException?: never;
+    runtimeClientError?: never;
+    hookEvent?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Indicates the start of a new content block.</p>
+   * @public
+   */
+  export interface ContentBlockStartMember {
+    messageStart?: never;
+    contentBlockStart: HarnessContentBlockStartEvent;
+    contentBlockDelta?: never;
+    contentBlockStop?: never;
+    messageStop?: never;
+    metadata?: never;
+    internalServerException?: never;
+    validationException?: never;
+    runtimeClientError?: never;
+    hookEvent?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>A delta update to the current content block.</p>
+   * @public
+   */
+  export interface ContentBlockDeltaMember {
+    messageStart?: never;
+    contentBlockStart?: never;
+    contentBlockDelta: HarnessContentBlockDeltaEvent;
+    contentBlockStop?: never;
+    messageStop?: never;
+    metadata?: never;
+    internalServerException?: never;
+    validationException?: never;
+    runtimeClientError?: never;
+    hookEvent?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Indicates the end of the current content block.</p>
+   * @public
+   */
+  export interface ContentBlockStopMember {
+    messageStart?: never;
+    contentBlockStart?: never;
+    contentBlockDelta?: never;
+    contentBlockStop: HarnessContentBlockStopEvent;
+    messageStop?: never;
+    metadata?: never;
+    internalServerException?: never;
+    validationException?: never;
+    runtimeClientError?: never;
+    hookEvent?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Indicates the end of the current message.</p>
+   * @public
+   */
+  export interface MessageStopMember {
+    messageStart?: never;
+    contentBlockStart?: never;
+    contentBlockDelta?: never;
+    contentBlockStop?: never;
+    messageStop: HarnessMessageStopEvent;
+    metadata?: never;
+    internalServerException?: never;
+    validationException?: never;
+    runtimeClientError?: never;
+    hookEvent?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Token usage and latency metrics for the invocation.</p>
+   * @public
+   */
+  export interface MetadataMember {
+    messageStart?: never;
+    contentBlockStart?: never;
+    contentBlockDelta?: never;
+    contentBlockStop?: never;
+    messageStop?: never;
+    metadata: HarnessMetadataEvent;
+    internalServerException?: never;
+    validationException?: never;
+    runtimeClientError?: never;
+    hookEvent?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The exception that occurs when the service encounters an unexpected internal error. This is a temporary condition that will resolve itself with retries. We recommend implementing exponential backoff retry logic in your application.</p>
+   * @public
+   */
+  export interface InternalServerExceptionMember {
+    messageStart?: never;
+    contentBlockStart?: never;
+    contentBlockDelta?: never;
+    contentBlockStop?: never;
+    messageStop?: never;
+    metadata?: never;
+    internalServerException: InternalServerException;
+    validationException?: never;
+    runtimeClientError?: never;
+    hookEvent?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The exception that occurs when the input fails to satisfy the constraints specified by the service. Check the error message for details about which input parameter is invalid and correct your request.</p>
+   * @public
+   */
+  export interface ValidationExceptionMember {
+    messageStart?: never;
+    contentBlockStart?: never;
+    contentBlockDelta?: never;
+    contentBlockStop?: never;
+    messageStop?: never;
+    metadata?: never;
+    internalServerException?: never;
+    validationException: ValidationException;
+    runtimeClientError?: never;
+    hookEvent?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>An error returned by the runtime container during agent execution.</p>
+   * @public
+   */
+  export interface RuntimeClientErrorMember {
+    messageStart?: never;
+    contentBlockStart?: never;
+    contentBlockDelta?: never;
+    contentBlockStop?: never;
+    messageStop?: never;
+    metadata?: never;
+    internalServerException?: never;
+    validationException?: never;
+    runtimeClientError: RuntimeClientError;
+    hookEvent?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>A lifecycle hook event emitted when a configured hook runs.</p>
+   * @public
+   */
+  export interface HookEventMember {
+    messageStart?: never;
+    contentBlockStart?: never;
+    contentBlockDelta?: never;
+    contentBlockStop?: never;
+    messageStop?: never;
+    metadata?: never;
+    internalServerException?: never;
+    validationException?: never;
+    runtimeClientError?: never;
+    hookEvent: HarnessHookEvent;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    messageStart?: never;
+    contentBlockStart?: never;
+    contentBlockDelta?: never;
+    contentBlockStop?: never;
+    messageStop?: never;
+    metadata?: never;
+    internalServerException?: never;
+    validationException?: never;
+    runtimeClientError?: never;
+    hookEvent?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    messageStart: (value: HarnessMessageStartEvent) => T;
+    contentBlockStart: (value: HarnessContentBlockStartEvent) => T;
+    contentBlockDelta: (value: HarnessContentBlockDeltaEvent) => T;
+    contentBlockStop: (value: HarnessContentBlockStopEvent) => T;
+    messageStop: (value: HarnessMessageStopEvent) => T;
+    metadata: (value: HarnessMetadataEvent) => T;
+    internalServerException: (value: InternalServerException) => T;
+    validationException: (value: ValidationException) => T;
+    runtimeClientError: (value: RuntimeClientError) => T;
+    hookEvent: (value: HarnessHookEvent) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * @public
+ */
+export interface InvokeHarnessResponse {
+  /**
+   * <p>The streaming output from the harness invocation.</p>
+   * @public
+   */
+  stream: AsyncIterable<InvokeHarnessStreamOutput> | undefined;
+}
+
+/**
+ * <p>The domains to include in or exclude from the results. A root domain also matches its subdomains. For example, <code>example.com</code> also matches <code>docs.example.com</code>.</p>
+ * @public
+ */
+export interface DomainFilter {
+  /**
+   * <p>The domains to return results from. Results from other domains are not returned.</p>
+   * @public
+   */
+  include?: string[] | undefined;
+
+  /**
+   * <p>The domains to never return results from.</p>
+   * @public
+   */
+  exclude?: string[] | undefined;
+}
+
+/**
+ * <p>A publication time range for the results. Both bounds are optional, and both are inclusive. If <code>publishedAfter</code> is later than <code>publishedBefore</code>, the request fails with a <code>ValidationException</code>.</p>
+ * @public
+ */
+export interface PublishedDateFilter {
+  /**
+   * <p>The earliest publication time of the results, inclusive.</p>
+   * @public
+   */
+  publishedAfter?: Date | undefined;
+
+  /**
+   * <p>The latest publication time of the results, inclusive. A date without a time, such as one passed to the Amazon Web Services CLI, means midnight UTC. To include a whole day, use the last second of that day, for example <code>2026-01-31T23:59:59Z</code>.</p>
+   * @public
+   */
+  publishedBefore?: Date | undefined;
+}
+
+/**
+ * <p>The filters to apply to a web search.</p>
+ * @public
+ */
+export interface WebSearchFilters {
+  /**
+   * <p>The domains to include in or exclude from the results.</p>
+   * @public
+   */
+  domainFilter?: DomainFilter | undefined;
+
+  /**
+   * <p>The publication time range of the results.</p>
+   * @public
+   */
+  publishedDateFilter?: PublishedDateFilter | undefined;
+}
+
+/**
+ * <p>The geographic location to use for the web search.</p>
+ * @public
+ */
+export interface WebSearchUserLocation {
+  /**
+   * <p>The two-letter ISO 3166-1 alpha-2 country code. The code is case-insensitive.</p>
+   * @public
+   */
+  country?: string | undefined;
+}
+
+/**
+ * <p>Request for the <code>InvokeWebSearch</code> operation.</p>
+ * @public
+ */
+export interface InvokeWebSearchInput {
+  /**
+   * <p>The identifier of the web search tool to invoke. The Amazon Web Services-managed web search tool is <code>web-search.v1</code>.</p>
+   * @public
+   */
+  webSearchId: string | undefined;
+
+  /**
+   * <p>The text to search for.</p>
+   * @public
+   */
+  searchQuery: string | undefined;
+
+  /**
+   * <p>The maximum number of results to return. Defaults to 25.</p>
+   * @public
+   */
+  maxResults?: number | undefined;
+
+  /**
+   * <p>The filters to apply to the search results.</p>
+   * @public
+   */
+  filters?: WebSearchFilters | undefined;
+
+  /**
+   * <p> <code>userLocation</code> may allow for Web Search results to be refined for that location. This is done by supplying a <code>country</code>. The field is optional.</p> <p>The value is checked against assigned ISO 3166-1 alpha-2 codes, so unassigned and user-assigned codes such as <code>UK</code> and <code>XK</code>, empty or whitespace-only values are rejected. An omitted value is treated as absent. Without location, as a fallback Web Search may use your query to localize results or default to <code>en_US</code>.</p>
+   * @public
+   */
+  userLocation?: WebSearchUserLocation | undefined;
+}
+
+/**
+ * <p>A web search result.</p>
+ * @public
+ */
+export interface WebSearchResult {
+  /**
+   * <p>The title of the page.</p>
+   * @public
+   */
+  title?: string | undefined;
+
+  /**
+   * <p>The URL of the page.</p>
+   * @public
+   */
+  url?: string | undefined;
+
+  /**
+   * <p>A text extract from the page.</p>
+   * @public
+   */
+  text: string | undefined;
+
+  /**
+   * <p>The time the page was published. This field is absent when the publication time is not known.</p>
+   * @public
+   */
+  publishedAt?: Date | undefined;
+}
+
+/**
+ * <p>Response for the <code>InvokeWebSearch</code> operation.</p>
+ * @public
+ */
+export interface InvokeWebSearchOutput {
+  /**
+   * <p>The search results, in ranked order.</p>
+   * @public
+   */
+  results: WebSearchResult[] | undefined;
+}
+
+/**
+ * <p>Specifies the record expiry (long-term memory time-to-live) applied to the records in a batch request. Provide exactly one of <code>recordExpiryDurationDays</code> or <code>action</code>. Set <code>recordExpiryDurationDays</code> to configure or update the expiry, or set <code>action</code> to <code>REMOVE</code> to remove a previously configured expiry.</p>
+ * @public
+ */
+export type RecordExpirySpecification =
+  | RecordExpirySpecification.ActionMember
+  | RecordExpirySpecification.RecordExpiryDurationDaysMember
+  | RecordExpirySpecification.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace RecordExpirySpecification {
+  /**
+   * <p>The duration, in days, after which the records in this request expire. The minimum is 31 days.</p>
+   * @public
+   */
+  export interface RecordExpiryDurationDaysMember {
+    recordExpiryDurationDays: number;
+    action?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The action to apply to the existing record expiry configuration. Set to <code>REMOVE</code> to remove a previously configured expiry so that the records no longer expire. This value does not apply when creating records.</p>
+   * @public
+   */
+  export interface ActionMember {
+    recordExpiryDurationDays?: never;
+    action: RecordExpiryAction;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    recordExpiryDurationDays?: never;
+    action?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    recordExpiryDurationDays: (value: number) => T;
+    action: (value: RecordExpiryAction) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>Contains the content of a memory record.</p>
+ * @public
+ */
+export type MemoryContent =
+  | MemoryContent.TextMember
+  | MemoryContent.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace MemoryContent {
+  /**
+   * <p>The text content of the memory record.</p>
+   * @public
+   */
+  export interface TextMember {
+    text: string;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    text?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    text: (value: string) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>The value of a memory record metadata entry.</p>
+ * @public
+ */
+export type MemoryRecordMetadataValue =
+  | MemoryRecordMetadataValue.DateTimeValueMember
+  | MemoryRecordMetadataValue.NumberValueMember
+  | MemoryRecordMetadataValue.StringListValueMember
+  | MemoryRecordMetadataValue.StringValueMember
+  | MemoryRecordMetadataValue.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace MemoryRecordMetadataValue {
+  /**
+   * <p>A string value.</p>
+   * @public
+   */
+  export interface StringValueMember {
+    stringValue: string;
+    stringListValue?: never;
+    numberValue?: never;
+    dateTimeValue?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>A list of string values.</p>
+   * @public
+   */
+  export interface StringListValueMember {
+    stringValue?: never;
+    stringListValue: string[];
+    numberValue?: never;
+    dateTimeValue?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>A numeric value.</p>
+   * @public
+   */
+  export interface NumberValueMember {
+    stringValue?: never;
+    stringListValue?: never;
+    numberValue: number;
+    dateTimeValue?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>A timestamp value in ISO 8601 UTC format.</p>
+   * @public
+   */
+  export interface DateTimeValueMember {
+    stringValue?: never;
+    stringListValue?: never;
+    numberValue?: never;
+    dateTimeValue: Date;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    stringValue?: never;
+    stringListValue?: never;
+    numberValue?: never;
+    dateTimeValue?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    stringValue: (value: string) => T;
+    stringListValue: (value: string[]) => T;
+    numberValue: (value: number) => T;
+    dateTimeValue: (value: Date) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>Input structure to create a new memory record.</p>
+ * @public
+ */
+export interface MemoryRecordCreateInput {
+  /**
+   * <p>A client-provided identifier for tracking this specific record creation request.</p>
+   * @public
+   */
+  requestIdentifier: string | undefined;
+
+  /**
+   * <p>A list of namespace identifiers that categorize or group the memory record.</p>
+   * @public
+   */
+  namespaces: string[] | undefined;
+
+  /**
+   * <p>The content to be stored within the memory record.</p>
+   * @public
+   */
+  content: MemoryContent | undefined;
+
+  /**
+   * <p>Time at which the memory record was created.</p>
+   * @public
+   */
+  timestamp: Date | undefined;
+
+  /**
+   * <p>The ID of the memory strategy that defines how this memory record is grouped.</p>
+   * @public
+   */
+  memoryStrategyId?: string | undefined;
+
+  /**
+   * <p>Metadata key-value pairs to be stored with the memory record.</p>
+   * @public
+   */
+  metadata?: Record<string, MemoryRecordMetadataValue> | undefined;
+}
+
+/**
+ * @public
+ */
+export interface BatchCreateMemoryRecordsInput {
+  /**
+   * <p>The unique ID of the memory resource where records will be created.</p>
+   * @public
+   */
+  memoryId: string | undefined;
+
+  /**
+   * <p>A list of memory record creation inputs to be processed in the batch operation.</p>
+   * @public
+   */
+  records: MemoryRecordCreateInput[] | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier to ensure idempotent processing of the batch request.</p>
+   * @public
+   */
+  clientToken?: string | undefined;
+
+  /**
+   * <p>The record expiry (long-term memory time-to-live) applied to every record created by this request. Set <code>recordExpiryDurationDays</code> to the number of days after which the records expire. Only the expiry provided here is applied; the records' strategy association has no effect on their expiry. If you do not provide this value, the records do not expire. The <code>REMOVE</code> action does not apply when creating records.</p>
+   * @public
+   */
+  recordExpirySpecification?: RecordExpirySpecification | undefined;
+}
+
+/**
+ * <p>Output information returned after processing a memory record operation.</p>
+ * @public
+ */
+export interface MemoryRecordOutput {
+  /**
+   * <p>The unique ID associated to the memory record.</p>
+   * @public
+   */
+  memoryRecordId: string | undefined;
+
+  /**
+   * <p>The status of the memory record operation (e.g., SUCCEEDED, FAILED).</p>
+   * @public
+   */
+  status: MemoryRecordStatus | undefined;
+
+  /**
+   * <p>The client-provided identifier that was used to track this record operation.</p>
+   * @public
+   */
+  requestIdentifier?: string | undefined;
+
+  /**
+   * <p>The error code returned when the memory record operation fails.</p>
+   * @public
+   */
+  errorCode?: number | undefined;
+
+  /**
+   * <p>A human-readable error message describing why the memory record operation failed.</p>
+   * @public
+   */
+  errorMessage?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface BatchCreateMemoryRecordsOutput {
+  /**
+   * <p>A list of memory records that were successfully created during the batch operation.</p>
+   * @public
+   */
+  successfulRecords: MemoryRecordOutput[] | undefined;
+
+  /**
+   * <p>A list of memory records that failed to be created, including error details for each failure.</p>
+   * @public
+   */
+  failedRecords: MemoryRecordOutput[] | undefined;
+}
+
+/**
+ * <p>Input structure to delete an existing memory record.</p>
+ * @public
+ */
+export interface MemoryRecordDeleteInput {
+  /**
+   * <p>The unique ID of the memory record to be deleted.</p>
+   * @public
+   */
+  memoryRecordId: string | undefined;
+
+  /**
+   * <p>The namespace of the memory record being deleted. This value is used for IAM condition key authorization.</p>
+   * @public
+   */
+  namespace?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface BatchDeleteMemoryRecordsInput {
+  /**
+   * <p>The unique ID of the memory resource where records will be deleted.</p>
+   * @public
+   */
+  memoryId: string | undefined;
+
+  /**
+   * <p>A list of memory record deletion inputs to be processed in the batch operation.</p>
+   * @public
+   */
+  records: MemoryRecordDeleteInput[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface BatchDeleteMemoryRecordsOutput {
+  /**
+   * <p>A list of memory records that were successfully deleted during the batch operation.</p>
+   * @public
+   */
+  successfulRecords: MemoryRecordOutput[] | undefined;
+
+  /**
+   * <p>A list of memory records that failed to be deleted, including error details for each failure.</p>
+   * @public
+   */
+  failedRecords: MemoryRecordOutput[] | undefined;
+}
+
+/**
+ * <p>Input structure to update an existing memory record.</p>
+ * @public
+ */
+export interface MemoryRecordUpdateInput {
+  /**
+   * <p>The unique ID of the memory record to be updated.</p>
+   * @public
+   */
+  memoryRecordId: string | undefined;
+
+  /**
+   * <p>Time at which the memory record was updated</p>
+   * @public
+   */
+  timestamp: Date | undefined;
+
+  /**
+   * <p>The content to be stored within the memory record.</p>
+   * @public
+   */
+  content?: MemoryContent | undefined;
+
+  /**
+   * <p>The updated list of namespace identifiers for categorizing the memory record.</p>
+   * @public
+   */
+  namespaces?: string[] | undefined;
+
+  /**
+   * <p>The namespaces of the source memory record being updated. This value is used for IAM condition key authorization.</p>
+   * @public
+   */
+  sourceNamespaces?: string[] | undefined;
+
+  /**
+   * <p>The updated ID of the memory strategy that defines how this memory record is grouped.</p>
+   * @public
+   */
+  memoryStrategyId?: string | undefined;
+
+  /**
+   * <p>Metadata key-value pairs to be stored with the memory record.</p>
+   * @public
+   */
+  metadata?: Record<string, MemoryRecordMetadataValue> | undefined;
+}
+
+/**
+ * @public
+ */
+export interface BatchUpdateMemoryRecordsInput {
+  /**
+   * <p>The unique ID of the memory resource where records will be updated.</p>
+   * @public
+   */
+  memoryId: string | undefined;
+
+  /**
+   * <p>A list of memory record update inputs to be processed in the batch operation.</p>
+   * @public
+   */
+  records: MemoryRecordUpdateInput[] | undefined;
+
+  /**
+   * <p>The record expiry (long-term memory time-to-live) applied to every record updated by this request. Set <code>recordExpiryDurationDays</code> to configure or overwrite the number of days after which the records expire, or set <code>action</code> to <code>REMOVE</code> to clear a previously configured expiry so that the records no longer expire.</p> <p>When you do not provide this value, the service determines each record's expiry from its current state:</p> <ul> <li> <p>If the record already has an expiry configured, the service resets and reapplies the expiry based on the last applied <code>recordExpiryDurationDays</code>.</p> </li> <li> <p>If the record does not have an expiry configured, no expiry is applied and the record remains non-expiring. This is the outcome regardless of whether the record's strategy configures an expiry.</p> </li> </ul> <p>Providing an explicit <code>recordExpiryDurationDays</code> always takes precedence: it overwrites an existing expiry, or sets one on a record that previously had none.</p>
+   * @public
+   */
+  recordExpirySpecification?: RecordExpirySpecification | undefined;
+}
+
+/**
+ * @public
+ */
+export interface BatchUpdateMemoryRecordsOutput {
+  /**
+   * <p>A list of memory records that were successfully updated during the batch operation.</p>
+   * @public
+   */
+  successfulRecords: MemoryRecordOutput[] | undefined;
+
+  /**
+   * <p>A list of memory records that failed to be updated, including error details for each failure.</p>
+   * @public
+   */
+  failedRecords: MemoryRecordOutput[] | undefined;
+}
+
+/**
+ * <p>Contains information about a branch in an AgentCore Memory resource. Branches allow for organizing events into different conversation threads or paths.</p>
+ * @public
+ */
+export interface Branch {
+  /**
+   * <p>The identifier of the root event for this branch.</p>
+   * @public
+   */
+  rootEventId?: string | undefined;
+
+  /**
+   * <p>The name of the branch.</p>
+   * @public
+   */
+  name: string | undefined;
+}
+
+/**
+ * <p>The configuration for extraction behavior. Use this structure to specify namespace variable keys and their values for namespace substitution during long-term memory extraction.</p>
+ * @public
+ */
+export interface ExtractionConfig {
+  /**
+   * <p>A map of <code>namespaceKeys</code> to their values. The service substitutes these values into <code>namespaceTemplates</code> during long-term memory extraction to control namespace hierarchy.</p>
+   * @public
+   */
+  namespaceVariables?: Record<string, string> | undefined;
+}
+
+/**
+ * <p>Value associated with the <code>eventMetadata</code> key.</p>
+ * @public
+ */
+export type MetadataValue =
+  | MetadataValue.StringValueMember
+  | MetadataValue.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace MetadataValue {
+  /**
+   * <p>Value associated with the <code>eventMetadata</code> key.</p>
+   * @public
+   */
+  export interface StringValueMember {
+    stringValue: string;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    stringValue?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    stringValue: (value: string) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>Contains the content of a memory item.</p>
+ * @public
+ */
+export type Content =
+  | Content.TextMember
+  | Content.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace Content {
+  /**
+   * <p>The text content of the memory item.</p>
+   * @public
+   */
+  export interface TextMember {
+    text: string;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    text?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    text: (value: string) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>Contains conversational content for an event payload.</p>
+ * @public
+ */
+export interface Conversational {
+  /**
+   * <p>The content of the conversation message.</p>
+   * @public
+   */
+  content: Content | undefined;
+
+  /**
+   * <p>The role of the participant in the conversation (for example, "user" or "assistant").</p>
+   * @public
+   */
+  role: Role | undefined;
+}
+
+/**
+ * <p>Contains non-conversational, JSON-formatted content for an event payload. JSON payloads are extracted into long-term memory.</p>
+ * @public
+ */
+export interface MemoryJsonData {
+  /**
+   * <p>The JSON content of the payload. Accepts any JSON value, including objects, arrays, strings, numbers, booleans, and null. The maximum size is 100 KB.</p>
+   * @public
+   */
+  content: __DocumentType | undefined;
+}
+
+/**
+ * <p>Contains the payload content for an event.</p>
+ * @public
+ */
+export type PayloadType =
+  | PayloadType.BlobMember
+  | PayloadType.ConversationalMember
+  | PayloadType.JsonMember
+  | PayloadType.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace PayloadType {
+  /**
+   * <p>The conversational content of the payload.</p>
+   * @public
+   */
+  export interface ConversationalMember {
+    conversational: Conversational;
+    blob?: never;
+    json?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The binary content of the payload.</p>
+   * @public
+   */
+  export interface BlobMember {
+    conversational?: never;
+    blob: __DocumentType;
+    json?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The JSON content of the payload. Use this type to store non-conversational, JSON-formatted data, such as behavioral events, activity logs, or system events.</p>
+   * @public
+   */
+  export interface JsonMember {
+    conversational?: never;
+    blob?: never;
+    json: MemoryJsonData;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    conversational?: never;
+    blob?: never;
+    json?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    conversational: (value: Conversational) => T;
+    blob: (value: __DocumentType) => T;
+    json: (value: MemoryJsonData) => T;
+    _: (name: string, value: any) => T;
+  }
+}
 
 /**
  * @public
@@ -2160,6 +4389,718 @@ export interface ListPaymentInstrumentsResponse {
 }
 
 /**
+ * Request structure for authorizing a payment intent
+ * @public
+ */
+export interface AuthorizePaymentIntentRequest {
+  /**
+   * The user ID associated with this payment intent.
+   * @public
+   */
+  userId?: string | undefined;
+
+  /**
+   * The agent name associated with this request, used for observability.
+   * @public
+   */
+  agentName?: string | undefined;
+
+  /**
+   * The ARN of the payment manager that owns this payment intent.
+   * @public
+   */
+  paymentManagerArn: string | undefined;
+
+  /**
+   * The ID of the payment intent to authorize (must be in INITIATED status).
+   * @public
+   */
+  paymentIntentId: string | undefined;
+
+  /**
+   * Optional callback result returned by the payment partner after browser interaction.
+   * Stripe and PayPal do not require it in the current flow; Amazon Pay uses it.
+   * @public
+   */
+  partnerCallbackResult?: string | undefined;
+
+  /**
+   * Idempotency token to ensure request uniqueness.
+   * @public
+   */
+  clientToken?: string | undefined;
+}
+
+/**
+ * Money amount with currency for payment intents, captures, and the mandates and buyer
+ * approvals that bind to them. Separate from `Amount`, which payment sessions use, so the
+ * currencies supported for traditional commerce can grow without widening session budgets.
+ * @public
+ */
+export interface PaymentIntentAmount {
+  /**
+   * The numeric value of the amount.
+   * @public
+   */
+  value: string | undefined;
+
+  /**
+   * The currency code for this amount.
+   * @public
+   */
+  currency: PaymentIntentCurrency | undefined;
+}
+
+/**
+ * A capture of previously-authorized funds against a payment intent.
+ * Created by CapturePaymentIntent (FUTURE) or at Authorize (INSTANT).
+ * @public
+ */
+export interface Capture {
+  /**
+   * The AgentCore identifier for this capture.
+   * @public
+   */
+  captureId: string | undefined;
+
+  /**
+   * The amount captured.
+   * @public
+   */
+  captureAmount: PaymentIntentAmount | undefined;
+
+  /**
+   * The status of this capture.
+   * @public
+   */
+  status: CaptureStatus | undefined;
+
+  /**
+   * The provider capture reference (Stripe the pi/charge, PayPal/Amazon Pay capture id).
+   * @public
+   */
+  partnerCaptureReference?: string | undefined;
+
+  /**
+   * The timestamp when this capture was created.
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * The timestamp when this capture was last updated.
+   * @public
+   */
+  updatedAt: Date | undefined;
+}
+
+/**
+ * The non-item parts of a payment intent's total. Each amount is optional, must be zero or
+ * more, and must be in the same currency as `totalAmount`.
+ * @public
+ */
+export interface PaymentIntentAmountBreakdown {
+  /**
+   * The shipping charge for the order.
+   * @public
+   */
+  shipping?: PaymentIntentAmount | undefined;
+
+  /**
+   * The tax charged on the order.
+   * @public
+   */
+  tax?: PaymentIntentAmount | undefined;
+
+  /**
+   * The discount applied to the order, as a positive amount that is subtracted from the total.
+   * @public
+   */
+  discount?: PaymentIntentAmount | undefined;
+}
+
+/**
+ * A line item in a payment intent
+ * @public
+ */
+export interface PaymentLineItem {
+  /**
+   * The SKU identifier for this line item.
+   * @public
+   */
+  sku: string | undefined;
+
+  /**
+   * The quantity of this line item. Defaults to 1 if not specified.
+   * @public
+   */
+  quantity: number | undefined;
+
+  /**
+   * The unit price of one item. The line total is `amount` × `quantity`.
+   * @public
+   */
+  amount: PaymentIntentAmount | undefined;
+}
+
+/**
+ * A merchant (payee) that receives the payment. Copied into the Payment Mandate `payee`
+ * from trusted server state when the buyer confirms; the agent does not supply it at
+ * authorization.
+ * @public
+ */
+export interface Merchant {
+  /**
+   * The merchant name. The widget shows it to the buyer on the Trusted Surface.
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * The optional website URL. The widget shows it so the buyer can confirm the payee.
+   * @public
+   */
+  website?: string | undefined;
+}
+
+/**
+ * Checkout details for a payment intent
+ * @public
+ */
+export interface PaymentIntentCheckoutDetails {
+  /**
+   * The line items included in this payment intent. When present, the service requires
+   * the sum of `amount` × `quantity` across them, plus `amountBreakdown.shipping` and
+   * `amountBreakdown.tax`, minus `amountBreakdown.discount`, to equal `totalAmount`, or,
+   * for a SETUP intent whose `totalAmount` is an UPTO ceiling, not to exceed it.
+   * @public
+   */
+  lineItems?: PaymentLineItem[] | undefined;
+
+  /**
+   * The total amount for this payment intent.
+   * @public
+   */
+  totalAmount: PaymentIntentAmount | undefined;
+
+  /**
+   * The shipping, tax and discount that make up `totalAmount` alongside the line items.
+   * Optional; absent means none of them apply.
+   * @public
+   */
+  amountBreakdown?: PaymentIntentAmountBreakdown | undefined;
+
+  /**
+   * How to interpret totalAmount. EXACT (default) charges totalAmount exactly. UPTO treats
+   * totalAmount as a ceiling for the save-and-reuse flow: off-session charges accumulate up to it,
+   * and the service rejects any charge that would take the total above it. Optional; absent means
+   * EXACT, so existing callers are unaffected.
+   * @public
+   */
+  amountMode?: AmountMode | undefined;
+
+  /**
+   * The URL to redirect to after payment selection.
+   * @public
+   */
+  returnUrl?: string | undefined;
+
+  /**
+   * The merchant's reference identifier. The service sends it to the payment provider. Optional.
+   * @public
+   */
+  referenceId?: string | undefined;
+
+  /**
+   * The merchant (payee) that receives this payment. The service copies it into the
+   * Payment Mandate `payee` when the buyer confirms, so the payee is trusted server
+   * state — the agent does not supply it at authorization.
+   * @public
+   */
+  merchant: Merchant | undefined;
+}
+
+/**
+ * Represents a payment intent
+ * @public
+ */
+export interface PaymentIntent {
+  /**
+   * The unique identifier for this payment intent.
+   * @public
+   */
+  paymentIntentId: string | undefined;
+
+  /**
+   * The ARN of the payment manager that owns this payment intent.
+   * @public
+   */
+  paymentManagerArn: string | undefined;
+
+  /**
+   * The immutable version represented by this response.
+   * @public
+   */
+  version: number | undefined;
+
+  /**
+   * Buyer Approval state for the current PaymentIntent version.
+   * @public
+   */
+  buyerApprovalStatus: BuyerApprovalStatus | undefined;
+
+  /**
+   * The single connector selected when this payment intent was created.
+   * @public
+   */
+  paymentConnectorId: string | undefined;
+
+  /**
+   * The checkout details for this payment intent.
+   * @public
+   */
+  checkoutDetails: PaymentIntentCheckoutDetails | undefined;
+
+  /**
+   * The current status of this payment intent.
+   * @public
+   */
+  status: PaymentIntentStatus | undefined;
+
+  /**
+   * The capture timing strategy for this intent (INSTANT | FUTURE). Set at CreatePaymentIntent.
+   * @public
+   */
+  captureStrategy?: CaptureStrategy | undefined;
+
+  /**
+   * The amount held at Authorize (for FUTURE); normally equal to checkoutDetails.totalAmount.
+   * @public
+   */
+  authorizedAmount?: PaymentIntentAmount | undefined;
+
+  /**
+   * The cumulative amount captured across all captures (aggregate roll-up).
+   * @public
+   */
+  capturedAmount?: PaymentIntentAmount | undefined;
+
+  /**
+   * The PSP session reference created by InitiatePaymentIntent.
+   * @public
+   */
+  partnerIntentReference?: string | undefined;
+
+  /**
+   * The provider authorization reference produced at Authorize (Stripe pi_, PayPal authorization_id,
+   * Amazon Pay chargeId). Consumed by CapturePaymentIntent and CancelPaymentIntent.
+   * @public
+   */
+  partnerAuthorizationReference?: string | undefined;
+
+  /**
+   * The captures created against this intent (populated on Get). Empty until first capture.
+   * @public
+   */
+  captures?: Capture[] | undefined;
+
+  /**
+   * The timestamp when this payment intent was created.
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * The timestamp when this payment intent was last updated.
+   * @public
+   */
+  updatedAt: Date | undefined;
+}
+
+/**
+ * Response structure for authorizing a payment intent
+ * @public
+ */
+export interface AuthorizePaymentIntentResponse {
+  /**
+   * The updated payment intent (status AUTHORIZED for FUTURE, CAPTURED for INSTANT). For INSTANT,
+   * if the provider accepted the capture but has not settled it (capture status CAPTURE_PENDING),
+   * the intent stays INITIATED; call AuthorizePaymentIntent again to refresh it.
+   * Its partnerAuthorizationReference carries the provider authorization reference.
+   * @public
+   */
+  paymentIntent: PaymentIntent | undefined;
+
+  /**
+   * The capture created when captureStrategy=INSTANT (funds captured at authorization).
+   * @public
+   */
+  capture?: Capture | undefined;
+}
+
+/**
+ * Request structure for cancelling a payment intent
+ * @public
+ */
+export interface CancelPaymentIntentRequest {
+  /**
+   * The user ID associated with this payment intent.
+   * @public
+   */
+  userId?: string | undefined;
+
+  /**
+   * The agent name associated with this request, used for observability.
+   * @public
+   */
+  agentName?: string | undefined;
+
+  /**
+   * The ARN of the payment manager that owns this payment intent.
+   * @public
+   */
+  paymentManagerArn: string | undefined;
+
+  /**
+   * The ID of the payment intent to cancel.
+   * @public
+   */
+  paymentIntentId: string | undefined;
+
+  /**
+   * Idempotency token to ensure request uniqueness.
+   * @public
+   */
+  clientToken?: string | undefined;
+}
+
+/**
+ * Response structure for cancelling a payment intent
+ * @public
+ */
+export interface CancelPaymentIntentResponse {
+  /**
+   * The updated payment intent (status CANCELLED).
+   * @public
+   */
+  paymentIntent: PaymentIntent | undefined;
+}
+
+/**
+ * Request structure for capturing a payment intent
+ * @public
+ */
+export interface CapturePaymentIntentRequest {
+  /**
+   * The user ID associated with this payment intent.
+   * @public
+   */
+  userId?: string | undefined;
+
+  /**
+   * The agent name associated with this request, used for observability.
+   * @public
+   */
+  agentName?: string | undefined;
+
+  /**
+   * The ARN of the payment manager that owns this payment intent.
+   * @public
+   */
+  paymentManagerArn: string | undefined;
+
+  /**
+   * The ID of the payment intent to capture (must be in AUTHORIZED or PARTIALLY_CAPTURED status).
+   * @public
+   */
+  paymentIntentId: string | undefined;
+
+  /**
+   * The amount to capture. Omit to capture the remaining authorized amount.
+   * @public
+   */
+  captureAmount?: PaymentIntentAmount | undefined;
+
+  /**
+   * Idempotency token identifying this capture. AWS SDKs and the CLI generate one automatically.
+   *
+   * An intent can be captured more than once (partial captures), so the service cannot tell a
+   * retry from a new capture on its own: the token is what makes them distinguishable. Reuse the
+   * same clientToken when retrying the same capture (the original result is returned and the
+   * provider is not charged again); a new clientToken always requests a new capture.
+   * @public
+   */
+  clientToken?: string | undefined;
+}
+
+/**
+ * Response structure for capturing a payment intent
+ * @public
+ */
+export interface CapturePaymentIntentResponse {
+  /**
+   * The updated payment intent (status CAPTURED or PARTIALLY_CAPTURED; capturedAmount rolled up).
+   * @public
+   */
+  paymentIntent: PaymentIntent | undefined;
+
+  /**
+   * The capture that was created.
+   * @public
+   */
+  capture: Capture | undefined;
+}
+
+/**
+ * Request structure for creating a Buyer Approval URL.
+ * @public
+ */
+export interface CreateBuyerApprovalUrlRequest {
+  /**
+   * The user ID associated with this payment intent.
+   * @public
+   */
+  userId?: string | undefined;
+
+  /**
+   * The agent name associated with this request, used for observability.
+   * @public
+   */
+  agentName?: string | undefined;
+
+  /**
+   * The ARN of the payment manager that owns this payment intent.
+   * @public
+   */
+  paymentManagerArn: string | undefined;
+
+  /**
+   * The ID of the payment intent whose current version requires approval.
+   * @public
+   */
+  paymentIntentId: string | undefined;
+
+  /**
+   * The exact origin that is permitted to embed the Buyer Approval widget.
+   * @public
+   */
+  parentOrigin: string | undefined;
+
+  /**
+   * Idempotency token used to replay the original created URL response.
+   * @public
+   */
+  clientToken?: string | undefined;
+}
+
+/**
+ * Response structure containing the opaque Buyer Approval URL.
+ * @public
+ */
+export interface CreateBuyerApprovalUrlResponse {
+  /**
+   * The ID of the payment intent the buyer approval URL is for.
+   * @public
+   */
+  paymentIntentId: string | undefined;
+
+  /**
+   * The version of the payment intent that the buyer approves through this URL.
+   * @public
+   */
+  paymentIntentVersion: number | undefined;
+
+  /**
+   * The URL that opens buyer approval for the payment intent.
+   * @public
+   */
+  buyerApprovalUrl: string | undefined;
+
+  /**
+   * Deadline for the first redemption of this URL.
+   * @public
+   */
+  expiresAt: Date | undefined;
+}
+
+/**
+ * Request structure for creating a payment intent
+ * @public
+ */
+export interface CreatePaymentIntentRequest {
+  /**
+   * The user ID associated with this payment intent.
+   * @public
+   */
+  userId?: string | undefined;
+
+  /**
+   * The agent name associated with this request, used for observability.
+   * @public
+   */
+  agentName?: string | undefined;
+
+  /**
+   * The ARN of the payment manager that owns this payment intent.
+   * @public
+   */
+  paymentManagerArn: string | undefined;
+
+  /**
+   * The connector used for this payment intent.
+   * @public
+   */
+  paymentConnectorId: string | undefined;
+
+  /**
+   * The checkout details for this payment intent including line items and total amount.
+   * @public
+   */
+  checkoutDetails: PaymentIntentCheckoutDetails | undefined;
+
+  /**
+   * The capture timing strategy (INSTANT | FUTURE).
+   * @public
+   */
+  captureStrategy: CaptureStrategy | undefined;
+
+  /**
+   * Idempotency token to ensure request uniqueness.
+   * @public
+   */
+  clientToken?: string | undefined;
+}
+
+/**
+ * Response structure for creating a payment intent
+ * @public
+ */
+export interface CreatePaymentIntentResponse {
+  /**
+   * The payment intent that you created.
+   * @public
+   */
+  paymentIntent: PaymentIntent | undefined;
+}
+
+/**
+ * Request structure for getting a payment intent
+ * @public
+ */
+export interface GetPaymentIntentRequest {
+  /**
+   * The user ID associated with this payment intent.
+   * @public
+   */
+  userId?: string | undefined;
+
+  /**
+   * The agent name associated with this request, used for observability.
+   * @public
+   */
+  agentName?: string | undefined;
+
+  /**
+   * The ARN of the payment manager that owns this payment intent.
+   * @public
+   */
+  paymentManagerArn: string | undefined;
+
+  /**
+   * The ID of the payment intent to retrieve.
+   * @public
+   */
+  paymentIntentId: string | undefined;
+}
+
+/**
+ * Response structure for getting a payment intent
+ * @public
+ */
+export interface GetPaymentIntentResponse {
+  /**
+   * The requested payment intent.
+   * @public
+   */
+  paymentIntent: PaymentIntent | undefined;
+}
+
+/**
+ * Request structure for initiating a payment intent with a connector
+ * @public
+ */
+export interface InitiatePaymentIntentRequest {
+  /**
+   * The user ID associated with this payment intent.
+   * @public
+   */
+  userId?: string | undefined;
+
+  /**
+   * The agent name associated with this request, used for observability.
+   * @public
+   */
+  agentName?: string | undefined;
+
+  /**
+   * The ARN of the payment manager that owns this payment intent.
+   * @public
+   */
+  paymentManagerArn: string | undefined;
+
+  /**
+   * The ID of the payment intent to initiate.
+   * @public
+   */
+  paymentIntentId: string | undefined;
+
+  /**
+   * Idempotency token to ensure request uniqueness.
+   * @public
+   */
+  clientToken?: string | undefined;
+}
+
+/**
+ * Response structure for initiating a payment intent
+ * @public
+ */
+export interface InitiatePaymentIntentResponse {
+  /**
+   * The ARN of the payment manager.
+   * @public
+   */
+  paymentManagerArn: string | undefined;
+
+  /**
+   * The ID of the payment connector that was initiated.
+   * @public
+   */
+  paymentConnectorId: string | undefined;
+
+  /**
+   * The ID of the payment intent that was initiated.
+   * @public
+   */
+  paymentIntentId: string | undefined;
+
+  /**
+   * The partner reference identifier needed for frontend rendering.
+   * @public
+   */
+  partnerIntentReference: string | undefined;
+
+  /**
+   * Partner intent data needed for frontend rendering (stringified JSON or encrypted string).
+   * For the SETUP capture strategy (save-and-reuse), this carries the Stripe-hosted Checkout
+   * Session URL the buyer opens to save a payment method with no charge — the setup Checkout
+   * Session is created here, during InitiatePaymentIntent, not at CreatePaymentIntent.
+   * @public
+   */
+  partnerIntentData: __DocumentType | undefined;
+}
+
+/**
  * <p>Represents a monetary amount with a currency.</p>
  * @public
  */
@@ -2490,6 +5431,72 @@ export interface ListPaymentSessionsResponse {
 }
 
 /**
+ * <p>An elliptic curve public key in JSON Web Key (JWK) format, as described in RFC 7518 section 6.2, used to bind a payment token to the agent.</p>
+ * @public
+ */
+export interface DpopJwk {
+  /**
+   * <p>The key type. The only valid value is <code>EC</code>.</p>
+   * @public
+   */
+  kty: JwkKeyType | undefined;
+
+  /**
+   * <p>The elliptic curve of the key.</p>
+   * @public
+   */
+  crv: JwkEllipticCurve | undefined;
+
+  /**
+   * <p>The x-coordinate of the elliptic curve point, base64url-encoded.</p>
+   * @public
+   */
+  x: string | undefined;
+
+  /**
+   * <p>The y-coordinate of the elliptic curve point, base64url-encoded.</p>
+   * @public
+   */
+  y: string | undefined;
+}
+
+/**
+ * <p>Optional settings for an Amazon Web Services Billing payment.</p>
+ * @public
+ */
+export interface AwsBillingPaymentOptions {
+  /**
+   * <p>The agent's public key for Demonstrating Proof of Possession (DPoP), as described in RFC 9449. If you specify a key, the payment token is bound to it, and the seller can verify that the token is presented by the holder of the matching private key. If you don't specify a key, the payment token isn't bound to a key.</p>
+   * @public
+   */
+  dpopJwk?: DpopJwk | undefined;
+}
+
+/**
+ * <p>The input for an Amazon Web Services Billing x402 payment. The payment pays an Amazon Web Services Marketplace seller's x402 (HTTP 402) payment requirement and is billed to the Amazon Web Services account that owns the payment manager, through the payment manager's Amazon Web Services Billing payment connector.</p>
+ * @public
+ */
+export interface AwsBillingX402PaymentInput {
+  /**
+   * <p>The x402 protocol version of the seller's HTTP 402 response, from its <code>x402Version</code> field. For example, <code>2</code>.</p>
+   * @public
+   */
+  version: string | undefined;
+
+  /**
+   * <p>The seller's x402 payment requirement for Amazon Web Services Billing, passed unchanged as a JSON object. The service reads the seller-signed quote token from <code>extra.quoteToken</code> and returns a <code>ValidationException</code> if it is missing or invalid. Any change to the quote token invalidates its signature.</p>
+   * @public
+   */
+  payload: __DocumentType | undefined;
+
+  /**
+   * <p>Optional settings for the Amazon Web Services Billing payment.</p>
+   * @public
+   */
+  options?: AwsBillingPaymentOptions | undefined;
+}
+
+/**
  * <p>The input for a crypto X402 payment.</p>
  * @public
  */
@@ -2542,6 +5549,7 @@ export interface MppPaymentInput {
  * @public
  */
 export type PaymentInput =
+  | PaymentInput.AwsBillingX402Member
   | PaymentInput.CryptoX402Member
   | PaymentInput.MppMember
   | PaymentInput.$UnknownMember;
@@ -2557,6 +5565,7 @@ export namespace PaymentInput {
   export interface CryptoX402Member {
     cryptoX402: CryptoX402PaymentInput;
     mpp?: never;
+    awsBillingX402?: never;
     $unknown?: never;
   }
 
@@ -2567,6 +5576,18 @@ export namespace PaymentInput {
   export interface MppMember {
     cryptoX402?: never;
     mpp: MppPaymentInput;
+    awsBillingX402?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Input for an Amazon Web Services Billing x402 payment, which pays an Amazon Web Services Marketplace seller's quote and charges it to the Amazon Web Services account that owns the payment manager.</p>
+   * @public
+   */
+  export interface AwsBillingX402Member {
+    cryptoX402?: never;
+    mpp?: never;
+    awsBillingX402: AwsBillingX402PaymentInput;
     $unknown?: never;
   }
 
@@ -2576,6 +5597,7 @@ export namespace PaymentInput {
   export interface $UnknownMember {
     cryptoX402?: never;
     mpp?: never;
+    awsBillingX402?: never;
     $unknown: [string, any];
   }
 
@@ -2586,6 +5608,7 @@ export namespace PaymentInput {
   export interface Visitor<T> {
     cryptoX402: (value: CryptoX402PaymentInput) => T;
     mpp: (value: MppPaymentInput) => T;
+    awsBillingX402: (value: AwsBillingX402PaymentInput) => T;
     _: (name: string, value: any) => T;
   }
 }
@@ -2620,7 +5643,7 @@ export interface ProcessPaymentRequest {
   paymentSessionId: string | undefined;
 
   /**
-   * <p>The ID of the payment instrument to use.</p>
+   * <p>The ID of the payment instrument to use. For the <code>CRYPTO_X402</code> and <code>MPP</code> payment types, specify the ID of a payment instrument that you created. For the <code>AWS_BILLING_X402</code> payment type, specify the service-managed instrument ID <code>aws.agentcorepayments.awsbilling.v1</code>. You don't create this instrument; it's available for any payment manager that has an Amazon Web Services Billing payment connector.</p>
    * @public
    */
   paymentInstrumentId: string | undefined;
@@ -2642,6 +5665,24 @@ export interface ProcessPaymentRequest {
    * @public
    */
   clientToken?: string | undefined;
+}
+
+/**
+ * <p>The output of an Amazon Web Services Billing x402 payment.</p>
+ * @public
+ */
+export interface AwsBillingX402PaymentOutput {
+  /**
+   * <p>The x402 protocol version. This is the same value as the <code>version</code> in the request.</p>
+   * @public
+   */
+  version: string | undefined;
+
+  /**
+   * <p>The payment token, a signed JSON Web Token (JWT). Include it when you retry your request to the seller. Treat the payment token as a credential: don't log or share it.</p>
+   * @public
+   */
+  paymentToken: string | undefined;
 }
 
 /**
@@ -2691,6 +5732,7 @@ export interface MppPaymentOutput {
  * @public
  */
 export type PaymentOutput =
+  | PaymentOutput.AwsBillingX402Member
   | PaymentOutput.CryptoX402Member
   | PaymentOutput.MppMember
   | PaymentOutput.$UnknownMember;
@@ -2706,6 +5748,7 @@ export namespace PaymentOutput {
   export interface CryptoX402Member {
     cryptoX402: CryptoX402PaymentOutput;
     mpp?: never;
+    awsBillingX402?: never;
     $unknown?: never;
   }
 
@@ -2716,6 +5759,18 @@ export namespace PaymentOutput {
   export interface MppMember {
     cryptoX402?: never;
     mpp: MppPaymentOutput;
+    awsBillingX402?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Output from an Amazon Web Services Billing x402 payment.</p>
+   * @public
+   */
+  export interface AwsBillingX402Member {
+    cryptoX402?: never;
+    mpp?: never;
+    awsBillingX402: AwsBillingX402PaymentOutput;
     $unknown?: never;
   }
 
@@ -2725,6 +5780,7 @@ export namespace PaymentOutput {
   export interface $UnknownMember {
     cryptoX402?: never;
     mpp?: never;
+    awsBillingX402?: never;
     $unknown: [string, any];
   }
 
@@ -2735,6 +5791,7 @@ export namespace PaymentOutput {
   export interface Visitor<T> {
     cryptoX402: (value: CryptoX402PaymentOutput) => T;
     mpp: (value: MppPaymentOutput) => T;
+    awsBillingX402: (value: AwsBillingX402PaymentOutput) => T;
     _: (name: string, value: any) => T;
   }
 }
@@ -2763,7 +5820,7 @@ export interface ProcessPaymentResponse {
   paymentSessionId: string | undefined;
 
   /**
-   * <p>The ID of the payment instrument used.</p>
+   * <p>The ID of the payment instrument used. For the <code>AWS_BILLING_X402</code> payment type, this is the service-managed instrument ID <code>aws.agentcorepayments.awsbilling.v1</code>.</p>
    * @public
    */
   paymentInstrumentId: string | undefined;

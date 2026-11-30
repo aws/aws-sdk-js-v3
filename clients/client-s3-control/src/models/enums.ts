@@ -16,6 +16,7 @@ export type OwnerOverride = (typeof OwnerOverride)[keyof typeof OwnerOverride];
  * @enum
  */
 export const GranteeType = {
+  ATTRIBUTE: "ATTRIBUTE",
   DIRECTORY_GROUP: "DIRECTORY_GROUP",
   DIRECTORY_USER: "DIRECTORY_USER",
   IAM: "IAM",
@@ -692,6 +693,19 @@ export const BucketVersioningStatus = {
  * @public
  */
 export type BucketVersioningStatus = (typeof BucketVersioningStatus)[keyof typeof BucketVersioningStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const InstanceScope = {
+  ALL: "ALL",
+  SELF: "SELF",
+} as const;
+/**
+ * @public
+ */
+export type InstanceScope = (typeof InstanceScope)[keyof typeof InstanceScope];
 
 /**
  * @public

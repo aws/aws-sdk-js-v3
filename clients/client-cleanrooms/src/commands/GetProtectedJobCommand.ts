@@ -60,6 +60,11 @@ export interface GetProtectedJobCommandOutput extends GetProtectedJobOutput, __M
  * //         member: { // ProtectedJobMemberOutputConfigurationOutput
  * //           accountId: "STRING_VALUE", // required
  * //         },
+ * //         intermediateTable: { // IntermediateTableOutputConfiguration
+ * //           id: "STRING_VALUE", // required
+ * //           arn: "STRING_VALUE", // required
+ * //           name: "STRING_VALUE", // required
+ * //         },
  * //       },
  * //     },
  * //     statistics: { // ProtectedJobStatistics
@@ -83,6 +88,9 @@ export interface GetProtectedJobCommandOutput extends GetProtectedJobOutput, __M
  * //     error: { // ProtectedJobError
  * //       message: "STRING_VALUE", // required
  * //       code: "STRING_VALUE", // required
+ * //       retry: { // RetryInfo
+ * //         retryable: true || false,
+ * //       },
  * //     },
  * //     computeConfiguration: { // ProtectedJobComputeConfiguration Union: only one key present
  * //       worker: { // ProtectedJobWorkerComputeConfiguration

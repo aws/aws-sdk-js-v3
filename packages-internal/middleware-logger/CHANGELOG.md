@@ -54,6 +54,69 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+
+
+
+
+
+
+
+
+# 3.972.60 (2026-11-24)
+### Chores
+* **middleware-logger:** update dependencies.
+
+
+
+# 3.972.59 (2026-11-21)
+### Chores
+* **middleware-logger:** update dependencies.
+
+
+
+# 3.972.58 (2026-11-10)
+### Chores
+* **middleware-logger:** update dependencies.
+
+
+
+# 3.972.57 (2026-11-09)
+### Chores
+* **middleware-logger:** update dependencies.
+
+
+
+# 3.972.56 (2026-11-06)
+### Chores
+* **middleware-logger:** update dependencies.
+
+
+
+# 3.972.55 (2026-11-04)
+### Chores
+* **middleware-logger:** update dependencies.
+
+
+
+# 3.972.54 (2026-10-30)
+### Chores
+* **middleware-logger:** update dependencies.
+
+
+
+# 3.972.53 (2026-10-29)
+### Chores
+* **middleware-logger:** update dependencies.
+
+
+
+# 3.972.52 (2026-10-28)
+### Chores
+* **middleware-logger:** update dependencies.
+
+
+
 # 3.972.51 (2026-10-26)
 ### Chores
 * **middleware-logger:** update dependencies.

@@ -6,6 +6,7 @@ const _AC = "AppConfig";
 const _ACp = "AppConfigs";
 const _ACs = "AssociationConfiguration";
 const _ADE = "AccessDeniedException";
+const _ADL = "AllowDataLoss";
 const _ADNC = "AvailableDataNodeCount";
 const _ADQDS = "AddDirectQueryDataSource";
 const _ADQDSR = "AddDirectQueryDataSourceRequest";
@@ -46,6 +47,9 @@ const _APc = "AccessPolicies";
 const _APs = "AssociatePackage";
 const _APss = "AssociatePackages";
 const _ARN = "ARN";
+const _ARP = "AddReplicationPeer";
+const _ARPR = "AddReplicationPeerRequest";
+const _ARPRd = "AddReplicationPeerResponse";
 const _AS = "ApplicationSummary";
 const _ASE = "AdvancedSecurityEnabled";
 const _ASO = "AdvancedSecurityOptions";
@@ -95,6 +99,9 @@ const _CAR = "CreateApplicationRequest";
 const _CARr = "CreateApplicationResponse";
 const _CAr = "CreatedAt";
 const _CAre = "CreateApplication";
+const _CBGO = "ClonedBlueGreenOptions";
+const _CBGSA = "ClonedBlueGreenScheduledAction";
+const _CBGUD = "ClonedBlueGreenUpgradeDetails";
 const _CBRC = "CapabilityBaseRequestConfig";
 const _CBRCa = "CapabilityBaseResponseConfig";
 const _CC = "ClusterConfig";
@@ -106,14 +113,20 @@ const _CCS = "ConfigChangeStatus";
 const _CCSCP = "CrossClusterSearchConnectionProperties";
 const _CCSl = "ClusterConfigStatus";
 const _CCSr = "CrossClusterSearch";
+const _CCa = "CatalogConfiguration";
 const _CCu = "CurrencyCode";
 const _CD = "CreationDate";
+const _CDC = "CompareDomainConfiguration";
 const _CDCC = "CancelDomainConfigChange";
+const _CDCCM = "CompareDomainConfigurationCategoryMap";
 const _CDCCR = "CancelDomainConfigChangeRequest";
 const _CDCCRa = "CancelDomainConfigChangeResponse";
+const _CDCR = "CompareDomainConfigurationRequest";
+const _CDCRo = "CompareDomainConfigurationResponse";
 const _CDNC = "ConfiguredDataNodeCount";
-const _CDR = "CreateDomainRequest";
-const _CDRr = "CreateDomainResponse";
+const _CDR = "CategoryDiffResult";
+const _CDRr = "CreateDomainRequest";
+const _CDRre = "CreateDomainResponse";
 const _CDr = "CreateDomain";
 const _CE = "ConflictException";
 const _CECA = "CustomEndpointCertificateArn";
@@ -133,11 +146,14 @@ const _CIr = "CreateIndex";
 const _CM = "ConnectionMode";
 const _CMo = "CommitMessage";
 const _CN = "ClassName";
-const _CO = "CognitoOptions";
+const _CO = "CatalogOptions";
 const _COC = "CreateOutboundConnection";
 const _COCR = "CreateOutboundConnectionRequest";
 const _COCRr = "CreateOutboundConnectionResponse";
-const _COS = "CognitoOptionsStatus";
+const _COS = "CatalogOptionsStatus";
+const _COSo = "CognitoOptionsStatus";
+const _COo = "CognitoOptions";
+const _COu = "CutoverOptions";
 const _CP = "CompletedProperties";
 const _CPD = "ChangeProgressDetails";
 const _CPR = "CreatePackageRequest";
@@ -150,6 +166,8 @@ const _CPSha = "ChangeProgressStatus";
 const _CPo = "ConnectionProperties";
 const _CPr = "CreatePackage";
 const _CR = "ConfigurationRequirement";
+const _CRO = "CutoverRequestOptions";
+const _CRTP = "CloneReadTrafficPercent";
 const _CS = "ConnectionStatus";
 const _CSO = "ColdStorageOptions";
 const _CSSU = "CancelServiceSoftwareUpdate";
@@ -169,11 +187,14 @@ const _CVu = "CurrentVersion";
 const _CWDQDS = "CloudWatchDirectQueryDataSource";
 const _CWL = "CloudWatchLog";
 const _CWLLGA = "CloudWatchLogsLogGroupArn";
-const _Ca = "Cancellable";
+const _Ca = "Catalog";
+const _Can = "Cancellable";
+const _Cat = "Categories";
 const _Co = "Connections";
 const _Cod = "Code";
 const _Cou = "Count";
 const _Cr = "Created";
+const _Cu = "Current";
 const _D = "Description";
 const _DA = "DomainArn";
 const _DAR = "DeleteApplicationRequest";
@@ -205,11 +226,14 @@ const _DDR = "DeleteDomainRequest";
 const _DDRP = "DescribeDryRunProgress";
 const _DDRPR = "DescribeDryRunProgressRequest";
 const _DDRPRe = "DescribeDryRunProgressResponse";
+const _DDRR = "DescribeDomainReplicationRequest";
+const _DDRRe = "DescribeDomainReplicationResponse";
 const _DDRe = "DeleteDomainResponse";
 const _DDRes = "DescribeDomainRequest";
 const _DDResc = "DescribeDomainResponse";
 const _DDRescr = "DescribeDomainsRequest";
 const _DDRescri = "DescribeDomainsResponse";
+const _DDRescrib = "DescribeDomainReplication";
 const _DDS = "DeleteDataSource";
 const _DDSA = "DescribeDataSourceAttachment";
 const _DDSAR = "DescribeDataSourceAttachmentRequest";
@@ -224,8 +248,10 @@ const _DDes = "DescribeDomains";
 const _DEO = "DomainEndpointOptions";
 const _DEOS = "DomainEndpointOptionsStatus";
 const _DEVHZI = "DomainEndpointV2HostedZoneId";
+const _DF = "DivergentField";
 const _DFE = "DependencyFailureException";
-const _DI = "DomainInfo";
+const _DFL = "DivergentFieldList";
+const _DI = "DiffItems";
 const _DIC = "DomainInformationContainer";
 const _DICR = "DeleteInboundConnectionRequest";
 const _DICRe = "DeleteInboundConnectionResponse";
@@ -236,14 +262,17 @@ const _DICes = "DescribeInboundConnections";
 const _DID = "DescribeInsightDetails";
 const _DIDR = "DescribeInsightDetailsRequest";
 const _DIDRe = "DescribeInsightDetailsResponse";
-const _DIL = "DomainInfoList";
+const _DIL = "DivergentItemList";
+const _DILo = "DomainInfoList";
 const _DIR = "DeleteIndexRequest";
 const _DIRe = "DeleteIndexResponse";
 const _DITL = "DescribeInstanceTypeLimits";
 const _DITLR = "DescribeInstanceTypeLimitsRequest";
 const _DITLRe = "DescribeInstanceTypeLimitsResponse";
 const _DIe = "DeleteIndex";
-const _DIo = "DomainId";
+const _DIi = "DivergentItem";
+const _DIo = "DomainInfo";
+const _DIom = "DomainId";
 const _DM = "DedicatedMaster";
 const _DMC = "DedicatedMasterCount";
 const _DMD = "DomainMaintenanceDetails";
@@ -309,6 +338,7 @@ const _DSL = "DomainStatusList";
 const _DSLa = "DataSourceList";
 const _DSN = "DataSourceName";
 const _DSO = "DeploymentStrategyOptions";
+const _DSOO = "DeploymentStrategyOverrideOptions";
 const _DSOS = "DeploymentStrategyOptionsStatus";
 const _DST = "DataSourceType";
 const _DSTe = "DesiredStartTime";
@@ -326,6 +356,7 @@ const _DVEResc = "DescribeVpcEndpointsResponse";
 const _DVEe = "DescribeVpcEndpoints";
 const _Da = "Date";
 const _De = "Deleted";
+const _Di = "Diverged";
 const _Du = "Duration";
 const _E = "Enabled";
 const _EAPIA = "EnabledAPIAccess";
@@ -334,7 +365,8 @@ const _EAROS = "EncryptionAtRestOptionsStatus";
 const _EBSE = "EBSEnabled";
 const _EBSO = "EBSOptions";
 const _EBSOS = "EBSOptionsStatus";
-const _EC = "ErrorCode";
+const _EC = "EncryptionConfiguration";
+const _ECr = "ErrorCode";
 const _ED = "ErrorDetails";
 const _EE = "EncryptionEnabled";
 const _EEg = "EgressEnabled";
@@ -359,6 +391,9 @@ const _Ent = "Entity";
 const _F = "Filters";
 const _FL = "FilterList";
 const _FP = "FixedPrice";
+const _FR = "FailoverReplication";
+const _FRR = "FailoverReplicationRequest";
+const _FRRa = "FailoverReplicationResponse";
 const _FT = "FeedbackText";
 const _Fi = "Fields";
 const _Fil = "Filter";
@@ -400,7 +435,7 @@ const _GUS = "GetUpgradeStatus";
 const _GUSR = "GetUpgradeStatusRequest";
 const _GUSRe = "GetUpgradeStatusResponse";
 const _H = "Hours";
-const _I = "Iops";
+const _I = "Items";
 const _IAMFO = "IAMFederationOptions";
 const _IAMFOI = "IAMFederationOptionsInput";
 const _IAMFOO = "IAMFederationOptionsOutput";
@@ -436,8 +471,9 @@ const _IPATS = "IPAddressTypeStatus";
 const _IPI = "IdentityPoolId";
 const _IPTE = "InvalidPaginationTokenException";
 const _IR = "InstanceRole";
-const _IS = "IndexSchema";
+const _IS = "InSync";
 const _ISI = "IdentityStoreId";
+const _ISn = "IndexSchema";
 const _IT = "InstanceType";
 const _ITD = "InstanceTypeDetails";
 const _ITDL = "InstanceTypeDetailsList";
@@ -448,6 +484,7 @@ const _Id = "Idp";
 const _Id_ = "Id";
 const _In = "Insight";
 const _Ins = "Insights";
+const _Io = "Iops";
 const _Is = "Issues";
 const _JU = "JwksUrl";
 const _JWTO = "JWTOptions";
@@ -455,6 +492,7 @@ const _JWTOI = "JWTOptionsInput";
 const _JWTOO = "JWTOptionsOutput";
 const _K = "Key";
 const _KARA = "KeyAccessRoleArn";
+const _KKA = "KmsKeyArn";
 const _KKI = "KmsKeyId";
 const _KKIm = "KmsKeyIdentifier";
 const _KSAE = "KeyStoreAccessEnabled";
@@ -582,6 +620,7 @@ const _PAC = "PackageAssociationConfiguration";
 const _PC = "PackageConfiguration";
 const _PCO = "PerformCheckOnly";
 const _PD = "PendingDeletion";
+const _PDA = "PeerDomainArn";
 const _PDAS = "PutDefaultApplicationSetting";
 const _PDASR = "PutDefaultApplicationSettingRequest";
 const _PDASRu = "PutDefaultApplicationSettingResponse";
@@ -603,9 +642,11 @@ const _PP = "PendingProperties";
 const _PPIDL = "PrerequisitePackageIDList";
 const _PPl = "PluginProperties";
 const _PPr = "ProgressPercent";
+const _PR = "PeerRole";
 const _PRIO = "PurchaseReservedInstanceOffering";
 const _PRIOR = "PurchaseReservedInstanceOfferingRequest";
 const _PRIORu = "PurchaseReservedInstanceOfferingResponse";
+const _PRTP = "PrimaryReadTrafficPercent";
 const _PS = "PackageSource";
 const _PSa = "PackageStatus";
 const _PT = "PrincipalType";
@@ -616,6 +657,9 @@ const _PVH = "PackageVersionHistory";
 const _PVHL = "PackageVersionHistoryList";
 const _PVO = "PackageVendingOptions";
 const _PVe = "PendingValue";
+const _Pa = "Path";
+const _Pe = "Peers";
+const _Po = "Policy";
 const _Pr = "Principal";
 const _Pri = "Priority";
 const _Pro = "Processing";
@@ -624,6 +668,7 @@ const _R = "Region";
 const _RA = "RoleArn";
 const _RAEE = "ResourceAlreadyExistsException";
 const _RAZ = "RetrieveAZs";
+const _RAe = "RetentionAction";
 const _RAo = "RollbackAvailable";
 const _RC = "RecurringCharge";
 const _RCA = "RecurringChargeAmount";
@@ -638,6 +683,7 @@ const _RI = "ReservedInstances";
 const _RIC = "RejectInboundConnection";
 const _RICR = "RejectInboundConnectionRequest";
 const _RICRe = "RejectInboundConnectionResponse";
+const _RIH = "RetentionInHours";
 const _RII = "ReservedInstanceId";
 const _RIL = "ReservedInstanceList";
 const _RIO = "ReservedInstanceOfferings";
@@ -648,9 +694,15 @@ const _RIe = "ReservedInstance";
 const _RK = "RolesKey";
 const _RN = "ReservationName";
 const _RNFE = "ResourceNotFoundException";
+const _RO = "RetentionOptions";
 const _ROD = "RollbackOnDisable";
 const _RP = "ReferencePath";
+const _RPL = "ReplicationPeerList";
+const _RPe = "ReplicationPeer";
 const _RRFCU = "RequiresRestartForConfigurationUpdate";
+const _RRP = "RemoveReplicationPeer";
+const _RRPR = "RemoveReplicationPeerRequest";
+const _RRPRe = "RemoveReplicationPeerResponse";
 const _RSSO = "RollbackServiceSoftwareOptions";
 const _RSSU = "RollbackServiceSoftwareUpdate";
 const _RSSUR = "RollbackServiceSoftwareUpdateRequest";
@@ -660,6 +712,7 @@ const _RTR = "RemoveTagsRequest";
 const _RVEA = "RevokeVpcEndpointAccess";
 const _RVEAR = "RevokeVpcEndpointAccessRequest";
 const _RVEARe = "RevokeVpcEndpointAccessResponse";
+const _Ro = "Role";
 const _S = "Status";
 const _SA = "StartAt";
 const _SAL = "ScheduledActionsList";
@@ -668,13 +721,14 @@ const _SAMLO = "SAMLOptions";
 const _SAMLOI = "SAMLOptionsInput";
 const _SAMLOO = "SAMLOptionsOutput";
 const _SATD = "ScheduledAutoTuneDetails";
-const _SAc = "ScheduledActions";
-const _SAch = "ScheduledAction";
+const _SAc = "ScheduledAction";
+const _SAch = "ScheduledActions";
 const _SAche = "ScheduleAt";
 const _SB = "ScheduledBy";
 const _SBAZC = "StandByAvailabilityZoneCount";
 const _SBN = "S3BucketName";
 const _SC = "StatusCode";
+const _SDA = "SourceDomainArn";
 const _SDM = "StartDomainMaintenance";
 const _SDMR = "StartDomainMaintenanceRequest";
 const _SDMRt = "StartDomainMaintenanceResponse";
@@ -690,6 +744,8 @@ const _SLe = "SecurityLake";
 const _SM = "StatusMessage";
 const _SMR = "StartMigrationRequest";
 const _SMRt = "StartMigrationResponse";
+const _SMST = "ServiceManagedS3Tables";
+const _SMSTC = "ServiceManagedS3TablesCatalog";
 const _SMt = "StartMigration";
 const _SNAE = "SlotNotAvailableException";
 const _SO = "ServiceOptions";
@@ -697,9 +753,13 @@ const _SOI = "SavedObjectIdentifier";
 const _SOIL = "SavedObjectIdentifierList";
 const _SOS = "SnapshotOptionsStatus";
 const _SOn = "SnapshotOptions";
-const _SOo = "SortOrder";
+const _SOo = "SourceOnly";
+const _SOor = "SortOrder";
 const _SQEE = "ServiceQuotaExceededException";
 const _SR = "SupportedRegions";
+const _SRR = "SwitchoverReplicationRequest";
+const _SRRw = "SwitchoverReplicationResponse";
+const _SRw = "SwitchoverReplication";
 const _SS = "SlotSuggestions";
 const _SSO = "ServiceSoftwareOptions";
 const _SSSU = "StartServiceSoftwareUpdate";
@@ -709,6 +769,7 @@ const _SSTN = "StorageSubTypeName";
 const _SSt = "StorageSize";
 const _SSte = "StepStatus";
 const _ST = "StartTime";
+const _STEC = "S3TablesEncryptionConfiguration";
 const _STL = "StorageTypeLimits";
 const _STLL = "StorageTypeLimitList";
 const _STLt = "StorageTypeLimit";
@@ -726,22 +787,33 @@ const _SV = "SourceVersion";
 const _SVA = "ServerlessVectorAcceleration";
 const _SVE = "S3VectorsEngine";
 const _SVT = "StorageVolumeType";
+const _SVo = "SourceValue";
 const _Se = "Service";
 const _Sev = "Severity";
 const _St = "State";
-const _T = "Throughput";
+const _Str = "Strategy";
+const _T = "Truncated";
+const _TDA = "TargetDomainArn";
 const _TE = "ThrottlingException";
 const _TK = "TagKeys";
 const _TL = "TagList";
 const _TLSSP = "TLSSecurityPolicy";
 const _TNOS = "TotalNumberOfStages";
+const _TO = "TargetOnly";
+const _TP = "TrafficPercents";
 const _TR = "TimeRange";
 const _TS = "TotalShards";
+const _TSO = "TrafficSplitOptions";
+const _TSRO = "TrafficSplitRequestOptions";
+const _TSr = "TrafficSplit";
 const _TUAS = "TotalUnAssignedShards";
 const _TV = "TargetVersions";
-const _TVa = "TargetVersion";
-const _Ta = "Tag";
-const _Th = "Thumbs";
+const _TVa = "TargetValue";
+const _TVar = "TargetVersion";
+const _Ta = "Target";
+const _Tag = "Tag";
+const _Th = "Throughput";
+const _Thu = "Thumbs";
 const _To = "To";
 const _Ty = "Type";
 const _U = "Username";
@@ -751,7 +823,10 @@ const _UARp = "UpdateApplicationResponse";
 const _UAp = "UpdateAvailable";
 const _UApd = "UpdateApplication";
 const _UC = "UseCase";
+const _UCR = "UpdateCloneRequest";
+const _UCRp = "UpdateCloneResponse";
 const _UCS = "UseCaseStatus";
+const _UCp = "UpdateClone";
 const _UD = "UpdateDate";
 const _UDC = "UpdateDomainConfig";
 const _UDCR = "UpdateDomainConfigRequest";
@@ -1093,6 +1168,16 @@ export var AdditionalLimit$: StaticStructureSchema = [3, n0, _AL,
   [_LN, _LV],
   [0, 64 | 0]
 ];
+export var AddReplicationPeerRequest$: StaticStructureSchema = [3, n0, _ARPR,
+  0,
+  [_DN, _PDA, _DR],
+  [[0, 1], 0, 2], 2
+];
+export var AddReplicationPeerResponse$: StaticStructureSchema = [3, n0, _ARPRd,
+  0,
+  [_DA, _S],
+  [0, 0]
+];
 export var AddTagsRequest$: StaticStructureSchema = [3, n0, _ATR,
   0,
   [_ARN, _TL],
@@ -1288,6 +1373,21 @@ export var CapabilityFailure$: StaticStructureSchema = [3, n0, _CF,
   [_r, _d],
   [0, 0]
 ];
+export var CatalogOptions$: StaticStructureSchema = [3, n0, _CO,
+  0,
+  [_E, _Ca],
+  [2, () => CatalogConfiguration$], 1
+];
+export var CatalogOptionsStatus$: StaticStructureSchema = [3, n0, _COS,
+  0,
+  [_O, _S],
+  [() => CatalogOptions$, () => OptionStatus$]
+];
+export var CategoryDiffResult$: StaticStructureSchema = [3, n0, _CDR,
+  0,
+  [_S, _IS, _SOo, _TO, _Di, _I, _T],
+  [0, 1, 1, 1, 1, () => DiffItems$, 2]
+];
 export var ChangeProgressDetails$: StaticStructureSchema = [3, n0, _CPD,
   0,
   [_CIh, _M, _CCS, _IB, _ST, _LUT],
@@ -1300,8 +1400,23 @@ export var ChangeProgressStage$: StaticStructureSchema = [3, n0, _CPS,
 ];
 export var ChangeProgressStatusDetails$: StaticStructureSchema = [3, n0, _CPSD,
   0,
-  [_CIh, _ST, _S, _PP, _CP, _TNOS, _CPSh, _LUT, _CCS, _IB, _VF, _AW],
-  [0, 4, 0, 64 | 0, 64 | 0, 1, () => ChangeProgressStageList, 4, 0, 0, () => ValidationFailures, 64 | 0]
+  [_CIh, _ST, _S, _PP, _CP, _TNOS, _CPSh, _LUT, _CCS, _IB, _CBGUD, _VF, _AW],
+  [0, 4, 0, 64 | 0, 64 | 0, 1, () => ChangeProgressStageList, 4, 0, 0, () => ClonedBlueGreenUpgradeDetails$, () => ValidationFailures, 64 | 0]
+];
+export var ClonedBlueGreenOptions$: StaticStructureSchema = [3, n0, _CBGO,
+  0,
+  [_RO],
+  [() => RetentionOptions$]
+];
+export var ClonedBlueGreenScheduledAction$: StaticStructureSchema = [3, n0, _CBGSA,
+  0,
+  [_Ac, _STc],
+  [0, 4]
+];
+export var ClonedBlueGreenUpgradeDetails$: StaticStructureSchema = [3, n0, _CBGUD,
+  0,
+  [_TSr, _SAc, _RIH],
+  [() => TrafficPercents$, () => ClonedBlueGreenScheduledAction$, 1]
 ];
 export var CloudWatchDirectQueryDataSource$: StaticStructureSchema = [3, n0, _CWDQDS,
   0,
@@ -1318,12 +1433,12 @@ export var ClusterConfigStatus$: StaticStructureSchema = [3, n0, _CCSl,
   [_O, _S],
   [() => ClusterConfig$, () => OptionStatus$], 2
 ];
-export var CognitoOptions$: StaticStructureSchema = [3, n0, _CO,
+export var CognitoOptions$: StaticStructureSchema = [3, n0, _COo,
   0,
   [_E, _UPI, _IPI, _RA],
   [2, 0, 0, 0]
 ];
-export var CognitoOptionsStatus$: StaticStructureSchema = [3, n0, _COS,
+export var CognitoOptionsStatus$: StaticStructureSchema = [3, n0, _COSo,
   0,
   [_O, _S],
   [() => CognitoOptions$, () => OptionStatus$], 2
@@ -1332,6 +1447,16 @@ export var ColdStorageOptions$: StaticStructureSchema = [3, n0, _CSO,
   0,
   [_E],
   [2], 1
+];
+export var CompareDomainConfigurationRequest$: StaticStructureSchema = [3, n0, _CDCR,
+  0,
+  [_SDA, _TDA, _Cat],
+  [0, 0, 64 | 0], 3
+];
+export var CompareDomainConfigurationResponse$: StaticStructureSchema = [3, n0, _CDCRo,
+  0,
+  [_SDA, _TDA, _Cat],
+  [0, 0, () => CompareDomainConfigurationCategoryMap]
 ];
 export var CompatibleVersionsMap$: StaticStructureSchema = [3, n0, _CVM,
   0,
@@ -1353,19 +1478,19 @@ export var CreateApplicationResponse$: StaticStructureSchema = [3, n0, _CARr,
   [_i, _n, _a, _dS, _iICO, _aC, _tL, _cA, _kKA],
   [0, 0, 0, () => DataSources, () => IamIdentityCenterOptions$, () => AppConfigs, () => TagList, 4, 0]
 ];
-export var CreateDomainRequest$: StaticStructureSchema = [3, n0, _CDR,
+export var CreateDomainRequest$: StaticStructureSchema = [3, n0, _CDRr,
   0,
-  [_DN, _EV, _CC, _EBSO, _APc, _IPAT, _SOn, _VPCO, _CO, _EARO, _NTNEO, _AO, _LPO, _DEO, _ASO, _ICO, _TL, _ATO, _OPWO, _SUO, _AIMLO, _DSO, _ASPO, _UC, _EMn],
-  [0, 0, () => ClusterConfig$, () => EBSOptions$, 0, 0, () => SnapshotOptions$, () => VPCOptions$, () => CognitoOptions$, () => EncryptionAtRestOptions$, () => NodeToNodeEncryptionOptions$, 128 | 0, () => LogPublishingOptions, () => DomainEndpointOptions$, [() => AdvancedSecurityOptionsInput$, 0], () => IdentityCenterOptionsInput$, () => TagList, () => AutoTuneOptionsInput$, () => OffPeakWindowOptions$, () => SoftwareUpdateOptions$, () => AIMLOptionsInput$, () => DeploymentStrategyOptions$, () => AutomatedSnapshotPauseRequestOptions$, 0, 0], 1
+  [_DN, _EV, _CC, _EBSO, _APc, _IPAT, _SOn, _VPCO, _COo, _EARO, _NTNEO, _AO, _LPO, _CO, _DEO, _ASO, _ICO, _TL, _ATO, _OPWO, _SUO, _AIMLO, _DSO, _ASPO, _UC, _EMn],
+  [0, 0, () => ClusterConfig$, () => EBSOptions$, 0, 0, () => SnapshotOptions$, () => VPCOptions$, () => CognitoOptions$, () => EncryptionAtRestOptions$, () => NodeToNodeEncryptionOptions$, 128 | 0, () => LogPublishingOptions, () => CatalogOptions$, () => DomainEndpointOptions$, [() => AdvancedSecurityOptionsInput$, 0], () => IdentityCenterOptionsInput$, () => TagList, () => AutoTuneOptionsInput$, () => OffPeakWindowOptions$, () => SoftwareUpdateOptions$, () => AIMLOptionsInput$, () => DeploymentStrategyOptions$, () => AutomatedSnapshotPauseRequestOptions$, 0, 0], 1
 ];
-export var CreateDomainResponse$: StaticStructureSchema = [3, n0, _CDRr,
+export var CreateDomainResponse$: StaticStructureSchema = [3, n0, _CDRre,
   0,
   [_DSo],
   [() => DomainStatus$]
 ];
 export var CreateIndexRequest$: StaticStructureSchema = [3, n0, _CIR,
   0,
-  [_DN, _IN, _IS],
+  [_DN, _IN, _ISn],
   [[0, 1], 0, 15], 3
 ];
 export var CreateIndexResponse$: StaticStructureSchema = [3, n0, _CIRr,
@@ -1407,6 +1532,16 @@ export var CrossClusterSearchConnectionProperties$: StaticStructureSchema = [3, 
   0,
   [_SU],
   [0]
+];
+export var CutoverOptions$: StaticStructureSchema = [3, n0, _COu,
+  0,
+  [_Ta, _S],
+  [0, 0], 2
+];
+export var CutoverRequestOptions$: StaticStructureSchema = [3, n0, _CRO,
+  0,
+  [_Ta],
+  [0], 1
 ];
 export var DataSource$: StaticStructureSchema = [3, n0, _DSa,
   0,
@@ -1518,6 +1653,11 @@ export var DeploymentStrategyOptionsStatus$: StaticStructureSchema = [3, n0, _DS
   [_O, _S],
   [() => DeploymentStrategyOptions$, () => OptionStatus$], 2
 ];
+export var DeploymentStrategyOverrideOptions$: StaticStructureSchema = [3, n0, _DSOO,
+  0,
+  [_DSe, _CBGO],
+  [0, () => ClonedBlueGreenOptions$], 1
+];
 export var DeregisterCapabilityRequest$: StaticStructureSchema = [3, n0, _DCR,
   0,
   [_aIp, _cN],
@@ -1587,6 +1727,16 @@ export var DescribeDomainNodesResponse$: StaticStructureSchema = [3, n0, _DDNRe,
   0,
   [_DNSL],
   [() => DomainNodesStatusList]
+];
+export var DescribeDomainReplicationRequest$: StaticStructureSchema = [3, n0, _DDRR,
+  0,
+  [_DN],
+  [[0, 1]], 1
+];
+export var DescribeDomainReplicationResponse$: StaticStructureSchema = [3, n0, _DDRRe,
+  0,
+  [_DA, _Ro, _Pe],
+  [0, 0, () => ReplicationPeerList]
 ];
 export var DescribeDomainRequest$: StaticStructureSchema = [3, n0, _DDRes,
   0,
@@ -1713,6 +1863,11 @@ export var DetachDataSourceResponse$: StaticStructureSchema = [3, n0, _DDSReta,
   [_i, _a, _dSA],
   [0, 0, 0]
 ];
+export var DiffItems$: StaticStructureSchema = [3, n0, _DI,
+  0,
+  [_SOo, _TO, _Di],
+  [64 | 0, 64 | 0, () => DivergentItemList]
+];
 export var DirectQueryDataSource$: StaticStructureSchema = [3, n0, _DQDS,
   0,
   [_DSN, _DST, _D, _OSA, _DSA, _TL],
@@ -1738,10 +1893,20 @@ export var DissociatePackagesResponse$: StaticStructureSchema = [3, n0, _DPRisso
   [_DPDL],
   [() => DomainPackageDetailsList]
 ];
+export var DivergentField$: StaticStructureSchema = [3, n0, _DF,
+  0,
+  [_Pa, _SVo, _TVa, _Po],
+  [0, 0, 0, 0]
+];
+export var DivergentItem$: StaticStructureSchema = [3, n0, _DIi,
+  0,
+  [_N, _Fi],
+  [0, () => DivergentFieldList]
+];
 export var DomainConfig$: StaticStructureSchema = [3, n0, _DC,
   0,
-  [_EV, _CC, _EBSO, _APc, _IPAT, _SOn, _VPCO, _CO, _EARO, _NTNEO, _AO, _LPO, _DEO, _ASO, _ICO, _ATO, _CPD, _OPWO, _SUO, _MP, _AIMLO, _DSO, _ASPO, _UC, _EMn],
-  [() => VersionStatus$, () => ClusterConfigStatus$, () => EBSOptionsStatus$, () => AccessPoliciesStatus$, () => IPAddressTypeStatus$, () => SnapshotOptionsStatus$, () => VPCDerivedInfoStatus$, () => CognitoOptionsStatus$, () => EncryptionAtRestOptionsStatus$, () => NodeToNodeEncryptionOptionsStatus$, () => AdvancedOptionsStatus$, () => LogPublishingOptionsStatus$, () => DomainEndpointOptionsStatus$, () => AdvancedSecurityOptionsStatus$, () => IdentityCenterOptionsStatus$, () => AutoTuneOptionsStatus$, () => ChangeProgressDetails$, () => OffPeakWindowOptionsStatus$, () => SoftwareUpdateOptionsStatus$, () => ModifyingPropertiesList, () => AIMLOptionsStatus$, () => DeploymentStrategyOptionsStatus$, () => AutomatedSnapshotPauseOptionsStatus$, () => UseCaseStatus$, () => EngineModeStatus$]
+  [_EV, _CC, _EBSO, _APc, _IPAT, _SOn, _VPCO, _COo, _EARO, _NTNEO, _AO, _LPO, _CO, _DEO, _ASO, _ICO, _ATO, _CPD, _OPWO, _SUO, _MP, _AIMLO, _DSO, _ASPO, _UC, _EMn],
+  [() => VersionStatus$, () => ClusterConfigStatus$, () => EBSOptionsStatus$, () => AccessPoliciesStatus$, () => IPAddressTypeStatus$, () => SnapshotOptionsStatus$, () => VPCDerivedInfoStatus$, () => CognitoOptionsStatus$, () => EncryptionAtRestOptionsStatus$, () => NodeToNodeEncryptionOptionsStatus$, () => AdvancedOptionsStatus$, () => LogPublishingOptionsStatus$, () => CatalogOptionsStatus$, () => DomainEndpointOptionsStatus$, () => AdvancedSecurityOptionsStatus$, () => IdentityCenterOptionsStatus$, () => AutoTuneOptionsStatus$, () => ChangeProgressDetails$, () => OffPeakWindowOptionsStatus$, () => SoftwareUpdateOptionsStatus$, () => ModifyingPropertiesList, () => AIMLOptionsStatus$, () => DeploymentStrategyOptionsStatus$, () => AutomatedSnapshotPauseOptionsStatus$, () => UseCaseStatus$, () => EngineModeStatus$]
 ];
 export var DomainEndpointOptions$: StaticStructureSchema = [3, n0, _DEO,
   0,
@@ -1753,7 +1918,7 @@ export var DomainEndpointOptionsStatus$: StaticStructureSchema = [3, n0, _DEOS,
   [_O, _S],
   [() => DomainEndpointOptions$, () => OptionStatus$], 2
 ];
-export var DomainInfo$: StaticStructureSchema = [3, n0, _DI,
+export var DomainInfo$: StaticStructureSchema = [3, n0, _DIo,
   0,
   [_DN, _ETn],
   [0, 0]
@@ -1780,8 +1945,8 @@ export var DomainPackageDetails$: StaticStructureSchema = [3, n0, _DPD,
 ];
 export var DomainStatus$: StaticStructureSchema = [3, n0, _DSo,
   0,
-  [_DIo, _DN, _ARN, _CC, _Cr, _De, _En, _EVn, _End, _DEVHZI, _Pro, _UP, _EV, _EBSO, _APc, _IPAT, _SOn, _VPCO, _CO, _EARO, _NTNEO, _AO, _LPO, _SSO, _DEO, _ASO, _ICO, _ATO, _CPD, _OPWO, _SUO, _DPSo, _MP, _AIMLO, _DSO, _ASPO, _UC, _EMn],
-  [0, 0, 0, () => ClusterConfig$, 2, 2, 0, 0, 128 | 0, 0, 2, 2, 0, () => EBSOptions$, 0, 0, () => SnapshotOptions$, () => VPCDerivedInfo$, () => CognitoOptions$, () => EncryptionAtRestOptions$, () => NodeToNodeEncryptionOptions$, 128 | 0, () => LogPublishingOptions, () => ServiceSoftwareOptions$, () => DomainEndpointOptions$, () => AdvancedSecurityOptions$, () => IdentityCenterOptions$, () => AutoTuneOptionsOutput$, () => ChangeProgressDetails$, () => OffPeakWindowOptions$, () => SoftwareUpdateOptions$, 0, () => ModifyingPropertiesList, () => AIMLOptionsOutput$, () => DeploymentStrategyOptions$, () => AutomatedSnapshotPauseOptions$, 0, 0], 4
+  [_DIom, _DN, _ARN, _CC, _Cr, _De, _En, _EVn, _End, _DEVHZI, _Pro, _UP, _EV, _EBSO, _APc, _IPAT, _SOn, _VPCO, _COo, _EARO, _NTNEO, _AO, _LPO, _CO, _SSO, _DEO, _ASO, _ICO, _ATO, _CPD, _OPWO, _SUO, _DPSo, _MP, _AIMLO, _DSO, _ASPO, _UC, _EMn],
+  [0, 0, 0, () => ClusterConfig$, 2, 2, 0, 0, 128 | 0, 0, 2, 2, 0, () => EBSOptions$, 0, 0, () => SnapshotOptions$, () => VPCDerivedInfo$, () => CognitoOptions$, () => EncryptionAtRestOptions$, () => NodeToNodeEncryptionOptions$, 128 | 0, () => LogPublishingOptions, () => CatalogOptions$, () => ServiceSoftwareOptions$, () => DomainEndpointOptions$, () => AdvancedSecurityOptions$, () => IdentityCenterOptions$, () => AutoTuneOptionsOutput$, () => ChangeProgressDetails$, () => OffPeakWindowOptions$, () => SoftwareUpdateOptions$, 0, () => ModifyingPropertiesList, () => AIMLOptionsOutput$, () => DeploymentStrategyOptions$, () => AutomatedSnapshotPauseOptions$, 0, 0], 4
 ];
 export var DryRunProgressStatus$: StaticStructureSchema = [3, n0, _DRPS,
   0,
@@ -1800,7 +1965,7 @@ export var Duration$: StaticStructureSchema = [3, n0, _Du,
 ];
 export var EBSOptions$: StaticStructureSchema = [3, n0, _EBSO,
   0,
-  [_EBSE, _VT, _VS, _I, _T],
+  [_EBSE, _VT, _VS, _Io, _Th],
   [2, 0, 1, 1, 1]
 ];
 export var EBSOptionsStatus$: StaticStructureSchema = [3, n0, _EBSOS,
@@ -1837,6 +2002,16 @@ export var ExportOptions$: StaticStructureSchema = [3, n0, _EO,
   0,
   [_t, _o, _iRD],
   [64 | 0, () => SavedObjectIdentifierList, 2]
+];
+export var FailoverReplicationRequest$: StaticStructureSchema = [3, n0, _FRR,
+  0,
+  [_DN, _PDA, _ADL],
+  [[0, 1], 0, 2], 3
+];
+export var FailoverReplicationResponse$: StaticStructureSchema = [3, n0, _FRRa,
+  0,
+  [_DA, _S],
+  [0, 0]
 ];
 export var Filter$: StaticStructureSchema = [3, n0, _Fil,
   0,
@@ -1920,7 +2095,7 @@ export var GetIndexRequest$: StaticStructureSchema = [3, n0, _GIR,
 ];
 export var GetIndexResponse$: StaticStructureSchema = [3, n0, _GIRe,
   0,
-  [_IS],
+  [_ISn],
   [15], 1
 ];
 export var GetMigrationRequest$: StaticStructureSchema = [3, n0, _GMR,
@@ -2025,7 +2200,7 @@ export var InsightFeedbackEntity$: StaticStructureSchema = [3, n0, _IFE,
 ];
 export var InsightFeedbackRequest$: StaticStructureSchema = [3, n0, _IFR,
   0,
-  [_Ent, _II, _Th, _FT],
+  [_Ent, _II, _Thu, _FT],
   [() => InsightFeedbackEntity$, 0, 0, 0], 3
 ];
 export var InsightFeedbackResponse$: StaticStructureSchema = [3, n0, _IFRn,
@@ -2155,7 +2330,7 @@ export var ListDomainsForPackageResponse$: StaticStructureSchema = [3, n0, _LDFP
 ];
 export var ListInsightsRequest$: StaticStructureSchema = [3, n0, _LIR,
   0,
-  [_Ent, _TR, _SOo, _MR, _NT],
+  [_Ent, _TR, _SOor, _MR, _NT],
   [() => InsightEntity$, () => InsightTimeRange$, 0, 1, 0], 1
 ];
 export var ListInsightsResponse$: StaticStructureSchema = [3, n0, _LIRi,
@@ -2200,7 +2375,7 @@ export var ListScheduledActionsRequest$: StaticStructureSchema = [3, n0, _LSAR,
 ];
 export var ListScheduledActionsResponse$: StaticStructureSchema = [3, n0, _LSARi,
   0,
-  [_SAc, _NT],
+  [_SAch, _NT],
   [() => ScheduledActionsList, 0]
 ];
 export var ListTagsRequest$: StaticStructureSchema = [3, n0, _LTR,
@@ -2453,10 +2628,25 @@ export var RejectInboundConnectionResponse$: StaticStructureSchema = [3, n0, _RI
   [_C],
   [() => InboundConnection$]
 ];
+export var RemoveReplicationPeerRequest$: StaticStructureSchema = [3, n0, _RRPR,
+  0,
+  [_DN, _PDA],
+  [[0, 1], 0], 2
+];
+export var RemoveReplicationPeerResponse$: StaticStructureSchema = [3, n0, _RRPRe,
+  0,
+  [_DA, _S],
+  [0, 0]
+];
 export var RemoveTagsRequest$: StaticStructureSchema = [3, n0, _RTR,
   0,
   [_ARN, _TK],
   [0, 64 | 0], 2
+];
+export var ReplicationPeer$: StaticStructureSchema = [3, n0, _RPe,
+  0,
+  [_PDA, _PR, _S, _SM],
+  [0, 0, 0, 0]
 ];
 export var ReservedInstance$: StaticStructureSchema = [3, n0, _RIe,
   0,
@@ -2498,6 +2688,11 @@ export var S3GlueDataCatalog$: StaticStructureSchema = [3, n0, _SGDC,
   [_RA],
   [0]
 ];
+export var S3TablesEncryptionConfiguration$: StaticStructureSchema = [3, n0, _STEC,
+  0,
+  [_E, _KKA],
+  [2, 0]
+];
 export var S3VectorsEngine$: StaticStructureSchema = [3, n0, _SVE,
   0,
   [_E],
@@ -2523,9 +2718,9 @@ export var SavedObjectIdentifier$: StaticStructureSchema = [3, n0, _SOI,
   [_ty, _i],
   [0, 0], 2
 ];
-export var ScheduledAction$: StaticStructureSchema = [3, n0, _SAch,
+export var ScheduledAction$: StaticStructureSchema = [3, n0, _SAc,
   0,
-  [_Id_, _Ty, _Sev, _STc, _D, _SB, _S, _Ma, _Ca],
+  [_Id_, _Ty, _Sev, _STc, _D, _SB, _S, _Ma, _Can],
   [0, 0, 0, 1, 0, 0, 0, 2, 2], 4
 ];
 export var ScheduledAutoTuneDetails$: StaticStructureSchema = [3, n0, _SATD,
@@ -2543,6 +2738,11 @@ export var ServerlessVectorAcceleration$: StaticStructureSchema = [3, n0, _SVA,
   [_E],
   [2]
 ];
+export var ServiceManagedS3TablesCatalog$: StaticStructureSchema = [3, n0, _SMSTC,
+  0,
+  [_EC],
+  [() => S3TablesEncryptionConfiguration$]
+];
 export var ServiceOptions$: StaticStructureSchema = [3, n0, _SO,
   0,
   [_SR],
@@ -2550,7 +2750,7 @@ export var ServiceOptions$: StaticStructureSchema = [3, n0, _SO,
 ];
 export var ServiceSoftwareOptions$: StaticStructureSchema = [3, n0, _SSO,
   0,
-  [_CVu, _NV, _UAp, _Ca, _USp, _D, _AUD, _OD],
+  [_CVu, _NV, _UAp, _Can, _USp, _D, _AUD, _OD],
   [0, 0, 2, 2, 0, 0, 4, 2]
 ];
 export var SnapshotOptions$: StaticStructureSchema = [3, n0, _SOn,
@@ -2613,10 +2813,35 @@ export var StorageTypeLimit$: StaticStructureSchema = [3, n0, _STLt,
   [_LN, _LV],
   [0, 64 | 0]
 ];
-export var Tag$: StaticStructureSchema = [3, n0, _Ta,
+export var SwitchoverReplicationRequest$: StaticStructureSchema = [3, n0, _SRR,
+  0,
+  [_DN, _PDA],
+  [[0, 1], 0], 2
+];
+export var SwitchoverReplicationResponse$: StaticStructureSchema = [3, n0, _SRRw,
+  0,
+  [_DA, _S],
+  [0, 0]
+];
+export var Tag$: StaticStructureSchema = [3, n0, _Tag,
   0,
   [_K, _V],
   [0, 0], 2
+];
+export var TrafficPercents$: StaticStructureSchema = [3, n0, _TP,
+  0,
+  [_PRTP, _CRTP],
+  [1, 1], 2
+];
+export var TrafficSplitOptions$: StaticStructureSchema = [3, n0, _TSO,
+  0,
+  [_Cu, _Ta, _S],
+  [() => TrafficPercents$, () => TrafficPercents$, 0], 3
+];
+export var TrafficSplitRequestOptions$: StaticStructureSchema = [3, n0, _TSRO,
+  0,
+  [_Str, _CRTP],
+  [0, 1], 2
 ];
 export var UpdateApplicationRequest$: StaticStructureSchema = [3, n0, _UAR,
   0,
@@ -2627,6 +2852,16 @@ export var UpdateApplicationResponse$: StaticStructureSchema = [3, n0, _UARp,
   0,
   [_i, _n, _a, _dS, _iICO, _aC, _cA, _lUA],
   [0, 0, 0, () => DataSources, () => IamIdentityCenterOptions$, () => AppConfigs, 4, 4]
+];
+export var UpdateCloneRequest$: StaticStructureSchema = [3, n0, _UCR,
+  0,
+  [_DN, _TSO, _COu, _RO],
+  [[0, 1], () => TrafficSplitRequestOptions$, () => CutoverRequestOptions$, () => RetentionOptions$], 1
+];
+export var UpdateCloneResponse$: StaticStructureSchema = [3, n0, _UCRp,
+  0,
+  [_DN, _CIh, _COu, _TSO, _RO],
+  [0, 0, () => CutoverOptions$, () => TrafficSplitOptions$, () => RetentionOptions$], 2
 ];
 export var UpdateDataSourceRequest$: StaticStructureSchema = [3, n0, _UDSR,
   0,
@@ -2650,8 +2885,8 @@ export var UpdateDirectQueryDataSourceResponse$: StaticStructureSchema = [3, n0,
 ];
 export var UpdateDomainConfigRequest$: StaticStructureSchema = [3, n0, _UDCR,
   0,
-  [_DN, _CC, _EBSO, _SOn, _VPCO, _CO, _AO, _APc, _IPAT, _LPO, _EARO, _DEO, _NTNEO, _ASO, _ICO, _ATO, _DR, _DRM, _OPWO, _SUO, _AIMLO, _DSO, _ASPO, _UC, _EMn, _AW],
-  [[0, 1], () => ClusterConfig$, () => EBSOptions$, () => SnapshotOptions$, () => VPCOptions$, () => CognitoOptions$, 128 | 0, 0, 0, () => LogPublishingOptions, () => EncryptionAtRestOptions$, () => DomainEndpointOptions$, () => NodeToNodeEncryptionOptions$, [() => AdvancedSecurityOptionsInput$, 0], () => IdentityCenterOptionsInput$, () => AutoTuneOptions$, 2, 0, () => OffPeakWindowOptions$, () => SoftwareUpdateOptions$, () => AIMLOptionsInput$, () => DeploymentStrategyOptions$, () => AutomatedSnapshotPauseRequestOptions$, 0, 0, 64 | 0], 1
+  [_DN, _CC, _EBSO, _SOn, _VPCO, _COo, _AO, _APc, _IPAT, _LPO, _CO, _EARO, _DEO, _NTNEO, _ASO, _ICO, _ATO, _DR, _DRM, _OPWO, _SUO, _AIMLO, _DSO, _ASPO, _UC, _EMn, _AW],
+  [[0, 1], () => ClusterConfig$, () => EBSOptions$, () => SnapshotOptions$, () => VPCOptions$, () => CognitoOptions$, 128 | 0, 0, 0, () => LogPublishingOptions, () => CatalogOptions$, () => EncryptionAtRestOptions$, () => DomainEndpointOptions$, () => NodeToNodeEncryptionOptions$, [() => AdvancedSecurityOptionsInput$, 0], () => IdentityCenterOptionsInput$, () => AutoTuneOptions$, 2, 0, () => OffPeakWindowOptions$, () => SoftwareUpdateOptions$, () => AIMLOptionsInput$, () => DeploymentStrategyOptions$, () => AutomatedSnapshotPauseRequestOptions$, 0, 0, 64 | 0], 1
 ];
 export var UpdateDomainConfigResponse$: StaticStructureSchema = [3, n0, _UDCRp,
   0,
@@ -2660,7 +2895,7 @@ export var UpdateDomainConfigResponse$: StaticStructureSchema = [3, n0, _UDCRp,
 ];
 export var UpdateIndexRequest$: StaticStructureSchema = [3, n0, _UIR,
   0,
-  [_DN, _IN, _IS],
+  [_DN, _IN, _ISn],
   [[0, 1], [0, 1], 15], 3
 ];
 export var UpdateIndexResponse$: StaticStructureSchema = [3, n0, _UIRp,
@@ -2695,7 +2930,7 @@ export var UpdateScheduledActionRequest$: StaticStructureSchema = [3, n0, _USAR,
 ];
 export var UpdateScheduledActionResponse$: StaticStructureSchema = [3, n0, _USARp,
   0,
-  [_SAch],
+  [_SAc],
   [() => ScheduledAction$]
 ];
 export var UpdateVpcEndpointRequest$: StaticStructureSchema = [3, n0, _UVER,
@@ -2710,13 +2945,13 @@ export var UpdateVpcEndpointResponse$: StaticStructureSchema = [3, n0, _UVERp,
 ];
 export var UpgradeDomainRequest$: StaticStructureSchema = [3, n0, _UDR,
   0,
-  [_DN, _TVa, _PCO, _AO],
-  [0, 0, 2, 128 | 0], 2
+  [_DN, _TVar, _PCO, _AO, _DSO],
+  [0, 0, 2, 128 | 0, () => DeploymentStrategyOverrideOptions$], 2
 ];
 export var UpgradeDomainResponse$: StaticStructureSchema = [3, n0, _UDRp,
   0,
-  [_UI, _DN, _TVa, _PCO, _AO, _CPD],
-  [0, 0, 0, 2, 128 | 0, () => ChangeProgressDetails$]
+  [_UI, _DN, _TVar, _PCO, _AO, _DSO, _CPD],
+  [0, 0, 0, 2, 128 | 0, () => DeploymentStrategyOverrideOptions$, () => ChangeProgressDetails$]
 ];
 export var UpgradeHistory$: StaticStructureSchema = [3, n0, _UHp,
   0,
@@ -2760,7 +2995,7 @@ export var VpcEndpoint$: StaticStructureSchema = [3, n0, _VEp,
 ];
 export var VpcEndpointError$: StaticStructureSchema = [3, n0, _VEEp,
   0,
-  [_VEI, _EC, _EM],
+  [_VEI, _ECr, _EM],
   [0, 0, 0]
 ];
 export var VpcEndpointSummary$: StaticStructureSchema = [3, n0, _VES,
@@ -2838,11 +3073,18 @@ var DescribePackagesFilterList: StaticListSchema = [1, n0, _DPFL,
   0, () => DescribePackagesFilter$
 ];
 var DescribePackagesFilterValues = 64 | 0;
+var DiffItemNameList = 64 | 0;
 var DirectQueryDataSourceList: StaticListSchema = [1, n0, _DQDSL,
   0, () => DirectQueryDataSource$
 ];
 var DirectQueryOpenSearchARNList = 64 | 0;
-var DomainInfoList: StaticListSchema = [1, n0, _DIL,
+var DivergentFieldList: StaticListSchema = [1, n0, _DFL,
+  0, () => DivergentField$
+];
+var DivergentItemList: StaticListSchema = [1, n0, _DIL,
+  0, () => DivergentItem$
+];
+var DomainInfoList: StaticListSchema = [1, n0, _DILo,
   0, () => DomainInfo$
 ];
 var DomainMaintenanceList: StaticListSchema = [1, n0, _DML,
@@ -2880,6 +3122,7 @@ var InstanceTypeDetailsList: StaticListSchema = [1, n0, _ITDL,
 ];
 var Issues = 64 | 0;
 var LimitValueList = 64 | 0;
+var MetadataCategoryList = 64 | 0;
 var MigrationSummaryList: StaticListSchema = [1, n0, _MSL,
   0, () => MigrationSummary$
 ];
@@ -2908,6 +3151,9 @@ var RecurringChargeList: StaticListSchema = [1, n0, _RCL,
     { [_xN]: _RC }]
 ];
 var RegionsList = 64 | 0;
+var ReplicationPeerList: StaticListSchema = [1, n0, _RPL,
+  0, () => ReplicationPeer$
+];
 var ReservedInstanceList: StaticListSchema = [1, n0, _RIL,
   0, [() => ReservedInstance$,
     0]
@@ -2955,6 +3201,9 @@ var VpcEndpointSummaryList: StaticListSchema = [1, n0, _VESL,
   0, () => VpcEndpointSummary$
 ];
 var AdvancedOptions = 128 | 0;
+var CompareDomainConfigurationCategoryMap: StaticMapSchema = [2, n0, _CDCCM,
+  0, 0, () => CategoryDiffResult$
+];
 var EndpointsMap = 128 | 0;
 var LimitsByRole: StaticMapSchema = [2, n0, _LBR,
   0, 0, () => Limits$
@@ -2977,6 +3226,11 @@ export var CapabilityExtendedResponseConfig$: StaticUnionSchema = [4, n0, _CERC,
   [_aCi],
   [() => AIConfig$]
 ];
+export var CatalogConfiguration$: StaticUnionSchema = [4, n0, _CCa,
+  0,
+  [_SMST],
+  [() => ServiceManagedS3TablesCatalog$]
+];
 export var DataSourceType$: StaticUnionSchema = [4, n0, _DST,
   0,
   [_SGDC],
@@ -2987,6 +3241,11 @@ export var DirectQueryDataSourceType$: StaticUnionSchema = [4, n0, _DQDST,
   [_CWL, _SLe, _Prom],
   [() => CloudWatchDirectQueryDataSource$, () => SecurityLakeDirectQueryDataSource$, () => PrometheusDirectQueryDataSource$]
 ];
+export var RetentionOptions$: StaticUnionSchema = [4, n0, _RO,
+  0,
+  [_RIH, _RAe],
+  [1, 0]
+];
 export var AcceptInboundConnection$: StaticOperationSchema = [9, n0, _AICc,
   { [_h]: ["PUT", "/2021-01-01/opensearch/cc/inboundConnection/{ConnectionId}/accept", 200] }, () => AcceptInboundConnectionRequest$, () => AcceptInboundConnectionResponse$
 ];
@@ -2995,6 +3254,9 @@ export var AddDataSource$: StaticOperationSchema = [9, n0, _ADS,
 ];
 export var AddDirectQueryDataSource$: StaticOperationSchema = [9, n0, _ADQDS,
   { [_h]: ["POST", "/2021-01-01/opensearch/directQueryDataSource", 200] }, () => AddDirectQueryDataSourceRequest$, () => AddDirectQueryDataSourceResponse$
+];
+export var AddReplicationPeer$: StaticOperationSchema = [9, n0, _ARP,
+  { [_h]: ["POST", "/2021-01-01/opensearch/domain/{DomainName}/replication/addPeer", 200] }, () => AddReplicationPeerRequest$, () => AddReplicationPeerResponse$
 ];
 export var AddTags$: StaticOperationSchema = [9, n0, _ATd,
   { [_h]: ["POST", "/2021-01-01/tags", 200] }, () => AddTagsRequest$, () => __Unit
@@ -3016,6 +3278,9 @@ export var CancelDomainConfigChange$: StaticOperationSchema = [9, n0, _CDCC,
 ];
 export var CancelServiceSoftwareUpdate$: StaticOperationSchema = [9, n0, _CSSU,
   { [_h]: ["POST", "/2021-01-01/opensearch/serviceSoftwareUpdate/cancel", 200] }, () => CancelServiceSoftwareUpdateRequest$, () => CancelServiceSoftwareUpdateResponse$
+];
+export var CompareDomainConfiguration$: StaticOperationSchema = [9, n0, _CDC,
+  { [_h]: ["POST", "/2021-01-01/opensearch/compareDomainConfiguration", 200] }, () => CompareDomainConfigurationRequest$, () => CompareDomainConfigurationResponse$
 ];
 export var CreateApplication$: StaticOperationSchema = [9, n0, _CAre,
   { [_h]: ["POST", "/2021-01-01/opensearch/application", 200] }, () => CreateApplicationRequest$, () => CreateApplicationResponse$
@@ -3086,6 +3351,9 @@ export var DescribeDomainHealth$: StaticOperationSchema = [9, n0, _DDH,
 export var DescribeDomainNodes$: StaticOperationSchema = [9, n0, _DDN,
   { [_h]: ["GET", "/2021-01-01/opensearch/domain/{DomainName}/nodes", 200] }, () => DescribeDomainNodesRequest$, () => DescribeDomainNodesResponse$
 ];
+export var DescribeDomainReplication$: StaticOperationSchema = [9, n0, _DDRescrib,
+  { [_h]: ["GET", "/2021-01-01/opensearch/domain/{DomainName}/replication", 200] }, () => DescribeDomainReplicationRequest$, () => DescribeDomainReplicationResponse$
+];
 export var DescribeDomains$: StaticOperationSchema = [9, n0, _DDes,
   { [_h]: ["POST", "/2021-01-01/opensearch/domain-info", 200] }, () => DescribeDomainsRequest$, () => DescribeDomainsResponse$
 ];
@@ -3124,6 +3392,9 @@ export var DissociatePackage$: StaticOperationSchema = [9, n0, _DPi,
 ];
 export var DissociatePackages$: StaticOperationSchema = [9, n0, _DPis,
   { [_h]: ["POST", "/2021-01-01/packages/dissociateMultiple", 200] }, () => DissociatePackagesRequest$, () => DissociatePackagesResponse$
+];
+export var FailoverReplication$: StaticOperationSchema = [9, n0, _FR,
+  { [_h]: ["POST", "/2021-01-01/opensearch/domain/{DomainName}/replication/failover", 200] }, () => FailoverReplicationRequest$, () => FailoverReplicationResponse$
 ];
 export var GetApplication$: StaticOperationSchema = [9, n0, _GA,
   { [_h]: ["GET", "/2021-01-01/opensearch/application/{id}", 200] }, () => GetApplicationRequest$, () => GetApplicationResponse$
@@ -3227,6 +3498,9 @@ export var RegisterCapability$: StaticOperationSchema = [9, n0, _RCeg,
 export var RejectInboundConnection$: StaticOperationSchema = [9, n0, _RIC,
   { [_h]: ["PUT", "/2021-01-01/opensearch/cc/inboundConnection/{ConnectionId}/reject", 200] }, () => RejectInboundConnectionRequest$, () => RejectInboundConnectionResponse$
 ];
+export var RemoveReplicationPeer$: StaticOperationSchema = [9, n0, _RRP,
+  { [_h]: ["POST", "/2021-01-01/opensearch/domain/{DomainName}/replication/removePeer", 200] }, () => RemoveReplicationPeerRequest$, () => RemoveReplicationPeerResponse$
+];
 export var RemoveTags$: StaticOperationSchema = [9, n0, _RT,
   { [_h]: ["POST", "/2021-01-01/tags-removal", 200] }, () => RemoveTagsRequest$, () => __Unit
 ];
@@ -3245,8 +3519,14 @@ export var StartMigration$: StaticOperationSchema = [9, n0, _SMt,
 export var StartServiceSoftwareUpdate$: StaticOperationSchema = [9, n0, _SSSU,
   { [_h]: ["POST", "/2021-01-01/opensearch/serviceSoftwareUpdate/start", 200] }, () => StartServiceSoftwareUpdateRequest$, () => StartServiceSoftwareUpdateResponse$
 ];
+export var SwitchoverReplication$: StaticOperationSchema = [9, n0, _SRw,
+  { [_h]: ["POST", "/2021-01-01/opensearch/domain/{DomainName}/replication/switchover", 200] }, () => SwitchoverReplicationRequest$, () => SwitchoverReplicationResponse$
+];
 export var UpdateApplication$: StaticOperationSchema = [9, n0, _UApd,
   { [_h]: ["PUT", "/2021-01-01/opensearch/application/{id}", 200] }, () => UpdateApplicationRequest$, () => UpdateApplicationResponse$
+];
+export var UpdateClone$: StaticOperationSchema = [9, n0, _UCp,
+  { [_h]: ["POST", "/2021-01-01/opensearch/domain/{DomainName}/clone", 200] }, () => UpdateCloneRequest$, () => UpdateCloneResponse$
 ];
 export var UpdateDataSource$: StaticOperationSchema = [9, n0, _UDS,
   { [_h]: ["PUT", "/2021-01-01/opensearch/domain/{DomainName}/dataSource/{Name}", 200] }, () => UpdateDataSourceRequest$, () => UpdateDataSourceResponse$

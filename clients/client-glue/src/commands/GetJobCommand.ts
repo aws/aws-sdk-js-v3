@@ -72,7 +72,7 @@ export interface GetJobCommandOutput extends GetJobResponse, __MetadataBearer {}
  * //     AllocatedCapacity: Number("int"),
  * //     Timeout: Number("int"),
  * //     MaxCapacity: Number("double"),
- * //     WorkerType: "Standard" || "G.1X" || "G.2X" || "G.4X" || "G.8X" || "G.025X" || "Z.2X" || "G.12X" || "G.16X" || "R.1X" || "R.2X" || "R.4X" || "R.8X",
+ * //     WorkerType: "Standard" || "G.1X" || "G.2X" || "G.4X" || "G.8X" || "G.025X" || "Z.2X" || "G.12X" || "G.16X" || "R.1X" || "R.2X" || "R.4X" || "R.8X" || "G.1X.GRAVITON" || "G.2X.GRAVITON" || "G.4X.GRAVITON" || "G.8X.GRAVITON" || "G.12X.GRAVITON" || "G.16X.GRAVITON" || "R.1X.GRAVITON" || "R.2X.GRAVITON" || "R.4X.GRAVITON" || "R.8X.GRAVITON",
  * //     NumberOfWorkers: Number("int"),
  * //     SecurityConfiguration: "STRING_VALUE",
  * //     NotificationProperty: { // NotificationProperty
@@ -1291,6 +1291,12 @@ export interface GetJobCommandOutput extends GetJobResponse, __MetadataBearer {}
  * //     },
  * //     MaintenanceWindow: "STRING_VALUE",
  * //     ProfileName: "STRING_VALUE",
+ * //     AutoUpgradeMetadata: { // AutoUpgradeMetadata
+ * //       TargetVersion: "STRING_VALUE",
+ * //       SourceVersion: "STRING_VALUE",
+ * //       Status: "OBSERVING" || "UPGRADING" || "UPGRADE_SUCCEEDED" || "UPGRADE_FAILED" || "STOPPED" || "WAITING_FOR_CONSENT",
+ * //       AnalysisId: "STRING_VALUE",
+ * //     },
  * //   },
  * // };
  *

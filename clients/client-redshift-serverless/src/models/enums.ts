@@ -20,6 +20,20 @@ export type SnapshotStatus = (typeof SnapshotStatus)[keyof typeof SnapshotStatus
  * @public
  * @enum
  */
+export const IdentityFederationMode = {
+  DEFAULT: "DEFAULT",
+  FEDERATED: "FEDERATED",
+  FEDERATED_WITH_GROUPS: "FEDERATED_WITH_GROUPS",
+} as const;
+/**
+ * @public
+ */
+export type IdentityFederationMode = (typeof IdentityFederationMode)[keyof typeof IdentityFederationMode];
+
+/**
+ * @public
+ * @enum
+ */
 export const LogExport = {
   CONNECTION_LOG: "connectionlog",
   USER_ACTIVITY_LOG: "useractivitylog",

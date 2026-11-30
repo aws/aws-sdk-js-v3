@@ -1,16 +1,13 @@
 /**
  * Computes an updated system clock offset from a server Date header.
  *
- * When `timeRequestSent` is provided, uses the midpoint formula:
- *   elapsed        = timeResponseReceived - timeRequestSent
- *   midpoint       = (timeRequestSent + timeResponseReceived) / 2
- *   candidateSkew  = serverTime - midpoint
- *
- * When `timeRequestSent` is absent (legacy callers), falls back to:
- *   candidateSkew  = serverTime - timeResponseReceived
+ * The candidate skew is the difference between the server time and the client
+ * time when the response is received:
+ *   candidateSkew = serverTime - timeResponseReceived
  *
  * The candidate is discarded if:
  *   - An Age header is present
+ *   - The Date header cannot be parsed
  *   - elapsed > 15 minutes
  *
  * The candidate is recorded unconditionally when not
@@ -35,6 +32,10 @@ export const getUpdatedSystemClockOffset = (
   }
 
   const serverTime = Date.parse(clockTime);
+  // A NaN offset makes every later signing date invalid.
+  if (Number.isNaN(serverTime)) {
+    return currentSystemClockOffset;
+  }
   const timeResponseReceived = Date.now();
 
   // Discard if the request took too long to trust the measurement.
@@ -42,10 +43,5 @@ export const getUpdatedSystemClockOffset = (
     return currentSystemClockOffset;
   }
 
-  const candidateSkew =
-    timeRequestSent !== undefined
-      ? serverTime - (timeRequestSent + timeResponseReceived) / 2
-      : serverTime - timeResponseReceived;
-
-  return candidateSkew;
+  return serverTime - timeResponseReceived;
 };

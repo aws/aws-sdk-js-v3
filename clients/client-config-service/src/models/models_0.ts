@@ -12,6 +12,7 @@ import type {
   ConfigurationRecorderFilterName,
   ConformancePackComplianceType,
   ConformancePackState,
+  ConformancePackType,
   ConnectorFilterName,
   DeliveryStatus,
   EvaluationMode,
@@ -1126,13 +1127,31 @@ export interface RecordingMode {
  */
 export interface ScopeConfiguration {
   /**
-   * <p>The type of scope for the third-party cloud resources. Valid values include <code>tenant</code> and <code>subscription</code>.</p>
+   * <p>The type of scope for the third-party cloud resources. Valid values include:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>tenant</code> – Applies to all resources in an Azure tenant</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>subscription</code> – Applies to resources in the Azure subscriptions you specify</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>organization</code> – Applies to all resources in a Google Cloud organization</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>project</code> – Applies to resources in the Google Cloud projects you specify</p>
+   *             </li>
+   *          </ul>
    * @public
    */
   scopeType: string | undefined;
 
   /**
-   * <p>The list of specific scope values for the third-party cloud resources. For example, a list of Azure subscriptions or management groups.</p>
+   * <p>The list of specific scope values for the third-party cloud resources. For example, a list of Azure subscription IDs, or a list of Google Cloud project IDs. Don't specify <code>scopeValues</code> when <code>scopeType</code> is <code>tenant</code> or <code>organization</code>.</p>
    * @public
    */
   scopeValues?: string[] | undefined;
@@ -2715,7 +2734,17 @@ export interface ConfigurationRecorderSummary {
   recordingScope: RecordingScope | undefined;
 
   /**
-   * <p>For service-linked configuration recorders that record resources from a third-party cloud service provider, indicates the cloud service provider. Currently, <code>AZURE</code> is supported.</p>
+   * <p>For service-linked configuration recorders that record resources from a third-party cloud service provider, indicates the cloud service provider. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>AZURE</code> – The recorder records resources from Microsoft Azure</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>GCP</code> – The recorder records resources from Google Cloud</p>
+   *             </li>
+   *          </ul>
    * @public
    */
   provider?: Provider | undefined;
@@ -2799,7 +2828,8 @@ export interface ConformancePackComplianceSummary {
 
 /**
  * <p>Input parameters in the form of key-value pairs for the conformance pack, both of which you define.
- * 			Keys can have a maximum character length of 255 characters, and values can have a maximum length of 4096 characters.</p>
+ *         For managed conformance packs, keys can have a maximum character length of 255 characters, and values can have a maximum length of 1024 characters.
+ *         For custom conformance packs, keys can have a maximum character length of 255 characters, and values can have a maximum length of 4096 characters.</p>
  * @public
  */
 export interface ConformancePackInputParameter {
@@ -2814,6 +2844,38 @@ export interface ConformancePackInputParameter {
    * @public
    */
   ParameterValue: string | undefined;
+}
+
+/**
+ * <p>Defines which resources trigger an evaluation for the Config rules in a conformance pack. The scope is a tag key, or a combination of a tag key and value, that is applied to every rule in the conformance pack.
+ * 			Specify a scope to constrain which resources trigger an evaluation for the rules. Otherwise, evaluations of rules in the conformance pack are triggered when any resource in your recording group changes in configuration.</p>
+ * @public
+ */
+export interface ConformancePackScope {
+  /**
+   * <p>The tag key that applies to only those Amazon Web Services resources that you want to trigger an evaluation for the rules in the conformance pack. Defines the <a>Scope$TagKey</a> of all Config rules in the conformance pack. </p>
+   * @public
+   */
+  TagKey: string | undefined;
+
+  /**
+   * <p>The tag value that applies to only those Amazon Web Services resources that you want to trigger an evaluation for the rules in the conformance pack. If you do not specify a value for <code>TagValue</code>,
+   * 			resources that have the tag key <code>TagKey</code> trigger an evaluation, regardless of the tag value. Defines the <a>Scope$TagValue</a> of all Config rules in the conformance pack. </p>
+   * @public
+   */
+  TagValue?: string | undefined;
+}
+
+/**
+ * <p>Provides the identifier of the managed conformance pack that Config deploys in your account.</p>
+ * @public
+ */
+export interface ConformancePackSource {
+  /**
+   * <p>A predefined identifier for a managed conformance pack. The identifier specifies which managed conformance pack Config deploys in your account.</p>
+   * @public
+   */
+  SourceIdentifier: string | undefined;
 }
 
 /**
@@ -2904,6 +2966,40 @@ export interface ConformancePackDetail {
    * @public
    */
   TemplateSSMDocumentDetails?: TemplateSSMDocumentDetails | undefined;
+
+  /**
+   * <p>The type of the conformance pack. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>CUSTOM</code> – A custom conformance pack.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>MANAGED</code> – A managed conformance pack.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Type?: ConformancePackType | undefined;
+
+  /**
+   * <p>Contains the identifier of the managed conformance pack that Config deploys in your account.</p>
+   *          <note>
+   *             <p>This field applies only to managed conformance packs. Custom conformance packs leave it empty.</p>
+   *          </note>
+   * @public
+   */
+  Source?: ConformancePackSource | undefined;
+
+  /**
+   * <p>An object of type <code>ConformancePackScope</code>, which contains the tag key and optional tag value that defines which resources trigger an evaluation for the Config rules in the managed conformance pack.</p>
+   *          <note>
+   *             <p>Managed conformance packs with a scope populate this field. Custom conformance packs leave it empty.</p>
+   *          </note>
+   * @public
+   */
+  Scope?: ConformancePackScope | undefined;
 }
 
 /**
@@ -3038,6 +3134,15 @@ export interface ConformancePackStatusDetail {
    *                <p>CREATE_FAILED when a conformance pack creation failed in your account.</p>
    *             </li>
    *             <li>
+   *                <p>UPDATE_IN_PROGRESS when a conformance pack update is in progress for an account.</p>
+   *             </li>
+   *             <li>
+   *                <p>UPDATE_COMPLETE when a conformance pack has been successfully updated in your account.</p>
+   *             </li>
+   *             <li>
+   *                <p>UPDATE_FAILED when a conformance pack update failed in your account.</p>
+   *             </li>
+   *             <li>
    *                <p>DELETE_IN_PROGRESS when a conformance pack deletion is in progress. </p>
    *             </li>
    *             <li>
@@ -3050,9 +3155,12 @@ export interface ConformancePackStatusDetail {
 
   /**
    * <p>Amazon Resource Name (ARN) of CloudFormation stack. </p>
+   *          <note>
+   *             <p>Custom conformance packs populate this field. Managed conformance packs leave it empty.</p>
+   *          </note>
    * @public
    */
-  StackArn: string | undefined;
+  StackArn?: string | undefined;
 
   /**
    * <p>The reason of conformance pack creation failure.</p>
@@ -3071,6 +3179,48 @@ export interface ConformancePackStatusDetail {
    * @public
    */
   LastUpdateCompletedTime?: Date | undefined;
+
+  /**
+   * <p>The type of the conformance pack. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>CUSTOM</code> – A custom conformance pack.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>MANAGED</code> – A managed conformance pack.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Type?: ConformancePackType | undefined;
+}
+
+/**
+ * <p>The configuration details for connecting to Google Cloud.</p>
+ * @public
+ */
+export interface GcpConnectorConfiguration {
+  /**
+   * <p>The ID of the Google Cloud organization that contains the connector's management project, which is the project of the service account in <code>serviceAccountEmail</code>.</p>
+   *          <p>Required if the management project belongs to an organization. A connector needs an organization ID to record an entire organization or more than one project. Omit it only if the management project doesn't belong to an organization. In that case, the connector can record only the management project.</p>
+   * @public
+   */
+  gcpOrganizationId?: string | undefined;
+
+  /**
+   * <p>The email address of the Google Cloud service account that Config uses to access your Google Cloud resources. The format is <code>SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com</code>.</p>
+   *          <p>The project that contains this service account is the connector's management project. If the connector has no <code>gcpOrganizationId</code>, it can record only the management project.</p>
+   * @public
+   */
+  serviceAccountEmail: string | undefined;
+
+  /**
+   * <p>The full resource name of the Google Cloud workload identity pool provider that trusts Config. The format is <code>projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/POOL_ID/providers/PROVIDER_ID</code>.</p>
+   * @public
+   */
+  workloadIdentityPoolProvider: string | undefined;
 }
 
 /**
@@ -3083,6 +3233,12 @@ export interface ConnectorConfiguration {
    * @public
    */
   azure?: AzureConnectorConfiguration | undefined;
+
+  /**
+   * <p>The configuration for a Google Cloud connector.</p>
+   * @public
+   */
+  gcp?: GcpConnectorConfiguration | undefined;
 }
 
 /**
@@ -3127,7 +3283,17 @@ export interface ConnectorFilter {
   filterName?: ConnectorFilterName | undefined;
 
   /**
-   * <p>The value of the filter. For <code>provider</code>, valid values include: <code>AZURE</code>.</p>
+   * <p>The value of the filter. For <code>provider</code>, valid values include:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>AZURE</code> – The connector is for Microsoft Azure</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>GCP</code> – The connector is for Google Cloud</p>
+   *             </li>
+   *          </ul>
    * @public
    */
   filterValues?: string[] | undefined;
@@ -3151,16 +3317,38 @@ export interface ConnectorSummary {
   name: string | undefined;
 
   /**
-   * <p>The third-party cloud service provider. Currently, <code>AZURE</code> is supported.</p>
+   * <p>The third-party cloud service provider. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>AZURE</code> – The connector is for Microsoft Azure</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>GCP</code> – The connector is for Google Cloud</p>
+   *             </li>
+   *          </ul>
    * @public
    */
   provider: Provider | undefined;
 
   /**
-   * <p>The Azure tenant identifier for the connector.</p>
+   * <p>The Azure tenant identifier for the connector. Returned only for Azure connectors.</p>
    * @public
    */
-  tenantIdentifier: string | undefined;
+  tenantIdentifier?: string | undefined;
+
+  /**
+   * <p>The Google Cloud organization ID for the connector. Returned only for Google Cloud connectors.</p>
+   * @public
+   */
+  gcpOrganizationId?: string | undefined;
+
+  /**
+   * <p>The email address of the Google Cloud service account for the connector. Returned only for Google Cloud connectors.</p>
+   * @public
+   */
+  serviceAccountEmail?: string | undefined;
 
   /**
    * <p>The date and time that the connector was created.</p>
@@ -4229,6 +4417,29 @@ export interface DescribeConformancePackComplianceResponse {
 }
 
 /**
+ * <p>Filters for filtering results from <a>DescribeConformancePacks</a> and <a>DescribeConformancePackStatus</a> by conformance pack type.</p>
+ * @public
+ */
+export interface DescribeConformancePacksFilters {
+  /**
+   * <p>Filters results by conformance pack type. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>CUSTOM</code> – A custom conformance pack.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>MANAGED</code> – A managed conformance pack.</p>
+   *             </li>
+   *          </ul>
+   *          <p>If you specify both values, Config returns conformance packs of either type.</p>
+   * @public
+   */
+  Types?: ConformancePackType[] | undefined;
+}
+
+/**
  * @public
  */
 export interface DescribeConformancePacksRequest {
@@ -4237,6 +4448,12 @@ export interface DescribeConformancePacksRequest {
    * @public
    */
   ConformancePackNames?: string[] | undefined;
+
+  /**
+   * <p>Returns a filtered list of custom or managed conformance packs. By default, if the filter is not defined, Config returns details for all your conformance packs.</p>
+   * @public
+   */
+  Filters?: DescribeConformancePacksFilters | undefined;
 
   /**
    * <p>The maximum number of conformance packs returned on each page.</p>
@@ -4277,6 +4494,12 @@ export interface DescribeConformancePackStatusRequest {
    * @public
    */
   ConformancePackNames?: string[] | undefined;
+
+  /**
+   * <p>Returns a filtered list of custom or managed conformance pack statuses. By default, if the filter is not defined, Config returns details for all your conformance packs.</p>
+   * @public
+   */
+  Filters?: DescribeConformancePacksFilters | undefined;
 
   /**
    * <p>The maximum number of conformance packs status returned on each page.</p>
@@ -8053,7 +8276,8 @@ export interface PutConformancePackRequest {
   DeliveryS3KeyPrefix?: string | undefined;
 
   /**
-   * <p>A list of <code>ConformancePackInputParameter</code> objects.</p>
+   * <p>A list of <code>ConformancePackInputParameter</code> objects. Custom conformance packs can have at most 60 input parameters.
+   *         Managed conformance packs can have at most 330 input parameters.</p>
    * @public
    */
   ConformancePackInputParameters?: ConformancePackInputParameter[] | undefined;
@@ -8069,6 +8293,27 @@ export interface PutConformancePackRequest {
    * @public
    */
   Tags?: Tag[] | undefined;
+
+  /**
+   * <p>An object of type <code>ConformancePackSource</code>, which contains the identifier of the managed conformance pack that you want to deploy. If you specify a source, Config creates a managed conformance pack.
+   * 			Managed conformance packs are predefined collections of Config rules that are created and maintained by Amazon Web Services.</p>
+   *          <note>
+   *             <p>If you specify a source, you cannot specify <code>TemplateS3Uri</code>, <code>TemplateBody</code>, <code>TemplateSSMDocumentDetails</code>, <code>DeliveryS3Bucket</code>, or <code>DeliveryS3KeyPrefix</code>.
+   * 			You cannot convert an existing conformance pack between a managed conformance pack and a custom conformance pack. You also cannot change the source of an existing managed conformance pack.</p>
+   *          </note>
+   * @public
+   */
+  Source?: ConformancePackSource | undefined;
+
+  /**
+   * <p>An object of type <code>ConformancePackScope</code> that defines which resources can trigger an evaluation for Config rules in the conformance pack. The scope can include a tag key and optional tag value.
+   *             Specify a scope to constrain the resources that can trigger an evaluation for rules in the conformance pack. If you do not specify a scope, all rules in the conformance pack are unscoped.</p>
+   *          <note>
+   *             <p>This field is optional and is supported only for managed conformance packs. If you specify a scope, you must also specify <code>Source</code>.</p>
+   *          </note>
+   * @public
+   */
+  Scope?: ConformancePackScope | undefined;
 }
 
 /**
@@ -8812,156 +9057,4 @@ export interface StartResourceEvaluationRequest {
    * @public
    */
   ClientToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface StartResourceEvaluationResponse {
-  /**
-   * <p>A
-   * 			unique ResourceEvaluationId that is associated with a single execution.</p>
-   * @public
-   */
-  ResourceEvaluationId?: string | undefined;
-}
-
-/**
- * <p>The input for the <a>StopConfigurationRecorder</a> operation.</p>
- * @public
- */
-export interface StopConfigurationRecorderRequest {
-  /**
-   * <p>The name of the customer managed configuration recorder that you want to stop.</p>
-   * @public
-   */
-  ConfigurationRecorderName: string | undefined;
-}
-
-/**
- * @public
- */
-export interface TagResourceRequest {
-  /**
-   * <p>The Amazon Resource Name (ARN) that identifies the resource for which to list the tags. The following resources are supported:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>ConfigurationRecorder</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ConfigRule</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>OrganizationConfigRule</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ConformancePack</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>OrganizationConformancePack</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ConfigurationAggregator</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>AggregationAuthorization</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>StoredQuery</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>Connector</code>
-   *                </p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  ResourceArn: string | undefined;
-
-  /**
-   * <p>An array of tag object.</p>
-   * @public
-   */
-  Tags: Tag[] | undefined;
-}
-
-/**
- * @public
- */
-export interface UntagResourceRequest {
-  /**
-   * <p>The Amazon Resource Name (ARN) that identifies the resource for which to list the tags. The following resources are supported:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>ConfigurationRecorder</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ConfigRule</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>OrganizationConfigRule</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ConformancePack</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>OrganizationConformancePack</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ConfigurationAggregator</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>AggregationAuthorization</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>StoredQuery</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>Connector</code>
-   *                </p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  ResourceArn: string | undefined;
-
-  /**
-   * <p>The keys of the tags to be removed.</p>
-   * @public
-   */
-  TagKeys: string[] | undefined;
 }

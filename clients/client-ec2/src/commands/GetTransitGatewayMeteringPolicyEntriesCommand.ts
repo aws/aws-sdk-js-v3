@@ -5,7 +5,7 @@ import { _ep0, _mw0, command } from "../commandBuilder";
 import type {
   GetTransitGatewayMeteringPolicyEntriesRequest,
   GetTransitGatewayMeteringPolicyEntriesResult,
-} from "../models/models_6";
+} from "../models/models_7";
 import { GetTransitGatewayMeteringPolicyEntries$ } from "../schemas/schemas_0";
 
 /**
@@ -61,11 +61,11 @@ export interface GetTransitGatewayMeteringPolicyEntriesCommandOutput extends Get
  * //       UpdateEffectiveAt: new Date("TIMESTAMP"),
  * //       MeteringPolicyRule: { // TransitGatewayMeteringPolicyRule
  * //         SourceTransitGatewayAttachmentId: "STRING_VALUE",
- * //         SourceTransitGatewayAttachmentType: "vpc" || "vpn" || "vpn-concentrator" || "direct-connect-gateway" || "connect" || "peering" || "tgw-peering" || "network-function" || "client-vpn",
+ * //         SourceTransitGatewayAttachmentType: "vpc" || "vpn" || "vpn-concentrator" || "direct-connect-gateway" || "connect" || "peering" || "tgw-peering" || "network-function" || "client-vpn" || "sse-connect",
  * //         SourceCidrBlock: "STRING_VALUE",
  * //         SourcePortRange: "STRING_VALUE",
  * //         DestinationTransitGatewayAttachmentId: "STRING_VALUE",
- * //         DestinationTransitGatewayAttachmentType: "vpc" || "vpn" || "vpn-concentrator" || "direct-connect-gateway" || "connect" || "peering" || "tgw-peering" || "network-function" || "client-vpn",
+ * //         DestinationTransitGatewayAttachmentType: "vpc" || "vpn" || "vpn-concentrator" || "direct-connect-gateway" || "connect" || "peering" || "tgw-peering" || "network-function" || "client-vpn" || "sse-connect",
  * //         DestinationCidrBlock: "STRING_VALUE",
  * //         DestinationPortRange: "STRING_VALUE",
  * //         Protocol: "STRING_VALUE",

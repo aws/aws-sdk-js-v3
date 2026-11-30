@@ -1,7 +1,9 @@
 // smithy-typescript generated code
+export * from "./BatchCreateRelatedItemCommand";
 export * from "./BatchGetCaseRuleCommand";
 export * from "./BatchGetFieldCommand";
 export * from "./BatchPutFieldOptionsCommand";
+export * from "./BatchUpdateCaseCommand";
 export * from "./CreateCaseCommand";
 export * from "./CreateCaseRuleCommand";
 export * from "./CreateDomainCommand";
@@ -21,6 +23,7 @@ export * from "./GetCaseCommand";
 export * from "./GetCaseEventConfigurationCommand";
 export * from "./GetDomainCommand";
 export * from "./GetLayoutCommand";
+export * from "./GetMergeCasesStatusCommand";
 export * from "./GetTemplateCommand";
 export * from "./ListCaseRulesCommand";
 export * from "./ListCasesForContactCommand";
@@ -34,6 +37,7 @@ export * from "./PutCaseEventConfigurationCommand";
 export * from "./SearchAllRelatedItemsCommand";
 export * from "./SearchCasesCommand";
 export * from "./SearchRelatedItemsCommand";
+export * from "./StartMergeCasesCommand";
 export * from "./TagResourceCommand";
 export * from "./UntagResourceCommand";
 export * from "./UpdateCaseCommand";

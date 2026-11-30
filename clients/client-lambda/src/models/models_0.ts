@@ -2,6 +2,7 @@
 import type { StreamingBlobTypes } from "@smithy/types";
 
 import type {
+  AcceleratorMemoryGB,
   ApplicationLogLevel,
   Architecture,
   CapacityProviderPredefinedMetricType,
@@ -22,6 +23,7 @@ import type {
   FunctionVersionLatestPublished,
   InvocationType,
   InvokeMode,
+  KafkaEventSourceMappingConsumptionMode,
   KafkaSchemaRegistryAuthType,
   KafkaSchemaValidationAttribute,
   LastUpdateStatus,
@@ -49,6 +51,18 @@ import type {
   TracingMode,
   UpdateRuntimeOn,
 } from "./enums";
+
+/**
+ * <p>The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate.</p>
+ * @public
+ */
+export interface AcceleratorConfig {
+  /**
+   * <p>The minimum amount of memory (in GB) of each accelerator device exposed to the execution environment. Lambda might allocate more, depending on the accelerator instance types available.</p>
+   * @public
+   */
+  AcceleratorMemorySize: AcceleratorMemoryGB | undefined;
+}
 
 /**
  * <p>Limits that are related to concurrency and storage. All file and storage sizes are in bytes.</p>
@@ -1212,7 +1226,7 @@ export interface ChainedInvokeOptions {
   TenantId?: string | undefined;
 
   /**
-   * <p>The optional X-Ray trace header to use when starting the chained invocation. If you omit this value, the child invocation inherits the parent durable execution's trace header.</p> <p>Specify this value on the <code>START</code> update for the chained invocation operation. For more information about the header format, see <a href="https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html#xray-concepts-tracingheader">Tracing header</a> in the <i>X-Ray Developer Guide</i>.</p>
+   * <p>The X-Ray trace header to use when starting the chained invocation. This parameter is optional. If you omit this value, the child invocation inherits the parent durable execution's trace header.</p> <p>Specify this value on the <code>START</code> update for the chained invocation operation. For more information about the header format, see <a href="https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html#xray-concepts-tracingheader">Tracing header</a> in the <i>X-Ray Developer Guide</i>.</p>
    * @public
    */
   XAmznTraceId?: string | undefined;
@@ -1273,7 +1287,7 @@ export interface StepOptions {
 }
 
 /**
- * <p>Specifies how long to pause the durable execution.</p>
+ * <p>Specifies how long the durable execution waits.</p>
  * @public
  */
 export interface WaitOptions {
@@ -1646,6 +1660,28 @@ export interface CheckpointDurableExecutionResponse {
 /**
  * @public
  */
+export interface DeleteDurableExecutionRequest {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the durable execution.</p>
+   * @public
+   */
+  DurableExecutionArn: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteDurableExecutionResponse {
+  /**
+   * <p>The timestamp when Lambda accepted the deletion request (ISO 8601 format).</p>
+   * @public
+   */
+  DeletionRequestTimestamp: Date | undefined;
+}
+
+/**
+ * @public
+ */
 export interface GetDurableExecutionRequest {
   /**
    * <p>The Amazon Resource Name (ARN) of the durable execution.</p>
@@ -1682,6 +1718,30 @@ export interface DurableConfig {
    * @public
    */
   ExecutionTimeout?: number | undefined;
+}
+
+/**
+ * <p>Details about a <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html">durable execution</a> that is pausing or paused.</p>
+ * @public
+ */
+export interface PauseDetails {
+  /**
+   * <p>The date and time when you requested the pause, in <a href="https://www.w3.org/TR/NOTE-datetime">ISO-8601 format</a> (YYYY-MM-DDThh:mm:ss.sTZD).</p>
+   * @public
+   */
+  PauseRequestTimestamp: Date | undefined;
+
+  /**
+   * <p>The reason that you provided when you paused the execution. This field is only present if you set <code>IncludeExecutionData</code> to <code>true</code> in the request.</p>
+   * @public
+   */
+  Reason?: string | undefined;
+
+  /**
+   * <p>Specifies whether the pause also pauses the execution timeout.</p>
+   * @public
+   */
+  ExecutionTimeoutPaused: boolean | undefined;
 }
 
 /**
@@ -1744,7 +1804,7 @@ export interface GetDurableExecutionResponse {
   StartTimestamp: Date | undefined;
 
   /**
-   * <p>The current status of the durable execution. Valid values are <code>RUNNING</code>, <code>SUCCEEDED</code>, <code>FAILED</code>, <code>TIMED_OUT</code>, and <code>STOPPED</code>.</p>
+   * <p>The durable execution has one of the following statuses:</p> <ul> <li> <p> <code>RUNNING</code> – The execution is running or waiting for pending operations to complete.</p> </li> <li> <p> <code>PAUSING</code> – The execution is waiting for an in-progress invocation to reach its next checkpoint before it pauses.</p> </li> <li> <p> <code>PAUSED</code> – The execution is paused, and Lambda doesn't invoke your function.</p> </li> <li> <p> <code>SUCCEEDED</code> – The execution completed successfully.</p> </li> <li> <p> <code>FAILED</code> – The execution completed with an error.</p> </li> <li> <p> <code>TIMED_OUT</code> – The execution exceeded its execution timeout.</p> </li> <li> <p> <code>STOPPED</code> – A <code>StopDurableExecution</code> request stopped the execution.</p> </li> <li> <p> <code>DELETING</code> – A <code>DeleteDurableExecution</code> request is deleting the execution and its data.</p> </li> </ul>
    * @public
    */
   Status: ExecutionStatus | undefined;
@@ -1778,6 +1838,18 @@ export interface GetDurableExecutionResponse {
    * @public
    */
   DurableConfig?: DurableConfig | undefined;
+
+  /**
+   * <p>The details of the pause, including when you requested it and whether it pauses the execution timeout. This field is only present when the execution status is <code>PAUSING</code> or <code>PAUSED</code>.</p>
+   * @public
+   */
+  PauseDetails?: PauseDetails | undefined;
+
+  /**
+   * <p>The date and time when the durable execution will time out, in Unix timestamp format. This value includes any extension from time the execution spent paused. While the execution is paused with its execution timeout paused, this value is 366 days after the start time. This field isn't present for completed executions.</p>
+   * @public
+   */
+  ExpectedExecutionTimeoutTimestamp?: Date | undefined;
 }
 
 /**
@@ -2053,6 +2125,84 @@ export interface ExecutionFailedDetails {
    * @public
    */
   Error: EventError | undefined;
+}
+
+/**
+ * <p>The reason for pausing a durable execution, as recorded in the execution history.</p>
+ * @public
+ */
+export interface EventPauseReason {
+  /**
+   * <p>The reason that you provided when you paused the execution. This field is only present if you set <code>IncludeExecutionData</code> to <code>true</code> in the request.</p>
+   * @public
+   */
+  Payload?: string | undefined;
+
+  /**
+   * <p>Specifies whether Lambda omitted the reason from the response because <code>IncludeExecutionData</code> is <code>false</code>.</p>
+   * @public
+   */
+  Truncated?: boolean | undefined;
+}
+
+/**
+ * <p>Details about a <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html">durable execution</a> that paused. The event timestamp is when the execution paused.</p>
+ * @public
+ */
+export interface ExecutionPausedDetails {
+  /**
+   * <p>The date and time when you requested the pause, in <a href="https://www.w3.org/TR/NOTE-datetime">ISO-8601 format</a> (YYYY-MM-DDThh:mm:ss.sTZD).</p>
+   * @public
+   */
+  PauseRequestTimestamp: Date | undefined;
+
+  /**
+   * <p>The reason that you provided when you paused the execution.</p>
+   * @public
+   */
+  Reason?: EventPauseReason | undefined;
+
+  /**
+   * <p>Specifies whether the pause also paused the execution timeout.</p>
+   * @public
+   */
+  ExecutionTimeoutPaused: boolean | undefined;
+}
+
+/**
+ * <p>The reason for resuming a durable execution, as recorded in the execution history.</p>
+ * @public
+ */
+export interface EventResumeReason {
+  /**
+   * <p>The reason that you provided when you resumed the execution. This field is only present if you set <code>IncludeExecutionData</code> to <code>true</code> in the request.</p>
+   * @public
+   */
+  Payload?: string | undefined;
+
+  /**
+   * <p>Specifies whether Lambda omitted the reason from the response because <code>IncludeExecutionData</code> is <code>false</code>.</p>
+   * @public
+   */
+  Truncated?: boolean | undefined;
+}
+
+/**
+ * <p>Details about a <a href="https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html">durable execution</a> that resumed. The event timestamp is when the execution resumed.</p>
+ * @public
+ */
+export interface ExecutionResumedDetails {
+  /**
+   * <p>The date and time when you requested the resume, in <a href="https://www.w3.org/TR/NOTE-datetime">ISO-8601 format</a> (YYYY-MM-DDThh:mm:ss.sTZD).</p>
+   * @public
+   */
+  ResumeRequestTimestamp: Date | undefined;
+
+  /**
+   * <p>The reason that you provided when you resumed the execution.</p>
+   * @public
+   */
+  Reason?: EventResumeReason | undefined;
 }
 
 /**
@@ -2431,6 +2581,18 @@ export interface Event {
    * @public
    */
   InvocationCompletedDetails?: InvocationCompletedDetails | undefined;
+
+  /**
+   * <p>The details of an <code>ExecutionPaused</code> event.</p>
+   * @public
+   */
+  ExecutionPausedDetails?: ExecutionPausedDetails | undefined;
+
+  /**
+   * <p>The details of an <code>ExecutionResumed</code> event.</p>
+   * @public
+   */
+  ExecutionResumedDetails?: ExecutionResumedDetails | undefined;
 }
 
 /**
@@ -2497,6 +2659,68 @@ export interface GetDurableExecutionStateResponse {
    */
   NextMarker?: string | undefined;
 }
+
+/**
+ * @public
+ */
+export interface PauseDurableExecutionRequest {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the durable execution.</p>
+   * @public
+   */
+  DurableExecutionArn: string | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier that you provide so that the request completes no more than one time. If you repeat a request with the same client token and parameters within 15 minutes, Lambda doesn't pause the execution again and returns a successful response instead of an error.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+
+  /**
+   * <p>A description of why you're pausing the execution. Lambda records the reason in the execution history.</p>
+   * @public
+   */
+  Reason?: string | undefined;
+
+  /**
+   * <p>Specifies whether to pause the execution timeout while the execution is paused. If <code>true</code>, Lambda extends the execution timeout by the time the execution spends paused. An execution with a paused timeout still times out 366 days after it started. The default value is <code>true</code>.</p>
+   * @public
+   */
+  ExecutionTimeoutPaused?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PauseDurableExecutionResponse {}
+
+/**
+ * @public
+ */
+export interface ResumeDurableExecutionRequest {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the durable execution.</p>
+   * @public
+   */
+  DurableExecutionArn: string | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier that you provide so that the request completes no more than one time. If you repeat a request with the same client token and parameters within 15 minutes, Lambda doesn't resume the execution again and returns a successful response instead of an error.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+
+  /**
+   * <p>A description of why you're resuming the execution. Lambda records the reason in the execution history.</p>
+   * @public
+   */
+  Reason?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ResumeDurableExecutionResponse {}
 
 /**
  * @public
@@ -2704,6 +2928,12 @@ export interface SelfManagedKafkaEventSourceConfig {
    * @public
    */
   SchemaRegistryConfig?: KafkaSchemaRegistryConfig | undefined;
+
+  /**
+   * <p>The mode that Lambda uses to consume records from your self-managed Apache Kafka topic. Valid values are the following:</p> <ul> <li> <p> <code>Stream</code> (default) – Lambda consumes records using a Kafka consumer group and preserves the order of records within each partition.</p> </li> <li> <p> <code>Queue</code> – Lambda consumes records using a Kafka share group. Multiple consumers can process records from the same partition concurrently, so Lambda doesn't preserve per-partition order. To use Queue mode, your cluster must run Apache Kafka version 4.2 or later with share groups enabled.</p> </li> </ul> <p>If you omit this parameter, Lambda uses <code>Stream</code>.</p> <p>You cannot change <code>ConsumptionMode</code> after you create the event source mapping. To use a different consumption mode, create a new event source mapping.</p> <p>When <code>ConsumptionMode</code> is <code>Queue</code>, the <code>StartingPosition</code>, <code>StartingPositionTimestamp</code>, and <code>MaximumBatchingWindowInSeconds</code> parameters are not supported.</p>
+   * @public
+   */
+  ConsumptionMode?: KafkaEventSourceMappingConsumptionMode | undefined;
 }
 
 /**
@@ -2783,7 +3013,7 @@ export interface CreateEventSourceMappingRequest {
   ScalingConfig?: ScalingConfig | undefined;
 
   /**
-   * <p>The maximum amount of time, in seconds, that Lambda spends gathering records before invoking the function. You can configure <code>MaximumBatchingWindowInSeconds</code> to any value from 0 seconds to 300 seconds in increments of seconds.</p> <p>For Kinesis, DynamoDB, and Amazon SQS event sources, the default batching window is 0 seconds. For Amazon MSK, Self-managed Apache Kafka, Amazon MQ, and DocumentDB event sources, the default batching window is 500 ms. Note that because you can only change <code>MaximumBatchingWindowInSeconds</code> in increments of seconds, you cannot revert back to the 500 ms default batching window after you have changed it. To restore the default batching window, you must create a new event source mapping.</p> <p>Related setting: For Kinesis, DynamoDB, and Amazon SQS event sources, when you set <code>BatchSize</code> to a value greater than 10, you must set <code>MaximumBatchingWindowInSeconds</code> to at least 1.</p>
+   * <p>The maximum amount of time, in seconds, that Lambda spends gathering records before invoking the function. You can configure <code>MaximumBatchingWindowInSeconds</code> to any value from 0 seconds to 300 seconds in increments of seconds.</p> <p>For Kinesis, DynamoDB, and Amazon SQS event sources, the default batching window is 0 seconds. For Amazon MSK, Self-managed Apache Kafka, Amazon MQ, and DocumentDB event sources, the default batching window is 500 ms. Note that because you can only change <code>MaximumBatchingWindowInSeconds</code> in increments of seconds, you cannot revert back to the 500 ms default batching window after you have changed it. To restore the default batching window, you must create a new event source mapping.</p> <p>Related setting: For Kinesis, DynamoDB, and Amazon SQS event sources, when you set <code>BatchSize</code> to a value greater than 10, you must set <code>MaximumBatchingWindowInSeconds</code> to at least 1.</p> <p>Not supported for Kafka event source mappings when <code>ConsumptionMode</code> is <code>Queue</code>.</p>
    * @public
    */
   MaximumBatchingWindowInSeconds?: number | undefined;
@@ -2795,13 +3025,13 @@ export interface CreateEventSourceMappingRequest {
   ParallelizationFactor?: number | undefined;
 
   /**
-   * <p>The position in a stream from which to start reading. Required for Amazon Kinesis and Amazon DynamoDB Stream event sources. <code>AT_TIMESTAMP</code> is supported only for Amazon Kinesis streams, Amazon DocumentDB, Amazon MSK, and self-managed Apache Kafka.</p>
+   * <p>The position in a stream from which to start reading. Required for Amazon Kinesis and Amazon DynamoDB Stream event sources. <code>AT_TIMESTAMP</code> is supported only for Amazon Kinesis streams, Amazon DocumentDB, Amazon MSK, and self-managed Apache Kafka.</p> <p>Not supported for Kafka event source mappings when <code>ConsumptionMode</code> is <code>Queue</code>.</p>
    * @public
    */
   StartingPosition?: EventSourcePosition | undefined;
 
   /**
-   * <p>With <code>StartingPosition</code> set to <code>AT_TIMESTAMP</code>, the time from which to start reading. <code>StartingPositionTimestamp</code> cannot be in the future.</p>
+   * <p>With <code>StartingPosition</code> set to <code>AT_TIMESTAMP</code>, the time from which to start reading. <code>StartingPositionTimestamp</code> cannot be in the future.</p> <p>Not supported for Kafka event source mappings when <code>ConsumptionMode</code> is <code>Queue</code>.</p>
    * @public
    */
   StartingPositionTimestamp?: Date | undefined;
@@ -2825,7 +3055,7 @@ export interface CreateEventSourceMappingRequest {
   BisectBatchOnFunctionError?: boolean | undefined;
 
   /**
-   * <p>(Kinesis, DynamoDB Streams, Amazon MSK, and self-managed Apache Kafka) Discard records after the specified number of retries. The default value is infinite (-1). When set to infinite (-1), failed records are retried until the record expires.</p>
+   * <p>(Kinesis, DynamoDB Streams, Amazon MSK, and self-managed Apache Kafka) Discard records after the specified number of retries. The default value is infinite (-1). When set to infinite (-1), failed records are retried until the record expires.</p> <p>For Kafka event source mappings with <code>ConsumptionMode</code> set to <code>Queue</code>, the value -1 (infinite retries) is not supported and the default is 0 (no retries). Lambda releases failed records back to the broker, which redelivers them up to the share group's <code>group.share.delivery.count.limit</code>.</p>
    * @public
    */
   MaximumRetryAttempts?: number | undefined;
@@ -3246,7 +3476,7 @@ export interface UpdateEventSourceMappingRequest {
   ScalingConfig?: ScalingConfig | undefined;
 
   /**
-   * <p>The maximum amount of time, in seconds, that Lambda spends gathering records before invoking the function. You can configure <code>MaximumBatchingWindowInSeconds</code> to any value from 0 seconds to 300 seconds in increments of seconds.</p> <p>For Kinesis, DynamoDB, and Amazon SQS event sources, the default batching window is 0 seconds. For Amazon MSK, Self-managed Apache Kafka, Amazon MQ, and DocumentDB event sources, the default batching window is 500 ms. Note that because you can only change <code>MaximumBatchingWindowInSeconds</code> in increments of seconds, you cannot revert back to the 500 ms default batching window after you have changed it. To restore the default batching window, you must create a new event source mapping.</p> <p>Related setting: For Kinesis, DynamoDB, and Amazon SQS event sources, when you set <code>BatchSize</code> to a value greater than 10, you must set <code>MaximumBatchingWindowInSeconds</code> to at least 1.</p>
+   * <p>The maximum amount of time, in seconds, that Lambda spends gathering records before invoking the function. You can configure <code>MaximumBatchingWindowInSeconds</code> to any value from 0 seconds to 300 seconds in increments of seconds.</p> <p>For Kinesis, DynamoDB, and Amazon SQS event sources, the default batching window is 0 seconds. For Amazon MSK, Self-managed Apache Kafka, Amazon MQ, and DocumentDB event sources, the default batching window is 500 ms. Note that because you can only change <code>MaximumBatchingWindowInSeconds</code> in increments of seconds, you cannot revert back to the 500 ms default batching window after you have changed it. To restore the default batching window, you must create a new event source mapping.</p> <p>Related setting: For Kinesis, DynamoDB, and Amazon SQS event sources, when you set <code>BatchSize</code> to a value greater than 10, you must set <code>MaximumBatchingWindowInSeconds</code> to at least 1.</p> <p>Not supported for Kafka event source mappings when <code>ConsumptionMode</code> is <code>Queue</code>.</p>
    * @public
    */
   MaximumBatchingWindowInSeconds?: number | undefined;
@@ -3276,7 +3506,7 @@ export interface UpdateEventSourceMappingRequest {
   BisectBatchOnFunctionError?: boolean | undefined;
 
   /**
-   * <p>(Kinesis, DynamoDB Streams, Amazon MSK, and self-managed Apache Kafka) Discard records after the specified number of retries. The default value is infinite (-1). When set to infinite (-1), failed records are retried until the record expires.</p>
+   * <p>(Kinesis, DynamoDB Streams, Amazon MSK, and self-managed Apache Kafka) Discard records after the specified number of retries. The default value is infinite (-1). When set to infinite (-1), failed records are retried until the record expires.</p> <p>For Kafka event source mappings with <code>ConsumptionMode</code> set to <code>Queue</code>, the value -1 (infinite retries) is not supported and the default is 0 (no retries). Lambda releases failed records back to the broker, which redelivers them up to the share group's <code>group.share.delivery.count.limit</code>.</p>
    * @public
    */
   MaximumRetryAttempts?: number | undefined;
@@ -3433,7 +3663,7 @@ export interface Environment {
 }
 
 /**
- * <p>The size of the function's <code>/tmp</code> directory in MB. The default value is 512, but can be any whole number between 512 and 10,240 MB. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-common.html#configuration-ephemeral-storage">Configuring ephemeral storage (console)</a>.</p>
+ * <p>The size of the function's <code>/tmp</code> directory in MB. The default value is 512, but can be any whole number between 512 and 10,240 MB. For functions that use <code>AcceleratorConfig</code>, the maximum is 32,768 MB. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-common.html#configuration-ephemeral-storage">Configuring ephemeral storage (console)</a>.</p>
  * @public
  */
 export interface EphemeralStorage {
@@ -3532,6 +3762,24 @@ export interface LoggingConfig {
    * @public
    */
   LogGroup?: string | undefined;
+}
+
+/**
+ * <p>The customer-managed runtime configuration for your function. Specifies the customer-managed runtime and the runtime alias that your function uses.</p>
+ * @public
+ */
+export interface FunctionRuntimeConfig {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the customer-managed runtime that your function uses.</p>
+   * @public
+   */
+  RuntimeArn: string | undefined;
+
+  /**
+   * <p>The name of the customer-managed runtime alias that your function uses. A runtime alias is a name that points to a runtime version.</p>
+   * @public
+   */
+  RuntimeAlias: string | undefined;
 }
 
 /**
@@ -3635,7 +3883,7 @@ export interface CreateFunctionRequest {
   Description?: string | undefined;
 
   /**
-   * <p>The amount of time (in seconds) that Lambda allows a function to run before stopping it. The default is 3 seconds, and the maximum allowed value is 900 seconds. For functions using Lambda Managed Instances, asynchronous invocations and event source mapping invocations (except Amazon MQ and Amazon DocumentDB) support a maximum allowed value of 5,400 seconds (90 minutes). For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/runtimes-context.html">Lambda execution environment</a>.</p>
+   * <p>The amount of time (in seconds) that Lambda allows a function to run before stopping it. The default is 3 seconds, and the maximum allowed value is 1,800 seconds. For functions using Lambda Managed Instances, asynchronous invocations and event source mapping invocations (except Amazon MQ and Amazon DocumentDB) support a maximum allowed value of 5,400 seconds (90 minutes). For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/runtimes-context.html">Lambda execution environment</a>.</p>
    * @public
    */
   Timeout?: number | undefined;
@@ -3731,7 +3979,7 @@ export interface CreateFunctionRequest {
   Architectures?: Architecture[] | undefined;
 
   /**
-   * <p>The size of the function's <code>/tmp</code> directory in MB. The default value is 512, but can be any whole number between 512 and 10,240 MB. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-common.html#configuration-ephemeral-storage">Configuring ephemeral storage (console)</a>.</p>
+   * <p>The size of the function's <code>/tmp</code> directory in MB. The default value is 512, but can be any whole number between 512 and 10,240 MB. For functions that use <code>AcceleratorConfig</code>, the maximum is 32,768 MB. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-common.html#configuration-ephemeral-storage">Configuring ephemeral storage (console)</a>.</p>
    * @public
    */
   EphemeralStorage?: EphemeralStorage | undefined;
@@ -3765,6 +4013,18 @@ export interface CreateFunctionRequest {
    * @public
    */
   DurableConfig?: DurableConfig | undefined;
+
+  /**
+   * <p>The customer-managed runtime configuration for your function. Specifies the customer-managed runtime and the runtime alias that your function uses.</p>
+   * @public
+   */
+  RuntimeConfig?: FunctionRuntimeConfig | undefined;
+
+  /**
+   * <p>The accelerator resource settings for a Lambda execution environment.</p>
+   * @public
+   */
+  AcceleratorConfig?: AcceleratorConfig | undefined;
 }
 
 /**
@@ -4163,7 +4423,7 @@ export interface FunctionConfiguration {
   Architectures?: Architecture[] | undefined;
 
   /**
-   * <p>The size of the function's <code>/tmp</code> directory in MB. The default value is 512, but can be any whole number between 512 and 10,240 MB. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-common.html#configuration-ephemeral-storage">Configuring ephemeral storage (console)</a>.</p>
+   * <p>The size of the function's <code>/tmp</code> directory in MB. The default value is 512, but can be any whole number between 512 and 10,240 MB. For functions that use <code>AcceleratorConfig</code>, the maximum is 32,768 MB. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-common.html#configuration-ephemeral-storage">Configuring ephemeral storage (console)</a>.</p>
    * @public
    */
   EphemeralStorage?: EphemeralStorage | undefined;
@@ -4209,6 +4469,18 @@ export interface FunctionConfiguration {
    * @public
    */
   DurableConfig?: DurableConfig | undefined;
+
+  /**
+   * <p>The customer-managed runtime configuration for your function. Specifies the customer-managed runtime and the runtime alias that your function uses.</p>
+   * @public
+   */
+  RuntimeConfig?: FunctionRuntimeConfig | undefined;
+
+  /**
+   * <p>The accelerator resource settings for a Lambda execution environment.</p>
+   * @public
+   */
+  AcceleratorConfig?: AcceleratorConfig | undefined;
 }
 
 /**
@@ -4847,7 +5119,7 @@ export interface InvocationRequest {
   LogType?: LogType | undefined;
 
   /**
-   * <p>Up to 3,583 bytes of base64-encoded data about the invoking client to pass to the function in the context object. Lambda passes the <code>ClientContext</code> object to your function for synchronous invocations only.</p>
+   * <p>Up to 3,583 bytes of base64-encoded data about the invoking client to pass to the function in the context object. Lambda passes the <code>ClientContext</code> object to your function for synchronous invocations only.</p> <p> <code>ClientContext</code> is logged to CloudTrail if you turn on data events.</p>
    * @public
    */
   ClientContext?: string | undefined;
@@ -4967,7 +5239,7 @@ export interface InvokeWithResponseStreamRequest {
   LogType?: LogType | undefined;
 
   /**
-   * <p>Up to 3,583 bytes of base64-encoded data about the invoking client to pass to the function in the context object.</p>
+   * <p>Up to 3,583 bytes of base64-encoded data about the invoking client to pass to the function in the context object.</p> <p> <code>ClientContext</code> is logged to CloudTrail if you turn on data events.</p>
    * @public
    */
   ClientContext?: string | undefined;
@@ -5138,7 +5410,7 @@ export interface ListDurableExecutionsByFunctionRequest {
   DurableExecutionName?: string | undefined;
 
   /**
-   * <p>Filter executions by status. Valid values: RUNNING, SUCCEEDED, FAILED, TIMED_OUT, STOPPED.</p>
+   * <p>Filters the executions by status. Specify one of the following values:</p> <ul> <li> <p> <code>RUNNING</code> – The execution is running or waiting for pending operations to complete.</p> </li> <li> <p> <code>PAUSING</code> – The execution is waiting for an in-progress invocation to reach its next checkpoint before it pauses.</p> </li> <li> <p> <code>PAUSED</code> – The execution is paused, and Lambda doesn't invoke your function.</p> </li> <li> <p> <code>SUCCEEDED</code> – The execution completed successfully.</p> </li> <li> <p> <code>FAILED</code> – The execution completed with an error.</p> </li> <li> <p> <code>TIMED_OUT</code> – The execution exceeded its execution timeout.</p> </li> <li> <p> <code>STOPPED</code> – A <code>StopDurableExecution</code> request stopped the execution.</p> </li> <li> <p> <code>DELETING</code> – A <code>DeleteDurableExecution</code> request is deleting the execution and its data.</p> </li> </ul>
    * @public
    */
   Statuses?: ExecutionStatus[] | undefined;
@@ -5740,7 +6012,7 @@ export interface UpdateFunctionConfigurationRequest {
   Description?: string | undefined;
 
   /**
-   * <p>The amount of time (in seconds) that Lambda allows a function to run before stopping it. The default is 3 seconds, and the maximum allowed value is 900 seconds. For functions using Lambda Managed Instances, asynchronous invocations and event source mapping invocations (except Amazon MQ and Amazon DocumentDB) support a maximum allowed value of 5,400 seconds (90 minutes). For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/runtimes-context.html">Lambda execution environment</a>.</p>
+   * <p>The amount of time (in seconds) that Lambda allows a function to run before stopping it. The default is 3 seconds, and the maximum allowed value is 1,800 seconds. For functions using Lambda Managed Instances, asynchronous invocations and event source mapping invocations (except Amazon MQ and Amazon DocumentDB) support a maximum allowed value of 5,400 seconds (90 minutes). For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/runtimes-context.html">Lambda execution environment</a>.</p>
    * @public
    */
   Timeout?: number | undefined;
@@ -5812,7 +6084,7 @@ export interface UpdateFunctionConfigurationRequest {
   ImageConfig?: ImageConfig | undefined;
 
   /**
-   * <p>The size of the function's <code>/tmp</code> directory in MB. The default value is 512, but can be any whole number between 512 and 10,240 MB. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-common.html#configuration-ephemeral-storage">Configuring ephemeral storage (console)</a>.</p>
+   * <p>The size of the function's <code>/tmp</code> directory in MB. The default value is 512, but can be any whole number between 512 and 10,240 MB. For functions that use <code>AcceleratorConfig</code>, the maximum is 32,768 MB. For more information, see <a href="https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-common.html#configuration-ephemeral-storage">Configuring ephemeral storage (console)</a>.</p>
    * @public
    */
   EphemeralStorage?: EphemeralStorage | undefined;
@@ -5840,6 +6112,18 @@ export interface UpdateFunctionConfigurationRequest {
    * @public
    */
   DurableConfig?: DurableConfig | undefined;
+
+  /**
+   * <p>The customer-managed runtime configuration for your function. Specifies the customer-managed runtime and the runtime alias that your function uses.</p>
+   * @public
+   */
+  RuntimeConfig?: FunctionRuntimeConfig | undefined;
+
+  /**
+   * <p>The accelerator resource settings for a Lambda execution environment.</p>
+   * @public
+   */
+  AcceleratorConfig?: AcceleratorConfig | undefined;
 }
 
 /**

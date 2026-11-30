@@ -116,6 +116,22 @@ export type ConnectPeerAssociationState =
  * @public
  * @enum
  */
+export const ContextStoreAssociationState = {
+  ASSOCIATED: "ASSOCIATED",
+  ASSOCIATING: "ASSOCIATING",
+  DISASSOCIATING: "DISASSOCIATING",
+  FAILED: "FAILED",
+} as const;
+/**
+ * @public
+ */
+export type ContextStoreAssociationState =
+  (typeof ContextStoreAssociationState)[keyof typeof ContextStoreAssociationState];
+
+/**
+ * @public
+ * @enum
+ */
 export const CustomerGatewayAssociationState = {
   available: "AVAILABLE",
   deleted: "DELETED",
@@ -342,6 +358,35 @@ export type ConnectPeerState = (typeof ConnectPeerState)[keyof typeof ConnectPee
  * @public
  * @enum
  */
+export const ContextChangeType = {
+  ADDED: "ADDED",
+  REMOVED: "REMOVED",
+} as const;
+/**
+ * @public
+ */
+export type ContextChangeType = (typeof ContextChangeType)[keyof typeof ContextChangeType];
+
+/**
+ * @public
+ * @enum
+ */
+export const ContextStoreState = {
+  available: "AVAILABLE",
+  deleted: "DELETED",
+  deleting: "DELETING",
+  pending: "PENDING",
+  updating: "UPDATING",
+} as const;
+/**
+ * @public
+ */
+export type ContextStoreState = (typeof ContextStoreState)[keyof typeof ContextStoreState];
+
+/**
+ * @public
+ * @enum
+ */
 export const CoreNetworkState = {
   AVAILABLE: "AVAILABLE",
   CREATING: "CREATING",
@@ -352,6 +397,19 @@ export const CoreNetworkState = {
  * @public
  */
 export type CoreNetworkState = (typeof CoreNetworkState)[keyof typeof CoreNetworkState];
+
+/**
+ * @public
+ * @enum
+ */
+export const MultipathResilienceMode = {
+  BEST_EFFORT: "best-effort",
+  DISABLED: "disabled",
+} as const;
+/**
+ * @public
+ */
+export type MultipathResilienceMode = (typeof MultipathResilienceMode)[keyof typeof MultipathResilienceMode];
 
 /**
  * @public
@@ -478,6 +536,97 @@ export const SiteState = {
  * @public
  */
 export type SiteState = (typeof SiteState)[keyof typeof SiteState];
+
+/**
+ * @public
+ * @enum
+ */
+export const SseLicenseModel = {
+  AWS_MARKETPLACE: "AWS_MARKETPLACE",
+  BRING_YOUR_OWN_LICENSE: "BRING_YOUR_OWN_LICENSE",
+} as const;
+/**
+ * @public
+ */
+export type SseLicenseModel = (typeof SseLicenseModel)[keyof typeof SseLicenseModel];
+
+/**
+ * @public
+ * @enum
+ */
+export const SseConnectPartnerLinkStatus = {
+  LINKED: "LINKED",
+  NOT_LINKED: "NOT_LINKED",
+  PENDING: "PENDING",
+} as const;
+/**
+ * @public
+ */
+export type SseConnectPartnerLinkStatus =
+  (typeof SseConnectPartnerLinkStatus)[keyof typeof SseConnectPartnerLinkStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const SseConnectPeerHealthStatus = {
+  HEALTHY: "HEALTHY",
+  UNHEALTHY: "UNHEALTHY",
+} as const;
+/**
+ * @public
+ */
+export type SseConnectPeerHealthStatus = (typeof SseConnectPeerHealthStatus)[keyof typeof SseConnectPeerHealthStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const SseConnectState = {
+  AVAILABLE: "AVAILABLE",
+  CREATING: "CREATING",
+  DELETED: "DELETED",
+  DELETING: "DELETING",
+  FAILED: "FAILED",
+  UPDATING: "UPDATING",
+} as const;
+/**
+ * @public
+ */
+export type SseConnectState = (typeof SseConnectState)[keyof typeof SseConnectState];
+
+/**
+ * @public
+ * @enum
+ */
+export const SseConnectTransitGatewayAttachmentState = {
+  AVAILABLE: "AVAILABLE",
+  CREATING: "CREATING",
+  DELETED: "DELETED",
+  DELETING: "DELETING",
+  FAILED: "FAILED",
+  PENDING_ATTACHMENT_ACCEPTANCE: "PENDING_ATTACHMENT_ACCEPTANCE",
+  REJECTED: "REJECTED",
+  UPDATING: "UPDATING",
+} as const;
+/**
+ * @public
+ */
+export type SseConnectTransitGatewayAttachmentState =
+  (typeof SseConnectTransitGatewayAttachmentState)[keyof typeof SseConnectTransitGatewayAttachmentState];
+
+/**
+ * @public
+ * @enum
+ */
+export const SseConnectTransitGatewayAttachmentStateReasonCode = {
+  TRANSIT_GATEWAY_OWNER_REJECTED: "TRANSIT_GATEWAY_OWNER_REJECTED",
+} as const;
+/**
+ * @public
+ */
+export type SseConnectTransitGatewayAttachmentStateReasonCode =
+  (typeof SseConnectTransitGatewayAttachmentStateReasonCode)[keyof typeof SseConnectTransitGatewayAttachmentStateReasonCode];
 
 /**
  * @public
@@ -634,3 +783,29 @@ export const RouteAnalysisStatus = {
  * @public
  */
 export type RouteAnalysisStatus = (typeof RouteAnalysisStatus)[keyof typeof RouteAnalysisStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const SseRouteType = {
+  DEFAULT: "DEFAULT",
+  SNAT: "SNAT",
+} as const;
+/**
+ * @public
+ */
+export type SseRouteType = (typeof SseRouteType)[keyof typeof SseRouteType];
+
+/**
+ * @public
+ * @enum
+ */
+export const SseConnectRouteSource = {
+  ATTACHED_NETWORK: "ATTACHED_NETWORK",
+  SSE: "SSE",
+} as const;
+/**
+ * @public
+ */
+export type SseConnectRouteSource = (typeof SseConnectRouteSource)[keyof typeof SseConnectRouteSource];

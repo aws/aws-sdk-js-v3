@@ -20,6 +20,10 @@ import {
   CreateFileSystem$,
   CreateFileSystemCommand,
   CreateFileSystemRequest$,
+  CreateMountSession$,
+  CreateMountSessionCommand,
+  CreateMountSessionRequest$,
+  CreateMountSessionResponse$,
   CreateMountTarget$,
   CreateMountTargetCommand,
   CreateMountTargetRequest$,
@@ -128,6 +132,7 @@ import {
   ModifyMountTargetSecurityGroups$,
   ModifyMountTargetSecurityGroupsCommand,
   ModifyMountTargetSecurityGroupsRequest$,
+  MountSessionEndpoint$,
   MountTargetConflict,
   MountTargetConflict$,
   MountTargetDescription$,
@@ -135,6 +140,7 @@ import {
   MountTargetNotFound$,
   NetworkInterfaceLimitExceeded,
   NetworkInterfaceLimitExceeded$,
+  NetworkOrigin,
   NoFreeAddressesInSubnet,
   NoFreeAddressesInSubnet$,
   paginateDescribeAccessPoints,
@@ -215,6 +221,8 @@ assert(typeof CreateAccessPointCommand === "function");
 assert(typeof CreateAccessPoint$ === "object");
 assert(typeof CreateFileSystemCommand === "function");
 assert(typeof CreateFileSystem$ === "object");
+assert(typeof CreateMountSessionCommand === "function");
+assert(typeof CreateMountSession$ === "object");
 assert(typeof CreateMountTargetCommand === "function");
 assert(typeof CreateMountTarget$ === "object");
 assert(typeof CreateReplicationConfigurationCommand === "function");
@@ -279,6 +287,8 @@ assert(typeof BackupPolicy$ === "object");
 assert(typeof BackupPolicyDescription$ === "object");
 assert(typeof CreateAccessPointRequest$ === "object");
 assert(typeof CreateFileSystemRequest$ === "object");
+assert(typeof CreateMountSessionRequest$ === "object");
+assert(typeof CreateMountSessionResponse$ === "object");
 assert(typeof CreateMountTargetRequest$ === "object");
 assert(typeof CreateReplicationConfigurationRequest$ === "object");
 assert(typeof CreateTagsRequest$ === "object");
@@ -317,6 +327,7 @@ assert(typeof LifecyclePolicy$ === "object");
 assert(typeof ListTagsForResourceRequest$ === "object");
 assert(typeof ListTagsForResourceResponse$ === "object");
 assert(typeof ModifyMountTargetSecurityGroupsRequest$ === "object");
+assert(typeof MountSessionEndpoint$ === "object");
 assert(typeof MountTargetDescription$ === "object");
 assert(typeof PosixUser$ === "object");
 assert(typeof PutAccountPreferencesRequest$ === "object");
@@ -336,6 +347,7 @@ assert(typeof UpdateFileSystemRequest$ === "object");
 assert(typeof DeletionMode === "object");
 assert(typeof IpAddressType === "object");
 assert(typeof LifeCycleState === "object");
+assert(typeof NetworkOrigin === "object");
 assert(typeof PerformanceMode === "object");
 assert(typeof ReplicationOverwriteProtection === "object");
 assert(typeof ReplicationStatus === "object");

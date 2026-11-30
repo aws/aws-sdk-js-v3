@@ -4,6 +4,7 @@ import type {
   AssociationFilterKey,
   AssociationSyncCompliance,
   CloudConnectorFilterKey,
+  CloudProvider,
   CommandFilterKey,
   CommandInvocationStatus,
   CommandPluginStatus,
@@ -12,6 +13,7 @@ import type {
   ComplianceSeverity,
   ComplianceStatus,
   ComplianceUploadType,
+  DHMCPermissionModel,
   DocumentFilterKey,
   DocumentFormat,
   DocumentHashType,
@@ -44,6 +46,7 @@ import type {
   PatchComplianceLevel,
   PatchComplianceStatus,
   PlatformType,
+  Provider,
   ResourceType,
   ResourceTypeForTagging,
   ReviewStatus,
@@ -78,6 +81,7 @@ import type {
   OpsItemNotification,
   OpsResultAttribute,
   Parameter,
+  ParameterInlinePolicy,
   ParameterStringFilter,
   PatchFilterGroup,
   PatchRuleGroup,
@@ -96,6 +100,204 @@ import type {
 /**
  * @public
  */
+export interface GetParameterResult {
+  /**
+   * <p>Information about a parameter.</p>
+   * @public
+   */
+  Parameter?: Parameter | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetParameterHistoryRequest {
+  /**
+   * <p>The name or Amazon Resource Name (ARN) of the parameter for which you want to review
+   *    history. For parameters shared with you from another account, you must use the full ARN.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>Return decrypted values for secure string parameters. This flag is ignored for
+   *     <code>String</code> and <code>StringList</code> parameter types.</p>
+   * @public
+   */
+  WithDecryption?: boolean | undefined;
+
+  /**
+   * <p>The maximum number of items to return for this call. The call also returns a token that you
+   *    can specify in a subsequent call to get the next set of results.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token for the next set of items to return. (You received this token from a previous
+   *    call.)</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * <p>Information about parameter usage.</p>
+ * @public
+ */
+export interface ParameterHistory {
+  /**
+   * <p>The name of the parameter.</p>
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * <p>The type of parameter used.</p>
+   * @public
+   */
+  Type?: ParameterType | undefined;
+
+  /**
+   * <p>The alias of the Key Management Service (KMS) key used to encrypt the
+   *    parameter. Applies to <code>SecureString</code> parameters only</p>
+   * @public
+   */
+  KeyId?: string | undefined;
+
+  /**
+   * <p>Date the parameter was last changed or updated.</p>
+   * @public
+   */
+  LastModifiedDate?: Date | undefined;
+
+  /**
+   * <p>Amazon Resource Name (ARN) of the Amazon Web Services user who last changed the parameter.</p>
+   * @public
+   */
+  LastModifiedUser?: string | undefined;
+
+  /**
+   * <p>Information about the parameter.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The parameter value.</p>
+   * @public
+   */
+  Value?: string | undefined;
+
+  /**
+   * <p>Parameter names can include the following letters and symbols.</p>
+   *          <p>a-zA-Z0-9_.-</p>
+   * @public
+   */
+  AllowedPattern?: string | undefined;
+
+  /**
+   * <p>The parameter version.</p>
+   * @public
+   */
+  Version?: number | undefined;
+
+  /**
+   * <p>Labels assigned to the parameter version.</p>
+   * @public
+   */
+  Labels?: string[] | undefined;
+
+  /**
+   * <p>The parameter tier.</p>
+   * @public
+   */
+  Tier?: ParameterTier | undefined;
+
+  /**
+   * <p>Information about the policies assigned to a parameter.</p>
+   *          <p>
+   *             <a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-policies.html">Assigning parameter
+   *     policies</a> in the <i>Amazon Web Services Systems Manager User Guide</i>.</p>
+   * @public
+   */
+  Policies?: ParameterInlinePolicy[] | undefined;
+
+  /**
+   * <p>The data type of the parameter, such as <code>text</code>, <code>aws:ec2:image</code>, or
+   *    <code>json</code>. The default is <code>text</code>. For the list of data types, see the
+   *    <code>DataType</code> parameter of <code>PutParameter</code>.</p>
+   * @public
+   */
+  DataType?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetParameterHistoryResult {
+  /**
+   * <p>A list of parameters returned by the request.</p>
+   * @public
+   */
+  Parameters?: ParameterHistory[] | undefined;
+
+  /**
+   * <p>The token to use when requesting the next set of items. If there are no additional items to
+   *    return, the string is empty.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetParametersRequest {
+  /**
+   * <p>The names or Amazon Resource Names (ARNs) of the parameters that you want to query. For
+   *    parameters shared with you from another account, you must use the full ARNs.</p>
+   *          <p>To query by parameter label, use <code>"Name": "name:label"</code>. To query by parameter
+   *    version, use <code>"Name": "name:version"</code>.</p>
+   *          <note>
+   *             <p>The results for <code>GetParameters</code> requests are listed in alphabetical order in
+   *     query responses.</p>
+   *          </note>
+   *          <p>For information about shared parameters, see <a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-shared-parameters.html">Working with
+   *     shared parameters</a> in the <i>Amazon Web Services Systems Manager User Guide</i>.</p>
+   * @public
+   */
+  Names: string[] | undefined;
+
+  /**
+   * <p>Return decrypted secure string value. Return decrypted values for secure string parameters.
+   *    This flag is ignored for <code>String</code> and <code>StringList</code> parameter types.</p>
+   * @public
+   */
+  WithDecryption?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetParametersResult {
+  /**
+   * <p>A list of details for a parameter.</p>
+   * @public
+   */
+  Parameters?: Parameter[] | undefined;
+
+  /**
+   * <p>A list of parameters that aren't formatted correctly or don't run during an
+   *    execution.</p>
+   * @public
+   */
+  InvalidParameters?: string[] | undefined;
+}
+
+/**
+ * @public
+ */
 export interface GetParametersByPathRequest {
   /**
    * <p>The hierarchy for the parameter. Hierarchies start with a forward slash (/). The hierarchy
@@ -110,13 +312,6 @@ export interface GetParametersByPathRequest {
 
   /**
    * <p>Retrieve all parameters within a hierarchy.</p>
-   *          <important>
-   *             <p>If a user has access to a path, then the user can access all levels of that path. For
-   *     example, if a user has permission to access path <code>/a</code>, then the user can also access
-   *      <code>/a/b</code>. Even if a user has explicitly been denied access in IAM for
-   *     parameter <code>/a/b</code>, they can still call the GetParametersByPath API operation
-   *     recursively for <code>/a</code> and view <code>/a/b</code>.</p>
-   *          </important>
    * @public
    */
   Recursive?: boolean | undefined;
@@ -1019,7 +1214,20 @@ export interface CloudConnectorFilter {
    *                <p>The Azure tenant ID to filter by. Filters the results to connectors
    *      that target the specified tenant.</p>
    *             </dd>
+   *             <dt>ProjectId</dt>
+   *             <dd>
+   *                <p>The Google Cloud Platform (GCP) project ID to filter by. Filters the results
+   *      to connectors that target the specified project.</p>
+   *             </dd>
+   *             <dt>OrganizationId</dt>
+   *             <dd>
+   *                <p>The GCP organization ID to filter by. Filters the results to connectors that
+   *      target the entire specified organization.</p>
+   *             </dd>
    *          </dl>
+   *          <p>You can't combine Azure filter keys (<code>SubscriptionId</code> and
+   *    <code>TenantId</code>) with GCP filter keys (<code>ProjectId</code> and
+   *    <code>OrganizationId</code>) in the same request.</p>
    * @public
    */
   FilterValues?: string[] | undefined;
@@ -1089,6 +1297,20 @@ export interface CloudConnectorSummary {
    * @public
    */
   UpdatedAt?: Date | undefined;
+
+  /**
+   * <p>The third-party cloud provider that the cloud connector connects to. Valid values:
+   *     <code>Azure</code> | <code>GCP</code>.</p>
+   * @public
+   */
+  Provider?: Provider | undefined;
+
+  /**
+   * <p>The ARN of the Amazon Web Services Config connector associated with this cloud connector. This value is
+   *    returned only if the cloud connector was created with an Amazon Web Services Config connector.</p>
+   * @public
+   */
+  ConfigConnectorArn?: string | undefined;
 }
 
 /**
@@ -2520,6 +2742,27 @@ export interface DocumentFilter {
  *          <p>You can also use Amazon Web Services-provided keys, some of which have specific allowed values. These keys
  *    and their associated values are as follows:</p>
  *          <dl>
+ *             <dt>CloudProviders</dt>
+ *             <dd>
+ *                <p>Returns documents whose default version can run against any of the specified cloud
+ *       providers. The <code>CloudProviders</code> key supports the following values:</p>
+ *                <ul>
+ *                   <li>
+ *                      <p>
+ *                         <code>AWS</code> - Documents that run against Amazon Web Services resources.</p>
+ *                   </li>
+ *                   <li>
+ *                      <p>
+ *                         <code>Azure</code> - Documents that run against Microsoft Azure resources.</p>
+ *                   </li>
+ *                   <li>
+ *                      <p>
+ *                         <code>GCP</code> - Documents that run against Google Cloud resources.</p>
+ *                   </li>
+ *                </ul>
+ *                <p>If you created a document before Systems Manager supported cloud providers, the document runs
+ *       against <code>AWS</code>.</p>
+ *             </dd>
  *             <dt>DocumentType</dt>
  *             <dd>
  *                <ul>
@@ -2664,7 +2907,8 @@ export interface ListDocumentsRequest {
    * <p>One or more <code>DocumentKeyValuesFilter</code> objects. Use a filter to return a more
    *    specific list of results. For keys, you can specify one or more key-value pair tags that have
    *    been applied to a document. Other valid keys include <code>Owner</code>, <code>Name</code>,
-   *     <code>PlatformTypes</code>, <code>DocumentType</code>, and <code>TargetType</code>. For example,
+   *     <code>PlatformTypes</code>, <code>DocumentType</code>, <code>TargetType</code>, and
+   *     <code>CloudProviders</code>. For example,
    *    to return documents you own use <code>Key=Owner,Values=Self</code>. To specify a custom key-value
    *    pair, use the format <code>Key=tag:tagName,Values=valueName</code>.</p>
    *          <note>
@@ -2792,6 +3036,13 @@ export interface DocumentIdentifier {
    * @public
    */
   Author?: string | undefined;
+
+  /**
+   * <p>This field specifies the cloud providers that the default version of the document can run
+   *    against.</p>
+   * @public
+   */
+  CloudProviders?: CloudProvider[] | undefined;
 }
 
 /**
@@ -2906,6 +3157,13 @@ export interface DocumentVersionInfo {
    * @public
    */
   ReviewStatus?: ReviewStatus | undefined;
+
+  /**
+   * <p>This field specifies the cloud providers that this version of the document can run
+   *    against.</p>
+   * @public
+   */
+  CloudProviders?: CloudProvider[] | undefined;
 }
 
 /**
@@ -3139,7 +3397,10 @@ export interface InstanceInfo {
 
   /**
    * <p>The type of the source resource. For IoT Greengrass devices,
-   *    <code>SourceType</code> is <code>AWS::IoT::Thing</code>.</p>
+   *    <code>SourceType</code> is <code>AWS::IoT::Thing</code>. For Azure Virtual Machines,
+   *    <code>SourceType</code> is <code>Microsoft.Compute/virtualMachines</code>. For Google Cloud
+   *    Platform (GCP) Compute Engine Virtual Machines, <code>SourceType</code> is
+   *    <code>compute.googleapis.com/Instance</code>.</p>
    * @public
    */
   SourceType?: SourceType | undefined;
@@ -4431,6 +4692,10 @@ export interface PutParameterRequest {
    *                <p>The parameter uses a parameter policy.</p>
    *             </li>
    *             <li>
+   *                <p>The parameter uses the <code>url</code>, <code>json</code>, or <code>jsonc</code> data
+   *      type.</p>
+   *             </li>
+   *             <li>
    *                <p>More than 10,000 parameters already exist in your Amazon Web Services account in the current
    *      Amazon Web Services Region.</p>
    *             </li>
@@ -4462,8 +4727,9 @@ export interface PutParameterRequest {
   Policies?: string | undefined;
 
   /**
-   * <p>The data type for a <code>String</code> parameter. Supported data types include plain text
-   *    and Amazon Machine Image (AMI) IDs.</p>
+   * <p>The data type of the parameter value. Parameter Store validates the value against the data
+   *    type when you create or update the parameter. The default is <code>text</code>, which performs
+   *    no validation.</p>
    *          <p>
    *             <b>The following data type values are supported.</b>
    *          </p>
@@ -4483,7 +4749,82 @@ export interface PutParameterRequest {
    *                   <code>aws:ssm:integration</code>
    *                </p>
    *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>aws:region</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>aws:account:id</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>boolean</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>integer</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>float</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>binary</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>hostname</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>email</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ipv4-address</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ipv6-address</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>url</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>json</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>jsonc</code>
+   *                </p>
+   *             </li>
    *          </ul>
+   *          <p>For more information about the supported data types, see <a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-data-types.html">Working with parameter
+   *     data types in Parameter Store</a>.</p>
+   *          <note>
+   *             <p>Regardless of a parameter's data type, the Parameter Store API operations that retrieve
+   *     parameters, such as <code>GetParameter</code>, <code>GetParameters</code>, and
+   *     <code>GetParametersByPath</code>, return the parameter value as a string. For example, if a
+   *     parameter has the data type <code>integer</code> and the value <code>443</code>,
+   *     <code>GetParameter</code> returns the value as the string <code>"443"</code>. Convert the value
+   *     to the type your application needs after you retrieve it.</p>
+   *          </note>
    *          <p>When you create a <code>String</code> parameter and specify <code>aws:ec2:image</code>,
    *    Amazon Web Services Systems Manager validates the parameter value is in the required format, such as
    *     <code>ami-12345abcdeEXAMPLE</code>, and that the specified AMI is available in your
@@ -4575,6 +4916,79 @@ export interface PutResourcePolicyResponse {
    * @public
    */
   PolicyHash?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface RegisterDefaultHostManagementConfigurationRequest {
+  /**
+   * <p>The permission model that determines how the IAM role for Default Host
+   *    Management Configuration is provided.</p>
+   *          <p>The permission model can be one of the following values:</p>
+   *          <dl>
+   *             <dt>SERVICE_MANAGED</dt>
+   *             <dd>
+   *                <p>Amazon Web Services Systems Manager creates and manages the role on your behalf.</p>
+   *             </dd>
+   *             <dt>SELF_MANAGED</dt>
+   *             <dd>
+   *                <p>You provide the role to register in <code>RoleArn</code>.</p>
+   *             </dd>
+   *          </dl>
+   * @public
+   */
+  PermissionModel: DHMCPermissionModel | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the self-managed IAM role that you register
+   *    for Default Host Management Configuration. The requirement for this value depends on the
+   *    permission model:</p>
+   *          <ul>
+   *             <li>
+   *                <p>If <code>PermissionModel</code> is <code>SELF_MANAGED</code>, this value is
+   *      required.</p>
+   *             </li>
+   *             <li>
+   *                <p>If <code>PermissionModel</code> is <code>SERVICE_MANAGED</code>, this value must not be
+   *      set.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  RoleArn?: string | undefined;
+
+  /**
+   * <p>Specifies whether to override the role that is currently registered for Default Host
+   *    Management Configuration. The default is <code>false</code>, which acts as a guardrail against
+   *    accidentally replacing an existing configuration. Set this to <code>true</code> to replace the
+   *    currently registered role.</p>
+   * @public
+   */
+  Overwrite?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface RegisterDefaultHostManagementConfigurationResult {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM role registered for Default Host
+   *    Management Configuration. The value depends on the permission model:</p>
+   *          <dl>
+   *             <dt>SERVICE_MANAGED</dt>
+   *             <dd>
+   *                <p>The ARN of the role that Amazon Web Services Systems Manager created in the IAM reserved
+   *       path.</p>
+   *             </dd>
+   *             <dt>SELF_MANAGED</dt>
+   *             <dd>
+   *                <p>The <code>RoleArn</code> that you provided.</p>
+   *             </dd>
+   *          </dl>
+   * @public
+   */
+  RoleArn?: string | undefined;
 }
 
 /**
@@ -6349,6 +6763,29 @@ export interface UpdateDocumentRequest {
    * @public
    */
   TargetType?: string | undefined;
+
+  /**
+   * <p>The cloud providers that the new document version can run against. Valid values include
+   *    the following:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>AWS</code> - The document runs against Amazon Web Services resources.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>Azure</code> - The document runs against Microsoft Azure resources.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>GCP</code> - The document runs against Google Cloud resources.</p>
+   *             </li>
+   *          </ul>
+   *          <p>If you don't specify a value, the new version uses the cloud providers of the latest
+   *    version.</p>
+   * @public
+   */
+  CloudProviders?: CloudProvider[] | undefined;
 }
 
 /**

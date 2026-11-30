@@ -19,6 +19,7 @@ import type {
   FleetErrorCode,
   FleetState,
   FleetType,
+  ImageBuilderAttribute,
   ImageBuilderState,
   ImageBuilderStateChangeReasonCode,
   ImageSharedWithOthers,
@@ -142,13 +143,13 @@ export interface AgentAccessSetting {
  */
 export interface AgentAccessConfig {
   /**
-   * <p>The list of agent access settings that define permissions for each agent action. You must specify at least one setting.</p>
+   * <p>The list of agent access settings that define permissions for each agent action. You must specify at least one setting, and at least one agent action must be enabled.</p>
    * @public
    */
   Settings: AgentAccessSetting[] | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots are stored. Required when ScreenshotsUploadEnabled is true.</p>
+   * <p>The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots and Replay Session artifacts are stored. Required when ScreenshotsUploadEnabled or ReplaySessionEnabled is true.</p>
    * @public
    */
   S3BucketArn?: string | undefined;
@@ -158,6 +159,18 @@ export interface AgentAccessConfig {
    * @public
    */
   ScreenshotsUploadEnabled?: boolean | undefined;
+
+  /**
+   * <p>Indicates whether Replay Session is enabled for agent sessions. WorkSpaces Applications delivers a video combining session screenshots, a transcript, and a report for each session. Requires the COMPUTER_VISION agent action.</p>
+   * @public
+   */
+  ReplaySessionEnabled?: boolean | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the customer managed symmetric encryption KMS key that encrypts Replay Session artifacts while WorkSpaces Applications processes them. The key must be in the same Region as the stack, and ReplaySessionEnabled must be true.</p>
+   * @public
+   */
+  KmsKeyArn?: string | undefined;
 
   /**
    * <p>The screen resolution for the agent streaming environment.</p>
@@ -184,13 +197,13 @@ export interface AgentAccessConfig {
  */
 export interface AgentAccessConfigForUpdate {
   /**
-   * <p>The list of agent access settings that define permissions for each agent action.</p>
+   * <p>The list of agent access settings that define permissions for each agent action. The merged settings must have at least one agent action enabled.</p>
    * @public
    */
   Settings?: AgentAccessSetting[] | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots are stored.</p>
+   * <p>The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots and Replay Session artifacts are stored.</p>
    * @public
    */
   S3BucketArn?: string | undefined;
@@ -200,6 +213,18 @@ export interface AgentAccessConfigForUpdate {
    * @public
    */
   ScreenshotsUploadEnabled?: boolean | undefined;
+
+  /**
+   * <p>Indicates whether Replay Session is enabled for agent sessions. Setting this attribute to false also removes the KmsKeyArn value from the stack.</p>
+   * @public
+   */
+  ReplaySessionEnabled?: boolean | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the customer managed symmetric encryption KMS key that encrypts Replay Session artifacts while WorkSpaces Applications processes them. To remove the key, use AttributesToDelete with the AGENT_ACCESS_CONFIG_KMS_KEY_ARN value.</p>
+   * @public
+   */
+  KmsKeyArn?: string | undefined;
 
   /**
    * <p>The screen resolution for the agent streaming environment.</p>
@@ -2135,6 +2160,24 @@ export interface CreateFleetRequest {
    *             <li>
    *                <p>stream.graphics.gr6f.4xlarge</p>
    *             </li>
+   *             <li>
+   *                <p>stream.graphics.g7.2xlarge</p>
+   *             </li>
+   *             <li>
+   *                <p>stream.graphics.g7.4xlarge</p>
+   *             </li>
+   *             <li>
+   *                <p>stream.graphics.g7.8xlarge</p>
+   *             </li>
+   *             <li>
+   *                <p>stream.graphics.g7.12xlarge</p>
+   *             </li>
+   *             <li>
+   *                <p>stream.graphics.g7.24xlarge</p>
+   *             </li>
+   *             <li>
+   *                <p>stream.graphics.g7.48xlarge</p>
+   *             </li>
    *          </ul>
    *          <p>The following instance types are available for Elastic fleets:</p>
    *          <ul>
@@ -2518,6 +2561,24 @@ export interface Fleet {
    *             <li>
    *                <p>stream.graphics.gr6f.4xlarge</p>
    *             </li>
+   *             <li>
+   *                <p>stream.graphics.g7.2xlarge</p>
+   *             </li>
+   *             <li>
+   *                <p>stream.graphics.g7.4xlarge</p>
+   *             </li>
+   *             <li>
+   *                <p>stream.graphics.g7.8xlarge</p>
+   *             </li>
+   *             <li>
+   *                <p>stream.graphics.g7.12xlarge</p>
+   *             </li>
+   *             <li>
+   *                <p>stream.graphics.g7.24xlarge</p>
+   *             </li>
+   *             <li>
+   *                <p>stream.graphics.g7.48xlarge</p>
+   *             </li>
    *          </ul>
    * @public
    */
@@ -2686,6 +2747,72 @@ export interface CreateFleetResult {
 }
 
 /**
+ * <p>The configuration for agent access on an image builder. Agent access enables AI agents to interact with desktop applications during streaming sessions to the image builder.</p>
+ * @public
+ */
+export interface ImageBuilderAgentAccessConfig {
+  /**
+   * <p>The list of agent access settings that define permissions for each agent action. You must specify at least one setting, and at least one agent action must be enabled.</p>
+   * @public
+   */
+  Settings: AgentAccessSetting[] | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots are stored. Required when ScreenshotsUploadEnabled is true.</p>
+   * @public
+   */
+  S3BucketArn?: string | undefined;
+
+  /**
+   * <p>Specifies whether screenshot uploads to Amazon S3 are enabled for agent sessions.</p>
+   * @public
+   */
+  ScreenshotsUploadEnabled?: boolean | undefined;
+
+  /**
+   * <p>The screen resolution for the agent streaming environment.</p>
+   *          <ul>
+   *             <li>
+   *                <p>W_1280xH_720 - 1280 x 720 pixels.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  ScreenResolution: ScreenResolution | undefined;
+
+  /**
+   * <p>The image format for agent screen captures.</p>
+   *          <ul>
+   *             <li>
+   *                <p>PNG - PNG format.</p>
+   *             </li>
+   *             <li>
+   *                <p>JPEG - JPEG format.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  ScreenImageFormat: ScreenImageFormat | undefined;
+
+  /**
+   * <p>The user control mode for agent sessions. This setting determines how users can interact with agent sessions.</p>
+   *          <ul>
+   *             <li>
+   *                <p>VIEW_ONLY - Users can view and observe agent actions as they happen.</p>
+   *             </li>
+   *             <li>
+   *                <p>VIEW_STOP - Users can view agent actions and stop the agent if needed.</p>
+   *             </li>
+   *             <li>
+   *                <p>DISABLED - Users cannot view or stop the agent session.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  UserControlMode?: UserControlMode | undefined;
+}
+
+/**
  * @public
  */
 export interface CreateImageBuilderRequest {
@@ -2847,6 +2974,24 @@ export interface CreateImageBuilderRequest {
    *             </li>
    *             <li>
    *                <p>stream.graphics.gr6f.4xlarge</p>
+   *             </li>
+   *             <li>
+   *                <p>stream.graphics.g7.2xlarge</p>
+   *             </li>
+   *             <li>
+   *                <p>stream.graphics.g7.4xlarge</p>
+   *             </li>
+   *             <li>
+   *                <p>stream.graphics.g7.8xlarge</p>
+   *             </li>
+   *             <li>
+   *                <p>stream.graphics.g7.12xlarge</p>
+   *             </li>
+   *             <li>
+   *                <p>stream.graphics.g7.24xlarge</p>
+   *             </li>
+   *             <li>
+   *                <p>stream.graphics.g7.48xlarge</p>
    *             </li>
    *          </ul>
    * @public
@@ -3088,6 +3233,12 @@ export interface CreateImageBuilderRequest {
    * @public
    */
   DisableIMDSV1?: boolean | undefined;
+
+  /**
+   * <p>The configuration for agent access on the image builder. If specified, agent access is enabled for the image builder.</p>
+   * @public
+   */
+  AgentAccessConfig?: ImageBuilderAgentAccessConfig | undefined;
 }
 
 /**
@@ -3314,6 +3465,24 @@ export interface ImageBuilder {
    *             <li>
    *                <p>stream.graphics.gr6f.4xlarge</p>
    *             </li>
+   *             <li>
+   *                <p>stream.graphics.g7.2xlarge</p>
+   *             </li>
+   *             <li>
+   *                <p>stream.graphics.g7.4xlarge</p>
+   *             </li>
+   *             <li>
+   *                <p>stream.graphics.g7.8xlarge</p>
+   *             </li>
+   *             <li>
+   *                <p>stream.graphics.g7.12xlarge</p>
+   *             </li>
+   *             <li>
+   *                <p>stream.graphics.g7.24xlarge</p>
+   *             </li>
+   *             <li>
+   *                <p>stream.graphics.g7.48xlarge</p>
+   *             </li>
    *          </ul>
    * @public
    */
@@ -3403,6 +3572,12 @@ export interface ImageBuilder {
    * @public
    */
   DisableIMDSV1?: boolean | undefined;
+
+  /**
+   * <p>The agent access configuration of the image builder, if agent access is enabled.</p>
+   * @public
+   */
+  AgentAccessConfig?: ImageBuilderAgentAccessConfig | undefined;
 }
 
 /**
@@ -3813,13 +3988,54 @@ export interface StreamingExperienceSettings {
  */
 export interface UserSetting {
   /**
-   * <p>The action that is enabled or disabled.</p>
+   * <p>The action you want to enable or disable. Choose from the following:</p>
+   *          <dl>
+   *             <dt>AUTO_TIME_ZONE_REDIRECTION</dt>
+   *             <dd>
+   *                <p>Controls whether the streaming session's time zone matches the time zone of your local device.</p>
+   *             </dd>
+   *             <dt>CLIPBOARD_COPY_FROM_LOCAL_DEVICE</dt>
+   *             <dd>
+   *                <p>Controls whether you can copy data from your local device and paste it into the streaming session.</p>
+   *             </dd>
+   *             <dt>CLIPBOARD_COPY_TO_LOCAL_DEVICE</dt>
+   *             <dd>
+   *                <p>Controls whether you can copy data from the streaming session and paste it to your local device.</p>
+   *             </dd>
+   *             <dt>DOMAIN_PASSWORD_SIGNIN</dt>
+   *             <dd>
+   *                <p>Controls whether you can sign in to a domain-joined streaming session by using your password.</p>
+   *             </dd>
+   *             <dt>DOMAIN_SMART_CARD_SIGNIN</dt>
+   *             <dd>
+   *                <p>Controls whether you can sign in to a domain-joined streaming session by using a smart card.</p>
+   *             </dd>
+   *             <dt>FILE_DOWNLOAD</dt>
+   *             <dd>
+   *                <p>Controls whether you can download files from the streaming session to your local device.</p>
+   *             </dd>
+   *             <dt>FILE_UPLOAD</dt>
+   *             <dd>
+   *                <p>Controls whether you can upload files from your local device to the streaming session.</p>
+   *             </dd>
+   *             <dt>PRINTING_TO_LOCAL_DEVICE</dt>
+   *             <dd>
+   *                <p>Controls whether you can print from the streaming session to a printer on your local device.</p>
+   *             </dd>
+   *             <dt>SMART_CARD_REDIRECTION</dt>
+   *             <dd>
+   *                <p>Controls whether smart cards connected to your local device are redirected into the streaming session. Applications in the session can access the local smart card for use cases such as authentication, digital signing, and email encryption.</p>
+   *             </dd>
+   *          </dl>
+   *          <note>
+   *             <p>Smart card redirection was on by default for existing streaming sessions that use a Windows single-session fleet. To preserve that behavior, <code>SMART_CARD_REDIRECTION</code> is <code>ENABLED</code> by default on existing stacks associated with Windows single-session fleets. To turn it off, call <code>UpdateStack</code> with <code>SMART_CARD_REDIRECTION</code> set to <code>DISABLED</code>, and use an image that includes the latest WorkSpaces Applications agent version.</p>
+   *          </note>
    * @public
    */
   Action: Action | undefined;
 
   /**
-   * <p>Indicates whether the action is enabled or disabled.</p>
+   * <p>Specifies whether to turn the action on or off.</p>
    * @public
    */
   Permission: Permission | undefined;
@@ -3832,6 +4048,24 @@ export interface UserSetting {
    * @public
    */
   MaximumLength?: number | undefined;
+}
+
+/**
+ * <p>Describes the WebAuthn redirection configuration for a stack. With WebAuthn redirection, your users can complete passkey and security-key authentication from a streaming session by using an authenticator attached to their local device.</p>
+ * @public
+ */
+export interface WebAuthnRedirection {
+  /**
+   * <p>Specifies whether WebAuthn redirection is enabled for the stack.</p>
+   * @public
+   */
+  Enabled: boolean | undefined;
+
+  /**
+   * <p>The list of process executable names for which you enable WebAuthn redirection. For example, chrome.exe.</p>
+   * @public
+   */
+  ProcessCompatibilityList?: string[] | undefined;
 }
 
 /**
@@ -3919,6 +4153,12 @@ export interface CreateStackRequest {
    * @public
    */
   ContentRedirection?: ContentRedirection | undefined;
+
+  /**
+   * <p>Configuration for WebAuthn redirection between the streaming session and the user's local device. Use ProcessCompatibilityList to specify which processes can use WebAuthn redirection on Windows fleets.</p>
+   * @public
+   */
+  WebAuthnRedirection?: WebAuthnRedirection | undefined;
 
   /**
    * <p>The configuration for agent access on the stack. If specified, agent access is enabled for the stack.</p>
@@ -4045,6 +4285,12 @@ export interface Stack {
    * @public
    */
   ContentRedirection?: ContentRedirection | undefined;
+
+  /**
+   * <p>Configuration for WebAuthn redirection between the streaming session and the user's local device. Use ProcessCompatibilityList to specify which processes can use WebAuthn redirection on Windows fleets.</p>
+   * @public
+   */
+  WebAuthnRedirection?: WebAuthnRedirection | undefined;
 
   /**
    * <p>The agent access configuration of the stack, if agent access is enabled.</p>
@@ -6113,6 +6359,72 @@ export interface GetExportImageTaskResult {
 }
 
 /**
+ * <p>The configuration for updating agent access on an image builder. This type supports partial updates, so you only need to specify the fields you want to change. Fields that you omit keep their stored values.</p>
+ * @public
+ */
+export interface ImageBuilderAgentAccessConfigForUpdate {
+  /**
+   * <p>The list of agent access settings that define permissions for each agent action. These settings are merged with the stored settings by agent action. A setting that you specify replaces the stored setting for the same agent action. The merged settings must have at least one agent action enabled.</p>
+   * @public
+   */
+  Settings?: AgentAccessSetting[] | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots are stored. If ScreenshotsUploadEnabled is false after the merge, the stored bucket ARN is removed.</p>
+   * @public
+   */
+  S3BucketArn?: string | undefined;
+
+  /**
+   * <p>Specifies whether screenshot uploads to Amazon S3 are enabled for agent sessions.</p>
+   * @public
+   */
+  ScreenshotsUploadEnabled?: boolean | undefined;
+
+  /**
+   * <p>The screen resolution for the agent streaming environment.</p>
+   *          <ul>
+   *             <li>
+   *                <p>W_1280xH_720 - 1280 x 720 pixels.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  ScreenResolution?: ScreenResolution | undefined;
+
+  /**
+   * <p>The image format for agent screen captures.</p>
+   *          <ul>
+   *             <li>
+   *                <p>PNG - PNG format.</p>
+   *             </li>
+   *             <li>
+   *                <p>JPEG - JPEG format.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  ScreenImageFormat?: ScreenImageFormat | undefined;
+
+  /**
+   * <p>The user control mode for agent sessions. This setting determines how users can interact with agent sessions.</p>
+   *          <ul>
+   *             <li>
+   *                <p>VIEW_ONLY - Users can view and observe agent actions as they happen.</p>
+   *             </li>
+   *             <li>
+   *                <p>VIEW_STOP - Users can view agent actions and stop the agent if needed.</p>
+   *             </li>
+   *             <li>
+   *                <p>DISABLED - Users cannot view or stop the agent session.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  UserControlMode?: UserControlMode | undefined;
+}
+
+/**
  * @public
  */
 export interface ListAssociatedFleetsRequest {
@@ -6923,6 +7235,24 @@ export interface UpdateFleetRequest {
    *             <li>
    *                <p>stream.graphics.gr6f.4xlarge</p>
    *             </li>
+   *             <li>
+   *                <p>stream.graphics.g7.2xlarge</p>
+   *             </li>
+   *             <li>
+   *                <p>stream.graphics.g7.4xlarge</p>
+   *             </li>
+   *             <li>
+   *                <p>stream.graphics.g7.8xlarge</p>
+   *             </li>
+   *             <li>
+   *                <p>stream.graphics.g7.12xlarge</p>
+   *             </li>
+   *             <li>
+   *                <p>stream.graphics.g7.24xlarge</p>
+   *             </li>
+   *             <li>
+   *                <p>stream.graphics.g7.48xlarge</p>
+   *             </li>
    *          </ul>
    *          <p>The following instance types are available for Elastic fleets:</p>
    *          <ul>
@@ -7103,6 +7433,52 @@ export interface UpdateFleetResult {
 /**
  * @public
  */
+export interface UpdateImageBuilderRequest {
+  /**
+   * <p>The name of the image builder.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>The description to display.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The image builder name to display.</p>
+   * @public
+   */
+  DisplayName?: string | undefined;
+
+  /**
+   * <p>The configuration for agent access on the image builder. Specify this to update agent access settings. To remove agent access, use AttributesToDelete with the AGENT_ACCESS_CONFIG value.</p>
+   * @public
+   */
+  AgentAccessConfig?: ImageBuilderAgentAccessConfigForUpdate | undefined;
+
+  /**
+   * <p>The image builder attributes to delete.</p>
+   * @public
+   */
+  AttributesToDelete?: ImageBuilderAttribute[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateImageBuilderResult {
+  /**
+   * <p>Information about the image builder.</p>
+   * @public
+   */
+  ImageBuilder?: ImageBuilder | undefined;
+}
+
+/**
+ * @public
+ */
 export interface UpdateImagePermissionsRequest {
   /**
    * <p>The name of the private image.</p>
@@ -7217,6 +7593,12 @@ export interface UpdateStackRequest {
    * @public
    */
   ContentRedirection?: ContentRedirection | undefined;
+
+  /**
+   * <p>Configuration for WebAuthn redirection between the streaming session and the user's local device. Use ProcessCompatibilityList to specify which processes can use WebAuthn redirection on Windows fleets. To remove WebAuthn redirection, use AttributesToDelete with the WEB_AUTHN_REDIRECTION value.</p>
+   * @public
+   */
+  WebAuthnRedirection?: WebAuthnRedirection | undefined;
 
   /**
    * <p>The configuration for agent access on the stack. Specify this to update agent access settings. To remove agent access, use AttributesToDelete with the AGENT_ACCESS_CONFIG value.</p>

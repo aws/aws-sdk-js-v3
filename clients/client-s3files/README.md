@@ -195,6 +195,13 @@ CreateFileSystem
 </details>
 <details>
 <summary>
+CreateMountSession
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/s3files/command/CreateMountSessionCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-s3files/Interface/CreateMountSessionCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-s3files/Interface/CreateMountSessionCommandOutput/)
+</details>
+<details>
+<summary>
 CreateMountTarget
 </summary>
 

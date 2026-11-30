@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { RegisterWorkspaceDirectoryRequest, RegisterWorkspaceDirectoryResult } from "../models/models_0";
+import type { RegisterWorkspaceDirectoryRequest, RegisterWorkspaceDirectoryResult } from "../models/models_1";
 import { RegisterWorkspaceDirectory$ } from "../schemas/schemas_0";
 
 /**
@@ -52,6 +52,7 @@ export interface RegisterWorkspaceDirectoryCommandOutput extends RegisterWorkspa
  *   WorkspaceDirectoryName: "STRING_VALUE",
  *   WorkspaceDirectoryDescription: "STRING_VALUE",
  *   UserIdentityType: "CUSTOMER_MANAGED" || "AWS_DIRECTORY_SERVICE" || "AWS_IAM_IDENTITY_CENTER",
+ *   WorkspaceOsUserMode: "LOCAL_USER" || "DOMAIN_JOIN" || "ENTRA_JOIN" || "SELF_MANAGED",
  *   IdcInstanceArn: "STRING_VALUE",
  *   MicrosoftEntraConfig: { // MicrosoftEntraConfig
  *     TenantId: "STRING_VALUE",

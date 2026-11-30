@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { StartThreatModelJobInput, StartThreatModelJobOutput } from "../models/models_0";
+import type { StartThreatModelJobInput, StartThreatModelJobOutput } from "../models/models_1";
 import { StartThreatModelJob$ } from "../schemas/schemas_0";
 
 /**
@@ -40,7 +40,7 @@ export interface StartThreatModelJobCommandOutput extends StartThreatModelJobOut
  * const response = await client.send(command);
  * // { // StartThreatModelJobOutput
  * //   title: "STRING_VALUE",
- * //   status: "IN_PROGRESS" || "STOPPING" || "STOPPED" || "FAILED" || "COMPLETED",
+ * //   status: "IN_PROGRESS" || "STOPPING" || "STOPPED" || "PAUSING" || "PAUSED" || "FAILED" || "COMPLETED",
  * //   createdAt: new Date("TIMESTAMP"),
  * //   updatedAt: new Date("TIMESTAMP"),
  * //   threatModelId: "STRING_VALUE",

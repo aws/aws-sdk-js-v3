@@ -1116,6 +1116,36 @@ export interface AgenticRetrieveSourceRetriever {
 }
 
 /**
+ * <p>A document that a code execution action reads.</p>
+ * @public
+ */
+export interface AgenticRetrieveCodeExecutionDocument {
+  /**
+   * <p>The identifier of the document.</p>
+   * @public
+   */
+  documentId?: string | undefined;
+
+  /**
+   * <p>The source retriever associated with the document.</p>
+   * @public
+   */
+  sourceRetriever?: AgenticRetrieveSourceRetriever | undefined;
+}
+
+/**
+ * <p>The details of code that the agent chose to run in an isolated sandbox. The record includes the documents that the code reads. The corresponding CodeExecution step reports the outcome.</p>
+ * @public
+ */
+export interface AgenticRetrieveCodeExecutionDetails {
+  /**
+   * <p>The documents that the code reads. This field is present when the code reads documents.</p>
+   * @public
+   */
+  documents?: AgenticRetrieveCodeExecutionDocument[] | undefined;
+}
+
+/**
  * <p>Details of a full document expansion action.</p>
  * @public
  */
@@ -1221,6 +1251,12 @@ export interface AgenticRetrieveAction {
    * @public
    */
   memoryRetrieve?: AgenticRetrieveMemoryRetrieveDetails | undefined;
+
+  /**
+   * <p>The details of code that the agent chose to run.</p>
+   * @public
+   */
+  codeExecution?: AgenticRetrieveCodeExecutionDetails | undefined;
 }
 
 /**
@@ -6700,7 +6736,13 @@ export interface GetDocumentContentRequest {
   documentId: string | undefined;
 
   /**
-   * <p>The output format for the document content. <code>RAW</code> returns the original file. <code>EXTRACTED</code> returns parsed text as JSON. Defaults to <code>RAW</code>.</p>
+   * <p>The unique identifier (in UUID format) of an image embedded in the specified document. Set this parameter to the <code>_media_id</code> value in the metadata of the corresponding <code>Retrieve</code> result. If you specify this parameter, the response contains a pre-signed URL for the image instead of the document, and you must omit <code>outputFormat</code> or set it to <code>RAW</code>.</p>
+   * @public
+   */
+  mediaId?: string | undefined;
+
+  /**
+   * <p>The output format for the content. You can specify one of the following values:</p> <dl> <dt>RAW</dt> <dd> <p>Returns the original document, or the selected image if you specify <code>mediaId</code>.</p> </dd> <dt>EXTRACTED</dt> <dd> <p>Returns parsed document text as JSON.</p> </dd> </dl> <p>If you omit this parameter, the default is <code>RAW</code>. You can't use <code>EXTRACTED</code> with <code>mediaId</code>.</p>
    * @public
    */
   outputFormat?: DocumentOutputFormat | undefined;
@@ -6717,19 +6759,19 @@ export interface GetDocumentContentRequest {
  */
 export interface GetDocumentContentResponse {
   /**
-   * <p>The MIME type of the document content. For <code>RAW</code> format, this is the original file type (for example, <code>application/pdf</code>). For <code>EXTRACTED</code> format, this is always <code>application/json</code>.</p>
+   * <p>The MIME type of the returned content. For <code>RAW</code> format, this is the original file type (for example, <code>application/pdf</code>), or the image type (for example, <code>image/png</code>) if you specify <code>mediaId</code>. For <code>EXTRACTED</code> format, this is always <code>application/json</code>.</p>
    * @public
    */
   mimeType: string | undefined;
 
   /**
-   * <p>A pre-signed URL for downloading the document content. The URL expires after 5 minutes.</p>
+   * <p>A pre-signed URL for downloading the document content, or the selected image if you specify <code>mediaId</code>. The URL expires after 5 minutes.</p>
    * @public
    */
   presignedUrl: string | undefined;
 
   /**
-   * <p>The size of the document content in bytes available at the pre-signed URL.</p>
+   * <p>The size, in bytes, of the content available at the pre-signed URL.</p>
    * @public
    */
   documentContentLength?: number | undefined;
@@ -9448,52 +9490,4 @@ export interface QueryTransformationConfiguration {
    * @public
    */
   type: QueryTransformationType | undefined;
-}
-
-/**
- * <p>Settings for how the model processes the prompt prior to retrieval and generation.</p>
- * @public
- */
-export interface OrchestrationConfiguration {
-  /**
-   * <p>Contains the template for the prompt that's sent to the model. Orchestration prompts must include the <code>$conversation_history$</code> and <code>$output_format_instructions$</code> variables. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-placeholders.html">Use placeholder variables</a> in the user guide.</p>
-   * @public
-   */
-  promptTemplate?: PromptTemplate | undefined;
-
-  /**
-   * <p> Configuration settings for inference when using RetrieveAndGenerate to generate responses while using a knowledge base as a source. </p>
-   * @public
-   */
-  inferenceConfig?: InferenceConfig | undefined;
-
-  /**
-   * <p> Additional model parameters and corresponding values not included in the textInferenceConfig structure for a knowledge base. This allows users to provide custom model parameters specific to the language model being used. </p>
-   * @public
-   */
-  additionalModelRequestFields?: Record<string, __DocumentType> | undefined;
-
-  /**
-   * <p>To split up the prompt and retrieve multiple sources, set the transformation type to <code>QUERY_DECOMPOSITION</code>.</p>
-   * @public
-   */
-  queryTransformationConfiguration?: QueryTransformationConfiguration | undefined;
-
-  /**
-   * <p>The latency configuration for the model.</p>
-   * @public
-   */
-  performanceConfig?: PerformanceConfiguration | undefined;
-}
-
-/**
- * <p>Contains configuration about the session with the knowledge base.</p> <p>This data type is used in the following API operations:</p> <ul> <li> <p> <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent-runtime_RetrieveAndGenerate.html#API_agent-runtime_RetrieveAndGenerate_RequestSyntax">RetrieveAndGenerate request</a> – in the <code>sessionConfiguration</code> field</p> </li> </ul>
- * @public
- */
-export interface RetrieveAndGenerateSessionConfiguration {
-  /**
-   * <p>The ARN of the KMS key encrypting the session.</p>
-   * @public
-   */
-  kmsKeyArn: string | undefined;
 }

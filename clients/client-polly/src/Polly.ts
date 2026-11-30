@@ -1,17 +1,28 @@
 // smithy-typescript generated code
-import { createAggregatedClient } from "@smithy/core/client";
+import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
+  WaiterConfiguration,
 } from "@smithy/types";
 
+import {
+  type CreateVoiceCommandInput,
+  type CreateVoiceCommandOutput,
+  CreateVoiceCommand,
+} from "./commands/CreateVoiceCommand";
 import {
   type DeleteLexiconCommandInput,
   type DeleteLexiconCommandOutput,
   DeleteLexiconCommand,
 } from "./commands/DeleteLexiconCommand";
+import {
+  type DeleteVoiceCommandInput,
+  type DeleteVoiceCommandOutput,
+  DeleteVoiceCommand,
+} from "./commands/DeleteVoiceCommand";
 import {
   type DescribeVoicesCommandInput,
   type DescribeVoicesCommandOutput,
@@ -27,6 +38,7 @@ import {
   type GetSpeechSynthesisTaskCommandOutput,
   GetSpeechSynthesisTaskCommand,
 } from "./commands/GetSpeechSynthesisTaskCommand";
+import { type GetVoiceCommandInput, type GetVoiceCommandOutput, GetVoiceCommand } from "./commands/GetVoiceCommand";
 import {
   type ListLexiconsCommandInput,
   type ListLexiconsCommandOutput,
@@ -37,6 +49,11 @@ import {
   type ListSpeechSynthesisTasksCommandOutput,
   ListSpeechSynthesisTasksCommand,
 } from "./commands/ListSpeechSynthesisTasksCommand";
+import {
+  type ListTagsForResourceCommandInput,
+  type ListTagsForResourceCommandOutput,
+  ListTagsForResourceCommand,
+} from "./commands/ListTagsForResourceCommand";
 import {
   type PutLexiconCommandInput,
   type PutLexiconCommandOutput,
@@ -57,23 +74,44 @@ import {
   type SynthesizeSpeechCommandOutput,
   SynthesizeSpeechCommand,
 } from "./commands/SynthesizeSpeechCommand";
+import {
+  type TagResourceCommandInput,
+  type TagResourceCommandOutput,
+  TagResourceCommand,
+} from "./commands/TagResourceCommand";
+import {
+  type UntagResourceCommandInput,
+  type UntagResourceCommandOutput,
+  UntagResourceCommand,
+} from "./commands/UntagResourceCommand";
+import type { PollyServiceException } from "./models/PollyServiceException";
 import { paginateListSpeechSynthesisTasks } from "./pagination/ListSpeechSynthesisTasksPaginator";
 import { PollyClient } from "./PollyClient";
+import { waitUntilVoiceActive } from "./waiters/waitForVoiceActive";
 
 const commands = {
+  CreateVoiceCommand,
   DeleteLexiconCommand,
+  DeleteVoiceCommand,
   DescribeVoicesCommand,
   GetLexiconCommand,
   GetSpeechSynthesisTaskCommand,
+  GetVoiceCommand,
   ListLexiconsCommand,
   ListSpeechSynthesisTasksCommand,
+  ListTagsForResourceCommand,
   PutLexiconCommand,
   StartSpeechSynthesisStreamCommand,
   StartSpeechSynthesisTaskCommand,
   SynthesizeSpeechCommand,
+  TagResourceCommand,
+  UntagResourceCommand,
 };
 const paginators = {
   paginateListSpeechSynthesisTasks,
+};
+const waiters = {
+  waitUntilVoiceActive,
 };
 
 /**
@@ -84,6 +122,23 @@ export interface PollyRequestOptions extends __HttpHandlerOptions {
 }
 
 export interface Polly {
+  /**
+   * @see {@link CreateVoiceCommand}
+   */
+  createVoice(
+    args: CreateVoiceCommandInput,
+    options?: PollyRequestOptions
+  ): Promise<CreateVoiceCommandOutput>;
+  createVoice(
+    args: CreateVoiceCommandInput,
+    cb: (err: any, data?: CreateVoiceCommandOutput) => void
+  ): void;
+  createVoice(
+    args: CreateVoiceCommandInput,
+    options: PollyRequestOptions,
+    cb: (err: any, data?: CreateVoiceCommandOutput) => void
+  ): void;
+
   /**
    * @see {@link DeleteLexiconCommand}
    */
@@ -99,6 +154,23 @@ export interface Polly {
     args: DeleteLexiconCommandInput,
     options: PollyRequestOptions,
     cb: (err: any, data?: DeleteLexiconCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteVoiceCommand}
+   */
+  deleteVoice(
+    args: DeleteVoiceCommandInput,
+    options?: PollyRequestOptions
+  ): Promise<DeleteVoiceCommandOutput>;
+  deleteVoice(
+    args: DeleteVoiceCommandInput,
+    cb: (err: any, data?: DeleteVoiceCommandOutput) => void
+  ): void;
+  deleteVoice(
+    args: DeleteVoiceCommandInput,
+    options: PollyRequestOptions,
+    cb: (err: any, data?: DeleteVoiceCommandOutput) => void
   ): void;
 
   /**
@@ -154,6 +226,23 @@ export interface Polly {
   ): void;
 
   /**
+   * @see {@link GetVoiceCommand}
+   */
+  getVoice(
+    args: GetVoiceCommandInput,
+    options?: PollyRequestOptions
+  ): Promise<GetVoiceCommandOutput>;
+  getVoice(
+    args: GetVoiceCommandInput,
+    cb: (err: any, data?: GetVoiceCommandOutput) => void
+  ): void;
+  getVoice(
+    args: GetVoiceCommandInput,
+    options: PollyRequestOptions,
+    cb: (err: any, data?: GetVoiceCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListLexiconsCommand}
    */
   listLexicons(): Promise<ListLexiconsCommandOutput>;
@@ -187,6 +276,23 @@ export interface Polly {
     args: ListSpeechSynthesisTasksCommandInput,
     options: PollyRequestOptions,
     cb: (err: any, data?: ListSpeechSynthesisTasksCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListTagsForResourceCommand}
+   */
+  listTagsForResource(
+    args: ListTagsForResourceCommandInput,
+    options?: PollyRequestOptions
+  ): Promise<ListTagsForResourceCommandOutput>;
+  listTagsForResource(
+    args: ListTagsForResourceCommandInput,
+    cb: (err: any, data?: ListTagsForResourceCommandOutput) => void
+  ): void;
+  listTagsForResource(
+    args: ListTagsForResourceCommandInput,
+    options: PollyRequestOptions,
+    cb: (err: any, data?: ListTagsForResourceCommandOutput) => void
   ): void;
 
   /**
@@ -258,6 +364,40 @@ export interface Polly {
   ): void;
 
   /**
+   * @see {@link TagResourceCommand}
+   */
+  tagResource(
+    args: TagResourceCommandInput,
+    options?: PollyRequestOptions
+  ): Promise<TagResourceCommandOutput>;
+  tagResource(
+    args: TagResourceCommandInput,
+    cb: (err: any, data?: TagResourceCommandOutput) => void
+  ): void;
+  tagResource(
+    args: TagResourceCommandInput,
+    options: PollyRequestOptions,
+    cb: (err: any, data?: TagResourceCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UntagResourceCommand}
+   */
+  untagResource(
+    args: UntagResourceCommandInput,
+    options?: PollyRequestOptions
+  ): Promise<UntagResourceCommandOutput>;
+  untagResource(
+    args: UntagResourceCommandInput,
+    cb: (err: any, data?: UntagResourceCommandOutput) => void
+  ): void;
+  untagResource(
+    args: UntagResourceCommandInput,
+    options: PollyRequestOptions,
+    cb: (err: any, data?: UntagResourceCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListSpeechSynthesisTasksCommand}
    * @param args - command input.
    * @param paginationConfig - optional pagination config.
@@ -267,6 +407,16 @@ export interface Polly {
     args?: ListSpeechSynthesisTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<ListSpeechSynthesisTasksCommandOutput>;
+
+  /**
+   * @see {@link GetVoiceCommand}
+   * @param args - command input.
+   * @param waiterConfig - `maxWaitTime` in seconds or waiter config object.
+   */
+  waitUntilVoiceActive(
+    args: GetVoiceCommandInput,
+    waiterConfig: number | Omit<WaiterConfiguration<Polly>, "client">
+  ): Promise<WaiterResult<GetVoiceCommandOutput>>;
 }
 
 /**
@@ -280,4 +430,4 @@ export interface Polly {
  * @public
  */
 export class Polly extends PollyClient implements Polly {}
-createAggregatedClient(commands, Polly, { paginators });
+createAggregatedClient(commands, Polly, { paginators, waiters });

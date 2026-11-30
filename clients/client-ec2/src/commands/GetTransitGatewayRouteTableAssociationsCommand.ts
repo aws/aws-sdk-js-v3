@@ -5,7 +5,7 @@ import { _ep0, _mw0, command } from "../commandBuilder";
 import type {
   GetTransitGatewayRouteTableAssociationsRequest,
   GetTransitGatewayRouteTableAssociationsResult,
-} from "../models/models_6";
+} from "../models/models_7";
 import { GetTransitGatewayRouteTableAssociations$ } from "../schemas/schemas_0";
 
 /**
@@ -56,7 +56,7 @@ export interface GetTransitGatewayRouteTableAssociationsCommandOutput extends Ge
  * //     { // TransitGatewayRouteTableAssociation
  * //       TransitGatewayAttachmentId: "STRING_VALUE",
  * //       ResourceId: "STRING_VALUE",
- * //       ResourceType: "vpc" || "vpn" || "vpn-concentrator" || "direct-connect-gateway" || "connect" || "peering" || "tgw-peering" || "network-function" || "client-vpn",
+ * //       ResourceType: "vpc" || "vpn" || "vpn-concentrator" || "direct-connect-gateway" || "connect" || "peering" || "tgw-peering" || "network-function" || "client-vpn" || "sse-connect",
  * //       State: "associating" || "associated" || "disassociating" || "disassociated",
  * //     },
  * //   ],

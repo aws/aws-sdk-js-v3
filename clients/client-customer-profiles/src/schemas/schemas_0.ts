@@ -48,6 +48,9 @@ const _BGCAFPE = "BatchGetCalculatedAttributeForProfileError";
 const _BGCAFPEL = "BatchGetCalculatedAttributeForProfileErrorList";
 const _BGCAFPR = "BatchGetCalculatedAttributeForProfileRequest";
 const _BGCAFPRa = "BatchGetCalculatedAttributeForProfileResponse";
+const _BGIFP = "BatchGetIntentForProfile";
+const _BGIFPR = "BatchGetIntentForProfileRequest";
+const _BGIFPRa = "BatchGetIntentForProfileResponse";
 const _BGP = "BatchGetProfile";
 const _BGPE = "BatchGetProfileError";
 const _BGPEL = "BatchGetProfileErrorList";
@@ -184,11 +187,16 @@ const _DETRe = "DeleteEventTriggerResponse";
 const _DF = "DataFormat";
 const _DFe = "DestinationField";
 const _DI = "DeleteIntegration";
+const _DID = "DeleteIntentDefinition";
+const _DIDR = "DeleteIntentDefinitionRequest";
+const _DIDRe = "DeleteIntentDefinitionResponse";
 const _DIR = "DeleteIntegrationRequest";
 const _DIRe = "DeleteIntegrationResponse";
 const _DL = "DimensionList";
 const _DLQU = "DeadLetterQueueUrl";
 const _DLo = "DomainList";
+const _DMPOC = "DefaultMaxProfileObjectCount";
+const _DMPOCEA = "DefaultMaxProfileObjectCountEffectiveAfter";
 const _DN = "DomainName";
 const _DNi = "DisplayName";
 const _DOTF = "DomainObjectTypeField";
@@ -339,6 +347,9 @@ const _GET = "GetEventTrigger";
 const _GETR = "GetEventTriggerRequest";
 const _GETRe = "GetEventTriggerResponse";
 const _GI = "GetIntegration";
+const _GID = "GetIntentDefinition";
+const _GIDR = "GetIntentDefinitionRequest";
+const _GIDRe = "GetIntentDefinitionResponse";
 const _GIR = "GetIntegrationRequest";
 const _GIRJ = "GetIdentityResolutionJob";
 const _GIRJR = "GetIdentityResolutionJobRequest";
@@ -411,23 +422,43 @@ const _GWSRe = "GetWorkflowStepsResponse";
 const _Gr = "Groups";
 const _Gro = "Group";
 const _HPN = "HomePhoneNumber";
-const _I = "Id";
+const _I = "Intents";
 const _IC = "IntegrationConfig";
+const _ICL = "IntentConfigList";
 const _ICn = "InferenceConfig";
 const _ICnc = "IncludedColumns";
-const _ID = "IsDefault";
+const _ICnt = "IntentConfig";
+const _ID = "IntentDomain";
+const _IDA = "IntentDefinitionArn";
 const _IDP = "IsDataPartial";
 const _IDR = "IncludeDeletedRecords";
+const _IDs = "IsDefault";
+const _IE = "IntentError";
+const _IEL = "IntentErrorList";
+const _IFC = "IntentFilterCondition";
+const _IFCn = "IntentFilterConditions";
+const _IFD = "IntentFilterDefinition";
+const _IFG = "IntentFilterGroup";
+const _IFGn = "IntentFilterGroups";
 const _IH = "IncludeHidden";
 const _IL = "ImageLink";
 const _ILn = "IntegrationList";
 const _IPC = "IncrementalPullConfig";
+const _IR = "IntentResult";
 const _IRJ = "IdentityResolutionJob";
 const _IRJL = "IdentityResolutionJobsList";
+const _IRL = "IntentResultList";
 const _ISE = "InternalServerException";
+const _IT = "IntentType";
+const _ITG = "IntentTypeGroup";
+const _ITGL = "IntentTypeGroupList";
+const _ITI = "IntentTypeInfo";
+const _ITIL = "IntentTypeInfoList";
 const _IU = "IsUnstructured";
+const _Id = "Id";
 const _In = "Include";
-const _Int = "Interval";
+const _Int = "Intent";
+const _Inte = "Interval";
 const _It = "Items";
 const _JET = "JobEndTime";
 const _JETo = "JobExpirationTime";
@@ -439,9 +470,9 @@ const _K = "Keys";
 const _KA = "KmsArn";
 const _KM = "KeyMap";
 const _KN = "KeyName";
-const _KV = "KeyValue";
+const _KV = "KeyValues";
 const _KVL = "KeyValuesList";
-const _KVe = "KeyValues";
+const _KVe = "KeyValue";
 const _L = "Link";
 const _LAI = "ListAccountIntegrations";
 const _LAIR = "ListAccountIntegrationsRequest";
@@ -480,6 +511,9 @@ const _LIRJ = "ListIdentityResolutionJobs";
 const _LIRJR = "ListIdentityResolutionJobsRequest";
 const _LIRJRi = "ListIdentityResolutionJobsResponse";
 const _LIRi = "ListIntegrationsResponse";
+const _LIT = "ListIntentTypes";
+const _LITR = "ListIntentTypesRequest";
+const _LITRi = "ListIntentTypesResponse";
 const _LIi = "ListIntegrations";
 const _LL = "LayoutList";
 const _LN = "LastName";
@@ -530,6 +564,7 @@ const _LRU = "LatestRecommenderUpdate";
 const _LSD = "ListSegmentDefinitions";
 const _LSDR = "ListSegmentDefinitionsRequest";
 const _LSDRi = "ListSegmentDefinitionsResponse";
+const _LSIC = "LastSearchIntentConfig";
 const _LSSE = "ListSegmentSubscriptionEvents";
 const _LSSER = "ListSegmentSubscriptionEventsRequest";
 const _LSSERi = "ListSegmentSubscriptionEventsResponse";
@@ -623,6 +658,9 @@ const _PF = "PromotionalFilters";
 const _PHR = "ProfileHistoryRecords";
 const _PHRr = "ProfileHistoryRecord";
 const _PI = "ProfileId";
+const _PID = "PutIntentDefinition";
+const _PIDR = "PutIntentDefinitionRequest";
+const _PIDRu = "PutIntentDefinitionResponse";
 const _PIR = "PutIntegrationRequest";
 const _PIRu = "PutIntegrationResponse";
 const _PITBM = "ProfileIdsToBeMerged";
@@ -647,6 +685,7 @@ const _PPOTR = "PutProfileObjectTypeRequest";
 const _PPOTRu = "PutProfileObjectTypeResponse";
 const _PQF = "ProfileQueryFailures";
 const _PQR = "ProfileQueryResult";
+const _PSC = "PriceSensitivityConfig";
 const _PSS = "PutSegmentSubscription";
 const _PSSR = "PutSegmentSubscriptionRequest";
 const _PSSRu = "PutSegmentSubscriptionResponse";
@@ -765,6 +804,7 @@ const _SNe = "ServiceNow";
 const _SNo = "SourceName";
 const _SO = "SourceObject";
 const _SOc = "ScheduleOffset";
+const _SOt = "StoreOnly";
 const _SP = "SourcePriority";
 const _SPR = "SearchProfilesRequest";
 const _SPRe = "SearchProfilesResponse";
@@ -812,6 +852,7 @@ const _Star = "Start";
 const _Stat = "Stats";
 const _Stati = "Statistics";
 const _Su = "Successful";
+const _Sum = "Summary";
 const _T = "Type";
 const _TC = "TriggerConfig";
 const _TE = "ThrottlingException";
@@ -839,6 +880,7 @@ const _Task = "Task";
 const _Th = "Threshold";
 const _Ti = "Time";
 const _Tim = "Timezone";
+const _Ty = "Types";
 const _U = "Uri";
 const _UA = "UpdatedAt";
 const _UAp = "UpdateAddress";
@@ -870,6 +912,7 @@ const _URRpd = "UpdateRecommenderResponse";
 const _URn = "UntagResource";
 const _URp = "UpdateRecommender";
 const _US = "UnhealthySince";
+const _UUPC = "UpgradeUpsellPropensityConfig";
 const _Un = "Unit";
 const _Unl = "Unlimited";
 const _Ur = "Url";
@@ -884,6 +927,7 @@ const _WL = "WorkflowList";
 const _WM = "WorkflowMetrics";
 const _WSI = "WorkflowStepItem";
 const _WSL = "WorkflowStepsList";
+const _WSSC = "WebSessionSummaryConfig";
 const _WT = "WorkflowType";
 const _Z = "Zendesk";
 const _ZSP = "ZendeskSourceProperties";
@@ -895,6 +939,7 @@ const _fBL = "foundByList";
 const _h = "http";
 const _hE = "httpError";
 const _hQ = "httpQuery";
+const _id = "intent-domain";
 const _ih = "include-hidden";
 const _jN = "jsonName";
 const _mr = "max-results";
@@ -1109,6 +1154,16 @@ export var BatchGetCalculatedAttributeForProfileResponse$: StaticStructureSchema
   [_Er, _CAV, _CO],
   [() => BatchGetCalculatedAttributeForProfileErrorList, () => CalculatedAttributeValueList, [() => ConditionOverrides$, 0]]
 ];
+export var BatchGetIntentForProfileRequest$: StaticStructureSchema = [3, n0, _BGIFPR,
+  0,
+  [_DN, _ID, _I, _KN, _KV],
+  [[0, 1], [0, 1], 64 | 0, 0, [() => KeyValues, 0]], 5
+];
+export var BatchGetIntentForProfileResponse$: StaticStructureSchema = [3, n0, _BGIFPRa,
+  0,
+  [_I, _Er],
+  [[() => IntentResultList, 0], () => IntentErrorList], 2
+];
 export var BatchGetProfileError$: StaticStructureSchema = [3, n0, _BGPE,
   0,
   [_Cod, _M, _PI],
@@ -1126,7 +1181,7 @@ export var BatchGetProfileResponse$: StaticStructureSchema = [3, n0, _BGPRa,
 ];
 export var BatchPutProfileObjectErrorItem$: StaticStructureSchema = [3, n0, _BPPOEI,
   0,
-  [_I, _Cod, _M],
+  [_Id, _Cod, _M],
   [0, 1, 0], 2
 ];
 export var BatchPutProfileObjectRequest$: StaticStructureSchema = [3, n0, _BPPOR,
@@ -1136,7 +1191,7 @@ export var BatchPutProfileObjectRequest$: StaticStructureSchema = [3, n0, _BPPOR
 ];
 export var BatchPutProfileObjectRequestItem$: StaticStructureSchema = [3, n0, _BPPORI,
   0,
-  [_I, _O],
+  [_Id, _O],
   [0, [() => stringifiedJson, 0]], 2
 ];
 export var BatchPutProfileObjectResponse$: StaticStructureSchema = [3, n0, _BPPORa,
@@ -1146,7 +1201,7 @@ export var BatchPutProfileObjectResponse$: StaticStructureSchema = [3, n0, _BPPO
 ];
 export var BatchPutProfileObjectResponseItem$: StaticStructureSchema = [3, n0, _BPPORIa,
   0,
-  [_I, _POUK],
+  [_Id, _POUK],
   [0, 0], 2
 ];
 export var CalculatedAttributeDimension$: StaticStructureSchema = [3, n0, _CAD,
@@ -1161,7 +1216,7 @@ export var CalculatedAttributeValue$: StaticStructureSchema = [3, n0, _CAVa,
 ];
 export var CatalogItem$: StaticStructureSchema = [3, n0, _CI,
   0,
-  [_I, _N, _Cod, _T, _Ca, _D, _AId, _IL, _L, _CA, _UA, _Pri, _At],
+  [_Id, _N, _Cod, _T, _Ca, _D, _AId, _IL, _L, _CA, _UA, _Pri, _At],
   [[() => sensitiveString1To255, 0], [() => sensitiveString1To255, 0], [() => sensitiveString1To255, 0], [() => sensitiveString1To255, 0], [() => sensitiveString1To255, 0], [() => sensitiveString1To255, 0], [() => sensitiveString1To1000, 0], [() => sensitiveString1To1000, 0], [() => sensitiveString1To1000, 0], 4, 4, [() => sensitiveString1To255, 0], [() => Attributes, 0]]
 ];
 export var ConditionOverrides$: StaticStructureSchema = [3, n0, _CO,
@@ -1191,7 +1246,7 @@ export var Consolidation$: StaticStructureSchema = [3, n0, _Con,
 ];
 export var ContactPreference$: StaticStructureSchema = [3, n0, _CP,
   0,
-  [_KN, _KV, _PI, _CT],
+  [_KN, _KVe, _PI, _CT],
   [0, 0, 0, 0]
 ];
 export var CreateCalculatedAttributeDefinitionRequest$: StaticStructureSchema = [3, n0, _CCADR,
@@ -1206,12 +1261,12 @@ export var CreateCalculatedAttributeDefinitionResponse$: StaticStructureSchema =
 ];
 export var CreateDomainLayoutRequest$: StaticStructureSchema = [3, n0, _CDLR,
   0,
-  [_DN, _LDN, _D, _DNi, _LT, _La, _ID, _Ta],
+  [_DN, _LDN, _D, _DNi, _LT, _La, _IDs, _Ta],
   [[0, 1], [0, 1], [() => sensitiveText, 0], 0, 0, [() => sensitiveString1To2000000, 0], 2, 128 | 0], 6
 ];
 export var CreateDomainLayoutResponse$: StaticStructureSchema = [3, n0, _CDLRr,
   0,
-  [_LDN, _D, _DNi, _LT, _La, _Ve, _CA, _ID, _Ta, _LUA],
+  [_LDN, _D, _DNi, _LT, _La, _Ve, _CA, _IDs, _Ta, _LUA],
   [0, [() => sensitiveText, 0], 0, 0, [() => sensitiveString1To2000000, 0], 0, 4, 2, 128 | 0, 4], 7
 ];
 export var CreateDomainRequest$: StaticStructureSchema = [3, n0, _CDR,
@@ -1236,13 +1291,13 @@ export var CreateEventStreamResponse$: StaticStructureSchema = [3, n0, _CESRr,
 ];
 export var CreateEventTriggerRequest$: StaticStructureSchema = [3, n0, _CETR,
   0,
-  [_DN, _ETN, _OTN, _ETC, _D, _SF, _ETL, _Ta],
-  [[0, 1], [0, 1], 0, [() => EventTriggerConditions, 0], [() => sensitiveText, 0], 0, () => EventTriggerLimits$, 128 | 0], 4
+  [_DN, _ETN, _OTN, _ETC, _D, _SF, _IFD, _ETL, _Ta],
+  [[0, 1], [0, 1], 0, [() => EventTriggerConditions, 0], [() => sensitiveText, 0], 0, () => IntentFilterDefinition$, () => EventTriggerLimits$, 128 | 0], 4
 ];
 export var CreateEventTriggerResponse$: StaticStructureSchema = [3, n0, _CETRr,
   0,
-  [_ETN, _OTN, _D, _ETC, _SF, _ETL, _CA, _LUA, _Ta],
-  [0, 0, [() => sensitiveText, 0], [() => EventTriggerConditions, 0], 0, () => EventTriggerLimits$, 4, 4, 128 | 0]
+  [_ETN, _OTN, _D, _ETC, _SF, _IFD, _ETL, _CA, _LUA, _Ta],
+  [0, 0, [() => sensitiveText, 0], [() => EventTriggerConditions, 0], 0, () => IntentFilterDefinition$, () => EventTriggerLimits$, 4, 4, 128 | 0]
 ];
 export var CreateIntegrationWorkflowRequest$: StaticStructureSchema = [3, n0, _CIWR,
   0,
@@ -1418,6 +1473,16 @@ export var DeleteIntegrationResponse$: StaticStructureSchema = [3, n0, _DIRe,
   0,
   [_M],
   [0], 1
+];
+export var DeleteIntentDefinitionRequest$: StaticStructureSchema = [3, n0, _DIDR,
+  0,
+  [_DN, _ID],
+  [[0, 1], [0, 1]], 2
+];
+export var DeleteIntentDefinitionResponse$: StaticStructureSchema = [3, n0, _DIDRe,
+  0,
+  [],
+  []
 ];
 export var DeleteProfileKeyRequest$: StaticStructureSchema = [3, n0, _DPKR,
   0,
@@ -1706,7 +1771,7 @@ export var GetDomainLayoutRequest$: StaticStructureSchema = [3, n0, _GDLR,
 ];
 export var GetDomainLayoutResponse$: StaticStructureSchema = [3, n0, _GDLRe,
   0,
-  [_LDN, _D, _DNi, _LT, _La, _Ve, _CA, _LUA, _ID, _Ta],
+  [_LDN, _D, _DNi, _LT, _La, _Ve, _CA, _LUA, _IDs, _Ta],
   [0, [() => sensitiveText, 0], 0, 0, [() => sensitiveString1To2000000, 0], 0, 4, 4, 2, 128 | 0], 8
 ];
 export var GetDomainObjectTypeRequest$: StaticStructureSchema = [3, n0, _GDOTR,
@@ -1746,8 +1811,8 @@ export var GetEventTriggerRequest$: StaticStructureSchema = [3, n0, _GETR,
 ];
 export var GetEventTriggerResponse$: StaticStructureSchema = [3, n0, _GETRe,
   0,
-  [_ETN, _OTN, _D, _ETC, _SF, _ETL, _CA, _LUA, _Ta],
-  [0, 0, [() => sensitiveText, 0], [() => EventTriggerConditions, 0], 0, () => EventTriggerLimits$, 4, 4, 128 | 0]
+  [_ETN, _OTN, _D, _ETC, _SF, _IFD, _ETL, _CA, _LUA, _Ta],
+  [0, 0, [() => sensitiveText, 0], [() => EventTriggerConditions, 0], 0, () => IntentFilterDefinition$, () => EventTriggerLimits$, 4, 4, 128 | 0]
 ];
 export var GetIdentityResolutionJobRequest$: StaticStructureSchema = [3, n0, _GIRJR,
   0,
@@ -1768,6 +1833,16 @@ export var GetIntegrationResponse$: StaticStructureSchema = [3, n0, _GIRe,
   0,
   [_DN, _U, _CA, _LUA, _OTN, _Ta, _OTNb, _WI, _IU, _RA, _ETNv, _Sc],
   [0, 0, 4, 4, 0, 128 | 0, 128 | 0, 0, 2, 0, 64 | 0, 0], 4
+];
+export var GetIntentDefinitionRequest$: StaticStructureSchema = [3, n0, _GIDR,
+  0,
+  [_DN, _ID],
+  [[0, 1], [0, 1]], 2
+];
+export var GetIntentDefinitionResponse$: StaticStructureSchema = [3, n0, _GIDRe,
+  0,
+  [_DN, _ID, _I, _CA, _LUA],
+  [0, 0, () => IntentConfigList, 4, 4], 5
 ];
 export var GetMatchesRequest$: StaticStructureSchema = [3, n0, _GMR,
   0,
@@ -1801,12 +1876,12 @@ export var GetObjectTypeAttributeStatisticsStats$: StaticStructureSchema = [3, n
 ];
 export var GetProfileHistoryRecordRequest$: StaticStructureSchema = [3, n0, _GPHRR,
   0,
-  [_DN, _PI, _I],
+  [_DN, _PI, _Id],
   [[0, 1], [0, 1], [0, 1]], 3
 ];
 export var GetProfileHistoryRecordResponse$: StaticStructureSchema = [3, n0, _GPHRRe,
   0,
-  [_I, _OTN, _CA, _AT, _LUA, _POUK, _Cont, _PB],
+  [_Id, _OTN, _CA, _AT, _LUA, _POUK, _Cont, _PB],
   [0, 0, 4, 0, 4, 0, [() => stringifiedJson, 0], 0], 4
 ];
 export var GetProfileObjectTypeRequest$: StaticStructureSchema = [3, n0, _GPOTR,
@@ -1826,8 +1901,8 @@ export var GetProfileObjectTypeTemplateRequest$: StaticStructureSchema = [3, n0,
 ];
 export var GetProfileObjectTypeTemplateResponse$: StaticStructureSchema = [3, n0, _GPOTTRe,
   0,
-  [_TI, _SNo, _SO, _APC, _SLUTF, _Fie, _K],
-  [0, 0, 0, 2, 0, [() => FieldMap, 0], [() => KeyMap, 0]]
+  [_TI, _SNo, _SO, _DMPOC, _DMPOCEA, _SOt, _APC, _SLUTF, _Fie, _K],
+  [0, 0, 0, 1, 4, 2, 2, 0, [() => FieldMap, 0], [() => KeyMap, 0]]
 ];
 export var GetProfileRecommendationsRequest$: StaticStructureSchema = [3, n0, _GPRR,
   0,
@@ -2004,6 +2079,46 @@ export var IntegrationConfig$: StaticStructureSchema = [3, n0, _IC,
   [_AI],
   [[() => AppflowIntegration$, 0]]
 ];
+export var Intent$: StaticStructureSchema = [3, n0, _Int,
+  0,
+  [_ID, _T],
+  [0, 0], 2
+];
+export var IntentError$: StaticStructureSchema = [3, n0, _IE,
+  0,
+  [_IT, _Cod, _M],
+  [0, 0, 0], 2
+];
+export var IntentFilterCondition$: StaticStructureSchema = [3, n0, _IFC,
+  0,
+  [_Int, _COom, _V],
+  [() => Intent$, 0, 64 | 0], 3
+];
+export var IntentFilterDefinition$: StaticStructureSchema = [3, n0, _IFD,
+  0,
+  [_Gr, _LO],
+  [() => IntentFilterGroups, 0], 2
+];
+export var IntentFilterGroup$: StaticStructureSchema = [3, n0, _IFG,
+  0,
+  [_Cond, _LO],
+  [() => IntentFilterConditions, 0], 2
+];
+export var IntentResult$: StaticStructureSchema = [3, n0, _IR,
+  0,
+  [_IT, _Sum, _Va],
+  [0, [() => sensitiveString1To4000, 0], [() => sensitiveString1To255, 0]], 1
+];
+export var IntentTypeGroup$: StaticStructureSchema = [3, n0, _ITG,
+  0,
+  [_ID, _Ty],
+  [0, () => IntentTypeInfoList], 2
+];
+export var IntentTypeInfo$: StaticStructureSchema = [3, n0, _ITI,
+  0,
+  [_IT, _D],
+  [0, 0], 2
+];
 export var JobSchedule$: StaticStructureSchema = [3, n0, _JSo,
   0,
   [_DOTW, _Ti],
@@ -2014,9 +2129,14 @@ export var JobStats$: StaticStructureSchema = [3, n0, _JS,
   [_NOPR, _NOMF, _NOMD],
   [1, 1, 1]
 ];
+export var LastSearchIntentConfig$: StaticStructureSchema = [3, n0, _LSIC,
+  0,
+  [_En],
+  [2], 1
+];
 export var LayoutItem$: StaticStructureSchema = [3, n0, _LI,
   0,
-  [_LDN, _D, _DNi, _LT, _CA, _LUA, _ID, _Ta],
+  [_LDN, _D, _DNi, _LT, _CA, _LUA, _IDs, _Ta],
   [0, [() => sensitiveText, 0], 0, 0, 4, 4, 2, 128 | 0], 6
 ];
 export var ListAccountIntegrationsRequest$: StaticStructureSchema = [3, n0, _LAIR,
@@ -2138,6 +2258,16 @@ export var ListIntegrationsResponse$: StaticStructureSchema = [3, n0, _LIRi,
   0,
   [_It, _NT],
   [() => IntegrationList, 0]
+];
+export var ListIntentTypesRequest$: StaticStructureSchema = [3, n0, _LITR,
+  0,
+  [_ID, _MR, _NT],
+  [[0, { [_hQ]: _id }], [1, { [_hQ]: _mr }], [0, { [_hQ]: _nt }]]
+];
+export var ListIntentTypesResponse$: StaticStructureSchema = [3, n0, _LITRi,
+  0,
+  [_It, _NT],
+  [() => IntentTypeGroupList, 0], 1
 ];
 export var ListObjectTypeAttributeItem$: StaticStructureSchema = [3, n0, _LOTAI,
   0,
@@ -2394,6 +2524,11 @@ export var Period$: StaticStructureSchema = [3, n0, _Peri,
   [_Un, _Va, _MIPP, _Unl],
   [0, 1, 1, 2], 2
 ];
+export var PriceSensitivityConfig$: StaticStructureSchema = [3, n0, _PSC,
+  0,
+  [_En],
+  [2], 1
+];
 export var Profile$: StaticStructureSchema = [3, n0, _Pro,
   0,
   [_PI, _AN, _AId, _PT, _BN, _FNi, _MN, _LN, _BD, _G, _PN, _MPN, _HPN, _BPN, _EA, _PEA, _BEA, _A, _SA, _MA, _BA, _At, _FBI, _PTS, _GS, _PTr, _EP],
@@ -2421,7 +2556,7 @@ export var ProfileDimension$: StaticStructureSchema = [3, n0, _PD,
 ];
 export var ProfileHistoryRecord$: StaticStructureSchema = [3, n0, _PHRr,
   0,
-  [_I, _OTN, _CA, _AT, _LUA, _POUK, _PB],
+  [_Id, _OTN, _CA, _AT, _LUA, _POUK, _PB],
   [0, 0, 4, 0, 4, 0, 0], 4
 ];
 export var ProfileQueryFailures$: StaticStructureSchema = [3, n0, _PQF,
@@ -2458,6 +2593,16 @@ export var PutIntegrationResponse$: StaticStructureSchema = [3, n0, _PIRu,
   0,
   [_DN, _U, _CA, _LUA, _OTN, _Ta, _OTNb, _WI, _IU, _RA, _ETNv, _Sc],
   [0, 0, 4, 4, 0, 128 | 0, 128 | 0, 0, 2, 0, 64 | 0, 0], 4
+];
+export var PutIntentDefinitionRequest$: StaticStructureSchema = [3, n0, _PIDR,
+  0,
+  [_DN, _ID, _I, _Ta],
+  [[0, 1], [0, 1], () => IntentConfigList, 128 | 0], 3
+];
+export var PutIntentDefinitionResponse$: StaticStructureSchema = [3, n0, _PIDRu,
+  0,
+  [_DN, _ID, _IDA, _I, _CA, _LUA, _Ta],
+  [0, 0, 0, () => IntentConfigList, 4, 4, 128 | 0], 6
 ];
 export var PutProfileObjectRequest$: StaticStructureSchema = [3, n0, _PPOR,
   0,
@@ -2606,8 +2751,8 @@ export var SalesforceSourceProperties$: StaticStructureSchema = [3, n0, _SSPa,
 ];
 export var ScheduleConfiguration$: StaticStructureSchema = [3, n0, _SCc,
   0,
-  [_Int, _Un],
-  [[1, { [_jN]: _Int }], [0, { [_jN]: _Un }]], 1
+  [_Inte, _Un],
+  [[1, { [_jN]: _Inte }], [0, { [_jN]: _Un }]], 1
 ];
 export var ScheduledExecutions$: StaticStructureSchema = [3, n0, _SEc,
   0,
@@ -2631,7 +2776,7 @@ export var SearchProfilesResponse$: StaticStructureSchema = [3, n0, _SPRe,
 ];
 export var SearchRecommendationsRequest$: StaticStructureSchema = [3, n0, _SRR,
   0,
-  [_DN, _KN, _KVe, _Recomm, _CIa, _Conte, _Div, _Met, _MRax],
+  [_DN, _KN, _KV, _Recomm, _CIa, _Conte, _Div, _Met, _MRax],
   [[0, 1], 0, [() => KeyValuesList, 0], [() => Recommender$, 0], 64 | 0, [() => RecommenderContext, 0], () => RecommendationDiversityConfig$, () => RecommendationMetadata$, 1], 4
 ];
 export var SearchRecommendationsResponse$: StaticStructureSchema = [3, n0, _SRRe,
@@ -2791,12 +2936,12 @@ export var UpdateCalculatedAttributeDefinitionResponse$: StaticStructureSchema =
 ];
 export var UpdateDomainLayoutRequest$: StaticStructureSchema = [3, n0, _UDLR,
   0,
-  [_DN, _LDN, _D, _DNi, _ID, _LT, _La],
+  [_DN, _LDN, _D, _DNi, _IDs, _LT, _La],
   [[0, 1], [0, 1], [() => sensitiveText, 0], 0, 2, 0, [() => sensitiveString1To2000000, 0]], 2
 ];
 export var UpdateDomainLayoutResponse$: StaticStructureSchema = [3, n0, _UDLRp,
   0,
-  [_LDN, _D, _DNi, _ID, _LT, _La, _Ve, _CA, _LUA, _Ta],
+  [_LDN, _D, _DNi, _IDs, _LT, _La, _Ve, _CA, _LUA, _Ta],
   [0, [() => sensitiveText, 0], 0, 2, 0, [() => sensitiveString1To2000000, 0], 0, 4, 4, 128 | 0]
 ];
 export var UpdateDomainRequest$: StaticStructureSchema = [3, n0, _UDR,
@@ -2811,13 +2956,13 @@ export var UpdateDomainResponse$: StaticStructureSchema = [3, n0, _UDRp,
 ];
 export var UpdateEventTriggerRequest$: StaticStructureSchema = [3, n0, _UETR,
   0,
-  [_DN, _ETN, _OTN, _D, _ETC, _SF, _ETL],
-  [[0, 1], [0, 1], 0, [() => sensitiveText, 0], [() => EventTriggerConditions, 0], 0, () => EventTriggerLimits$], 2
+  [_DN, _ETN, _OTN, _D, _ETC, _SF, _IFD, _ETL],
+  [[0, 1], [0, 1], 0, [() => sensitiveText, 0], [() => EventTriggerConditions, 0], 0, () => IntentFilterDefinition$, () => EventTriggerLimits$], 2
 ];
 export var UpdateEventTriggerResponse$: StaticStructureSchema = [3, n0, _UETRp,
   0,
-  [_ETN, _OTN, _D, _ETC, _SF, _ETL, _CA, _LUA, _Ta],
-  [0, 0, [() => sensitiveText, 0], [() => EventTriggerConditions, 0], 0, () => EventTriggerLimits$, 4, 4, 128 | 0]
+  [_ETN, _OTN, _D, _ETC, _SF, _IFD, _ETL, _CA, _LUA, _Ta],
+  [0, 0, [() => sensitiveText, 0], [() => EventTriggerConditions, 0], 0, () => IntentFilterDefinition$, () => EventTriggerLimits$, 4, 4, 128 | 0]
 ];
 export var UpdateProfileRequest$: StaticStructureSchema = [3, n0, _UPR,
   0,
@@ -2839,6 +2984,11 @@ export var UpdateRecommenderResponse$: StaticStructureSchema = [3, n0, _URRpd,
   [_RN],
   [0], 1
 ];
+export var UpgradeUpsellPropensityConfig$: StaticStructureSchema = [3, n0, _UUPC,
+  0,
+  [_En],
+  [2], 1
+];
 export var UploadJobItem$: StaticStructureSchema = [3, n0, _UJI,
   0,
   [_JI, _DNi, _Sta, _SR, _CA, _CAo, _DE],
@@ -2848,6 +2998,11 @@ export var ValueRange$: StaticStructureSchema = [3, n0, _VR,
   0,
   [_Star, _End],
   [1, 1], 2
+];
+export var WebSessionSummaryConfig$: StaticStructureSchema = [3, n0, _WSSC,
+  0,
+  [_En],
+  [2], 1
 ];
 export var WorkflowAttributes$: StaticStructureSchema = [3, n0, _WA,
   0,
@@ -2976,6 +3131,33 @@ var IdentityResolutionJobsList: StaticListSchema = [1, n0, _IRJL,
 ];
 var IntegrationList: StaticListSchema = [1, n0, _ILn,
   0, () => ListIntegrationItem$
+];
+var IntentConfigList: StaticListSchema = [1, n0, _ICL,
+  0, () => IntentConfig$
+];
+var IntentErrorList: StaticListSchema = [1, n0, _IEL,
+  0, () => IntentError$
+];
+var IntentFilterConditions: StaticListSchema = [1, n0, _IFCn,
+  0, () => IntentFilterCondition$
+];
+var IntentFilterGroups: StaticListSchema = [1, n0, _IFGn,
+  0, () => IntentFilterGroup$
+];
+var IntentFilterValues = 64 | 0;
+var IntentResultList: StaticListSchema = [1, n0, _IRL,
+  0, [() => IntentResult$,
+    0]
+];
+var IntentTypeGroupList: StaticListSchema = [1, n0, _ITGL,
+  0, () => IntentTypeGroup$
+];
+var IntentTypeInfoList: StaticListSchema = [1, n0, _ITIL,
+  0, () => IntentTypeInfo$
+];
+var IntentTypeList = 64 | 0;
+var KeyValues: StaticListSchema = [1, n0, _KV,
+  8, 0
 ];
 var KeyValuesList: StaticListSchema = [1, n0, _KVL,
   8, 0
@@ -3176,6 +3358,11 @@ export var Dimension$: StaticUnionSchema = [4, n0, _Dim,
   [_PA, _CAal],
   [[() => ProfileAttributes$, { [_jN]: _PA }], [() => CalculatedCustomAttributes, { [_jN]: _CAal }]]
 ];
+export var IntentConfig$: StaticUnionSchema = [4, n0, _ICnt,
+  0,
+  [_PSC, _WSSC, _UUPC, _LSIC],
+  [() => PriceSensitivityConfig$, () => WebSessionSummaryConfig$, () => UpgradeUpsellPropensityConfig$, () => LastSearchIntentConfig$]
+];
 export var AddProfileKey$: StaticOperationSchema = [9, n0, _APK,
   { [_h]: ["POST", "/domains/{DomainName}/profiles/keys", 200] }, () => AddProfileKeyRequest$, () => AddProfileKeyResponse$
 ];
@@ -3184,6 +3371,9 @@ export var AssociateStreamForSegments$: StaticOperationSchema = [9, n0, _ASFS,
 ];
 export var BatchGetCalculatedAttributeForProfile$: StaticOperationSchema = [9, n0, _BGCAFP,
   { [_h]: ["POST", "/domains/{DomainName}/calculated-attributes/{CalculatedAttributeName}/batch-get-for-profiles", 200] }, () => BatchGetCalculatedAttributeForProfileRequest$, () => BatchGetCalculatedAttributeForProfileResponse$
+];
+export var BatchGetIntentForProfile$: StaticOperationSchema = [9, n0, _BGIFP,
+  { [_h]: ["POST", "/domains/{DomainName}/intents/{IntentDomain}/batch-get-for-profile", 200] }, () => BatchGetIntentForProfileRequest$, () => BatchGetIntentForProfileResponse$
 ];
 export var BatchGetProfile$: StaticOperationSchema = [9, n0, _BGP,
   { [_h]: ["POST", "/domains/{DomainName}/batch-get-profiles", 200] }, () => BatchGetProfileRequest$, () => BatchGetProfileResponse$
@@ -3254,6 +3444,9 @@ export var DeleteEventTrigger$: StaticOperationSchema = [9, n0, _DET,
 export var DeleteIntegration$: StaticOperationSchema = [9, n0, _DI,
   { [_h]: ["POST", "/domains/{DomainName}/integrations/delete", 200] }, () => DeleteIntegrationRequest$, () => DeleteIntegrationResponse$
 ];
+export var DeleteIntentDefinition$: StaticOperationSchema = [9, n0, _DID,
+  { [_h]: ["DELETE", "/domains/{DomainName}/intents/{IntentDomain}", 200] }, () => DeleteIntentDefinitionRequest$, () => DeleteIntentDefinitionResponse$
+];
 export var DeleteProfile$: StaticOperationSchema = [9, n0, _DP,
   { [_h]: ["POST", "/domains/{DomainName}/profiles/delete", 200] }, () => DeleteProfileRequest$, () => DeleteProfileResponse$
 ];
@@ -3319,6 +3512,9 @@ export var GetIdentityResolutionJob$: StaticOperationSchema = [9, n0, _GIRJ,
 ];
 export var GetIntegration$: StaticOperationSchema = [9, n0, _GI,
   { [_h]: ["POST", "/domains/{DomainName}/integrations", 200] }, () => GetIntegrationRequest$, () => GetIntegrationResponse$
+];
+export var GetIntentDefinition$: StaticOperationSchema = [9, n0, _GID,
+  { [_h]: ["GET", "/domains/{DomainName}/intents/{IntentDomain}", 200] }, () => GetIntentDefinitionRequest$, () => GetIntentDefinitionResponse$
 ];
 export var GetMatches$: StaticOperationSchema = [9, n0, _GM,
   { [_h]: ["GET", "/domains/{DomainName}/matches", 200] }, () => GetMatchesRequest$, () => GetMatchesResponse$
@@ -3410,6 +3606,9 @@ export var ListIdentityResolutionJobs$: StaticOperationSchema = [9, n0, _LIRJ,
 export var ListIntegrations$: StaticOperationSchema = [9, n0, _LIi,
   { [_h]: ["GET", "/domains/{DomainName}/integrations", 200] }, () => ListIntegrationsRequest$, () => ListIntegrationsResponse$
 ];
+export var ListIntentTypes$: StaticOperationSchema = [9, n0, _LIT,
+  { [_h]: ["GET", "/intent-types", 200] }, () => ListIntentTypesRequest$, () => ListIntentTypesResponse$
+];
 export var ListObjectTypeAttributes$: StaticOperationSchema = [9, n0, _LOTA,
   { [_h]: ["GET", "/domains/{DomainName}/object-types/{ObjectTypeName}/attributes", 200] }, () => ListObjectTypeAttributesRequest$, () => ListObjectTypeAttributesResponse$
 ];
@@ -3469,6 +3668,9 @@ export var PutDomainObjectType$: StaticOperationSchema = [9, n0, _PDOT,
 ];
 export var PutIntegration$: StaticOperationSchema = [9, n0, _PIu,
   { [_h]: ["PUT", "/domains/{DomainName}/integrations", 200] }, () => PutIntegrationRequest$, () => PutIntegrationResponse$
+];
+export var PutIntentDefinition$: StaticOperationSchema = [9, n0, _PID,
+  { [_h]: ["PUT", "/domains/{DomainName}/intents/{IntentDomain}", 200] }, () => PutIntentDefinitionRequest$, () => PutIntentDefinitionResponse$
 ];
 export var PutProfileObject$: StaticOperationSchema = [9, n0, _PPO,
   { [_h]: ["PUT", "/domains/{DomainName}/profiles/objects", 200] }, () => PutProfileObjectRequest$, () => PutProfileObjectResponse$

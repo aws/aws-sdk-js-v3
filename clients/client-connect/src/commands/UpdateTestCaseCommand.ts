@@ -42,12 +42,43 @@ export interface UpdateTestCaseCommandOutput extends UpdateTestCaseResponse, __M
  *       SourcePhoneNumber: "STRING_VALUE",
  *       DestinationPhoneNumber: "STRING_VALUE",
  *       FlowId: "STRING_VALUE",
+ *       TranscriptionLanguageCodes: [ // TranscriptionLanguageCodeList
+ *         "STRING_VALUE",
+ *       ],
  *     },
  *     ChatEntryPointParameters: { // ChatEntryPointParameters
  *       FlowId: "STRING_VALUE",
  *     },
  *   },
  *   InitializationData: "STRING_VALUE",
+ *   SyntheticCustomerConfiguration: { // SyntheticCustomerConfiguration
+ *     Enabled: true || false, // required
+ *     Persona: { // SyntheticCustomerPersona
+ *       Name: "STRING_VALUE",
+ *       CommunicationStyle: "STANDARD" || "VERBOSE" || "CONCISE" || "TERSE",
+ *       Language: "STRING_VALUE",
+ *       Voice: "STRING_VALUE",
+ *       VoiceEngine: "STANDARD" || "NEURAL" || "GENERATIVE",
+ *       DomainKnowledge: "STRING_VALUE",
+ *       EmotionalState: "NEUTRAL" || "FRUSTRATED" || "ANGRY" || "ANXIOUS" || "HAPPY" || "CONFUSED",
+ *       Cooperativeness: "NEUTRAL" || "COOPERATIVE" || "UNCOOPERATIVE",
+ *     },
+ *     Scenario: { // SyntheticCustomerScenario
+ *       Name: "STRING_VALUE",
+ *       Goal: "STRING_VALUE",
+ *       ExpectedOutcome: "STRING_VALUE",
+ *       InitialQuery: "STRING_VALUE",
+ *       StopConditions: { // ScenarioStopConditions
+ *         MaxTurns: Number("int"),
+ *       },
+ *       KnownInputs: [ // ScenarioKnownInputsList
+ *         { // ScenarioKnownInput
+ *           InputName: "STRING_VALUE", // required
+ *           InputValue: "STRING_VALUE", // required
+ *         },
+ *       ],
+ *     },
+ *   },
  *   Name: "STRING_VALUE",
  *   Description: "STRING_VALUE",
  *   Status: "PUBLISHED" || "SAVED",

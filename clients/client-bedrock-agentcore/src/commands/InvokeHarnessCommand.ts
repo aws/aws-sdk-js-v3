@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { InvokeHarnessRequest, InvokeHarnessResponse } from "../models/models_0";
+import type { InvokeHarnessRequest, InvokeHarnessResponse } from "../models/models_1";
 import { InvokeHarness$ } from "../schemas/schemas_0";
 
 /**
@@ -128,6 +128,13 @@ export interface InvokeHarnessCommandOutput extends InvokeHarnessResponse, __Met
  *           url: "STRING_VALUE", // required
  *           headers: { // HttpHeadersMap
  *             "<keys>": "STRING_VALUE",
+ *           },
+ *           outboundAuth: { // HarnessRemoteMcpOutboundAuth Union: only one key present
+ *             awsIam: { // IamCredentialProvider
+ *               service: "STRING_VALUE", // required
+ *               region: "STRING_VALUE",
+ *             },
+ *             none: {},
  *           },
  *         },
  *         agentCoreBrowser: { // HarnessAgentCoreBrowserConfig

@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { GetIpamDiscoveredRoutesRequest, GetIpamDiscoveredRoutesResult } from "../models/models_6";
+import type { GetIpamDiscoveredRoutesRequest, GetIpamDiscoveredRoutesResult } from "../models/models_7";
 import { GetIpamDiscoveredRoutes$ } from "../schemas/schemas_0";
 
 /**

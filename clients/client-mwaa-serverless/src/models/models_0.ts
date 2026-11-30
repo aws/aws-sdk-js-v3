@@ -4,11 +4,77 @@ import type { DocumentType as __DocumentType } from "@smithy/types";
 import type {
   EncryptionType,
   EngineVersion,
+  IdentityContextStatusValue,
+  OnBehalfOfIdentity,
   RunType,
   TaskInstanceStatus,
   WorkflowRunStatus,
   WorkflowStatus,
 } from "./enums";
+
+/**
+ * @public
+ */
+export interface CreateAirflowUiUrlRequest {
+  /**
+   * <p>Specifies the number of seconds that the launch URL stays valid. This value limits only the time to open the URL, not the length of the UI session. The default is 300.</p>
+   * @public
+   */
+  ExpiresInSeconds?: number | undefined;
+
+  /**
+   * <p>Specifies the number of seconds that the UI session lasts, starting from when you call this operation. The default is 43200 (12 hours).</p>
+   * @public
+   */
+  SessionDurationInSeconds?: number | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateAirflowUiUrlResponse {
+  /**
+   * <p>The launch URL that opens the Airflow UI. Open it in a browser before <code>UrlExpiresAt</code>. The UI session uses the permissions of the identity that called this operation.</p>
+   * @public
+   */
+  AuthorizedUrl: string | undefined;
+
+  /**
+   * <p>The URL starts a UI session that has this identifier.</p>
+   * @public
+   */
+  SessionId: string | undefined;
+
+  /**
+   * <p>The launch URL stops being valid at this time. The value is in ISO 8601 date-time format.</p>
+   * @public
+   */
+  UrlExpiresAt: Date | undefined;
+
+  /**
+   * <p>The UI session ends at this time. The value is in ISO 8601 date-time format. After this time, create a new URL to open the UI again.</p>
+   * @public
+   */
+  SessionExpiresAt: Date | undefined;
+}
+
+/**
+ * <p>Contains information about a field that failed validation, including the field name and a descriptive error message.</p>
+ * @public
+ */
+export interface ValidationExceptionField {
+  /**
+   * <p>The name of the field that failed validation.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>A message that describes why the field failed validation.</p>
+   * @public
+   */
+  Message: string | undefined;
+}
 
 /**
  * @public
@@ -30,24 +96,6 @@ export interface ListTagsForResourceResponse {
    * @public
    */
   Tags?: Record<string, string> | undefined;
-}
-
-/**
- * <p>Contains information about a field that failed validation, including the field name and a descriptive error message.</p>
- * @public
- */
-export interface ValidationExceptionField {
-  /**
-   * <p>The name of the field that failed validation.</p>
-   * @public
-   */
-  Name: string | undefined;
-
-  /**
-   * <p>A message that describes why the field failed validation.</p>
-   * @public
-   */
-  Message: string | undefined;
 }
 
 /**
@@ -324,7 +372,7 @@ export interface S3Location {
   ObjectKey: string | undefined;
 
   /**
-   * <p>The version ID of the object in Amazon S3. If not specified, the latest version is used.</p>
+   * <p>Specifies the version ID of the object in Amazon S3. If you don't specify a version, we use the latest version.</p>
    * @public
    */
   VersionId?: string | undefined;
@@ -387,7 +435,7 @@ export interface DefinitionS3Location {
   ObjectKey: string | undefined;
 
   /**
-   * <p>Optional. The version ID of the workflow definition file in Amazon S3. If not specified, the latest version is used.</p>
+   * <p>Optional. The version ID of the workflow definition file in Amazon S3. If you don't specify a version, we use the latest version.</p>
    * @public
    */
   VersionId?: string | undefined;
@@ -409,6 +457,18 @@ export interface EncryptionConfiguration {
    * @public
    */
   KmsKeyId?: string | undefined;
+}
+
+/**
+ * <p>Contains the environment variables that tasks in a workflow use during execution.</p>
+ * @public
+ */
+export interface Environment {
+  /**
+   * <p>A map of environment variable names to values. Your workflow tasks use these variables while they run. You can specify up to 50 environment variables. Each name must be between 1 and 128 characters, start with a letter, and contain only letters, numbers, and underscores. Each value can be up to 255 characters.</p> <p>Names that start with <code>AWS_</code> or <code>AIRFLOW__</code> are reserved. You can use the following Apache Airflow secrets backend settings, which are exceptions:</p> <ul> <li> <p> <code>AIRFLOW__WORKERS__SECRETS_BACKEND</code> – The secrets backend class that workers use.</p> </li> <li> <p> <code>AIRFLOW__WORKERS__SECRETS_BACKEND_KWARGS</code> – The keyword arguments for the secrets backend, as a JSON string.</p> </li> <li> <p> <code>AIRFLOW__WORKERS__SECRETS_BACKEND_KWARG__*</code> – Names with this prefix, for additional secrets backend configuration.</p> </li> </ul> <p>If you set <code>EncryptionConfiguration</code> to use a customer managed AWS KMS key, we encrypt the environment variables with that key. Otherwise, we store them with default encryption at rest.</p>
+   * @public
+   */
+  Variables?: Record<string, string> | undefined;
 }
 
 /**
@@ -506,6 +566,12 @@ export interface CreateWorkflowRequest {
   NetworkConfiguration?: NetworkConfiguration | undefined;
 
   /**
+   * <p>The environment variables to set for tasks in the workflow. If you don't specify this parameter, the workflow has no environment variables.</p>
+   * @public
+   */
+  Environment?: Environment | undefined;
+
+  /**
    * <p>A map of tags to assign to the workflow resource. Tags are key-value pairs that are used for resource organization and cost allocation.</p>
    * @public
    */
@@ -516,6 +582,12 @@ export interface CreateWorkflowRequest {
    * @public
    */
   TriggerMode?: string | undefined;
+
+  /**
+   * <p>Specifies whether scheduled runs of the workflow carry your identity context in addition to the execution role. Identity context is information about your user identity that Amazon Web Services propagates with your credentials, for example when you sign in through IAM Identity Center. Specify one of the following values:</p> <ul> <li> <p> <code>EXECUTION_ROLE</code> – If you specify this value, scheduled runs use only the execution role that you specify in <code>RoleArn</code>. This is the default value.</p> </li> <li> <p> <code>ORIGIN_IDENTITY</code> – If you specify this value, scheduled runs use the execution role that you specify in <code>RoleArn</code>, with your identity context attached. To use this value, the workflow definition must include a schedule. The credentials that you sign the request with must also include identity context.</p> </li> </ul> <p>If you don't specify this parameter, scheduled runs use <code>EXECUTION_ROLE</code>.</p>
+   * @public
+   */
+  OnBehalfOf?: OnBehalfOfIdentity | undefined;
 }
 
 /**
@@ -617,12 +689,48 @@ export interface GetWorkflowRequest {
 }
 
 /**
- * <p>The configuration to use to schedule automated workflow execution using cron expressions. Amazon Managed Workflows for Apache Airflow Serverless integrates with EventBridge Scheduler to provide cost-effective, timezone-aware scheduling capabilities. The service supports both time-based and event-based scheduling (event-based scheduling available post-GA). When a workflow definition includes scheduling information, Amazon Managed Workflows for Apache Airflow Serverless automatically configures the appropriate triggers and ensures only one version of a workflow has an active schedule at any time.</p>
+ * <p>Describes whether scheduled runs of a workflow version can still carry the identity context from the request that created that version. Amazon Managed Workflows for Apache Airflow Serverless returns this information only for workflows that have <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code>.</p>
+ * @public
+ */
+export interface IdentityContextStatus {
+  /**
+   * <p>The identity context has one of the following statuses:</p> <ul> <li> <p> <code>ACTIVE</code> – Scheduled runs can carry the identity context.</p> </li> <li> <p> <code>EXPIRED</code> – Scheduled runs can't carry the identity context, and they fail until you update the workflow with <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code> again. Sign the update request with credentials that include the identity context that you want scheduled runs to carry.</p> </li> </ul>
+   * @public
+   */
+  Status?: IdentityContextStatusValue | undefined;
+
+  /**
+   * <p>This message explains why <code>Status</code> is <code>EXPIRED</code>, for example because the identity context reached its maximum lifetime or was revoked. Amazon Managed Workflows for Apache Airflow Serverless returns this field only when <code>Status</code> is <code>EXPIRED</code>.</p>
+   * @public
+   */
+  Reason?: string | undefined;
+
+  /**
+   * <p>This value is the latest time that scheduled runs can carry the identity context, in ISO 8601 date-time format. Amazon Managed Workflows for Apache Airflow Serverless can't renew the identity context past this time. For IAM Identity Center users, the background session duration that you configure sets this limit. To extend it, update the workflow with <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code> again.</p>
+   * @public
+   */
+  ExpiresAt?: Date | undefined;
+}
+
+/**
+ * <p>Describes the identity context that a workflow or workflow run carries in addition to the execution role. For a workflow, Amazon Managed Workflows for Apache Airflow Serverless returns this information only when the workflow has <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code>. For a workflow run, Amazon Managed Workflows for Apache Airflow Serverless returns this information only when the run executes with identity context, whatever the <code>OnBehalfOf</code> value of the workflow is.</p>
+ * @public
+ */
+export interface OnBehalfOfDetails {
+  /**
+   * <p>The display identifier from the identity context that the workflow or workflow run carries, such as an email address or user ID.</p>
+   * @public
+   */
+  Subject?: string | undefined;
+}
+
+/**
+ * <p>Contains the configuration used to schedule automated workflow execution. Only one version of a workflow can have an active schedule at any time.</p>
  * @public
  */
 export interface ScheduleConfiguration {
   /**
-   * <p>A cron expression that defines when the workflow is automatically executed. Uses standard cron syntax.</p>
+   * <p>The schedule expression that determines when the workflow runs, as specified in the <code>schedule</code> parameter of the workflow's YAML definition. You can specify one of the following types of schedule expressions:</p> <ul> <li> <p>Apache Airflow cron expression – Five fields, such as <code>0 12 1 * *</code>.</p> </li> <li> <p>Apache Airflow schedule preset – <code>@hourly</code>, <code>@daily</code>, <code>@weekly</code>, <code>@monthly</code>, <code>@yearly</code>, or <code>@annually</code>.</p> </li> <li> <p>EventBridge Scheduler rate expression – For example, <code>rate(5 minutes)</code>. Supported units are minutes, hours, and days.</p> </li> <li> <p>EventBridge Scheduler cron expression – Six fields, such as <code>cron(0 12 * * ? *)</code>.</p> </li> </ul> <p>In a cron expression, specify either a day-of-month or a day-of-week, not both.</p>
    * @public
    */
   CronExpression?: string | undefined;
@@ -711,7 +819,7 @@ export interface GetWorkflowResponse {
   CodeSnapshottedAt?: Date | undefined;
 
   /**
-   * <p>The schedule configuration for the workflow, including cron expressions for automated execution. Amazon Managed Workflows for Apache Airflow Serverless uses EventBridge Scheduler for cost-effective, timezone-aware scheduling. When a workflow includes schedule information in its YAML definition, the service automatically configures the appropriate triggers for automated execution. Only one version of a workflow can have an active schedule at any given time.</p>
+   * <p>The schedule configuration for the workflow. Only one version of a workflow can have an active schedule at any given time.</p>
    * @public
    */
   ScheduleConfiguration?: ScheduleConfiguration | undefined;
@@ -729,6 +837,12 @@ export interface GetWorkflowResponse {
   NetworkConfiguration?: NetworkConfiguration | undefined;
 
   /**
+   * <p>The environment variables that tasks in the workflow use during execution.</p>
+   * @public
+   */
+  Environment?: Environment | undefined;
+
+  /**
    * <p>The trigger mode for the workflow execution.</p>
    * @public
    */
@@ -739,6 +853,18 @@ export interface GetWorkflowResponse {
    * @public
    */
   WorkflowDefinition?: string | undefined;
+
+  /**
+   * <p>Details about the identity context that scheduled runs of the workflow carry in addition to the execution role. Amazon Managed Workflows for Apache Airflow Serverless returns this field only when the workflow has <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code>.</p>
+   * @public
+   */
+  OnBehalfOf?: OnBehalfOfDetails | undefined;
+
+  /**
+   * <p>The status of the identity context that scheduled runs of the workflow carry. Amazon Managed Workflows for Apache Airflow Serverless returns this field only when the workflow has <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code>.</p>
+   * @public
+   */
+  IdentityContextStatus?: IdentityContextStatus | undefined;
 }
 
 /**
@@ -882,10 +1008,22 @@ export interface UpdateWorkflowRequest {
   NetworkConfiguration?: NetworkConfiguration | undefined;
 
   /**
+   * <p>The environment variables to set for tasks in the workflow.</p> <important> <p>The variables that you specify replace all existing environment variables for the workflow. If you don't specify this parameter, the workflow has no environment variables. To keep existing environment variables, include them in the request.</p> </important>
+   * @public
+   */
+  Environment?: Environment | undefined;
+
+  /**
    * <p>The trigger mode for the workflow execution.</p>
    * @public
    */
   TriggerMode?: string | undefined;
+
+  /**
+   * <p>Specifies whether scheduled runs of the new workflow version carry your identity context in addition to the execution role. Identity context is information about your user identity that Amazon Web Services propagates with your credentials, for example when you sign in through IAM Identity Center. Specify one of the following values:</p> <ul> <li> <p> <code>EXECUTION_ROLE</code> – If you specify this value, scheduled runs use only the execution role that you specify in <code>RoleArn</code>.</p> </li> <li> <p> <code>ORIGIN_IDENTITY</code> – If you specify this value, scheduled runs use the execution role that you specify in <code>RoleArn</code>, with your identity context attached. To use this value, the workflow definition must include a schedule. The credentials that you sign the request with must also include identity context.</p> </li> </ul> <important> <p>If you don't specify this parameter, the new workflow version uses <code>EXECUTION_ROLE</code>, and its scheduled runs no longer carry your identity context. To keep your identity context attached to scheduled runs, specify <code>ORIGIN_IDENTITY</code> again. Scheduled runs of the new version then carry the identity context from your update request.</p> </important>
+   * @public
+   */
+  OnBehalfOf?: OnBehalfOfIdentity | undefined;
 }
 
 /**
@@ -1051,6 +1189,12 @@ export interface GetWorkflowRunResponse {
    * @public
    */
   RunDetail?: WorkflowRunDetail | undefined;
+
+  /**
+   * <p>Details about the identity context that the workflow run carries in addition to the execution role. Amazon Managed Workflows for Apache Airflow Serverless returns this field only for runs that execute with identity context, such as scheduled runs of a workflow that has <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code>. A run that you start with credentials that include identity context can also return this field, whatever the <code>OnBehalfOf</code> value of the workflow is.</p>
+   * @public
+   */
+  OnBehalfOf?: OnBehalfOfDetails | undefined;
 }
 
 /**
@@ -1188,7 +1332,7 @@ export interface StartWorkflowRunRequest {
   OverrideParameters?: Record<string, __DocumentType> | undefined;
 
   /**
-   * <p>Optional. The specific version of the workflow to execute. If not specified, the latest version is used.</p>
+   * <p>Optional. The specific version of the workflow to execute. If you don't specify a version, we use the latest version.</p>
    * @public
    */
   WorkflowVersion?: string | undefined;

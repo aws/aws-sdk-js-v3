@@ -33,10 +33,28 @@ import type {
   IntermediateTable,
   IntermediateTableAnalysisRule,
   IntermediateTableAnalysisRulePolicy,
+  IntermediateTableSummary,
   MLMemberAbilities,
   PrivacyBudget,
   PrivacyBudgetTemplateParametersOutput,
 } from "./models_0";
+
+/**
+ * @public
+ */
+export interface ListIntermediateTablesOutput {
+  /**
+   * <p>The list of intermediate table summaries.</p>
+   * @public
+   */
+  intermediateTableSummaries: IntermediateTableSummary[] | undefined;
+
+  /**
+   * <p>The pagination token that's used to fetch the next set of results.</p>
+   * @public
+   */
+  nextToken?: string | undefined;
+}
 
 /**
  * @public
@@ -178,6 +196,69 @@ export namespace WorkerComputeConfigurationProperties {
 }
 
 /**
+ * <p>The configuration of the compute resources for a PySpark job.</p>
+ * @public
+ */
+export interface ProtectedJobWorkerComputeConfiguration {
+  /**
+   * <p>The worker compute configuration type.</p>
+   * @public
+   */
+  type: ProtectedJobWorkerComputeType | undefined;
+
+  /**
+   * <p>The number of workers for a PySpark job.</p>
+   * @public
+   */
+  number: number | undefined;
+
+  /**
+   * <p>The configuration properties for the worker compute environment. These properties allow you to customize the compute settings for your Clean Rooms workloads.</p>
+   * @public
+   */
+  properties?: WorkerComputeConfigurationProperties | undefined;
+}
+
+/**
+ * <p>The configuration of the compute resources for a PySpark job.</p>
+ * @public
+ */
+export type ProtectedJobComputeConfiguration =
+  | ProtectedJobComputeConfiguration.WorkerMember
+  | ProtectedJobComputeConfiguration.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace ProtectedJobComputeConfiguration {
+  /**
+   * <p>The worker configuration for the compute environment.</p>
+   * @public
+   */
+  export interface WorkerMember {
+    worker: ProtectedJobWorkerComputeConfiguration;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    worker?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    worker: (value: ProtectedJobWorkerComputeConfiguration) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
  * <p> The configuration of the compute resources for workers running an analysis with the Clean Rooms SQL analytics engine.</p>
  * @public
  */
@@ -206,6 +287,7 @@ export interface WorkerComputeConfiguration {
  * @public
  */
 export type IntermediateTableComputeConfiguration =
+  | IntermediateTableComputeConfiguration.JobComputeConfigurationMember
   | IntermediateTableComputeConfiguration.QueryComputeConfigurationMember
   | IntermediateTableComputeConfiguration.$UnknownMember;
 
@@ -219,6 +301,17 @@ export namespace IntermediateTableComputeConfiguration {
    */
   export interface QueryComputeConfigurationMember {
     queryComputeConfiguration: WorkerComputeConfiguration;
+    jobComputeConfiguration?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Specifies the compute configuration for the PySpark job that populates the intermediate table.</p>
+   * @public
+   */
+  export interface JobComputeConfigurationMember {
+    queryComputeConfiguration?: never;
+    jobComputeConfiguration: ProtectedJobComputeConfiguration;
     $unknown?: never;
   }
 
@@ -227,6 +320,7 @@ export namespace IntermediateTableComputeConfiguration {
    */
   export interface $UnknownMember {
     queryComputeConfiguration?: never;
+    jobComputeConfiguration?: never;
     $unknown: [string, any];
   }
 
@@ -236,6 +330,7 @@ export namespace IntermediateTableComputeConfiguration {
    */
   export interface Visitor<T> {
     queryComputeConfiguration: (value: WorkerComputeConfiguration) => T;
+    jobComputeConfiguration: (value: ProtectedJobComputeConfiguration) => T;
     _: (name: string, value: any) => T;
   }
 }
@@ -429,6 +524,12 @@ export interface ListTagsForResourceOutput {
  * @public
  */
 export interface ProtectedJobS3OutputConfigurationInput {
+  /**
+   * <p>The file format of the protected job results. If you don't specify a format, results are written as CSV.</p>
+   * @public
+   */
+  resultFormat?: ResultFormat | undefined;
+
   /**
    * <p> The S3 bucket for job output.</p>
    * @public
@@ -984,84 +1085,39 @@ export interface GetProtectedJobInput {
 }
 
 /**
- * <p>The configuration of the compute resources for a PySpark job.</p>
+ * <p>Contains information about whether running a failed protected query or protected job again might succeed.</p>
  * @public
  */
-export interface ProtectedJobWorkerComputeConfiguration {
+export interface RetryInfo {
   /**
-   * <p>The worker compute configuration type.</p>
+   * <p>Specifies whether running the same request again might succeed. <code>true</code> means that the failure was transient. <code>false</code> means that running the same request again is not expected to succeed.</p>
    * @public
    */
-  type: ProtectedJobWorkerComputeType | undefined;
-
-  /**
-   * <p>The number of workers for a PySpark job.</p>
-   * @public
-   */
-  number: number | undefined;
-
-  /**
-   * <p>The configuration properties for the worker compute environment. These properties allow you to customize the compute settings for your Clean Rooms workloads.</p>
-   * @public
-   */
-  properties?: WorkerComputeConfigurationProperties | undefined;
+  retryable?: boolean | undefined;
 }
 
 /**
- * <p>The configuration of the compute resources for a PySpark job.</p>
- * @public
- */
-export type ProtectedJobComputeConfiguration =
-  | ProtectedJobComputeConfiguration.WorkerMember
-  | ProtectedJobComputeConfiguration.$UnknownMember;
-
-/**
- * @public
- */
-export namespace ProtectedJobComputeConfiguration {
-  /**
-   * <p>The worker configuration for the compute environment.</p>
-   * @public
-   */
-  export interface WorkerMember {
-    worker: ProtectedJobWorkerComputeConfiguration;
-    $unknown?: never;
-  }
-
-  /**
-   * @public
-   */
-  export interface $UnknownMember {
-    worker?: never;
-    $unknown: [string, any];
-  }
-
-  /**
-   * @deprecated unused in schema-serde mode.
-   *
-   */
-  export interface Visitor<T> {
-    worker: (value: ProtectedJobWorkerComputeConfiguration) => T;
-    _: (name: string, value: any) => T;
-  }
-}
-
-/**
- * <p>The protected job error.</p>
+ * <p>Details of the error that caused the protected job to fail.</p>
  * @public
  */
 export interface ProtectedJobError {
   /**
-   * <p> The message for the protected job error.</p>
+   * <p>A description of why the protected job failed.</p>
    * @public
    */
   message: string | undefined;
 
   /**
-   * <p> The error code for the protected job.</p>
+   * <p>A code that identifies the category of the failure. Valid values are:</p> <ul> <li> <p> <code>MALFORMED_SCRIPT</code> – The job script or its execution environment is not valid (code, imports, entry point, virtual environment, or dependencies).</p> </li> <li> <p> <code>RESOURCE_NOT_FOUND</code> – A referenced resource doesn't exist.</p> </li> <li> <p> <code>INVALID_RESOURCE</code> – A referenced resource exists, but you can't use it because its configuration, state, or data is not valid.</p> </li> <li> <p> <code>RESOURCE_ACCESS_DENIED</code> – A required permission is missing for a data source or resource.</p> </li> <li> <p> <code>INSUFFICIENT_COMPUTE</code> – The job exceeded the available compute (memory, disk, or time).</p> </li> <li> <p> <code>TRANSIENT_ERROR</code> – A temporary condition caused the failure, such as throttling or a network interruption.</p> </li> <li> <p> <code>INTERNAL_ERROR</code> – Clean Rooms encountered an unexpected error. If the error persists, contact AWS Support.</p> </li> <li> <p> <code>UNKNOWN_ERROR</code> – The failure couldn't be classified.</p> </li> </ul> <p>For more information about error codes, see <a href="https://docs.aws.amazon.com/clean-rooms/latest/userguide/error-codes.html">https://docs.aws.amazon.com/clean-rooms/latest/userguide/error-codes.html</a> in the Clean Rooms User Guide.</p>
    * @public
    */
   code: string | undefined;
+
+  /**
+   * <p>Contains information about whether running the same protected job again might succeed.</p>
+   * @public
+   */
+  retry?: RetryInfo | undefined;
 }
 
 /**
@@ -1172,6 +1228,30 @@ export interface ProtectedJobResult {
 }
 
 /**
+ * <p>Contains the output configuration of an intermediate table when a protected query populates it.</p>
+ * @public
+ */
+export interface IntermediateTableOutputConfiguration {
+  /**
+   * <p>The unique identifier of the intermediate table.</p>
+   * @public
+   */
+  id: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the intermediate table.</p>
+   * @public
+   */
+  arn: string | undefined;
+
+  /**
+   * <p>The name of the intermediate table.</p>
+   * @public
+   */
+  name: string | undefined;
+}
+
+/**
  * <p> The protected job member output configuration output.</p>
  * @public
  */
@@ -1206,6 +1286,7 @@ export interface ProtectedJobS3OutputConfigurationOutput {
  * @public
  */
 export type ProtectedJobOutputConfigurationOutput =
+  | ProtectedJobOutputConfigurationOutput.IntermediateTableMember
   | ProtectedJobOutputConfigurationOutput.MemberMember
   | ProtectedJobOutputConfigurationOutput.S3Member
   | ProtectedJobOutputConfigurationOutput.$UnknownMember;
@@ -1221,6 +1302,7 @@ export namespace ProtectedJobOutputConfigurationOutput {
   export interface S3Member {
     s3: ProtectedJobS3OutputConfigurationOutput;
     member?: never;
+    intermediateTable?: never;
     $unknown?: never;
   }
 
@@ -1231,6 +1313,18 @@ export namespace ProtectedJobOutputConfigurationOutput {
   export interface MemberMember {
     s3?: never;
     member: ProtectedJobMemberOutputConfigurationOutput;
+    intermediateTable?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Specifies the intermediate table that the protected job populated, identified by its ID, Amazon Resource Name (ARN), and name. This field is present when the protected job was triggered by a <code>PopulateIntermediateTable</code> operation.</p>
+   * @public
+   */
+  export interface IntermediateTableMember {
+    s3?: never;
+    member?: never;
+    intermediateTable: IntermediateTableOutputConfiguration;
     $unknown?: never;
   }
 
@@ -1240,6 +1334,7 @@ export namespace ProtectedJobOutputConfigurationOutput {
   export interface $UnknownMember {
     s3?: never;
     member?: never;
+    intermediateTable?: never;
     $unknown: [string, any];
   }
 
@@ -1250,6 +1345,7 @@ export namespace ProtectedJobOutputConfigurationOutput {
   export interface Visitor<T> {
     s3: (value: ProtectedJobS3OutputConfigurationOutput) => T;
     member: (value: ProtectedJobMemberOutputConfigurationOutput) => T;
+    intermediateTable: (value: IntermediateTableOutputConfiguration) => T;
     _: (name: string, value: any) => T;
   }
 }
@@ -1490,21 +1586,27 @@ export interface DifferentialPrivacyParameters {
 }
 
 /**
- * <p>Details of errors thrown by the protected query.</p>
+ * <p>Details of the error that caused the protected query to fail.</p>
  * @public
  */
 export interface ProtectedQueryError {
   /**
-   * <p>A description of why the query failed.</p>
+   * <p>A description of why the protected query failed.</p>
    * @public
    */
   message: string | undefined;
 
   /**
-   * <p>An error code for the error.</p>
+   * <p>A code that identifies the category of the failure. Valid values are:</p> <ul> <li> <p> <code>MALFORMED_QUERY</code> – The query is not valid (syntax, semantics, columns, or an unsupported operation).</p> </li> <li> <p> <code>RESOURCE_NOT_FOUND</code> – A referenced resource doesn't exist.</p> </li> <li> <p> <code>INVALID_RESOURCE</code> – A referenced resource exists, but you can't use it because its configuration, state, or data is not valid.</p> </li> <li> <p> <code>RESOURCE_ACCESS_DENIED</code> – A required permission is missing for a data source or resource.</p> </li> <li> <p> <code>INSUFFICIENT_COMPUTE</code> – The query exceeded the available compute (memory, disk, or time).</p> </li> <li> <p> <code>TRANSIENT_ERROR</code> – A temporary condition caused the failure, such as throttling or a network interruption.</p> </li> <li> <p> <code>INTERNAL_ERROR</code> – Clean Rooms encountered an unexpected error. If the error persists, contact AWS Support.</p> </li> <li> <p> <code>UNKNOWN_ERROR</code> – The failure couldn't be classified.</p> </li> </ul> <p>For more information about error codes, see <a href="https://docs.aws.amazon.com/clean-rooms/latest/userguide/error-codes.html">https://docs.aws.amazon.com/clean-rooms/latest/userguide/error-codes.html</a> in the Clean Rooms User Guide.</p>
    * @public
    */
   code: string | undefined;
+
+  /**
+   * <p>Contains information about whether running the same protected query again might succeed.</p>
+   * @public
+   */
+  retry?: RetryInfo | undefined;
 }
 
 /**
@@ -1705,30 +1807,6 @@ export interface ProtectedQueryDistributeOutputConfiguration {
    * @public
    */
   locations: ProtectedQueryDistributeOutputConfigurationLocation[] | undefined;
-}
-
-/**
- * <p>Contains the output configuration of an intermediate table when a protected query populates it.</p>
- * @public
- */
-export interface IntermediateTableOutputConfiguration {
-  /**
-   * <p>The unique identifier of the intermediate table.</p>
-   * @public
-   */
-  id: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the intermediate table.</p>
-   * @public
-   */
-  arn: string | undefined;
-
-  /**
-   * <p>The name of the intermediate table.</p>
-   * @public
-   */
-  name: string | undefined;
 }
 
 /**
@@ -2423,6 +2501,12 @@ export interface ProtectedJobSummary {
    * @public
    */
   jobComputePayerAccountId?: string | undefined;
+
+  /**
+   * <p>The intermediate table that the protected job populated. This field is present when the protected job was triggered by a <code>PopulateIntermediateTable</code> operation.</p>
+   * @public
+   */
+  intermediateTableConfiguration?: IntermediateTableOutputConfiguration | undefined;
 }
 
 /**

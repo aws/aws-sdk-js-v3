@@ -9,6 +9,10 @@ import {
   CreateFileSystemCommand,
   CreateFileSystemRequest$,
   CreateFileSystemResponse$,
+  CreateMountSession$,
+  CreateMountSessionCommand,
+  CreateMountSessionRequest$,
+  CreateMountSessionResponse$,
   CreateMountTarget$,
   CreateMountTargetCommand,
   CreateMountTargetRequest$,
@@ -72,6 +76,8 @@ import {
   ListTagsForResourceCommand,
   ListTagsForResourceRequest$,
   ListTagsForResourceResponse$,
+  MountSessionEndpoint$,
+  NetworkOrigin,
   paginateListAccessPoints,
   paginateListFileSystems,
   paginateListMountTargets,
@@ -118,6 +124,8 @@ assert(typeof CreateAccessPointCommand === "function");
 assert(typeof CreateAccessPoint$ === "object");
 assert(typeof CreateFileSystemCommand === "function");
 assert(typeof CreateFileSystem$ === "object");
+assert(typeof CreateMountSessionCommand === "function");
+assert(typeof CreateMountSession$ === "object");
 assert(typeof CreateMountTargetCommand === "function");
 assert(typeof CreateMountTarget$ === "object");
 assert(typeof DeleteAccessPointCommand === "function");
@@ -161,6 +169,8 @@ assert(typeof CreateAccessPointRequest$ === "object");
 assert(typeof CreateAccessPointResponse$ === "object");
 assert(typeof CreateFileSystemRequest$ === "object");
 assert(typeof CreateFileSystemResponse$ === "object");
+assert(typeof CreateMountSessionRequest$ === "object");
+assert(typeof CreateMountSessionResponse$ === "object");
 assert(typeof CreateMountTargetRequest$ === "object");
 assert(typeof CreateMountTargetResponse$ === "object");
 assert(typeof CreationPermissions$ === "object");
@@ -191,6 +201,7 @@ assert(typeof ListMountTargetsRequest$ === "object");
 assert(typeof ListMountTargetsResponse$ === "object");
 assert(typeof ListTagsForResourceRequest$ === "object");
 assert(typeof ListTagsForResourceResponse$ === "object");
+assert(typeof MountSessionEndpoint$ === "object");
 assert(typeof PosixUser$ === "object");
 assert(typeof PutFileSystemPolicyRequest$ === "object");
 assert(typeof PutFileSystemPolicyResponse$ === "object");
@@ -206,6 +217,7 @@ assert(typeof UpdateMountTargetResponse$ === "object");
 assert(typeof ImportTrigger === "object");
 assert(typeof IpAddressType === "object");
 assert(typeof LifeCycleState === "object");
+assert(typeof NetworkOrigin === "object");
 // errors
 assert(ConflictException.prototype instanceof S3FilesServiceException);
 assert(typeof ConflictException$ === "object");

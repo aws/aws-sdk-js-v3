@@ -20,6 +20,7 @@ export const ActionType = {
   ASSIGN_SLA: "ASSIGN_SLA",
   CREATE_CASE: "CREATE_CASE",
   CREATE_TASK: "CREATE_TASK",
+  END_ASSOCIATED_EMAILS: "END_ASSOCIATED_EMAILS",
   END_ASSOCIATED_TASKS: "END_ASSOCIATED_TASKS",
   EXTRACT_INFORMATION: "EXTRACT_INFORMATION",
   GENERATE_EVENTBRIDGE_EVENT: "GENERATE_EVENTBRIDGE_EVENT",
@@ -443,6 +444,10 @@ export const FileUseCaseType = {
   EMAIL_MESSAGE_PLAIN_TEXT: "EMAIL_MESSAGE_PLAIN_TEXT",
   EMAIL_MESSAGE_PLAIN_TEXT_REDACTED: "EMAIL_MESSAGE_PLAIN_TEXT_REDACTED",
   EMAIL_MESSAGE_REDACTED: "EMAIL_MESSAGE_REDACTED",
+  VOICEMAIL_ANALYSIS: "VOICEMAIL_ANALYSIS",
+  VOICEMAIL_ANALYSIS_REDACTED: "VOICEMAIL_ANALYSIS_REDACTED",
+  VOICEMAIL_RECORDING: "VOICEMAIL_RECORDING",
+  VOICEMAIL_RECORDING_REDACTED: "VOICEMAIL_RECORDING_REDACTED",
   VOICE_RECORDING: "VOICE_RECORDING",
 } as const;
 /**
@@ -576,6 +581,10 @@ export const ReferenceType = {
   NUMBER: "NUMBER",
   STRING: "STRING",
   URL: "URL",
+  VOICEMAIL_ANALYSIS: "VOICEMAIL_ANALYSIS",
+  VOICEMAIL_ANALYSIS_REDACTED: "VOICEMAIL_ANALYSIS_REDACTED",
+  VOICEMAIL_RECORDING: "VOICEMAIL_RECORDING",
+  VOICEMAIL_RECORDING_REDACTED: "VOICEMAIL_RECORDING_REDACTED",
 } as const;
 /**
  * @public
@@ -681,8 +690,14 @@ export type EvaluationFormItemEnablementAction =
  */
 export const EvaluationFormItemSourceValuesComparator = {
   ALL_IN: "ALL_IN",
+  EQUAL_TO: "EQUAL_TO",
   EXACT: "EXACT",
+  GREATER_THAN: "GREATER_THAN",
+  GREATER_THAN_OR_EQUAL_TO: "GREATER_THAN_OR_EQUAL_TO",
   IN: "IN",
+  LESS_THAN: "LESS_THAN",
+  LESS_THAN_OR_EQUAL_TO: "LESS_THAN_OR_EQUAL_TO",
+  NOT_EQUAL_TO: "NOT_EQUAL_TO",
   NOT_IN: "NOT_IN",
 } as const;
 /**
@@ -695,7 +710,80 @@ export type EvaluationFormItemSourceValuesComparator =
  * @public
  * @enum
  */
+export const EvaluationFormAiMetricsField = {
+  AI_AGENT_GOAL_SUCCESS: "AI_AGENT_GOAL_SUCCESS",
+  AI_AGENT_INVOCATION_SUCCESS: "AI_AGENT_INVOCATION_SUCCESS",
+  AI_AGENT_MAX_PROMPT_LATENCY: "AI_AGENT_MAX_PROMPT_LATENCY",
+  AI_SESSION_COMPLETENESS_SCORE: "AI_SESSION_COMPLETENESS_SCORE",
+  AI_SESSION_FAITHFULNESS_SCORE: "AI_SESSION_FAITHFULNESS_SCORE",
+  AI_SESSION_GOAL_SUCCESS_RATE: "AI_SESSION_GOAL_SUCCESS_RATE",
+  AI_SESSION_IS_HANDED_OFF: "AI_SESSION_IS_HANDED_OFF",
+  AI_SESSION_SELF_SERVICE_DURATION: "AI_SESSION_SELF_SERVICE_DURATION",
+  AI_TOOL_MAX_LATENCY: "AI_TOOL_MAX_LATENCY",
+  AI_TOOL_PARAMETER_ACCURACY: "AI_TOOL_PARAMETER_ACCURACY",
+  AI_TOOL_SELECTION_ACCURACY: "AI_TOOL_SELECTION_ACCURACY",
+  AI_TOOL_UTILIZATION_ACCURACY: "AI_TOOL_UTILIZATION_ACCURACY",
+} as const;
+/**
+ * @public
+ */
+export type EvaluationFormAiMetricsField =
+  (typeof EvaluationFormAiMetricsField)[keyof typeof EvaluationFormAiMetricsField];
+
+/**
+ * @public
+ * @enum
+ */
+export const EvaluationFormContactField = {
+  AGENT_ARN: "AGENT_ARN",
+  AGENT_INTERACTION_AND_HOLD_DURATION: "AGENT_INTERACTION_AND_HOLD_DURATION",
+  AGENT_INTERACTION_DURATION: "AGENT_INTERACTION_DURATION",
+  CATEGORIES: "CATEGORIES",
+  CHANNEL: "CHANNEL",
+  CONTACT_DURATION: "CONTACT_DURATION",
+  CUSTOMER_HOLD_TIME: "CUSTOMER_HOLD_TIME",
+  CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT: "CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT",
+  CUSTOMER_SENTIMENT_SCORE_WITH_AGENT: "CUSTOMER_SENTIMENT_SCORE_WITH_AGENT",
+  INITIATION_METHOD: "INITIATION_METHOD",
+  IS_QUEUED: "IS_QUEUED",
+  LONGEST_HOLD_DURATION: "LONGEST_HOLD_DURATION",
+  NON_TALK_TIME: "NON_TALK_TIME",
+  NON_TALK_TIME_PERCENTAGE: "NON_TALK_TIME_PERCENTAGE",
+  NUMBER_OF_HOLDS: "NUMBER_OF_HOLDS",
+  NUMBER_OF_INTERRUPTIONS: "NUMBER_OF_INTERRUPTIONS",
+  OVERALL_AGENT_SENTIMENT_SCORE: "OVERALL_AGENT_SENTIMENT_SCORE",
+  OVERALL_CUSTOMER_SENTIMENT_SCORE: "OVERALL_CUSTOMER_SENTIMENT_SCORE",
+  QUEUE_ARN: "QUEUE_ARN",
+  RECORDING_MEDIA_STREAM_TYPES: "RECORDING_MEDIA_STREAM_TYPES",
+  ROUTING_PROFILE_ARN: "ROUTING_PROFILE_ARN",
+} as const;
+/**
+ * @public
+ */
+export type EvaluationFormContactField = (typeof EvaluationFormContactField)[keyof typeof EvaluationFormContactField];
+
+/**
+ * @public
+ * @enum
+ */
+export const EvaluationFormEvaluationMetadataField = {
+  EVALUATION_TYPE: "EVALUATION_TYPE",
+} as const;
+/**
+ * @public
+ */
+export type EvaluationFormEvaluationMetadataField =
+  (typeof EvaluationFormEvaluationMetadataField)[keyof typeof EvaluationFormEvaluationMetadataField];
+
+/**
+ * @public
+ * @enum
+ */
 export const EvaluationFormItemEnablementSourceType = {
+  AI_METRICS: "AI_METRICS",
+  CONTACT: "CONTACT",
+  EVALUATION_METADATA: "EVALUATION_METADATA",
+  FORM_METADATA: "FORM_METADATA",
   QUESTION_REF_ID: "QUESTION_REF_ID",
 } as const;
 /**
@@ -709,7 +797,11 @@ export type EvaluationFormItemEnablementSourceType =
  * @enum
  */
 export const EvaluationFormItemEnablementSourceValueType = {
+  BOOLEAN_VALUE: "BOOLEAN_VALUE",
+  DATETIME_VALUE: "DATETIME_VALUE",
+  NUMERIC_VALUE: "NUMERIC_VALUE",
   OPTION_REF_ID: "OPTION_REF_ID",
+  STRING_VALUE: "STRING_VALUE",
 } as const;
 /**
  * @public
@@ -764,6 +856,7 @@ export type EvaluationFormQuestionType = (typeof EvaluationFormQuestionType)[key
  * @enum
  */
 export const EvaluationFormQuestionAutomationAnswerSourceType = {
+  CONDITION: "CONDITION",
   CONTACT_LENS_DATA: "CONTACT_LENS_DATA",
   GEN_AI: "GEN_AI",
 } as const;
@@ -808,10 +901,22 @@ export type EvaluationFormMultiSelectQuestionDisplayMode =
 export const NumericQuestionPropertyAutomationLabel = {
   AGENT_INTERACTION_AND_HOLD_DURATION: "AGENT_INTERACTION_AND_HOLD_DURATION",
   AGENT_INTERACTION_DURATION: "AGENT_INTERACTION_DURATION",
+  AI_AGENT_CONTEXT_FIDELITY_SCORE: "AI_AGENT_CONTEXT_FIDELITY_SCORE",
+  AI_AGENT_CONVERSATION_TURNS: "AI_AGENT_CONVERSATION_TURNS",
+  AI_AGENT_MAX_PROMPT_LATENCY: "AI_AGENT_MAX_PROMPT_LATENCY",
+  AI_SESSION_COMPLETENESS_SCORE: "AI_SESSION_COMPLETENESS_SCORE",
+  AI_SESSION_FAITHFULNESS_SCORE: "AI_SESSION_FAITHFULNESS_SCORE",
+  AI_SESSION_GOAL_SUCCESS_RATE: "AI_SESSION_GOAL_SUCCESS_RATE",
+  AI_SESSION_SELF_SERVICE_DURATION: "AI_SESSION_SELF_SERVICE_DURATION",
+  AI_TOOL_MAX_LATENCY: "AI_TOOL_MAX_LATENCY",
+  AI_TOOL_PARAMETER_ACCURACY: "AI_TOOL_PARAMETER_ACCURACY",
+  AI_TOOL_SELECTION_ACCURACY: "AI_TOOL_SELECTION_ACCURACY",
+  AI_TOOL_UTILIZATION_ACCURACY: "AI_TOOL_UTILIZATION_ACCURACY",
   CONTACT_DURATION: "CONTACT_DURATION",
   CUSTOMER_HOLD_TIME: "CUSTOMER_HOLD_TIME",
   CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT: "CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT",
   CUSTOMER_SENTIMENT_SCORE_WITH_AGENT: "CUSTOMER_SENTIMENT_SCORE_WITH_AGENT",
+  LEX_BOT_INTENTS_SUCCESS_RATE: "LEX_BOT_INTENTS_SUCCESS_RATE",
   LONGEST_HOLD_DURATION: "LONGEST_HOLD_DURATION",
   NON_TALK_TIME: "NON_TALK_TIME",
   NON_TALK_TIME_PERCENTAGE: "NON_TALK_TIME_PERCENTAGE",
@@ -872,16 +977,112 @@ export type PerformanceCategoryName = (typeof PerformanceCategoryName)[keyof typ
  * @enum
  */
 export const EvaluationFormLanguageCode = {
+  AF_ZA: "af-ZA",
+  AM_ET: "am-ET",
+  AR_AE: "ar-AE",
+  AR_SA: "ar-SA",
+  BE_BY: "be-BY",
+  BG_BG: "bg-BG",
+  BN_BD: "bn-BD",
+  BS_BA: "bs-BA",
+  CA_ES: "ca-ES",
+  CKB_IQ: "ckb-IQ",
+  CKB_IR: "ckb-IR",
+  CS_CZ: "cs-CZ",
+  CY_GB: "cy-GB",
+  DA_DK: "da-DK",
+  DE_AT: "de-AT",
+  DE_CH: "de-CH",
   DE_DE: "de-DE",
+  EL_GR: "el-GR",
+  EN_AB: "en-AB",
+  EN_AU: "en-AU",
+  EN_GB: "en-GB",
+  EN_IE: "en-IE",
+  EN_IN: "en-IN",
+  EN_NZ: "en-NZ",
+  EN_SG: "en-SG",
   EN_US: "en-US",
+  EN_WL: "en-WL",
+  EN_ZA: "en-ZA",
   ES_ES: "es-ES",
+  ES_MX: "es-MX",
+  ES_US: "es-US",
+  ET_EE: "et-EE",
+  EU_ES: "eu-ES",
+  FA_AF: "fa-AF",
+  FA_IR: "fa-IR",
+  FI_FI: "fi-FI",
+  FR_BE: "fr-BE",
+  FR_CA: "fr-CA",
   FR_FR: "fr-FR",
+  GA_IE: "ga-IE",
+  GL_ES: "gl-ES",
+  GU_IN: "gu-IN",
+  HE_IL: "he-IL",
+  HI_IN: "hi-IN",
+  HMN: "hmn",
+  HR_HR: "hr-HR",
+  HT_HT: "ht-HT",
+  HU_HU: "hu-HU",
+  HY_AM: "hy-AM",
+  ID_ID: "id-ID",
+  IS_IS: "is-IS",
   IT_IT: "it-IT",
   JA_JP: "ja-JP",
+  JV_ID: "jv-ID",
+  KA_GE: "ka-GE",
+  KK_KZ: "kk-KZ",
+  KM_KH: "km-KH",
+  KN_IN: "kn-IN",
   KO_KR: "ko-KR",
+  LG_UG: "lg-UG",
+  LO_LA: "lo-LA",
+  LT_LT: "lt-LT",
+  LV_LV: "lv-LV",
+  MK_MK: "mk-MK",
+  ML_IN: "ml-IN",
+  MR_IN: "mr-IN",
   MS_MY: "ms-MY",
+  MY_MM: "my-MM",
+  NE_NP: "ne-NP",
+  NL_BE: "nl-BE",
+  NL_NL: "nl-NL",
+  NO_NO: "no-NO",
+  OR_IN: "or-IN",
+  PA_IN: "pa-IN",
+  PL_PL: "pl-PL",
+  PS_AF: "ps-AF",
   PT_BR: "pt-BR",
+  PT_PT: "pt-PT",
+  RO_RO: "ro-RO",
+  RU_RU: "ru-RU",
+  SI_LK: "si-LK",
+  SK_SK: "sk-SK",
+  SL_SI: "sl-SI",
+  SO_SO: "so-SO",
+  SQ_AL: "sq-AL",
+  SR_RS: "sr-RS",
+  SU_ID: "su-ID",
+  SV_SE: "sv-SE",
+  SW_BI: "sw-BI",
+  SW_KE: "sw-KE",
+  SW_RW: "sw-RW",
+  SW_TZ: "sw-TZ",
+  SW_UG: "sw-UG",
+  TA_IN: "ta-IN",
+  TE_IN: "te-IN",
+  TH_TH: "th-TH",
+  TL_PH: "tl-PH",
+  TR_TR: "tr-TR",
+  UK_UA: "uk-UA",
+  UZ_UZ: "uz-UZ",
+  VI_VN: "vi-VN",
+  XH_ZA: "xh-ZA",
+  YUE_HK: "yue-HK",
   ZH_CN: "zh-CN",
+  ZH_TW: "zh-TW",
+  ZU_ZA: "zu-ZA",
 } as const;
 /**
  * @public
@@ -928,6 +1129,21 @@ export const EvaluationFormScoringStatus = {
  */
 export type EvaluationFormScoringStatus =
   (typeof EvaluationFormScoringStatus)[keyof typeof EvaluationFormScoringStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const EvaluationFormAutomatedParticipantRole = {
+  AI_AGENT: "AI_AGENT",
+  LEX_BOT: "LEX_BOT",
+  SYSTEM: "SYSTEM",
+} as const;
+/**
+ * @public
+ */
+export type EvaluationFormAutomatedParticipantRole =
+  (typeof EvaluationFormAutomatedParticipantRole)[keyof typeof EvaluationFormAutomatedParticipantRole];
 
 /**
  * @public
@@ -1334,6 +1550,34 @@ export type NotificationDeliveryType = (typeof NotificationDeliveryType)[keyof t
  * @public
  * @enum
  */
+export const AutoEvaluationParticipantType = {
+  AI_AGENT: "AI_AGENT",
+  LEX_BOT: "LEX_BOT",
+} as const;
+/**
+ * @public
+ */
+export type AutoEvaluationParticipantType =
+  (typeof AutoEvaluationParticipantType)[keyof typeof AutoEvaluationParticipantType];
+
+/**
+ * @public
+ * @enum
+ */
+export const AutoEvaluationParticipantSelectionMode = {
+  ALL: "ALL",
+  SPECIFIC: "SPECIFIC",
+} as const;
+/**
+ * @public
+ */
+export type AutoEvaluationParticipantSelectionMode =
+  (typeof AutoEvaluationParticipantSelectionMode)[keyof typeof AutoEvaluationParticipantSelectionMode];
+
+/**
+ * @public
+ * @enum
+ */
 export const PreEvaluationFilterType = {
   TAG: "TAG",
 } as const;
@@ -1361,6 +1605,7 @@ export type PreEvaluationFilterOperator =
  */
 export const PreEvaluationFilterResourceType = {
   CONTACT: "CONTACT",
+  CONTACT_EVALUATION: "CONTACT_EVALUATION",
 } as const;
 /**
  * @public
@@ -1386,6 +1631,7 @@ export type RulePublishStatus = (typeof RulePublishStatus)[keyof typeof RulePubl
  * @enum
  */
 export const EventSourceName = {
+  OnAIAgentLogAvailable: "OnAIAgentLogAvailable",
   OnAfterCallWorkAvailable: "OnAfterCallWorkAvailable",
   OnAfterChatWorkAvailable: "OnAfterChatWorkAvailable",
   OnAlertUpdate: "OnAlertUpdate",
@@ -1511,6 +1757,66 @@ export type TestCaseStatus = (typeof TestCaseStatus)[keyof typeof TestCaseStatus
  * @public
  * @enum
  */
+export const PersonaCommunicationStyle = {
+  CONCISE: "CONCISE",
+  STANDARD: "STANDARD",
+  TERSE: "TERSE",
+  VERBOSE: "VERBOSE",
+} as const;
+/**
+ * @public
+ */
+export type PersonaCommunicationStyle = (typeof PersonaCommunicationStyle)[keyof typeof PersonaCommunicationStyle];
+
+/**
+ * @public
+ * @enum
+ */
+export const PersonaCooperativeness = {
+  COOPERATIVE: "COOPERATIVE",
+  NEUTRAL: "NEUTRAL",
+  UNCOOPERATIVE: "UNCOOPERATIVE",
+} as const;
+/**
+ * @public
+ */
+export type PersonaCooperativeness = (typeof PersonaCooperativeness)[keyof typeof PersonaCooperativeness];
+
+/**
+ * @public
+ * @enum
+ */
+export const PersonaEmotionalState = {
+  ANGRY: "ANGRY",
+  ANXIOUS: "ANXIOUS",
+  CONFUSED: "CONFUSED",
+  FRUSTRATED: "FRUSTRATED",
+  HAPPY: "HAPPY",
+  NEUTRAL: "NEUTRAL",
+} as const;
+/**
+ * @public
+ */
+export type PersonaEmotionalState = (typeof PersonaEmotionalState)[keyof typeof PersonaEmotionalState];
+
+/**
+ * @public
+ * @enum
+ */
+export const PersonaVoiceEngine = {
+  GENERATIVE: "GENERATIVE",
+  NEURAL: "NEURAL",
+  STANDARD: "STANDARD",
+} as const;
+/**
+ * @public
+ */
+export type PersonaVoiceEngine = (typeof PersonaVoiceEngine)[keyof typeof PersonaVoiceEngine];
+
+/**
+ * @public
+ * @enum
+ */
 export const UseCaseType = {
   CONNECT_CAMPAIGNS: "CONNECT_CAMPAIGNS",
   RULES_EVALUATION: "RULES_EVALUATION",
@@ -1609,6 +1915,18 @@ export const WorkspaceFontFamily = {
  * @public
  */
 export type WorkspaceFontFamily = (typeof WorkspaceFontFamily)[keyof typeof WorkspaceFontFamily];
+
+/**
+ * @public
+ * @enum
+ */
+export const SessionEntityType = {
+  USER: "USER",
+} as const;
+/**
+ * @public
+ */
+export type SessionEntityType = (typeof SessionEntityType)[keyof typeof SessionEntityType];
 
 /**
  * @public
@@ -1782,6 +2100,7 @@ export type QuestionRuleCategoryAutomationCondition =
  * @enum
  */
 export const EvaluationQuestionAnswerAnalysisType = {
+  CONDITION: "CONDITION",
   CONTACT_LENS_DATA: "CONTACT_LENS_DATA",
   GEN_AI: "GEN_AI",
 } as const;
@@ -1836,6 +2155,19 @@ export type EvaluationType = (typeof EvaluationType)[keyof typeof EvaluationType
  * @public
  * @enum
  */
+export const EvaluationEnablementStatus = {
+  DISABLED: "DISABLED",
+  ENABLED: "ENABLED",
+} as const;
+/**
+ * @public
+ */
+export type EvaluationEnablementStatus = (typeof EvaluationEnablementStatus)[keyof typeof EvaluationEnablementStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const AutoEvaluationStatus = {
   FAILED: "FAILED",
   IN_PROGRESS: "IN_PROGRESS",
@@ -1852,14 +2184,31 @@ export type AutoEvaluationStatus = (typeof AutoEvaluationStatus)[keyof typeof Au
  */
 export const ContactParticipantRole = {
   AGENT: "AGENT",
+  AI_AGENT: "AI_AGENT",
   CUSTOMER: "CUSTOMER",
   CUSTOM_BOT: "CUSTOM_BOT",
+  LEX_BOT: "LEX_BOT",
   SYSTEM: "SYSTEM",
 } as const;
 /**
  * @public
  */
 export type ContactParticipantRole = (typeof ContactParticipantRole)[keyof typeof ContactParticipantRole];
+
+/**
+ * @public
+ * @enum
+ */
+export const EvaluationItemResolutionStatus = {
+  FAILED: "FAILED",
+  PENDING: "PENDING",
+  RESOLVED: "RESOLVED",
+} as const;
+/**
+ * @public
+ */
+export type EvaluationItemResolutionStatus =
+  (typeof EvaluationItemResolutionStatus)[keyof typeof EvaluationItemResolutionStatus];
 
 /**
  * @public
@@ -2397,6 +2746,7 @@ export const Visibility = {
   All: "ALL",
   Assigned: "ASSIGNED",
   None: "NONE",
+  Public: "PUBLIC",
 } as const;
 /**
  * @public
@@ -2829,6 +3179,22 @@ export const RealTimeContactAnalysisStatus = {
  */
 export type RealTimeContactAnalysisStatus =
   (typeof RealTimeContactAnalysisStatus)[keyof typeof RealTimeContactAnalysisStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const RecordType = {
+  COMPLETION: "COMPLETION",
+  EXECUTION_START: "EXECUTION_START",
+  INITIATION: "INITIATION",
+  MESSAGE: "MESSAGE",
+  OBSERVATION: "OBSERVATION",
+} as const;
+/**
+ * @public
+ */
+export type RecordType = (typeof RecordType)[keyof typeof RecordType];
 
 /**
  * @public

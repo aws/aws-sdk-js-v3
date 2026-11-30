@@ -113,6 +113,8 @@ export interface DescribeWorkspaceDirectoriesCommandOutput extends DescribeWorks
  * //         ChangeComputeType: "ENABLED" || "DISABLED",
  * //         SwitchRunningMode: "ENABLED" || "DISABLED",
  * //         RebuildWorkspace: "ENABLED" || "DISABLED",
+ * //         NestedVirtualization: "ENABLED" || "DISABLED",
+ * //         EnableEndUserAdvisor: "ENABLED" || "DISABLED",
  * //       },
  * //       SamlProperties: { // SamlProperties
  * //         Status: "DISABLED" || "ENABLED" || "ENABLED_WITH_DIRECTORY_LOGIN_FALLBACK",
@@ -160,6 +162,7 @@ export interface DescribeWorkspaceDirectoriesCommandOutput extends DescribeWorks
  * //           PreferredProtocol: "TCP" || "NONE",
  * //         },
  * //       },
+ * //       WorkspaceOsUserMode: "LOCAL_USER" || "DOMAIN_JOIN" || "ENTRA_JOIN" || "SELF_MANAGED",
  * //       ErrorMessage: "STRING_VALUE",
  * //     },
  * //   ],

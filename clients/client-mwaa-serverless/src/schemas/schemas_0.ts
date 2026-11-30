@@ -1,8 +1,13 @@
 const _ADE = "AccessDeniedException";
 const _AN = "AttemptNumber";
+const _AU = "AuthorizedUrl";
+const _AUS = "AuthorizedUrlString";
 const _B = "Bucket";
 const _C = "Code";
 const _CA = "CreatedAt";
+const _CAUU = "CreateAirflowUiUrl";
+const _CAUUR = "CreateAirflowUiUrlRequest";
+const _CAUURr = "CreateAirflowUiUrlResponse";
 const _CE = "ConflictException";
 const _CEr = "CronExpression";
 const _CO = "CreatedOn";
@@ -19,10 +24,15 @@ const _DW = "DeleteWorkflow";
 const _DWR = "DeleteWorkflowRequest";
 const _DWRe = "DeleteWorkflowResponse";
 const _Du = "Duration";
+const _E = "Environment";
 const _EA = "EndedAt";
+const _EAx = "ExpiresAt";
 const _EC = "EncryptionConfiguration";
+const _EIS = "ExpiresInSeconds";
 const _EM = "ErrorMessage";
 const _EV = "EngineVersion";
+const _EVM = "EnvironmentVariablesMap";
+const _EVV = "EnvironmentVariableValue";
 const _FL = "FieldList";
 const _GTI = "GetTaskInstance";
 const _GTIR = "GetTaskInstanceRequest";
@@ -33,6 +43,7 @@ const _GWRR = "GetWorkflowRunRequest";
 const _GWRRe = "GetWorkflowRunResponse";
 const _GWRe = "GetWorkflowResponse";
 const _GWRet = "GetWorkflowRun";
+const _ICS = "IdentityContextStatus";
 const _ILV = "IsLatestVersion";
 const _ISE = "InternalServerException";
 const _KKI = "KmsKeyId";
@@ -60,6 +71,9 @@ const _MR = "MaxResults";
 const _N = "Name";
 const _NC = "NetworkConfiguration";
 const _NT = "NextToken";
+const _OBO = "OnBehalfOf";
+const _OBOD = "OnBehalfOfDetails";
+const _OBOPS = "OnBehalfOfPrincipalString";
 const _OK = "ObjectKey";
 const _OM = "ObjectMap";
 const _ON = "OperatorName";
@@ -84,8 +98,12 @@ const _S = "Status";
 const _SA = "StartedAt";
 const _SC = "ServiceCode";
 const _SCc = "ScheduleConfiguration";
+const _SDIS = "SessionDurationInSeconds";
+const _SEA = "SessionExpiresAt";
 const _SGI = "SecurityGroupIds";
-const _SI = "SubnetIds";
+const _SI = "SessionId";
+const _SIS = "SessionIdString";
+const _SIu = "SubnetIds";
 const _SL = "S3Location";
 const _SO = "StartedOn";
 const _SQEE = "ServiceQuotaExceededException";
@@ -95,6 +113,7 @@ const _SWRRt = "StartWorkflowRunResponse";
 const _SWRRto = "StopWorkflowRunRequest";
 const _SWRRtop = "StopWorkflowRunResponse";
 const _SWRt = "StopWorkflowRun";
+const _Su = "Subject";
 const _T = "Tags";
 const _TE = "ThrottlingException";
 const _TI = "TaskId";
@@ -108,12 +127,14 @@ const _TR = "TagResource";
 const _TRR = "TagResourceRequest";
 const _TRRa = "TagResourceResponse";
 const _Ty = "Type";
+const _UEA = "UrlExpiresAt";
 const _UR = "UntagResource";
 const _URR = "UntagResourceRequest";
 const _URRn = "UntagResourceResponse";
 const _UW = "UpdateWorkflow";
 const _UWR = "UpdateWorkflowRequest";
 const _UWRp = "UpdateWorkflowResponse";
+const _V = "Variables";
 const _VE = "ValidationException";
 const _VEF = "ValidationExceptionField";
 const _VEFa = "ValidationExceptionFields";
@@ -155,6 +176,7 @@ import type {
   StaticListSchema,
   StaticMapSchema,
   StaticOperationSchema,
+  StaticSimpleSchema,
   StaticStructureSchema,
   StaticUnionSchema,
 } from "@smithy/types";
@@ -233,10 +255,24 @@ export const errorTypeRegistries = [
   _s_registry,
   n0_registry,
 ]
+var AuthorizedUrlString: StaticSimpleSchema = [0, n0, _AUS, 8, 0];
+var EnvironmentVariableValue: StaticSimpleSchema = [0, n0, _EVV, 8, 0];
+var OnBehalfOfPrincipalString: StaticSimpleSchema = [0, n0, _OBOPS, 8, 0];
+var SessionIdString: StaticSimpleSchema = [0, n0, _SIS, 8, 0];
+export var CreateAirflowUiUrlRequest$: StaticStructureSchema = [3, n0, _CAUUR,
+  0,
+  [_EIS, _SDIS],
+  [1, 1]
+];
+export var CreateAirflowUiUrlResponse$: StaticStructureSchema = [3, n0, _CAUURr,
+  0,
+  [_AU, _SI, _UEA, _SEA],
+  [[() => AuthorizedUrlString, 0], [() => SessionIdString, 0], 5, 5], 4
+];
 export var CreateWorkflowRequest$: StaticStructureSchema = [3, n0, _CWR,
   0,
-  [_N, _DSL, _RAo, _CT, _C, _D, _EC, _LC, _EV, _NC, _T, _TM],
-  [0, () => DefinitionS3Location$, 0, [0, 4], () => Code$, 0, () => EncryptionConfiguration$, () => LoggingConfiguration$, 1, () => NetworkConfiguration$, 128 | 0, 0], 3
+  [_N, _DSL, _RAo, _CT, _C, _D, _EC, _LC, _EV, _NC, _E, _T, _TM, _OBO],
+  [0, () => DefinitionS3Location$, 0, [0, 4], () => Code$, 0, () => EncryptionConfiguration$, () => LoggingConfiguration$, 1, () => NetworkConfiguration$, [() => Environment$, 0], 128 | 0, 0, 0], 3
 ];
 export var CreateWorkflowResponse$: StaticStructureSchema = [3, n0, _CWRr,
   0,
@@ -263,6 +299,11 @@ export var EncryptionConfiguration$: StaticStructureSchema = [3, n0, _EC,
   [_Ty, _KKI],
   [0, 0], 1
 ];
+export var Environment$: StaticStructureSchema = [3, n0, _E,
+  0,
+  [_V],
+  [[() => EnvironmentVariablesMap, 0]]
+];
 export var GetTaskInstanceRequest$: StaticStructureSchema = [3, n0, _GTIR,
   0,
   [_WA, _TII, _RIu],
@@ -280,8 +321,8 @@ export var GetWorkflowRequest$: StaticStructureSchema = [3, n0, _GWR,
 ];
 export var GetWorkflowResponse$: StaticStructureSchema = [3, n0, _GWRe,
   0,
-  [_WA, _WV, _N, _D, _CA, _MA, _EC, _LC, _EV, _WS, _DSL, _C, _CSA, _SCc, _RAo, _NC, _TM, _WD],
-  [0, 0, 0, 0, 5, 5, () => EncryptionConfiguration$, () => LoggingConfiguration$, 1, 0, () => DefinitionS3Location$, () => Code$, 5, () => ScheduleConfiguration$, 0, () => NetworkConfiguration$, 0, 0], 1
+  [_WA, _WV, _N, _D, _CA, _MA, _EC, _LC, _EV, _WS, _DSL, _C, _CSA, _SCc, _RAo, _NC, _E, _TM, _WD, _OBO, _ICS],
+  [0, 0, 0, 0, 5, 5, () => EncryptionConfiguration$, () => LoggingConfiguration$, 1, 0, () => DefinitionS3Location$, () => Code$, 5, () => ScheduleConfiguration$, 0, () => NetworkConfiguration$, [() => Environment$, 0], 0, 0, [() => OnBehalfOfDetails$, 0], () => IdentityContextStatus$], 1
 ];
 export var GetWorkflowRunRequest$: StaticStructureSchema = [3, n0, _GWRR,
   0,
@@ -290,8 +331,13 @@ export var GetWorkflowRunRequest$: StaticStructureSchema = [3, n0, _GWRR,
 ];
 export var GetWorkflowRunResponse$: StaticStructureSchema = [3, n0, _GWRRe,
   0,
-  [_WA, _WV, _RIu, _RTu, _OP, _RD],
-  [0, 0, 0, 0, [() => ObjectMap, 0], () => WorkflowRunDetail$]
+  [_WA, _WV, _RIu, _RTu, _OP, _RD, _OBO],
+  [0, 0, 0, 0, [() => ObjectMap, 0], () => WorkflowRunDetail$, [() => OnBehalfOfDetails$, 0]]
+];
+export var IdentityContextStatus$: StaticStructureSchema = [3, n0, _ICS,
+  0,
+  [_S, _R, _EAx],
+  [0, 0, 5]
 ];
 export var ListTagsForResourceRequest$: StaticStructureSchema = [3, n0, _LTFRR,
   0,
@@ -350,8 +396,13 @@ export var LoggingConfiguration$: StaticStructureSchema = [3, n0, _LC,
 ];
 export var NetworkConfiguration$: StaticStructureSchema = [3, n0, _NC,
   0,
-  [_SGI, _SI],
+  [_SGI, _SIu],
   [64 | 0, 64 | 0]
+];
+export var OnBehalfOfDetails$: StaticStructureSchema = [3, n0, _OBOD,
+  0,
+  [_Su],
+  [[() => OnBehalfOfPrincipalString, 0]]
 ];
 export var RunDetailSummary$: StaticStructureSchema = [3, n0, _RDS,
   0,
@@ -415,8 +466,8 @@ export var UntagResourceResponse$: StaticStructureSchema = [3, n0, _URRn,
 ];
 export var UpdateWorkflowRequest$: StaticStructureSchema = [3, n0, _UWR,
   0,
-  [_WA, _DSL, _RAo, _C, _D, _LC, _EV, _NC, _TM],
-  [[0, 1], () => DefinitionS3Location$, 0, () => Code$, 0, () => LoggingConfiguration$, 1, () => NetworkConfiguration$, 0], 3
+  [_WA, _DSL, _RAo, _C, _D, _LC, _EV, _NC, _E, _TM, _OBO],
+  [[0, 1], () => DefinitionS3Location$, 0, () => Code$, 0, () => LoggingConfiguration$, 1, () => NetworkConfiguration$, [() => Environment$, 0], 0, 0], 3
 ];
 export var UpdateWorkflowResponse$: StaticStructureSchema = [3, n0, _UWRp,
   0,
@@ -468,6 +519,12 @@ var WorkflowSummaries: StaticListSchema = [1, n0, _WSor,
 var WorkflowVersionSummaries: StaticListSchema = [1, n0, _WVSo,
   0, () => WorkflowVersionSummary$
 ];
+var EnvironmentVariablesMap: StaticMapSchema = [2, n0, _EVM,
+  0, [0,
+    0]
+  , [() => EnvironmentVariableValue,
+    0]
+];
 var GenericMap = 128 | 0;
 var ObjectMap: StaticMapSchema = [2, n0, _OM,
   8, 0, 15
@@ -477,6 +534,9 @@ export var Code$: StaticUnionSchema = [4, n0, _C,
   0,
   [_SL],
   [() => S3Location$]
+];
+export var CreateAirflowUiUrl$: StaticOperationSchema = [9, n0, _CAUU,
+  { [_h]: ["POST", "/airflow-ui-url", 200] }, () => CreateAirflowUiUrlRequest$, () => CreateAirflowUiUrlResponse$
 ];
 export var CreateWorkflow$: StaticOperationSchema = [9, n0, _CW,
   { [_h]: ["POST", "/workflows", 200] }, () => CreateWorkflowRequest$, () => CreateWorkflowResponse$

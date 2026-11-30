@@ -72,6 +72,18 @@ export interface ListNamespacesCommandOutput extends ListNamespacesResponse, __M
  * //           "<keys>": "STRING_VALUE",
  * //         },
  * //       },
+ * //       identityConfiguration: { // IdentityConfiguration
+ * //         identityFederation: { // IdentityFederationSetting
+ * //           mode: "STRING_VALUE",
+ * //           inherited: true || false,
+ * //         },
+ * //         systemRolesFederation: { // SystemRolesFederationSetting
+ * //           roles: [ // SystemRoleNameList
+ * //             "STRING_VALUE",
+ * //           ],
+ * //           inherited: true || false,
+ * //         },
+ * //       },
  * //     },
  * //   ],
  * // };

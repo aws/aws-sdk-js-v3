@@ -27,13 +27,16 @@ import {
   Association$,
   AuthFlow,
   AWSConfiguration$,
+  AwsSourceMode,
   AzureConfiguration$,
   AzureDevOpsConfiguration$,
   CapabilityConfiguration$,
   CapabilityType,
+  ChatArchiveStatus,
   ChatExecution$,
   ConflictException,
   ConflictException$,
+  ConflictExceptionReason,
   ContentSizeExceededException,
   ContentSizeExceededException$,
   CreateAgentSpace$,
@@ -149,6 +152,10 @@ import {
   GetBacklogTaskCommand,
   GetBacklogTaskRequest$,
   GetBacklogTaskResponse$,
+  GetChat$,
+  GetChatCommand,
+  GetChatRequest$,
+  GetChatResponse$,
   GetOperatorApp$,
   GetOperatorAppCommand,
   GetOperatorAppInput$,
@@ -282,6 +289,7 @@ import {
   Message$,
   MonitorAccountType,
   MonthlyRecurrence$,
+  MSTeamsBidirectionalConfiguration$,
   MSTeamsChannel$,
   MSTeamsConfiguration$,
   MSTeamsTransmissionTarget$,
@@ -292,6 +300,9 @@ import {
   NewRelicServiceDetails$,
   OAuthAdditionalStepDetails$,
   OrderType,
+  OrgSourceAccountReasonCode,
+  OrgSourceDeploymentState$,
+  OrgSourceIssue$,
   PagerDutyAuthorizationConfig$,
   PagerDutyConfiguration$,
   PagerDutyDetails$,
@@ -395,6 +406,8 @@ import {
   SlackTransmissionTarget$,
   SourceAccountType,
   SourceAwsConfiguration$,
+  SourceAwsOrgConfiguration$,
+  SourceAwsOrgUnit$,
   TagResource$,
   TagResourceCommand,
   TagResourceRequest$,
@@ -441,6 +454,10 @@ import {
   UpdateBacklogTaskCommand,
   UpdateBacklogTaskRequest$,
   UpdateBacklogTaskResponse$,
+  UpdateChat$,
+  UpdateChatCommand,
+  UpdateChatRequest$,
+  UpdateChatResponse$,
   UpdateGoal$,
   UpdateGoalCommand,
   UpdateGoalRequest$,
@@ -532,6 +549,8 @@ assert(typeof GetAssociationCommand === "function");
 assert(typeof GetAssociation$ === "object");
 assert(typeof GetBacklogTaskCommand === "function");
 assert(typeof GetBacklogTask$ === "object");
+assert(typeof GetChatCommand === "function");
+assert(typeof GetChat$ === "object");
 assert(typeof GetOperatorAppCommand === "function");
 assert(typeof GetOperatorApp$ === "object");
 assert(typeof GetRecommendationCommand === "function");
@@ -596,6 +615,8 @@ assert(typeof UpdateAssociationCommand === "function");
 assert(typeof UpdateAssociation$ === "object");
 assert(typeof UpdateBacklogTaskCommand === "function");
 assert(typeof UpdateBacklogTask$ === "object");
+assert(typeof UpdateChatCommand === "function");
+assert(typeof UpdateChat$ === "object");
 assert(typeof UpdateGoalCommand === "function");
 assert(typeof UpdateGoal$ === "object");
 assert(typeof UpdateOperatorAppIdpConfigCommand === "function");
@@ -692,6 +713,8 @@ assert(typeof GetAssociationInput$ === "object");
 assert(typeof GetAssociationOutput$ === "object");
 assert(typeof GetBacklogTaskRequest$ === "object");
 assert(typeof GetBacklogTaskResponse$ === "object");
+assert(typeof GetChatRequest$ === "object");
+assert(typeof GetChatResponse$ === "object");
 assert(typeof GetOperatorAppInput$ === "object");
 assert(typeof GetOperatorAppOutput$ === "object");
 assert(typeof GetRecommendationRequest$ === "object");
@@ -767,6 +790,7 @@ assert(typeof MCPServerSplunkConfiguration$ === "object");
 assert(typeof MCPToolDetail$ === "object");
 assert(typeof Message$ === "object");
 assert(typeof MonthlyRecurrence$ === "object");
+assert(typeof MSTeamsBidirectionalConfiguration$ === "object");
 assert(typeof MSTeamsChannel$ === "object");
 assert(typeof MSTeamsConfiguration$ === "object");
 assert(typeof MSTeamsTransmissionTarget$ === "object");
@@ -775,6 +799,8 @@ assert(typeof NewRelicApiKeyConfig$ === "object");
 assert(typeof NewRelicServiceAuthorizationConfig$ === "object");
 assert(typeof NewRelicServiceDetails$ === "object");
 assert(typeof OAuthAdditionalStepDetails$ === "object");
+assert(typeof OrgSourceDeploymentState$ === "object");
+assert(typeof OrgSourceIssue$ === "object");
 assert(typeof PagerDutyAuthorizationConfig$ === "object");
 assert(typeof PagerDutyConfiguration$ === "object");
 assert(typeof PagerDutyDetails$ === "object");
@@ -847,6 +873,8 @@ assert(typeof SlackChannel$ === "object");
 assert(typeof SlackConfiguration$ === "object");
 assert(typeof SlackTransmissionTarget$ === "object");
 assert(typeof SourceAwsConfiguration$ === "object");
+assert(typeof SourceAwsOrgConfiguration$ === "object");
+assert(typeof SourceAwsOrgUnit$ === "object");
 assert(typeof TagResourceRequest$ === "object");
 assert(typeof TagResourceResponse$ === "object");
 assert(typeof Task$ === "object");
@@ -869,6 +897,8 @@ assert(typeof UpdateAssociationInput$ === "object");
 assert(typeof UpdateAssociationOutput$ === "object");
 assert(typeof UpdateBacklogTaskRequest$ === "object");
 assert(typeof UpdateBacklogTaskResponse$ === "object");
+assert(typeof UpdateChatRequest$ === "object");
+assert(typeof UpdateChatResponse$ === "object");
 assert(typeof UpdateGoalRequest$ === "object");
 assert(typeof UpdateGoalResponse$ === "object");
 assert(typeof UpdateOperatorAppIdpConfigInput$ === "object");
@@ -892,7 +922,10 @@ assert(typeof AgentSpacePreferenceKey === "object");
 assert(typeof ApprovalActionType === "object");
 assert(typeof ApprovalStatus === "object");
 assert(typeof AuthFlow === "object");
+assert(typeof AwsSourceMode === "object");
 assert(typeof CapabilityType === "object");
+assert(typeof ChatArchiveStatus === "object");
+assert(typeof ConflictExceptionReason === "object");
 assert(typeof DayOfWeek === "object");
 assert(typeof EventChannelType === "object");
 assert(typeof ExecutionStatus === "object");
@@ -906,6 +939,7 @@ assert(typeof MCPServerAuthorizationMethod === "object");
 assert(typeof MonitorAccountType === "object");
 assert(typeof NewRelicRegion === "object");
 assert(typeof OrderType === "object");
+assert(typeof OrgSourceAccountReasonCode === "object");
 assert(typeof PostRegisterServiceSupportedService === "object");
 assert(typeof Priority === "object");
 assert(typeof PrivateConnectionStatus === "object");

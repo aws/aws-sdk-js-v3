@@ -16,6 +16,80 @@ export type AccountingMode = (typeof AccountingMode)[keyof typeof AccountingMode
  * @public
  * @enum
  */
+export const DeepHealthCheckOnStartProfile = {
+  LONG: "LONG",
+  MEDIUM: "MEDIUM",
+  NONE: "NONE",
+  QUICK: "QUICK",
+} as const;
+/**
+ * @public
+ */
+export type DeepHealthCheckOnStartProfile =
+  (typeof DeepHealthCheckOnStartProfile)[keyof typeof DeepHealthCheckOnStartProfile];
+
+/**
+ * @public
+ * @enum
+ */
+export const DeepHealthCheckOnStartRepairAction = {
+  AUTO: "AUTO",
+  ISOLATE: "ISOLATE",
+  NONE: "NONE",
+  REPLACE: "REPLACE",
+} as const;
+/**
+ * @public
+ */
+export type DeepHealthCheckOnStartRepairAction =
+  (typeof DeepHealthCheckOnStartRepairAction)[keyof typeof DeepHealthCheckOnStartRepairAction];
+
+/**
+ * @public
+ * @enum
+ */
+export const HealthMonitoringMode = {
+  NONE: "NONE",
+  STANDARD: "STANDARD",
+} as const;
+/**
+ * @public
+ */
+export type HealthMonitoringMode = (typeof HealthMonitoringMode)[keyof typeof HealthMonitoringMode];
+
+/**
+ * @public
+ * @enum
+ */
+export const HealthMonitoringRepairAction = {
+  AUTO: "AUTO",
+  ISOLATE: "ISOLATE",
+  NONE: "NONE",
+  REPLACE: "REPLACE",
+} as const;
+/**
+ * @public
+ */
+export type HealthMonitoringRepairAction =
+  (typeof HealthMonitoringRepairAction)[keyof typeof HealthMonitoringRepairAction];
+
+/**
+ * @public
+ * @enum
+ */
+export const LaunchTemplateMode = {
+  CUSTOM: "CUSTOM",
+  MANAGED: "MANAGED",
+} as const;
+/**
+ * @public
+ */
+export type LaunchTemplateMode = (typeof LaunchTemplateMode)[keyof typeof LaunchTemplateMode];
+
+/**
+ * @public
+ * @enum
+ */
 export const ScriptCachingPolicy = {
   CACHE_ONCE: "CACHE_ONCE",
   REFRESH_ON_REBOOT: "REFRESH_ON_REBOOT",
@@ -156,6 +230,18 @@ export const Size = {
  * @public
  */
 export type Size = (typeof Size)[keyof typeof Size];
+
+/**
+ * @public
+ * @enum
+ */
+export const JobSubmitPluginType = {
+  STARLARK: "STARLARK",
+} as const;
+/**
+ * @public
+ */
+export type JobSubmitPluginType = (typeof JobSubmitPluginType)[keyof typeof JobSubmitPluginType];
 
 /**
  * @public

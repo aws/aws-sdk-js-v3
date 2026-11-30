@@ -79,8 +79,21 @@ export interface GetWorkflowCommandOutput extends GetWorkflowResponse, __Metadat
  * //       "STRING_VALUE",
  * //     ],
  * //   },
+ * //   Environment: { // Environment
+ * //     Variables: { // EnvironmentVariablesMap
+ * //       "<keys>": "STRING_VALUE",
+ * //     },
+ * //   },
  * //   TriggerMode: "STRING_VALUE",
  * //   WorkflowDefinition: "STRING_VALUE",
+ * //   OnBehalfOf: { // OnBehalfOfDetails
+ * //     Subject: "STRING_VALUE",
+ * //   },
+ * //   IdentityContextStatus: { // IdentityContextStatus
+ * //     Status: "ACTIVE" || "EXPIRED",
+ * //     Reason: "STRING_VALUE",
+ * //     ExpiresAt: new Date("TIMESTAMP"),
+ * //   },
  * // };
  *
  * ```

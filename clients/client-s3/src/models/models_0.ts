@@ -9,6 +9,7 @@ import type {
   BucketAbacStatus,
   BucketAccelerateStatus,
   BucketCannedACL,
+  BucketDefaultStorageClass,
   BucketLocationConstraint,
   BucketLogsPermission,
   BucketNamespace,
@@ -38,6 +39,7 @@ import type {
   MetricsStatus,
   MFADelete,
   MFADeleteStatus,
+  MultipartUploadStatus,
   ObjectAttributes,
   ObjectCannedACL,
   ObjectLockEnabled,
@@ -71,6 +73,7 @@ import type {
   TransitionDefaultMinimumObjectSize,
   TransitionStorageClass,
   Type,
+  UseSourceMultiRegionKeyStatus,
 } from "./enums";
 
 /**
@@ -114,6 +117,17 @@ export interface AbortMultipartUploadOutput {
    * @public
    */
   RequestCharged?: RequestCharged | undefined;
+
+  /**
+   * <p>Version ID of the object.</p>
+   *          <p>Returns the Version ID of the object for the aborted multipart upload, if bucket versioning
+   *       is enabled.</p>
+   *          <note>
+   *             <p>This functionality is not supported for directory buckets.</p>
+   *          </note>
+   * @public
+   */
+  VersionId?: string | undefined;
 }
 
 /**
@@ -1604,8 +1618,12 @@ export interface CopyObjectRequest {
   ServerSideEncryption?: ServerSideEncryption | undefined;
 
   /**
-   * <p>If the <code>x-amz-storage-class</code> header is not used, the copied object will be stored in the
-   *         <code>STANDARD</code> Storage Class by default. The <code>STANDARD</code> storage class provides high
+   * <p>If you don't specify a storage class, the copied object is stored in the destination bucket's default
+   *       storage class, which is <code>STANDARD</code> unless you set a different default. The copy uses the
+   *       destination bucket's default storage class and does not inherit the storage class of the source object.
+   *       For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html">Setting the default storage class for
+   *         a bucket</a> in the <i>Amazon S3 User Guide</i>. A storage class that you specify on the
+   *       request takes precedence over the bucket default. The <code>STANDARD</code> storage class provides high
    *       durability and high availability. Depending on performance needs, you can specify a different Storage
    *       Class. </p>
    *          <note>
@@ -2620,6 +2638,17 @@ export interface CreateMultipartUploadOutput {
    * @public
    */
   ChecksumType?: ChecksumType | undefined;
+
+  /**
+   * <p>Version ID of the object.</p>
+   *          <p>Returns the Version ID of the object for the initiated multipart upload, if bucket versioning
+   *       is enabled.</p>
+   *          <note>
+   *             <p>This functionality is not supported for directory buckets.</p>
+   *          </note>
+   * @public
+   */
+  VersionId?: string | undefined;
 }
 
 /**
@@ -3053,7 +3082,10 @@ export interface CreateMultipartUploadRequest {
   ServerSideEncryption?: ServerSideEncryption | undefined;
 
   /**
-   * <p>By default, Amazon S3 uses the STANDARD Storage Class to store newly created objects. The STANDARD
+   * <p>If you don't specify a storage class, Amazon S3 uses the bucket's default storage class, which is
+   *       <code>STANDARD</code> unless you set a different default. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html">Setting the
+   *         default storage class for a bucket</a> in the <i>Amazon S3 User Guide</i>. A storage class
+   *       that you specify on the request takes precedence over the bucket default. The STANDARD
    *       storage class provides high durability and high availability. Depending on performance needs, you can
    *       specify a different Storage Class. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html">Storage Classes</a> in the
    *         <i>Amazon S3 User Guide</i>.</p>
@@ -4127,10 +4159,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 403 Forbidden</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -4147,10 +4175,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 403 Forbidden</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -4169,10 +4193,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 403 Forbidden</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -4189,10 +4209,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -4231,10 +4247,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -4252,10 +4264,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 409 Conflict</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -4277,10 +4285,6 @@ export interface _Error {
    *                         <i>Code:</i> 409 Conflict (in all Regions except the North Virginia Region)
    *             </p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -4297,10 +4301,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 409 Conflict</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -4316,10 +4316,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -4338,10 +4334,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 403 Forbidden</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -4358,10 +4350,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -4380,10 +4368,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -4399,10 +4383,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -4421,10 +4401,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -4442,10 +4418,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -4461,10 +4433,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -4482,10 +4450,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -4501,10 +4465,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 500 Internal Server Error</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Server</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -4523,10 +4483,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 403 Forbidden</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -4542,10 +4498,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> N/A</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -4563,10 +4515,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -4582,10 +4530,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -4604,10 +4548,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 409 Conflict</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -4623,10 +4563,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -4644,10 +4580,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -4667,10 +4599,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -4687,10 +4615,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 403 Forbidden</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -4710,10 +4634,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -4730,10 +4650,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -4752,10 +4668,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 403 Forbidden</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -4773,10 +4685,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -4792,10 +4700,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 416 Requested Range Not Satisfiable</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -4816,27 +4720,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>Code:</i> N/A</p>
-   *                   </li>
-   *                </ul>
-   *             </li>
-   *             <li>
-   *                <ul>
-   *                   <li>
-   *                      <p>
-   *                         <i>Code:</i> InvalidRequest</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>Description:</i> SOAP requests must be made over an HTTPS
-   *               connection.</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -5001,30 +4884,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 403 Forbidden</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
-   *                </ul>
-   *             </li>
-   *             <li>
-   *                <ul>
-   *                   <li>
-   *                      <p>
-   *                         <i>Code:</i> InvalidSOAPRequest</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>Description:</i> The SOAP request body is invalid.</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -5040,10 +4899,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -5062,10 +4917,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -5083,10 +4934,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -5103,10 +4950,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -5122,10 +4965,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -5144,10 +4983,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -5164,10 +4999,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -5187,10 +5018,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -5206,10 +5033,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -5228,10 +5051,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -5248,10 +5067,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -5270,31 +5085,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 405 Method Not Allowed</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
-   *                </ul>
-   *             </li>
-   *             <li>
-   *                <ul>
-   *                   <li>
-   *                      <p>
-   *                         <i>Code:</i> MissingAttachment</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>Description:</i> A SOAP attachment was expected, but none were
-   *               found.</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>HTTP Status Code:</i> N/A</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -5310,10 +5100,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 411 Length Required</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -5332,30 +5118,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
-   *                </ul>
-   *             </li>
-   *             <li>
-   *                <ul>
-   *                   <li>
-   *                      <p>
-   *                         <i>Code:</i> MissingSecurityElement</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>Description:</i> The SOAP 1.1 request is missing a security element.</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -5371,10 +5133,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -5393,10 +5151,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -5412,10 +5166,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 404 Not Found</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -5433,10 +5183,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 404 Not Found</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -5453,10 +5199,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 404 Not Found</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -5472,10 +5214,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 404 Not Found</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -5494,10 +5232,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 404 Not Found</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -5515,10 +5249,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 404 Not Found</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -5535,10 +5265,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 501 Not Implemented</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Server</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -5558,10 +5284,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 403 Forbidden</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -5578,10 +5300,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 409 Conflict</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -5600,10 +5318,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 301 Moved Permanently</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -5621,10 +5335,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 412 Precondition Failed</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -5641,10 +5351,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 307 Moved Temporarily</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -5660,10 +5366,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 409 Conflict</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -5682,10 +5384,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -5702,10 +5400,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -5724,10 +5418,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 403 Forbidden</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -5745,10 +5435,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -5761,16 +5447,12 @@ export interface _Error {
    *                      <p>
    *                         <i>Description:</i> The request signature we calculated does not match the
    *               signature you provided. Check your Amazon Web Services secret access key and signing method. For more
-   *               information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/RESTAuthentication.html">REST Authentication</a> and <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/SOAPAuthentication.html">SOAP Authentication</a> for
+   *               information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/RESTAuthentication.html">REST Authentication</a> for
    *               details.</p>
    *                   </li>
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 403 Forbidden</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -5788,10 +5470,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 503 Service Unavailable</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Server</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -5807,10 +5485,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 503 Slow Down</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Server</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -5829,10 +5503,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 307 Moved Temporarily</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -5848,10 +5518,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -5870,10 +5536,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -5889,10 +5551,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -5911,10 +5569,6 @@ export interface _Error {
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
    *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
-   *                   </li>
    *                </ul>
    *             </li>
    *             <li>
@@ -5931,10 +5585,6 @@ export interface _Error {
    *                   <li>
    *                      <p>
    *                         <i>HTTP Status Code:</i> 400 Bad Request</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <i>SOAP Fault Code Prefix:</i> Client</p>
    *                   </li>
    *                </ul>
    *             </li>
@@ -6725,6 +6375,48 @@ export interface GetBucketCorsRequest {
 
   /**
    * <p>The account ID of the expected bucket owner. If the account ID that you provide does not match the actual owner of the bucket, the request fails with the HTTP status code <code>403 Forbidden</code> (access denied).</p>
+   * @public
+   */
+  ExpectedBucketOwner?: string | undefined;
+}
+
+/**
+ * <p>The configuration that specifies the default storage class of the general purpose bucket. Amazon S3 applies the default storage class to new objects that you write to the bucket without the <code>x-amz-storage-class</code> request header. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html">Setting the default storage class for a bucket</a> in the <i>Amazon S3 User Guide</i>.</p>
+ * @public
+ */
+export interface DefaultStorageClassConfiguration {
+  /**
+   * <p>The default storage class of the general purpose bucket. Valid values are <code>STANDARD</code> and <code>INTELLIGENT_TIERING</code>.</p>
+   * @public
+   */
+  DefaultStorageClass: BucketDefaultStorageClass | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetBucketDefaultStorageClassOutput {
+  /**
+   * <p>The configuration that specifies the default storage class of the general purpose bucket.</p>
+   * @public
+   */
+  DefaultStorageClassConfiguration?: DefaultStorageClassConfiguration | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetBucketDefaultStorageClassRequest {
+  /**
+   * <p>The name of the general purpose bucket.</p>
+   * <p>Note: To supply the Multi-region Access Point (MRAP) to Bucket, you need to install the "@aws-sdk/signature-v4-crt" package to your project dependencies.
+   * For more information, please go to https://github.com/aws/aws-sdk-js-v3#known-issues</p>
+   * @public
+   */
+  Bucket: string | undefined;
+
+  /**
+   * <p>The Amazon Web Services account ID of the general purpose bucket's owner.</p>
    * @public
    */
   ExpectedBucketOwner?: string | undefined;
@@ -9227,9 +8919,11 @@ export interface GetBucketPolicyStatusRequest {
 /**
  * <p>Specifies whether Amazon S3 replicates delete markers. If you specify a <code>Filter</code> in your
  *       replication configuration, you must also include a <code>DeleteMarkerReplication</code> element. If your
- *         <code>Filter</code> includes a <code>Tag</code> element, the <code>DeleteMarkerReplication</code>
- *             <code>Status</code> must be set to Disabled, because Amazon S3 does not support replicating delete markers
- *       for tag-based rules. For an example configuration, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/replication-add-config.html#replication-config-min-rule-config">Basic Rule
+ *         <code>Filter</code> includes a <code>Tag</code> element, including within a <code>Not</code> or
+ *       <code>Or</code> element, the <code>DeleteMarkerReplication</code>
+ *             <code>Status</code> must be set to
+ *       Disabled, because Amazon S3 does not support replicating delete markers for tag-based rules. For an example
+ *       configuration, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/replication-add-config.html#replication-config-min-rule-config">Basic Rule
  *         Configuration</a>. </p>
  *          <p>For more information about delete marker replication, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/delete-marker-replication.html">Basic Rule Configuration</a>. </p>
  *          <note>
@@ -9247,6 +8941,20 @@ export interface DeleteMarkerReplication {
    * @public
    */
   Status?: DeleteMarkerReplicationStatus | undefined;
+}
+
+/**
+ * <p>A container for configuring the use of the related multi-Region KMS key in the destination Amazon Web Services Region
+ *       for replication.</p>
+ * @public
+ */
+export interface UseSourceMultiRegionKey {
+  /**
+   * <p>Specifies whether Amazon S3 uses the related multi-Region KMS key in the destination Amazon Web Services Region to encrypt
+   *       the replica.</p>
+   * @public
+   */
+  Status: UseSourceMultiRegionKeyStatus | undefined;
 }
 
 /**
@@ -9269,6 +8977,13 @@ export interface EncryptionConfiguration {
    * @public
    */
   ReplicaKmsKeyID?: string | undefined;
+
+  /**
+   * <p>Specifies whether Amazon S3 uses the related multi-Region KMS key in the destination Amazon Web Services Region to encrypt
+   *       the replica.</p>
+   * @public
+   */
+  UseSourceMultiRegionKey?: UseSourceMultiRegionKey | undefined;
 }
 
 /**
@@ -9409,6 +9124,50 @@ export interface ExistingObjectReplication {
 }
 
 /**
+ * <p>A container for specifying one or more prefix or tag filters.</p>
+ * @public
+ */
+export interface ReplicationRuleOrOperator {
+  /**
+   * <p>An array of object key name prefixes.</p>
+   * @public
+   */
+  Prefixes?: string[] | undefined;
+
+  /**
+   * <p>An array of tags containing key and value pairs.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * <p>A container for specifying a filter that excludes matching objects from the replication rule. Specify
+ *       exactly one <code>Prefix</code>, <code>Tag</code>, or <code>Or</code> child element.</p>
+ * @public
+ */
+export interface ReplicationRuleNotOperator {
+  /**
+   * <p>An object key name prefix that identifies objects to exclude from the replication rule.</p>
+   * @public
+   */
+  Prefix?: string | undefined;
+
+  /**
+   * <p>A tag key and value that identify objects to exclude from the replication rule.</p>
+   * @public
+   */
+  Tag?: Tag | undefined;
+
+  /**
+   * <p>A container for specifying prefixes and tags. An object is excluded from the replication rule if it
+   *       matches any of the specified filters.</p>
+   * @public
+   */
+  Or?: ReplicationRuleOrOperator | undefined;
+}
+
+/**
  * <p>A container for specifying rule filters. The filters determine the subset of objects to which the
  *       rule applies. This element is required only if you specify more than one filter. </p>
  *          <p>For example:</p>
@@ -9436,12 +9195,18 @@ export interface ReplicationRuleAndOperator {
    * @public
    */
   Tags?: Tag[] | undefined;
+
+  /**
+   * <p>A container for specifying filters that exclude matching objects from the replication rule.</p>
+   * @public
+   */
+  Not?: ReplicationRuleNotOperator | undefined;
 }
 
 /**
  * <p>A filter that identifies the subset of objects to which the replication rule applies. A
- *         <code>Filter</code> must specify exactly one <code>Prefix</code>, <code>Tag</code>, or an
- *         <code>And</code> child element.</p>
+ *         <code>Filter</code> must specify exactly one <code>Prefix</code>, <code>Tag</code>, <code>And</code>,
+ *         or <code>Not</code> child element.</p>
  * @public
  */
 export interface ReplicationRuleFilter {
@@ -9479,6 +9244,12 @@ export interface ReplicationRuleFilter {
    * @public
    */
   And?: ReplicationRuleAndOperator | undefined;
+
+  /**
+   * <p>A container for specifying filters that exclude matching objects from the replication rule.</p>
+   * @public
+   */
+  Not?: ReplicationRuleNotOperator | undefined;
 }
 
 /**
@@ -9581,8 +9352,8 @@ export interface ReplicationRule {
 
   /**
    * <p>A filter that identifies the subset of objects to which the replication rule applies. A
-   *         <code>Filter</code> must specify exactly one <code>Prefix</code>, <code>Tag</code>, or an
-   *         <code>And</code> child element.</p>
+   *         <code>Filter</code> must specify exactly one <code>Prefix</code>, <code>Tag</code>, <code>And</code>,
+   *         or <code>Not</code> child element.</p>
    * @public
    */
   Filter?: ReplicationRuleFilter | undefined;
@@ -9623,9 +9394,11 @@ export interface ReplicationRule {
   /**
    * <p>Specifies whether Amazon S3 replicates delete markers. If you specify a <code>Filter</code> in your
    *       replication configuration, you must also include a <code>DeleteMarkerReplication</code> element. If your
-   *         <code>Filter</code> includes a <code>Tag</code> element, the <code>DeleteMarkerReplication</code>
-   *             <code>Status</code> must be set to Disabled, because Amazon S3 does not support replicating delete markers
-   *       for tag-based rules. For an example configuration, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/replication-add-config.html#replication-config-min-rule-config">Basic Rule
+   *         <code>Filter</code> includes a <code>Tag</code> element, including within a <code>Not</code> or
+   *       <code>Or</code> element, the <code>DeleteMarkerReplication</code>
+   *             <code>Status</code> must be set to
+   *       Disabled, because Amazon S3 does not support replicating delete markers for tag-based rules. For an example
+   *       configuration, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/replication-add-config.html#replication-config-min-rule-config">Basic Rule
    *         Configuration</a>. </p>
    *          <p>For more information about delete marker replication, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/delete-marker-replication.html">Basic Rule Configuration</a>. </p>
    *          <note>
@@ -11880,6 +11653,255 @@ export interface GetObjectTorrentRequest {
 }
 
 /**
+ * @public
+ */
+export interface GetPartOutput {
+  /**
+   * <p>Part data.</p>
+   * @public
+   */
+  Body?: StreamingBlobTypes | undefined;
+
+  /**
+   * <p>Indicates that a range of bytes was specified in the request.</p>
+   * @public
+   */
+  AcceptRanges?: string | undefined;
+
+  /**
+   * <p>The size of the retrieved part in bytes.</p>
+   * @public
+   */
+  ContentLength?: number | undefined;
+
+  /**
+   * <p>The entity tag of the part.</p>
+   * @public
+   */
+  ETag?: string | undefined;
+
+  /**
+   * <p>The status of the multipart upload. Possible values are:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>IN_PROGRESS</code> - <code>CompleteMultipartUpload</code> has not been called.
+   *           The part data exists, and can be overwritten by a subsequent <code>UploadPart</code> call
+   *           with the same part number.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>COMPLETED</code> - <code>CompleteMultipartUpload</code> has been called. The
+   *           part data is immutable, and the full object exists.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  MultipartUploadStatus?: MultipartUploadStatus | undefined;
+
+  /**
+   * <p>The Base64 encoded, 32-bit <code>CRC32</code> checksum of the part. This checksum is only present
+   *       if the checksum was uploaded with the object. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html">Checking object integrity</a>
+   *       in the <i>Amazon S3 User Guide</i>.</p>
+   * @public
+   */
+  ChecksumCRC32?: string | undefined;
+
+  /**
+   * <p>The Base64 encoded, 32-bit <code>CRC32C</code> checksum of the part. This checksum is only present
+   *       if the checksum was uploaded with the object. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html">Checking object integrity</a>
+   *       in the <i>Amazon S3 User Guide</i>.</p>
+   * @public
+   */
+  ChecksumCRC32C?: string | undefined;
+
+  /**
+   * <p>The Base64 encoded, 64-bit <code>CRC64NVME</code> checksum of the part. For more information, see
+   *         <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html">Checking
+   *         object integrity in the Amazon S3 User Guide</a>.</p>
+   * @public
+   */
+  ChecksumCRC64NVME?: string | undefined;
+
+  /**
+   * <p>The Base64 encoded, 160-bit <code>SHA1</code> digest of the part. This checksum is only present
+   *       if the checksum was uploaded with the object. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html">Checking object integrity</a>
+   *       in the <i>Amazon S3 User Guide</i>.</p>
+   * @public
+   */
+  ChecksumSHA1?: string | undefined;
+
+  /**
+   * <p>The Base64 encoded, 256-bit <code>SHA256</code> digest of the part. This checksum is only present
+   *       if the checksum was uploaded with the object. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html">Checking object integrity</a>
+   *       in the <i>Amazon S3 User Guide</i>.</p>
+   * @public
+   */
+  ChecksumSHA256?: string | undefined;
+
+  /**
+   * <p>The Base64 encoded, 512-bit <code>SHA512</code> digest of the part. For more information, see
+   *         <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html">Checking
+   *         object integrity in the Amazon S3 User Guide</a>.</p>
+   * @public
+   */
+  ChecksumSHA512?: string | undefined;
+
+  /**
+   * <p>The Base64 encoded, 128-bit <code>MD5</code> digest of the part. For more information, see
+   *         <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html">Checking
+   *         object integrity in the Amazon S3 User Guide</a>.</p>
+   * @public
+   */
+  ChecksumMD5?: string | undefined;
+
+  /**
+   * <p>The Base64 encoded, 64-bit <code>XXHASH64</code> checksum of the part. For more information, see
+   *         <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html">Checking
+   *         object integrity in the Amazon S3 User Guide</a>.</p>
+   * @public
+   */
+  ChecksumXXHASH64?: string | undefined;
+
+  /**
+   * <p>The Base64 encoded, 64-bit <code>XXHASH3</code> checksum of the part. For more information, see
+   *         <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html">Checking
+   *         object integrity in the Amazon S3 User Guide</a>.</p>
+   * @public
+   */
+  ChecksumXXHASH3?: string | undefined;
+
+  /**
+   * <p>The Base64 encoded, 128-bit <code>XXHASH128</code> checksum of the part. For more information, see
+   *         <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html">Checking
+   *         object integrity in the Amazon S3 User Guide</a>.</p>
+   * @public
+   */
+  ChecksumXXHASH128?: string | undefined;
+
+  /**
+   * <p>Version ID of the object.</p>
+   * @public
+   */
+  VersionId?: string | undefined;
+
+  /**
+   * <p>The portion of the part that was returned in the response.</p>
+   * @public
+   */
+  ContentRange?: string | undefined;
+
+  /**
+   * <p>The server-side encryption algorithm used when storing this multipart upload in Amazon S3.</p>
+   * @public
+   */
+  ServerSideEncryption?: ServerSideEncryption | undefined;
+
+  /**
+   * <p>If present, indicates the ID of the KMS key that was used for object encryption.</p>
+   * @public
+   */
+  SSEKMSKeyId?: string | undefined;
+
+  /**
+   * <p>Indicates whether the multipart upload uses an S3 Bucket Key for server-side encryption with
+   *       Key Management Service (KMS) keys (SSE-KMS).</p>
+   * @public
+   */
+  BucketKeyEnabled?: boolean | undefined;
+
+  /**
+   * <p>Provides storage class information about where this part is stored.</p>
+   *          <p>For in-progress multipart uploads, this header can return any of the valid values listed for
+   *       this header.</p>
+   *          <note>
+   *             <p>For completed multipart uploads, <code>GetPart</code> doesn't support the
+   *           <code>GLACIER</code>, <code>DEEP_ARCHIVE</code>, or <code>INTELLIGENT_TIERING</code> storage
+   *         classes.</p>
+   *          </note>
+   * @public
+   */
+  StorageClass?: StorageClass | undefined;
+
+  /**
+   * <p>If present, indicates that the requester was successfully charged for the request. For more
+   *       information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html">Using Requester Pays buckets for storage transfers and usage</a> in the <i>Amazon Simple
+   *         Storage Service user guide</i>.</p>
+   *          <note>
+   *             <p>This functionality is not supported for directory buckets.</p>
+   *          </note>
+   * @public
+   */
+  RequestCharged?: RequestCharged | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetPartRequest {
+  /**
+   * <p>The name of the bucket containing the part to retrieve.</p>
+   * <p>Note: To supply the Multi-region Access Point (MRAP) to Bucket, you need to install the "@aws-sdk/signature-v4-crt" package to your project dependencies.
+   * For more information, please go to https://github.com/aws/aws-sdk-js-v3#known-issues</p>
+   * @public
+   */
+  Bucket: string | undefined;
+
+  /**
+   * <p>Object key for which the multipart upload was initiated.</p>
+   * @public
+   */
+  Key: string | undefined;
+
+  /**
+   * <p>Downloads the specified byte range of a part. For more information about the HTTP Range header,
+   *       see <a href="https://www.rfc-editor.org/rfc/rfc9110.html#name-range">https://www.rfc-editor.org/rfc/rfc9110.html#name-range</a>.</p>
+   *          <note>
+   *             <p>Amazon S3 doesn't support retrieving multiple ranges of data per <code>GetPart</code> request.</p>
+   *          </note>
+   * @public
+   */
+  Range?: string | undefined;
+
+  /**
+   * <p>Confirms that the requester knows that they will be charged for the request. Bucket owners need not
+   *       specify this parameter in their requests. If either the source or destination S3 bucket has Requester
+   *       Pays enabled, the requester will pay for the corresponding charges. For information about
+   *       downloading objects from Requester Pays buckets, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/ObjectsinRequesterPaysBuckets.html">Downloading Objects in Requester Pays
+   *         Buckets</a> in the <i>Amazon S3 User Guide</i>.</p>
+   *          <note>
+   *             <p>This functionality is not supported for directory buckets.</p>
+   *          </note>
+   * @public
+   */
+  RequestPayer?: RequestPayer | undefined;
+
+  /**
+   * <p>Upload ID identifying the multipart upload to retrieve the specified part from.</p>
+   * @public
+   */
+  UploadId: string | undefined;
+
+  /**
+   * <p>Part number of the part to retrieve. This is a positive integer between 1 and 10,000.</p>
+   * @public
+   */
+  PartNumber: number | undefined;
+
+  /**
+   * <p>The account ID of the expected bucket owner. If the account ID that you provide does not match the actual owner of the bucket, the request fails with the HTTP status code <code>403 Forbidden</code> (access denied).</p>
+   * @public
+   */
+  ExpectedBucketOwner?: string | undefined;
+
+  /**
+   * <p>To retrieve the checksum, this mode must be enabled.</p>
+   * @public
+   */
+  ChecksumMode?: ChecksumMode | undefined;
+}
+
+/**
  * <p>The PublicAccessBlock configuration that you want to apply to this Amazon S3 bucket. You can
  *       enable the configuration options in any combination. Bucket-level settings work alongside
  *       account-level settings (which may inherit from organization-level policies). For more
@@ -13294,6 +13316,17 @@ export interface MultipartUpload {
    * @public
    */
   ChecksumType?: ChecksumType | undefined;
+
+  /**
+   * <p>Version ID of the object.</p>
+   *          <p>Returns the Version ID of the object for the multipart upload, if bucket versioning
+   *       is enabled.</p>
+   *          <note>
+   *             <p>This functionality is not supported for directory buckets.</p>
+   *          </note>
+   * @public
+   */
+  VersionId?: string | undefined;
 }
 
 /**
@@ -14959,6 +14992,17 @@ export interface ListPartsOutput {
    * @public
    */
   ChecksumType?: ChecksumType | undefined;
+
+  /**
+   * <p>Version ID of the object.</p>
+   *          <p>Returns the Version ID of the object for the listed parts, if bucket versioning is
+   *       enabled.</p>
+   *          <note>
+   *             <p>This functionality is not supported for directory buckets.</p>
+   *          </note>
+   * @public
+   */
+  VersionId?: string | undefined;
 }
 
 /**
@@ -15324,6 +15368,44 @@ export interface PutBucketCorsRequest {
    * @public
    */
   ExpectedBucketOwner?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PutBucketDefaultStorageClassRequest {
+  /**
+   * <p>The name of the general purpose bucket.</p>
+   * <p>Note: To supply the Multi-region Access Point (MRAP) to Bucket, you need to install the "@aws-sdk/signature-v4-crt" package to your project dependencies.
+   * For more information, please go to https://github.com/aws/aws-sdk-js-v3#known-issues</p>
+   * @public
+   */
+  Bucket: string | undefined;
+
+  /**
+   * <p>The MD5 hash of the <code>PutBucketDefaultStorageClass</code> request body.</p>
+   *          <p>For requests made using the Amazon Web Services Command Line Interface (CLI) or Amazon Web Services SDKs, this field is calculated automatically.</p>
+   * @public
+   */
+  ContentMD5?: string | undefined;
+
+  /**
+   * <p>Indicates the algorithm that you want Amazon S3 to use to create the checksum. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html"> Checking object integrity</a> in the <i>Amazon S3 User Guide</i>.</p>
+   * @public
+   */
+  ChecksumAlgorithm?: ChecksumAlgorithm | undefined;
+
+  /**
+   * <p>The Amazon Web Services account ID of the general purpose bucket's owner.</p>
+   * @public
+   */
+  ExpectedBucketOwner?: string | undefined;
+
+  /**
+   * <p>The configuration that specifies the default storage class of the general purpose bucket.</p>
+   * @public
+   */
+  DefaultStorageClassConfiguration: DefaultStorageClassConfiguration | undefined;
 }
 
 /**
@@ -16891,7 +16973,10 @@ export interface PutObjectRequest {
   ServerSideEncryption?: ServerSideEncryption | undefined;
 
   /**
-   * <p>By default, Amazon S3 uses the STANDARD Storage Class to store newly created objects. The STANDARD
+   * <p>If you don't specify a storage class, Amazon S3 uses the bucket's default storage class, which is
+   *       <code>STANDARD</code> unless you set a different default. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html">Setting the
+   *         default storage class for a bucket</a> in the <i>Amazon S3 User Guide</i>. A storage class
+   *       that you specify on the request takes precedence over the bucket default. The STANDARD
    *       storage class provides high durability and high availability. Depending on performance needs, you can
    *       specify a different Storage Class. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html">Storage Classes</a> in the
    *         <i>Amazon S3 User Guide</i>.</p>
@@ -17355,481 +17440,4 @@ export interface PutObjectAnnotationOutput {
    * @public
    */
   RequestCharged?: RequestCharged | undefined;
-}
-
-/**
- * @public
- */
-export interface PutObjectAnnotationRequest {
-  /**
-   * <p>The name of the bucket that contains the object.</p>
-   * <p>Note: To supply the Multi-region Access Point (MRAP) to Bucket, you need to install the "@aws-sdk/signature-v4-crt" package to your project dependencies.
-   * For more information, please go to https://github.com/aws/aws-sdk-js-v3#known-issues</p>
-   * @public
-   */
-  Bucket: string | undefined;
-
-  /**
-   * <p>The object key.</p>
-   * @public
-   */
-  Key: string | undefined;
-
-  /**
-   * <p>The version ID of the object to attach the annotation to.</p>
-   * @public
-   */
-  VersionId?: string | undefined;
-
-  /**
-   * <p>The name of the annotation.</p>
-   *          <p>Length Constraints: Minimum length of 1. Maximum length of 512 bytes.</p>
-   * @public
-   */
-  AnnotationName: string | undefined;
-
-  /**
-   * <p>The annotation payload. Must be between 1 byte and 1 MiB in size, and must be valid UTF-8
-   *       encoded text. If the payload contains invalid UTF-8 bytes, the request fails with HTTP 415
-   *       (Unsupported Media Type). To store binary data, encode the payload using Base64 before
-   *       uploading.</p>
-   * @public
-   */
-  AnnotationPayload: StreamingBlobTypes | undefined;
-
-  /**
-   * <p>If specified, the operation only succeeds if the object's ETag matches the provided value.</p>
-   * @public
-   */
-  ObjectIfMatch?: string | undefined;
-
-  /**
-   * <p>The checksum algorithm to use. Supported values: <code>CRC32</code>, <code>CRC32C</code>, <code>CRC64NVME</code>, <code>SHA1</code>, <code>SHA256</code>, <code>SHA512</code>, <code>MD5</code>, <code>XXHASH64</code>, <code>XXHASH3</code>, <code>XXHASH128</code>.</p>
-   * @public
-   */
-  ChecksumAlgorithm?: ChecksumAlgorithm | undefined;
-
-  /**
-   * <p>Base64-encoded CRC32 checksum of the annotation payload.</p>
-   * @public
-   */
-  ChecksumCRC32?: string | undefined;
-
-  /**
-   * <p>Base64-encoded CRC32C checksum of the annotation payload.</p>
-   * @public
-   */
-  ChecksumCRC32C?: string | undefined;
-
-  /**
-   * <p>Base64-encoded CRC64NVME checksum of the annotation payload.</p>
-   * @public
-   */
-  ChecksumCRC64NVME?: string | undefined;
-
-  /**
-   * <p>Base64-encoded SHA1 checksum of the annotation payload.</p>
-   * @public
-   */
-  ChecksumSHA1?: string | undefined;
-
-  /**
-   * <p>Base64-encoded SHA256 checksum of the annotation payload.</p>
-   * @public
-   */
-  ChecksumSHA256?: string | undefined;
-
-  /**
-   * <p>Base64-encoded SHA512 checksum of the annotation payload.</p>
-   * @public
-   */
-  ChecksumSHA512?: string | undefined;
-
-  /**
-   * <p>Base64-encoded MD5 checksum of the annotation payload.</p>
-   * @public
-   */
-  ChecksumMD5?: string | undefined;
-
-  /**
-   * <p>Base64-encoded XXHASH64 checksum of the annotation payload.</p>
-   * @public
-   */
-  ChecksumXXHASH64?: string | undefined;
-
-  /**
-   * <p>Base64-encoded XXHASH3 checksum of the annotation payload.</p>
-   * @public
-   */
-  ChecksumXXHASH3?: string | undefined;
-
-  /**
-   * <p>Base64-encoded XXHASH128 checksum of the annotation payload.</p>
-   * @public
-   */
-  ChecksumXXHASH128?: string | undefined;
-
-  /**
-   * <p>Base64-encoded MD5 digest of the message.</p>
-   * @public
-   */
-  ContentMD5?: string | undefined;
-
-  /**
-   * <p>Confirms that the requester knows that they will be charged for the request. Bucket owners need not
-   *       specify this parameter in their requests. If either the source or destination S3 bucket has Requester
-   *       Pays enabled, the requester will pay for the corresponding charges. For information about
-   *       downloading objects from Requester Pays buckets, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/ObjectsinRequesterPaysBuckets.html">Downloading Objects in Requester Pays
-   *         Buckets</a> in the <i>Amazon S3 User Guide</i>.</p>
-   *          <note>
-   *             <p>This functionality is not supported for directory buckets.</p>
-   *          </note>
-   * @public
-   */
-  RequestPayer?: RequestPayer | undefined;
-
-  /**
-   * <p>The account ID of the expected bucket owner. If the bucket is owned by a different account, the request fails with an HTTP 403 (Access Denied) error.</p>
-   * @public
-   */
-  ExpectedBucketOwner?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface PutObjectLegalHoldOutput {
-  /**
-   * <p>If present, indicates that the requester was successfully charged for the request. For more
-   *       information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html">Using Requester Pays buckets for storage transfers and usage</a> in the <i>Amazon Simple
-   *         Storage Service user guide</i>.</p>
-   *          <note>
-   *             <p>This functionality is not supported for directory buckets.</p>
-   *          </note>
-   * @public
-   */
-  RequestCharged?: RequestCharged | undefined;
-}
-
-/**
- * @public
- */
-export interface PutObjectLegalHoldRequest {
-  /**
-   * <p>The bucket name containing the object that you want to place a legal hold on. </p>
-   *          <p>
-   *             <b>Access points</b> - When you use this action with an access point for general purpose buckets, you must provide the alias of the access point in place of the bucket name or specify the access point ARN. When you use this action with an access point for directory buckets, you must provide the access point name in place of the bucket name. When using the access point ARN, you must direct requests to the access point hostname. The access point hostname takes the form <i>AccessPointName</i>-<i>AccountId</i>.s3-accesspoint.<i>Region</i>.amazonaws.com. When using this action with an access point through the Amazon Web Services SDKs, you provide the access point ARN in place of the bucket name. For more information about access point ARNs, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-access-points.html">Using access points</a> in the <i>Amazon S3 User Guide</i>.</p>
-   * <p>Note: To supply the Multi-region Access Point (MRAP) to Bucket, you need to install the "@aws-sdk/signature-v4-crt" package to your project dependencies.
-   * For more information, please go to https://github.com/aws/aws-sdk-js-v3#known-issues</p>
-   * @public
-   */
-  Bucket: string | undefined;
-
-  /**
-   * <p>The key name for the object that you want to place a legal hold on.</p>
-   * @public
-   */
-  Key: string | undefined;
-
-  /**
-   * <p>Container element for the legal hold configuration you want to apply to the specified object.</p>
-   * @public
-   */
-  LegalHold?: ObjectLockLegalHold | undefined;
-
-  /**
-   * <p>Confirms that the requester knows that they will be charged for the request. Bucket owners need not
-   *       specify this parameter in their requests. If either the source or destination S3 bucket has Requester
-   *       Pays enabled, the requester will pay for the corresponding charges. For information about
-   *       downloading objects from Requester Pays buckets, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/ObjectsinRequesterPaysBuckets.html">Downloading Objects in Requester Pays
-   *         Buckets</a> in the <i>Amazon S3 User Guide</i>.</p>
-   *          <note>
-   *             <p>This functionality is not supported for directory buckets.</p>
-   *          </note>
-   * @public
-   */
-  RequestPayer?: RequestPayer | undefined;
-
-  /**
-   * <p>The version ID of the object that you want to place a legal hold on.</p>
-   * @public
-   */
-  VersionId?: string | undefined;
-
-  /**
-   * <p>The MD5 hash for the request body.</p>
-   *          <p>For requests made using the Amazon Web Services Command Line Interface (CLI) or Amazon Web Services SDKs, this field is calculated automatically.</p>
-   * @public
-   */
-  ContentMD5?: string | undefined;
-
-  /**
-   * <p>Indicates the algorithm used to create the checksum for the object when you use the SDK. This header will not provide any
-   *     additional functionality if you don't use the SDK. When you send this header, there must be a corresponding <code>x-amz-checksum</code> or
-   *     <code>x-amz-trailer</code> header sent. Otherwise, Amazon S3 fails the request with the HTTP status code <code>400 Bad Request</code>. For more
-   *     information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html">Checking object integrity</a> in
-   *     the <i>Amazon S3 User Guide</i>.</p>
-   *          <p>If you provide an individual checksum, Amazon S3 ignores any provided <code>ChecksumAlgorithm</code>
-   *       parameter.</p>
-   * @public
-   */
-  ChecksumAlgorithm?: ChecksumAlgorithm | undefined;
-
-  /**
-   * <p>The account ID of the expected bucket owner. If the account ID that you provide does not match the actual owner of the bucket, the request fails with the HTTP status code <code>403 Forbidden</code> (access denied).</p>
-   * @public
-   */
-  ExpectedBucketOwner?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface PutObjectLockConfigurationOutput {
-  /**
-   * <p>If present, indicates that the requester was successfully charged for the request. For more
-   *       information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html">Using Requester Pays buckets for storage transfers and usage</a> in the <i>Amazon Simple
-   *         Storage Service user guide</i>.</p>
-   *          <note>
-   *             <p>This functionality is not supported for directory buckets.</p>
-   *          </note>
-   * @public
-   */
-  RequestCharged?: RequestCharged | undefined;
-}
-
-/**
- * @public
- */
-export interface PutObjectLockConfigurationRequest {
-  /**
-   * <p>The bucket whose Object Lock configuration you want to create or replace.</p>
-   * <p>Note: To supply the Multi-region Access Point (MRAP) to Bucket, you need to install the "@aws-sdk/signature-v4-crt" package to your project dependencies.
-   * For more information, please go to https://github.com/aws/aws-sdk-js-v3#known-issues</p>
-   * @public
-   */
-  Bucket: string | undefined;
-
-  /**
-   * <p>The Object Lock configuration that you want to apply to the specified bucket.</p>
-   * @public
-   */
-  ObjectLockConfiguration?: ObjectLockConfiguration | undefined;
-
-  /**
-   * <p>Confirms that the requester knows that they will be charged for the request. Bucket owners need not
-   *       specify this parameter in their requests. If either the source or destination S3 bucket has Requester
-   *       Pays enabled, the requester will pay for the corresponding charges. For information about
-   *       downloading objects from Requester Pays buckets, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/ObjectsinRequesterPaysBuckets.html">Downloading Objects in Requester Pays
-   *         Buckets</a> in the <i>Amazon S3 User Guide</i>.</p>
-   *          <note>
-   *             <p>This functionality is not supported for directory buckets.</p>
-   *          </note>
-   * @public
-   */
-  RequestPayer?: RequestPayer | undefined;
-
-  /**
-   * <p>A token to allow Object Lock to be enabled for an existing bucket.</p>
-   * @public
-   */
-  Token?: string | undefined;
-
-  /**
-   * <p>The MD5 hash for the request body.</p>
-   *          <p>For requests made using the Amazon Web Services Command Line Interface (CLI) or Amazon Web Services SDKs, this field is calculated automatically.</p>
-   * @public
-   */
-  ContentMD5?: string | undefined;
-
-  /**
-   * <p>Indicates the algorithm used to create the checksum for the object when you use the SDK. This header will not provide any
-   *     additional functionality if you don't use the SDK. When you send this header, there must be a corresponding <code>x-amz-checksum</code> or
-   *     <code>x-amz-trailer</code> header sent. Otherwise, Amazon S3 fails the request with the HTTP status code <code>400 Bad Request</code>. For more
-   *     information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html">Checking object integrity</a> in
-   *     the <i>Amazon S3 User Guide</i>.</p>
-   *          <p>If you provide an individual checksum, Amazon S3 ignores any provided <code>ChecksumAlgorithm</code>
-   *       parameter.</p>
-   * @public
-   */
-  ChecksumAlgorithm?: ChecksumAlgorithm | undefined;
-
-  /**
-   * <p>The account ID of the expected bucket owner. If the account ID that you provide does not match the actual owner of the bucket, the request fails with the HTTP status code <code>403 Forbidden</code> (access denied).</p>
-   * @public
-   */
-  ExpectedBucketOwner?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface PutObjectRetentionOutput {
-  /**
-   * <p>If present, indicates that the requester was successfully charged for the request. For more
-   *       information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html">Using Requester Pays buckets for storage transfers and usage</a> in the <i>Amazon Simple
-   *         Storage Service user guide</i>.</p>
-   *          <note>
-   *             <p>This functionality is not supported for directory buckets.</p>
-   *          </note>
-   * @public
-   */
-  RequestCharged?: RequestCharged | undefined;
-}
-
-/**
- * @public
- */
-export interface PutObjectRetentionRequest {
-  /**
-   * <p>The bucket name that contains the object you want to apply this Object Retention configuration to. </p>
-   *          <p>
-   *             <b>Access points</b> - When you use this action with an access point for general purpose buckets, you must provide the alias of the access point in place of the bucket name or specify the access point ARN. When you use this action with an access point for directory buckets, you must provide the access point name in place of the bucket name. When using the access point ARN, you must direct requests to the access point hostname. The access point hostname takes the form <i>AccessPointName</i>-<i>AccountId</i>.s3-accesspoint.<i>Region</i>.amazonaws.com. When using this action with an access point through the Amazon Web Services SDKs, you provide the access point ARN in place of the bucket name. For more information about access point ARNs, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-access-points.html">Using access points</a> in the <i>Amazon S3 User Guide</i>.</p>
-   * <p>Note: To supply the Multi-region Access Point (MRAP) to Bucket, you need to install the "@aws-sdk/signature-v4-crt" package to your project dependencies.
-   * For more information, please go to https://github.com/aws/aws-sdk-js-v3#known-issues</p>
-   * @public
-   */
-  Bucket: string | undefined;
-
-  /**
-   * <p>The key name for the object that you want to apply this Object Retention configuration to.</p>
-   * @public
-   */
-  Key: string | undefined;
-
-  /**
-   * <p>The container element for the Object Retention configuration.</p>
-   * @public
-   */
-  Retention?: ObjectLockRetention | undefined;
-
-  /**
-   * <p>Confirms that the requester knows that they will be charged for the request. Bucket owners need not
-   *       specify this parameter in their requests. If either the source or destination S3 bucket has Requester
-   *       Pays enabled, the requester will pay for the corresponding charges. For information about
-   *       downloading objects from Requester Pays buckets, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/ObjectsinRequesterPaysBuckets.html">Downloading Objects in Requester Pays
-   *         Buckets</a> in the <i>Amazon S3 User Guide</i>.</p>
-   *          <note>
-   *             <p>This functionality is not supported for directory buckets.</p>
-   *          </note>
-   * @public
-   */
-  RequestPayer?: RequestPayer | undefined;
-
-  /**
-   * <p>The version ID for the object that you want to apply this Object Retention configuration to.</p>
-   * @public
-   */
-  VersionId?: string | undefined;
-
-  /**
-   * <p>Indicates whether this action should bypass Governance-mode restrictions.</p>
-   * @public
-   */
-  BypassGovernanceRetention?: boolean | undefined;
-
-  /**
-   * <p>The MD5 hash for the request body.</p>
-   *          <p>For requests made using the Amazon Web Services Command Line Interface (CLI) or Amazon Web Services SDKs, this field is calculated automatically.</p>
-   * @public
-   */
-  ContentMD5?: string | undefined;
-
-  /**
-   * <p>Indicates the algorithm used to create the checksum for the object when you use the SDK. This header will not provide any
-   *     additional functionality if you don't use the SDK. When you send this header, there must be a corresponding <code>x-amz-checksum</code> or
-   *     <code>x-amz-trailer</code> header sent. Otherwise, Amazon S3 fails the request with the HTTP status code <code>400 Bad Request</code>. For more
-   *     information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html">Checking object integrity</a> in
-   *     the <i>Amazon S3 User Guide</i>.</p>
-   *          <p>If you provide an individual checksum, Amazon S3 ignores any provided <code>ChecksumAlgorithm</code>
-   *       parameter.</p>
-   * @public
-   */
-  ChecksumAlgorithm?: ChecksumAlgorithm | undefined;
-
-  /**
-   * <p>The account ID of the expected bucket owner. If the account ID that you provide does not match the actual owner of the bucket, the request fails with the HTTP status code <code>403 Forbidden</code> (access denied).</p>
-   * @public
-   */
-  ExpectedBucketOwner?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface PutObjectTaggingOutput {
-  /**
-   * <p>The versionId of the object the tag-set was added to.</p>
-   * @public
-   */
-  VersionId?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface PutObjectTaggingRequest {
-  /**
-   * <p>The bucket name containing the object. </p>
-   *          <p>
-   *             <b>Access points</b> - When you use this action with an access point for general purpose buckets, you must provide the alias of the access point in place of the bucket name or specify the access point ARN. When you use this action with an access point for directory buckets, you must provide the access point name in place of the bucket name. When using the access point ARN, you must direct requests to the access point hostname. The access point hostname takes the form <i>AccessPointName</i>-<i>AccountId</i>.s3-accesspoint.<i>Region</i>.amazonaws.com. When using this action with an access point through the Amazon Web Services SDKs, you provide the access point ARN in place of the bucket name. For more information about access point ARNs, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-access-points.html">Using access points</a> in the <i>Amazon S3 User Guide</i>.</p>
-   *          <p>
-   *             <b>S3 on Outposts</b> - When you use this action with S3 on Outposts, you must direct requests to the S3 on Outposts hostname. The S3 on Outposts hostname takes the
-   *                      form <code>
-   *                <i>AccessPointName</i>-<i>AccountId</i>.<i>outpostID</i>.s3-outposts.<i>Region</i>.amazonaws.com</code>. When you use this action with S3 on Outposts, the destination bucket must be the Outposts access point ARN or the access point alias. For more information about S3 on Outposts, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3onOutposts.html">What is S3 on Outposts?</a> in the <i>Amazon S3 User Guide</i>.</p>
-   * <p>Note: To supply the Multi-region Access Point (MRAP) to Bucket, you need to install the "@aws-sdk/signature-v4-crt" package to your project dependencies.
-   * For more information, please go to https://github.com/aws/aws-sdk-js-v3#known-issues</p>
-   * @public
-   */
-  Bucket: string | undefined;
-
-  /**
-   * <p>Name of the object key.</p>
-   * @public
-   */
-  Key: string | undefined;
-
-  /**
-   * <p>The versionId of the object that the tag-set will be added to.</p>
-   * @public
-   */
-  VersionId?: string | undefined;
-
-  /**
-   * <p>The MD5 hash for the request body.</p>
-   *          <p>For requests made using the Amazon Web Services Command Line Interface (CLI) or Amazon Web Services SDKs, this field is calculated automatically.</p>
-   * @public
-   */
-  ContentMD5?: string | undefined;
-
-  /**
-   * <p>Indicates the algorithm used to create the checksum for the object when you use the SDK. This header will not provide any
-   *     additional functionality if you don't use the SDK. When you send this header, there must be a corresponding <code>x-amz-checksum</code> or
-   *     <code>x-amz-trailer</code> header sent. Otherwise, Amazon S3 fails the request with the HTTP status code <code>400 Bad Request</code>. For more
-   *     information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html">Checking object integrity</a> in
-   *     the <i>Amazon S3 User Guide</i>.</p>
-   *          <p>If you provide an individual checksum, Amazon S3 ignores any provided <code>ChecksumAlgorithm</code>
-   *       parameter.</p>
-   * @public
-   */
-  ChecksumAlgorithm?: ChecksumAlgorithm | undefined;
-
-  /**
-   * <p>Container for the <code>TagSet</code> and <code>Tag</code> elements</p>
-   * @public
-   */
-  Tagging: Tagging | undefined;
-
-  /**
-   * <p>The account ID of the expected bucket owner. If the account ID that you provide does not match the actual owner of the bucket, the request fails with the HTTP status code <code>403 Forbidden</code> (access denied).</p>
-   * @public
-   */
-  ExpectedBucketOwner?: string | undefined;
-
-  /**
-   * <p>Confirms that the requester knows that she or he will be charged for the tagging object
-   *       request. Bucket owners need not specify this parameter in their requests.</p>
-   * @public
-   */
-  RequestPayer?: RequestPayer | undefined;
 }

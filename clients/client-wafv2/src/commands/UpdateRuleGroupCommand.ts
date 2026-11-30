@@ -841,6 +841,17 @@ export interface UpdateRuleGroupCommandOutput extends UpdateRuleGroupResponse, _
  *                     },
  *                     SensitivityToBlock: "LOW" || "MEDIUM" || "HIGH",
  *                   },
+ *                   AWSManagedRulesAISecurityRuleSet: { // AWSManagedRulesAISecurityRuleSet
+ *                     BedrockGuardrails: { // BedrockGuardrails
+ *                       Disable: {},
+ *                       ProtectRequestOnly: { // BedrockGuardrailsRequestOnly
+ *                         RoleArn: "STRING_VALUE", // required
+ *                       },
+ *                       ProtectRequestAndResponse: { // BedrockGuardrailsRequestAndResponse
+ *                         RoleArn: "STRING_VALUE", // required
+ *                       },
+ *                     },
+ *                   },
  *                 },
  *               ],
  *               RuleActionOverrides: [
@@ -1084,6 +1095,17 @@ export interface UpdateRuleGroupCommandOutput extends UpdateRuleGroupResponse, _
  *                 },
  *                 SensitivityToBlock: "LOW" || "MEDIUM" || "HIGH",
  *               },
+ *               AWSManagedRulesAISecurityRuleSet: {
+ *                 BedrockGuardrails: {
+ *                   Disable: {},
+ *                   ProtectRequestOnly: {
+ *                     RoleArn: "STRING_VALUE", // required
+ *                   },
+ *                   ProtectRequestAndResponse: {
+ *                     RoleArn: "STRING_VALUE", // required
+ *                   },
+ *                 },
+ *               },
  *             },
  *           ],
  *           RuleActionOverrides: [
@@ -1187,6 +1209,22 @@ export interface UpdateRuleGroupCommandOutput extends UpdateRuleGroupResponse, _
  *         },
  *       ],
  *     },
+ *     ConnectedAccountConfigs: [ // ConnectedAccountConfigs
+ *       { // ConnectedAccountConfig
+ *         ConnectedAccountArn: "STRING_VALUE", // required
+ *         PaymentNetworks: [ // ConnectedAccountPaymentNetworks // required
+ *           { // ConnectedAccountChainConfig
+ *             Chain: "BASE" || "SOLANA", // required
+ *             Prices: [ // ConnectedAccountPrices // required
+ *               { // ConnectedAccountPrice
+ *                 Amount: "STRING_VALUE", // required
+ *                 Currency: "USDC", // required
+ *               },
+ *             ],
+ *           },
+ *         ],
+ *       },
+ *     ],
  *     CurrencyMode: "REAL" || "TEST",
  *   },
  * };

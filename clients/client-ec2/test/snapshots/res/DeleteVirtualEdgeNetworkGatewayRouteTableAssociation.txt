@@ -1,0 +1,145 @@
+======================== minimal response ========================
+[status] 200
+  
+content-type: application/xml
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (xml)]
+<DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult xmlns="https://placeholder.amazonaws.com"/>
+
+
+--- [output object] ---
+{
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+
+======================== w/ optional fields ========================
+[status] 200
+  
+content-type: application/xml
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (xml)]
+<DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult xmlns="https://placeholder.amazonaws.com">
+    <virtualEdgeNetworkGatewayRouteTableAssociation>
+        <virtualEdgeNetworkGatewayRouteTableAssociationId>
+            __VirtualEdgeNetworkGatewayRouteTableAssociationId__
+        </virtualEdgeNetworkGatewayRouteTableAssociationId>
+        <virtualEdgeNetworkGatewayRouteTableAssociationArn>
+            __VirtualEdgeNetworkGatewayRouteTableAssociationArn__
+        </virtualEdgeNetworkGatewayRouteTableAssociationArn>
+        <virtualEdgeNetworkGatewayRouteTableId>
+            __VirtualEdgeNetworkGatewayRouteTableId__
+        </virtualEdgeNetworkGatewayRouteTableId>
+        <secondarySubnetId>
+            __SecondarySubnetId__
+        </secondarySubnetId>
+        <ownerId>
+            __OwnerId__
+        </ownerId>
+        <availabilityZoneId>
+            __AvailabilityZoneId__
+        </availabilityZoneId>
+        <availabilityZone>
+            __AvailabilityZone__
+        </availabilityZone>
+        <bgpOptions>
+            <routePropagationEnabled>
+                false
+            </routePropagationEnabled>
+            <routeFilter>
+                <maxPrefixLength>
+                    0
+                </maxPrefixLength>
+            </routeFilter>
+        </bgpOptions>
+        <state>
+            __State__
+        </state>
+        <stateReason>
+            __StateReason__
+        </stateReason>
+        <tagSet>
+            <item>
+                <key>
+                    __Key__
+                </key>
+                <value>
+                    __Value__
+                </value>
+            </item>
+            <item>
+                <key>
+                    __Key__
+                </key>
+                <value>
+                    __Value__
+                </value>
+            </item>
+            <item>
+                <key>
+                    __Key__
+                </key>
+                <value>
+                    __Value__
+                </value>
+            </item>
+        </tagSet>
+    </virtualEdgeNetworkGatewayRouteTableAssociation>
+    <clientToken>
+        __ClientToken__
+    </clientToken>
+</DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult>
+
+
+--- [output object] ---
+{
+  VirtualEdgeNetworkGatewayRouteTableAssociation: {
+    VirtualEdgeNetworkGatewayRouteTableAssociationId: "__VirtualEdgeNetworkGatewayRouteTableAssociationId__",
+    VirtualEdgeNetworkGatewayRouteTableAssociationArn: "__VirtualEdgeNetworkGatewayRouteTableAssociationArn__",
+    VirtualEdgeNetworkGatewayRouteTableId: "__VirtualEdgeNetworkGatewayRouteTableId__",
+    SecondarySubnetId: "__SecondarySubnetId__",
+    OwnerId: "__OwnerId__",
+    AvailabilityZoneId: "__AvailabilityZoneId__",
+    AvailabilityZone: "__AvailabilityZone__",
+    BgpOptions: {
+      RoutePropagationEnabled: (boolean) false,
+      RouteFilter: {
+        MaxPrefixLength: (number) 0
+      }
+    },
+    State: "__State__",
+    StateReason: "__StateReason__",
+    Tags: [
+      {
+        Key: "__Key__",
+        Value: "__Value__"
+      },
+      {
+        Key: "__Key__",
+        Value: "__Value__"
+      },
+      {
+        Key: "__Key__",
+        Value: "__Value__"
+      }
+    ]
+  },
+  ClientToken: "__ClientToken__",
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+

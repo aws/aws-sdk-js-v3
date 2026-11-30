@@ -84,6 +84,7 @@ export const ResourceType = {
   elastic_ip: "elastic-ip",
   export_image_task: "export-image-task",
   export_instance_task: "export-instance-task",
+  fca_policy: "fca-policy",
   fleet: "fleet",
   fpga_image: "fpga-image",
   host_reservation: "host-reservation",
@@ -117,6 +118,7 @@ export const ResourceType = {
   local_gateway_virtual_interface: "local-gateway-virtual-interface",
   local_gateway_virtual_interface_group: "local-gateway-virtual-interface-group",
   mac_modification_task: "mac-modification-task",
+  metric_category: "metric-category",
   natgateway: "natgateway",
   network_acl: "network-acl",
   network_insights_access_scope: "network-insights-access-scope",
@@ -135,6 +137,8 @@ export const ResourceType = {
   route_table: "route-table",
   secondary_interface: "secondary-interface",
   secondary_network: "secondary-network",
+  secondary_network_acl: "secondary-network-acl",
+  secondary_network_acl_association: "secondary-network-acl-association",
   secondary_subnet: "secondary-subnet",
   security_group: "security-group",
   security_group_rule: "security-group-rule",
@@ -162,6 +166,10 @@ export const ResourceType = {
   verified_access_instance: "verified-access-instance",
   verified_access_policy: "verified-access-policy",
   verified_access_trust_provider: "verified-access-trust-provider",
+  virtual_edge_network_gateway: "virtual-edge-network-gateway",
+  virtual_edge_network_gateway_route_table: "virtual-edge-network-gateway-route-table",
+  virtual_edge_network_gateway_route_table_association: "virtual-edge-network-gateway-route-table-association",
+  virtual_edge_network_route_server_peer: "virtual-edge-network-route-server-peer",
   volume: "volume",
   vpc: "vpc",
   vpc_block_public_access_exclusion: "vpc-block-public-access-exclusion",
@@ -225,6 +233,7 @@ export const TransitGatewayAttachmentResourceType = {
   direct_connect_gateway: "direct-connect-gateway",
   network_function: "network-function",
   peering: "peering",
+  sse_connect: "sse-connect",
   tgw_peering: "tgw-peering",
   vpc: "vpc",
   vpn: "vpn",
@@ -259,6 +268,19 @@ export type TransitGatewayMulitcastDomainAssociationState =
  * @public
  * @enum
  */
+export const TransitGatewayPeeringAttachmentMultipathResilienceMode = {
+  always_on: "always-on",
+} as const;
+/**
+ * @public
+ */
+export type TransitGatewayPeeringAttachmentMultipathResilienceMode =
+  (typeof TransitGatewayPeeringAttachmentMultipathResilienceMode)[keyof typeof TransitGatewayPeeringAttachmentMultipathResilienceMode];
+
+/**
+ * @public
+ * @enum
+ */
 export const DynamicRoutingValue = {
   disable: "disable",
   enable: "enable",
@@ -267,6 +289,21 @@ export const DynamicRoutingValue = {
  * @public
  */
 export type DynamicRoutingValue = (typeof DynamicRoutingValue)[keyof typeof DynamicRoutingValue];
+
+/**
+ * @public
+ * @enum
+ */
+export const TransitGatewayPeeringAttachmentMultipathResilienceStatus = {
+  disabled: "disabled",
+  enabled: "enabled",
+  pending: "pending",
+} as const;
+/**
+ * @public
+ */
+export type TransitGatewayPeeringAttachmentMultipathResilienceStatus =
+  (typeof TransitGatewayPeeringAttachmentMultipathResilienceStatus)[keyof typeof TransitGatewayPeeringAttachmentMultipathResilienceStatus];
 
 /**
  * @public
@@ -292,6 +329,38 @@ export const TransitGatewayAttachmentState = {
  */
 export type TransitGatewayAttachmentState =
   (typeof TransitGatewayAttachmentState)[keyof typeof TransitGatewayAttachmentState];
+
+/**
+ * @public
+ * @enum
+ */
+export const TransitGatewayAssociationState = {
+  associated: "associated",
+  associating: "associating",
+  disassociated: "disassociated",
+  disassociating: "disassociating",
+} as const;
+/**
+ * @public
+ */
+export type TransitGatewayAssociationState =
+  (typeof TransitGatewayAssociationState)[keyof typeof TransitGatewayAssociationState];
+
+/**
+ * @public
+ * @enum
+ */
+export const TransitGatewayAttachmentNatGatewaySupportState = {
+  disabled: "disabled",
+  disabling: "disabling",
+  enabled: "enabled",
+  enabling: "enabling",
+} as const;
+/**
+ * @public
+ */
+export type TransitGatewayAttachmentNatGatewaySupportState =
+  (typeof TransitGatewayAttachmentNatGatewaySupportState)[keyof typeof TransitGatewayAttachmentNatGatewaySupportState];
 
 /**
  * @public
@@ -345,6 +414,32 @@ export const SecurityGroupReferencingSupportValue = {
  */
 export type SecurityGroupReferencingSupportValue =
   (typeof SecurityGroupReferencingSupportValue)[keyof typeof SecurityGroupReferencingSupportValue];
+
+/**
+ * @public
+ * @enum
+ */
+export const MultipathResilienceMode = {
+  ALWAYS_ON: "always-on",
+} as const;
+/**
+ * @public
+ */
+export type MultipathResilienceMode = (typeof MultipathResilienceMode)[keyof typeof MultipathResilienceMode];
+
+/**
+ * @public
+ * @enum
+ */
+export const MultipathResilienceStatus = {
+  DISABLED: "disabled",
+  ENABLED: "enabled",
+  PENDING: "pending",
+} as const;
+/**
+ * @public
+ */
+export type MultipathResilienceStatus = (typeof MultipathResilienceStatus)[keyof typeof MultipathResilienceStatus];
 
 /**
  * @public
@@ -501,6 +596,19 @@ export type ActivityStatus = (typeof ActivityStatus)[keyof typeof ActivityStatus
  * @public
  * @enum
  */
+export const PermissionType = {
+  TransitGatewayAttachment: "transit-gateway-attachment",
+  VpcEndpoint: "vpc-endpoint",
+} as const;
+/**
+ * @public
+ */
+export type PermissionType = (typeof PermissionType)[keyof typeof PermissionType];
+
+/**
+ * @public
+ * @enum
+ */
 export const PrincipalType = {
   Account: "Account",
   All: "All",
@@ -513,6 +621,20 @@ export const PrincipalType = {
  * @public
  */
 export type PrincipalType = (typeof PrincipalType)[keyof typeof PrincipalType];
+
+/**
+ * @public
+ * @enum
+ */
+export const AdditionalKeyExchangeRequirement = {
+  optional: "optional",
+  required: "required",
+} as const;
+/**
+ * @public
+ */
+export type AdditionalKeyExchangeRequirement =
+  (typeof AdditionalKeyExchangeRequirement)[keyof typeof AdditionalKeyExchangeRequirement];
 
 /**
  * @public
@@ -533,6 +655,8 @@ export type DomainType = (typeof DomainType)[keyof typeof DomainType];
  */
 export const ServiceManaged = {
   alb: "alb",
+  igw_firewall: "igw-firewall",
+  lambda_network_connector: "lambda-network-connector",
   nlb: "nlb",
   rds: "rds",
   rnat: "rnat",
@@ -694,6 +818,7 @@ export const IpamPoolAllocationResourceType = {
   eip: "eip",
   ipam_pool: "ipam-pool",
   subnet: "subnet",
+  virtual_edge_network_gateway_allowed_advertisement: "virtual-edge-network-gateway-allowed-advertisement",
   vpc: "vpc",
 } as const;
 /**
@@ -912,6 +1037,35 @@ export type IpamResourceDiscoveryAssociationState =
  * @public
  * @enum
  */
+export const FlexCostAllocationNetworkResourceScopeType = {
+  ACCOUNT: "account",
+  SUBNET: "subnet",
+  VPC: "vpc",
+} as const;
+/**
+ * @public
+ */
+export type FlexCostAllocationNetworkResourceScopeType =
+  (typeof FlexCostAllocationNetworkResourceScopeType)[keyof typeof FlexCostAllocationNetworkResourceScopeType];
+
+/**
+ * @public
+ * @enum
+ */
+export const FlexCostAllocationAssociationMode = {
+  DIRECT: "direct",
+  SCOPE: "scope",
+} as const;
+/**
+ * @public
+ */
+export type FlexCostAllocationAssociationMode =
+  (typeof FlexCostAllocationAssociationMode)[keyof typeof FlexCostAllocationAssociationMode];
+
+/**
+ * @public
+ * @enum
+ */
 export const RouteServerAssociationState = {
   ASSOCIATED: "associated",
   ASSOCIATING: "associating",
@@ -1001,22 +1155,6 @@ export const SubnetCidrBlockStateCode = {
  * @public
  */
 export type SubnetCidrBlockStateCode = (typeof SubnetCidrBlockStateCode)[keyof typeof SubnetCidrBlockStateCode];
-
-/**
- * @public
- * @enum
- */
-export const TransitGatewayAssociationState = {
-  associated: "associated",
-  associating: "associating",
-  disassociated: "disassociated",
-  disassociating: "disassociating",
-} as const;
-/**
- * @public
- */
-export type TransitGatewayAssociationState =
-  (typeof TransitGatewayAssociationState)[keyof typeof TransitGatewayAssociationState];
 
 /**
  * @public
@@ -1637,6 +1775,89 @@ export const FleetInstanceMatchCriteria = {
  * @public
  */
 export type FleetInstanceMatchCriteria = (typeof FleetInstanceMatchCriteria)[keyof typeof FleetInstanceMatchCriteria];
+
+/**
+ * @public
+ * @enum
+ */
+export const BareMetal = {
+  EXCLUDED: "excluded",
+  INCLUDED: "included",
+  REQUIRED: "required",
+} as const;
+/**
+ * @public
+ */
+export type BareMetal = (typeof BareMetal)[keyof typeof BareMetal];
+
+/**
+ * @public
+ * @enum
+ */
+export const BurstablePerformance = {
+  EXCLUDED: "excluded",
+  INCLUDED: "included",
+  REQUIRED: "required",
+} as const;
+/**
+ * @public
+ */
+export type BurstablePerformance = (typeof BurstablePerformance)[keyof typeof BurstablePerformance];
+
+/**
+ * @public
+ * @enum
+ */
+export const CpuManufacturer = {
+  AMAZON_WEB_SERVICES: "amazon-web-services",
+  AMD: "amd",
+  APPLE: "apple",
+  INTEL: "intel",
+} as const;
+/**
+ * @public
+ */
+export type CpuManufacturer = (typeof CpuManufacturer)[keyof typeof CpuManufacturer];
+
+/**
+ * @public
+ * @enum
+ */
+export const InstanceGeneration = {
+  CURRENT: "current",
+  PREVIOUS: "previous",
+} as const;
+/**
+ * @public
+ */
+export type InstanceGeneration = (typeof InstanceGeneration)[keyof typeof InstanceGeneration];
+
+/**
+ * @public
+ * @enum
+ */
+export const LocalStorage = {
+  EXCLUDED: "excluded",
+  INCLUDED: "included",
+  REQUIRED: "required",
+} as const;
+/**
+ * @public
+ */
+export type LocalStorage = (typeof LocalStorage)[keyof typeof LocalStorage];
+
+/**
+ * @public
+ * @enum
+ */
+export const LocalStorageType = {
+  HDD: "hdd",
+  SSD: "ssd",
+} as const;
+/**
+ * @public
+ */
+export type LocalStorageType = (typeof LocalStorageType)[keyof typeof LocalStorageType];
 
 /**
  * @public
@@ -3260,6 +3481,23 @@ export type BlockPublicAccessMode = (typeof BlockPublicAccessMode)[keyof typeof 
  * @public
  * @enum
  */
+export const NetworkFirewallConnectivityType = {
+  az_unsupported: "az-unsupported",
+  bidirectional: "bidirectional",
+  exclude: "exclude",
+  flexible: "flexible",
+  outbound_only: "outbound-only",
+} as const;
+/**
+ * @public
+ */
+export type NetworkFirewallConnectivityType =
+  (typeof NetworkFirewallConnectivityType)[keyof typeof NetworkFirewallConnectivityType];
+
+/**
+ * @public
+ * @enum
+ */
 export const HostnameType = {
   ip_name: "ip-name",
   resource_name: "resource-name",
@@ -3336,6 +3574,33 @@ export type Tenancy = (typeof Tenancy)[keyof typeof Tenancy];
  * @public
  * @enum
  */
+export const FirewallMode = {
+  enforce: "enforce",
+  monitor: "monitor",
+} as const;
+/**
+ * @public
+ */
+export type FirewallMode = (typeof FirewallMode)[keyof typeof FirewallMode];
+
+/**
+ * @public
+ * @enum
+ */
+export const FirewallOnboardingStatus = {
+  active: "active",
+  disabling: "disabling",
+  pending: "pending",
+} as const;
+/**
+ * @public
+ */
+export type FirewallOnboardingStatus = (typeof FirewallOnboardingStatus)[keyof typeof FirewallOnboardingStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const VpcState = {
   available: "available",
   deleting: "deleting",
@@ -3401,89 +3666,6 @@ export const FleetExcessCapacityTerminationPolicy = {
  */
 export type FleetExcessCapacityTerminationPolicy =
   (typeof FleetExcessCapacityTerminationPolicy)[keyof typeof FleetExcessCapacityTerminationPolicy];
-
-/**
- * @public
- * @enum
- */
-export const BareMetal = {
-  EXCLUDED: "excluded",
-  INCLUDED: "included",
-  REQUIRED: "required",
-} as const;
-/**
- * @public
- */
-export type BareMetal = (typeof BareMetal)[keyof typeof BareMetal];
-
-/**
- * @public
- * @enum
- */
-export const BurstablePerformance = {
-  EXCLUDED: "excluded",
-  INCLUDED: "included",
-  REQUIRED: "required",
-} as const;
-/**
- * @public
- */
-export type BurstablePerformance = (typeof BurstablePerformance)[keyof typeof BurstablePerformance];
-
-/**
- * @public
- * @enum
- */
-export const CpuManufacturer = {
-  AMAZON_WEB_SERVICES: "amazon-web-services",
-  AMD: "amd",
-  APPLE: "apple",
-  INTEL: "intel",
-} as const;
-/**
- * @public
- */
-export type CpuManufacturer = (typeof CpuManufacturer)[keyof typeof CpuManufacturer];
-
-/**
- * @public
- * @enum
- */
-export const InstanceGeneration = {
-  CURRENT: "current",
-  PREVIOUS: "previous",
-} as const;
-/**
- * @public
- */
-export type InstanceGeneration = (typeof InstanceGeneration)[keyof typeof InstanceGeneration];
-
-/**
- * @public
- * @enum
- */
-export const LocalStorage = {
-  EXCLUDED: "excluded",
-  INCLUDED: "included",
-  REQUIRED: "required",
-} as const;
-/**
- * @public
- */
-export type LocalStorage = (typeof LocalStorage)[keyof typeof LocalStorage];
-
-/**
- * @public
- * @enum
- */
-export const LocalStorageType = {
-  HDD: "hdd",
-  SSD: "ssd",
-} as const;
-/**
- * @public
- */
-export type LocalStorageType = (typeof LocalStorageType)[keyof typeof LocalStorageType];
 
 /**
  * @public
@@ -3725,6 +3907,9 @@ export type LogDestinationType = (typeof LogDestinationType)[keyof typeof LogDes
  * @enum
  */
 export const FlowLogsResourceType = {
+  CoreNetwork: "CoreNetwork",
+  CoreNetworkAttachment: "CoreNetworkAttachment",
+  CoreNetworkEdge: "CoreNetworkEdge",
   NetworkInterface: "NetworkInterface",
   RegionalNatGateway: "RegionalNatGateway",
   Subnet: "Subnet",
@@ -4030,6 +4215,7 @@ export type IpamPolicyState = (typeof IpamPolicyState)[keyof typeof IpamPolicySt
 export const IpamPoolAwsService = {
   ec2: "ec2",
   global_services: "global-services",
+  virtual_edge_network: "virtual-edge-network",
 } as const;
 /**
  * @public
@@ -4494,6 +4680,18 @@ export type SecondaryInterfaceType = (typeof SecondaryInterfaceType)[keyof typeo
  * @public
  * @enum
  */
+export const SecondaryInterfaceVlanMode = {
+  access: "access",
+} as const;
+/**
+ * @public
+ */
+export type SecondaryInterfaceVlanMode = (typeof SecondaryInterfaceVlanMode)[keyof typeof SecondaryInterfaceVlanMode];
+
+/**
+ * @public
+ * @enum
+ */
 export const LaunchTemplateInstanceMetadataOptionsState = {
   applied: "applied",
   pending: "pending",
@@ -4726,6 +4924,54 @@ export const RuleAction = {
  * @public
  */
 export type RuleAction = (typeof RuleAction)[keyof typeof RuleAction];
+
+/**
+ * @public
+ * @enum
+ */
+export const FlexCostAllocationCostDimension = {
+  DATA_PROCESSING: "data-processing",
+  DATA_TRANSFER: "data-transfer",
+} as const;
+/**
+ * @public
+ */
+export type FlexCostAllocationCostDimension =
+  (typeof FlexCostAllocationCostDimension)[keyof typeof FlexCostAllocationCostDimension];
+
+/**
+ * @public
+ * @enum
+ */
+export const FlexCostAllocationReportingGranularity = {
+  ACCOUNT: "account",
+  CIDR: "cidr",
+  EC2: "ec2",
+  ENI: "eni",
+  PEERING_ID: "peering-id",
+  SUBNET: "subnet",
+  VPC: "vpc",
+} as const;
+/**
+ * @public
+ */
+export type FlexCostAllocationReportingGranularity =
+  (typeof FlexCostAllocationReportingGranularity)[keyof typeof FlexCostAllocationReportingGranularity];
+
+/**
+ * @public
+ * @enum
+ */
+export const FlexCostAllocationNetworkResourceType = {
+  EC2: "ec2",
+  NATGW: "natgw",
+  PCX: "pcx",
+} as const;
+/**
+ * @public
+ */
+export type FlexCostAllocationNetworkResourceType =
+  (typeof FlexCostAllocationNetworkResourceType)[keyof typeof FlexCostAllocationNetworkResourceType];
 
 /**
  * @public
@@ -5036,11 +5282,24 @@ export type RouteState = (typeof RouteState)[keyof typeof RouteState];
  */
 export const SecondaryNetworkType = {
   rdma: "rdma",
+  virtual_edge: "virtual-edge",
 } as const;
 /**
  * @public
  */
 export type SecondaryNetworkType = (typeof SecondaryNetworkType)[keyof typeof SecondaryNetworkType];
+
+/**
+ * @public
+ * @enum
+ */
+export const SecondaryNetworkVlanMode = {
+  access: "access",
+} as const;
+/**
+ * @public
+ */
+export type SecondaryNetworkVlanMode = (typeof SecondaryNetworkVlanMode)[keyof typeof SecondaryNetworkVlanMode];
 
 /**
  * @public
@@ -5076,6 +5335,89 @@ export const SecondaryNetworkState = {
  * @public
  */
 export type SecondaryNetworkState = (typeof SecondaryNetworkState)[keyof typeof SecondaryNetworkState];
+
+/**
+ * @public
+ * @enum
+ */
+export const SecondaryNetworkAclAddressType = {
+  ipv4: "ipv4",
+  ipv6: "ipv6",
+} as const;
+/**
+ * @public
+ */
+export type SecondaryNetworkAclAddressType =
+  (typeof SecondaryNetworkAclAddressType)[keyof typeof SecondaryNetworkAclAddressType];
+
+/**
+ * @public
+ * @enum
+ */
+export const SecondaryNetworkAclState = {
+  create_complete: "create-complete",
+  create_failed: "create-failed",
+  create_in_progress: "create-in-progress",
+  delete_complete: "delete-complete",
+  delete_failed: "delete-failed",
+  delete_in_progress: "delete-in-progress",
+  update_complete: "update-complete",
+  update_failed: "update-failed",
+  update_in_progress: "update-in-progress",
+} as const;
+/**
+ * @public
+ */
+export type SecondaryNetworkAclState = (typeof SecondaryNetworkAclState)[keyof typeof SecondaryNetworkAclState];
+
+/**
+ * @public
+ * @enum
+ */
+export const SecondaryNetworkAclAssociationState = {
+  create_complete: "create-complete",
+  create_failed: "create-failed",
+  create_in_progress: "create-in-progress",
+  delete_complete: "delete-complete",
+  delete_failed: "delete-failed",
+  delete_in_progress: "delete-in-progress",
+  update_complete: "update-complete",
+  update_failed: "update-failed",
+  update_in_progress: "update-in-progress",
+} as const;
+/**
+ * @public
+ */
+export type SecondaryNetworkAclAssociationState =
+  (typeof SecondaryNetworkAclAssociationState)[keyof typeof SecondaryNetworkAclAssociationState];
+
+/**
+ * @public
+ * @enum
+ */
+export const SecondaryNetworkAclEntryAction = {
+  allow: "allow",
+  deny: "deny",
+} as const;
+/**
+ * @public
+ */
+export type SecondaryNetworkAclEntryAction =
+  (typeof SecondaryNetworkAclEntryAction)[keyof typeof SecondaryNetworkAclEntryAction];
+
+/**
+ * @public
+ * @enum
+ */
+export const SecondaryNetworkAclEntryDirection = {
+  egress: "egress",
+  ingress: "ingress",
+} as const;
+/**
+ * @public
+ */
+export type SecondaryNetworkAclEntryDirection =
+  (typeof SecondaryNetworkAclEntryDirection)[keyof typeof SecondaryNetworkAclEntryDirection];
 
 /**
  * @public
@@ -5670,6 +6012,190 @@ export const VerifiedAccessEndpointStatusCode = {
  */
 export type VerifiedAccessEndpointStatusCode =
   (typeof VerifiedAccessEndpointStatusCode)[keyof typeof VerifiedAccessEndpointStatusCode];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkGatewayState = {
+  create_complete: "create-complete",
+  create_failed: "create-failed",
+  create_in_progress: "create-in-progress",
+  delete_complete: "delete-complete",
+  delete_failed: "delete-failed",
+  delete_in_progress: "delete-in-progress",
+  update_complete: "update-complete",
+  update_failed: "update-failed",
+  update_in_progress: "update-in-progress",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkGatewayState =
+  (typeof VirtualEdgeNetworkGatewayState)[keyof typeof VirtualEdgeNetworkGatewayState];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkGatewayAllowedAdvertisementType = {
+  aws_global_network: "aws-global-network",
+  internet: "internet",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkGatewayAllowedAdvertisementType =
+  (typeof VirtualEdgeNetworkGatewayAllowedAdvertisementType)[keyof typeof VirtualEdgeNetworkGatewayAllowedAdvertisementType];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkGatewayAllowedAdvertisementState = {
+  create_complete: "create-complete",
+  create_failed: "create-failed",
+  create_in_progress: "create-in-progress",
+  delete_complete: "delete-complete",
+  delete_failed: "delete-failed",
+  delete_in_progress: "delete-in-progress",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkGatewayAllowedAdvertisementState =
+  (typeof VirtualEdgeNetworkGatewayAllowedAdvertisementState)[keyof typeof VirtualEdgeNetworkGatewayAllowedAdvertisementState];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkGatewayRouteReachabilityScope = {
+  aws_global_network: "aws-global-network",
+  internet: "internet",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkGatewayRouteReachabilityScope =
+  (typeof VirtualEdgeNetworkGatewayRouteReachabilityScope)[keyof typeof VirtualEdgeNetworkGatewayRouteReachabilityScope];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkGatewayRouteTargetType = {
+  blackhole: "blackhole",
+  internet: "internet",
+  subnet: "subnet",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkGatewayRouteTargetType =
+  (typeof VirtualEdgeNetworkGatewayRouteTargetType)[keyof typeof VirtualEdgeNetworkGatewayRouteTargetType];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkGatewayRouteTableAddressType = {
+  ipv4: "ipv4",
+  ipv6: "ipv6",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkGatewayRouteTableAddressType =
+  (typeof VirtualEdgeNetworkGatewayRouteTableAddressType)[keyof typeof VirtualEdgeNetworkGatewayRouteTableAddressType];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkGatewayRouteTableState = {
+  create_complete: "create-complete",
+  create_failed: "create-failed",
+  create_in_progress: "create-in-progress",
+  delete_complete: "delete-complete",
+  delete_failed: "delete-failed",
+  delete_in_progress: "delete-in-progress",
+  update_complete: "update-complete",
+  update_failed: "update-failed",
+  update_in_progress: "update-in-progress",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkGatewayRouteTableState =
+  (typeof VirtualEdgeNetworkGatewayRouteTableState)[keyof typeof VirtualEdgeNetworkGatewayRouteTableState];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkGatewayRouteTableAssociationState = {
+  create_complete: "create-complete",
+  create_failed: "create-failed",
+  create_in_progress: "create-in-progress",
+  delete_complete: "delete-complete",
+  delete_failed: "delete-failed",
+  delete_in_progress: "delete-in-progress",
+  update_complete: "update-complete",
+  update_failed: "update-failed",
+  update_in_progress: "update-in-progress",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkGatewayRouteTableAssociationState =
+  (typeof VirtualEdgeNetworkGatewayRouteTableAssociationState)[keyof typeof VirtualEdgeNetworkGatewayRouteTableAssociationState];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkRouteServerPeerLivenessDetection = {
+  bfd: "bfd",
+  bgp_keepalive: "bgp-keepalive",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkRouteServerPeerLivenessDetection =
+  (typeof VirtualEdgeNetworkRouteServerPeerLivenessDetection)[keyof typeof VirtualEdgeNetworkRouteServerPeerLivenessDetection];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkRouteServerPeerEndpoint = {
+  endpoint_1: "endpoint-1",
+  endpoint_2: "endpoint-2",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkRouteServerPeerEndpoint =
+  (typeof VirtualEdgeNetworkRouteServerPeerEndpoint)[keyof typeof VirtualEdgeNetworkRouteServerPeerEndpoint];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkRouteServerPeerState = {
+  create_complete: "create-complete",
+  create_failed: "create-failed",
+  create_in_progress: "create-in-progress",
+  delete_complete: "delete-complete",
+  delete_failed: "delete-failed",
+  delete_in_progress: "delete-in-progress",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkRouteServerPeerState =
+  (typeof VirtualEdgeNetworkRouteServerPeerState)[keyof typeof VirtualEdgeNetworkRouteServerPeerState];
 
 /**
  * @public
@@ -6763,6 +7289,22 @@ export type DeviceType = (typeof DeviceType)[keyof typeof DeviceType];
  * @public
  * @enum
  */
+export const SeverityLabel = {
+  critical: "critical",
+  high: "high",
+  informational: "informational",
+  low: "low",
+  medium: "medium",
+} as const;
+/**
+ * @public
+ */
+export type SeverityLabel = (typeof SeverityLabel)[keyof typeof SeverityLabel];
+
+/**
+ * @public
+ * @enum
+ */
 export const ImageState = {
   available: "available",
   deregistered: "deregistered",
@@ -7684,22 +8226,6 @@ export type SpotInstanceState = (typeof SpotInstanceState)[keyof typeof SpotInst
  * @public
  * @enum
  */
-export const TransitGatewayAttachmentNatGatewaySupportState = {
-  disabled: "disabled",
-  disabling: "disabling",
-  enabled: "enabled",
-  enabling: "enabling",
-} as const;
-/**
- * @public
- */
-export type TransitGatewayAttachmentNatGatewaySupportState =
-  (typeof TransitGatewayAttachmentNatGatewaySupportState)[keyof typeof TransitGatewayAttachmentNatGatewaySupportState];
-
-/**
- * @public
- * @enum
- */
 export const VerifiedAccessLogDeliveryStatusCode = {
   FAILED: "failed",
   SUCCESS: "success",
@@ -7709,6 +8235,102 @@ export const VerifiedAccessLogDeliveryStatusCode = {
  */
 export type VerifiedAccessLogDeliveryStatusCode =
   (typeof VerifiedAccessLogDeliveryStatusCode)[keyof typeof VerifiedAccessLogDeliveryStatusCode];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkGatewayRouteAnnouncementTarget = {
+  aws_global_network: "aws-global-network",
+  internet: "internet",
+  local: "local",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkGatewayRouteAnnouncementTarget =
+  (typeof VirtualEdgeNetworkGatewayRouteAnnouncementTarget)[keyof typeof VirtualEdgeNetworkGatewayRouteAnnouncementTarget];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkGatewayRouteBorderScope = {
+  continental: "continental",
+  global: "global",
+  region: "region",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkGatewayRouteBorderScope =
+  (typeof VirtualEdgeNetworkGatewayRouteBorderScope)[keyof typeof VirtualEdgeNetworkGatewayRouteBorderScope];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkGatewayRouteFilteredReason = {
+  another_route_preferred: "another-route-preferred",
+  bogon_or_martian: "bogon-or-martian",
+  dampened: "dampened",
+  internal_error: "internal-error",
+  invalid_prepend_value: "invalid-prepend-value",
+  invalid_scope_community_value: "invalid-scope-community-value",
+  prefix_length_exceeded: "prefix-length-exceeded",
+  prefix_limit_exceeded: "prefix-limit-exceeded",
+  prefix_not_allowed: "prefix-not-allowed",
+  private_prefix_requires_community: "private-prefix-requires-community",
+  route_propagation_disabled: "route-propagation-disabled",
+  transit_violation: "transit-violation",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkGatewayRouteFilteredReason =
+  (typeof VirtualEdgeNetworkGatewayRouteFilteredReason)[keyof typeof VirtualEdgeNetworkGatewayRouteFilteredReason];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkGatewayRouteInternetScope = {
+  city: "city",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkGatewayRouteInternetScope =
+  (typeof VirtualEdgeNetworkGatewayRouteInternetScope)[keyof typeof VirtualEdgeNetworkGatewayRouteInternetScope];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkGatewayRouteOrigin = {
+  create_virtual_edge_network_gateway_route: "create-virtual-edge-network-gateway-route",
+  route_server_peer_endpoint_1: "route-server-peer-endpoint-1",
+  route_server_peer_endpoint_2: "route-server-peer-endpoint-2",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkGatewayRouteOrigin =
+  (typeof VirtualEdgeNetworkGatewayRouteOrigin)[keyof typeof VirtualEdgeNetworkGatewayRouteOrigin];
+
+/**
+ * @public
+ * @enum
+ */
+export const VirtualEdgeNetworkGatewayRouteStatus = {
+  active: "active",
+  mismatch: "mismatch",
+} as const;
+/**
+ * @public
+ */
+export type VirtualEdgeNetworkGatewayRouteStatus =
+  (typeof VirtualEdgeNetworkGatewayRouteStatus)[keyof typeof VirtualEdgeNetworkGatewayRouteStatus];
 
 /**
  * @public
@@ -8026,6 +8648,11 @@ export type GroupBy = (typeof GroupBy)[keyof typeof GroupBy];
  * @enum
  */
 export const Metric = {
+  AVG_INST_AZ_COUNT_PER_REQUESTED_VCPU: "avg-inst-az-count-per-requested-vcpu",
+  CAPACITY_REQUEST_FULFILLMENT_RATE: "capacity-request-fulfillment-rate",
+  CAPACITY_TOTAL_FULFILLED_VCPU: "capacity-total-fulfilled-vcpu",
+  CAPACITY_TOTAL_REQUESTED_VCPU: "capacity-total-requested-vcpu",
+  INST_AZ_FULFILLMENT_RATE: "inst-az-fulfillment-rate",
   RESERVATION_AVG_COMMITTED_SIZE_INST: "reservation-avg-committed-size-inst",
   RESERVATION_AVG_COMMITTED_SIZE_VCPU: "reservation-avg-committed-size-vcpu",
   RESERVATION_AVG_FUTURE_SIZE_INST: "reservation-avg-future-size-inst",
@@ -8060,7 +8687,12 @@ export const Metric = {
   RESERVED_TOTAL_ESTIMATED_COST: "reserved-total-estimated-cost",
   RESERVED_TOTAL_USAGE_HRS_INST: "reserved-total-usage-hrs-inst",
   RESERVED_TOTAL_USAGE_HRS_VCPU: "reserved-total-usage-hrs-vcpu",
+  SPOT_AVG_INST_AZ_COUNT_PER_REQUESTED_VCPU: "spot-avg-inst-az-count-per-requested-vcpu",
   SPOT_AVG_RUN_TIME_BEFORE_INTERRUPTION_INST: "spot-avg-run-time-before-interruption-inst",
+  SPOT_CAPACITY_REQUEST_FULFILLMENT_RATE: "spot-capacity-request-fulfillment-rate",
+  SPOT_CAPACITY_TOTAL_FULFILLED_VCPU: "spot-capacity-total-fulfilled-vcpu",
+  SPOT_CAPACITY_TOTAL_REQUESTED_VCPU: "spot-capacity-total-requested-vcpu",
+  SPOT_INST_AZ_FULFILLMENT_RATE: "spot-inst-az-fulfillment-rate",
   SPOT_INTERRUPTION_RATE_INST: "spot-interruption-rate-inst",
   SPOT_INTERRUPTION_RATE_VCPU: "spot-interruption-rate-vcpu",
   SPOT_MAX_RUN_TIME_BEFORE_INTERRUPTION_INST: "spot-max-run-time-before-interruption-inst",
@@ -8140,6 +8772,47 @@ export type CapacityManagerMonitoredTagKeyStatus =
  * @public
  * @enum
  */
+export const CapacityUnit = {
+  INSTANCES: "instances",
+  VCPUS: "vcpus",
+} as const;
+/**
+ * @public
+ */
+export type CapacityUnit = (typeof CapacityUnit)[keyof typeof CapacityUnit];
+
+/**
+ * @public
+ * @enum
+ */
+export const SupportabilityMarketType = {
+  ON_DEMAND: "on-demand",
+  SPOT: "spot",
+} as const;
+/**
+ * @public
+ */
+export type SupportabilityMarketType = (typeof SupportabilityMarketType)[keyof typeof SupportabilityMarketType];
+
+/**
+ * @public
+ * @enum
+ */
+export const SupportabilityScore = {
+  HIGH: "high",
+  LOW: "low",
+  MEDIUM: "medium",
+  UNSUPPORTED: "unsupported",
+} as const;
+/**
+ * @public
+ */
+export type SupportabilityScore = (typeof SupportabilityScore)[keyof typeof SupportabilityScore];
+
+/**
+ * @public
+ * @enum
+ */
 export const ClientVpnAuthorizationPolicyShadowMode = {
   disabled: "disabled",
   enabled: "enabled",
@@ -8160,6 +8833,7 @@ export const UnlimitedSupportedInstanceFamily = {
   t3a: "t3a",
   t4g: "t4g",
   t8i: "t8i",
+  t9g: "t9g",
 } as const;
 /**
  * @public
@@ -8417,6 +9091,8 @@ export type IpamByoipCidrState = (typeof IpamByoipCidrState)[keyof typeof IpamBy
 export const IpamPolicyResourceType = {
   alb: "alb",
   eip: "eip",
+  igw_firewall: "igw-firewall",
+  lambda_network_connector: "lambda-network-connector",
   rds: "rds",
   rnat: "rnat",
 } as const;
@@ -8489,6 +9165,7 @@ export const IpamRoutingPolicyRegistrationState = {
   create_in_progress: "create-in-progress",
   delete_complete: "delete-complete",
   delete_in_progress: "delete-in-progress",
+  disable_complete: "disable-complete",
   pending_activate: "pending-activate",
   update_complete: "update-complete",
   update_in_progress: "update-in-progress",

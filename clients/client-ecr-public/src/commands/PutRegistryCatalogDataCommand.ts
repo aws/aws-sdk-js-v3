@@ -34,12 +34,16 @@ export interface PutRegistryCatalogDataCommandOutput extends PutRegistryCatalogD
  * const client = new ECRPUBLICClient(config);
  * const input = { // PutRegistryCatalogDataRequest
  *   displayName: "STRING_VALUE",
+ *   description: "STRING_VALUE",
+ *   logoImageBlob: new Uint8Array(), // e.g. Buffer.from("") or new TextEncoder().encode("")
  * };
  * const command = new PutRegistryCatalogDataCommand(input);
  * const response = await client.send(command);
  * // { // PutRegistryCatalogDataResponse
  * //   registryCatalogData: { // RegistryCatalogData
  * //     displayName: "STRING_VALUE",
+ * //     description: "STRING_VALUE",
+ * //     logoUrl: "STRING_VALUE",
  * //   },
  * // };
  *
@@ -56,10 +60,12 @@ export interface PutRegistryCatalogDataCommandOutput extends PutRegistryCatalogD
  *          request.</p>
  *
  * @throws {@link ServerException} (server fault)
- *  <p>These errors are usually caused by a server-side issue.</p>
+ *  <p>These errors are usually caused by a server-side issue. Retry the request. If it
+ *          continues to fail, contact Amazon Web Services Support.</p>
  *
  * @throws {@link UnsupportedCommandException} (client fault)
- *  <p>The action isn't supported in this Region.</p>
+ *  <p>The action isn't supported in this Region. Check that the action is available in the
+ *          Amazon Web Services Region that you're using, and try again in a supported Region.</p>
  *
  * @throws {@link ECRPUBLICServiceException}
  * <p>Base exception class for all service exceptions from ECRPUBLIC service.</p>

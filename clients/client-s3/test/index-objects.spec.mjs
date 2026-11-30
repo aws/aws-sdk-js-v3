@@ -38,6 +38,7 @@ import {
   BucketAlreadyOwnedByYou,
   BucketAlreadyOwnedByYou$,
   BucketCannedACL,
+  BucketDefaultStorageClass,
   BucketInfo$,
   BucketLifecycleConfiguration$,
   BucketLocationConstraint,
@@ -91,6 +92,7 @@ import {
   CSVOutput$,
   DataRedundancy,
   DefaultRetention$,
+  DefaultStorageClassConfiguration$,
   Delete$,
   DeleteBucket$,
   DeleteBucketAnalyticsConfiguration$,
@@ -202,6 +204,10 @@ import {
   GetBucketCorsCommand,
   GetBucketCorsOutput$,
   GetBucketCorsRequest$,
+  GetBucketDefaultStorageClass$,
+  GetBucketDefaultStorageClassCommand,
+  GetBucketDefaultStorageClassOutput$,
+  GetBucketDefaultStorageClassRequest$,
   GetBucketEncryption$,
   GetBucketEncryptionCommand,
   GetBucketEncryptionOutput$,
@@ -312,6 +318,10 @@ import {
   GetObjectTorrentCommand,
   GetObjectTorrentOutput$,
   GetObjectTorrentRequest$,
+  GetPart$,
+  GetPartCommand,
+  GetPartOutput$,
+  GetPartRequest$,
   GetPublicAccessBlock$,
   GetPublicAccessBlockCommand,
   GetPublicAccessBlockOutput$,
@@ -438,6 +448,7 @@ import {
   MFADelete,
   MFADeleteStatus,
   MultipartUpload$,
+  MultipartUploadStatus,
   NoncurrentVersionExpiration$,
   NoncurrentVersionTransition$,
   NoSuchAnnotation,
@@ -446,6 +457,8 @@ import {
   NoSuchBucket$,
   NoSuchKey,
   NoSuchKey$,
+  NoSuchPart,
+  NoSuchPart$,
   NoSuchUpload,
   NoSuchUpload$,
   NotFound,
@@ -512,6 +525,9 @@ import {
   PutBucketCors$,
   PutBucketCorsCommand,
   PutBucketCorsRequest$,
+  PutBucketDefaultStorageClass$,
+  PutBucketDefaultStorageClassCommand,
+  PutBucketDefaultStorageClassRequest$,
   PutBucketEncryption$,
   PutBucketEncryptionCommand,
   PutBucketEncryptionRequest$,
@@ -602,6 +618,8 @@ import {
   ReplicationRule$,
   ReplicationRuleAndOperator$,
   ReplicationRuleFilter$,
+  ReplicationRuleNotOperator$,
+  ReplicationRuleOrOperator$,
   ReplicationRuleStatus,
   ReplicationStatus,
   ReplicationTime$,
@@ -691,6 +709,8 @@ import {
   UploadPartCopyRequest$,
   UploadPartOutput$,
   UploadPartRequest$,
+  UseSourceMultiRegionKey$,
+  UseSourceMultiRegionKeyStatus,
   VersioningConfiguration$,
   waitForBucketExists,
   waitForBucketNotExists,
@@ -776,6 +796,8 @@ assert(typeof GetBucketAnalyticsConfigurationCommand === "function");
 assert(typeof GetBucketAnalyticsConfiguration$ === "object");
 assert(typeof GetBucketCorsCommand === "function");
 assert(typeof GetBucketCors$ === "object");
+assert(typeof GetBucketDefaultStorageClassCommand === "function");
+assert(typeof GetBucketDefaultStorageClass$ === "object");
 assert(typeof GetBucketEncryptionCommand === "function");
 assert(typeof GetBucketEncryption$ === "object");
 assert(typeof GetBucketIntelligentTieringConfigurationCommand === "function");
@@ -830,6 +852,8 @@ assert(typeof GetObjectTaggingCommand === "function");
 assert(typeof GetObjectTagging$ === "object");
 assert(typeof GetObjectTorrentCommand === "function");
 assert(typeof GetObjectTorrent$ === "object");
+assert(typeof GetPartCommand === "function");
+assert(typeof GetPart$ === "object");
 assert(typeof GetPublicAccessBlockCommand === "function");
 assert(typeof GetPublicAccessBlock$ === "object");
 assert(typeof HeadBucketCommand === "function");
@@ -870,6 +894,8 @@ assert(typeof PutBucketAnalyticsConfigurationCommand === "function");
 assert(typeof PutBucketAnalyticsConfiguration$ === "object");
 assert(typeof PutBucketCorsCommand === "function");
 assert(typeof PutBucketCors$ === "object");
+assert(typeof PutBucketDefaultStorageClassCommand === "function");
+assert(typeof PutBucketDefaultStorageClass$ === "object");
 assert(typeof PutBucketEncryptionCommand === "function");
 assert(typeof PutBucketEncryption$ === "object");
 assert(typeof PutBucketIntelligentTieringConfigurationCommand === "function");
@@ -982,6 +1008,7 @@ assert(typeof CreateSessionRequest$ === "object");
 assert(typeof CSVInput$ === "object");
 assert(typeof CSVOutput$ === "object");
 assert(typeof DefaultRetention$ === "object");
+assert(typeof DefaultStorageClassConfiguration$ === "object");
 assert(typeof Delete$ === "object");
 assert(typeof DeleteBucketAnalyticsConfigurationRequest$ === "object");
 assert(typeof DeleteBucketCorsRequest$ === "object");
@@ -1032,6 +1059,8 @@ assert(typeof GetBucketAnalyticsConfigurationOutput$ === "object");
 assert(typeof GetBucketAnalyticsConfigurationRequest$ === "object");
 assert(typeof GetBucketCorsOutput$ === "object");
 assert(typeof GetBucketCorsRequest$ === "object");
+assert(typeof GetBucketDefaultStorageClassOutput$ === "object");
+assert(typeof GetBucketDefaultStorageClassRequest$ === "object");
 assert(typeof GetBucketEncryptionOutput$ === "object");
 assert(typeof GetBucketEncryptionRequest$ === "object");
 assert(typeof GetBucketIntelligentTieringConfigurationOutput$ === "object");
@@ -1088,6 +1117,8 @@ assert(typeof GetObjectTaggingOutput$ === "object");
 assert(typeof GetObjectTaggingRequest$ === "object");
 assert(typeof GetObjectTorrentOutput$ === "object");
 assert(typeof GetObjectTorrentRequest$ === "object");
+assert(typeof GetPartOutput$ === "object");
+assert(typeof GetPartRequest$ === "object");
 assert(typeof GetPublicAccessBlockOutput$ === "object");
 assert(typeof GetPublicAccessBlockRequest$ === "object");
 assert(typeof GlacierJobParameters$ === "object");
@@ -1189,6 +1220,7 @@ assert(typeof PutBucketAccelerateConfigurationRequest$ === "object");
 assert(typeof PutBucketAclRequest$ === "object");
 assert(typeof PutBucketAnalyticsConfigurationRequest$ === "object");
 assert(typeof PutBucketCorsRequest$ === "object");
+assert(typeof PutBucketDefaultStorageClassRequest$ === "object");
 assert(typeof PutBucketEncryptionRequest$ === "object");
 assert(typeof PutBucketIntelligentTieringConfigurationRequest$ === "object");
 assert(typeof PutBucketInventoryConfigurationRequest$ === "object");
@@ -1231,6 +1263,8 @@ assert(typeof ReplicationConfiguration$ === "object");
 assert(typeof ReplicationRule$ === "object");
 assert(typeof ReplicationRuleAndOperator$ === "object");
 assert(typeof ReplicationRuleFilter$ === "object");
+assert(typeof ReplicationRuleNotOperator$ === "object");
+assert(typeof ReplicationRuleOrOperator$ === "object");
 assert(typeof ReplicationTime$ === "object");
 assert(typeof ReplicationTimeValue$ === "object");
 assert(typeof RequestPaymentConfiguration$ === "object");
@@ -1279,6 +1313,7 @@ assert(typeof UploadPartCopyOutput$ === "object");
 assert(typeof UploadPartCopyRequest$ === "object");
 assert(typeof UploadPartOutput$ === "object");
 assert(typeof UploadPartRequest$ === "object");
+assert(typeof UseSourceMultiRegionKey$ === "object");
 assert(typeof VersioningConfiguration$ === "object");
 assert(typeof WebsiteConfiguration$ === "object");
 assert(typeof WriteGetObjectResponseRequest$ === "object");
@@ -1290,6 +1325,7 @@ assert(typeof ArchiveStatus === "object");
 assert(typeof BucketAbacStatus === "object");
 assert(typeof BucketAccelerateStatus === "object");
 assert(typeof BucketCannedACL === "object");
+assert(typeof BucketDefaultStorageClass === "object");
 assert(typeof BucketLocationConstraint === "object");
 assert(typeof BucketLogsPermission === "object");
 assert(typeof BucketNamespace === "object");
@@ -1323,6 +1359,7 @@ assert(typeof MetadataDirective === "object");
 assert(typeof MetricsStatus === "object");
 assert(typeof MFADelete === "object");
 assert(typeof MFADeleteStatus === "object");
+assert(typeof MultipartUploadStatus === "object");
 assert(typeof ObjectAttributes === "object");
 assert(typeof ObjectCannedACL === "object");
 assert(typeof ObjectLockEnabled === "object");
@@ -1359,6 +1396,7 @@ assert(typeof Tier === "object");
 assert(typeof TransitionDefaultMinimumObjectSize === "object");
 assert(typeof TransitionStorageClass === "object");
 assert(typeof Type === "object");
+assert(typeof UseSourceMultiRegionKeyStatus === "object");
 // errors
 assert(AccessDenied.prototype instanceof S3ServiceException);
 assert(typeof AccessDenied$ === "object");
@@ -1390,6 +1428,8 @@ assert(NoSuchBucket.prototype instanceof S3ServiceException);
 assert(typeof NoSuchBucket$ === "object");
 assert(NoSuchKey.prototype instanceof S3ServiceException);
 assert(typeof NoSuchKey$ === "object");
+assert(NoSuchPart.prototype instanceof S3ServiceException);
+assert(typeof NoSuchPart$ === "object");
 assert(NoSuchUpload.prototype instanceof S3ServiceException);
 assert(typeof NoSuchUpload$ === "object");
 assert(NotFound.prototype instanceof S3ServiceException);

@@ -10,6 +10,7 @@ import type {
   DeviceFormFactor,
   DevicePlatform,
   DevicePoolType,
+  DeviceType,
   ExecutionResult,
   ExecutionResultCode,
   ExecutionStatus,
@@ -199,6 +200,9 @@ export interface Artifact {
    *             <li>
    *                <p>TESTSPEC_OUTPUT</p>
    *             </li>
+   *             <li>
+   *                <p>DEVICE_CONNECT_COMMAND_LOG</p>
+   *             </li>
    *          </ul>
    * @public
    */
@@ -324,6 +328,12 @@ export interface Rule {
    *                <p>Supported operators: <code>EQUALS</code>
    *                </p>
    *             </dd>
+   *             <dt>DEVICE_TYPE</dt>
+   *             <dd>
+   *                <p>The device type. Valid values are PHYSICAL or VIRTUAL.</p>
+   *                <p>Supported operators: <code>EQUALS</code>
+   *                </p>
+   *             </dd>
    *             <dt>FLEET_TYPE</dt>
    *             <dd>
    *                <p>The fleet type. Valid values are PUBLIC or PRIVATE.</p>
@@ -441,6 +451,12 @@ export interface CreateDevicePoolRequest {
 
   /**
    * <p>The device pool's rules.</p>
+   *          <note>
+   *             <p>A device pool contains either physical devices or virtual devices, but not both. If you define the
+   *                 pool with attribute rules and those rules do not include a <code>DEVICE_TYPE</code> rule, the pool
+   *                 contains only physical devices. If you define the pool by listing device ARNs, the pool contains the
+   *                 devices you list.</p>
+   *          </note>
    * @public
    */
   rules: Rule[] | undefined;
@@ -499,6 +515,12 @@ export interface DevicePool {
 
   /**
    * <p>Information about the device pool's rules.</p>
+   *          <note>
+   *             <p>A device pool contains either physical devices or virtual devices, but not both. If you define the
+   *                 pool with attribute rules and those rules do not include a <code>DEVICE_TYPE</code> rule, the pool
+   *                 contains only physical devices. If you define the pool by listing device ARNs, the pool contains the
+   *                 devices you list.</p>
+   *          </note>
    * @public
    */
   rules?: Rule[] | undefined;
@@ -1011,7 +1033,7 @@ export interface CreateRemoteAccessSessionConfiguration {
    *             <li>
    *                <p>
    *                   <code>appium:version</code>: The major version of the Appium server to use for
-   *                     the session (for example, 2 or 3). The service may reject the selected version
+   *                     the session (for example, 2 or 3). The service might reject the selected version
    *                     if it is not available for the selected device.</p>
    *             </li>
    *          </ul>
@@ -1143,7 +1165,7 @@ export interface Resolution {
 }
 
 /**
- * <p>Represents a device type that an app is tested against.</p>
+ * <p>Represents a device that an app is tested against.</p>
  * @public
  */
 export interface Device {
@@ -1206,6 +1228,26 @@ export interface Device {
    * @public
    */
   platform?: DevicePlatform | undefined;
+
+  /**
+   * <p>The device type.</p>
+   *          <p>Allowed values include:</p>
+   *          <ul>
+   *             <li>
+   *                <p>PHYSICAL: A physical device.</p>
+   *             </li>
+   *             <li>
+   *                <p>VIRTUAL: An emulator or simulator hosted by Device Farm.</p>
+   *             </li>
+   *          </ul>
+   *          <note>
+   *             <p>For iOS, a virtual device requires a simulator build of your app, and a physical device requires a
+   *                 device build. If the app does not match the device type, the device is reported as incompatible with a
+   *                     <code>DEVICE_TYPE</code> incompatibility message.</p>
+   *          </note>
+   * @public
+   */
+  type?: DeviceType | undefined;
 
   /**
    * <p>The device's operating system type.</p>
@@ -2496,10 +2538,12 @@ export interface ScheduleRunConfiguration {
   executionRoleArn?: string | undefined;
 
   /**
-   * <p>The types of insights to generate for a run. Specify one or more values to opt in to
-   *             insights generation when scheduling a run.</p>
-   *          <p>Insights are currently supported for custom mode runs with Instrumentation, Appium Java TestNG,
-   *             and XCTest UI test types.</p>
+   * <p>The types of insights to generate for a run. If you do not specify a value, the default is
+   *             <code>TEST_REPORT</code> for runs that support insights.</p>
+   *          <p>Specify <code>NONE</code> if you do not want the service to generate insights for the run.
+   *             You cannot combine <code>NONE</code> with any other value.</p>
+   *          <p>Insights are supported for custom mode runs of all test types except Appium Ruby and
+   *             Appium Web Ruby.</p>
    * @public
    */
   insightsTypes?: InsightsType[] | undefined;
@@ -2754,6 +2798,9 @@ export interface IncompatibilityMessage {
    *          <ul>
    *             <li>
    *                <p>ARN</p>
+   *             </li>
+   *             <li>
+   *                <p>DEVICE_TYPE (for example, physical or virtual)</p>
    *             </li>
    *             <li>
    *                <p>FORM_FACTOR (for example, phone or tablet)</p>
@@ -3451,6 +3498,12 @@ export interface DeviceFilter {
    *                <p>Supported operators: <code>EQUALS</code>
    *                </p>
    *             </dd>
+   *             <dt>DEVICE_TYPE</dt>
+   *             <dd>
+   *                <p>The device type. Valid values are PHYSICAL or VIRTUAL.</p>
+   *                <p>Supported operators: <code>EQUALS</code>
+   *                </p>
+   *             </dd>
    *             <dt>MANUFACTURER</dt>
    *             <dd>
    *                <p>The device manufacturer (for example, Apple).</p>
@@ -3531,6 +3584,9 @@ export interface DeviceFilter {
    *             </li>
    *             <li>
    *                <p>The FORM_FACTOR attribute can be set to PHONE or TABLET.</p>
+   *             </li>
+   *             <li>
+   *                <p>The DEVICE_TYPE attribute can be set to PHYSICAL or VIRTUAL.</p>
    *             </li>
    *             <li>
    *                <p>The FLEET_TYPE attribute can be set to PUBLIC or PRIVATE.</p>
@@ -3988,6 +4044,13 @@ export interface Run {
    * @public
    */
   testSpecArn?: string | undefined;
+
+  /**
+   * <p>The ARN of the test package the run was scheduled with. This field is not returned for
+   *             test types that do not use a test package, such as <code>BUILTIN_FUZZ</code>.</p>
+   * @public
+   */
+  testPackageArn?: string | undefined;
 
   /**
    * <p>The results of a device filter used to select the devices for a test run.</p>
@@ -4804,6 +4867,9 @@ export interface ListDevicesRequest {
    *                   </li>
    *                   <li>
    *                      <p>FORM_FACTOR: The device form factor. Valid values are PHONE or TABLET.</p>
+   *                   </li>
+   *                   <li>
+   *                      <p>DEVICE_TYPE: The device type. Valid values are PHYSICAL or VIRTUAL.</p>
    *                   </li>
    *                   <li>
    *                      <p>MANUFACTURER: The device manufacturer (for example, Apple).</p>
@@ -6244,6 +6310,10 @@ export interface DeviceSelectionConfiguration {
    *                             TABLET.</p>
    *                   </li>
    *                   <li>
+   *                      <p>DEVICE_TYPE: The device type. Valid values are PHYSICAL or
+   *                             VIRTUAL.</p>
+   *                   </li>
+   *                   <li>
    *                      <p>MANUFACTURER: The device manufacturer (for example,
    *                             Apple).</p>
    *                   </li>
@@ -6325,11 +6395,19 @@ export interface DeviceSelectionConfiguration {
    *                      <p>The FORM_FACTOR attribute can be set to PHONE or TABLET.</p>
    *                   </li>
    *                   <li>
+   *                      <p>The DEVICE_TYPE attribute can be set to PHYSICAL or VIRTUAL.</p>
+   *                   </li>
+   *                   <li>
    *                      <p>The FLEET_TYPE attribute can be set to PUBLIC or PRIVATE.</p>
    *                   </li>
    *                </ul>
    *             </li>
    *          </ul>
+   *          <note>
+   *             <p>If the filters select devices by attribute and do not include a <code>DEVICE_TYPE</code> filter, only
+   *                 physical devices are selected. If the filters select devices by ARN, the run uses the devices you
+   *                 list.</p>
+   *          </note>
    * @public
    */
   filters: DeviceFilter[] | undefined;
@@ -6414,6 +6492,11 @@ export interface ScheduleRunRequest {
    *                <code>deviceSelectionConfiguration</code>
    *             </b> is required in a
    *             request.</p>
+   *          <note>
+   *             <p>If the filters select devices by attribute and do not include a <code>DEVICE_TYPE</code> filter, only
+   *                 physical devices are selected. If the filters select devices by ARN, the run uses the devices you
+   *                 list.</p>
+   *          </note>
    * @public
    */
   deviceSelectionConfiguration?: DeviceSelectionConfiguration | undefined;
@@ -6641,6 +6724,12 @@ export interface UpdateDevicePoolRequest {
   /**
    * <p>Represents the rules to modify for the device pool. Updating rules is optional. If you update rules for
    *             your request, the update replaces the existing rules.</p>
+   *          <note>
+   *             <p>A device pool contains either physical devices or virtual devices, but not both. If you define the
+   *                 pool with attribute rules and those rules do not include a <code>DEVICE_TYPE</code> rule, the pool
+   *                 contains only physical devices. If you define the pool by listing device ARNs, the pool contains the
+   *                 devices you list.</p>
+   *          </note>
    * @public
    */
   rules?: Rule[] | undefined;

@@ -43,6 +43,7 @@ export interface ImportCrlCommandOutput extends CrlDetailResponse, __MetadataBea
  *     },
  *   ],
  *   trustAnchorArn: "STRING_VALUE", // required
+ *   aliasName: "STRING_VALUE",
  * };
  * const command = new ImportCrlCommand(input);
  * const response = await client.send(command);
@@ -56,6 +57,9 @@ export interface ImportCrlCommandOutput extends CrlDetailResponse, __MetadataBea
  * //     trustAnchorArn: "STRING_VALUE",
  * //     createdAt: new Date("TIMESTAMP"),
  * //     updatedAt: new Date("TIMESTAMP"),
+ * //     aliasName: "STRING_VALUE",
+ * //     aliasArn: "STRING_VALUE",
+ * //     previousAliasName: "STRING_VALUE",
  * //   },
  * // };
  *
@@ -69,6 +73,9 @@ export interface ImportCrlCommandOutput extends CrlDetailResponse, __MetadataBea
  *
  * @throws {@link AccessDeniedException} (client fault)
  *  <p>You do not have sufficient access to perform this action.</p>
+ *
+ * @throws {@link ServiceUnavailableException} (server fault)
+ *  <p>The request has failed due to a temporary failure of the service.</p>
  *
  * @throws {@link ValidationException} (client fault)
  *  <p>Validation exception error.</p>

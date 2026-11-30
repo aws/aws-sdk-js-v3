@@ -39,6 +39,8 @@ export interface CreateOAuth2TokenWithTokenExchangeCommandOutput extends CreateO
  *   grantType: "STRING_VALUE", // required
  *   subjectToken: "STRING_VALUE",
  *   subjectTokenType: "STRING_VALUE",
+ *   assertion: "STRING_VALUE",
+ *   clientId: "STRING_VALUE",
  *   resource: "STRING_VALUE",
  *   scope: "STRING_VALUE",
  * };
@@ -49,6 +51,8 @@ export interface CreateOAuth2TokenWithTokenExchangeCommandOutput extends CreateO
  * //   issuedTokenType: "STRING_VALUE",
  * //   tokenType: "STRING_VALUE", // required
  * //   expiresIn: Number("int"), // required
+ * //   resource: "STRING_VALUE",
+ * //   scope: "STRING_VALUE",
  * // };
  *
  * ```

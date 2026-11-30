@@ -68,10 +68,6 @@ import type {
 } from "./commands/AssociateFirewallPolicyCommand";
 import type { AssociateSubnetsCommandInput, AssociateSubnetsCommandOutput } from "./commands/AssociateSubnetsCommand";
 import type {
-  AttachRuleGroupsToProxyConfigurationCommandInput,
-  AttachRuleGroupsToProxyConfigurationCommandOutput,
-} from "./commands/AttachRuleGroupsToProxyConfigurationCommand";
-import type {
   CreateContainerAssociationCommandInput,
   CreateContainerAssociationCommandOutput,
 } from "./commands/CreateContainerAssociationCommand";
@@ -80,16 +76,10 @@ import type {
   CreateFirewallPolicyCommandInput,
   CreateFirewallPolicyCommandOutput,
 } from "./commands/CreateFirewallPolicyCommand";
-import type { CreateProxyCommandInput, CreateProxyCommandOutput } from "./commands/CreateProxyCommand";
 import type {
-  CreateProxyConfigurationCommandInput,
-  CreateProxyConfigurationCommandOutput,
-} from "./commands/CreateProxyConfigurationCommand";
-import type {
-  CreateProxyRuleGroupCommandInput,
-  CreateProxyRuleGroupCommandOutput,
-} from "./commands/CreateProxyRuleGroupCommand";
-import type { CreateProxyRulesCommandInput, CreateProxyRulesCommandOutput } from "./commands/CreateProxyRulesCommand";
+  CreateFirewallPolicyV2CommandInput,
+  CreateFirewallPolicyV2CommandOutput,
+} from "./commands/CreateFirewallPolicyV2Command";
 import type { CreateRuleGroupCommandInput, CreateRuleGroupCommandOutput } from "./commands/CreateRuleGroupCommand";
 import type {
   CreateTLSInspectionConfigurationCommandInput,
@@ -109,19 +99,14 @@ import type {
   DeleteFirewallPolicyCommandOutput,
 } from "./commands/DeleteFirewallPolicyCommand";
 import type {
+  DeleteFirewallPolicyV2CommandInput,
+  DeleteFirewallPolicyV2CommandOutput,
+} from "./commands/DeleteFirewallPolicyV2Command";
+import type {
   DeleteNetworkFirewallTransitGatewayAttachmentCommandInput,
   DeleteNetworkFirewallTransitGatewayAttachmentCommandOutput,
 } from "./commands/DeleteNetworkFirewallTransitGatewayAttachmentCommand";
 import type { DeleteProxyCommandInput, DeleteProxyCommandOutput } from "./commands/DeleteProxyCommand";
-import type {
-  DeleteProxyConfigurationCommandInput,
-  DeleteProxyConfigurationCommandOutput,
-} from "./commands/DeleteProxyConfigurationCommand";
-import type {
-  DeleteProxyRuleGroupCommandInput,
-  DeleteProxyRuleGroupCommandOutput,
-} from "./commands/DeleteProxyRuleGroupCommand";
-import type { DeleteProxyRulesCommandInput, DeleteProxyRulesCommandOutput } from "./commands/DeleteProxyRulesCommand";
 import type {
   DeleteResourcePolicyCommandInput,
   DeleteResourcePolicyCommandOutput,
@@ -149,6 +134,10 @@ import type {
   DescribeFirewallPolicyCommandOutput,
 } from "./commands/DescribeFirewallPolicyCommand";
 import type {
+  DescribeFirewallPolicyV2CommandInput,
+  DescribeFirewallPolicyV2CommandOutput,
+} from "./commands/DescribeFirewallPolicyV2Command";
+import type {
   DescribeFlowOperationCommandInput,
   DescribeFlowOperationCommandOutput,
 } from "./commands/DescribeFlowOperationCommand";
@@ -157,18 +146,6 @@ import type {
   DescribeLoggingConfigurationCommandOutput,
 } from "./commands/DescribeLoggingConfigurationCommand";
 import type { DescribeProxyCommandInput, DescribeProxyCommandOutput } from "./commands/DescribeProxyCommand";
-import type {
-  DescribeProxyConfigurationCommandInput,
-  DescribeProxyConfigurationCommandOutput,
-} from "./commands/DescribeProxyConfigurationCommand";
-import type {
-  DescribeProxyRuleCommandInput,
-  DescribeProxyRuleCommandOutput,
-} from "./commands/DescribeProxyRuleCommand";
-import type {
-  DescribeProxyRuleGroupCommandInput,
-  DescribeProxyRuleGroupCommandOutput,
-} from "./commands/DescribeProxyRuleGroupCommand";
 import type {
   DescribeResourcePolicyCommandInput,
   DescribeResourcePolicyCommandOutput,
@@ -194,10 +171,6 @@ import type {
   DescribeVpcEndpointAssociationCommandOutput,
 } from "./commands/DescribeVpcEndpointAssociationCommand";
 import type {
-  DetachRuleGroupsFromProxyConfigurationCommandInput,
-  DetachRuleGroupsFromProxyConfigurationCommandOutput,
-} from "./commands/DetachRuleGroupsFromProxyConfigurationCommand";
-import type {
   DisassociateAvailabilityZonesCommandInput,
   DisassociateAvailabilityZonesCommandOutput,
 } from "./commands/DisassociateAvailabilityZonesCommand";
@@ -218,9 +191,17 @@ import type {
   ListContainerAssociationsCommandOutput,
 } from "./commands/ListContainerAssociationsCommand";
 import type {
+  ListContextStoresCommandInput,
+  ListContextStoresCommandOutput,
+} from "./commands/ListContextStoresCommand";
+import type {
   ListFirewallPoliciesCommandInput,
   ListFirewallPoliciesCommandOutput,
 } from "./commands/ListFirewallPoliciesCommand";
+import type {
+  ListFirewallPoliciesV2CommandInput,
+  ListFirewallPoliciesV2CommandOutput,
+} from "./commands/ListFirewallPoliciesV2Command";
 import type { ListFirewallsCommandInput, ListFirewallsCommandOutput } from "./commands/ListFirewallsCommand";
 import type {
   ListFlowOperationResultsCommandInput,
@@ -230,15 +211,10 @@ import type {
   ListFlowOperationsCommandInput,
   ListFlowOperationsCommandOutput,
 } from "./commands/ListFlowOperationsCommand";
-import type { ListProxiesCommandInput, ListProxiesCommandOutput } from "./commands/ListProxiesCommand";
 import type {
-  ListProxyConfigurationsCommandInput,
-  ListProxyConfigurationsCommandOutput,
-} from "./commands/ListProxyConfigurationsCommand";
-import type {
-  ListProxyRuleGroupsCommandInput,
-  ListProxyRuleGroupsCommandOutput,
-} from "./commands/ListProxyRuleGroupsCommand";
+  ListResourcesInContextStoreCommandInput,
+  ListResourcesInContextStoreCommandOutput,
+} from "./commands/ListResourcesInContextStoreCommand";
 import type { ListRuleGroupsCommandInput, ListRuleGroupsCommandOutput } from "./commands/ListRuleGroupsCommand";
 import type {
   ListTagsForResourceCommandInput,
@@ -301,23 +277,13 @@ import type {
   UpdateFirewallPolicyCommandOutput,
 } from "./commands/UpdateFirewallPolicyCommand";
 import type {
+  UpdateFirewallPolicyV2CommandInput,
+  UpdateFirewallPolicyV2CommandOutput,
+} from "./commands/UpdateFirewallPolicyV2Command";
+import type {
   UpdateLoggingConfigurationCommandInput,
   UpdateLoggingConfigurationCommandOutput,
 } from "./commands/UpdateLoggingConfigurationCommand";
-import type { UpdateProxyCommandInput, UpdateProxyCommandOutput } from "./commands/UpdateProxyCommand";
-import type {
-  UpdateProxyConfigurationCommandInput,
-  UpdateProxyConfigurationCommandOutput,
-} from "./commands/UpdateProxyConfigurationCommand";
-import type { UpdateProxyRuleCommandInput, UpdateProxyRuleCommandOutput } from "./commands/UpdateProxyRuleCommand";
-import type {
-  UpdateProxyRuleGroupPrioritiesCommandInput,
-  UpdateProxyRuleGroupPrioritiesCommandOutput,
-} from "./commands/UpdateProxyRuleGroupPrioritiesCommand";
-import type {
-  UpdateProxyRulePrioritiesCommandInput,
-  UpdateProxyRulePrioritiesCommandOutput,
-} from "./commands/UpdateProxyRulePrioritiesCommand";
 import type {
   UpdateProxySettingsCommandInput,
   UpdateProxySettingsCommandOutput,
@@ -350,25 +316,19 @@ export type ServiceInputTypes =
   | AssociateAvailabilityZonesCommandInput
   | AssociateFirewallPolicyCommandInput
   | AssociateSubnetsCommandInput
-  | AttachRuleGroupsToProxyConfigurationCommandInput
   | CreateContainerAssociationCommandInput
   | CreateFirewallCommandInput
   | CreateFirewallPolicyCommandInput
-  | CreateProxyCommandInput
-  | CreateProxyConfigurationCommandInput
-  | CreateProxyRuleGroupCommandInput
-  | CreateProxyRulesCommandInput
+  | CreateFirewallPolicyV2CommandInput
   | CreateRuleGroupCommandInput
   | CreateTLSInspectionConfigurationCommandInput
   | CreateVpcEndpointAssociationCommandInput
   | DeleteContainerAssociationCommandInput
   | DeleteFirewallCommandInput
   | DeleteFirewallPolicyCommandInput
+  | DeleteFirewallPolicyV2CommandInput
   | DeleteNetworkFirewallTransitGatewayAttachmentCommandInput
   | DeleteProxyCommandInput
-  | DeleteProxyConfigurationCommandInput
-  | DeleteProxyRuleGroupCommandInput
-  | DeleteProxyRulesCommandInput
   | DeleteResourcePolicyCommandInput
   | DeleteRuleGroupCommandInput
   | DeleteTLSInspectionConfigurationCommandInput
@@ -377,31 +337,28 @@ export type ServiceInputTypes =
   | DescribeFirewallCommandInput
   | DescribeFirewallMetadataCommandInput
   | DescribeFirewallPolicyCommandInput
+  | DescribeFirewallPolicyV2CommandInput
   | DescribeFlowOperationCommandInput
   | DescribeLoggingConfigurationCommandInput
   | DescribeProxyCommandInput
-  | DescribeProxyConfigurationCommandInput
-  | DescribeProxyRuleCommandInput
-  | DescribeProxyRuleGroupCommandInput
   | DescribeResourcePolicyCommandInput
   | DescribeRuleGroupCommandInput
   | DescribeRuleGroupMetadataCommandInput
   | DescribeRuleGroupSummaryCommandInput
   | DescribeTLSInspectionConfigurationCommandInput
   | DescribeVpcEndpointAssociationCommandInput
-  | DetachRuleGroupsFromProxyConfigurationCommandInput
   | DisassociateAvailabilityZonesCommandInput
   | DisassociateSubnetsCommandInput
   | GetAnalysisReportResultsCommandInput
   | ListAnalysisReportsCommandInput
   | ListContainerAssociationsCommandInput
+  | ListContextStoresCommandInput
   | ListFirewallPoliciesCommandInput
+  | ListFirewallPoliciesV2CommandInput
   | ListFirewallsCommandInput
   | ListFlowOperationResultsCommandInput
   | ListFlowOperationsCommandInput
-  | ListProxiesCommandInput
-  | ListProxyConfigurationsCommandInput
-  | ListProxyRuleGroupsCommandInput
+  | ListResourcesInContextStoreCommandInput
   | ListRuleGroupsCommandInput
   | ListTLSInspectionConfigurationsCommandInput
   | ListTagsForResourceCommandInput
@@ -421,12 +378,8 @@ export type ServiceInputTypes =
   | UpdateFirewallEncryptionConfigurationCommandInput
   | UpdateFirewallPolicyChangeProtectionCommandInput
   | UpdateFirewallPolicyCommandInput
+  | UpdateFirewallPolicyV2CommandInput
   | UpdateLoggingConfigurationCommandInput
-  | UpdateProxyCommandInput
-  | UpdateProxyConfigurationCommandInput
-  | UpdateProxyRuleCommandInput
-  | UpdateProxyRuleGroupPrioritiesCommandInput
-  | UpdateProxyRulePrioritiesCommandInput
   | UpdateProxySettingsCommandInput
   | UpdateRuleGroupCommandInput
   | UpdateSubnetChangeProtectionCommandInput
@@ -440,25 +393,19 @@ export type ServiceOutputTypes =
   | AssociateAvailabilityZonesCommandOutput
   | AssociateFirewallPolicyCommandOutput
   | AssociateSubnetsCommandOutput
-  | AttachRuleGroupsToProxyConfigurationCommandOutput
   | CreateContainerAssociationCommandOutput
   | CreateFirewallCommandOutput
   | CreateFirewallPolicyCommandOutput
-  | CreateProxyCommandOutput
-  | CreateProxyConfigurationCommandOutput
-  | CreateProxyRuleGroupCommandOutput
-  | CreateProxyRulesCommandOutput
+  | CreateFirewallPolicyV2CommandOutput
   | CreateRuleGroupCommandOutput
   | CreateTLSInspectionConfigurationCommandOutput
   | CreateVpcEndpointAssociationCommandOutput
   | DeleteContainerAssociationCommandOutput
   | DeleteFirewallCommandOutput
   | DeleteFirewallPolicyCommandOutput
+  | DeleteFirewallPolicyV2CommandOutput
   | DeleteNetworkFirewallTransitGatewayAttachmentCommandOutput
   | DeleteProxyCommandOutput
-  | DeleteProxyConfigurationCommandOutput
-  | DeleteProxyRuleGroupCommandOutput
-  | DeleteProxyRulesCommandOutput
   | DeleteResourcePolicyCommandOutput
   | DeleteRuleGroupCommandOutput
   | DeleteTLSInspectionConfigurationCommandOutput
@@ -467,31 +414,28 @@ export type ServiceOutputTypes =
   | DescribeFirewallCommandOutput
   | DescribeFirewallMetadataCommandOutput
   | DescribeFirewallPolicyCommandOutput
+  | DescribeFirewallPolicyV2CommandOutput
   | DescribeFlowOperationCommandOutput
   | DescribeLoggingConfigurationCommandOutput
   | DescribeProxyCommandOutput
-  | DescribeProxyConfigurationCommandOutput
-  | DescribeProxyRuleCommandOutput
-  | DescribeProxyRuleGroupCommandOutput
   | DescribeResourcePolicyCommandOutput
   | DescribeRuleGroupCommandOutput
   | DescribeRuleGroupMetadataCommandOutput
   | DescribeRuleGroupSummaryCommandOutput
   | DescribeTLSInspectionConfigurationCommandOutput
   | DescribeVpcEndpointAssociationCommandOutput
-  | DetachRuleGroupsFromProxyConfigurationCommandOutput
   | DisassociateAvailabilityZonesCommandOutput
   | DisassociateSubnetsCommandOutput
   | GetAnalysisReportResultsCommandOutput
   | ListAnalysisReportsCommandOutput
   | ListContainerAssociationsCommandOutput
+  | ListContextStoresCommandOutput
   | ListFirewallPoliciesCommandOutput
+  | ListFirewallPoliciesV2CommandOutput
   | ListFirewallsCommandOutput
   | ListFlowOperationResultsCommandOutput
   | ListFlowOperationsCommandOutput
-  | ListProxiesCommandOutput
-  | ListProxyConfigurationsCommandOutput
-  | ListProxyRuleGroupsCommandOutput
+  | ListResourcesInContextStoreCommandOutput
   | ListRuleGroupsCommandOutput
   | ListTLSInspectionConfigurationsCommandOutput
   | ListTagsForResourceCommandOutput
@@ -511,12 +455,8 @@ export type ServiceOutputTypes =
   | UpdateFirewallEncryptionConfigurationCommandOutput
   | UpdateFirewallPolicyChangeProtectionCommandOutput
   | UpdateFirewallPolicyCommandOutput
+  | UpdateFirewallPolicyV2CommandOutput
   | UpdateLoggingConfigurationCommandOutput
-  | UpdateProxyCommandOutput
-  | UpdateProxyConfigurationCommandOutput
-  | UpdateProxyRuleCommandOutput
-  | UpdateProxyRuleGroupPrioritiesCommandOutput
-  | UpdateProxyRulePrioritiesCommandOutput
   | UpdateProxySettingsCommandOutput
   | UpdateRuleGroupCommandOutput
   | UpdateSubnetChangeProtectionCommandOutput

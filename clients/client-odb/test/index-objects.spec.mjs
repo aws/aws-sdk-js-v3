@@ -14,6 +14,10 @@ import {
   AssociateIamRoleToResourceCommand,
   AssociateIamRoleToResourceInput$,
   AssociateIamRoleToResourceOutput$,
+  AssociateVirtualMachinesToCloudVmCluster$,
+  AssociateVirtualMachinesToCloudVmClusterCommand,
+  AssociateVirtualMachinesToCloudVmClusterInput$,
+  AssociateVirtualMachinesToCloudVmClusterOutput$,
   AssociateVirtualMachinesToExadbVmCluster$,
   AssociateVirtualMachinesToExadbVmClusterCommand,
   AssociateVirtualMachinesToExadbVmClusterInput$,
@@ -28,6 +32,7 @@ import {
   AutonomousDatabaseConnectionStrings$,
   AutonomousDatabaseConnectionUrls$,
   AutonomousDatabasePeerSummary$,
+  AutonomousDatabaseRefreshableCloneSummary$,
   AutonomousDatabaseResourceStatus,
   AutonomousDatabaseSummary$,
   AutonomousDatabaseVersionSummary$,
@@ -160,6 +165,10 @@ import {
   DisassociateIamRoleFromResourceCommand,
   DisassociateIamRoleFromResourceInput$,
   DisassociateIamRoleFromResourceOutput$,
+  DisassociateVirtualMachinesFromCloudVmCluster$,
+  DisassociateVirtualMachinesFromCloudVmClusterCommand,
+  DisassociateVirtualMachinesFromCloudVmClusterInput$,
+  DisassociateVirtualMachinesFromCloudVmClusterOutput$,
   DisassociateVirtualMachinesFromExadbVmCluster$,
   DisassociateVirtualMachinesFromExadbVmClusterCommand,
   DisassociateVirtualMachinesFromExadbVmClusterInput$,
@@ -275,6 +284,10 @@ import {
   ListAutonomousDatabasePeersCommand,
   ListAutonomousDatabasePeersInput$,
   ListAutonomousDatabasePeersOutput$,
+  ListAutonomousDatabaseRefreshableClones$,
+  ListAutonomousDatabaseRefreshableClonesCommand,
+  ListAutonomousDatabaseRefreshableClonesInput$,
+  ListAutonomousDatabaseRefreshableClonesOutput$,
   ListAutonomousDatabases$,
   ListAutonomousDatabasesCommand,
   ListAutonomousDatabasesInput$,
@@ -377,6 +390,7 @@ import {
   paginateListAutonomousDatabaseCharacterSets,
   paginateListAutonomousDatabaseClones,
   paginateListAutonomousDatabasePeers,
+  paginateListAutonomousDatabaseRefreshableClones,
   paginateListAutonomousDatabases,
   paginateListAutonomousDatabaseVersions,
   paginateListAutonomousVirtualMachines,
@@ -436,6 +450,10 @@ import {
   StartAutonomousDatabaseCommand,
   StartAutonomousDatabaseInput$,
   StartAutonomousDatabaseOutput$,
+  StartAutonomousDatabaseRefresh$,
+  StartAutonomousDatabaseRefreshCommand,
+  StartAutonomousDatabaseRefreshInput$,
+  StartAutonomousDatabaseRefreshOutput$,
   StartDbNode$,
   StartDbNodeCommand,
   StartDbNodeInput$,
@@ -477,10 +495,22 @@ import {
   UpdateAutonomousDatabaseCommand,
   UpdateAutonomousDatabaseInput$,
   UpdateAutonomousDatabaseOutput$,
+  UpdateCloudAutonomousVmCluster$,
+  UpdateCloudAutonomousVmClusterCommand,
+  UpdateCloudAutonomousVmClusterInput$,
+  UpdateCloudAutonomousVmClusterOutput$,
   UpdateCloudExadataInfrastructure$,
   UpdateCloudExadataInfrastructureCommand,
   UpdateCloudExadataInfrastructureInput$,
   UpdateCloudExadataInfrastructureOutput$,
+  UpdateCloudExadataInfrastructureStorageCapacity$,
+  UpdateCloudExadataInfrastructureStorageCapacityCommand,
+  UpdateCloudExadataInfrastructureStorageCapacityInput$,
+  UpdateCloudExadataInfrastructureStorageCapacityOutput$,
+  UpdateCloudVmCluster$,
+  UpdateCloudVmClusterCommand,
+  UpdateCloudVmClusterInput$,
+  UpdateCloudVmClusterOutput$,
   UpdateExadbVmCluster$,
   UpdateExadbVmClusterCommand,
   UpdateExadbVmClusterInput$,
@@ -523,6 +553,8 @@ assert(typeof AcceptMarketplaceRegistrationCommand === "function");
 assert(typeof AcceptMarketplaceRegistration$ === "object");
 assert(typeof AssociateIamRoleToResourceCommand === "function");
 assert(typeof AssociateIamRoleToResource$ === "object");
+assert(typeof AssociateVirtualMachinesToCloudVmClusterCommand === "function");
+assert(typeof AssociateVirtualMachinesToCloudVmCluster$ === "object");
 assert(typeof AssociateVirtualMachinesToExadbVmClusterCommand === "function");
 assert(typeof AssociateVirtualMachinesToExadbVmCluster$ === "object");
 assert(typeof CreateAutonomousDatabaseCommand === "function");
@@ -565,6 +597,8 @@ assert(typeof DeleteOdbPeeringConnectionCommand === "function");
 assert(typeof DeleteOdbPeeringConnection$ === "object");
 assert(typeof DisassociateIamRoleFromResourceCommand === "function");
 assert(typeof DisassociateIamRoleFromResource$ === "object");
+assert(typeof DisassociateVirtualMachinesFromCloudVmClusterCommand === "function");
+assert(typeof DisassociateVirtualMachinesFromCloudVmCluster$ === "object");
 assert(typeof DisassociateVirtualMachinesFromExadbVmClusterCommand === "function");
 assert(typeof DisassociateVirtualMachinesFromExadbVmCluster$ === "object");
 assert(typeof FailoverAutonomousDatabaseCommand === "function");
@@ -607,6 +641,8 @@ assert(typeof ListAutonomousDatabaseClonesCommand === "function");
 assert(typeof ListAutonomousDatabaseClones$ === "object");
 assert(typeof ListAutonomousDatabasePeersCommand === "function");
 assert(typeof ListAutonomousDatabasePeers$ === "object");
+assert(typeof ListAutonomousDatabaseRefreshableClonesCommand === "function");
+assert(typeof ListAutonomousDatabaseRefreshableClones$ === "object");
 assert(typeof ListAutonomousDatabasesCommand === "function");
 assert(typeof ListAutonomousDatabases$ === "object");
 assert(typeof ListAutonomousDatabaseVersionsCommand === "function");
@@ -653,6 +689,8 @@ assert(typeof ShrinkAutonomousDatabaseCommand === "function");
 assert(typeof ShrinkAutonomousDatabase$ === "object");
 assert(typeof StartAutonomousDatabaseCommand === "function");
 assert(typeof StartAutonomousDatabase$ === "object");
+assert(typeof StartAutonomousDatabaseRefreshCommand === "function");
+assert(typeof StartAutonomousDatabaseRefresh$ === "object");
 assert(typeof StartDbNodeCommand === "function");
 assert(typeof StartDbNode$ === "object");
 assert(typeof StopAutonomousDatabaseCommand === "function");
@@ -669,8 +707,14 @@ assert(typeof UpdateAutonomousDatabaseCommand === "function");
 assert(typeof UpdateAutonomousDatabase$ === "object");
 assert(typeof UpdateAutonomousDatabaseBackupCommand === "function");
 assert(typeof UpdateAutonomousDatabaseBackup$ === "object");
+assert(typeof UpdateCloudAutonomousVmClusterCommand === "function");
+assert(typeof UpdateCloudAutonomousVmCluster$ === "object");
 assert(typeof UpdateCloudExadataInfrastructureCommand === "function");
 assert(typeof UpdateCloudExadataInfrastructure$ === "object");
+assert(typeof UpdateCloudExadataInfrastructureStorageCapacityCommand === "function");
+assert(typeof UpdateCloudExadataInfrastructureStorageCapacity$ === "object");
+assert(typeof UpdateCloudVmClusterCommand === "function");
+assert(typeof UpdateCloudVmCluster$ === "object");
 assert(typeof UpdateExadbVmClusterCommand === "function");
 assert(typeof UpdateExadbVmCluster$ === "object");
 assert(typeof UpdateExascaleCloudExadataInfrastructureCommand === "function");
@@ -689,6 +733,8 @@ assert(typeof AdminPasswordSourceConfigurationInput$ === "object");
 assert(typeof AdminPasswordSourceSummary$ === "object");
 assert(typeof AssociateIamRoleToResourceInput$ === "object");
 assert(typeof AssociateIamRoleToResourceOutput$ === "object");
+assert(typeof AssociateVirtualMachinesToCloudVmClusterInput$ === "object");
+assert(typeof AssociateVirtualMachinesToCloudVmClusterOutput$ === "object");
 assert(typeof AssociateVirtualMachinesToExadbVmClusterInput$ === "object");
 assert(typeof AssociateVirtualMachinesToExadbVmClusterOutput$ === "object");
 assert(typeof AutonomousDatabase$ === "object");
@@ -699,6 +745,7 @@ assert(typeof AutonomousDatabaseCharacterSetSummary$ === "object");
 assert(typeof AutonomousDatabaseConnectionStrings$ === "object");
 assert(typeof AutonomousDatabaseConnectionUrls$ === "object");
 assert(typeof AutonomousDatabasePeerSummary$ === "object");
+assert(typeof AutonomousDatabaseRefreshableCloneSummary$ === "object");
 assert(typeof AutonomousDatabaseSummary$ === "object");
 assert(typeof AutonomousDatabaseVersionSummary$ === "object");
 assert(typeof AutonomousDatabaseWalletDetails$ === "object");
@@ -773,6 +820,8 @@ assert(typeof DeleteOdbPeeringConnectionInput$ === "object");
 assert(typeof DeleteOdbPeeringConnectionOutput$ === "object");
 assert(typeof DisassociateIamRoleFromResourceInput$ === "object");
 assert(typeof DisassociateIamRoleFromResourceOutput$ === "object");
+assert(typeof DisassociateVirtualMachinesFromCloudVmClusterInput$ === "object");
+assert(typeof DisassociateVirtualMachinesFromCloudVmClusterOutput$ === "object");
 assert(typeof DisassociateVirtualMachinesFromExadbVmClusterInput$ === "object");
 assert(typeof DisassociateVirtualMachinesFromExadbVmClusterOutput$ === "object");
 assert(typeof DisasterRecoveryConfiguration$ === "object");
@@ -833,6 +882,8 @@ assert(typeof ListAutonomousDatabaseClonesInput$ === "object");
 assert(typeof ListAutonomousDatabaseClonesOutput$ === "object");
 assert(typeof ListAutonomousDatabasePeersInput$ === "object");
 assert(typeof ListAutonomousDatabasePeersOutput$ === "object");
+assert(typeof ListAutonomousDatabaseRefreshableClonesInput$ === "object");
+assert(typeof ListAutonomousDatabaseRefreshableClonesOutput$ === "object");
 assert(typeof ListAutonomousDatabasesInput$ === "object");
 assert(typeof ListAutonomousDatabasesOutput$ === "object");
 assert(typeof ListAutonomousDatabaseVersionsInput$ === "object");
@@ -900,6 +951,8 @@ assert(typeof ShrinkAutonomousDatabaseOutput$ === "object");
 assert(typeof SourceConfiguration$ === "object");
 assert(typeof StartAutonomousDatabaseInput$ === "object");
 assert(typeof StartAutonomousDatabaseOutput$ === "object");
+assert(typeof StartAutonomousDatabaseRefreshInput$ === "object");
+assert(typeof StartAutonomousDatabaseRefreshOutput$ === "object");
 assert(typeof StartDbNodeInput$ === "object");
 assert(typeof StartDbNodeOutput$ === "object");
 assert(typeof StopAutonomousDatabaseInput$ === "object");
@@ -920,8 +973,14 @@ assert(typeof UpdateAutonomousDatabaseBackupInput$ === "object");
 assert(typeof UpdateAutonomousDatabaseBackupOutput$ === "object");
 assert(typeof UpdateAutonomousDatabaseInput$ === "object");
 assert(typeof UpdateAutonomousDatabaseOutput$ === "object");
+assert(typeof UpdateCloudAutonomousVmClusterInput$ === "object");
+assert(typeof UpdateCloudAutonomousVmClusterOutput$ === "object");
 assert(typeof UpdateCloudExadataInfrastructureInput$ === "object");
 assert(typeof UpdateCloudExadataInfrastructureOutput$ === "object");
+assert(typeof UpdateCloudExadataInfrastructureStorageCapacityInput$ === "object");
+assert(typeof UpdateCloudExadataInfrastructureStorageCapacityOutput$ === "object");
+assert(typeof UpdateCloudVmClusterInput$ === "object");
+assert(typeof UpdateCloudVmClusterOutput$ === "object");
 assert(typeof UpdateExadbVmClusterInput$ === "object");
 assert(typeof UpdateExadbVmClusterOutput$ === "object");
 assert(typeof UpdateExascaleCloudExadataInfrastructureInput$ === "object");
@@ -1018,6 +1077,7 @@ assert(typeof paginateListAutonomousDatabaseBackups === "function");
 assert(typeof paginateListAutonomousDatabaseCharacterSets === "function");
 assert(typeof paginateListAutonomousDatabaseClones === "function");
 assert(typeof paginateListAutonomousDatabasePeers === "function");
+assert(typeof paginateListAutonomousDatabaseRefreshableClones === "function");
 assert(typeof paginateListAutonomousDatabaseVersions === "function");
 assert(typeof paginateListAutonomousDatabases === "function");
 assert(typeof paginateListAutonomousVirtualMachines === "function");

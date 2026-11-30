@@ -23,7 +23,7 @@ export interface DeleteReservationCommandInput extends DeleteReservationRequest 
 export interface DeleteReservationCommandOutput extends DeleteReservationResponse, __MetadataBearer {}
 
 /**
- * Delete an expired reservation.
+ * Delete an expired reservation, or cancel an active reservation during the calendar month (UTC) in which you purchased it. You can't cancel an active reservation that you purchased in an earlier month, including one that renewed automatically. You also can't cancel an active reservation during the last hour of the month, from 23:00 UTC on the last day of the month.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -57,8 +57,8 @@ export interface DeleteReservationCommandOutput extends DeleteReservationRespons
  * //   ReservationId: "STRING_VALUE",
  * //   ResourceSpecification: { // ReservationResourceSpecification
  * //     ChannelClass: "STANDARD" || "SINGLE_PIPELINE",
- * //     Codec: "MPEG2" || "AVC" || "HEVC" || "AUDIO" || "LINK" || "AV1",
- * //     MaximumBitrate: "MAX_10_MBPS" || "MAX_20_MBPS" || "MAX_50_MBPS",
+ * //     Codec: "MPEG2" || "AVC" || "HEVC" || "AUDIO" || "LINK" || "AV1" || "JPEGXS",
+ * //     MaximumBitrate: "MAX_10_MBPS" || "MAX_20_MBPS" || "MAX_50_MBPS" || "MAX_500_MBPS",
  * //     MaximumFramerate: "MAX_30_FPS" || "MAX_60_FPS",
  * //     Resolution: "SD" || "HD" || "FHD" || "UHD",
  * //     ResourceType: "INPUT" || "OUTPUT" || "MULTIPLEX" || "CHANNEL",

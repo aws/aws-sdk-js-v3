@@ -8,11 +8,17 @@ const _CT = "CreateTable";
 const _CTB = "CreateTableBucket";
 const _CTBR = "CreateTableBucketRequest";
 const _CTBRr = "CreateTableBucketResponse";
+const _CTM = "CompleteTableMigration";
+const _CTMR = "CompleteTableMigrationRequest";
 const _CTR = "CreateTableRequest";
 const _CTRr = "CreateTableResponse";
+const _DMO = "DataMigrationOverview";
+const _DMS = "DataMigrationSettings";
 const _DN = "DeleteNamespace";
 const _DNR = "DeleteNamespaceRequest";
-const _DT = "DeleteTable";
+const _DSLC = "DeleteStorageLensConfiguration";
+const _DSLCR = "DeleteStorageLensConfigurationRequest";
+const _DT = "DestinationTable";
 const _DTB = "DeleteTableBucket";
 const _DTBE = "DeleteTableBucketEncryption";
 const _DTBER = "DeleteTableBucketEncryptionRequest";
@@ -27,17 +33,30 @@ const _DTP = "DeleteTablePolicy";
 const _DTPR = "DeleteTablePolicyRequest";
 const _DTR = "DeleteTableRequest";
 const _DTRR = "DeleteTableReplicationRequest";
+const _DTRRi = "DisassociateTableReplicationRequest";
+const _DTRRis = "DisassociateTableReplicationResponse";
 const _DTRe = "DeleteTableReplication";
+const _DTRi = "DisassociateTableReplication";
+const _DTe = "DeleteTable";
 const _EC = "EncryptionConfiguration";
 const _FE = "ForbiddenException";
+const _GC = "GetChannel";
+const _GCR = "GetChannelRequest";
+const _GCRe = "GetChannelResponse";
 const _GN = "GetNamespace";
 const _GNR = "GetNamespaceRequest";
 const _GNRe = "GetNamespaceResponse";
+const _GSLC = "GetStorageLensConfiguration";
+const _GSLCR = "GetStorageLensConfigurationRequest";
+const _GSLCRe = "GetStorageLensConfigurationResponse";
 const _GT = "GetTable";
 const _GTB = "GetTableBucket";
 const _GTBE = "GetTableBucketEncryption";
 const _GTBER = "GetTableBucketEncryptionRequest";
 const _GTBERe = "GetTableBucketEncryptionResponse";
+const _GTBL = "GetTableBucketLogging";
+const _GTBLR = "GetTableBucketLoggingRequest";
+const _GTBLRe = "GetTableBucketLoggingResponse";
 const _GTBMC = "GetTableBucketMaintenanceConfiguration";
 const _GTBMCR = "GetTableBucketMaintenanceConfigurationRequest";
 const _GTBMCRe = "GetTableBucketMaintenanceConfigurationResponse";
@@ -58,6 +77,7 @@ const _GTBSCRe = "GetTableBucketStorageClassResponse";
 const _GTE = "GetTableEncryption";
 const _GTER = "GetTableEncryptionRequest";
 const _GTERe = "GetTableEncryptionResponse";
+const _GTM = "GetTableMigration";
 const _GTMC = "GetTableMaintenanceConfiguration";
 const _GTMCR = "GetTableMaintenanceConfigurationRequest";
 const _GTMCRe = "GetTableMaintenanceConfigurationResponse";
@@ -67,6 +87,8 @@ const _GTMJSRe = "GetTableMaintenanceJobStatusResponse";
 const _GTML = "GetTableMetadataLocation";
 const _GTMLR = "GetTableMetadataLocationRequest";
 const _GTMLRe = "GetTableMetadataLocationResponse";
+const _GTMR = "GetTableMigrationRequest";
+const _GTMRe = "GetTableMigrationResponse";
 const _GTP = "GetTablePolicy";
 const _GTPR = "GetTablePolicyRequest";
 const _GTPRe = "GetTablePolicyResponse";
@@ -84,6 +106,7 @@ const _GTRSR = "GetTableReplicationStatusRequest";
 const _GTRSRe = "GetTableReplicationStatusResponse";
 const _GTRe = "GetTableResponse";
 const _GTRet = "GetTableReplication";
+const _GTS = "GlueTableSource";
 const _GTSC = "GetTableStorageClass";
 const _GTSCR = "GetTableStorageClassRequest";
 const _GTSCRe = "GetTableStorageClassResponse";
@@ -100,9 +123,13 @@ const _ISMS = "IcebergSnapshotManagementSettings";
 const _ISO = "IcebergSortOrder";
 const _ISV = "IcebergSchemaV2";
 const _IUFRS = "IcebergUnreferencedFileRemovalSettings";
+const _LE = "LoggingEnabled";
 const _LN = "ListNamespaces";
 const _LNR = "ListNamespacesRequest";
 const _LNRi = "ListNamespacesResponse";
+const _LSLC = "ListStorageLensConfigurations";
+const _LSLCR = "ListStorageLensConfigurationsRequest";
+const _LSLCRi = "ListStorageLensConfigurationsResponse";
 const _LSRU = "LastSuccessfulReplicatedUpdate";
 const _LT = "ListTables";
 const _LTB = "ListTableBuckets";
@@ -111,15 +138,40 @@ const _LTBRi = "ListTableBucketsResponse";
 const _LTFR = "ListTagsForResource";
 const _LTFRR = "ListTagsForResourceRequest";
 const _LTFRRi = "ListTagsForResourceResponse";
+const _LTM = "ListTableMigrations";
+const _LTMR = "ListTableMigrationsRequest";
+const _LTMRi = "ListTableMigrationsResponse";
 const _LTR = "ListTablesRequest";
 const _LTRi = "ListTablesResponse";
+const _MCS = "MigrationCompactionSettings";
+const _MFR = "MigrationFailureReason";
 const _MNAE = "MethodNotAllowedException";
+const _MOC = "MigrationOutputConfiguration";
+const _MOO = "MigrationOutputOverview";
+const _MP = "MigrationPolicies";
+const _MRP = "MigrationReportPrefixes";
+const _MS = "MaintenanceSettings";
+const _MSL = "MigrationSummaryList";
+const _MSMS = "MigrationSnapshotManagementSettings";
+const _MSi = "MigrationStats";
+const _MSig = "MigrationSummary";
 const _MTI = "ManagedTableInformation";
+const _MTP = "MigrationTableProperties";
 const _NFE = "NotFoundException";
 const _NS = "NamespaceSummary";
 const _NSL = "NamespaceSummaryList";
+const _PP = "PartitionedPrefix";
+const _PR = "PutRows";
+const _PRR = "PutRowsRequest";
+const _PRRu = "PutRowsResponse";
+const _PS = "PlanningStats";
+const _PSLC = "PutStorageLensConfiguration";
+const _PSLCR = "PutStorageLensConfigurationRequest";
+const _PSLCRu = "PutStorageLensConfigurationResponse";
 const _PTBE = "PutTableBucketEncryption";
 const _PTBER = "PutTableBucketEncryptionRequest";
+const _PTBL = "PutTableBucketLogging";
+const _PTBLR = "PutTableBucketLoggingRequest";
 const _PTBMC = "PutTableBucketMaintenanceConfiguration";
 const _PTBMCR = "PutTableBucketMaintenanceConfigurationRequest";
 const _PTBMCRu = "PutTableBucketMetricsConfigurationRequest";
@@ -145,13 +197,32 @@ const _RDS = "ReplicationDestinationStatuses";
 const _RDSM = "ReplicationDestinationStatusModel";
 const _RDe = "ReplicationDestinations";
 const _RI = "ReplicationInformation";
+const _RO = "ReportOverview";
 const _RT = "RenameTable";
 const _RTR = "RenameTableRequest";
+const _SBD = "S3BucketDestination";
+const _SC = "SourceConfiguration";
 const _SCC = "StorageClassConfiguration";
 const _SF = "SchemaField";
 const _SFL = "SchemaFieldList";
+const _SLAO = "StorageLensAwsOrg";
+const _SLC = "StorageLensConfiguration";
+const _SLCI = "StorageLensConfigurationItem";
+const _SLCS = "StorageLensConfigurationSummary";
+const _SLCSL = "StorageLensConfigurationSummaryList";
+const _SLDE = "StorageLensDataExport";
+const _SLS = "StorageLensScope";
+const _SLTD = "StorageLensTableDestination";
+const _STM = "StartTableMigration";
+const _STMR = "StartTableMigrationRequest";
+const _STMRt = "StartTableMigrationResponse";
+const _STMRy = "SyncTableMigrationRequest";
+const _STMRyn = "SyncTableMigrationResponse";
+const _STMy = "SyncTableMigration";
+const _SUE = "ServiceUnavailableException";
 const _SVF = "SchemaV2Field";
 const _SVFL = "SchemaV2FieldList";
+const _TBLS = "TableBucketLoggingStatus";
 const _TBMC = "TableBucketMaintenanceConfiguration";
 const _TBMCV = "TableBucketMaintenanceConfigurationValue";
 const _TBMS = "TableBucketMaintenanceSettings";
@@ -167,6 +238,7 @@ const _TMJS = "TableMaintenanceJobStatus";
 const _TMJSV = "TableMaintenanceJobStatusValue";
 const _TMRE = "TooManyRequestsException";
 const _TMS = "TableMaintenanceSettings";
+const _TOKF = "TargetObjectKeyFormat";
 const _TR = "TagResource";
 const _TRC = "TableReplicationConfiguration";
 const _TRECV = "TableRecordExpirationConfigurationValue";
@@ -181,43 +253,83 @@ const _TSL = "TableSummaryList";
 const _UR = "UntagResource";
 const _URR = "UntagResourceRequest";
 const _URRn = "UntagResourceResponse";
+const _UTM = "UpdateTableMigration";
 const _UTML = "UpdateTableMetadataLocation";
 const _UTMLR = "UpdateTableMetadataLocationRequest";
 const _UTMLRp = "UpdateTableMetadataLocationResponse";
+const _UTMR = "UpdateTableMigrationRequest";
+const _UTMRp = "UpdateTableMigrationResponse";
 const _a = "arn";
+const _aI = "accountId";
+const _aMC = "advancedMetricsCategories";
+const _aNOBR = "approximateNumberOfBufferedRows";
+const _aO = "awsOrg";
+const _aR = "acceptedRows";
+const _b = "bucket";
 const _c = "client";
 const _cA = "createdAt";
+const _cAh = "checksumAlgorithm";
 const _cB = "createdBy";
+const _cC = "compressionCodec";
+const _cCRCNVME = "checksumCRC64NVME";
+const _cI = "channelId";
+const _cIa = "catalogId";
 const _cT = "continuationToken";
+const _cWM = "cloudWatchMetrics";
 const _co = "configuration";
+const _cod = "code";
 const _d = "destinations";
 const _dDF = "deletedDataFiles";
+const _dE = "dictionaryEncoding";
+const _dEa = "dataExport";
+const _dM = "dataMigration";
+const _dN = "databaseName";
 const _dR = "deletedRecords";
+const _dT = "destinationTable";
 const _dTA = "destinationTableArn";
 const _dTBA = "destinationTableBucketArn";
 const _dTBARN = "destinationTableBucketARN";
 const _da = "days";
+const _de = "detail";
 const _di = "direction";
 const _do = "doc";
 const _e = "error";
 const _eC = "encryptionConfiguration";
+const _eCr = "errorCode";
+const _eM = "errorMessage";
+const _en = "encryption";
+const _ex = "exclude";
 const _f = "format";
 const _fI = "fieldId";
 const _fM = "failureMessage";
+const _fR = "failureReason";
 const _fi = "field-id";
 const _fie = "fields";
+const _gT = "glueTable";
 const _h = "http";
+const _hC = "httpChecksum";
 const _hE = "httpError";
+const _hH = "httpHeader";
 const _hQ = "httpQuery";
+const _hR = "homeRegion";
+const _hVP = "hasValidPlan";
 const _i = "id";
 const _iC = "icebergCompaction";
+const _iE = "isEnabled";
+const _iF = "invalidFindings";
 const _iFI = "identifierFieldIds";
+const _iFV = "icebergFormatVersion";
 const _iSM = "icebergSnapshotManagement";
+const _iSO = "icebergSortOrder";
 const _iUFR = "icebergUnreferencedFileRemoval";
+const _iVP = "incompatibleValuesPolicy";
 const _ic = "iceberg";
 const _ifi = "identifier-field-ids";
+const _in = "include";
 const _jN = "jsonName";
+const _k = "key";
 const _kKA = "kmsKeyArn";
+const _lE = "loggingEnabled";
 const _lRT = "lastRunTimestamp";
 const _lSRU = "lastSuccessfulReplicatedUpdate";
 const _m = "message";
@@ -225,46 +337,81 @@ const _mA = "modifiedAt";
 const _mB = "modifiedBy";
 const _mBS = "managedByService";
 const _mBa = "maxBuckets";
+const _mI = "migrationId";
 const _mL = "metadataLocation";
 const _mN = "maxNamespaces";
+const _mO = "migrationOutput";
+const _mP = "migrationPolicies";
+const _mR = "maxResults";
+const _mS = "maintenanceSettings";
 const _mSAH = "maxSnapshotAgeHours";
 const _mSTK = "minSnapshotsToKeep";
+const _mSi = "migrationStats";
 const _mT = "maxTables";
 const _mTI = "managedTableInformation";
 const _me = "metadata";
 const _met = "metrics";
+const _mi = "migrations";
 const _n = "namespace";
 const _nCD = "nonCurrentDays";
 const _nI = "namespaceId";
 const _nN = "newName";
 const _nNN = "newNamespaceName";
 const _nO = "nullOrder";
+const _nT = "nextToken";
 const _na = "name";
 const _nam = "namespaces";
 const _no = "null-order";
 const _oAI = "ownerAccountId";
+const _oCR = "objectCompatibilityReport";
+const _oFM = "objectsFailedMigration";
 const _oI = "orderId";
+const _oM = "objectsMigrated";
+const _oMR = "objectMigrationReport";
+const _oP = "objectsPlanned";
+const _oPM = "objectsPendingMigration";
+const _oS = "objectsScanned";
+const _oSV = "outputSchemaVersion";
 const _oi = "order-id";
 const _p = "properties";
-const _pS = "partitionSpec";
+const _pC = "partitionCount";
+const _pDS = "partitionDateSource";
+const _pF = "payloadFormat";
+const _pP = "partitionedPrefix";
+const _pS = "planningStats";
+const _pSa = "partitionSpec";
+const _pa = "payload";
 const _pr = "prefix";
+const _pre = "prefixes";
 const _r = "required";
 const _rA = "resourceArn";
+const _rARN = "roleARN";
 const _rFS = "removedFilesSize";
 const _rI = "replicationInformation";
+const _rMP = "reviewMigrationPlan";
 const _rP = "resourcePolicy";
 const _rS = "replicationStatus";
+const _rSe = "requestedState";
+const _re = "regions";
 const _ro = "role";
 const _ru = "rules";
 const _s = "smithy.ts.sdk.synthetic.com.amazonaws.s3tables";
 const _sA = "sseAlgorithm";
+const _sBD = "s3BucketDestination";
 const _sC = "storageClass";
 const _sCC = "storageClassConfiguration";
 const _sI = "sourceId";
 const _sIc = "schemaId";
 const _sIp = "specId";
+const _sLA = "storageLensArn";
+const _sLC = "storageLensConfiguration";
+const _sLCt = "storageLensConfigurations";
+const _sLI = "storageLensId";
+const _sLTD = "storageLensTableDestination";
+const _sT = "sourceType";
 const _sTA = "sourceTableArn";
 const _sTARN = "sourceTableARN";
+const _sUA = "stateUpdatedAt";
 const _sV = "schemaV2";
 const _sc = "schema";
 const _se = "server";
@@ -272,7 +419,9 @@ const _set = "settings";
 const _si = "source-id";
 const _si_ = "spec-id";
 const _si__ = "schema-id";
-const _st = "status";
+const _so = "source";
+const _st = "state";
+const _sta = "status";
 const _str = "strategy";
 const _t = "tags";
 const _tA = "tableArn";
@@ -280,17 +429,28 @@ const _tARN = "tableARN";
 const _tB = "tableBuckets";
 const _tBARN = "tableBucketARN";
 const _tBI = "tableBucketId";
+const _tBLS = "tableBucketLoggingStatus";
+const _tBa = "targetBucket";
+const _tCR = "tableCompatibilityReport";
 const _tFSMB = "targetFileSizeMB";
 const _tK = "tagKeys";
+const _tN = "tableName";
+const _tOKF = "targetObjectKeyFormat";
+const _tP = "targetPrefix";
 const _ta = "tables";
 const _ti = "timestamp";
 const _tr = "transform";
 const _ty = "type";
 const _uD = "unreferencedDays";
+const _uDp = "updateDescription";
+const _uSFP = "unmatchedSourceFieldsPolicy";
 const _v = "value";
 const _vT = "versionToken";
+const _wF = "writeFormat";
 const _wL = "warehouseLocation";
 const _wO = "writeOrder";
+const _xapf = "x-amz-payload-format";
+const _xasca = "x-amz-sdk-checksum-algorithm";
 const n0 = "com.amazonaws.s3tables";
 
 // smithy-typescript generated code
@@ -312,6 +472,7 @@ import {
   InternalServerErrorException,
   MethodNotAllowedException,
   NotFoundException,
+  ServiceUnavailableException,
   TooManyRequestsException,
 } from "../models/errors";
 import { S3TablesServiceException } from "../models/S3TablesServiceException";
@@ -363,6 +524,12 @@ export var NotFoundException$: StaticErrorSchema = [-3, n0, _NFE,
   [0]
 ];
 n0_registry.registerError(NotFoundException$, NotFoundException);
+export var ServiceUnavailableException$: StaticErrorSchema = [-3, n0, _SUE,
+  { [_e]: _se, [_hE]: 503 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(ServiceUnavailableException$, ServiceUnavailableException);
 export var TooManyRequestsException$: StaticErrorSchema = [-3, n0, _TMRE,
   { [_e]: _c, [_hE]: 429 },
   [_m],
@@ -378,6 +545,11 @@ export const errorTypeRegistries = [
   _s_registry,
   n0_registry,
 ]
+export var CompleteTableMigrationRequest$: StaticStructureSchema = [3, n0, _CTMR,
+  0,
+  [_tARN],
+  [[0, { [_hQ]: _tARN }]], 1
+];
 export var CreateNamespaceRequest$: StaticStructureSchema = [3, n0, _CNR,
   0,
   [_tBARN, _n],
@@ -408,10 +580,25 @@ export var CreateTableResponse$: StaticStructureSchema = [3, n0, _CTRr,
   [_tARN, _vT],
   [0, 0], 2
 ];
+export var DataMigrationOverview$: StaticStructureSchema = [3, n0, _DMO,
+  0,
+  [_mS, _mP],
+  [() => MaintenanceSettings$, () => MigrationPolicies$], 2
+];
+export var DataMigrationSettings$: StaticStructureSchema = [3, n0, _DMS,
+  0,
+  [_mS, _mP],
+  [() => MaintenanceSettings$, () => MigrationPolicies$]
+];
 export var DeleteNamespaceRequest$: StaticStructureSchema = [3, n0, _DNR,
   0,
   [_tBARN, _n],
   [[0, 1], [0, 1]], 2
+];
+export var DeleteStorageLensConfigurationRequest$: StaticStructureSchema = [3, n0, _DSLCR,
+  0,
+  [_sLI],
+  [[0, 1]], 1
 ];
 export var DeleteTableBucketEncryptionRequest$: StaticStructureSchema = [3, n0, _DTBER,
   0,
@@ -453,10 +640,35 @@ export var DeleteTableRequest$: StaticStructureSchema = [3, n0, _DTR,
   [_tBARN, _n, _na, _vT],
   [[0, 1], [0, 1], [0, 1], [0, { [_hQ]: _vT }]], 3
 ];
+export var DestinationTable$: StaticStructureSchema = [3, n0, _DT,
+  0,
+  [_tBARN, _n, _na, _eC, _sCC, _t, _p, _sc, _iSO],
+  [0, 0, 0, () => EncryptionConfiguration$, () => StorageClassConfiguration$, 128 | 0, () => MigrationTableProperties$, [() => IcebergSchemaV2$, 0], [() => IcebergSortOrder$, 0]], 3
+];
+export var DisassociateTableReplicationRequest$: StaticStructureSchema = [3, n0, _DTRRi,
+  0,
+  [_tA],
+  [[0, { [_hQ]: _tA }]], 1
+];
+export var DisassociateTableReplicationResponse$: StaticStructureSchema = [3, n0, _DTRRis,
+  0,
+  [],
+  []
+];
 export var EncryptionConfiguration$: StaticStructureSchema = [3, n0, _EC,
   0,
   [_sA, _kKA],
   [0, 0], 1
+];
+export var GetChannelRequest$: StaticStructureSchema = [3, n0, _GCR,
+  0,
+  [_tARN, _cI],
+  [[0, { [_hQ]: _tA }], [0, { [_hQ]: _cI }]], 1
+];
+export var GetChannelResponse$: StaticStructureSchema = [3, n0, _GCRe,
+  0,
+  [_st, _aNOBR, _eCr, _eM],
+  [0, 1, 0, 0], 2
 ];
 export var GetNamespaceRequest$: StaticStructureSchema = [3, n0, _GNR,
   0,
@@ -468,6 +680,16 @@ export var GetNamespaceResponse$: StaticStructureSchema = [3, n0, _GNRe,
   [_n, _cA, _cB, _oAI, _nI, _tBI],
   [64 | 0, 5, 0, 0, 0, 0], 4
 ];
+export var GetStorageLensConfigurationRequest$: StaticStructureSchema = [3, n0, _GSLCR,
+  0,
+  [_sLI],
+  [[0, 1]], 1
+];
+export var GetStorageLensConfigurationResponse$: StaticStructureSchema = [3, n0, _GSLCRe,
+  0,
+  [_sLC],
+  [() => StorageLensConfiguration$], 1
+];
 export var GetTableBucketEncryptionRequest$: StaticStructureSchema = [3, n0, _GTBER,
   0,
   [_tBARN],
@@ -477,6 +699,16 @@ export var GetTableBucketEncryptionResponse$: StaticStructureSchema = [3, n0, _G
   0,
   [_eC],
   [() => EncryptionConfiguration$], 1
+];
+export var GetTableBucketLoggingRequest$: StaticStructureSchema = [3, n0, _GTBLR,
+  0,
+  [_tBARN],
+  [[0, 1]], 1
+];
+export var GetTableBucketLoggingResponse$: StaticStructureSchema = [3, n0, _GTBLRe,
+  0,
+  [_tBLS],
+  [() => TableBucketLoggingStatus$], 1
 ];
 export var GetTableBucketMaintenanceConfigurationRequest$: StaticStructureSchema = [3, n0, _GTBMCR,
   0,
@@ -565,7 +797,7 @@ export var GetTableMaintenanceJobStatusRequest$: StaticStructureSchema = [3, n0,
 ];
 export var GetTableMaintenanceJobStatusResponse$: StaticStructureSchema = [3, n0, _GTMJSRe,
   0,
-  [_tARN, _st],
+  [_tARN, _sta],
   [0, () => TableMaintenanceJobStatus], 2
 ];
 export var GetTableMetadataLocationRequest$: StaticStructureSchema = [3, n0, _GTMLR,
@@ -577,6 +809,16 @@ export var GetTableMetadataLocationResponse$: StaticStructureSchema = [3, n0, _G
   0,
   [_vT, _wL, _mL],
   [0, 0, 0], 2
+];
+export var GetTableMigrationRequest$: StaticStructureSchema = [3, n0, _GTMR,
+  0,
+  [_mI, _tARN],
+  [[0, { [_hQ]: _mI }], [0, { [_hQ]: _tARN }]]
+];
+export var GetTableMigrationResponse$: StaticStructureSchema = [3, n0, _GTMRe,
+  0,
+  [_mI, _tBARN, _n, _na, _ty, _st, _rARN, _rMP, _cA, _sUA, _sT, _so, _dM, _mO, _tARN, _hVP, _fR, _pS, _mSi],
+  [0, 0, 0, 0, 0, 0, 0, 2, 5, 5, 0, () => SourceConfiguration$, () => DataMigrationOverview$, () => MigrationOutputOverview$, 0, 2, () => MigrationFailureReason$, () => PlanningStats$, () => MigrationStats$], 14
 ];
 export var GetTablePolicyRequest$: StaticStructureSchema = [3, n0, _GTPR,
   0,
@@ -605,7 +847,7 @@ export var GetTableRecordExpirationJobStatusRequest$: StaticStructureSchema = [3
 ];
 export var GetTableRecordExpirationJobStatusResponse$: StaticStructureSchema = [3, n0, _GTREJSRe,
   0,
-  [_st, _lRT, _fM, _met],
+  [_sta, _lRT, _fM, _met],
   [0, 5, 0, () => TableRecordExpirationJobMetrics$], 1
 ];
 export var GetTableReplicationRequest$: StaticStructureSchema = [3, n0, _GTRR,
@@ -648,6 +890,11 @@ export var GetTableStorageClassResponse$: StaticStructureSchema = [3, n0, _GTSCR
   [_sCC],
   [() => StorageClassConfiguration$], 1
 ];
+export var GlueTableSource$: StaticStructureSchema = [3, n0, _GTS,
+  0,
+  [_cIa, _dN, _tN],
+  [0, 0, 0], 3
+];
 export var IcebergCompactionSettings$: StaticStructureSchema = [3, n0, _ICS,
   0,
   [_tFSMB, _str],
@@ -655,7 +902,7 @@ export var IcebergCompactionSettings$: StaticStructureSchema = [3, n0, _ICS,
 ];
 export var IcebergMetadata$: StaticStructureSchema = [3, n0, _IM,
   0,
-  [_sc, _sV, _pS, _wO, _p],
+  [_sc, _sV, _pSa, _wO, _p],
   [() => IcebergSchema$, [() => IcebergSchemaV2$, 0], [() => IcebergPartitionSpec$, 0], [() => IcebergSortOrder$, 0], 128 | 0]
 ];
 export var IcebergPartitionField$: StaticStructureSchema = [3, n0, _IPF,
@@ -713,6 +960,16 @@ export var ListNamespacesResponse$: StaticStructureSchema = [3, n0, _LNRi,
   [_nam, _cT],
   [() => NamespaceSummaryList, 0], 1
 ];
+export var ListStorageLensConfigurationsRequest$: StaticStructureSchema = [3, n0, _LSLCR,
+  0,
+  [_nT],
+  [[0, { [_hQ]: _nT }]]
+];
+export var ListStorageLensConfigurationsResponse$: StaticStructureSchema = [3, n0, _LSLCRi,
+  0,
+  [_sLCt, _nT],
+  [() => StorageLensConfigurationSummaryList, 0], 1
+];
 export var ListTableBucketsRequest$: StaticStructureSchema = [3, n0, _LTBR,
   0,
   [_pr, _cT, _mBa, _ty],
@@ -722,6 +979,16 @@ export var ListTableBucketsResponse$: StaticStructureSchema = [3, n0, _LTBRi,
   0,
   [_tB, _cT],
   [() => TableBucketSummaryList, 0], 1
+];
+export var ListTableMigrationsRequest$: StaticStructureSchema = [3, n0, _LTMR,
+  0,
+  [_tBARN, _n, _na, _tARN, _st, _hVP, _mR, _nT],
+  [[0, { [_hQ]: _tBARN }], [0, { [_hQ]: _n }], [0, { [_hQ]: _na }], [0, { [_hQ]: _tARN }], [0, { [_hQ]: _st }], [2, { [_hQ]: _hVP }], [1, { [_hQ]: _mR }], [0, { [_hQ]: _nT }]]
+];
+export var ListTableMigrationsResponse$: StaticStructureSchema = [3, n0, _LTMRi,
+  0,
+  [_mi, _nT],
+  [() => MigrationSummaryList, 0], 1
 ];
 export var ListTablesRequest$: StaticStructureSchema = [3, n0, _LTR,
   0,
@@ -743,20 +1010,115 @@ export var ListTagsForResourceResponse$: StaticStructureSchema = [3, n0, _LTFRRi
   [_t],
   [128 | 0]
 ];
+export var LoggingEnabled$: StaticStructureSchema = [3, n0, _LE,
+  0,
+  [_tBa, _tP, _tOKF],
+  [0, 0, () => TargetObjectKeyFormat$], 3
+];
+export var MaintenanceSettings$: StaticStructureSchema = [3, n0, _MS,
+  0,
+  [_iC, _iSM],
+  [() => MigrationCompactionSettings$, () => MigrationSnapshotManagementSettings$]
+];
 export var ManagedTableInformation$: StaticStructureSchema = [3, n0, _MTI,
   0,
   [_rI],
   [() => ReplicationInformation$]
+];
+export var MigrationCompactionSettings$: StaticStructureSchema = [3, n0, _MCS,
+  0,
+  [_tFSMB, _str],
+  [1, 0]
+];
+export var MigrationFailureReason$: StaticStructureSchema = [3, n0, _MFR,
+  0,
+  [_cod, _de],
+  [0, 0], 1
+];
+export var MigrationOutputConfiguration$: StaticStructureSchema = [3, n0, _MOC,
+  0,
+  [_b, _pre],
+  [0, () => MigrationReportPrefixes$], 1
+];
+export var MigrationOutputOverview$: StaticStructureSchema = [3, n0, _MOO,
+  0,
+  [_b, _tCR, _oCR, _oMR],
+  [0, () => ReportOverview$, () => ReportOverview$, () => ReportOverview$], 4
+];
+export var MigrationPolicies$: StaticStructureSchema = [3, n0, _MP,
+  0,
+  [_uSFP, _iVP],
+  [0, 0]
+];
+export var MigrationReportPrefixes$: StaticStructureSchema = [3, n0, _MRP,
+  0,
+  [_tCR, _oCR, _oMR],
+  [0, 0, 0]
+];
+export var MigrationSnapshotManagementSettings$: StaticStructureSchema = [3, n0, _MSMS,
+  0,
+  [_mSTK, _mSAH],
+  [1, 1]
+];
+export var MigrationStats$: StaticStructureSchema = [3, n0, _MSi,
+  0,
+  [_oM, _oFM, _oPM],
+  [1, 1, 1]
+];
+export var MigrationSummary$: StaticStructureSchema = [3, n0, _MSig,
+  0,
+  [_mI, _tBARN, _n, _na, _ty, _st, _cA, _sUA, _tARN, _hVP],
+  [0, 0, 0, 0, 0, 0, 5, 5, 0, 2], 8
+];
+export var MigrationTableProperties$: StaticStructureSchema = [3, n0, _MTP,
+  0,
+  [_wF, _iFV, _cC, _dE],
+  [0, 1, 0, 2]
 ];
 export var NamespaceSummary$: StaticStructureSchema = [3, n0, _NS,
   0,
   [_n, _cA, _cB, _oAI, _nI, _tBI],
   [64 | 0, 5, 0, 0, 0, 0], 4
 ];
+export var PartitionedPrefix$: StaticStructureSchema = [3, n0, _PP,
+  0,
+  [_pDS],
+  [0], 1
+];
+export var PlanningStats$: StaticStructureSchema = [3, n0, _PS,
+  0,
+  [_oS, _oP, _pC],
+  [1, 1, 1]
+];
+export var PutRowsRequest$: StaticStructureSchema = [3, n0, _PRR,
+  0,
+  [_tARN, _pa, _pF, _cI, _cAh],
+  [[0, { [_hQ]: _tA }], [21, 16], [0, { [_hH]: _xapf }], [0, { [_hQ]: _cI }], [0, { [_hH]: _xasca }]], 3
+];
+export var PutRowsResponse$: StaticStructureSchema = [3, n0, _PRRu,
+  0,
+  [_aR],
+  [1], 1
+];
+export var PutStorageLensConfigurationRequest$: StaticStructureSchema = [3, n0, _PSLCR,
+  0,
+  [_sLI, _sLC, _t],
+  [[0, 1], () => StorageLensConfiguration$, 128 | 0], 2
+];
+export var PutStorageLensConfigurationResponse$: StaticStructureSchema = [3, n0, _PSLCRu,
+  0,
+  [_a],
+  [0], 1
+];
 export var PutTableBucketEncryptionRequest$: StaticStructureSchema = [3, n0, _PTBER,
   0,
   [_tBARN, _eC],
   [[0, 1], () => EncryptionConfiguration$], 2
+];
+export var PutTableBucketLoggingRequest$: StaticStructureSchema = [3, n0, _PTBLR,
+  0,
+  [_tBARN, _tBLS],
+  [[0, 1], () => TableBucketLoggingStatus$], 2
 ];
 export var PutTableBucketMaintenanceConfigurationRequest$: StaticStructureSchema = [3, n0, _PTBMCR,
   0,
@@ -780,7 +1142,7 @@ export var PutTableBucketReplicationRequest$: StaticStructureSchema = [3, n0, _P
 ];
 export var PutTableBucketReplicationResponse$: StaticStructureSchema = [3, n0, _PTBRRu,
   0,
-  [_vT, _st],
+  [_vT, _sta],
   [0, 0], 2
 ];
 export var PutTableBucketStorageClassRequest$: StaticStructureSchema = [3, n0, _PTBSCR,
@@ -810,7 +1172,7 @@ export var PutTableReplicationRequest$: StaticStructureSchema = [3, n0, _PTRR,
 ];
 export var PutTableReplicationResponse$: StaticStructureSchema = [3, n0, _PTRRu,
   0,
-  [_vT, _st],
+  [_vT, _sta],
   [0, 0], 2
 ];
 export var RenameTableRequest$: StaticStructureSchema = [3, n0, _RTR,
@@ -833,6 +1195,16 @@ export var ReplicationInformation$: StaticStructureSchema = [3, n0, _RI,
   [_sTARN],
   [0], 1
 ];
+export var ReportOverview$: StaticStructureSchema = [3, n0, _RO,
+  0,
+  [_pr, _k, _cCRCNVME, _iF],
+  [0, 0, 0, 128 | 1]
+];
+export var S3BucketDestination$: StaticStructureSchema = [3, n0, _SBD,
+  0,
+  [_f, _oSV, _aI, _a, _pr, _en],
+  [0, 0, 0, 0, 0, () => EncryptionConfiguration$], 4
+];
 export var SchemaField$: StaticStructureSchema = [3, n0, _SF,
   0,
   [_na, _ty, _i, _r],
@@ -843,14 +1215,74 @@ export var SchemaV2Field$: StaticStructureSchema = [3, n0, _SVF,
   [_i, _na, _ty, _r, _do],
   [1, 0, 15, 2, 0], 4
 ];
+export var StartTableMigrationRequest$: StaticStructureSchema = [3, n0, _STMR,
+  0,
+  [_rARN, _dT, _sT, _so, _mO, _dM, _rMP],
+  [0, [() => DestinationTable$, 0], 0, () => SourceConfiguration$, () => MigrationOutputConfiguration$, () => DataMigrationSettings$, 2], 5
+];
+export var StartTableMigrationResponse$: StaticStructureSchema = [3, n0, _STMRt,
+  0,
+  [_mI, _st],
+  [0, 0], 2
+];
 export var StorageClassConfiguration$: StaticStructureSchema = [3, n0, _SCC,
   0,
   [_sC],
   [0], 1
 ];
+export var StorageLensAwsOrg$: StaticStructureSchema = [3, n0, _SLAO,
+  0,
+  [_a],
+  [0]
+];
+export var StorageLensConfiguration$: StaticStructureSchema = [3, n0, _SLC,
+  0,
+  [_i, _aMC, _iE, _in, _ex, _dEa, _aO, _sLA],
+  [0, 64 | 0, 2, () => StorageLensScope$, () => StorageLensScope$, () => StorageLensDataExport$, () => StorageLensAwsOrg$, 0], 3
+];
+export var StorageLensConfigurationItem$: StaticStructureSchema = [3, n0, _SLCI,
+  0,
+  [_iE],
+  [2], 1
+];
+export var StorageLensConfigurationSummary$: StaticStructureSchema = [3, n0, _SLCS,
+  0,
+  [_hR, _i, _sLA, _iE],
+  [0, 0, 0, 2], 3
+];
+export var StorageLensDataExport$: StaticStructureSchema = [3, n0, _SLDE,
+  0,
+  [_cWM, _sBD, _sLTD],
+  [() => StorageLensConfigurationItem$, () => S3BucketDestination$, () => StorageLensTableDestination$]
+];
+export var StorageLensScope$: StaticStructureSchema = [3, n0, _SLS,
+  0,
+  [_tB, _re],
+  [64 | 0, 64 | 0]
+];
+export var StorageLensTableDestination$: StaticStructureSchema = [3, n0, _SLTD,
+  0,
+  [_iE, _en],
+  [2, () => EncryptionConfiguration$], 1
+];
+export var SyncTableMigrationRequest$: StaticStructureSchema = [3, n0, _STMRy,
+  0,
+  [_rARN, _tARN, _mO, _rMP],
+  [0, 0, () => MigrationOutputConfiguration$, 2], 3
+];
+export var SyncTableMigrationResponse$: StaticStructureSchema = [3, n0, _STMRyn,
+  0,
+  [_mI, _st],
+  [0, 0], 2
+];
+export var TableBucketLoggingStatus$: StaticStructureSchema = [3, n0, _TBLS,
+  0,
+  [_lE],
+  [() => LoggingEnabled$]
+];
 export var TableBucketMaintenanceConfigurationValue$: StaticStructureSchema = [3, n0, _TBMCV,
   0,
-  [_st, _set],
+  [_sta, _set],
   [0, () => TableBucketMaintenanceSettings$]
 ];
 export var TableBucketReplicationConfiguration$: StaticStructureSchema = [3, n0, _TBRC,
@@ -870,17 +1302,17 @@ export var TableBucketSummary$: StaticStructureSchema = [3, n0, _TBS,
 ];
 export var TableMaintenanceConfigurationValue$: StaticStructureSchema = [3, n0, _TMCV,
   0,
-  [_st, _set],
+  [_sta, _set],
   [0, () => TableMaintenanceSettings$]
 ];
 export var TableMaintenanceJobStatusValue$: StaticStructureSchema = [3, n0, _TMJSV,
   0,
-  [_st, _lRT, _fM],
+  [_sta, _lRT, _fM],
   [0, 5, 0], 1
 ];
 export var TableRecordExpirationConfigurationValue$: StaticStructureSchema = [3, n0, _TRECV,
   0,
-  [_st, _set],
+  [_sta, _set],
   [0, () => TableRecordExpirationSettings$]
 ];
 export var TableRecordExpirationJobMetrics$: StaticStructureSchema = [3, n0, _TREJM,
@@ -918,6 +1350,11 @@ export var TagResourceResponse$: StaticStructureSchema = [3, n0, _TRRag,
   [],
   []
 ];
+export var TargetObjectKeyFormat$: StaticStructureSchema = [3, n0, _TOKF,
+  0,
+  [_pP],
+  [() => PartitionedPrefix$], 1
+];
 export var UntagResourceRequest$: StaticStructureSchema = [3, n0, _URR,
   0,
   [_rA, _tK],
@@ -938,6 +1375,16 @@ export var UpdateTableMetadataLocationResponse$: StaticStructureSchema = [3, n0,
   [_na, _tARN, _n, _vT, _mL],
   [0, 0, 64 | 0, 0, 0], 5
 ];
+export var UpdateTableMigrationRequest$: StaticStructureSchema = [3, n0, _UTMR,
+  0,
+  [_rSe, _tARN, _mI, _uDp],
+  [0, [0, { [_hQ]: _tARN }], [0, { [_hQ]: _mI }], 0], 1
+];
+export var UpdateTableMigrationResponse$: StaticStructureSchema = [3, n0, _UTMRp,
+  0,
+  [_mI, _st, _tARN],
+  [0, 0, 0], 2
+];
 var __Unit = "unit" as const;
 var IcebergPartitionFieldList: StaticListSchema = [1, n0, _IPFL,
   0, [() => IcebergPartitionField$,
@@ -948,10 +1395,14 @@ var IcebergSortFieldList: StaticListSchema = [1, n0, _ISFL,
     0]
 ];
 var IntegerList = 64 | 1;
+var MigrationSummaryList: StaticListSchema = [1, n0, _MSL,
+  0, () => MigrationSummary$
+];
 var NamespaceList = 64 | 0;
 var NamespaceSummaryList: StaticListSchema = [1, n0, _NSL,
   0, () => NamespaceSummary$
 ];
+var RegionList = 64 | 0;
 var ReplicationDestinations: StaticListSchema = [1, n0, _RDe,
   0, () => ReplicationDestination$
 ];
@@ -964,6 +1415,11 @@ var SchemaFieldList: StaticListSchema = [1, n0, _SFL,
 var SchemaV2FieldList: StaticListSchema = [1, n0, _SVFL,
   0, () => SchemaV2Field$
 ];
+var StorageLensConfigurationSummaryList: StaticListSchema = [1, n0, _SLCSL,
+  0, () => StorageLensConfigurationSummary$
+];
+var StorageLensMetricsCategoryList = 64 | 0;
+var TableBucketARNList = 64 | 0;
 var TableBucketReplicationRules: StaticListSchema = [1, n0, _TBRRa,
   0, () => TableBucketReplicationRule$
 ];
@@ -977,6 +1433,7 @@ var TableSummaryList: StaticListSchema = [1, n0, _TSL,
   0, () => TableSummary$
 ];
 var TagKeyList = 64 | 0;
+var FindingCategoryCounts = 128 | 1;
 var TableBucketMaintenanceConfiguration: StaticMapSchema = [2, n0, _TBMC,
   0, 0, () => TableBucketMaintenanceConfigurationValue$
 ];
@@ -988,6 +1445,11 @@ var TableMaintenanceJobStatus: StaticMapSchema = [2, n0, _TMJS,
 ];
 var TableProperties = 128 | 0;
 var Tags = 128 | 0;
+export var SourceConfiguration$: StaticUnionSchema = [4, n0, _SC,
+  0,
+  [_gT],
+  [() => GlueTableSource$]
+];
 export var TableBucketMaintenanceSettings$: StaticUnionSchema = [4, n0, _TBMS,
   0,
   [_iUFR],
@@ -1003,6 +1465,9 @@ export var TableMetadata$: StaticUnionSchema = [4, n0, _TM,
   [_ic],
   [[() => IcebergMetadata$, 0]]
 ];
+export var CompleteTableMigration$: StaticOperationSchema = [9, n0, _CTM,
+  { [_h]: ["POST", "/complete-table-migration", 204] }, () => CompleteTableMigrationRequest$, () => __Unit
+];
 export var CreateNamespace$: StaticOperationSchema = [9, n0, _CN,
   { [_h]: ["PUT", "/namespaces/{tableBucketARN}", 200] }, () => CreateNamespaceRequest$, () => CreateNamespaceResponse$
 ];
@@ -1015,7 +1480,10 @@ export var CreateTableBucket$: StaticOperationSchema = [9, n0, _CTB,
 export var DeleteNamespace$: StaticOperationSchema = [9, n0, _DN,
   { [_h]: ["DELETE", "/namespaces/{tableBucketARN}/{namespace}", 204] }, () => DeleteNamespaceRequest$, () => __Unit
 ];
-export var DeleteTable$: StaticOperationSchema = [9, n0, _DT,
+export var DeleteStorageLensConfiguration$: StaticOperationSchema = [9, n0, _DSLC,
+  { [_h]: ["DELETE", "/storagelens/{storageLensId}", 200] }, () => DeleteStorageLensConfigurationRequest$, () => __Unit
+];
+export var DeleteTable$: StaticOperationSchema = [9, n0, _DTe,
   { [_h]: ["DELETE", "/tables/{tableBucketARN}/{namespace}/{name}", 204] }, () => DeleteTableRequest$, () => __Unit
 ];
 export var DeleteTableBucket$: StaticOperationSchema = [9, n0, _DTB,
@@ -1039,8 +1507,17 @@ export var DeleteTablePolicy$: StaticOperationSchema = [9, n0, _DTP,
 export var DeleteTableReplication$: StaticOperationSchema = [9, n0, _DTRe,
   { [_h]: ["DELETE", "/table-replication", 204] }, () => DeleteTableReplicationRequest$, () => __Unit
 ];
+export var DisassociateTableReplication$: StaticOperationSchema = [9, n0, _DTRi,
+  { [_h]: ["PUT", "/table-replication/disassociate", 200] }, () => DisassociateTableReplicationRequest$, () => DisassociateTableReplicationResponse$
+];
+export var GetChannel$: StaticOperationSchema = [9, n0, _GC,
+  { [_h]: ["GET", "/tables/channel", 200] }, () => GetChannelRequest$, () => GetChannelResponse$
+];
 export var GetNamespace$: StaticOperationSchema = [9, n0, _GN,
   { [_h]: ["GET", "/namespaces/{tableBucketARN}/{namespace}", 200] }, () => GetNamespaceRequest$, () => GetNamespaceResponse$
+];
+export var GetStorageLensConfiguration$: StaticOperationSchema = [9, n0, _GSLC,
+  { [_h]: ["GET", "/storagelens/{storageLensId}", 200] }, () => GetStorageLensConfigurationRequest$, () => GetStorageLensConfigurationResponse$
 ];
 export var GetTable$: StaticOperationSchema = [9, n0, _GT,
   { [_h]: ["GET", "/get-table", 200] }, () => GetTableRequest$, () => GetTableResponse$
@@ -1050,6 +1527,9 @@ export var GetTableBucket$: StaticOperationSchema = [9, n0, _GTB,
 ];
 export var GetTableBucketEncryption$: StaticOperationSchema = [9, n0, _GTBE,
   { [_h]: ["GET", "/buckets/{tableBucketARN}/encryption", 200] }, () => GetTableBucketEncryptionRequest$, () => GetTableBucketEncryptionResponse$
+];
+export var GetTableBucketLogging$: StaticOperationSchema = [9, n0, _GTBL,
+  { [_h]: ["GET", "/buckets/{tableBucketARN}/logging", 200] }, () => GetTableBucketLoggingRequest$, () => GetTableBucketLoggingResponse$
 ];
 export var GetTableBucketMaintenanceConfiguration$: StaticOperationSchema = [9, n0, _GTBMC,
   { [_h]: ["GET", "/buckets/{tableBucketARN}/maintenance", 200] }, () => GetTableBucketMaintenanceConfigurationRequest$, () => GetTableBucketMaintenanceConfigurationResponse$
@@ -1078,6 +1558,9 @@ export var GetTableMaintenanceJobStatus$: StaticOperationSchema = [9, n0, _GTMJS
 export var GetTableMetadataLocation$: StaticOperationSchema = [9, n0, _GTML,
   { [_h]: ["GET", "/tables/{tableBucketARN}/{namespace}/{name}/metadata-location", 200] }, () => GetTableMetadataLocationRequest$, () => GetTableMetadataLocationResponse$
 ];
+export var GetTableMigration$: StaticOperationSchema = [9, n0, _GTM,
+  { [_h]: ["GET", "/get-table-migration", 200] }, () => GetTableMigrationRequest$, () => GetTableMigrationResponse$
+];
 export var GetTablePolicy$: StaticOperationSchema = [9, n0, _GTP,
   { [_h]: ["GET", "/tables/{tableBucketARN}/{namespace}/{name}/policy", 200] }, () => GetTablePolicyRequest$, () => GetTablePolicyResponse$
 ];
@@ -1099,8 +1582,14 @@ export var GetTableStorageClass$: StaticOperationSchema = [9, n0, _GTSC,
 export var ListNamespaces$: StaticOperationSchema = [9, n0, _LN,
   { [_h]: ["GET", "/namespaces/{tableBucketARN}", 200] }, () => ListNamespacesRequest$, () => ListNamespacesResponse$
 ];
+export var ListStorageLensConfigurations$: StaticOperationSchema = [9, n0, _LSLC,
+  { [_h]: ["GET", "/storagelens", 200] }, () => ListStorageLensConfigurationsRequest$, () => ListStorageLensConfigurationsResponse$
+];
 export var ListTableBuckets$: StaticOperationSchema = [9, n0, _LTB,
   { [_h]: ["GET", "/buckets", 200] }, () => ListTableBucketsRequest$, () => ListTableBucketsResponse$
+];
+export var ListTableMigrations$: StaticOperationSchema = [9, n0, _LTM,
+  { [_h]: ["GET", "/list-table-migrations", 200] }, () => ListTableMigrationsRequest$, () => ListTableMigrationsResponse$
 ];
 export var ListTables$: StaticOperationSchema = [9, n0, _LT,
   { [_h]: ["GET", "/tables/{tableBucketARN}", 200] }, () => ListTablesRequest$, () => ListTablesResponse$
@@ -1108,8 +1597,17 @@ export var ListTables$: StaticOperationSchema = [9, n0, _LT,
 export var ListTagsForResource$: StaticOperationSchema = [9, n0, _LTFR,
   { [_h]: ["GET", "/tag/{resourceArn}", 200] }, () => ListTagsForResourceRequest$, () => ListTagsForResourceResponse$
 ];
+export var PutRows$: StaticOperationSchema = [9, n0, _PR,
+  { [_hC]: "-", [_h]: ["POST", "/tables/rows", 200] }, () => PutRowsRequest$, () => PutRowsResponse$
+];
+export var PutStorageLensConfiguration$: StaticOperationSchema = [9, n0, _PSLC,
+  { [_h]: ["PUT", "/storagelens/{storageLensId}", 200] }, () => PutStorageLensConfigurationRequest$, () => PutStorageLensConfigurationResponse$
+];
 export var PutTableBucketEncryption$: StaticOperationSchema = [9, n0, _PTBE,
   { [_h]: ["PUT", "/buckets/{tableBucketARN}/encryption", 200] }, () => PutTableBucketEncryptionRequest$, () => __Unit
+];
+export var PutTableBucketLogging$: StaticOperationSchema = [9, n0, _PTBL,
+  { [_h]: ["PUT", "/buckets/{tableBucketARN}/logging", 204] }, () => PutTableBucketLoggingRequest$, () => __Unit
 ];
 export var PutTableBucketMaintenanceConfiguration$: StaticOperationSchema = [9, n0, _PTBMC,
   { [_h]: ["PUT", "/buckets/{tableBucketARN}/maintenance/{type}", 204] }, () => PutTableBucketMaintenanceConfigurationRequest$, () => __Unit
@@ -1141,6 +1639,12 @@ export var PutTableReplication$: StaticOperationSchema = [9, n0, _PTR,
 export var RenameTable$: StaticOperationSchema = [9, n0, _RT,
   { [_h]: ["PUT", "/tables/{tableBucketARN}/{namespace}/{name}/rename", 204] }, () => RenameTableRequest$, () => __Unit
 ];
+export var StartTableMigration$: StaticOperationSchema = [9, n0, _STM,
+  { [_h]: ["POST", "/start-table-migration", 202] }, () => StartTableMigrationRequest$, () => StartTableMigrationResponse$
+];
+export var SyncTableMigration$: StaticOperationSchema = [9, n0, _STMy,
+  { [_h]: ["POST", "/sync-table-migration", 202] }, () => SyncTableMigrationRequest$, () => SyncTableMigrationResponse$
+];
 export var TagResource$: StaticOperationSchema = [9, n0, _TR,
   { [_h]: ["POST", "/tag/{resourceArn}", 200] }, () => TagResourceRequest$, () => TagResourceResponse$
 ];
@@ -1149,4 +1653,7 @@ export var UntagResource$: StaticOperationSchema = [9, n0, _UR,
 ];
 export var UpdateTableMetadataLocation$: StaticOperationSchema = [9, n0, _UTML,
   { [_h]: ["PUT", "/tables/{tableBucketARN}/{namespace}/{name}/metadata-location", 200] }, () => UpdateTableMetadataLocationRequest$, () => UpdateTableMetadataLocationResponse$
+];
+export var UpdateTableMigration$: StaticOperationSchema = [9, n0, _UTM,
+  { [_h]: ["POST", "/update-table-migration", 200] }, () => UpdateTableMigrationRequest$, () => UpdateTableMigrationResponse$
 ];

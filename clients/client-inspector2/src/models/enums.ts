@@ -35,10 +35,13 @@ export type AggregationFindingType = (typeof AggregationFindingType)[keyof typeo
  * @enum
  */
 export const AggregationResourceType = {
+  ARTIFACTREGISTRY_GOOGLEAPIS_COM_DOCKER_IMAGE: "artifactregistry.googleapis.com/DockerImage",
   AWS_EC2_INSTANCE: "AWS_EC2_INSTANCE",
   AWS_ECR_CONTAINER_IMAGE: "AWS_ECR_CONTAINER_IMAGE",
   AWS_LAMBDA_FUNCTION: "AWS_LAMBDA_FUNCTION",
+  CLOUDFUNCTIONS_GOOGLEAPIS_COM_FUNCTION: "cloudfunctions.googleapis.com/Function",
   CODE_REPOSITORY: "CODE_REPOSITORY",
+  COMPUTE_GOOGLEAPIS_COM_INSTANCE: "compute.googleapis.com/Instance",
   MICROSOFT_COMPUTE_VIRTUAL_MACHINES: "Microsoft.Compute/virtualMachines",
   MICROSOFT_CONTAINER_REGISTRY_REGISTRY_CONTAINER_IMAGE: "Microsoft.ContainerRegistry/registry/containerImage",
   MICROSOFT_WEB_SITES: "Microsoft.Web/sites",
@@ -130,6 +133,19 @@ export const StringComparison = {
  * @public
  */
 export type StringComparison = (typeof StringComparison)[keyof typeof StringComparison];
+
+/**
+ * @public
+ * @enum
+ */
+export const ScanSource = {
+  INSTANCE_SCAN: "INSTANCE_SCAN",
+  MACHINE_IMAGE_SCAN: "MACHINE_IMAGE_SCAN",
+} as const;
+/**
+ * @public
+ */
+export type ScanSource = (typeof ScanSource)[keyof typeof ScanSource];
 
 /**
  * @public
@@ -350,6 +366,7 @@ export type VmInstanceSortBy = (typeof VmInstanceSortBy)[keyof typeof VmInstance
 export const Provider = {
   AWS: "AWS",
   AZURE: "AZURE",
+  GCP: "GCP",
 } as const;
 /**
  * @public
@@ -381,6 +398,50 @@ export const AggregationType = {
  * @public
  */
 export type AggregationType = (typeof AggregationType)[keyof typeof AggregationType];
+
+/**
+ * @public
+ * @enum
+ */
+export const AmiScanDuration = {
+  DAYS_14: "DAYS_14",
+  DAYS_180: "DAYS_180",
+  DAYS_30: "DAYS_30",
+  DAYS_60: "DAYS_60",
+  DAYS_7: "DAYS_7",
+  DAYS_90: "DAYS_90",
+} as const;
+/**
+ * @public
+ */
+export type AmiScanDuration = (typeof AmiScanDuration)[keyof typeof AmiScanDuration];
+
+/**
+ * @public
+ * @enum
+ */
+export const AmiScanMode = {
+  SCAN_ALL: "SCAN_ALL",
+  TARGET_SCANNING: "TARGET_SCANNING",
+} as const;
+/**
+ * @public
+ */
+export type AmiScanMode = (typeof AmiScanMode)[keyof typeof AmiScanMode];
+
+/**
+ * @public
+ * @enum
+ */
+export const AmiConfigurationStatus = {
+  FAILED: "FAILED",
+  PENDING: "PENDING",
+  SUCCESS: "SUCCESS",
+} as const;
+/**
+ * @public
+ */
+export type AmiConfigurationStatus = (typeof AmiConfigurationStatus)[keyof typeof AmiConfigurationStatus];
 
 /**
  * @public
@@ -501,6 +562,8 @@ export type Runtime = (typeof Runtime)[keyof typeof Runtime];
  * @enum
  */
 export const ScopeType = {
+  ORGANIZATION: "ORGANIZATION",
+  PROJECT: "PROJECT",
   SUBSCRIPTION: "SUBSCRIPTION",
   TENANT: "TENANT",
 } as const;
@@ -561,6 +624,7 @@ export type FindingDetailsErrorCode = (typeof FindingDetailsErrorCode)[keyof typ
 export const CloudProvider = {
   AWS: "AWS",
   AZURE: "AZURE",
+  GCP: "GCP",
   NOT_APPLICABLE: "NOT_APPLICABLE",
 } as const;
 /**
@@ -592,6 +656,7 @@ export const FreeTrialType = {
   ECR: "ECR",
   LAMBDA: "LAMBDA",
   LAMBDA_CODE: "LAMBDA_CODE",
+  MACHINE_IMAGE: "MACHINE_IMAGE",
   SERVERLESS_FUNCTION: "SERVERLESS_FUNCTION",
   VM: "VM",
 } as const;
@@ -950,10 +1015,12 @@ export const ScanStatusReason = {
   DEEP_INSPECTION_PACKAGE_COLLECTION_LIMIT_EXCEEDED: "DEEP_INSPECTION_PACKAGE_COLLECTION_LIMIT_EXCEEDED",
   EC2_INSTANCE_STOPPED: "EC2_INSTANCE_STOPPED",
   EXCLUDED_BY_TAG: "EXCLUDED_BY_TAG",
+  EXTRACTION_COLLECTION_TIME_LIMIT_EXCEEDED: "EXTRACTION_COLLECTION_TIME_LIMIT_EXCEEDED",
   IMAGE_ARCHIVED: "IMAGE_ARCHIVED",
   IMAGE_SIZE_EXCEEDED: "IMAGE_SIZE_EXCEEDED",
   INTEGRATION_CONNECTION_LOST: "INTEGRATION_CONNECTION_LOST",
   INTERNAL_ERROR: "INTERNAL_ERROR",
+  INVALID_ARTIFACT: "INVALID_ARTIFACT",
   NO_INVENTORY: "NO_INVENTORY",
   NO_RESOURCES_FOUND: "NO_RESOURCES_FOUND",
   NO_SCAN_CONFIGURATION_ASSOCIATED: "NO_SCAN_CONFIGURATION_ASSOCIATED",
@@ -968,6 +1035,7 @@ export const ScanStatusReason = {
   SCAN_FREQUENCY_SCAN_ON_PUSH: "SCAN_FREQUENCY_SCAN_ON_PUSH",
   SCAN_IN_PROGRESS: "SCAN_IN_PROGRESS",
   STALE_INVENTORY: "STALE_INVENTORY",
+  STORAGE_LIMIT_EXCEEDED: "STORAGE_LIMIT_EXCEEDED",
   SUCCESSFUL: "SUCCESSFUL",
   UNMANAGED_EC2_INSTANCE: "UNMANAGED_EC2_INSTANCE",
   UNSUPPORTED_CODE_ARTIFACTS: "UNSUPPORTED_CODE_ARTIFACTS",
@@ -1044,10 +1112,16 @@ export type CodeScanStatus = (typeof CodeScanStatus)[keyof typeof CodeScanStatus
  */
 export const IntegrationStatus = {
   ACTIVE: "ACTIVE",
+  DELETE_FAILED: "DELETE_FAILED",
+  DELETE_IN_PROGRESS: "DELETE_IN_PROGRESS",
   DISABLING: "DISABLING",
+  ESTABLISHING_CONNECTION_COMPLETED: "ESTABLISHING_CONNECTION_COMPLETED",
+  ESTABLISHING_CONNECTION_FAILED: "ESTABLISHING_CONNECTION_FAILED",
+  ESTABLISHING_CONNECTION_IN_PROGRESS: "ESTABLISHING_CONNECTION_IN_PROGRESS",
   INACTIVE: "INACTIVE",
   IN_PROGRESS: "IN_PROGRESS",
   PENDING: "PENDING",
+  PENDING_MANIFEST_CODE: "PENDING_MANIFEST_CODE",
 } as const;
 /**
  * @public
@@ -1060,6 +1134,7 @@ export type IntegrationStatus = (typeof IntegrationStatus)[keyof typeof Integrat
  */
 export const IntegrationType = {
   GITHUB: "GITHUB",
+  GITHUB_ENTERPRISE_SERVER: "GITHUB_ENTERPRISE_SERVER",
   GITLAB_SELF_MANAGED: "GITLAB_SELF_MANAGED",
 } as const;
 /**
@@ -1148,6 +1223,7 @@ export type ConnectorHealthStatus = (typeof ConnectorHealthStatus)[keyof typeof 
  */
 export const ConnectorCloudProvider = {
   AZURE: "AZURE",
+  GCP: "GCP",
 } as const;
 /**
  * @public
@@ -1292,11 +1368,16 @@ export type CoverageMapComparison = (typeof CoverageMapComparison)[keyof typeof 
  * @enum
  */
 export const CoverageResourceType = {
+  ARTIFACTREGISTRY_GOOGLEAPIS_COM_DOCKER_IMAGE: "artifactregistry.googleapis.com/DockerImage",
+  ARTIFACTREGISTRY_GOOGLEAPIS_COM_REPOSITORY: "artifactregistry.googleapis.com/Repository",
   AWS_EC2_INSTANCE: "AWS_EC2_INSTANCE",
   AWS_ECR_CONTAINER_IMAGE: "AWS_ECR_CONTAINER_IMAGE",
   AWS_ECR_REPOSITORY: "AWS_ECR_REPOSITORY",
   AWS_LAMBDA_FUNCTION: "AWS_LAMBDA_FUNCTION",
+  CLOUDFUNCTIONS_GOOGLEAPIS_COM_FUNCTION: "cloudfunctions.googleapis.com/Function",
   CODE_REPOSITORY: "CODE_REPOSITORY",
+  COMPUTE_GOOGLEAPIS_COM_INSTANCE: "compute.googleapis.com/Instance",
+  MACHINE_IMAGE: "MACHINE_IMAGE",
   MICROSOFT_COMPUTE_VIRTUAL_MACHINES: "Microsoft.Compute/virtualMachines",
   MICROSOFT_CONTAINER_REGISTRY_REGISTRIES: "Microsoft.ContainerRegistry/registries",
   MICROSOFT_CONTAINER_REGISTRY_REGISTRY_CONTAINER_IMAGE: "Microsoft.ContainerRegistry/registry/containerImage",
@@ -1336,6 +1417,20 @@ export const EcrScanFrequency = {
  * @public
  */
 export type EcrScanFrequency = (typeof EcrScanFrequency)[keyof typeof EcrScanFrequency];
+
+/**
+ * @public
+ * @enum
+ */
+export const MachineImagePlatform = {
+  LINUX: "LINUX",
+  UNKNOWN: "UNKNOWN",
+  WINDOWS: "WINDOWS",
+} as const;
+/**
+ * @public
+ */
+export type MachineImagePlatform = (typeof MachineImagePlatform)[keyof typeof MachineImagePlatform];
 
 /**
  * @public
@@ -1392,6 +1487,76 @@ export const FilterAction = {
  * @public
  */
 export type FilterAction = (typeof FilterAction)[keyof typeof FilterAction];
+
+/**
+ * @public
+ * @enum
+ */
+export const PurlQualifierKey = {
+  ARCH: "arch",
+  COLLECTOR: "collector",
+  DEV_DEPENDENCY: "dev_dependency",
+  DISTRO: "distro",
+  EPOCH: "epoch",
+  GO_TOOLCHAIN: "go_toolchain",
+  HARDENED: "hardened",
+  PRIVATE: "private",
+  RUST_TOOLCHAIN: "rust_toolchain",
+  SCOPE: "scope",
+  SKIP_CHROMIUM_DOWNLOAD: "skip_chromium_download",
+  SOURCE: "source",
+  STREAM: "stream",
+  TRANSITIVE_DEPENDENCY: "transitive_dependency",
+  UNRESOLVED: "unresolved",
+  VENDOR: "vendor",
+} as const;
+/**
+ * @public
+ */
+export type PurlQualifierKey = (typeof PurlQualifierKey)[keyof typeof PurlQualifierKey];
+
+/**
+ * @public
+ * @enum
+ */
+export const RuntimeReachabilityComparison = {
+  EQUALS: "EQUALS",
+  NOT_EQUALS: "NOT_EQUALS",
+} as const;
+/**
+ * @public
+ */
+export type RuntimeReachabilityComparison =
+  (typeof RuntimeReachabilityComparison)[keyof typeof RuntimeReachabilityComparison];
+
+/**
+ * @public
+ * @enum
+ */
+export const RuntimeReachability = {
+  NOT_REACHABLE: "NOT_REACHABLE",
+  REACHABLE: "REACHABLE",
+  UNKNOWN: "UNKNOWN",
+} as const;
+/**
+ * @public
+ */
+export type RuntimeReachability = (typeof RuntimeReachability)[keyof typeof RuntimeReachability];
+
+/**
+ * @public
+ * @enum
+ */
+export const RuntimeReachabilityReason = {
+  PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH: "PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH",
+  PACKAGE_NOT_IN_DOCKERFILE_WORKLOAD_PATH: "PACKAGE_NOT_IN_DOCKERFILE_WORKLOAD_PATH",
+  PROCESS_NOT_OBSERVED_IN_EC2_RUNTIME: "PROCESS_NOT_OBSERVED_IN_EC2_RUNTIME",
+  PROCESS_OBSERVED_IN_EC2_RUNTIME: "PROCESS_OBSERVED_IN_EC2_RUNTIME",
+} as const;
+/**
+ * @public
+ */
+export type RuntimeReachabilityReason = (typeof RuntimeReachabilityReason)[keyof typeof RuntimeReachabilityReason];
 
 /**
  * @public
@@ -1701,11 +1866,15 @@ export type PackageManager = (typeof PackageManager)[keyof typeof PackageManager
  * @enum
  */
 export const ResourceType = {
+  ARTIFACTREGISTRY_GOOGLEAPIS_COM_DOCKER_IMAGE: "artifactregistry.googleapis.com/DockerImage",
   AWS_EC2_INSTANCE: "AWS_EC2_INSTANCE",
   AWS_ECR_CONTAINER_IMAGE: "AWS_ECR_CONTAINER_IMAGE",
   AWS_ECR_REPOSITORY: "AWS_ECR_REPOSITORY",
   AWS_LAMBDA_FUNCTION: "AWS_LAMBDA_FUNCTION",
+  CLOUDFUNCTIONS_GOOGLEAPIS_COM_FUNCTION: "cloudfunctions.googleapis.com/Function",
   CODE_REPOSITORY: "CODE_REPOSITORY",
+  COMPUTE_GOOGLEAPIS_COM_INSTANCE: "compute.googleapis.com/Instance",
+  MACHINE_IMAGE: "MACHINE_IMAGE",
   MICROSOFT_COMPUTE_VIRTUAL_MACHINES: "Microsoft.Compute/virtualMachines",
   MICROSOFT_CONTAINER_REGISTRY_REGISTRY_CONTAINER_IMAGE: "Microsoft.ContainerRegistry/registry/containerImage",
   MICROSOFT_WEB_SITES: "Microsoft.Web/sites",
@@ -1776,6 +1945,49 @@ export const ReportingErrorCode = {
  * @public
  */
 export type ReportingErrorCode = (typeof ReportingErrorCode)[keyof typeof ReportingErrorCode];
+
+/**
+ * @public
+ * @enum
+ */
+export const OnDemandResourceType = {
+  AMI: "AMI",
+} as const;
+/**
+ * @public
+ */
+export type OnDemandResourceType = (typeof OnDemandResourceType)[keyof typeof OnDemandResourceType];
+
+/**
+ * @public
+ * @enum
+ */
+export const OnDemandScanStatus = {
+  FAILED: "FAILED",
+  IN_PROGRESS: "IN_PROGRESS",
+  SUCCESSFUL: "SUCCESSFUL",
+} as const;
+/**
+ * @public
+ */
+export type OnDemandScanStatus = (typeof OnDemandScanStatus)[keyof typeof OnDemandScanStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const OnDemandScanStatusReason = {
+  ACCESS_DENIED: "ACCESS_DENIED",
+  EXTRACTION_COLLECTION_TIME_LIMIT_EXCEEDED: "EXTRACTION_COLLECTION_TIME_LIMIT_EXCEEDED",
+  INTERNAL_ERROR: "INTERNAL_ERROR",
+  RESOURCE_TERMINATED: "RESOURCE_TERMINATED",
+  STORAGE_LIMIT_EXCEEDED: "STORAGE_LIMIT_EXCEEDED",
+  UNSUPPORTED_OS: "UNSUPPORTED_OS",
+} as const;
+/**
+ * @public
+ */
+export type OnDemandScanStatusReason = (typeof OnDemandScanStatusReason)[keyof typeof OnDemandScanStatusReason];
 
 /**
  * @public
@@ -1887,9 +2099,15 @@ export const UsageType = {
   CODE_REPOSITORY_SAST: "CODE_REPOSITORY_SAST",
   CODE_REPOSITORY_SCA: "CODE_REPOSITORY_SCA",
   EC2_AGENTLESS_INSTANCE_HOURS: "EC2_AGENTLESS_INSTANCE_HOURS",
+  EC2_AMI_HOURS: "EC2_AMI_HOURS",
+  EC2_AMI_ONE_SHOT_SCAN: "EC2_AMI_ONE_SHOT_SCAN",
   EC2_INSTANCE_HOURS: "EC2_INSTANCE_HOURS",
   ECR_INITIAL_SCAN: "ECR_INITIAL_SCAN",
   ECR_RESCAN: "ECR_RESCAN",
+  GCP_CLOUD_RUN_HOURS: "GCP_CLOUD_RUN_HOURS",
+  GCP_CONTAINER_IMAGE_INITIAL_SCAN: "GCP_CONTAINER_IMAGE_INITIAL_SCAN",
+  GCP_CONTAINER_IMAGE_RESCAN: "GCP_CONTAINER_IMAGE_RESCAN",
+  GCP_VM_AGENT_BASED_INSTANCE_HOURS: "GCP_VM_AGENT_BASED_INSTANCE_HOURS",
   LAMBDA_FUNCTION_CODE_HOURS: "LAMBDA_FUNCTION_CODE_HOURS",
   LAMBDA_FUNCTION_HOURS: "LAMBDA_FUNCTION_HOURS",
 } as const;

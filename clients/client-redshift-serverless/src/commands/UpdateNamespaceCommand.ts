@@ -53,6 +53,18 @@ export interface UpdateNamespaceCommandOutput extends UpdateNamespaceResponse, _
  *   ],
  *   s3TableKmsKeyId: "STRING_VALUE",
  *   s3TableGranularity: "STRING_VALUE",
+ *   identityConfiguration: { // IdentityConfiguration
+ *     identityFederation: { // IdentityFederationSetting
+ *       mode: "STRING_VALUE",
+ *       inherited: true || false,
+ *     },
+ *     systemRolesFederation: { // SystemRolesFederationSetting
+ *       roles: [ // SystemRoleNameList
+ *         "STRING_VALUE",
+ *       ],
+ *       inherited: true || false,
+ *     },
+ *   },
  * };
  * const command = new UpdateNamespaceCommand(input);
  * const response = await client.send(command);
@@ -86,6 +98,18 @@ export interface UpdateNamespaceCommandOutput extends UpdateNamespaceResponse, _
  * //       enabledAll: true || false,
  * //       lastIngestionTimes: { // S3TableLastIngestionTimeMap
  * //         "<keys>": "STRING_VALUE",
+ * //       },
+ * //     },
+ * //     identityConfiguration: { // IdentityConfiguration
+ * //       identityFederation: { // IdentityFederationSetting
+ * //         mode: "STRING_VALUE",
+ * //         inherited: true || false,
+ * //       },
+ * //       systemRolesFederation: { // SystemRolesFederationSetting
+ * //         roles: [ // SystemRoleNameList
+ * //           "STRING_VALUE",
+ * //         ],
+ * //         inherited: true || false,
  * //       },
  * //     },
  * //   },

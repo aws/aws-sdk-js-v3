@@ -8,19 +8,22 @@ import type {
   AIPromptTemplateType,
   AIPromptType,
   AssistantCapabilityType,
+  AssistantGlobalResiliencyStatus,
   AssistantStatus,
   AssistantType,
   AssociationType,
-  ChannelSubtype,
   ChunkingStrategy,
   ContentAssociationType,
-  ContentDisposition,
   ContentStatus,
+  ContextFulfillmentTiming,
   ConversationStatus,
   ConversationStatusReason,
   CrossRegionStatus,
+  DataRequestType,
+  DestinationType,
   FilterField,
   FilterOperator,
+  GlobalResiliencyStatus,
   GuardrailAction,
   GuardrailContentFilterType,
   GuardrailContextualGroundingFilterType,
@@ -35,7 +38,6 @@ import type {
   KnowledgeBaseStatus,
   KnowledgeBaseType,
   MessageFilterType,
-  MessageTemplateAttributeType,
   MessageType,
   ModelLifecycle,
   Origin,
@@ -60,7 +62,6 @@ import type {
   ToolType,
   VisibilityStatus,
   WebScopeType,
-  WhatsAppSourceConfigurationStatus,
 } from "./enums";
 
 /**
@@ -612,6 +613,186 @@ export interface NoteTakingAIAgentConfiguration {
 }
 
 /**
+ * <p>The fulfillment configuration for context that is fetched by the system-provided context fetch API.</p>
+ * @public
+ */
+export interface DataRequestFulfillmentConfiguration {
+  /**
+   * <p>The data source that the context is fetched from.</p>
+   * @public
+   */
+  dataRequestType: DataRequestType | undefined;
+
+  /**
+   * Maximum size in characters of this context when it is referenced individually in the prompt. Absent means the service per-context default of 100000 characters applies
+   * @public
+   */
+  maxSingleContextCharacters?: number | undefined;
+}
+
+/**
+ * How the context is fetched.
+ * @public
+ */
+export type ContextFulfillmentConfiguration =
+  | ContextFulfillmentConfiguration.DataRequestFulfillmentConfigurationMember
+  | ContextFulfillmentConfiguration.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace ContextFulfillmentConfiguration {
+  /**
+   * 1P fulfillment via the system-provided context-fetch API.
+   * @public
+   */
+  export interface DataRequestFulfillmentConfigurationMember {
+    dataRequestFulfillmentConfiguration: DataRequestFulfillmentConfiguration;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    dataRequestFulfillmentConfiguration?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    dataRequestFulfillmentConfiguration: (value: DataRequestFulfillmentConfiguration) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>The timing and the fulfillment method for a context source.</p>
+ * @public
+ */
+export interface DataConfiguration {
+  /**
+   * <p>When the context is hydrated. Context can be hydrated once when the session is initialized, or before each turn.</p>
+   * @public
+   */
+  contextFulfillmentTiming: ContextFulfillmentTiming | undefined;
+
+  /**
+   * <p>How the context is fetched.</p>
+   * @public
+   */
+  contextFulfillmentConfiguration: ContextFulfillmentConfiguration | undefined;
+}
+
+/**
+ * <p>The destination configuration for context that is written to session data.</p>
+ * @public
+ */
+export interface ContextDataDestinationConfiguration {
+  /**
+   * The SessionData system-variable name this context is written under.
+   * @public
+   */
+  key: string | undefined;
+}
+
+/**
+ * <p>A union that specifies where hydrated context is written. Specify exactly one member.</p>
+ * @public
+ */
+export type DestinationTypeConfiguration =
+  | DestinationTypeConfiguration.ContextDataMember
+  | DestinationTypeConfiguration.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace DestinationTypeConfiguration {
+  /**
+   * <p>The configuration for context that is written to session data.</p>
+   * @public
+   */
+  export interface ContextDataMember {
+    contextData: ContextDataDestinationConfiguration;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    contextData?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    contextData: (value: ContextDataDestinationConfiguration) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * Where hydrated context is written.
+ * @public
+ */
+export interface DestinationConfiguration {
+  /**
+   * <p>The type of destination that the hydrated context is written to.</p>
+   * @public
+   */
+  destinationType: DestinationType | undefined;
+
+  /**
+   * <p>The destination that the hydrated context is written to.</p>
+   * @public
+   */
+  destination: DestinationTypeConfiguration | undefined;
+}
+
+/**
+ * A single self-contained context source: its destination, fulfillment timing, and fulfillment.
+ * @public
+ */
+export interface ContextConfigurationEntry {
+  /**
+   * <p>The destination that this hydrated context is written to.</p>
+   * @public
+   */
+  destinationConfiguration: DestinationConfiguration | undefined;
+
+  /**
+   * <p>The timing and the fulfillment method for this context source.</p>
+   * @public
+   */
+  dataConfiguration: DataConfiguration | undefined;
+}
+
+/**
+ * Agent-level context configuration: the set of context sources plus list-level settings such as the merged context size cap.
+ * @public
+ */
+export interface ContextConfiguration {
+  /**
+   * <p>The context sources for the AI Agent. You can configure between 1 and 20 context sources.</p>
+   * @public
+   */
+  entries: ContextConfigurationEntry[] | undefined;
+
+  /**
+   * Maximum size in characters of the merged context. Absent means the service merged-context default of 150000 characters applies
+   * @public
+   */
+  maxMergedContextCharacters?: number | undefined;
+}
+
+/**
  * <p>The instruction that guides how the Orchestration AI Agent works with a collaborator agent.</p>
  * @public
  */
@@ -991,6 +1172,12 @@ export interface OrchestrationAIAgentConfiguration {
   toolConfigurations?: ToolConfiguration[] | undefined;
 
   /**
+   * <p>The context sources that are hydrated before the reasoning loop runs.</p>
+   * @public
+   */
+  contextConfiguration?: ContextConfiguration | undefined;
+
+  /**
    * <p>The collaborator agents that the Orchestration AI Agent can work with. Each entry defines another agent that the orchestrator either delegates to or hands the conversation off to.</p>
    * @public
    */
@@ -1365,6 +1552,18 @@ export interface AIAgentData {
   modifiedTime?: Date | undefined;
 
   /**
+   * <p>The timestamp when the AI Agent was last modified.</p>
+   * @public
+   */
+  lastModifiedTime?: Date | undefined;
+
+  /**
+   * <p>The Amazon Web Services Region where the AI Agent was last modified.</p>
+   * @public
+   */
+  lastModifiedRegion?: string | undefined;
+
+  /**
    * <p>The description of the AI Agent.</p>
    * @public
    */
@@ -1611,6 +1810,18 @@ export interface AIAgentSummary {
    * @public
    */
   modifiedTime?: Date | undefined;
+
+  /**
+   * <p>The timestamp when the AI Agent was last modified.</p>
+   * @public
+   */
+  lastModifiedTime?: Date | undefined;
+
+  /**
+   * <p>The Amazon Web Services Region where the AI Agent was last modified.</p>
+   * @public
+   */
+  lastModifiedRegion?: string | undefined;
 
   /**
    * <p>The visibility status of the AI Agent.</p>
@@ -2211,6 +2422,18 @@ export interface AIGuardrailData {
    * @public
    */
   modifiedTime?: Date | undefined;
+
+  /**
+   * <p>The timestamp when the AI Guardrail was last modified.</p>
+   * @public
+   */
+  lastModifiedTime?: Date | undefined;
+
+  /**
+   * <p>The Amazon Web Services Region where the AI Guardrail was last modified.</p>
+   * @public
+   */
+  lastModifiedRegion?: string | undefined;
 }
 
 /**
@@ -2417,6 +2640,18 @@ export interface AIGuardrailSummary {
    * @public
    */
   modifiedTime?: Date | undefined;
+
+  /**
+   * <p>The timestamp when the AI Guardrail was last modified.</p>
+   * @public
+   */
+  lastModifiedTime?: Date | undefined;
+
+  /**
+   * <p>The Amazon Web Services Region where the AI Guardrail was last modified.</p>
+   * @public
+   */
+  lastModifiedRegion?: string | undefined;
 
   /**
    * <p>The visibility status of the AI Guardrail.</p>
@@ -2860,6 +3095,18 @@ export interface AIPromptData {
   modifiedTime?: Date | undefined;
 
   /**
+   * <p>The timestamp when the AI Prompt was last modified.</p>
+   * @public
+   */
+  lastModifiedTime?: Date | undefined;
+
+  /**
+   * <p>The Amazon Web Services Region where the AI Prompt was last modified.</p>
+   * @public
+   */
+  lastModifiedRegion?: string | undefined;
+
+  /**
    * <p>The description of the AI Prompt.</p>
    * @public
    */
@@ -3106,6 +3353,18 @@ export interface AIPromptSummary {
    * @public
    */
   modifiedTime?: Date | undefined;
+
+  /**
+   * <p>The timestamp when the AI Prompt was last modified.</p>
+   * @public
+   */
+  lastModifiedTime?: Date | undefined;
+
+  /**
+   * <p>The Amazon Web Services Region where the AI Prompt was last modified.</p>
+   * @public
+   */
+  lastModifiedRegion?: string | undefined;
 
   /**
    * <p>The type of the prompt template for this AI Prompt.</p>
@@ -3560,6 +3819,18 @@ export interface AssistantAssociationData {
    * @public
    */
   tags?: Record<string, string> | undefined;
+
+  /**
+   * <p>The timestamp when the assistant association was last modified.</p>
+   * @public
+   */
+  lastModifiedTime?: Date | undefined;
+
+  /**
+   * <p>The Amazon Web Services Region where the assistant association was last modified.</p>
+   * @public
+   */
+  lastModifiedRegion?: string | undefined;
 }
 
 /**
@@ -3692,6 +3963,18 @@ export interface AssistantAssociationSummary {
    * @public
    */
   tags?: Record<string, string> | undefined;
+
+  /**
+   * <p>The timestamp when the assistant association was last modified.</p>
+   * @public
+   */
+  lastModifiedTime?: Date | undefined;
+
+  /**
+   * <p>The Amazon Web Services Region where the assistant association was last modified.</p>
+   * @public
+   */
+  lastModifiedRegion?: string | undefined;
 }
 
 /**
@@ -3712,6 +3995,18 @@ export interface ListAssistantAssociationsResponse {
 }
 
 /**
+ * <p>Contains information about the KMS key used to encrypt data in a replica Amazon Web Services Region, including its Amazon Resource Name (ARN).</p>
+ * @public
+ */
+export interface ReplicaKmsKey {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the KMS key in the replica Region.</p>
+   * @public
+   */
+  arn: string | undefined;
+}
+
+/**
  * <p>The configuration information for the customer managed key used for encryption.</p>
  * @public
  */
@@ -3721,6 +4016,12 @@ export interface ServerSideEncryptionConfiguration {
    * @public
    */
   kmsKeyId?: string | undefined;
+
+  /**
+   * <p>The list of KMS keys used to encrypt data for this resource's replicas in other Amazon Web Services Regions. Each entry corresponds to a Region where a replica is configured.</p>
+   * @public
+   */
+  replicaKmsKeys?: ReplicaKmsKey[] | undefined;
 }
 
 /**
@@ -3882,6 +4183,31 @@ export interface AssistantData {
    * @public
    */
   orchestratorConfigurationList?: OrchestratorConfigurationEntry[] | undefined;
+
+  /**
+   * <p>The timestamp when the assistant was last modified.</p>
+   * @public
+   */
+  lastModifiedTime?: Date | undefined;
+
+  /**
+   * <p>The Amazon Web Services Region where the assistant was last modified.</p>
+   * @public
+   */
+  lastModifiedRegion?: string | undefined;
+
+  /**
+   * Whether Amazon Connect Global Resiliency replicates the Connect instance this assistant is
+   * associated with, and so whether resources created under this assistant must satisfy the
+   * replication group's model parity constraint. Answered from the ACGR side per request rather
+   * than stored, so it reflects the customer's replication state now.
+   *
+   * Absent means "not applicable or not known" - never read an absent field as DISABLED. It is
+   * absent on the operations that return an assistant which is not yet associated with a Connect
+   * instance, because replication cannot be established until it is.
+   * @public
+   */
+  assistantGlobalResiliencyStatus?: AssistantGlobalResiliencyStatus | undefined;
 }
 
 /**
@@ -4601,6 +4927,18 @@ export interface AssistantSummary {
    * @public
    */
   orchestratorConfigurationList?: OrchestratorConfigurationEntry[] | undefined;
+
+  /**
+   * <p>The timestamp when the assistant was last modified.</p>
+   * @public
+   */
+  lastModifiedTime?: Date | undefined;
+
+  /**
+   * <p>The Amazon Web Services Region where the assistant was last modified.</p>
+   * @public
+   */
+  lastModifiedRegion?: string | undefined;
 }
 
 /**
@@ -4707,6 +5045,14 @@ export interface ModelSummary {
    * @public
    */
   endOfLifeTimestamp?: Date | undefined;
+
+  /**
+   * Whether this model is published in every Region of the caller's Amazon Connect Global
+   * Resiliency replication group, and so can be referenced by an AI Prompt that replicates.
+   * Present only for callers to which global resiliency applies.
+   * @public
+   */
+  globalResiliencyStatus?: GlobalResiliencyStatus | undefined;
 }
 
 /**
@@ -5118,6 +5464,40 @@ export interface QueryAssistantRequest {
    * @public
    */
   overrideKnowledgeBaseSearchType?: KnowledgeBaseSearchType | undefined;
+}
+
+/**
+ * @public
+ */
+export interface RegisterAssistantReplicaKeyRequest {
+  /**
+   * <p>The identifier of the Amazon Q in Connect assistant.</p>
+   * @public
+   */
+  assistantId: string | undefined;
+
+  /**
+   * <p>The replica Region KMS key to register for the assistant.</p>
+   * @public
+   */
+  replicaKmsKey: ReplicaKmsKey | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>..</p>
+   * @public
+   */
+  clientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface RegisterAssistantReplicaKeyResponse {
+  /**
+   * <p>The assistant data.</p>
+   * @public
+   */
+  assistant: AssistantData | undefined;
 }
 
 /**
@@ -7106,6 +7486,24 @@ export interface ContentData {
    * @public
    */
   urlExpiry: Date | undefined;
+
+  /**
+   * <p>The timestamp when the content was last modified.</p>
+   * @public
+   */
+  lastModifiedTime?: Date | undefined;
+
+  /**
+   * <p>The Amazon Web Services Region where the content was last modified.</p>
+   * @public
+   */
+  lastModifiedRegion?: string | undefined;
+
+  /**
+   * <p>The Base64-encoded SHA-256 hash of the content file. Amazon Connect Global Resiliency returns this field only for replicated content.</p>
+   * @public
+   */
+  fileHash?: string | undefined;
 }
 
 /**
@@ -7256,6 +7654,24 @@ export interface ContentSummary {
    * @public
    */
   tags?: Record<string, string> | undefined;
+
+  /**
+   * <p>The timestamp when the content was last modified.</p>
+   * @public
+   */
+  lastModifiedTime?: Date | undefined;
+
+  /**
+   * <p>The Amazon Web Services Region where the content was last modified.</p>
+   * @public
+   */
+  lastModifiedRegion?: string | undefined;
+
+  /**
+   * <p>The Base64-encoded SHA-256 hash of the content file. Amazon Connect Global Resiliency returns this field only for replicated content.</p>
+   * @public
+   */
+  fileHash?: string | undefined;
 }
 
 /**
@@ -7732,6 +8148,18 @@ export interface KnowledgeBaseData {
    * @public
    */
   ingestionFailureReasons?: string[] | undefined;
+
+  /**
+   * <p>The timestamp when the knowledge base was last modified.</p>
+   * @public
+   */
+  lastModifiedTime?: Date | undefined;
+
+  /**
+   * <p>The Amazon Web Services Region where the knowledge base was last modified.</p>
+   * @public
+   */
+  lastModifiedRegion?: string | undefined;
 }
 
 /**
@@ -8226,6 +8654,108 @@ export namespace MessageTemplateContentProvider {
 }
 
 /**
+ * <p>Contains information about a catalog item, including its identifier, name, price, and other attributes that are used in recommendations.</p>
+ * @public
+ */
+export interface ProfileCatalogItem {
+  /**
+   * <p>The unique identifier of the catalog item.</p>
+   * @public
+   */
+  id?: string | undefined;
+
+  /**
+   * <p>The name of the catalog item.</p>
+   * @public
+   */
+  name?: string | undefined;
+
+  /**
+   * <p>The code of the catalog item.</p>
+   * @public
+   */
+  code?: string | undefined;
+
+  /**
+   * <p>The type of the catalog item.</p>
+   * @public
+   */
+  type?: string | undefined;
+
+  /**
+   * <p>The category of the catalog item.</p>
+   * @public
+   */
+  category?: string | undefined;
+
+  /**
+   * <p>The description of the catalog item.</p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p>Additional information about the catalog item.</p>
+   * @public
+   */
+  additionalInformation?: string | undefined;
+
+  /**
+   * <p>The URL of the image of the catalog item.</p>
+   * @public
+   */
+  imageLink?: string | undefined;
+
+  /**
+   * <p>The URL of the catalog item.</p>
+   * @public
+   */
+  link?: string | undefined;
+
+  /**
+   * <p>The timestamp when the catalog item was created.</p>
+   * @public
+   */
+  createdAt?: string | undefined;
+
+  /**
+   * <p>The timestamp when the catalog item was last updated.</p>
+   * @public
+   */
+  updatedAt?: string | undefined;
+
+  /**
+   * <p>The price of the catalog item.</p>
+   * @public
+   */
+  price?: string | undefined;
+
+  /**
+   * <p>The custom attributes of the catalog item.</p>
+   * @public
+   */
+  attributes?: Record<string, string> | undefined;
+}
+
+/**
+ * <p>Contains information about a recommendation that is associated with a customer profile, including the relevance score and the associated catalog item.</p>
+ * @public
+ */
+export interface ProfileRecommendation {
+  /**
+   * <p>The relevance score of the recommendation.</p>
+   * @public
+   */
+  score?: number | undefined;
+
+  /**
+   * <p>The catalog item that is associated with the recommendation.</p>
+   * @public
+   */
+  catalogItem?: ProfileCatalogItem | undefined;
+}
+
+/**
  * <p>The customer profile attributes that are used with the message template.</p>
  * @public
  */
@@ -8577,523 +9107,16 @@ export interface CustomerProfileAttributes {
    * @public
    */
   custom?: Record<string, string> | undefined;
-}
 
-/**
- * <p>The system endpoint attributes that are used with the message template.</p>
- * @public
- */
-export interface SystemEndpointAttributes {
   /**
-   * <p>The customer's phone number if used with <code>customerEndpoint</code>, or the number the customer dialed to call your contact center if used with <code>systemEndpoint</code>.</p>
+   * <p>The recommendations that are associated with the customer profile.</p>
    * @public
    */
-  address?: string | undefined;
-}
+  recommendations?: ProfileRecommendation[] | undefined;
 
-/**
- * <p>The system attributes that are used with the message template.</p>
- * @public
- */
-export interface SystemAttributes {
   /**
-   * <p>The name of the task.</p>
+   * <p>The calculated attributes from the customer profile that are used with the message template.</p>
    * @public
    */
-  name?: string | undefined;
-
-  /**
-   * <p>The CustomerEndpoint attribute.</p>
-   * @public
-   */
-  customerEndpoint?: SystemEndpointAttributes | undefined;
-
-  /**
-   * <p>The SystemEndpoint attribute.</p>
-   * @public
-   */
-  systemEndpoint?: SystemEndpointAttributes | undefined;
-}
-
-/**
- * <p>The attributes that are used with the message template.</p>
- * @public
- */
-export interface MessageTemplateAttributes {
-  /**
-   * <p>The system attributes that are used with the message template.</p>
-   * @public
-   */
-  systemAttributes?: SystemAttributes | undefined;
-
-  /**
-   * <p>The agent attributes that are used with the message template.</p>
-   * @public
-   */
-  agentAttributes?: AgentAttributes | undefined;
-
-  /**
-   * <p>The customer profile attributes that are used with the message template.</p>
-   * @public
-   */
-  customerProfileAttributes?: CustomerProfileAttributes | undefined;
-
-  /**
-   * <p>The custom attributes that are used with the message template.</p>
-   * @public
-   */
-  customAttributes?: Record<string, string> | undefined;
-}
-
-/**
- * <p>The configuration information of the grouping of Amazon Q in Connect users.</p>
- * @public
- */
-export interface GroupingConfiguration {
-  /**
-   * <p>The criteria used for grouping Amazon Q in Connect users.</p> <p>The following is the list of supported criteria values.</p> <ul> <li> <p> <code>RoutingProfileArn</code>: Grouping the users by their <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_RoutingProfile.html">Amazon Connect routing profile ARN</a>. User should have <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchRoutingProfiles.html">SearchRoutingProfile</a> and <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeRoutingProfile.html">DescribeRoutingProfile</a> permissions when setting criteria to this value.</p> </li> </ul>
-   * @public
-   */
-  criteria?: string | undefined;
-
-  /**
-   * <p>The list of values that define different groups of Amazon Q in Connect users.</p> <ul> <li> <p>When setting <code>criteria</code> to <code>RoutingProfileArn</code>, you need to provide a list of ARNs of <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_RoutingProfile.html">Connect Customer routing profiles</a> as values of this parameter.</p> </li> </ul>
-   * @public
-   */
-  values?: string[] | undefined;
-}
-
-/**
- * <p>Configuration information about the external data source.</p>
- * @public
- */
-export interface WhatsAppMessageTemplateSourceConfiguration {
-  /**
-   * <p>The ID of the End User Messaging WhatsApp Business Account to associate with this template.</p>
-   * @public
-   */
-  businessAccountId: string | undefined;
-
-  /**
-   * <p>The WhatsApp template ID.</p>
-   * @public
-   */
-  templateId: string | undefined;
-
-  /**
-   * <p>The list of component mapping from WhatsApp template parameters to Message Template attributes.</p>
-   * @public
-   */
-  components?: string[] | undefined;
-}
-
-/**
- * <p>The container of message template source configuration.</p>
- * @public
- */
-export type MessageTemplateSourceConfiguration =
-  | MessageTemplateSourceConfiguration.WhatsAppMember
-  | MessageTemplateSourceConfiguration.$UnknownMember;
-
-/**
- * @public
- */
-export namespace MessageTemplateSourceConfiguration {
-  /**
-   * <p>The sourceConfiguration of the message template that applies to the WHATSAPP channel subtype.</p>
-   * @public
-   */
-  export interface WhatsAppMember {
-    whatsApp: WhatsAppMessageTemplateSourceConfiguration;
-    $unknown?: never;
-  }
-
-  /**
-   * @public
-   */
-  export interface $UnknownMember {
-    whatsApp?: never;
-    $unknown: [string, any];
-  }
-
-  /**
-   * @deprecated unused in schema-serde mode.
-   *
-   */
-  export interface Visitor<T> {
-    whatsApp: (value: WhatsAppMessageTemplateSourceConfiguration) => T;
-    _: (name: string, value: any) => T;
-  }
-}
-
-/**
- * @public
- */
-export interface CreateMessageTemplateRequest {
-  /**
-   * <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-   * @public
-   */
-  knowledgeBaseId: string | undefined;
-
-  /**
-   * <p>The name of the message template.</p>
-   * @public
-   */
-  name?: string | undefined;
-
-  /**
-   * <p>The content of the message template.</p>
-   * @public
-   */
-  content?: MessageTemplateContentProvider | undefined;
-
-  /**
-   * <p>The description of the message template.</p>
-   * @public
-   */
-  description?: string | undefined;
-
-  /**
-   * <p>The channel subtype this message template applies to.</p>
-   * @public
-   */
-  channelSubtype: ChannelSubtype | undefined;
-
-  /**
-   * <p>The language code value for the language in which the quick response is written. The supported language codes include <code>de_DE</code>, <code>en_US</code>, <code>es_ES</code>, <code>fr_FR</code>, <code>id_ID</code>, <code>it_IT</code>, <code>ja_JP</code>, <code>ko_KR</code>, <code>pt_BR</code>, <code>zh_CN</code>, <code>zh_TW</code> </p>
-   * @public
-   */
-  language?: string | undefined;
-
-  /**
-   * <p>The source configuration of the message template. Only set this argument for WHATSAPP channel subtype.</p>
-   * @public
-   */
-  sourceConfiguration?: MessageTemplateSourceConfiguration | undefined;
-
-  /**
-   * <p>An object that specifies the default values to use for variables in the message template. This object contains different categories of key-value pairs. Each key defines a variable or placeholder in the message template. The corresponding value defines the default value for that variable.</p>
-   * @public
-   */
-  defaultAttributes?: MessageTemplateAttributes | undefined;
-
-  /**
-   * <p>The configuration information of the grouping of Amazon Q in Connect users.</p>
-   * @public
-   */
-  groupingConfiguration?: GroupingConfiguration | undefined;
-
-  /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
-   * @public
-   */
-  clientToken?: string | undefined;
-
-  /**
-   * <p>The tags used to organize, track, or control access for this resource.</p>
-   * @public
-   */
-  tags?: Record<string, string> | undefined;
-}
-
-/**
- * <p>Configuration information about the external data source.</p>
- * @public
- */
-export interface WhatsAppMessageTemplateSourceConfigurationSummary {
-  /**
-   * <p>The ID of the End User Messaging WhatsApp Business Account to associate with this template.</p>
-   * @public
-   */
-  businessAccountId: string | undefined;
-
-  /**
-   * <p>The ID of WhatsApp template.</p>
-   * @public
-   */
-  templateId: string | undefined;
-
-  /**
-   * <p>The name of the WhatsApp template.</p>
-   * @public
-   */
-  name?: string | undefined;
-
-  /**
-   * <p>The language of the WhatsApp template.</p>
-   * @public
-   */
-  language?: string | undefined;
-
-  /**
-   * <p>The list of component mapping from WhatsApp template parameters to Message Template attributes.</p>
-   * @public
-   */
-  components?: string[] | undefined;
-
-  /**
-   * <p>The status of the message template.</p>
-   * @public
-   */
-  status?: WhatsAppSourceConfigurationStatus | undefined;
-
-  /**
-   * <p>The status reason of the message template.</p>
-   * @public
-   */
-  statusReason?: string | undefined;
-}
-
-/**
- * <p>The container of message template source configuration summary.</p>
- * @public
- */
-export type MessageTemplateSourceConfigurationSummary =
-  | MessageTemplateSourceConfigurationSummary.WhatsAppMember
-  | MessageTemplateSourceConfigurationSummary.$UnknownMember;
-
-/**
- * @public
- */
-export namespace MessageTemplateSourceConfigurationSummary {
-  /**
-   * <p>The sourceConfiguration summary of the message template that applies to the WHATSAPP channel subtype.</p>
-   * @public
-   */
-  export interface WhatsAppMember {
-    whatsApp: WhatsAppMessageTemplateSourceConfigurationSummary;
-    $unknown?: never;
-  }
-
-  /**
-   * @public
-   */
-  export interface $UnknownMember {
-    whatsApp?: never;
-    $unknown: [string, any];
-  }
-
-  /**
-   * @deprecated unused in schema-serde mode.
-   *
-   */
-  export interface Visitor<T> {
-    whatsApp: (value: WhatsAppMessageTemplateSourceConfigurationSummary) => T;
-    _: (name: string, value: any) => T;
-  }
-}
-
-/**
- * <p>The data of a message template.</p>
- * @public
- */
-export interface MessageTemplateData {
-  /**
-   * <p>The Amazon Resource Name (ARN) of the message template.</p>
-   * @public
-   */
-  messageTemplateArn: string | undefined;
-
-  /**
-   * <p>The identifier of the message template.</p>
-   * @public
-   */
-  messageTemplateId: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the knowledge base.</p>
-   * @public
-   */
-  knowledgeBaseArn: string | undefined;
-
-  /**
-   * <p>The identifier of the knowledge base.</p>
-   * @public
-   */
-  knowledgeBaseId: string | undefined;
-
-  /**
-   * <p>The name of the message template.</p>
-   * @public
-   */
-  name: string | undefined;
-
-  /**
-   * <p>The channel of the message template.</p>
-   * @public
-   */
-  channel?: string | undefined;
-
-  /**
-   * <p>The channel subtype this message template applies to.</p>
-   * @public
-   */
-  channelSubtype: ChannelSubtype | undefined;
-
-  /**
-   * <p>The timestamp when the message template was created.</p>
-   * @public
-   */
-  createdTime: Date | undefined;
-
-  /**
-   * <p>The timestamp when the message template data was last modified.</p>
-   * @public
-   */
-  lastModifiedTime: Date | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the user who last updated the message template data.</p>
-   * @public
-   */
-  lastModifiedBy: string | undefined;
-
-  /**
-   * <p>The content of the message template.</p>
-   * @public
-   */
-  content?: MessageTemplateContentProvider | undefined;
-
-  /**
-   * <p>The description of the message template.</p>
-   * @public
-   */
-  description?: string | undefined;
-
-  /**
-   * <p>The language code value for the language in which the quick response is written. The supported language codes include <code>de_DE</code>, <code>en_US</code>, <code>es_ES</code>, <code>fr_FR</code>, <code>id_ID</code>, <code>it_IT</code>, <code>ja_JP</code>, <code>ko_KR</code>, <code>pt_BR</code>, <code>zh_CN</code>, <code>zh_TW</code> </p>
-   * @public
-   */
-  language?: string | undefined;
-
-  /**
-   * <p>The source configuration summary of the message template.</p>
-   * @public
-   */
-  sourceConfigurationSummary?: MessageTemplateSourceConfigurationSummary | undefined;
-
-  /**
-   * <p>The configuration information of the grouping of Amazon Q in Connect users.</p>
-   * @public
-   */
-  groupingConfiguration?: GroupingConfiguration | undefined;
-
-  /**
-   * <p>An object that specifies the default values to use for variables in the message template. This object contains different categories of key-value pairs. Each key defines a variable or placeholder in the message template. The corresponding value defines the default value for that variable.</p>
-   * @public
-   */
-  defaultAttributes?: MessageTemplateAttributes | undefined;
-
-  /**
-   * <p>The types of attributes that the message template contains.</p>
-   * @public
-   */
-  attributeTypes?: MessageTemplateAttributeType[] | undefined;
-
-  /**
-   * <p>The checksum value of the message template content that is referenced by the <code>$LATEST</code> qualifier. It can be returned in <code>MessageTemplateData</code> or <code>ExtendedMessageTemplateData</code>. It’s calculated by content, language, <code>defaultAttributes</code> and <code>Attachments</code> of the message template.</p>
-   * @public
-   */
-  messageTemplateContentSha256: string | undefined;
-
-  /**
-   * <p>The tags used to organize, track, or control access for this resource.</p>
-   * @public
-   */
-  tags?: Record<string, string> | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateMessageTemplateResponse {
-  /**
-   * <p>The message template.</p>
-   * @public
-   */
-  messageTemplate?: MessageTemplateData | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateMessageTemplateAttachmentRequest {
-  /**
-   * <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
-   * @public
-   */
-  knowledgeBaseId: string | undefined;
-
-  /**
-   * <p>The identifier of the message template. Can be either the ID or the ARN. It cannot contain any qualifier.</p>
-   * @public
-   */
-  messageTemplateId: string | undefined;
-
-  /**
-   * <p>The presentation information for the attachment file.</p>
-   * @public
-   */
-  contentDisposition: ContentDisposition | undefined;
-
-  /**
-   * <p>The name of the attachment file being uploaded. The name should include the file extension.</p>
-   * @public
-   */
-  name: string | undefined;
-
-  /**
-   * <p>The body of the attachment file being uploaded. It should be encoded using base64 encoding.</p>
-   * @public
-   */
-  body: string | undefined;
-
-  /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
-   * @public
-   */
-  clientToken?: string | undefined;
-}
-
-/**
- * <p>Information about the message template attachment.</p>
- * @public
- */
-export interface MessageTemplateAttachment {
-  /**
-   * <p>The presentation information for the attachment file.</p>
-   * @public
-   */
-  contentDisposition: ContentDisposition | undefined;
-
-  /**
-   * <p>The name of the attachment file being uploaded. The name should include the file extension.</p>
-   * @public
-   */
-  name: string | undefined;
-
-  /**
-   * <p>The timestamp when the attachment file was uploaded.</p>
-   * @public
-   */
-  uploadedTime: Date | undefined;
-
-  /**
-   * <p>A pre-signed Amazon S3 URL that can be used to download the attachment file.</p>
-   * @public
-   */
-  url: string | undefined;
-
-  /**
-   * <p>The expiration time of the pre-signed Amazon S3 URL.</p>
-   * @public
-   */
-  urlExpiry: Date | undefined;
-
-  /**
-   * <p>The identifier of the attachment file.</p>
-   * @public
-   */
-  attachmentId: string | undefined;
+  calculatedAttributes?: Record<string, string> | undefined;
 }

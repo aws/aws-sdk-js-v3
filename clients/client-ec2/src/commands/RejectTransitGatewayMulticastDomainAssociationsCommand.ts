@@ -5,7 +5,7 @@ import { _ep0, _mw0, command } from "../commandBuilder";
 import type {
   RejectTransitGatewayMulticastDomainAssociationsRequest,
   RejectTransitGatewayMulticastDomainAssociationsResult,
-} from "../models/models_7";
+} from "../models/models_8";
 import { RejectTransitGatewayMulticastDomainAssociations$ } from "../schemas/schemas_0";
 
 /**
@@ -50,7 +50,7 @@ export interface RejectTransitGatewayMulticastDomainAssociationsCommandOutput ex
  * //     TransitGatewayMulticastDomainId: "STRING_VALUE",
  * //     TransitGatewayAttachmentId: "STRING_VALUE",
  * //     ResourceId: "STRING_VALUE",
- * //     ResourceType: "vpc" || "vpn" || "vpn-concentrator" || "direct-connect-gateway" || "connect" || "peering" || "tgw-peering" || "network-function" || "client-vpn",
+ * //     ResourceType: "vpc" || "vpn" || "vpn-concentrator" || "direct-connect-gateway" || "connect" || "peering" || "tgw-peering" || "network-function" || "client-vpn" || "sse-connect",
  * //     ResourceOwnerId: "STRING_VALUE",
  * //     Subnets: [ // SubnetAssociationList
  * //       { // SubnetAssociation

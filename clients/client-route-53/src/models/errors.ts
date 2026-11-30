@@ -1,6 +1,7 @@
 // smithy-typescript generated code
 import type { ExceptionOptionType as __ExceptionOptionType } from "@smithy/core/client";
 
+import type { ProtectionError } from "./models_0";
 import { Route53ServiceException as __BaseException } from "./Route53ServiceException";
 
 /**
@@ -386,6 +387,10 @@ export class NoSuchCidrCollectionException extends __BaseException {
 /**
  * <p>This exception contains a list of messages that might contain one or more error
  * 			messages. Each error message indicates one error in the change batch.</p>
+ *          <p>Route 53 also returns this error when the change batch creates, updates, or deletes a
+ * 			resource record set whose name and type have a resource record set protection. To make
+ * 			the change, first delete the protection by using
+ * 				<code>DeleteResourceRecordSetProtections</code>.</p>
  * @public
  */
 export class InvalidChangeBatch extends __BaseException {
@@ -430,6 +435,27 @@ export class NoSuchHealthCheck extends __BaseException {
       ...opts,
     });
     Object.setPrototypeOf(this, NoSuchHealthCheck.prototype);
+  }
+}
+
+/**
+ * <p>No health check source exists with the specified ID. Verify that the ID is correct and that the health check source hasn't been deleted.</p>
+ * @public
+ */
+export class NoSuchHealthCheckSource extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.route53#NoSuchHealthCheckSource";
+  readonly name = "NoSuchHealthCheckSource" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<NoSuchHealthCheckSource, __BaseException>) {
+    super({
+      name: "NoSuchHealthCheckSource",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, NoSuchHealthCheckSource.prototype);
   }
 }
 
@@ -513,12 +539,12 @@ export class HealthCheckAlreadyExists extends __BaseException {
 
 /**
  * <p>This health check can't be created because the current account has reached the limit
- * 			on the number of active health checks.</p>
+ * 			on the number of active health checks, or because the health check source for a private
+ * 			health check has reached its limit on active health checks. In the second case,
+ * 			specify a different health check source.</p>
  *          <p>For information about default limits, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DNSLimitations.html">Limits</a> in the
  * 				<i>Amazon Route 53 Developer Guide</i>.</p>
  *          <p>For information about how to get the current limit for an account, see <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_GetAccountLimit.html">GetAccountLimit</a>. To request a higher limit, <a href="http://aws.amazon.com/route53-request">create a case</a> with the Amazon Web Services Support
- * 			Center.</p>
- *          <p>You have reached the maximum number of active health checks for an Amazon Web Services account. To request a higher limit, <a href="http://aws.amazon.com/route53-request">create a case</a> with the Amazon Web Services Support
  * 			Center.</p>
  * @public
  */
@@ -536,6 +562,50 @@ export class TooManyHealthChecks extends __BaseException {
       ...opts,
     });
     Object.setPrototypeOf(this, TooManyHealthChecks.prototype);
+  }
+}
+
+/**
+ * <p>The health check source that you're attempting to create already exists. Route 53 returns this error when you submit a request that has the same value for <code>CallerReference</code> as an existing health check source and one or more values that differ from the existing health check source. To create another health check source, specify a new value for <code>CallerReference</code>. To find the existing health check source, call <code>ListHealthCheckSources</code>.</p>
+ * @public
+ */
+export class HealthCheckSourceAlreadyExists extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.route53#HealthCheckSourceAlreadyExists";
+  readonly name = "HealthCheckSourceAlreadyExists" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<HealthCheckSourceAlreadyExists, __BaseException>) {
+    super({
+      name: "HealthCheckSourceAlreadyExists",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, HealthCheckSourceAlreadyExists.prototype);
+  }
+}
+
+/**
+ * <p>You can't create this health check source because the current account has reached its maximum number of health check sources. The maximum includes every health check source that hasn't reached <code>DELETE_COMPLETED</code> status, including a health check source with a status of <code>CREATE_FAILED</code>.</p>
+ *          <p>For information about default limits, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DNSLimitations.html">Limits</a> in the <i>Amazon Route 53 Developer Guide</i>.</p>
+ *          <p>For information about how to get the current limit for an account, see <a href="https://docs.aws.amazon.com/Route53/latest/APIReference/API_GetAccountLimit.html">GetAccountLimit</a>. To request a higher limit, <a href="http://aws.amazon.com/route53-request">create a case</a> with the Amazon Web Services Support Center.</p>
+ * @public
+ */
+export class TooManyHealthCheckSources extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.route53#TooManyHealthCheckSources";
+  readonly name = "TooManyHealthCheckSources" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<TooManyHealthCheckSources, __BaseException>) {
+    super({
+      name: "TooManyHealthCheckSources",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, TooManyHealthCheckSources.prototype);
   }
 }
 
@@ -849,6 +919,74 @@ export class QueryLoggingConfigAlreadyExists extends __BaseException {
       ...opts,
     });
     Object.setPrototypeOf(this, QueryLoggingConfigAlreadyExists.prototype);
+  }
+}
+
+/**
+ * <p>One or more entries in the request couldn't be processed, so Route 53 didn't create or delete any of the protections in the request. The <code>Errors</code> element lists the failing entries and the reason that each one failed.</p>
+ * @public
+ */
+export class InvalidResourceRecordSetProtectionBatch extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.route53#InvalidResourceRecordSetProtectionBatch";
+  readonly name = "InvalidResourceRecordSetProtectionBatch" as const;
+  readonly $fault = "client" as const;
+  /**
+   * <p>A message that explains why Route 53 couldn't process the <code>CreateResourceRecordSetProtections</code> or <code>DeleteResourceRecordSetProtections</code> request.</p>
+   * @public
+   */
+  Message?: string | undefined;
+
+  /**
+   * <p>The entries that failed, with the reason that each one failed.</p>
+   * @public
+   */
+  Errors: ProtectionError[] | undefined;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<InvalidResourceRecordSetProtectionBatch, __BaseException>) {
+    super({
+      name: "InvalidResourceRecordSetProtectionBatch",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, InvalidResourceRecordSetProtectionBatch.prototype);
+    this.Message = opts.Message;
+    this.Errors = opts.Errors;
+  }
+}
+
+/**
+ * <p>A protection already exists for every name and type in the request, so Route 53 didn't create any protections. The <code>Errors</code> element lists each entry.</p>
+ * @public
+ */
+export class ProtectionAlreadyExists extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.route53#ProtectionAlreadyExists";
+  readonly name = "ProtectionAlreadyExists" as const;
+  readonly $fault = "client" as const;
+  /**
+   * <p>A message that explains that a protection already exists for every name and type in the <code>CreateResourceRecordSetProtections</code> request.</p>
+   * @public
+   */
+  Message?: string | undefined;
+
+  /**
+   * <p>The entries that already have a protection.</p>
+   * @public
+   */
+  Errors: ProtectionError[] | undefined;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<ProtectionAlreadyExists, __BaseException>) {
+    super({
+      name: "ProtectionAlreadyExists",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, ProtectionAlreadyExists.prototype);
+    this.Message = opts.Message;
+    this.Errors = opts.Errors;
   }
 }
 
@@ -1496,6 +1634,27 @@ export class IncompatibleVersion extends __BaseException {
       ...opts,
     });
     Object.setPrototypeOf(this, IncompatibleVersion.prototype);
+  }
+}
+
+/**
+ * <p>This error occurs when a feature that the operation requires isn't turned on for the hosted zone. For example, the tier of the hosted zone doesn't include Change History. To resolve this error, turn on the feature, or move the hosted zone to a tier that includes it.</p>
+ * @public
+ */
+export class FeatureNotEnabled extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.route53#FeatureNotEnabled";
+  readonly name = "FeatureNotEnabled" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<FeatureNotEnabled, __BaseException>) {
+    super({
+      name: "FeatureNotEnabled",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, FeatureNotEnabled.prototype);
   }
 }
 

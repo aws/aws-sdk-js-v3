@@ -2,8 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { CreateCatalogRequest } from "../models/models_0";
-import type { CreateCatalogResponse } from "../models/models_1";
+import type { CreateCatalogRequest, CreateCatalogResponse } from "../models/models_1";
 import { CreateCatalog$ } from "../schemas/schemas_0";
 
 /**
@@ -41,6 +40,33 @@ export interface CreateCatalogCommandOutput extends CreateCatalogResponse, __Met
  *       Identifier: "STRING_VALUE",
  *       ConnectionName: "STRING_VALUE",
  *       ConnectionType: "STRING_VALUE",
+ *       SyncConfiguration: { // SyncConfiguration
+ *         RoleArn: "STRING_VALUE", // required
+ *         AssetsSyncConfiguration: { // AssetsSyncConfiguration
+ *           Status: "ENABLED" || "DISABLED", // required
+ *           RefreshIntervalMinutes: Number("int"),
+ *           ManagedCrawlerDetails: { // ManagedCrawlerDetails
+ *             CrawlerArn: "STRING_VALUE",
+ *             Status: "PROVISIONING" || "PROVISIONED" || "FAILED", // required
+ *             Error: { // ErrorDetail
+ *               ErrorCode: "STRING_VALUE",
+ *               ErrorMessage: "STRING_VALUE",
+ *             },
+ *           },
+ *         },
+ *         LineageSyncConfiguration: { // LineageSyncConfiguration
+ *           Status: "ENABLED" || "DISABLED", // required
+ *           RefreshIntervalMinutes: Number("int"),
+ *           ManagedCrawlerDetails: {
+ *             CrawlerArn: "STRING_VALUE",
+ *             Status: "PROVISIONING" || "PROVISIONED" || "FAILED", // required
+ *             Error: {
+ *               ErrorCode: "STRING_VALUE",
+ *               ErrorMessage: "STRING_VALUE",
+ *             },
+ *           },
+ *         },
+ *       },
  *     },
  *     Parameters: { // ParametersMap
  *       "<keys>": "STRING_VALUE",

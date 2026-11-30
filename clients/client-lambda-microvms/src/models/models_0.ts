@@ -427,7 +427,7 @@ export interface CreateMicrovmImageRequest {
   logging?: Logging | undefined;
 
   /**
-   * <p>The list of egress network connectors available to the MicroVM at runtime.</p>
+   * <p>The list of egress network connectors available to the MicroVM at image build time.</p>
    * @public
    */
   egressNetworkConnectors?: string[] | undefined;
@@ -461,6 +461,12 @@ export interface CreateMicrovmImageRequest {
    * @public
    */
   environmentVariables?: Record<string, string> | undefined;
+
+  /**
+   * <p>The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts the contents and metadata of your MicroVM image version. You must have permission to use the key. Specify the key in one of the following formats:</p> <ul> <li> <p>Key ARN</p> </li> <li> <p>Alias ARN</p> </li> </ul> <p>If you don't specify a key, your MicroVM image version uses an Amazon Web Services owned key.</p>
+   * @public
+   */
+  kmsKeyIdentifier?: string | undefined;
 
   /**
    * <p>The name of the MicroVM image. Must be unique within the AWS account.</p>
@@ -558,7 +564,7 @@ export interface CreateMicrovmImageResponse {
   logging?: Logging | undefined;
 
   /**
-   * <p>The list of egress network connectors available to the MicroVM at runtime.</p>
+   * <p>The list of egress network connectors available to the MicroVM at image build time.</p>
    * @public
    */
   egressNetworkConnectors?: string[] | undefined;
@@ -592,6 +598,12 @@ export interface CreateMicrovmImageResponse {
    * @public
    */
   environmentVariables?: Record<string, string> | undefined;
+
+  /**
+   * <p>The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts the contents and metadata of your MicroVM image version. If you don't specify a key, your MicroVM image version uses an Amazon Web Services owned key.</p>
+   * @public
+   */
+  kmsKeyIdentifier?: string | undefined;
 
   /**
    * <p>A set of key-value pairs that you can attach to the resource. Use tags to categorize resources for cost allocation, access control (ABAC), and organization.</p>
@@ -814,13 +826,19 @@ export interface GetMicrovmResponse {
   stateReason?: string | undefined;
 
   /**
+   * <p>The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts your MicroVM configuration at rest. If you don't specify a key, your MicroVM uses an Amazon Web Services owned key.</p>
+   * @public
+   */
+  kmsKeyIdentifier?: string | undefined;
+
+  /**
    * <p>The list of ingress network connectors configured for the MicroVM.</p>
    * @public
    */
   ingressNetworkConnectors?: string[] | undefined;
 
   /**
-   * <p>The list of egress network connectors configured for the MicroVM.</p>
+   * <p>The list of egress network connectors available to the MicroVM at runtime.</p>
    * @public
    */
   egressNetworkConnectors?: string[] | undefined;
@@ -1060,7 +1078,7 @@ export interface GetMicrovmImageVersionOutput {
   logging?: Logging | undefined;
 
   /**
-   * <p>The list of egress network connectors available to the MicroVM at runtime.</p>
+   * <p>The list of egress network connectors available to the MicroVM at image build time.</p>
    * @public
    */
   egressNetworkConnectors?: string[] | undefined;
@@ -1094,6 +1112,12 @@ export interface GetMicrovmImageVersionOutput {
    * @public
    */
   environmentVariables?: Record<string, string> | undefined;
+
+  /**
+   * <p>The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts the contents and metadata of your MicroVM image version. If you don't specify a key, your MicroVM image version uses an Amazon Web Services owned key.</p>
+   * @public
+   */
+  kmsKeyIdentifier?: string | undefined;
 
   /**
    * <p>The ARN of the MicroVM image.</p>
@@ -1333,7 +1357,7 @@ export interface RunMicrovmRequest {
   ingressNetworkConnectors?: string[] | undefined;
 
   /**
-   * <p>The list of egress network connectors to configure for the MicroVM.</p>
+   * <p>The list of egress network connectors available to the MicroVM at runtime.</p>
    * @public
    */
   egressNetworkConnectors?: string[] | undefined;
@@ -1367,6 +1391,12 @@ export interface RunMicrovmRequest {
    * @public
    */
   logging?: Logging | undefined;
+
+  /**
+   * <p>The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts your MicroVM configuration at rest. To use this operation, you must have permission to use the key. Specify the key ARN or the alias ARN.</p> <p>If you don't specify a key, your MicroVM uses an Amazon Web Services owned key.</p>
+   * @public
+   */
+  kmsKeyIdentifier?: string | undefined;
 
   /**
    * <p>Per-MicroVM initialization data delivered as the request body of the /run lifecycle hook. Use to pass tenant-specific configuration such as session IDs or secret references. Maximum: 16,384 bytes.</p>
@@ -1458,13 +1488,19 @@ export interface RunMicrovmResponse {
   stateReason?: string | undefined;
 
   /**
+   * <p>The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts your MicroVM configuration at rest. If you don't specify a key, your MicroVM uses an Amazon Web Services owned key.</p>
+   * @public
+   */
+  kmsKeyIdentifier?: string | undefined;
+
+  /**
    * <p>The list of ingress network connectors configured for the MicroVM.</p>
    * @public
    */
   ingressNetworkConnectors?: string[] | undefined;
 
   /**
-   * <p>The list of egress network connectors configured for the MicroVM.</p>
+   * <p>The list of egress network connectors available to the MicroVM at runtime.</p>
    * @public
    */
   egressNetworkConnectors?: string[] | undefined;
@@ -1547,6 +1583,12 @@ export interface ManagedMicrovmImageVersion {
    * @public
    */
   status?: ManagedMicrovmImageVersionStatus | undefined;
+
+  /**
+   * CPU configurations supported by this managed base image version.
+   * @public
+   */
+  supportedCpuConfigurations?: CpuConfiguration[] | undefined;
 
   /**
    * <p>The timestamp when the version was created.</p>
@@ -1849,7 +1891,7 @@ export interface MicrovmImageVersionSummary {
   logging?: Logging | undefined;
 
   /**
-   * <p>The list of egress network connectors available to the MicroVM at runtime.</p>
+   * <p>The list of egress network connectors available to the MicroVM at image build time.</p>
    * @public
    */
   egressNetworkConnectors?: string[] | undefined;
@@ -1883,6 +1925,12 @@ export interface MicrovmImageVersionSummary {
    * @public
    */
   environmentVariables?: Record<string, string> | undefined;
+
+  /**
+   * <p>The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts the contents and metadata of your MicroVM image version. If you don't specify a key, your MicroVM image version uses an Amazon Web Services owned key.</p>
+   * @public
+   */
+  kmsKeyIdentifier?: string | undefined;
 
   /**
    * <p>The ARN of the MicroVM image.</p>
@@ -1991,7 +2039,7 @@ export interface UpdateMicrovmImageRequest {
   logging?: Logging | undefined;
 
   /**
-   * <p>The list of egress network connectors available to the MicroVM at runtime.</p>
+   * <p>The list of egress network connectors available to the MicroVM at image build time.</p>
    * @public
    */
   egressNetworkConnectors?: string[] | undefined;
@@ -2025,6 +2073,12 @@ export interface UpdateMicrovmImageRequest {
    * @public
    */
   environmentVariables?: Record<string, string> | undefined;
+
+  /**
+   * <p>The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts the contents and metadata of your MicroVM image version. You must have permission to use the key. Specify the key in one of the following formats:</p> <ul> <li> <p>Key ARN</p> </li> <li> <p>Alias ARN</p> </li> </ul> <p>If you don't specify a key, your MicroVM image version uses an Amazon Web Services owned key.</p>
+   * @public
+   */
+  kmsKeyIdentifier?: string | undefined;
 
   /**
    * <p>The unique identifier (ARN or ID) of the MicroVM image to update.</p>
@@ -2116,7 +2170,7 @@ export interface UpdateMicrovmImageResponse {
   logging?: Logging | undefined;
 
   /**
-   * <p>The list of egress network connectors available to the MicroVM at runtime.</p>
+   * <p>The list of egress network connectors available to the MicroVM at image build time.</p>
    * @public
    */
   egressNetworkConnectors?: string[] | undefined;
@@ -2150,6 +2204,12 @@ export interface UpdateMicrovmImageResponse {
    * @public
    */
   environmentVariables?: Record<string, string> | undefined;
+
+  /**
+   * <p>The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts the contents and metadata of your MicroVM image version. If you don't specify a key, your MicroVM image version uses an Amazon Web Services owned key.</p>
+   * @public
+   */
+  kmsKeyIdentifier?: string | undefined;
 
   /**
    * <p>The timestamp when the MicroVM image was last updated.</p>
@@ -2228,7 +2288,7 @@ export interface UpdateMicrovmImageVersionResponse {
   logging?: Logging | undefined;
 
   /**
-   * <p>The list of egress network connectors available to the MicroVM at runtime.</p>
+   * <p>The list of egress network connectors available to the MicroVM at image build time.</p>
    * @public
    */
   egressNetworkConnectors?: string[] | undefined;
@@ -2262,6 +2322,12 @@ export interface UpdateMicrovmImageVersionResponse {
    * @public
    */
   environmentVariables?: Record<string, string> | undefined;
+
+  /**
+   * <p>The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts the contents and metadata of your MicroVM image version. If you don't specify a key, your MicroVM image version uses an Amazon Web Services owned key.</p>
+   * @public
+   */
+  kmsKeyIdentifier?: string | undefined;
 
   /**
    * <p>The ARN of the MicroVM image.</p>

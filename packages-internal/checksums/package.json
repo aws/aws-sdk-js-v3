@@ -1,6 +1,6 @@
 {
   "name": "@aws-sdk/checksums",
-  "version": "3.1001.6",
+  "version": "3.1002.7",
   "description": "Checksum algorithms and flexible checksums middleware for the AWS SDK",
   "homepage": "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/checksums",
   "license": "Apache-2.0",
@@ -22,6 +22,8 @@
     "./md5.js",
     "./sha.d.ts",
     "./sha.js",
+    "./xxh.d.ts",
+    "./xxh.js",
     "dist-*/**"
   ],
   "sideEffects": false,
@@ -91,6 +93,13 @@
       "node": "./dist-cjs/submodules/md5/index.js",
       "import": "./dist-es/submodules/md5/index.js",
       "require": "./dist-cjs/submodules/md5/index.js"
+    },
+    "./xxh": {
+      "types": "./dist-types/submodules/xxh/index.d.ts",
+      "module": "./dist-es/submodules/xxh/index.js",
+      "node": "./dist-cjs/submodules/xxh/index.js",
+      "import": "./dist-es/submodules/xxh/index.js",
+      "require": "./dist-cjs/submodules/xxh/index.js"
     }
   },
   "scripts": {
@@ -113,10 +122,10 @@
     "test:e2e:watch": "yarn g:vitest watch -c vitest.config.e2e.mts"
   },
   "dependencies": {
-    "@aws-sdk/core": "workspace:^3.978.6",
-    "@aws-sdk/types": "workspace:^3.975.0",
-    "@smithy/core": "^3.37.0",
-    "@smithy/types": "^4.19.0",
+    "@aws-sdk/core": "workspace:^3.981.2",
+    "@aws-sdk/types": "workspace:^3.975.1",
+    "@smithy/core": "^3.41.1",
+    "@smithy/types": "^4.20.0",
     "tslib": "^2.6.2"
   },
   "devDependencies": {
@@ -124,7 +133,8 @@
     "concurrently": "7.0.0",
     "downlevel-dts": "0.10.1",
     "premove": "4.0.0",
-    "typescript": "~7.0.2"
+    "typescript": "~7.0.2",
+    "xxhashjs": "0.2.2"
   },
   "engines": {
     "node": ">=20.0.0"

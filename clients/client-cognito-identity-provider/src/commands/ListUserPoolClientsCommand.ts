@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { ListUserPoolClientsRequest, ListUserPoolClientsResponse } from "../models/models_0";
+import type { ListUserPoolClientsRequest, ListUserPoolClientsResponse } from "../models/models_1";
 import { ListUserPoolClients$ } from "../schemas/schemas_0";
 
 /**
@@ -57,6 +57,7 @@ export interface ListUserPoolClientsCommandOutput extends ListUserPoolClientsRes
  *   UserPoolId: "STRING_VALUE", // required
  *   MaxResults: Number("int"),
  *   NextToken: "STRING_VALUE",
+ *   ClientType: "REGULAR" || "DCR",
  * };
  * const command = new ListUserPoolClientsCommand(input);
  * const response = await client.send(command);

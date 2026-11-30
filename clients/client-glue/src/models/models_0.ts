@@ -2,17 +2,19 @@
 import type {
   AdditionalOptionKeys,
   AggFunction,
-  AllowFullTableExternalDataAccessEnum,
   AuthenticationType,
+  AutoUpgradeStatus,
   BlueprintStatus,
   CompactionStrategy,
   CompressionType,
   ConfigurationSource,
   CrawlerLineageSettings,
+  CrawlerProvisioningStatus,
   CrawlerState,
   CrawlState,
   DataFormat,
   DataOperation,
+  DataQualityEvaluationRunMode,
   DataQualityRuleResultStatus,
   DdbExportType,
   DeleteBehavior,
@@ -21,6 +23,8 @@ import type {
   DQStopJobOnFailureTiming,
   DQTransformOutput,
   ExecutionClass,
+  ExportSetting,
+  ExportStatus,
   FilterLogicalOperator,
   FilterOperation,
   FilterValueType,
@@ -42,10 +46,8 @@ import type {
   OAuth2GrantType,
   ObservationConfiguration,
   ObservationMode,
-  OverwriteChildResourcePermissionsWithDefaultEnum,
   ParamType,
   ParquetCompressionType,
-  Permission,
   PiiType,
   PropertyLocation,
   PropertyType,
@@ -57,6 +59,7 @@ import type {
   SourceControlAuthStrategy,
   SourceControlProvider,
   StartingPosition,
+  SyncStatus,
   TableOptimizerEventType,
   TableOptimizerType,
   TargetFormat,
@@ -540,15 +543,141 @@ export interface AssetFormEntry {
 }
 
 /**
- * <p>A reference to a form type that is included in an asset type.</p>
+ * <p>A form to set on an asset, consisting of the form type identifier and its JSON content.</p>
  * @public
  */
-export interface AssetTypeFormReference {
+export interface AssetFormInput {
   /**
-   * <p>The identifier of the referenced form type.</p>
+   * <p>The identifier of the form type that defines this form's schema. This field is required.</p>
    * @public
    */
-  FormTypeIdentifier: string | undefined;
+  FormTypeIdentifier?: string | undefined;
+
+  /**
+   * <p>The JSON content of the form, conforming to the schema of the specified form type.</p>
+   * @public
+   */
+  Content?: string | undefined;
+}
+
+/**
+ * <p>The export setting for asset metadata.</p>
+ * @public
+ */
+export interface AssetsExport {
+  /**
+   * <p>Whether asset metadata is exported to S3 Tables. Valid values are <code>ENABLED</code> and <code>DISABLED</code>.</p>
+   * @public
+   */
+  S3TablesExport?: ExportSetting | undefined;
+}
+
+/**
+ * <p>The state of an export to S3 Tables. Glue sets this state.</p>
+ * @public
+ */
+export interface S3TablesExportState {
+  /**
+   * <p>The current status of the export. Valid values are <code>ENABLING</code>, <code>ENABLED</code>, <code>DISABLING</code>, <code>DISABLED</code>, and <code>FAILED</code>.</p>
+   * @public
+   */
+  Status?: ExportStatus | undefined;
+}
+
+/**
+ * <p>The export setting and current export state for asset metadata.</p>
+ * @public
+ */
+export interface AssetsExportResult {
+  /**
+   * <p>Whether asset metadata is exported to S3 Tables. Valid values are <code>ENABLED</code> and <code>DISABLED</code>.</p>
+   * @public
+   */
+  S3TablesExport?: ExportSetting | undefined;
+
+  /**
+   * <p>The current state of the asset metadata export to S3 Tables.</p>
+   * @public
+   */
+  S3TablesExportState?: S3TablesExportState | undefined;
+}
+
+/**
+ * <p>Contains details about an error.</p>
+ * @public
+ */
+export interface ErrorDetail {
+  /**
+   * <p>The code associated with this error.</p>
+   * @public
+   */
+  ErrorCode?: string | undefined;
+
+  /**
+   * <p>A message describing the error.</p>
+   * @public
+   */
+  ErrorMessage?: string | undefined;
+}
+
+/**
+ * <p>Details of a crawler that Glue creates and manages to synchronize a federated catalog.</p>
+ * @public
+ */
+export interface ManagedCrawlerDetails {
+  /**
+   * <p>The ARN of the managed crawler.</p>
+   * @public
+   */
+  CrawlerArn?: string | undefined;
+
+  /**
+   * <p>The provisioning status of the managed crawler: <code>PROVISIONING</code>, <code>PROVISIONED</code>, or <code>FAILED</code>.</p>
+   * @public
+   */
+  Status: CrawlerProvisioningStatus | undefined;
+
+  /**
+   * <p>The error that occurred when provisioning the managed crawler failed.</p>
+   * @public
+   */
+  Error?: ErrorDetail | undefined;
+}
+
+/**
+ * <p>Configuration for synchronizing assets from the external data source.</p>
+ * @public
+ */
+export interface AssetsSyncConfiguration {
+  /**
+   * <p>Whether assets synchronization is <code>ENABLED</code> or <code>DISABLED</code>.</p>
+   * @public
+   */
+  Status: SyncStatus | undefined;
+
+  /**
+   * <p>How often assets are synchronized, in minutes. The minimum is 1440 (one day) and the maximum is 10080 (seven days).</p>
+   * @public
+   */
+  RefreshIntervalMinutes?: number | undefined;
+
+  /**
+   * <p>Details of the managed crawler that performs assets synchronization.</p>
+   * @public
+   */
+  ManagedCrawlerDetails?: ManagedCrawlerDetails | undefined;
+}
+
+/**
+ * <p>A form that is included in an asset type, identified by the form type that defines its schema.</p>
+ * @public
+ */
+export interface AssetTypeFormOutput {
+  /**
+   * <p>The identifier of the form type that defines the form's schema.</p>
+   * @public
+   */
+  FormTypeId?: string | undefined;
 }
 
 /**
@@ -612,7 +741,7 @@ export interface AssociateGlossaryTermsResponse {
    * <p>The unique identifier of the asset.</p>
    * @public
    */
-  AssetIdentifier?: string | undefined;
+  AssetId?: string | undefined;
 
   /**
    * <p>The name of the iterable form, if the association targets an item.</p>
@@ -624,7 +753,7 @@ export interface AssociateGlossaryTermsResponse {
    * <p>The identifier of the item within the iterable form, if applicable.</p>
    * @public
    */
-  ItemIdentifier?: string | undefined;
+  ItemId?: string | undefined;
 
   /**
    * <p>The glossary terms now associated with the asset.</p>
@@ -838,6 +967,30 @@ export interface AuthConfiguration {
 }
 
 /**
+ * <p>Credential broker settings used to obtain OAuth tokens for a connection.</p>
+ * @public
+ */
+export interface CredentialBrokerProperties {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the credential broker OAuth credential provider used to obtain credentials for this connection.</p>
+   * @public
+   */
+  CredentialProviderArn?: string | undefined;
+
+  /**
+   * <p>The OAuth2 grant type the credential broker uses to obtain tokens. Must be one of <code>CLIENT_CREDENTIALS</code>, <code>TOKEN_EXCHANGE</code>, <code>JWT_BEARER</code>, or <code>AUTHORIZATION_CODE</code>.</p>
+   * @public
+   */
+  OAuth2GrantType?: OAuth2GrantType | undefined;
+
+  /**
+   * <p>The list of OAuth scopes requested from the credential broker. If omitted, the credential provider's default scopes are used.</p>
+   * @public
+   */
+  Scopes?: string[] | undefined;
+}
+
+/**
  * <p>The OAuth2 client app used for the connection.</p>
  * @public
  */
@@ -908,6 +1061,12 @@ export interface AuthenticationConfiguration {
    * @public
    */
   KmsKeyArn?: string | undefined;
+
+  /**
+   * <p>Credential broker settings used to obtain OAuth tokens for this connection.</p>
+   * @public
+   */
+  CredentialBrokerProperties?: CredentialBrokerProperties | undefined;
 
   /**
    * <p>The properties for OAuth2 authentication.</p>
@@ -1054,6 +1213,12 @@ export interface AuthenticationConfigurationInput {
   KmsKeyArn?: string | undefined;
 
   /**
+   * <p>Credential broker settings used to obtain OAuth tokens for this connection.</p>
+   * @public
+   */
+  CredentialBrokerProperties?: CredentialBrokerProperties | undefined;
+
+  /**
    * <p>The credentials used when the authentication type is basic authentication.</p>
    * @public
    */
@@ -1083,6 +1248,36 @@ export interface AutoDataQuality {
    * @public
    */
   EvaluationContext?: string | undefined;
+}
+
+/**
+ * <text>The auto-upgrade assessment information for a job configured with glueVersion=auto.</text>
+ * @public
+ */
+export interface AutoUpgradeMetadata {
+  /**
+   * <text>The target Glue runtime version the job is being upgraded to.</text>
+   * @public
+   */
+  TargetVersion?: string | undefined;
+
+  /**
+   * <text>The source Glue runtime version the job was running before auto-version was enabled.</text>
+   * @public
+   */
+  SourceVersion?: string | undefined;
+
+  /**
+   * <text>The current auto-upgrade lifecycle status (OBSERVING, UPGRADING, UPGRADE_SUCCEEDED, UPGRADE_FAILED, STOPPED, WAITING_FOR_CONSENT).</text>
+   * @public
+   */
+  Status?: AutoUpgradeStatus | undefined;
+
+  /**
+   * <text>The unique identifier of the auto-upgrade assessment analysis.</text>
+   * @public
+   */
+  AnalysisId?: string | undefined;
 }
 
 /**
@@ -1402,24 +1597,6 @@ export interface BatchCreatePartitionRequest {
    * @public
    */
   PartitionInputList: PartitionInput[] | undefined;
-}
-
-/**
- * <p>Contains details about an error.</p>
- * @public
- */
-export interface ErrorDetail {
-  /**
-   * <p>The code associated with this error.</p>
-   * @public
-   */
-  ErrorCode?: string | undefined;
-
-  /**
-   * <p>A message describing the error.</p>
-   * @public
-   */
-  ErrorMessage?: string | undefined;
 }
 
 /**
@@ -2160,6 +2337,18 @@ export interface JdbcTarget {
 }
 
 /**
+ * <p>Specifies a lineage source from which the crawler synchronizes lineage.</p>
+ * @public
+ */
+export interface LineageTarget {
+  /**
+   * <p>The name of the connection to use to connect to the lineage source.</p>
+   * @public
+   */
+  ConnectionName: string | undefined;
+}
+
+/**
  * <p>Specifies an Amazon DocumentDB or MongoDB data store to crawl.</p>
  * @public
  */
@@ -2279,6 +2468,12 @@ export interface CrawlerTargets {
    * @public
    */
   HudiTargets?: HudiTarget[] | undefined;
+
+  /**
+   * <p>Specifies lineage targets.</p>
+   * @public
+   */
+  LineageTargets?: LineageTarget[] | undefined;
 }
 
 /**
@@ -2866,6 +3061,18 @@ export interface DataQualityResult {
   ResultId?: string | undefined;
 
   /**
+   * <p>How the evaluation run that produced the result started: <code>ON_DEMAND</code> for a run started by <code>StartDataQualityRulesetEvaluationRun</code>, or <code>EVALUATION_CONFIG</code> for a run started by a data quality evaluation configuration. Not returned for results that no evaluation run produced, such as results from any ETL job.</p>
+   * @public
+   */
+  EvaluationRunMode?: DataQualityEvaluationRunMode | undefined;
+
+  /**
+   * <p>The name of the data quality evaluation configuration that started the evaluation run, returned when <code>EvaluationRunMode</code> is <code>EVALUATION_CONFIG</code>.</p>
+   * @public
+   */
+  DataQualityEvaluationConfig?: string | undefined;
+
+  /**
    * <p>The Profile ID for the data quality result.</p>
    * @public
    */
@@ -2988,6 +3195,18 @@ export interface DataQualityResultV2Item {
    * @public
    */
   ResultId: string | undefined;
+
+  /**
+   * <p>How the evaluation run that produced the result started: <code>ON_DEMAND</code> for a run started by <code>StartDataQualityRulesetEvaluationRun</code>, or <code>EVALUATION_CONFIG</code> for a run started by a data quality evaluation configuration. Not returned for results that no evaluation run produced, such as results from any ETL job.</p>
+   * @public
+   */
+  EvaluationRunMode?: DataQualityEvaluationRunMode | undefined;
+
+  /**
+   * <p>The name of the data quality evaluation configuration that started the evaluation run, returned when <code>EvaluationRunMode</code> is <code>EVALUATION_CONFIG</code>.</p>
+   * @public
+   */
+  DataQualityEvaluationConfig?: string | undefined;
 
   /**
    * <p>The table associated with the data quality result, if any.</p>
@@ -10191,243 +10410,4 @@ export interface CreateBlueprintResponse {
    * @public
    */
   Name?: string | undefined;
-}
-
-/**
- * <p>Input properties to configure data lake access for your catalog resource in the Glue Data Catalog.</p>
- * @public
- */
-export interface DataLakeAccessProperties {
-  /**
-   * <p>Turns on or off data lake access for Apache Spark applications that access Amazon Redshift databases in the Data Catalog from any non-Redshift engine, such as Amazon Athena, Amazon EMR, or Glue ETL.</p>
-   * @public
-   */
-  DataLakeAccess?: boolean | undefined;
-
-  /**
-   * <p>A role that will be assumed by Glue for transferring data into/out of the staging bucket during a query.</p>
-   * @public
-   */
-  DataTransferRole?: string | undefined;
-
-  /**
-   * <p>An encryption key that will be used for the staging bucket that will be created along with the catalog.</p>
-   * @public
-   */
-  KmsKey?: string | undefined;
-
-  /**
-   * <p>Specifies a federated catalog type for the native catalog resource. The currently supported type is <code>aws:redshift</code>.</p>
-   * @public
-   */
-  CatalogType?: string | undefined;
-}
-
-/**
- * <p>A structure that specifies Iceberg table optimization properties for the catalog, including configurations for compaction, retention, and orphan file deletion operations.</p>
- * @public
- */
-export interface IcebergOptimizationProperties {
-  /**
-   * <p>The Amazon Resource Name (ARN) of the IAM role that will be assumed to perform Iceberg table optimization operations.</p>
-   * @public
-   */
-  RoleArn?: string | undefined;
-
-  /**
-   * <p>A map of key-value pairs that specify configuration parameters for Iceberg table compaction operations, which optimize the layout of data files to improve query performance.</p>
-   * @public
-   */
-  Compaction?: Record<string, string> | undefined;
-
-  /**
-   * <p>A map of key-value pairs that specify configuration parameters for Iceberg table retention operations, which manage the lifecycle of table snapshots to control storage costs.</p>
-   * @public
-   */
-  Retention?: Record<string, string> | undefined;
-
-  /**
-   * <p>A map of key-value pairs that specify configuration parameters for Iceberg orphan file deletion operations, which identify and remove files that are no longer referenced by the table metadata.</p>
-   * @public
-   */
-  OrphanFileDeletion?: Record<string, string> | undefined;
-}
-
-/**
- * <p>A structure that specifies data lake access properties and other custom properties.</p>
- * @public
- */
-export interface CatalogProperties {
-  /**
-   * <p>A <code>DataLakeAccessProperties</code> object that specifies properties to configure data lake access for your catalog resource in the Glue Data Catalog.</p>
-   * @public
-   */
-  DataLakeAccessProperties?: DataLakeAccessProperties | undefined;
-
-  /**
-   * <p>A structure that specifies Iceberg table optimization properties for the catalog. This includes configuration for compaction, retention, and
-   *       orphan file deletion operations that can be applied to Iceberg tables in this catalog.</p>
-   * @public
-   */
-  IcebergOptimizationProperties?: IcebergOptimizationProperties | undefined;
-
-  /**
-   * <p>Additional key-value properties for the catalog, such as column statistics optimizations.</p>
-   * @public
-   */
-  CustomProperties?: Record<string, string> | undefined;
-}
-
-/**
- * <p>The Lake Formation principal.</p>
- * @public
- */
-export interface DataLakePrincipal {
-  /**
-   * <p>An identifier for the Lake Formation principal.</p>
-   * @public
-   */
-  DataLakePrincipalIdentifier?: string | undefined;
-}
-
-/**
- * <p>Permissions granted to a principal.</p>
- * @public
- */
-export interface PrincipalPermissions {
-  /**
-   * <p>The principal who is granted permissions.</p>
-   * @public
-   */
-  Principal?: DataLakePrincipal | undefined;
-
-  /**
-   * <p>The permissions that are granted to the principal.</p>
-   * @public
-   */
-  Permissions?: Permission[] | undefined;
-}
-
-/**
- * <p>A catalog that points to an entity outside the Glue Data Catalog.</p>
- * @public
- */
-export interface FederatedCatalog {
-  /**
-   * <p>A unique identifier for the federated catalog.</p>
-   * @public
-   */
-  Identifier?: string | undefined;
-
-  /**
-   * <p>The name of the connection to an external data source, for example a Redshift-federated catalog.</p>
-   * @public
-   */
-  ConnectionName?: string | undefined;
-
-  /**
-   * <p>The type of connection used to access the federated catalog, specifying the protocol or method for connection to the
-   *     external data source.</p>
-   * @public
-   */
-  ConnectionType?: string | undefined;
-}
-
-/**
- * <p>A structure that describes a target catalog for resource linking.</p>
- * @public
- */
-export interface TargetRedshiftCatalog {
-  /**
-   * <p>The Amazon Resource Name (ARN) of the catalog resource.</p>
-   * @public
-   */
-  CatalogArn: string | undefined;
-}
-
-/**
- * <p>A structure that describes catalog properties.</p>
- * @public
- */
-export interface CatalogInput {
-  /**
-   * <p>Description string, not more than 2048 bytes long, matching the URI address multi-line string pattern. A description of the catalog.</p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>A <code>FederatedCatalog</code> object. A <code>FederatedCatalog</code> structure that references an entity outside the Glue Data Catalog, for example a Redshift database.</p>
-   * @public
-   */
-  FederatedCatalog?: FederatedCatalog | undefined;
-
-  /**
-   * <p>A map array of key-value pairs that define the parameters and properties of the catalog.</p>
-   * @public
-   */
-  Parameters?: Record<string, string> | undefined;
-
-  /**
-   * <p>A <code>TargetRedshiftCatalog</code> object that describes a target catalog for resource linking.</p>
-   * @public
-   */
-  TargetRedshiftCatalog?: TargetRedshiftCatalog | undefined;
-
-  /**
-   * <p>A <code>CatalogProperties</code> object that specifies data lake access properties and other custom properties.</p>
-   * @public
-   */
-  CatalogProperties?: CatalogProperties | undefined;
-
-  /**
-   * <p>An array of <code>PrincipalPermissions</code> objects. Creates a set of default permissions on the table(s) for principals. Used by Amazon Web Services Lake Formation. Typically should be explicitly set as an empty list.</p>
-   * @public
-   */
-  CreateTableDefaultPermissions?: PrincipalPermissions[] | undefined;
-
-  /**
-   * <p>An array of <code>PrincipalPermissions</code> objects. Creates a set of default permissions on the database(s) for principals. Used by Amazon Web Services Lake Formation. Typically should be explicitly set as an empty list.</p>
-   * @public
-   */
-  CreateDatabaseDefaultPermissions?: PrincipalPermissions[] | undefined;
-
-  /**
-   * <p>
-   *       Allows third-party engines to access data in Amazon S3 locations that are registered with Lake Formation.
-   *     </p>
-   * @public
-   */
-  AllowFullTableExternalDataAccess?: AllowFullTableExternalDataAccessEnum | undefined;
-
-  /**
-   * <p>
-   *       Overwrites existing Amazon Web Services Lake Formation permissions with <code>CatalogInput$CreateTableDefaultPermissions</code> and <code>CatalogInput$CreateDatabaseDefaultPermissions</code> for all child resources.
-   *     </p>
-   * @public
-   */
-  OverwriteChildResourcePermissionsWithDefault?: OverwriteChildResourcePermissionsWithDefaultEnum | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateCatalogRequest {
-  /**
-   * <p>The name of the catalog to create.</p>
-   * @public
-   */
-  Name: string | undefined;
-
-  /**
-   * <p>A <code>CatalogInput</code> object that defines the metadata for the catalog.</p>
-   * @public
-   */
-  CatalogInput: CatalogInput | undefined;
-
-  /**
-   * <p>A map array of key-value pairs, not more than 50 pairs. Each key is a UTF-8 string, not less than 1 or more than 128 bytes long. Each value is a UTF-8 string, not more than 256 bytes long. The tags you assign to the catalog.</p>
-   * @public
-   */
-  Tags?: Record<string, string> | undefined;
 }

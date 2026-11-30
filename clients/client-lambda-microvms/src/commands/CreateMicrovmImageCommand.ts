@@ -52,7 +52,7 @@ export interface CreateMicrovmImageCommandOutput extends CreateMicrovmImageRespo
  *   ],
  *   cpuConfigurations: [ // CpuConfigurationList
  *     { // CpuConfiguration
- *       architecture: "ARM_64", // required
+ *       architecture: "ARM_64" || "X86_64", // required
  *     },
  *   ],
  *   resources: [ // ResourcesList
@@ -85,6 +85,7 @@ export interface CreateMicrovmImageCommandOutput extends CreateMicrovmImageRespo
  *   environmentVariables: { // EnvironmentVariableMap
  *     "<keys>": "STRING_VALUE",
  *   },
+ *   kmsKeyIdentifier: "STRING_VALUE",
  *   name: "STRING_VALUE", // required
  *   tags: { // Tags
  *     "<keys>": "STRING_VALUE",
@@ -119,7 +120,7 @@ export interface CreateMicrovmImageCommandOutput extends CreateMicrovmImageRespo
  * //   ],
  * //   cpuConfigurations: [ // CpuConfigurationList
  * //     { // CpuConfiguration
- * //       architecture: "ARM_64", // required
+ * //       architecture: "ARM_64" || "X86_64", // required
  * //     },
  * //   ],
  * //   resources: [ // ResourcesList
@@ -152,6 +153,7 @@ export interface CreateMicrovmImageCommandOutput extends CreateMicrovmImageRespo
  * //   environmentVariables: { // EnvironmentVariableMap
  * //     "<keys>": "STRING_VALUE",
  * //   },
+ * //   kmsKeyIdentifier: "STRING_VALUE",
  * //   tags: { // Tags
  * //     "<keys>": "STRING_VALUE",
  * //   },

@@ -14,6 +14,7 @@ import type {
   ChallengeName,
   ChallengeNameType,
   ChallengeResponse,
+  ClientTypeType,
   ColorSchemeModeType,
   CompromisedCredentialsEventActionType,
   CustomEmailSenderLambdaVersionType,
@@ -34,28 +35,36 @@ import type {
   FeedbackValueType,
   IdentityProviderTypeType,
   InboundFederationLambdaVersionType,
+  IssuedTokenTypeIdentifierType,
   IssuerType,
   LimitClass,
   LogLevel,
   MessageActionType,
   OAuthFlowType,
+  OAuthTokenTypeType,
   PasswordHashingAlgorithmType,
   PreTokenGenerationLambdaVersionType,
   PreventUserExistenceErrorTypes,
   RecoveryOptionNameType,
   ReplicaRoleType,
   ReplicaStatusType,
+  ResourceServerManagedByType,
+  RestoreStatusType,
+  RevokeAssociatedSessionsType,
   RiskDecisionType,
   RiskLevelType,
   SecurityPolicyType,
+  SessionTypeType,
   StatusType,
   TermsEnforcementType,
   TermsSourceType,
   TimeUnitsType,
+  TokenTypeIdentifierType,
   UserImportJobStatusType,
   UsernameAttributeType,
   UserPoolMfaType,
   UserPoolTierType,
+  UserSessionTrackingType,
   UserStatusType,
   UserVerificationType,
   VerifiedAttributeType,
@@ -2780,6 +2789,158 @@ export interface AdminListUserAuthEventsResponse {
 /**
  * @public
  */
+export interface AdminListUserSessionsRequest {
+  /**
+   * <p>The ID of the user pool that contains the user.</p>
+   * @public
+   */
+  UserPoolId: string | undefined;
+
+  /**
+   * <p>The username of the user whose sessions you want to list.</p>
+   * @public
+   */
+  Username: string | undefined;
+
+  /**
+   * <p>A pagination token that Amazon Cognito returned in a previous response. Use this value to
+   *             retrieve the next page of results if a <code>NextToken</code> was included in a prior
+   *             response.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * <p>The geographic location of the most recent activity on a session, derived from the IP
+ *             address.</p>
+ * @public
+ */
+export interface SessionLocationType {
+  /**
+   * <p>The city of the most recent activity on the session, derived from the IP address. This
+   *             value can be null if geo-IP resolution fails. The maximum length is 256
+   *             characters.</p>
+   * @public
+   */
+  City?: string | undefined;
+
+  /**
+   * <p>The country of the most recent activity on the session, derived from the IP address
+   *             and returned in English (for example, <code>United States</code>). This is a country
+   *             name as returned by the geo-IP database, not an ISO country code, and can be
+   *             <code>unknown</code> if geo-IP resolution fails.</p>
+   * @public
+   */
+  Country?: string | undefined;
+}
+
+/**
+ * <p>Describes an active user session. Amazon Cognito returns this type in the responses of
+ *             <code>ListUserSessions</code> and <code>AdminListUserSessions</code>, for both token
+ *             sessions and SSO sessions.</p>
+ * @public
+ */
+export interface SessionDescriptionType {
+  /**
+   * <p>The unique identifier for the session. This is a 28-character string of lowercase
+   *             letters and digits, prefixed with <code>tkn</code> for a token session or
+   *             <code>sso</code> for an SSO session.</p>
+   * @public
+   */
+  SessionId?: string | undefined;
+
+  /**
+   * <p>The type of the session. Valid values are <code>TOKEN</code> and
+   *             <code>SSO</code>.</p>
+   * @public
+   */
+  SessionType?: SessionTypeType | undefined;
+
+  /**
+   * <p>The ID of the app client that the session belongs to.</p>
+   * @public
+   */
+  ClientId?: string | undefined;
+
+  /**
+   * <p>The date and time when the session was created.</p>
+   * @public
+   */
+  CreateDate?: Date | undefined;
+
+  /**
+   * <p>The date and time of the most recent activity on the session. For a token session,
+   *             this is the most recent token refresh or rotation; a new authentication creates a new
+   *             token session rather than updating an existing one. For an SSO session, this is the most
+   *             recent authentication, token grant, or token rotation.</p>
+   * @public
+   */
+  LastActiveDate?: Date | undefined;
+
+  /**
+   * <p>A description of the device associated with the most recent activity on the session,
+   *             derived from the parsed user agent (operating system and browser or app). Amazon Cognito
+   *             overwrites this value on each sign-in, refresh, and rotation. The value can be
+   *             <code>unknown</code>. The maximum length is 1,024 characters.</p>
+   * @public
+   */
+  DeviceType?: string | undefined;
+
+  /**
+   * <p>The IP address associated with the most recent activity on the session. Amazon Cognito
+   *             overwrites this value on each refresh and rotation. The maximum length is 128
+   *             characters.</p>
+   * @public
+   */
+  LastIPAddress?: string | undefined;
+
+  /**
+   * <p>The geographic location of the most recent activity on the session, derived from the
+   *             IP address.</p>
+   * @public
+   */
+  LastLocation?: SessionLocationType | undefined;
+
+  /**
+   * <p>For a token session, the ID of the SSO session that the token session originated from.
+   *             This value is null for sessions that were initiated through the API and didn't come
+   *             through an SSO session. Amazon Cognito returns this value for token sessions only.</p>
+   * @public
+   */
+  OriginSessionId?: string | undefined;
+
+  /**
+   * <p>Specifies whether this session matches the access token supplied in the request. This
+   *             value is always <code>false</code> for the <code>AdminListUserSessions</code> operation,
+   *             which doesn't take an access token.</p>
+   * @public
+   */
+  IsCurrentSession?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface AdminListUserSessionsResponse {
+  /**
+   * <p>A list of the user's active sessions. Each element describes one token session or SSO
+   *             session.</p>
+   * @public
+   */
+  Sessions?: SessionDescriptionType[] | undefined;
+
+  /**
+   * <p>The pagination token to use in a subsequent request to retrieve the next page of
+   *             results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
 export interface AdminRemoveUserFromGroupRequest {
   /**
    * <p>The ID of the user pool that contains the group and the user that you want to
@@ -3430,6 +3591,50 @@ export interface AdminRespondToAuthChallengeResponse {
 }
 
 /**
+ * @public
+ */
+export interface AdminRevokeUserSessionRequest {
+  /**
+   * <p>The ID of the user pool that contains the session.</p>
+   * @public
+   */
+  UserPoolId: string | undefined;
+
+  /**
+   * <p>The username of the user who owns the session. The username must match the user
+   *             associated with the <code>SessionId</code>, to confirm they are the intended target
+   *             user.</p>
+   * @public
+   */
+  Username: string | undefined;
+
+  /**
+   * <p>The ID of the session to revoke. This is a 28-character string of lowercase letters
+   *             and digits, prefixed with <code>tkn</code> for a token session or <code>sso</code> for
+   *             an SSO session.</p>
+   * @public
+   */
+  SessionId: string | undefined;
+
+  /**
+   * <p>Specifies whether to also revoke the sessions that are linked to the targeted session.
+   *             <code>NONE</code>, the default, revokes only the targeted session. <code>LINKED</code>
+   *             also revokes the directly linked session or sessions, interpreted relative to the type
+   *             of the targeted session: revoking a token session also revokes the parent SSO session it
+   *             came through, and revoking an SSO session also revokes the token sessions that came
+   *             through it. The set of linked sessions is eventually consistent, so associated
+   *             sessions are typically revoked within a few seconds.</p>
+   * @public
+   */
+  RevokeAssociatedSessions?: RevokeAssociatedSessionsType | undefined;
+}
+
+/**
+ * @public
+ */
+export interface AdminRevokeUserSessionResponse {}
+
+/**
  * <p>User preferences for multi-factor authentication with email messages. Activates or
  *             deactivates email MFA and sets it as the preferred MFA method when multiple methods are
  *             available. To activate this setting, your user pool must be in the <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-essentials.html">
@@ -3999,6 +4204,184 @@ export interface AssociateSoftwareTokenResponse {
 }
 
 /**
+ * @public
+ */
+export interface CancelPointInTimeRecoveryRequest {
+  /**
+   * <p>The ID of the user pool that contains the recovery that you want to cancel.</p>
+   * @public
+   */
+  UserPoolId: string | undefined;
+
+  /**
+   * <p>The ID of the recovery that you want to cancel. Amazon Cognito returns this ID in the
+   *             response to an <code>InitiatePointInTimeRecovery</code> request.</p>
+   * @public
+   */
+  RestoreId: string | undefined;
+}
+
+/**
+ * <p>The number of entities of one type that a point-in-time recovery creates, updates,
+ *             and deletes.</p>
+ * @public
+ */
+export interface RestorePreviewType {
+  /**
+   * <p>The type of user pool entity that the recovery changes. Can be one of the following
+   *             values.</p>
+   *          <dl>
+   *             <dt>Users</dt>
+   *             <dd>
+   *                <p>User profiles, including their attributes.</p>
+   *             </dd>
+   *             <dt>Groups</dt>
+   *             <dd>
+   *                <p>User pool groups.</p>
+   *             </dd>
+   *             <dt>User MFAs</dt>
+   *             <dd>
+   *                <p>The MFA settings of users.</p>
+   *             </dd>
+   *             <dt>Passkeys</dt>
+   *             <dd>
+   *                <p>The passkeys that users registered.</p>
+   *             </dd>
+   *          </dl>
+   * @public
+   */
+  Entity?: string | undefined;
+
+  /**
+   * <p>The number of entities of this type that the recovery creates. These entities
+   *             existed at the recovery point and were deleted after it.</p>
+   * @public
+   */
+  CreateCount?: number | undefined;
+
+  /**
+   * <p>The number of entities of this type that the recovery reverts to their state at the
+   *             recovery point. These entities were modified after the recovery point.</p>
+   * @public
+   */
+  UpdateCount?: number | undefined;
+
+  /**
+   * <p>The number of entities of this type that the recovery deletes. These entities were
+   *             created after the recovery point.</p>
+   * @public
+   */
+  DeleteCount?: number | undefined;
+}
+
+/**
+ * <p>The details of a point-in-time recovery of a user pool.</p>
+ * @public
+ */
+export interface RestorationType {
+  /**
+   * <p>The ID of the recovery. Use this ID in requests to describe, start, or cancel the
+   *             recovery.</p>
+   * @public
+   */
+  RestoreId?: string | undefined;
+
+  /**
+   * <p>The status of the recovery. Can be one of the following values.</p>
+   *          <dl>
+   *             <dt>PREVIEW_GENERATING</dt>
+   *             <dd>
+   *                <p>Amazon Cognito is generating the recovery preview, which might not be available
+   *                         immediately. Write operations in the user pool are paused.</p>
+   *             </dd>
+   *             <dt>PREVIEW_GENERATED</dt>
+   *             <dd>
+   *                <p>The recovery preview is ready for review. Write operations in the user
+   *                         pool are paused. Within 24 hours after you initiate the recovery, apply
+   *                         it with a <code>StartPointInTimeRecovery</code> request or discard it with
+   *                         a <code>CancelPointInTimeRecovery</code> request.</p>
+   *             </dd>
+   *             <dt>PREVIEW_CANCELLED</dt>
+   *             <dd>
+   *                <p>You canceled the recovery. Amazon Cognito resumed write operations and
+   *                         didn't change your user pool data.</p>
+   *             </dd>
+   *             <dt>PREVIEW_GENERATION_FAILED</dt>
+   *             <dd>
+   *                <p>Amazon Cognito couldn't generate the recovery preview. Amazon Cognito resumed write
+   *                         operations and didn't change your user pool data. You can initiate a
+   *                         new recovery.</p>
+   *             </dd>
+   *             <dt>PREVIEW_EXPIRED</dt>
+   *             <dd>
+   *                <p>You didn't start or cancel the recovery within 24 hours after you
+   *                         initiated it. Amazon Cognito resumed write operations and didn't change your
+   *                         user pool data.</p>
+   *             </dd>
+   *             <dt>RESTORING</dt>
+   *             <dd>
+   *                <p>Amazon Cognito is restoring user data in the user pool to its state at the
+   *                         recovery point. Write operations in the user pool are paused.</p>
+   *             </dd>
+   *             <dt>RESTORE_COMPLETED</dt>
+   *             <dd>
+   *                <p>Amazon Cognito restored your user pool to its state at the recovery point and
+   *                         resumed write operations.</p>
+   *             </dd>
+   *             <dt>TEMPORARY_INTERNAL_ERROR_SEE_SUPPORT_CASE</dt>
+   *             <dd>
+   *                <p>The recovery encountered an internal error. Write operations in the user
+   *                         pool remain paused. Amazon Web Services Support contacts you through a support case to
+   *                         resolve the issue.</p>
+   *             </dd>
+   *             <dt>AWS_ABORTED</dt>
+   *             <dd>
+   *                <p>Amazon Cognito stopped the recovery because of an internal failure. Write
+   *                         operations in the user pool remain paused, and you can't cancel or
+   *                         retry the recovery. Amazon Web Services Support contacts you through a support case to
+   *                         resolve the issue.</p>
+   *             </dd>
+   *          </dl>
+   * @public
+   */
+  RestoreStatus?: RestoreStatusType | undefined;
+
+  /**
+   * <p>The point in time that the recovery restores the user pool to.</p>
+   * @public
+   */
+  RestoreTimestamp?: Date | undefined;
+
+  /**
+   * <p>The end of the period of changes that the recovery reverts. This time is shortly
+   *             after the time that you initiated the recovery. The recovery reverts changes to user
+   *             data that occurred between <code>RestoreTimestamp</code> and
+   *                 <code>TriggerTimestamp</code>.</p>
+   * @public
+   */
+  TriggerTimestamp?: Date | undefined;
+
+  /**
+   * <p>The recovery preview. For each type of entity, the preview shows the number of
+   *             entities that the recovery creates, updates, and deletes. The preview doesn't
+   *             include user data. Amazon Cognito returns the preview when it's available.</p>
+   * @public
+   */
+  RestorePreview?: RestorePreviewType[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CancelPointInTimeRecoveryResponse {
+  /**
+   * <p>The details of the canceled recovery, including its status.</p>
+   * @public
+   */
+  Restoration?: RestorationType | undefined;
+}
+
+/**
  * <p>Represents the request to change a user password.</p>
  * @public
  */
@@ -4377,6 +4760,112 @@ export interface ConfirmSignUpResponse {
    * @public
    */
   Session?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateCIMDPolicyRequest {
+  /**
+   * <p>The ID of the user pool where you want to create the CIMD policy.</p>
+   * @public
+   */
+  UserPoolId: string | undefined;
+
+  /**
+   * <p>The ID of the app client that you want to associate with the CIMD policy.</p>
+   * @public
+   */
+  ClientId: string | undefined;
+
+  /**
+   * <p>A friendly name for the CIMD policy.</p>
+   * @public
+   */
+  PolicyName: string | undefined;
+
+  /**
+   * <p>The length of time, in seconds, that Amazon Cognito caches a client metadata document
+   *             that it retrieved from a URL that matches the policy. The value must be between 86,400
+   *             seconds (one day) and 31,556,952 seconds (one year).</p>
+   * @public
+   */
+  CacheDuration?: number | undefined;
+
+  /**
+   * <p>One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata document
+   *             URL only when it matches one of these patterns. Patterns can contain the <code>*</code>
+   *             wildcard character.</p>
+   * @public
+   */
+  URLPatterns: string[] | undefined;
+}
+
+/**
+ * <p>The configuration of a Client ID Metadata Document (CIMD) policy.</p>
+ * @public
+ */
+export interface CIMDPolicyType {
+  /**
+   * <p>The ID of the user pool that contains the CIMD policy.</p>
+   * @public
+   */
+  UserPoolId: string | undefined;
+
+  /**
+   * <p>The ID of the CIMD policy.</p>
+   * @public
+   */
+  CIMDPolicyId: string | undefined;
+
+  /**
+   * <p>The ID of the app client that the CIMD policy is associated with. Amazon Cognito
+   *             omits this value when the app client no longer exists.</p>
+   * @public
+   */
+  ClientId?: string | undefined;
+
+  /**
+   * <p>The friendly name of the CIMD policy.</p>
+   * @public
+   */
+  PolicyName: string | undefined;
+
+  /**
+   * <p>The length of time, in seconds, that Amazon Cognito caches a client metadata document
+   *             that it retrieved from a URL that matches the policy.</p>
+   * @public
+   */
+  CacheDuration?: number | undefined;
+
+  /**
+   * <p>The HTTPS URL patterns that a client ID metadata document URL must match.</p>
+   * @public
+   */
+  URLPatterns?: string[] | undefined;
+
+  /**
+   * <p>The date and time when the CIMD policy was created.</p>
+   * @public
+   */
+  CreationDate?: Date | undefined;
+
+  /**
+   * <p>The date and time when the CIMD policy was last modified.</p>
+   * @public
+   */
+  LastModifiedDate?: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateCIMDPolicyResponse {
+  /**
+   * <p>The CIMD policy that you created.</p>
+   * @public
+   */
+  CIMDPolicy: CIMDPolicyType | undefined;
 }
 
 /**
@@ -5080,6 +5569,13 @@ export interface ResourceServerType {
    * @public
    */
   Scopes?: ResourceServerScopeType[] | undefined;
+
+  /**
+   * <p>This value is reserved for resource servers that Amazon Cognito manages. Resource servers that
+   *             you create don't have this value.</p>
+   * @public
+   */
+  ManagedBy?: ResourceServerManagedByType | undefined;
 }
 
 /**
@@ -5405,6 +5901,101 @@ export interface CreateUserImportJobResponse {
    * @public
    */
   UserImportJob?: UserImportJobType | undefined;
+}
+
+/**
+ * <p>The dynamic client registration configuration for a user pool. Dynamic client
+ *             registration lets applications register their own app clients at runtime through the
+ *             registration endpoint of your user pool domain. To activate this setting, your user pool must be in the <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-essentials.html">
+ *                      Essentials tier</a> or higher.</p>
+ *          <p>Applications register app clients at the <code>/oauth2/register</code> endpoint of your
+ *             user pool domain. In authenticated registration, the application sends an access token
+ *             from your user pool that has the <code>aws.cognito/dcr/register</code> scope. In open
+ *             registration, the application doesn't send a token.</p>
+ *          <p>When you include this configuration in an <code>UpdateUserPool</code> request, Amazon Cognito
+ *             replaces the existing configuration with the one that you provide.</p>
+ * @public
+ */
+export interface DcrConfigurationType {
+  /**
+   * <p>Specifies whether dynamic client registration is turned on for the user pool. If you
+   *             provide a dynamic client registration configuration without this value, Amazon Cognito turns
+   *             dynamic client registration on.</p>
+   * @public
+   */
+  EnableStatus?: StatusType | undefined;
+
+  /**
+   * <p>Specifies whether open registration is turned on. When open registration is on,
+   *             applications can register app clients without an initial access token. The default value
+   *             is <code>false</code>.</p>
+   * @public
+   */
+  OpenDcrEnabled?: boolean | undefined;
+
+  /**
+   * <p>The OAuth grant types that an app client created through authenticated registration can
+   *             request. If you don't set this value, authenticated registration permits the
+   *                 <code>code</code> and <code>client_credentials</code> grant types. If you set an
+   *             empty list, Amazon Cognito rejects authenticated registration requests. Dynamic client
+   *             registration supports the following values. Amazon Cognito accepts <code>implicit</code> in this
+   *             list but ignores it.</p>
+   *          <dl>
+   *             <dt>code</dt>
+   *             <dd>
+   *                <p>Use a code grant flow, which provides an authorization code as the
+   *                         response. This code can be exchanged for access tokens with the
+   *                             <code>/oauth2/token</code> endpoint.</p>
+   *             </dd>
+   *             <dt>client_credentials</dt>
+   *             <dd>
+   *                <p>Issue the access token from the <code>/oauth2/token</code> endpoint
+   *                         directly to a non-person user using a combination of the client ID and
+   *                         client secret.</p>
+   *             </dd>
+   *          </dl>
+   * @public
+   */
+  AuthenticatedGrantTypes?: OAuthFlowType[] | undefined;
+
+  /**
+   * <p>The OAuth grant types that an app client created through open registration can request.
+   *             If you don't set this value, open registration permits only the <code>code</code>
+   *             grant type. If you set an empty list, Amazon Cognito rejects open registration requests. If you add
+   *                 <code>client_credentials</code>, anyone can register an app client that requests
+   *             machine-to-machine (M2M) access tokens, and you pay for the M2M token requests that those
+   *             app clients make. Dynamic client registration supports the following values. Amazon Cognito
+   *             accepts <code>implicit</code> in this list but ignores it.</p>
+   *          <dl>
+   *             <dt>code</dt>
+   *             <dd>
+   *                <p>Use a code grant flow, which provides an authorization code as the
+   *                         response. This code can be exchanged for access tokens with the
+   *                             <code>/oauth2/token</code> endpoint.</p>
+   *             </dd>
+   *             <dt>client_credentials</dt>
+   *             <dd>
+   *                <p>Issue the access token from the <code>/oauth2/token</code> endpoint
+   *                         directly to a non-person user using a combination of the client ID and
+   *                         client secret.</p>
+   *             </dd>
+   *          </dl>
+   * @public
+   */
+  OpenDcrGrantTypes?: OAuthFlowType[] | undefined;
+
+  /**
+   * <p>The scopes that an app client created through dynamic client registration can request,
+   *             in addition to the standard OpenID Connect (OIDC) scopes. You can include custom scopes
+   *             from your resource servers and <code>aws.cognito.signin.user.admin</code>. Registered app
+   *             clients can request the OIDC scopes <code>openid</code>, <code>email</code>,
+   *                 <code>phone</code>, and <code>profile</code> without listing them here. If you
+   *             don't set this value, registered app clients can request only the OIDC scopes. A
+   *             registered app client can't request the <code>aws.cognito/dcr/register</code> scope,
+   *             even if you include it in this list.</p>
+   * @public
+   */
+  AllowedScopes?: string[] | undefined;
 }
 
 /**
@@ -6412,6 +7003,15 @@ export interface CreateUserPoolRequest {
   UserPoolAddOns?: UserPoolAddOnsType | undefined;
 
   /**
+   * <p>The dynamic client registration configuration for the user pool. With dynamic client
+   *             registration, applications can register their own app clients at runtime through the
+   *             registration endpoint of your user pool domain. To activate this setting, your user pool must be in the <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-essentials.html">
+   *                      Essentials tier</a> or higher.</p>
+   * @public
+   */
+  DcrConfiguration?: DcrConfigurationType | undefined;
+
+  /**
    * <p>Sets the case sensitivity option for sign-in usernames. When
    *                 <code>CaseSensitive</code> is <code>false</code> (case insensitive), users can sign
    *             in with any combination of capital and lowercase letters. For example,
@@ -6754,6 +7354,15 @@ export interface UserPoolType {
   UserPoolAddOns?: UserPoolAddOnsType | undefined;
 
   /**
+   * <p>The dynamic client registration configuration for the user pool. With dynamic client
+   *             registration, applications can register their own app clients at runtime through the
+   *             registration endpoint of your user pool domain. To activate this setting, your user pool must be in the <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-essentials.html">
+   *                      Essentials tier</a> or higher.</p>
+   * @public
+   */
+  DcrConfiguration?: DcrConfigurationType | undefined;
+
+  /**
    * <p>Case sensitivity of the username input for the selected sign-in option. When case
    *             sensitivity is set to <code>False</code> (case insensitive), users can sign in with any
    *             combination of capital and lowercase letters. For example, <code>username</code>,
@@ -7066,6 +7675,19 @@ export interface CreateUserPoolClientRequest {
    *                   <code>ALLOW_REFRESH_TOKEN_AUTH</code>: Enable authflow to refresh
    *             tokens.</p>
    *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ALLOW_TOKEN_EXCHANGE_IMPERSONATION</code> – Use this flow to request
+   *                 <code>GetDerivedToken</code> token exchanges without an <code>ActorToken</code>.
+   *             The issued token represents the subject user directly.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ALLOW_TOKEN_EXCHANGE_DELEGATION</code> – Use this flow to request
+   *                 <code>GetDerivedToken</code> token exchanges that include an
+   *                 <code>ActorToken</code>. The issued token carries an <code>act</code> claim that
+   *             identifies the intermediary acting on the behalf of the subject.</p>
+   *             </li>
    *          </ul>
    *          <p>In some environments, you will see the values <code>ADMIN_NO_SRP_AUTH</code>, <code>CUSTOM_AUTH_FLOW_ONLY</code>, or <code>USER_PASSWORD_AUTH</code>.
    * You can't assign these legacy <code>ExplicitAuthFlows</code> values to user pool clients at the same time as values that begin with <code>ALLOW_</code>,
@@ -7274,6 +7896,23 @@ export interface CreateUserPoolClientRequest {
    * @public
    */
   RefreshTokenRotation?: RefreshTokenRotationType | undefined;
+
+  /**
+   * <p>Specifies whether Amazon Cognito stores and manages this app client's secret in
+   *                 <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html">Amazon Web Services
+   *                 Secrets Manager</a> instead of returning the plaintext value. Applies only when
+   *                 <code>GenerateSecret</code> is <code>true</code>. When you set this parameter to
+   *                 <code>true</code>, the response returns <code>ClientSecretArn</code> instead of
+   *                 <code>ClientSecret</code>. Amazon Cognito starts the first rotation of the secret right away,
+   *             and then rotates the secret every 7 days by default. You can change the rotation
+   *             schedule in Secrets Manager.</p>
+   *          <p>Defaults to <code>false</code>. If you don't set this parameter, Amazon Cognito doesn't
+   *             manage the secret in Secrets Manager and returns the plaintext <code>ClientSecret</code>
+   *             value. The Amazon Cognito console turns on this option by default when it creates an app client
+   *             with a generated client secret.</p>
+   * @public
+   */
+  PublishSecretsInAWSSecretsManager?: boolean | undefined;
 }
 
 /**
@@ -7304,6 +7943,19 @@ export interface UserPoolClientType {
    * @public
    */
   ClientSecret?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the <a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html">Amazon Web Services Secrets
+   *                 Manager</a> secret that stores this app client's secret, when Amazon Cognito manages
+   *             the secret in Secrets Manager. Retrieve the secret from Secrets Manager by this ARN.
+   *             The <code>SecretString</code> value is a JSON object with <code>userPoolId</code>,
+   *                 <code>userPoolClientId</code>, and <code>clientSecretValue</code> fields. Use
+   *                 <code>clientSecretValue</code> as the app client secret. Amazon Cognito returns this ARN
+   *             instead of <code>ClientSecret</code> for app clients whose secret it manages in Secrets
+   *             Manager.</p>
+   * @public
+   */
+  ClientSecretArn?: string | undefined;
 
   /**
    * <p>The date and time when the item was modified. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a
@@ -7466,6 +8118,19 @@ export interface UserPoolClientType {
    *                <p>
    *                   <code>ALLOW_REFRESH_TOKEN_AUTH</code>: Enable authflow to refresh
    *             tokens.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ALLOW_TOKEN_EXCHANGE_IMPERSONATION</code> – Use this flow to request
+   *                 <code>GetDerivedToken</code> token exchanges without an <code>ActorToken</code>.
+   *             The issued token represents the subject user directly.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ALLOW_TOKEN_EXCHANGE_DELEGATION</code> – Use this flow to request
+   *                 <code>GetDerivedToken</code> token exchanges that include an
+   *                 <code>ActorToken</code>. The issued token carries an <code>act</code> claim that
+   *             identifies the intermediary acting on the behalf of the subject.</p>
    *             </li>
    *          </ul>
    *          <p>In some environments, you will see the values <code>ADMIN_NO_SRP_AUTH</code>, <code>CUSTOM_AUTH_FLOW_ONLY</code>, or <code>USER_PASSWORD_AUTH</code>.
@@ -7686,6 +8351,26 @@ export interface UserPoolClientType {
    * @public
    */
   RefreshTokenRotation?: RefreshTokenRotationType | undefined;
+
+  /**
+   * <p>How the app client was created.</p>
+   *          <dl>
+   *             <dt>REGULAR</dt>
+   *             <dd>
+   *                <p>The app client wasn't created through dynamic client registration.
+   *                         For example, you created it with <code>CreateUserPoolClient</code>.</p>
+   *             </dd>
+   *             <dt>DCR</dt>
+   *             <dd>
+   *                <p>An application registered the app client through dynamic client
+   *                         registration. These app clients don't support client secret operations
+   *                         such as <code>AddUserPoolClientSecret</code>, and they can't hold the
+   *                             <code>aws.cognito/dcr/register</code> scope.</p>
+   *             </dd>
+   *          </dl>
+   * @public
+   */
+  ClientType?: ClientTypeType | undefined;
 }
 
 /**
@@ -7965,6 +8650,28 @@ export interface CreateUserPoolReplicaResponse {
 /**
  * @public
  */
+export interface DeleteCIMDPolicyRequest {
+  /**
+   * <p>The ID of the user pool that contains the CIMD policy.</p>
+   * @public
+   */
+  UserPoolId: string | undefined;
+
+  /**
+   * <p>The ID of the CIMD policy that you want to delete.</p>
+   * @public
+   */
+  CIMDPolicyId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteCIMDPolicyResponse {}
+
+/**
+ * @public
+ */
 export interface DeleteGroupRequest {
   /**
    * <p>The name of the group that you want to delete.</p>
@@ -8227,6 +8934,34 @@ export interface DeleteWebAuthnCredentialResponse {}
 /**
  * @public
  */
+export interface DescribeCIMDPolicyRequest {
+  /**
+   * <p>The ID of the user pool that contains the CIMD policy.</p>
+   * @public
+   */
+  UserPoolId: string | undefined;
+
+  /**
+   * <p>The ID of the CIMD policy that you want to describe.</p>
+   * @public
+   */
+  CIMDPolicyId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeCIMDPolicyResponse {
+  /**
+   * <p>The configuration of the requested CIMD policy.</p>
+   * @public
+   */
+  CIMDPolicy: CIMDPolicyType | undefined;
+}
+
+/**
+ * @public
+ */
 export interface DescribeIdentityProviderRequest {
   /**
    * <p>The ID of the user pool that has the IdP that you want to describe..</p>
@@ -8326,6 +9061,36 @@ export interface DescribeManagedLoginBrandingByClientResponse {
    * @public
    */
   ManagedLoginBranding?: ManagedLoginBrandingType | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribePointInTimeRecoveryRequest {
+  /**
+   * <p>The ID of the user pool that contains the recovery that you want to describe.</p>
+   * @public
+   */
+  UserPoolId: string | undefined;
+
+  /**
+   * <p>The ID of the recovery that you want to describe. Amazon Cognito returns this ID in the
+   *             response to an <code>InitiatePointInTimeRecovery</code> request.</p>
+   * @public
+   */
+  RestoreId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribePointInTimeRecoveryResponse {
+  /**
+   * <p>The details of the requested recovery, including its status, the point in time that
+   *             it restores the user pool to, and the recovery preview.</p>
+   * @public
+   */
+  Restoration?: RestorationType | undefined;
 }
 
 /**
@@ -9025,6 +9790,192 @@ export interface GetCSVHeaderResponse {
 }
 
 /**
+ * <p>Represents the request to exchange a subject token for a new token.</p>
+ * @public
+ */
+export interface GetDerivedTokenRequest {
+  /**
+   * <p>The ID of the app client that requests the token exchange.</p>
+   * @public
+   */
+  ClientId: string | undefined;
+
+  /**
+   * <p>The client secret of the requested app client, if the client has a secret.</p>
+   * @public
+   */
+  ClientSecret?: string | undefined;
+
+  /**
+   * <p>The token that you want to exchange for a new token. This is the credential that
+   *             represents the identity of the party on behalf of whom the request is being
+   *             made.</p>
+   * @public
+   */
+  SubjectToken: string | undefined;
+
+  /**
+   * <p>The type of the <code>SubjectToken</code> that you want to exchange. Valid
+   *             values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>ACCESS_TOKEN</code> – The subject token is an access token.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ID_TOKEN</code> – The subject token is an ID token.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SAML2</code> – The subject token is a SAML 2.0 assertion.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  SubjectTokenType: TokenTypeIdentifierType | undefined;
+
+  /**
+   * <p>The name of the third-party identity provider that issued the
+   *                 <code>SubjectToken</code>, if the subject token isn't a Amazon Cognito token. Provide this
+   *             value when your <code>SubjectToken</code> came from a SAML or OIDC provider that you
+   *             registered with your user pool, so that Amazon Cognito can validate it against that provider's
+   *             configuration. Omit this parameter for a Amazon Cognito ID or access token.</p>
+   * @public
+   */
+  SubjectTokenProviderName?: string | undefined;
+
+  /**
+   * <p>A token that identifies the intermediary service that is exchanging the token on
+   *             behalf of the user. When you provide an <code>ActorToken</code>, the token that
+   *                 Amazon Cognito issues carries an <code>act</code> claim that identifies the intermediary,
+   *             so that downstream services can distinguish a user acting directly from an
+   *             intermediary acting on the user's behalf.</p>
+   * @public
+   */
+  ActorToken?: string | undefined;
+
+  /**
+   * <p>The type of the <code>ActorToken</code> that you provide. Required when you
+   *             provide an <code>ActorToken</code>. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>ACCESS_TOKEN</code> – The actor token is an access token.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ID_TOKEN</code> – The actor token is an ID token.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SAML2</code> – The actor token is a SAML 2.0 assertion.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  ActorTokenType?: TokenTypeIdentifierType | undefined;
+
+  /**
+   * <p>The name of the third-party identity provider that issued the
+   *                 <code>ActorToken</code>, if the actor token isn't a Amazon Cognito token.</p>
+   * @public
+   */
+  ActorTokenProviderName?: string | undefined;
+
+  /**
+   * <p>The scopes that you want the new token to have. Amazon Cognito issues a token with the
+   *             intersection of these requested scopes, the scopes of your
+   *                 <code>SubjectToken</code>, and the scopes that are allowed for the requesting app
+   *             client. If you don't specify any scopes, Amazon Cognito issues a token with the same scopes as
+   *             your <code>SubjectToken</code>.</p>
+   * @public
+   */
+  Scopes?: string[] | undefined;
+
+  /**
+   * <p>The logical name of the target service where you intend to use the issued token.
+   *             You can't request both <code>Audiences</code> and <code>Resources</code> in the same
+   *             request.</p>
+   * @public
+   */
+  Audiences?: string[] | undefined;
+
+  /**
+   * <p>The identifier of a resource server in your user pool where you intend to use the
+   *             issued token. You can't request both <code>Resources</code> and
+   *                 <code>Audiences</code> in the same request.</p>
+   * @public
+   */
+  Resources?: string[] | undefined;
+
+  /**
+   * <p>The type of token that you want Amazon Cognito to issue. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>ACCESS_TOKEN</code> – Issues an access token.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ID_TOKEN</code> – Issues an ID token.</p>
+   *             </li>
+   *          </ul>
+   *          <p>Amazon Cognito can't issue a SAML assertion, so <code>SAML2</code> isn't a valid value for
+   *             this parameter.</p>
+   * @public
+   */
+  RequestedTokenType?: IssuedTokenTypeIdentifierType | undefined;
+}
+
+/**
+ * <p>Represents the response to a token exchange request.</p>
+ * @public
+ */
+export interface GetDerivedTokenResponse {
+  /**
+   * <p>The token that Amazon Cognito issued in response to the token exchange request.</p>
+   * @public
+   */
+  IssuedToken: string | undefined;
+
+  /**
+   * <p>The type of the token in the <code>IssuedToken</code> parameter. Valid
+   *             values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>ACCESS_TOKEN</code> – The issued token is an access token.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ID_TOKEN</code> – The issued token is an ID token.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  IssuedTokenType: IssuedTokenTypeIdentifierType | undefined;
+
+  /**
+   * <p>The type of the issued token. For example, <code>Bearer</code>.</p>
+   * @public
+   */
+  TokenType: OAuthTokenTypeType | undefined;
+
+  /**
+   * <p>The number of seconds until the issued token expires.</p>
+   * @public
+   */
+  ExpiresIn?: number | undefined;
+
+  /**
+   * <p>The scopes that Amazon Cognito granted in the issued token.</p>
+   * @public
+   */
+  Scopes?: string[] | undefined;
+}
+
+/**
  * <p>Represents the request to get the device.</p>
  * @public
  */
@@ -9704,6 +10655,66 @@ export interface GetUserAuthFactorsResponse {
 /**
  * @public
  */
+export interface GetUserPoolClientSessionConfigurationRequest {
+  /**
+   * <p>The ID of the user pool that contains the app client.</p>
+   * @public
+   */
+  UserPoolId: string | undefined;
+
+  /**
+   * <p>The ID of the app client where you want to retrieve the session
+   *             configuration.</p>
+   * @public
+   */
+  ClientId: string | undefined;
+}
+
+/**
+ * <p>The SSO session settings for a user pool app client.</p>
+ * @public
+ */
+export interface ClientSSOSessionConfigType {
+  /**
+   * <p>The maximum amount of time, in minutes, that this app client silently reuses an
+   *             existing SSO session, returning a new set of tokens without requiring the user to
+   *             re-authenticate, measured from the user's last fresh authentication. The minimum value
+   *             is <code>0</code> and the maximum value is <code>129600</code> (90 days). The default is
+   *             <code>60</code>. A value of <code>0</code> means that this app client never silently
+   *             reuses the SSO session and always re-authenticates the user. The SSO session record and
+   *             its cookie are still created regardless of this value, and other app clients in the same
+   *             user pool can still reuse the session.</p>
+   * @public
+   */
+  MaxValidityMinutes: number | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetUserPoolClientSessionConfigurationResponse {
+  /**
+   * <p>The ID of the user pool that contains the app client.</p>
+   * @public
+   */
+  UserPoolId?: string | undefined;
+
+  /**
+   * <p>The ID of the app client that the session configuration applies to.</p>
+   * @public
+   */
+  ClientId?: string | undefined;
+
+  /**
+   * <p>The SSO session settings for the app client.</p>
+   * @public
+   */
+  SSOSession?: ClientSSOSessionConfigType | undefined;
+}
+
+/**
+ * @public
+ */
 export interface GetUserPoolMfaConfigRequest {
   /**
    * <p>The ID of the user pool where you want to query WebAuthn and MFA configuration.</p>
@@ -9887,6 +10898,57 @@ export interface GetUserPoolMfaConfigResponse {
    * @public
    */
   WebAuthnConfiguration?: WebAuthnConfigurationType | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetUserPoolSessionConfigurationRequest {
+  /**
+   * <p>The ID of the user pool where you want to retrieve the session configuration.</p>
+   * @public
+   */
+  UserPoolId: string | undefined;
+}
+
+/**
+ * <p>The pool-wide token session settings for a user pool.</p>
+ * @public
+ */
+export interface UserPoolTokenSessionConfigType {
+  /**
+   * <p>The maximum number of active token sessions that a user can have across the user
+   *             pool. The minimum value is <code>1</code> and the maximum value is <code>100</code>. The
+   *             default is <code>20</code>. When a user reaches this limit, the next successful
+   *             authentication automatically evicts that user's least recently used token session before
+   *             it creates the new session. Lowering this value doesn't evict existing sessions on its
+   *             own; the user is brought back within the limit on their next sign-in.</p>
+   * @public
+   */
+  MaxPerUser: number | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetUserPoolSessionConfigurationResponse {
+  /**
+   * <p>The ID of the user pool that the session configuration applies to.</p>
+   * @public
+   */
+  UserPoolId?: string | undefined;
+
+  /**
+   * <p>Indicates whether session tracking is enabled for the user pool.</p>
+   * @public
+   */
+  UserSessionTracking?: UserSessionTrackingType | undefined;
+
+  /**
+   * <p>The pool-wide token session settings for the user pool.</p>
+   * @public
+   */
+  TokenSession?: UserPoolTokenSessionConfigType | undefined;
 }
 
 /**
@@ -10348,6 +11410,213 @@ export interface InitiateAuthResponse {
 }
 
 /**
+ * @public
+ */
+export interface InitiatePointInTimeRecoveryRequest {
+  /**
+   * <p>The ID of the user pool that you want to recover.</p>
+   * @public
+   */
+  UserPoolId: string | undefined;
+
+  /**
+   * <p>The point in time that you want to recover your user pool to. Amazon Cognito reverts changes
+   *             to user data that occurred after this time. The recovery point must be at least 15
+   *             minutes in the past and within the recovery period of your user pool feature plan: up
+   *             to 1 day in the past with the Essentials feature plan, or up to 14 days in the past
+   *             with the Plus feature plan.</p>
+   * @public
+   */
+  RestoreTimestamp: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface InitiatePointInTimeRecoveryResponse {
+  /**
+   * <p>The details of the recovery that you initiated. Includes the recovery ID that you
+   *             can use in later requests to describe, start, or cancel the recovery.</p>
+   * @public
+   */
+  Restoration?: RestorationType | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListCIMDPoliciesRequest {
+  /**
+   * <p>The ID of the user pool whose CIMD policies you want to list.</p>
+   * @public
+   */
+  UserPoolId: string | undefined;
+
+  /**
+   * <p>This API operation returns a limited number of results. The pagination token is an
+   *             identifier that you can present in an additional API request with the same parameters.
+   *             When you include the pagination token, Amazon Cognito returns the next set of
+   *             items after the current list. Subsequent requests return a new pagination token. By
+   *             use of this token, you can paginate through the full list of items.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of CIMD policies that you want Amazon Cognito to return in the
+   *             response.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+}
+
+/**
+ * <p>A summary of a Client ID Metadata Document (CIMD) policy, returned by .</p>
+ * @public
+ */
+export interface CIMDPolicySummaryType {
+  /**
+   * <p>The ID of the CIMD policy.</p>
+   * @public
+   */
+  CIMDPolicyId: string | undefined;
+
+  /**
+   * <p>The ID of the app client that the CIMD policy is associated with. Amazon Cognito
+   *             omits this value when the app client no longer exists.</p>
+   * @public
+   */
+  ClientId?: string | undefined;
+
+  /**
+   * <p>The friendly name of the CIMD policy.</p>
+   * @public
+   */
+  PolicyName: string | undefined;
+
+  /**
+   * <p>The length of time, in seconds, that Amazon Cognito caches a client metadata document
+   *             that it retrieved from a URL that matches the policy.</p>
+   * @public
+   */
+  CacheDuration?: number | undefined;
+
+  /**
+   * <p>The date and time when the CIMD policy was created.</p>
+   * @public
+   */
+  CreationDate?: Date | undefined;
+
+  /**
+   * <p>The date and time when the CIMD policy was last modified.</p>
+   * @public
+   */
+  LastModifiedDate?: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListCIMDPoliciesResponse {
+  /**
+   * <p>The identifier that Amazon Cognito returned with the previous request to this
+   *             operation. When you include a pagination token in your request, Amazon Cognito returns
+   *             the next set of items in the list. By use of this token, you can paginate through the
+   *             full list of items.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>A summary of each CIMD policy in the user pool.</p>
+   * @public
+   */
+  CIMDPolicies: CIMDPolicySummaryType[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListClientMetadataURLsRequest {
+  /**
+   * <p>The ID of the user pool that contains the CIMD policy.</p>
+   * @public
+   */
+  UserPoolId: string | undefined;
+
+  /**
+   * <p>The ID of the CIMD policy whose client metadata document URLs you want to
+   *             list.</p>
+   * @public
+   */
+  CIMDPolicyId: string | undefined;
+
+  /**
+   * <p>This API operation returns a limited number of results. The pagination token is an
+   *             identifier that you can present in an additional API request with the same parameters.
+   *             When you include the pagination token, Amazon Cognito returns the next set of
+   *             items after the current list. Subsequent requests return a new pagination token. By
+   *             use of this token, you can paginate through the full list of items.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of URLs that you want Amazon Cognito to return in the
+   *             response.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+}
+
+/**
+ * <p>A client metadata document URL that Amazon Cognito has received for a Client ID
+ *             Metadata Document (CIMD) policy, with its cache state.</p>
+ * @public
+ */
+export interface ClientMetadataURLType {
+  /**
+   * <p>The client metadata document URL.</p>
+   * @public
+   */
+  URL: string | undefined;
+
+  /**
+   * <p>The date and time when Amazon Cognito cached the client metadata document from this
+   *             URL.</p>
+   * @public
+   */
+  CachedDate?: Date | undefined;
+
+  /**
+   * <p>The date and time when the cached client metadata document expires.</p>
+   * @public
+   */
+  ExpirationDate?: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListClientMetadataURLsResponse {
+  /**
+   * <p>The identifier that Amazon Cognito returned with the previous request to this
+   *             operation. When you include a pagination token in your request, Amazon Cognito returns
+   *             the next set of items in the list. By use of this token, you can paginate through the
+   *             full list of items.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The client metadata document URLs for the CIMD policy, with the cache state of each
+   *             URL.</p>
+   * @public
+   */
+  ClientMetadataURLs: ClientMetadataURLType[] | undefined;
+}
+
+/**
  * <p>Represents the request to list the devices.</p>
  * @public
  */
@@ -10528,6 +11797,79 @@ export interface ListIdentityProvidersResponse {
 /**
  * @public
  */
+export interface ListPointInTimeRecoveriesRequest {
+  /**
+   * <p>The ID of the user pool where you want to list point-in-time recoveries.</p>
+   * @public
+   */
+  UserPoolId: string | undefined;
+
+  /**
+   * <p>This API operation returns a limited number of results. The pagination token is
+   * an identifier that you can present in an additional API request with the same parameters. When
+   * you include the pagination token, Amazon Cognito returns the next set of items after the current list.
+   * Subsequent requests return a new pagination token. By use of this token, you can paginate
+   * through the full list of items.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of recoveries that you want Amazon Cognito to return in the response.
+   *             Valid values are 1 through 60. The default value is 60.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+}
+
+/**
+ * <p>A summary of a point-in-time recovery of a user pool.</p>
+ * @public
+ */
+export interface RestorationDescriptionType {
+  /**
+   * <p>The ID of the recovery.</p>
+   * @public
+   */
+  RestoreId?: string | undefined;
+
+  /**
+   * <p>The status of the recovery. For a description of each status, see the
+   *                 <code>RestoreStatus</code> parameter of <code>RestorationType</code>.</p>
+   * @public
+   */
+  RestoreStatus?: RestoreStatusType | undefined;
+
+  /**
+   * <p>The point in time that the recovery restores the user pool to.</p>
+   * @public
+   */
+  RestoreTimestamp?: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListPointInTimeRecoveriesResponse {
+  /**
+   * <p>A summary of each requested recovery, including its ID, status, and the point in
+   *             time that it restores the user pool to.</p>
+   * @public
+   */
+  Restorations?: RestorationDescriptionType[] | undefined;
+
+  /**
+   * <p>The identifier that Amazon Cognito returned with the previous request to this operation. When
+   * you include a pagination token in your request, Amazon Cognito returns the next set of items in
+   * the list. By use of this token, you can paginate through the full list of items.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
 export interface ListResourceServersRequest {
   /**
    * <p>The ID of the user pool where you want to list resource servers.</p>
@@ -10552,1626 +11894,3 @@ export interface ListResourceServersRequest {
    */
   NextToken?: string | undefined;
 }
-
-/**
- * @public
- */
-export interface ListResourceServersResponse {
-  /**
-   * <p>An array of resource servers and the details of their configuration. For each, the
-   *             response includes names, identifiers, and custom scopes.</p>
-   * @public
-   */
-  ResourceServers: ResourceServerType[] | undefined;
-
-  /**
-   * <p>The identifier that Amazon Cognito returned with the previous request to this operation. When
-   * you include a pagination token in your request, Amazon Cognito returns the next set of items in
-   * the list. By use of this token, you can paginate through the full list of items.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListTagsForResourceRequest {
-  /**
-   * <p>The Amazon Resource Name (ARN) of the user pool that the tags are assigned to.</p>
-   * @public
-   */
-  ResourceArn: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListTagsForResourceResponse {
-  /**
-   * <p>The tags that are assigned to the user pool.</p>
-   * @public
-   */
-  Tags?: Record<string, string> | undefined;
-}
-
-/**
- * @public
- */
-export interface ListTermsRequest {
-  /**
-   * <p>The ID of the user pool where you want to list terms documents.</p>
-   * @public
-   */
-  UserPoolId: string | undefined;
-
-  /**
-   * <p>The maximum number of terms documents that you want Amazon Cognito to return in the
-   *             response.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>This API operation returns a limited number of results. The pagination token is
-   * an identifier that you can present in an additional API request with the same parameters. When
-   * you include the pagination token, Amazon Cognito returns the next set of items after the current list.
-   * Subsequent requests return a new pagination token. By use of this token, you can paginate
-   * through the full list of items.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * <p>The details of a set of terms documents. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents">Terms documents</a>.</p>
- * @public
- */
-export interface TermsDescriptionType {
-  /**
-   * <p>The ID of the requested terms documents.</p>
-   * @public
-   */
-  TermsId: string | undefined;
-
-  /**
-   * <p>The type and friendly name of the requested terms documents.</p>
-   * @public
-   */
-  TermsName: string | undefined;
-
-  /**
-   * <p>This parameter is reserved for future use and currently accepts one value.</p>
-   * @public
-   */
-  Enforcement: TermsEnforcementType | undefined;
-
-  /**
-   * <p>The date and time when the item was created. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a
-   * human-readable format like ISO 8601 or a Java <code>Date</code> object.</p>
-   * @public
-   */
-  CreationDate: Date | undefined;
-
-  /**
-   * <p>The date and time when the item was modified. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a
-   * human-readable format like ISO 8601 or a Java <code>Date</code> object.</p>
-   * @public
-   */
-  LastModifiedDate: Date | undefined;
-}
-
-/**
- * @public
- */
-export interface ListTermsResponse {
-  /**
-   * <p>A summary of the requested terms documents. Includes unique identifiers for later
-   *             changes to the terms documents.</p>
-   * @public
-   */
-  Terms: TermsDescriptionType[] | undefined;
-
-  /**
-   * <p>This API operation returns a limited number of results. The pagination token is
-   * an identifier that you can present in an additional API request with the same parameters. When
-   * you include the pagination token, Amazon Cognito returns the next set of items after the current list.
-   * Subsequent requests return a new pagination token. By use of this token, you can paginate
-   * through the full list of items.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * <p>Represents the request to list the user import jobs.</p>
- * @public
- */
-export interface ListUserImportJobsRequest {
-  /**
-   * <p>The ID of the user pool where you want to list import jobs.</p>
-   * @public
-   */
-  UserPoolId: string | undefined;
-
-  /**
-   * <p>The maximum number of import jobs that you want Amazon Cognito to return in the
-   *             response.</p>
-   * @public
-   */
-  MaxResults: number | undefined;
-
-  /**
-   * <p>This API operation returns a limited number of results. The pagination token is
-   * an identifier that you can present in an additional API request with the same parameters. When
-   * you include the pagination token, Amazon Cognito returns the next set of items after the current list.
-   * Subsequent requests return a new pagination token. By use of this token, you can paginate
-   * through the full list of items.</p>
-   * @public
-   */
-  PaginationToken?: string | undefined;
-}
-
-/**
- * <p>Represents the response from the server to the request to list the user import
- *             jobs.</p>
- * @public
- */
-export interface ListUserImportJobsResponse {
-  /**
-   * <p>An array of user import jobs from the requested user pool. For each, the response
-   *             includes logging destination, status, and the Amazon S3 pre-signed URL for CSV upload.</p>
-   * @public
-   */
-  UserImportJobs?: UserImportJobType[] | undefined;
-
-  /**
-   * <p>The identifier that Amazon Cognito returned with the previous request to this operation. When
-   * you include a pagination token in your request, Amazon Cognito returns the next set of items in
-   * the list. By use of this token, you can paginate through the full list of items.</p>
-   * @public
-   */
-  PaginationToken?: string | undefined;
-}
-
-/**
- * <p>Represents the request to list the user pool clients.</p>
- * @public
- */
-export interface ListUserPoolClientsRequest {
-  /**
-   * <p>The ID of the user pool where you want to list user pool clients.</p>
-   * @public
-   */
-  UserPoolId: string | undefined;
-
-  /**
-   * <p>The maximum number of app clients that you want Amazon Cognito to return in the
-   *             response.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>This API operation returns a limited number of results. The pagination token is
-   * an identifier that you can present in an additional API request with the same parameters. When
-   * you include the pagination token, Amazon Cognito returns the next set of items after the current list.
-   * Subsequent requests return a new pagination token. By use of this token, you can paginate
-   * through the full list of items.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * <p>A short description of a user pool app client.</p>
- * @public
- */
-export interface UserPoolClientDescription {
-  /**
-   * <p>The app client ID.</p>
-   * @public
-   */
-  ClientId?: string | undefined;
-
-  /**
-   * <p>The ID of the user pool that's associated with the app client.</p>
-   * @public
-   */
-  UserPoolId?: string | undefined;
-
-  /**
-   * <p>The app client name.</p>
-   * @public
-   */
-  ClientName?: string | undefined;
-}
-
-/**
- * <p>Represents the response from the server that lists user pool clients.</p>
- * @public
- */
-export interface ListUserPoolClientsResponse {
-  /**
-   * <p>An array of app clients and their details. Includes app client ID and name.</p>
-   * @public
-   */
-  UserPoolClients?: UserPoolClientDescription[] | undefined;
-
-  /**
-   * <p>The identifier that Amazon Cognito returned with the previous request to this operation. When
-   * you include a pagination token in your request, Amazon Cognito returns the next set of items in
-   * the list. By use of this token, you can paginate through the full list of items.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * <p>The request to list client secrets for a user pool app client.</p>
- * @public
- */
-export interface ListUserPoolClientSecretsRequest {
-  /**
-   * <p>The ID of the user pool that contains the app client.</p>
-   * @public
-   */
-  UserPoolId: string | undefined;
-
-  /**
-   * <p>The ID of the app client whose secrets you want to list.</p>
-   * @public
-   */
-  ClientId: string | undefined;
-
-  /**
-   * <p>This API operation returns a limited number of results. The pagination token is
-   * an identifier that you can present in an additional API request with the same parameters. When
-   * you include the pagination token, Amazon Cognito returns the next set of items after the current list.
-   * Subsequent requests return a new pagination token. By use of this token, you can paginate
-   * through the full list of items.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * <p>The response containing the list of client secret metadata. This response does not include a NextToken field as all secrets are returned in a single response.</p>
- * @public
- */
-export interface ListUserPoolClientSecretsResponse {
-  /**
-   * <p>A list of client secret descriptors containing the identifier and creation date for each secret. For security reasons, the response never reveals the actual secret value in ClientSecretValue.</p>
-   * @public
-   */
-  ClientSecrets?: ClientSecretDescriptorType[] | undefined;
-
-  /**
-   * <p>The identifier that Amazon Cognito returned with the previous request to this operation. When
-   * you include a pagination token in your request, Amazon Cognito returns the next set of items in
-   * the list. By use of this token, you can paginate through the full list of items.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListUserPoolReplicasRequest {
-  /**
-   * <p>The ID of the user pool for which to list replicas.</p>
-   * @public
-   */
-  UserPoolId: string | undefined;
-
-  /**
-   * <p>A pagination token for retrieving the next page of results. If this parameter is
-   *             omitted, the operation returns the first page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListUserPoolReplicasResponse {
-  /**
-   * <p>A list of user pool replicas, including information about their status, role, and
-   *             Region.</p>
-   * @public
-   */
-  UserPoolReplicas?: UserPoolReplicaType[] | undefined;
-
-  /**
-   * <p>A pagination token for retrieving the next page of results. If this value is null,
-   *             there are no more results to retrieve.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * <p>Represents the request to list user pools.</p>
- * @public
- */
-export interface ListUserPoolsRequest {
-  /**
-   * <p>This API operation returns a limited number of results. The pagination token is
-   * an identifier that you can present in an additional API request with the same parameters. When
-   * you include the pagination token, Amazon Cognito returns the next set of items after the current list.
-   * Subsequent requests return a new pagination token. By use of this token, you can paginate
-   * through the full list of items.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of user pools that you want Amazon Cognito to return in the response.</p>
-   * @public
-   */
-  MaxResults: number | undefined;
-}
-
-/**
- * <p>A short description of a user pool.</p>
- * @public
- */
-export interface UserPoolDescriptionType {
-  /**
-   * <p>The user pool ID.</p>
-   * @public
-   */
-  Id?: string | undefined;
-
-  /**
-   * <p>The user pool name.</p>
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * <p>A collection of user pool Lambda triggers. Amazon Cognito invokes triggers at several possible
-   *             stages of user pool operations. Triggers can modify the outcome of the operations that
-   *             invoked them.</p>
-   * @public
-   */
-  LambdaConfig?: LambdaConfigType | undefined;
-
-  /**
-   * <p>The user pool status.</p>
-   *
-   * @deprecated This property is no longer available.
-   * @public
-   */
-  Status?: StatusType | undefined;
-
-  /**
-   * <p>The date and time when the item was modified. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a
-   * human-readable format like ISO 8601 or a Java <code>Date</code> object.</p>
-   * @public
-   */
-  LastModifiedDate?: Date | undefined;
-
-  /**
-   * <p>The date and time when the item was created. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a
-   * human-readable format like ISO 8601 or a Java <code>Date</code> object.</p>
-   * @public
-   */
-  CreationDate?: Date | undefined;
-
-  /**
-   * <p>A list of Amazon Web Services Regions where replicas of this user pool exist.</p>
-   * @public
-   */
-  ReplicaRegions?: string[] | undefined;
-}
-
-/**
- * <p>Represents the response to list user pools.</p>
- * @public
- */
-export interface ListUserPoolsResponse {
-  /**
-   * <p>An array of user pools and their configuration details.</p>
-   * @public
-   */
-  UserPools?: UserPoolDescriptionType[] | undefined;
-
-  /**
-   * <p>The identifier that Amazon Cognito returned with the previous request to this operation. When
-   * you include a pagination token in your request, Amazon Cognito returns the next set of items in
-   * the list. By use of this token, you can paginate through the full list of items.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * <p>Represents the request to list users.</p>
- * @public
- */
-export interface ListUsersRequest {
-  /**
-   * <p>The ID of the user pool where you want to display or search for users.</p>
-   * @public
-   */
-  UserPoolId: string | undefined;
-
-  /**
-   * <p>A JSON array of user attribute names, for example <code>given_name</code>, that you
-   *             want Amazon Cognito to include in the response for each user. When you don't provide an
-   *                 <code>AttributesToGet</code> parameter, Amazon Cognito returns all attributes for each
-   *             user.</p>
-   *          <p>Use <code>AttributesToGet</code> with required attributes in your user pool, or in
-   *             conjunction with <code>Filter</code>. Amazon Cognito returns an error if not all users in the
-   *             results have set a value for the attribute you request. Attributes that you can't
-   *             filter on, including custom attributes, must have a value set in every user profile
-   *             before an <code>AttributesToGet</code> parameter returns results.</p>
-   * @public
-   */
-  AttributesToGet?: string[] | undefined;
-
-  /**
-   * <p>The maximum number of users that you want Amazon Cognito to return in the response. In some SDK
-   *             contexts, this operation might return fewer items than you specify in the
-   *                 <code>Limit</code> parameter without having reached the end of the full list. If the
-   *             response contains a <code>PaginationToken</code>, then there are more results.</p>
-   * @public
-   */
-  Limit?: number | undefined;
-
-  /**
-   * <p>This API operation returns a limited number of results. The pagination token is
-   * an identifier that you can present in an additional API request with the same parameters. When
-   * you include the pagination token, Amazon Cognito returns the next set of items after the current list.
-   * Subsequent requests return a new pagination token. By use of this token, you can paginate
-   * through the full list of items.</p>
-   * @public
-   */
-  PaginationToken?: string | undefined;
-
-  /**
-   * <p>A filter string of the form <code>"AttributeName Filter-Type "AttributeValue"</code>.
-   *             Quotation marks within the filter string must be escaped using the backslash
-   *                 (<code>\</code>) character. For example, <code>"family_name =
-   *             \"Reddy\""</code>.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <i>AttributeName</i>: The name of the attribute to search for.
-   *                     You can only search for one attribute at a time.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <i>Filter-Type</i>: For an exact match, use <code>=</code>, for
-   *                     example, "<code>given_name = \"Jon\"</code>". For a prefix ("starts with")
-   *                     match, use <code>^=</code>, for example, "<code>given_name ^= \"Jon\"</code>".
-   *                 </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <i>AttributeValue</i>: The attribute value that must be matched
-   *                     for each user.</p>
-   *             </li>
-   *          </ul>
-   *          <p>If the filter string is empty, <code>ListUsers</code> returns all users in the user
-   *             pool.</p>
-   *          <p>You can only search for the following standard attributes:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>username</code> (case-sensitive)</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>email</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>phone_number</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>name</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>given_name</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>family_name</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>preferred_username</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>cognito:user_status</code> (called <b>Status</b> in the Console) (case-insensitive)</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>status (called <b>Enabled</b> in the Console)
-   *                         (case-sensitive)</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>sub</code>
-   *                </p>
-   *             </li>
-   *          </ul>
-   *          <p>Custom attributes aren't searchable.</p>
-   *          <note>
-   *             <p>You can also list users with a client-side filter. The server-side filter matches
-   *                 no more than one attribute. For an advanced search, use a client-side filter with
-   *                 the <code>--query</code> parameter of the <code>list-users</code> action in the
-   *                 CLI. When you use a client-side filter, ListUsers returns a paginated list of zero
-   *                 or more users. You can receive multiple pages in a row with zero results. Repeat the
-   *                 query with each pagination token that is returned until you receive a null
-   *                 pagination token value, and then review the combined result. </p>
-   *             <p>For more information about server-side and client-side filtering, see <a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html">FilteringCLI output</a> in the <a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html">Command Line Interface
-   *                     User Guide</a>. </p>
-   *          </note>
-   *          <p>For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/how-to-manage-user-accounts.html#cognito-user-pools-searching-for-users-using-listusers-api">Searching for Users Using the ListUsers API</a> and <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/how-to-manage-user-accounts.html#cognito-user-pools-searching-for-users-listusers-api-examples">Examples of Using the ListUsers API</a> in the <i>Amazon Cognito Developer
-   *                 Guide</i>.</p>
-   * @public
-   */
-  Filter?: string | undefined;
-}
-
-/**
- * <p>The response from the request to list users.</p>
- * @public
- */
-export interface ListUsersResponse {
-  /**
-   * <p>An array of user pool users who match your query, and their attributes. Between
-   *             different requests, you might observe variations in the sequence that users in this
-   *             response object are sorted into. The sort order of users isn't guaranteed to follow a
-   *             single pattern, but the paginated list from a single chain of requests won't return
-   *             duplicates.</p>
-   * @public
-   */
-  Users?: UserType[] | undefined;
-
-  /**
-   * <p>The identifier that Amazon Cognito returned with the previous request to this operation. When
-   * you include a pagination token in your request, Amazon Cognito returns the next set of items in
-   * the list. By use of this token, you can paginate through the full list of items.</p>
-   * @public
-   */
-  PaginationToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListUsersInGroupRequest {
-  /**
-   * <p>The ID of the user pool where you want to view the membership of the requested
-   *             group.</p>
-   * @public
-   */
-  UserPoolId: string | undefined;
-
-  /**
-   * <p>The name of the group that you want to query for user membership.</p>
-   * @public
-   */
-  GroupName: string | undefined;
-
-  /**
-   * <p>The maximum number of groups that you want Amazon Cognito to return in the response. In some
-   *             SDK contexts, this operation might return fewer items than you specify in the
-   *                 <code>Limit</code> parameter without having reached the end of the full list. If the
-   *             response contains a <code>PaginationToken</code>, then there are more results.</p>
-   * @public
-   */
-  Limit?: number | undefined;
-
-  /**
-   * <p>This API operation returns a limited number of results. The pagination token is
-   * an identifier that you can present in an additional API request with the same parameters. When
-   * you include the pagination token, Amazon Cognito returns the next set of items after the current list.
-   * Subsequent requests return a new pagination token. By use of this token, you can paginate
-   * through the full list of items.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListUsersInGroupResponse {
-  /**
-   * <p>An array of users who are members in the group, and their attributes.</p>
-   * @public
-   */
-  Users?: UserType[] | undefined;
-
-  /**
-   * <p>The identifier that Amazon Cognito returned with the previous request to this operation. When
-   * you include a pagination token in your request, Amazon Cognito returns the next set of items in
-   * the list. By use of this token, you can paginate through the full list of items.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListWebAuthnCredentialsRequest {
-  /**
-   * <p>A valid access token that Amazon Cognito issued to the currently signed-in user. Must include a scope claim for
-   * <code>aws.cognito.signin.user.admin</code>.</p>
-   * @public
-   */
-  AccessToken: string | undefined;
-
-  /**
-   * <p>This API operation returns a limited number of results. The pagination token is
-   * an identifier that you can present in an additional API request with the same parameters. When
-   * you include the pagination token, Amazon Cognito returns the next set of items after the current list.
-   * Subsequent requests return a new pagination token. By use of this token, you can paginate
-   * through the full list of items.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of the user's passkey credentials that you want to
-   *             return.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-}
-
-/**
- * <p>The details of a passkey, or webauthN, biometric or security-key authentication factor
- *             for a user.</p>
- * @public
- */
-export interface WebAuthnCredentialDescription {
-  /**
-   * <p>The unique identifier of the passkey credential.</p>
-   * @public
-   */
-  CredentialId: string | undefined;
-
-  /**
-   * <p>An automatically-generated friendly name for the passkey credential.</p>
-   * @public
-   */
-  FriendlyCredentialName: string | undefined;
-
-  /**
-   * <p>The relying-party ID of the provider for the passkey credential.</p>
-   * @public
-   */
-  RelyingPartyId: string | undefined;
-
-  /**
-   * <p>The general category of the passkey authenticator. Can be a platform, or on-device
-   *             authenticator like a built-in fingerprint scanner, or a cross-platform device that's not
-   *             attached to the device like a Bluetooth security key.</p>
-   * @public
-   */
-  AuthenticatorAttachment?: string | undefined;
-
-  /**
-   * <p>Information about the transport methods of the passkey credential, for example USB or
-   *             Bluetooth Low Energy.</p>
-   * @public
-   */
-  AuthenticatorTransports: string[] | undefined;
-
-  /**
-   * <p>The date and time when the item was created. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a
-   * human-readable format like ISO 8601 or a Java <code>Date</code> object.</p>
-   * @public
-   */
-  CreatedAt: Date | undefined;
-}
-
-/**
- * @public
- */
-export interface ListWebAuthnCredentialsResponse {
-  /**
-   * <p>A list of registered passkeys for a user.</p>
-   * @public
-   */
-  Credentials: WebAuthnCredentialDescription[] | undefined;
-
-  /**
-   * <p>The identifier that Amazon Cognito returned with the previous request to this operation. When
-   * you include a pagination token in your request, Amazon Cognito returns the next set of items in
-   * the list. By use of this token, you can paginate through the full list of items.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * <p>Represents the request to resend the confirmation code.</p>
- * @public
- */
-export interface ResendConfirmationCodeRequest {
-  /**
-   * <p>The ID of the user pool app client where the user signed up.</p>
-   * @public
-   */
-  ClientId: string | undefined;
-
-  /**
-   * <p>A keyed-hash message authentication code (HMAC) calculated using the secret key of a
-   *             user pool client and username plus the client ID in the message. For more information
-   *             about <code>SecretHash</code>, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/signing-up-users-in-your-app.html#cognito-user-pools-computing-secret-hash">Computing secret hash values</a>.</p>
-   * @public
-   */
-  SecretHash?: string | undefined;
-
-  /**
-   * <p>Contextual data about your user session like the device fingerprint, IP address, or location. Amazon Cognito threat
-   * protection evaluates the risk of an authentication event based on the context that your app generates and passes to Amazon Cognito
-   * when it makes API requests.</p>
-   *          <p>For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-viewing-threat-protection-app.html">Collecting data for threat protection in
-   * applications</a>.</p>
-   * @public
-   */
-  UserContextData?: UserContextDataType | undefined;
-
-  /**
-   * <p>The name of the user that you want to query or modify. The value of this parameter
-   *             is typically your user's username, but it can be any of their alias attributes. If
-   *                 <code>username</code> isn't an alias attribute in your user pool, this value
-   *             must be the <code>sub</code> of a local user or the username of a user from a
-   *             third-party IdP.</p>
-   * @public
-   */
-  Username: string | undefined;
-
-  /**
-   * <p>Information that supports analytics outcomes with Amazon Pinpoint, including the
-   * user's endpoint ID. The endpoint ID is a destination for Amazon Pinpoint push notifications, for example a device identifier,
-   * email address, or phone number.</p>
-   * @public
-   */
-  AnalyticsMetadata?: AnalyticsMetadataType | undefined;
-
-  /**
-   * <p>A map of custom key-value pairs that you can provide as input for any custom workflows
-   *             that this action triggers. You create custom workflows by assigning Lambda functions
-   *             to user pool triggers.</p>
-   *          <p>When Amazon Cognito invokes any of these functions, it passes a JSON payload, which the
-   *             function receives as input. This payload contains a <code>clientMetadata</code>
-   *             attribute that provides the data that you assigned to the ClientMetadata parameter in
-   *             your request. In your function code, you can process the <code>clientMetadata</code>
-   *             value to enhance your workflow for your specific needs.</p>
-   *          <p>To review the Lambda trigger types that Amazon Cognito invokes at runtime with API requests, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html#lambda-triggers-by-event">
-   * Connecting API actions to Lambda triggers</a> in the <i>Amazon Cognito Developer Guide</i>.</p>
-   *          <note>
-   *             <p>When you use the <code>ClientMetadata</code> parameter, note that Amazon Cognito won't do the
-   *                 following:</p>
-   *             <ul>
-   *                <li>
-   *                   <p>Store the <code>ClientMetadata</code> value. This data is available only
-   *                         to Lambda triggers that are assigned to a user pool to support custom
-   *                         workflows. If your user pool configuration doesn't include triggers, the
-   *                         <code>ClientMetadata</code> parameter serves no purpose.</p>
-   *                </li>
-   *                <li>
-   *                   <p>Validate the <code>ClientMetadata</code> value.</p>
-   *                </li>
-   *                <li>
-   *                   <p>Encrypt the <code>ClientMetadata</code> value. Don't send sensitive
-   *                         information in this parameter.</p>
-   *                </li>
-   *             </ul>
-   *          </note>
-   * @public
-   */
-  ClientMetadata?: Record<string, string> | undefined;
-}
-
-/**
- * <p>The response from the server when Amazon Cognito makes the request to resend a confirmation
- *             code.</p>
- * @public
- */
-export interface ResendConfirmationCodeResponse {
-  /**
-   * <p>Information about the phone number or email address that Amazon Cognito sent the confirmation
-   *             code to.</p>
-   * @public
-   */
-  CodeDeliveryDetails?: CodeDeliveryDetailsType | undefined;
-}
-
-/**
- * <p>The request to respond to an authentication challenge.</p>
- * @public
- */
-export interface RespondToAuthChallengeRequest {
-  /**
-   * <p>The ID of the app client where the user is signing in.</p>
-   * @public
-   */
-  ClientId: string | undefined;
-
-  /**
-   * <p>The name of the challenge that you are responding to.</p>
-   *          <note>
-   *             <p>You can't respond to an <code>ADMIN_NO_SRP_AUTH</code> challenge with this
-   *                 operation.</p>
-   *          </note>
-   *          <p>Possible challenges include the following:</p>
-   *          <note>
-   *             <p>All of the following challenges require <code>USERNAME</code> and, when the app
-   *                 client has a client secret, <code>SECRET_HASH</code> in the parameters. Include a
-   *                 <code>DEVICE_KEY</code> for device authentication.</p>
-   *          </note>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>WEB_AUTHN</code>: Respond to the challenge with the results of a
-   *                     successful authentication with a WebAuthn authenticator, or passkey, as
-   *                     <code>CREDENTIAL</code>. Examples of WebAuthn authenticators include
-   *                     biometric devices and security keys.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>PASSWORD</code>: Respond with the user's password as <code>PASSWORD</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>PASSWORD_SRP</code>: Respond with the initial SRP secret as <code>SRP_A</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>SELECT_CHALLENGE</code>: Respond with a challenge selection as <code>ANSWER</code>.
-   *                 It must be one of the challenge types in the <code>AvailableChallenges</code> response
-   *                 parameter. Add the parameters of the selected challenge, for example <code>USERNAME</code>
-   *                 and <code>SMS_OTP</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>SMS_MFA</code>: Respond with the code that your user pool delivered in an SMS
-   *                     message, as <code>SMS_MFA_CODE</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>EMAIL_MFA</code>: Respond with the code that your user pool delivered in an email
-   *                     message, as <code>EMAIL_MFA_CODE</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>EMAIL_OTP</code>: Respond with the code that your user pool delivered in an email
-   *                     message, as <code>EMAIL_OTP_CODE</code> .</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>SMS_OTP</code>: Respond with the code that your user pool delivered in an SMS
-   *                     message, as <code>SMS_OTP_CODE</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>PASSWORD_VERIFIER</code>: Respond with the second stage of SRP secrets as
-   *                         <code>PASSWORD_CLAIM_SIGNATURE</code>, <code>PASSWORD_CLAIM_SECRET_BLOCK</code>,
-   *                         and <code>TIMESTAMP</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>CUSTOM_CHALLENGE</code>: This is returned if your custom authentication
-   *                     flow determines that the user should pass another challenge before tokens are
-   *                     issued. The parameters of the challenge are determined by your Lambda function
-   *                     and issued in the <code>ChallengeParameters</code> of a challenge response.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>DEVICE_SRP_AUTH</code>: Respond with the initial parameters of device SRP
-   *                 authentication. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html#user-pools-remembered-devices-signing-in-with-a-device">Signing in with a device</a>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>DEVICE_PASSWORD_VERIFIER</code>: Respond with
-   *                         <code>PASSWORD_CLAIM_SIGNATURE</code>,
-   *                         <code>PASSWORD_CLAIM_SECRET_BLOCK</code>, and <code>TIMESTAMP</code> after
-   *                     client-side SRP calculations. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html#user-pools-remembered-devices-signing-in-with-a-device">Signing in with a device</a>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>NEW_PASSWORD_REQUIRED</code>: For users who are required to change their
-   *                     passwords after successful first login. Respond to this challenge with
-   *                     <code>NEW_PASSWORD</code> and any required attributes that Amazon Cognito returned in
-   *                     the <code>requiredAttributes</code> parameter. You can also set values for
-   *                     attributes that aren't required by your user pool and that your app client
-   *                     can write.</p>
-   *                <p>Amazon Cognito only returns this challenge for users who have temporary passwords.
-   *                     When you create passwordless users, you must provide values for all required
-   *                     attributes.</p>
-   *                <note>
-   *                   <p>In a <code>NEW_PASSWORD_REQUIRED</code> challenge response, you can't modify a required attribute that already has a value.
-   * In <code>AdminRespondToAuthChallenge</code> or <code>RespondToAuthChallenge</code>, set a value for any keys that Amazon Cognito returned in the
-   * <code>requiredAttributes</code> parameter, then use the <code>AdminUpdateUserAttributes</code> or <code>UpdateUserAttributes</code> API
-   * operation to modify the value of any additional attributes.</p>
-   *                </note>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>MFA_SETUP</code>: For users who are required to setup an MFA factor
-   *                     before they can sign in. The MFA types activated for the user pool will be
-   *                     listed in the challenge parameters <code>MFAS_CAN_SETUP</code> value. </p>
-   *                <p>To set up time-based one-time password (TOTP) MFA, use the session returned
-   *                     in this challenge from <code>InitiateAuth</code> or <code>AdminInitiateAuth</code>
-   *                     as an input to <code>AssociateSoftwareToken</code>. Then, use the session returned
-   *                     by <code>VerifySoftwareToken</code> as an input to
-   *                     <code>RespondToAuthChallenge</code> or <code>AdminRespondToAuthChallenge</code>
-   *                 with challenge name <code>MFA_SETUP</code> to complete sign-in.
-   *                 </p>
-   *                <p>To set up SMS or email MFA, collect a <code>phone_number</code> or
-   *                     <code>email</code> attribute for the user. Then restart the authentication
-   *                     flow with an <code>InitiateAuth</code> or <code>AdminInitiateAuth</code> request.
-   *                 </p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  ChallengeName: ChallengeNameType | undefined;
-
-  /**
-   * <p>The session identifier that maintains the state of authentication requests and
-   *             challenge responses. If an <code>AdminInitiateAuth</code> or
-   *                 <code>AdminRespondToAuthChallenge</code> API request results in a determination that
-   *             your application must pass another challenge, Amazon Cognito returns a session with other
-   *             challenge parameters. Send this session identifier, unmodified, to the next
-   *                 <code>AdminRespondToAuthChallenge</code> request.</p>
-   * @public
-   */
-  Session?: string | undefined;
-
-  /**
-   * <p>The responses to the challenge that you received in the previous request. Each
-   *     challenge has its own required response parameters. The following examples are partial
-   *     JSON request bodies that highlight challenge-response parameters.</p>
-   *          <important>
-   *             <p>You must provide a SECRET_HASH parameter in all challenge responses to an app
-   *         client that has a client secret. Include a <code>DEVICE_KEY</code> for device
-   *         authentication.</p>
-   *          </important>
-   *          <dl>
-   *             <dt>SELECT_CHALLENGE</dt>
-   *             <dd>
-   *                <p>
-   *                   <code>"ChallengeName": "SELECT_CHALLENGE", "ChallengeResponses": \{
-   *             "USERNAME": "[username]",
-   *             "ANSWER": "[Challenge name]"\}</code>
-   *                </p>
-   *                <p>Available challenges are <code>PASSWORD</code>, <code>PASSWORD_SRP</code>,
-   *             <code>EMAIL_OTP</code>, <code>SMS_OTP</code>, and <code>WEB_AUTHN</code>.</p>
-   *                <p>Complete authentication in the <code>SELECT_CHALLENGE</code> response for
-   *             <code>PASSWORD</code>, <code>PASSWORD_SRP</code>, and <code>WEB_AUTHN</code>:</p>
-   *                <ul>
-   *                   <li>
-   *                      <p>
-   *                         <code>"ChallengeName": "SELECT_CHALLENGE", "ChallengeResponses": \{
-   *                   "ANSWER": "WEB_AUTHN",
-   *                   "USERNAME": "[username]",
-   *                   "CREDENTIAL": "[AuthenticationResponseJSON]"\}</code>
-   *                      </p>
-   *                      <p>See <a href="https://www.w3.org/TR/WebAuthn-3/#dictdef-authenticationresponsejson">
-   *                   AuthenticationResponseJSON</a>.</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <code>"ChallengeName": "SELECT_CHALLENGE", "ChallengeResponses": \{
-   *                   "ANSWER": "PASSWORD",
-   *                   "USERNAME": "[username]",
-   *                   "PASSWORD": "[password]"\}</code>
-   *                      </p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <code>"ChallengeName": "SELECT_CHALLENGE", "ChallengeResponses": \{
-   *                   "ANSWER": "PASSWORD_SRP",
-   *                   "USERNAME": "[username]",
-   *                   "SRP_A": "[SRP_A]"\}</code>
-   *                      </p>
-   *                   </li>
-   *                </ul>
-   *                <p>For <code>SMS_OTP</code> and <code>EMAIL_OTP</code>, respond with the
-   *             username and answer. Your user pool will send a code for the user to submit in
-   *             the next challenge response.</p>
-   *                <ul>
-   *                   <li>
-   *                      <p>
-   *                         <code>"ChallengeName": "SELECT_CHALLENGE", "ChallengeResponses": \{
-   *                   "ANSWER": "SMS_OTP",
-   *                   "USERNAME": "[username]"\}</code>
-   *                      </p>
-   *                   </li>
-   *                   <li>
-   *                      <p>
-   *                         <code>"ChallengeName": "SELECT_CHALLENGE", "ChallengeResponses": \{
-   *                   "ANSWER": "EMAIL_OTP",
-   *                   "USERNAME": "[username]"\}</code>
-   *                      </p>
-   *                   </li>
-   *                </ul>
-   *             </dd>
-   *             <dt>WEB_AUTHN</dt>
-   *             <dd>
-   *                <p>
-   *                   <code>"ChallengeName": "WEB_AUTHN", "ChallengeResponses": \{
-   *                   "USERNAME": "[username]",
-   *                   "CREDENTIAL": "[AuthenticationResponseJSON]"\}</code>
-   *                </p>
-   *                <p>See <a href="https://www.w3.org/TR/WebAuthn-3/#dictdef-authenticationresponsejson">
-   *                   AuthenticationResponseJSON</a>.</p>
-   *             </dd>
-   *             <dt>PASSWORD</dt>
-   *             <dd>
-   *                <p>
-   *                   <code>"ChallengeName": "PASSWORD", "ChallengeResponses": \{
-   *                   "USERNAME": "[username]",
-   *                   "PASSWORD": "[password]"\}</code>
-   *                </p>
-   *             </dd>
-   *             <dt>PASSWORD_SRP</dt>
-   *             <dd>
-   *                <p>
-   *                   <code>"ChallengeName": "PASSWORD_SRP", "ChallengeResponses": \{
-   *                   "USERNAME": "[username]",
-   *                   "SRP_A": "[SRP_A]"\}</code>
-   *                </p>
-   *             </dd>
-   *             <dt>SMS_OTP</dt>
-   *             <dd>
-   *                <p>
-   *                   <code>"ChallengeName": "SMS_OTP", "ChallengeResponses":
-   *             \{"SMS_OTP_CODE": "[code]", "USERNAME": "[username]"\}</code>
-   *                </p>
-   *             </dd>
-   *             <dt>EMAIL_OTP</dt>
-   *             <dd>
-   *                <p>
-   *                   <code>"ChallengeName": "EMAIL_OTP", "ChallengeResponses": \{"EMAIL_OTP_CODE":
-   *                     "[code]", "USERNAME": "[username]"\}</code>
-   *                </p>
-   *             </dd>
-   *             <dt>SMS_MFA</dt>
-   *             <dd>
-   *                <p>
-   *                   <code>"ChallengeName": "SMS_MFA", "ChallengeResponses": \{"SMS_MFA_CODE":
-   *                     "[code]", "USERNAME": "[username]"\}</code>
-   *                </p>
-   *             </dd>
-   *             <dt>PASSWORD_VERIFIER</dt>
-   *             <dd>
-   *                <p>This challenge response is part of the SRP flow. Amazon Cognito requires
-   *             that your application respond to this challenge within a few seconds. When
-   *             the response time exceeds this period, your user pool returns a
-   *             <code>NotAuthorizedException</code> error.</p>
-   *                <p>
-   *                   <code>"ChallengeName": "PASSWORD_VERIFIER", "ChallengeResponses":
-   *                     \{"PASSWORD_CLAIM_SIGNATURE": "[claim_signature]",
-   *                     "PASSWORD_CLAIM_SECRET_BLOCK": "[secret_block]", "TIMESTAMP":
-   *                     [timestamp], "USERNAME": "[username]"\}</code>
-   *                </p>
-   *             </dd>
-   *             <dt>CUSTOM_CHALLENGE</dt>
-   *             <dd>
-   *                <p>
-   *                   <code>"ChallengeName": "CUSTOM_CHALLENGE", "ChallengeResponses":
-   *                     \{"USERNAME": "[username]", "ANSWER": "[challenge_answer]"\}</code>
-   *                </p>
-   *             </dd>
-   *             <dt>NEW_PASSWORD_REQUIRED</dt>
-   *             <dd>
-   *                <p>
-   *                   <code>"ChallengeName": "NEW_PASSWORD_REQUIRED", "ChallengeResponses":
-   *                     \{"NEW_PASSWORD": "[new_password]", "USERNAME":
-   *                 "[username]"\}</code>
-   *                </p>
-   *                <p>To set any required attributes that <code>InitiateAuth</code> returned in
-   *                 an <code>requiredAttributes</code> parameter, add
-   *                     <code>"userAttributes.[attribute_name]": "[attribute_value]"</code>.
-   *                 This parameter can also set values for writable attributes that aren't
-   *                 required by your user pool.</p>
-   *                <note>
-   *                   <p>In a <code>NEW_PASSWORD_REQUIRED</code> challenge response, you can't modify a required attribute that already has a value.
-   * In <code>AdminRespondToAuthChallenge</code> or <code>RespondToAuthChallenge</code>, set a value for any keys that Amazon Cognito returned in the
-   * <code>requiredAttributes</code> parameter, then use the <code>AdminUpdateUserAttributes</code> or <code>UpdateUserAttributes</code> API
-   * operation to modify the value of any additional attributes.</p>
-   *                </note>
-   *             </dd>
-   *             <dt>SOFTWARE_TOKEN_MFA</dt>
-   *             <dd>
-   *                <p>
-   *                   <code>"ChallengeName": "SOFTWARE_TOKEN_MFA", "ChallengeResponses":
-   *                     \{"USERNAME": "[username]", "SOFTWARE_TOKEN_MFA_CODE":
-   *                     [authenticator_code]\}</code>
-   *                </p>
-   *             </dd>
-   *             <dt>DEVICE_SRP_AUTH</dt>
-   *             <dd>
-   *                <p>
-   *                   <code>"ChallengeName": "DEVICE_SRP_AUTH", "ChallengeResponses": \{"USERNAME":
-   *                 "[username]", "DEVICE_KEY": "[device_key]", "SRP_A":
-   *                 "[srp_a]"\}</code>
-   *                </p>
-   *             </dd>
-   *             <dt>DEVICE_PASSWORD_VERIFIER</dt>
-   *             <dd>
-   *                <p>
-   *                   <code>"ChallengeName": "DEVICE_PASSWORD_VERIFIER", "ChallengeResponses":
-   *                 \{"DEVICE_KEY": "[device_key]", "PASSWORD_CLAIM_SIGNATURE":
-   *                 "[claim_signature]", "PASSWORD_CLAIM_SECRET_BLOCK": "[secret_block]",
-   *                 "TIMESTAMP": [timestamp], "USERNAME": "[username]"\}</code>
-   *                </p>
-   *             </dd>
-   *             <dt>MFA_SETUP</dt>
-   *             <dd>
-   *                <p>
-   *                   <code>"ChallengeName": "MFA_SETUP", "ChallengeResponses": \{"USERNAME":
-   *                 "[username]"\}, "SESSION": "[Session ID from
-   *                 VerifySoftwareToken]"</code>
-   *                </p>
-   *             </dd>
-   *             <dt>SELECT_MFA_TYPE</dt>
-   *             <dd>
-   *                <p>
-   *                   <code>"ChallengeName": "SELECT_MFA_TYPE", "ChallengeResponses": \{"USERNAME":
-   *                 "[username]", "ANSWER": "[SMS_MFA|EMAIL_MFA|SOFTWARE_TOKEN_MFA]"\}</code>
-   *                </p>
-   *             </dd>
-   *          </dl>
-   *          <p>For more information about <code>SECRET_HASH</code>, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/signing-up-users-in-your-app.html#cognito-user-pools-computing-secret-hash">Computing secret hash values</a>. For information about
-   *     <code>DEVICE_KEY</code>, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html">Working with user devices in your user pool</a>.</p>
-   * @public
-   */
-  ChallengeResponses?: Record<string, string> | undefined;
-
-  /**
-   * <p>Information that supports analytics outcomes with Amazon Pinpoint, including the
-   * user's endpoint ID. The endpoint ID is a destination for Amazon Pinpoint push notifications, for example a device identifier,
-   * email address, or phone number.</p>
-   * @public
-   */
-  AnalyticsMetadata?: AnalyticsMetadataType | undefined;
-
-  /**
-   * <p>Contextual data about your user session like the device fingerprint, IP address, or location. Amazon Cognito threat
-   * protection evaluates the risk of an authentication event based on the context that your app generates and passes to Amazon Cognito
-   * when it makes API requests.</p>
-   *          <p>For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-viewing-threat-protection-app.html">Collecting data for threat protection in
-   * applications</a>.</p>
-   * @public
-   */
-  UserContextData?: UserContextDataType | undefined;
-
-  /**
-   * <p>A map of custom key-value pairs that you can provide as input for any custom workflows
-   *             that this action triggers. You create custom workflows by assigning Lambda functions
-   *             to user pool triggers.</p>
-   *          <p>When Amazon Cognito invokes any of these functions, it passes a JSON payload, which the
-   *             function receives as input. This payload contains a <code>clientMetadata</code>
-   *             attribute that provides the data that you assigned to the ClientMetadata parameter in
-   *             your request. In your function code, you can process the <code>clientMetadata</code>
-   *             value to enhance your workflow for your specific needs.</p>
-   *          <p>To review the Lambda trigger types that Amazon Cognito invokes at runtime with API requests, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html#lambda-triggers-by-event">
-   * Connecting API actions to Lambda triggers</a> in the <i>Amazon Cognito Developer Guide</i>.</p>
-   *          <note>
-   *             <p>When you use the <code>ClientMetadata</code> parameter, note that Amazon Cognito won't do the
-   *                 following:</p>
-   *             <ul>
-   *                <li>
-   *                   <p>Store the <code>ClientMetadata</code> value. This data is available only
-   *                         to Lambda triggers that are assigned to a user pool to support custom
-   *                         workflows. If your user pool configuration doesn't include triggers, the
-   *                         <code>ClientMetadata</code> parameter serves no purpose.</p>
-   *                </li>
-   *                <li>
-   *                   <p>Validate the <code>ClientMetadata</code> value.</p>
-   *                </li>
-   *                <li>
-   *                   <p>Encrypt the <code>ClientMetadata</code> value. Don't send sensitive
-   *                         information in this parameter.</p>
-   *                </li>
-   *             </ul>
-   *          </note>
-   * @public
-   */
-  ClientMetadata?: Record<string, string> | undefined;
-}
-
-/**
- * <p>The response to respond to the authentication challenge.</p>
- * @public
- */
-export interface RespondToAuthChallengeResponse {
-  /**
-   * <p>The name of the next challenge that you must respond to.</p>
-   *          <p>Possible challenges include the following:</p>
-   *          <note>
-   *             <p>All of the following challenges require <code>USERNAME</code> and, when the app
-   *                 client has a client secret, <code>SECRET_HASH</code> in the parameters. Include a
-   *                 <code>DEVICE_KEY</code> for device authentication.</p>
-   *          </note>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>WEB_AUTHN</code>: Respond to the challenge with the results of a
-   *                     successful authentication with a WebAuthn authenticator, or passkey, as
-   *                     <code>CREDENTIAL</code>. Examples of WebAuthn authenticators include
-   *                     biometric devices and security keys.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>PASSWORD</code>: Respond with the user's password as <code>PASSWORD</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>PASSWORD_SRP</code>: Respond with the initial SRP secret as <code>SRP_A</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>SELECT_CHALLENGE</code>: Respond with a challenge selection as <code>ANSWER</code>.
-   *                 It must be one of the challenge types in the <code>AvailableChallenges</code> response
-   *                 parameter. Add the parameters of the selected challenge, for example <code>USERNAME</code>
-   *                 and <code>SMS_OTP</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>SMS_MFA</code>: Respond with the code that your user pool delivered in an SMS
-   *                     message, as <code>SMS_MFA_CODE</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>EMAIL_MFA</code>: Respond with the code that your user pool delivered in an email
-   *                     message, as <code>EMAIL_MFA_CODE</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>EMAIL_OTP</code>: Respond with the code that your user pool delivered in an email
-   *                     message, as <code>EMAIL_OTP_CODE</code> .</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>SMS_OTP</code>: Respond with the code that your user pool delivered in an SMS
-   *                     message, as <code>SMS_OTP_CODE</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>PASSWORD_VERIFIER</code>: Respond with the second stage of SRP secrets as
-   *                         <code>PASSWORD_CLAIM_SIGNATURE</code>, <code>PASSWORD_CLAIM_SECRET_BLOCK</code>,
-   *                         and <code>TIMESTAMP</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>CUSTOM_CHALLENGE</code>: This is returned if your custom authentication
-   *                     flow determines that the user should pass another challenge before tokens are
-   *                     issued. The parameters of the challenge are determined by your Lambda function
-   *                     and issued in the <code>ChallengeParameters</code> of a challenge response.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>DEVICE_SRP_AUTH</code>: Respond with the initial parameters of device SRP
-   *                 authentication. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html#user-pools-remembered-devices-signing-in-with-a-device">Signing in with a device</a>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>DEVICE_PASSWORD_VERIFIER</code>: Respond with
-   *                         <code>PASSWORD_CLAIM_SIGNATURE</code>,
-   *                         <code>PASSWORD_CLAIM_SECRET_BLOCK</code>, and <code>TIMESTAMP</code> after
-   *                     client-side SRP calculations. For more information, see <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-device-tracking.html#user-pools-remembered-devices-signing-in-with-a-device">Signing in with a device</a>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>NEW_PASSWORD_REQUIRED</code>: For users who are required to change their
-   *                     passwords after successful first login. Respond to this challenge with
-   *                     <code>NEW_PASSWORD</code> and any required attributes that Amazon Cognito returned in
-   *                     the <code>requiredAttributes</code> parameter. You can also set values for
-   *                     attributes that aren't required by your user pool and that your app client
-   *                     can write.</p>
-   *                <p>Amazon Cognito only returns this challenge for users who have temporary passwords.
-   *                     When you create passwordless users, you must provide values for all required
-   *                     attributes.</p>
-   *                <note>
-   *                   <p>In a <code>NEW_PASSWORD_REQUIRED</code> challenge response, you can't modify a required attribute that already has a value.
-   * In <code>AdminRespondToAuthChallenge</code> or <code>RespondToAuthChallenge</code>, set a value for any keys that Amazon Cognito returned in the
-   * <code>requiredAttributes</code> parameter, then use the <code>AdminUpdateUserAttributes</code> or <code>UpdateUserAttributes</code> API
-   * operation to modify the value of any additional attributes.</p>
-   *                </note>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>MFA_SETUP</code>: For users who are required to setup an MFA factor
-   *                     before they can sign in. The MFA types activated for the user pool will be
-   *                     listed in the challenge parameters <code>MFAS_CAN_SETUP</code> value. </p>
-   *                <p>To set up time-based one-time password (TOTP) MFA, use the session returned
-   *                     in this challenge from <code>InitiateAuth</code> or <code>AdminInitiateAuth</code>
-   *                     as an input to <code>AssociateSoftwareToken</code>. Then, use the session returned
-   *                     by <code>VerifySoftwareToken</code> as an input to
-   *                     <code>RespondToAuthChallenge</code> or <code>AdminRespondToAuthChallenge</code>
-   *                 with challenge name <code>MFA_SETUP</code> to complete sign-in.
-   *                 </p>
-   *                <p>To set up SMS or email MFA, collect a <code>phone_number</code> or
-   *                     <code>email</code> attribute for the user. Then restart the authentication
-   *                     flow with an <code>InitiateAuth</code> or <code>AdminInitiateAuth</code> request.
-   *                 </p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  ChallengeName?: ChallengeNameType | undefined;
-
-  /**
-   * <p>The session identifier that maintains the state of authentication requests and
-   *             challenge responses. If an <code>InitiateAuth</code> or
-   *                 <code>RespondToAuthChallenge</code> API request results in a determination that your
-   *             application must pass another challenge, Amazon Cognito returns a session with other challenge
-   *             parameters. Send this session identifier, unmodified, to the next
-   *                 <code>RespondToAuthChallenge</code> request.</p>
-   * @public
-   */
-  Session?: string | undefined;
-
-  /**
-   * <p>The parameters that define your response to the next challenge.</p>
-   * @public
-   */
-  ChallengeParameters?: Record<string, string> | undefined;
-
-  /**
-   * <p>The outcome of a successful authentication process. After your application has passed
-   *             all challenges, Amazon Cognito returns an <code>AuthenticationResult</code> with the JSON web
-   *             tokens (JWTs) that indicate successful sign-in.</p>
-   * @public
-   */
-  AuthenticationResult?: AuthenticationResultType | undefined;
-
-  /**
-   * <p>This response parameter lists the available authentication challenges that users can
-   *             select from in <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flows-selection-sdk.html#authentication-flows-selection-choice">choice-based authentication</a>. For example, they might be
-   *             able to choose between passkey authentication, a one-time password from an SMS message,
-   *             and a traditional password.</p>
-   * @public
-   */
-  AvailableChallenges?: ChallengeNameType[] | undefined;
-}
-
-/**
- * @public
- */
-export interface RevokeTokenRequest {
-  /**
-   * <p>The refresh token that you want to revoke.</p>
-   * @public
-   */
-  Token: string | undefined;
-
-  /**
-   * <p>The ID of the app client where the token that you want to revoke was issued.</p>
-   * @public
-   */
-  ClientId: string | undefined;
-
-  /**
-   * <p>The client secret of the requested app client, if the client has a secret.</p>
-   * @public
-   */
-  ClientSecret?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface RevokeTokenResponse {}
-
-/**
- * @public
- */
-export interface SetLogDeliveryConfigurationRequest {
-  /**
-   * <p>The ID of the user pool where you want to configure logging.</p>
-   * @public
-   */
-  UserPoolId: string | undefined;
-
-  /**
-   * <p>A collection of the logging configurations for a user pool.</p>
-   * @public
-   */
-  LogConfigurations: LogConfigurationType[] | undefined;
-}
-
-/**
- * @public
- */
-export interface SetLogDeliveryConfigurationResponse {
-  /**
-   * <p>The logging configuration that you applied to the requested user pool.</p>
-   * @public
-   */
-  LogDeliveryConfiguration?: LogDeliveryConfigurationType | undefined;
-}
-
-/**
- * @public
- */
-export interface SetRiskConfigurationRequest {
-  /**
-   * <p>The ID of the user pool where you want to set a risk configuration. If you include
-   *                 <code>UserPoolId</code> in your request, don't include <code>ClientId</code>.
-   *             When the client ID is null, the same risk configuration is applied to all the clients in
-   *             the userPool. When you include both <code>ClientId</code> and <code>UserPoolId</code>,
-   *             Amazon Cognito maps the configuration to the app client only.</p>
-   * @public
-   */
-  UserPoolId: string | undefined;
-
-  /**
-   * <p>The ID of the app client where you want to set a risk configuration. If
-   *                 <code>ClientId</code> is null, then the risk configuration is mapped to
-   *                 <code>UserPoolId</code>. When the client ID is null, the same risk configuration is
-   *             applied to all the clients in the userPool.</p>
-   *          <p>When you include a <code>ClientId</code> parameter, Amazon Cognito maps the configuration to
-   *             the app client. When you include both <code>ClientId</code> and <code>UserPoolId</code>,
-   *             Amazon Cognito maps the configuration to the app client only.</p>
-   * @public
-   */
-  ClientId?: string | undefined;
-
-  /**
-   * <p>The configuration of automated reactions to detected compromised credentials. Includes
-   *             settings for blocking future sign-in requests and for the types of password-submission
-   *             events you want to monitor.</p>
-   * @public
-   */
-  CompromisedCredentialsRiskConfiguration?: CompromisedCredentialsRiskConfigurationType | undefined;
-
-  /**
-   * <p>The settings for automated responses and notification templates for adaptive
-   *             authentication with threat protection.</p>
-   * @public
-   */
-  AccountTakeoverRiskConfiguration?: AccountTakeoverRiskConfigurationType | undefined;
-
-  /**
-   * <p>A set of IP-address overrides to threat protection. You can set up IP-address
-   *             always-block and always-allow lists.</p>
-   * @public
-   */
-  RiskExceptionConfiguration?: RiskExceptionConfigurationType | undefined;
-}
-
-/**
- * @public
- */
-export interface SetRiskConfigurationResponse {
-  /**
-   * <p>The API response that contains the risk configuration that you set and the timestamp
-   *             of the most recent change.</p>
-   * @public
-   */
-  RiskConfiguration: RiskConfigurationType | undefined;
-}
-
-/**
- * @public
- */
-export interface SetUICustomizationRequest {
-  /**
-   * <p>The ID of the user pool where you want to apply branding to the classic hosted
-   *             UI.</p>
-   * @public
-   */
-  UserPoolId: string | undefined;
-
-  /**
-   * <p>The ID of the app client that you want to customize. To apply a default style to all
-   *             app clients not configured with client-level branding, set this parameter value to
-   *                 <code>ALL</code>.</p>
-   * @public
-   */
-  ClientId?: string | undefined;
-
-  /**
-   * <p>A plaintext CSS file that contains the custom fields that you want to apply to your
-   *             user pool or app client. To download a template, go to the Amazon Cognito console. Navigate to
-   *             your user pool <i>App clients</i> tab, select <i>Login
-   *                 pages</i>, edit <i>Hosted UI (classic) style</i>, and select
-   *             the link to <code>CSS template.css</code>.</p>
-   * @public
-   */
-  CSS?: string | undefined;
-
-  /**
-   * <p>The image that you want to set as your login in the classic hosted UI, as a
-   *             Base64-formatted binary object.</p>
-   * @public
-   */
-  ImageFile?: Uint8Array | undefined;
-}
-
-/**
- * @public
- */
-export interface SetUICustomizationResponse {
-  /**
-   * <p>Information about the hosted UI branding that you applied.</p>
-   * @public
-   */
-  UICustomization: UICustomizationType | undefined;
-}
-
-/**
- * @public
- */
-export interface SetUserMFAPreferenceRequest {
-  /**
-   * <p>User preferences for SMS message MFA. Activates or deactivates SMS MFA and sets it as
-   *             the preferred MFA method when multiple methods are available.</p>
-   * @public
-   */
-  SMSMfaSettings?: SMSMfaSettingsType | undefined;
-
-  /**
-   * <p>User preferences for time-based one-time password (TOTP) MFA. Activates or deactivates
-   *             TOTP MFA and sets it as the preferred MFA method when multiple methods are available.
-   *             Users must register a TOTP authenticator before they set this as their preferred MFA
-   *             method.</p>
-   * @public
-   */
-  SoftwareTokenMfaSettings?: SoftwareTokenMfaSettingsType | undefined;
-
-  /**
-   * <p>User preferences for email message MFA. Activates or deactivates email MFA and sets it
-   *             as the preferred MFA method when multiple methods are available.
-   *             To activate this setting, your user pool must be in the <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-essentials.html">
-   *                      Essentials tier</a> or higher.</p>
-   * @public
-   */
-  EmailMfaSettings?: EmailMfaSettingsType | undefined;
-
-  /**
-   * <p>User preferences for passkey MFA. Activates or deactivates passkey MFA for the user.
-   *             When activated, passkey authentication requires user verification, and passkey sign-in
-   *             is available when MFA is required. To activate this setting, the
-   *             <code>FactorConfiguration</code> of your user pool <code>WebAuthnConfiguration</code>
-   *             must be <code>MULTI_FACTOR_WITH_USER_VERIFICATION</code>.
-   *             To activate this setting, your user pool must be in the <a href="https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-essentials.html">
-   *                      Essentials tier</a> or higher.</p>
-   * @public
-   */
-  WebAuthnMfaSettings?: WebAuthnMfaSettingsType | undefined;
-
-  /**
-   * <p>A valid access token that Amazon Cognito issued to the currently signed-in user. Must include a scope claim for
-   * <code>aws.cognito.signin.user.admin</code>.</p>
-   * @public
-   */
-  AccessToken: string | undefined;
-}
-
-/**
- * @public
- */
-export interface SetUserMFAPreferenceResponse {}

@@ -48,6 +48,9 @@ export interface GetDomainCommandOutput extends GetDomainOutput, __MetadataBeare
  * //     identityProviderConfiguration: { // IdentityProviderConfiguration
  * //       identityCenterConfiguration: { // IdentityCenterConfiguration
  * //         identityCenterInstanceArn: "STRING_VALUE",
+ * //         crossRegionConfiguration: { // IdentityCenterCrossRegionConfiguration
+ * //           enabled: true || false, // required
+ * //         },
  * //       },
  * //     },
  * //     domainEndpointUrl: "STRING_VALUE", // required

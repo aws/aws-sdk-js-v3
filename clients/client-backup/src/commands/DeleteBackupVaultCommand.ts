@@ -48,6 +48,10 @@ export interface DeleteBackupVaultCommandOutput extends __MetadataBearer {}
  * @see {@link DeleteBackupVaultCommandOutput} for command's `response` shape.
  * @see {@link BackupClientResolvedConfig | config} for BackupClient's `config` shape.
  *
+ * @throws {@link ConflictException} (client fault)
+ *  <p>Backup can't perform the action that you requested until it finishes
+ *          performing a previous action. Try again later.</p>
+ *
  * @throws {@link InvalidParameterValueException} (client fault)
  *  <p>Indicates that something is wrong with a parameter's value. For example, the value is
  *          out of range.</p>

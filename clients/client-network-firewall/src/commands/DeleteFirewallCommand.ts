@@ -34,6 +34,7 @@ export interface DeleteFirewallCommandOutput extends DeleteFirewallResponse, __M
  *          you can remove the firewall safely.</p>
  *          <p>To delete a firewall, remove the delete protection if you need to using <a>UpdateFirewallDeleteProtection</a>,
  *          then delete the firewall by calling <a>DeleteFirewall</a>. </p>
+ *          <p>Deleting a proxy mode firewall detaches its NAT gateways. To also delete the NAT gateways that Network Firewall created for the firewall, specify <code>DeleteAssociatedNatGateways</code>. </p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -45,6 +46,8 @@ export interface DeleteFirewallCommandOutput extends DeleteFirewallResponse, __M
  * const input = { // DeleteFirewallRequest
  *   FirewallName: "STRING_VALUE",
  *   FirewallArn: "STRING_VALUE",
+ *   FirewallType: "FIREWALL" || "IGW_FIREWALL",
+ *   DeleteAssociatedNatGateways: true || false,
  * };
  * const command = new DeleteFirewallCommand(input);
  * const response = await client.send(command);
@@ -87,9 +90,18 @@ export interface DeleteFirewallCommandOutput extends DeleteFirewallResponse, __M
  * //       },
  * //     ],
  * //     AvailabilityZoneChangeProtection: true || false,
- * //     NatGatewayMappings: [ // NatGatewayMappingsList
- * //       { // NatGatewayMapping
- * //         NatGatewayId: "STRING_VALUE", // required
+ * //     IgwFirewallConfiguration: { // IgwFirewallConfiguration
+ * //       EnforcementMode: "POLICY_CONTROLLED", // required
+ * //     },
+ * //     NatGatewayCreateMappings: [ // NatGatewayCreateMappingsList
+ * //       { // NatGatewayCreateMapping
+ * //         SubnetId: "STRING_VALUE", // required
+ * //         AllocationIds: [ // NatGatewayAllocationIdList
+ * //           "STRING_VALUE",
+ * //         ],
+ * //         PrivateIps: [ // NatGatewayPrivateIpList
+ * //           "STRING_VALUE",
+ * //         ],
  * //       },
  * //     ],
  * //     ProxySettings: { // ProxySettings
@@ -99,8 +111,9 @@ export interface DeleteFirewallCommandOutput extends DeleteFirewallResponse, __M
  * //           Type: "HTTP" || "HTTPS",
  * //         },
  * //       ],
+ * //       CertificateArn: "STRING_VALUE",
+ * //       DomainName: "STRING_VALUE",
  * //     },
- * //     NoSourcePreservation: true || false,
  * //     VpcEndpoint: { // VpcEndpoint
  * //       VpcId: "STRING_VALUE", // required
  * //       SubnetMappings: [ // required
@@ -110,16 +123,19 @@ export interface DeleteFirewallCommandOutput extends DeleteFirewallResponse, __M
  * //         },
  * //       ],
  * //     },
+ * //     ContextStoreId: "STRING_VALUE",
+ * //     ContextStoreOwnerAccountId: "STRING_VALUE",
+ * //     TransparentFilteringNatScope: "NAT_ALL" || "NAT_NONE",
  * //   },
  * //   FirewallStatus: { // FirewallStatus
- * //     Status: "PROVISIONING" || "DELETING" || "READY" || "FAILED", // required
+ * //     Status: "PROVISIONING" || "DELETING" || "READY" || "FAILED" || "STANDBY", // required
  * //     ConfigurationSyncStateSummary: "PENDING" || "IN_SYNC" || "CAPACITY_CONSTRAINED", // required
  * //     SyncStates: { // SyncStates
  * //       "<keys>": { // SyncState
  * //         Attachment: { // Attachment
  * //           SubnetId: "STRING_VALUE",
  * //           EndpointId: "STRING_VALUE",
- * //           Status: "CREATING" || "DELETING" || "FAILED" || "ERROR" || "SCALING" || "READY",
+ * //           Status: "CREATING" || "DELETING" || "FAILED" || "ERROR" || "SCALING" || "READY" || "STANDBY",
  * //           StatusMessage: "STRING_VALUE",
  * //           DnsName: "STRING_VALUE",
  * //         },
@@ -128,6 +144,14 @@ export interface DeleteFirewallCommandOutput extends DeleteFirewallResponse, __M
  * //             SyncStatus: "PENDING" || "IN_SYNC" || "CAPACITY_CONSTRAINED" || "NOT_SUBSCRIBED" || "DEPRECATED",
  * //             UpdateToken: "STRING_VALUE",
  * //           },
+ * //         },
+ * //         AddressTranslations: { // AddressTranslations
+ * //           PublicIPv6Addresses: [ // PublicIPv6Addresses
+ * //             "STRING_VALUE",
+ * //           ],
+ * //           PublicIPv4Addresses: [ // PublicIPv4Addresses
+ * //             "STRING_VALUE",
+ * //           ],
  * //         },
  * //         NatGatewayAttachments: [ // NatGatewayAttachmentsList
  * //           { // NatGatewayAttachment
@@ -153,6 +177,10 @@ export interface DeleteFirewallCommandOutput extends DeleteFirewallResponse, __M
  * //     TransitGatewayAttachmentSyncState: { // TransitGatewayAttachmentSyncState
  * //       AttachmentId: "STRING_VALUE",
  * //       TransitGatewayAttachmentStatus: "CREATING" || "DELETING" || "DELETED" || "FAILED" || "ERROR" || "READY" || "PENDING_ACCEPTANCE" || "REJECTING" || "REJECTED",
+ * //       StatusMessage: "STRING_VALUE",
+ * //     },
+ * //     ContextStoreSyncState: { // ContextStoreSyncState
+ * //       SyncStatus: "SYNCING" || "PARTIALLY_RESOLVED" || "FULLY_RESOLVED" || "SYNC_FAILED" || "UNRESOLVED",
  * //       StatusMessage: "STRING_VALUE",
  * //     },
  * //   },

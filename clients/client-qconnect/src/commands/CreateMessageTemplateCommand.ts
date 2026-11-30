@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { CreateMessageTemplateRequest, CreateMessageTemplateResponse } from "../models/models_0";
+import type { CreateMessageTemplateRequest, CreateMessageTemplateResponse } from "../models/models_1";
 import { CreateMessageTemplate$ } from "../schemas/schemas_0";
 
 /**
@@ -199,8 +199,36 @@ export interface CreateMessageTemplateCommandOutput extends CreateMessageTemplat
  *       custom: { // CustomAttributes
  *         "<keys>": "STRING_VALUE",
  *       },
+ *       recommendations: [ // ProfileRecommendations
+ *         { // ProfileRecommendation
+ *           score: Number("double"),
+ *           catalogItem: { // ProfileCatalogItem
+ *             id: "STRING_VALUE",
+ *             name: "STRING_VALUE",
+ *             code: "STRING_VALUE",
+ *             type: "STRING_VALUE",
+ *             category: "STRING_VALUE",
+ *             description: "STRING_VALUE",
+ *             additionalInformation: "STRING_VALUE",
+ *             imageLink: "STRING_VALUE",
+ *             link: "STRING_VALUE",
+ *             createdAt: "STRING_VALUE",
+ *             updatedAt: "STRING_VALUE",
+ *             price: "STRING_VALUE",
+ *             attributes: { // ProfileCatalogItemAttributes
+ *               "<keys>": "STRING_VALUE",
+ *             },
+ *           },
+ *         },
+ *       ],
+ *       calculatedAttributes: { // CalculatedAttributes
+ *         "<keys>": "STRING_VALUE",
+ *       },
  *     },
  *     customAttributes: {
+ *       "<keys>": "STRING_VALUE",
+ *     },
+ *     caseAttributes: { // CaseAttributes
  *       "<keys>": "STRING_VALUE",
  *     },
  *   },
@@ -402,8 +430,36 @@ export interface CreateMessageTemplateCommandOutput extends CreateMessageTemplat
  * //         custom: { // CustomAttributes
  * //           "<keys>": "STRING_VALUE",
  * //         },
+ * //         recommendations: [ // ProfileRecommendations
+ * //           { // ProfileRecommendation
+ * //             score: Number("double"),
+ * //             catalogItem: { // ProfileCatalogItem
+ * //               id: "STRING_VALUE",
+ * //               name: "STRING_VALUE",
+ * //               code: "STRING_VALUE",
+ * //               type: "STRING_VALUE",
+ * //               category: "STRING_VALUE",
+ * //               description: "STRING_VALUE",
+ * //               additionalInformation: "STRING_VALUE",
+ * //               imageLink: "STRING_VALUE",
+ * //               link: "STRING_VALUE",
+ * //               createdAt: "STRING_VALUE",
+ * //               updatedAt: "STRING_VALUE",
+ * //               price: "STRING_VALUE",
+ * //               attributes: { // ProfileCatalogItemAttributes
+ * //                 "<keys>": "STRING_VALUE",
+ * //               },
+ * //             },
+ * //           },
+ * //         ],
+ * //         calculatedAttributes: { // CalculatedAttributes
+ * //           "<keys>": "STRING_VALUE",
+ * //         },
  * //       },
  * //       customAttributes: {
+ * //         "<keys>": "STRING_VALUE",
+ * //       },
+ * //       caseAttributes: { // CaseAttributes
  * //         "<keys>": "STRING_VALUE",
  * //       },
  * //     },

@@ -5,7 +5,7 @@ import { _ep0, _mw0, command } from "../commandBuilder";
 import type {
   CreateModelQualityJobDefinitionRequest,
   CreateModelQualityJobDefinitionResponse,
-} from "../models/models_1";
+} from "../models/models_2";
 import { CreateModelQualityJobDefinition$ } from "../schemas/schemas_0";
 
 /**

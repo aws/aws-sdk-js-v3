@@ -1,8 +1,8 @@
 // smithy-typescript generated code
 import type {
-  _InstanceType,
   AccountVpcEncryptionControlMode,
   AccountVpcEncryptionControlState,
+  AdditionalKeyExchangeRequirement,
   AddressTransferStatus,
   AggregationStatusEnum,
   AllocationType,
@@ -19,16 +19,13 @@ import type {
   CancelBatchErrorCode,
   CancelSpotInstanceRequestState,
   CapacityReservationAdjustmentStatus,
-  CapacityReservationCancellationQuoteState,
   CapacityReservationDeliveryPreference,
   CapacityReservationFleetState,
   CapacityReservationInstancePlatform,
   CapacityReservationLaunchStatus,
-  CapacityReservationModificationQuoteState,
   CapacityReservationState,
   CapacityReservationTenancy,
   CapacityReservationType,
-  CarrierGatewayState,
   ClientVpnAuthorizationRuleStatusCode,
   CurrencyCodeValues,
   DeviceTrustProviderType,
@@ -36,8 +33,8 @@ import type {
   DomainType,
   DynamicRoutingValue,
   EndDateType,
-  FleetCapacityReservationTenancy,
-  FleetInstanceMatchCriteria,
+  FlexCostAllocationAssociationMode,
+  FlexCostAllocationNetworkResourceScopeType,
   HostMaintenance,
   HostRecovery,
   IamInstanceProfileAssociationState,
@@ -59,9 +56,12 @@ import type {
   ListingState,
   ListingStatus,
   ManagedBy,
+  MultipathResilienceMode,
+  MultipathResilienceStatus,
   NatGatewayAddressStatus,
   NetworkProtocolEnum,
   OutputFormat,
+  PermissionType,
   PrincipalType,
   Protocol,
   ResourceType,
@@ -74,10 +74,13 @@ import type {
   SSEType,
   SubnetCidrBlockStateCode,
   TransitGatewayAssociationState,
+  TransitGatewayAttachmentNatGatewaySupportState,
   TransitGatewayAttachmentResourceType,
   TransitGatewayAttachmentState,
   TransitGatewayAttachmentStatusType,
   TransitGatewayMulitcastDomainAssociationState,
+  TransitGatewayPeeringAttachmentMultipathResilienceMode,
+  TransitGatewayPeeringAttachmentMultipathResilienceStatus,
   TrustProviderType,
   UserTrustProviderType,
   VolumeAttachmentState,
@@ -622,6 +625,52 @@ export interface TransitGatewayPeeringAttachmentOptions {
    * @public
    */
   DynamicRouting?: DynamicRoutingValue | undefined;
+
+  /**
+   * <p>Indicates whether the requester allows multipath resilience for the transit gateway peering attachment.</p>
+   * @public
+   */
+  RequesterAllowMultipathResilience?: boolean | undefined;
+
+  /**
+   * <p>The multipath resilience mode for the requester. This value is present only when the requester
+   *             allows multipath resilience.</p>
+   * @public
+   */
+  RequesterMultipathResilienceMode?: TransitGatewayPeeringAttachmentMultipathResilienceMode | undefined;
+
+  /**
+   * <p>Indicates whether the accepter allows multipath resilience for the transit gateway peering attachment.</p>
+   * @public
+   */
+  AccepterAllowMultipathResilience?: boolean | undefined;
+
+  /**
+   * <p>The multipath resilience mode for the accepter. This value is present only when the accepter
+   *             allows multipath resilience.</p>
+   * @public
+   */
+  AccepterMultipathResilienceMode?: TransitGatewayPeeringAttachmentMultipathResilienceMode | undefined;
+
+  /**
+   * <p>The multipath resilience status of the transit gateway peering attachment. The possible values are:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>enabled</code> – Both the requester and the accepter allow multipath resilience.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>pending</code> – Either the requester or the accepter allows multipath resilience, but not both.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>disabled</code> – Neither the requester nor the accepter allows multipath resilience.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  MultipathResilienceStatus?: TransitGatewayPeeringAttachmentMultipathResilienceStatus | undefined;
 }
 
 /**
@@ -711,6 +760,132 @@ export interface AcceptTransitGatewayPeeringAttachmentResult {
    * @public
    */
   TransitGatewayPeeringAttachment?: TransitGatewayPeeringAttachment | undefined;
+}
+
+/**
+ * @public
+ */
+export interface AcceptTransitGatewaySseConnectAttachmentRequest {
+  /**
+   * <p>The ID of the SSE Connect attachment to accept.</p>
+   * @public
+   */
+  TransitGatewayAttachmentId: string | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * <p>Describes an association.</p>
+ * @public
+ */
+export interface TransitGatewayAttachmentAssociation {
+  /**
+   * <p>The ID of the route table for the transit gateway.</p>
+   * @public
+   */
+  TransitGatewayRouteTableId?: string | undefined;
+
+  /**
+   * <p>The ID of the transit gateway policy table associated with the attachment.</p>
+   * @public
+   */
+  TransitGatewayPolicyTableId?: string | undefined;
+
+  /**
+   * <p>The state of the association.</p>
+   * @public
+   */
+  State?: TransitGatewayAssociationState | undefined;
+}
+
+/**
+ * <p>Describes an attachment between a resource and a transit gateway.</p>
+ * @public
+ */
+export interface TransitGatewayAttachment {
+  /**
+   * <p>The ID of the attachment.</p>
+   * @public
+   */
+  TransitGatewayAttachmentId?: string | undefined;
+
+  /**
+   * <p>The ID of the transit gateway.</p>
+   * @public
+   */
+  TransitGatewayId?: string | undefined;
+
+  /**
+   * <p>The ID of the Amazon Web Services account that owns the transit gateway.</p>
+   * @public
+   */
+  TransitGatewayOwnerId?: string | undefined;
+
+  /**
+   * <p>The ID of the Amazon Web Services account that owns the resource.</p>
+   * @public
+   */
+  ResourceOwnerId?: string | undefined;
+
+  /**
+   * <p>The resource type. Note that the <code>tgw-peering</code> resource type has been deprecated.</p>
+   * @public
+   */
+  ResourceType?: TransitGatewayAttachmentResourceType | undefined;
+
+  /**
+   * <p>The ID of the resource.</p>
+   * @public
+   */
+  ResourceId?: string | undefined;
+
+  /**
+   * <p>The attachment state. Note that the <code>initiating</code> state has been deprecated.</p>
+   * @public
+   */
+  State?: TransitGatewayAttachmentState | undefined;
+
+  /**
+   * <p>The association.</p>
+   * @public
+   */
+  Association?: TransitGatewayAttachmentAssociation | undefined;
+
+  /**
+   * <p>The creation time.</p>
+   * @public
+   */
+  CreationTime?: Date | undefined;
+
+  /**
+   * <p>The tags for the attachment.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+
+  /**
+   * <p>The state of NAT gateway support for the attachment. Only the owner of the transit gateway receives this parameter.</p>
+   * @public
+   */
+  NatGatewaySupport?: TransitGatewayAttachmentNatGatewaySupportState | undefined;
+}
+
+/**
+ * @public
+ */
+export interface AcceptTransitGatewaySseConnectAttachmentResult {
+  /**
+   * <p>The SSE Connect attachment that you accepted, including its state.</p>
+   * @public
+   */
+  TransitGatewayAttachment?: TransitGatewayAttachment | undefined;
 }
 
 /**
@@ -855,9 +1030,20 @@ export interface AcceptVpcEndpointConnectionsRequest {
 
   /**
    * <p>The IDs of the interface VPC endpoints.</p>
+   *          <p>You must specify either <code>VpcEndpointIds</code> or <code>TransitGatewayAttachmentIds</code>,
+   * 		    but not both.</p>
    * @public
    */
   VpcEndpointIds: string[] | undefined;
+
+  /**
+   * <p>The IDs of the transit gateway attachments to accept. This parameter is supported only for
+   * 		    Gateway Load Balancer endpoint services.</p>
+   *          <p>You must specify either <code>VpcEndpointIds</code> or <code>TransitGatewayAttachmentIds</code>,
+   * 		    but not both.</p>
+   * @public
+   */
+  TransitGatewayAttachmentIds?: string[] | undefined;
 }
 
 /**
@@ -975,6 +1161,19 @@ export interface VpcPeeringConnectionOptionsDescription {
    * @public
    */
   AllowEgressFromLocalVpcToRemoteClassicLink?: boolean | undefined;
+
+  /**
+   * <p>Indicates whether this side of the VPC peering connection allows multipath resilience.</p>
+   * @public
+   */
+  AllowMultipathResilience?: boolean | undefined;
+
+  /**
+   * <p>The multipath resilience mode for this side of the VPC peering connection. This value is present
+   *         only when this side allows multipath resilience.</p>
+   * @public
+   */
+  MultipathResilienceMode?: MultipathResilienceMode | undefined;
 }
 
 /**
@@ -1083,6 +1282,26 @@ export interface VpcPeeringConnection {
    * @public
    */
   VpcPeeringConnectionId?: string | undefined;
+
+  /**
+   * <p>The multipath resilience status of the VPC peering connection. The possible values are:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>enabled</code> – Both the requester and the accepter allow multipath resilience.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>pending</code> – Either the requester or the accepter allows multipath resilience, but not both.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>disabled</code> – Neither the requester nor the accepter allows multipath resilience.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  MultipathResilienceStatus?: MultipathResilienceStatus | undefined;
 }
 
 /**
@@ -2587,6 +2806,18 @@ export interface AccountVpcEncryptionControlExclusions {
    * @public
    */
   ElasticFileSystem?: VpcEncryptionControlExclusionState | undefined;
+
+  /**
+   * <p>The exclusion configuration for Amazon Web Services Global Accelerator.</p>
+   * @public
+   */
+  GlobalAccelerator?: VpcEncryptionControlExclusionState | undefined;
+
+  /**
+   * <p>The exclusion configuration for Amazon API Gateway V2.</p>
+   * @public
+   */
+  ApiGatewayV2?: VpcEncryptionControlExclusionState | undefined;
 }
 
 /**
@@ -2624,6 +2855,24 @@ export interface AccountVpcEncryptionControl {
    * @public
    */
   LastUpdateTimestamp?: Date | undefined;
+}
+
+/**
+ * <p>Describes an additional key exchange round negotiated for an active VPN tunnel.</p>
+ * @public
+ */
+export interface ActiveVpnTunnelAdditionalKeyExchange {
+  /**
+   * <p>The additional key exchange round number.</p>
+   * @public
+   */
+  AdditionalKeyExchangeRound?: number | undefined;
+
+  /**
+   * <p>The key exchange method number negotiated for this round.</p>
+   * @public
+   */
+  KeyExchangeMethod?: number | undefined;
 }
 
 /**
@@ -2716,6 +2965,18 @@ export interface ActiveVpnTunnelStatus {
    * @public
    */
   ProvisioningStatusReason?: string | undefined;
+
+  /**
+   * <p>The additional key exchanges negotiated in Phase 1 IKE negotiations.</p>
+   * @public
+   */
+  Phase1AdditionalKeyExchanges?: ActiveVpnTunnelAdditionalKeyExchange[] | undefined;
+
+  /**
+   * <p>The additional key exchanges negotiated in Phase 2 IKE negotiations.</p>
+   * @public
+   */
+  Phase2AdditionalKeyExchanges?: ActiveVpnTunnelAdditionalKeyExchange[] | undefined;
 }
 
 /**
@@ -2746,6 +3007,12 @@ export interface AddedPrincipal {
    * @public
    */
   ServiceId?: string | undefined;
+
+  /**
+   * <p>The type of permission granted to the principal.</p>
+   * @public
+   */
+  PermissionType?: PermissionType | undefined;
 }
 
 /**
@@ -2802,6 +3069,102 @@ export interface AddIpamOrganizationalUnitExclusion {
    * @public
    */
   OrganizationsEntityPath?: string | undefined;
+}
+
+/**
+ * <p>The key exchange method number that is permitted for an additional key exchange
+ *             round.</p>
+ * @public
+ */
+export interface AdditionalKeyExchangeMethodsListValue {
+  /**
+   * <p>The key exchange method number.</p>
+   * @public
+   */
+  Value?: number | undefined;
+}
+
+/**
+ * <p>Specifies a key exchange method number that is permitted for an additional key
+ *             exchange round.</p>
+ * @public
+ */
+export interface AdditionalKeyExchangeMethodsRequestListValue {
+  /**
+   * <p>The key exchange method number.</p>
+   * @public
+   */
+  Value?: number | undefined;
+}
+
+/**
+ * <p>Describes an additional key exchange round that is permitted for the VPN
+ *             tunnel.</p>
+ * @public
+ */
+export interface VpnAdditionalKeyExchange {
+  /**
+   * <p>The additional key exchange round number.</p>
+   * @public
+   */
+  AdditionalKeyExchangeRound?: number | undefined;
+
+  /**
+   * <p>The key exchange method numbers permitted for this round.</p>
+   * @public
+   */
+  KeyExchangeMethods?: AdditionalKeyExchangeMethodsListValue[] | undefined;
+
+  /**
+   * <p>Indicates whether this round is mandatory.</p>
+   * @public
+   */
+  Requirement?: AdditionalKeyExchangeRequirement | undefined;
+}
+
+/**
+ * <p>Specifies an additional key exchange round for the VPN tunnel, as defined in RFC
+ *             9370.</p>
+ * @public
+ */
+export interface VpnAdditionalKeyExchangeRequest {
+  /**
+   * <p>The additional key exchange round number.</p>
+   *          <p>Valid range: Minimum value of 1. Maximum value of 7.</p>
+   * @public
+   */
+  AdditionalKeyExchangeRound: number | undefined;
+
+  /**
+   * <p>The key exchange method numbers that are permitted for this round. The method
+   *             numbers are the IANA IKEv2 key exchange method transform IDs.</p>
+   *          <p>A <code>required</code> round must specify at least one method. An
+   *             <code>optional</code> round can omit this parameter or specify an empty list.
+   *             If omitted or empty for an optional round, the round is disabled.</p>
+   *          <p>IKEv2 requires that the initial Diffie-Hellman exchange and each required round use a
+   *             different key exchange method. The permitted methods must allow a distinct method to be
+   *             selected for each of them.</p>
+   *          <p>Valid values: <code>2</code> | <code>5</code> | <code>14</code> | <code>15</code> |
+   *                 <code>16</code> | <code>17</code> | <code>18</code> | <code>19</code> |
+   *                 <code>20</code> | <code>21</code> | <code>22</code> | <code>23</code> |
+   *                 <code>24</code> | <code>35</code> | <code>36</code> | <code>37</code>
+   *          </p>
+   * @public
+   */
+  KeyExchangeMethods?: AdditionalKeyExchangeMethodsRequestListValue[] | undefined;
+
+  /**
+   * <p>Indicates whether this round is mandatory. If
+   *             <code>required</code>, the tunnel isn't established unless the customer gateway
+   *             device negotiates this round. If <code>optional</code>, the round is negotiated only
+   *             if the customer gateway device supports it.</p>
+   *          <p>Valid values: <code>required</code> | <code>optional</code>
+   *          </p>
+   *          <p>Default: <code>required</code>
+   *          </p>
+   * @public
+   */
+  Requirement?: AdditionalKeyExchangeRequirement | undefined;
 }
 
 /**
@@ -2910,9 +3273,6 @@ export interface Address {
 
   /**
    * <p>The service that manages the elastic IP address.</p>
-   *          <note>
-   *             <p>The only option supported today is <code>alb</code>.</p>
-   *          </note>
    * @public
    */
   ServiceManaged?: ServiceManaged | undefined;
@@ -3648,6 +4008,12 @@ export interface AllowedPrincipal {
    * @public
    */
   ServiceId?: string | undefined;
+
+  /**
+   * <p>The type of permission granted to the principal.</p>
+   * @public
+   */
+  PermissionType?: PermissionType | undefined;
 }
 
 /**
@@ -4842,6 +5208,43 @@ export interface AssociateIpamResourceDiscoveryResult {
 /**
  * @public
  */
+export interface AssociateKmsKeyIdRequest {
+  /**
+   * <p>The ID of the Amazon EBS snapshot.</p>
+   * @public
+   */
+  SnapshotId?: string | undefined;
+
+  /**
+   * <p>The ID, alias, or ARN of the KMS key to associate with the snapshot. You can
+   *       specify a key ID, key alias, key ARN, or alias ARN.</p>
+   * @public
+   */
+  KmsKeyId: string | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface AssociateKmsKeyIdResult {
+  /**
+   * <p>Returns <code>true</code> if the request succeeds; otherwise, it returns an error.</p>
+   * @public
+   */
+  Return?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
 export interface AssociateNatGatewayAddressRequest {
   /**
    * <p>The ID of the NAT gateway.</p>
@@ -4899,6 +5302,214 @@ export interface AssociateNatGatewayAddressResult {
    * @public
    */
   NatGatewayAddresses?: NatGatewayAddress[] | undefined;
+}
+
+/**
+ * <p>Specifies a scope of network resources for a scope-based policy association.</p>
+ * @public
+ */
+export interface FlexCostAllocationNetworkResourceScope {
+  /**
+   * <p>The type of scope. This parameter is required. Valid values are <code>account</code>,
+   *             <code>vpc</code>, and <code>subnet</code>.</p>
+   * @public
+   */
+  ResourceType: FlexCostAllocationNetworkResourceScopeType | undefined;
+
+  /**
+   * <p>The IDs of the resources owned by you that define the scope. You can specify from 1 to 20 IDs. This parameter
+   *             is required.</p>
+   * @public
+   */
+  ResourceIds: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface AssociateNetworkingFlexCostAllocationPolicyRequest {
+  /**
+   * <p>The ID of the flex cost allocation policy to associate. This parameter is required.</p>
+   * @public
+   */
+  FcaPolicyId: string | undefined;
+
+  /**
+   * <p>The IDs of the network resources to associate with the policy. You can specify from 1 to 20
+   *             resource IDs.</p>
+   *          <p>You must specify <code>NetworkResourceIds</code>, <code>NetworkResourceScope</code>, or both. A
+   *             request can include at most 20 distinct resources in total.</p>
+   * @public
+   */
+  NetworkResourceIds?: string[] | undefined;
+
+  /**
+   * <p>The scope of network resources to associate with the policy. Use a scope to associate the policy
+   *             with the resources in an account, Amazon VPC, or subnet.</p>
+   *          <p>You must specify <code>NetworkResourceScope</code>, <code>NetworkResourceIds</code>, or both.</p>
+   * @public
+   */
+  NetworkResourceScope?: FlexCostAllocationNetworkResourceScope | undefined;
+
+  /**
+   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the
+   *             request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensuring idempotency</a>.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * <p>Describes a policy, association, or network resource that a Networking Flexible Cost Allocation operation failed to process.</p>
+ * @public
+ */
+export interface FlexCostAllocationOperationFailure {
+  /**
+   * <p>The ID of the resource that could not be processed.</p>
+   * @public
+   */
+  ResourceId?: string | undefined;
+
+  /**
+   * <p>The code that identifies the type of failure. Possible values are:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>ResourceNotFound</code> - (<code>DeleteNetworkingFlexCostAllocationPolicies</code>) The
+   *                     policy doesn't exist or isn't owned by your account.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>InvalidResourceState</code> - (<code>DeleteNetworkingFlexCostAllocationPolicies</code>) The
+   *                     policy has active associations.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>InvalidResource</code> - (<code>AssociateNetworkingFlexCostAllocationPolicy</code>) The
+   *                     resource ID is malformed, the resource type doesn't match the policy, or the scope is an account
+   *                     other than yours. (<code>DisassociateNetworkingFlexCostAllocationPolicy</code>) The association
+   *                     doesn't exist or was already removed.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ResourceAlreadyAssociated</code> - (<code>AssociateNetworkingFlexCostAllocationPolicy</code>)
+   *                     The resource already has an active association.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>InternalError</code> - An internal error occurred. Retry the request.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  FailureCode?: string | undefined;
+
+  /**
+   * <p>The reason for the failure.</p>
+   * @public
+   */
+  FailureReason?: string | undefined;
+}
+
+/**
+ * <p>Describes an association between a flex cost allocation policy and a network resource.</p>
+ * @public
+ */
+export interface FlexCostAllocationPolicyAssociationDescription {
+  /**
+   * <p>The ID of the policy association.</p>
+   * @public
+   */
+  FcaPolicyAssociationId?: string | undefined;
+
+  /**
+   * <p>The ID of the policy.</p>
+   * @public
+   */
+  FcaPolicyId?: string | undefined;
+
+  /**
+   * <p>The ID of the associated network resource.</p>
+   * @public
+   */
+  NetworkResourceId?: string | undefined;
+
+  /**
+   * <p>The ID of the account that owns the association.</p>
+   * @public
+   */
+  OwnerAccount?: string | undefined;
+
+  /**
+   * <p>The date and time when the association was created.</p>
+   * @public
+   */
+  AssociatedAt?: Date | undefined;
+
+  /**
+   * <p>The date and time when the association is expected to apply to network traffic.</p>
+   * @public
+   */
+  ExpectedEffectiveAt?: Date | undefined;
+
+  /**
+   * <p>The mode of the association. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>direct</code> - The policy is associated with specific resources by resource ID.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>scope</code> - The policy is associated with a scope of resources in an account,
+   *                     Amazon VPC, or subnet.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  AssociationMode?: FlexCostAllocationAssociationMode | undefined;
+
+  /**
+   * <p>The entity that manages the association. Valid values are:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>account</code> - The account that owns the association created it.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>declarative-policy</code> - An Amazon Web Services Organizations declarative policy
+   *                     created the association. You can't remove the association.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  ManagedBy?: ManagedBy | undefined;
+}
+
+/**
+ * @public
+ */
+export interface AssociateNetworkingFlexCostAllocationPolicyResult {
+  /**
+   * <p>Information about the policy associations that were created.</p>
+   * @public
+   */
+  FcaPolicyAssociations?: FlexCostAllocationPolicyAssociationDescription[] | undefined;
+
+  /**
+   * <p>Information about the network resources that could not be associated with the policy.</p>
+   * @public
+   */
+  FcaPolicyAssociationFailures?: FlexCostAllocationOperationFailure[] | undefined;
 }
 
 /**
@@ -8197,13 +8808,7 @@ export interface CopySnapshotRequest {
   DestinationOutpostArn?: string | undefined;
 
   /**
-   * <p>The destination Region to use in the <code>PresignedUrl</code> parameter of a snapshot
-   *       copy operation. This parameter is only valid for specifying the destination Region in a
-   *         <code>PresignedUrl</code> parameter, where it is required.</p>
-   *          <p>The snapshot copy is sent to the regional endpoint that you sent the HTTP
-   *     	request to (for example, <code>ec2.us-east-1.amazonaws.com</code>). With the CLI, this is
-   *       specified using the <code>--region</code> parameter or the default Region in your Amazon Web Services
-   *       configuration file.</p>
+   * <p>Deprecated.</p>
    * @public
    */
   DestinationRegion?: string | undefined;
@@ -8244,19 +8849,7 @@ export interface CopySnapshotRequest {
   KmsKeyId?: string | undefined;
 
   /**
-   * <p>When you copy an encrypted source snapshot using the Amazon EC2 Query API, you must supply a
-   *       pre-signed URL. This parameter is optional for unencrypted snapshots. For more information,
-   *       see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html">Query
-   *         requests</a>.</p>
-   *          <p>The <code>PresignedUrl</code> should use the snapshot source endpoint, the
-   *         <code>CopySnapshot</code> action, and include the <code>SourceRegion</code>,
-   *         <code>SourceSnapshotId</code>, and <code>DestinationRegion</code> parameters. The
-   *         <code>PresignedUrl</code> must be signed using Amazon Web Services Signature Version 4. Because EBS
-   *       snapshots are stored in Amazon S3, the signing algorithm for this parameter uses the same logic
-   *       that is described in <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html">
-   *         Authenticating Requests: Using Query Parameters (Amazon Web Services Signature Version 4)</a> in the <i>Amazon S3 API Reference</i>. An
-   *       invalid or improperly signed <code>PresignedUrl</code> will cause the copy operation to fail
-   *       asynchronously, and the snapshot will move to an <code>error</code> state.</p>
+   * <p>Deprecated.</p>
    * @public
    */
   PresignedUrl?: string | undefined;
@@ -10054,707 +10647,4 @@ export interface CreateCapacityReservationCancellationQuoteRequest {
    * @public
    */
   DryRun?: boolean | undefined;
-}
-
-/**
- * <p>Describes the cancellation terms for cancelling a future-dated Capacity Reservation
- * 			during its commitment duration.</p>
- * @public
- */
-export interface CancellationTerms {
-  /**
-   * <p>The type of cancellation charge. Possible values include
-   * 			<code>commitment-wind-down</code>.</p>
-   * @public
-   */
-  CancellationType?: ApplyCancellationCharges | undefined;
-
-  /**
-   * <p>The state that the Capacity Reservation will transition to after
-   * 			cancellation.</p>
-   * @public
-   */
-  ReservationState?: string | undefined;
-
-  /**
-   * <p>The number of instances under commitment after cancellation.</p>
-   * @public
-   */
-  CommittedInstanceCount?: number | undefined;
-
-  /**
-   * <p>The number of hours for which cancellation charges will apply.</p>
-   * @public
-   */
-  ChargeCommitmentDurationHours?: number | undefined;
-
-  /**
-   * <p>The date and time at which cancellation charges will stop.</p>
-   * @public
-   */
-  ChargeEndDate?: Date | undefined;
-}
-
-/**
- * <p>Describes the configuration of a Capacity Reservation.</p>
- * @public
- */
-export interface CapacityReservationConfiguration {
-  /**
-   * <p>The number of instances in the Capacity Reservation.</p>
-   * @public
-   */
-  InstanceCount?: number | undefined;
-
-  /**
-   * <p>The current state of the Capacity Reservation.</p>
-   * @public
-   */
-  ReservationState?: string | undefined;
-}
-
-/**
- * <p>Describes a Capacity Reservation cancellation quote, which provides the cancellation
- * 			terms for cancelling a future-dated Capacity Reservation during its commitment
- * 			duration.</p>
- * @public
- */
-export interface CapacityReservationCancellationQuote {
-  /**
-   * <p>The ID of the cancellation quote.</p>
-   * @public
-   */
-  CapacityReservationCancellationQuoteId?: string | undefined;
-
-  /**
-   * <p>The ID of the Capacity Reservation associated with the cancellation quote.</p>
-   * @public
-   */
-  CapacityReservationId?: string | undefined;
-
-  /**
-   * <p>The date and time at which the cancellation quote was created.</p>
-   * @public
-   */
-  CreateTime?: Date | undefined;
-
-  /**
-   * <p>The date and time at which the cancellation quote expires.</p>
-   * @public
-   */
-  ExpirationTime?: Date | undefined;
-
-  /**
-   * <p>The state of the cancellation quote. Possible values include
-   * 			<code>pending</code>, <code>active</code>, and <code>expired</code>.</p>
-   * @public
-   */
-  QuoteState?: CapacityReservationCancellationQuoteState | undefined;
-
-  /**
-   * <p>The current configuration of the Capacity Reservation.</p>
-   * @public
-   */
-  CurrentConfiguration?: CapacityReservationConfiguration | undefined;
-
-  /**
-   * <p>The cancellation terms associated with the quote, including the fee type and
-   * 			charge details.</p>
-   * @public
-   */
-  CancellationTerms?: CancellationTerms[] | undefined;
-
-  /**
-   * <p>The tags assigned to the cancellation quote.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateCapacityReservationCancellationQuoteResult {
-  /**
-   * <p>Information about the Capacity Reservation cancellation quote.</p>
-   * @public
-   */
-  CapacityReservationCancellationQuote?: CapacityReservationCancellationQuote | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateCapacityReservationDateChangeQuoteRequest {
-  /**
-   * <p>The ID of the Capacity Reservation.</p>
-   * @public
-   */
-  CapacityReservationId: string | undefined;
-
-  /**
-   * <p>The requested new start date for the Capacity Reservation, in the ISO8601 format in the
-   * 			UTC time zone (<code>YYYY-MM-DDThh:mm:ss.sssZ</code>). The new start date must be later
-   * 			than the current start date and within the cumulative 30-day pushout limit.</p>
-   * @public
-   */
-  NewStartDate: Date | undefined;
-
-  /**
-   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensure Idempotency</a>.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-
-  /**
-   * <p>The tags to apply to the date change quote.</p>
-   * @public
-   */
-  TagSpecifications?: TagSpecification[] | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * <p>Describes the configuration that a Capacity Reservation has at the time a modification
- * 			quote is generated.</p>
- * @public
- */
-export interface ModificationQuoteCurrentConfiguration {
-  /**
-   * <p>The number of instances in the Capacity Reservation.</p>
-   * @public
-   */
-  InstanceCount?: number | undefined;
-
-  /**
-   * <p>The current state of the Capacity Reservation.</p>
-   * @public
-   */
-  ReservationState?: string | undefined;
-
-  /**
-   * <p>The start date that the Capacity Reservation has before the quoted modification is
-   * 			applied.</p>
-   * @public
-   */
-  StartDate?: Date | undefined;
-
-  /**
-   * <p>The start date that the Capacity Reservation was originally requested with. This value
-   * 			does not change when you push out the start date.</p>
-   * @public
-   */
-  OriginalStartDate?: Date | undefined;
-}
-
-/**
- * <p>Describes the changes that a Capacity Reservation modification quote will apply to a
- * 			Capacity Reservation.</p>
- * @public
- */
-export interface ModificationReservationUpdate {
-  /**
-   * <p>The date and time at which the commitment duration will expire after the modification,
-   * 			in the ISO8601 format in the UTC time zone
-   * 			(<code>YYYY-MM-DDThh:mm:ss.sssZ</code>).</p>
-   * @public
-   */
-  NewCommitmentEndDate?: Date | undefined;
-
-  /**
-   * <p>The start date that the Capacity Reservation will have after the modification, in the
-   * 			ISO8601 format in the UTC time zone (<code>YYYY-MM-DDThh:mm:ss.sssZ</code>).</p>
-   * @public
-   */
-  NewStartDate?: Date | undefined;
-
-  /**
-   * <p>The commitment duration, in seconds, that the Capacity Reservation will have after the
-   * 			modification.</p>
-   * @public
-   */
-  NewCommitmentDuration?: number | undefined;
-}
-
-/**
- * <p>Describes the terms of a Capacity Reservation modification quote.</p>
- * @public
- */
-export interface ModificationTerms {
-  /**
-   * <p>The changes that will be applied to the Capacity Reservation if you accept the
-   * 			modification terms.</p>
-   * @public
-   */
-  ReservationUpdate?: ModificationReservationUpdate | undefined;
-}
-
-/**
- * <p>Describes a Capacity Reservation modification quote, which provides the terms for
- * 			changing the start date or the commitment of a future-dated Capacity Reservation.</p>
- * @public
- */
-export interface CapacityReservationModificationQuote {
-  /**
-   * <p>The ID of the modification quote.</p>
-   * @public
-   */
-  CapacityReservationModificationQuoteId?: string | undefined;
-
-  /**
-   * <p>The ID of the Capacity Reservation associated with the modification quote.</p>
-   * @public
-   */
-  CapacityReservationId?: string | undefined;
-
-  /**
-   * <p>The date and time at which the modification quote was created.</p>
-   * @public
-   */
-  CreateTime?: Date | undefined;
-
-  /**
-   * <p>The date and time at which the modification quote expires.</p>
-   * @public
-   */
-  ExpirationTime?: Date | undefined;
-
-  /**
-   * <p>The state of the modification quote itself. Possible values are:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>active</code> - The quote can still be used.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>expired</code> - The quote can no longer be used. A quote becomes
-   * 					<code>expired</code> at its <code>expirationTime</code>.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  QuoteState?: CapacityReservationModificationQuoteState | undefined;
-
-  /**
-   * <p>The configuration that the Capacity Reservation has at the time the quote was
-   * 			generated.</p>
-   * @public
-   */
-  CurrentConfiguration?: ModificationQuoteCurrentConfiguration | undefined;
-
-  /**
-   * <p>The terms of the modification, including the configuration that the Capacity Reservation
-   * 			will have if you accept them by using <code>ModifyCapacityReservation</code>.</p>
-   * @public
-   */
-  ModificationTerms?: ModificationTerms | undefined;
-
-  /**
-   * <p>The tags assigned to the modification quote.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateCapacityReservationDateChangeQuoteResult {
-  /**
-   * <p>Information about the Capacity Reservation date change quote.</p>
-   * @public
-   */
-  CapacityReservationModificationQuote?: CapacityReservationModificationQuote | undefined;
-}
-
-/**
- * <p>Information about an instance type to use in a Capacity Reservation Fleet.</p>
- * @public
- */
-export interface ReservationFleetInstanceSpecification {
-  /**
-   * <p>The instance type for which the Capacity Reservation Fleet reserves capacity.</p>
-   * @public
-   */
-  InstanceType?: _InstanceType | undefined;
-
-  /**
-   * <p>The type of operating system for which the Capacity Reservation Fleet reserves
-   * 			capacity.</p>
-   * @public
-   */
-  InstancePlatform?: CapacityReservationInstancePlatform | undefined;
-
-  /**
-   * <p>The number of capacity units provided by the specified instance type. This value,
-   * 			together with the total target capacity that you specify for the Fleet determine the
-   * 			number of instances for which the Fleet reserves capacity. Both values are based on
-   * 			units that make sense for your workload. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/crfleet-concepts.html#target-capacity">Total target
-   * 				capacity</a> in the <i>Amazon EC2 User Guide</i>.</p>
-   * @public
-   */
-  Weight?: number | undefined;
-
-  /**
-   * <p>The Availability Zone in which the Capacity Reservation Fleet reserves the capacity. A
-   * 			Capacity Reservation Fleet can't span Availability Zones. All instance type
-   * 			specifications that you specify for the Fleet must use the same Availability
-   * 			Zone.</p>
-   * @public
-   */
-  AvailabilityZone?: string | undefined;
-
-  /**
-   * <p>The ID of the Availability Zone in which the Capacity Reservation Fleet reserves the
-   * 			capacity. A Capacity Reservation Fleet can't span Availability Zones. All instance type
-   * 			specifications that you specify for the Fleet must use the same Availability
-   * 			Zone.</p>
-   * @public
-   */
-  AvailabilityZoneId?: string | undefined;
-
-  /**
-   * <p>Indicates whether the Capacity Reservation Fleet supports EBS-optimized instances
-   * 			types. This optimization provides dedicated throughput to Amazon EBS and an
-   * 			optimized configuration stack to provide optimal I/O performance. This optimization
-   * 			isn't available with all instance types. Additional usage charges apply when using
-   * 			EBS-optimized instance types.</p>
-   * @public
-   */
-  EbsOptimized?: boolean | undefined;
-
-  /**
-   * <p>The priority to assign to the instance type. This value is used to determine which of
-   * 			the instance types specified for the Fleet should be prioritized for use. A lower value
-   * 			indicates a high priority. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/crfleet-concepts.html#instance-priority">Instance type
-   * 				priority</a> in the <i>Amazon EC2 User Guide</i>.</p>
-   * @public
-   */
-  Priority?: number | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateCapacityReservationFleetRequest {
-  /**
-   * <p>The strategy used by the Capacity Reservation Fleet to determine which of the
-   * 			specified instance types to use. Currently, only the <code>prioritized</code> allocation
-   * 			strategy is supported. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/crfleet-concepts.html#allocation-strategy"> Allocation
-   * 				strategy</a> in the <i>Amazon EC2 User Guide</i>.</p>
-   *          <p>Valid values: <code>prioritized</code>
-   *          </p>
-   * @public
-   */
-  AllocationStrategy?: string | undefined;
-
-  /**
-   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensure Idempotency</a>.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-
-  /**
-   * <p>Information about the instance types for which to reserve the capacity.</p>
-   * @public
-   */
-  InstanceTypeSpecifications?: ReservationFleetInstanceSpecification[] | undefined;
-
-  /**
-   * <p>Indicates the tenancy of the Capacity Reservation Fleet. All Capacity Reservations in
-   * 			the Fleet inherit this tenancy. The Capacity Reservation Fleet can have one of the
-   * 			following tenancy settings:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>default</code> - The Capacity Reservation Fleet is created on hardware
-   * 					that is shared with other Amazon Web Services accounts.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>dedicated</code> - The Capacity Reservations are created on single-tenant
-   * 					hardware that is dedicated to a single Amazon Web Services account.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Tenancy?: FleetCapacityReservationTenancy | undefined;
-
-  /**
-   * <p>The total number of capacity units to be reserved by the Capacity Reservation Fleet.
-   * 			This value, together with the instance type weights that you assign to each instance
-   * 			type used by the Fleet determine the number of instances for which the Fleet reserves
-   * 			capacity. Both values are based on units that make sense for your workload. For more
-   * 			information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/crfleet-concepts.html#target-capacity">Total target
-   * 				capacity</a> in the <i>Amazon EC2 User Guide</i>.</p>
-   * @public
-   */
-  TotalTargetCapacity: number | undefined;
-
-  /**
-   * <p>The date and time at which the Capacity Reservation Fleet expires. When the Capacity
-   * 			Reservation Fleet expires, its state changes to <code>expired</code> and all of the
-   * 			Capacity Reservations in the Fleet expire.</p>
-   *          <p>The Capacity Reservation Fleet expires within an hour after the specified time. For
-   * 			example, if you specify <code>5/31/2019</code>, <code>13:30:55</code>, the Capacity
-   * 			Reservation Fleet is guaranteed to expire between <code>13:30:55</code> and
-   * 				<code>14:30:55</code> on <code>5/31/2019</code>. </p>
-   * @public
-   */
-  EndDate?: Date | undefined;
-
-  /**
-   * <p>Indicates the type of instance launches that the Capacity Reservation Fleet accepts.
-   * 			All Capacity Reservations in the Fleet inherit this instance matching criteria.</p>
-   *          <p>Currently, Capacity Reservation Fleets support <code>open</code> instance matching
-   * 			criteria only. This means that instances that have matching attributes (instance type,
-   * 			platform, and Availability Zone) run in the Capacity Reservations automatically.
-   * 			Instances do not need to explicitly target a Capacity Reservation Fleet to use its
-   * 			reserved capacity.</p>
-   * @public
-   */
-  InstanceMatchCriteria?: FleetInstanceMatchCriteria | undefined;
-
-  /**
-   * <p>The tags to assign to the Capacity Reservation Fleet. The tags are automatically
-   * 			assigned to the Capacity Reservations in the Fleet.</p>
-   * @public
-   */
-  TagSpecifications?: TagSpecification[] | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * <p>Information about a Capacity Reservation in a Capacity Reservation Fleet.</p>
- * @public
- */
-export interface FleetCapacityReservation {
-  /**
-   * <p>The ID of the Capacity Reservation.</p>
-   * @public
-   */
-  CapacityReservationId?: string | undefined;
-
-  /**
-   * <p>The ID of the Availability Zone in which the Capacity Reservation reserves
-   * 			capacity.</p>
-   * @public
-   */
-  AvailabilityZoneId?: string | undefined;
-
-  /**
-   * <p>The instance type for which the Capacity Reservation reserves capacity.</p>
-   * @public
-   */
-  InstanceType?: _InstanceType | undefined;
-
-  /**
-   * <p>The type of operating system for which the Capacity Reservation reserves
-   * 			capacity.</p>
-   * @public
-   */
-  InstancePlatform?: CapacityReservationInstancePlatform | undefined;
-
-  /**
-   * <p>The Availability Zone in which the Capacity Reservation reserves capacity.</p>
-   * @public
-   */
-  AvailabilityZone?: string | undefined;
-
-  /**
-   * <p>The total number of instances for which the Capacity Reservation reserves
-   * 			capacity.</p>
-   * @public
-   */
-  TotalInstanceCount?: number | undefined;
-
-  /**
-   * <p>The number of capacity units fulfilled by the Capacity Reservation. For more
-   * 			information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/crfleet-concepts.html#target-capacity">Total target
-   * 				capacity</a> in the <i>Amazon EC2 User Guide</i>.</p>
-   * @public
-   */
-  FulfilledCapacity?: number | undefined;
-
-  /**
-   * <p>Indicates whether the Capacity Reservation reserves capacity for EBS-optimized
-   * 			instance types.</p>
-   * @public
-   */
-  EbsOptimized?: boolean | undefined;
-
-  /**
-   * <p>The date and time at which the Capacity Reservation was created.</p>
-   * @public
-   */
-  CreateDate?: Date | undefined;
-
-  /**
-   * <p>The weight of the instance type in the Capacity Reservation Fleet. For more
-   * 			information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/crfleet-concepts.html#instance-weight">Instance type
-   * 				weight</a> in the <i>Amazon EC2 User Guide</i>.</p>
-   * @public
-   */
-  Weight?: number | undefined;
-
-  /**
-   * <p>The priority of the instance type in the Capacity Reservation Fleet. For more
-   * 			information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/crfleet-concepts.html#instance-priority">Instance type
-   * 				priority</a> in the <i>Amazon EC2 User Guide</i>.</p>
-   * @public
-   */
-  Priority?: number | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateCapacityReservationFleetResult {
-  /**
-   * <p>The ID of the Capacity Reservation Fleet.</p>
-   * @public
-   */
-  CapacityReservationFleetId?: string | undefined;
-
-  /**
-   * <p>The status of the Capacity Reservation Fleet.</p>
-   * @public
-   */
-  State?: CapacityReservationFleetState | undefined;
-
-  /**
-   * <p>The total number of capacity units for which the Capacity Reservation Fleet reserves
-   * 			capacity.</p>
-   * @public
-   */
-  TotalTargetCapacity?: number | undefined;
-
-  /**
-   * <p>The requested capacity units that have been successfully reserved.</p>
-   * @public
-   */
-  TotalFulfilledCapacity?: number | undefined;
-
-  /**
-   * <p>The instance matching criteria for the Capacity Reservation Fleet.</p>
-   * @public
-   */
-  InstanceMatchCriteria?: FleetInstanceMatchCriteria | undefined;
-
-  /**
-   * <p>The allocation strategy used by the Capacity Reservation Fleet.</p>
-   * @public
-   */
-  AllocationStrategy?: string | undefined;
-
-  /**
-   * <p>The date and time at which the Capacity Reservation Fleet was created.</p>
-   * @public
-   */
-  CreateTime?: Date | undefined;
-
-  /**
-   * <p>The date and time at which the Capacity Reservation Fleet expires.</p>
-   * @public
-   */
-  EndDate?: Date | undefined;
-
-  /**
-   * <p>Indicates the tenancy of Capacity Reservation Fleet.</p>
-   * @public
-   */
-  Tenancy?: FleetCapacityReservationTenancy | undefined;
-
-  /**
-   * <p>Information about the individual Capacity Reservations in the Capacity Reservation
-   * 			Fleet.</p>
-   * @public
-   */
-  FleetCapacityReservations?: FleetCapacityReservation[] | undefined;
-
-  /**
-   * <p>The tags assigned to the Capacity Reservation Fleet.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateCarrierGatewayRequest {
-  /**
-   * <p>The ID of the VPC to associate with the carrier gateway.</p>
-   * @public
-   */
-  VpcId: string | undefined;
-
-  /**
-   * <p>The tags to associate with the carrier gateway.</p>
-   * @public
-   */
-  TagSpecifications?: TagSpecification[] | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the
-   *             request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">How to ensure
-   *                 idempotency</a>.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-}
-
-/**
- * <p>Describes a carrier gateway.</p>
- * @public
- */
-export interface CarrierGateway {
-  /**
-   * <p>The ID of the carrier gateway.</p>
-   * @public
-   */
-  CarrierGatewayId?: string | undefined;
-
-  /**
-   * <p>The ID of the VPC associated with the carrier gateway.</p>
-   * @public
-   */
-  VpcId?: string | undefined;
-
-  /**
-   * <p>The state of the carrier gateway.</p>
-   * @public
-   */
-  State?: CarrierGatewayState | undefined;
-
-  /**
-   * <p>The Amazon Web Services account ID of the owner of the carrier gateway.</p>
-   * @public
-   */
-  OwnerId?: string | undefined;
-
-  /**
-   * <p>The tags assigned to the carrier gateway.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
 }

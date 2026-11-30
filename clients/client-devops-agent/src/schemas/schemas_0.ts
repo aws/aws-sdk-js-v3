@@ -129,6 +129,9 @@ const _GBT = "GetBacklogTask";
 const _GBTR = "GetBacklogTaskRequest";
 const _GBTRe = "GetBacklogTaskResponse";
 const _GC = "GoalContent";
+const _GCR = "GetChatRequest";
+const _GCRe = "GetChatResponse";
+const _GCe = "GetChat";
 const _GHC = "GitHubConfiguration";
 const _GL = "GoalList";
 const _GLC = "GitLabConfiguration";
@@ -233,6 +236,7 @@ const _MCPSSVSD = "MCPServerSigV4ServiceDetails";
 const _MCPTD = "MCPToolDetail";
 const _MCPTDL = "MCPToolDetailsList";
 const _MR = "MonthlyRecurrence";
+const _MSTBC = "MSTeamsBidirectionalConfiguration";
 const _MSTC = "MSTeamsChannel";
 const _MSTCe = "MSTeamsConfiguration";
 const _MSTTT = "MSTeamsTransmissionTarget";
@@ -242,6 +246,10 @@ const _NRAKC = "NewRelicApiKeyConfig";
 const _NRSAC = "NewRelicServiceAuthorizationConfig";
 const _NRSD = "NewRelicServiceDetails";
 const _OAASD = "OAuthAdditionalStepDetails";
+const _OSDS = "OrgSourceDeploymentState";
+const _OSI = "OrgSourceIssue";
+const _OSIL = "OrgSourceIssueList";
+const _OSIM = "OrgSourceIssueMessage";
 const _PCM = "PrivateConnectionMode";
 const _PCS = "PrivateConnectionSummary";
 const _PCSL = "PrivateConnectionSummaryList";
@@ -289,6 +297,8 @@ const _RSSD = "RegisteredSlackServiceDetails";
 const _RSe = "RegisterService";
 const _Re = "Recurrence";
 const _SAC = "SourceAwsConfiguration";
+const _SAOC = "SourceAwsOrgConfiguration";
+const _SAOU = "SourceAwsOrgUnit";
 const _SBC = "SlackBidirectionalConfiguration";
 const _SC = "ScheduleCondition";
 const _SCe = "ServiceConfiguration";
@@ -354,6 +364,9 @@ const _UAp = "UpdateAssociation";
 const _UBT = "UpdateBacklogTask";
 const _UBTR = "UpdateBacklogTaskRequest";
 const _UBTRp = "UpdateBacklogTaskResponse";
+const _UC = "UpdateChat";
+const _UCR = "UpdateChatRequest";
+const _UCRp = "UpdateChatResponse";
 const _UG = "UpdateGoal";
 const _UGR = "UpdateGoalRequest";
 const _UGRp = "UpdateGoalResponse";
@@ -389,6 +402,7 @@ const _WS = "WebhookSecret";
 const _a = "action";
 const _aA = "approvalAction";
 const _aC = "authorizationConfig";
+const _aCc = "accountCount";
 const _aCd = "additionalContext";
 const _aD = "authorizationDiscovery";
 const _aERA = "agentElevatedRoleArn";
@@ -397,6 +411,7 @@ const _aF = "authFlow";
 const _aH = "authorizationHeader";
 const _aI = "approvalId";
 const _aIc = "accountId";
+const _aIcc = "accountIds";
 const _aIp = "applicationIds";
 const _aIs = "assetId";
 const _aIss = "associationId";
@@ -411,13 +426,15 @@ const _aP = "argumentPins";
 const _aPI = "alertPolicyIds";
 const _aR = "accessibleResources";
 const _aRA = "assumableRoleArn";
-const _aS = "agentSpace";
+const _aS = "archiveStatus";
 const _aSA = "agentSpaceArn";
 const _aSD = "additionalServiceDetails";
 const _aSI = "agentSpaceId";
+const _aSM = "awsSourceMode";
 const _aST = "agentSubTask";
 const _aSd = "additionalStep";
-const _aSg = "agentSpaces";
+const _aSg = "agentSpace";
+const _aSge = "agentSpaces";
 const _aSu = "authScopes";
 const _aT = "assetType";
 const _aTc = "accountType";
@@ -463,9 +480,11 @@ const _cond = "condition";
 const _cont = "context";
 const _cr = "cron";
 const _d = "description";
+const _dAC = "deployedAccountCount";
 const _dOM = "dayOfMonth";
 const _dOW = "dayOfWeek";
 const _dR = "dnsResolution";
+const _dS = "deploymentState";
 const _da = "daily";
 const _de = "delta";
 const _dy = "dynatrace";
@@ -530,6 +549,7 @@ const _id = "idc";
 const _id_ = "id";
 const _idp = "idp";
 const _in = "index";
+const _is = "issues";
 const _it = "items";
 const _jD = "jsonDelta";
 const _kKA = "kmsKeyArn";
@@ -575,6 +595,8 @@ const _oOT = "opsOncallTarget";
 const _oSRET = "opsSRETarget";
 const _oT = "ownerType";
 const _oTu = "outputTokens";
+const _oU = "organizationalUnit";
+const _oUI = "organizationalUnitId";
 const _oa = "oauth";
 const _ob = "objectives";
 const _or = "order";
@@ -595,13 +617,14 @@ const _pag = "pagerduty";
 const _pat = "patterns";
 const _pr = "priority";
 const _pro = "provider";
-const _r = "reference";
+const _r = "reason";
 const _rA = "resourceArn";
 const _rAa = "rankedAt";
 const _rAo = "roleArn";
-const _rC = "responseCreated";
+const _rC = "reasonCode";
 const _rCI = "resourceConfigurationId";
-const _rCe = "responseCompleted";
+const _rCe = "responseCreated";
+const _rCes = "responseCompleted";
 const _rF = "responseFailed";
 const _rGI = "resourceGatewayId";
 const _rI = "recommendationId";
@@ -619,8 +642,7 @@ const _rT = "recordType";
 const _rTE = "returnToEndpoint";
 const _rU = "referenceUrl";
 const _rV = "recommendationVersion";
-const _re = "resources";
-const _rea = "reason";
+const _re = "reference";
 const _rec = "recommendation";
 const _reco = "records";
 const _recom = "recommendations";
@@ -628,8 +650,10 @@ const _recu = "recurrence";
 const _reg = "region";
 const _rem = "remoteagent";
 const _remo = "remoteagentsigv4";
+const _res = "resources";
 const _s = "smithy.ts.sdk.synthetic.com.amazonaws.devopsagent";
 const _sA = "startAfter";
+const _sAO = "sourceAwsOrg";
 const _sAo = "sourceAws";
 const _sB = "startBefore";
 const _sCC = "supportCodeChallenge";
@@ -640,6 +664,7 @@ const _sI = "serviceId";
 const _sIu = "subscriptionId";
 const _sIub = "subnetIds";
 const _sM = "supportMetadata";
+const _sMRA = "serviceManagementRoleArn";
 const _sMe = "serviceManaged";
 const _sMel = "selfManaged";
 const _sN = "sequenceNumber";
@@ -765,8 +790,8 @@ export var AccessDeniedException$: StaticErrorSchema = [-3, n0, _ADE,
 n0_registry.registerError(AccessDeniedException$, AccessDeniedException);
 export var ConflictException$: StaticErrorSchema = [-3, n0, _CE,
   { [_e]: _c, [_hE]: 409 },
-  [_m],
-  [0], 1
+  [_m, _r],
+  [0, 0], 1
 ];
 n0_registry.registerError(ConflictException$, ConflictException);
 export var ContentSizeExceededException$: StaticErrorSchema = [-3, n0, _CSEE,
@@ -836,12 +861,13 @@ var ExchangeParameterValue: StaticSimpleSchema = [0, n0, _EPV, 8, 0];
 var GitLabTokenValue: StaticSimpleSchema = [0, n0, _GLTV, 8, 0];
 var IdpClientSecret: StaticSimpleSchema = [0, n0, _ICS, 8, 0];
 var NewRelicApiKey: StaticSimpleSchema = [0, n0, _NRAK, 8, 0];
+var OrgSourceIssueMessage: StaticSimpleSchema = [0, n0, _OSIM, 8, 0];
 var TokenValue: StaticSimpleSchema = [0, n0, _TV, 8, 0];
 var WebhookSecret: StaticSimpleSchema = [0, n0, _WS, 8, 0];
 export var AgentSpace$: StaticStructureSchema = [3, n0, _AS,
   0,
-  [_n, _cA, _uA, _aSI, _d, _l, _kKA, _p],
-  [0, 5, 5, 0, [() => Description, 0], 0, 0, 128 | 2], 4
+  [_n, _cA, _uA, _aSI, _d, _l, _kKA, _p, _aSM],
+  [0, 5, 5, 0, [() => Description, 0], 0, 0, 128 | 2, 0], 4
 ];
 export var ApprovalAction$: StaticStructureSchema = [3, n0, _AA,
   0,
@@ -910,8 +936,8 @@ export var Association$: StaticStructureSchema = [3, n0, _As,
 ];
 export var AWSConfiguration$: StaticStructureSchema = [3, n0, _AWSC,
   0,
-  [_aRA, _aIc, _aTc, _aERA, _aERAS],
-  [0, 0, 0, 0, 0], 3
+  [_aRA, _aIc, _aTc, _aERA, _aERAS, _sMRA],
+  [0, 0, 0, 0, 0, 0], 3
 ];
 export var AzureConfiguration$: StaticStructureSchema = [3, n0, _AC,
   0,
@@ -930,17 +956,17 @@ export var CapabilityConfiguration$: StaticStructureSchema = [3, n0, _CC,
 ];
 export var ChatExecution$: StaticStructureSchema = [3, n0, _CEh,
   0,
-  [_eI, _cA, _uA, _su],
-  [0, 4, 4, 0], 2
+  [_eI, _cA, _uA, _su, _aS],
+  [0, 4, 4, 0, 0], 2
 ];
 export var CreateAgentSpaceInput$: StaticStructureSchema = [3, n0, _CASI,
   0,
-  [_n, _d, _l, _kKA, _cT, _ta, _p],
-  [0, [() => Description, 0], 0, 0, [0, 4], 128 | 0, 128 | 2], 1
+  [_n, _d, _l, _kKA, _cT, _ta, _p, _aSM],
+  [0, [() => Description, 0], 0, 0, [0, 4], 128 | 0, 128 | 2, 0], 1
 ];
 export var CreateAgentSpaceOutput$: StaticStructureSchema = [3, n0, _CASO,
   0,
-  [_aS, _ta],
+  [_aSg, _ta],
   [[() => AgentSpace$, 0], 128 | 0], 1
 ];
 export var CreateAssetFileRequest$: StaticStructureSchema = [3, n0, _CAFR,
@@ -965,7 +991,7 @@ export var CreateAssetResponse$: StaticStructureSchema = [3, n0, _CARr,
 ];
 export var CreateBacklogTaskRequest$: StaticStructureSchema = [3, n0, _CBTR,
   0,
-  [_aSI, _tT, _ti, _pr, _r, _d, _cT],
+  [_aSI, _tT, _ti, _pr, _re, _d, _cT],
   [[0, 1], 0, 0, 0, () => ReferenceInput$, 0, [0, 4]], 4
 ];
 export var CreateBacklogTaskResponse$: StaticStructureSchema = [3, n0, _CBTRr,
@@ -1105,7 +1131,7 @@ export var DisassociateServiceOutput$: StaticStructureSchema = [3, n0, _DSOi,
 ];
 export var DynatraceConfiguration$: StaticStructureSchema = [3, n0, _DC,
   0,
-  [_eIn, _re],
+  [_eIn, _res],
   [0, 64 | 0], 1
 ];
 export var DynatraceOAuthClientCredentialsConfig$: StaticStructureSchema = [3, n0, _DOACCC,
@@ -1165,7 +1191,7 @@ export var GetAgentSpaceInput$: StaticStructureSchema = [3, n0, _GASI,
 ];
 export var GetAgentSpaceOutput$: StaticStructureSchema = [3, n0, _GASO,
   0,
-  [_aS, _ta],
+  [_aSg, _ta],
   [[() => AgentSpace$, 0], 128 | 0], 1
 ];
 export var GetAssetContentRequest$: StaticStructureSchema = [3, n0, _GACR,
@@ -1217,6 +1243,16 @@ export var GetBacklogTaskResponse$: StaticStructureSchema = [3, n0, _GBTRe,
   0,
   [_tas],
   [() => Task$], 1
+];
+export var GetChatRequest$: StaticStructureSchema = [3, n0, _GCR,
+  0,
+  [_aSI, _eI],
+  [[0, 1], [0, 1]], 2
+];
+export var GetChatResponse$: StaticStructureSchema = [3, n0, _GCRe,
+  0,
+  [_eI, _cA, _uA, _aS, _su],
+  [0, 4, 4, 0, 0], 4
 ];
 export var GetOperatorAppInput$: StaticStructureSchema = [3, n0, _GOAI,
   0,
@@ -1325,7 +1361,7 @@ export var ListAgentSpacesInput$: StaticStructureSchema = [3, n0, _LASI,
 ];
 export var ListAgentSpacesOutput$: StaticStructureSchema = [3, n0, _LASO,
   0,
-  [_aSg, _nT],
+  [_aSge, _nT],
   [[() => AgentSpaceList, 0], 0], 1
 ];
 export var ListAssetFilesRequest$: StaticStructureSchema = [3, n0, _LAFR,
@@ -1390,8 +1426,8 @@ export var ListBacklogTasksResponse$: StaticStructureSchema = [3, n0, _LBTRi,
 ];
 export var ListChatsRequest$: StaticStructureSchema = [3, n0, _LCR,
   0,
-  [_aSI, _uI, _mR, _nT],
-  [[0, 1], [0, { [_hQ]: _uI }], [1, { [_hQ]: _mR }], [0, { [_hQ]: _nT }]], 1
+  [_aSI, _uI, _mR, _nT, _aS],
+  [[0, 1], [0, { [_hQ]: _uI }], [1, { [_hQ]: _mR }], [0, { [_hQ]: _nT }], [0, { [_hQ]: _aS }]], 1
 ];
 export var ListChatsResponse$: StaticStructureSchema = [3, n0, _LCRi,
   0,
@@ -1583,6 +1619,11 @@ export var MonthlyRecurrence$: StaticStructureSchema = [3, n0, _MR,
   [_dOM],
   [1], 1
 ];
+export var MSTeamsBidirectionalConfiguration$: StaticStructureSchema = [3, n0, _MSTBC,
+  0,
+  [_rAo, _en],
+  [0, 2], 1
+];
 export var MSTeamsChannel$: StaticStructureSchema = [3, n0, _MSTC,
   0,
   [_cNh, _cIh],
@@ -1590,8 +1631,8 @@ export var MSTeamsChannel$: StaticStructureSchema = [3, n0, _MSTC,
 ];
 export var MSTeamsConfiguration$: StaticStructureSchema = [3, n0, _MSTCe,
   0,
-  [_tIe, _tNe, _tTr],
-  [0, 0, () => MSTeamsTransmissionTarget$], 3
+  [_tIe, _tNe, _tTr, _bi],
+  [0, 0, () => MSTeamsTransmissionTarget$, () => MSTeamsBidirectionalConfiguration$], 3
 ];
 export var MSTeamsTransmissionTarget$: StaticStructureSchema = [3, n0, _MSTTT,
   0,
@@ -1612,6 +1653,16 @@ export var OAuthAdditionalStepDetails$: StaticStructureSchema = [3, n0, _OAASD,
   0,
   [_aUu],
   [0], 1
+];
+export var OrgSourceDeploymentState$: StaticStructureSchema = [3, n0, _OSDS,
+  0,
+  [_dAC, _is, _lEA],
+  [1, [() => OrgSourceIssueList, 0], 5]
+];
+export var OrgSourceIssue$: StaticStructureSchema = [3, n0, _OSI,
+  0,
+  [_rC, _aCc, _aIcc, _m],
+  [0, 1, 64 | 0, [() => OrgSourceIssueMessage, 0]], 3
 ];
 export var PagerDutyConfiguration$: StaticStructureSchema = [3, n0, _PDC,
   0,
@@ -1923,6 +1974,16 @@ export var SourceAwsConfiguration$: StaticStructureSchema = [3, n0, _SAC,
   [_aIc, _aTc, _aRA, _eIx, _aERA, _aERAS],
   [0, 0, 0, 0, 0, 0], 3
 ];
+export var SourceAwsOrgConfiguration$: StaticStructureSchema = [3, n0, _SAOC,
+  0,
+  [_aTc, _oU, _dS],
+  [0, () => SourceAwsOrgUnit$, [() => OrgSourceDeploymentState$, 0]], 2
+];
+export var SourceAwsOrgUnit$: StaticStructureSchema = [3, n0, _SAOU,
+  0,
+  [_oUI, _aIcc],
+  [0, 64 | 0], 1
+];
 export var TagResourceRequest$: StaticStructureSchema = [3, n0, _TRR,
   0,
   [_rA, _ta],
@@ -1935,7 +1996,7 @@ export var TagResourceResponse$: StaticStructureSchema = [3, n0, _TRRa,
 ];
 export var Task$: StaticStructureSchema = [3, n0, _T,
   0,
-  [_aSI, _tIa, _ti, _tT, _pr, _st, _cA, _uA, _v, _eI, _d, _r, _sM, _me, _pTI, _sR, _hLT],
+  [_aSI, _tIa, _ti, _tT, _pr, _st, _cA, _uA, _v, _eI, _d, _re, _sM, _me, _pTI, _sR, _hLT],
   [0, 0, 0, 0, 0, 0, 5, 5, 1, 0, 0, () => ReferenceOutput$, 15, 15, 0, 0, 2], 9
 ];
 export var TaskFilter$: StaticStructureSchema = [3, n0, _TF,
@@ -1970,17 +2031,17 @@ export var UntagResourceResponse$: StaticStructureSchema = [3, n0, _URRn,
 ];
 export var UpdateAgentSpaceInput$: StaticStructureSchema = [3, n0, _UASI,
   0,
-  [_aSI, _n, _d, _l, _p],
-  [[0, 1], 0, [() => Description, 0], 0, 128 | 2], 1
+  [_aSI, _n, _d, _l, _p, _aSM],
+  [[0, 1], 0, [() => Description, 0], 0, 128 | 2, 0], 1
 ];
 export var UpdateAgentSpaceOutput$: StaticStructureSchema = [3, n0, _UASO,
   0,
-  [_aS],
+  [_aSg],
   [[() => AgentSpace$, 0]], 1
 ];
 export var UpdateApprovalActionRequest$: StaticStructureSchema = [3, n0, _UAAR,
   0,
-  [_aSI, _aI, _a, _fP, _rea, _tS, _sU],
+  [_aSI, _aI, _a, _fP, _r, _tS, _sU],
   [[0, 1], [0, 1], 0, () => ApprovalPattern$, 0, 1, 2], 3
 ];
 export var UpdateApprovalActionResponse$: StaticStructureSchema = [3, n0, _UAARp,
@@ -2027,6 +2088,16 @@ export var UpdateBacklogTaskResponse$: StaticStructureSchema = [3, n0, _UBTRp,
   0,
   [_tas],
   [() => Task$], 1
+];
+export var UpdateChatRequest$: StaticStructureSchema = [3, n0, _UCR,
+  0,
+  [_aSI, _eI, _su, _aS, _cT],
+  [[0, 1], [0, 1], 0, 0, [0, 4]], 2
+];
+export var UpdateChatResponse$: StaticStructureSchema = [3, n0, _UCRp,
+  0,
+  [_eI, _uA, _aS, _su],
+  [0, 4, 0, 0], 3
 ];
 export var UpdateGoalRequest$: StaticStructureSchema = [3, n0, _UGR,
   0,
@@ -2114,6 +2185,7 @@ export var WeeklyRecurrence$: StaticStructureSchema = [3, n0, _WR,
   [0], 1
 ];
 var __Unit = "unit" as const;
+var AccountIdList = 64 | 0;
 var AgentSpaceList: StaticListSchema = [1, n0, _ASL,
   0, [() => AgentSpace$,
     0]
@@ -2162,6 +2234,10 @@ var MCPToolsList = 64 | 0;
 var NewRelicAlertPolicyIds = 64 | 0;
 var NewRelicApplicationIds = 64 | 0;
 var NewRelicEntityGuids = 64 | 0;
+var OrgSourceIssueList: StaticListSchema = [1, n0, _OSIL,
+  0, [() => OrgSourceIssue$,
+    0]
+];
 var PagerDutyScopes = 64 | 0;
 var PagerDutyScopesList = 64 | 0;
 var PagerDutyServicesList = 64 | 0;
@@ -2311,13 +2387,13 @@ export var SendMessageContentBlockDelta$: StaticUnionSchema = [4, n0, _SMCBD,
 ];
 export var SendMessageEvents$: StaticUnionSchema = [4, n0, _SME,
   { [_str]: 1 },
-  [_rC, _rIP, _rCe, _rF, _su, _he, _cBS, _cBD, _cBSo],
+  [_rCe, _rIP, _rCes, _rF, _su, _he, _cBS, _cBD, _cBSo],
   [() => SendMessageResponseCreatedEvent$, () => SendMessageResponseInProgressEvent$, () => SendMessageResponseCompletedEvent$, () => SendMessageResponseFailedEvent$, () => SendMessageSummaryEvent$, () => SendMessageHeartbeatEvent$, () => SendMessageContentBlockStartEvent$, () => SendMessageContentBlockDeltaEvent$, () => SendMessageContentBlockStopEvent$]
 ];
 export var ServiceConfiguration$: StaticUnionSchema = [4, n0, _SCe,
   0,
-  [_sAo, _aw, _gi, _sl, _dy, _servi, _mcpse, _mc, _mcp, _git, _mcps, _eCv, _azur, _az, _mcpser, _pag, _mcpserv, _rem, _remo, _ms, _rM],
-  [() => SourceAwsConfiguration$, () => AWSConfiguration$, () => GitHubConfiguration$, () => SlackConfiguration$, () => DynatraceConfiguration$, () => ServiceNowConfiguration$, () => MCPServerNewRelicConfiguration$, () => MCPServerDatadogConfiguration$, () => MCPServerConfiguration$, () => GitLabConfiguration$, () => MCPServerSplunkConfiguration$, () => EventChannelConfiguration$, () => AzureConfiguration$, () => AzureDevOpsConfiguration$, () => MCPServerGrafanaConfiguration$, [() => PagerDutyConfiguration$, 0], () => MCPServerSigV4Configuration$, () => RemoteAgentConfiguration$, () => RemoteAgentSigV4Configuration$, () => MSTeamsConfiguration$, () => ReleaseManagementConfiguration$]
+  [_sAo, _sAO, _aw, _gi, _sl, _dy, _servi, _mcpse, _mc, _mcp, _git, _mcps, _eCv, _azur, _az, _mcpser, _pag, _mcpserv, _rem, _remo, _ms, _rM],
+  [() => SourceAwsConfiguration$, [() => SourceAwsOrgConfiguration$, 0], () => AWSConfiguration$, () => GitHubConfiguration$, () => SlackConfiguration$, () => DynatraceConfiguration$, () => ServiceNowConfiguration$, () => MCPServerNewRelicConfiguration$, () => MCPServerDatadogConfiguration$, () => MCPServerConfiguration$, () => GitLabConfiguration$, () => MCPServerSplunkConfiguration$, () => EventChannelConfiguration$, () => AzureConfiguration$, () => AzureDevOpsConfiguration$, () => MCPServerGrafanaConfiguration$, [() => PagerDutyConfiguration$, 0], () => MCPServerSigV4Configuration$, () => RemoteAgentConfiguration$, () => RemoteAgentSigV4Configuration$, () => MSTeamsConfiguration$, () => ReleaseManagementConfiguration$]
 ];
 export var ServiceDetails$: StaticUnionSchema = [4, n0, _SD,
   0,
@@ -2414,6 +2490,9 @@ export var GetAssociation$: StaticOperationSchema = [9, n0, _GAe,
 export var GetBacklogTask$: StaticOperationSchema = [9, n0, _GBT,
   { [_end]: ["dp."], [_ht]: ["GET", "/backlog/agent-space/{agentSpaceId}/tasks/{taskId}", 200] }, () => GetBacklogTaskRequest$, () => GetBacklogTaskResponse$
 ];
+export var GetChat$: StaticOperationSchema = [9, n0, _GCe,
+  { [_end]: ["dp."], [_ht]: ["GET", "/agents/agent-space/{agentSpaceId}/chat/get/{executionId}", 200] }, () => GetChatRequest$, () => GetChatResponse$
+];
 export var GetOperatorApp$: StaticOperationSchema = [9, n0, _GOA,
   { [_end]: ["cp."], [_ht]: ["GET", "/v2/agentspaces/{agentSpaceId}/operator", 200] }, () => GetOperatorAppInput$, () => GetOperatorAppOutput$
 ];
@@ -2509,6 +2588,9 @@ export var UpdateAssociation$: StaticOperationSchema = [9, n0, _UAp,
 ];
 export var UpdateBacklogTask$: StaticOperationSchema = [9, n0, _UBT,
   { [_end]: ["dp."], [_ht]: ["PATCH", "/backlog/agent-space/{agentSpaceId}/tasks/{taskId}", 200] }, () => UpdateBacklogTaskRequest$, () => UpdateBacklogTaskResponse$
+];
+export var UpdateChat$: StaticOperationSchema = [9, n0, _UC,
+  { [_end]: ["dp."], [_ht]: ["PATCH", "/agents/agent-space/{agentSpaceId}/chat/{executionId}", 200] }, () => UpdateChatRequest$, () => UpdateChatResponse$
 ];
 export var UpdateGoal$: StaticOperationSchema = [9, n0, _UG,
   { [_end]: ["dp."], [_ht]: ["PATCH", "/backlog/agent-space/{agentSpaceId}/goals/{goalId}", 200] }, () => UpdateGoalRequest$, () => UpdateGoalResponse$

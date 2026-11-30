@@ -94,7 +94,7 @@ export interface GetOmniDashboardCommandOutput extends GetOmniDashboardOutput, _
  * {
  *   omniDashboard: {
  *     arn: "arn:aws:cloudwatch:us-east-1:123456789012:omni-dashboard/c3d4e5f6-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
- *     body: `{"widgets":[{"type":"metric","x":0,"y":0,"width":12,"height":6,"properties":{"metrics":[["AWS/Lambda","Errors","FunctionName","OrderProcessor"]],"region":"us-east-1","title":"Lambda Errors"}}]}`,
+ *     body: `{"panels":[{"type":"markdown","title":"Overview","layout":{"x":0,"y":0,"w":60,"h":120},"config":{"content":"Service health for OrderProcessor."}},{"type":"explore","title":"Lambda errors","layout":{"x":0,"y":120,"w":60,"h":400},"config":{"queries":[{"queryId":"A","queryLanguage":"promql","queryString":"sum(rate(aws_lambda_errors_sum{function_name=\"OrderProcessor\"}[5m]))"}],"visualization":"line"}}]}`,
  *     createdAt: "2026-09-16T14:22:31Z",
  *     createdBy: "arn:aws:iam::123456789012:role/ObservabilityAdmin",
  *     dashboardId: "c3d4e5f6-7a8b-4c9d-8e0f-1a2b3c4d5e6f",

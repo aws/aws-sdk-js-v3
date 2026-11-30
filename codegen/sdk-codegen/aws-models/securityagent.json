@@ -768,6 +768,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The trust anchors used to validate target endpoint TLS certificates. Provide these for endpoints served by a private or internal certificate authority (CA), an intermediate CA, or a self-signed certificate.</p>"
                     }
+                },
+                "clientCertificates": {
+                    "target": "com.amazonaws.securityagent#ClientCertificateList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The client certificates for mutual TLS (mTLS) authentication to target hosts. Each certificate is stored in Secrets Manager and scoped to specific target origins.</p>"
+                    }
                 }
             },
             "traits": {
@@ -3067,6 +3073,71 @@
                 "smithy.api#documentation": "<p>Strategy for handling resources created during a pentest.</p>"
             }
         },
+        "com.amazonaws.securityagent#ClientCertificate": {
+            "type": "structure",
+            "members": {
+                "name": {
+                    "target": "com.amazonaws.securityagent#ClientCertificateName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A customer-chosen name for this client certificate, used in error messages and console display.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "secretArn": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the Secrets Manager secret containing the certificate and private key.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "origins": {
+                    "target": "com.amazonaws.securityagent#ClientCertificateOriginList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The origins (scheme://host[:port]) this certificate applies to. Paths are not supported. Each hostname can have at most one client certificate.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A client certificate for mutual TLS (mTLS) authentication to target hosts.</p>"
+            }
+        },
+        "com.amazonaws.securityagent#ClientCertificateList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.securityagent#ClientCertificate"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of client certificates for mTLS authentication.</p>",
+                "smithy.api#length": {
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.securityagent#ClientCertificateName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>A customer-chosen name for a client certificate, used in error messages and console display.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 100
+                },
+                "smithy.api#pattern": "^[A-Za-z0-9][A-Za-z0-9\\-_]*$"
+            }
+        },
+        "com.amazonaws.securityagent#ClientCertificateOriginList": {
+            "type": "list",
+            "member": {
+                "target": "smithy.api#String"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The list of origins that a client certificate applies to.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 10
+                }
+            }
+        },
         "com.amazonaws.securityagent#ClientId": {
             "type": "string",
             "traits": {
@@ -3142,6 +3213,44 @@
                 "smithy.api#documentation": "<p>List of code locations.</p>"
             }
         },
+        "com.amazonaws.securityagent#CodeRemediationJobStatus": {
+            "type": "enum",
+            "members": {
+                "IN_PROGRESS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "IN_PROGRESS"
+                    }
+                },
+                "COMPLETED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "COMPLETED"
+                    }
+                },
+                "FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FAILED"
+                    }
+                },
+                "NO_CHANGE_REQUIRED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "NO_CHANGE_REQUIRED"
+                    }
+                },
+                "UNKNOWN": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "UNKNOWN"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Code remediation status for a particular repository.</p>"
+            }
+        },
         "com.amazonaws.securityagent#CodeRemediationStrategy": {
             "type": "enum",
             "members": {
@@ -3170,20 +3279,20 @@
                 "status": {
                     "target": "com.amazonaws.securityagent#CodeRemediationTaskStatus",
                     "traits": {
-                        "smithy.api#documentation": "<p>The current status of the code remediation task.</p>",
+                        "smithy.api#documentation": "<p>The current status of the overall code remediation task.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "statusReason": {
                     "target": "smithy.api#String",
                     "traits": {
-                        "smithy.api#documentation": "<p>The reason for the current status of the code remediation task.</p>"
+                        "smithy.api#documentation": "<p>The reason for the current status of the overall code remediation task.</p>"
                     }
                 },
                 "taskDetails": {
                     "target": "com.amazonaws.securityagent#CodeRemediationTaskDetailsList",
                     "traits": {
-                        "smithy.api#documentation": "<p>The list of details for the code remediation task, including repository name, code diff link, and pull request link.</p>"
+                        "smithy.api#documentation": "<p>The list of details for a code remediation task, including repository names, status of code remediation for each associated repository, and generated code diff or pull request links.</p>"
                     }
                 }
             },
@@ -3197,7 +3306,7 @@
                 "repoName": {
                     "target": "smithy.api#String",
                     "traits": {
-                        "smithy.api#documentation": "<p>The name of the repository where the remediation was applied.</p>"
+                        "smithy.api#documentation": "<p>The name of an associated repository where the remediation was applied.</p>"
                     }
                 },
                 "codeDiffLink": {
@@ -3210,6 +3319,24 @@
                     "target": "smithy.api#String",
                     "traits": {
                         "smithy.api#documentation": "<p>The link to the pull request created for the remediation.</p>"
+                    }
+                },
+                "status": {
+                    "target": "com.amazonaws.securityagent#CodeRemediationJobStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current status of the code remediation task for the particular repository.</p>"
+                    }
+                },
+                "statusCode": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A category classifier if a repository's code remediation fails.</p>"
+                    }
+                },
+                "statusReason": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A descriptive reason when a repository's code remediation fails.</p>"
                     }
                 }
             },
@@ -4548,7 +4675,7 @@
                 "target": "com.amazonaws.securityagent#CreateMembershipResponse"
             },
             "traits": {
-                "smithy.api#documentation": "<p>Creates a new membership, granting a user access to an agent space within an application.</p>",
+                "smithy.api#documentation": "<p>Creates a new membership, granting a user or group access to an agent space within an application.</p>",
                 "smithy.api#http": {
                     "method": "POST",
                     "uri": "/CreateMembership"
@@ -4582,7 +4709,7 @@
                 "memberType": {
                     "target": "com.amazonaws.securityagent#MembershipType",
                     "traits": {
-                        "smithy.api#documentation": "<p>The type of member. Currently, only USER is supported.</p>",
+                        "smithy.api#documentation": "<p>The type of member. Use USER for an individual user or GROUP for an IAM Identity Center group. All members of a group have access to the agent space.</p>",
                         "smithy.api#required": {}
                     }
                 },
@@ -4679,6 +4806,12 @@
                     "target": "com.amazonaws.securityagent#CodeRemediationStrategy",
                     "traits": {
                         "smithy.api#documentation": "<p>The code remediation strategy for the pentest. Valid values are AUTOMATIC and DISABLED.</p>"
+                    }
+                },
+                "cleanUpStrategy": {
+                    "target": "com.amazonaws.securityagent#CleanUpStrategy",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The strategy for cleaning up resources after pentest job completion. Valid values are BEST_EFFORT_DELETE and RETAIN_ALL.</p>"
                     }
                 },
                 "disableManagedSkills": {
@@ -5927,7 +6060,7 @@
                 "target": "com.amazonaws.securityagent#DeleteMembershipResponse"
             },
             "traits": {
-                "smithy.api#documentation": "<p>Deletes a membership, revoking a user's access to an agent space.</p>",
+                "smithy.api#documentation": "<p>Deletes a membership, revoking a user's or group's access to an agent space.</p>",
                 "smithy.api#http": {
                     "method": "POST",
                     "uri": "/DeleteMembership"
@@ -6602,6 +6735,13 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Pentest job was stopped by the user.</p>",
                         "smithy.api#enumValue": "STOPPED_BY_USER"
+                    }
+                },
+                "PAUSED_BY_USER": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Pentest job was paused by the user.</p>",
+                        "smithy.api#enumValue": "PAUSED_BY_USER"
                     }
                 }
             },
@@ -7704,6 +7844,26 @@
                 "smithy.api#documentation": "<p>The type of GitLab access token.</p>"
             }
         },
+        "com.amazonaws.securityagent#GroupMetadata": {
+            "type": "structure",
+            "members": {
+                "displayName": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The display name of the group.</p>"
+                    }
+                },
+                "description": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The description of the group.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains metadata about an IAM Identity Center group member, including the group display name and description.</p>"
+            }
+        },
         "com.amazonaws.securityagent#HostAddress": {
             "type": "string",
             "traits": {
@@ -8550,6 +8710,20 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Pentest job was stopped by the user.</p>",
                         "smithy.api#enumValue": "STOPPED"
+                    }
+                },
+                "PAUSING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Pentest job is being paused.</p>",
+                        "smithy.api#enumValue": "PAUSING"
+                    }
+                },
+                "PAUSED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Pentest job is paused. A paused job can be resumed from its last saved checkpoint within 7 days of the job's creation.</p>",
+                        "smithy.api#enumValue": "PAUSED"
                     }
                 },
                 "FAILED": {
@@ -10718,6 +10892,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The user metadata for the member.</p>"
                     }
+                },
+                "group": {
+                    "target": "com.amazonaws.securityagent#GroupMetadata",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The group metadata for the member.</p>"
+                    }
                 }
             },
             "traits": {
@@ -10840,6 +11020,13 @@
                         "smithy.api#documentation": "<p>Human user member.</p>",
                         "smithy.api#enumValue": "USER"
                     }
+                },
+                "GROUP": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>IAM Identity Center group member. All members of the group have access to the agent space.</p>",
+                        "smithy.api#enumValue": "GROUP"
+                    }
                 }
             },
             "traits": {
@@ -10854,6 +11041,13 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Show only user members.</p>",
                         "smithy.api#enumValue": "USER"
+                    }
+                },
+                "GROUP": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Show only group members.</p>",
+                        "smithy.api#enumValue": "GROUP"
                     }
                 },
                 "ALL": {
@@ -11226,6 +11420,12 @@
                         "smithy.api#documentation": "<p>The trust anchors used to validate target endpoint TLS certificates during the pentest job.</p>"
                     }
                 },
+                "clientCertificates": {
+                    "target": "com.amazonaws.securityagent#ClientCertificateList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The client certificates for mutual TLS (mTLS) authentication to target hosts during the pentest job.</p>"
+                    }
+                },
                 "codeRemediationStrategy": {
                     "target": "com.amazonaws.securityagent#CodeRemediationStrategy",
                     "traits": {
@@ -11291,6 +11491,12 @@
                 },
                 "testScope": {
                     "target": "com.amazonaws.securityagent#TestScope"
+                },
+                "version": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The version of the pentest job. The version increases each time the job is resumed. This value is absent for jobs created before versions were recorded.</p>"
+                    }
                 },
                 "createdAt": {
                     "target": "smithy.api#Timestamp",
@@ -11376,6 +11582,12 @@
                     "target": "smithy.api#String",
                     "traits": {
                         "smithy.api#documentation": "<p>The URL to view this pentest job's findings report in the console.</p>"
+                    }
+                },
+                "version": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The version of the pentest job. The version increases each time the job is resumed. This value is absent for jobs created before versions were recorded.</p>"
                     }
                 }
             },
@@ -12054,6 +12266,126 @@
                 "smithy.api#documentation": "<p>Type of resource.</p>"
             }
         },
+        "com.amazonaws.securityagent#ResumePentestJob": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.securityagent#ResumePentestJobInput"
+            },
+            "output": {
+                "target": "com.amazonaws.securityagent#ResumePentestJobOutput"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Resumes a stopped or paused pentest job from its last saved checkpoint. The job keeps its pentest job identifier and continues as a new version, keeping the findings and progress from earlier runs. You can resume a job within 7 days of when it was created.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/ResumePentestJob"
+                }
+            }
+        },
+        "com.amazonaws.securityagent#ResumePentestJobInput": {
+            "type": "structure",
+            "members": {
+                "agentSpaceId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the agent space.</p>"
+                    }
+                },
+                "pentestJobId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the pentest job to resume.</p>"
+                    }
+                },
+                "actors": {
+                    "target": "com.amazonaws.securityagent#ActorList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The actors to use for the resumed job. When specified, replaces the actors the job used before it stopped.</p>"
+                    }
+                },
+                "networkTrafficConfig": {
+                    "target": "com.amazonaws.securityagent#NetworkTrafficConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The network traffic configuration to use for the resumed job. When specified, replaces the configuration the job used before it stopped.</p>"
+                    }
+                },
+                "vpcConfig": {
+                    "target": "com.amazonaws.securityagent#VpcConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The VPC configuration to use for the resumed job. When specified, replaces the configuration the job used before it stopped.</p>"
+                    }
+                },
+                "maxTaskHours": {
+                    "target": "smithy.api#Double",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum number of task hours for the resumed job. To resume a job that stopped because it reached its task hours limit, specify a higher value.</p>"
+                    }
+                },
+                "copyConfigFromPentest": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether to copy the current actors, network traffic configuration, VPC configuration, and maximum task hours from the pentest to the resumed job. The job's scope, such as its target endpoints, is never changed. Values you specify in this request take precedence over copied values.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Input for resuming a stopped or paused pentest job.</p>",
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.securityagent#ResumePentestJobOutput": {
+            "type": "structure",
+            "members": {
+                "title": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The title of the pentest job.</p>"
+                    }
+                },
+                "status": {
+                    "target": "com.amazonaws.securityagent#JobStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The current status of the pentest job.</p>"
+                    }
+                },
+                "createdAt": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time the pentest job was created, in UTC format.</p>",
+                        "smithy.api#timestampFormat": "date-time"
+                    }
+                },
+                "updatedAt": {
+                    "target": "smithy.api#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time the pentest job was last updated, in UTC format.</p>",
+                        "smithy.api#timestampFormat": "date-time"
+                    }
+                },
+                "pentestId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the pentest.</p>"
+                    }
+                },
+                "pentestJobId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique identifier of the resumed pentest job.</p>"
+                    }
+                },
+                "version": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The version of the pentest job that the resume started. The version increases each time the job is resumed.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Output for the ResumePentestJob operation.</p>",
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.securityagent#RiskLevel": {
             "type": "enum",
             "members": {
@@ -12613,6 +12945,9 @@
                 },
                 {
                     "target": "com.amazonaws.securityagent#ListThreats"
+                },
+                {
+                    "target": "com.amazonaws.securityagent#ResumePentestJob"
                 },
                 {
                     "target": "com.amazonaws.securityagent#StartCodeRemediation"
@@ -14159,6 +14494,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The unique identifier of the pentest job to stop.</p>",
                         "smithy.api#required": {}
+                    }
+                },
+                "pause": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether to pause the job instead of stopping it. A paused job moves to <code>PAUSING</code> and then to <code>PAUSED</code>, and you can resume it later with <code>ResumePentestJob</code>. You can pause only a job that is <code>IN_PROGRESS</code>. The default is false.</p>"
                     }
                 }
             },
@@ -16724,6 +17065,12 @@
                     "target": "com.amazonaws.securityagent#CodeRemediationStrategy",
                     "traits": {
                         "smithy.api#documentation": "<p>The updated code remediation strategy for the pentest.</p>"
+                    }
+                },
+                "cleanUpStrategy": {
+                    "target": "com.amazonaws.securityagent#CleanUpStrategy",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The updated strategy for cleaning up resources after pentest job completion.</p>"
                     }
                 },
                 "disableManagedSkills": {

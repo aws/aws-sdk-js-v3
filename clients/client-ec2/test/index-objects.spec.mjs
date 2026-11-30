@@ -31,6 +31,10 @@ import {
   AcceptTransitGatewayPeeringAttachmentCommand,
   AcceptTransitGatewayPeeringAttachmentRequest$,
   AcceptTransitGatewayPeeringAttachmentResult$,
+  AcceptTransitGatewaySseConnectAttachment$,
+  AcceptTransitGatewaySseConnectAttachmentCommand,
+  AcceptTransitGatewaySseConnectAttachmentRequest$,
+  AcceptTransitGatewaySseConnectAttachmentResult$,
   AcceptTransitGatewayVpcAttachment$,
   AcceptTransitGatewayVpcAttachmentCommand,
   AcceptTransitGatewayVpcAttachmentRequest$,
@@ -54,12 +58,16 @@ import {
   AccountVpcEncryptionControlMode,
   AccountVpcEncryptionControlState,
   ActiveInstance$,
+  ActiveVpnTunnelAdditionalKeyExchange$,
   ActiveVpnTunnelStatus$,
   ActivityStatus,
   AddedPrincipal$,
   AddIpamOperatingRegion$,
   AddIpamOrganizationalUnitExclusion$,
   AdditionalDetail$,
+  AdditionalKeyExchangeMethodsListValue$,
+  AdditionalKeyExchangeMethodsRequestListValue$,
+  AdditionalKeyExchangeRequirement,
   AddPrefixListEntry$,
   Address$,
   AddressAttribute$,
@@ -157,6 +165,7 @@ import {
   AssociateDhcpOptions$,
   AssociateDhcpOptionsCommand,
   AssociateDhcpOptionsRequest$,
+  AssociatedKmsKey$,
   AssociatedNetworkType,
   AssociatedRole$,
   AssociatedTargetNetwork$,
@@ -180,10 +189,18 @@ import {
   AssociateIpamResourceDiscoveryCommand,
   AssociateIpamResourceDiscoveryRequest$,
   AssociateIpamResourceDiscoveryResult$,
+  AssociateKmsKeyId$,
+  AssociateKmsKeyIdCommand,
+  AssociateKmsKeyIdRequest$,
+  AssociateKmsKeyIdResult$,
   AssociateNatGatewayAddress$,
   AssociateNatGatewayAddressCommand,
   AssociateNatGatewayAddressRequest$,
   AssociateNatGatewayAddressResult$,
+  AssociateNetworkingFlexCostAllocationPolicy$,
+  AssociateNetworkingFlexCostAllocationPolicyCommand,
+  AssociateNetworkingFlexCostAllocationPolicyRequest$,
+  AssociateNetworkingFlexCostAllocationPolicyResult$,
   AssociateRouteServer$,
   AssociateRouteServerCommand,
   AssociateRouteServerRequest$,
@@ -371,8 +388,10 @@ import {
   CapacityBlockExtension$,
   CapacityBlockExtensionOffering$,
   CapacityBlockExtensionStatus,
+  CapacityBlockInstanceTypePreference$,
   CapacityBlockInterconnectStatus,
   CapacityBlockOffering$,
+  CapacityBlockOfferingSegment$,
   CapacityBlockResourceState,
   CapacityBlockStatus$,
   CapacityManagerCondition$,
@@ -382,6 +401,7 @@ import {
   CapacityManagerMonitoredTagKey$,
   CapacityManagerMonitoredTagKeyStatus,
   CapacityManagerStatus,
+  CapacityManagerSupportabilityScore$,
   CapacityManagerTagDimension$,
   CapacityReservation$,
   CapacityReservationAdjustmentDetails$,
@@ -415,6 +435,7 @@ import {
   CapacityReservationTopology$,
   CapacityReservationType,
   CapacityTenancy,
+  CapacityUnit,
   CarrierGateway$,
   CarrierGatewayState,
   CertificateAuthentication$,
@@ -698,6 +719,10 @@ import {
   CreateManagedPrefixListCommand,
   CreateManagedPrefixListRequest$,
   CreateManagedPrefixListResult$,
+  CreateMetricCategory$,
+  CreateMetricCategoryCommand,
+  CreateMetricCategoryRequest$,
+  CreateMetricCategoryResult$,
   CreateNatGateway$,
   CreateNatGatewayCommand,
   CreateNatGatewayRequest$,
@@ -709,6 +734,10 @@ import {
   CreateNetworkAclEntryRequest$,
   CreateNetworkAclRequest$,
   CreateNetworkAclResult$,
+  CreateNetworkingFlexCostAllocationPolicy$,
+  CreateNetworkingFlexCostAllocationPolicyCommand,
+  CreateNetworkingFlexCostAllocationPolicyRequest$,
+  CreateNetworkingFlexCostAllocationPolicyResult$,
   CreateNetworkInsightsAccessScope$,
   CreateNetworkInsightsAccessScopeCommand,
   CreateNetworkInsightsAccessScopeRequest$,
@@ -725,6 +754,7 @@ import {
   CreateNetworkInterfacePermissionResult$,
   CreateNetworkInterfaceRequest$,
   CreateNetworkInterfaceResult$,
+  CreatePeeringConnectionOptionsRequest$,
   CreatePlacementGroup$,
   CreatePlacementGroupCommand,
   CreatePlacementGroupRequest$,
@@ -766,6 +796,18 @@ import {
   CreateRouteTableRequest$,
   CreateRouteTableResult$,
   CreateSecondaryNetwork$,
+  CreateSecondaryNetworkAcl$,
+  CreateSecondaryNetworkAclAssociation$,
+  CreateSecondaryNetworkAclAssociationCommand,
+  CreateSecondaryNetworkAclAssociationRequest$,
+  CreateSecondaryNetworkAclAssociationResult$,
+  CreateSecondaryNetworkAclCommand,
+  CreateSecondaryNetworkAclEntries$,
+  CreateSecondaryNetworkAclEntriesCommand,
+  CreateSecondaryNetworkAclEntriesRequest$,
+  CreateSecondaryNetworkAclEntriesResult$,
+  CreateSecondaryNetworkAclRequest$,
+  CreateSecondaryNetworkAclResult$,
   CreateSecondaryNetworkCommand,
   CreateSecondaryNetworkRequest$,
   CreateSecondaryNetworkResult$,
@@ -843,6 +885,10 @@ import {
   CreateTransitGatewayMulticastDomainRequest$,
   CreateTransitGatewayMulticastDomainRequestOptions$,
   CreateTransitGatewayMulticastDomainResult$,
+  CreateTransitGatewayNetworkFunctionAttachment$,
+  CreateTransitGatewayNetworkFunctionAttachmentCommand,
+  CreateTransitGatewayNetworkFunctionAttachmentRequest$,
+  CreateTransitGatewayNetworkFunctionAttachmentResult$,
   CreateTransitGatewayPeeringAttachment$,
   CreateTransitGatewayPeeringAttachmentCommand,
   CreateTransitGatewayPeeringAttachmentRequest$,
@@ -903,6 +949,30 @@ import {
   CreateVerifiedAccessTrustProviderOidcOptions$,
   CreateVerifiedAccessTrustProviderRequest$,
   CreateVerifiedAccessTrustProviderResult$,
+  CreateVirtualEdgeNetworkGateway$,
+  CreateVirtualEdgeNetworkGatewayAllowedAdvertisement$,
+  CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommand,
+  CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest$,
+  CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult$,
+  CreateVirtualEdgeNetworkGatewayCommand,
+  CreateVirtualEdgeNetworkGatewayRequest$,
+  CreateVirtualEdgeNetworkGatewayResult$,
+  CreateVirtualEdgeNetworkGatewayRoutes$,
+  CreateVirtualEdgeNetworkGatewayRoutesCommand,
+  CreateVirtualEdgeNetworkGatewayRoutesRequest$,
+  CreateVirtualEdgeNetworkGatewayRoutesResult$,
+  CreateVirtualEdgeNetworkGatewayRouteTable$,
+  CreateVirtualEdgeNetworkGatewayRouteTableAssociation$,
+  CreateVirtualEdgeNetworkGatewayRouteTableAssociationCommand,
+  CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest$,
+  CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult$,
+  CreateVirtualEdgeNetworkGatewayRouteTableCommand,
+  CreateVirtualEdgeNetworkGatewayRouteTableRequest$,
+  CreateVirtualEdgeNetworkGatewayRouteTableResult$,
+  CreateVirtualEdgeNetworkRouteServerPeer$,
+  CreateVirtualEdgeNetworkRouteServerPeerCommand,
+  CreateVirtualEdgeNetworkRouteServerPeerRequest$,
+  CreateVirtualEdgeNetworkRouteServerPeerResult$,
   CreateVolume$,
   CreateVolumeCommand,
   CreateVolumePermission$,
@@ -1125,6 +1195,10 @@ import {
   DeleteManagedPrefixListCommand,
   DeleteManagedPrefixListRequest$,
   DeleteManagedPrefixListResult$,
+  DeleteMetricCategory$,
+  DeleteMetricCategoryCommand,
+  DeleteMetricCategoryRequest$,
+  DeleteMetricCategoryResult$,
   DeleteNatGateway$,
   DeleteNatGatewayCommand,
   DeleteNatGatewayRequest$,
@@ -1135,6 +1209,10 @@ import {
   DeleteNetworkAclEntryCommand,
   DeleteNetworkAclEntryRequest$,
   DeleteNetworkAclRequest$,
+  DeleteNetworkingFlexCostAllocationPolicies$,
+  DeleteNetworkingFlexCostAllocationPoliciesCommand,
+  DeleteNetworkingFlexCostAllocationPoliciesRequest$,
+  DeleteNetworkingFlexCostAllocationPoliciesResult$,
   DeleteNetworkInsightsAccessScope$,
   DeleteNetworkInsightsAccessScopeAnalysis$,
   DeleteNetworkInsightsAccessScopeAnalysisCommand,
@@ -1190,6 +1268,18 @@ import {
   DeleteRouteTableCommand,
   DeleteRouteTableRequest$,
   DeleteSecondaryNetwork$,
+  DeleteSecondaryNetworkAcl$,
+  DeleteSecondaryNetworkAclAssociation$,
+  DeleteSecondaryNetworkAclAssociationCommand,
+  DeleteSecondaryNetworkAclAssociationRequest$,
+  DeleteSecondaryNetworkAclAssociationResult$,
+  DeleteSecondaryNetworkAclCommand,
+  DeleteSecondaryNetworkAclEntries$,
+  DeleteSecondaryNetworkAclEntriesCommand,
+  DeleteSecondaryNetworkAclEntriesRequest$,
+  DeleteSecondaryNetworkAclEntriesResult$,
+  DeleteSecondaryNetworkAclRequest$,
+  DeleteSecondaryNetworkAclResult$,
   DeleteSecondaryNetworkCommand,
   DeleteSecondaryNetworkRequest$,
   DeleteSecondaryNetworkResult$,
@@ -1260,6 +1350,10 @@ import {
   DeleteTransitGatewayMulticastDomainCommand,
   DeleteTransitGatewayMulticastDomainRequest$,
   DeleteTransitGatewayMulticastDomainResult$,
+  DeleteTransitGatewayNetworkFunctionAttachment$,
+  DeleteTransitGatewayNetworkFunctionAttachmentCommand,
+  DeleteTransitGatewayNetworkFunctionAttachmentRequest$,
+  DeleteTransitGatewayNetworkFunctionAttachmentResult$,
   DeleteTransitGatewayPeeringAttachment$,
   DeleteTransitGatewayPeeringAttachmentCommand,
   DeleteTransitGatewayPeeringAttachmentRequest$,
@@ -1310,6 +1404,30 @@ import {
   DeleteVerifiedAccessTrustProviderCommand,
   DeleteVerifiedAccessTrustProviderRequest$,
   DeleteVerifiedAccessTrustProviderResult$,
+  DeleteVirtualEdgeNetworkGateway$,
+  DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement$,
+  DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommand,
+  DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest$,
+  DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult$,
+  DeleteVirtualEdgeNetworkGatewayCommand,
+  DeleteVirtualEdgeNetworkGatewayRequest$,
+  DeleteVirtualEdgeNetworkGatewayResult$,
+  DeleteVirtualEdgeNetworkGatewayRoutes$,
+  DeleteVirtualEdgeNetworkGatewayRoutesCommand,
+  DeleteVirtualEdgeNetworkGatewayRoutesRequest$,
+  DeleteVirtualEdgeNetworkGatewayRoutesResult$,
+  DeleteVirtualEdgeNetworkGatewayRouteTable$,
+  DeleteVirtualEdgeNetworkGatewayRouteTableAssociation$,
+  DeleteVirtualEdgeNetworkGatewayRouteTableAssociationCommand,
+  DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest$,
+  DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult$,
+  DeleteVirtualEdgeNetworkGatewayRouteTableCommand,
+  DeleteVirtualEdgeNetworkGatewayRouteTableRequest$,
+  DeleteVirtualEdgeNetworkGatewayRouteTableResult$,
+  DeleteVirtualEdgeNetworkRouteServerPeer$,
+  DeleteVirtualEdgeNetworkRouteServerPeerCommand,
+  DeleteVirtualEdgeNetworkRouteServerPeerRequest$,
+  DeleteVirtualEdgeNetworkRouteServerPeerResult$,
   DeleteVolume$,
   DeleteVolumeCommand,
   DeleteVolumeRequest$,
@@ -1798,6 +1916,10 @@ import {
   DescribeManagedPrefixListsCommand,
   DescribeManagedPrefixListsRequest$,
   DescribeManagedPrefixListsResult$,
+  DescribeMetricCategories$,
+  DescribeMetricCategoriesCommand,
+  DescribeMetricCategoriesRequest$,
+  DescribeMetricCategoriesResult$,
   DescribeMovingAddresses$,
   DescribeMovingAddressesCommand,
   DescribeMovingAddressesRequest$,
@@ -1810,6 +1932,14 @@ import {
   DescribeNetworkAclsCommand,
   DescribeNetworkAclsRequest$,
   DescribeNetworkAclsResult$,
+  DescribeNetworkingFlexCostAllocationPolicies$,
+  DescribeNetworkingFlexCostAllocationPoliciesCommand,
+  DescribeNetworkingFlexCostAllocationPoliciesRequest$,
+  DescribeNetworkingFlexCostAllocationPoliciesResult$,
+  DescribeNetworkingFlexCostAllocationPolicyAssociations$,
+  DescribeNetworkingFlexCostAllocationPolicyAssociationsCommand,
+  DescribeNetworkingFlexCostAllocationPolicyAssociationsRequest$,
+  DescribeNetworkingFlexCostAllocationPolicyAssociationsResult$,
   DescribeNetworkInsightsAccessScopeAnalyses$,
   DescribeNetworkInsightsAccessScopeAnalysesCommand,
   DescribeNetworkInsightsAccessScopeAnalysesRequest$,
@@ -1910,6 +2040,18 @@ import {
   DescribeSecondaryInterfacesCommand,
   DescribeSecondaryInterfacesRequest$,
   DescribeSecondaryInterfacesResult$,
+  DescribeSecondaryNetworkAclAssociations$,
+  DescribeSecondaryNetworkAclAssociationsCommand,
+  DescribeSecondaryNetworkAclAssociationsRequest$,
+  DescribeSecondaryNetworkAclAssociationsResult$,
+  DescribeSecondaryNetworkAclEntries$,
+  DescribeSecondaryNetworkAclEntriesCommand,
+  DescribeSecondaryNetworkAclEntriesRequest$,
+  DescribeSecondaryNetworkAclEntriesResult$,
+  DescribeSecondaryNetworkAcls$,
+  DescribeSecondaryNetworkAclsCommand,
+  DescribeSecondaryNetworkAclsRequest$,
+  DescribeSecondaryNetworkAclsResult$,
   DescribeSecondaryNetworks$,
   DescribeSecondaryNetworksCommand,
   DescribeSecondaryNetworksRequest$,
@@ -2026,6 +2168,10 @@ import {
   DescribeTransitGatewayMulticastDomainsCommand,
   DescribeTransitGatewayMulticastDomainsRequest$,
   DescribeTransitGatewayMulticastDomainsResult$,
+  DescribeTransitGatewayNetworkFunctionAttachments$,
+  DescribeTransitGatewayNetworkFunctionAttachmentsCommand,
+  DescribeTransitGatewayNetworkFunctionAttachmentsRequest$,
+  DescribeTransitGatewayNetworkFunctionAttachmentsResult$,
   DescribeTransitGatewayPeeringAttachments$,
   DescribeTransitGatewayPeeringAttachmentsCommand,
   DescribeTransitGatewayPeeringAttachmentsRequest$,
@@ -2074,6 +2220,38 @@ import {
   DescribeVerifiedAccessTrustProvidersCommand,
   DescribeVerifiedAccessTrustProvidersRequest$,
   DescribeVerifiedAccessTrustProvidersResult$,
+  DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements$,
+  DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommand,
+  DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest$,
+  DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult$,
+  DescribeVirtualEdgeNetworkGatewayRoutes$,
+  DescribeVirtualEdgeNetworkGatewayRoutesCommand,
+  DescribeVirtualEdgeNetworkGatewayRoutesRequest$,
+  DescribeVirtualEdgeNetworkGatewayRoutesResult$,
+  DescribeVirtualEdgeNetworkGatewayRouteTableAssociations$,
+  DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommand,
+  DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest$,
+  DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult$,
+  DescribeVirtualEdgeNetworkGatewayRouteTableFib$,
+  DescribeVirtualEdgeNetworkGatewayRouteTableFibCommand,
+  DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest$,
+  DescribeVirtualEdgeNetworkGatewayRouteTableFibResult$,
+  DescribeVirtualEdgeNetworkGatewayRouteTableRib$,
+  DescribeVirtualEdgeNetworkGatewayRouteTableRibCommand,
+  DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest$,
+  DescribeVirtualEdgeNetworkGatewayRouteTableRibResult$,
+  DescribeVirtualEdgeNetworkGatewayRouteTables$,
+  DescribeVirtualEdgeNetworkGatewayRouteTablesCommand,
+  DescribeVirtualEdgeNetworkGatewayRouteTablesRequest$,
+  DescribeVirtualEdgeNetworkGatewayRouteTablesResult$,
+  DescribeVirtualEdgeNetworkGateways$,
+  DescribeVirtualEdgeNetworkGatewaysCommand,
+  DescribeVirtualEdgeNetworkGatewaysRequest$,
+  DescribeVirtualEdgeNetworkGatewaysResult$,
+  DescribeVirtualEdgeNetworkRouteServerPeers$,
+  DescribeVirtualEdgeNetworkRouteServerPeersCommand,
+  DescribeVirtualEdgeNetworkRouteServerPeersRequest$,
+  DescribeVirtualEdgeNetworkRouteServerPeersResult$,
   DescribeVolumeAttribute$,
   DescribeVolumeAttributeCommand,
   DescribeVolumeAttributeRequest$,
@@ -2325,10 +2503,18 @@ import {
   DisassociateIpamResourceDiscoveryCommand,
   DisassociateIpamResourceDiscoveryRequest$,
   DisassociateIpamResourceDiscoveryResult$,
+  DisassociateKmsKeyId$,
+  DisassociateKmsKeyIdCommand,
+  DisassociateKmsKeyIdRequest$,
+  DisassociateKmsKeyIdResult$,
   DisassociateNatGatewayAddress$,
   DisassociateNatGatewayAddressCommand,
   DisassociateNatGatewayAddressRequest$,
   DisassociateNatGatewayAddressResult$,
+  DisassociateNetworkingFlexCostAllocationPolicy$,
+  DisassociateNetworkingFlexCostAllocationPolicyCommand,
+  DisassociateNetworkingFlexCostAllocationPolicyRequest$,
+  DisassociateNetworkingFlexCostAllocationPolicyResult$,
   DisassociateRouteServer$,
   DisassociateRouteServerCommand,
   DisassociateRouteServerRequest$,
@@ -2574,6 +2760,8 @@ import {
   FilterByDimension,
   FilterPortRange$,
   FindingsFound,
+  FirewallMode,
+  FirewallOnboardingStatus,
   FirewallStatefulRule$,
   FirewallStatelessRule$,
   FleetActivityStatus,
@@ -2606,6 +2794,18 @@ import {
   FleetSpotMaintenanceStrategiesRequest$,
   FleetStateCode,
   FleetType,
+  FlexCostAllocationAssociationMode,
+  FlexCostAllocationCidrMapping$,
+  FlexCostAllocationCidrRangeSpecifications$,
+  FlexCostAllocationCostDimension,
+  FlexCostAllocationNetworkResourceScope$,
+  FlexCostAllocationNetworkResourceScopeType,
+  FlexCostAllocationNetworkResourceType,
+  FlexCostAllocationOperationFailure$,
+  FlexCostAllocationPolicyAssociationDescription$,
+  FlexCostAllocationPolicyDescription$,
+  FlexCostAllocationPolicyVersion$,
+  FlexCostAllocationReportingGranularity,
   FlexibleEnaQueuesSupport,
   FlowLog$,
   FlowLogsResourceType,
@@ -2655,6 +2855,10 @@ import {
   GetCapacityManagerMonitoredTagKeysCommand,
   GetCapacityManagerMonitoredTagKeysRequest$,
   GetCapacityManagerMonitoredTagKeysResult$,
+  GetCapacityManagerSupportabilityScores$,
+  GetCapacityManagerSupportabilityScoresCommand,
+  GetCapacityManagerSupportabilityScoresRequest$,
+  GetCapacityManagerSupportabilityScoresResult$,
   GetCapacityReservationUsage$,
   GetCapacityReservationUsageCommand,
   GetCapacityReservationUsageRequest$,
@@ -2715,6 +2919,10 @@ import {
   GetImageBlockPublicAccessStateCommand,
   GetImageBlockPublicAccessStateRequest$,
   GetImageBlockPublicAccessStateResult$,
+  GetImageFindings$,
+  GetImageFindingsCommand,
+  GetImageFindingsRequest$,
+  GetImageFindingsResult$,
   GetInstanceMetadataDefaults$,
   GetInstanceMetadataDefaultsCommand,
   GetInstanceMetadataDefaultsRequest$,
@@ -2823,6 +3031,10 @@ import {
   GetManagedResourceVisibilityCommand,
   GetManagedResourceVisibilityRequest$,
   GetManagedResourceVisibilityResult$,
+  GetNetworkingFlexCostAllocationPolicyVersions$,
+  GetNetworkingFlexCostAllocationPolicyVersionsCommand,
+  GetNetworkingFlexCostAllocationPolicyVersionsRequest$,
+  GetNetworkingFlexCostAllocationPolicyVersionsResult$,
   GetNetworkInsightsAccessScopeAnalysisFindings$,
   GetNetworkInsightsAccessScopeAnalysisFindingsCommand,
   GetNetworkInsightsAccessScopeAnalysisFindingsRequest$,
@@ -2972,6 +3184,7 @@ import {
   IcmpTypeCode$,
   IdFormat$,
   Igmpv2SupportValue,
+  IgwFirewall$,
   IKEVersionsListValue$,
   IKEVersionsRequestListValue$,
   Image$,
@@ -2983,6 +3196,7 @@ import {
   ImageCriterion$,
   ImageCriterionRequest$,
   ImageDiskContainer$,
+  ImageFinding$,
   ImageMetadata$,
   ImageRecycleBinInfo$,
   ImageReference$,
@@ -3065,6 +3279,7 @@ import {
   InstanceEventWindowTimeRangeRequest$,
   InstanceExportDetails$,
   InstanceFamilyCreditSpecification$,
+  InstanceFlexCostAllocationPolicyDocument$,
   InstanceGeneration,
   InstanceHealthStatus,
   InstanceImageMetadata$,
@@ -3100,6 +3315,8 @@ import {
   InstanceRequirementsWithMetadataRequest$,
   InstanceSecondaryInterface$,
   InstanceSecondaryInterfaceAttachment$,
+  InstanceSecondaryInterfaceIpv6Address$,
+  InstanceSecondaryInterfaceIpv6AddressRequest$,
   InstanceSecondaryInterfacePrivateIpAddress$,
   InstanceSecondaryInterfacePrivateIpAddressRequest$,
   InstanceSecondaryInterfaceSpecificationRequest$,
@@ -3298,6 +3515,8 @@ import {
   LaunchTemplatePlacementRequest$,
   LaunchTemplatePrivateDnsNameOptions$,
   LaunchTemplatePrivateDnsNameOptionsRequest$,
+  LaunchTemplateSecondaryInterfaceIpv6Address$,
+  LaunchTemplateSecondaryInterfaceIpv6AddressRequest$,
   LaunchTemplatesMonitoring$,
   LaunchTemplatesMonitoringRequest$,
   LaunchTemplateSpecification$,
@@ -3373,6 +3592,7 @@ import {
   MemoryMiBRequest$,
   MetadataDefaultHttpTokensState,
   Metric,
+  MetricCategory$,
   MetricDataResult$,
   MetricPoint$,
   MetricType,
@@ -3545,6 +3765,14 @@ import {
   ModifyManagedResourceVisibilityCommand,
   ModifyManagedResourceVisibilityRequest$,
   ModifyManagedResourceVisibilityResult$,
+  ModifyMetricCategory$,
+  ModifyMetricCategoryCommand,
+  ModifyMetricCategoryRequest$,
+  ModifyMetricCategoryResult$,
+  ModifyNetworkingFlexCostAllocationPolicy$,
+  ModifyNetworkingFlexCostAllocationPolicyCommand,
+  ModifyNetworkingFlexCostAllocationPolicyRequest$,
+  ModifyNetworkingFlexCostAllocationPolicyResult$,
   ModifyNetworkInterfaceAttribute$,
   ModifyNetworkInterfaceAttributeCommand,
   ModifyNetworkInterfaceAttributeRequest$,
@@ -3604,7 +3832,16 @@ import {
   ModifyTransitGatewayMeteringPolicyCommand,
   ModifyTransitGatewayMeteringPolicyRequest$,
   ModifyTransitGatewayMeteringPolicyResult$,
+  ModifyTransitGatewayNetworkFunctionAttachment$,
+  ModifyTransitGatewayNetworkFunctionAttachmentCommand,
+  ModifyTransitGatewayNetworkFunctionAttachmentRequest$,
+  ModifyTransitGatewayNetworkFunctionAttachmentResult$,
   ModifyTransitGatewayOptions$,
+  ModifyTransitGatewayPeeringAttachment$,
+  ModifyTransitGatewayPeeringAttachmentCommand,
+  ModifyTransitGatewayPeeringAttachmentRequest$,
+  ModifyTransitGatewayPeeringAttachmentRequestOptions$,
+  ModifyTransitGatewayPeeringAttachmentResult$,
   ModifyTransitGatewayPolicyTableEntry$,
   ModifyTransitGatewayPolicyTableEntryCommand,
   ModifyTransitGatewayPolicyTableEntryRequest$,
@@ -3748,6 +3985,9 @@ import {
   MoveStatus,
   MovingAddressStatus$,
   MulticastSupportValue,
+  MultipathResilienceMode,
+  MultipathResilienceStatus,
+  NatFlexCostAllocationPolicyDocument$,
   NatGateway$,
   NatGatewayAddress$,
   NatGatewayAddressStatus,
@@ -3765,6 +4005,8 @@ import {
   NetworkBandwidthGbpsRequest$,
   NetworkCardInfo$,
   NetworkCardInterfaceType,
+  NetworkFirewallAssociation$,
+  NetworkFirewallConnectivityType,
   NetworkInfo$,
   NetworkInsightsAccessScope$,
   NetworkInsightsAccessScopeAnalysis$,
@@ -3878,9 +4120,12 @@ import {
   paginateDescribeMacHosts,
   paginateDescribeMacModificationTasks,
   paginateDescribeManagedPrefixLists,
+  paginateDescribeMetricCategories,
   paginateDescribeMovingAddresses,
   paginateDescribeNatGateways,
   paginateDescribeNetworkAcls,
+  paginateDescribeNetworkingFlexCostAllocationPolicies,
+  paginateDescribeNetworkingFlexCostAllocationPolicyAssociations,
   paginateDescribeNetworkInsightsAccessScopeAnalyses,
   paginateDescribeNetworkInsightsAccessScopes,
   paginateDescribeNetworkInsightsAnalyses,
@@ -3900,6 +4145,9 @@ import {
   paginateDescribeScheduledInstanceAvailability,
   paginateDescribeScheduledInstances,
   paginateDescribeSecondaryInterfaces,
+  paginateDescribeSecondaryNetworkAclAssociations,
+  paginateDescribeSecondaryNetworkAclEntries,
+  paginateDescribeSecondaryNetworkAcls,
   paginateDescribeSecondaryNetworks,
   paginateDescribeSecondarySubnets,
   paginateDescribeSecurityGroupRules,
@@ -3933,6 +4181,14 @@ import {
   paginateDescribeVerifiedAccessInstanceLoggingConfigurations,
   paginateDescribeVerifiedAccessInstances,
   paginateDescribeVerifiedAccessTrustProviders,
+  paginateDescribeVirtualEdgeNetworkGatewayAllowedAdvertisements,
+  paginateDescribeVirtualEdgeNetworkGatewayRoutes,
+  paginateDescribeVirtualEdgeNetworkGatewayRouteTableAssociations,
+  paginateDescribeVirtualEdgeNetworkGatewayRouteTableFib,
+  paginateDescribeVirtualEdgeNetworkGatewayRouteTableRib,
+  paginateDescribeVirtualEdgeNetworkGatewayRouteTables,
+  paginateDescribeVirtualEdgeNetworkGateways,
+  paginateDescribeVirtualEdgeNetworkRouteServerPeers,
   paginateDescribeVolumes,
   paginateDescribeVolumesModifications,
   paginateDescribeVolumeStatus,
@@ -3951,6 +4207,7 @@ import {
   paginateGetCapacityManagerMetricDimensions,
   paginateGetCapacityManagerMonitoredTagKeys,
   paginateGetGroupsForCapacityReservation,
+  paginateGetImageFindings,
   paginateGetInstanceTypesFromInstanceRequirements,
   paginateGetIpamAddressHistory,
   paginateGetIpamDiscoveredAccounts,
@@ -3991,6 +4248,7 @@ import {
   PayerResponsibilityType,
   PaymentOption,
   PciId$,
+  PcxFlexCostAllocationPolicyDocument$,
   PeeringAttachmentStatus$,
   PeeringConnectionOptions$,
   PeeringConnectionOptionsRequest$,
@@ -4000,6 +4258,7 @@ import {
   PerformanceStatusSummary$,
   PeriodType,
   PermissionGroup,
+  PermissionType,
   Phase1DHGroupNumbersListValue$,
   Phase1DHGroupNumbersRequestListValue$,
   Phase1EncryptionAlgorithmsListValue$,
@@ -4133,6 +4392,10 @@ import {
   RejectTransitGatewayPeeringAttachmentCommand,
   RejectTransitGatewayPeeringAttachmentRequest$,
   RejectTransitGatewayPeeringAttachmentResult$,
+  RejectTransitGatewaySseConnectAttachment$,
+  RejectTransitGatewaySseConnectAttachmentCommand,
+  RejectTransitGatewaySseConnectAttachmentRequest$,
+  RejectTransitGatewaySseConnectAttachmentResult$,
   RejectTransitGatewayVpcAttachment$,
   RejectTransitGatewayVpcAttachmentCommand,
   RejectTransitGatewayVpcAttachmentRequest$,
@@ -4353,6 +4616,9 @@ import {
   RunScheduledInstancesResult$,
   S3ObjectTag$,
   S3Storage$,
+  ScanResultCondition$,
+  ScanResultConditionRequest$,
+  ScanResults$,
   Schedule,
   ScheduledInstance$,
   ScheduledInstanceAvailability$,
@@ -4383,18 +4649,36 @@ import {
   SecondaryInterface$,
   SecondaryInterfaceAttachment$,
   SecondaryInterfaceIpv4Address$,
+  SecondaryInterfaceIpv6Address$,
   SecondaryInterfacePrivateIpAddressSpecification$,
   SecondaryInterfacePrivateIpAddressSpecificationRequest$,
   SecondaryInterfaceStatus,
   SecondaryInterfaceType,
+  SecondaryInterfaceVlanMode,
   SecondaryNetwork$,
+  SecondaryNetworkAcl$,
+  SecondaryNetworkAclAddressType,
+  SecondaryNetworkAclAssociation$,
+  SecondaryNetworkAclAssociationState,
+  SecondaryNetworkAclEntry$,
+  SecondaryNetworkAclEntryAction,
+  SecondaryNetworkAclEntryDirection,
+  SecondaryNetworkAclEntryIcmpTypeCode$,
+  SecondaryNetworkAclEntryIcmpTypeCodeRequest$,
+  SecondaryNetworkAclEntryKeyRequest$,
+  SecondaryNetworkAclEntryPortRange$,
+  SecondaryNetworkAclEntryPortRangeRequest$,
+  SecondaryNetworkAclEntryRequest$,
+  SecondaryNetworkAclState,
   SecondaryNetworkCidrBlockAssociationState,
   SecondaryNetworkIpv4CidrBlockAssociation$,
   SecondaryNetworkState,
   SecondaryNetworkType,
+  SecondaryNetworkVlanMode,
   SecondarySubnet$,
   SecondarySubnetCidrBlockAssociationState,
   SecondarySubnetIpv4CidrBlockAssociation$,
+  SecondarySubnetIpv6CidrBlockAssociation$,
   SecondarySubnetState,
   SecureBlobAttributeValue$,
   SecurityGroup$,
@@ -4421,6 +4705,7 @@ import {
   ServiceState,
   ServiceType,
   ServiceTypeDetail$,
+  SeverityLabel,
   ShutdownBehavior,
   SlotDateTimeRangeRequest$,
   SlotStartTimeRangeRequest$,
@@ -4513,6 +4798,8 @@ import {
   SuccessfulQueuedPurchaseDeletion$,
   SuccessfulSuppressionResponseObject$,
   SummaryStatus,
+  SupportabilityMarketType,
+  SupportabilityScore,
   SupportedAdditionalProcessorFeature,
   SupportedRegionDetail$,
   Tag$,
@@ -4606,8 +4893,11 @@ import {
   TransitGatewayNatRule$,
   TransitGatewayNatRuleRequest$,
   TransitGatewayNatRuleState,
+  TransitGatewayNetworkFunctionAttachment$,
   TransitGatewayOptions$,
   TransitGatewayPeeringAttachment$,
+  TransitGatewayPeeringAttachmentMultipathResilienceMode,
+  TransitGatewayPeeringAttachmentMultipathResilienceStatus,
   TransitGatewayPeeringAttachmentOptions$,
   TransitGatewayPolicyRule$,
   TransitGatewayPolicyRuleMetaData$,
@@ -4741,6 +5031,42 @@ import {
   VerifiedAccessTrustProvider$,
   VerifiedAccessTrustProviderCondensed$,
   VgwTelemetry$,
+  VirtualEdgeNetworkGateway$,
+  VirtualEdgeNetworkGatewayAllowedAdvertisement$,
+  VirtualEdgeNetworkGatewayAllowedAdvertisementState,
+  VirtualEdgeNetworkGatewayAllowedAdvertisementType,
+  VirtualEdgeNetworkGatewayRoute$,
+  VirtualEdgeNetworkGatewayRouteAnnouncementTarget,
+  VirtualEdgeNetworkGatewayRouteBorderScope,
+  VirtualEdgeNetworkGatewayRouteFibEntry$,
+  VirtualEdgeNetworkGatewayRouteFilteredReason,
+  VirtualEdgeNetworkGatewayRouteInternetScope,
+  VirtualEdgeNetworkGatewayRouteOrigin,
+  VirtualEdgeNetworkGatewayRouteReachabilityScope,
+  VirtualEdgeNetworkGatewayRouteRequest$,
+  VirtualEdgeNetworkGatewayRouteRibEntry$,
+  VirtualEdgeNetworkGatewayRouteStatus,
+  VirtualEdgeNetworkGatewayRouteTable$,
+  VirtualEdgeNetworkGatewayRouteTableAddressType,
+  VirtualEdgeNetworkGatewayRouteTableAssociation$,
+  VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions$,
+  VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest$,
+  VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter$,
+  VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest$,
+  VirtualEdgeNetworkGatewayRouteTableAssociationState,
+  VirtualEdgeNetworkGatewayRouteTableState,
+  VirtualEdgeNetworkGatewayRouteTarget$,
+  VirtualEdgeNetworkGatewayRouteTargetRequest$,
+  VirtualEdgeNetworkGatewayRouteTargetType,
+  VirtualEdgeNetworkGatewayState,
+  VirtualEdgeNetworkRouteServerPeer$,
+  VirtualEdgeNetworkRouteServerPeerBfdConfiguration$,
+  VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest$,
+  VirtualEdgeNetworkRouteServerPeerBgpOptions$,
+  VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest$,
+  VirtualEdgeNetworkRouteServerPeerEndpoint,
+  VirtualEdgeNetworkRouteServerPeerLivenessDetection,
+  VirtualEdgeNetworkRouteServerPeerState,
   VirtualizationType,
   Volume$,
   VolumeAttachment$,
@@ -4793,6 +5119,8 @@ import {
   VpcPeeringConnectionVpcInfo$,
   VpcState,
   VpcTenancy,
+  VpnAdditionalKeyExchange$,
+  VpnAdditionalKeyExchangeRequest$,
   VpnConcentrator$,
   VpnConcentratorType,
   VpnConnection$,
@@ -4831,6 +5159,10 @@ import {
   waitForNatGatewayDeleted,
   waitForNetworkInterfaceAvailable,
   waitForPasswordDataAvailable,
+  waitForSecondaryNetworkAclAssociationCreateComplete,
+  waitForSecondaryNetworkAclAssociationDeleteComplete,
+  waitForSecondaryNetworkAclCreateComplete,
+  waitForSecondaryNetworkAclDeleteComplete,
   waitForSecondaryNetworkCreateComplete,
   waitForSecondaryNetworkDeleteComplete,
   waitForSecondarySubnetCreateComplete,
@@ -4844,6 +5176,14 @@ import {
   waitForStoreImageTaskComplete,
   waitForSubnetAvailable,
   waitForSystemStatusOk,
+  waitForVirtualEdgeNetworkGatewayCreateComplete,
+  waitForVirtualEdgeNetworkGatewayDeleteComplete,
+  waitForVirtualEdgeNetworkGatewayRouteTableAssociationCreateComplete,
+  waitForVirtualEdgeNetworkGatewayRouteTableAssociationDeleteComplete,
+  waitForVirtualEdgeNetworkGatewayRouteTableCreateComplete,
+  waitForVirtualEdgeNetworkGatewayRouteTableDeleteComplete,
+  waitForVirtualEdgeNetworkRouteServerPeerCreateComplete,
+  waitForVirtualEdgeNetworkRouteServerPeerDeleteComplete,
   waitForVolumeAvailable,
   waitForVolumeDeleted,
   waitForVolumeInUse,
@@ -4874,6 +5214,10 @@ import {
   waitUntilNatGatewayDeleted,
   waitUntilNetworkInterfaceAvailable,
   waitUntilPasswordDataAvailable,
+  waitUntilSecondaryNetworkAclAssociationCreateComplete,
+  waitUntilSecondaryNetworkAclAssociationDeleteComplete,
+  waitUntilSecondaryNetworkAclCreateComplete,
+  waitUntilSecondaryNetworkAclDeleteComplete,
   waitUntilSecondaryNetworkCreateComplete,
   waitUntilSecondaryNetworkDeleteComplete,
   waitUntilSecondarySubnetCreateComplete,
@@ -4887,6 +5231,14 @@ import {
   waitUntilStoreImageTaskComplete,
   waitUntilSubnetAvailable,
   waitUntilSystemStatusOk,
+  waitUntilVirtualEdgeNetworkGatewayCreateComplete,
+  waitUntilVirtualEdgeNetworkGatewayDeleteComplete,
+  waitUntilVirtualEdgeNetworkGatewayRouteTableAssociationCreateComplete,
+  waitUntilVirtualEdgeNetworkGatewayRouteTableAssociationDeleteComplete,
+  waitUntilVirtualEdgeNetworkGatewayRouteTableCreateComplete,
+  waitUntilVirtualEdgeNetworkGatewayRouteTableDeleteComplete,
+  waitUntilVirtualEdgeNetworkRouteServerPeerCreateComplete,
+  waitUntilVirtualEdgeNetworkRouteServerPeerDeleteComplete,
   waitUntilVolumeAvailable,
   waitUntilVolumeDeleted,
   waitUntilVolumeInUse,
@@ -4920,6 +5272,8 @@ assert(typeof AcceptTransitGatewayMulticastDomainAssociationsCommand === "functi
 assert(typeof AcceptTransitGatewayMulticastDomainAssociations$ === "object");
 assert(typeof AcceptTransitGatewayPeeringAttachmentCommand === "function");
 assert(typeof AcceptTransitGatewayPeeringAttachment$ === "object");
+assert(typeof AcceptTransitGatewaySseConnectAttachmentCommand === "function");
+assert(typeof AcceptTransitGatewaySseConnectAttachment$ === "object");
 assert(typeof AcceptTransitGatewayVpcAttachmentCommand === "function");
 assert(typeof AcceptTransitGatewayVpcAttachment$ === "object");
 assert(typeof AcceptVpcEndpointConnectionsCommand === "function");
@@ -4962,8 +5316,12 @@ assert(typeof AssociateIpamByoasnCommand === "function");
 assert(typeof AssociateIpamByoasn$ === "object");
 assert(typeof AssociateIpamResourceDiscoveryCommand === "function");
 assert(typeof AssociateIpamResourceDiscovery$ === "object");
+assert(typeof AssociateKmsKeyIdCommand === "function");
+assert(typeof AssociateKmsKeyId$ === "object");
 assert(typeof AssociateNatGatewayAddressCommand === "function");
 assert(typeof AssociateNatGatewayAddress$ === "object");
+assert(typeof AssociateNetworkingFlexCostAllocationPolicyCommand === "function");
+assert(typeof AssociateNetworkingFlexCostAllocationPolicy$ === "object");
 assert(typeof AssociateRouteServerCommand === "function");
 assert(typeof AssociateRouteServer$ === "object");
 assert(typeof AssociateRouteTableCommand === "function");
@@ -5136,12 +5494,16 @@ assert(typeof CreateMacSystemIntegrityProtectionModificationTaskCommand === "fun
 assert(typeof CreateMacSystemIntegrityProtectionModificationTask$ === "object");
 assert(typeof CreateManagedPrefixListCommand === "function");
 assert(typeof CreateManagedPrefixList$ === "object");
+assert(typeof CreateMetricCategoryCommand === "function");
+assert(typeof CreateMetricCategory$ === "object");
 assert(typeof CreateNatGatewayCommand === "function");
 assert(typeof CreateNatGateway$ === "object");
 assert(typeof CreateNetworkAclCommand === "function");
 assert(typeof CreateNetworkAcl$ === "object");
 assert(typeof CreateNetworkAclEntryCommand === "function");
 assert(typeof CreateNetworkAclEntry$ === "object");
+assert(typeof CreateNetworkingFlexCostAllocationPolicyCommand === "function");
+assert(typeof CreateNetworkingFlexCostAllocationPolicy$ === "object");
 assert(typeof CreateNetworkInsightsAccessScopeCommand === "function");
 assert(typeof CreateNetworkInsightsAccessScope$ === "object");
 assert(typeof CreateNetworkInsightsPathCommand === "function");
@@ -5172,6 +5534,12 @@ assert(typeof CreateRouteTableCommand === "function");
 assert(typeof CreateRouteTable$ === "object");
 assert(typeof CreateSecondaryNetworkCommand === "function");
 assert(typeof CreateSecondaryNetwork$ === "object");
+assert(typeof CreateSecondaryNetworkAclCommand === "function");
+assert(typeof CreateSecondaryNetworkAcl$ === "object");
+assert(typeof CreateSecondaryNetworkAclAssociationCommand === "function");
+assert(typeof CreateSecondaryNetworkAclAssociation$ === "object");
+assert(typeof CreateSecondaryNetworkAclEntriesCommand === "function");
+assert(typeof CreateSecondaryNetworkAclEntries$ === "object");
 assert(typeof CreateSecondarySubnetCommand === "function");
 assert(typeof CreateSecondarySubnet$ === "object");
 assert(typeof CreateSecurityGroupCommand === "function");
@@ -5210,6 +5578,8 @@ assert(typeof CreateTransitGatewayMeteringPolicyEntryCommand === "function");
 assert(typeof CreateTransitGatewayMeteringPolicyEntry$ === "object");
 assert(typeof CreateTransitGatewayMulticastDomainCommand === "function");
 assert(typeof CreateTransitGatewayMulticastDomain$ === "object");
+assert(typeof CreateTransitGatewayNetworkFunctionAttachmentCommand === "function");
+assert(typeof CreateTransitGatewayNetworkFunctionAttachment$ === "object");
 assert(typeof CreateTransitGatewayPeeringAttachmentCommand === "function");
 assert(typeof CreateTransitGatewayPeeringAttachment$ === "object");
 assert(typeof CreateTransitGatewayPolicyTableCommand === "function");
@@ -5234,6 +5604,18 @@ assert(typeof CreateVerifiedAccessInstanceCommand === "function");
 assert(typeof CreateVerifiedAccessInstance$ === "object");
 assert(typeof CreateVerifiedAccessTrustProviderCommand === "function");
 assert(typeof CreateVerifiedAccessTrustProvider$ === "object");
+assert(typeof CreateVirtualEdgeNetworkGatewayCommand === "function");
+assert(typeof CreateVirtualEdgeNetworkGateway$ === "object");
+assert(typeof CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommand === "function");
+assert(typeof CreateVirtualEdgeNetworkGatewayAllowedAdvertisement$ === "object");
+assert(typeof CreateVirtualEdgeNetworkGatewayRoutesCommand === "function");
+assert(typeof CreateVirtualEdgeNetworkGatewayRoutes$ === "object");
+assert(typeof CreateVirtualEdgeNetworkGatewayRouteTableCommand === "function");
+assert(typeof CreateVirtualEdgeNetworkGatewayRouteTable$ === "object");
+assert(typeof CreateVirtualEdgeNetworkGatewayRouteTableAssociationCommand === "function");
+assert(typeof CreateVirtualEdgeNetworkGatewayRouteTableAssociation$ === "object");
+assert(typeof CreateVirtualEdgeNetworkRouteServerPeerCommand === "function");
+assert(typeof CreateVirtualEdgeNetworkRouteServerPeer$ === "object");
 assert(typeof CreateVolumeCommand === "function");
 assert(typeof CreateVolume$ === "object");
 assert(typeof CreateVpcCommand === "function");
@@ -5334,12 +5716,16 @@ assert(typeof DeleteLocalGatewayVirtualInterfaceGroupCommand === "function");
 assert(typeof DeleteLocalGatewayVirtualInterfaceGroup$ === "object");
 assert(typeof DeleteManagedPrefixListCommand === "function");
 assert(typeof DeleteManagedPrefixList$ === "object");
+assert(typeof DeleteMetricCategoryCommand === "function");
+assert(typeof DeleteMetricCategory$ === "object");
 assert(typeof DeleteNatGatewayCommand === "function");
 assert(typeof DeleteNatGateway$ === "object");
 assert(typeof DeleteNetworkAclCommand === "function");
 assert(typeof DeleteNetworkAcl$ === "object");
 assert(typeof DeleteNetworkAclEntryCommand === "function");
 assert(typeof DeleteNetworkAclEntry$ === "object");
+assert(typeof DeleteNetworkingFlexCostAllocationPoliciesCommand === "function");
+assert(typeof DeleteNetworkingFlexCostAllocationPolicies$ === "object");
 assert(typeof DeleteNetworkInsightsAccessScopeCommand === "function");
 assert(typeof DeleteNetworkInsightsAccessScope$ === "object");
 assert(typeof DeleteNetworkInsightsAccessScopeAnalysisCommand === "function");
@@ -5370,6 +5756,12 @@ assert(typeof DeleteRouteTableCommand === "function");
 assert(typeof DeleteRouteTable$ === "object");
 assert(typeof DeleteSecondaryNetworkCommand === "function");
 assert(typeof DeleteSecondaryNetwork$ === "object");
+assert(typeof DeleteSecondaryNetworkAclCommand === "function");
+assert(typeof DeleteSecondaryNetworkAcl$ === "object");
+assert(typeof DeleteSecondaryNetworkAclAssociationCommand === "function");
+assert(typeof DeleteSecondaryNetworkAclAssociation$ === "object");
+assert(typeof DeleteSecondaryNetworkAclEntriesCommand === "function");
+assert(typeof DeleteSecondaryNetworkAclEntries$ === "object");
 assert(typeof DeleteSecondarySubnetCommand === "function");
 assert(typeof DeleteSecondarySubnet$ === "object");
 assert(typeof DeleteSecurityGroupCommand === "function");
@@ -5406,6 +5798,8 @@ assert(typeof DeleteTransitGatewayMeteringPolicyEntryCommand === "function");
 assert(typeof DeleteTransitGatewayMeteringPolicyEntry$ === "object");
 assert(typeof DeleteTransitGatewayMulticastDomainCommand === "function");
 assert(typeof DeleteTransitGatewayMulticastDomain$ === "object");
+assert(typeof DeleteTransitGatewayNetworkFunctionAttachmentCommand === "function");
+assert(typeof DeleteTransitGatewayNetworkFunctionAttachment$ === "object");
 assert(typeof DeleteTransitGatewayPeeringAttachmentCommand === "function");
 assert(typeof DeleteTransitGatewayPeeringAttachment$ === "object");
 assert(typeof DeleteTransitGatewayPolicyTableCommand === "function");
@@ -5430,6 +5824,18 @@ assert(typeof DeleteVerifiedAccessInstanceCommand === "function");
 assert(typeof DeleteVerifiedAccessInstance$ === "object");
 assert(typeof DeleteVerifiedAccessTrustProviderCommand === "function");
 assert(typeof DeleteVerifiedAccessTrustProvider$ === "object");
+assert(typeof DeleteVirtualEdgeNetworkGatewayCommand === "function");
+assert(typeof DeleteVirtualEdgeNetworkGateway$ === "object");
+assert(typeof DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommand === "function");
+assert(typeof DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement$ === "object");
+assert(typeof DeleteVirtualEdgeNetworkGatewayRoutesCommand === "function");
+assert(typeof DeleteVirtualEdgeNetworkGatewayRoutes$ === "object");
+assert(typeof DeleteVirtualEdgeNetworkGatewayRouteTableCommand === "function");
+assert(typeof DeleteVirtualEdgeNetworkGatewayRouteTable$ === "object");
+assert(typeof DeleteVirtualEdgeNetworkGatewayRouteTableAssociationCommand === "function");
+assert(typeof DeleteVirtualEdgeNetworkGatewayRouteTableAssociation$ === "object");
+assert(typeof DeleteVirtualEdgeNetworkRouteServerPeerCommand === "function");
+assert(typeof DeleteVirtualEdgeNetworkRouteServerPeer$ === "object");
 assert(typeof DeleteVolumeCommand === "function");
 assert(typeof DeleteVolume$ === "object");
 assert(typeof DeleteVpcCommand === "function");
@@ -5674,12 +6080,18 @@ assert(typeof DescribeMacModificationTasksCommand === "function");
 assert(typeof DescribeMacModificationTasks$ === "object");
 assert(typeof DescribeManagedPrefixListsCommand === "function");
 assert(typeof DescribeManagedPrefixLists$ === "object");
+assert(typeof DescribeMetricCategoriesCommand === "function");
+assert(typeof DescribeMetricCategories$ === "object");
 assert(typeof DescribeMovingAddressesCommand === "function");
 assert(typeof DescribeMovingAddresses$ === "object");
 assert(typeof DescribeNatGatewaysCommand === "function");
 assert(typeof DescribeNatGateways$ === "object");
 assert(typeof DescribeNetworkAclsCommand === "function");
 assert(typeof DescribeNetworkAcls$ === "object");
+assert(typeof DescribeNetworkingFlexCostAllocationPoliciesCommand === "function");
+assert(typeof DescribeNetworkingFlexCostAllocationPolicies$ === "object");
+assert(typeof DescribeNetworkingFlexCostAllocationPolicyAssociationsCommand === "function");
+assert(typeof DescribeNetworkingFlexCostAllocationPolicyAssociations$ === "object");
 assert(typeof DescribeNetworkInsightsAccessScopeAnalysesCommand === "function");
 assert(typeof DescribeNetworkInsightsAccessScopeAnalyses$ === "object");
 assert(typeof DescribeNetworkInsightsAccessScopesCommand === "function");
@@ -5730,6 +6142,12 @@ assert(typeof DescribeScheduledInstancesCommand === "function");
 assert(typeof DescribeScheduledInstances$ === "object");
 assert(typeof DescribeSecondaryInterfacesCommand === "function");
 assert(typeof DescribeSecondaryInterfaces$ === "object");
+assert(typeof DescribeSecondaryNetworkAclAssociationsCommand === "function");
+assert(typeof DescribeSecondaryNetworkAclAssociations$ === "object");
+assert(typeof DescribeSecondaryNetworkAclEntriesCommand === "function");
+assert(typeof DescribeSecondaryNetworkAclEntries$ === "object");
+assert(typeof DescribeSecondaryNetworkAclsCommand === "function");
+assert(typeof DescribeSecondaryNetworkAcls$ === "object");
 assert(typeof DescribeSecondaryNetworksCommand === "function");
 assert(typeof DescribeSecondaryNetworks$ === "object");
 assert(typeof DescribeSecondarySubnetsCommand === "function");
@@ -5788,6 +6206,8 @@ assert(typeof DescribeTransitGatewayMeteringPoliciesCommand === "function");
 assert(typeof DescribeTransitGatewayMeteringPolicies$ === "object");
 assert(typeof DescribeTransitGatewayMulticastDomainsCommand === "function");
 assert(typeof DescribeTransitGatewayMulticastDomains$ === "object");
+assert(typeof DescribeTransitGatewayNetworkFunctionAttachmentsCommand === "function");
+assert(typeof DescribeTransitGatewayNetworkFunctionAttachments$ === "object");
 assert(typeof DescribeTransitGatewayPeeringAttachmentsCommand === "function");
 assert(typeof DescribeTransitGatewayPeeringAttachments$ === "object");
 assert(typeof DescribeTransitGatewayPolicyTablesCommand === "function");
@@ -5812,6 +6232,22 @@ assert(typeof DescribeVerifiedAccessInstancesCommand === "function");
 assert(typeof DescribeVerifiedAccessInstances$ === "object");
 assert(typeof DescribeVerifiedAccessTrustProvidersCommand === "function");
 assert(typeof DescribeVerifiedAccessTrustProviders$ === "object");
+assert(typeof DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommand === "function");
+assert(typeof DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements$ === "object");
+assert(typeof DescribeVirtualEdgeNetworkGatewayRoutesCommand === "function");
+assert(typeof DescribeVirtualEdgeNetworkGatewayRoutes$ === "object");
+assert(typeof DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommand === "function");
+assert(typeof DescribeVirtualEdgeNetworkGatewayRouteTableAssociations$ === "object");
+assert(typeof DescribeVirtualEdgeNetworkGatewayRouteTableFibCommand === "function");
+assert(typeof DescribeVirtualEdgeNetworkGatewayRouteTableFib$ === "object");
+assert(typeof DescribeVirtualEdgeNetworkGatewayRouteTableRibCommand === "function");
+assert(typeof DescribeVirtualEdgeNetworkGatewayRouteTableRib$ === "object");
+assert(typeof DescribeVirtualEdgeNetworkGatewayRouteTablesCommand === "function");
+assert(typeof DescribeVirtualEdgeNetworkGatewayRouteTables$ === "object");
+assert(typeof DescribeVirtualEdgeNetworkGatewaysCommand === "function");
+assert(typeof DescribeVirtualEdgeNetworkGateways$ === "object");
+assert(typeof DescribeVirtualEdgeNetworkRouteServerPeersCommand === "function");
+assert(typeof DescribeVirtualEdgeNetworkRouteServerPeers$ === "object");
 assert(typeof DescribeVolumeAttributeCommand === "function");
 assert(typeof DescribeVolumeAttribute$ === "object");
 assert(typeof DescribeVolumesCommand === "function");
@@ -5932,8 +6368,12 @@ assert(typeof DisassociateIpamByoasnCommand === "function");
 assert(typeof DisassociateIpamByoasn$ === "object");
 assert(typeof DisassociateIpamResourceDiscoveryCommand === "function");
 assert(typeof DisassociateIpamResourceDiscovery$ === "object");
+assert(typeof DisassociateKmsKeyIdCommand === "function");
+assert(typeof DisassociateKmsKeyId$ === "object");
 assert(typeof DisassociateNatGatewayAddressCommand === "function");
 assert(typeof DisassociateNatGatewayAddress$ === "object");
+assert(typeof DisassociateNetworkingFlexCostAllocationPolicyCommand === "function");
+assert(typeof DisassociateNetworkingFlexCostAllocationPolicy$ === "object");
 assert(typeof DisassociateRouteServerCommand === "function");
 assert(typeof DisassociateRouteServer$ === "object");
 assert(typeof DisassociateRouteTableCommand === "function");
@@ -6030,6 +6470,8 @@ assert(typeof GetCapacityManagerMetricDimensionsCommand === "function");
 assert(typeof GetCapacityManagerMetricDimensions$ === "object");
 assert(typeof GetCapacityManagerMonitoredTagKeysCommand === "function");
 assert(typeof GetCapacityManagerMonitoredTagKeys$ === "object");
+assert(typeof GetCapacityManagerSupportabilityScoresCommand === "function");
+assert(typeof GetCapacityManagerSupportabilityScores$ === "object");
 assert(typeof GetCapacityReservationUsageCommand === "function");
 assert(typeof GetCapacityReservationUsage$ === "object");
 assert(typeof GetClientVpnEndpointAuthorizationPolicyCommand === "function");
@@ -6060,6 +6502,8 @@ assert(typeof GetImageAncestryCommand === "function");
 assert(typeof GetImageAncestry$ === "object");
 assert(typeof GetImageBlockPublicAccessStateCommand === "function");
 assert(typeof GetImageBlockPublicAccessState$ === "object");
+assert(typeof GetImageFindingsCommand === "function");
+assert(typeof GetImageFindings$ === "object");
 assert(typeof GetInstanceMetadataDefaultsCommand === "function");
 assert(typeof GetInstanceMetadataDefaults$ === "object");
 assert(typeof GetInstanceTpmEkPubCommand === "function");
@@ -6114,6 +6558,8 @@ assert(typeof GetManagedPrefixListEntriesCommand === "function");
 assert(typeof GetManagedPrefixListEntries$ === "object");
 assert(typeof GetManagedResourceVisibilityCommand === "function");
 assert(typeof GetManagedResourceVisibility$ === "object");
+assert(typeof GetNetworkingFlexCostAllocationPolicyVersionsCommand === "function");
+assert(typeof GetNetworkingFlexCostAllocationPolicyVersions$ === "object");
 assert(typeof GetNetworkInsightsAccessScopeAnalysisFindingsCommand === "function");
 assert(typeof GetNetworkInsightsAccessScopeAnalysisFindings$ === "object");
 assert(typeof GetNetworkInsightsAccessScopeContentCommand === "function");
@@ -6274,6 +6720,10 @@ assert(typeof ModifyManagedPrefixListCommand === "function");
 assert(typeof ModifyManagedPrefixList$ === "object");
 assert(typeof ModifyManagedResourceVisibilityCommand === "function");
 assert(typeof ModifyManagedResourceVisibility$ === "object");
+assert(typeof ModifyMetricCategoryCommand === "function");
+assert(typeof ModifyMetricCategory$ === "object");
+assert(typeof ModifyNetworkingFlexCostAllocationPolicyCommand === "function");
+assert(typeof ModifyNetworkingFlexCostAllocationPolicy$ === "object");
 assert(typeof ModifyNetworkInterfaceAttributeCommand === "function");
 assert(typeof ModifyNetworkInterfaceAttribute$ === "object");
 assert(typeof ModifyPrivateDnsNameOptionsCommand === "function");
@@ -6306,6 +6756,10 @@ assert(typeof ModifyTransitGatewayAttachmentNatConfigurationCommand === "functio
 assert(typeof ModifyTransitGatewayAttachmentNatConfiguration$ === "object");
 assert(typeof ModifyTransitGatewayMeteringPolicyCommand === "function");
 assert(typeof ModifyTransitGatewayMeteringPolicy$ === "object");
+assert(typeof ModifyTransitGatewayNetworkFunctionAttachmentCommand === "function");
+assert(typeof ModifyTransitGatewayNetworkFunctionAttachment$ === "object");
+assert(typeof ModifyTransitGatewayPeeringAttachmentCommand === "function");
+assert(typeof ModifyTransitGatewayPeeringAttachment$ === "object");
 assert(typeof ModifyTransitGatewayPolicyTableEntryCommand === "function");
 assert(typeof ModifyTransitGatewayPolicyTableEntry$ === "object");
 assert(typeof ModifyTransitGatewayPrefixListReferenceCommand === "function");
@@ -6406,6 +6860,8 @@ assert(typeof RejectTransitGatewayMulticastDomainAssociationsCommand === "functi
 assert(typeof RejectTransitGatewayMulticastDomainAssociations$ === "object");
 assert(typeof RejectTransitGatewayPeeringAttachmentCommand === "function");
 assert(typeof RejectTransitGatewayPeeringAttachment$ === "object");
+assert(typeof RejectTransitGatewaySseConnectAttachmentCommand === "function");
+assert(typeof RejectTransitGatewaySseConnectAttachment$ === "object");
 assert(typeof RejectTransitGatewayVpcAttachmentCommand === "function");
 assert(typeof RejectTransitGatewayVpcAttachment$ === "object");
 assert(typeof RejectVpcEndpointConnectionsCommand === "function");
@@ -6543,6 +6999,8 @@ assert(typeof AcceptTransitGatewayMulticastDomainAssociationsRequest$ === "objec
 assert(typeof AcceptTransitGatewayMulticastDomainAssociationsResult$ === "object");
 assert(typeof AcceptTransitGatewayPeeringAttachmentRequest$ === "object");
 assert(typeof AcceptTransitGatewayPeeringAttachmentResult$ === "object");
+assert(typeof AcceptTransitGatewaySseConnectAttachmentRequest$ === "object");
+assert(typeof AcceptTransitGatewaySseConnectAttachmentResult$ === "object");
 assert(typeof AcceptTransitGatewayVpcAttachmentRequest$ === "object");
 assert(typeof AcceptTransitGatewayVpcAttachmentResult$ === "object");
 assert(typeof AcceptVpcEndpointConnectionsRequest$ === "object");
@@ -6557,11 +7015,14 @@ assert(typeof AccountAttributeValue$ === "object");
 assert(typeof AccountVpcEncryptionControl$ === "object");
 assert(typeof AccountVpcEncryptionControlExclusions$ === "object");
 assert(typeof ActiveInstance$ === "object");
+assert(typeof ActiveVpnTunnelAdditionalKeyExchange$ === "object");
 assert(typeof ActiveVpnTunnelStatus$ === "object");
 assert(typeof AddedPrincipal$ === "object");
 assert(typeof AddIpamOperatingRegion$ === "object");
 assert(typeof AddIpamOrganizationalUnitExclusion$ === "object");
 assert(typeof AdditionalDetail$ === "object");
+assert(typeof AdditionalKeyExchangeMethodsListValue$ === "object");
+assert(typeof AdditionalKeyExchangeMethodsRequestListValue$ === "object");
 assert(typeof AddPrefixListEntry$ === "object");
 assert(typeof Address$ === "object");
 assert(typeof AddressAttribute$ === "object");
@@ -6611,6 +7072,7 @@ assert(typeof AssociateCapacityReservationBillingOwnerResult$ === "object");
 assert(typeof AssociateClientVpnTargetNetworkRequest$ === "object");
 assert(typeof AssociateClientVpnTargetNetworkResult$ === "object");
 assert(typeof AssociateDhcpOptionsRequest$ === "object");
+assert(typeof AssociatedKmsKey$ === "object");
 assert(typeof AssociatedRole$ === "object");
 assert(typeof AssociatedTargetNetwork$ === "object");
 assert(typeof AssociateEnclaveCertificateIamRoleRequest$ === "object");
@@ -6623,8 +7085,12 @@ assert(typeof AssociateIpamByoasnRequest$ === "object");
 assert(typeof AssociateIpamByoasnResult$ === "object");
 assert(typeof AssociateIpamResourceDiscoveryRequest$ === "object");
 assert(typeof AssociateIpamResourceDiscoveryResult$ === "object");
+assert(typeof AssociateKmsKeyIdRequest$ === "object");
+assert(typeof AssociateKmsKeyIdResult$ === "object");
 assert(typeof AssociateNatGatewayAddressRequest$ === "object");
 assert(typeof AssociateNatGatewayAddressResult$ === "object");
+assert(typeof AssociateNetworkingFlexCostAllocationPolicyRequest$ === "object");
+assert(typeof AssociateNetworkingFlexCostAllocationPolicyResult$ === "object");
 assert(typeof AssociateRouteServerRequest$ === "object");
 assert(typeof AssociateRouteServerResult$ === "object");
 assert(typeof AssociateRouteTableRequest$ === "object");
@@ -6721,12 +7187,15 @@ assert(typeof CapacityAllocationMetadataEntry$ === "object");
 assert(typeof CapacityBlock$ === "object");
 assert(typeof CapacityBlockExtension$ === "object");
 assert(typeof CapacityBlockExtensionOffering$ === "object");
+assert(typeof CapacityBlockInstanceTypePreference$ === "object");
 assert(typeof CapacityBlockOffering$ === "object");
+assert(typeof CapacityBlockOfferingSegment$ === "object");
 assert(typeof CapacityBlockStatus$ === "object");
 assert(typeof CapacityManagerCondition$ === "object");
 assert(typeof CapacityManagerDataExportResponse$ === "object");
 assert(typeof CapacityManagerDimension$ === "object");
 assert(typeof CapacityManagerMonitoredTagKey$ === "object");
+assert(typeof CapacityManagerSupportabilityScore$ === "object");
 assert(typeof CapacityManagerTagDimension$ === "object");
 assert(typeof CapacityReservation$ === "object");
 assert(typeof CapacityReservationAdjustmentDetails$ === "object");
@@ -6902,11 +7371,15 @@ assert(typeof CreateMacSystemIntegrityProtectionModificationTaskRequest$ === "ob
 assert(typeof CreateMacSystemIntegrityProtectionModificationTaskResult$ === "object");
 assert(typeof CreateManagedPrefixListRequest$ === "object");
 assert(typeof CreateManagedPrefixListResult$ === "object");
+assert(typeof CreateMetricCategoryRequest$ === "object");
+assert(typeof CreateMetricCategoryResult$ === "object");
 assert(typeof CreateNatGatewayRequest$ === "object");
 assert(typeof CreateNatGatewayResult$ === "object");
 assert(typeof CreateNetworkAclEntryRequest$ === "object");
 assert(typeof CreateNetworkAclRequest$ === "object");
 assert(typeof CreateNetworkAclResult$ === "object");
+assert(typeof CreateNetworkingFlexCostAllocationPolicyRequest$ === "object");
+assert(typeof CreateNetworkingFlexCostAllocationPolicyResult$ === "object");
 assert(typeof CreateNetworkInsightsAccessScopeRequest$ === "object");
 assert(typeof CreateNetworkInsightsAccessScopeResult$ === "object");
 assert(typeof CreateNetworkInsightsPathRequest$ === "object");
@@ -6915,6 +7388,7 @@ assert(typeof CreateNetworkInterfacePermissionRequest$ === "object");
 assert(typeof CreateNetworkInterfacePermissionResult$ === "object");
 assert(typeof CreateNetworkInterfaceRequest$ === "object");
 assert(typeof CreateNetworkInterfaceResult$ === "object");
+assert(typeof CreatePeeringConnectionOptionsRequest$ === "object");
 assert(typeof CreatePlacementGroupRequest$ === "object");
 assert(typeof CreatePlacementGroupResult$ === "object");
 assert(typeof CreatePublicIpv4PoolRequest$ === "object");
@@ -6935,6 +7409,12 @@ assert(typeof CreateRouteServerRequest$ === "object");
 assert(typeof CreateRouteServerResult$ === "object");
 assert(typeof CreateRouteTableRequest$ === "object");
 assert(typeof CreateRouteTableResult$ === "object");
+assert(typeof CreateSecondaryNetworkAclAssociationRequest$ === "object");
+assert(typeof CreateSecondaryNetworkAclAssociationResult$ === "object");
+assert(typeof CreateSecondaryNetworkAclEntriesRequest$ === "object");
+assert(typeof CreateSecondaryNetworkAclEntriesResult$ === "object");
+assert(typeof CreateSecondaryNetworkAclRequest$ === "object");
+assert(typeof CreateSecondaryNetworkAclResult$ === "object");
 assert(typeof CreateSecondaryNetworkRequest$ === "object");
 assert(typeof CreateSecondaryNetworkResult$ === "object");
 assert(typeof CreateSecondarySubnetRequest$ === "object");
@@ -6973,6 +7453,8 @@ assert(typeof CreateTransitGatewayMeteringPolicyResult$ === "object");
 assert(typeof CreateTransitGatewayMulticastDomainRequest$ === "object");
 assert(typeof CreateTransitGatewayMulticastDomainRequestOptions$ === "object");
 assert(typeof CreateTransitGatewayMulticastDomainResult$ === "object");
+assert(typeof CreateTransitGatewayNetworkFunctionAttachmentRequest$ === "object");
+assert(typeof CreateTransitGatewayNetworkFunctionAttachmentResult$ === "object");
 assert(typeof CreateTransitGatewayPeeringAttachmentRequest$ === "object");
 assert(typeof CreateTransitGatewayPeeringAttachmentRequestOptions$ === "object");
 assert(typeof CreateTransitGatewayPeeringAttachmentResult$ === "object");
@@ -7009,6 +7491,18 @@ assert(typeof CreateVerifiedAccessTrustProviderDeviceOptions$ === "object");
 assert(typeof CreateVerifiedAccessTrustProviderOidcOptions$ === "object");
 assert(typeof CreateVerifiedAccessTrustProviderRequest$ === "object");
 assert(typeof CreateVerifiedAccessTrustProviderResult$ === "object");
+assert(typeof CreateVirtualEdgeNetworkGatewayAllowedAdvertisementRequest$ === "object");
+assert(typeof CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult$ === "object");
+assert(typeof CreateVirtualEdgeNetworkGatewayRequest$ === "object");
+assert(typeof CreateVirtualEdgeNetworkGatewayResult$ === "object");
+assert(typeof CreateVirtualEdgeNetworkGatewayRoutesRequest$ === "object");
+assert(typeof CreateVirtualEdgeNetworkGatewayRoutesResult$ === "object");
+assert(typeof CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest$ === "object");
+assert(typeof CreateVirtualEdgeNetworkGatewayRouteTableAssociationResult$ === "object");
+assert(typeof CreateVirtualEdgeNetworkGatewayRouteTableRequest$ === "object");
+assert(typeof CreateVirtualEdgeNetworkGatewayRouteTableResult$ === "object");
+assert(typeof CreateVirtualEdgeNetworkRouteServerPeerRequest$ === "object");
+assert(typeof CreateVirtualEdgeNetworkRouteServerPeerResult$ === "object");
 assert(typeof CreateVolumePermission$ === "object");
 assert(typeof CreateVolumePermissionModifications$ === "object");
 assert(typeof CreateVolumeRequest$ === "object");
@@ -7122,10 +7616,14 @@ assert(typeof DeleteLocalGatewayVirtualInterfaceRequest$ === "object");
 assert(typeof DeleteLocalGatewayVirtualInterfaceResult$ === "object");
 assert(typeof DeleteManagedPrefixListRequest$ === "object");
 assert(typeof DeleteManagedPrefixListResult$ === "object");
+assert(typeof DeleteMetricCategoryRequest$ === "object");
+assert(typeof DeleteMetricCategoryResult$ === "object");
 assert(typeof DeleteNatGatewayRequest$ === "object");
 assert(typeof DeleteNatGatewayResult$ === "object");
 assert(typeof DeleteNetworkAclEntryRequest$ === "object");
 assert(typeof DeleteNetworkAclRequest$ === "object");
+assert(typeof DeleteNetworkingFlexCostAllocationPoliciesRequest$ === "object");
+assert(typeof DeleteNetworkingFlexCostAllocationPoliciesResult$ === "object");
 assert(typeof DeleteNetworkInsightsAccessScopeAnalysisRequest$ === "object");
 assert(typeof DeleteNetworkInsightsAccessScopeAnalysisResult$ === "object");
 assert(typeof DeleteNetworkInsightsAccessScopeRequest$ === "object");
@@ -7151,6 +7649,12 @@ assert(typeof DeleteRouteServerPeerResult$ === "object");
 assert(typeof DeleteRouteServerRequest$ === "object");
 assert(typeof DeleteRouteServerResult$ === "object");
 assert(typeof DeleteRouteTableRequest$ === "object");
+assert(typeof DeleteSecondaryNetworkAclAssociationRequest$ === "object");
+assert(typeof DeleteSecondaryNetworkAclAssociationResult$ === "object");
+assert(typeof DeleteSecondaryNetworkAclEntriesRequest$ === "object");
+assert(typeof DeleteSecondaryNetworkAclEntriesResult$ === "object");
+assert(typeof DeleteSecondaryNetworkAclRequest$ === "object");
+assert(typeof DeleteSecondaryNetworkAclResult$ === "object");
 assert(typeof DeleteSecondaryNetworkRequest$ === "object");
 assert(typeof DeleteSecondaryNetworkResult$ === "object");
 assert(typeof DeleteSecondarySubnetRequest$ === "object");
@@ -7184,6 +7688,8 @@ assert(typeof DeleteTransitGatewayMeteringPolicyRequest$ === "object");
 assert(typeof DeleteTransitGatewayMeteringPolicyResult$ === "object");
 assert(typeof DeleteTransitGatewayMulticastDomainRequest$ === "object");
 assert(typeof DeleteTransitGatewayMulticastDomainResult$ === "object");
+assert(typeof DeleteTransitGatewayNetworkFunctionAttachmentRequest$ === "object");
+assert(typeof DeleteTransitGatewayNetworkFunctionAttachmentResult$ === "object");
 assert(typeof DeleteTransitGatewayPeeringAttachmentRequest$ === "object");
 assert(typeof DeleteTransitGatewayPeeringAttachmentResult$ === "object");
 assert(typeof DeleteTransitGatewayPolicyTableEntryRequest$ === "object");
@@ -7210,6 +7716,18 @@ assert(typeof DeleteVerifiedAccessInstanceRequest$ === "object");
 assert(typeof DeleteVerifiedAccessInstanceResult$ === "object");
 assert(typeof DeleteVerifiedAccessTrustProviderRequest$ === "object");
 assert(typeof DeleteVerifiedAccessTrustProviderResult$ === "object");
+assert(typeof DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementRequest$ === "object");
+assert(typeof DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementResult$ === "object");
+assert(typeof DeleteVirtualEdgeNetworkGatewayRequest$ === "object");
+assert(typeof DeleteVirtualEdgeNetworkGatewayResult$ === "object");
+assert(typeof DeleteVirtualEdgeNetworkGatewayRoutesRequest$ === "object");
+assert(typeof DeleteVirtualEdgeNetworkGatewayRoutesResult$ === "object");
+assert(typeof DeleteVirtualEdgeNetworkGatewayRouteTableAssociationRequest$ === "object");
+assert(typeof DeleteVirtualEdgeNetworkGatewayRouteTableAssociationResult$ === "object");
+assert(typeof DeleteVirtualEdgeNetworkGatewayRouteTableRequest$ === "object");
+assert(typeof DeleteVirtualEdgeNetworkGatewayRouteTableResult$ === "object");
+assert(typeof DeleteVirtualEdgeNetworkRouteServerPeerRequest$ === "object");
+assert(typeof DeleteVirtualEdgeNetworkRouteServerPeerResult$ === "object");
 assert(typeof DeleteVolumeRequest$ === "object");
 assert(typeof DeleteVpcBlockPublicAccessExclusionRequest$ === "object");
 assert(typeof DeleteVpcBlockPublicAccessExclusionResult$ === "object");
@@ -7454,12 +7972,18 @@ assert(typeof DescribeMacModificationTasksRequest$ === "object");
 assert(typeof DescribeMacModificationTasksResult$ === "object");
 assert(typeof DescribeManagedPrefixListsRequest$ === "object");
 assert(typeof DescribeManagedPrefixListsResult$ === "object");
+assert(typeof DescribeMetricCategoriesRequest$ === "object");
+assert(typeof DescribeMetricCategoriesResult$ === "object");
 assert(typeof DescribeMovingAddressesRequest$ === "object");
 assert(typeof DescribeMovingAddressesResult$ === "object");
 assert(typeof DescribeNatGatewaysRequest$ === "object");
 assert(typeof DescribeNatGatewaysResult$ === "object");
 assert(typeof DescribeNetworkAclsRequest$ === "object");
 assert(typeof DescribeNetworkAclsResult$ === "object");
+assert(typeof DescribeNetworkingFlexCostAllocationPoliciesRequest$ === "object");
+assert(typeof DescribeNetworkingFlexCostAllocationPoliciesResult$ === "object");
+assert(typeof DescribeNetworkingFlexCostAllocationPolicyAssociationsRequest$ === "object");
+assert(typeof DescribeNetworkingFlexCostAllocationPolicyAssociationsResult$ === "object");
 assert(typeof DescribeNetworkInsightsAccessScopeAnalysesRequest$ === "object");
 assert(typeof DescribeNetworkInsightsAccessScopeAnalysesResult$ === "object");
 assert(typeof DescribeNetworkInsightsAccessScopesRequest$ === "object");
@@ -7510,6 +8034,12 @@ assert(typeof DescribeScheduledInstancesRequest$ === "object");
 assert(typeof DescribeScheduledInstancesResult$ === "object");
 assert(typeof DescribeSecondaryInterfacesRequest$ === "object");
 assert(typeof DescribeSecondaryInterfacesResult$ === "object");
+assert(typeof DescribeSecondaryNetworkAclAssociationsRequest$ === "object");
+assert(typeof DescribeSecondaryNetworkAclAssociationsResult$ === "object");
+assert(typeof DescribeSecondaryNetworkAclEntriesRequest$ === "object");
+assert(typeof DescribeSecondaryNetworkAclEntriesResult$ === "object");
+assert(typeof DescribeSecondaryNetworkAclsRequest$ === "object");
+assert(typeof DescribeSecondaryNetworkAclsResult$ === "object");
 assert(typeof DescribeSecondaryNetworksRequest$ === "object");
 assert(typeof DescribeSecondaryNetworksResult$ === "object");
 assert(typeof DescribeSecondarySubnetsRequest$ === "object");
@@ -7568,6 +8098,8 @@ assert(typeof DescribeTransitGatewayMeteringPoliciesRequest$ === "object");
 assert(typeof DescribeTransitGatewayMeteringPoliciesResult$ === "object");
 assert(typeof DescribeTransitGatewayMulticastDomainsRequest$ === "object");
 assert(typeof DescribeTransitGatewayMulticastDomainsResult$ === "object");
+assert(typeof DescribeTransitGatewayNetworkFunctionAttachmentsRequest$ === "object");
+assert(typeof DescribeTransitGatewayNetworkFunctionAttachmentsResult$ === "object");
 assert(typeof DescribeTransitGatewayPeeringAttachmentsRequest$ === "object");
 assert(typeof DescribeTransitGatewayPeeringAttachmentsResult$ === "object");
 assert(typeof DescribeTransitGatewayPolicyTablesRequest$ === "object");
@@ -7592,6 +8124,22 @@ assert(typeof DescribeVerifiedAccessInstancesRequest$ === "object");
 assert(typeof DescribeVerifiedAccessInstancesResult$ === "object");
 assert(typeof DescribeVerifiedAccessTrustProvidersRequest$ === "object");
 assert(typeof DescribeVerifiedAccessTrustProvidersResult$ === "object");
+assert(typeof DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest$ === "object");
+assert(typeof DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult$ === "object");
+assert(typeof DescribeVirtualEdgeNetworkGatewayRoutesRequest$ === "object");
+assert(typeof DescribeVirtualEdgeNetworkGatewayRoutesResult$ === "object");
+assert(typeof DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest$ === "object");
+assert(typeof DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult$ === "object");
+assert(typeof DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest$ === "object");
+assert(typeof DescribeVirtualEdgeNetworkGatewayRouteTableFibResult$ === "object");
+assert(typeof DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest$ === "object");
+assert(typeof DescribeVirtualEdgeNetworkGatewayRouteTableRibResult$ === "object");
+assert(typeof DescribeVirtualEdgeNetworkGatewayRouteTablesRequest$ === "object");
+assert(typeof DescribeVirtualEdgeNetworkGatewayRouteTablesResult$ === "object");
+assert(typeof DescribeVirtualEdgeNetworkGatewaysRequest$ === "object");
+assert(typeof DescribeVirtualEdgeNetworkGatewaysResult$ === "object");
+assert(typeof DescribeVirtualEdgeNetworkRouteServerPeersRequest$ === "object");
+assert(typeof DescribeVirtualEdgeNetworkRouteServerPeersResult$ === "object");
 assert(typeof DescribeVolumeAttributeRequest$ === "object");
 assert(typeof DescribeVolumeAttributeResult$ === "object");
 assert(typeof DescribeVolumesModificationsRequest$ === "object");
@@ -7720,8 +8268,12 @@ assert(typeof DisassociateIpamByoasnRequest$ === "object");
 assert(typeof DisassociateIpamByoasnResult$ === "object");
 assert(typeof DisassociateIpamResourceDiscoveryRequest$ === "object");
 assert(typeof DisassociateIpamResourceDiscoveryResult$ === "object");
+assert(typeof DisassociateKmsKeyIdRequest$ === "object");
+assert(typeof DisassociateKmsKeyIdResult$ === "object");
 assert(typeof DisassociateNatGatewayAddressRequest$ === "object");
 assert(typeof DisassociateNatGatewayAddressResult$ === "object");
+assert(typeof DisassociateNetworkingFlexCostAllocationPolicyRequest$ === "object");
+assert(typeof DisassociateNetworkingFlexCostAllocationPolicyResult$ === "object");
 assert(typeof DisassociateRouteServerRequest$ === "object");
 assert(typeof DisassociateRouteServerResult$ === "object");
 assert(typeof DisassociateRouteTableRequest$ === "object");
@@ -7874,6 +8426,13 @@ assert(typeof FleetSpotCapacityRebalance$ === "object");
 assert(typeof FleetSpotCapacityRebalanceRequest$ === "object");
 assert(typeof FleetSpotMaintenanceStrategies$ === "object");
 assert(typeof FleetSpotMaintenanceStrategiesRequest$ === "object");
+assert(typeof FlexCostAllocationCidrMapping$ === "object");
+assert(typeof FlexCostAllocationCidrRangeSpecifications$ === "object");
+assert(typeof FlexCostAllocationNetworkResourceScope$ === "object");
+assert(typeof FlexCostAllocationOperationFailure$ === "object");
+assert(typeof FlexCostAllocationPolicyAssociationDescription$ === "object");
+assert(typeof FlexCostAllocationPolicyDescription$ === "object");
+assert(typeof FlexCostAllocationPolicyVersion$ === "object");
 assert(typeof FlowLog$ === "object");
 assert(typeof FpgaDeviceInfo$ === "object");
 assert(typeof FpgaDeviceMemoryInfo$ === "object");
@@ -7899,6 +8458,8 @@ assert(typeof GetCapacityManagerMetricDimensionsRequest$ === "object");
 assert(typeof GetCapacityManagerMetricDimensionsResult$ === "object");
 assert(typeof GetCapacityManagerMonitoredTagKeysRequest$ === "object");
 assert(typeof GetCapacityManagerMonitoredTagKeysResult$ === "object");
+assert(typeof GetCapacityManagerSupportabilityScoresRequest$ === "object");
+assert(typeof GetCapacityManagerSupportabilityScoresResult$ === "object");
 assert(typeof GetCapacityReservationUsageRequest$ === "object");
 assert(typeof GetCapacityReservationUsageResult$ === "object");
 assert(typeof GetClientVpnEndpointAuthorizationPolicyRequest$ === "object");
@@ -7929,6 +8490,8 @@ assert(typeof GetImageAncestryRequest$ === "object");
 assert(typeof GetImageAncestryResult$ === "object");
 assert(typeof GetImageBlockPublicAccessStateRequest$ === "object");
 assert(typeof GetImageBlockPublicAccessStateResult$ === "object");
+assert(typeof GetImageFindingsRequest$ === "object");
+assert(typeof GetImageFindingsResult$ === "object");
 assert(typeof GetInstanceMetadataDefaultsRequest$ === "object");
 assert(typeof GetInstanceMetadataDefaultsResult$ === "object");
 assert(typeof GetInstanceTpmEkPubRequest$ === "object");
@@ -7983,6 +8546,8 @@ assert(typeof GetManagedPrefixListEntriesRequest$ === "object");
 assert(typeof GetManagedPrefixListEntriesResult$ === "object");
 assert(typeof GetManagedResourceVisibilityRequest$ === "object");
 assert(typeof GetManagedResourceVisibilityResult$ === "object");
+assert(typeof GetNetworkingFlexCostAllocationPolicyVersionsRequest$ === "object");
+assert(typeof GetNetworkingFlexCostAllocationPolicyVersionsResult$ === "object");
 assert(typeof GetNetworkInsightsAccessScopeAnalysisFindingsRequest$ === "object");
 assert(typeof GetNetworkInsightsAccessScopeAnalysisFindingsResult$ === "object");
 assert(typeof GetNetworkInsightsAccessScopeContentRequest$ === "object");
@@ -8065,6 +8630,7 @@ assert(typeof IamInstanceProfileAssociation$ === "object");
 assert(typeof IamInstanceProfileSpecification$ === "object");
 assert(typeof IcmpTypeCode$ === "object");
 assert(typeof IdFormat$ === "object");
+assert(typeof IgwFirewall$ === "object");
 assert(typeof IKEVersionsListValue$ === "object");
 assert(typeof IKEVersionsRequestListValue$ === "object");
 assert(typeof Image$ === "object");
@@ -8073,6 +8639,7 @@ assert(typeof ImageAttribute$ === "object");
 assert(typeof ImageCriterion$ === "object");
 assert(typeof ImageCriterionRequest$ === "object");
 assert(typeof ImageDiskContainer$ === "object");
+assert(typeof ImageFinding$ === "object");
 assert(typeof ImageMetadata$ === "object");
 assert(typeof ImageRecycleBinInfo$ === "object");
 assert(typeof ImageReference$ === "object");
@@ -8131,6 +8698,7 @@ assert(typeof InstanceEventWindowTimeRange$ === "object");
 assert(typeof InstanceEventWindowTimeRangeRequest$ === "object");
 assert(typeof InstanceExportDetails$ === "object");
 assert(typeof InstanceFamilyCreditSpecification$ === "object");
+assert(typeof InstanceFlexCostAllocationPolicyDocument$ === "object");
 assert(typeof InstanceImageMetadata$ === "object");
 assert(typeof InstanceIpv4Prefix$ === "object");
 assert(typeof InstanceIpv6Address$ === "object");
@@ -8155,6 +8723,8 @@ assert(typeof InstanceRequirementsRequest$ === "object");
 assert(typeof InstanceRequirementsWithMetadataRequest$ === "object");
 assert(typeof InstanceSecondaryInterface$ === "object");
 assert(typeof InstanceSecondaryInterfaceAttachment$ === "object");
+assert(typeof InstanceSecondaryInterfaceIpv6Address$ === "object");
+assert(typeof InstanceSecondaryInterfaceIpv6AddressRequest$ === "object");
 assert(typeof InstanceSecondaryInterfacePrivateIpAddress$ === "object");
 assert(typeof InstanceSecondaryInterfacePrivateIpAddressRequest$ === "object");
 assert(typeof InstanceSecondaryInterfaceSpecificationRequest$ === "object");
@@ -8286,6 +8856,8 @@ assert(typeof LaunchTemplatePlacement$ === "object");
 assert(typeof LaunchTemplatePlacementRequest$ === "object");
 assert(typeof LaunchTemplatePrivateDnsNameOptions$ === "object");
 assert(typeof LaunchTemplatePrivateDnsNameOptionsRequest$ === "object");
+assert(typeof LaunchTemplateSecondaryInterfaceIpv6Address$ === "object");
+assert(typeof LaunchTemplateSecondaryInterfaceIpv6AddressRequest$ === "object");
 assert(typeof LaunchTemplatesMonitoring$ === "object");
 assert(typeof LaunchTemplatesMonitoringRequest$ === "object");
 assert(typeof LaunchTemplateSpecification$ === "object");
@@ -8331,6 +8903,7 @@ assert(typeof MemoryGiBPerVCpuRequest$ === "object");
 assert(typeof MemoryInfo$ === "object");
 assert(typeof MemoryMiB$ === "object");
 assert(typeof MemoryMiBRequest$ === "object");
+assert(typeof MetricCategory$ === "object");
 assert(typeof MetricDataResult$ === "object");
 assert(typeof MetricPoint$ === "object");
 assert(typeof MetricValue$ === "object");
@@ -8417,6 +8990,10 @@ assert(typeof ModifyManagedPrefixListRequest$ === "object");
 assert(typeof ModifyManagedPrefixListResult$ === "object");
 assert(typeof ModifyManagedResourceVisibilityRequest$ === "object");
 assert(typeof ModifyManagedResourceVisibilityResult$ === "object");
+assert(typeof ModifyMetricCategoryRequest$ === "object");
+assert(typeof ModifyMetricCategoryResult$ === "object");
+assert(typeof ModifyNetworkingFlexCostAllocationPolicyRequest$ === "object");
+assert(typeof ModifyNetworkingFlexCostAllocationPolicyResult$ === "object");
 assert(typeof ModifyNetworkInterfaceAttributeRequest$ === "object");
 assert(typeof ModifyPrivateDnsNameOptionsRequest$ === "object");
 assert(typeof ModifyPrivateDnsNameOptionsResult$ === "object");
@@ -8444,7 +9021,12 @@ assert(typeof ModifyTransitGatewayAttachmentNatConfigurationRequest$ === "object
 assert(typeof ModifyTransitGatewayAttachmentNatConfigurationResult$ === "object");
 assert(typeof ModifyTransitGatewayMeteringPolicyRequest$ === "object");
 assert(typeof ModifyTransitGatewayMeteringPolicyResult$ === "object");
+assert(typeof ModifyTransitGatewayNetworkFunctionAttachmentRequest$ === "object");
+assert(typeof ModifyTransitGatewayNetworkFunctionAttachmentResult$ === "object");
 assert(typeof ModifyTransitGatewayOptions$ === "object");
+assert(typeof ModifyTransitGatewayPeeringAttachmentRequest$ === "object");
+assert(typeof ModifyTransitGatewayPeeringAttachmentRequestOptions$ === "object");
+assert(typeof ModifyTransitGatewayPeeringAttachmentResult$ === "object");
 assert(typeof ModifyTransitGatewayPolicyTableEntryRequest$ === "object");
 assert(typeof ModifyTransitGatewayPolicyTableEntryResult$ === "object");
 assert(typeof ModifyTransitGatewayPrefixListReferenceRequest$ === "object");
@@ -8521,6 +9103,7 @@ assert(typeof MoveByoipCidrToIpamResult$ === "object");
 assert(typeof MoveCapacityReservationInstancesRequest$ === "object");
 assert(typeof MoveCapacityReservationInstancesResult$ === "object");
 assert(typeof MovingAddressStatus$ === "object");
+assert(typeof NatFlexCostAllocationPolicyDocument$ === "object");
 assert(typeof NatGateway$ === "object");
 assert(typeof NatGatewayAddress$ === "object");
 assert(typeof NatGatewayAttachedAppliance$ === "object");
@@ -8531,6 +9114,7 @@ assert(typeof NetworkAclEntry$ === "object");
 assert(typeof NetworkBandwidthGbps$ === "object");
 assert(typeof NetworkBandwidthGbpsRequest$ === "object");
 assert(typeof NetworkCardInfo$ === "object");
+assert(typeof NetworkFirewallAssociation$ === "object");
 assert(typeof NetworkInfo$ === "object");
 assert(typeof NetworkInsightsAccessScope$ === "object");
 assert(typeof NetworkInsightsAccessScopeAnalysis$ === "object");
@@ -8568,6 +9152,7 @@ assert(typeof PathStatement$ === "object");
 assert(typeof PathStatementRequest$ === "object");
 assert(typeof PayerResponsibilityEntry$ === "object");
 assert(typeof PciId$ === "object");
+assert(typeof PcxFlexCostAllocationPolicyDocument$ === "object");
 assert(typeof PeeringAttachmentStatus$ === "object");
 assert(typeof PeeringConnectionOptions$ === "object");
 assert(typeof PeeringConnectionOptionsRequest$ === "object");
@@ -8659,6 +9244,8 @@ assert(typeof RejectTransitGatewayMulticastDomainAssociationsRequest$ === "objec
 assert(typeof RejectTransitGatewayMulticastDomainAssociationsResult$ === "object");
 assert(typeof RejectTransitGatewayPeeringAttachmentRequest$ === "object");
 assert(typeof RejectTransitGatewayPeeringAttachmentResult$ === "object");
+assert(typeof RejectTransitGatewaySseConnectAttachmentRequest$ === "object");
+assert(typeof RejectTransitGatewaySseConnectAttachmentResult$ === "object");
 assert(typeof RejectTransitGatewayVpcAttachmentRequest$ === "object");
 assert(typeof RejectTransitGatewayVpcAttachmentResult$ === "object");
 assert(typeof RejectVpcEndpointConnectionsRequest$ === "object");
@@ -8774,6 +9361,9 @@ assert(typeof RunScheduledInstancesRequest$ === "object");
 assert(typeof RunScheduledInstancesResult$ === "object");
 assert(typeof S3ObjectTag$ === "object");
 assert(typeof S3Storage$ === "object");
+assert(typeof ScanResultCondition$ === "object");
+assert(typeof ScanResultConditionRequest$ === "object");
+assert(typeof ScanResults$ === "object");
 assert(typeof ScheduledInstance$ === "object");
 assert(typeof ScheduledInstanceAvailability$ === "object");
 assert(typeof ScheduledInstanceRecurrence$ === "object");
@@ -8796,12 +9386,23 @@ assert(typeof SearchTransitGatewayRoutesResult$ === "object");
 assert(typeof SecondaryInterface$ === "object");
 assert(typeof SecondaryInterfaceAttachment$ === "object");
 assert(typeof SecondaryInterfaceIpv4Address$ === "object");
+assert(typeof SecondaryInterfaceIpv6Address$ === "object");
 assert(typeof SecondaryInterfacePrivateIpAddressSpecification$ === "object");
 assert(typeof SecondaryInterfacePrivateIpAddressSpecificationRequest$ === "object");
 assert(typeof SecondaryNetwork$ === "object");
+assert(typeof SecondaryNetworkAcl$ === "object");
+assert(typeof SecondaryNetworkAclAssociation$ === "object");
+assert(typeof SecondaryNetworkAclEntry$ === "object");
+assert(typeof SecondaryNetworkAclEntryIcmpTypeCode$ === "object");
+assert(typeof SecondaryNetworkAclEntryIcmpTypeCodeRequest$ === "object");
+assert(typeof SecondaryNetworkAclEntryKeyRequest$ === "object");
+assert(typeof SecondaryNetworkAclEntryPortRange$ === "object");
+assert(typeof SecondaryNetworkAclEntryPortRangeRequest$ === "object");
+assert(typeof SecondaryNetworkAclEntryRequest$ === "object");
 assert(typeof SecondaryNetworkIpv4CidrBlockAssociation$ === "object");
 assert(typeof SecondarySubnet$ === "object");
 assert(typeof SecondarySubnetIpv4CidrBlockAssociation$ === "object");
+assert(typeof SecondarySubnetIpv6CidrBlockAssociation$ === "object");
 assert(typeof SecureBlobAttributeValue$ === "object");
 assert(typeof SecurityGroup$ === "object");
 assert(typeof SecurityGroupForVpc$ === "object");
@@ -8930,6 +9531,7 @@ assert(typeof TransitGatewayMulticastRegisteredGroupMembers$ === "object");
 assert(typeof TransitGatewayMulticastRegisteredGroupSources$ === "object");
 assert(typeof TransitGatewayNatRule$ === "object");
 assert(typeof TransitGatewayNatRuleRequest$ === "object");
+assert(typeof TransitGatewayNetworkFunctionAttachment$ === "object");
 assert(typeof TransitGatewayOptions$ === "object");
 assert(typeof TransitGatewayPeeringAttachment$ === "object");
 assert(typeof TransitGatewayPeeringAttachmentOptions$ === "object");
@@ -9020,6 +9622,25 @@ assert(typeof VerifiedAccessSseSpecificationResponse$ === "object");
 assert(typeof VerifiedAccessTrustProvider$ === "object");
 assert(typeof VerifiedAccessTrustProviderCondensed$ === "object");
 assert(typeof VgwTelemetry$ === "object");
+assert(typeof VirtualEdgeNetworkGateway$ === "object");
+assert(typeof VirtualEdgeNetworkGatewayAllowedAdvertisement$ === "object");
+assert(typeof VirtualEdgeNetworkGatewayRoute$ === "object");
+assert(typeof VirtualEdgeNetworkGatewayRouteFibEntry$ === "object");
+assert(typeof VirtualEdgeNetworkGatewayRouteRequest$ === "object");
+assert(typeof VirtualEdgeNetworkGatewayRouteRibEntry$ === "object");
+assert(typeof VirtualEdgeNetworkGatewayRouteTable$ === "object");
+assert(typeof VirtualEdgeNetworkGatewayRouteTableAssociation$ === "object");
+assert(typeof VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions$ === "object");
+assert(typeof VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest$ === "object");
+assert(typeof VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter$ === "object");
+assert(typeof VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest$ === "object");
+assert(typeof VirtualEdgeNetworkGatewayRouteTarget$ === "object");
+assert(typeof VirtualEdgeNetworkGatewayRouteTargetRequest$ === "object");
+assert(typeof VirtualEdgeNetworkRouteServerPeer$ === "object");
+assert(typeof VirtualEdgeNetworkRouteServerPeerBfdConfiguration$ === "object");
+assert(typeof VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest$ === "object");
+assert(typeof VirtualEdgeNetworkRouteServerPeerBgpOptions$ === "object");
+assert(typeof VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest$ === "object");
 assert(typeof Volume$ === "object");
 assert(typeof VolumeAttachment$ === "object");
 assert(typeof VolumeDetail$ === "object");
@@ -9051,6 +9672,8 @@ assert(typeof VpcPeeringConnection$ === "object");
 assert(typeof VpcPeeringConnectionOptionsDescription$ === "object");
 assert(typeof VpcPeeringConnectionStateReason$ === "object");
 assert(typeof VpcPeeringConnectionVpcInfo$ === "object");
+assert(typeof VpnAdditionalKeyExchange$ === "object");
+assert(typeof VpnAdditionalKeyExchangeRequest$ === "object");
 assert(typeof VpnConcentrator$ === "object");
 assert(typeof VpnConnection$ === "object");
 assert(typeof VpnConnectionDeviceType$ === "object");
@@ -9071,6 +9694,7 @@ assert(typeof AccountAttributeName === "object");
 assert(typeof AccountVpcEncryptionControlMode === "object");
 assert(typeof AccountVpcEncryptionControlState === "object");
 assert(typeof ActivityStatus === "object");
+assert(typeof AdditionalKeyExchangeRequirement === "object");
 assert(typeof AddressAttributeName === "object");
 assert(typeof AddressFamily === "object");
 assert(typeof AddressTransferStatus === "object");
@@ -9139,6 +9763,7 @@ assert(typeof CapacityReservationState === "object");
 assert(typeof CapacityReservationTenancy === "object");
 assert(typeof CapacityReservationType === "object");
 assert(typeof CapacityTenancy === "object");
+assert(typeof CapacityUnit === "object");
 assert(typeof CarrierGatewayState === "object");
 assert(typeof ChronologicalOrder === "object");
 assert(typeof ClientCertificateRevocationListStatusCode === "object");
@@ -9203,6 +9828,8 @@ assert(typeof FastLaunchStateCode === "object");
 assert(typeof FastSnapshotRestoreStateCode === "object");
 assert(typeof FilterByDimension === "object");
 assert(typeof FindingsFound === "object");
+assert(typeof FirewallMode === "object");
+assert(typeof FirewallOnboardingStatus === "object");
 assert(typeof FleetActivityStatus === "object");
 assert(typeof FleetCapacityReservationTenancy === "object");
 assert(typeof FleetCapacityReservationUsageStrategy === "object");
@@ -9216,6 +9843,11 @@ assert(typeof FleetReplacementStrategy === "object");
 assert(typeof FleetReservationType === "object");
 assert(typeof FleetStateCode === "object");
 assert(typeof FleetType === "object");
+assert(typeof FlexCostAllocationAssociationMode === "object");
+assert(typeof FlexCostAllocationCostDimension === "object");
+assert(typeof FlexCostAllocationNetworkResourceScopeType === "object");
+assert(typeof FlexCostAllocationNetworkResourceType === "object");
+assert(typeof FlexCostAllocationReportingGranularity === "object");
 assert(typeof FlexibleEnaQueuesSupport === "object");
 assert(typeof FlowLogsResourceType === "object");
 assert(typeof FpgaImageAttributeName === "object");
@@ -9354,6 +9986,8 @@ assert(typeof ModifyAvailabilityZoneOptInStatus === "object");
 assert(typeof MonitoringState === "object");
 assert(typeof MoveStatus === "object");
 assert(typeof MulticastSupportValue === "object");
+assert(typeof MultipathResilienceMode === "object");
+assert(typeof MultipathResilienceStatus === "object");
 assert(typeof NatGatewayAddressStatus === "object");
 assert(typeof NatGatewayApplianceModifyState === "object");
 assert(typeof NatGatewayApplianceState === "object");
@@ -9361,6 +9995,7 @@ assert(typeof NatGatewayApplianceType === "object");
 assert(typeof NatGatewayState === "object");
 assert(typeof NestedVirtualizationSpecification === "object");
 assert(typeof NetworkCardInterfaceType === "object");
+assert(typeof NetworkFirewallConnectivityType === "object");
 assert(typeof NetworkInterfaceAttribute === "object");
 assert(typeof NetworkInterfaceCreationType === "object");
 assert(typeof NetworkInterfacePermissionStateCode === "object");
@@ -9381,6 +10016,7 @@ assert(typeof PayerResponsibilityType === "object");
 assert(typeof PaymentOption === "object");
 assert(typeof PeriodType === "object");
 assert(typeof PermissionGroup === "object");
+assert(typeof PermissionType === "object");
 assert(typeof PhcSupport === "object");
 assert(typeof PlacementGroupState === "object");
 assert(typeof PlacementGroupStrategy === "object");
@@ -9431,9 +10067,16 @@ assert(typeof Schedule === "object");
 assert(typeof Scope === "object");
 assert(typeof SecondaryInterfaceStatus === "object");
 assert(typeof SecondaryInterfaceType === "object");
+assert(typeof SecondaryInterfaceVlanMode === "object");
+assert(typeof SecondaryNetworkAclAddressType === "object");
+assert(typeof SecondaryNetworkAclAssociationState === "object");
+assert(typeof SecondaryNetworkAclEntryAction === "object");
+assert(typeof SecondaryNetworkAclEntryDirection === "object");
+assert(typeof SecondaryNetworkAclState === "object");
 assert(typeof SecondaryNetworkCidrBlockAssociationState === "object");
 assert(typeof SecondaryNetworkState === "object");
 assert(typeof SecondaryNetworkType === "object");
+assert(typeof SecondaryNetworkVlanMode === "object");
 assert(typeof SecondarySubnetCidrBlockAssociationState === "object");
 assert(typeof SecondarySubnetState === "object");
 assert(typeof SecurityGroupReferencingSupportValue === "object");
@@ -9444,6 +10087,7 @@ assert(typeof ServiceLinkVirtualInterfaceConfigurationState === "object");
 assert(typeof ServiceManaged === "object");
 assert(typeof ServiceState === "object");
 assert(typeof ServiceType === "object");
+assert(typeof SeverityLabel === "object");
 assert(typeof ShutdownBehavior === "object");
 assert(typeof SnapshotAttributeName === "object");
 assert(typeof SnapshotBlockPublicAccessState === "object");
@@ -9468,6 +10112,8 @@ assert(typeof SubnetCidrBlockStateCode === "object");
 assert(typeof SubnetCidrReservationType === "object");
 assert(typeof SubnetState === "object");
 assert(typeof SummaryStatus === "object");
+assert(typeof SupportabilityMarketType === "object");
+assert(typeof SupportabilityScore === "object");
 assert(typeof SupportedAdditionalProcessorFeature === "object");
 assert(typeof TaggableResourceType === "object");
 assert(typeof TargetCapacityUnitType === "object");
@@ -9500,6 +10146,8 @@ assert(typeof TransitGatewayMeteringPolicyState === "object");
 assert(typeof TransitGatewayMulitcastDomainAssociationState === "object");
 assert(typeof TransitGatewayMulticastDomainState === "object");
 assert(typeof TransitGatewayNatRuleState === "object");
+assert(typeof TransitGatewayPeeringAttachmentMultipathResilienceMode === "object");
+assert(typeof TransitGatewayPeeringAttachmentMultipathResilienceStatus === "object");
 assert(typeof TransitGatewayPolicyTableEntryState === "object");
 assert(typeof TransitGatewayPolicyTableState === "object");
 assert(typeof TransitGatewayPrefixListReferenceState === "object");
@@ -9523,6 +10171,23 @@ assert(typeof VerifiedAccessEndpointProtocol === "object");
 assert(typeof VerifiedAccessEndpointStatusCode === "object");
 assert(typeof VerifiedAccessEndpointType === "object");
 assert(typeof VerifiedAccessLogDeliveryStatusCode === "object");
+assert(typeof VirtualEdgeNetworkGatewayAllowedAdvertisementState === "object");
+assert(typeof VirtualEdgeNetworkGatewayAllowedAdvertisementType === "object");
+assert(typeof VirtualEdgeNetworkGatewayRouteAnnouncementTarget === "object");
+assert(typeof VirtualEdgeNetworkGatewayRouteBorderScope === "object");
+assert(typeof VirtualEdgeNetworkGatewayRouteFilteredReason === "object");
+assert(typeof VirtualEdgeNetworkGatewayRouteInternetScope === "object");
+assert(typeof VirtualEdgeNetworkGatewayRouteOrigin === "object");
+assert(typeof VirtualEdgeNetworkGatewayRouteReachabilityScope === "object");
+assert(typeof VirtualEdgeNetworkGatewayRouteStatus === "object");
+assert(typeof VirtualEdgeNetworkGatewayRouteTableAddressType === "object");
+assert(typeof VirtualEdgeNetworkGatewayRouteTableAssociationState === "object");
+assert(typeof VirtualEdgeNetworkGatewayRouteTableState === "object");
+assert(typeof VirtualEdgeNetworkGatewayRouteTargetType === "object");
+assert(typeof VirtualEdgeNetworkGatewayState === "object");
+assert(typeof VirtualEdgeNetworkRouteServerPeerEndpoint === "object");
+assert(typeof VirtualEdgeNetworkRouteServerPeerLivenessDetection === "object");
+assert(typeof VirtualEdgeNetworkRouteServerPeerState === "object");
 assert(typeof VirtualizationType === "object");
 assert(typeof VolumeAttachmentState === "object");
 assert(typeof VolumeAttributeName === "object");
@@ -9577,6 +10242,10 @@ assert(typeof waitForNatGatewayAvailable === "function");
 assert(typeof waitForNatGatewayDeleted === "function");
 assert(typeof waitForNetworkInterfaceAvailable === "function");
 assert(typeof waitForPasswordDataAvailable === "function");
+assert(typeof waitForSecondaryNetworkAclAssociationCreateComplete === "function");
+assert(typeof waitForSecondaryNetworkAclAssociationDeleteComplete === "function");
+assert(typeof waitForSecondaryNetworkAclCreateComplete === "function");
+assert(typeof waitForSecondaryNetworkAclDeleteComplete === "function");
 assert(typeof waitForSecondaryNetworkCreateComplete === "function");
 assert(typeof waitForSecondaryNetworkDeleteComplete === "function");
 assert(typeof waitForSecondarySubnetCreateComplete === "function");
@@ -9590,6 +10259,14 @@ assert(typeof waitForSpotInstanceRequestFulfilled === "function");
 assert(typeof waitForStoreImageTaskComplete === "function");
 assert(typeof waitForSubnetAvailable === "function");
 assert(typeof waitForSystemStatusOk === "function");
+assert(typeof waitForVirtualEdgeNetworkGatewayCreateComplete === "function");
+assert(typeof waitForVirtualEdgeNetworkGatewayDeleteComplete === "function");
+assert(typeof waitForVirtualEdgeNetworkGatewayRouteTableAssociationCreateComplete === "function");
+assert(typeof waitForVirtualEdgeNetworkGatewayRouteTableAssociationDeleteComplete === "function");
+assert(typeof waitForVirtualEdgeNetworkGatewayRouteTableCreateComplete === "function");
+assert(typeof waitForVirtualEdgeNetworkGatewayRouteTableDeleteComplete === "function");
+assert(typeof waitForVirtualEdgeNetworkRouteServerPeerCreateComplete === "function");
+assert(typeof waitForVirtualEdgeNetworkRouteServerPeerDeleteComplete === "function");
 assert(typeof waitForVolumeAvailable === "function");
 assert(typeof waitForVolumeDeleted === "function");
 assert(typeof waitForVolumeInUse === "function");
@@ -9620,6 +10297,10 @@ assert(typeof waitUntilNatGatewayAvailable === "function");
 assert(typeof waitUntilNatGatewayDeleted === "function");
 assert(typeof waitUntilNetworkInterfaceAvailable === "function");
 assert(typeof waitUntilPasswordDataAvailable === "function");
+assert(typeof waitUntilSecondaryNetworkAclAssociationCreateComplete === "function");
+assert(typeof waitUntilSecondaryNetworkAclAssociationDeleteComplete === "function");
+assert(typeof waitUntilSecondaryNetworkAclCreateComplete === "function");
+assert(typeof waitUntilSecondaryNetworkAclDeleteComplete === "function");
 assert(typeof waitUntilSecondaryNetworkCreateComplete === "function");
 assert(typeof waitUntilSecondaryNetworkDeleteComplete === "function");
 assert(typeof waitUntilSecondarySubnetCreateComplete === "function");
@@ -9633,6 +10314,14 @@ assert(typeof waitUntilSpotInstanceRequestFulfilled === "function");
 assert(typeof waitUntilStoreImageTaskComplete === "function");
 assert(typeof waitUntilSubnetAvailable === "function");
 assert(typeof waitUntilSystemStatusOk === "function");
+assert(typeof waitUntilVirtualEdgeNetworkGatewayCreateComplete === "function");
+assert(typeof waitUntilVirtualEdgeNetworkGatewayDeleteComplete === "function");
+assert(typeof waitUntilVirtualEdgeNetworkGatewayRouteTableAssociationCreateComplete === "function");
+assert(typeof waitUntilVirtualEdgeNetworkGatewayRouteTableAssociationDeleteComplete === "function");
+assert(typeof waitUntilVirtualEdgeNetworkGatewayRouteTableCreateComplete === "function");
+assert(typeof waitUntilVirtualEdgeNetworkGatewayRouteTableDeleteComplete === "function");
+assert(typeof waitUntilVirtualEdgeNetworkRouteServerPeerCreateComplete === "function");
+assert(typeof waitUntilVirtualEdgeNetworkRouteServerPeerDeleteComplete === "function");
 assert(typeof waitUntilVolumeAvailable === "function");
 assert(typeof waitUntilVolumeDeleted === "function");
 assert(typeof waitUntilVolumeInUse === "function");
@@ -9713,6 +10402,7 @@ assert(typeof paginateDescribeLocalGateways === "function");
 assert(typeof paginateDescribeMacHosts === "function");
 assert(typeof paginateDescribeMacModificationTasks === "function");
 assert(typeof paginateDescribeManagedPrefixLists === "function");
+assert(typeof paginateDescribeMetricCategories === "function");
 assert(typeof paginateDescribeMovingAddresses === "function");
 assert(typeof paginateDescribeNatGateways === "function");
 assert(typeof paginateDescribeNetworkAcls === "function");
@@ -9722,6 +10412,8 @@ assert(typeof paginateDescribeNetworkInsightsAnalyses === "function");
 assert(typeof paginateDescribeNetworkInsightsPaths === "function");
 assert(typeof paginateDescribeNetworkInterfacePermissions === "function");
 assert(typeof paginateDescribeNetworkInterfaces === "function");
+assert(typeof paginateDescribeNetworkingFlexCostAllocationPolicies === "function");
+assert(typeof paginateDescribeNetworkingFlexCostAllocationPolicyAssociations === "function");
 assert(typeof paginateDescribePrefixLists === "function");
 assert(typeof paginateDescribePrincipalIdFormat === "function");
 assert(typeof paginateDescribePublicIpv4Pools === "function");
@@ -9735,6 +10427,9 @@ assert(typeof paginateDescribeRouteTables === "function");
 assert(typeof paginateDescribeScheduledInstanceAvailability === "function");
 assert(typeof paginateDescribeScheduledInstances === "function");
 assert(typeof paginateDescribeSecondaryInterfaces === "function");
+assert(typeof paginateDescribeSecondaryNetworkAclAssociations === "function");
+assert(typeof paginateDescribeSecondaryNetworkAclEntries === "function");
+assert(typeof paginateDescribeSecondaryNetworkAcls === "function");
 assert(typeof paginateDescribeSecondaryNetworks === "function");
 assert(typeof paginateDescribeSecondarySubnets === "function");
 assert(typeof paginateDescribeSecurityGroupRules === "function");
@@ -9768,6 +10463,14 @@ assert(typeof paginateDescribeVerifiedAccessGroups === "function");
 assert(typeof paginateDescribeVerifiedAccessInstanceLoggingConfigurations === "function");
 assert(typeof paginateDescribeVerifiedAccessInstances === "function");
 assert(typeof paginateDescribeVerifiedAccessTrustProviders === "function");
+assert(typeof paginateDescribeVirtualEdgeNetworkGatewayAllowedAdvertisements === "function");
+assert(typeof paginateDescribeVirtualEdgeNetworkGatewayRouteTableAssociations === "function");
+assert(typeof paginateDescribeVirtualEdgeNetworkGatewayRouteTableFib === "function");
+assert(typeof paginateDescribeVirtualEdgeNetworkGatewayRouteTableRib === "function");
+assert(typeof paginateDescribeVirtualEdgeNetworkGatewayRouteTables === "function");
+assert(typeof paginateDescribeVirtualEdgeNetworkGatewayRoutes === "function");
+assert(typeof paginateDescribeVirtualEdgeNetworkGateways === "function");
+assert(typeof paginateDescribeVirtualEdgeNetworkRouteServerPeers === "function");
 assert(typeof paginateDescribeVolumeStatus === "function");
 assert(typeof paginateDescribeVolumes === "function");
 assert(typeof paginateDescribeVolumesModifications === "function");
@@ -9786,6 +10489,7 @@ assert(typeof paginateGetCapacityManagerMetricData === "function");
 assert(typeof paginateGetCapacityManagerMetricDimensions === "function");
 assert(typeof paginateGetCapacityManagerMonitoredTagKeys === "function");
 assert(typeof paginateGetGroupsForCapacityReservation === "function");
+assert(typeof paginateGetImageFindings === "function");
 assert(typeof paginateGetInstanceTypesFromInstanceRequirements === "function");
 assert(typeof paginateGetIpamAddressHistory === "function");
 assert(typeof paginateGetIpamDiscoveredAccounts === "function");

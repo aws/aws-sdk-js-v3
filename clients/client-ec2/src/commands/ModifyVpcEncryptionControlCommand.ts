@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { ModifyVpcEncryptionControlRequest, ModifyVpcEncryptionControlResult } from "../models/models_7";
+import type { ModifyVpcEncryptionControlRequest, ModifyVpcEncryptionControlResult } from "../models/models_8";
 import { ModifyVpcEncryptionControl$ } from "../schemas/schemas_0";
 
 /**
@@ -45,6 +45,8 @@ export interface ModifyVpcEncryptionControlCommandOutput extends ModifyVpcEncryp
  *   LambdaExclusion: "enable" || "disable",
  *   VpcLatticeExclusion: "enable" || "disable",
  *   ElasticFileSystemExclusion: "enable" || "disable",
+ *   GlobalAcceleratorExclusion: "enable" || "disable",
+ *   ApiGatewayV2Exclusion: "enable" || "disable",
  * };
  * const command = new ModifyVpcEncryptionControlCommand(input);
  * const response = await client.send(command);
@@ -79,6 +81,8 @@ export interface ModifyVpcEncryptionControlCommandOutput extends ModifyVpcEncryp
  * //       Lambda: "<VpcEncryptionControlExclusion>",
  * //       VpcLattice: "<VpcEncryptionControlExclusion>",
  * //       ElasticFileSystem: "<VpcEncryptionControlExclusion>",
+ * //       GlobalAccelerator: "<VpcEncryptionControlExclusion>",
+ * //       ApiGatewayV2: "<VpcEncryptionControlExclusion>",
  * //     },
  * //     Tags: [ // TagList
  * //       { // Tag

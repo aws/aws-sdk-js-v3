@@ -2,14 +2,14 @@ POST https://ec2.us-east-1.amazonaws.com
 /
 
 content-type: application/x-www-form-urlencoded
-content-length: 23009
+content-length: 24458
 x-amz-user-agent: aws-sdk-js/3.___._
 user-agent: aws-sdk-js/3.___._ ua/2.1 lang/js md/nodejs#_.__ api/ec2#_.__ m/E,e
 host: ec2.us-east-1.amazonaws.com
 amz-sdk-invocation-id: 1111abcd-uuid-uuid-uuid-000000001111
 amz-sdk-request: attempt=1; max=3
 x-amz-date: 19991231T235959Z
-x-amz-content-sha256: c599aa68c4add5591b77316bc77837b744d902ff4d560a2f8d5a44e5a6f7f57e
+x-amz-content-sha256: 0602ac2489da2fc961961a1cd586b67911b3c603c92bf10e79aa74430a484553
 authorization: AWS4-HMAC-SHA256 Credential=***/19991231/us-east-1/ec2/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=***
 
 [string (query)]
@@ -180,6 +180,9 @@ LaunchTemplateData.ImageId=__ImageId__&
 LaunchTemplateData.InstanceType=__InstanceType__&
 LaunchTemplateData.KeyName=__KeyName__&
 LaunchTemplateData.Monitoring.Enabled=false&
+LaunchTemplateData.Monitoring.MetricCategoryId.1=__member__&
+LaunchTemplateData.Monitoring.MetricCategoryId.2=__member__&
+LaunchTemplateData.Monitoring.MetricCategoryId.3=__member__&
 LaunchTemplateData.Placement.AvailabilityZone=__AvailabilityZone__&
 LaunchTemplateData.Placement.AvailabilityZoneId=__AvailabilityZoneId__&
 LaunchTemplateData.Placement.Affinity=__Affinity__&
@@ -323,6 +326,12 @@ LaunchTemplateData.SecondaryInterface.1.PrivateIpAddressCount=0&
 LaunchTemplateData.SecondaryInterface.1.SecondarySubnetId=__SecondarySubnetId__&
 LaunchTemplateData.SecondaryInterface.1.InterfaceType=__InterfaceType__&
 LaunchTemplateData.SecondaryInterface.1.NetworkCardIndex=0&
+LaunchTemplateData.SecondaryInterface.1.Ipv6Address.1.Ipv6Address=__Ipv6Address__&
+LaunchTemplateData.SecondaryInterface.1.Ipv6Address.2.Ipv6Address=__Ipv6Address__&
+LaunchTemplateData.SecondaryInterface.1.Ipv6Address.3.Ipv6Address=__Ipv6Address__&
+LaunchTemplateData.SecondaryInterface.1.Ipv6AddressCount=0&
+LaunchTemplateData.SecondaryInterface.1.EnaQueueCount=0&
+LaunchTemplateData.SecondaryInterface.1.VlanMode=__VlanMode__&
 LaunchTemplateData.SecondaryInterface.2.DeleteOnTermination=false&
 LaunchTemplateData.SecondaryInterface.2.DeviceIndex=0&
 LaunchTemplateData.SecondaryInterface.2.PrivateIpAddress.1.PrivateIpAddress=__PrivateIpAddress__&
@@ -332,6 +341,12 @@ LaunchTemplateData.SecondaryInterface.2.PrivateIpAddressCount=0&
 LaunchTemplateData.SecondaryInterface.2.SecondarySubnetId=__SecondarySubnetId__&
 LaunchTemplateData.SecondaryInterface.2.InterfaceType=__InterfaceType__&
 LaunchTemplateData.SecondaryInterface.2.NetworkCardIndex=0&
+LaunchTemplateData.SecondaryInterface.2.Ipv6Address.1.Ipv6Address=__Ipv6Address__&
+LaunchTemplateData.SecondaryInterface.2.Ipv6Address.2.Ipv6Address=__Ipv6Address__&
+LaunchTemplateData.SecondaryInterface.2.Ipv6Address.3.Ipv6Address=__Ipv6Address__&
+LaunchTemplateData.SecondaryInterface.2.Ipv6AddressCount=0&
+LaunchTemplateData.SecondaryInterface.2.EnaQueueCount=0&
+LaunchTemplateData.SecondaryInterface.2.VlanMode=__VlanMode__&
 LaunchTemplateData.SecondaryInterface.3.DeleteOnTermination=false&
 LaunchTemplateData.SecondaryInterface.3.DeviceIndex=0&
 LaunchTemplateData.SecondaryInterface.3.PrivateIpAddress.1.PrivateIpAddress=__PrivateIpAddress__&
@@ -341,6 +356,12 @@ LaunchTemplateData.SecondaryInterface.3.PrivateIpAddressCount=0&
 LaunchTemplateData.SecondaryInterface.3.SecondarySubnetId=__SecondarySubnetId__&
 LaunchTemplateData.SecondaryInterface.3.InterfaceType=__InterfaceType__&
 LaunchTemplateData.SecondaryInterface.3.NetworkCardIndex=0&
+LaunchTemplateData.SecondaryInterface.3.Ipv6Address.1.Ipv6Address=__Ipv6Address__&
+LaunchTemplateData.SecondaryInterface.3.Ipv6Address.2.Ipv6Address=__Ipv6Address__&
+LaunchTemplateData.SecondaryInterface.3.Ipv6Address.3.Ipv6Address=__Ipv6Address__&
+LaunchTemplateData.SecondaryInterface.3.Ipv6AddressCount=0&
+LaunchTemplateData.SecondaryInterface.3.EnaQueueCount=0&
+LaunchTemplateData.SecondaryInterface.3.VlanMode=__VlanMode__&
 DryRun=false&
 ClientToken=1111abcd-uuid-uuid-uuid-000000001111&
 VersionDescription=__VersionDescription__&

@@ -14,16 +14,27 @@ import type {
   EvaluationFormItemEnablementAction,
   EvaluationFormItemEnablementOperator,
   EvaluationFormQuestionType,
+  EvaluationFormSingleSelectQuestionDisplayMode,
   EvaluationFormValidationStatus,
   EvaluationFormVersionStatus,
   InitiateAs,
+  InstanceAttributeType,
+  InstanceStorageResourceType,
+  LocaleCode,
+  MetricUnit,
   NotificationStatus,
+  OverrideType,
+  ParticipantTimerAction,
+  ParticipantTimerType,
   QueueStatus,
   RoutingCriteriaStepStatus,
   RulePublishStatus,
   SearchableQueueType,
   TaskTemplateStatus,
   TestCaseStatus,
+  TimerEligibleParticipantRoles,
+  TrendIndicator,
+  UpdateOutboundEmailMessageSourceType,
   ViewStatus,
   ViewType,
   Visibility,
@@ -43,35 +54,49 @@ import type {
   EvaluationFormItemEnablementExpression,
   EvaluationFormLanguageConfiguration,
   EvaluationFormMetricConfiguration,
+  EvaluationFormMultiSelectQuestionProperties,
+  EvaluationFormNumericQuestionProperties,
+  EvaluationFormQuestionAutomationAnswerSource,
   EvaluationFormQuestionScoringConfiguration,
-  EvaluationFormQuestionTypeProperties,
   EvaluationFormScoreThreshold,
   EvaluationFormScoringStrategy,
+  EvaluationFormSingleSelectQuestionOption,
   EvaluationFormTargetConfiguration,
+  EvaluationFormTextQuestionProperties,
   EvaluationReviewConfiguration,
   FlowModule,
   GranularAccessControlConfiguration,
+  HoursOfOperationConfig,
+  HoursOfOperationOverrideConfig,
   InputPredefinedAttributeConfiguration,
+  InstanceStorageConfig,
   MediaConcurrency,
+  MetricCalculation,
   OutboundCallerConfig,
   OutboundEmailConfig,
   OutboundStrategy,
   PredefinedAttributeValues,
   PreEvaluationFilters,
   QuickConnectConfig,
+  RecurrenceConfig,
   Reference,
   RoutingProfileQueueConfig,
   RuleAction,
+  SingleSelectQuestionRuleCategoryAutomation,
   StringCondition,
+  TaskTemplateConstraints,
+  TaskTemplateContactHooks,
   UserInfo,
   UserProficiency,
 } from "./models_0";
 import type {
   AttributeCondition,
   AutoAcceptConfig,
+  CaseEntry,
   ChatMetrics,
   ContactDetails,
   ContactEvaluation,
+  ContactLens,
   Customer,
   CustomerVoiceActivity,
   DisconnectDetails,
@@ -85,7 +110,7 @@ import type {
   QualityMetrics,
   QueueInfo,
   RecordingInfo,
-  TaskTemplateConstraints,
+  SyntheticCustomerConfiguration,
   TaskTemplateDefaults,
   TaskTemplateField,
   TaskTemplateInfoV2,
@@ -95,6 +120,7 @@ import type {
   View,
   ViewInputContent,
   VoiceEnhancementConfig,
+  VoicemailInfo,
   WisdomInfo,
   WorkspaceTheme,
 } from "./models_1";
@@ -146,6 +172,589 @@ import type {
   WorkspaceAssociationSearchFilter,
   WorkspaceSearchFilter,
 } from "./models_3";
+
+/**
+ * @public
+ */
+export interface UpdateExtractionDefinitionResponse {}
+
+/**
+ * @public
+ */
+export interface UpdateHoursOfOperationRequest {
+  /**
+   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The identifier of the hours of operation.</p>
+   * @public
+   */
+  HoursOfOperationId: string | undefined;
+
+  /**
+   * <p>The name of the hours of operation.</p>
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * <p>The description of the hours of operation.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The time zone of the hours of operation.</p>
+   * @public
+   */
+  TimeZone?: string | undefined;
+
+  /**
+   * <p>Configuration information of the hours of operation.</p>
+   * @public
+   */
+  Config?: HoursOfOperationConfig[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateHoursOfOperationOverrideRequest {
+  /**
+   * <p>The identifier of the Connect Customer instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The identifier for the hours of operation.</p>
+   * @public
+   */
+  HoursOfOperationId: string | undefined;
+
+  /**
+   * <p>The identifier for the hours of operation override.</p>
+   * @public
+   */
+  HoursOfOperationOverrideId: string | undefined;
+
+  /**
+   * <p>The name of the hours of operation override.</p>
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * <p>The description of the hours of operation override.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>Configuration information for the hours of operation override: day, start time, and end time.</p>
+   * @public
+   */
+  Config?: HoursOfOperationOverrideConfig[] | undefined;
+
+  /**
+   * <p>The date from when the hours of operation override would be effective.</p>
+   * @public
+   */
+  EffectiveFrom?: string | undefined;
+
+  /**
+   * <p>The date until the hours of operation override is effective.</p>
+   * @public
+   */
+  EffectiveTill?: string | undefined;
+
+  /**
+   * <p>Configuration for a recurring event.</p>
+   * @public
+   */
+  RecurrenceConfig?: RecurrenceConfig | undefined;
+
+  /**
+   * <p>Whether the override will be defined as a <i>standard</i> or as a <i>recurring event</i>.</p>
+   *          <p>For more information about how override types are applied, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/hours-of-operation-overrides.html">Build your list of overrides</a> in the
+   *      <i> Administrator Guide</i>.</p>
+   * @public
+   */
+  OverrideType?: OverrideType | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateInstanceAttributeRequest {
+  /**
+   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The type of attribute.</p>
+   *          <note>
+   *             <p>Only allowlisted customers can consume USE_CUSTOM_TTS_VOICES. To access this feature, contact Amazon Web Services Support for allowlisting.</p>
+   *          </note>
+   *          <note>
+   *             <p>If you set the attribute type as <code>MESSAGE_STREAMING</code>, you need to update the Lex bot alias resource
+   *     based policy to include the <code>lex:RecognizeMessageAsync</code> action for the connect instance ARN
+   *     resource.</p>
+   *          </note>
+   *          <note>
+   *             <p>If you set the attribute type <code>AUTO_MUTE_AGENT_ON_HOLD</code> to <code>true</code>, the system
+   *     automatically mutes agents while they're on hold and unmutes them when they resume the contact. Agents can't
+   *     change their mute state while on hold.</p>
+   *          </note>
+   * @public
+   */
+  AttributeType: InstanceAttributeType | undefined;
+
+  /**
+   * <p>The value for the attribute. Maximum character limit is 100. </p>
+   * @public
+   */
+  Value: string | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the
+   *             request. If not provided, the Amazon Web Services
+   *             SDK populates this field. For more information about idempotency, see
+   *             <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateInstanceStorageConfigRequest {
+  /**
+   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The existing association identifier that uniquely identifies the resource type and storage config for the given instance ID.</p>
+   * @public
+   */
+  AssociationId: string | undefined;
+
+  /**
+   * <p>A valid resource type.</p>
+   * @public
+   */
+  ResourceType: InstanceStorageResourceType | undefined;
+
+  /**
+   * <p>The storage configuration for the instance.</p>
+   * @public
+   */
+  StorageConfig: InstanceStorageConfig | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the
+   *             request. If not provided, the Amazon Web Services
+   *             SDK populates this field. For more information about idempotency, see
+   *             <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateMetricContentRequest {
+  /**
+   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The identifier of the metric to update. Adding the <code>$SAVED</code> qualifier will update the saved version of the metric. Adding <code>$LATEST</code> or omitting a qualifier will update the published version.</p>
+   * @public
+   */
+  MetricId: string | undefined;
+
+  /**
+   * <p>The updated calculation definition for the metric.</p>
+   * @public
+   */
+  MetricCalculation?: MetricCalculation | undefined;
+
+  /**
+   * <p>The updated display unit for the metric.</p>
+   * @public
+   */
+  Unit?: MetricUnit | undefined;
+
+  /**
+   * <p>How an increase in the metric value should be interpreted. Valid values: <code>POSITIVE</code>, <code>NEUTRAL</code>, <code>NEGATIVE</code>.</p>
+   * @public
+   */
+  PositiveTrendIndicator?: TrendIndicator | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateMetricContentResponse {}
+
+/**
+ * @public
+ */
+export interface UpdateMetricMetadataRequest {
+  /**
+   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The identifier of the metric to update. Adding the <code>$SAVED</code> qualifier will update the saved version of the metric. Adding <code>$LATEST</code> or omitting a qualifier will update the published version.</p>
+   * @public
+   */
+  MetricId: string | undefined;
+
+  /**
+   * <p>The updated name of the metric.</p>
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * <p>The updated description of the metric.</p>
+   * @public
+   */
+  Description?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateMetricMetadataResponse {}
+
+/**
+ * @public
+ */
+export interface UpdateNotificationContentRequest {
+  /**
+   * <p>The identifier of the Amazon Connect instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The unique identifier for the notification to update.</p>
+   * @public
+   */
+  NotificationId: string | undefined;
+
+  /**
+   * <p>The updated localized content of the notification. A map of locale codes and values. Maximum 500 visible
+   *    characters per locale.</p>
+   * @public
+   */
+  Content: Partial<Record<LocaleCode, string>> | undefined;
+}
+
+/**
+ * <p>The response from updating notification content.</p>
+ * @public
+ */
+export interface UpdateNotificationContentResponse {}
+
+/**
+ * <p>Contains the raw body content of an outbound email draft.</p>
+ * @public
+ */
+export interface UpdateOutboundRawMessage {
+  /**
+   * <p>The email message body.</p>
+   * @public
+   */
+  Body: string | undefined;
+
+  /**
+   * <p>The content type of the email body. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>text/plain</code> – Plain text content.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>text/html</code> – HTML-formatted content.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  ContentType: string | undefined;
+}
+
+/**
+ * <p>Contains the updated body content for an outbound email draft.</p>
+ * @public
+ */
+export interface UpdateOutboundEmailContent {
+  /**
+   * <p>The message source type. The only supported value is <code>RAW</code>.</p>
+   * @public
+   */
+  MessageSourceType: UpdateOutboundEmailMessageSourceType | undefined;
+
+  /**
+   * <p>The raw email body content.</p>
+   * @public
+   */
+  RawMessage: UpdateOutboundRawMessage | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateOutboundEmailContactMessageRequest {
+  /**
+   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The identifier of the contact in this instance of Connect Customer. </p>
+   * @public
+   */
+  ContactId: string | undefined;
+
+  /**
+   * <p>The email message body to update on the outbound email draft.</p>
+   * @public
+   */
+  EmailMessage: UpdateOutboundEmailContent | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateOutboundEmailContactMessageResponse {
+  /**
+   * <p>The identifier of the contact in this instance of Connect Customer. </p>
+   * @public
+   */
+  ContactId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateParticipantAuthenticationRequest {
+  /**
+   * <p>The <code>state</code> query parameter that was provided by Cognito in the <code>redirectUri</code>. This will
+   *    also match the <code>state</code> parameter provided in the <code>AuthenticationUrl</code> from the <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_GetAuthenticationUrl.html">GetAuthenticationUrl</a>
+   *    response.</p>
+   * @public
+   */
+  State: string | undefined;
+
+  /**
+   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The <code>code</code> query parameter provided by Cognito in the <code>redirectUri</code>.</p>
+   * @public
+   */
+  Code?: string | undefined;
+
+  /**
+   * <p>The <code>error</code> query parameter provided by Cognito in the <code>redirectUri</code>.</p>
+   * @public
+   */
+  Error?: string | undefined;
+
+  /**
+   * <p>The <code>error_description</code> parameter provided by Cognito in the <code>redirectUri</code>.</p>
+   * @public
+   */
+  ErrorDescription?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateParticipantAuthenticationResponse {}
+
+/**
+ * <p>The value of the timer. Either the timer action (<code>Unset</code> to delete the timer), or the duration of the
+ *    timer in minutes. Only one value can be set.</p>
+ *          <p>For more information about how chat timeouts work, see
+ *    <a href="https://docs.aws.amazon.com/connect/latest/adminguide/setup-chat-timeouts.html">Set up chat timeouts for human participants</a>. </p>
+ * @public
+ */
+export type ParticipantTimerValue =
+  | ParticipantTimerValue.ParticipantTimerActionMember
+  | ParticipantTimerValue.ParticipantTimerDurationInMinutesMember
+  | ParticipantTimerValue.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace ParticipantTimerValue {
+  /**
+   * <p>The timer action. Currently only one value is allowed: <code>Unset</code>. It deletes a timer.</p>
+   * @public
+   */
+  export interface ParticipantTimerActionMember {
+    ParticipantTimerAction: ParticipantTimerAction;
+    ParticipantTimerDurationInMinutes?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The duration of a timer, in minutes. </p>
+   * @public
+   */
+  export interface ParticipantTimerDurationInMinutesMember {
+    ParticipantTimerAction?: never;
+    ParticipantTimerDurationInMinutes: number;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    ParticipantTimerAction?: never;
+    ParticipantTimerDurationInMinutes?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    ParticipantTimerAction: (value: ParticipantTimerAction) => T;
+    ParticipantTimerDurationInMinutes: (value: number) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>Configuration information for the timer. After the timer configuration is set, it persists for the duration of
+ *    the chat. It persists across new contacts in the chain, for example, transfer contacts.</p>
+ *          <p>For more information about how chat timeouts work, see
+ *    <a href="https://docs.aws.amazon.com/connect/latest/adminguide/setup-chat-timeouts.html">Set up chat timeouts for human participants</a>. </p>
+ * @public
+ */
+export interface ParticipantTimerConfiguration {
+  /**
+   * <p>The role of the participant in the chat conversation.</p>
+   * @public
+   */
+  ParticipantRole: TimerEligibleParticipantRoles | undefined;
+
+  /**
+   * <p>The type of timer. <code>IDLE</code> indicates the timer applies for considering a human chat participant as
+   *    idle. <code>DISCONNECT_NONCUSTOMER</code> indicates the timer applies to automatically disconnecting a chat
+   *    participant due to idleness.</p>
+   * @public
+   */
+  TimerType: ParticipantTimerType | undefined;
+
+  /**
+   * <p>The value of the timer. Either the timer action (Unset to delete the timer), or the duration of the timer in
+   *    minutes. Only one value can be set.</p>
+   * @public
+   */
+  TimerValue: ParticipantTimerValue | undefined;
+}
+
+/**
+ * <p>Configuration information for the chat participant role.</p>
+ * @public
+ */
+export interface ChatParticipantRoleConfig {
+  /**
+   * <p>A list of participant timers. You can specify any unique combination of role and timer type. Duplicate entries
+   *    error out the request with a 400.</p>
+   * @public
+   */
+  ParticipantTimerConfigList: ParticipantTimerConfiguration[] | undefined;
+}
+
+/**
+ * <p>Configuration information for the chat participant role.</p>
+ * @public
+ */
+export type UpdateParticipantRoleConfigChannelInfo =
+  | UpdateParticipantRoleConfigChannelInfo.ChatMember
+  | UpdateParticipantRoleConfigChannelInfo.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace UpdateParticipantRoleConfigChannelInfo {
+  /**
+   * <p>Configuration information for the chat participant role.</p>
+   * @public
+   */
+  export interface ChatMember {
+    Chat: ChatParticipantRoleConfig;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    Chat?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    Chat: (value: ChatParticipantRoleConfig) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * @public
+ */
+export interface UpdateParticipantRoleConfigRequest {
+  /**
+   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The identifier of the contact in this instance of Connect Customer. </p>
+   * @public
+   */
+  ContactId: string | undefined;
+
+  /**
+   * <p>The Connect Customer channel you want to configure.</p>
+   * @public
+   */
+  ChannelConfiguration: UpdateParticipantRoleConfigChannelInfo | undefined;
+}
 
 /**
  * @public
@@ -812,6 +1421,12 @@ export interface UpdateTaskTemplateRequest {
   SelfAssignFlowId?: string | undefined;
 
   /**
+   * <p>The event hooks that are set on tasks created by using this template.</p>
+   * @public
+   */
+  ContactHooks?: TaskTemplateContactHooks | undefined;
+
+  /**
    * <p>Constraints that are applicable to the fields listed.
    * Although this parameter is marked as optional in the API model, the service requires it when calling <code>CreateTaskTemplate</code> or <code>UpdateTaskTemplate</code>.
    * The <code>RequiredFields</code> array must contain at least one element, and the field of type <code>NAME</code> must be included in <code>RequiredFields</code>.</p>
@@ -889,6 +1504,12 @@ export interface UpdateTaskTemplateResponse {
   SelfAssignFlowId?: string | undefined;
 
   /**
+   * <p>The event hooks that are set on tasks created by using this template.</p>
+   * @public
+   */
+  ContactHooks?: TaskTemplateContactHooks | undefined;
+
+  /**
    * <p>Constraints that are applicable to the fields listed.
    * Although this parameter is marked as optional in the API model, the service requires it when calling <code>CreateTaskTemplate</code> or <code>UpdateTaskTemplate</code>.
    * The <code>RequiredFields</code> array must contain at least one element, and the field of type <code>NAME</code> must be included in <code>RequiredFields</code>.</p>
@@ -962,6 +1583,16 @@ export interface UpdateTestCaseRequest {
    * @public
    */
   InitializationData?: string | undefined;
+
+  /**
+   * <p>The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the
+   *   test. If you specify this parameter, it replaces your entire existing configuration. If you omit it, Amazon
+   *   Connect keeps your existing configuration. If you set <code>Enabled</code> to <code>true</code> and the test
+   *   case status to <code>PUBLISHED</code>, you must provide a <code>Persona</code> with a <code>Name</code>, and a
+   *   <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>.</p>
+   * @public
+   */
+  SyntheticCustomerConfiguration?: SyntheticCustomerConfiguration | undefined;
 
   /**
    * <p>The name of the test case.</p>
@@ -1047,7 +1678,7 @@ export interface UpdateUserConfigRequest {
   AutoAcceptConfigs?: AutoAcceptConfig[] | undefined;
 
   /**
-   * <p>The list of after contact work (ACW) timeout configuration settings for each channel. ACW timeout specifies how many seconds agents have for after contact work, such as entering notes about the contact. The minimum setting is 1 second, and the maximum is 2,000,000 seconds (24 days). Enter 0 for an indefinite amount of time, meaning agents must manually choose to end ACW.</p>
+   * <p>The list of after contact work (ACW) timeout configuration settings for each channel. ACW timeout specifies how many seconds agents have for after contact work, such as entering notes about the contact. The minimum setting is 1 second, and the maximum is 2,000,000 seconds (24 days). For the CHAT channel, the maximum for a specific duration is 5,400 seconds (90 minutes); higher values end ACW after 90 minutes. For all channels, including chat, you can enter 0 for an indefinite amount of time, meaning agents must manually choose to end ACW.</p>
    * @public
    */
   AfterContactWorkConfigs?: AfterContactWorkConfigPerChannel[] | undefined;
@@ -1581,8 +2212,8 @@ export interface UpdateWorkspaceVisibilityRequest {
 
   /**
    * <p>The visibility setting for the workspace. Valid values are: <code>ALL</code> (available to all users),
-   *     <code>ASSIGNED</code> (available only to assigned users and routing profiles), and <code>NONE</code> (not visible to
-   *    any users).</p>
+   *     <code>ASSIGNED</code> (available only to assigned users and routing profiles), <code>PUBLIC</code> (available to
+   *    end customers who sign in with a customer profile), and <code>NONE</code> (not visible to any users).</p>
    * @public
    */
   Visibility: Visibility | undefined;
@@ -1605,7 +2236,7 @@ export interface EvaluationFormItemEnablementCondition {
   Operands: EvaluationFormItemEnablementConditionOperand[] | undefined;
 
   /**
-   * <p>The operator to be used to be applied to operands if more than one provided. </p>
+   * <p>The operator to apply to the operands when more than one operand is provided.</p>
    * @public
    */
   Operator?: EvaluationFormItemEnablementOperator | undefined;
@@ -1834,13 +2465,14 @@ export interface EvaluationFormItemEnablementConfiguration {
   Condition: EvaluationFormItemEnablementCondition | undefined;
 
   /**
-   * <p>An enablement action that if condition is satisfied. </p>
+   * <p>The enablement action to apply if the condition is satisfied.</p>
    * @public
    */
   Action: EvaluationFormItemEnablementAction | undefined;
 
   /**
-   * <p>An enablement action that if condition is not satisfied. </p>
+   * <p>The enablement action to apply if the condition is not satisfied. This action is also applied when the condition
+   *    depends on an external source that is still pending or could not be resolved.</p>
    * @public
    */
   DefaultAction?: EvaluationFormItemEnablementAction | undefined;
@@ -2335,6 +2967,26 @@ export interface SegmentAttributeValue {
 }
 
 /**
+ * <p>Information about a condition-based automation rule for a single select question. When the condition is
+ *    satisfied, the specified answer option is selected.</p>
+ * @public
+ */
+export interface SingleSelectQuestionAutomationRule {
+  /**
+   * <p>The condition that must be satisfied for the answer option to be selected. The condition uses the same
+   *    sources, comparators, and operators as item enablement conditions.</p>
+   * @public
+   */
+  Condition: EvaluationFormItemEnablementCondition | undefined;
+
+  /**
+   * <p>The identifier of the answer option to select when the condition is satisfied.</p>
+   * @public
+   */
+  OptionRefId: string | undefined;
+}
+
+/**
  * <p>The search criteria to be used to return test cases.</p>
  * @public
  */
@@ -2522,70 +3174,57 @@ export interface WorkspaceSearchCriteria {
 }
 
 /**
- * <p>Information about a question from an evaluation form.</p>
+ * <p>Information about the automation option of a single select question.</p>
  * @public
  */
-export interface EvaluationFormQuestion {
+export type EvaluationFormSingleSelectQuestionAutomationOption =
+  | EvaluationFormSingleSelectQuestionAutomationOption.AutomationRuleMember
+  | EvaluationFormSingleSelectQuestionAutomationOption.RuleCategoryMember
+  | EvaluationFormSingleSelectQuestionAutomationOption.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace EvaluationFormSingleSelectQuestionAutomationOption {
   /**
-   * <p>The title of the question.</p>
+   * <p>The automation option based on a rule category for the single select question.</p>
    * @public
    */
-  Title: string | undefined;
+  export interface RuleCategoryMember {
+    RuleCategory: SingleSelectQuestionRuleCategoryAutomation;
+    AutomationRule?: never;
+    $unknown?: never;
+  }
 
   /**
-   * <p>The instructions of the section.</p>
+   * <p>The automation option based on a condition for the single select question. Use with the
+   *    <code>CONDITION</code> answer source type.</p>
    * @public
    */
-  Instructions?: string | undefined;
+  export interface AutomationRuleMember {
+    RuleCategory?: never;
+    AutomationRule: SingleSelectQuestionAutomationRule;
+    $unknown?: never;
+  }
 
   /**
-   * <p>The identifier of the question. An identifier must be unique within the evaluation form.</p>
    * @public
    */
-  RefId: string | undefined;
+  export interface $UnknownMember {
+    RuleCategory?: never;
+    AutomationRule?: never;
+    $unknown: [string, any];
+  }
 
   /**
-   * <p>The flag to enable not applicable answers to the question.</p>
-   * @public
+   * @deprecated unused in schema-serde mode.
+   *
    */
-  NotApplicableEnabled?: boolean | undefined;
-
-  /**
-   * <p>The type of the question.</p>
-   * @public
-   */
-  QuestionType: EvaluationFormQuestionType | undefined;
-
-  /**
-   * <p>The properties of the type of question. Text questions do not have to define question type properties.</p>
-   * @public
-   */
-  QuestionTypeProperties?: EvaluationFormQuestionTypeProperties | undefined;
-
-  /**
-   * <p>A question conditional enablement.</p>
-   * @public
-   */
-  Enablement?: EvaluationFormItemEnablementConfiguration | undefined;
-
-  /**
-   * <p>The scoring weight of the section.</p>
-   * @public
-   */
-  Weight?: number | undefined;
-
-  /**
-   * <p>The scoring configuration of the question.</p>
-   * @public
-   */
-  ScoringConfiguration?: EvaluationFormQuestionScoringConfiguration | undefined;
-
-  /**
-   * <p>The metric configuration for the question. Use this to associate a business outcome metric with the
-   *    question.</p>
-   * @public
-   */
-  MetricConfiguration?: EvaluationFormMetricConfiguration | undefined;
+  export interface Visitor<T> {
+    RuleCategory: (value: SingleSelectQuestionRuleCategoryAutomation) => T;
+    AutomationRule: (value: SingleSelectQuestionAutomationRule) => T;
+    _: (name: string, value: any) => T;
+  }
 }
 
 /**
@@ -3551,6 +4190,32 @@ export interface ContactSearchSummarySegmentAttributeValue {
 }
 
 /**
+ * <p>Information about the automation configuration in single select questions. Automation options are evaluated in
+ *    order, and the first matched option is applied. If no automation option matches, and there is a default option, then
+ *    the default option is applied.</p>
+ * @public
+ */
+export interface EvaluationFormSingleSelectQuestionAutomation {
+  /**
+   * <p>The automation options of the single select question.</p>
+   * @public
+   */
+  Options?: EvaluationFormSingleSelectQuestionAutomationOption[] | undefined;
+
+  /**
+   * <p>The identifier of the default answer option, when none of the automation options match the criteria.</p>
+   * @public
+   */
+  DefaultOptionRefId?: string | undefined;
+
+  /**
+   * <p>Automation answer source.</p>
+   * @public
+   */
+  AnswerSource?: EvaluationFormQuestionAutomationAnswerSource | undefined;
+}
+
+/**
  * @public
  */
 export interface CreateContactRequest {
@@ -3681,6 +4346,30 @@ export interface CreateContactRequest {
    * @public
    */
   PreviousContactId?: string | undefined;
+}
+
+/**
+ * <p>Information about the options in single select questions.</p>
+ * @public
+ */
+export interface EvaluationFormSingleSelectQuestionProperties {
+  /**
+   * <p>The answer options of the single select question.</p>
+   * @public
+   */
+  Options: EvaluationFormSingleSelectQuestionOption[] | undefined;
+
+  /**
+   * <p>The display mode of the single select question.</p>
+   * @public
+   */
+  DisplayAs?: EvaluationFormSingleSelectQuestionDisplayMode | undefined;
+
+  /**
+   * <p>The display mode of the single select question.</p>
+   * @public
+   */
+  Automation?: EvaluationFormSingleSelectQuestionAutomation | undefined;
 }
 
 /**
@@ -4414,6 +5103,705 @@ export interface UpdateContactRequest {
 }
 
 /**
+ * <p>Information about properties for a question in an evaluation form. The question type properties must be either
+ *    for a numeric question or a single select question.</p>
+ * @public
+ */
+export type EvaluationFormQuestionTypeProperties =
+  | EvaluationFormQuestionTypeProperties.MultiSelectMember
+  | EvaluationFormQuestionTypeProperties.NumericMember
+  | EvaluationFormQuestionTypeProperties.SingleSelectMember
+  | EvaluationFormQuestionTypeProperties.TextMember
+  | EvaluationFormQuestionTypeProperties.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace EvaluationFormQuestionTypeProperties {
+  /**
+   * <p>The properties of the numeric question.</p>
+   * @public
+   */
+  export interface NumericMember {
+    Numeric: EvaluationFormNumericQuestionProperties;
+    SingleSelect?: never;
+    Text?: never;
+    MultiSelect?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The properties of the numeric question.</p>
+   * @public
+   */
+  export interface SingleSelectMember {
+    Numeric?: never;
+    SingleSelect: EvaluationFormSingleSelectQuestionProperties;
+    Text?: never;
+    MultiSelect?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The properties of the text question.</p>
+   * @public
+   */
+  export interface TextMember {
+    Numeric?: never;
+    SingleSelect?: never;
+    Text: EvaluationFormTextQuestionProperties;
+    MultiSelect?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Properties for multi-select question types.</p>
+   * @public
+   */
+  export interface MultiSelectMember {
+    Numeric?: never;
+    SingleSelect?: never;
+    Text?: never;
+    MultiSelect: EvaluationFormMultiSelectQuestionProperties;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    Numeric?: never;
+    SingleSelect?: never;
+    Text?: never;
+    MultiSelect?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    Numeric: (value: EvaluationFormNumericQuestionProperties) => T;
+    SingleSelect: (value: EvaluationFormSingleSelectQuestionProperties) => T;
+    Text: (value: EvaluationFormTextQuestionProperties) => T;
+    MultiSelect: (value: EvaluationFormMultiSelectQuestionProperties) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>Latest routing criteria on the contact.</p>
+ * @public
+ */
+export interface RoutingCriteria {
+  /**
+   * <p>List of routing steps. When Connect Customer does not find an available agent meeting the requirements in a
+   *    step for a given step duration, the routing criteria will move on to the next step sequentially until a join is
+   *    completed with an agent. When all steps are exhausted, the contact will be offered to any agent in the queue.</p>
+   * @public
+   */
+  Steps?: Step[] | undefined;
+
+  /**
+   * <p>The timestamp indicating when the routing criteria is set to active. A routing criteria is activated when
+   *    contact is transferred to a queue. ActivationTimestamp will be set on routing criteria for contacts in agent queue
+   *    even though Routing criteria is never activated for contacts in agent queue.</p>
+   * @public
+   */
+  ActivationTimestamp?: Date | undefined;
+
+  /**
+   * <p>Information about the index of the routing criteria.</p>
+   * @public
+   */
+  Index?: number | undefined;
+}
+
+/**
+ * <p>An object to define the RoutingCriteria.</p>
+ * @public
+ */
+export interface RoutingCriteriaInput {
+  /**
+   * <p>When Connect Customer does not find an available agent meeting the requirements in a step for a given step
+   *    duration, the routing criteria will move on to the next step sequentially until a join is completed with an agent.
+   *    When all steps are exhausted, the contact will be offered to any agent in the queue.</p>
+   * @public
+   */
+  Steps?: RoutingCriteriaInputStep[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateContactRoutingDataRequest {
+  /**
+   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The identifier of the contact in this instance of Connect Customer. </p>
+   * @public
+   */
+  ContactId: string | undefined;
+
+  /**
+   * <p>The number of seconds to add or subtract from the contact's routing age. Contacts are routed to agents on a
+   *    first-come, first-serve basis. This means that changing their amount of time in queue compared to others also changes
+   *    their position in queue.</p>
+   * @public
+   */
+  QueueTimeAdjustmentSeconds?: number | undefined;
+
+  /**
+   * <p>Priority of the contact in the queue. The default priority for new contacts is 5. You can raise the priority of
+   *    a contact compared to other contacts in the queue by assigning them a higher priority, such as 1 or 2.</p>
+   * @public
+   */
+  QueuePriority?: number | undefined;
+
+  /**
+   * <p>Updates the routing criteria on the contact. These properties can be used to change how a contact is routed
+   *    within the queue.</p>
+   * @public
+   */
+  RoutingCriteria?: RoutingCriteriaInput | undefined;
+}
+
+/**
+ * <p>Information about a question from an evaluation form.</p>
+ * @public
+ */
+export interface EvaluationFormQuestion {
+  /**
+   * <p>The title of the question.</p>
+   * @public
+   */
+  Title: string | undefined;
+
+  /**
+   * <p>The instructions of the section.</p>
+   * @public
+   */
+  Instructions?: string | undefined;
+
+  /**
+   * <p>The identifier of the question. An identifier must be unique within the evaluation form.</p>
+   * @public
+   */
+  RefId: string | undefined;
+
+  /**
+   * <p>The flag to enable not applicable answers to the question.</p>
+   * @public
+   */
+  NotApplicableEnabled?: boolean | undefined;
+
+  /**
+   * <p>The type of the question.</p>
+   * @public
+   */
+  QuestionType: EvaluationFormQuestionType | undefined;
+
+  /**
+   * <p>The properties of the type of question. Text questions do not have to define question type properties.</p>
+   * @public
+   */
+  QuestionTypeProperties?: EvaluationFormQuestionTypeProperties | undefined;
+
+  /**
+   * <p>A question conditional enablement.</p>
+   * @public
+   */
+  Enablement?: EvaluationFormItemEnablementConfiguration | undefined;
+
+  /**
+   * <p>The scoring weight of the section.</p>
+   * @public
+   */
+  Weight?: number | undefined;
+
+  /**
+   * <p>The scoring configuration of the question.</p>
+   * @public
+   */
+  ScoringConfiguration?: EvaluationFormQuestionScoringConfiguration | undefined;
+
+  /**
+   * <p>The metric configuration for the question. Use this to associate a business outcome metric with the
+   *    question.</p>
+   * @public
+   */
+  MetricConfiguration?: EvaluationFormMetricConfiguration | undefined;
+}
+
+/**
+ * <p>Contains information about a contact.</p>
+ * @public
+ */
+export interface Contact {
+  /**
+   * <p>The Amazon Resource Name (ARN) for the contact.</p>
+   * @public
+   */
+  Arn?: string | undefined;
+
+  /**
+   * <p>The identifier for the contact.</p>
+   * @public
+   */
+  Id?: string | undefined;
+
+  /**
+   * <p>If this contact is related to other contacts, this is the ID of the initial contact.</p>
+   * @public
+   */
+  InitialContactId?: string | undefined;
+
+  /**
+   * <p>If this contact is not the first contact, this is the ID of the previous contact.</p>
+   * @public
+   */
+  PreviousContactId?: string | undefined;
+
+  /**
+   * <p>This is the root contactId which is used as a unique identifier for all subsequent contacts in a contact
+   *    tree.</p>
+   * @public
+   */
+  ContactAssociationId?: string | undefined;
+
+  /**
+   * <p>Indicates how the contact was initiated.</p>
+   * @public
+   */
+  InitiationMethod?: ContactInitiationMethod | undefined;
+
+  /**
+   * <p>The name of the contact.</p>
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * <p>The description of the contact.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>How the contact reached your contact center.</p>
+   * @public
+   */
+  Channel?: Channel | undefined;
+
+  /**
+   * <p>If this contact was queued, this contains information about the queue. </p>
+   * @public
+   */
+  QueueInfo?: QueueInfo | undefined;
+
+  /**
+   * <p>Information about the agent who accepted the contact.</p>
+   * @public
+   */
+  AgentInfo?: AgentInfo | undefined;
+
+  /**
+   * <p>The date and time this contact was initiated, in UTC time. For <code>INBOUND</code>, this is when the contact
+   *    arrived. For <code>OUTBOUND</code>, this is when the agent began dialing. For <code>CALLBACK</code>, this is when the
+   *    callback contact was created. For <code>TRANSFER</code> and <code>QUEUE_TRANSFER</code>, this is when the transfer
+   *    was initiated. For <code>API</code>, this is when the request arrived. For <code>EXTERNAL_OUTBOUND</code>, this is
+   *    when the agent started dialing the external participant. For <code>MONITOR</code>, this is when the supervisor
+   *    started listening to a contact.</p>
+   * @public
+   */
+  InitiationTimestamp?: Date | undefined;
+
+  /**
+   * <p>The date and time that the customer endpoint disconnected from the current contact, in UTC time. In transfer
+   *    scenarios, the DisconnectTimestamp of the previous contact indicates the date and time when that contact
+   *    ended.</p>
+   * @public
+   */
+  DisconnectTimestamp?: Date | undefined;
+
+  /**
+   * <p>The timestamp when contact was last updated.</p>
+   * @public
+   */
+  LastUpdateTimestamp?: Date | undefined;
+
+  /**
+   * <p>The timestamp when the contact was last paused.</p>
+   * @public
+   */
+  LastPausedTimestamp?: Date | undefined;
+
+  /**
+   * <p>The timestamp when the contact was last resumed.</p>
+   * @public
+   */
+  LastResumedTimestamp?: Date | undefined;
+
+  /**
+   * <p>The timestamp when ringing started for a campaign call.</p>
+   * @public
+   */
+  RingStartTimestamp?: Date | undefined;
+
+  /**
+   * <p>Total pause count for a contact.</p>
+   * @public
+   */
+  TotalPauseCount?: number | undefined;
+
+  /**
+   * <p>Total pause duration for a contact in seconds.</p>
+   * @public
+   */
+  TotalPauseDurationInSeconds?: number | undefined;
+
+  /**
+   * <p>The timestamp, in Unix epoch time format, at which to start running the inbound flow. </p>
+   * @public
+   */
+  ScheduledTimestamp?: Date | undefined;
+
+  /**
+   * <p>The contactId that is <a href="https://docs.aws.amazon.com/connect/latest/adminguide/chat-persistence.html#relatedcontactid">related</a> to this contact.</p>
+   * @public
+   */
+  RelatedContactId?: string | undefined;
+
+  /**
+   * <p>Information about Connect Customer Wisdom.</p>
+   * @public
+   */
+  WisdomInfo?: WisdomInfo | undefined;
+
+  /**
+   * <p>The customer's identification number. For example, the <code>CustomerId</code> may be a customer number from
+   *    your CRM. You can create a Lambda function to pull the unique customer ID of the caller from your CRM system. If you
+   *    enable Connect Customer Voice ID capability, this attribute is populated with the <code>CustomerSpeakerId</code> of
+   *    the caller.</p>
+   * @public
+   */
+  CustomerId?: string | undefined;
+
+  /**
+   * <p>The customer or external third party participant endpoint.</p>
+   * @public
+   */
+  CustomerEndpoint?: EndpointInfo | undefined;
+
+  /**
+   * <p>The system endpoint. For <code>INBOUND</code>, this is the phone number or email address that the customer
+   *    dialed. For <code>OUTBOUND</code> and <code>EXTERNAL_OUTBOUND</code>, this is the outbound caller ID number assigned
+   *    to the outbound queue that is used to dial the customer. For callback, this shows up as Softphone for calls handled
+   *    by agents with softphone.</p>
+   * @public
+   */
+  SystemEndpoint?: EndpointInfo | undefined;
+
+  /**
+   * <p>An integer that represents the queue time adjust to be applied to the contact, in seconds (longer / larger queue
+   *    time are routed preferentially). Cannot be specified if the QueuePriority is specified. Must be statically defined
+   *    and a valid integer value.</p>
+   * @public
+   */
+  QueueTimeAdjustmentSeconds?: number | undefined;
+
+  /**
+   * <p>An integer that represents the queue priority to be applied to the contact (lower priorities are routed
+   *    preferentially). Cannot be specified if the QueueTimeAdjustmentSeconds is specified. Must be statically defined, must
+   *    be larger than zero, and a valid integer value. Default Value is 5.</p>
+   * @public
+   */
+  QueuePriority?: number | undefined;
+
+  /**
+   * <p>Tags associated with the contact. This contains both Amazon Web Services generated and user-defined tags.</p>
+   * @public
+   */
+  Tags?: Record<string, string> | undefined;
+
+  /**
+   * <p>The timestamp when customer endpoint connected to Connect Customer.</p>
+   * @public
+   */
+  ConnectedToSystemTimestamp?: Date | undefined;
+
+  /**
+   * <p>Latest routing criteria on the contact.</p>
+   * @public
+   */
+  RoutingCriteria?: RoutingCriteria | undefined;
+
+  /**
+   * <p>Information about the Customer on the contact.</p>
+   * @public
+   */
+  Customer?: Customer | undefined;
+
+  /**
+   * <p>Information associated with a campaign.</p>
+   * @public
+   */
+  Campaign?: Campaign | undefined;
+
+  /**
+   * <p>Indicates how an <a href="https://docs.aws.amazon.com/connect/latest/adminguide/how-to-create-campaigns.html">outbound campaign</a> call is actually disposed if the contact is connected to Connect Customer.</p>
+   * @public
+   */
+  AnsweringMachineDetectionStatus?: AnsweringMachineDetectionStatus | undefined;
+
+  /**
+   * <p>Information about customer’s voice activity.</p>
+   * @public
+   */
+  CustomerVoiceActivity?: CustomerVoiceActivity | undefined;
+
+  /**
+   * <p>Information about the quality of the participant's media connection.</p>
+   * @public
+   */
+  QualityMetrics?: QualityMetrics | undefined;
+
+  /**
+   * <p>Information about how agent, bot, and customer interact in a chat contact.</p>
+   * @public
+   */
+  ChatMetrics?: ChatMetrics | undefined;
+
+  /**
+   * <p>Information about the call disconnect experience.</p>
+   * @public
+   */
+  DisconnectDetails?: DisconnectDetails | undefined;
+
+  /**
+   * <p>List of additional email addresses for an email contact.</p>
+   * @public
+   */
+  AdditionalEmailRecipients?: AdditionalEmailRecipients | undefined;
+
+  /**
+   * <p>A set of system defined key-value pairs stored on individual contact segments using an attribute map. The
+   *    attributes are standard Connect Customer attributes and can be accessed in flows. Attribute keys can include only
+   *    alphanumeric, -, and _ characters. This field can be used to show channel subtype. For example,
+   *     <code>connect:Guide</code> or <code>connect:SMS</code>.</p>
+   * @public
+   */
+  SegmentAttributes?: Record<string, SegmentAttributeValue> | undefined;
+
+  /**
+   * <p>If recording was enabled, this is information about the recordings.</p>
+   * @public
+   */
+  Recordings?: RecordingInfo[] | undefined;
+
+  /**
+   * <p>The disconnect reason for the contact. For a list and description of all the possible disconnect reasons by
+   *    channel, see DisconnectReason under <a href="https://docs.aws.amazon.com/connect/latest/adminguide/ctr-data-model.html#ctr-ContactTraceRecord">ContactTraceRecord</a> in the
+   *      <i>Connect Customer Administrator Guide</i>. </p>
+   * @public
+   */
+  DisconnectReason?: string | undefined;
+
+  /**
+   * <p>Information about the contact evaluations where the key is the FormId, which is a unique identifier for the
+   *    form.</p>
+   * @public
+   */
+  ContactEvaluations?: Record<string, ContactEvaluation> | undefined;
+
+  /**
+   * <p>If this contact was created using a task template, this contains information about the task template.</p>
+   * @public
+   */
+  TaskTemplateInfo?: TaskTemplateInfoV2 | undefined;
+
+  /**
+   * <p>A list of cases associated with the contact. This field is populated when one or more cases have been linked to the contact.</p>
+   * @public
+   */
+  Cases?: CaseEntry[] | undefined;
+
+  /**
+   * <p>A map of string key/value pairs that contain user-defined attributes which are lightly typed within the contact.
+   *    This object is used only for task contacts.</p>
+   * @public
+   */
+  ContactDetails?: ContactDetails | undefined;
+
+  /**
+   * <p>Information about the outbound strategy.</p>
+   * @public
+   */
+  OutboundStrategy?: OutboundStrategy | undefined;
+
+  /**
+   * <p>The attributes of the contact.</p>
+   * @public
+   */
+  Attributes?: Record<string, string> | undefined;
+
+  /**
+   * <p> List of next contact entries for the contact. </p>
+   * @public
+   */
+  NextContacts?: NextContactEntry[] | undefined;
+
+  /**
+   * <p>Information about the global resiliency configuration for the contact, including traffic distribution details.</p>
+   * @public
+   */
+  GlobalResiliencyMetadata?: GlobalResiliencyMetadata | undefined;
+
+  /**
+   * <p>Information about the conversational analytics configuration applied to the contact. This field is present only for contacts
+   *    where conversational analytics is enabled in the contact flow.</p>
+   * @public
+   */
+  ContactLens?: ContactLens | undefined;
+
+  /**
+   * <p>If one or more voicemails were recorded for the contact, this contains information about the
+   *    voicemails.</p>
+   * @public
+   */
+  VoicemailInfo?: VoicemailInfo | undefined;
+}
+
+/**
+ * <p>Information of returned contact.</p>
+ * @public
+ */
+export interface ContactSearchSummary {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the contact.</p>
+   * @public
+   */
+  Arn?: string | undefined;
+
+  /**
+   * <p>The identifier of the contact summary.</p>
+   * @public
+   */
+  Id?: string | undefined;
+
+  /**
+   * <p>If this contact is related to other contacts, this is the ID of the initial contact.</p>
+   * @public
+   */
+  InitialContactId?: string | undefined;
+
+  /**
+   * <p>If this contact is not the first contact, this is the ID of the previous contact.</p>
+   * @public
+   */
+  PreviousContactId?: string | undefined;
+
+  /**
+   * <p>Indicates how the contact was initiated.</p>
+   * @public
+   */
+  InitiationMethod?: ContactInitiationMethod | undefined;
+
+  /**
+   * <p>How the contact reached your contact center.</p>
+   * @public
+   */
+  Channel?: Channel | undefined;
+
+  /**
+   * <p>If this contact was queued, this contains information about the queue.</p>
+   * @public
+   */
+  QueueInfo?: ContactSearchSummaryQueueInfo | undefined;
+
+  /**
+   * <p>Information about the agent who accepted the contact.</p>
+   * @public
+   */
+  AgentInfo?: ContactSearchSummaryAgentInfo | undefined;
+
+  /**
+   * <p>The date and time this contact was initiated, in UTC time. For <code>INBOUND</code>, this is when the contact
+   *    arrived. For <code>OUTBOUND</code>, this is when the agent began dialing. For <code>CALLBACK</code>, this is when the
+   *    callback contact was created. For <code>TRANSFER</code> and <code>QUEUE_TRANSFER</code>, this is when the transfer
+   *    was initiated. For API, this is when the request arrived. For <code>EXTERNAL_OUTBOUND</code>, this is when the agent
+   *    started dialing the external participant. For <code>MONITOR</code>, this is when the supervisor started listening to
+   *    a contact.</p>
+   * @public
+   */
+  InitiationTimestamp?: Date | undefined;
+
+  /**
+   * <p>The timestamp when the customer endpoint disconnected from Connect Customer.</p>
+   * @public
+   */
+  DisconnectTimestamp?: Date | undefined;
+
+  /**
+   * <p>The timestamp, in Unix epoch time format, at which to start running the inbound flow.</p>
+   * @public
+   */
+  ScheduledTimestamp?: Date | undefined;
+
+  /**
+   * <p>Set of segment attributes for a contact.</p>
+   * @public
+   */
+  SegmentAttributes?: Record<string, ContactSearchSummarySegmentAttributeValue> | undefined;
+
+  /**
+   * <p>Indicates name of the contact.</p>
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * <p>Latest routing criteria on the contact.</p>
+   * @public
+   */
+  RoutingCriteria?: RoutingCriteria | undefined;
+
+  /**
+   * <p>Tags associated with the contact. This contains both Amazon Web Services generated and user-defined tags.</p>
+   * @public
+   */
+  Tags?: Record<string, string> | undefined;
+
+  /**
+   * <p>Additional routing information for contacts created in ACGR instances.</p>
+   * @public
+   */
+  GlobalResiliencyMetadata?: GlobalResiliencyMetadata | undefined;
+
+  /**
+   * <p>Information about the AI agents involved in the contact.</p>
+   * @public
+   */
+  AiAgentInfo?: ContactSearchSummaryAiAgentInfo[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeContactResponse {
+  /**
+   * <p>Information about the contact.</p>
+   * @public
+   */
+  Contact?: Contact | undefined;
+}
+
+/**
  * <p>Information about an item from an evaluation form. The item must be either a section or a question.</p>
  * @public
  */
@@ -4467,48 +5855,6 @@ export namespace EvaluationFormItem {
 }
 
 /**
- * <p>Latest routing criteria on the contact.</p>
- * @public
- */
-export interface RoutingCriteria {
-  /**
-   * <p>List of routing steps. When Connect Customer does not find an available agent meeting the requirements in a
-   *    step for a given step duration, the routing criteria will move on to the next step sequentially until a join is
-   *    completed with an agent. When all steps are exhausted, the contact will be offered to any agent in the queue.</p>
-   * @public
-   */
-  Steps?: Step[] | undefined;
-
-  /**
-   * <p>The timestamp indicating when the routing criteria is set to active. A routing criteria is activated when
-   *    contact is transferred to a queue. ActivationTimestamp will be set on routing criteria for contacts in agent queue
-   *    even though Routing criteria is never activated for contacts in agent queue.</p>
-   * @public
-   */
-  ActivationTimestamp?: Date | undefined;
-
-  /**
-   * <p>Information about the index of the routing criteria.</p>
-   * @public
-   */
-  Index?: number | undefined;
-}
-
-/**
- * <p>An object to define the RoutingCriteria.</p>
- * @public
- */
-export interface RoutingCriteriaInput {
-  /**
-   * <p>When Connect Customer does not find an available agent meeting the requirements in a step for a given step
-   *    duration, the routing criteria will move on to the next step sequentially until a join is completed with an agent.
-   *    When all steps are exhausted, the contact will be offered to any agent in the queue.</p>
-   * @public
-   */
-  Steps?: RoutingCriteriaInputStep[] | undefined;
-}
-
-/**
  * <p>Information about a section from an evaluation form. A section can contain sections and/or questions. Evaluation
  *    forms can only contain sections and subsections (two level nesting).</p>
  * @public
@@ -4555,6 +5901,36 @@ export interface EvaluationFormSection {
    * @public
    */
   ScoreThresholds?: EvaluationFormScoreThreshold[] | undefined;
+
+  /**
+   * <p>The conditional enablement configuration of the section. Sections use the same enablement model as
+   *    questions.</p>
+   * @public
+   */
+  Enablement?: EvaluationFormItemEnablementConfiguration | undefined;
+}
+
+/**
+ * @public
+ */
+export interface SearchContactsResponse {
+  /**
+   * <p>Information about the contacts.</p>
+   * @public
+   */
+  Contacts: ContactSearchSummary[] | undefined;
+
+  /**
+   * <p>If there are additional results, this is the token for the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The total number of contacts which matched your search query.</p>
+   * @public
+   */
+  TotalCount?: number | undefined;
 }
 
 /**
@@ -4857,45 +6233,6 @@ export interface EvaluationFormContent {
 /**
  * @public
  */
-export interface UpdateContactRoutingDataRequest {
-  /**
-   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The identifier of the contact in this instance of Connect Customer. </p>
-   * @public
-   */
-  ContactId: string | undefined;
-
-  /**
-   * <p>The number of seconds to add or subtract from the contact's routing age. Contacts are routed to agents on a
-   *    first-come, first-serve basis. This means that changing their amount of time in queue compared to others also changes
-   *    their position in queue.</p>
-   * @public
-   */
-  QueueTimeAdjustmentSeconds?: number | undefined;
-
-  /**
-   * <p>Priority of the contact in the queue. The default priority for new contacts is 5. You can raise the priority of
-   *    a contact compared to other contacts in the queue by assigning them a higher priority, such as 1 or 2.</p>
-   * @public
-   */
-  QueuePriority?: number | undefined;
-
-  /**
-   * <p>Updates the routing criteria on the contact. These properties can be used to change how a contact is routed
-   *    within the queue.</p>
-   * @public
-   */
-  RoutingCriteria?: RoutingCriteriaInput | undefined;
-}
-
-/**
- * @public
- */
 export interface UpdateEvaluationFormRequest {
   /**
    * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
@@ -5017,470 +6354,4 @@ export interface DescribeEvaluationFormResponse {
    * @public
    */
   EvaluationForm: EvaluationForm | undefined;
-}
-
-/**
- * <p>Contains information about a contact.</p>
- * @public
- */
-export interface Contact {
-  /**
-   * <p>The Amazon Resource Name (ARN) for the contact.</p>
-   * @public
-   */
-  Arn?: string | undefined;
-
-  /**
-   * <p>The identifier for the contact.</p>
-   * @public
-   */
-  Id?: string | undefined;
-
-  /**
-   * <p>If this contact is related to other contacts, this is the ID of the initial contact.</p>
-   * @public
-   */
-  InitialContactId?: string | undefined;
-
-  /**
-   * <p>If this contact is not the first contact, this is the ID of the previous contact.</p>
-   * @public
-   */
-  PreviousContactId?: string | undefined;
-
-  /**
-   * <p>This is the root contactId which is used as a unique identifier for all subsequent contacts in a contact
-   *    tree.</p>
-   * @public
-   */
-  ContactAssociationId?: string | undefined;
-
-  /**
-   * <p>Indicates how the contact was initiated.</p>
-   * @public
-   */
-  InitiationMethod?: ContactInitiationMethod | undefined;
-
-  /**
-   * <p>The name of the contact.</p>
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * <p>The description of the contact.</p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>How the contact reached your contact center.</p>
-   * @public
-   */
-  Channel?: Channel | undefined;
-
-  /**
-   * <p>If this contact was queued, this contains information about the queue. </p>
-   * @public
-   */
-  QueueInfo?: QueueInfo | undefined;
-
-  /**
-   * <p>Information about the agent who accepted the contact.</p>
-   * @public
-   */
-  AgentInfo?: AgentInfo | undefined;
-
-  /**
-   * <p>The date and time this contact was initiated, in UTC time. For <code>INBOUND</code>, this is when the contact
-   *    arrived. For <code>OUTBOUND</code>, this is when the agent began dialing. For <code>CALLBACK</code>, this is when the
-   *    callback contact was created. For <code>TRANSFER</code> and <code>QUEUE_TRANSFER</code>, this is when the transfer
-   *    was initiated. For <code>API</code>, this is when the request arrived. For <code>EXTERNAL_OUTBOUND</code>, this is
-   *    when the agent started dialing the external participant. For <code>MONITOR</code>, this is when the supervisor
-   *    started listening to a contact.</p>
-   * @public
-   */
-  InitiationTimestamp?: Date | undefined;
-
-  /**
-   * <p>The date and time that the customer endpoint disconnected from the current contact, in UTC time. In transfer
-   *    scenarios, the DisconnectTimestamp of the previous contact indicates the date and time when that contact
-   *    ended.</p>
-   * @public
-   */
-  DisconnectTimestamp?: Date | undefined;
-
-  /**
-   * <p>The timestamp when contact was last updated.</p>
-   * @public
-   */
-  LastUpdateTimestamp?: Date | undefined;
-
-  /**
-   * <p>The timestamp when the contact was last paused.</p>
-   * @public
-   */
-  LastPausedTimestamp?: Date | undefined;
-
-  /**
-   * <p>The timestamp when the contact was last resumed.</p>
-   * @public
-   */
-  LastResumedTimestamp?: Date | undefined;
-
-  /**
-   * <p>The timestamp when ringing started for a campaign call.</p>
-   * @public
-   */
-  RingStartTimestamp?: Date | undefined;
-
-  /**
-   * <p>Total pause count for a contact.</p>
-   * @public
-   */
-  TotalPauseCount?: number | undefined;
-
-  /**
-   * <p>Total pause duration for a contact in seconds.</p>
-   * @public
-   */
-  TotalPauseDurationInSeconds?: number | undefined;
-
-  /**
-   * <p>The timestamp, in Unix epoch time format, at which to start running the inbound flow. </p>
-   * @public
-   */
-  ScheduledTimestamp?: Date | undefined;
-
-  /**
-   * <p>The contactId that is <a href="https://docs.aws.amazon.com/connect/latest/adminguide/chat-persistence.html#relatedcontactid">related</a> to this contact.</p>
-   * @public
-   */
-  RelatedContactId?: string | undefined;
-
-  /**
-   * <p>Information about Connect Customer Wisdom.</p>
-   * @public
-   */
-  WisdomInfo?: WisdomInfo | undefined;
-
-  /**
-   * <p>The customer's identification number. For example, the <code>CustomerId</code> may be a customer number from
-   *    your CRM. You can create a Lambda function to pull the unique customer ID of the caller from your CRM system. If you
-   *    enable Connect Customer Voice ID capability, this attribute is populated with the <code>CustomerSpeakerId</code> of
-   *    the caller.</p>
-   * @public
-   */
-  CustomerId?: string | undefined;
-
-  /**
-   * <p>The customer or external third party participant endpoint.</p>
-   * @public
-   */
-  CustomerEndpoint?: EndpointInfo | undefined;
-
-  /**
-   * <p>The system endpoint. For <code>INBOUND</code>, this is the phone number or email address that the customer
-   *    dialed. For <code>OUTBOUND</code> and <code>EXTERNAL_OUTBOUND</code>, this is the outbound caller ID number assigned
-   *    to the outbound queue that is used to dial the customer. For callback, this shows up as Softphone for calls handled
-   *    by agents with softphone.</p>
-   * @public
-   */
-  SystemEndpoint?: EndpointInfo | undefined;
-
-  /**
-   * <p>An integer that represents the queue time adjust to be applied to the contact, in seconds (longer / larger queue
-   *    time are routed preferentially). Cannot be specified if the QueuePriority is specified. Must be statically defined
-   *    and a valid integer value.</p>
-   * @public
-   */
-  QueueTimeAdjustmentSeconds?: number | undefined;
-
-  /**
-   * <p>An integer that represents the queue priority to be applied to the contact (lower priorities are routed
-   *    preferentially). Cannot be specified if the QueueTimeAdjustmentSeconds is specified. Must be statically defined, must
-   *    be larger than zero, and a valid integer value. Default Value is 5.</p>
-   * @public
-   */
-  QueuePriority?: number | undefined;
-
-  /**
-   * <p>Tags associated with the contact. This contains both Amazon Web Services generated and user-defined tags.</p>
-   * @public
-   */
-  Tags?: Record<string, string> | undefined;
-
-  /**
-   * <p>The timestamp when customer endpoint connected to Connect Customer.</p>
-   * @public
-   */
-  ConnectedToSystemTimestamp?: Date | undefined;
-
-  /**
-   * <p>Latest routing criteria on the contact.</p>
-   * @public
-   */
-  RoutingCriteria?: RoutingCriteria | undefined;
-
-  /**
-   * <p>Information about the Customer on the contact.</p>
-   * @public
-   */
-  Customer?: Customer | undefined;
-
-  /**
-   * <p>Information associated with a campaign.</p>
-   * @public
-   */
-  Campaign?: Campaign | undefined;
-
-  /**
-   * <p>Indicates how an <a href="https://docs.aws.amazon.com/connect/latest/adminguide/how-to-create-campaigns.html">outbound campaign</a> call is actually disposed if the contact is connected to Connect Customer.</p>
-   * @public
-   */
-  AnsweringMachineDetectionStatus?: AnsweringMachineDetectionStatus | undefined;
-
-  /**
-   * <p>Information about customer’s voice activity.</p>
-   * @public
-   */
-  CustomerVoiceActivity?: CustomerVoiceActivity | undefined;
-
-  /**
-   * <p>Information about the quality of the participant's media connection.</p>
-   * @public
-   */
-  QualityMetrics?: QualityMetrics | undefined;
-
-  /**
-   * <p>Information about how agent, bot, and customer interact in a chat contact.</p>
-   * @public
-   */
-  ChatMetrics?: ChatMetrics | undefined;
-
-  /**
-   * <p>Information about the call disconnect experience.</p>
-   * @public
-   */
-  DisconnectDetails?: DisconnectDetails | undefined;
-
-  /**
-   * <p>List of additional email addresses for an email contact.</p>
-   * @public
-   */
-  AdditionalEmailRecipients?: AdditionalEmailRecipients | undefined;
-
-  /**
-   * <p>A set of system defined key-value pairs stored on individual contact segments using an attribute map. The
-   *    attributes are standard Connect Customer attributes and can be accessed in flows. Attribute keys can include only
-   *    alphanumeric, -, and _ characters. This field can be used to show channel subtype. For example,
-   *     <code>connect:Guide</code> or <code>connect:SMS</code>.</p>
-   * @public
-   */
-  SegmentAttributes?: Record<string, SegmentAttributeValue> | undefined;
-
-  /**
-   * <p>If recording was enabled, this is information about the recordings.</p>
-   * @public
-   */
-  Recordings?: RecordingInfo[] | undefined;
-
-  /**
-   * <p>The disconnect reason for the contact. For a list and description of all the possible disconnect reasons by
-   *    channel, see DisconnectReason under <a href="https://docs.aws.amazon.com/connect/latest/adminguide/ctr-data-model.html#ctr-ContactTraceRecord">ContactTraceRecord</a> in the
-   *      <i>Connect Customer Administrator Guide</i>. </p>
-   * @public
-   */
-  DisconnectReason?: string | undefined;
-
-  /**
-   * <p>Information about the contact evaluations where the key is the FormId, which is a unique identifier for the
-   *    form.</p>
-   * @public
-   */
-  ContactEvaluations?: Record<string, ContactEvaluation> | undefined;
-
-  /**
-   * <p>If this contact was created using a task template, this contains information about the task template.</p>
-   * @public
-   */
-  TaskTemplateInfo?: TaskTemplateInfoV2 | undefined;
-
-  /**
-   * <p>A map of string key/value pairs that contain user-defined attributes which are lightly typed within the contact.
-   *    This object is used only for task contacts.</p>
-   * @public
-   */
-  ContactDetails?: ContactDetails | undefined;
-
-  /**
-   * <p>Information about the outbound strategy.</p>
-   * @public
-   */
-  OutboundStrategy?: OutboundStrategy | undefined;
-
-  /**
-   * <p>The attributes of the contact.</p>
-   * @public
-   */
-  Attributes?: Record<string, string> | undefined;
-
-  /**
-   * <p> List of next contact entries for the contact. </p>
-   * @public
-   */
-  NextContacts?: NextContactEntry[] | undefined;
-
-  /**
-   * <p>Information about the global resiliency configuration for the contact, including traffic distribution details.</p>
-   * @public
-   */
-  GlobalResiliencyMetadata?: GlobalResiliencyMetadata | undefined;
-}
-
-/**
- * <p>Information of returned contact.</p>
- * @public
- */
-export interface ContactSearchSummary {
-  /**
-   * <p>The Amazon Resource Name (ARN) of the contact.</p>
-   * @public
-   */
-  Arn?: string | undefined;
-
-  /**
-   * <p>The identifier of the contact summary.</p>
-   * @public
-   */
-  Id?: string | undefined;
-
-  /**
-   * <p>If this contact is related to other contacts, this is the ID of the initial contact.</p>
-   * @public
-   */
-  InitialContactId?: string | undefined;
-
-  /**
-   * <p>If this contact is not the first contact, this is the ID of the previous contact.</p>
-   * @public
-   */
-  PreviousContactId?: string | undefined;
-
-  /**
-   * <p>Indicates how the contact was initiated.</p>
-   * @public
-   */
-  InitiationMethod?: ContactInitiationMethod | undefined;
-
-  /**
-   * <p>How the contact reached your contact center.</p>
-   * @public
-   */
-  Channel?: Channel | undefined;
-
-  /**
-   * <p>If this contact was queued, this contains information about the queue.</p>
-   * @public
-   */
-  QueueInfo?: ContactSearchSummaryQueueInfo | undefined;
-
-  /**
-   * <p>Information about the agent who accepted the contact.</p>
-   * @public
-   */
-  AgentInfo?: ContactSearchSummaryAgentInfo | undefined;
-
-  /**
-   * <p>The date and time this contact was initiated, in UTC time. For <code>INBOUND</code>, this is when the contact
-   *    arrived. For <code>OUTBOUND</code>, this is when the agent began dialing. For <code>CALLBACK</code>, this is when the
-   *    callback contact was created. For <code>TRANSFER</code> and <code>QUEUE_TRANSFER</code>, this is when the transfer
-   *    was initiated. For API, this is when the request arrived. For <code>EXTERNAL_OUTBOUND</code>, this is when the agent
-   *    started dialing the external participant. For <code>MONITOR</code>, this is when the supervisor started listening to
-   *    a contact.</p>
-   * @public
-   */
-  InitiationTimestamp?: Date | undefined;
-
-  /**
-   * <p>The timestamp when the customer endpoint disconnected from Connect Customer.</p>
-   * @public
-   */
-  DisconnectTimestamp?: Date | undefined;
-
-  /**
-   * <p>The timestamp, in Unix epoch time format, at which to start running the inbound flow.</p>
-   * @public
-   */
-  ScheduledTimestamp?: Date | undefined;
-
-  /**
-   * <p>Set of segment attributes for a contact.</p>
-   * @public
-   */
-  SegmentAttributes?: Record<string, ContactSearchSummarySegmentAttributeValue> | undefined;
-
-  /**
-   * <p>Indicates name of the contact.</p>
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * <p>Latest routing criteria on the contact.</p>
-   * @public
-   */
-  RoutingCriteria?: RoutingCriteria | undefined;
-
-  /**
-   * <p>Tags associated with the contact. This contains both Amazon Web Services generated and user-defined tags.</p>
-   * @public
-   */
-  Tags?: Record<string, string> | undefined;
-
-  /**
-   * <p>Additional routing information for contacts created in ACGR instances.</p>
-   * @public
-   */
-  GlobalResiliencyMetadata?: GlobalResiliencyMetadata | undefined;
-
-  /**
-   * <p>Information about the AI agents involved in the contact.</p>
-   * @public
-   */
-  AiAgentInfo?: ContactSearchSummaryAiAgentInfo[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeContactResponse {
-  /**
-   * <p>Information about the contact.</p>
-   * @public
-   */
-  Contact?: Contact | undefined;
-}
-
-/**
- * @public
- */
-export interface SearchContactsResponse {
-  /**
-   * <p>Information about the contacts.</p>
-   * @public
-   */
-  Contacts: ContactSearchSummary[] | undefined;
-
-  /**
-   * <p>If there are additional results, this is the token for the next set of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The total number of contacts which matched your search query.</p>
-   * @public
-   */
-  TotalCount?: number | undefined;
 }

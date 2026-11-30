@@ -51,7 +51,7 @@ export interface CreateBackupPlanCommandOutput extends CreateBackupPlanOutput, _
  *           MoveToColdStorageAfterDays: Number("long"),
  *           DeleteAfterDays: Number("long"),
  *           OptInToArchiveForSupportedResources: true || false,
- *           DeleteAfterEvent: "DELETE_AFTER_COPY",
+ *           DeleteAfterEvent: "DELETE_AFTER_COPY" || "DELETE_AFTER_NEXT_BACKUP",
  *         },
  *         RecoveryPointTags: { // Tags
  *           "<keys>": "STRING_VALUE",
@@ -62,7 +62,7 @@ export interface CreateBackupPlanCommandOutput extends CreateBackupPlanOutput, _
  *               MoveToColdStorageAfterDays: Number("long"),
  *               DeleteAfterDays: Number("long"),
  *               OptInToArchiveForSupportedResources: true || false,
- *               DeleteAfterEvent: "DELETE_AFTER_COPY",
+ *               DeleteAfterEvent: "DELETE_AFTER_COPY" || "DELETE_AFTER_NEXT_BACKUP",
  *             },
  *             DestinationBackupVaultArn: "STRING_VALUE", // required
  *           },
@@ -82,6 +82,11 @@ export interface CreateBackupPlanCommandOutput extends CreateBackupPlanOutput, _
  *             ScanMode: "FULL_SCAN" || "INCREMENTAL_SCAN",
  *           },
  *         ],
+ *         LocalBackupConfiguration: { // LocalBackupConfiguration
+ *           BackupToLocalVaultOnly: true || false,
+ *           DeleteAfterDays: Number("long"), // required
+ *           DeleteAfterNextBackup: true || false,
+ *         },
  *       },
  *     ],
  *     AdvancedBackupSettings: [ // AdvancedBackupSettings

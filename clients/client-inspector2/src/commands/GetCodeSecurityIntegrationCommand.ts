@@ -43,12 +43,25 @@ export interface GetCodeSecurityIntegrationCommandOutput extends GetCodeSecurity
  * // { // GetCodeSecurityIntegrationResponse
  * //   integrationArn: "STRING_VALUE", // required
  * //   name: "STRING_VALUE", // required
- * //   type: "GITLAB_SELF_MANAGED" || "GITHUB", // required
- * //   status: "PENDING" || "IN_PROGRESS" || "ACTIVE" || "INACTIVE" || "DISABLING", // required
+ * //   type: "GITLAB_SELF_MANAGED" || "GITHUB" || "GITHUB_ENTERPRISE_SERVER", // required
+ * //   status: "PENDING" || "IN_PROGRESS" || "ACTIVE" || "INACTIVE" || "DISABLING" || "ESTABLISHING_CONNECTION_IN_PROGRESS" || "ESTABLISHING_CONNECTION_COMPLETED" || "ESTABLISHING_CONNECTION_FAILED" || "PENDING_MANIFEST_CODE" || "DELETE_IN_PROGRESS" || "DELETE_FAILED", // required
  * //   statusReason: "STRING_VALUE", // required
  * //   createdOn: new Date("TIMESTAMP"), // required
  * //   lastUpdateOn: new Date("TIMESTAMP"), // required
  * //   authorizationUrl: "STRING_VALUE",
+ * //   vpcConfiguration: { // CodeSecurityIntegrationVpcConfiguration
+ * //     vpcId: "STRING_VALUE", // required
+ * //     vpcEndpointId: "STRING_VALUE", // required
+ * //     codeConnectionsHostArn: "STRING_VALUE",
+ * //     subnetIds: [ // SubnetIdList
+ * //       "STRING_VALUE",
+ * //     ],
+ * //     securityGroups: [ // SecurityGroupIdList
+ * //       "STRING_VALUE",
+ * //     ],
+ * //     tlsCertificate: "STRING_VALUE",
+ * //   },
+ * //   instanceUrl: "STRING_VALUE",
  * //   tags: { // TagMap
  * //     "<keys>": "STRING_VALUE",
  * //   },
@@ -63,23 +76,19 @@ export interface GetCodeSecurityIntegrationCommandOutput extends GetCodeSecurity
  * @see {@link Inspector2ClientResolvedConfig | config} for Inspector2Client's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You do not have sufficient access to perform this action.</p>
- *          <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an
- *          unsupported Amazon Web Services Region. </p>
+ *  <p>You do not have sufficient access to perform this action.</p> <p> For <code>Enable</code>, you receive this error if you attempt to use a feature in an unsupported Amazon Web Services Region. </p>
  *
  * @throws {@link InternalServerException} (server fault)
  *  <p>The request has failed due to an internal failure of the Amazon Inspector service.</p>
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The operation tried to access an invalid resource. Make sure the resource is specified
- *          correctly.</p>
+ *  <p>The operation tried to access an invalid resource. Make sure the resource is specified correctly.</p>
  *
  * @throws {@link ThrottlingException} (client fault)
  *  <p>The limit on the number of requests per second was exceeded.</p>
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>The request has failed validation due to missing required fields or having invalid
- *          inputs.</p>
+ *  <p>The request has failed validation due to missing required fields or having invalid inputs.</p>
  *
  * @throws {@link Inspector2ServiceException}
  * <p>Base exception class for all service exceptions from Inspector2 service.</p>

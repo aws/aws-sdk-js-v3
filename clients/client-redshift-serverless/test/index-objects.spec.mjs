@@ -146,6 +146,9 @@ import {
   GetWorkgroupCommand,
   GetWorkgroupRequest$,
   GetWorkgroupResponse$,
+  IdentityConfiguration$,
+  IdentityFederationMode,
+  IdentityFederationSetting$,
   InsufficientCapacityException,
   InsufficientCapacityException$,
   InternalServerException,
@@ -282,6 +285,7 @@ import {
   SnapshotCopyConfiguration$,
   SnapshotStatus,
   State,
+  SystemRolesFederationSetting$,
   TableRestoreStatus$,
   Tag$,
   TagResource$,
@@ -554,6 +558,8 @@ assert(typeof GetUsageLimitRequest$ === "object");
 assert(typeof GetUsageLimitResponse$ === "object");
 assert(typeof GetWorkgroupRequest$ === "object");
 assert(typeof GetWorkgroupResponse$ === "object");
+assert(typeof IdentityConfiguration$ === "object");
+assert(typeof IdentityFederationSetting$ === "object");
 assert(typeof ListCustomDomainAssociationsRequest$ === "object");
 assert(typeof ListCustomDomainAssociationsResponse$ === "object");
 assert(typeof ListEndpointAccessRequest$ === "object");
@@ -609,6 +615,7 @@ assert(typeof ScheduledActionResponse$ === "object");
 assert(typeof ServerlessTrack$ === "object");
 assert(typeof Snapshot$ === "object");
 assert(typeof SnapshotCopyConfiguration$ === "object");
+assert(typeof SystemRolesFederationSetting$ === "object");
 assert(typeof TableRestoreStatus$ === "object");
 assert(typeof Tag$ === "object");
 assert(typeof TagResourceRequest$ === "object");
@@ -640,6 +647,7 @@ assert(typeof VpcEndpoint$ === "object");
 assert(typeof VpcSecurityGroupMembership$ === "object");
 assert(typeof Workgroup$ === "object");
 // enums
+assert(typeof IdentityFederationMode === "object");
 assert(typeof LakehouseIdcRegistration === "object");
 assert(typeof LakehouseRegistration === "object");
 assert(typeof LogDestinationType === "object");

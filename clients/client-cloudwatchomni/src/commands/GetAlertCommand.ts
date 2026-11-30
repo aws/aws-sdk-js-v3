@@ -70,6 +70,29 @@ export interface GetAlertCommandOutput extends GetAlertOutput, __MetadataBearer 
  * //           treatAs: "OK" || "WARNING" || "CRITICAL" || "NODATA", // required
  * //         },
  * //       },
+ * //       sloRule: { // SloRule
+ * //         sloId: "STRING_VALUE",
+ * //         condition: { // SloAlertCondition Union: only one key present
+ * //           burnRate: { // SloBurnRateCondition
+ * //             windowMinutes: Number("int"), // required
+ * //             shortWindowMinutes: Number("int"),
+ * //             warningThreshold: Number("double"),
+ * //             criticalThreshold: Number("double"),
+ * //           },
+ * //           errorBudget: { // SloErrorBudgetCondition
+ * //             warningThreshold: Number("double"),
+ * //             criticalThreshold: Number("double"),
+ * //           },
+ * //         },
+ * //         evaluation: {
+ * //           intervalSeconds: Number("int"), // required
+ * //           pendingDurationSeconds: Number("int"),
+ * //           recoveryDurationSeconds: Number("int"),
+ * //         },
+ * //         noData: {
+ * //           treatAs: "OK" || "WARNING" || "CRITICAL" || "NODATA", // required
+ * //         },
+ * //       },
  * //     },
  * //     notificationStatus: "ENABLED" || "DISABLED",
  * //     state: { // AlertStateInfo
@@ -91,7 +114,7 @@ export interface GetAlertCommandOutput extends GetAlertOutput, __MetadataBearer 
  * //           ],
  * //         },
  * //         target: { // NotificationTarget
- * //           type: "sns" || "slack" || "pagerduty", // required
+ * //           type: "sns" || "slack" || "pagerduty" || "investigation", // required
  * //           arn: "STRING_VALUE", // required
  * //           metadata: { // NotificationTargetMetadata
  * //             "<keys>": "STRING_VALUE",

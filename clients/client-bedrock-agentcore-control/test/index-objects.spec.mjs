@@ -9,15 +9,26 @@ import {
   AddDatasetExamplesRequest$,
   AddDatasetExamplesResponse$,
   AgentCardDefinition$,
+  AgentInsightStoreEnablementStatus,
+  AgentInsightStoreEncryptionConfiguration$,
+  AgentInsightStoreEncryptionMode,
+  AgentInsightStoreStatus,
+  AgentInsightStoreSummary$,
   AgentManagedRuntimeType,
   AgentRuntime$,
+  AgentRuntimeArchitecture,
   AgentRuntimeArtifact$,
   AgentRuntimeEndpoint$,
   AgentRuntimeEndpointStatus,
   AgentRuntimeStatus,
   AgentRuntimeVersionSummary$,
   AgentSkillsDescriptor$,
+  AllowedPort$,
   AllowedWorkloadConfiguration$,
+  AmazonPayConfigurationInput$,
+  AmazonPayConfigurationOutput$,
+  AmazonPayEnvironmentType,
+  AmazonPayRegionType,
   ApiGatewayTargetConfiguration$,
   ApiGatewayToolConfiguration$,
   ApiGatewayToolFilter$,
@@ -32,6 +43,7 @@ import {
   AuthorizerConfiguration$,
   AuthorizerType,
   AuthorizingClaimMatchValueType$,
+  AwsBillingConnectorConfiguration$,
   BatchPutGatewayRateLimits$,
   BatchPutGatewayRateLimitsCommand,
   BatchPutGatewayRateLimitsRequest$,
@@ -51,6 +63,7 @@ import {
   BrowserSigningConfigOutput$,
   BrowserStatus,
   BrowserSummary$,
+  BuildLifecycleHooks$,
   CapacityProviderConfiguration$,
   CapacityProviderStatus,
   CapacityProviderStatusCode,
@@ -111,6 +124,8 @@ import {
   ContentConfiguration$,
   ContentLevel,
   ContentType,
+  CpuConfiguration$,
+  CpuOptions$,
   CreateAgentRuntime$,
   CreateAgentRuntimeCommand,
   CreateAgentRuntimeEndpoint$,
@@ -380,6 +395,7 @@ import {
   Descriptors$,
   DescriptorType,
   DimensionRatingScale$,
+  DomainOverride$,
   DraftStatus,
   EbsVolumeConfiguration$,
   EbsVolumeType,
@@ -410,6 +426,10 @@ import {
   EvaluatorStatus,
   EvaluatorSummary$,
   EvaluatorType,
+  ExampleCountByField$,
+  ExampleCountByFieldCondition$,
+  ExampleField,
+  ExampleFieldCondition$,
   ExceptionLevel,
   ExtractionConfig$,
   ExtractionConfiguration$,
@@ -439,6 +459,10 @@ import {
   GatewayStatus,
   GatewaySummary$,
   GatewayTarget$,
+  GetAgentInsightStore$,
+  GetAgentInsightStoreCommand,
+  GetAgentInsightStoreRequest$,
+  GetAgentInsightStoreResponse$,
   GetAgentRuntime$,
   GetAgentRuntimeCommand,
   GetAgentRuntimeEndpoint$,
@@ -620,6 +644,7 @@ import {
   HarnessOpenAiApiFormat,
   HarnessOpenAiModelConfig$,
   HarnessRemoteMcpConfig$,
+  HarnessRemoteMcpOutboundAuth$,
   HarnessSkill$,
   HarnessSkillAwsSkillsSource$,
   HarnessSkillGitAuth$,
@@ -641,6 +666,7 @@ import {
   HttpApiSchemaConfiguration$,
   HttpConnectorSource$,
   HttpConnectorTargetConfiguration$,
+  HttpPostLifecycleHookAction$,
   HttpTargetConfiguration$,
   IamCredentialProvider$,
   IamPrincipal$,
@@ -679,9 +705,16 @@ import {
   LaunchTemplateSource$,
   LicenseSpecification$,
   LifecycleConfiguration$,
+  LifecycleHook$,
+  LifecycleHookAction$,
   LimitEntry$,
   LinkedinOauth2ProviderConfigInput$,
   LinkedinOauth2ProviderConfigOutput$,
+  LinuxOperatingSystemConfiguration$,
+  ListAgentInsightStores$,
+  ListAgentInsightStoresCommand,
+  ListAgentInsightStoresRequest$,
+  ListAgentInsightStoresResponse$,
   ListAgentRuntimeEndpoints$,
   ListAgentRuntimeEndpointsCommand,
   ListAgentRuntimeEndpointsRequest$,
@@ -732,14 +765,17 @@ import {
   ListConsentPortalsResponse$,
   ListDatasetExamples$,
   ListDatasetExamplesCommand,
+  ListDatasetExamplesFilter$,
   ListDatasetExamplesRequest$,
   ListDatasetExamplesResponse$,
   ListDatasets$,
   ListDatasetsCommand,
+  ListDatasetsFilter$,
   ListDatasetsRequest$,
   ListDatasetsResponse$,
   ListDatasetVersions$,
   ListDatasetVersionsCommand,
+  ListDatasetVersionsFilter$,
   ListDatasetVersionsRequest$,
   ListDatasetVersionsResponse$,
   ListEvaluators$,
@@ -888,6 +924,7 @@ import {
   Monitoring,
   NamespaceKeyEntry$,
   NamespaceKeyValidation$,
+  NestedVirtualization,
   NetworkConfiguration$,
   NetworkMode,
   NumberValidation$,
@@ -900,6 +937,8 @@ import {
   Oauth2ProviderConfigOutput$,
   OAuthCredentialProvider$,
   OAuthGrantType,
+  OnBehalfOfAuthenticationConfig$,
+  OnBehalfOfClientAuthenticationMethod,
   OnBehalfOfTokenExchangeConfigType$,
   OnBehalfOfTokenExchangeGrantTypeType,
   OnlineEvaluationConfigStatus,
@@ -907,8 +946,10 @@ import {
   OnlineEvaluationExecutionStatus,
   OpenResponsesEvaluatorModelConfig$,
   OperatingSystem,
+  OperatingSystemConfiguration$,
   OutputConfig$,
   OverrideType,
+  paginateListAgentInsightStores,
   paginateListAgentRuntimeEndpoints,
   paginateListAgentRuntimes,
   paginateListAgentRuntimeVersions,
@@ -962,6 +1003,9 @@ import {
   PaymentProviderConfigurationInput$,
   PaymentProviderConfigurationOutput$,
   PaymentsAuthorizerType,
+  PayPalConfigurationInput$,
+  PayPalConfigurationOutput$,
+  PayPalEnvironmentType,
   Period,
   PermissionsConfiguration$,
   Policy$,
@@ -978,11 +1022,13 @@ import {
   PolicyStatus,
   PolicySummary$,
   PolicyValidationMode,
+  PortRange$,
   PrincipalMatchOperator,
   PrivateEndpoint$,
   PrivateEndpointOverride$,
   PrivateKeyJwtConfig$,
   PrivateKeySource$,
+  PrivilegeMode,
   ProtocolConfiguration$,
   Provider,
   ProviderPrefix$,
@@ -1009,13 +1055,20 @@ import {
   RegistryStatus,
   RegistrySummary$,
   RequestHeaderConfiguration$,
+  ResetTokenVaultKeyMaterial$,
+  ResetTokenVaultKeyMaterialCommand,
+  ResetTokenVaultKeyMaterialRequest$,
+  ResetTokenVaultKeyMaterialResponse$,
   Resource$,
+  ResourceConfiguration$,
   ResourceLimitExceededException,
   ResourceLimitExceededException$,
   ResourceLocation$,
   ResourceNotFoundException,
   ResourceNotFoundException$,
   ResourceType,
+  ResponseInterceptionMode,
+  ResponseStreamingConfiguration$,
   RestApiMethod,
   ResultDestination,
   RetryableConflictException,
@@ -1027,8 +1080,10 @@ import {
   RotatePaymentConnectorCredentialsResponse$,
   RouteToTargetAction$,
   Rule$,
+  RuntimeHooksConfiguration$,
   RuntimeMetadataConfiguration$,
   RuntimeTargetConfiguration$,
+  S3BucketMountConfiguration$,
   S3CertificateConfiguration$,
   S3Configuration$,
   S3FilesAccessPointConfiguration$,
@@ -1088,6 +1143,8 @@ import {
   StreamingConfiguration$,
   StringListValidation$,
   StringValidation$,
+  StripeConfigurationInput$,
+  StripeConfigurationOutput$,
   StripePrivyConfigurationInput$,
   StripePrivyConfigurationOutput$,
   SubmitRegistryRecordForApproval$,
@@ -1139,6 +1196,10 @@ import {
   UntagResourceCommand,
   UntagResourceRequest$,
   UntagResourceResponse$,
+  UpdateAgentInsightStore$,
+  UpdateAgentInsightStoreCommand,
+  UpdateAgentInsightStoreRequest$,
+  UpdateAgentInsightStoreResponse$,
   UpdateAgentRuntime$,
   UpdateAgentRuntimeCommand,
   UpdateAgentRuntimeEndpoint$,
@@ -1429,6 +1490,8 @@ assert(typeof DeleteResourcePolicyCommand === "function");
 assert(typeof DeleteResourcePolicy$ === "object");
 assert(typeof DeleteWorkloadIdentityCommand === "function");
 assert(typeof DeleteWorkloadIdentity$ === "object");
+assert(typeof GetAgentInsightStoreCommand === "function");
+assert(typeof GetAgentInsightStore$ === "object");
 assert(typeof GetAgentRuntimeCommand === "function");
 assert(typeof GetAgentRuntime$ === "object");
 assert(typeof GetAgentRuntimeEndpointCommand === "function");
@@ -1499,6 +1562,8 @@ assert(typeof GetTokenVaultCommand === "function");
 assert(typeof GetTokenVault$ === "object");
 assert(typeof GetWorkloadIdentityCommand === "function");
 assert(typeof GetWorkloadIdentity$ === "object");
+assert(typeof ListAgentInsightStoresCommand === "function");
+assert(typeof ListAgentInsightStores$ === "object");
 assert(typeof ListAgentRuntimeEndpointsCommand === "function");
 assert(typeof ListAgentRuntimeEndpoints$ === "object");
 assert(typeof ListAgentRuntimesCommand === "function");
@@ -1581,6 +1646,8 @@ assert(typeof ListWorkloadIdentitiesCommand === "function");
 assert(typeof ListWorkloadIdentities$ === "object");
 assert(typeof PutResourcePolicyCommand === "function");
 assert(typeof PutResourcePolicy$ === "object");
+assert(typeof ResetTokenVaultKeyMaterialCommand === "function");
+assert(typeof ResetTokenVaultKeyMaterial$ === "object");
 assert(typeof RotatePaymentConnectorCredentialsCommand === "function");
 assert(typeof RotatePaymentConnectorCredentials$ === "object");
 assert(typeof SetTokenVaultCMKCommand === "function");
@@ -1595,6 +1662,8 @@ assert(typeof TagResourceCommand === "function");
 assert(typeof TagResource$ === "object");
 assert(typeof UntagResourceCommand === "function");
 assert(typeof UntagResource$ === "object");
+assert(typeof UpdateAgentInsightStoreCommand === "function");
+assert(typeof UpdateAgentInsightStore$ === "object");
 assert(typeof UpdateAgentRuntimeCommand === "function");
 assert(typeof UpdateAgentRuntime$ === "object");
 assert(typeof UpdateAgentRuntimeEndpointCommand === "function");
@@ -1655,12 +1724,17 @@ assert(typeof Action$ === "object");
 assert(typeof AddDatasetExamplesRequest$ === "object");
 assert(typeof AddDatasetExamplesResponse$ === "object");
 assert(typeof AgentCardDefinition$ === "object");
+assert(typeof AgentInsightStoreEncryptionConfiguration$ === "object");
+assert(typeof AgentInsightStoreSummary$ === "object");
 assert(typeof AgentRuntime$ === "object");
 assert(typeof AgentRuntimeArtifact$ === "object");
 assert(typeof AgentRuntimeEndpoint$ === "object");
 assert(typeof AgentRuntimeVersionSummary$ === "object");
 assert(typeof AgentSkillsDescriptor$ === "object");
+assert(typeof AllowedPort$ === "object");
 assert(typeof AllowedWorkloadConfiguration$ === "object");
+assert(typeof AmazonPayConfigurationInput$ === "object");
+assert(typeof AmazonPayConfigurationOutput$ === "object");
 assert(typeof ApiGatewayTargetConfiguration$ === "object");
 assert(typeof ApiGatewayToolConfiguration$ === "object");
 assert(typeof ApiGatewayToolFilter$ === "object");
@@ -1673,6 +1747,7 @@ assert(typeof AtlassianOauth2ProviderConfigOutput$ === "object");
 assert(typeof AuthorizationData$ === "object");
 assert(typeof AuthorizerConfiguration$ === "object");
 assert(typeof AuthorizingClaimMatchValueType$ === "object");
+assert(typeof AwsBillingConnectorConfiguration$ === "object");
 assert(typeof BatchPutGatewayRateLimitsRequest$ === "object");
 assert(typeof BatchPutGatewayRateLimitsResponse$ === "object");
 assert(typeof BatchPutLimitEntry$ === "object");
@@ -1683,6 +1758,7 @@ assert(typeof BrowserProfileSummary$ === "object");
 assert(typeof BrowserSigningConfigInput$ === "object");
 assert(typeof BrowserSigningConfigOutput$ === "object");
 assert(typeof BrowserSummary$ === "object");
+assert(typeof BuildLifecycleHooks$ === "object");
 assert(typeof CapacityProviderConfiguration$ === "object");
 assert(typeof CapacityProviderSummary$ === "object");
 assert(typeof CapacityProviderVolumeConfiguration$ === "object");
@@ -1724,6 +1800,8 @@ assert(typeof ConsolidationConfiguration$ === "object");
 assert(typeof ContainerConfiguration$ === "object");
 assert(typeof Content$ === "object");
 assert(typeof ContentConfiguration$ === "object");
+assert(typeof CpuConfiguration$ === "object");
+assert(typeof CpuOptions$ === "object");
 assert(typeof CreateAgentRuntimeEndpointRequest$ === "object");
 assert(typeof CreateAgentRuntimeEndpointResponse$ === "object");
 assert(typeof CreateAgentRuntimeRequest$ === "object");
@@ -1868,6 +1946,7 @@ assert(typeof DeleteWorkloadIdentityResponse$ === "object");
 assert(typeof DerivedEvaluatorConfig$ === "object");
 assert(typeof Descriptors$ === "object");
 assert(typeof DimensionRatingScale$ === "object");
+assert(typeof DomainOverride$ === "object");
 assert(typeof EbsVolumeConfiguration$ === "object");
 assert(typeof Ec2Configuration$ === "object");
 assert(typeof EfsAccessPointConfiguration$ === "object");
@@ -1889,6 +1968,9 @@ assert(typeof EvaluatorConfig$ === "object");
 assert(typeof EvaluatorModelConfig$ === "object");
 assert(typeof EvaluatorReference$ === "object");
 assert(typeof EvaluatorSummary$ === "object");
+assert(typeof ExampleCountByField$ === "object");
+assert(typeof ExampleCountByFieldCondition$ === "object");
+assert(typeof ExampleFieldCondition$ === "object");
 assert(typeof ExtractionConfig$ === "object");
 assert(typeof ExtractionConfiguration$ === "object");
 assert(typeof Fallback$ === "object");
@@ -1907,6 +1989,8 @@ assert(typeof GatewayRateLimitDetail$ === "object");
 assert(typeof GatewayRuleDetail$ === "object");
 assert(typeof GatewaySummary$ === "object");
 assert(typeof GatewayTarget$ === "object");
+assert(typeof GetAgentInsightStoreRequest$ === "object");
+assert(typeof GetAgentInsightStoreResponse$ === "object");
 assert(typeof GetAgentRuntimeEndpointRequest$ === "object");
 assert(typeof GetAgentRuntimeEndpointResponse$ === "object");
 assert(typeof GetAgentRuntimeRequest$ === "object");
@@ -2013,6 +2097,7 @@ assert(typeof HarnessMemoryConfiguration$ === "object");
 assert(typeof HarnessModelConfiguration$ === "object");
 assert(typeof HarnessOpenAiModelConfig$ === "object");
 assert(typeof HarnessRemoteMcpConfig$ === "object");
+assert(typeof HarnessRemoteMcpOutboundAuth$ === "object");
 assert(typeof HarnessSkill$ === "object");
 assert(typeof HarnessSkillAwsSkillsSource$ === "object");
 assert(typeof HarnessSkillGitAuth$ === "object");
@@ -2031,6 +2116,7 @@ assert(typeof HostingEnvironment$ === "object");
 assert(typeof HttpApiSchemaConfiguration$ === "object");
 assert(typeof HttpConnectorSource$ === "object");
 assert(typeof HttpConnectorTargetConfiguration$ === "object");
+assert(typeof HttpPostLifecycleHookAction$ === "object");
 assert(typeof HttpTargetConfiguration$ === "object");
 assert(typeof IamCredentialProvider$ === "object");
 assert(typeof IamPrincipal$ === "object");
@@ -2063,9 +2149,14 @@ assert(typeof LaunchParameters$ === "object");
 assert(typeof LaunchTemplateSource$ === "object");
 assert(typeof LicenseSpecification$ === "object");
 assert(typeof LifecycleConfiguration$ === "object");
+assert(typeof LifecycleHook$ === "object");
+assert(typeof LifecycleHookAction$ === "object");
 assert(typeof LimitEntry$ === "object");
 assert(typeof LinkedinOauth2ProviderConfigInput$ === "object");
 assert(typeof LinkedinOauth2ProviderConfigOutput$ === "object");
+assert(typeof LinuxOperatingSystemConfiguration$ === "object");
+assert(typeof ListAgentInsightStoresRequest$ === "object");
+assert(typeof ListAgentInsightStoresResponse$ === "object");
 assert(typeof ListAgentRuntimeEndpointsRequest$ === "object");
 assert(typeof ListAgentRuntimeEndpointsResponse$ === "object");
 assert(typeof ListAgentRuntimesRequest$ === "object");
@@ -2090,10 +2181,13 @@ assert(typeof ListConfigurationBundleVersionsRequest$ === "object");
 assert(typeof ListConfigurationBundleVersionsResponse$ === "object");
 assert(typeof ListConsentPortalsRequest$ === "object");
 assert(typeof ListConsentPortalsResponse$ === "object");
+assert(typeof ListDatasetExamplesFilter$ === "object");
 assert(typeof ListDatasetExamplesRequest$ === "object");
 assert(typeof ListDatasetExamplesResponse$ === "object");
+assert(typeof ListDatasetsFilter$ === "object");
 assert(typeof ListDatasetsRequest$ === "object");
 assert(typeof ListDatasetsResponse$ === "object");
+assert(typeof ListDatasetVersionsFilter$ === "object");
 assert(typeof ListDatasetVersionsRequest$ === "object");
 assert(typeof ListDatasetVersionsResponse$ === "object");
 assert(typeof ListEvaluatorsRequest$ === "object");
@@ -2194,9 +2288,11 @@ assert(typeof Oauth2Discovery$ === "object");
 assert(typeof Oauth2ProviderConfigInput$ === "object");
 assert(typeof Oauth2ProviderConfigOutput$ === "object");
 assert(typeof OAuthCredentialProvider$ === "object");
+assert(typeof OnBehalfOfAuthenticationConfig$ === "object");
 assert(typeof OnBehalfOfTokenExchangeConfigType$ === "object");
 assert(typeof OnlineEvaluationConfigSummary$ === "object");
 assert(typeof OpenResponsesEvaluatorModelConfig$ === "object");
+assert(typeof OperatingSystemConfiguration$ === "object");
 assert(typeof OutputConfig$ === "object");
 assert(typeof PassthroughTargetConfiguration$ === "object");
 assert(typeof PaymentConnectorSummary$ === "object");
@@ -2205,6 +2301,8 @@ assert(typeof PaymentCredentialProviderItem$ === "object");
 assert(typeof PaymentManagerSummary$ === "object");
 assert(typeof PaymentProviderConfigurationInput$ === "object");
 assert(typeof PaymentProviderConfigurationOutput$ === "object");
+assert(typeof PayPalConfigurationInput$ === "object");
+assert(typeof PayPalConfigurationOutput$ === "object");
 assert(typeof PermissionsConfiguration$ === "object");
 assert(typeof Policy$ === "object");
 assert(typeof PolicyDefinition$ === "object");
@@ -2216,6 +2314,7 @@ assert(typeof PolicyGenerationDetails$ === "object");
 assert(typeof PolicyGenerationSummary$ === "object");
 assert(typeof PolicyStatement$ === "object");
 assert(typeof PolicySummary$ === "object");
+assert(typeof PortRange$ === "object");
 assert(typeof PrivateEndpoint$ === "object");
 assert(typeof PrivateEndpointOverride$ === "object");
 assert(typeof PrivateKeyJwtConfig$ === "object");
@@ -2237,15 +2336,21 @@ assert(typeof RegistryRecordOAuthCredentialProvider$ === "object");
 assert(typeof RegistryRecordSummary$ === "object");
 assert(typeof RegistrySummary$ === "object");
 assert(typeof RequestHeaderConfiguration$ === "object");
+assert(typeof ResetTokenVaultKeyMaterialRequest$ === "object");
+assert(typeof ResetTokenVaultKeyMaterialResponse$ === "object");
 assert(typeof Resource$ === "object");
+assert(typeof ResourceConfiguration$ === "object");
 assert(typeof ResourceLocation$ === "object");
+assert(typeof ResponseStreamingConfiguration$ === "object");
 assert(typeof RootVolumeConfiguration$ === "object");
 assert(typeof RotatePaymentConnectorCredentialsRequest$ === "object");
 assert(typeof RotatePaymentConnectorCredentialsResponse$ === "object");
 assert(typeof RouteToTargetAction$ === "object");
 assert(typeof Rule$ === "object");
+assert(typeof RuntimeHooksConfiguration$ === "object");
 assert(typeof RuntimeMetadataConfiguration$ === "object");
 assert(typeof RuntimeTargetConfiguration$ === "object");
+assert(typeof S3BucketMountConfiguration$ === "object");
 assert(typeof S3CertificateConfiguration$ === "object");
 assert(typeof S3Configuration$ === "object");
 assert(typeof S3FilesAccessPointConfiguration$ === "object");
@@ -2290,6 +2395,8 @@ assert(typeof StreamDeliveryResources$ === "object");
 assert(typeof StreamingConfiguration$ === "object");
 assert(typeof StringListValidation$ === "object");
 assert(typeof StringValidation$ === "object");
+assert(typeof StripeConfigurationInput$ === "object");
+assert(typeof StripeConfigurationOutput$ === "object");
 assert(typeof StripePrivyConfigurationInput$ === "object");
 assert(typeof StripePrivyConfigurationOutput$ === "object");
 assert(typeof SubmitRegistryRecordForApprovalRequest$ === "object");
@@ -2321,6 +2428,8 @@ assert(typeof TriggerCondition$ === "object");
 assert(typeof TriggerConditionInput$ === "object");
 assert(typeof UntagResourceRequest$ === "object");
 assert(typeof UntagResourceResponse$ === "object");
+assert(typeof UpdateAgentInsightStoreRequest$ === "object");
+assert(typeof UpdateAgentInsightStoreResponse$ === "object");
 assert(typeof UpdateAgentRuntimeEndpointRequest$ === "object");
 assert(typeof UpdateAgentRuntimeEndpointResponse$ === "object");
 assert(typeof UpdateAgentRuntimeRequest$ === "object");
@@ -2415,9 +2524,15 @@ assert(typeof WorkloadIdentityDetails$ === "object");
 assert(typeof WorkloadIdentityType$ === "object");
 // enums
 assert(typeof ActorTokenContentType === "object");
+assert(typeof AgentInsightStoreEnablementStatus === "object");
+assert(typeof AgentInsightStoreEncryptionMode === "object");
+assert(typeof AgentInsightStoreStatus === "object");
 assert(typeof AgentManagedRuntimeType === "object");
+assert(typeof AgentRuntimeArchitecture === "object");
 assert(typeof AgentRuntimeEndpointStatus === "object");
 assert(typeof AgentRuntimeStatus === "object");
+assert(typeof AmazonPayEnvironmentType === "object");
+assert(typeof AmazonPayRegionType === "object");
 assert(typeof ApiKeyCredentialLocation === "object");
 assert(typeof AuthorizerType === "object");
 assert(typeof BrowserEnterprisePolicyType === "object");
@@ -2451,6 +2566,7 @@ assert(typeof EnforcementMode === "object");
 assert(typeof EvaluatorLevel === "object");
 assert(typeof EvaluatorStatus === "object");
 assert(typeof EvaluatorType === "object");
+assert(typeof ExampleField === "object");
 assert(typeof ExceptionLevel === "object");
 assert(typeof ExtractionType === "object");
 assert(typeof FallbackError === "object");
@@ -2482,8 +2598,10 @@ assert(typeof MemoryStrategyType === "object");
 assert(typeof MemoryView === "object");
 assert(typeof MetadataValueType === "object");
 assert(typeof Monitoring === "object");
+assert(typeof NestedVirtualization === "object");
 assert(typeof NetworkMode === "object");
 assert(typeof OAuthGrantType === "object");
+assert(typeof OnBehalfOfClientAuthenticationMethod === "object");
 assert(typeof OnBehalfOfTokenExchangeGrantTypeType === "object");
 assert(typeof OnlineEvaluationConfigStatus === "object");
 assert(typeof OnlineEvaluationExecutionStatus === "object");
@@ -2496,12 +2614,14 @@ assert(typeof PaymentConnectorType === "object");
 assert(typeof PaymentCredentialProviderVendorType === "object");
 assert(typeof PaymentManagerStatus === "object");
 assert(typeof PaymentsAuthorizerType === "object");
+assert(typeof PayPalEnvironmentType === "object");
 assert(typeof Period === "object");
 assert(typeof PolicyEngineStatus === "object");
 assert(typeof PolicyGenerationStatus === "object");
 assert(typeof PolicyStatus === "object");
 assert(typeof PolicyValidationMode === "object");
 assert(typeof PrincipalMatchOperator === "object");
+assert(typeof PrivilegeMode === "object");
 assert(typeof Provider === "object");
 assert(typeof RecordExpiryAction === "object");
 assert(typeof RegistryAuthorizerType === "object");
@@ -2510,6 +2630,7 @@ assert(typeof RegistryRecordOAuthGrantType === "object");
 assert(typeof RegistryRecordStatus === "object");
 assert(typeof RegistryStatus === "object");
 assert(typeof ResourceType === "object");
+assert(typeof ResponseInterceptionMode === "object");
 assert(typeof RestApiMethod === "object");
 assert(typeof ResultDestination === "object");
 assert(typeof SchemaType === "object");
@@ -2573,6 +2694,7 @@ assert(typeof waitUntilPolicyEngineActive === "function");
 assert(typeof waitUntilPolicyEngineDeleted === "function");
 assert(typeof waitUntilPolicyGenerationCompleted === "function");
 // paginators
+assert(typeof paginateListAgentInsightStores === "function");
 assert(typeof paginateListAgentRuntimeEndpoints === "function");
 assert(typeof paginateListAgentRuntimeVersions === "function");
 assert(typeof paginateListAgentRuntimeVersionsByCapacityProvider === "function");

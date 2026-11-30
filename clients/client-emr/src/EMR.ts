@@ -150,6 +150,11 @@ import {
   GetStudioSessionMappingCommand,
 } from "./commands/GetStudioSessionMappingCommand";
 import {
+  type GetSystemTablesConfigurationCommandInput,
+  type GetSystemTablesConfigurationCommandOutput,
+  GetSystemTablesConfigurationCommand,
+} from "./commands/GetSystemTablesConfigurationCommand";
+import {
   type ListBootstrapActionsCommandInput,
   type ListBootstrapActionsCommandOutput,
   ListBootstrapActionsCommand,
@@ -245,6 +250,11 @@ import {
   type PutManagedScalingPolicyCommandOutput,
   PutManagedScalingPolicyCommand,
 } from "./commands/PutManagedScalingPolicyCommand";
+import {
+  type PutSystemTablesConfigurationCommandInput,
+  type PutSystemTablesConfigurationCommandOutput,
+  PutSystemTablesConfigurationCommand,
+} from "./commands/PutSystemTablesConfigurationCommand";
 import {
   type RemoveAutoScalingPolicyCommandInput,
   type RemoveAutoScalingPolicyCommandOutput,
@@ -374,6 +384,7 @@ const commands = {
   GetSessionCommand,
   GetSessionEndpointCommand,
   GetStudioSessionMappingCommand,
+  GetSystemTablesConfigurationCommand,
   ListBootstrapActionsCommand,
   ListClustersCommand,
   ListInstanceFleetsCommand,
@@ -394,6 +405,7 @@ const commands = {
   PutAutoTerminationPolicyCommand,
   PutBlockPublicAccessConfigurationCommand,
   PutManagedScalingPolicyCommand,
+  PutSystemTablesConfigurationCommand,
   RemoveAutoScalingPolicyCommand,
   RemoveAutoTerminationPolicyCommand,
   RemoveManagedScalingPolicyCommand,
@@ -937,6 +949,24 @@ export interface EMR {
   ): void;
 
   /**
+   * @see {@link GetSystemTablesConfigurationCommand}
+   */
+  getSystemTablesConfiguration(): Promise<GetSystemTablesConfigurationCommandOutput>;
+  getSystemTablesConfiguration(
+    args: GetSystemTablesConfigurationCommandInput,
+    options?: EMRRequestOptions
+  ): Promise<GetSystemTablesConfigurationCommandOutput>;
+  getSystemTablesConfiguration(
+    args: GetSystemTablesConfigurationCommandInput,
+    cb: (err: any, data?: GetSystemTablesConfigurationCommandOutput) => void
+  ): void;
+  getSystemTablesConfiguration(
+    args: GetSystemTablesConfigurationCommandInput,
+    options: EMRRequestOptions,
+    cb: (err: any, data?: GetSystemTablesConfigurationCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListBootstrapActionsCommand}
    */
   listBootstrapActions(
@@ -1281,6 +1311,23 @@ export interface EMR {
     args: PutManagedScalingPolicyCommandInput,
     options: EMRRequestOptions,
     cb: (err: any, data?: PutManagedScalingPolicyCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link PutSystemTablesConfigurationCommand}
+   */
+  putSystemTablesConfiguration(
+    args: PutSystemTablesConfigurationCommandInput,
+    options?: EMRRequestOptions
+  ): Promise<PutSystemTablesConfigurationCommandOutput>;
+  putSystemTablesConfiguration(
+    args: PutSystemTablesConfigurationCommandInput,
+    cb: (err: any, data?: PutSystemTablesConfigurationCommandOutput) => void
+  ): void;
+  putSystemTablesConfiguration(
+    args: PutSystemTablesConfigurationCommandInput,
+    options: EMRRequestOptions,
+    cb: (err: any, data?: PutSystemTablesConfigurationCommandOutput) => void
   ): void;
 
   /**

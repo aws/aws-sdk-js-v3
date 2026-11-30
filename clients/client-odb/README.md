@@ -195,6 +195,13 @@ AssociateIamRoleToResource
 </details>
 <details>
 <summary>
+AssociateVirtualMachinesToCloudVmCluster
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/odb/command/AssociateVirtualMachinesToCloudVmClusterCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-odb/Interface/AssociateVirtualMachinesToCloudVmClusterCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-odb/Interface/AssociateVirtualMachinesToCloudVmClusterCommandOutput/)
+</details>
+<details>
+<summary>
 AssociateVirtualMachinesToExadbVmCluster
 </summary>
 
@@ -342,6 +349,13 @@ DisassociateIamRoleFromResource
 </details>
 <details>
 <summary>
+DisassociateVirtualMachinesFromCloudVmCluster
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/odb/command/DisassociateVirtualMachinesFromCloudVmClusterCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-odb/Interface/DisassociateVirtualMachinesFromCloudVmClusterCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-odb/Interface/DisassociateVirtualMachinesFromCloudVmClusterCommandOutput/)
+</details>
+<details>
+<summary>
 DisassociateVirtualMachinesFromExadbVmCluster
 </summary>
 
@@ -486,6 +500,13 @@ ListAutonomousDatabasePeers
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/odb/command/ListAutonomousDatabasePeersCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-odb/Interface/ListAutonomousDatabasePeersCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-odb/Interface/ListAutonomousDatabasePeersCommandOutput/)
+</details>
+<details>
+<summary>
+ListAutonomousDatabaseRefreshableClones
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/odb/command/ListAutonomousDatabaseRefreshableClonesCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-odb/Interface/ListAutonomousDatabaseRefreshableClonesCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-odb/Interface/ListAutonomousDatabaseRefreshableClonesCommandOutput/)
 </details>
 <details>
 <summary>
@@ -650,6 +671,13 @@ StartAutonomousDatabase
 </details>
 <details>
 <summary>
+StartAutonomousDatabaseRefresh
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/odb/command/StartAutonomousDatabaseRefreshCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-odb/Interface/StartAutonomousDatabaseRefreshCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-odb/Interface/StartAutonomousDatabaseRefreshCommandOutput/)
+</details>
+<details>
+<summary>
 StartDbNode
 </summary>
 
@@ -706,10 +734,31 @@ UpdateAutonomousDatabaseBackup
 </details>
 <details>
 <summary>
+UpdateCloudAutonomousVmCluster
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/odb/command/UpdateCloudAutonomousVmClusterCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-odb/Interface/UpdateCloudAutonomousVmClusterCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-odb/Interface/UpdateCloudAutonomousVmClusterCommandOutput/)
+</details>
+<details>
+<summary>
 UpdateCloudExadataInfrastructure
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/odb/command/UpdateCloudExadataInfrastructureCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-odb/Interface/UpdateCloudExadataInfrastructureCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-odb/Interface/UpdateCloudExadataInfrastructureCommandOutput/)
+</details>
+<details>
+<summary>
+UpdateCloudExadataInfrastructureStorageCapacity
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/odb/command/UpdateCloudExadataInfrastructureStorageCapacityCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-odb/Interface/UpdateCloudExadataInfrastructureStorageCapacityCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-odb/Interface/UpdateCloudExadataInfrastructureStorageCapacityCommandOutput/)
+</details>
+<details>
+<summary>
+UpdateCloudVmCluster
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/odb/command/UpdateCloudVmClusterCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-odb/Interface/UpdateCloudVmClusterCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-odb/Interface/UpdateCloudVmClusterCommandOutput/)
 </details>
 <details>
 <summary>

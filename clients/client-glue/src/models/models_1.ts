@@ -5,6 +5,7 @@ import type {
   AllowFullTableExternalDataAccessEnum,
   AuthenticationType,
   BlueprintRunState,
+  CatalogDiscoveryMode,
   CloudWatchEncryptionMode,
   ColumnStatisticsState,
   ColumnStatisticsType,
@@ -19,12 +20,17 @@ import type {
   DataFormat,
   DataOperation,
   DataQualityEncryptionMode,
+  DataQualityEvaluationConfigLevel,
+  DataQualityEvaluationConfigManagedRuleset,
+  DataQualityEvaluationConfigTrigger,
+  DataQualityEvaluationRunMode,
+  DQCompositeRuleEvaluationMethod,
   ExecutionStatus,
   FieldDataType,
   FieldFilterOperator,
   FilterMode,
   FunctionType,
-  GlueResourceType,
+  GovernanceMode,
   HTTPMethod,
   IcebergNullOrder,
   IcebergSortDirection,
@@ -35,6 +41,10 @@ import type {
   LastRefreshType,
   MetadataOperation,
   MLUserDataEncryptionModeString,
+  ObservationConfiguration,
+  ObservationMode,
+  OverwriteChildResourcePermissionsWithDefaultEnum,
+  Permission,
   PrincipalType,
   PropertyLocation,
   PropertyType,
@@ -48,6 +58,7 @@ import type {
   SessionType,
   SettingSource,
   SubObjectSourceType,
+  SyncStatus,
   TableOptimizerType,
   TransformType,
   TriggerType,
@@ -58,33 +69,328 @@ import type {
 import type {
   Action,
   AssetFormEntry,
-  AssetTypeFormReference,
+  AssetsSyncConfiguration,
+  AssetTypeFormOutput,
   AuthConfiguration,
-  AuthenticationConfiguration,
   AuthenticationConfigurationInput,
   Blueprint,
   Column,
   ConnectionsList,
-  Crawler,
   CrawlerTargets,
+  DataQualityRuleResultsOptions,
+  DataSource,
   ErrorDetail,
   EventBatchingCondition,
-  FederatedCatalog,
   GlueTable,
   LakeFormationConfiguration,
   LineageConfiguration,
+  ManagedCrawlerDetails,
+  ObservationResultsOptions,
   PartitionInput,
   Predicate,
-  PrincipalPermissions,
+  ProfilingResultsOptions,
   Property,
   RecrawlPolicy,
+  RowLevelResultsOptions,
   Schedule,
   SchemaChangePolicy,
   SchemaId,
   StorageDescriptor,
   TableOptimizerConfiguration,
-  TargetRedshiftCatalog,
 } from "./models_0";
+
+/**
+ * <p>Input properties to configure data lake access for your catalog resource in the Glue Data Catalog.</p>
+ * @public
+ */
+export interface DataLakeAccessProperties {
+  /**
+   * <p>Turns on or off data lake access for Apache Spark applications that access Amazon Redshift databases in the Data Catalog from any non-Redshift engine, such as Amazon Athena, Amazon EMR, or Glue ETL.</p>
+   * @public
+   */
+  DataLakeAccess?: boolean | undefined;
+
+  /**
+   * <p>A role that will be assumed by Glue for transferring data into/out of the staging bucket during a query.</p>
+   * @public
+   */
+  DataTransferRole?: string | undefined;
+
+  /**
+   * <p>An encryption key that will be used for the staging bucket that will be created along with the catalog.</p>
+   * @public
+   */
+  KmsKey?: string | undefined;
+
+  /**
+   * <p>Specifies a federated catalog type for the native catalog resource. The currently supported type is <code>aws:redshift</code>.</p>
+   * @public
+   */
+  CatalogType?: string | undefined;
+}
+
+/**
+ * <p>A structure that specifies Iceberg table optimization properties for the catalog, including configurations for compaction, retention, and orphan file deletion operations.</p>
+ * @public
+ */
+export interface IcebergOptimizationProperties {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM role that will be assumed to perform Iceberg table optimization operations.</p>
+   * @public
+   */
+  RoleArn?: string | undefined;
+
+  /**
+   * <p>A map of key-value pairs that specify configuration parameters for Iceberg table compaction operations, which optimize the layout of data files to improve query performance.</p>
+   * @public
+   */
+  Compaction?: Record<string, string> | undefined;
+
+  /**
+   * <p>A map of key-value pairs that specify configuration parameters for Iceberg table retention operations, which manage the lifecycle of table snapshots to control storage costs.</p>
+   * @public
+   */
+  Retention?: Record<string, string> | undefined;
+
+  /**
+   * <p>A map of key-value pairs that specify configuration parameters for Iceberg orphan file deletion operations, which identify and remove files that are no longer referenced by the table metadata.</p>
+   * @public
+   */
+  OrphanFileDeletion?: Record<string, string> | undefined;
+}
+
+/**
+ * <p>A structure that specifies data lake access properties and other custom properties.</p>
+ * @public
+ */
+export interface CatalogProperties {
+  /**
+   * <p>A <code>DataLakeAccessProperties</code> object that specifies properties to configure data lake access for your catalog resource in the Glue Data Catalog.</p>
+   * @public
+   */
+  DataLakeAccessProperties?: DataLakeAccessProperties | undefined;
+
+  /**
+   * <p>A structure that specifies Iceberg table optimization properties for the catalog. This includes configuration for compaction, retention, and
+   *       orphan file deletion operations that can be applied to Iceberg tables in this catalog.</p>
+   * @public
+   */
+  IcebergOptimizationProperties?: IcebergOptimizationProperties | undefined;
+
+  /**
+   * <p>Additional key-value properties for the catalog, such as column statistics optimizations.</p>
+   * @public
+   */
+  CustomProperties?: Record<string, string> | undefined;
+}
+
+/**
+ * <p>The Lake Formation principal.</p>
+ * @public
+ */
+export interface DataLakePrincipal {
+  /**
+   * <p>An identifier for the Lake Formation principal.</p>
+   * @public
+   */
+  DataLakePrincipalIdentifier?: string | undefined;
+}
+
+/**
+ * <p>Permissions granted to a principal.</p>
+ * @public
+ */
+export interface PrincipalPermissions {
+  /**
+   * <p>The principal who is granted permissions.</p>
+   * @public
+   */
+  Principal?: DataLakePrincipal | undefined;
+
+  /**
+   * <p>The permissions that are granted to the principal.</p>
+   * @public
+   */
+  Permissions?: Permission[] | undefined;
+}
+
+/**
+ * <p>Configuration for synchronizing lineage from the external data source.</p>
+ * @public
+ */
+export interface LineageSyncConfiguration {
+  /**
+   * <p>Whether lineage synchronization is <code>ENABLED</code> or <code>DISABLED</code>.</p>
+   * @public
+   */
+  Status: SyncStatus | undefined;
+
+  /**
+   * <p>How often lineage is synchronized, in minutes. The minimum is 1440 (one day) and the maximum is 10080 (seven days).</p>
+   * @public
+   */
+  RefreshIntervalMinutes?: number | undefined;
+
+  /**
+   * <p>Details of the managed crawler that performs lineage synchronization.</p>
+   * @public
+   */
+  ManagedCrawlerDetails?: ManagedCrawlerDetails | undefined;
+}
+
+/**
+ * <p>Configures how a federated catalog is kept in sync with its external data source.</p>
+ * @public
+ */
+export interface SyncConfiguration {
+  /**
+   * <p>The ARN of the IAM role that Glue assumes to synchronize the federated catalog.</p>
+   * @public
+   */
+  RoleArn: string | undefined;
+
+  /**
+   * <p>Configuration for synchronizing assets, such as databases and tables.</p>
+   * @public
+   */
+  AssetsSyncConfiguration?: AssetsSyncConfiguration | undefined;
+
+  /**
+   * <p>Configuration for synchronizing lineage.</p>
+   * @public
+   */
+  LineageSyncConfiguration?: LineageSyncConfiguration | undefined;
+}
+
+/**
+ * <p>A catalog that points to an entity outside the Glue Data Catalog.</p>
+ * @public
+ */
+export interface FederatedCatalog {
+  /**
+   * <p>A unique identifier for the federated catalog.</p>
+   * @public
+   */
+  Identifier?: string | undefined;
+
+  /**
+   * <p>The name of the connection to an external data source, for example a Redshift-federated catalog.</p>
+   * @public
+   */
+  ConnectionName?: string | undefined;
+
+  /**
+   * <p>The type of connection used to access the federated catalog, specifying the protocol or method for connection to the
+   *     external data source.</p>
+   * @public
+   */
+  ConnectionType?: string | undefined;
+
+  /**
+   * <p>Configuration for synchronizing assets and lineage from the external data source into the federated catalog.</p>
+   * @public
+   */
+  SyncConfiguration?: SyncConfiguration | undefined;
+}
+
+/**
+ * <p>A structure that describes a target catalog for resource linking.</p>
+ * @public
+ */
+export interface TargetRedshiftCatalog {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the catalog resource.</p>
+   * @public
+   */
+  CatalogArn: string | undefined;
+}
+
+/**
+ * <p>A structure that describes catalog properties.</p>
+ * @public
+ */
+export interface CatalogInput {
+  /**
+   * <p>Description string, not more than 2048 bytes long, matching the URI address multi-line string pattern. A description of the catalog.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>A <code>FederatedCatalog</code> object. A <code>FederatedCatalog</code> structure that references an entity outside the Glue Data Catalog, for example a Redshift database.</p>
+   * @public
+   */
+  FederatedCatalog?: FederatedCatalog | undefined;
+
+  /**
+   * <p>A map array of key-value pairs that define the parameters and properties of the catalog.</p>
+   * @public
+   */
+  Parameters?: Record<string, string> | undefined;
+
+  /**
+   * <p>A <code>TargetRedshiftCatalog</code> object that describes a target catalog for resource linking.</p>
+   * @public
+   */
+  TargetRedshiftCatalog?: TargetRedshiftCatalog | undefined;
+
+  /**
+   * <p>A <code>CatalogProperties</code> object that specifies data lake access properties and other custom properties.</p>
+   * @public
+   */
+  CatalogProperties?: CatalogProperties | undefined;
+
+  /**
+   * <p>An array of <code>PrincipalPermissions</code> objects. Creates a set of default permissions on the table(s) for principals. Used by Amazon Web Services Lake Formation. Typically should be explicitly set as an empty list.</p>
+   * @public
+   */
+  CreateTableDefaultPermissions?: PrincipalPermissions[] | undefined;
+
+  /**
+   * <p>An array of <code>PrincipalPermissions</code> objects. Creates a set of default permissions on the database(s) for principals. Used by Amazon Web Services Lake Formation. Typically should be explicitly set as an empty list.</p>
+   * @public
+   */
+  CreateDatabaseDefaultPermissions?: PrincipalPermissions[] | undefined;
+
+  /**
+   * <p>
+   *       Allows third-party engines to access data in Amazon S3 locations that are registered with Lake Formation.
+   *     </p>
+   * @public
+   */
+  AllowFullTableExternalDataAccess?: AllowFullTableExternalDataAccessEnum | undefined;
+
+  /**
+   * <p>
+   *       Overwrites existing Amazon Web Services Lake Formation permissions with <code>CatalogInput$CreateTableDefaultPermissions</code> and <code>CatalogInput$CreateDatabaseDefaultPermissions</code> for all child resources.
+   *     </p>
+   * @public
+   */
+  OverwriteChildResourcePermissionsWithDefault?: OverwriteChildResourcePermissionsWithDefaultEnum | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateCatalogRequest {
+  /**
+   * <p>The name of the catalog to create.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>A <code>CatalogInput</code> object that defines the metadata for the catalog.</p>
+   * @public
+   */
+  CatalogInput: CatalogInput | undefined;
+
+  /**
+   * <p>A map array of key-value pairs, not more than 50 pairs. Each key is a UTF-8 string, not less than 1 or more than 128 bytes long. Each value is a UTF-8 string, not more than 256 bytes long. The tags you assign to the catalog.</p>
+   * @public
+   */
+  Tags?: Record<string, string> | undefined;
+}
 
 /**
  * @public
@@ -858,6 +1164,281 @@ export interface CreateDatabaseRequest {
  * @public
  */
 export interface CreateDatabaseResponse {}
+
+/**
+ * <p>Additional run options for each evaluation of a data quality evaluation configuration.</p>
+ * @public
+ */
+export interface DataQualityEvaluationConfigAdditionalRunOptions {
+  /**
+   * <p>Specifies whether to enable CloudWatch metrics.</p>
+   * @public
+   */
+  CloudWatchMetricsEnabled?: boolean | undefined;
+
+  /**
+   * <p>Prefix for Amazon S3 to store results.</p>
+   * @public
+   */
+  ResultsS3Prefix?: string | undefined;
+
+  /**
+   * <p>Set the evaluation method for composite rules in the ruleset to ROW/COLUMN</p>
+   * @public
+   */
+  CompositeRuleEvaluationMethod?: DQCompositeRuleEvaluationMethod | undefined;
+
+  /**
+   * <p>The configuration for writing row-level evaluation results to a Glue Data Catalog table.</p>
+   * @public
+   */
+  RowLevelResults?: RowLevelResultsOptions | undefined;
+
+  /**
+   * <p>The configuration for writing profiling results to a Glue Data Catalog table.</p>
+   * @public
+   */
+  ProfilingResults?: ProfilingResultsOptions | undefined;
+
+  /**
+   * <p>The scope of the observation for the evaluation run. Specifies whether anomaly detection is enabled or disabled.</p>
+   * @public
+   */
+  ObservationScope?: ObservationConfiguration | undefined;
+
+  /**
+   * <p>The observation mode for the evaluation run. Specifies how anomaly detection bounds are calculated.</p>
+   * @public
+   */
+  ObservationMode?: ObservationMode | undefined;
+
+  /**
+   * <p>The configuration for writing rule results to a Glue Data Catalog table.</p>
+   * @public
+   */
+  DataQualityRuleResults?: DataQualityRuleResultsOptions | undefined;
+
+  /**
+   * <p>The configuration for writing observation results to a Glue Data Catalog table.</p>
+   * @public
+   */
+  ObservationResults?: ObservationResultsOptions | undefined;
+
+  /**
+   * <p>A custom prefix for the CloudWatch log group names. When specified, evaluation run logs are written to <code><CustomLogGroupPrefix>/error</code> and <code><CustomLogGroupPrefix>/output</code> instead of the default <code>/aws-glue/data-quality/error</code> and <code>/aws-glue/data-quality/output</code> log groups.</p>
+   * @public
+   */
+  CustomLogGroupPrefix?: string | undefined;
+}
+
+/**
+ * <p>Identifies the Glue Data Catalog tables that a data quality evaluation configuration applies to.</p>
+ * @public
+ */
+export interface DataQualityEvaluationConfigGlueTables {
+  /**
+   * <p>A unique identifier for the Glue Data Catalog.</p>
+   * @public
+   */
+  CatalogId: string | undefined;
+
+  /**
+   * <p>A database name in the Glue Data Catalog.</p>
+   * @public
+   */
+  DatabaseName?: string | undefined;
+
+  /**
+   * <p>For the <code>CATALOG</code> and <code>DATABASE</code> levels, a glob pattern, such as <code>orders_*</code>, that selects tables. If you don't specify a pattern, every table at the level is in scope. For the <code>TABLE</code> level, the name of the table.</p>
+   * @public
+   */
+  TableNamePattern?: string | undefined;
+
+  /**
+   * <p>SQL Query of SparkSQL format that can be used to pre-process the data for the table in Glue Data Catalog,
+   *     before running the Data Quality Operation.</p>
+   *          <p>For the <code>CATALOG</code> and <code>DATABASE</code> levels, use the <code>\{\{DATABASE_NAME\}\}</code> and <code>\{\{TABLE_NAME\}\}</code> placeholders, which are filled in for each table.</p>
+   * @public
+   */
+  PreProcessingQuery?: string | undefined;
+
+  /**
+   * <p>The name of the connection to the Glue Data Catalog.</p>
+   * @public
+   */
+  ConnectionName?: string | undefined;
+
+  /**
+   * <p>Options for reading the table. The following keys are supported:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>pushDownPredicate</code>: to filter on partitions without having to list and read all the files in your dataset.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>catalogPartitionPredicate</code>: to use server-side partition pruning using partition indexes in the Glue Data Catalog.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  AdditionalOptions?: Record<string, string> | undefined;
+}
+
+/**
+ * <p>The data source that a data quality evaluation configuration applies to.</p>
+ * @public
+ */
+export interface DataQualityEvaluationConfigDataSource {
+  /**
+   * <p>The Glue Data Catalog tables that the configuration applies to.</p>
+   * @public
+   */
+  GlueTables?: DataQualityEvaluationConfigGlueTables | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateDataQualityEvaluationConfigRequest {
+  /**
+   * <p>A name for the data quality evaluation configuration. The name must be unique within your account.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>The Glue Data Catalog hierarchical level that the configuration applies to. Valid values are <code>CATALOG</code>, <code>DATABASE</code>, and <code>TABLE</code>.</p>
+   * @public
+   */
+  Level: DataQualityEvaluationConfigLevel | undefined;
+
+  /**
+   * <p>The catalog, database, or table that the configuration applies to, as specified by <code>Level</code>.</p>
+   * @public
+   */
+  DataSource: DataQualityEvaluationConfigDataSource | undefined;
+
+  /**
+   * <p>The name of a Data Quality Definition Language (DQDL) ruleset, containing analyzers, rules, or both, to evaluate tables with. You create the ruleset using the <code>CreateDataQualityRuleset</code> API. Specify either <code>RulesetName</code> or <code>ManagedRulesetName</code>, not both.</p>
+   * @public
+   */
+  RulesetName?: string | undefined;
+
+  /**
+   * <p>A built-in ruleset that profiles each table, used when <code>RulesetName</code> is not set. The default is <code>SIMPLE</code>. Choose from the following built-in rulesets:</p>
+   *          <dl>
+   *             <dt>SIMPLE</dt>
+   *             <dd>
+   *                <p>Row count and column count, completeness, minimum, and maximum for every column, mean, sum, and standard deviation for numeric columns, and column length for string columns.</p>
+   *             </dd>
+   *             <dt>ADVANCED</dt>
+   *             <dd>
+   *                <p>Every statistic in <code>SIMPLE</code>, plus distribution, uniqueness, and distinct values count.</p>
+   *             </dd>
+   *          </dl>
+   * @public
+   */
+  ManagedRulesetName?: DataQualityEvaluationConfigManagedRuleset | undefined;
+
+  /**
+   * <p>When the configuration evaluates tables. You can choose one or more triggers, and each table is evaluated at most once an hour. The default is <code>ONCE</code>. Choose from the following triggers:</p>
+   *          <dl>
+   *             <dt>ONCE</dt>
+   *             <dd>
+   *                <p>Evaluates each table one time, including when tables are added to a database or catalog.</p>
+   *             </dd>
+   *             <dt>SCHEDULE</dt>
+   *             <dd>
+   *                <p>Evaluates each table on the cron or rate expression in <code>ScheduleExpression</code>, between the optional <code>StartAt</code> and <code>EndAt</code> times.</p>
+   *             </dd>
+   *             <dt>METADATA_CHANGE</dt>
+   *             <dd>
+   *                <p>Evaluates a table whenever its Glue Data Catalog metadata changes, such as a schema change or an Apache Iceberg commit.</p>
+   *             </dd>
+   *          </dl>
+   * @public
+   */
+  Triggers?: DataQualityEvaluationConfigTrigger[] | undefined;
+
+  /**
+   * <p>A cron or rate expression, in UTC, for the <code>SCHEDULE</code> trigger, for example <code>cron(0 6 * * ? *)</code>. The schedule can run at most once an hour.</p>
+   * @public
+   */
+  ScheduleExpression?: string | undefined;
+
+  /**
+   * <p>The time from which the schedule runs, inclusive.</p>
+   * @public
+   */
+  StartAt?: Date | undefined;
+
+  /**
+   * <p>The time at which the schedule stops running, exclusive.</p>
+   * @public
+   */
+  EndAt?: Date | undefined;
+
+  /**
+   * <p>The IAM role that evaluations assume. You can specify the role name or the role Amazon Resource Name (ARN).</p>
+   *          <p>The role must allow the <code>glue.amazonaws.com</code> service principal to assume it, and needs permissions to read the catalog (<code>glue:GetCatalog</code>, <code>glue:GetDatabase</code>, <code>glue:GetTable</code>, <code>glue:SearchTables</code>, and <code>glue:GetPartitions</code>), read and create rulesets (<code>glue:GetDataQualityRuleset</code> and <code>glue:CreateDataQualityRuleset</code>), start evaluations (<code>glue:StartDataQualityRulesetEvaluationRun</code>, <code>glue:PublishDataQuality</code>, and <code>iam:PassRole</code> on the role itself), read the tables' data in Amazon S3, and write logs to Amazon CloudWatch Logs. If a catalog-level or database-level configuration applies to an Amazon S3 Tables catalog, the role also needs <code>s3tables:ListTableBuckets</code> and <code>s3tables:ListTables</code>. If you use Lake Formation, the role needs the <code>DESCRIBE</code> permission on the tables.</p>
+   * @public
+   */
+  Role: string | undefined;
+
+  /**
+   * <p>The number of <code>G.1X</code> workers to be used in the run. The default is 5.</p>
+   * @public
+   */
+  NumberOfWorkers?: number | undefined;
+
+  /**
+   * <p>The timeout for a run in minutes. This is the maximum time that a run can consume resources before it is terminated and enters <code>TIMEOUT</code> status. The default is 2,880 minutes (48 hours).</p>
+   * @public
+   */
+  Timeout?: number | undefined;
+
+  /**
+   * <p>Additional run options you can specify for an evaluation run.</p>
+   * @public
+   */
+  AdditionalRunOptions?: DataQualityEvaluationConfigAdditionalRunOptions | undefined;
+
+  /**
+   * <p>A map of reference strings to additional data sources you can specify for an evaluation run.</p>
+   * @public
+   */
+  AdditionalDataSources?: Record<string, DataSource> | undefined;
+
+  /**
+   * <p>A list of tags applied to the data quality evaluation configuration.</p>
+   * @public
+   */
+  Tags?: Record<string, string> | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier that you provide to ensure the operation completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateDataQualityEvaluationConfigResponse {
+  /**
+   * <p>The name of the data quality evaluation configuration.</p>
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * <p>The evaluation run mode of the configuration's results, which is <code>EVALUATION_CONFIG</code>.</p>
+   * @public
+   */
+  EvaluationRunMode?: DataQualityEvaluationRunMode | undefined;
+}
 
 /**
  * <p>An object representing an Glue table.</p>
@@ -3929,6 +4510,14 @@ export interface ResourceUri {
    * @public
    */
   Uri?: string | undefined;
+
+  /**
+   * <p>The time at which the resource was last modified in Amazon S3. Glue records this
+   *       value when you create or update a function whose <code>GovernanceMode</code> is <code>LAKE_FORMATION</code>.
+   *       Analytics engines use it to verify that the resource hasn't changed. This is an output-only field.</p>
+   * @public
+   */
+  LastModified?: Date | undefined;
 }
 
 /**
@@ -3971,6 +4560,39 @@ export interface UserDefinedFunctionInput {
    * @public
    */
   ResourceUris?: ResourceUri[] | undefined;
+
+  /**
+   * <p>The Amazon S3 location that contains the function's artifacts. Required when
+   *       <code>GovernanceMode</code> is <code>LAKE_FORMATION</code>. You must register the location with
+   *       Lake Formation, and every resource URI must be under this location.</p>
+   * @public
+   */
+  ArtifactLocation?: string | undefined;
+
+  /**
+   * <p>How access to the function is governed. Specify <code>LAKE_FORMATION</code> to manage access to the
+   *       function with Lake Formation permissions. If you don't specify a value, the default is
+   *       <code>IAM_ONLY</code>. You can't change the governance mode after the function is created.</p>
+   *          <p>When <code>GovernanceMode</code> is <code>LAKE_FORMATION</code>:</p>
+   *          <ul>
+   *             <li>
+   *                <p>You must be a data lake administrator or have all permissions on the Data Catalog with the
+   *         grant option.</p>
+   *             </li>
+   *             <li>
+   *                <p>You must have the <code>DATA_LOCATION_ACCESS</code> permission on the
+   *         <code>ArtifactLocation</code>, unless you're a data lake administrator.</p>
+   *             </li>
+   *             <li>
+   *                <p>You must specify from 1 to 10 resource URIs, each under the <code>ArtifactLocation</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>You can't rename the function.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  GovernanceMode?: GovernanceMode | undefined;
 }
 
 /**
@@ -4069,22 +4691,6 @@ export interface DeleteAssetResponse {}
 /**
  * @public
  */
-export interface DeleteAssetTypeRequest {
-  /**
-   * <p>The identifier of the asset type to delete.</p>
-   * @public
-   */
-  Identifier: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteAssetTypeResponse {}
-
-/**
- * @public
- */
 export interface DeleteAttachmentRequest {
   /**
    * <p>The unique identifier of the asset from which to delete the attachment.</p>
@@ -4119,7 +4725,7 @@ export interface DeleteAttachmentResponse {
    * <p>The unique identifier of the asset.</p>
    * @public
    */
-  AssetIdentifier?: string | undefined;
+  AssetId?: string | undefined;
 
   /**
    * <p>The name of the iterable form, if the deletion targets an item.</p>
@@ -4131,7 +4737,13 @@ export interface DeleteAttachmentResponse {
    * <p>The identifier of the item within the iterable form, if applicable.</p>
    * @public
    */
-  ItemIdentifier?: string | undefined;
+  ItemId?: string | undefined;
+
+  /**
+   * <p>The name of the attachment that was deleted.</p>
+   * @public
+   */
+  AttachmentName?: string | undefined;
 }
 
 /**
@@ -4392,6 +5004,22 @@ export interface DeleteDatabaseRequest {
  * @public
  */
 export interface DeleteDatabaseResponse {}
+
+/**
+ * @public
+ */
+export interface DeleteDataQualityEvaluationConfigRequest {
+  /**
+   * <p>The name of the data quality evaluation configuration to delete.</p>
+   * @public
+   */
+  Name: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteDataQualityEvaluationConfigResponse {}
 
 /**
  * @public
@@ -6253,7 +6881,7 @@ export interface DisassociateGlossaryTermsResponse {
    * <p>The unique identifier of the asset.</p>
    * @public
    */
-  AssetIdentifier?: string | undefined;
+  AssetId?: string | undefined;
 
   /**
    * <p>The name of the iterable form, if the disassociation targets an item.</p>
@@ -6265,7 +6893,7 @@ export interface DisassociateGlossaryTermsResponse {
    * <p>The identifier of the item within the iterable form, if applicable.</p>
    * @public
    */
-  ItemIdentifier?: string | undefined;
+  ItemId?: string | undefined;
 
   /**
    * <p>The remaining glossary terms associated with the asset.</p>
@@ -6394,7 +7022,7 @@ export interface GetAssetTypeResponse {
    * <p>The forms that make up the asset type, keyed by form name.</p>
    * @public
    */
-  Forms?: Record<string, AssetTypeFormReference> | undefined;
+  Forms?: Record<string, AssetTypeFormOutput> | undefined;
 }
 
 /**
@@ -6801,6 +7429,47 @@ export interface GetCatalogResponse {
    * @public
    */
   Catalog?: Catalog | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetCatalogDiscoveryInput {}
+
+/**
+ * <p>A problem with a change to the catalog discovery mode.</p>
+ * @public
+ */
+export interface CatalogDiscoveryError {
+  /**
+   * <p>The code that identifies the problem.</p>
+   * @public
+   */
+  ErrorCode?: string | undefined;
+
+  /**
+   * <p>A description of the problem.</p>
+   * @public
+   */
+  ErrorMessage?: string | undefined;
+}
+
+/**
+ * <p>The catalog discovery mode returned by the <code>GetCatalogDiscovery</code> operation.</p>
+ * @public
+ */
+export interface GetCatalogDiscoveryOutput {
+  /**
+   * <p>Whether business context and search is turned on for the Data Catalog. Valid values are <code>OPTED_IN</code> and <code>OPTED_OUT</code>.</p>
+   * @public
+   */
+  Mode?: CatalogDiscoveryMode | undefined;
+
+  /**
+   * <p>The problems with the last change to the catalog discovery mode. This includes the work that Glue runs in the background after the change. The list is empty when nothing failed.</p>
+   * @public
+   */
+  Errors?: CatalogDiscoveryError[] | undefined;
 }
 
 /**
@@ -8008,725 +8677,4 @@ export interface GetConnectionRequest {
    * @public
    */
   ApplyOverrideForComputeEnvironment?: ComputeEnvironment | undefined;
-}
-
-/**
- * <p>Defines a connection to a data source.</p>
- * @public
- */
-export interface Connection {
-  /**
-   * <p>The name of the connection definition.</p>
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * <p>The description of the connection.</p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>The type of the connection. Currently, SFTP is not supported.</p>
-   * @public
-   */
-  ConnectionType?: ConnectionType | undefined;
-
-  /**
-   * <p>A list of criteria that can be used in selecting this connection.</p>
-   * @public
-   */
-  MatchCriteria?: string[] | undefined;
-
-  /**
-   * <p>These key-value pairs define parameters for the connection when using the version 1 Connection schema:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>HOST</code> - The host URI: either the
-   *         fully qualified domain name (FQDN) or the IPv4 address of
-   *         the database host.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>PORT</code> - The port number, between
-   *         1024 and 65535, of the port on which the database host is
-   *         listening for database connections.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>USER_NAME</code> -  The name under which
-   *         to log in to the database. The value string for <code>USER_NAME</code> is "<code>USERNAME</code>".</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>PASSWORD</code> - A password,
-   *         if one is used, for the user name.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ENCRYPTED_PASSWORD</code> - When you enable connection password protection by setting <code>ConnectionPasswordEncryption</code> in the Data Catalog encryption settings, this field stores the encrypted password.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>JDBC_DRIVER_JAR_URI</code> - The Amazon Simple Storage Service (Amazon S3) path of the
-   *           JAR file that contains the JDBC driver to use.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>JDBC_DRIVER_CLASS_NAME</code> - The class name of the JDBC driver to use.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>JDBC_ENGINE</code> - The name of the JDBC engine to use.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>JDBC_ENGINE_VERSION</code> - The version of the JDBC engine to use.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>CONFIG_FILES</code> - (Reserved for future use.)</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>INSTANCE_ID</code> - The instance ID to use.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>JDBC_CONNECTION_URL</code> - The URL for connecting to a JDBC data source.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>JDBC_ENFORCE_SSL</code> - A case-insensitive Boolean string (true, false) specifying whether Secure
-   *           Sockets Layer (SSL) with hostname matching is enforced for the JDBC connection on the
-   *           client. The default is false.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>CUSTOM_JDBC_CERT</code> - An Amazon S3 location specifying the customer's root certificate. Glue uses this root certificate to validate the customer’s certificate when connecting to the customer database. Glue only handles X.509 certificates. The certificate provided must be DER-encoded and supplied in Base64 encoding PEM format.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>SKIP_CUSTOM_JDBC_CERT_VALIDATION</code> - By default, this is <code>false</code>. Glue validates the Signature algorithm and Subject Public Key Algorithm for the customer certificate. The only permitted algorithms for the Signature algorithm are SHA256withRSA, SHA384withRSA or SHA512withRSA. For the Subject Public Key Algorithm, the key length must be at least 2048. You can set the value of this property to <code>true</code> to skip Glue’s validation of the customer certificate.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>CUSTOM_JDBC_CERT_STRING</code> - A custom JDBC certificate string which is used for domain match or distinguished name match to prevent a man-in-the-middle attack. In Oracle database, this is used as the <code>SSL_SERVER_CERT_DN</code>; in Microsoft SQL Server, this is used as the <code>hostNameInCertificate</code>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>CONNECTION_URL</code> - The URL for connecting to a general (non-JDBC) data source.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>SECRET_ID</code> - The secret ID used for the secret manager of credentials.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>CONNECTOR_URL</code> - The connector URL for a MARKETPLACE or CUSTOM connection.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>CONNECTOR_TYPE</code> - The connector type for a MARKETPLACE or CUSTOM connection.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>CONNECTOR_CLASS_NAME</code> - The connector class name for a MARKETPLACE or CUSTOM connection.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>KAFKA_BOOTSTRAP_SERVERS</code> - A comma-separated list of host and port pairs that are the addresses of the Apache Kafka brokers in a Kafka cluster to which a Kafka client will connect to and bootstrap itself.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>KAFKA_SSL_ENABLED</code> - Whether to enable or disable SSL on an Apache Kafka connection. Default value is "true".</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>KAFKA_CUSTOM_CERT</code> - The Amazon S3 URL for the private CA cert file (.pem format). The default is an empty string.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>KAFKA_SKIP_CUSTOM_CERT_VALIDATION</code> - Whether to skip the validation of the CA cert file or not. Glue validates for three algorithms: SHA256withRSA, SHA384withRSA and SHA512withRSA. Default value is "false".</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>KAFKA_CLIENT_KEYSTORE</code> - The Amazon S3 location of the client keystore file for Kafka client side authentication (Optional).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>KAFKA_CLIENT_KEYSTORE_PASSWORD</code> - The password to access the provided keystore (Optional).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>KAFKA_CLIENT_KEY_PASSWORD</code> - A keystore can consist of multiple keys, so this is the password to access the client key to be used with the Kafka server side key (Optional).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ENCRYPTED_KAFKA_CLIENT_KEYSTORE_PASSWORD</code> - The encrypted version of the Kafka client keystore password (if the user has the Glue encrypt passwords setting selected).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ENCRYPTED_KAFKA_CLIENT_KEY_PASSWORD</code> - The encrypted version of the Kafka client key password (if the user has the Glue encrypt passwords setting selected).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>KAFKA_SASL_MECHANISM</code> - <code>"SCRAM-SHA-512"</code>, <code>"GSSAPI"</code>, <code>"AWS_MSK_IAM"</code>, or <code>"PLAIN"</code>. These are the supported <a href="https://www.iana.org/assignments/sasl-mechanisms/sasl-mechanisms.xhtml">SASL Mechanisms</a>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>KAFKA_SASL_PLAIN_USERNAME</code> - A plaintext username used to authenticate with the "PLAIN" mechanism.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>KAFKA_SASL_PLAIN_PASSWORD</code> - A plaintext password used to authenticate with the "PLAIN" mechanism.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ENCRYPTED_KAFKA_SASL_PLAIN_PASSWORD</code> - The encrypted version of the Kafka SASL PLAIN password (if the user has the Glue encrypt passwords setting selected).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>KAFKA_SASL_SCRAM_USERNAME</code> - A plaintext username used to authenticate with the "SCRAM-SHA-512" mechanism.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>KAFKA_SASL_SCRAM_PASSWORD</code> - A plaintext password used to authenticate with the "SCRAM-SHA-512" mechanism.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ENCRYPTED_KAFKA_SASL_SCRAM_PASSWORD</code> - The encrypted version of the Kafka SASL SCRAM password (if the user has the Glue encrypt passwords setting selected).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>KAFKA_SASL_SCRAM_SECRETS_ARN</code> - The Amazon Resource Name of a secret in Amazon Web Services Secrets Manager.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>KAFKA_SASL_GSSAPI_KEYTAB</code> - The S3 location of a Kerberos <code>keytab</code> file. A keytab stores long-term keys for one or more principals. For more information, see <a href="https://web.mit.edu/kerberos/krb5-latest/doc/basic/keytab_def.html">MIT Kerberos Documentation: Keytab</a>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>KAFKA_SASL_GSSAPI_KRB5_CONF</code> - The S3 location of a Kerberos <code>krb5.conf</code> file. A krb5.conf stores Kerberos configuration information, such as the location of the KDC server. For more information, see <a href="https://web.mit.edu/kerberos/krb5-1.12/doc/admin/conf_files/krb5_conf.html">MIT Kerberos Documentation: krb5.conf</a>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>KAFKA_SASL_GSSAPI_SERVICE</code> - The Kerberos service name, as set with <code>sasl.kerberos.service.name</code> in your <a href="https://kafka.apache.org/documentation/#brokerconfigs_sasl.kerberos.service.name">Kafka Configuration</a>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>KAFKA_SASL_GSSAPI_PRINCIPAL</code> - The name of the Kerberos princial used by Glue. For more information, see <a href="https://kafka.apache.org/documentation/#security_sasl_kerberos_clientconfig">Kafka Documentation: Configuring Kafka Brokers</a>.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ROLE_ARN</code> - The role to be used for running queries.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>REGION</code> - The Amazon Web Services Region where queries will be run.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>WORKGROUP_NAME</code> - The name of an Amazon Redshift serverless workgroup or Amazon Athena workgroup in which queries will run.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>CLUSTER_IDENTIFIER</code> - The cluster identifier of an Amazon Redshift cluster in which queries will run.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>DATABASE</code> - The Amazon Redshift database that you are connecting to.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  ConnectionProperties?: Partial<Record<ConnectionPropertyKey, string>> | undefined;
-
-  /**
-   * <p>Connection properties specific to the Spark compute environment.</p>
-   * @public
-   */
-  SparkProperties?: Record<string, string> | undefined;
-
-  /**
-   * <p>Connection properties specific to the Athena compute environment.</p>
-   * @public
-   */
-  AthenaProperties?: Record<string, string> | undefined;
-
-  /**
-   * <p>Connection properties specific to the Python compute environment.</p>
-   * @public
-   */
-  PythonProperties?: Record<string, string> | undefined;
-
-  /**
-   * <p>The physical connection requirements, such as virtual private cloud (VPC) and <code>SecurityGroup</code>, that are needed to make this connection successfully.</p>
-   * @public
-   */
-  PhysicalConnectionRequirements?: PhysicalConnectionRequirements | undefined;
-
-  /**
-   * <p>The timestamp of the time that this connection definition was created.</p>
-   * @public
-   */
-  CreationTime?: Date | undefined;
-
-  /**
-   * <p>The timestamp of the last time the connection definition was updated.</p>
-   * @public
-   */
-  LastUpdatedTime?: Date | undefined;
-
-  /**
-   * <p>The user, group, or role that last updated this connection definition.</p>
-   * @public
-   */
-  LastUpdatedBy?: string | undefined;
-
-  /**
-   * <p>The status of the connection. Can be one of: <code>READY</code>, <code>IN_PROGRESS</code>, or <code>FAILED</code>.</p>
-   * @public
-   */
-  Status?: ConnectionStatus | undefined;
-
-  /**
-   * <p>The reason for the connection status.</p>
-   * @public
-   */
-  StatusReason?: string | undefined;
-
-  /**
-   * <p>A timestamp of the time this connection was last validated.</p>
-   * @public
-   */
-  LastConnectionValidationTime?: Date | undefined;
-
-  /**
-   * <p>The authentication properties of the connection.</p>
-   * @public
-   */
-  AuthenticationConfiguration?: AuthenticationConfiguration | undefined;
-
-  /**
-   * <p>The version of the connection schema for this connection. Version 2 supports properties for specific compute environments.</p>
-   * @public
-   */
-  ConnectionSchemaVersion?: number | undefined;
-
-  /**
-   * <p>A list of compute environments compatible with the connection.</p>
-   * @public
-   */
-  CompatibleComputeEnvironments?: ComputeEnvironment[] | undefined;
-}
-
-/**
- * @public
- */
-export interface GetConnectionResponse {
-  /**
-   * <p>The requested connection definition.</p>
-   * @public
-   */
-  Connection?: Connection | undefined;
-}
-
-/**
- * <p>Filters the connection definitions that are returned by the <code>GetConnections</code>
- *       API operation.</p>
- * @public
- */
-export interface GetConnectionsFilter {
-  /**
-   * <p>A criteria string that must match the criteria recorded in the
-   *        connection definition for that connection definition to be returned.</p>
-   * @public
-   */
-  MatchCriteria?: string[] | undefined;
-
-  /**
-   * <p>The type of connections to return. Currently, SFTP is not supported.</p>
-   * @public
-   */
-  ConnectionType?: ConnectionType | undefined;
-
-  /**
-   * <p>Denotes if the connection was created with schema version 1 or 2.</p>
-   * @public
-   */
-  ConnectionSchemaVersion?: number | undefined;
-}
-
-/**
- * @public
- */
-export interface GetConnectionsRequest {
-  /**
-   * <p>The ID of the Data Catalog in which the connections reside. If none is provided, the Amazon Web Services
-   *       account ID is used by default.</p>
-   * @public
-   */
-  CatalogId?: string | undefined;
-
-  /**
-   * <p>A filter that controls which connections are returned.</p>
-   * @public
-   */
-  Filter?: GetConnectionsFilter | undefined;
-
-  /**
-   * <p>Allows you to retrieve the connection metadata without returning the password. For
-   *       instance, the Glue console uses this flag to retrieve the connection, and does not display
-   *       the password. Set this parameter when the caller might not have permission to use the KMS
-   *       key to decrypt the password, but it does have permission to access the rest of the connection
-   *       properties.</p>
-   * @public
-   */
-  HidePassword?: boolean | undefined;
-
-  /**
-   * <p>A continuation token, if this is a continuation call.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of connections to return in one response.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-}
-
-/**
- * @public
- */
-export interface GetConnectionsResponse {
-  /**
-   * <p>A list of requested connection definitions.</p>
-   * @public
-   */
-  ConnectionList?: Connection[] | undefined;
-
-  /**
-   * <p>A continuation token, if the list of connections returned does not
-   *       include the last of the filtered connections.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface GetCrawlerRequest {
-  /**
-   * <p>The name of the crawler to retrieve metadata for.</p>
-   * @public
-   */
-  Name: string | undefined;
-}
-
-/**
- * @public
- */
-export interface GetCrawlerResponse {
-  /**
-   * <p>The metadata for the specified crawler.</p>
-   * @public
-   */
-  Crawler?: Crawler | undefined;
-}
-
-/**
- * @public
- */
-export interface GetCrawlerMetricsRequest {
-  /**
-   * <p>A list of the names of crawlers about which to retrieve metrics.</p>
-   * @public
-   */
-  CrawlerNameList?: string[] | undefined;
-
-  /**
-   * <p>The maximum size of a list to return.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>A continuation token, if this is a continuation call.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * <p>Metrics for a specified crawler.</p>
- * @public
- */
-export interface CrawlerMetrics {
-  /**
-   * <p>The name of the crawler.</p>
-   * @public
-   */
-  CrawlerName?: string | undefined;
-
-  /**
-   * <p>The estimated time left to complete a running crawl.</p>
-   * @public
-   */
-  TimeLeftSeconds?: number | undefined;
-
-  /**
-   * <p>True if the crawler is still estimating how long it will take to complete this run.</p>
-   * @public
-   */
-  StillEstimating?: boolean | undefined;
-
-  /**
-   * <p>The duration of the crawler's most recent run, in seconds.</p>
-   * @public
-   */
-  LastRuntimeSeconds?: number | undefined;
-
-  /**
-   * <p>The median duration of this crawler's runs, in seconds.</p>
-   * @public
-   */
-  MedianRuntimeSeconds?: number | undefined;
-
-  /**
-   * <p>The number of tables created by this crawler.</p>
-   * @public
-   */
-  TablesCreated?: number | undefined;
-
-  /**
-   * <p>The number of tables updated by this crawler.</p>
-   * @public
-   */
-  TablesUpdated?: number | undefined;
-
-  /**
-   * <p>The number of tables deleted by this crawler.</p>
-   * @public
-   */
-  TablesDeleted?: number | undefined;
-}
-
-/**
- * @public
- */
-export interface GetCrawlerMetricsResponse {
-  /**
-   * <p>A list of metrics for the specified crawler.</p>
-   * @public
-   */
-  CrawlerMetricsList?: CrawlerMetrics[] | undefined;
-
-  /**
-   * <p>A continuation token, if the returned list does not contain the
-   *       last metric available.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface GetCrawlersRequest {
-  /**
-   * <p>The number of crawlers to return on each call.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>A continuation token, if this is a continuation request.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface GetCrawlersResponse {
-  /**
-   * <p>A list of crawler metadata.</p>
-   * @public
-   */
-  Crawlers?: Crawler[] | undefined;
-
-  /**
-   * <p>A continuation token, if the returned list has not reached the end
-   *       of those defined in this customer account.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface GetCustomEntityTypeRequest {
-  /**
-   * <p>The name of the custom pattern that you want to retrieve.</p>
-   * @public
-   */
-  Name: string | undefined;
-}
-
-/**
- * @public
- */
-export interface GetCustomEntityTypeResponse {
-  /**
-   * <p>The name of the custom pattern that you retrieved.</p>
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * <p>A regular expression string that is used for detecting sensitive data in a custom pattern.</p>
-   * @public
-   */
-  RegexString?: string | undefined;
-
-  /**
-   * <p>A list of context words if specified when you created the custom pattern. If none of these context words are found within the vicinity of the regular expression the data will not be detected as sensitive data.</p>
-   * @public
-   */
-  ContextWords?: string[] | undefined;
-}
-
-/**
- * @public
- */
-export interface GetDashboardUrlRequest {
-  /**
-   * <p>The unique identifier of the resource for which to retrieve the dashboard URL.</p>
-   * @public
-   */
-  ResourceId: string | undefined;
-
-  /**
-   * <p>The type of the resource. Valid values are <code>SESSION</code> and <code>JOB</code>.</p>
-   * @public
-   */
-  ResourceType: GlueResourceType | undefined;
-
-  /**
-   * <p>The origin of the request. </p>
-   * @public
-   */
-  RequestOrigin?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface GetDashboardUrlResponse {
-  /**
-   * <p>The URL for the Spark monitoring dashboard.</p>
-   * @public
-   */
-  Url: string | undefined;
-}
-
-/**
- * @public
- */
-export interface GetDatabaseRequest {
-  /**
-   * <p>The ID of the Data Catalog in which the database resides. If none is provided, the Amazon Web Services
-   *       account ID is used by default.</p>
-   * @public
-   */
-  CatalogId?: string | undefined;
-
-  /**
-   * <p>The name of the database to retrieve. For Hive compatibility, this
-   *       should be all lowercase.</p>
-   * @public
-   */
-  Name: string | undefined;
-}
-
-/**
- * <p>The <code>Database</code> object represents a logical grouping of tables that might reside
- *       in a Hive metastore or an RDBMS.</p>
- * @public
- */
-export interface Database {
-  /**
-   * <p>The name of the database. For Hive compatibility, this is folded to lowercase when it is
-   *       stored.</p>
-   * @public
-   */
-  Name: string | undefined;
-
-  /**
-   * <p>A description of the database.</p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>The location of the database (for example, an HDFS path).</p>
-   * @public
-   */
-  LocationUri?: string | undefined;
-
-  /**
-   * <p>These key-value pairs define parameters and properties
-   *       of the database.</p>
-   * @public
-   */
-  Parameters?: Record<string, string> | undefined;
-
-  /**
-   * <p>The time at which the metadata database was created in the catalog.</p>
-   * @public
-   */
-  CreateTime?: Date | undefined;
-
-  /**
-   * <p>Creates a set of default permissions on the table for principals. Used by Lake Formation. Not used in the normal course of Glue operations.</p>
-   * @public
-   */
-  CreateTableDefaultPermissions?: PrincipalPermissions[] | undefined;
-
-  /**
-   * <p>A <code>DatabaseIdentifier</code> structure that describes a target database for resource linking.</p>
-   * @public
-   */
-  TargetDatabase?: DatabaseIdentifier | undefined;
-
-  /**
-   * <p>The ID of the Data Catalog in which the database resides.</p>
-   * @public
-   */
-  CatalogId?: string | undefined;
-
-  /**
-   * <p>A <code>FederatedDatabase</code> structure that references an entity outside the Glue Data Catalog.</p>
-   * @public
-   */
-  FederatedDatabase?: FederatedDatabase | undefined;
-}
-
-/**
- * @public
- */
-export interface GetDatabaseResponse {
-  /**
-   * <p>The definition of the specified database in the Data Catalog.</p>
-   * @public
-   */
-  Database?: Database | undefined;
 }

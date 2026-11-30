@@ -24,10 +24,12 @@ import type {
   ItemSelection,
   Method,
   MinimumProtocolVersion,
+  OnDomainTakeover,
   OriginAccessControlOriginTypes,
   OriginAccessControlSigningBehaviors,
   OriginAccessControlSigningProtocols,
   OriginGroupSelectionCriteria,
+  OriginHttpVersion,
   OriginProtocolPolicy,
   OriginRequestPolicyCookieBehavior,
   OriginRequestPolicyHeaderBehavior,
@@ -36,6 +38,7 @@ import type {
   RealtimeMetricsSubscriptionStatus,
   ReferrerPolicyList,
   ResponseHeadersPolicyAccessControlAllowMethodsValues,
+  ServeOn,
   SslProtocol,
   SSLSupportMethod,
   TrustStoreStatus,
@@ -1730,6 +1733,12 @@ export interface CustomOriginConfig {
    * @public
    */
   OriginMtlsConfig?: OriginMtlsConfig | undefined;
+
+  /**
+   * <p>The HTTP version that CloudFront uses for requests to your custom origin. Valid values are <code>http1.1</code> and <code>http2</code>. If you don't specify a value, CloudFront uses HTTP/1.1.</p> <p>When you specify <code>http2</code>, CloudFront offers HTTP/2 to the origin by using ALPN. If the origin doesn't negotiate HTTP/2, CloudFront uses HTTP/1.1. CloudFront uses HTTP/2 only over Transport Layer Security (TLS) 1.2 or later. Otherwise, it uses HTTP/1.1.</p> <p>If you use a version of an AWS SDK or the AWS CLI that doesn't support this field, an update that sends back a configuration you got from CloudFront removes the value, and CloudFront then uses HTTP/1.1.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginHttpVersion">Origin HTTP version</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
+   * @public
+   */
+  OriginHttpVersion?: OriginHttpVersion | undefined;
 }
 
 /**
@@ -1796,6 +1805,12 @@ export interface VpcOriginConfig {
    * @public
    */
   OriginKeepaliveTimeout?: number | undefined;
+
+  /**
+   * <p>The HTTP version that CloudFront uses for requests to the VPC origin for this distribution. Valid values are <code>http1.1</code> and <code>http2</code>. If you don't specify a value, CloudFront uses HTTP/1.1.</p> <p>When you specify <code>http2</code>, CloudFront offers HTTP/2 to the origin by using ALPN. If the origin doesn't negotiate HTTP/2, CloudFront uses HTTP/1.1. CloudFront uses HTTP/2 only over Transport Layer Security (TLS) 1.2 or later. Otherwise, it uses HTTP/1.1.</p> <p>If you use a version of an AWS SDK or the AWS CLI that doesn't support this field, an update that sends back a configuration you got from CloudFront removes the value, and CloudFront then uses HTTP/1.1.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginHttpVersion">Origin HTTP version</a> in the <i>Amazon CloudFront Developer Guide</i>.</p>
+   * @public
+   */
+  OriginHttpVersion?: OriginHttpVersion | undefined;
 }
 
 /**
@@ -2690,6 +2705,18 @@ export interface CreateConnectionFunctionResult {
 }
 
 /**
+ * <p>The distribution whose certificate CloudFront uses for viewer requests that arrive on the connection group's Anycast static IPs without Server Name Indication (SNI). You can specify one distribution per Anycast static IP list.</p>
+ * @public
+ */
+export interface ViewerFallback {
+  /**
+   * <p>The ID of the distribution whose certificate CloudFront uses to establish TLS connections for viewer requests that don't include SNI.</p>
+   * @public
+   */
+  DistributionId?: string | undefined;
+}
+
+/**
  * @public
  */
 export interface CreateConnectionGroupRequest {
@@ -2722,6 +2749,12 @@ export interface CreateConnectionGroupRequest {
    * @public
    */
   Enabled?: boolean | undefined;
+
+  /**
+   * <p>The distribution whose certificate CloudFront uses for viewer requests that arrive on the connection group's Anycast static IPs without Server Name Indication (SNI).</p>
+   * @public
+   */
+  ViewerFallback?: ViewerFallback | undefined;
 }
 
 /**
@@ -2800,6 +2833,12 @@ export interface ConnectionGroup {
    * @public
    */
   IsDefault?: boolean | undefined;
+
+  /**
+   * <p>The distribution whose certificate CloudFront uses for viewer requests that arrive on the connection group's Anycast static IPs without Server Name Indication (SNI).</p>
+   * @public
+   */
+  ViewerFallback?: ViewerFallback | undefined;
 }
 
 /**
@@ -3103,6 +3142,12 @@ export interface DomainItem {
    * @public
    */
   Domain: string | undefined;
+
+  /**
+   * <p>Specifies which requests for this domain CloudFront routes to the distribution tenant. Valid values are:</p> <ul> <li> <p> <code>any</code> – CloudFront routes requests for this domain to the distribution tenant regardless of the IP address that they arrive on. This is the default if you don't specify a value.</p> </li> <li> <p> <code>anycast-ip-list-only</code> – CloudFront routes requests for this domain to the distribution tenant only when they arrive on the Anycast static IPs of the distribution tenant's connection group. CloudFront treats requests that arrive on other IP addresses as requests for an unknown domain.</p> </li> </ul>
+   * @public
+   */
+  ServeOn?: ServeOn | undefined;
 }
 
 /**
@@ -3204,6 +3249,12 @@ export interface CreateDistributionTenantRequest {
    * @public
    */
   Enabled?: boolean | undefined;
+
+  /**
+   * <p>Specifies whether CloudFront moves a domain in this request to this distribution tenant when the domain is already associated with another standard distribution or distribution tenant. Valid values are:</p> <ul> <li> <p> <code>allow</code> – CloudFront moves the domain to this distribution tenant when the domain's DNS points to this distribution tenant.</p> </li> <li> <p> <code>reject</code> – CloudFront doesn't move the domain, and the request fails if the domain is associated with another resource. This is the default if you don't specify a value.</p> </li> </ul>
+   * @public
+   */
+  OnDomainTakeover?: OnDomainTakeover | undefined;
 }
 
 /**
@@ -3222,6 +3273,12 @@ export interface DomainResult {
    * @public
    */
   Status?: DomainStatus | undefined;
+
+  /**
+   * <p>Specifies which requests for this domain CloudFront routes to the distribution tenant. Valid values are:</p> <ul> <li> <p> <code>any</code> – CloudFront routes requests for this domain to the distribution tenant regardless of the IP address that they arrive on. This is the default if you don't specify a value.</p> </li> <li> <p> <code>anycast-ip-list-only</code> – CloudFront routes requests for this domain to the distribution tenant only when they arrive on the Anycast static IPs of the distribution tenant's connection group. CloudFront treats requests that arrive on other IP addresses as requests for an unknown domain.</p> </li> </ul>
+   * @public
+   */
+  ServeOn?: ServeOn | undefined;
 }
 
 /**
@@ -6829,15 +6886,4 @@ export interface GetKeyGroupResult {
    * @public
    */
   ETag?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface GetKeyGroupConfigRequest {
-  /**
-   * <p>The identifier of the key group whose configuration you are getting. To get the identifier, use <code>ListKeyGroups</code>.</p>
-   * @public
-   */
-  Id: string | undefined;
 }

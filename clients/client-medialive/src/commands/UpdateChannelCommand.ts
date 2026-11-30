@@ -318,6 +318,8 @@ export interface UpdateChannelCommandOutput extends UpdateChannelResponse, __Met
  *               YPositionLine: Number("int"),
  *             },
  *             StyleControl: "MANUAL" || "PASSTHROUGH",
+ *             CaptionServiceChannel: Number("int"),
+ *             EmbeddedMode: "EMBEDDED_608_AND_708" || "EMBEDDED_608_ONLY" || "EMBEDDED_708_ONLY",
  *           },
  *           EmbeddedPlusScte20DestinationSettings: {},
  *           RtmpCaptionInfoDestinationSettings: {},
@@ -552,6 +554,7 @@ export interface UpdateChannelCommandOutput extends UpdateChannelResponse, __Met
  *                   WatermarkIdLength: "ID_2048" || "ID_512",
  *                 },
  *               },
+ *               CaptionLanguageSetting: "AUTO" || "NONE",
  *             },
  *           },
  *           MsSmoothGroupSettings: { // MsSmoothGroupSettings
@@ -1455,6 +1458,10 @@ export interface UpdateChannelCommandOutput extends UpdateChannelResponse, __Met
  *                 CaptionSynchronizationMode: "NO_VIDEO_DELAY" || "VIDEO_ALIGNED_CAPTIONS",
  *                 InferenceFeedOutput: "STRING_VALUE",
  *               },
+ *               WebvttSourceSettings: { // WebvttSourceSettings
+ *                 GroupId: "STRING_VALUE",
+ *                 Name: "STRING_VALUE",
+ *               },
  *             },
  *           },
  *         ],
@@ -1503,7 +1510,7 @@ export interface UpdateChannelCommandOutput extends UpdateChannelResponse, __Met
  *     },
  *   ],
  *   InputSpecification: { // InputSpecification
- *     Codec: "MPEG2" || "AVC" || "HEVC",
+ *     Codec: "MPEG2" || "AVC" || "HEVC" || "JPEGXS",
  *     MaximumBitrate: "MAX_10_MBPS" || "MAX_20_MBPS" || "MAX_50_MBPS",
  *     Resolution: "SD" || "HD" || "UHD",
  *   },
@@ -1547,6 +1554,11 @@ export interface UpdateChannelCommandOutput extends UpdateChannelResponse, __Met
  *   },
  *   SpecialRouterSettings: { // SpecialRouterSettings
  *     RouterArn: "STRING_VALUE",
+ *   },
+ *   JpegXsInputSpecification: { // JpegXsInputSpecification
+ *     Codec: "MPEG2" || "AVC" || "HEVC" || "JPEGXS",
+ *     MaximumBitrate: "MAX_500_MBPS",
+ *     Resolution: "HD",
  *   },
  * };
  * const command = new UpdateChannelCommand(input);
@@ -1844,6 +1856,8 @@ export interface UpdateChannelCommandOutput extends UpdateChannelResponse, __Met
  * //                 YPositionLine: Number("int"),
  * //               },
  * //               StyleControl: "MANUAL" || "PASSTHROUGH",
+ * //               CaptionServiceChannel: Number("int"),
+ * //               EmbeddedMode: "EMBEDDED_608_AND_708" || "EMBEDDED_608_ONLY" || "EMBEDDED_708_ONLY",
  * //             },
  * //             EmbeddedPlusScte20DestinationSettings: {},
  * //             RtmpCaptionInfoDestinationSettings: {},
@@ -2078,6 +2092,7 @@ export interface UpdateChannelCommandOutput extends UpdateChannelResponse, __Met
  * //                     WatermarkIdLength: "ID_2048" || "ID_512",
  * //                   },
  * //                 },
+ * //                 CaptionLanguageSetting: "AUTO" || "NONE",
  * //               },
  * //             },
  * //             MsSmoothGroupSettings: { // MsSmoothGroupSettings
@@ -2982,6 +2997,10 @@ export interface UpdateChannelCommandOutput extends UpdateChannelResponse, __Met
  * //                   CaptionSynchronizationMode: "NO_VIDEO_DELAY" || "VIDEO_ALIGNED_CAPTIONS",
  * //                   InferenceFeedOutput: "STRING_VALUE",
  * //                 },
+ * //                 WebvttSourceSettings: { // WebvttSourceSettings
+ * //                   GroupId: "STRING_VALUE",
+ * //                   Name: "STRING_VALUE",
+ * //                 },
  * //               },
  * //             },
  * //           ],
@@ -3030,7 +3049,7 @@ export interface UpdateChannelCommandOutput extends UpdateChannelResponse, __Met
  * //       },
  * //     ],
  * //     InputSpecification: { // InputSpecification
- * //       Codec: "MPEG2" || "AVC" || "HEVC",
+ * //       Codec: "MPEG2" || "AVC" || "HEVC" || "JPEGXS",
  * //       MaximumBitrate: "MAX_10_MBPS" || "MAX_20_MBPS" || "MAX_50_MBPS",
  * //       Resolution: "SD" || "HD" || "UHD",
  * //     },
@@ -3102,6 +3121,11 @@ export interface UpdateChannelCommandOutput extends UpdateChannelResponse, __Met
  * //       EnrichmentMethods: [ // __listOfEnrichmentMethod
  * //         "SCTE35_ELEMENTAL_INFERENCE_QUERY_PARAMS",
  * //       ],
+ * //     },
+ * //     JpegXsInputSpecification: { // JpegXsInputSpecification
+ * //       Codec: "MPEG2" || "AVC" || "HEVC" || "JPEGXS",
+ * //       MaximumBitrate: "MAX_500_MBPS",
+ * //       Resolution: "HD",
  * //     },
  * //   },
  * // };

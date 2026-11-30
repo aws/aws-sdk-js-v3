@@ -56,7 +56,7 @@ export interface DescribeSecondarySubnetsCommandOutput extends DescribeSecondary
  * //       SecondarySubnetId: "STRING_VALUE",
  * //       SecondarySubnetArn: "STRING_VALUE",
  * //       SecondaryNetworkId: "STRING_VALUE",
- * //       SecondaryNetworkType: "rdma",
+ * //       SecondaryNetworkType: "rdma" || "virtual-edge",
  * //       OwnerId: "STRING_VALUE",
  * //       AvailabilityZoneId: "STRING_VALUE",
  * //       AvailabilityZone: "STRING_VALUE",
@@ -74,6 +74,14 @@ export interface DescribeSecondarySubnetsCommandOutput extends DescribeSecondary
  * //         { // Tag
  * //           Key: "STRING_VALUE",
  * //           Value: "STRING_VALUE",
+ * //         },
+ * //       ],
+ * //       Ipv6CidrBlockAssociations: [ // SecondarySubnetIpv6CidrBlockAssociationList
+ * //         { // SecondarySubnetIpv6CidrBlockAssociation
+ * //           AssociationId: "STRING_VALUE",
+ * //           Ipv6CidrBlock: "STRING_VALUE",
+ * //           State: "associating" || "associated" || "association-failed" || "disassociating" || "disassociated" || "disassociation-failed",
+ * //           StateReason: "STRING_VALUE",
  * //         },
  * //       ],
  * //     },

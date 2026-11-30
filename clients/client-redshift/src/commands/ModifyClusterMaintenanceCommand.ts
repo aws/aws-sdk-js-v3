@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { ModifyClusterMaintenanceMessage, ModifyClusterMaintenanceResult } from "../models/models_0";
+import type { ModifyClusterMaintenanceMessage, ModifyClusterMaintenanceResult } from "../models/models_1";
 import { ModifyClusterMaintenance$ } from "../schemas/schemas_0";
 
 /**
@@ -45,6 +45,18 @@ export interface ModifyClusterMaintenanceCommandOutput extends ModifyClusterMain
  * // { // ModifyClusterMaintenanceResult
  * //   Cluster: { // Cluster
  * //     ClusterIdentifier: "STRING_VALUE",
+ * //     IdentityConfiguration: { // IdentityConfiguration
+ * //       IdentityFederation: { // IdentityFederationSetting
+ * //         Mode: "DEFAULT" || "FEDERATED" || "FEDERATED_WITH_GROUPS",
+ * //         Inherited: true || false,
+ * //       },
+ * //       SystemRolesFederation: { // SystemRolesFederationSetting
+ * //         Roles: [ // SystemRoleNameList
+ * //           "STRING_VALUE",
+ * //         ],
+ * //         Inherited: true || false,
+ * //       },
+ * //     },
  * //     NodeType: "STRING_VALUE",
  * //     ClusterStatus: "STRING_VALUE",
  * //     ClusterAvailabilityStatus: "STRING_VALUE",

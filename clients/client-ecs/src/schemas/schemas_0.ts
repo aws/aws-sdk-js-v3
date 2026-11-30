@@ -278,6 +278,7 @@ const _GCAR = "GatewayConnectionAlbResources";
 const _GCARL = "GatewayConnectionAlbResourcesList";
 const _GCAS = "GatewayClusterAssociationSummary";
 const _GCASL = "GatewayClusterAssociationSummaryList";
+const _GCDD = "GatewayConnectorDeregistrationDelay";
 const _GCF = "GatewayConnectorFilters";
 const _GCHC = "GatewayConnectorHealthCheck";
 const _GCHCM = "GatewayConnectorHealthCheckMatcher";
@@ -286,6 +287,8 @@ const _GCLa = "GatewayConnectorList";
 const _GCR = "GatewayConnectionResources";
 const _GCa = "GatewayConnector";
 const _GCat = "GatewayConfiguration";
+const _GD = "GpuDevice";
+const _GDp = "GpuDevices";
 const _GEALC = "GatewayElbAccessLogConfiguration";
 const _GEALD = "GatewayElbAccessLogDestination";
 const _GEALSD = "GatewayElbAccessLogS3Destination";
@@ -358,6 +361,7 @@ const _LDRi = "ListDaemonsResponse";
 const _LDTD = "ListDaemonTaskDefinitions";
 const _LDTDR = "ListDaemonTaskDefinitionsRequest";
 const _LDTDRi = "ListDaemonTaskDefinitionsResponse";
+const _LDVC = "LogDriverVolumeConfiguration";
 const _LEE = "LimitExceededException";
 const _LG = "ListGateways";
 const _LGCA = "ListGatewayClusterAssociations";
@@ -435,6 +439,7 @@ const _NC = "NetworkConfiguration";
 const _NI = "NetworkInterface";
 const _NICR = "NetworkInterfaceCountRequest";
 const _NIe = "NetworkInterfaces";
+const _NMA = "NvidiaMpsAllocation";
 const _NNFE = "NamespaceNotFoundException";
 const _NUAE = "NoUpdateAvailableException";
 const _PA = "PutAttributes";
@@ -543,6 +548,7 @@ const _SS = "SensitiveString";
 const _SSD = "StopServiceDeployment";
 const _SSDR = "StopServiceDeploymentRequest";
 const _SSDRt = "StopServiceDeploymentResponse";
+const _SSh = "SharingStrategy";
 const _ST = "StartTask";
 const _STR = "StartTaskRequest";
 const _STRt = "StartTaskResponse";
@@ -568,7 +574,9 @@ const _TD = "TaskDefinition";
 const _TDL = "TaskDefinitionList";
 const _TDPC = "TaskDefinitionPlacementConstraint";
 const _TDPCa = "TaskDefinitionPlacementConstraints";
+const _TEC = "TrustedExecutionConfiguration";
 const _TES = "TaskEphemeralStorage";
+const _TESr = "TrustedExecutionSummary";
 const _TL = "TmpfsList";
 const _TLSGBR = "TotalLocalStorageGBRequest";
 const _TMEBSVC = "TaskManagedEBSVolumeConfiguration";
@@ -670,6 +678,8 @@ const _aPA = "accessPointArn";
 const _aPAA = "awsPcaAuthorityArn";
 const _aPI = "assignPublicIp";
 const _aPIc = "accessPointId";
+const _aPS = "attestationPolicyStatus";
+const _aPt = "attestationPolicy";
 const _aRC = "autoRepairConfiguration";
 const _aS = "actionsStatus";
 const _aSC = "activeServicesCount";
@@ -719,7 +729,8 @@ const _cB = "circuitBreaker";
 const _cBTIM = "canaryBakeTimeInMinutes";
 const _cBr = "createdBy";
 const _cC = "canaryConfiguration";
-const _cCo = "containerConfigurations";
+const _cCo = "containerCount";
+const _cCon = "containerConfigurations";
 const _cD = "containerDefinitions";
 const _cDC = "computedDesiredCount";
 const _cDu = "currentDeployment";
@@ -780,6 +791,7 @@ const _dCep = "deploymentController";
 const _dD = "daemonDeployments";
 const _dDA = "daemonDeploymentArn";
 const _dDAa = "daemonDeploymentArns";
+const _dDe = "deregistrationDelay";
 const _dIC = "drainingInstanceCount";
 const _dL = "dockerLabels";
 const _dN = "disableNetworking";
@@ -877,13 +889,16 @@ const _gC = "gatewayConnectors";
 const _gCA = "gatewayClusterAssociations";
 const _gCa = "gatewayConnections";
 const _gCr = "grpcCode";
+const _gD = "gpuDevices";
 const _gDE = "guardDutyEnabled";
 const _gI = "gpuIds";
+const _gIp = "gpuId";
 const _gR = "gatewayResources";
 const _gRA = "gatewayRouteArn";
 const _gRAa = "gatewayRouteArns";
 const _gRa = "gatewayRoute";
 const _gRat = "gatewayRoutes";
+const _gSS = "gpuSharingStrategy";
 const _ga = "gateways";
 const _gr = "group";
 const _h = "hostname";
@@ -925,6 +940,7 @@ const _iIDS = "instanceIdentityDocumentSignature";
 const _iLT = "instanceLaunchTemplate";
 const _iM = "ipcMode";
 const _iMTP = "instanceMetadataTagsPropagation";
+const _iMs = "isolationMode";
 const _iO = "infrastructureOptimization";
 const _iP = "ingressPaths";
 const _iPE = "initProcessEnabled";
@@ -957,6 +973,7 @@ const _lBo = "loadBalancer";
 const _lC = "logConfiguration";
 const _lCi = "linearConfiguration";
 const _lD = "logDriver";
+const _lDVC = "logDriverVolumeConfiguration";
 const _lG = "logGroups";
 const _lGN = "logGroupName";
 const _lGo = "logGroup";
@@ -986,6 +1003,7 @@ const _mAC = "maxAlbCount";
 const _mAN = "managedAgentName";
 const _mAe = "metricAlarms";
 const _mC = "minCapacity";
+const _mCP = "maxComputePercent";
 const _mCa = "maxCapacity";
 const _mCe = "metricConfigurations";
 const _mD = "managedDraining";
@@ -1020,9 +1038,11 @@ const _nB = "networkBindings";
 const _nBG = "networkBandwidthGbps";
 const _nC = "networkConfiguration";
 const _nDI = "neuronDeviceIds";
+const _nEE = "nitroEnclavesEnabled";
 const _nI = "networkInterfaces";
 const _nIC = "networkInterfaceCount";
 const _nM = "networkMode";
+const _nMv = "nvidiaMps";
 const _nT = "nextToken";
 const _na = "namespace";
 const _nam = "names";
@@ -1085,6 +1105,7 @@ const _rI = "resourceIds";
 const _rIC = "runningInstanceCount";
 const _rIe = "referenceId";
 const _rIu = "runtimeId";
+const _rMIMB = "remainingMemoryInMiB";
 const _rMT = "resourceManagementType";
 const _rO = "readOnly";
 const _rOHT = "resetOnHealthyTask";
@@ -1145,6 +1166,7 @@ const _sIe = "sessionId";
 const _sIn = "snapshotId";
 const _sKP = "s3KeyPrefix";
 const _sL = "softLimit";
+const _sM = "sharingMode";
 const _sMPPOLP = "spotMaxPricePercentageOverLowestPrice";
 const _sMS = "sharedMemorySize";
 const _sN = "serviceName";
@@ -1166,6 +1188,7 @@ const _sSGB = "storageSizeGiB";
 const _sSR = "sourceServiceRevisions";
 const _sSRC = "sourceServiceRevisionCleanup";
 const _sSV = "stringSetValue";
+const _sSh = "sharingStrategy";
 const _sSt = "stabilityStatus";
 const _sT = "startTimeout";
 const _sTc = "scalingTarget";
@@ -1212,7 +1235,9 @@ const _tDR = "targetDaemonRevision";
 const _tDRA = "targetDaemonRevisionArn";
 const _tDa = "taskDefinitions";
 const _tE = "telemetryEndpoint";
+const _tEC = "trustedExecutionConfiguration";
 const _tEP = "transitEncryptionPort";
+const _tES = "trustedExecutionSummary";
 const _tEr = "transitEncryption";
 const _tG = "targetGroups";
 const _tGA = "targetGroupArn";
@@ -1223,6 +1248,7 @@ const _tLR = "testListenerRule";
 const _tLRA = "testListenerRuleArn";
 const _tLRAe = "testListenerRuleArns";
 const _tLSGB = "totalLocalStorageGB";
+const _tMIMB = "totalMemoryInMiB";
 const _tP = "terminationPolicy";
 const _tR = "totalResources";
 const _tRA = "taskRoleArn";
@@ -1234,6 +1260,7 @@ const _tSR = "targetServiceRevision";
 const _tSRA = "targetServiceRevisionArn";
 const _tSa = "taskSets";
 const _tSag = "tagSpecifications";
+const _tSi = "timeoutSeconds";
 const _tT = "targetType";
 const _tTR = "testTrafficRules";
 const _tV = "targetValue";
@@ -1637,8 +1664,8 @@ export var ClusterSetting$: StaticStructureSchema = [3, n0, _CS,
 ];
 export var Container$: StaticStructureSchema = [3, n0, _Co,
   0,
-  [_cAo, _tA, _n, _im, _iD, _rIu, _lS, _eC, _r, _nB, _nI, _hS, _mA, _cp, _me, _mR, _gI, _nDI],
-  [0, 0, 0, 0, 0, 0, 0, 1, 0, () => NetworkBindings, () => NetworkInterfaces, 0, () => ManagedAgents, 0, 0, 0, 64 | 0, 64 | 0]
+  [_cAo, _tA, _n, _im, _iD, _rIu, _lS, _eC, _r, _nB, _nI, _hS, _mA, _cp, _me, _mR, _gI, _nDI, _gSS],
+  [0, 0, 0, 0, 0, 0, 0, 1, 0, () => NetworkBindings, () => NetworkInterfaces, 0, () => ManagedAgents, 0, 0, 0, 64 | 0, 64 | 0, () => SharingStrategy$]
 ];
 export var ContainerDefinition$: StaticStructureSchema = [3, n0, _CD,
   0,
@@ -1657,8 +1684,8 @@ export var ContainerImage$: StaticStructureSchema = [3, n0, _CI,
 ];
 export var ContainerInstance$: StaticStructureSchema = [3, n0, _CIo,
   0,
-  [_cIA, _eII, _cPN, _ve, _vI, _rRe, _rReg, _st, _sR, _aC, _rTC, _pTC, _aUS, _at, _rAe, _a, _ta, _hS],
-  [0, 0, 0, 1, () => VersionInfo$, () => Resources, () => Resources, 0, 0, 2, 1, 1, 0, () => Attributes, 4, () => Attachments, () => Tags, () => ContainerInstanceHealthStatus$]
+  [_cIA, _eII, _cPN, _ve, _vI, _rRe, _rReg, _st, _sR, _aC, _rTC, _pTC, _aUS, _at, _rAe, _a, _ta, _hS, _gD],
+  [0, 0, 0, 1, () => VersionInfo$, () => Resources, () => Resources, 0, 0, 2, 1, 1, 0, () => Attributes, 4, () => Attachments, () => Tags, () => ContainerInstanceHealthStatus$, () => GpuDevices]
 ];
 export var ContainerInstanceHealthStatus$: StaticStructureSchema = [3, n0, _CIHS,
   0,
@@ -1867,8 +1894,8 @@ export var DaemonTaskDefinitionSummary$: StaticStructureSchema = [3, n0, _DTDS,
 ];
 export var DaemonVolume$: StaticStructureSchema = [3, n0, _DV,
   0,
-  [_n, _ho],
-  [0, () => HostVolumeProperties$]
+  [_n, _ho, _lDVC],
+  [0, () => HostVolumeProperties$, () => LogDriverVolumeConfiguration$]
 ];
 export var DeleteAccountSettingRequest$: StaticStructureSchema = [3, n0, _DASR,
   0,
@@ -2397,8 +2424,13 @@ export var GatewayConnectionAlbResources$: StaticStructureSchema = [3, n0, _GCAR
 ];
 export var GatewayConnector$: StaticStructureSchema = [3, n0, _GCa,
   0,
-  [_pN, _hC, _fi],
-  [0, () => GatewayConnectorHealthCheck$, () => GatewayConnectorFilters$], 1
+  [_pN, _hC, _fi, _dDe],
+  [0, () => GatewayConnectorHealthCheck$, () => GatewayConnectorFilters$, () => GatewayConnectorDeregistrationDelay$], 1
+];
+export var GatewayConnectorDeregistrationDelay$: StaticStructureSchema = [3, n0, _GCDD,
+  0,
+  [_tSi],
+  [1]
 ];
 export var GatewayConnectorFilters$: StaticStructureSchema = [3, n0, _GCF,
   0,
@@ -2485,6 +2517,11 @@ export var GetTaskProtectionResponse$: StaticStructureSchema = [3, n0, _GTPRe,
   [_pTro, _fa],
   [() => ProtectedTasks, () => Failures]
 ];
+export var GpuDevice$: StaticStructureSchema = [3, n0, _GD,
+  0,
+  [_gIp, _sM, _tMIMB, _rMIMB, _cCo],
+  [0, 0, 1, 1, 1]
+];
 export var HealthCheck$: StaticStructureSchema = [3, n0, _HC,
   0,
   [_com, _int, _ti, _ret, _sP],
@@ -2532,8 +2569,8 @@ export var InstanceHealthCheckResult$: StaticStructureSchema = [3, n0, _IHCR,
 ];
 export var InstanceLaunchTemplate$: StaticStructureSchema = [3, n0, _ILT,
   0,
-  [_eIPA, _nC, _sCto, _lSCo, _mo, _cOT, _iMTP, _iR, _fE, _cRa],
-  [0, () => ManagedInstancesNetworkConfiguration$, () => ManagedInstancesStorageConfiguration$, () => ManagedInstancesLocalStorageConfiguration$, 0, 0, 2, [() => InstanceRequirementsRequest$, 0], 2, () => CapacityReservationRequest$], 2
+  [_eIPA, _nC, _sCto, _lSCo, _mo, _cOT, _iMTP, _iR, _fE, _cRa, _nEE],
+  [0, () => ManagedInstancesNetworkConfiguration$, () => ManagedInstancesStorageConfiguration$, () => ManagedInstancesLocalStorageConfiguration$, 0, 0, 2, [() => InstanceRequirementsRequest$, 0], 2, () => CapacityReservationRequest$, 2], 2
 ];
 export var InstanceLaunchTemplateUpdate$: StaticStructureSchema = [3, n0, _ILTU,
   0,
@@ -2745,6 +2782,11 @@ export var LogConfiguration$: StaticStructureSchema = [3, n0, _LCo,
   [_lD, _o, _sO],
   [0, 128 | 0, () => SecretList], 1
 ];
+export var LogDriverVolumeConfiguration$: StaticStructureSchema = [3, n0, _LDVC,
+  0,
+  [_dr],
+  [0], 1
+];
 export var ManagedAgent$: StaticStructureSchema = [3, n0, _MA,
   0,
   [_lSA, _n, _r, _lS],
@@ -2895,6 +2937,11 @@ export var NetworkInterfaceCountRequest$: StaticStructureSchema = [3, n0, _NICR,
   [_mi, _ma],
   [1, 1]
 ];
+export var NvidiaMpsAllocation$: StaticStructureSchema = [3, n0, _NMA,
+  0,
+  [_me, _mCP],
+  [1, 1], 1
+];
 export var PlacementConstraint$: StaticStructureSchema = [3, n0, _PC,
   0,
   [_t, _ex],
@@ -2987,8 +3034,8 @@ export var RegisterDaemonTaskDefinitionResponse$: StaticStructureSchema = [3, n0
 ];
 export var RegisterTaskDefinitionRequest$: StaticStructureSchema = [3, n0, _RTDR,
   0,
-  [_f, _cD, _tRA, _eRA, _nM, _vo, _pCl, _rCe, _cp, _me, _ta, _pMi, _iM, _pCr, _iAn, _eSp, _rPu, _eFI],
-  [0, [() => ContainerDefinitions, 0], 0, 0, 0, () => VolumeList, () => TaskDefinitionPlacementConstraints, 64 | 0, 0, 0, () => Tags, 0, 0, () => ProxyConfiguration$, () => InferenceAccelerators, () => EphemeralStorage$, () => RuntimePlatform$, 2], 2
+  [_f, _cD, _tRA, _eRA, _nM, _vo, _pCl, _rCe, _cp, _me, _ta, _pMi, _iM, _pCr, _iAn, _eSp, _rPu, _eFI, _tEC],
+  [0, [() => ContainerDefinitions, 0], 0, 0, 0, () => VolumeList, () => TaskDefinitionPlacementConstraints, 64 | 0, 0, 0, () => Tags, 0, 0, () => ProxyConfiguration$, () => InferenceAccelerators, () => EphemeralStorage$, () => RuntimePlatform$, 2, () => TrustedExecutionConfiguration$], 2
 ];
 export var RegisterTaskDefinitionResponse$: StaticStructureSchema = [3, n0, _RTDRe,
   0,
@@ -3012,8 +3059,8 @@ export var Resource$: StaticStructureSchema = [3, n0, _R,
 ];
 export var ResourceRequirement$: StaticStructureSchema = [3, n0, _RR,
   0,
-  [_v, _t],
-  [0, 0], 2
+  [_t, _v, _sSh],
+  [0, 0, () => SharingStrategy$], 1
 ];
 export var Rollback$: StaticStructureSchema = [3, n0, _Ro,
   0,
@@ -3072,7 +3119,7 @@ export var ServiceConnectClientAlias$: StaticStructureSchema = [3, n0, _SCCA,
 ];
 export var ServiceConnectConfiguration$: StaticStructureSchema = [3, n0, _SCC,
   0,
-  [_ena, _na, _serv, _lC, _aLCc, _cCo],
+  [_ena, _na, _serv, _lC, _aLCc, _cCon],
   [2, 0, () => ServiceConnectServiceList, () => LogConfiguration$, () => ServiceConnectAccessLogConfiguration$, () => ServiceConnectContainerConfigurations], 1
 ];
 export var ServiceConnectService$: StaticStructureSchema = [3, n0, _SCS,
@@ -3272,13 +3319,13 @@ export var TagResourceResponse$: StaticStructureSchema = [3, n0, _TRRa,
 ];
 export var Task$: StaticStructureSchema = [3, n0, _Ta,
   0,
-  [_a, _at, _aZ, _cPN, _cA, _conn, _cAon, _cIA, _conta, _cp, _cAr, _dSe, _eEC, _eSA, _gr, _hS, _iAn, _lS, _lT, _me, _ov, _pV, _pF, _pSA, _pSAu, _sA, _sB, _sCtop, _sAt, _sRt, _sAto, _ta, _tA, _tDA, _ve, _eSp, _fES],
-  [() => Attachments, () => Attributes, 0, 0, 0, 0, 4, 0, () => Containers, 0, 4, 0, 2, 4, 0, 0, () => InferenceAccelerators, 0, 0, 0, [() => TaskOverride$, 0], 0, 0, 4, 4, 4, 0, 0, 4, 0, 4, () => Tags, 0, 0, 1, () => EphemeralStorage$, () => TaskEphemeralStorage$]
+  [_a, _at, _aZ, _cPN, _cA, _conn, _cAon, _cIA, _conta, _cp, _cAr, _dSe, _eEC, _eSA, _gr, _hS, _iAn, _lS, _lT, _me, _ov, _pV, _pF, _pSA, _pSAu, _sA, _sB, _sCtop, _sAt, _sRt, _sAto, _ta, _tA, _tDA, _ve, _eSp, _fES, _tES],
+  [() => Attachments, () => Attributes, 0, 0, 0, 0, 4, 0, () => Containers, 0, 4, 0, 2, 4, 0, 0, () => InferenceAccelerators, 0, 0, 0, [() => TaskOverride$, 0], 0, 0, 4, 4, 4, 0, 0, 4, 0, 4, () => Tags, 0, 0, 1, () => EphemeralStorage$, () => TaskEphemeralStorage$, () => TrustedExecutionSummary$]
 ];
 export var TaskDefinition$: StaticStructureSchema = [3, n0, _TD,
   0,
-  [_tDA, _cD, _f, _tRA, _eRA, _nM, _re, _vo, _st, _rAeq, _pCl, _comp, _rPu, _rCe, _cp, _me, _iAn, _pMi, _iM, _pCr, _rAe, _dAer, _dRAe, _rB, _eSp, _eFI],
-  [0, [() => ContainerDefinitions, 0], 0, 0, 0, 0, 1, () => VolumeList, 0, () => RequiresAttributes, () => TaskDefinitionPlacementConstraints, 64 | 0, () => RuntimePlatform$, 64 | 0, 0, 0, () => InferenceAccelerators, 0, 0, () => ProxyConfiguration$, 4, 4, 4, 0, () => EphemeralStorage$, 2]
+  [_tDA, _cD, _f, _tRA, _eRA, _nM, _re, _vo, _st, _rAeq, _pCl, _comp, _rPu, _rCe, _cp, _me, _iAn, _pMi, _iM, _pCr, _rAe, _dAer, _dRAe, _rB, _eSp, _eFI, _tEC],
+  [0, [() => ContainerDefinitions, 0], 0, 0, 0, 0, 1, () => VolumeList, 0, () => RequiresAttributes, () => TaskDefinitionPlacementConstraints, 64 | 0, () => RuntimePlatform$, 64 | 0, 0, 0, () => InferenceAccelerators, 0, 0, () => ProxyConfiguration$, 4, 4, 4, 0, () => EphemeralStorage$, 2, () => TrustedExecutionConfiguration$]
 ];
 export var TaskDefinitionPlacementConstraint$: StaticStructureSchema = [3, n0, _TDPC,
   0,
@@ -3334,6 +3381,16 @@ export var TotalLocalStorageGBRequest$: StaticStructureSchema = [3, n0, _TLSGBR,
   0,
   [_mi, _ma],
   [1, 1]
+];
+export var TrustedExecutionConfiguration$: StaticStructureSchema = [3, n0, _TEC,
+  0,
+  [_iMs, _aPt],
+  [0, 0], 1
+];
+export var TrustedExecutionSummary$: StaticStructureSchema = [3, n0, _TESr,
+  0,
+  [_iMs, _aPS],
+  [0, 0], 1
 ];
 export var Ulimit$: StaticStructureSchema = [3, n0, _U,
   0,
@@ -3702,6 +3759,9 @@ var GatewayStatusList = 64 | 0;
 var GatewaySummaryList: StaticListSchema = [1, n0, _GSL,
   0, () => GatewaySummary$
 ];
+var GpuDevices: StaticListSchema = [1, n0, _GDp,
+  0, () => GpuDevice$
+];
 var GpuIds = 64 | 0;
 var HostEntryList: StaticListSchema = [1, n0, _HEL,
   0, () => HostEntry$
@@ -3933,6 +3993,11 @@ export var ServiceConnectContainerConfiguration$: StaticUnionSchema = [4, n0, _S
   0,
   [_lL],
   [0]
+];
+export var SharingStrategy$: StaticUnionSchema = [4, n0, _SSh,
+  0,
+  [_nMv],
+  [() => NvidiaMpsAllocation$]
 ];
 export var UpdateGatewayConfiguration$: StaticUnionSchema = [4, n0, _UGC,
   0,

@@ -3,39 +3,6 @@
  * @public
  * @enum
  */
-export const RelatedItemType = {
-  COMMENT: "Comment",
-  CONNECT_CASE: "ConnectCase",
-  CONTACT: "Contact",
-  CUSTOM: "Custom",
-  FILE: "File",
-  SLA: "Sla",
-} as const;
-/**
- * @public
- */
-export type RelatedItemType = (typeof RelatedItemType)[keyof typeof RelatedItemType];
-
-/**
- * @public
- * @enum
- */
-export const AuditEventType = {
-  CASE_CREATED: "Case.Created",
-  CASE_UPDATED: "Case.Updated",
-  RELATED_ITEM_CREATED: "RelatedItem.Created",
-  RELATED_ITEM_DELETED: "RelatedItem.Deleted",
-  RELATED_ITEM_UPDATED: "RelatedItem.Updated",
-} as const;
-/**
- * @public
- */
-export type AuditEventType = (typeof AuditEventType)[keyof typeof AuditEventType];
-
-/**
- * @public
- * @enum
- */
 export const CommentBodyTextType = {
   PLAINTEXT: "Text/Plain",
 } as const;
@@ -55,6 +22,59 @@ export const SlaType = {
  * @public
  */
 export type SlaType = (typeof SlaType)[keyof typeof SlaType];
+
+/**
+ * @public
+ * @enum
+ */
+export const RelatedItemType = {
+  COMMENT: "Comment",
+  CONNECT_CASE: "ConnectCase",
+  CONTACT: "Contact",
+  CUSTOM: "Custom",
+  FILE: "File",
+  SLA: "Sla",
+} as const;
+/**
+ * @public
+ */
+export type RelatedItemType = (typeof RelatedItemType)[keyof typeof RelatedItemType];
+
+/**
+ * @public
+ * @enum
+ */
+export const AuditEventType = {
+  CASE_CREATED: "Case.Created",
+  CASE_MERGED: "Case.Merged",
+  CASE_UPDATED: "Case.Updated",
+  RELATED_ITEM_CREATED: "RelatedItem.Created",
+  RELATED_ITEM_DELETED: "RelatedItem.Deleted",
+  RELATED_ITEM_UPDATED: "RelatedItem.Updated",
+} as const;
+/**
+ * @public
+ */
+export type AuditEventType = (typeof AuditEventType)[keyof typeof AuditEventType];
+
+/**
+ * @public
+ * @enum
+ */
+export const MergeStatus = {
+  /**
+   * The merge finished and this case was the secondary. The case is closed and permanently read-only, but can be deleted.
+   */
+  COMPLETED: "COMPLETED",
+  /**
+   * The merge is running. The primary and secondary cases can't be modified until it finishes.
+   */
+  IN_PROGRESS: "IN_PROGRESS",
+} as const;
+/**
+ * @public
+ */
+export type MergeStatus = (typeof MergeStatus)[keyof typeof MergeStatus];
 
 /**
  * @public
@@ -111,6 +131,29 @@ export const DomainStatus = {
  * @public
  */
 export type DomainStatus = (typeof DomainStatus)[keyof typeof DomainStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const AutoIncludeFields = {
+  /**
+   * All fields on the case
+   */
+  ALL: "All",
+  /**
+   * Custom fields only
+   */
+  CUSTOM: "Custom",
+  /**
+   * System fields only
+   */
+  SYSTEM: "System",
+} as const;
+/**
+ * @public
+ */
+export type AutoIncludeFields = (typeof AutoIncludeFields)[keyof typeof AutoIncludeFields];
 
 /**
  * @public

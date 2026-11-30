@@ -3,6 +3,7 @@
 import packageInfo from "../package.json"; // eslint-disable-line
 
 import { createDefaultUserAgentProvider } from "@aws-sdk/core/client";
+import { blobHasher as streamHasher } from "@smithy/core/checksum";
 import { invalidProvider, loadConfigsForDefaultMode } from "@smithy/core/client";
 import {
   DEFAULT_USE_DUALSTACK_ENDPOINT,
@@ -36,6 +37,7 @@ export const getRuntimeConfig = (config: S3TablesClientConfig) => {
     requestHandler: RequestHandler.create(config?.requestHandler ?? defaultConfigProvider),
     retryMode: config?.retryMode ?? (async () => (await defaultConfigProvider()).retryMode || DEFAULT_RETRY_MODE),
     streamCollector: config?.streamCollector ?? streamCollector,
+    streamHasher: config?.streamHasher ?? streamHasher,
     useDualstackEndpoint: config?.useDualstackEndpoint ?? (() => Promise.resolve(DEFAULT_USE_DUALSTACK_ENDPOINT)),
     useFipsEndpoint: config?.useFipsEndpoint ?? (() => Promise.resolve(DEFAULT_USE_FIPS_ENDPOINT)),
   };

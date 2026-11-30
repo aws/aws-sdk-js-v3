@@ -1,5 +1,13 @@
 // smithy-typescript generated code
-import type { CertificateField, NotificationChannel, NotificationEvent, TrustAnchorType } from "./enums";
+import type {
+  CertificateField,
+  NotificationChannel,
+  NotificationEvent,
+  TipStatus,
+  TipSubjectSource,
+  TipSubjectType,
+  TrustAnchorType,
+} from "./enums";
 
 /**
  * <p>A single mapping entry for each supported specifier or sub-field.</p>
@@ -47,6 +55,30 @@ export interface Tag {
    * @public
    */
   value: string | undefined;
+}
+
+/**
+ * <p>The trusted identity propagation (TIP) settings of a profile. When you enable TIP, sessions from the profile include the identity from the certificate in <code>aws:OriginIdentity</code> condition keys, which callers can't set.</p>
+ * @public
+ */
+export interface TipConfiguration {
+  /**
+   * <p>Specifies whether you use trusted identity propagation (TIP) for the profile. This field supports the following values:</p> <ul> <li> <p> <code>ENABLED</code> – Sessions from the profile include the <code>aws:OriginIdentity</code> condition keys.</p> </li> <li> <p> <code>DISABLED</code> – Sessions from the profile don't include these keys.</p> </li> </ul>
+   * @public
+   */
+  status: TipStatus | undefined;
+
+  /**
+   * <p>Specifies whether the certificates for the profile identify workloads or people. This field supports the following values:</p> <ul> <li> <p> <code>workload</code> – The certificates identify workloads.</p> </li> <li> <p> <code>user</code> – The certificates identify people.</p> </li> </ul> <p>Sessions include the value in <code>aws:OriginIdentity/SubjectType</code>. If you omit this field, sessions don't include that key.</p>
+   * @public
+   */
+  subjectType?: TipSubjectType | undefined;
+
+  /**
+   * <p>The certificate field whose value becomes the subject, <code>aws:OriginIdentity/Subject</code>. This field supports the following values:</p> <ul> <li> <p> <code>x509Subject/CN</code> (default) – The common name (CN) in the certificate's Subject.</p> </li> <li> <p> <code>x509SAN/URI</code> – The first URI in the certificate's Subject Alternative Name (SAN) extension.</p> </li> </ul> <p>The profile's attribute mappings must include a rule for this field, and the default attribute mappings include one for each value. If the certificate has no value for the field, <code>CreateSession</code> denies the request.</p>
+   * @public
+   */
+  subjectSource?: TipSubjectSource | undefined;
 }
 
 /**
@@ -106,6 +138,18 @@ export interface CreateProfileRequest {
    * @public
    */
   acceptRoleSessionName?: boolean | undefined;
+
+  /**
+   * <p>An alias for the profile. When you set an alias, the response includes the alias ARN of the profile in <code>aliasArn</code>.</p> <p>An alias name contains 1 to 256 characters. It must begin with a letter (A-Z or a-z). It can contain only letters (A-Z and a-z), numbers (0-9), underscores (_), hyphens (-), and forward slashes (/). A forward slash can appear only between two other characters, so an alias name can't end with a forward slash or contain two in a row. Alias names that begin with <code>aws/</code>, in any combination of uppercase and lowercase letters, are reserved. Alias names are case sensitive.</p> <p>The alias name must be unique among resources of the same type in your account and Region. If another resource of the same type already has the alias, the request fails with a <code>ValidationException</code>. An invalid or reserved alias name also causes a <code>ValidationException</code>.</p> <p>If you omit this parameter or specify an empty string, the resource is created without an alias.</p>
+   * @public
+   */
+  aliasName?: string | undefined;
+
+  /**
+   * <p>The trusted identity propagation (TIP) settings for the profile. When you enable TIP, sessions from the profile include the identity from the certificate in <code>aws:OriginIdentity</code> condition keys.</p> <p>If you omit this parameter, the profile doesn't use TIP.</p>
+   * @public
+   */
+  tipConfiguration?: TipConfiguration | undefined;
 }
 
 /**
@@ -196,6 +240,30 @@ export interface ProfileDetail {
    * @public
    */
   attributeMappings?: AttributeMapping[] | undefined;
+
+  /**
+   * <p>The alias of the profile. Present only if the profile has an alias.</p>
+   * @public
+   */
+  aliasName?: string | undefined;
+
+  /**
+   * <p>The alias ARN of the profile, in the form <code>arn:<i>partition</i>:rolesanywhere:<i>region</i>:<i>account</i>:alias/profile/<i>alias-name</i> </code>. Present only if the profile has an alias.</p> <p>You can use the alias ARN in place of the resource ID or ARN in the request parameters whose descriptions say that they accept an alias ARN. Don't use the alias ARN in Identity and Access Management (IAM) policies. A policy statement that names an alias ARN doesn't apply to the resource that holds the alias. Write policies with the ARN that contains the resource ID instead.</p>
+   * @public
+   */
+  aliasArn?: string | undefined;
+
+  /**
+   * <p>The trusted identity propagation (TIP) settings of the profile.</p>
+   * @public
+   */
+  tipConfiguration?: TipConfiguration | undefined;
+
+  /**
+   * <p>The alias that the resource had before the update request. IAM Roles Anywhere returns this value only in the response to an update request that changed or removed an existing alias. It isn't returned when the alias was unchanged, when the resource had no alias before the request, or by other operations.</p>
+   * @public
+   */
+  previousAliasName?: string | undefined;
 }
 
 /**
@@ -333,6 +401,12 @@ export interface CreateTrustAnchorRequest {
   enabled?: boolean | undefined;
 
   /**
+   * <p>Specifies whether the trust anchor checks certificate revocation status against CRL distribution points.</p>
+   * @public
+   */
+  crlDpRevocationEnabled?: boolean | undefined;
+
+  /**
    * <p>The tags to attach to the trust anchor.</p>
    * @public
    */
@@ -343,6 +417,12 @@ export interface CreateTrustAnchorRequest {
    * @public
    */
   notificationSettings?: NotificationSetting[] | undefined;
+
+  /**
+   * <p>An alias for the trust anchor. When you set an alias, the response includes the alias ARN of the trust anchor in <code>aliasArn</code>.</p> <p>An alias name contains 1 to 256 characters. It must begin with a letter (A-Z or a-z). It can contain only letters (A-Z and a-z), numbers (0-9), underscores (_), hyphens (-), and forward slashes (/). A forward slash can appear only between two other characters, so an alias name can't end with a forward slash or contain two in a row. Alias names that begin with <code>aws/</code>, in any combination of uppercase and lowercase letters, are reserved. Alias names are case sensitive.</p> <p>The alias name must be unique among resources of the same type in your account and Region. If another resource of the same type already has the alias, the request fails with a <code>ValidationException</code>. An invalid or reserved alias name also causes a <code>ValidationException</code>.</p> <p>If you omit this parameter or specify an empty string, the resource is created without an alias.</p>
+   * @public
+   */
+  aliasName?: string | undefined;
 }
 
 /**
@@ -417,6 +497,12 @@ export interface TrustAnchorDetail {
   enabled?: boolean | undefined;
 
   /**
+   * <p>Specifies whether the trust anchor checks certificate revocation status against CRL distribution points.</p>
+   * @public
+   */
+  crlDpRevocationEnabled?: boolean | undefined;
+
+  /**
    * <p>The ISO-8601 timestamp when the trust anchor was created. </p>
    * @public
    */
@@ -433,6 +519,24 @@ export interface TrustAnchorDetail {
    * @public
    */
   notificationSettings?: NotificationSettingDetail[] | undefined;
+
+  /**
+   * <p>The alias of the trust anchor. Present only if the trust anchor has an alias.</p>
+   * @public
+   */
+  aliasName?: string | undefined;
+
+  /**
+   * <p>The alias ARN of the trust anchor, in the form <code>arn:<i>partition</i>:rolesanywhere:<i>region</i>:<i>account</i>:alias/trust-anchor/<i>alias-name</i> </code>. Present only if the trust anchor has an alias.</p> <p>You can use the alias ARN in place of the resource ID or ARN in the request parameters whose descriptions say that they accept an alias ARN. Don't use the alias ARN in Identity and Access Management (IAM) policies. A policy statement that names an alias ARN doesn't apply to the resource that holds the alias. Write policies with the ARN that contains the resource ID instead.</p>
+   * @public
+   */
+  aliasArn?: string | undefined;
+
+  /**
+   * <p>The alias that the resource had before the update request. IAM Roles Anywhere returns this value only in the response to an update request that changed or removed an existing alias. It isn't returned when the alias was unchanged, when the resource had no alias before the request, or by other operations.</p>
+   * @public
+   */
+  previousAliasName?: string | undefined;
 }
 
 /**
@@ -540,6 +644,24 @@ export interface CrlDetail {
    * @public
    */
   updatedAt?: Date | undefined;
+
+  /**
+   * <p>The alias of the certificate revocation list (CRL). Present only if the CRL has an alias.</p>
+   * @public
+   */
+  aliasName?: string | undefined;
+
+  /**
+   * <p>The alias ARN of the certificate revocation list (CRL), in the form <code>arn:<i>partition</i>:rolesanywhere:<i>region</i>:<i>account</i>:alias/crl/<i>alias-name</i> </code>. Present only if the CRL has an alias.</p> <p>You can use the alias ARN in place of the resource ID or ARN in the request parameters whose descriptions say that they accept an alias ARN. Don't use the alias ARN in Identity and Access Management (IAM) policies. A policy statement that names an alias ARN doesn't apply to the resource that holds the alias. Write policies with the ARN that contains the resource ID instead.</p>
+   * @public
+   */
+  aliasArn?: string | undefined;
+
+  /**
+   * <p>The alias that the resource had before the update request. IAM Roles Anywhere returns this value only in the response to an update request that changed or removed an existing alias. It isn't returned when the alias was unchanged, when the resource had no alias before the request, or by other operations.</p>
+   * @public
+   */
+  previousAliasName?: string | undefined;
 }
 
 /**
@@ -558,7 +680,7 @@ export interface CrlDetailResponse {
  */
 export interface ScalarCrlRequest {
   /**
-   * <p>The unique identifier of the certificate revocation list (CRL).</p>
+   * <p>The certificate revocation list (CRL) to act on. You can specify one of the following:</p> <ul> <li> <p>The CRL ID.</p> </li> <li> <p>The CRL ARN.</p> </li> <li> <p>The alias ARN of the CRL.</p> </li> </ul> <p>An ARN must be for a CRL in your account and Region.</p>
    * @public
    */
   crlId: string | undefined;
@@ -593,10 +715,16 @@ export interface ImportCrlRequest {
   tags?: Tag[] | undefined;
 
   /**
-   * <p>The ARN of the TrustAnchor the certificate revocation list (CRL) will provide revocation for.</p>
+   * <p>The ARN of the trust anchor that the certificate revocation list (CRL) provides revocation for. Specify the trust anchor ARN that contains the trust anchor ID. This parameter doesn't support alias ARNs. If you specify an alias ARN, the request fails with <code>ResourceNotFoundException</code>.</p>
    * @public
    */
   trustAnchorArn: string | undefined;
+
+  /**
+   * <p>An alias for the certificate revocation list (CRL). When you set an alias, the response includes the alias ARN of the CRL in <code>aliasArn</code>.</p> <p>An alias name contains 1 to 256 characters. It must begin with a letter (A-Z or a-z). It can contain only letters (A-Z and a-z), numbers (0-9), underscores (_), hyphens (-), and forward slashes (/). A forward slash can appear only between two other characters, so an alias name can't end with a forward slash or contain two in a row. Alias names that begin with <code>aws/</code>, in any combination of uppercase and lowercase letters, are reserved. Alias names are case sensitive.</p> <p>The alias name must be unique among resources of the same type in your account and Region. If another resource of the same type already has the alias, the request fails with a <code>ValidationException</code>. An invalid or reserved alias name also causes a <code>ValidationException</code>.</p> <p>If you omit this parameter or specify an empty string, the resource is created without an alias.</p>
+   * @public
+   */
+  aliasName?: string | undefined;
 }
 
 /**
@@ -638,7 +766,7 @@ export interface ListRequest {
  */
 export interface UpdateCrlRequest {
   /**
-   * <p>The unique identifier of the certificate revocation list (CRL).</p>
+   * <p>The certificate revocation list (CRL) to act on. You can specify one of the following:</p> <ul> <li> <p>The CRL ID.</p> </li> <li> <p>The CRL ARN.</p> </li> <li> <p>The alias ARN of the CRL.</p> </li> </ul> <p>An ARN must be for a CRL in your account and Region.</p>
    * @public
    */
   crlId: string | undefined;
@@ -654,6 +782,12 @@ export interface UpdateCrlRequest {
    * @public
    */
   crlData?: Uint8Array | undefined;
+
+  /**
+   * <p>The alias for the certificate revocation list (CRL).</p> <p>You can use this parameter in the following ways:</p> <ul> <li> <p>To set or change the alias, specify the new alias name. After the change, the previous alias ARN no longer identifies the resource. You can then assign the previous alias to another resource of the same type. A change can take a short time to take effect for requests that use an alias ARN.</p> </li> <li> <p>To remove the alias, specify an empty string.</p> </li> <li> <p>To keep the current alias, omit this parameter.</p> </li> </ul> <p>An alias name contains 1 to 256 characters. It must begin with a letter (A-Z or a-z). It can contain only letters (A-Z and a-z), numbers (0-9), underscores (_), hyphens (-), and forward slashes (/). A forward slash can appear only between two other characters, so an alias name can't end with a forward slash or contain two in a row. Alias names that begin with <code>aws/</code>, in any combination of uppercase and lowercase letters, are reserved. Alias names are case sensitive.</p> <p>The alias name must be unique among resources of the same type in your account and Region. If another resource of the same type already has the alias, the request fails with a <code>ValidationException</code>. An invalid or reserved alias name also causes a <code>ValidationException</code>.</p>
+   * @public
+   */
+  aliasName?: string | undefined;
 }
 
 /**
@@ -661,7 +795,7 @@ export interface UpdateCrlRequest {
  */
 export interface DeleteAttributeMappingRequest {
   /**
-   * <p>The unique identifier of the profile.</p>
+   * <p>The profile to act on. You can specify one of the following:</p> <ul> <li> <p>The profile ID.</p> </li> <li> <p>The profile ARN.</p> </li> <li> <p>The alias ARN of the profile.</p> </li> </ul> <p>An ARN must be for a profile in your account and Region.</p>
    * @public
    */
   profileId: string | undefined;
@@ -695,7 +829,7 @@ export interface DeleteAttributeMappingResponse {
  */
 export interface ScalarProfileRequest {
   /**
-   * <p>The unique identifier of the profile.</p>
+   * <p>The profile to act on. You can specify one of the following:</p> <ul> <li> <p>The profile ID.</p> </li> <li> <p>The profile ARN.</p> </li> <li> <p>The alias ARN of the profile.</p> </li> </ul> <p>An ARN must be for a profile in your account and Region.</p>
    * @public
    */
   profileId: string | undefined;
@@ -706,7 +840,7 @@ export interface ScalarProfileRequest {
  */
 export interface ScalarTrustAnchorRequest {
   /**
-   * <p>The unique identifier of the trust anchor.</p>
+   * <p>The trust anchor to act on. You can specify one of the following:</p> <ul> <li> <p>The trust anchor ID.</p> </li> <li> <p>The trust anchor ARN.</p> </li> <li> <p>The alias ARN of the trust anchor.</p> </li> </ul> <p>An ARN must be for a trust anchor in your account and Region.</p>
    * @public
    */
   trustAnchorId: string | undefined;
@@ -962,7 +1096,7 @@ export interface NotificationSettingKey {
  */
 export interface PutAttributeMappingRequest {
   /**
-   * <p>The unique identifier of the profile.</p>
+   * <p>The profile to act on. You can specify one of the following:</p> <ul> <li> <p>The profile ID.</p> </li> <li> <p>The profile ARN.</p> </li> <li> <p>The alias ARN of the profile.</p> </li> </ul> <p>An ARN must be for a profile in your account and Region.</p>
    * @public
    */
   profileId: string | undefined;
@@ -996,7 +1130,7 @@ export interface PutAttributeMappingResponse {
  */
 export interface UpdateProfileRequest {
   /**
-   * <p>The unique identifier of the profile.</p>
+   * <p>The profile to act on. You can specify one of the following:</p> <ul> <li> <p>The profile ID.</p> </li> <li> <p>The profile ARN.</p> </li> <li> <p>The alias ARN of the profile.</p> </li> </ul> <p>An ARN must be for a profile in your account and Region.</p>
    * @public
    */
   profileId: string | undefined;
@@ -1036,6 +1170,18 @@ export interface UpdateProfileRequest {
    * @public
    */
   acceptRoleSessionName?: boolean | undefined;
+
+  /**
+   * <p>The alias for the profile.</p> <p>You can use this parameter in the following ways:</p> <ul> <li> <p>To set or change the alias, specify the new alias name. After the change, the previous alias ARN no longer identifies the resource. You can then assign the previous alias to another resource of the same type. A change can take a short time to take effect for requests that use an alias ARN.</p> </li> <li> <p>To remove the alias, specify an empty string.</p> </li> <li> <p>To keep the current alias, omit this parameter.</p> </li> </ul> <p>An alias name contains 1 to 256 characters. It must begin with a letter (A-Z or a-z). It can contain only letters (A-Z and a-z), numbers (0-9), underscores (_), hyphens (-), and forward slashes (/). A forward slash can appear only between two other characters, so an alias name can't end with a forward slash or contain two in a row. Alias names that begin with <code>aws/</code>, in any combination of uppercase and lowercase letters, are reserved. Alias names are case sensitive.</p> <p>The alias name must be unique among resources of the same type in your account and Region. If another resource of the same type already has the alias, the request fails with a <code>ValidationException</code>. An invalid or reserved alias name also causes a <code>ValidationException</code>.</p>
+   * @public
+   */
+  aliasName?: string | undefined;
+
+  /**
+   * <p>The trusted identity propagation (TIP) settings for the profile. The settings that you specify replace the current settings, and a field that you omit returns to its default. If you omit this parameter, the TIP settings don't change.</p>
+   * @public
+   */
+  tipConfiguration?: TipConfiguration | undefined;
 }
 
 /**
@@ -1121,7 +1267,7 @@ export interface TagResourceResponse {}
  */
 export interface UpdateTrustAnchorRequest {
   /**
-   * <p>The unique identifier of the trust anchor.</p>
+   * <p>The trust anchor to act on. You can specify one of the following:</p> <ul> <li> <p>The trust anchor ID.</p> </li> <li> <p>The trust anchor ARN.</p> </li> <li> <p>The alias ARN of the trust anchor.</p> </li> </ul> <p>An ARN must be for a trust anchor in your account and Region.</p>
    * @public
    */
   trustAnchorId: string | undefined;
@@ -1137,6 +1283,18 @@ export interface UpdateTrustAnchorRequest {
    * @public
    */
   source?: Source | undefined;
+
+  /**
+   * <p>Specifies whether the trust anchor checks certificate revocation status against CRL distribution points.</p>
+   * @public
+   */
+  crlDpRevocationEnabled?: boolean | undefined;
+
+  /**
+   * <p>The alias for the trust anchor.</p> <p>You can use this parameter in the following ways:</p> <ul> <li> <p>To set or change the alias, specify the new alias name. After the change, the previous alias ARN no longer identifies the resource. You can then assign the previous alias to another resource of the same type. A change can take a short time to take effect for requests that use an alias ARN.</p> </li> <li> <p>To remove the alias, specify an empty string.</p> </li> <li> <p>To keep the current alias, omit this parameter.</p> </li> </ul> <p>An alias name contains 1 to 256 characters. It must begin with a letter (A-Z or a-z). It can contain only letters (A-Z and a-z), numbers (0-9), underscores (_), hyphens (-), and forward slashes (/). A forward slash can appear only between two other characters, so an alias name can't end with a forward slash or contain two in a row. Alias names that begin with <code>aws/</code>, in any combination of uppercase and lowercase letters, are reserved. Alias names are case sensitive.</p> <p>The alias name must be unique among resources of the same type in your account and Region. If another resource of the same type already has the alias, the request fails with a <code>ValidationException</code>. An invalid or reserved alias name also causes a <code>ValidationException</code>.</p>
+   * @public
+   */
+  aliasName?: string | undefined;
 }
 
 /**

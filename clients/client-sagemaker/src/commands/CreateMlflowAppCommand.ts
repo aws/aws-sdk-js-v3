@@ -37,6 +37,10 @@ export interface CreateMlflowAppCommandOutput extends CreateMlflowAppResponse, _
  *   ArtifactStoreUri: "STRING_VALUE", // required
  *   RoleArn: "STRING_VALUE", // required
  *   KmsKeyId: "STRING_VALUE",
+ *   AccessControlConfiguration: { // AccessControlConfiguration
+ *     Status: "ENABLED" || "DISABLED",
+ *     AdminPrincipalArn: "STRING_VALUE",
+ *   },
  *   ModelRegistrationMode: "AutoModelRegistrationEnabled" || "AutoModelRegistrationDisabled",
  *   WeeklyMaintenanceWindowStart: "STRING_VALUE",
  *   AccountDefaultStatus: "ENABLED" || "DISABLED",

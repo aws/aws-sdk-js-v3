@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { RejectVpcEndpointConnectionsRequest, RejectVpcEndpointConnectionsResult } from "../models/models_7";
+import type { RejectVpcEndpointConnectionsRequest, RejectVpcEndpointConnectionsResult } from "../models/models_8";
 import { RejectVpcEndpointConnections$ } from "../schemas/schemas_0";
 
 /**
@@ -36,6 +36,9 @@ export interface RejectVpcEndpointConnectionsCommandOutput extends RejectVpcEndp
  *   DryRun: true || false,
  *   ServiceId: "STRING_VALUE", // required
  *   VpcEndpointIds: [ // VpcEndpointIdList // required
+ *     "STRING_VALUE",
+ *   ],
+ *   TransitGatewayAttachmentIds: [ // TransitGatewayAttachmentIdList
  *     "STRING_VALUE",
  *   ],
  * };

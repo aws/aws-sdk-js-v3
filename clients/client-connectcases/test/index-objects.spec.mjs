@@ -6,7 +6,16 @@ import {
   AuditEventFieldValueUnion$,
   AuditEventPerformedBy$,
   AuditEventType,
+  AuditMergeMetadata$,
+  AutoIncludeFields,
   BasicLayout$,
+  BatchCreateRelatedItem$,
+  BatchCreateRelatedItemCommand,
+  BatchCreateRelatedItemErrorEntry$,
+  BatchCreateRelatedItemIdentifier$,
+  BatchCreateRelatedItemRequest$,
+  BatchCreateRelatedItemResponse$,
+  BatchCreateRelatedItemSuccessEntry$,
   BatchGetCaseRule$,
   BatchGetCaseRuleCommand,
   BatchGetCaseRuleRequest$,
@@ -19,10 +28,19 @@ import {
   BatchPutFieldOptionsCommand,
   BatchPutFieldOptionsRequest$,
   BatchPutFieldOptionsResponse$,
+  BatchUpdateCase$,
+  BatchUpdateCaseCommand,
+  BatchUpdateCaseErrorEntry$,
+  BatchUpdateCaseIdentifier$,
+  BatchUpdateCaseRequest$,
+  BatchUpdateCaseResponse$,
+  BatchUpdateCaseSuccessEntry$,
   BooleanCondition$,
   BooleanOperands$,
   CaseEventIncludedData$,
   CaseFilter$,
+  CaseIdentifier$,
+  CaseIdentifierUnion$,
   CaseRuleDetails$,
   CaseRuleError$,
   CaseRuleIdentifier$,
@@ -116,14 +134,17 @@ import {
   FieldFilter$,
   FieldGroup$,
   FieldIdentifier$,
+  FieldIdentifierUnion$,
   FieldItem$,
   FieldNamespace,
   FieldOption$,
   FieldOptionError$,
   FieldOptionsCaseRule$,
+  FieldsConfiguration$,
   FieldSummary$,
   FieldType,
   FieldValue$,
+  FieldValueInput$,
   FieldValueUnion$,
   FileContent$,
   FileFilter$,
@@ -149,6 +170,10 @@ import {
   GetLayoutCommand,
   GetLayoutRequest$,
   GetLayoutResponse$,
+  GetMergeCasesStatus$,
+  GetMergeCasesStatusCommand,
+  GetMergeCasesStatusRequest$,
+  GetMergeCasesStatusResponse$,
   GetTemplate$,
   GetTemplateCommand,
   GetTemplateRequest$,
@@ -192,6 +217,7 @@ import {
   ListTemplatesCommand,
   ListTemplatesRequest$,
   ListTemplatesResponse$,
+  MergeStatus,
   OperandOne$,
   OperandTwo$,
   Order,
@@ -215,6 +241,7 @@ import {
   RelatedItemContent$,
   RelatedItemEventIncludedData$,
   RelatedItemInputContent$,
+  RelatedItemsConfiguration$,
   RelatedItemType,
   RelatedItemTypeFilter$,
   RelatedItemUpdateContent$,
@@ -250,7 +277,13 @@ import {
   SlaInputContent$,
   SlaStatus,
   SlaType,
+  SlaUpdateConfiguration$,
+  SlaUpdateContent$,
   Sort$,
+  StartMergeCases$,
+  StartMergeCasesCommand,
+  StartMergeCasesRequest$,
+  StartMergeCasesResponse$,
   TagFilter$,
   TagPropagationConfiguration$,
   TagPropagationResourceType,
@@ -300,12 +333,16 @@ import assert from "node:assert";
 assert(typeof ConnectCasesClient === "function");
 assert(typeof ConnectCases === "function");
 // commands
+assert(typeof BatchCreateRelatedItemCommand === "function");
+assert(typeof BatchCreateRelatedItem$ === "object");
 assert(typeof BatchGetCaseRuleCommand === "function");
 assert(typeof BatchGetCaseRule$ === "object");
 assert(typeof BatchGetFieldCommand === "function");
 assert(typeof BatchGetField$ === "object");
 assert(typeof BatchPutFieldOptionsCommand === "function");
 assert(typeof BatchPutFieldOptions$ === "object");
+assert(typeof BatchUpdateCaseCommand === "function");
+assert(typeof BatchUpdateCase$ === "object");
 assert(typeof CreateCaseCommand === "function");
 assert(typeof CreateCase$ === "object");
 assert(typeof CreateCaseRuleCommand === "function");
@@ -344,6 +381,8 @@ assert(typeof GetDomainCommand === "function");
 assert(typeof GetDomain$ === "object");
 assert(typeof GetLayoutCommand === "function");
 assert(typeof GetLayout$ === "object");
+assert(typeof GetMergeCasesStatusCommand === "function");
+assert(typeof GetMergeCasesStatus$ === "object");
 assert(typeof GetTemplateCommand === "function");
 assert(typeof GetTemplate$ === "object");
 assert(typeof ListCaseRulesCommand === "function");
@@ -370,6 +409,8 @@ assert(typeof SearchCasesCommand === "function");
 assert(typeof SearchCases$ === "object");
 assert(typeof SearchRelatedItemsCommand === "function");
 assert(typeof SearchRelatedItems$ === "object");
+assert(typeof StartMergeCasesCommand === "function");
+assert(typeof StartMergeCases$ === "object");
 assert(typeof TagResourceCommand === "function");
 assert(typeof TagResource$ === "object");
 assert(typeof UntagResourceCommand === "function");
@@ -391,17 +432,30 @@ assert(typeof AuditEvent$ === "object");
 assert(typeof AuditEventField$ === "object");
 assert(typeof AuditEventFieldValueUnion$ === "object");
 assert(typeof AuditEventPerformedBy$ === "object");
+assert(typeof AuditMergeMetadata$ === "object");
 assert(typeof BasicLayout$ === "object");
+assert(typeof BatchCreateRelatedItemErrorEntry$ === "object");
+assert(typeof BatchCreateRelatedItemIdentifier$ === "object");
+assert(typeof BatchCreateRelatedItemRequest$ === "object");
+assert(typeof BatchCreateRelatedItemResponse$ === "object");
+assert(typeof BatchCreateRelatedItemSuccessEntry$ === "object");
 assert(typeof BatchGetCaseRuleRequest$ === "object");
 assert(typeof BatchGetCaseRuleResponse$ === "object");
 assert(typeof BatchGetFieldRequest$ === "object");
 assert(typeof BatchGetFieldResponse$ === "object");
 assert(typeof BatchPutFieldOptionsRequest$ === "object");
 assert(typeof BatchPutFieldOptionsResponse$ === "object");
+assert(typeof BatchUpdateCaseErrorEntry$ === "object");
+assert(typeof BatchUpdateCaseIdentifier$ === "object");
+assert(typeof BatchUpdateCaseRequest$ === "object");
+assert(typeof BatchUpdateCaseResponse$ === "object");
+assert(typeof BatchUpdateCaseSuccessEntry$ === "object");
 assert(typeof BooleanCondition$ === "object");
 assert(typeof BooleanOperands$ === "object");
 assert(typeof CaseEventIncludedData$ === "object");
 assert(typeof CaseFilter$ === "object");
+assert(typeof CaseIdentifier$ === "object");
+assert(typeof CaseIdentifierUnion$ === "object");
 assert(typeof CaseRuleDetails$ === "object");
 assert(typeof CaseRuleError$ === "object");
 assert(typeof CaseRuleIdentifier$ === "object");
@@ -460,12 +514,15 @@ assert(typeof FieldError$ === "object");
 assert(typeof FieldFilter$ === "object");
 assert(typeof FieldGroup$ === "object");
 assert(typeof FieldIdentifier$ === "object");
+assert(typeof FieldIdentifierUnion$ === "object");
 assert(typeof FieldItem$ === "object");
 assert(typeof FieldOption$ === "object");
 assert(typeof FieldOptionError$ === "object");
 assert(typeof FieldOptionsCaseRule$ === "object");
+assert(typeof FieldsConfiguration$ === "object");
 assert(typeof FieldSummary$ === "object");
 assert(typeof FieldValue$ === "object");
+assert(typeof FieldValueInput$ === "object");
 assert(typeof FieldValueUnion$ === "object");
 assert(typeof FileContent$ === "object");
 assert(typeof FileFilter$ === "object");
@@ -481,6 +538,8 @@ assert(typeof GetDomainResponse$ === "object");
 assert(typeof GetFieldResponse$ === "object");
 assert(typeof GetLayoutRequest$ === "object");
 assert(typeof GetLayoutResponse$ === "object");
+assert(typeof GetMergeCasesStatusRequest$ === "object");
+assert(typeof GetMergeCasesStatusResponse$ === "object");
 assert(typeof GetTemplateRequest$ === "object");
 assert(typeof GetTemplateResponse$ === "object");
 assert(typeof HiddenCaseRule$ === "object");
@@ -512,6 +571,7 @@ assert(typeof PutCaseEventConfigurationResponse$ === "object");
 assert(typeof RelatedItemContent$ === "object");
 assert(typeof RelatedItemEventIncludedData$ === "object");
 assert(typeof RelatedItemInputContent$ === "object");
+assert(typeof RelatedItemsConfiguration$ === "object");
 assert(typeof RelatedItemTypeFilter$ === "object");
 assert(typeof RelatedItemUpdateContent$ === "object");
 assert(typeof RequiredCaseRule$ === "object");
@@ -532,7 +592,11 @@ assert(typeof SlaContent$ === "object");
 assert(typeof SlaFilter$ === "object");
 assert(typeof SlaInputConfiguration$ === "object");
 assert(typeof SlaInputContent$ === "object");
+assert(typeof SlaUpdateConfiguration$ === "object");
+assert(typeof SlaUpdateContent$ === "object");
 assert(typeof Sort$ === "object");
+assert(typeof StartMergeCasesRequest$ === "object");
+assert(typeof StartMergeCasesResponse$ === "object");
 assert(typeof TagFilter$ === "object");
 assert(typeof TagPropagationConfiguration$ === "object");
 assert(typeof TagResourceRequest$ === "object");
@@ -556,10 +620,12 @@ assert(typeof UpdateTemplateResponse$ === "object");
 assert(typeof UserUnion$ === "object");
 // enums
 assert(typeof AuditEventType === "object");
+assert(typeof AutoIncludeFields === "object");
 assert(typeof CommentBodyTextType === "object");
 assert(typeof DomainStatus === "object");
 assert(typeof FieldNamespace === "object");
 assert(typeof FieldType === "object");
+assert(typeof MergeStatus === "object");
 assert(typeof Order === "object");
 assert(typeof RelatedItemType === "object");
 assert(typeof RuleType === "object");

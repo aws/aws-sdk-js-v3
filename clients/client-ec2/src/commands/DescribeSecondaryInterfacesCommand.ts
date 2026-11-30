@@ -60,6 +60,7 @@ export interface DescribeSecondaryInterfacesCommandOutput extends DescribeSecond
  * //         AttachTime: new Date("TIMESTAMP"),
  * //         DeleteOnTermination: true || false,
  * //         DeviceIndex: Number("int"),
+ * //         EnaQueueCount: Number("int"),
  * //         InstanceId: "STRING_VALUE",
  * //         InstanceOwnerId: "STRING_VALUE",
  * //         NetworkCardIndex: Number("int"),
@@ -77,7 +78,7 @@ export interface DescribeSecondaryInterfacesCommandOutput extends DescribeSecond
  * //       SecondaryInterfaceType: "secondary",
  * //       SecondarySubnetId: "STRING_VALUE",
  * //       SecondaryNetworkId: "STRING_VALUE",
- * //       SecondaryNetworkType: "rdma",
+ * //       SecondaryNetworkType: "rdma" || "virtual-edge",
  * //       SourceDestCheck: true || false,
  * //       Status: "available" || "in-use",
  * //       Tags: [ // TagList
@@ -86,6 +87,12 @@ export interface DescribeSecondaryInterfacesCommandOutput extends DescribeSecond
  * //           Value: "STRING_VALUE",
  * //         },
  * //       ],
+ * //       Ipv6Addresses: [ // SecondaryInterfaceIpv6AddressList
+ * //         { // SecondaryInterfaceIpv6Address
+ * //           Ipv6Address: "STRING_VALUE",
+ * //         },
+ * //       ],
+ * //       VlanMode: "access",
  * //     },
  * //   ],
  * //   NextToken: "STRING_VALUE",

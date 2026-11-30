@@ -12,6 +12,12 @@ export class AccessDeniedException extends __BaseException {
   readonly name = "AccessDeniedException" as const;
   readonly $fault = "client" as const;
   /**
+   * The error code associated with the access denial. Not always present.
+   * @public
+   */
+  errorCode?: string | undefined;
+
+  /**
    * @internal
    */
   constructor(opts: __ExceptionOptionType<AccessDeniedException, __BaseException>) {
@@ -21,55 +27,6 @@ export class AccessDeniedException extends __BaseException {
       ...opts,
     });
     Object.setPrototypeOf(this, AccessDeniedException.prototype);
-  }
-}
-
-/**
- * The operation could not be completed because of a conflict with the current
- * state of the resource.
- * @public
- */
-export class ConflictException extends __BaseException {
-  public static readonly shapeId: string = "com.amazonaws.cloudwatchomni#ConflictException";
-  readonly name = "ConflictException" as const;
-  readonly $fault = "client" as const;
-  /**
-   * The type of conflict that caused the request to fail. Not always present.
-   * @public
-   */
-  conflictType?: string | undefined;
-
-  /**
-   * The identifier of the resource that is in conflict. Not always present.
-   * @public
-   */
-  resourceId?: string | undefined;
-
-  /**
-   * The type of the resource that is in conflict. Not always present.
-   * @public
-   */
-  resourceType?: string | undefined;
-
-  /**
-   * The error code associated with the conflict. Not always present.
-   * @public
-   */
-  errorCode?: string | undefined;
-
-  /**
-   * @internal
-   */
-  constructor(opts: __ExceptionOptionType<ConflictException, __BaseException>) {
-    super({
-      name: "ConflictException",
-      $fault: "client",
-      ...opts,
-    });
-    Object.setPrototypeOf(this, ConflictException.prototype);
-    this.conflictType = opts.conflictType;
-    this.resourceId = opts.resourceId;
-    this.resourceType = opts.resourceType;
     this.errorCode = opts.errorCode;
   }
 }
@@ -146,27 +103,6 @@ export class ResourceNotFoundException extends __BaseException {
 }
 
 /**
- * A service quota was exceeded.
- * @public
- */
-export class ServiceQuotaExceededException extends __BaseException {
-  public static readonly shapeId: string = "com.amazonaws.cloudwatchomni#ServiceQuotaExceededException";
-  readonly name = "ServiceQuotaExceededException" as const;
-  readonly $fault = "client" as const;
-  /**
-   * @internal
-   */
-  constructor(opts: __ExceptionOptionType<ServiceQuotaExceededException, __BaseException>) {
-    super({
-      name: "ServiceQuotaExceededException",
-      $fault: "client",
-      ...opts,
-    });
-    Object.setPrototypeOf(this, ServiceQuotaExceededException.prototype);
-  }
-}
-
-/**
  * The request was throttled due to exceeding the allowed request rate.
  * @public
  */
@@ -223,5 +159,98 @@ export class ValidationException extends __BaseException {
     });
     Object.setPrototypeOf(this, ValidationException.prototype);
     this.errorCode = opts.errorCode;
+  }
+}
+
+/**
+ * The operation could not be completed because of a conflict with the current
+ * state of the resource.
+ * @public
+ */
+export class ConflictException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.cloudwatchomni#ConflictException";
+  readonly name = "ConflictException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * The type of conflict that caused the request to fail. Not always present.
+   * @public
+   */
+  conflictType?: string | undefined;
+
+  /**
+   * The identifier of the resource that is in conflict. Not always present.
+   * @public
+   */
+  resourceId?: string | undefined;
+
+  /**
+   * The type of the resource that is in conflict. Not always present.
+   * @public
+   */
+  resourceType?: string | undefined;
+
+  /**
+   * The error code associated with the conflict. Not always present.
+   * @public
+   */
+  errorCode?: string | undefined;
+
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<ConflictException, __BaseException>) {
+    super({
+      name: "ConflictException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, ConflictException.prototype);
+    this.conflictType = opts.conflictType;
+    this.resourceId = opts.resourceId;
+    this.resourceType = opts.resourceType;
+    this.errorCode = opts.errorCode;
+  }
+}
+
+/**
+ * A service quota was exceeded.
+ * @public
+ */
+export class ServiceQuotaExceededException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.cloudwatchomni#ServiceQuotaExceededException";
+  readonly name = "ServiceQuotaExceededException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<ServiceQuotaExceededException, __BaseException>) {
+    super({
+      name: "ServiceQuotaExceededException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, ServiceQuotaExceededException.prototype);
+  }
+}
+
+/**
+ * The requested actions produce a credential that exceeds the maximum size. Request fewer
+ * actions.
+ * @public
+ */
+export class PolicyTooLargeException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.cloudwatchomni#PolicyTooLargeException";
+  readonly name = "PolicyTooLargeException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<PolicyTooLargeException, __BaseException>) {
+    super({
+      name: "PolicyTooLargeException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, PolicyTooLargeException.prototype);
   }
 }

@@ -5,7 +5,7 @@ import { _ep0, _mw0, command } from "../commandBuilder";
 import type {
   DescribeIpamResourceDiscoveryAssociationsRequest,
   DescribeIpamResourceDiscoveryAssociationsResult,
-} from "../models/models_4";
+} from "../models/models_5";
 import { DescribeIpamResourceDiscoveryAssociations$ } from "../schemas/schemas_0";
 
 /**

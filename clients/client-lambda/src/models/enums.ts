@@ -1,4 +1,13 @@
 // smithy-typescript generated code
+export enum AcceleratorMemoryGB {
+  MEMORY_3 = 3,
+  MEMORY_6 = 6,
+  MEMORY_12 = 12,
+  MEMORY_16 = 16,
+  MEMORY_24 = 24,
+  MEMORY_48 = 48,
+}
+
 /**
  * @public
  * @enum
@@ -123,6 +132,7 @@ export type CapacityProviderScalingMode =
  */
 export const CapacityProviderPredefinedMetricType = {
   LambdaCapacityProviderAverageCPUUtilization: "LambdaCapacityProviderAverageCPUUtilization",
+  LambdaCapacityProviderAverageGPUUtilization: "LambdaCapacityProviderAverageGPUUtilization",
 } as const;
 /**
  * @public
@@ -267,7 +277,10 @@ export type OperationStatus = (typeof OperationStatus)[keyof typeof OperationSta
  * @enum
  */
 export const ExecutionStatus = {
+  DELETING: "DELETING",
   FAILED: "FAILED",
+  PAUSED: "PAUSED",
+  PAUSING: "PAUSING",
   RUNNING: "RUNNING",
   STOPPED: "STOPPED",
   SUCCEEDED: "SUCCEEDED",
@@ -296,6 +309,8 @@ export const EventType = {
   ContextStarted: "ContextStarted",
   ContextSucceeded: "ContextSucceeded",
   ExecutionFailed: "ExecutionFailed",
+  ExecutionPaused: "ExecutionPaused",
+  ExecutionResumed: "ExecutionResumed",
   ExecutionStarted: "ExecutionStarted",
   ExecutionStopped: "ExecutionStopped",
   ExecutionSucceeded: "ExecutionSucceeded",
@@ -378,6 +393,20 @@ export const EndPointType = {
  * @public
  */
 export type EndPointType = (typeof EndPointType)[keyof typeof EndPointType];
+
+/**
+ * @public
+ * @enum
+ */
+export const KafkaEventSourceMappingConsumptionMode = {
+  Queue: "Queue",
+  Stream: "Stream",
+} as const;
+/**
+ * @public
+ */
+export type KafkaEventSourceMappingConsumptionMode =
+  (typeof KafkaEventSourceMappingConsumptionMode)[keyof typeof KafkaEventSourceMappingConsumptionMode];
 
 /**
  * @public
@@ -496,6 +525,7 @@ export type FunctionVersionLatestPublished =
  * @enum
  */
 export const Runtime = {
+  custom: "custom",
   dotnet10: "dotnet10",
   dotnet6: "dotnet6",
   dotnet8: "dotnet8",
@@ -631,6 +661,7 @@ export const LastUpdateStatusReasonCode = {
   FunctionErrorTooManyExtensions: "FunctionError.TooManyExtensions",
   ImageAccessDenied: "ImageAccessDenied",
   ImageDeleted: "ImageDeleted",
+  IncompatibleAcceleratorInstanceTypes: "IncompatibleAcceleratorInstanceTypes",
   InsufficientCapacity: "InsufficientCapacity",
   InsufficientRolePermissions: "InsufficientRolePermissions",
   InternalError: "InternalError",
@@ -695,6 +726,7 @@ export const StateReasonCode = {
   Idle: "Idle",
   ImageAccessDenied: "ImageAccessDenied",
   ImageDeleted: "ImageDeleted",
+  IncompatibleAcceleratorInstanceTypes: "IncompatibleAcceleratorInstanceTypes",
   InsufficientCapacity: "InsufficientCapacity",
   InsufficientRolePermissions: "InsufficientRolePermissions",
   InternalError: "InternalError",

@@ -252,6 +252,33 @@ export type EventType = (typeof EventType)[keyof typeof EventType];
  * @public
  * @enum
  */
+export const SessionTypeType = {
+  SSO: "SSO",
+  TOKEN: "TOKEN",
+} as const;
+/**
+ * @public
+ */
+export type SessionTypeType = (typeof SessionTypeType)[keyof typeof SessionTypeType];
+
+/**
+ * @public
+ * @enum
+ */
+export const RevokeAssociatedSessionsType = {
+  LINKED: "LINKED",
+  NONE: "NONE",
+} as const;
+/**
+ * @public
+ */
+export type RevokeAssociatedSessionsType =
+  (typeof RevokeAssociatedSessionsType)[keyof typeof RevokeAssociatedSessionsType];
+
+/**
+ * @public
+ * @enum
+ */
 export const DeviceRememberedStatusType = {
   NOT_REMEMBERED: "not_remembered",
   REMEMBERED: "remembered",
@@ -376,6 +403,26 @@ export type VerifiedAttributeType = (typeof VerifiedAttributeType)[keyof typeof 
  * @public
  * @enum
  */
+export const RestoreStatusType = {
+  AWS_ABORTED: "AWS_ABORTED",
+  PREVIEW_CANCELLED: "PREVIEW_CANCELLED",
+  PREVIEW_EXPIRED: "PREVIEW_EXPIRED",
+  PREVIEW_GENERATED: "PREVIEW_GENERATED",
+  PREVIEW_GENERATING: "PREVIEW_GENERATING",
+  PREVIEW_GENERATION_FAILED: "PREVIEW_GENERATION_FAILED",
+  RESTORE_COMPLETED: "RESTORE_COMPLETED",
+  RESTORING: "RESTORING",
+  TEMPORARY_INTERNAL_ERROR_SEE_SUPPORT_CASE: "TEMPORARY_INTERNAL_ERROR_SEE_SUPPORT_CASE",
+} as const;
+/**
+ * @public
+ */
+export type RestoreStatusType = (typeof RestoreStatusType)[keyof typeof RestoreStatusType];
+
+/**
+ * @public
+ * @enum
+ */
 export const IdentityProviderTypeType = {
   Facebook: "Facebook",
   Google: "Google",
@@ -388,6 +435,19 @@ export const IdentityProviderTypeType = {
  * @public
  */
 export type IdentityProviderTypeType = (typeof IdentityProviderTypeType)[keyof typeof IdentityProviderTypeType];
+
+/**
+ * @public
+ * @enum
+ */
+export const ResourceServerManagedByType = {
+  COGNITO: "COGNITO",
+} as const;
+/**
+ * @public
+ */
+export type ResourceServerManagedByType =
+  (typeof ResourceServerManagedByType)[keyof typeof ResourceServerManagedByType];
 
 /**
  * @public
@@ -447,6 +507,33 @@ export const UserImportJobStatusType = {
  * @public
  */
 export type UserImportJobStatusType = (typeof UserImportJobStatusType)[keyof typeof UserImportJobStatusType];
+
+/**
+ * @public
+ * @enum
+ */
+export const OAuthFlowType = {
+  client_credentials: "client_credentials",
+  code: "code",
+  implicit: "implicit",
+} as const;
+/**
+ * @public
+ */
+export type OAuthFlowType = (typeof OAuthFlowType)[keyof typeof OAuthFlowType];
+
+/**
+ * @public
+ * @enum
+ */
+export const StatusType = {
+  Disabled: "Disabled",
+  Enabled: "Enabled",
+} as const;
+/**
+ * @public
+ */
+export type StatusType = (typeof StatusType)[keyof typeof StatusType];
 
 /**
  * @public
@@ -612,38 +699,13 @@ export type DefaultEmailOptionType = (typeof DefaultEmailOptionType)[keyof typeo
  * @public
  * @enum
  */
-export const StatusType = {
-  Disabled: "Disabled",
-  Enabled: "Enabled",
-} as const;
-/**
- * @public
- */
-export type StatusType = (typeof StatusType)[keyof typeof StatusType];
-
-/**
- * @public
- * @enum
- */
-export const OAuthFlowType = {
-  client_credentials: "client_credentials",
-  code: "code",
-  implicit: "implicit",
-} as const;
-/**
- * @public
- */
-export type OAuthFlowType = (typeof OAuthFlowType)[keyof typeof OAuthFlowType];
-
-/**
- * @public
- * @enum
- */
 export const ExplicitAuthFlowsType = {
   ADMIN_NO_SRP_AUTH: "ADMIN_NO_SRP_AUTH",
   ALLOW_ADMIN_USER_PASSWORD_AUTH: "ALLOW_ADMIN_USER_PASSWORD_AUTH",
   ALLOW_CUSTOM_AUTH: "ALLOW_CUSTOM_AUTH",
   ALLOW_REFRESH_TOKEN_AUTH: "ALLOW_REFRESH_TOKEN_AUTH",
+  ALLOW_TOKEN_EXCHANGE_DELEGATION: "ALLOW_TOKEN_EXCHANGE_DELEGATION",
+  ALLOW_TOKEN_EXCHANGE_IMPERSONATION: "ALLOW_TOKEN_EXCHANGE_IMPERSONATION",
   ALLOW_USER_AUTH: "ALLOW_USER_AUTH",
   ALLOW_USER_PASSWORD_AUTH: "ALLOW_USER_PASSWORD_AUTH",
   ALLOW_USER_SRP_AUTH: "ALLOW_USER_SRP_AUTH",
@@ -696,6 +758,19 @@ export const TimeUnitsType = {
  * @public
  */
 export type TimeUnitsType = (typeof TimeUnitsType)[keyof typeof TimeUnitsType];
+
+/**
+ * @public
+ * @enum
+ */
+export const ClientTypeType = {
+  DCR: "DCR",
+  REGULAR: "REGULAR",
+} as const;
+/**
+ * @public
+ */
+export type ClientTypeType = (typeof ClientTypeType)[keyof typeof ClientTypeType];
 
 /**
  * @public
@@ -787,6 +862,47 @@ export type DomainStatusType = (typeof DomainStatusType)[keyof typeof DomainStat
  * @public
  * @enum
  */
+export const TokenTypeIdentifierType = {
+  ACCESS_TOKEN: "ACCESS_TOKEN",
+  ID_TOKEN: "ID_TOKEN",
+  SAML2: "SAML2",
+} as const;
+/**
+ * @public
+ */
+export type TokenTypeIdentifierType = (typeof TokenTypeIdentifierType)[keyof typeof TokenTypeIdentifierType];
+
+/**
+ * @public
+ * @enum
+ */
+export const IssuedTokenTypeIdentifierType = {
+  ACCESS_TOKEN: "ACCESS_TOKEN",
+  ID_TOKEN: "ID_TOKEN",
+} as const;
+/**
+ * @public
+ */
+export type IssuedTokenTypeIdentifierType =
+  (typeof IssuedTokenTypeIdentifierType)[keyof typeof IssuedTokenTypeIdentifierType];
+
+/**
+ * @public
+ * @enum
+ */
+export const OAuthTokenTypeType = {
+  BEARER: "Bearer",
+  NOT_APPLICABLE: "N_A",
+} as const;
+/**
+ * @public
+ */
+export type OAuthTokenTypeType = (typeof OAuthTokenTypeType)[keyof typeof OAuthTokenTypeType];
+
+/**
+ * @public
+ * @enum
+ */
 export const EventSourceName = {
   USER_AUTH_EVENTS: "userAuthEvents",
   USER_NOTIFICATION: "userNotification",
@@ -847,6 +963,32 @@ export const UserVerificationType = {
  * @public
  */
 export type UserVerificationType = (typeof UserVerificationType)[keyof typeof UserVerificationType];
+
+/**
+ * @public
+ * @enum
+ */
+export const UserSessionTrackingType = {
+  DISABLED: "DISABLED",
+  ENABLED: "ENABLED",
+} as const;
+/**
+ * @public
+ */
+export type UserSessionTrackingType = (typeof UserSessionTrackingType)[keyof typeof UserSessionTrackingType];
+
+/**
+ * @public
+ * @enum
+ */
+export const CIMDCacheActionType = {
+  INVALIDATE: "INVALIDATE",
+  REFRESH: "REFRESH",
+} as const;
+/**
+ * @public
+ */
+export type CIMDCacheActionType = (typeof CIMDCacheActionType)[keyof typeof CIMDCacheActionType];
 
 /**
  * @public

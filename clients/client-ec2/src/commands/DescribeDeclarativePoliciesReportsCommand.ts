@@ -5,7 +5,7 @@ import { _ep0, _mw0, command } from "../commandBuilder";
 import type {
   DescribeDeclarativePoliciesReportsRequest,
   DescribeDeclarativePoliciesReportsResult,
-} from "../models/models_3";
+} from "../models/models_4";
 import { DescribeDeclarativePoliciesReports$ } from "../schemas/schemas_0";
 
 /**

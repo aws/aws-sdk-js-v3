@@ -5,7 +5,7 @@ import { _ep0, _mw0, command } from "../commandBuilder";
 import type {
   DetachVerifiedAccessTrustProviderRequest,
   DetachVerifiedAccessTrustProviderResult,
-} from "../models/models_5";
+} from "../models/models_6";
 import { DetachVerifiedAccessTrustProvider$ } from "../schemas/schemas_0";
 
 /**

@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { ListPaymentCredentialProvidersRequest, ListPaymentCredentialProvidersResponse } from "../models/models_1";
+import type { ListPaymentCredentialProvidersRequest, ListPaymentCredentialProvidersResponse } from "../models/models_2";
 import { ListPaymentCredentialProviders$ } from "../schemas/schemas_0";
 
 /**
@@ -42,7 +42,7 @@ export interface ListPaymentCredentialProvidersCommandOutput extends ListPayment
  * //   credentialProviders: [ // PaymentCredentialProviders // required
  * //     { // PaymentCredentialProviderItem
  * //       name: "STRING_VALUE", // required
- * //       credentialProviderVendor: "CoinbaseCDP" || "StripePrivy", // required
+ * //       credentialProviderVendor: "CoinbaseCDP" || "StripePrivy" || "Stripe" || "PayPal" || "AmazonPay", // required
  * //       credentialProviderArn: "STRING_VALUE", // required
  * //       createdTime: new Date("TIMESTAMP"), // required
  * //       lastUpdatedTime: new Date("TIMESTAMP"), // required

@@ -70,7 +70,7 @@ export interface DescribeStacksCommandOutput extends DescribeStacksResult, __Met
  * //       ],
  * //       UserSettings: [ // UserSettingList
  * //         { // UserSetting
- * //           Action: "CLIPBOARD_COPY_FROM_LOCAL_DEVICE" || "CLIPBOARD_COPY_TO_LOCAL_DEVICE" || "FILE_UPLOAD" || "FILE_DOWNLOAD" || "PRINTING_TO_LOCAL_DEVICE" || "DOMAIN_PASSWORD_SIGNIN" || "DOMAIN_SMART_CARD_SIGNIN" || "AUTO_TIME_ZONE_REDIRECTION", // required
+ * //           Action: "CLIPBOARD_COPY_FROM_LOCAL_DEVICE" || "CLIPBOARD_COPY_TO_LOCAL_DEVICE" || "FILE_UPLOAD" || "FILE_DOWNLOAD" || "PRINTING_TO_LOCAL_DEVICE" || "DOMAIN_PASSWORD_SIGNIN" || "DOMAIN_SMART_CARD_SIGNIN" || "AUTO_TIME_ZONE_REDIRECTION" || "SMART_CARD_REDIRECTION", // required
  * //           Permission: "ENABLED" || "DISABLED", // required
  * //           MaximumLength: Number("int"),
  * //         },
@@ -103,6 +103,12 @@ export interface DescribeStacksCommandOutput extends DescribeStacksResult, __Met
  * //           ],
  * //         },
  * //       },
+ * //       WebAuthnRedirection: { // WebAuthnRedirection
+ * //         Enabled: true || false, // required
+ * //         ProcessCompatibilityList: [ // ProcessCompatibilityList
+ * //           "STRING_VALUE",
+ * //         ],
+ * //       },
  * //       AgentAccessConfig: { // AgentAccessConfig
  * //         Settings: [ // AgentAccessSettingList // required
  * //           { // AgentAccessSetting
@@ -112,6 +118,8 @@ export interface DescribeStacksCommandOutput extends DescribeStacksResult, __Met
  * //         ],
  * //         S3BucketArn: "STRING_VALUE",
  * //         ScreenshotsUploadEnabled: true || false,
+ * //         ReplaySessionEnabled: true || false,
+ * //         KmsKeyArn: "STRING_VALUE",
  * //         ScreenResolution: "W_1280xH_720", // required
  * //         ScreenImageFormat: "PNG" || "JPEG", // required
  * //         UserControlMode: "VIEW_ONLY" || "VIEW_STOP" || "DISABLED",

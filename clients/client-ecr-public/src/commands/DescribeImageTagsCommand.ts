@@ -35,6 +35,7 @@ export interface DescribeImageTagsCommandOutput extends DescribeImageTagsRespons
  * const input = { // DescribeImageTagsRequest
  *   registryId: "STRING_VALUE",
  *   repositoryName: "STRING_VALUE", // required
+ *   repositoryType: "FREE" || "PREMIUM",
  *   nextToken: "STRING_VALUE",
  *   maxResults: Number("int"),
  * };
@@ -51,6 +52,8 @@ export interface DescribeImageTagsCommandOutput extends DescribeImageTagsRespons
  * //         imagePushedAt: new Date("TIMESTAMP"),
  * //         imageManifestMediaType: "STRING_VALUE",
  * //         artifactMediaType: "STRING_VALUE",
+ * //         imageStatus: "ACTIVE" || "DEPRECATED",
+ * //         scheduledDeletionAt: new Date("TIMESTAMP"),
  * //       },
  * //     },
  * //   ],
@@ -74,10 +77,12 @@ export interface DescribeImageTagsCommandOutput extends DescribeImageTagsRespons
  *          and ensure that you're performing operations on the correct registry.</p>
  *
  * @throws {@link ServerException} (server fault)
- *  <p>These errors are usually caused by a server-side issue.</p>
+ *  <p>These errors are usually caused by a server-side issue. Retry the request. If it
+ *          continues to fail, contact Amazon Web Services Support.</p>
  *
  * @throws {@link UnsupportedCommandException} (client fault)
- *  <p>The action isn't supported in this Region.</p>
+ *  <p>The action isn't supported in this Region. Check that the action is available in the
+ *          Amazon Web Services Region that you're using, and try again in a supported Region.</p>
  *
  * @throws {@link ECRPUBLICServiceException}
  * <p>Base exception class for all service exceptions from ECRPUBLIC service.</p>

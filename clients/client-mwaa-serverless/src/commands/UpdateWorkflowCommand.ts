@@ -60,7 +60,13 @@ export interface UpdateWorkflowCommandOutput extends UpdateWorkflowResponse, __M
  *       "STRING_VALUE",
  *     ],
  *   },
+ *   Environment: { // Environment
+ *     Variables: { // EnvironmentVariablesMap
+ *       "<keys>": "STRING_VALUE",
+ *     },
+ *   },
  *   TriggerMode: "STRING_VALUE",
+ *   OnBehalfOf: "EXECUTION_ROLE" || "ORIGIN_IDENTITY",
  * };
  * const command = new UpdateWorkflowCommand(input);
  * const response = await client.send(command);

@@ -53,7 +53,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         "PrefixAwareRoutingConfig": {}
       },
       "InferenceAmiVersion": "__InferenceAmiVersion__",
-      "CapacityReservationConfig": {}
+      "CapacityReservationConfig": {},
+      "AcceleratorPartitionLayouts": [
+        {},
+        {},
+        {}
+      ]
     },
     {
       "VariantName": "__VariantName__",
@@ -99,7 +104,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         "PrefixAwareRoutingConfig": {}
       },
       "InferenceAmiVersion": "__InferenceAmiVersion__",
-      "CapacityReservationConfig": {}
+      "CapacityReservationConfig": {},
+      "AcceleratorPartitionLayouts": [
+        {},
+        {},
+        {}
+      ]
     },
     {
       "VariantName": "__VariantName__",
@@ -145,7 +155,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         "PrefixAwareRoutingConfig": {}
       },
       "InferenceAmiVersion": "__InferenceAmiVersion__",
-      "CapacityReservationConfig": {}
+      "CapacityReservationConfig": {},
+      "AcceleratorPartitionLayouts": [
+        {},
+        {},
+        {}
+      ]
     }
   ],
   "CreationTime": 946702799.999,
@@ -218,7 +233,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         "PrefixAwareRoutingConfig": {}
       },
       "InferenceAmiVersion": "__InferenceAmiVersion__",
-      "CapacityReservationConfig": {}
+      "CapacityReservationConfig": {},
+      "AcceleratorPartitionLayouts": [
+        {},
+        {},
+        {}
+      ]
     },
     {
       "VariantName": "__VariantName__",
@@ -264,7 +284,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         "PrefixAwareRoutingConfig": {}
       },
       "InferenceAmiVersion": "__InferenceAmiVersion__",
-      "CapacityReservationConfig": {}
+      "CapacityReservationConfig": {},
+      "AcceleratorPartitionLayouts": [
+        {},
+        {},
+        {}
+      ]
     },
     {
       "VariantName": "__VariantName__",
@@ -310,7 +335,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         "PrefixAwareRoutingConfig": {}
       },
       "InferenceAmiVersion": "__InferenceAmiVersion__",
-      "CapacityReservationConfig": {}
+      "CapacityReservationConfig": {},
+      "AcceleratorPartitionLayouts": [
+        {},
+        {},
+        {}
+      ]
     }
   ],
   "ExecutionRoleArn": "__ExecutionRoleArn__",
@@ -327,7 +357,17 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
     ]
   },
   "EnableNetworkIsolation": false,
-  "MetricsConfig": {}
+  "MetricsConfig": {},
+  "TracingConfig": {
+    "EnableTracing": false,
+    "InitialSamplingPercentage": 0,
+    "LargePayloadDeliveryS3Uri": "__LargePayloadDeliveryS3Uri__",
+    "KmsKeyId": "__KmsKeyId__"
+  },
+  "CrossRegionTrafficConfig": {
+    "MaxInvocationsPerSecondPerInstance": 0,
+    "MaxCrossRegionPercentPerEndpoint": 0
+  }
 }
 
 
@@ -380,7 +420,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         PrefixAwareRoutingConfig: {}
       },
       InferenceAmiVersion: "__InferenceAmiVersion__",
-      CapacityReservationConfig: {}
+      CapacityReservationConfig: {},
+      AcceleratorPartitionLayouts: [
+        {},
+        {},
+        {}
+      ]
     },
     {
       VariantName: "__VariantName__",
@@ -426,7 +471,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         PrefixAwareRoutingConfig: {}
       },
       InferenceAmiVersion: "__InferenceAmiVersion__",
-      CapacityReservationConfig: {}
+      CapacityReservationConfig: {},
+      AcceleratorPartitionLayouts: [
+        {},
+        {},
+        {}
+      ]
     },
     {
       VariantName: "__VariantName__",
@@ -472,7 +522,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         PrefixAwareRoutingConfig: {}
       },
       InferenceAmiVersion: "__InferenceAmiVersion__",
-      CapacityReservationConfig: {}
+      CapacityReservationConfig: {},
+      AcceleratorPartitionLayouts: [
+        {},
+        {},
+        {}
+      ]
     }
   ],
   CreationTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
@@ -545,7 +600,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         PrefixAwareRoutingConfig: {}
       },
       InferenceAmiVersion: "__InferenceAmiVersion__",
-      CapacityReservationConfig: {}
+      CapacityReservationConfig: {},
+      AcceleratorPartitionLayouts: [
+        {},
+        {},
+        {}
+      ]
     },
     {
       VariantName: "__VariantName__",
@@ -591,7 +651,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         PrefixAwareRoutingConfig: {}
       },
       InferenceAmiVersion: "__InferenceAmiVersion__",
-      CapacityReservationConfig: {}
+      CapacityReservationConfig: {},
+      AcceleratorPartitionLayouts: [
+        {},
+        {},
+        {}
+      ]
     },
     {
       VariantName: "__VariantName__",
@@ -637,7 +702,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         PrefixAwareRoutingConfig: {}
       },
       InferenceAmiVersion: "__InferenceAmiVersion__",
-      CapacityReservationConfig: {}
+      CapacityReservationConfig: {},
+      AcceleratorPartitionLayouts: [
+        {},
+        {},
+        {}
+      ]
     }
   ],
   ExecutionRoleArn: "__ExecutionRoleArn__",
@@ -655,6 +725,16 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
   },
   EnableNetworkIsolation: (boolean) false,
   MetricsConfig: {},
+  TracingConfig: {
+    EnableTracing: (boolean) false,
+    InitialSamplingPercentage: (number) 0,
+    LargePayloadDeliveryS3Uri: "__LargePayloadDeliveryS3Uri__",
+    KmsKeyId: "__KmsKeyId__"
+  },
+  CrossRegionTrafficConfig: {
+    MaxInvocationsPerSecondPerInstance: (number) 0,
+    MaxCrossRegionPercentPerEndpoint: (number) 0
+  },
   $metadata: {
     httpStatusCode: (number) 200,
     requestId: "1111amzn-requ-stid-uuid-000000001111",
@@ -735,7 +815,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
       "CapacityReservationConfig": {
         "CapacityReservationPreference": "__CapacityReservationPreference__",
         "MlReservationArn": "__MlReservationArn__"
-      }
+      },
+      "AcceleratorPartitionLayouts": [
+        {
+          "AcceleratorPartitionTypes": [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        },
+        {
+          "AcceleratorPartitionTypes": [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        },
+        {
+          "AcceleratorPartitionTypes": [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        }
+      ]
     },
     {
       "VariantName": "__VariantName__",
@@ -796,7 +899,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
       "CapacityReservationConfig": {
         "CapacityReservationPreference": "__CapacityReservationPreference__",
         "MlReservationArn": "__MlReservationArn__"
-      }
+      },
+      "AcceleratorPartitionLayouts": [
+        {
+          "AcceleratorPartitionTypes": [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        },
+        {
+          "AcceleratorPartitionTypes": [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        },
+        {
+          "AcceleratorPartitionTypes": [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        }
+      ]
     },
     {
       "VariantName": "__VariantName__",
@@ -857,7 +983,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
       "CapacityReservationConfig": {
         "CapacityReservationPreference": "__CapacityReservationPreference__",
         "MlReservationArn": "__MlReservationArn__"
-      }
+      },
+      "AcceleratorPartitionLayouts": [
+        {
+          "AcceleratorPartitionTypes": [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        },
+        {
+          "AcceleratorPartitionTypes": [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        },
+        {
+          "AcceleratorPartitionTypes": [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        }
+      ]
     }
   ],
   "CreationTime": 946702799.999,
@@ -1014,7 +1163,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
       "CapacityReservationConfig": {
         "CapacityReservationPreference": "__CapacityReservationPreference__",
         "MlReservationArn": "__MlReservationArn__"
-      }
+      },
+      "AcceleratorPartitionLayouts": [
+        {
+          "AcceleratorPartitionTypes": [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        },
+        {
+          "AcceleratorPartitionTypes": [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        },
+        {
+          "AcceleratorPartitionTypes": [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        }
+      ]
     },
     {
       "VariantName": "__VariantName__",
@@ -1075,7 +1247,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
       "CapacityReservationConfig": {
         "CapacityReservationPreference": "__CapacityReservationPreference__",
         "MlReservationArn": "__MlReservationArn__"
-      }
+      },
+      "AcceleratorPartitionLayouts": [
+        {
+          "AcceleratorPartitionTypes": [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        },
+        {
+          "AcceleratorPartitionTypes": [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        },
+        {
+          "AcceleratorPartitionTypes": [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        }
+      ]
     },
     {
       "VariantName": "__VariantName__",
@@ -1136,7 +1331,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
       "CapacityReservationConfig": {
         "CapacityReservationPreference": "__CapacityReservationPreference__",
         "MlReservationArn": "__MlReservationArn__"
-      }
+      },
+      "AcceleratorPartitionLayouts": [
+        {
+          "AcceleratorPartitionTypes": [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        },
+        {
+          "AcceleratorPartitionTypes": [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        },
+        {
+          "AcceleratorPartitionTypes": [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        }
+      ]
     }
   ],
   "ExecutionRoleArn": "__ExecutionRoleArn__",
@@ -1157,6 +1375,16 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
     "EnableEnhancedMetrics": false,
     "EnableDetailedObservability": false,
     "MetricPublishFrequencyInSeconds": 0
+  },
+  "TracingConfig": {
+    "EnableTracing": false,
+    "InitialSamplingPercentage": 0,
+    "LargePayloadDeliveryS3Uri": "__LargePayloadDeliveryS3Uri__",
+    "KmsKeyId": "__KmsKeyId__"
+  },
+  "CrossRegionTrafficConfig": {
+    "MaxInvocationsPerSecondPerInstance": 0,
+    "MaxCrossRegionPercentPerEndpoint": 0
   }
 }
 
@@ -1225,7 +1453,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
       CapacityReservationConfig: {
         CapacityReservationPreference: "__CapacityReservationPreference__",
         MlReservationArn: "__MlReservationArn__"
-      }
+      },
+      AcceleratorPartitionLayouts: [
+        {
+          AcceleratorPartitionTypes: [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        },
+        {
+          AcceleratorPartitionTypes: [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        },
+        {
+          AcceleratorPartitionTypes: [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        }
+      ]
     },
     {
       VariantName: "__VariantName__",
@@ -1286,7 +1537,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
       CapacityReservationConfig: {
         CapacityReservationPreference: "__CapacityReservationPreference__",
         MlReservationArn: "__MlReservationArn__"
-      }
+      },
+      AcceleratorPartitionLayouts: [
+        {
+          AcceleratorPartitionTypes: [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        },
+        {
+          AcceleratorPartitionTypes: [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        },
+        {
+          AcceleratorPartitionTypes: [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        }
+      ]
     },
     {
       VariantName: "__VariantName__",
@@ -1347,7 +1621,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
       CapacityReservationConfig: {
         CapacityReservationPreference: "__CapacityReservationPreference__",
         MlReservationArn: "__MlReservationArn__"
-      }
+      },
+      AcceleratorPartitionLayouts: [
+        {
+          AcceleratorPartitionTypes: [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        },
+        {
+          AcceleratorPartitionTypes: [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        },
+        {
+          AcceleratorPartitionTypes: [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        }
+      ]
     }
   ],
   CreationTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
@@ -1504,7 +1801,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
       CapacityReservationConfig: {
         CapacityReservationPreference: "__CapacityReservationPreference__",
         MlReservationArn: "__MlReservationArn__"
-      }
+      },
+      AcceleratorPartitionLayouts: [
+        {
+          AcceleratorPartitionTypes: [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        },
+        {
+          AcceleratorPartitionTypes: [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        },
+        {
+          AcceleratorPartitionTypes: [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        }
+      ]
     },
     {
       VariantName: "__VariantName__",
@@ -1565,7 +1885,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
       CapacityReservationConfig: {
         CapacityReservationPreference: "__CapacityReservationPreference__",
         MlReservationArn: "__MlReservationArn__"
-      }
+      },
+      AcceleratorPartitionLayouts: [
+        {
+          AcceleratorPartitionTypes: [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        },
+        {
+          AcceleratorPartitionTypes: [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        },
+        {
+          AcceleratorPartitionTypes: [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        }
+      ]
     },
     {
       VariantName: "__VariantName__",
@@ -1626,7 +1969,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
       CapacityReservationConfig: {
         CapacityReservationPreference: "__CapacityReservationPreference__",
         MlReservationArn: "__MlReservationArn__"
-      }
+      },
+      AcceleratorPartitionLayouts: [
+        {
+          AcceleratorPartitionTypes: [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        },
+        {
+          AcceleratorPartitionTypes: [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        },
+        {
+          AcceleratorPartitionTypes: [
+            "__member__",
+            "__member__",
+            "__member__"
+          ]
+        }
+      ]
     }
   ],
   ExecutionRoleArn: "__ExecutionRoleArn__",
@@ -1647,6 +2013,16 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
     EnableEnhancedMetrics: (boolean) false,
     EnableDetailedObservability: (boolean) false,
     MetricPublishFrequencyInSeconds: (number) 0
+  },
+  TracingConfig: {
+    EnableTracing: (boolean) false,
+    InitialSamplingPercentage: (number) 0,
+    LargePayloadDeliveryS3Uri: "__LargePayloadDeliveryS3Uri__",
+    KmsKeyId: "__KmsKeyId__"
+  },
+  CrossRegionTrafficConfig: {
+    MaxInvocationsPerSecondPerInstance: (number) 0,
+    MaxCrossRegionPercentPerEndpoint: (number) 0
   },
   $metadata: {
     httpStatusCode: (number) 200,

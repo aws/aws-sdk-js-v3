@@ -35,6 +35,7 @@ export interface DescribeFirewallCommandOutput extends DescribeFirewallResponse,
  * const input = { // DescribeFirewallRequest
  *   FirewallName: "STRING_VALUE",
  *   FirewallArn: "STRING_VALUE",
+ *   FirewallType: "FIREWALL" || "IGW_FIREWALL",
  * };
  * const command = new DescribeFirewallCommand(input);
  * const response = await client.send(command);
@@ -78,9 +79,18 @@ export interface DescribeFirewallCommandOutput extends DescribeFirewallResponse,
  * //       },
  * //     ],
  * //     AvailabilityZoneChangeProtection: true || false,
- * //     NatGatewayMappings: [ // NatGatewayMappingsList
- * //       { // NatGatewayMapping
- * //         NatGatewayId: "STRING_VALUE", // required
+ * //     IgwFirewallConfiguration: { // IgwFirewallConfiguration
+ * //       EnforcementMode: "POLICY_CONTROLLED", // required
+ * //     },
+ * //     NatGatewayCreateMappings: [ // NatGatewayCreateMappingsList
+ * //       { // NatGatewayCreateMapping
+ * //         SubnetId: "STRING_VALUE", // required
+ * //         AllocationIds: [ // NatGatewayAllocationIdList
+ * //           "STRING_VALUE",
+ * //         ],
+ * //         PrivateIps: [ // NatGatewayPrivateIpList
+ * //           "STRING_VALUE",
+ * //         ],
  * //       },
  * //     ],
  * //     ProxySettings: { // ProxySettings
@@ -90,8 +100,9 @@ export interface DescribeFirewallCommandOutput extends DescribeFirewallResponse,
  * //           Type: "HTTP" || "HTTPS",
  * //         },
  * //       ],
+ * //       CertificateArn: "STRING_VALUE",
+ * //       DomainName: "STRING_VALUE",
  * //     },
- * //     NoSourcePreservation: true || false,
  * //     VpcEndpoint: { // VpcEndpoint
  * //       VpcId: "STRING_VALUE", // required
  * //       SubnetMappings: [ // required
@@ -101,16 +112,19 @@ export interface DescribeFirewallCommandOutput extends DescribeFirewallResponse,
  * //         },
  * //       ],
  * //     },
+ * //     ContextStoreId: "STRING_VALUE",
+ * //     ContextStoreOwnerAccountId: "STRING_VALUE",
+ * //     TransparentFilteringNatScope: "NAT_ALL" || "NAT_NONE",
  * //   },
  * //   FirewallStatus: { // FirewallStatus
- * //     Status: "PROVISIONING" || "DELETING" || "READY" || "FAILED", // required
+ * //     Status: "PROVISIONING" || "DELETING" || "READY" || "FAILED" || "STANDBY", // required
  * //     ConfigurationSyncStateSummary: "PENDING" || "IN_SYNC" || "CAPACITY_CONSTRAINED", // required
  * //     SyncStates: { // SyncStates
  * //       "<keys>": { // SyncState
  * //         Attachment: { // Attachment
  * //           SubnetId: "STRING_VALUE",
  * //           EndpointId: "STRING_VALUE",
- * //           Status: "CREATING" || "DELETING" || "FAILED" || "ERROR" || "SCALING" || "READY",
+ * //           Status: "CREATING" || "DELETING" || "FAILED" || "ERROR" || "SCALING" || "READY" || "STANDBY",
  * //           StatusMessage: "STRING_VALUE",
  * //           DnsName: "STRING_VALUE",
  * //         },
@@ -119,6 +133,14 @@ export interface DescribeFirewallCommandOutput extends DescribeFirewallResponse,
  * //             SyncStatus: "PENDING" || "IN_SYNC" || "CAPACITY_CONSTRAINED" || "NOT_SUBSCRIBED" || "DEPRECATED",
  * //             UpdateToken: "STRING_VALUE",
  * //           },
+ * //         },
+ * //         AddressTranslations: { // AddressTranslations
+ * //           PublicIPv6Addresses: [ // PublicIPv6Addresses
+ * //             "STRING_VALUE",
+ * //           ],
+ * //           PublicIPv4Addresses: [ // PublicIPv4Addresses
+ * //             "STRING_VALUE",
+ * //           ],
  * //         },
  * //         NatGatewayAttachments: [ // NatGatewayAttachmentsList
  * //           { // NatGatewayAttachment
@@ -144,6 +166,10 @@ export interface DescribeFirewallCommandOutput extends DescribeFirewallResponse,
  * //     TransitGatewayAttachmentSyncState: { // TransitGatewayAttachmentSyncState
  * //       AttachmentId: "STRING_VALUE",
  * //       TransitGatewayAttachmentStatus: "CREATING" || "DELETING" || "DELETED" || "FAILED" || "ERROR" || "READY" || "PENDING_ACCEPTANCE" || "REJECTING" || "REJECTED",
+ * //       StatusMessage: "STRING_VALUE",
+ * //     },
+ * //     ContextStoreSyncState: { // ContextStoreSyncState
+ * //       SyncStatus: "SYNCING" || "PARTIALLY_RESOLVED" || "FULLY_RESOLVED" || "SYNC_FAILED" || "UNRESOLVED",
  * //       StatusMessage: "STRING_VALUE",
  * //     },
  * //   },

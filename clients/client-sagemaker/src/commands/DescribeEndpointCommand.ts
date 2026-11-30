@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { DescribeEndpointInput, DescribeEndpointOutput } from "../models/models_2";
+import type { DescribeEndpointInput, DescribeEndpointOutput } from "../models/models_3";
 import { DescribeEndpoint$ } from "../schemas/schemas_0";
 
 /**
@@ -89,7 +89,7 @@ export interface DescribeEndpointCommandOutput extends DescribeEndpointOutput, _
  * //         },
  * //       },
  * //       RoutingConfig: { // ProductionVariantRoutingConfig
- * //         RoutingStrategy: "LEAST_OUTSTANDING_REQUESTS" || "RANDOM" || "PREFIX_AWARE", // required
+ * //         RoutingStrategy: "LEAST_OUTSTANDING_REQUESTS" || "RANDOM" || "PREFIX_AWARE" || "KV_AWARE", // required
  * //         PrefixAwareRoutingConfig: { // PrefixAwareRoutingConfig
  * //           PrefixLength: Number("int"),
  * //           ConcurrencyThreshold: Number("int"),
@@ -110,6 +110,13 @@ export interface DescribeEndpointCommandOutput extends DescribeEndpointOutput, _
  * //           },
  * //         ],
  * //       },
+ * //       AcceleratorPartitionLayouts: [ // AcceleratorPartitionLayouts
+ * //         { // AcceleratorPartitionLayout
+ * //           AcceleratorPartitionTypes: [ // AcceleratorPartitionTypeList
+ * //             "STRING_VALUE",
+ * //           ],
+ * //         },
+ * //       ],
  * //     },
  * //   ],
  * //   DataCaptureConfig: { // DataCaptureConfigSummary
@@ -229,12 +236,19 @@ export interface DescribeEndpointCommandOutput extends DescribeEndpointOutput, _
  * //           },
  * //         },
  * //         RoutingConfig: {
- * //           RoutingStrategy: "LEAST_OUTSTANDING_REQUESTS" || "RANDOM" || "PREFIX_AWARE", // required
+ * //           RoutingStrategy: "LEAST_OUTSTANDING_REQUESTS" || "RANDOM" || "PREFIX_AWARE" || "KV_AWARE", // required
  * //           PrefixAwareRoutingConfig: {
  * //             PrefixLength: Number("int"),
  * //             ConcurrencyThreshold: Number("int"),
  * //           },
  * //         },
+ * //         AcceleratorPartitionLayouts: [
+ * //           {
+ * //             AcceleratorPartitionTypes: [
+ * //               "STRING_VALUE",
+ * //             ],
+ * //           },
+ * //         ],
  * //       },
  * //     ],
  * //     StartTime: new Date("TIMESTAMP"),
@@ -284,12 +298,19 @@ export interface DescribeEndpointCommandOutput extends DescribeEndpointOutput, _
  * //           },
  * //         },
  * //         RoutingConfig: {
- * //           RoutingStrategy: "LEAST_OUTSTANDING_REQUESTS" || "RANDOM" || "PREFIX_AWARE", // required
+ * //           RoutingStrategy: "LEAST_OUTSTANDING_REQUESTS" || "RANDOM" || "PREFIX_AWARE" || "KV_AWARE", // required
  * //           PrefixAwareRoutingConfig: {
  * //             PrefixLength: Number("int"),
  * //             ConcurrencyThreshold: Number("int"),
  * //           },
  * //         },
+ * //         AcceleratorPartitionLayouts: [
+ * //           {
+ * //             AcceleratorPartitionTypes: [
+ * //               "STRING_VALUE",
+ * //             ],
+ * //           },
+ * //         ],
  * //       },
  * //     ],
  * //   },
@@ -371,7 +392,7 @@ export interface DescribeEndpointCommandOutput extends DescribeEndpointOutput, _
  * //         },
  * //       },
  * //       RoutingConfig: {
- * //         RoutingStrategy: "LEAST_OUTSTANDING_REQUESTS" || "RANDOM" || "PREFIX_AWARE", // required
+ * //         RoutingStrategy: "LEAST_OUTSTANDING_REQUESTS" || "RANDOM" || "PREFIX_AWARE" || "KV_AWARE", // required
  * //         PrefixAwareRoutingConfig: {
  * //           PrefixLength: Number("int"),
  * //           ConcurrencyThreshold: Number("int"),
@@ -392,12 +413,29 @@ export interface DescribeEndpointCommandOutput extends DescribeEndpointOutput, _
  * //           },
  * //         ],
  * //       },
+ * //       AcceleratorPartitionLayouts: [
+ * //         {
+ * //           AcceleratorPartitionTypes: [
+ * //             "STRING_VALUE",
+ * //           ],
+ * //         },
+ * //       ],
  * //     },
  * //   ],
  * //   MetricsConfig: { // MetricsConfig
  * //     EnableEnhancedMetrics: true || false,
  * //     EnableDetailedObservability: true || false,
  * //     MetricPublishFrequencyInSeconds: 10 || 30 || 60 || 120 || 180 || 240 || 300,
+ * //   },
+ * //   TracingConfig: { // TracingConfig
+ * //     EnableTracing: true || false, // required
+ * //     InitialSamplingPercentage: Number("int"), // required
+ * //     LargePayloadDeliveryS3Uri: "STRING_VALUE",
+ * //     KmsKeyId: "STRING_VALUE",
+ * //   },
+ * //   CrossRegionTrafficConfig: { // CrossRegionTrafficConfig
+ * //     MaxInvocationsPerSecondPerInstance: Number("int"), // required
+ * //     MaxCrossRegionPercentPerEndpoint: Number("int"), // required
  * //   },
  * // };
  *

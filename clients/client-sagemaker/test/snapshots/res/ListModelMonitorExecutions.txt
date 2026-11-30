@@ -1,0 +1,154 @@
+======================== minimal response ========================
+[status] 200
+  
+content-type: application/x-amz-json-1.1
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (json)]
+{
+  "ModelMonitorExecutionSummaries": [
+    {
+      "ScheduledAt": 946702799.999,
+      "Status": "__Status__",
+      "StartedAt": 946702799.999,
+      "EndedAt": 946702799.999,
+      "TracesSampled": 0,
+      "ReasonCode": "__ReasonCode__"
+    },
+    {
+      "ScheduledAt": 946702799.999,
+      "Status": "__Status__",
+      "StartedAt": 946702799.999,
+      "EndedAt": 946702799.999,
+      "TracesSampled": 0,
+      "ReasonCode": "__ReasonCode__"
+    },
+    {
+      "ScheduledAt": 946702799.999,
+      "Status": "__Status__",
+      "StartedAt": 946702799.999,
+      "EndedAt": 946702799.999,
+      "TracesSampled": 0,
+      "ReasonCode": "__ReasonCode__"
+    }
+  ],
+  "NextToken": "__NextToken__"
+}
+
+
+--- [output object] ---
+{
+  ModelMonitorExecutionSummaries: [
+    {
+      ScheduledAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+      Status: "__Status__",
+      StartedAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+      EndedAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+      TracesSampled: (number) 0,
+      ReasonCode: "__ReasonCode__"
+    },
+    {
+      ScheduledAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+      Status: "__Status__",
+      StartedAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+      EndedAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+      TracesSampled: (number) 0,
+      ReasonCode: "__ReasonCode__"
+    },
+    {
+      ScheduledAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+      Status: "__Status__",
+      StartedAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+      EndedAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+      TracesSampled: (number) 0,
+      ReasonCode: "__ReasonCode__"
+    }
+  ],
+  NextToken: "__NextToken__",
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+
+======================== w/ optional fields ========================
+[status] 200
+  
+content-type: application/x-amz-json-1.1
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (json)]
+{
+  "ModelMonitorExecutionSummaries": [
+    {
+      "ScheduledAt": 946702799.999,
+      "Status": "__Status__",
+      "StartedAt": 946702799.999,
+      "EndedAt": 946702799.999,
+      "TracesSampled": 0,
+      "ReasonCode": "__ReasonCode__"
+    },
+    {
+      "ScheduledAt": 946702799.999,
+      "Status": "__Status__",
+      "StartedAt": 946702799.999,
+      "EndedAt": 946702799.999,
+      "TracesSampled": 0,
+      "ReasonCode": "__ReasonCode__"
+    },
+    {
+      "ScheduledAt": 946702799.999,
+      "Status": "__Status__",
+      "StartedAt": 946702799.999,
+      "EndedAt": 946702799.999,
+      "TracesSampled": 0,
+      "ReasonCode": "__ReasonCode__"
+    }
+  ],
+  "NextToken": "__NextToken__"
+}
+
+
+--- [output object] ---
+{
+  ModelMonitorExecutionSummaries: [
+    {
+      ScheduledAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+      Status: "__Status__",
+      StartedAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+      EndedAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+      TracesSampled: (number) 0,
+      ReasonCode: "__ReasonCode__"
+    },
+    {
+      ScheduledAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+      Status: "__Status__",
+      StartedAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+      EndedAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+      TracesSampled: (number) 0,
+      ReasonCode: "__ReasonCode__"
+    },
+    {
+      ScheduledAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+      Status: "__Status__",
+      StartedAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+      EndedAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+      TracesSampled: (number) 0,
+      ReasonCode: "__ReasonCode__"
+    }
+  ],
+  NextToken: "__NextToken__",
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+
