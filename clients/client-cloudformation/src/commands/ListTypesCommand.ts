@@ -40,7 +40,7 @@ export interface ListTypesCommandOutput extends ListTypesOutput, __MetadataBeare
  *   DeprecatedStatus: "LIVE" || "DEPRECATED",
  *   Type: "RESOURCE" || "MODULE" || "HOOK",
  *   Filters: { // TypeFilters
- *     Category: "REGISTERED" || "ACTIVATED" || "THIRD_PARTY" || "AWS_TYPES",
+ *     Category: "REGISTERED" || "ACTIVATED" || "THIRD_PARTY" || "AWS_TYPES" || "AWS_MANAGED",
  *     PublisherId: "STRING_VALUE",
  *     TypeNamePrefix: "STRING_VALUE",
  *   },

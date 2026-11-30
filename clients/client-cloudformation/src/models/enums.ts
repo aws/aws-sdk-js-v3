@@ -172,6 +172,7 @@ export type Capability = (typeof Capability)[keyof typeof Capability];
  */
 export const Category = {
   ACTIVATED: "ACTIVATED",
+  AWS_MANAGED: "AWS_MANAGED",
   AWS_TYPES: "AWS_TYPES",
   REGISTERED: "REGISTERED",
   THIRD_PARTY: "THIRD_PARTY",
@@ -1154,6 +1155,19 @@ export const TemplateStage = {
  * @public
  */
 export type TemplateStage = (typeof TemplateStage)[keyof typeof TemplateStage];
+
+/**
+ * @public
+ * @enum
+ */
+export const HookCategory = {
+  CUSTOM: "CUSTOM",
+  MANAGED: "MANAGED",
+} as const;
+/**
+ * @public
+ */
+export type HookCategory = (typeof HookCategory)[keyof typeof HookCategory];
 
 /**
  * @public

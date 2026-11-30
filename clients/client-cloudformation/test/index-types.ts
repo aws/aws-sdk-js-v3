@@ -311,6 +311,7 @@ export type {
   GeneratedTemplateStatus,
   GeneratedTemplateUpdateReplacePolicy,
   HandlerErrorCode,
+  HookCategory,
   HookFailureMode,
   HookInvocationPoint,
   HookStatus,

@@ -286,6 +286,7 @@ const _GTS = "GetTemplateSummary";
 const _GTSI = "GetTemplateSummaryInput";
 const _GTSO = "GetTemplateSummaryOutput";
 const _H = "Hooks";
+const _HC = "HookCategory";
 const _HET = "HookExecutionTarget";
 const _HFM = "HookFailureMode";
 const _HIC = "HookInvocationCount";
@@ -1584,8 +1585,8 @@ export var GetTemplateSummaryOutput$: StaticStructureSchema = [3, n0, _GTSO,
 ];
 export var HookResultSummary$: StaticStructureSchema = [3, n0, _HRS,
   0,
-  [_HRI, _IP, _FM, _TN, _TVI, _TCVI, _S, _HSR, _IAn, _TT, _TI, _TA, _HET],
-  [0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0]
+  [_HRI, _IP, _FM, _TN, _TVI, _TCVI, _S, _HSR, _IAn, _TT, _TI, _TA, _HET, _HC],
+  [0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0]
 ];
 export var HookTarget$: StaticStructureSchema = [3, n0, _HT,
   0,
@@ -1634,8 +1635,8 @@ export var ListGeneratedTemplatesOutput$: StaticStructureSchema = [3, n0, _LGTO,
 ];
 export var ListHookResultsInput$: StaticStructureSchema = [3, n0, _LHRI,
   0,
-  [_TT, _TI, _TA, _S, _NT],
-  [0, 0, 0, 0, 0]
+  [_TT, _TI, _TA, _S, _NT, _HC],
+  [0, 0, 0, 0, 0, 0]
 ];
 export var ListHookResultsOutput$: StaticStructureSchema = [3, n0, _LHRO,
   0,

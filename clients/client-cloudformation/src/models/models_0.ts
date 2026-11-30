@@ -33,6 +33,7 @@ import type {
   GeneratedTemplateStatus,
   GeneratedTemplateUpdateReplacePolicy,
   HandlerErrorCode,
+  HookCategory,
   HookFailureMode,
   HookInvocationPoint,
   HookStatus,
@@ -1910,19 +1911,19 @@ export interface CreateChangeSetInput {
    *          <ul>
    *             <li>
    *                <p>
-   *                   <code>DELETE</code> - Deletes the change set if the stack creation fails. This is only
+   *                   <code>DELETE</code> – Deletes the stack if the stack creation fails. This is only
    *           valid when the <code>ChangeSetType</code> parameter is set to <code>CREATE</code>. If the
    *           deletion of the stack fails, the status of the stack is <code>DELETE_FAILED</code>.</p>
    *             </li>
    *             <li>
    *                <p>
-   *                   <code>DO_NOTHING</code> - if the stack creation fails, do nothing. This is equivalent
+   *                   <code>DO_NOTHING</code> – If the stack creation fails, do nothing. This is equivalent
    *           to specifying <code>true</code> for the <code>DisableRollback</code> parameter to the
    *             <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html">ExecuteChangeSet</a> API operation.</p>
    *             </li>
    *             <li>
    *                <p>
-   *                   <code>ROLLBACK</code> - if the stack creation fails, roll back the stack. This is
+   *                   <code>ROLLBACK</code> – If the stack creation fails, roll back the stack. This is
    *           equivalent to specifying <code>false</code> for the <code>DisableRollback</code> parameter
    *           to the <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html">ExecuteChangeSet</a> API operation.</p>
    *             </li>
@@ -3753,19 +3754,19 @@ export interface DescribeChangeSetOutput {
    *          <ul>
    *             <li>
    *                <p>
-   *                   <code>DELETE</code> - Deletes the change set if the stack creation fails. This is only
+   *                   <code>DELETE</code> – Deletes the stack if the stack creation fails. This is only
    *           valid when the <code>ChangeSetType</code> parameter is set to <code>CREATE</code>. If the
    *           deletion of the stack fails, the status of the stack is <code>DELETE_FAILED</code>.</p>
    *             </li>
    *             <li>
    *                <p>
-   *                   <code>DO_NOTHING</code> - if the stack creation fails, do nothing. This is equivalent
+   *                   <code>DO_NOTHING</code> – If the stack creation fails, do nothing. This is equivalent
    *           to specifying <code>true</code> for the <code>DisableRollback</code> parameter to the
    *             <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html">ExecuteChangeSet</a> API operation.</p>
    *             </li>
    *             <li>
    *                <p>
-   *                   <code>ROLLBACK</code> - if the stack creation fails, roll back the stack. This is
+   *                   <code>ROLLBACK</code> – If the stack creation fails, roll back the stack. This is
    *           equivalent to specifying <code>false</code> for the <code>DisableRollback</code> parameter
    *           to the <a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html">ExecuteChangeSet</a> API operation.</p>
    *             </li>
@@ -8736,6 +8737,33 @@ export interface ListHookResultsInput {
    * @public
    */
   NextToken?: string | undefined;
+
+  /**
+   * <p>Filters results by Hook category. Can be used alone or with a <code>CHANGE_SET</code>
+   *       target. Can't be used with <code>TypeArn</code> or <code>Status</code>. Valid values
+   *       are:</p>
+   *          <dl>
+   *             <dt>
+   *
+   *             MANAGED
+   *
+   *         </dt>
+   *             <dd>
+   *                <p>Results from Hooks managed by Amazon Web Services.</p>
+   *             </dd>
+   *             <dt>
+   *
+   *             CUSTOM
+   *
+   *         </dt>
+   *             <dd>
+   *                <p>Results from all other Hooks, including Amazon Web Services published Hooks that you
+   *             activate.</p>
+   *             </dd>
+   *          </dl>
+   * @public
+   */
+  HookCategory?: HookCategory | undefined;
 }
 
 /**
@@ -8844,6 +8872,12 @@ export interface HookResultSummary {
    * @public
    */
   HookExecutionTarget?: string | undefined;
+
+  /**
+   * <p>The category of the Hook, either <code>MANAGED</code> or <code>CUSTOM</code>.</p>
+   * @public
+   */
+  HookCategory?: HookCategory | undefined;
 }
 
 /**
@@ -10940,21 +10974,30 @@ export interface ListTypeRegistrationsOutput {
 export interface TypeFilters {
   /**
    * <p>The category of extensions to return.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>REGISTERED</code>: Private extensions that have been registered for this account and
-   *      Region.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ACTIVATED</code>: Public extensions that have been activated for this account and
-   *      Region.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>THIRD_PARTY</code>: Extensions available for use from publishers other than Amazon.
-   *      This includes:</p>
+   *          <dl>
+   *             <dt>
+   *
+   *       REGISTERED
+   *
+   *     </dt>
+   *             <dd>
+   *                <p>Private extensions that have been registered for this account and Region.</p>
+   *             </dd>
+   *             <dt>
+   *
+   *       ACTIVATED
+   *
+   *     </dt>
+   *             <dd>
+   *                <p>Public extensions that have been activated for this account and Region.</p>
+   *             </dd>
+   *             <dt>
+   *
+   *       THIRD_PARTY
+   *
+   *     </dt>
+   *             <dd>
+   *                <p>Extensions available for use from publishers other than Amazon. This includes:</p>
    *                <ul>
    *                   <li>
    *                      <p>Private extensions registered in the account.</p>
@@ -10963,12 +11006,25 @@ export interface TypeFilters {
    *                      <p>Public extensions from publishers other than Amazon, whether activated or not.</p>
    *                   </li>
    *                </ul>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>AWS_TYPES</code>: Extensions available for use from Amazon.</p>
-   *             </li>
-   *          </ul>
+   *             </dd>
+   *             <dt>
+   *
+   *       AWS_TYPES
+   *
+   *     </dt>
+   *             <dd>
+   *                <p>Extensions available for use from Amazon.</p>
+   *             </dd>
+   *             <dt>
+   *
+   *       AWS_MANAGED
+   *
+   *     </dt>
+   *             <dd>
+   *                <p>Hooks managed by Amazon. Use with <code>Type</code> set to <code>HOOK</code> and
+   *        <code>Visibility</code> set to <code>PUBLIC</code>.</p>
+   *             </dd>
+   *          </dl>
    * @public
    */
   Category?: Category | undefined;

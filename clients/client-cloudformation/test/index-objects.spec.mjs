@@ -257,6 +257,7 @@ import {
   GetTemplateSummaryInput$,
   GetTemplateSummaryOutput$,
   HandlerErrorCode,
+  HookCategory,
   HookFailureMode,
   HookInvocationPoint,
   HookResultNotFoundException,
@@ -1140,6 +1141,7 @@ assert(typeof GeneratedTemplateResourceStatus === "object");
 assert(typeof GeneratedTemplateStatus === "object");
 assert(typeof GeneratedTemplateUpdateReplacePolicy === "object");
 assert(typeof HandlerErrorCode === "object");
+assert(typeof HookCategory === "object");
 assert(typeof HookFailureMode === "object");
 assert(typeof HookInvocationPoint === "object");
 assert(typeof HookStatus === "object");
