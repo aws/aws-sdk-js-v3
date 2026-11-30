@@ -23,6 +23,9 @@ const UNIT_TRAITS: Record<string, keyof SchemaTraitsObject> = {
   "smithy.api#streaming": "streaming",
   "smithy.api#eventHeader": "eventHeader",
   "smithy.api#eventPayload": "eventPayload",
+  "smithy.api#hostLabel": "hostLabel",
+  "smithy.api#requiresLength": "requiresLength",
+  "smithy.api#httpChecksumRequired": "httpChecksumRequired",
 };
 
 /**
@@ -37,6 +40,7 @@ const STRING_TRAITS: Record<string, keyof SchemaTraitsObject> = {
   "smithy.api#xmlName": "xmlName",
   "smithy.api#jsonName": "jsonName",
   "smithy.api#mediaType": "mediaType",
+  "aws.protocols#ec2QueryName": "ec2QueryName",
 };
 
 /**
@@ -76,6 +80,20 @@ export function mapTraits(traits: AstTraits | undefined): SchemaTraitsObject | 0
     if (traitId === "smithy.api#http") {
       const http = traits[traitId] as { method: string; uri: string; code?: number };
       (result ??= {}).http = [http.method, http.uri, http.code ?? 200];
+      continue;
+    }
+    if (traitId === "smithy.api#httpError") {
+      (result ??= {}).httpError = traits[traitId];
+      continue;
+    }
+    if (traitId === "smithy.api#xmlNamespace") {
+      const xmlNamespace = traits[traitId] as { prefix?: string; uri: string };
+      (result ??= {}).xmlNamespace = [xmlNamespace.prefix ?? "", xmlNamespace.uri];
+      continue;
+    }
+    if (traitId === "aws.protocols#awsQueryError") {
+      const awsQueryError = traits[traitId] as { code: string; httpResponseCode: number };
+      (result ??= {}).awsQueryError = [awsQueryError.code, awsQueryError.httpResponseCode];
       continue;
     }
     if (traitId === "smithy.api#endpoint") {

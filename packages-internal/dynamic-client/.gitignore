@@ -1,0 +1,5 @@
+test/snapshot/static/
+test/snapshot/dynamic/
+test/snapshot/diff-static-error/
+test/bundler/*
+!test/bundler/.gitkeep

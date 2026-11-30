@@ -74,13 +74,41 @@ describe("createDynamicClient", () => {
     expect(typeof AggregatedClass.prototype.greetingWithErrors).toBe("function");
   });
 
+  it("returns the aggregated client constructor from getClientClass", async () => {
+    const exports = createDynamicClient(rpcv2CborAst);
+    const Client = exports.getClientClass();
+    expect(Client).toBe(exports["RpcV2Protocol"]);
+    expect(Object.keys(exports)).not.toContain("getClientClass");
+    const client = new Client({
+      region: "us-east-1",
+      endpoint: "https://example.com",
+      requestHandler: { handle: async () => ({ response: {} }), destroy() {} },
+    });
+    await client.loadDependencies();
+    expect(typeof (client as any).emptyInputOutput).toBe("function");
+  });
+
+  it("calls an operation method by operation name", async () => {
+    const exports = createDynamicClient(rpcv2CborAst);
+    const client = new (exports.getClientClass())({
+      region: "us-east-1",
+      endpoint: "https://example.com",
+      requestHandler: { handle: async () => ({ response: {} }), destroy() {} },
+    });
+    const calls: unknown[][] = [];
+    (client as any).emptyInputOutput = (...args: unknown[]) => (calls.push(args), Promise.resolve("output"));
+    await expect(client.call("EmptyInputOutput", { a: 1 }, { b: 2 })).resolves.toBe("output");
+    expect(calls).toEqual([[{ a: 1 }, { b: 2 }]]);
+    expect(() => client.call("NoSuchOperation")).toThrow(/has no operation NoSuchOperation/);
+  });
+
   it("does not attach aggregated methods to the bare-bones client", () => {
     const exports = createDynamicClient(rpcv2CborAst);
     const ClientClass = exports["RpcV2ProtocolClient"] as any;
     expect(ClientClass.prototype.emptyInputOutput).toBeUndefined();
   });
 
-  it("constructs a working client instance with a command", () => {
+  it("constructs a working client instance with a command", async () => {
     const exports = createDynamicClient(rpcv2CborAst);
     const ClientClass = exports["RpcV2ProtocolClient"] as any;
     const CommandClass = exports["EmptyInputOutputCommand"] as any;
@@ -90,6 +118,7 @@ describe("createDynamicClient", () => {
       requestHandler: { handle: async () => ({ response: {} }), destroy() {} },
     });
     const command = new CommandClass({});
+    await client.loadDependencies();
     expect(client.config.protocol.constructor.name).toMatch(/SmithyRpcV2CborProtocol$/);
     expect(command.schema[2]).toBe("EmptyInputOutput");
   });
@@ -100,6 +129,8 @@ describe("createDynamicClient", () => {
         return "aws.protocols#restJson1";
       }
     }
-    expect(() => createDynamicClient(rpcv2CborAst, [OtherProtocol as any])).toThrow(/none of the candidate protocols/);
+    expect(() => createDynamicClient(rpcv2CborAst, { protocols: [OtherProtocol as any] })).toThrow(
+      /none of the candidate protocols/
+    );
   });
 });

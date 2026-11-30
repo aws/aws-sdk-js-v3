@@ -26,3 +26,13 @@ export interface ClientProtocolCtor {
     awsQueryCompatible?: boolean;
   }): ClientProtocolInstance;
 }
+
+/**
+ * A protocol whose constructor is imported on demand.
+ *
+ * @internal
+ */
+export interface ProtocolCandidate {
+  shapeId: string;
+  load(): Promise<ClientProtocolCtor>;
+}

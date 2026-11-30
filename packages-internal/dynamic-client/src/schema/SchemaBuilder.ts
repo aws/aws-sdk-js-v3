@@ -58,6 +58,10 @@ export interface BuiltSchemas {
    * Registries containing modeled errors, for protocol error resolution.
    */
   errorTypeRegistries: TypeRegistry[];
+  /**
+   * Named schemas and operation schemas keyed by absolute shape ID.
+   */
+  byShapeId: Record<string, StaticSchema | StaticOperationSchema>;
 }
 
 /**
@@ -116,6 +120,7 @@ export class SchemaBuilder {
       baseException,
       errorClasses: this.errorClasses,
       errorTypeRegistries: [...this.errorRegistries.values()],
+      byShapeId: { ...this.schemas, ...this.operations },
     };
   }
 
@@ -391,7 +396,14 @@ export class SchemaBuilder {
     // stamping the modeled name and $fault, mirroring a code-generated client's
     // error classes. Register it as the runtime constructor and export it.
     const fault = faultOf(error[3]);
-    const errorClass = makeErrorClass(name, fault, this.baseExceptionClass);
+    const retryable = shape.traits?.["smithy.api#retryable"] as { throttling?: boolean } | undefined;
+    const errorClass = makeErrorClass(
+      name,
+      fault,
+      retryable && (retryable.throttling ? { throttling: true } : {}),
+      error[4],
+      this.baseExceptionClass
+    );
     this.errorClasses[name] = errorClass;
     this.registerError(namespace, error, errorClass);
   }
@@ -420,9 +432,16 @@ export class SchemaBuilder {
    * resolution.
    */
   private registerError(namespace: string, error: StaticErrorSchema, ctor: typeof ServiceException): void {
-    const registry = TypeRegistry.for(namespace);
+    // CAUTION: the global namespace registry keeps the first schema registered
+    // per name, and event stream errors resolve their constructor by schema
+    // identity. A private registry keeps this build's schemas resolvable when a
+    // generated client or an earlier dynamic client registered the namespace.
+    let registry = this.errorRegistries.get(namespace);
+    if (!registry) {
+      registry = new TypeRegistry(namespace);
+      this.errorRegistries.set(namespace, registry);
+    }
     registry.registerError(error, ctor);
-    this.errorRegistries.set(namespace, registry);
   }
 }
 
@@ -469,6 +488,8 @@ function makeBaseExceptionClass(name: string): typeof ServiceException {
  *
  * @param name - the modeled exception name.
  * @param fault - the `$fault` value, or `undefined` when the model omits it.
+ * @param retryable - the `$retryable` value from the `retryable` trait.
+ * @param members - the modeled member names.
  * @param base - the base exception class to extend.
  *
  * @internal
@@ -476,8 +497,12 @@ function makeBaseExceptionClass(name: string): typeof ServiceException {
 function makeErrorClass(
   name: string,
   fault: "client" | "server" | undefined,
+  retryable: { throttling?: boolean } | undefined,
+  members: readonly string[],
   base: typeof ServiceException
 ): typeof ServiceException {
+  // `message` belongs to `Error`; generated classes assign only the others.
+  const assigned = members.filter((member) => member !== "message");
   const ErrorClass = class extends base {
     public constructor(options: ServiceExceptionOptions) {
       super({
@@ -485,7 +510,13 @@ function makeErrorClass(
         name,
         ...(fault ? { $fault: fault } : {}),
       } as ServiceExceptionOptions);
+      if (retryable) {
+        this.$retryable = { ...retryable };
+      }
       Object.setPrototypeOf(this, ErrorClass.prototype);
+      for (const member of assigned) {
+        (this as any)[member] = (options as any)[member];
+      }
     }
   };
   Object.defineProperty(ErrorClass, "name", { value: name, configurable: true });
@@ -559,9 +590,10 @@ function preludeSimpleSentinel(shapeId: string): number | undefined {
 }
 
 /**
- * @returns whether an AST member carries the required trait.
+ * @returns whether a member is required in the client.
  * @internal
  */
 function isRequired(member: AstMember): boolean {
-  return !!member.traits && "smithy.api#required" in member.traits;
+  // ServiceClosure.isMemberRequiredInClient: the client generates idempotency tokens.
+  return !!member.traits && "smithy.api#required" in member.traits && !("smithy.api#idempotencyToken" in member.traits);
 }

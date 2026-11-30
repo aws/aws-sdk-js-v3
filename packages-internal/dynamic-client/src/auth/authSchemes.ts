@@ -1,0 +1,213 @@
+import {
+  AwsSdkSigV4ASigner,
+  AwsSdkSigV4Signer,
+  resolveAwsSdkSigV4AConfig,
+  resolveAwsSdkSigV4Config,
+} from "@aws-sdk/core/httpAuthSchemes";
+import {
+  DefaultIdentityProviderConfig,
+  doesIdentityRequireRefresh,
+  getHttpAuthSchemeEndpointRuleSetPlugin,
+  getHttpSigningPlugin,
+  HttpBearerAuthSigner,
+  isIdentityExpired,
+  memoizeIdentityProvider,
+  NoAuthSigner,
+} from "@smithy/core";
+import { getSmithyContext, normalizeProvider } from "@smithy/core/client";
+import { resolveParams } from "@smithy/core/endpoints";
+import type {
+  HandlerExecutionContext,
+  HttpAuthOption,
+  HttpAuthScheme,
+  HttpAuthSchemeParameters,
+  IdentityProviderConfig,
+} from "@smithy/types";
+
+import type { LoadedCustomization } from "../customizations/types";
+import type { AuthSchemeSelection } from "./authSchemeSelection";
+
+// CAUTION: declared here, not imported from ./authSchemeSelection, which is in the
+// package entry chunk. A static import from this lazily loaded module back into the
+// entry chunk is a chunk cycle.
+const SIGV4 = "aws.auth#sigv4";
+const SIGV4A = "aws.auth#sigv4a";
+const BEARER = "smithy.api#httpBearerAuth";
+const NO_AUTH = "smithy.api#noAuth";
+
+/**
+ * @internal
+ */
+interface AuthSchemeParameters extends HttpAuthSchemeParameters {
+  region?: string;
+}
+
+/**
+ * Builds the auth config resolvers and plugins of the generated
+ * `httpAuthSchemeProvider.ts` for the selected schemes.
+ *
+ * @param selection - the schemes selected from the model.
+ * @param defaultCredentials - the default credential provider factory, if any.
+ * @param sigv4aDependency - `SignatureV4MultiRegion.sigv4aDependency`, for the
+ *   endpoint rule set sigv4a to sigv4 fallback.
+ *
+ * @internal
+ */
+export function loadAuthSchemes(
+  selection: AuthSchemeSelection,
+  defaultCredentials?: (init: any) => any,
+  sigv4aDependency: () => string = () => "none"
+): LoadedCustomization {
+  const { operations, used, signingNames, endpointRuleSetAuth } = selection;
+  const usesSigV4 = used.includes(SIGV4) || used.includes(SIGV4A);
+  const signingName = signingNames[SIGV4] ?? signingNames[SIGV4A];
+
+  const httpAuthSchemes: HttpAuthScheme[] = [];
+  if (used.includes(SIGV4)) {
+    httpAuthSchemes.push({
+      schemeId: SIGV4,
+      identityProvider: (ipc: IdentityProviderConfig) => ipc.getIdentityProvider(SIGV4),
+      signer: new AwsSdkSigV4Signer(),
+    });
+  }
+  if (used.includes(SIGV4A)) {
+    httpAuthSchemes.push({
+      schemeId: SIGV4A,
+      identityProvider: (ipc: IdentityProviderConfig) => ipc.getIdentityProvider(SIGV4A),
+      signer: new AwsSdkSigV4ASigner(),
+    });
+  }
+  if (used.includes(BEARER)) {
+    httpAuthSchemes.push({
+      schemeId: BEARER,
+      identityProvider: (ipc: IdentityProviderConfig) => ipc.getIdentityProvider(BEARER),
+      signer: new HttpBearerAuthSigner(),
+    });
+  }
+  if (used.includes(NO_AUTH)) {
+    httpAuthSchemes.push({
+      schemeId: NO_AUTH,
+      identityProvider: (ipc: IdentityProviderConfig) => ipc.getIdentityProvider(NO_AUTH) || (async () => ({})),
+      signer: new NoAuthSigner(),
+    });
+  }
+
+  const option = (schemeId: string, parameters: AuthSchemeParameters): HttpAuthOption => {
+    if (schemeId === SIGV4 || schemeId === SIGV4A) {
+      return {
+        schemeId,
+        signingProperties: { name: signingNames[schemeId], region: parameters.region },
+        propertiesExtractor: (config: any, context: any) => ({ signingProperties: { config, context } }),
+      };
+    }
+    return { schemeId };
+  };
+
+  const modeledProvider = (parameters: AuthSchemeParameters): HttpAuthOption[] =>
+    (operations[parameters.operation!] ?? [NO_AUTH]).map((schemeId) => option(schemeId, parameters));
+
+  const modeledParametersProvider = async (
+    config: any,
+    context: HandlerExecutionContext
+  ): Promise<AuthSchemeParameters> => ({
+    operation: getSmithyContext(context).operation as string,
+    region: usesSigV4
+      ? (await normalizeProvider(config.region)()) ||
+        (() => {
+          throw new Error("expected `region` to be configured for `aws.auth#sigv4`");
+        })()
+      : undefined,
+  });
+
+  const httpAuthSchemeParametersProvider = endpointRuleSetAuth
+    ? async (config: any, context: HandlerExecutionContext, input: object): Promise<AuthSchemeParameters> => {
+        const parameters = await modeledParametersProvider(config, context);
+        const instructionsFn = (getSmithyContext(context) as any)?.commandInstance?.constructor
+          ?.getEndpointParameterInstructions;
+        if (!instructionsFn) {
+          throw new Error(`getEndpointParameterInstructions() is not defined on '${context.commandName!}'`);
+        }
+        const endpointParameters = await resolveParams(
+          input as Record<string, unknown>,
+          { getEndpointParameterInstructions: instructionsFn },
+          config
+        );
+        return Object.assign(parameters, endpointParameters);
+      }
+    : modeledParametersProvider;
+
+  const endpointRuleSetProvider =
+    (endpointProvider: () => (parameters: any) => any) =>
+    (parameters: AuthSchemeParameters): HttpAuthOption[] => {
+      const authSchemes = endpointProvider()(parameters).properties?.authSchemes as any[] | undefined;
+      if (!authSchemes) {
+        return modeledProvider(parameters);
+      }
+      const options: HttpAuthOption[] = [];
+      for (const scheme of authSchemes) {
+        const { name: resolvedName, properties = {}, ...rest } = scheme;
+        const name = resolvedName.toLowerCase();
+        let schemeId: string;
+        if (name === "sigv4a") {
+          schemeId = SIGV4A;
+          const sigv4Present = authSchemes.find((s) => {
+            const other = s.name.toLowerCase();
+            return other !== "sigv4a" && other.startsWith("sigv4");
+          });
+          if (sigv4aDependency() === "none" && sigv4Present) {
+            continue;
+          }
+        } else if (name.startsWith("sigv4")) {
+          schemeId = SIGV4;
+        } else {
+          throw new Error(`Unknown HttpAuthScheme found in '@smithy.rules#endpointRuleSet': '${name}'`);
+        }
+        const authOption = option(schemeId, parameters);
+        authOption.signingProperties = { ...authOption.signingProperties, ...rest, ...properties };
+        options.push(authOption);
+      }
+      return options;
+    };
+
+  return {
+    resolveConfig: (input) => {
+      let config: Record<string, any> = {};
+      const httpAuthSchemeProvider = endpointRuleSetAuth
+        ? endpointRuleSetProvider(() => config.endpointProvider)
+        : modeledProvider;
+      config = {
+        ...input,
+        credentials: input.credentials ?? (usesSigV4 ? defaultCredentials?.(input) : undefined),
+        credentialDefaultProvider: input.credentialDefaultProvider ?? defaultCredentials,
+        defaultSigningName: input.defaultSigningName ?? signingName,
+        httpAuthSchemeProvider: input.httpAuthSchemeProvider ?? httpAuthSchemeProvider,
+        httpAuthSchemes: input.httpAuthSchemes ?? httpAuthSchemes,
+        authSchemePreference: normalizeProvider(input.authSchemePreference ?? []),
+      };
+      if (usesSigV4) {
+        config = resolveAwsSdkSigV4Config(config as any) as Record<string, any>;
+      }
+      if (used.includes(SIGV4A)) {
+        config = resolveAwsSdkSigV4AConfig(config as any) as Record<string, any>;
+      }
+      if (used.includes(BEARER)) {
+        config.token = memoizeIdentityProvider(config.token, isIdentityExpired, doesIdentityRequireRefresh);
+      }
+      return config;
+    },
+    getPlugin: (config) => ({
+      applyToStack: (stack) => {
+        getHttpAuthSchemeEndpointRuleSetPlugin(config as any, {
+          httpAuthSchemeParametersProvider,
+          identityProviderConfigProvider: async (resolved: any) =>
+            new DefaultIdentityProviderConfig({
+              [SIGV4]: resolved.credentials,
+              [SIGV4A]: resolved.credentials,
+              [BEARER]: resolved.token,
+            }),
+        }).applyToStack(stack);
+        getHttpSigningPlugin(config as any).applyToStack(stack);
+      },
+    }),
+  };
+}
