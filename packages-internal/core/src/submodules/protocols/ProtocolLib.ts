@@ -87,9 +87,14 @@ export class ProtocolLib {
     }
 
     try {
-      const errorSchema =
-        getErrorSchema?.(this.errorRegistry, errorName) ??
-        (this.errorRegistry.getSchema(errorIdentifier) as StaticErrorSchema);
+      let errorSchema = getErrorSchema?.(this.errorRegistry, errorName);
+      if (!errorSchema) {
+        try {
+          errorSchema = this.errorRegistry.getSchema(errorIdentifier) as StaticErrorSchema;
+        } catch (e) {
+          errorSchema = this.errorRegistry.getSchema(errorName) as StaticErrorSchema;
+        }
+      }
       return { errorSchema, errorMetadata };
     } catch (e) {
       dataObject.message = dataObject.message ?? dataObject.Message ?? "UnknownError";

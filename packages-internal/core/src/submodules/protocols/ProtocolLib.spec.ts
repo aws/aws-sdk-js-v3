@@ -288,6 +288,24 @@ describe("ProtocolLib", () => {
         composite.clear();
       });
 
+      it("finds the error by name when the identifier has a different namespace", async () => {
+        const lib = new ProtocolLib();
+        const composite = TypeRegistry.for("composite.k");
+        const schema: StaticErrorSchema = [-3, "com.example", "SomeError", { error: "client" }, [], []];
+        composite.register("com.example#SomeError", schema);
+        lib.compose(composite, "com.server#SomeError", "com.example");
+
+        const result = await lib.getErrorSchemaOrThrowBaseException(
+          "com.server#SomeError",
+          "com.example",
+          response,
+          {},
+          metadata
+        );
+        expect(result.errorSchema).toBe(schema);
+        composite.clear();
+      });
+
       it("throws a generic Error with errorName and message when no base exception and no schema found", async () => {
         const lib = new ProtocolLib();
         const composite = TypeRegistry.for("composite.g");
