@@ -18,9 +18,11 @@
 
 import { execFileSync as _execFileSync } from "node:child_process";
 import {
+  chmodSync,
   copyFileSync,
   cpSync,
   existsSync,
+  lutimesSync,
   mkdirSync,
   readdirSync,
   readFileSync,
@@ -28,6 +30,7 @@ import {
   rmSync,
   statSync,
   symlinkSync,
+  utimesSync,
   writeFileSync,
 } from "node:fs";
 import { dirname, join, relative } from "node:path";
@@ -335,6 +338,28 @@ const trimScopedBuilds = () => {
   return { dirs, bytes };
 };
 
+// ---------------------------------------------------------------- reproducibility
+
+const normalizeEntry = (path, mtime, isDirectory) => {
+  chmodSync(path, isDirectory ? 0o755 : 0o644);
+  utimesSync(path, mtime, mtime);
+};
+
+/** Directories included: zip records their timestamps too. */
+const normalizeTree = (dir, mtime) => {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isSymbolicLink()) {
+      lutimesSync(full, mtime, mtime);
+      continue;
+    }
+    if (entry.isDirectory()) {
+      normalizeTree(full, mtime);
+    }
+    normalizeEntry(full, mtime, entry.isDirectory());
+  }
+};
+
 // ---------------------------------------------------------------- assemblePayload
 
 export const assemblePayload = () => {
@@ -560,12 +585,14 @@ export const assemblePayload = () => {
 
   const lernaVersion = JSON.parse(readFileSync(join(rootDir, "lerna.json"), "utf-8")).version;
 
+  // Every timestamp the payload carries, in metadata and on disk, is the commit time.
+  const commitTime = Number(gitOutput(["log", "-1", "--format=%ct"], "0"));
+
   const metadata = {
     sdkVersion: lernaVersion,
     gitCommit: gitOutput(["rev-parse", "HEAD"], "unknown"),
     gitTag: gitOutput(["describe", "--tags", "--exact-match"], null),
-    builtAt: new Date().toISOString(),
-    nodeVersionBuiltWith: process.version,
+    builtAt: new Date(commitTime * 1000).toISOString(),
     packageCounts: {
       workspace: workspacePackages.size,
       external,
@@ -580,9 +607,36 @@ export const assemblePayload = () => {
   // are auditable without reading the SDK repo at the matching commit.
   copyFileSync(join(__dirname, "shim-targets.json"), join(outDir, "shim-targets.json"));
 
-  // 7. Zip, and checksum the exact bytes that will be uploaded.
+  // 7. Zip, and checksum the exact bytes that will be uploaded. Timestamps, modes and
+  // entry order are all pinned first, since the zip records each of them.
+  normalizeTree(nodeModulesDir, commitTime);
+  normalizeEntry(nodeModulesDir, commitTime, true);
+  for (const name of ["metadata.json", "shim-targets.json"]) {
+    normalizeEntry(join(outDir, name), commitTime, false);
+  }
+
   const zipPath = join(outDir, zipName);
-  execFileSync("zip", ["-ryq", zipPath, "node_modules", "metadata.json", "shim-targets.json"], { cwd: outDir });
+  // Named rather than `find .`, which would pull in the output sentinel.
+  const found = execFileSync("find", ["node_modules", "metadata.json", "shim-targets.json"], {
+    cwd: outDir,
+    encoding: "utf-8",
+    maxBuffer: 64 * 1024 * 1024,
+  });
+  // LC_ALL=C, or the collation order is the builder's locale.
+  const entries = execFileSync("sort", [], {
+    cwd: outDir,
+    encoding: "utf-8",
+    env: { ...process.env, LC_ALL: "C" },
+    input: found,
+    maxBuffer: 64 * 1024 * 1024,
+  });
+  // -X drops uid/gid extras; -y keeps the @smithy symlink a symlink; TZ=UTC because the
+  // DOS timestamp zip records is local time.
+  execFileSync("zip", ["-Xyq", zipPath, "-@"], {
+    cwd: outDir,
+    env: { ...process.env, TZ: "UTC" },
+    input: entries,
+  });
   const checksum = execFileSync("sha256sum", [zipName], {
     cwd: outDir,
     encoding: "utf-8",

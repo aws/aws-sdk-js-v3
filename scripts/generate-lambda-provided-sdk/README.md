@@ -85,6 +85,17 @@ Inside the zip, `@aws-sdk` packages sit at the root, everything else is nested u
 `@aws-sdk/node_modules`, and `@smithy` at the root is a symlink into that. Extract with a
 tool that preserves symlinks; standard `unzip` does.
 
+### Reproducibility
+
+Rebuilding the same commit in the same environment produces a byte-identical zip, so a
+published asset can be checked against a build from its tag. Timestamps, modes and entry
+order are pinned before zipping; see the comments above the zip step in
+`assemble-payload.mjs`. The guarantee does not extend across differing compiler versions,
+dependency closures or `zip` implementations.
+
+`metadata.json` therefore records no wall-clock time: `builtAt` is the commit time, and
+the Node version used to build belongs in the release notes rather than the payload.
+
 ## Verifying a built payload
 
 Runs the same gates the assembler runs, against a payload that already exists. The
