@@ -36,13 +36,22 @@ export interface UpdatePaymentConnectorCommandOutput extends UpdatePaymentConnec
  *   paymentManagerId: "STRING_VALUE", // required
  *   paymentConnectorId: "STRING_VALUE", // required
  *   description: "STRING_VALUE",
- *   type: "CoinbaseCDP" || "StripePrivy" || "AwsBilling",
+ *   type: "CoinbaseCDP" || "StripePrivy" || "Stripe" || "PayPal" || "AmazonPay" || "AwsBilling",
  *   credentialProviderConfigurations: [ // CredentialsProviderConfigurations
  *     { // CredentialsProviderConfiguration Union: only one key present
  *       coinbaseCDP: { // PaymentCredentialProviderConfiguration
  *         credentialProviderArn: "STRING_VALUE", // required
  *       },
  *       stripePrivy: {
+ *         credentialProviderArn: "STRING_VALUE", // required
+ *       },
+ *       stripe: {
+ *         credentialProviderArn: "STRING_VALUE", // required
+ *       },
+ *       payPal: {
+ *         credentialProviderArn: "STRING_VALUE", // required
+ *       },
+ *       amazonPay: {
  *         credentialProviderArn: "STRING_VALUE", // required
  *       },
  *       awsBilling: { // AwsBillingConnectorConfiguration
@@ -58,13 +67,22 @@ export interface UpdatePaymentConnectorCommandOutput extends UpdatePaymentConnec
  * //   paymentConnectorId: "STRING_VALUE", // required
  * //   paymentManagerId: "STRING_VALUE", // required
  * //   name: "STRING_VALUE", // required
- * //   type: "CoinbaseCDP" || "StripePrivy" || "AwsBilling", // required
+ * //   type: "CoinbaseCDP" || "StripePrivy" || "Stripe" || "PayPal" || "AmazonPay" || "AwsBilling", // required
  * //   credentialProviderConfigurations: [ // CredentialsProviderConfigurations // required
  * //     { // CredentialsProviderConfiguration Union: only one key present
  * //       coinbaseCDP: { // PaymentCredentialProviderConfiguration
  * //         credentialProviderArn: "STRING_VALUE", // required
  * //       },
  * //       stripePrivy: {
+ * //         credentialProviderArn: "STRING_VALUE", // required
+ * //       },
+ * //       stripe: {
+ * //         credentialProviderArn: "STRING_VALUE", // required
+ * //       },
+ * //       payPal: {
+ * //         credentialProviderArn: "STRING_VALUE", // required
+ * //       },
+ * //       amazonPay: {
  * //         credentialProviderArn: "STRING_VALUE", // required
  * //       },
  * //       awsBilling: { // AwsBillingConnectorConfiguration

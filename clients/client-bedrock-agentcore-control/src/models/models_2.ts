@@ -1,5 +1,7 @@
 // smithy-typescript generated code
 import type {
+  AmazonPayEnvironmentType,
+  AmazonPayRegionType,
   CoinbaseCdpSecret,
   DescriptorType,
   EnforcementMode,
@@ -12,6 +14,7 @@ import type {
   PaymentCredentialProviderVendorType,
   PaymentManagerStatus,
   PaymentsAuthorizerType,
+  PayPalEnvironmentType,
   PolicyEngineStatus,
   PolicyGenerationStatus,
   PolicyStatus,
@@ -61,6 +64,53 @@ import type {
   S3Configuration,
   UpdatedAuthorizerConfiguration,
 } from "./models_1";
+
+/**
+ * @public
+ */
+export interface CreateOnlineEvaluationConfigResponse {
+  /**
+   * <p> The Amazon Resource Name (ARN) of the created online evaluation configuration. </p>
+   * @public
+   */
+  onlineEvaluationConfigArn: string | undefined;
+
+  /**
+   * <p> The unique identifier of the created online evaluation configuration. </p>
+   * @public
+   */
+  onlineEvaluationConfigId: string | undefined;
+
+  /**
+   * <p> The timestamp when the online evaluation configuration was created. </p>
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * <p> The configuration that specifies where evaluation results should be written for monitoring and analysis. </p>
+   * @public
+   */
+  outputConfig?: OutputConfig | undefined;
+
+  /**
+   * <p> The status of the online evaluation configuration. </p>
+   * @public
+   */
+  status: OnlineEvaluationConfigStatus | undefined;
+
+  /**
+   * <p> The execution status indicating whether the online evaluation is currently running. </p>
+   * @public
+   */
+  executionStatus: OnlineEvaluationExecutionStatus | undefined;
+
+  /**
+   * <p> The reason for failure if the online evaluation configuration creation or execution failed. </p>
+   * @public
+   */
+  failureReason?: string | undefined;
+}
 
 /**
  * @public
@@ -427,6 +477,63 @@ export interface UpdateOnlineEvaluationConfigResponse {
 }
 
 /**
+ * Amazon Pay configuration - AgentCore is a hosted Solution Provider (SP). The merchant grants SP
+ * access in Seller Central out of band, then shares merchantId, storeId, and authorizationToken:
+ * either the MWSAuthToken (amzn.mws.) from the grant, or the delegated token from the V2
+ * authorization-token exchange. The vend exchanges an MWSAuthToken with the AgentCore Payments
+ * live SP key, signs each call (AMZN-PAY-RSASSA-PSS-V2) with the SP KMS key named on the vend
+ * request, and sends the delegated token in the X-Amz-Pay-AuthToken header.
+ * https://developer.amazon.com/docs/amazon-pay-registration/token-exchange.html
+ * @public
+ */
+export interface AmazonPayConfigurationInput {
+  /**
+   * Amazon Pay merchant ID (Seller ID) of the merchant account.
+   * @public
+   */
+  merchantId: string | undefined;
+
+  /**
+   * Amazon Pay client store ID of the merchant's store.
+   * @public
+   */
+  storeId: string | undefined;
+
+  /**
+   * Inline MWSAuthToken or delegated authorization token (MANAGED). Mutually exclusive with
+   * authorizationTokenConfig. AgentCore stores it as given and exchanges an MWSAuthToken at vend.
+   * @public
+   */
+  authorizationToken?: string | undefined;
+
+  /**
+   * Where the authorization token is stored: MANAGED by AgentCore or EXTERNAL in your Secrets Manager secret.
+   * @public
+   */
+  authorizationTokenSource?: SecretSourceType | undefined;
+
+  /**
+   * Reference to your Secrets Manager secret that holds the authorization token (EXTERNAL). Mutually
+   * exclusive with authorizationToken.
+   * @public
+   */
+  authorizationTokenConfig?: SecretReference | undefined;
+
+  /**
+   * Amazon Pay environment: LIVE or SANDBOX.
+   * @public
+   */
+  environment: AmazonPayEnvironmentType | undefined;
+
+  /**
+   * The Amazon Pay region the merchant's authorization token belongs to (NA or EU). AgentCore
+   * uses it to pick the Amazon Pay API host and the x-amz-pay-region value.
+   * @public
+   */
+  amazonPayRegion: AmazonPayRegionType | undefined;
+}
+
+/**
  * <p>Coinbase CDP configuration — credentials provided by Coinbase Developer Platform.</p>
  * @public
  */
@@ -472,6 +579,89 @@ export interface CoinbaseCdpConfigurationInput {
    * @public
    */
   walletSecretConfig?: SecretReference | undefined;
+}
+
+/**
+ * PayPal configuration - the merchant's own PayPal REST app (clientId/clientSecret created in the
+ * PayPal Developer Dashboard). AgentCore mints a short-lived OAuth2 access token from these
+ * credentials when you request a token. https://developer.paypal.com/api/rest/
+ * @public
+ */
+export interface PayPalConfigurationInput {
+  /**
+   * PayPal REST app client ID.
+   * @public
+   */
+  clientId: string | undefined;
+
+  /**
+   * Inline client secret. AgentCore stores it for you (clientSecretSource MANAGED). Mutually
+   * exclusive with clientSecretConfig.
+   * @public
+   */
+  clientSecret?: string | undefined;
+
+  /**
+   * Where the client secret is stored: MANAGED (inline) or EXTERNAL (Secrets Manager reference).
+   * @public
+   */
+  clientSecretSource?: SecretSourceType | undefined;
+
+  /**
+   * Reference to your Secrets Manager secret that holds the client secret (EXTERNAL). Mutually
+   * exclusive with clientSecret.
+   * @public
+   */
+  clientSecretConfig?: SecretReference | undefined;
+
+  /**
+   * PayPal environment: LIVE or SANDBOX.
+   * @public
+   */
+  environment: PayPalEnvironmentType | undefined;
+}
+
+/**
+ * Stripe configuration - a restricted key the merchant creates in the Stripe Dashboard.
+ * Stripe documents these as restricted API keys: https://docs.stripe.com/keys/restricted-api-keys
+ *
+ * The key is supplied only as a Secrets Manager reference. AgentCore accepts a restricted key
+ * (`rk_live_*` or `rk_test_*`) and rejects a secret key (`sk_*`) or a publishable key (`pk_*`).
+ * Rotate by pointing restrictedKeyConfig at a new secret version.
+ * @public
+ */
+export interface StripeConfigurationInput {
+  /**
+   * The restricted key value, supplied inline. Use this when AgentCore should own the secret
+   * (MANAGED): the service stores the value in a service-linked Secrets Manager secret.
+   * Mutually exclusive with restrictedKeyConfig.
+   * @public
+   */
+  restrictedKey?: string | undefined;
+
+  /**
+   * Who owns the Secrets Manager secret: MANAGED for AgentCore, EXTERNAL for the merchant.
+   * Optional — supply restrictedKey inline and MANAGED is implied, matching CoinbaseCDP
+   * and StripePrivy.
+   * @public
+   */
+  restrictedKeySource?: SecretSourceType | undefined;
+
+  /**
+   * Secrets Manager reference to a restricted key the merchant owns (EXTERNAL). Preferred over
+   * restrictedKey: the value never travels through this API, so it stays out of the CloudTrail
+   * request body and out of shell history. Mutually exclusive with restrictedKey.
+   * @public
+   */
+  restrictedKeyConfig?: SecretReference | undefined;
+
+  /**
+   * Stripe publishable key (pk_live_* or pk_test_*). Optional. Public by Stripe's design, so it
+   * is stored as a plain attribute on the provider record, never in Secrets Manager. Its mode
+   * must match the restricted key's (pk_test_ with rk_test_, pk_live_ with rk_live_).
+   * @public
+   */
+  publishableKey?: string | undefined;
 }
 
 /**
@@ -533,7 +723,10 @@ export interface StripePrivyConfigurationInput {
  * @public
  */
 export type PaymentProviderConfigurationInput =
+  | PaymentProviderConfigurationInput.AmazonPayConfigurationMember
   | PaymentProviderConfigurationInput.CoinbaseCdpConfigurationMember
+  | PaymentProviderConfigurationInput.PayPalConfigurationMember
+  | PaymentProviderConfigurationInput.StripeConfigurationMember
   | PaymentProviderConfigurationInput.StripePrivyConfigurationMember
   | PaymentProviderConfigurationInput.$UnknownMember;
 
@@ -548,6 +741,9 @@ export namespace PaymentProviderConfigurationInput {
   export interface CoinbaseCdpConfigurationMember {
     coinbaseCdpConfiguration: CoinbaseCdpConfigurationInput;
     stripePrivyConfiguration?: never;
+    stripeConfiguration?: never;
+    payPalConfiguration?: never;
+    amazonPayConfiguration?: never;
     $unknown?: never;
   }
 
@@ -558,6 +754,48 @@ export namespace PaymentProviderConfigurationInput {
   export interface StripePrivyConfigurationMember {
     coinbaseCdpConfiguration?: never;
     stripePrivyConfiguration: StripePrivyConfigurationInput;
+    stripeConfiguration?: never;
+    payPalConfiguration?: never;
+    amazonPayConfiguration?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Configuration for a Stripe payment credential provider.
+   * @public
+   */
+  export interface StripeConfigurationMember {
+    coinbaseCdpConfiguration?: never;
+    stripePrivyConfiguration?: never;
+    stripeConfiguration: StripeConfigurationInput;
+    payPalConfiguration?: never;
+    amazonPayConfiguration?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Configuration for a PayPal payment credential provider.
+   * @public
+   */
+  export interface PayPalConfigurationMember {
+    coinbaseCdpConfiguration?: never;
+    stripePrivyConfiguration?: never;
+    stripeConfiguration?: never;
+    payPalConfiguration: PayPalConfigurationInput;
+    amazonPayConfiguration?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Configuration for an Amazon Pay payment credential provider.
+   * @public
+   */
+  export interface AmazonPayConfigurationMember {
+    coinbaseCdpConfiguration?: never;
+    stripePrivyConfiguration?: never;
+    stripeConfiguration?: never;
+    payPalConfiguration?: never;
+    amazonPayConfiguration: AmazonPayConfigurationInput;
     $unknown?: never;
   }
 
@@ -567,6 +805,9 @@ export namespace PaymentProviderConfigurationInput {
   export interface $UnknownMember {
     coinbaseCdpConfiguration?: never;
     stripePrivyConfiguration?: never;
+    stripeConfiguration?: never;
+    payPalConfiguration?: never;
+    amazonPayConfiguration?: never;
     $unknown: [string, any];
   }
 
@@ -577,6 +818,9 @@ export namespace PaymentProviderConfigurationInput {
   export interface Visitor<T> {
     coinbaseCdpConfiguration: (value: CoinbaseCdpConfigurationInput) => T;
     stripePrivyConfiguration: (value: StripePrivyConfigurationInput) => T;
+    stripeConfiguration: (value: StripeConfigurationInput) => T;
+    payPalConfiguration: (value: PayPalConfigurationInput) => T;
+    amazonPayConfiguration: (value: AmazonPayConfigurationInput) => T;
     _: (name: string, value: any) => T;
   }
 }
@@ -608,6 +852,55 @@ export interface CreatePaymentCredentialProviderRequest {
    * @public
    */
   tags?: Record<string, string> | undefined;
+}
+
+/**
+ * Amazon Pay configuration output with secret ARNs. No SP key pair (service-owned) and no raw
+ * token value.
+ * @public
+ */
+export interface AmazonPayConfigurationOutput {
+  /**
+   * Amazon Pay merchant ID (Seller ID) of the merchant account.
+   * @public
+   */
+  merchantId: string | undefined;
+
+  /**
+   * Amazon Pay client store ID of the merchant's store.
+   * @public
+   */
+  storeId: string | undefined;
+
+  /**
+   * ARN of the secret that holds the authorization token.
+   * @public
+   */
+  authorizationTokenArn: Secret | undefined;
+
+  /**
+   * JSON key of the authorization token inside the secret value, for an EXTERNAL secret.
+   * @public
+   */
+  authorizationTokenJsonKey?: string | undefined;
+
+  /**
+   * Where the authorization token is stored: MANAGED by AgentCore or EXTERNAL in your Secrets Manager secret.
+   * @public
+   */
+  authorizationTokenSource?: SecretSourceType | undefined;
+
+  /**
+   * Amazon Pay environment: LIVE or SANDBOX.
+   * @public
+   */
+  environment: AmazonPayEnvironmentType | undefined;
+
+  /**
+   * The Amazon Pay region the merchant's authorization token belongs to (NA or EU).
+   * @public
+   */
+  amazonPayRegion?: AmazonPayRegionType | undefined;
 }
 
 /**
@@ -656,6 +949,93 @@ export interface CoinbaseCdpConfigurationOutput {
    * @public
    */
   walletSecretSource?: SecretSourceType | undefined;
+}
+
+/**
+ * PayPal configuration output with secret ARNs
+ * @public
+ */
+export interface PayPalConfigurationOutput {
+  /**
+   * PayPal REST app client ID.
+   * @public
+   */
+  clientId: string | undefined;
+
+  /**
+   * ARN of the secret that holds the client secret.
+   * @public
+   */
+  clientSecretArn: Secret | undefined;
+
+  /**
+   * The key within the Secrets Manager secret's JSON payload that holds the client secret.
+   * Present only when the secret stores the value under a named key rather than as the whole payload.
+   * @public
+   */
+  clientSecretJsonKey?: string | undefined;
+
+  /**
+   * Where the client secret is stored: MANAGED (inline) or EXTERNAL (Secrets Manager reference).
+   * @public
+   */
+  clientSecretSource?: SecretSourceType | undefined;
+
+  /**
+   * PayPal environment: LIVE or SANDBOX.
+   * @public
+   */
+  environment: PayPalEnvironmentType | undefined;
+}
+
+/**
+ * Stripe configuration output with secret ARNs
+ * Stripe configuration output for a MANUAL provider.
+ *
+ * Scoped to MANUAL on purpose. A QUICK_CREATE provider holds an OAuth access and refresh token and
+ * no restricted key, so it needs its own output shape rather than reusing this one — sharing it
+ * would leave a caller unable to tell which credential members to expect, since neither shape
+ * carries a mode discriminator.
+ * @public
+ */
+export interface StripeConfigurationOutput {
+  /**
+   * Secrets Manager ARN of the restricted key. Always present: a MANUAL provider either points at
+   * the merchant's own secret (EXTERNAL) or at the service-linked secret AgentCore wrote (MANAGED).
+   * @public
+   */
+  restrictedKeyArn: Secret | undefined;
+
+  /**
+   * The key within the Secrets Manager secret's JSON payload that holds the restricted key.
+   * Present only when the secret stores the value under a named key rather than as the whole payload.
+   * @public
+   */
+  restrictedKeyJsonKey?: string | undefined;
+
+  /**
+   * Where the restricted key is stored: MANAGED (inline) or EXTERNAL (Secrets Manager reference).
+   * @public
+   */
+  restrictedKeySource?: SecretSourceType | undefined;
+
+  /**
+   * The Stripe account the restricted key belongs to.
+   *
+   * Reserved, and not populated yet: resolving it needs a Stripe GET /v1/account call the service
+   * does not make. Treat it as server-written and immutable — no request member sets it, and an
+   * update carries the stored value forward untouched. The check that a rotated key still belongs
+   * to the same Stripe account is NOT implemented, so do not rely on this field as a control.
+   * @public
+   */
+  connectedAccountId?: string | undefined;
+
+  /**
+   * Stripe publishable key stored on the provider record. Present only when the merchant supplied
+   * one at create/update. Public by design, so it is echoed in plaintext, not as a secret ARN.
+   * @public
+   */
+  publishableKey?: string | undefined;
 }
 
 /**
@@ -717,7 +1097,10 @@ export interface StripePrivyConfigurationOutput {
  * @public
  */
 export type PaymentProviderConfigurationOutput =
+  | PaymentProviderConfigurationOutput.AmazonPayConfigurationMember
   | PaymentProviderConfigurationOutput.CoinbaseCdpConfigurationMember
+  | PaymentProviderConfigurationOutput.PayPalConfigurationMember
+  | PaymentProviderConfigurationOutput.StripeConfigurationMember
   | PaymentProviderConfigurationOutput.StripePrivyConfigurationMember
   | PaymentProviderConfigurationOutput.$UnknownMember;
 
@@ -732,6 +1115,9 @@ export namespace PaymentProviderConfigurationOutput {
   export interface CoinbaseCdpConfigurationMember {
     coinbaseCdpConfiguration: CoinbaseCdpConfigurationOutput;
     stripePrivyConfiguration?: never;
+    stripeConfiguration?: never;
+    payPalConfiguration?: never;
+    amazonPayConfiguration?: never;
     $unknown?: never;
   }
 
@@ -742,6 +1128,48 @@ export namespace PaymentProviderConfigurationOutput {
   export interface StripePrivyConfigurationMember {
     coinbaseCdpConfiguration?: never;
     stripePrivyConfiguration: StripePrivyConfigurationOutput;
+    stripeConfiguration?: never;
+    payPalConfiguration?: never;
+    amazonPayConfiguration?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Configuration of a Stripe payment credential provider.
+   * @public
+   */
+  export interface StripeConfigurationMember {
+    coinbaseCdpConfiguration?: never;
+    stripePrivyConfiguration?: never;
+    stripeConfiguration: StripeConfigurationOutput;
+    payPalConfiguration?: never;
+    amazonPayConfiguration?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Configuration of a PayPal payment credential provider.
+   * @public
+   */
+  export interface PayPalConfigurationMember {
+    coinbaseCdpConfiguration?: never;
+    stripePrivyConfiguration?: never;
+    stripeConfiguration?: never;
+    payPalConfiguration: PayPalConfigurationOutput;
+    amazonPayConfiguration?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Configuration of an Amazon Pay payment credential provider.
+   * @public
+   */
+  export interface AmazonPayConfigurationMember {
+    coinbaseCdpConfiguration?: never;
+    stripePrivyConfiguration?: never;
+    stripeConfiguration?: never;
+    payPalConfiguration?: never;
+    amazonPayConfiguration: AmazonPayConfigurationOutput;
     $unknown?: never;
   }
 
@@ -751,6 +1179,9 @@ export namespace PaymentProviderConfigurationOutput {
   export interface $UnknownMember {
     coinbaseCdpConfiguration?: never;
     stripePrivyConfiguration?: never;
+    stripeConfiguration?: never;
+    payPalConfiguration?: never;
+    amazonPayConfiguration?: never;
     $unknown: [string, any];
   }
 
@@ -761,6 +1192,9 @@ export namespace PaymentProviderConfigurationOutput {
   export interface Visitor<T> {
     coinbaseCdpConfiguration: (value: CoinbaseCdpConfigurationOutput) => T;
     stripePrivyConfiguration: (value: StripePrivyConfigurationOutput) => T;
+    stripeConfiguration: (value: StripeConfigurationOutput) => T;
+    payPalConfiguration: (value: PayPalConfigurationOutput) => T;
+    amazonPayConfiguration: (value: AmazonPayConfigurationOutput) => T;
     _: (name: string, value: any) => T;
   }
 }
@@ -1355,18 +1789,6 @@ export interface ListPaymentManagersResponse {
 }
 
 /**
- * <p>The configuration for an AWS Billing payment connector. Payments made through an AWS Billing payment connector are charged to the AWS account that owns the payment manager, and appear on that account's AWS bill as AWS Marketplace charges.</p>
- * @public
- */
-export interface AwsBillingConnectorConfiguration {
-  /**
-   * <p>The Amazon Resource Name (ARN) of the AWS Marketplace service-linked role in the account that owns the payment manager. The service sets this value when it creates the connector.</p>
-   * @public
-   */
-  iamRoleArn: string | undefined;
-}
-
-/**
  * <p>Configuration for a payment credential provider that stores authentication credentials for a payment provider.</p>
  * @public
  */
@@ -1379,12 +1801,27 @@ export interface PaymentCredentialProviderConfiguration {
 }
 
 /**
- * <p>The configuration for a payment connector. Specifies the payment provider type and either its associated credential provider or, for an AWS Billing payment connector, its billing configuration.</p>
+ * <p>The configuration for an Amazon Web Services Billing payment connector. Payments made through an Amazon Web Services Billing payment connector are charged to the Amazon Web Services account that owns the payment manager, and appear on that account's Amazon Web Services bill as Amazon Web Services Marketplace charges.</p>
+ * @public
+ */
+export interface AwsBillingConnectorConfiguration {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Amazon Web Services Marketplace service-linked role in the account that owns the payment manager. The service sets this value when it creates the connector.</p>
+   * @public
+   */
+  iamRoleArn: string | undefined;
+}
+
+/**
+ * <p>The configuration for a payment connector. Specifies the payment provider type and either its associated credential provider or, for an Amazon Web Services Billing payment connector, its billing configuration.</p>
  * @public
  */
 export type CredentialsProviderConfiguration =
+  | CredentialsProviderConfiguration.AmazonPayMember
   | CredentialsProviderConfiguration.AwsBillingMember
   | CredentialsProviderConfiguration.CoinbaseCDPMember
+  | CredentialsProviderConfiguration.PayPalMember
+  | CredentialsProviderConfiguration.StripeMember
   | CredentialsProviderConfiguration.StripePrivyMember
   | CredentialsProviderConfiguration.$UnknownMember;
 
@@ -1399,6 +1836,9 @@ export namespace CredentialsProviderConfiguration {
   export interface CoinbaseCDPMember {
     coinbaseCDP: PaymentCredentialProviderConfiguration;
     stripePrivy?: never;
+    stripe?: never;
+    payPal?: never;
+    amazonPay?: never;
     awsBilling?: never;
     $unknown?: never;
   }
@@ -1410,17 +1850,65 @@ export namespace CredentialsProviderConfiguration {
   export interface StripePrivyMember {
     coinbaseCDP?: never;
     stripePrivy: PaymentCredentialProviderConfiguration;
+    stripe?: never;
+    payPal?: never;
+    amazonPay?: never;
     awsBilling?: never;
     $unknown?: never;
   }
 
   /**
-   * <p>The configuration for an AWS Billing payment connector. The service sets this configuration when it creates the connector and returns it in responses. Don't specify it when you create an AWS Billing payment connector.</p>
+   * <p>Configuration for a payment credential provider that stores authentication credentials for a payment provider.</p>
+   * @public
+   */
+  export interface StripeMember {
+    coinbaseCDP?: never;
+    stripePrivy?: never;
+    stripe: PaymentCredentialProviderConfiguration;
+    payPal?: never;
+    amazonPay?: never;
+    awsBilling?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Configuration for a payment credential provider that stores authentication credentials for a payment provider.</p>
+   * @public
+   */
+  export interface PayPalMember {
+    coinbaseCDP?: never;
+    stripePrivy?: never;
+    stripe?: never;
+    payPal: PaymentCredentialProviderConfiguration;
+    amazonPay?: never;
+    awsBilling?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Configuration for a payment credential provider that stores authentication credentials for a payment provider.</p>
+   * @public
+   */
+  export interface AmazonPayMember {
+    coinbaseCDP?: never;
+    stripePrivy?: never;
+    stripe?: never;
+    payPal?: never;
+    amazonPay: PaymentCredentialProviderConfiguration;
+    awsBilling?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The configuration for an Amazon Web Services Billing payment connector. The service sets this configuration when it creates the connector and returns it in responses. Don't specify it when you create an Amazon Web Services Billing payment connector.</p>
    * @public
    */
   export interface AwsBillingMember {
     coinbaseCDP?: never;
     stripePrivy?: never;
+    stripe?: never;
+    payPal?: never;
+    amazonPay?: never;
     awsBilling: AwsBillingConnectorConfiguration;
     $unknown?: never;
   }
@@ -1431,6 +1919,9 @@ export namespace CredentialsProviderConfiguration {
   export interface $UnknownMember {
     coinbaseCDP?: never;
     stripePrivy?: never;
+    stripe?: never;
+    payPal?: never;
+    amazonPay?: never;
     awsBilling?: never;
     $unknown: [string, any];
   }
@@ -1442,6 +1933,9 @@ export namespace CredentialsProviderConfiguration {
   export interface Visitor<T> {
     coinbaseCDP: (value: PaymentCredentialProviderConfiguration) => T;
     stripePrivy: (value: PaymentCredentialProviderConfiguration) => T;
+    stripe: (value: PaymentCredentialProviderConfiguration) => T;
+    payPal: (value: PaymentCredentialProviderConfiguration) => T;
+    amazonPay: (value: PaymentCredentialProviderConfiguration) => T;
     awsBilling: (value: AwsBillingConnectorConfiguration) => T;
     _: (name: string, value: any) => T;
   }
@@ -1476,7 +1970,7 @@ export interface CreatePaymentConnectorRequest {
   type: PaymentConnectorType | undefined;
 
   /**
-   * <p>The credential provider configurations for the payment connector. These configurations specify how the connector authenticates with the payment provider.</p> <p>For an <code>AwsBilling</code> payment connector, omit this parameter or specify an empty list. The service uses the AWS Marketplace service-linked role in your account, which must exist before you create the connector, and you must have permission to call <code>iam:GetRole</code> on it.</p>
+   * <p>The credential provider configurations for the payment connector. These configurations specify how the connector authenticates with the payment provider.</p> <p>For an <code>AwsBilling</code> payment connector, omit this parameter or specify an empty list. The service uses the Amazon Web Services Marketplace service-linked role in your account, which must exist before you create the connector, and you must have permission to call <code>iam:GetRole</code> on it.</p>
    * @public
    */
   credentialProviderConfigurations?: CredentialsProviderConfiguration[] | undefined;

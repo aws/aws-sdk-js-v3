@@ -258,6 +258,19 @@ export type PrivilegeMode = (typeof PrivilegeMode)[keyof typeof PrivilegeMode];
  * @public
  * @enum
  */
+export const AgentRuntimeArchitecture = {
+  ARM64: "ARM64",
+  X86_64: "X86_64",
+} as const;
+/**
+ * @public
+ */
+export type AgentRuntimeArchitecture = (typeof AgentRuntimeArchitecture)[keyof typeof AgentRuntimeArchitecture];
+
+/**
+ * @public
+ * @enum
+ */
 export const NetworkMode = {
   PUBLIC: "PUBLIC",
   VPC: "VPC",
@@ -1585,9 +1598,29 @@ export type OnlineEvaluationConfigStatus =
  */
 export const PaymentCredentialProviderVendorType = {
   /**
+   * Amazon Pay - AgentCore is a hosted Solution Provider (SP). The merchant grants SP access
+   * in Seller Central and shares merchantId, storeId, and its MWSAuthToken (or the delegated
+   * token from the V2 authorization-token exchange). AgentCore exchanges an MWSAuthToken, signs
+   * each API call with its own SP key (AMZN-PAY-RSASSA-PSS-V2), and sends the delegated token in
+   * the X-Amz-Pay-AuthToken header. https://developer.amazon.com/docs/amazon-pay-registration/token-exchange.html
+   */
+  AmazonPay: "AmazonPay",
+  /**
    * <p>Coinbase Developer Platform.</p>
    */
   CoinbaseCDP: "CoinbaseCDP",
+  /**
+   * PayPal - the merchant's own PayPal REST app, called with a clientId/clientSecret the
+   * merchant creates in the PayPal Developer Dashboard. AgentCore mints a short-lived OAuth2
+   * access token from these credentials when you request a token.
+   * https://developer.paypal.com/api/rest/
+   */
+  PayPal: "PayPal",
+  /**
+   * Stripe - the merchant's own Stripe account, called with a restricted key the merchant
+   * creates in the Stripe Dashboard. https://docs.stripe.com/keys/restricted-api-keys
+   */
+  Stripe: "Stripe",
   /**
    * <p>Stripe and Privy.</p>
    */
@@ -1598,6 +1631,57 @@ export const PaymentCredentialProviderVendorType = {
  */
 export type PaymentCredentialProviderVendorType =
   (typeof PaymentCredentialProviderVendorType)[keyof typeof PaymentCredentialProviderVendorType];
+
+/**
+ * @public
+ * @enum
+ */
+export const AmazonPayRegionType = {
+  /**
+   * Europe (pay-api.amazon.eu).
+   */
+  EU: "EU",
+  /**
+   * North America (pay-api.amazon.com).
+   */
+  NA: "NA",
+} as const;
+/**
+ * @public
+ */
+export type AmazonPayRegionType = (typeof AmazonPayRegionType)[keyof typeof AmazonPayRegionType];
+
+/**
+ * @public
+ * @enum
+ */
+export const AmazonPayEnvironmentType = {
+  /**
+   * Production (pay-api.amazon.com).
+   */
+  LIVE: "LIVE",
+  /**
+   * Test (pay-api.amazon.com/sandbox).
+   */
+  SANDBOX: "SANDBOX",
+} as const;
+/**
+ * @public
+ */
+export type AmazonPayEnvironmentType = (typeof AmazonPayEnvironmentType)[keyof typeof AmazonPayEnvironmentType];
+
+/**
+ * @public
+ * @enum
+ */
+export const PayPalEnvironmentType = {
+  LIVE: "LIVE",
+  SANDBOX: "SANDBOX",
+} as const;
+/**
+ * @public
+ */
+export type PayPalEnvironmentType = (typeof PayPalEnvironmentType)[keyof typeof PayPalEnvironmentType];
 
 /**
  * @public
@@ -1649,8 +1733,11 @@ export type PaymentConnectorProvisionMode =
  * @enum
  */
 export const PaymentConnectorType = {
+  AMAZON_PAY: "AmazonPay",
   AWS_BILLING: "AwsBilling",
   COINBASE_CDP: "CoinbaseCDP",
+  PAYPAL: "PayPal",
+  STRIPE: "Stripe",
   STRIPE_PRIVY: "StripePrivy",
 } as const;
 /**

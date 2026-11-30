@@ -259,6 +259,11 @@ export interface GetAgentRuntimeCommandOutput extends GetAgentRuntimeResponse, _
  * //       minimumMemoryInMiB: Number("int"), // required
  * //     },
  * //   ],
+ * //   cpuConfigurations: [ // CpuConfigurations
+ * //     { // CpuConfiguration
+ * //       architecture: "ARM64" || "X86_64", // required
+ * //     },
+ * //   ],
  * // };
  *
  * ```

@@ -16,6 +16,7 @@ import {
   AgentInsightStoreSummary$,
   AgentManagedRuntimeType,
   AgentRuntime$,
+  AgentRuntimeArchitecture,
   AgentRuntimeArtifact$,
   AgentRuntimeEndpoint$,
   AgentRuntimeEndpointStatus,
@@ -24,6 +25,10 @@ import {
   AgentSkillsDescriptor$,
   AllowedPort$,
   AllowedWorkloadConfiguration$,
+  AmazonPayConfigurationInput$,
+  AmazonPayConfigurationOutput$,
+  AmazonPayEnvironmentType,
+  AmazonPayRegionType,
   ApiGatewayTargetConfiguration$,
   ApiGatewayToolConfiguration$,
   ApiGatewayToolFilter$,
@@ -119,6 +124,7 @@ import {
   ContentConfiguration$,
   ContentLevel,
   ContentType,
+  CpuConfiguration$,
   CpuOptions$,
   CreateAgentRuntime$,
   CreateAgentRuntimeCommand,
@@ -997,6 +1003,9 @@ import {
   PaymentProviderConfigurationInput$,
   PaymentProviderConfigurationOutput$,
   PaymentsAuthorizerType,
+  PayPalConfigurationInput$,
+  PayPalConfigurationOutput$,
+  PayPalEnvironmentType,
   Period,
   PermissionsConfiguration$,
   Policy$,
@@ -1134,6 +1143,8 @@ import {
   StreamingConfiguration$,
   StringListValidation$,
   StringValidation$,
+  StripeConfigurationInput$,
+  StripeConfigurationOutput$,
   StripePrivyConfigurationInput$,
   StripePrivyConfigurationOutput$,
   SubmitRegistryRecordForApproval$,
@@ -1722,6 +1733,8 @@ assert(typeof AgentRuntimeVersionSummary$ === "object");
 assert(typeof AgentSkillsDescriptor$ === "object");
 assert(typeof AllowedPort$ === "object");
 assert(typeof AllowedWorkloadConfiguration$ === "object");
+assert(typeof AmazonPayConfigurationInput$ === "object");
+assert(typeof AmazonPayConfigurationOutput$ === "object");
 assert(typeof ApiGatewayTargetConfiguration$ === "object");
 assert(typeof ApiGatewayToolConfiguration$ === "object");
 assert(typeof ApiGatewayToolFilter$ === "object");
@@ -1787,6 +1800,7 @@ assert(typeof ConsolidationConfiguration$ === "object");
 assert(typeof ContainerConfiguration$ === "object");
 assert(typeof Content$ === "object");
 assert(typeof ContentConfiguration$ === "object");
+assert(typeof CpuConfiguration$ === "object");
 assert(typeof CpuOptions$ === "object");
 assert(typeof CreateAgentRuntimeEndpointRequest$ === "object");
 assert(typeof CreateAgentRuntimeEndpointResponse$ === "object");
@@ -2287,6 +2301,8 @@ assert(typeof PaymentCredentialProviderItem$ === "object");
 assert(typeof PaymentManagerSummary$ === "object");
 assert(typeof PaymentProviderConfigurationInput$ === "object");
 assert(typeof PaymentProviderConfigurationOutput$ === "object");
+assert(typeof PayPalConfigurationInput$ === "object");
+assert(typeof PayPalConfigurationOutput$ === "object");
 assert(typeof PermissionsConfiguration$ === "object");
 assert(typeof Policy$ === "object");
 assert(typeof PolicyDefinition$ === "object");
@@ -2379,6 +2395,8 @@ assert(typeof StreamDeliveryResources$ === "object");
 assert(typeof StreamingConfiguration$ === "object");
 assert(typeof StringListValidation$ === "object");
 assert(typeof StringValidation$ === "object");
+assert(typeof StripeConfigurationInput$ === "object");
+assert(typeof StripeConfigurationOutput$ === "object");
 assert(typeof StripePrivyConfigurationInput$ === "object");
 assert(typeof StripePrivyConfigurationOutput$ === "object");
 assert(typeof SubmitRegistryRecordForApprovalRequest$ === "object");
@@ -2510,8 +2528,11 @@ assert(typeof AgentInsightStoreEnablementStatus === "object");
 assert(typeof AgentInsightStoreEncryptionMode === "object");
 assert(typeof AgentInsightStoreStatus === "object");
 assert(typeof AgentManagedRuntimeType === "object");
+assert(typeof AgentRuntimeArchitecture === "object");
 assert(typeof AgentRuntimeEndpointStatus === "object");
 assert(typeof AgentRuntimeStatus === "object");
+assert(typeof AmazonPayEnvironmentType === "object");
+assert(typeof AmazonPayRegionType === "object");
 assert(typeof ApiKeyCredentialLocation === "object");
 assert(typeof AuthorizerType === "object");
 assert(typeof BrowserEnterprisePolicyType === "object");
@@ -2593,6 +2614,7 @@ assert(typeof PaymentConnectorType === "object");
 assert(typeof PaymentCredentialProviderVendorType === "object");
 assert(typeof PaymentManagerStatus === "object");
 assert(typeof PaymentsAuthorizerType === "object");
+assert(typeof PayPalEnvironmentType === "object");
 assert(typeof Period === "object");
 assert(typeof PolicyEngineStatus === "object");
 assert(typeof PolicyGenerationStatus === "object");

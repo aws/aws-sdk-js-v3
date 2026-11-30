@@ -244,6 +244,11 @@ export interface UpdateAgentRuntimeCommandOutput extends UpdateAgentRuntimeRespo
  *     },
  *   ],
  *   clientToken: "STRING_VALUE",
+ *   cpuConfigurations: [ // CpuConfigurations
+ *     { // CpuConfiguration
+ *       architecture: "ARM64" || "X86_64", // required
+ *     },
+ *   ],
  * };
  * const command = new UpdateAgentRuntimeCommand(input);
  * const response = await client.send(command);

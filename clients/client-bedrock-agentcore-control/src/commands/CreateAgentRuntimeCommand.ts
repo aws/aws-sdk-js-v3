@@ -226,6 +226,11 @@ export interface CreateAgentRuntimeCommandOutput extends CreateAgentRuntimeRespo
  *       },
  *     },
  *   },
+ *   cpuConfigurations: [ // CpuConfigurations
+ *     { // CpuConfiguration
+ *       architecture: "ARM64" || "X86_64", // required
+ *     },
+ *   ],
  *   tags: "<TagsMap>",
  *   platformVersion: "STRING_VALUE",
  *   allowedPorts: [ // AllowedPorts

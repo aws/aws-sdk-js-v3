@@ -6,6 +6,7 @@ import type {
   AgentInsightStoreEncryptionMode,
   AgentInsightStoreStatus,
   AgentManagedRuntimeType,
+  AgentRuntimeArchitecture,
   AgentRuntimeEndpointStatus,
   AgentRuntimeStatus,
   BrowserEnterprisePolicyType,
@@ -1090,7 +1091,7 @@ export interface AgentInsightStoreEncryptionConfiguration {
   mode: AgentInsightStoreEncryptionMode | undefined;
 
   /**
-   * <p>Specifies the Amazon Resource Name (ARN) of the customer managed AWS KMS key that you use to encrypt new Agent Insights. This field is required when <code>mode</code> is <code>CUSTOMER_MANAGED_KMS</code> and cannot be specified when <code>mode</code> is <code>AWS_OWNED_KMS_KEY</code>.</p>
+   * <p>Specifies the Amazon Resource Name (ARN) of the customer managed Amazon Web Services KMS key that you use to encrypt new Agent Insights. This field is required when <code>mode</code> is <code>CUSTOMER_MANAGED_KMS</code> and cannot be specified when <code>mode</code> is <code>AWS_OWNED_KMS_KEY</code>.</p>
    * @public
    */
   kmsKeyArn?: string | undefined;
@@ -2059,6 +2060,18 @@ export interface CapacityProviderConfiguration {
 }
 
 /**
+ * <p>The CPU configuration for an AgentCore Runtime.</p>
+ * @public
+ */
+export interface CpuConfiguration {
+  /**
+   * <p>The CPU architecture for the AgentCore Runtime.</p>
+   * @public
+   */
+  architecture: AgentRuntimeArchitecture | undefined;
+}
+
+/**
  * <p>Configuration for a capacity provider volume mounted into the AgentCore Runtime. This references a persistent volume by its logical name, as defined in the capacity provider's list of volumes.</p>
  * @public
  */
@@ -2118,13 +2131,13 @@ export interface S3BucketMountConfiguration {
   prefix?: string | undefined;
 
   /**
-   * <p>The AWS account ID that must own the bucket. If you omit it, the bucket must be owned by the account that owns the AgentCore Runtime.</p>
+   * <p>The Amazon Web Services account ID that must own the bucket. If you omit it, the bucket must be owned by the account that owns the AgentCore Runtime.</p>
    * @public
    */
   s3BucketOwner?: string | undefined;
 
   /**
-   * <p>The AWS Region of the S3 bucket. If you omit it, the bucket must be in the same Region as the AgentCore Runtime.</p>
+   * <p>The Amazon Web Services Region of the S3 bucket. If you omit it, the bucket must be in the same Region as the AgentCore Runtime.</p>
    * @public
    */
   s3BucketRegion?: string | undefined;
@@ -2584,6 +2597,12 @@ export interface CreateAgentRuntimeRequest {
   capacityProviderConfiguration?: CapacityProviderConfiguration | undefined;
 
   /**
+   * <p>The CPU configurations for the AgentCore Runtime. Defaults to a single ARM64 configuration when omitted. At most one entry is permitted. Immutable after creation. Supported only with Runtime platform version V2.</p>
+   * @public
+   */
+  cpuConfigurations?: CpuConfiguration[] | undefined;
+
+  /**
    * <p>A map of tag keys and values to assign to the agent runtime. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
    * @public
    */
@@ -2889,6 +2908,12 @@ export interface GetAgentRuntimeResponse {
    * @public
    */
   resourceConfigurations?: ResourceConfiguration[] | undefined;
+
+  /**
+   * <p>The CPU configurations for the AgentCore Runtime.</p>
+   * @public
+   */
+  cpuConfigurations?: CpuConfiguration[] | undefined;
 }
 
 /**
@@ -3124,6 +3149,12 @@ export interface UpdateAgentRuntimeRequest {
    * @public
    */
   clientToken?: string | undefined;
+
+  /**
+   * <p>The CPU configurations for the AgentCore Runtime. Immutable after creation. Supported only with Runtime platform version V2.</p>
+   * @public
+   */
+  cpuConfigurations?: CpuConfiguration[] | undefined;
 }
 
 /**
@@ -9189,18 +9220,6 @@ export interface GatewayPolicyEngineConfiguration {
    * @public
    */
   mode: GatewayPolicyEngineMode | undefined;
-}
-
-/**
- * <p>The session configuration for an MCP gateway. This structure defines settings that control session behavior.</p>
- * @public
- */
-export interface SessionConfiguration {
-  /**
-   * <p>The session timeout in seconds. After this timeout, the session expires and subsequent requests to this session will receive an error. The minimum value is 900 seconds (15 minutes), the maximum value is 28800 seconds (8 hours), and the default value is 3600 seconds (1 hour).</p>
-   * @public
-   */
-  sessionTimeoutInSeconds?: number | undefined;
 }
 
 /**

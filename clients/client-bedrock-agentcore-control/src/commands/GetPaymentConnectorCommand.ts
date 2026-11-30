@@ -42,7 +42,7 @@ export interface GetPaymentConnectorCommandOutput extends GetPaymentConnectorRes
  * //   paymentConnectorId: "STRING_VALUE", // required
  * //   name: "STRING_VALUE", // required
  * //   description: "STRING_VALUE",
- * //   type: "CoinbaseCDP" || "StripePrivy" || "AwsBilling", // required
+ * //   type: "CoinbaseCDP" || "StripePrivy" || "Stripe" || "PayPal" || "AmazonPay" || "AwsBilling", // required
  * //   provisionMode: "MANUAL" || "QUICK_CREATE",
  * //   credentialProviderConfigurations: [ // CredentialsProviderConfigurations // required
  * //     { // CredentialsProviderConfiguration Union: only one key present
@@ -50,6 +50,15 @@ export interface GetPaymentConnectorCommandOutput extends GetPaymentConnectorRes
  * //         credentialProviderArn: "STRING_VALUE", // required
  * //       },
  * //       stripePrivy: {
+ * //         credentialProviderArn: "STRING_VALUE", // required
+ * //       },
+ * //       stripe: {
+ * //         credentialProviderArn: "STRING_VALUE", // required
+ * //       },
+ * //       payPal: {
+ * //         credentialProviderArn: "STRING_VALUE", // required
+ * //       },
+ * //       amazonPay: {
  * //         credentialProviderArn: "STRING_VALUE", // required
  * //       },
  * //       awsBilling: { // AwsBillingConnectorConfiguration

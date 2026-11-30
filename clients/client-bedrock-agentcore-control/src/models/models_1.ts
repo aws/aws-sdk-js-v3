@@ -36,8 +36,6 @@ import type {
   OAuthGrantType,
   OnBehalfOfClientAuthenticationMethod,
   OnBehalfOfTokenExchangeGrantTypeType,
-  OnlineEvaluationConfigStatus,
-  OnlineEvaluationExecutionStatus,
   OverrideType,
   PassthroughProtocolType,
   PrincipalMatchOperator,
@@ -68,10 +66,21 @@ import type {
   PrivateEndpointOverride,
   Secret,
   SecretReference,
-  SessionConfiguration,
   Unit,
   WorkloadIdentityDetails,
 } from "./models_0";
+
+/**
+ * <p>The session configuration for an MCP gateway. This structure defines settings that control session behavior.</p>
+ * @public
+ */
+export interface SessionConfiguration {
+  /**
+   * <p>The session timeout in seconds. After this timeout, the session expires and subsequent requests to this session will receive an error. The minimum value is 900 seconds (15 minutes), the maximum value is 28800 seconds (8 hours), and the default value is 3600 seconds (1 hour).</p>
+   * @public
+   */
+  sessionTimeoutInSeconds?: number | undefined;
+}
 
 /**
  * <p>The streaming configuration for an MCP gateway. This structure defines settings that control response streaming behavior.</p>
@@ -10153,51 +10162,4 @@ export interface CreateOnlineEvaluationConfigRequest {
    * @public
    */
   tags?: Record<string, string> | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateOnlineEvaluationConfigResponse {
-  /**
-   * <p> The Amazon Resource Name (ARN) of the created online evaluation configuration. </p>
-   * @public
-   */
-  onlineEvaluationConfigArn: string | undefined;
-
-  /**
-   * <p> The unique identifier of the created online evaluation configuration. </p>
-   * @public
-   */
-  onlineEvaluationConfigId: string | undefined;
-
-  /**
-   * <p> The timestamp when the online evaluation configuration was created. </p>
-   * @public
-   */
-  createdAt: Date | undefined;
-
-  /**
-   * <p> The configuration that specifies where evaluation results should be written for monitoring and analysis. </p>
-   * @public
-   */
-  outputConfig?: OutputConfig | undefined;
-
-  /**
-   * <p> The status of the online evaluation configuration. </p>
-   * @public
-   */
-  status: OnlineEvaluationConfigStatus | undefined;
-
-  /**
-   * <p> The execution status indicating whether the online evaluation is currently running. </p>
-   * @public
-   */
-  executionStatus: OnlineEvaluationExecutionStatus | undefined;
-
-  /**
-   * <p> The reason for failure if the online evaluation configuration creation or execution failed. </p>
-   * @public
-   */
-  failureReason?: string | undefined;
 }
