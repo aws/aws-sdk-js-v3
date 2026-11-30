@@ -55,6 +55,10 @@ import {
   resolveHttpAuthSchemeConfig,
 } from "./auth/httpAuthSchemeProvider";
 import type {
+  AssociateRepositoriesCommandInput,
+  AssociateRepositoriesCommandOutput,
+} from "./commands/AssociateRepositoriesCommand";
+import type {
   BatchCheckLayerAvailabilityCommandInput,
   BatchCheckLayerAvailabilityCommandOutput,
 } from "./commands/BatchCheckLayerAvailabilityCommand";
@@ -63,17 +67,49 @@ import type {
   CompleteLayerUploadCommandInput,
   CompleteLayerUploadCommandOutput,
 } from "./commands/CompleteLayerUploadCommand";
+import type {
+  CreatePremiumRepositoryCommandInput,
+  CreatePremiumRepositoryCommandOutput,
+} from "./commands/CreatePremiumRepositoryCommand";
 import type { CreateRepositoryCommandInput, CreateRepositoryCommandOutput } from "./commands/CreateRepositoryCommand";
+import type {
+  DeletePremiumRepositoryCommandInput,
+  DeletePremiumRepositoryCommandOutput,
+} from "./commands/DeletePremiumRepositoryCommand";
+import type {
+  DeletePremiumRepositoryPolicyCommandInput,
+  DeletePremiumRepositoryPolicyCommandOutput,
+} from "./commands/DeletePremiumRepositoryPolicyCommand";
 import type { DeleteRepositoryCommandInput, DeleteRepositoryCommandOutput } from "./commands/DeleteRepositoryCommand";
 import type {
   DeleteRepositoryPolicyCommandInput,
   DeleteRepositoryPolicyCommandOutput,
 } from "./commands/DeleteRepositoryPolicyCommand";
+import type {
+  DescribeEntitledImagesCommandInput,
+  DescribeEntitledImagesCommandOutput,
+} from "./commands/DescribeEntitledImagesCommand";
+import type {
+  DescribeEntitledImageTagsCommandInput,
+  DescribeEntitledImageTagsCommandOutput,
+} from "./commands/DescribeEntitledImageTagsCommand";
+import type {
+  DescribeEntitledRepositoriesCommandInput,
+  DescribeEntitledRepositoriesCommandOutput,
+} from "./commands/DescribeEntitledRepositoriesCommand";
+import type {
+  DescribeImageScanFindingsCommandInput,
+  DescribeImageScanFindingsCommandOutput,
+} from "./commands/DescribeImageScanFindingsCommand";
 import type { DescribeImagesCommandInput, DescribeImagesCommandOutput } from "./commands/DescribeImagesCommand";
 import type {
   DescribeImageTagsCommandInput,
   DescribeImageTagsCommandOutput,
 } from "./commands/DescribeImageTagsCommand";
+import type {
+  DescribePremiumRepositoriesCommandInput,
+  DescribePremiumRepositoriesCommandOutput,
+} from "./commands/DescribePremiumRepositoriesCommand";
 import type {
   DescribeRegistriesCommandInput,
   DescribeRegistriesCommandOutput,
@@ -83,9 +119,25 @@ import type {
   DescribeRepositoriesCommandOutput,
 } from "./commands/DescribeRepositoriesCommand";
 import type {
+  DisassociateRepositoriesCommandInput,
+  DisassociateRepositoriesCommandOutput,
+} from "./commands/DisassociateRepositoriesCommand";
+import type {
   GetAuthorizationTokenCommandInput,
   GetAuthorizationTokenCommandOutput,
 } from "./commands/GetAuthorizationTokenCommand";
+import type {
+  GetDownloadUrlForPublisherReportCommandInput,
+  GetDownloadUrlForPublisherReportCommandOutput,
+} from "./commands/GetDownloadUrlForPublisherReportCommand";
+import type {
+  GetPremiumRepositoryCatalogDataCommandInput,
+  GetPremiumRepositoryCatalogDataCommandOutput,
+} from "./commands/GetPremiumRepositoryCatalogDataCommand";
+import type {
+  GetPremiumRepositoryPolicyCommandInput,
+  GetPremiumRepositoryPolicyCommandOutput,
+} from "./commands/GetPremiumRepositoryPolicyCommand";
 import type {
   GetRegistryCatalogDataCommandInput,
   GetRegistryCatalogDataCommandOutput,
@@ -103,10 +155,22 @@ import type {
   InitiateLayerUploadCommandOutput,
 } from "./commands/InitiateLayerUploadCommand";
 import type {
+  ListPublisherReportsCommandInput,
+  ListPublisherReportsCommandOutput,
+} from "./commands/ListPublisherReportsCommand";
+import type {
   ListTagsForResourceCommandInput,
   ListTagsForResourceCommandOutput,
 } from "./commands/ListTagsForResourceCommand";
 import type { PutImageCommandInput, PutImageCommandOutput } from "./commands/PutImageCommand";
+import type {
+  PutPremiumRepositoryCatalogDataCommandInput,
+  PutPremiumRepositoryCatalogDataCommandOutput,
+} from "./commands/PutPremiumRepositoryCatalogDataCommand";
+import type {
+  PutPremiumRepositoryProductsCommandInput,
+  PutPremiumRepositoryProductsCommandOutput,
+} from "./commands/PutPremiumRepositoryProductsCommand";
 import type {
   PutRegistryCatalogDataCommandInput,
   PutRegistryCatalogDataCommandOutput,
@@ -115,10 +179,19 @@ import type {
   PutRepositoryCatalogDataCommandInput,
   PutRepositoryCatalogDataCommandOutput,
 } from "./commands/PutRepositoryCatalogDataCommand";
+import type { SetImageStatusCommandInput, SetImageStatusCommandOutput } from "./commands/SetImageStatusCommand";
+import type {
+  SetPremiumRepositoryPolicyCommandInput,
+  SetPremiumRepositoryPolicyCommandOutput,
+} from "./commands/SetPremiumRepositoryPolicyCommand";
 import type {
   SetRepositoryPolicyCommandInput,
   SetRepositoryPolicyCommandOutput,
 } from "./commands/SetRepositoryPolicyCommand";
+import type {
+  SetRepositoryStateCommandInput,
+  SetRepositoryStateCommandOutput,
+} from "./commands/SetRepositoryStateCommand";
 import type { TagResourceCommandInput, TagResourceCommandOutput } from "./commands/TagResourceCommand";
 import type { UntagResourceCommandInput, UntagResourceCommandOutput } from "./commands/UntagResourceCommand";
 import type { UploadLayerPartCommandInput, UploadLayerPartCommandOutput } from "./commands/UploadLayerPartCommand";
@@ -137,26 +210,45 @@ export { __Client };
  * @public
  */
 export type ServiceInputTypes =
+  | AssociateRepositoriesCommandInput
   | BatchCheckLayerAvailabilityCommandInput
   | BatchDeleteImageCommandInput
   | CompleteLayerUploadCommandInput
+  | CreatePremiumRepositoryCommandInput
   | CreateRepositoryCommandInput
+  | DeletePremiumRepositoryCommandInput
+  | DeletePremiumRepositoryPolicyCommandInput
   | DeleteRepositoryCommandInput
   | DeleteRepositoryPolicyCommandInput
+  | DescribeEntitledImageTagsCommandInput
+  | DescribeEntitledImagesCommandInput
+  | DescribeEntitledRepositoriesCommandInput
+  | DescribeImageScanFindingsCommandInput
   | DescribeImageTagsCommandInput
   | DescribeImagesCommandInput
+  | DescribePremiumRepositoriesCommandInput
   | DescribeRegistriesCommandInput
   | DescribeRepositoriesCommandInput
+  | DisassociateRepositoriesCommandInput
   | GetAuthorizationTokenCommandInput
+  | GetDownloadUrlForPublisherReportCommandInput
+  | GetPremiumRepositoryCatalogDataCommandInput
+  | GetPremiumRepositoryPolicyCommandInput
   | GetRegistryCatalogDataCommandInput
   | GetRepositoryCatalogDataCommandInput
   | GetRepositoryPolicyCommandInput
   | InitiateLayerUploadCommandInput
+  | ListPublisherReportsCommandInput
   | ListTagsForResourceCommandInput
   | PutImageCommandInput
+  | PutPremiumRepositoryCatalogDataCommandInput
+  | PutPremiumRepositoryProductsCommandInput
   | PutRegistryCatalogDataCommandInput
   | PutRepositoryCatalogDataCommandInput
+  | SetImageStatusCommandInput
+  | SetPremiumRepositoryPolicyCommandInput
   | SetRepositoryPolicyCommandInput
+  | SetRepositoryStateCommandInput
   | TagResourceCommandInput
   | UntagResourceCommandInput
   | UploadLayerPartCommandInput;
@@ -165,26 +257,45 @@ export type ServiceInputTypes =
  * @public
  */
 export type ServiceOutputTypes =
+  | AssociateRepositoriesCommandOutput
   | BatchCheckLayerAvailabilityCommandOutput
   | BatchDeleteImageCommandOutput
   | CompleteLayerUploadCommandOutput
+  | CreatePremiumRepositoryCommandOutput
   | CreateRepositoryCommandOutput
+  | DeletePremiumRepositoryCommandOutput
+  | DeletePremiumRepositoryPolicyCommandOutput
   | DeleteRepositoryCommandOutput
   | DeleteRepositoryPolicyCommandOutput
+  | DescribeEntitledImageTagsCommandOutput
+  | DescribeEntitledImagesCommandOutput
+  | DescribeEntitledRepositoriesCommandOutput
+  | DescribeImageScanFindingsCommandOutput
   | DescribeImageTagsCommandOutput
   | DescribeImagesCommandOutput
+  | DescribePremiumRepositoriesCommandOutput
   | DescribeRegistriesCommandOutput
   | DescribeRepositoriesCommandOutput
+  | DisassociateRepositoriesCommandOutput
   | GetAuthorizationTokenCommandOutput
+  | GetDownloadUrlForPublisherReportCommandOutput
+  | GetPremiumRepositoryCatalogDataCommandOutput
+  | GetPremiumRepositoryPolicyCommandOutput
   | GetRegistryCatalogDataCommandOutput
   | GetRepositoryCatalogDataCommandOutput
   | GetRepositoryPolicyCommandOutput
   | InitiateLayerUploadCommandOutput
+  | ListPublisherReportsCommandOutput
   | ListTagsForResourceCommandOutput
   | PutImageCommandOutput
+  | PutPremiumRepositoryCatalogDataCommandOutput
+  | PutPremiumRepositoryProductsCommandOutput
   | PutRegistryCatalogDataCommandOutput
   | PutRepositoryCatalogDataCommandOutput
+  | SetImageStatusCommandOutput
+  | SetPremiumRepositoryPolicyCommandOutput
   | SetRepositoryPolicyCommandOutput
+  | SetRepositoryStateCommandOutput
   | TagResourceCommandOutput
   | UntagResourceCommandOutput
   | UploadLayerPartCommandOutput;

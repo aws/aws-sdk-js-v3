@@ -4,6 +4,30 @@ import type { ExceptionOptionType as __ExceptionOptionType } from "@smithy/core/
 import { ECRPUBLICServiceException as __BaseException } from "./ECRPUBLICServiceException";
 
 /**
+ * <p>One of the specified repositories is already associated with another repository. A
+ *          repository can have only one associated repository. Use
+ *          <code>DisassociateRepositories</code> to remove the existing association, then try
+ *          again.</p>
+ * @public
+ */
+export class AssociationAlreadyExistsException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.ecrpublic#AssociationAlreadyExistsException";
+  readonly name = "AssociationAlreadyExistsException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<AssociationAlreadyExistsException, __BaseException>) {
+    super({
+      name: "AssociationAlreadyExistsException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, AssociationAlreadyExistsException.prototype);
+  }
+}
+
+/**
  * <p>The specified parameter is invalid. Review the available parameters for the API
  *          request.</p>
  * @public
@@ -26,23 +50,25 @@ export class InvalidParameterException extends __BaseException {
 }
 
 /**
- * <p>The registry doesn't exist.</p>
+ * <p>The operation didn't succeed because it would have exceeded a service limit for your
+ *          account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon ECR Public service
+ *             quotas</a> in the Amazon Elastic Container Registry Public User Guide.</p>
  * @public
  */
-export class RegistryNotFoundException extends __BaseException {
-  public static readonly shapeId: string = "com.amazonaws.ecrpublic#RegistryNotFoundException";
-  readonly name = "RegistryNotFoundException" as const;
+export class LimitExceededException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.ecrpublic#LimitExceededException";
+  readonly name = "LimitExceededException" as const;
   readonly $fault = "client" as const;
   /**
    * @internal
    */
-  constructor(opts: __ExceptionOptionType<RegistryNotFoundException, __BaseException>) {
+  constructor(opts: __ExceptionOptionType<LimitExceededException, __BaseException>) {
     super({
-      name: "RegistryNotFoundException",
+      name: "LimitExceededException",
       $fault: "client",
       ...opts,
     });
-    Object.setPrototypeOf(this, RegistryNotFoundException.prototype);
+    Object.setPrototypeOf(this, LimitExceededException.prototype);
   }
 }
 
@@ -69,7 +95,8 @@ export class RepositoryNotFoundException extends __BaseException {
 }
 
 /**
- * <p>These errors are usually caused by a server-side issue.</p>
+ * <p>These errors are usually caused by a server-side issue. Retry the request. If it
+ *          continues to fail, contact Amazon Web Services Support.</p>
  * @public
  */
 export class ServerException extends __BaseException {
@@ -90,7 +117,8 @@ export class ServerException extends __BaseException {
 }
 
 /**
- * <p>The action isn't supported in this Region.</p>
+ * <p>The action isn't supported in this Region. Check that the action is available in the
+ *          Amazon Web Services Region that you're using, and try again in a supported Region.</p>
  * @public
  */
 export class UnsupportedCommandException extends __BaseException {
@@ -107,6 +135,73 @@ export class UnsupportedCommandException extends __BaseException {
       ...opts,
     });
     Object.setPrototypeOf(this, UnsupportedCommandException.prototype);
+  }
+}
+
+/**
+ * <p>The specified repositories aren't associated. Check the repository names and types, and
+ *          use <code>DescribePremiumRepositories</code> or <code>DescribeRepositories</code> to check
+ *          the current association.</p>
+ * @public
+ */
+export class AssociationNotFoundException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.ecrpublic#AssociationNotFoundException";
+  readonly name = "AssociationNotFoundException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<AssociationNotFoundException, __BaseException>) {
+    super({
+      name: "AssociationNotFoundException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, AssociationNotFoundException.prototype);
+  }
+}
+
+/**
+ * <p>The registry doesn't exist.</p>
+ * @public
+ */
+export class RegistryNotFoundException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.ecrpublic#RegistryNotFoundException";
+  readonly name = "RegistryNotFoundException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<RegistryNotFoundException, __BaseException>) {
+    super({
+      name: "RegistryNotFoundException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, RegistryNotFoundException.prototype);
+  }
+}
+
+/**
+ * <p>You can't delete this image directly because the premium repository is no longer in the
+ *          <code>DRAFT</code> state. To remove the image, use <code>SetImageStatus</code> to deprecate
+ *          it.</p>
+ * @public
+ */
+export class DeletionNotAllowedException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.ecrpublic#DeletionNotAllowedException";
+  readonly name = "DeletionNotAllowedException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<DeletionNotAllowedException, __BaseException>) {
+    super({
+      name: "DeletionNotAllowedException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, DeletionNotAllowedException.prototype);
   }
 }
 
@@ -218,6 +313,28 @@ export class UploadNotFoundException extends __BaseException {
 }
 
 /**
+ * <p>Another operation is in progress on the same resource. Wait and then retry the
+ *          request.</p>
+ * @public
+ */
+export class ConflictException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.ecrpublic#ConflictException";
+  readonly name = "ConflictException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<ConflictException, __BaseException>) {
+    super({
+      name: "ConflictException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, ConflictException.prototype);
+  }
+}
+
+/**
  * <p>An invalid parameter has been specified. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length of 256 characters.</p>
  * @public
  */
@@ -239,30 +356,8 @@ export class InvalidTagParameterException extends __BaseException {
 }
 
 /**
- * <p>The operation didn't succeed because it would have exceeded a service limit for your
- *          account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/service-quotas.html">Amazon ECR Service Quotas</a> in the
- *          Amazon Elastic Container Registry User Guide.</p>
- * @public
- */
-export class LimitExceededException extends __BaseException {
-  public static readonly shapeId: string = "com.amazonaws.ecrpublic#LimitExceededException";
-  readonly name = "LimitExceededException" as const;
-  readonly $fault = "client" as const;
-  /**
-   * @internal
-   */
-  constructor(opts: __ExceptionOptionType<LimitExceededException, __BaseException>) {
-    super({
-      name: "LimitExceededException",
-      $fault: "client",
-      ...opts,
-    });
-    Object.setPrototypeOf(this, LimitExceededException.prototype);
-  }
-}
-
-/**
- * <p>The specified repository already exists in the specified registry.</p>
+ * <p>The specified repository already exists in the specified registry. Choose a different
+ *          repository name, or use the existing repository.</p>
  * @public
  */
 export class RepositoryAlreadyExistsException extends __BaseException {
@@ -283,8 +378,9 @@ export class RepositoryAlreadyExistsException extends __BaseException {
 }
 
 /**
- * <p>The list of tags on the repository is over the limit. The maximum number of tags that
- *          can be applied to a repository is 50.</p>
+ * <p>The list of tags on the repository is over the limit. A repository can have up to
+ *          50 tags. Remove tags with <code>UntagResource</code>, or specify fewer tags, then
+ *          try again.</p>
  * @public
  */
 export class TooManyTagsException extends __BaseException {
@@ -305,8 +401,32 @@ export class TooManyTagsException extends __BaseException {
 }
 
 /**
- * <p>The specified repository contains images. To delete a repository that contains images,
- *          you must force the deletion with the <code>force</code> parameter.</p>
+ * <p>There was an error validating the request. Check the request parameters and try
+ *          again.</p>
+ * @public
+ */
+export class ValidationException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.ecrpublic#ValidationException";
+  readonly name = "ValidationException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<ValidationException, __BaseException>) {
+    super({
+      name: "ValidationException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, ValidationException.prototype);
+  }
+}
+
+/**
+ * <p>The specified repository contains images. Remove the images from the repository, then
+ *          try again. For a free repository, you can also delete the repository and its images with
+ *          the <code>force</code> parameter of <code>DeleteRepository</code>.
+ *          <code>DeletePremiumRepository</code> doesn't support <code>force</code>.</p>
  * @public
  */
 export class RepositoryNotEmptyException extends __BaseException {
@@ -328,7 +448,8 @@ export class RepositoryNotEmptyException extends __BaseException {
 
 /**
  * <p>The specified repository and registry combination doesn't have an associated repository
- *          policy.</p>
+ *          policy. Use <code>SetRepositoryPolicy</code> or <code>SetPremiumRepositoryPolicy</code> to
+ *          set a policy on the repository.</p>
  * @public
  */
 export class RepositoryPolicyNotFoundException extends __BaseException {
@@ -349,7 +470,34 @@ export class RepositoryPolicyNotFoundException extends __BaseException {
 }
 
 /**
- * <p>The image requested doesn't exist in the specified repository.</p>
+ * <p>You don't have an active Amazon Web Services Marketplace entitlement for the specified premium repository, the
+ *          repository doesn't exist, or the repository isn't available yet. Check the registry alias
+ *          and repository name, and use <code>DescribeEntitledRepositories</code> to list the premium
+ *          repositories that you're entitled to.</p>
+ * @public
+ */
+export class EntitlementNotFoundException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.ecrpublic#EntitlementNotFoundException";
+  readonly name = "EntitlementNotFoundException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<EntitlementNotFoundException, __BaseException>) {
+    super({
+      name: "EntitlementNotFoundException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, EntitlementNotFoundException.prototype);
+  }
+}
+
+/**
+ * <p>The image requested doesn't exist in the specified repository. Check the image tag or
+ *          digest. To list the images in a repository, use <code>DescribeImages</code> or
+ *          <code>DescribeImageTags</code>, or for a premium repository that you're entitled to,
+ *          <code>DescribeEntitledImages</code> or <code>DescribeEntitledImageTags</code>.</p>
  * @public
  */
 export class ImageNotFoundException extends __BaseException {
@@ -370,7 +518,53 @@ export class ImageNotFoundException extends __BaseException {
 }
 
 /**
- * <p>The repository catalog data doesn't exist.</p>
+ * <p>The specified image scan can't be found. Make sure that the image has been
+ *          scanned.</p>
+ * @public
+ */
+export class ScanNotFoundException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.ecrpublic#ScanNotFoundException";
+  readonly name = "ScanNotFoundException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<ScanNotFoundException, __BaseException>) {
+    super({
+      name: "ScanNotFoundException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, ScanNotFoundException.prototype);
+  }
+}
+
+/**
+ * <p>The specified publisher report can't be found. Check the report ID, and use
+ *          <code>ListPublisherReports</code> to list the available reports.</p>
+ * @public
+ */
+export class PublisherReportNotFoundException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.ecrpublic#PublisherReportNotFoundException";
+  readonly name = "PublisherReportNotFoundException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<PublisherReportNotFoundException, __BaseException>) {
+    super({
+      name: "PublisherReportNotFoundException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, PublisherReportNotFoundException.prototype);
+  }
+}
+
+/**
+ * <p>The repository catalog data doesn't exist. Use <code>PutRepositoryCatalogData</code> or
+ *          <code>PutPremiumRepositoryCatalogData</code> to set the catalog data for the
+ *          repository.</p>
  * @public
  */
 export class RepositoryCatalogDataNotFoundException extends __BaseException {

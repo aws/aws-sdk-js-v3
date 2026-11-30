@@ -68,14 +68,17 @@ export interface TagResourceCommandOutput extends TagResourceResponse, __Metadat
  *          and ensure that you're performing operations on the correct registry.</p>
  *
  * @throws {@link ServerException} (server fault)
- *  <p>These errors are usually caused by a server-side issue.</p>
+ *  <p>These errors are usually caused by a server-side issue. Retry the request. If it
+ *          continues to fail, contact Amazon Web Services Support.</p>
  *
  * @throws {@link TooManyTagsException} (client fault)
- *  <p>The list of tags on the repository is over the limit. The maximum number of tags that
- *          can be applied to a repository is 50.</p>
+ *  <p>The list of tags on the repository is over the limit. A repository can have up to
+ *          50 tags. Remove tags with <code>UntagResource</code>, or specify fewer tags, then
+ *          try again.</p>
  *
  * @throws {@link UnsupportedCommandException} (client fault)
- *  <p>The action isn't supported in this Region.</p>
+ *  <p>The action isn't supported in this Region. Check that the action is available in the
+ *          Amazon Web Services Region that you're using, and try again in a supported Region.</p>
  *
  * @throws {@link ECRPUBLICServiceException}
  * <p>Base exception class for all service exceptions from ECRPUBLIC service.</p>

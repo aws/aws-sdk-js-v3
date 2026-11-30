@@ -41,6 +41,7 @@ export interface BatchDeleteImageCommandOutput extends BatchDeleteImageResponse,
  * const input = { // BatchDeleteImageRequest
  *   registryId: "STRING_VALUE",
  *   repositoryName: "STRING_VALUE", // required
+ *   repositoryType: "FREE" || "PREMIUM",
  *   imageIds: [ // ImageIdentifierList // required
  *     { // ImageIdentifier
  *       imageDigest: "STRING_VALUE",
@@ -63,7 +64,7 @@ export interface BatchDeleteImageCommandOutput extends BatchDeleteImageResponse,
  * //         imageDigest: "STRING_VALUE",
  * //         imageTag: "STRING_VALUE",
  * //       },
- * //       failureCode: "InvalidImageDigest" || "InvalidImageTag" || "ImageTagDoesNotMatchDigest" || "ImageNotFound" || "MissingDigestAndTag" || "ImageReferencedByManifestList" || "KmsError",
+ * //       failureCode: "InvalidImageDigest" || "InvalidImageTag" || "ImageTagDoesNotMatchDigest" || "ImageNotFound" || "MissingDigestAndTag" || "ImageReferencedByManifestList" || "KmsError" || "ImageNotEligibleForDeletion",
  * //       failureReason: "STRING_VALUE",
  * //     },
  * //   ],
@@ -77,6 +78,11 @@ export interface BatchDeleteImageCommandOutput extends BatchDeleteImageResponse,
  * @see {@link BatchDeleteImageCommandOutput} for command's `response` shape.
  * @see {@link ECRPUBLICClientResolvedConfig | config} for ECRPUBLICClient's `config` shape.
  *
+ * @throws {@link DeletionNotAllowedException} (client fault)
+ *  <p>You can't delete this image directly because the premium repository is no longer in the
+ *          <code>DRAFT</code> state. To remove the image, use <code>SetImageStatus</code> to deprecate
+ *          it.</p>
+ *
  * @throws {@link InvalidParameterException} (client fault)
  *  <p>The specified parameter is invalid. Review the available parameters for the API
  *          request.</p>
@@ -86,10 +92,12 @@ export interface BatchDeleteImageCommandOutput extends BatchDeleteImageResponse,
  *          and ensure that you're performing operations on the correct registry.</p>
  *
  * @throws {@link ServerException} (server fault)
- *  <p>These errors are usually caused by a server-side issue.</p>
+ *  <p>These errors are usually caused by a server-side issue. Retry the request. If it
+ *          continues to fail, contact Amazon Web Services Support.</p>
  *
  * @throws {@link UnsupportedCommandException} (client fault)
- *  <p>The action isn't supported in this Region.</p>
+ *  <p>The action isn't supported in this Region. Check that the action is available in the
+ *          Amazon Web Services Region that you're using, and try again in a supported Region.</p>
  *
  * @throws {@link ECRPUBLICServiceException}
  * <p>Base exception class for all service exceptions from ECRPUBLIC service.</p>
