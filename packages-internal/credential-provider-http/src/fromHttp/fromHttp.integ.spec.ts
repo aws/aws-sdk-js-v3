@@ -3,7 +3,7 @@ import http from "node:http";
 import type { AddressInfo, Socket } from "node:net";
 import os from "node:os";
 import path from "node:path";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { fromHttp } from "./fromHttp";
 
@@ -39,6 +39,15 @@ describe("fromHttp socket cleanup", () => {
     port = (server.address() as AddressInfo).port;
   });
 
+  beforeEach(() => {
+    // The relative URI takes precedence over the full URI, and CI containers set it.
+    vi.stubEnv("AWS_CONTAINER_CREDENTIALS_RELATIVE_URI", "");
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
   afterAll(async () => {
     for (const socket of activeConnections) {
       socket.destroy();
@@ -67,6 +76,46 @@ describe("fromHttp socket cleanup", () => {
     await new Promise((resolve) => setTimeout(resolve, 50));
 
     expect(activeConnections.size).toBe(0);
+  });
+
+  it("rejects when the server accepts the connection but never answers", async () => {
+    const hangServer = http.createServer(() => {
+      // Accept the request and never answer it.
+    });
+    const hangConnections = new Set<Socket>();
+    hangServer.on("connection", (socket) => {
+      hangConnections.add(socket);
+      socket.on("close", () => hangConnections.delete(socket));
+    });
+    await new Promise<void>((resolve) => hangServer.listen(0, "127.0.0.1", resolve));
+    const hangPort = (hangServer.address() as AddressInfo).port;
+
+    const provider = fromHttp({
+      awsContainerCredentialsFullUri: `http://127.0.0.1:${hangPort}/creds`,
+      maxRetries: 1,
+      timeout: 200,
+    });
+
+    const start = Date.now();
+    const result = await Promise.race([
+      provider().then(
+        () => "resolved",
+        (e: Error) => e.name
+      ),
+      new Promise((resolve) => setTimeout(() => resolve("still pending"), 5_000)),
+    ]);
+
+    // Two attempts of 200 ms plus one 200 ms delay between them.
+    expect(result).toBe("CredentialsProviderError");
+    expect(Date.now() - start).toBeLessThan(2_000);
+
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(hangConnections.size).toBe(0);
+
+    for (const socket of hangConnections) {
+      socket.destroy();
+    }
+    await new Promise<void>((resolve) => hangServer.close(() => resolve()));
   });
 
   it("re-reads token file on each request", async () => {
