@@ -34,7 +34,7 @@ export interface DescribeJobCommandOutput extends DescribeJobResponse, __Metadat
  * const client = new SageMakerClient(config);
  * const input = { // DescribeJobRequest
  *   JobName: "STRING_VALUE", // required
- *   JobCategory: "AgentRFT" || "SyntheticDataGeneration" || "DataQualityEvaluation" || "AgentRFTEvaluation" || "DataTransformation", // required
+ *   JobCategory: "AgentRFT" || "SyntheticDataGeneration" || "DataQualityEvaluation" || "AgentRFTEvaluation" || "GenAIEvaluation" || "GapAnalysis" || "DataTransformation", // required
  * };
  * const command = new DescribeJobCommand(input);
  * const response = await client.send(command);
@@ -42,7 +42,7 @@ export interface DescribeJobCommandOutput extends DescribeJobResponse, __Metadat
  * //   JobName: "STRING_VALUE", // required
  * //   JobArn: "STRING_VALUE", // required
  * //   RoleArn: "STRING_VALUE", // required
- * //   JobCategory: "AgentRFT" || "SyntheticDataGeneration" || "DataQualityEvaluation" || "AgentRFTEvaluation" || "DataTransformation", // required
+ * //   JobCategory: "AgentRFT" || "SyntheticDataGeneration" || "DataQualityEvaluation" || "AgentRFTEvaluation" || "GenAIEvaluation" || "GapAnalysis" || "DataTransformation", // required
  * //   JobConfigSchemaVersion: "STRING_VALUE", // required
  * //   JobConfigDocument: "STRING_VALUE",
  * //   CreationTime: new Date("TIMESTAMP"), // required

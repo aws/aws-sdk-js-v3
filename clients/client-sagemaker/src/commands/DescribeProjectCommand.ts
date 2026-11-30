@@ -100,6 +100,17 @@ export interface DescribeProjectCommandOutput extends DescribeProjectOutput, __M
  * //       SourceIdentity: "STRING_VALUE",
  * //     },
  * //   },
+ * //   ProjectType: "CLASSIC" || "STANDARD",
+ * //   ProjectConfigDetails: { // ProjectConfigDetails
+ * //     RepositoryConfig: { // RepositoryConfig
+ * //       CodeCommitConfig: { // CodeCommitConfig
+ * //         RepositoryName: "STRING_VALUE", // required
+ * //       },
+ * //     },
+ * //     RepositoryUrl: "STRING_VALUE",
+ * //     LeaderboardArn: "STRING_VALUE",
+ * //     StatusMessage: "STRING_VALUE",
+ * //   },
  * // };
  *
  * ```

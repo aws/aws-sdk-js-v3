@@ -1,0 +1,126 @@
+======================== minimal response ========================
+[status] 200
+  
+content-type: application/x-amz-json-1.1
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (json)]
+{
+  "ModelMonitorConfigArn": "__ModelMonitorConfigArn__",
+  "ModelMonitorConfigName": "__ModelMonitorConfigName__",
+  "MonitoringSource": {},
+  "ScheduleConfig": {
+    "ScheduleExpression": "__ScheduleExpression__"
+  },
+  "Status": "__Status__",
+  "RoleArn": "__RoleArn__",
+  "CreatedAt": 946702799.999,
+  "UpdatedAt": 946702799.999,
+  "EvaluationConfig": {},
+  "StatusReason": "__StatusReason__",
+  "Version": 0
+}
+
+
+--- [output object] ---
+{
+  ModelMonitorConfigArn: "__ModelMonitorConfigArn__",
+  ModelMonitorConfigName: "__ModelMonitorConfigName__",
+  MonitoringSource: {},
+  ScheduleConfig: {
+    ScheduleExpression: "__ScheduleExpression__"
+  },
+  Status: "__Status__",
+  RoleArn: "__RoleArn__",
+  CreatedAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+  UpdatedAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+  EvaluationConfig: {},
+  StatusReason: "__StatusReason__",
+  Version: (number) 0,
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+
+======================== w/ optional fields ========================
+[status] 200
+  
+content-type: application/x-amz-json-1.1
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (json)]
+{
+  "ModelMonitorConfigArn": "__ModelMonitorConfigArn__",
+  "ModelMonitorConfigName": "__ModelMonitorConfigName__",
+  "MonitoringSource": {
+    "SageMakerEndpoint": {
+      "EndpointName": "__EndpointName__",
+      "VariantName": "__VariantName__"
+    }
+  },
+  "ScheduleConfig": {
+    "ScheduleExpression": "__ScheduleExpression__"
+  },
+  "Status": "__Status__",
+  "RoleArn": "__RoleArn__",
+  "CreatedAt": 946702799.999,
+  "UpdatedAt": 946702799.999,
+  "EvaluationConfig": {
+    "EvalCriteria": {
+      "EvalCriteriaArn": "__EvalCriteriaArn__",
+      "Sampling": {
+        "SamplingPercentage": 0,
+        "MaxRecords": 0
+      },
+      "EvalCriteriaVersion": "__EvalCriteriaVersion__"
+    }
+  },
+  "StatusReason": "__StatusReason__",
+  "Version": 0
+}
+
+
+--- [output object] ---
+{
+  ModelMonitorConfigArn: "__ModelMonitorConfigArn__",
+  ModelMonitorConfigName: "__ModelMonitorConfigName__",
+  MonitoringSource: {
+    SageMakerEndpoint: {
+      EndpointName: "__EndpointName__",
+      VariantName: "__VariantName__"
+    }
+  },
+  ScheduleConfig: {
+    ScheduleExpression: "__ScheduleExpression__"
+  },
+  Status: "__Status__",
+  RoleArn: "__RoleArn__",
+  CreatedAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+  UpdatedAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+  EvaluationConfig: {
+    EvalCriteria: {
+      EvalCriteriaArn: "__EvalCriteriaArn__",
+      Sampling: {
+        SamplingPercentage: (number) 0,
+        MaxRecords: (number) 0
+      },
+      EvalCriteriaVersion: "__EvalCriteriaVersion__"
+    }
+  },
+  StatusReason: "__StatusReason__",
+  Version: (number) 0,
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+

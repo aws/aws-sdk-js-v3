@@ -1752,6 +1752,17 @@ export interface SearchCommandOutput extends SearchResponse, __MetadataBearer {}
  * //         Tags: "<TagList>",
  * //         LastModifiedTime: new Date("TIMESTAMP"),
  * //         LastModifiedBy: "<UserContext>",
+ * //         ProjectType: "CLASSIC" || "STANDARD",
+ * //         ProjectConfigDetails: { // ProjectConfigDetails
+ * //           RepositoryConfig: { // RepositoryConfig
+ * //             CodeCommitConfig: { // CodeCommitConfig
+ * //               RepositoryName: "STRING_VALUE", // required
+ * //             },
+ * //           },
+ * //           RepositoryUrl: "STRING_VALUE",
+ * //           LeaderboardArn: "STRING_VALUE",
+ * //           StatusMessage: "STRING_VALUE",
+ * //         },
  * //       },
  * //       HyperParameterTuningJob: { // HyperParameterTuningJobSearchEntity
  * //         HyperParameterTuningJobName: "STRING_VALUE",
@@ -2364,7 +2375,7 @@ export interface SearchCommandOutput extends SearchResponse, __MetadataBearer {}
  * //         JobName: "STRING_VALUE",
  * //         JobArn: "STRING_VALUE",
  * //         RoleArn: "STRING_VALUE",
- * //         JobCategory: "AgentRFT" || "SyntheticDataGeneration" || "DataQualityEvaluation" || "AgentRFTEvaluation" || "DataTransformation",
+ * //         JobCategory: "AgentRFT" || "SyntheticDataGeneration" || "DataQualityEvaluation" || "AgentRFTEvaluation" || "GenAIEvaluation" || "GapAnalysis" || "DataTransformation",
  * //         JobConfigSchemaVersion: "STRING_VALUE",
  * //         JobConfigDocument: "STRING_VALUE",
  * //         CreationTime: new Date("TIMESTAMP"),

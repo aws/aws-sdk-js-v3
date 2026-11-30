@@ -3,14 +3,14 @@ POST https://api.sagemaker.us-east-1.amazonaws.com
 
 content-type: application/x-amz-json-1.1
 x-amz-target: SageMaker.CreateProject
-content-length: 1242
+content-length: 1378
 x-amz-user-agent: aws-sdk-js/3.___._
 user-agent: aws-sdk-js/3.___._ ua/2.1 lang/js md/nodejs#_.__ api/sagemaker#_.__ m/E,e
 host: api.sagemaker.us-east-1.amazonaws.com
 amz-sdk-invocation-id: 1111abcd-uuid-uuid-uuid-000000001111
 amz-sdk-request: attempt=1; max=3
 x-amz-date: 19991231T235959Z
-x-amz-content-sha256: 0be77759aabb91a48b08f812b56678b436e3881200311a394eed3c869bc7dfdd
+x-amz-content-sha256: c20cab2822686a99f95e284b171dbcfe7080bf82eb8a6d72326956294737bf7b
 authorization: AWS4-HMAC-SHA256 Credential=***/19991231/us-east-1/sagemaker/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=***
 
 [Uint8Array (json)]
@@ -114,5 +114,13 @@ authorization: AWS4-HMAC-SHA256 Credential=***/19991231/us-east-1/sagemaker/aws4
         ]
       }
     }
-  ]
+  ],
+  "ProjectConfig": {
+    "RepositoryConfig": {
+      "CodeCommitConfig": {
+        "RepositoryName": "__RepositoryName__"
+      }
+    },
+    "LeaderboardArn": "__LeaderboardArn__"
+  }
 }

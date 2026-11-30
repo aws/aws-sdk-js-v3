@@ -34,6 +34,10 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
   "MlflowVersion": "__MlflowVersion__",
   "RoleArn": "__RoleArn__",
   "KmsKeyId": "__KmsKeyId__",
+  "AccessControlConfiguration": {
+    "Status": "__Status__",
+    "AdminPrincipalArn": "__AdminPrincipalArn__"
+  },
   "Status": "__Status__",
   "ModelRegistrationMode": "__ModelRegistrationMode__",
   "AccountDefaultStatus": "__AccountDefaultStatus__",
@@ -77,6 +81,10 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
   MlflowVersion: "__MlflowVersion__",
   RoleArn: "__RoleArn__",
   KmsKeyId: "__KmsKeyId__",
+  AccessControlConfiguration: {
+    Status: "__Status__",
+    AdminPrincipalArn: "__AdminPrincipalArn__"
+  },
   Status: "__Status__",
   ModelRegistrationMode: "__ModelRegistrationMode__",
   AccountDefaultStatus: "__AccountDefaultStatus__",

@@ -1,20 +1,9 @@
 // smithy-typescript generated code
 import type {
   _InstanceType,
-  ActionStatus,
-  AIBenchmarkJobStatus,
-  AIRecommendationJobStatus,
-  AlgorithmStatus,
-  AppStatus,
   AppType,
-  AutoMLJobSecondaryStatus,
-  AutoMLJobStatus,
-  AutoMLProblemTypeConfigName,
   BatchStrategy,
   CaptureStatus,
-  ClusterNodeProvisioningMode,
-  ClusterNodeRecovery,
-  ClusterStatus,
   CustomizationTechnique,
   DataDistributionType,
   DeepHealthCheckType,
@@ -40,7 +29,6 @@ import type {
   PartnerAppAuthType,
   PartnerAppType,
   Peft,
-  ProblemType,
   ProcessingInstanceType,
   ProcessingS3CompressionType,
   ProcessingS3DataDistributionType,
@@ -64,54 +52,19 @@ import type {
   WorkforceIpAddressType,
 } from "./enums";
 import type {
-  ActionSource,
   AdditionalInferenceSpecificationDefinition,
-  AIAdapterSource,
-  AIBenchmarkNetworkConfig,
-  AIBenchmarkOutputResult,
-  AIBenchmarkTarget,
-  AIDatasetConfig,
-  AIModelSource,
-  AIRecommendation,
-  AIRecommendationComputeSpec,
-  AIRecommendationInferenceSpecification,
-  AIRecommendationOutputResult,
-  AIRecommendationPerformanceTarget,
-  AIWorkloadConfigs,
   AlgorithmSpecification,
-  AlgorithmStatusDetails,
-  AlgorithmValidationSpecification,
   AppSpecification,
   ArtifactSource,
   AthenaDatasetDefinition,
-  AutoMLCandidate,
-  AutoMLChannel,
-  AutoMLComputeConfig,
-  AutoMLDataSplitConfig,
-  AutoMLJobArtifacts,
-  AutoMLJobChannel,
-  AutoMLJobCompletionCriteria,
-  AutoMLJobConfig,
-  AutoMLJobObjective,
-  AutoMLOutputDataConfig,
-  AutoMLPartialFailureReason,
-  AutoMLProblemTypeConfig,
-  AutoMLResolvedAttributes,
-  AutoMLSecurityConfig,
   BatchDataCaptureConfig,
   BatchTransformInput,
+  BedrockModelSource,
   Bias,
-  CapacityReservationDetail,
   CfnCreateTemplateProvider,
   Channel,
   CheckpointConfig,
-  ClusterAutoScalingConfigOutput,
-  ClusterEventDetail,
-  ClusterInstanceGroupDetails,
-  CodeEditorAppImageConfig,
   InferenceSpecification,
-  JupyterLabAppImageConfig,
-  KernelGatewayImageConfig,
   MetricsSource,
   ModelDataSource,
   OutputDataConfig,
@@ -123,14 +76,10 @@ import type {
   TransformJobDefinition,
   TransformOutput,
   TransformResources,
-  UserContext,
   VpcConfig,
 } from "./models_0";
 import type {
-  ClusterOrchestrator,
-  ClusterRestrictedInstanceGroupDetails,
-  ClusterRestrictedInstanceGroupsConfigOutput,
-  ClusterTieredStorageConfig,
+  CodeCommitConfig,
   CodeRepository,
   CognitoConfig,
   CognitoMemberDefinition,
@@ -141,18 +90,290 @@ import type {
   JupyterServerAppSettings,
   KernelGatewayAppSettings,
   MetadataProperties,
-  ModelDeployConfig,
   MonitoringConstraintsResource,
-  MonitoringGroundTruthS3Input,
   MonitoringNetworkConfig,
   MonitoringOutputConfig,
   MonitoringResources,
   MonitoringStatisticsResource,
   MonitoringStoppingCondition,
   RetryStrategy,
-  TrainingSpecification,
   UserSettings,
 } from "./models_1";
+
+/**
+ * @public
+ */
+export interface CreateModelOutput {
+  /**
+   * <p>The ARN of the model created in SageMaker.</p>
+   * @public
+   */
+  ModelArn: string | undefined;
+}
+
+/**
+ * <p>Docker container image configuration object for the model bias job.</p>
+ * @public
+ */
+export interface ModelBiasAppSpecification {
+  /**
+   * <p>The container image to be run by the model bias job.</p>
+   * @public
+   */
+  ImageUri: string | undefined;
+
+  /**
+   * <p>JSON formatted S3 file that defines bias parameters. For more information on this JSON configuration file, see <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-config-json-monitor-bias-parameters.html">Configure bias parameters</a>.</p>
+   * @public
+   */
+  ConfigUri: string | undefined;
+
+  /**
+   * <p>Sets the environment variables in the Docker container.</p>
+   * @public
+   */
+  Environment?: Record<string, string> | undefined;
+}
+
+/**
+ * <p>The configuration for a baseline model bias job.</p>
+ * @public
+ */
+export interface ModelBiasBaselineConfig {
+  /**
+   * <p>The name of the baseline model bias job.</p>
+   * @public
+   */
+  BaseliningJobName?: string | undefined;
+
+  /**
+   * <p>The constraints resource for a monitoring job.</p>
+   * @public
+   */
+  ConstraintsResource?: MonitoringConstraintsResource | undefined;
+}
+
+/**
+ * <p>The ground truth labels for the dataset used for the monitoring job.</p>
+ * @public
+ */
+export interface MonitoringGroundTruthS3Input {
+  /**
+   * <p>The address of the Amazon S3 location of the ground truth labels.</p>
+   * @public
+   */
+  S3Uri?: string | undefined;
+}
+
+/**
+ * <p>Inputs for the model bias job.</p>
+ * @public
+ */
+export interface ModelBiasJobInput {
+  /**
+   * <p>Input object for the endpoint</p>
+   * @public
+   */
+  EndpointInput?: EndpointInput | undefined;
+
+  /**
+   * <p>Input object for the batch transform job.</p>
+   * @public
+   */
+  BatchTransformInput?: BatchTransformInput | undefined;
+
+  /**
+   * <p>Location of ground truth labels to use in model bias job.</p>
+   * @public
+   */
+  GroundTruthS3Input: MonitoringGroundTruthS3Input | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateModelBiasJobDefinitionRequest {
+  /**
+   * <p>The name of the bias job definition. The name must be unique within an Amazon Web Services Region in the Amazon Web Services account.</p>
+   * @public
+   */
+  JobDefinitionName: string | undefined;
+
+  /**
+   * <p>The baseline configuration for a model bias job.</p>
+   * @public
+   */
+  ModelBiasBaselineConfig?: ModelBiasBaselineConfig | undefined;
+
+  /**
+   * <p>Configures the model bias job to run a specified Docker container image.</p>
+   * @public
+   */
+  ModelBiasAppSpecification: ModelBiasAppSpecification | undefined;
+
+  /**
+   * <p>Inputs for the model bias job.</p>
+   * @public
+   */
+  ModelBiasJobInput: ModelBiasJobInput | undefined;
+
+  /**
+   * <p>The output configuration for monitoring jobs.</p>
+   * @public
+   */
+  ModelBiasJobOutputConfig: MonitoringOutputConfig | undefined;
+
+  /**
+   * <p>Identifies the resources to deploy for a monitoring job.</p>
+   * @public
+   */
+  JobResources: MonitoringResources | undefined;
+
+  /**
+   * <p>Networking options for a model bias job.</p>
+   * @public
+   */
+  NetworkConfig?: MonitoringNetworkConfig | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of an IAM role that Amazon SageMaker AI can assume to perform tasks on your behalf.</p>
+   * @public
+   */
+  RoleArn: string | undefined;
+
+  /**
+   * <p>A time limit for how long the monitoring job is allowed to run before stopping.</p>
+   * @public
+   */
+  StoppingCondition?: MonitoringStoppingCondition | undefined;
+
+  /**
+   * <p>(Optional) An array of key-value pairs. For more information, see <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html#allocation-whatURL"> Using Cost Allocation Tags</a> in the <i>Amazon Web Services Billing and Cost Management User Guide</i>.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateModelBiasJobDefinitionResponse {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the model bias job.</p>
+   * @public
+   */
+  JobDefinitionArn: string | undefined;
+}
+
+/**
+ * <p>Configure the security settings to protect model card data.</p>
+ * @public
+ */
+export interface ModelCardSecurityConfig {
+  /**
+   * <p>A Key Management Service <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id-key-id">key ID</a> to use for encrypting a model card.</p>
+   * @public
+   */
+  KmsKeyId?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateModelCardRequest {
+  /**
+   * <p>The unique name of the model card.</p>
+   * @public
+   */
+  ModelCardName: string | undefined;
+
+  /**
+   * <p>An optional Key Management Service key to encrypt, decrypt, and re-encrypt model card content for regulated workloads with highly sensitive data.</p>
+   * @public
+   */
+  SecurityConfig?: ModelCardSecurityConfig | undefined;
+
+  /**
+   * <p>The content of the model card. Content must be in <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html#model-cards-json-schema">model card JSON schema</a> and provided as a string.</p>
+   * @public
+   */
+  Content: string | undefined;
+
+  /**
+   * <p>The approval status of the model card within your organization. Different organizations might have different criteria for model card review and approval.</p> <ul> <li> <p> <code>Draft</code>: The model card is a work in progress.</p> </li> <li> <p> <code>PendingReview</code>: The model card is pending review.</p> </li> <li> <p> <code>Approved</code>: The model card is approved.</p> </li> <li> <p> <code>Archived</code>: The model card is archived. No more updates should be made to the model card, but it can still be exported.</p> </li> </ul>
+   * @public
+   */
+  ModelCardStatus: ModelCardStatus | undefined;
+
+  /**
+   * <p>Key-value pairs used to manage metadata for model cards.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateModelCardResponse {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the successfully created model card.</p>
+   * @public
+   */
+  ModelCardArn: string | undefined;
+}
+
+/**
+ * <p>Configure the export output details for an Amazon SageMaker Model Card.</p>
+ * @public
+ */
+export interface ModelCardExportOutputConfig {
+  /**
+   * <p>The Amazon S3 output path to export your model card PDF.</p>
+   * @public
+   */
+  S3OutputPath: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateModelCardExportJobRequest {
+  /**
+   * <p>The name or Amazon Resource Name (ARN) of the model card to export.</p>
+   * @public
+   */
+  ModelCardName: string | undefined;
+
+  /**
+   * <p>The version of the model card to export. If a version is not provided, then the latest version of the model card is exported.</p>
+   * @public
+   */
+  ModelCardVersion?: number | undefined;
+
+  /**
+   * <p>The name of the model card export job.</p>
+   * @public
+   */
+  ModelCardExportJobName: string | undefined;
+
+  /**
+   * <p>The model card output configuration that specifies the Amazon S3 path for exporting.</p>
+   * @public
+   */
+  OutputConfig: ModelCardExportOutputConfig | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateModelCardExportJobResponse {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the model card export job.</p>
+   * @public
+   */
+  ModelCardExportJobArn: string | undefined;
+}
 
 /**
  * <p>Docker container image configuration object for the model explainability job.</p>
@@ -288,6 +509,242 @@ export interface CreateModelExplainabilityJobDefinitionResponse {
    * @public
    */
   JobDefinitionArn: string | undefined;
+}
+
+/**
+ * <p>The settings that determine how many traces a model monitor configuration samples.</p>
+ * @public
+ */
+export interface ModelMonitorSampling {
+  /**
+   * <p>The percentage of traces to sample. Valid values are from 0.01 to 100.</p>
+   * @public
+   */
+  SamplingPercentage: number | undefined;
+
+  /**
+   * <p>The maximum number of records to sample. Valid values are from 1 to 5000.</p>
+   * @public
+   */
+  MaxRecords?: number | undefined;
+}
+
+/**
+ * <p>One Eval Criteria and the sampling settings that every evaluator under it shares.</p>
+ * @public
+ */
+export interface EvalCriteriaConfig {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Eval Criteria, a SageMaker AI hub content resource. The ARN can end with a version in the form <code>major.minor.patch</code>.</p>
+   * @public
+   */
+  EvalCriteriaArn: string | undefined;
+
+  /**
+   * <p>The version of the Eval Criteria, in the form <code>major.minor.patch</code>. Each part is 1 to 4 digits.</p>
+   * @public
+   */
+  EvalCriteriaVersion?: string | undefined;
+
+  /**
+   * <p>The sampling settings that every evaluator under the Eval Criteria shares.</p>
+   * @public
+   */
+  Sampling: ModelMonitorSampling | undefined;
+}
+
+/**
+ * <p>The evaluation monitoring settings. Specify exactly one member: <code>EvalCriteria</code> for one Eval Criteria, or <code>EvalCriteriaList</code> for a list of Eval Criteria, each with its own sampling.</p>
+ * @public
+ */
+export type EvaluationConfig =
+  | EvaluationConfig.EvalCriteriaMember
+  | EvaluationConfig.EvalCriteriaListMember
+  | EvaluationConfig.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace EvaluationConfig {
+  /**
+   * <p>One Eval Criteria and its sampling settings.</p>
+   * @public
+   */
+  export interface EvalCriteriaMember {
+    EvalCriteria: EvalCriteriaConfig;
+    EvalCriteriaList?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>A list of Eval Criteria, each with its own sampling settings.</p>
+   * @public
+   */
+  export interface EvalCriteriaListMember {
+    EvalCriteria?: never;
+    EvalCriteriaList: EvalCriteriaConfig[];
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    EvalCriteria?: never;
+    EvalCriteriaList?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    EvalCriteria: (value: EvalCriteriaConfig) => T;
+    EvalCriteriaList: (value: EvalCriteriaConfig[]) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>A SageMaker AI endpoint that a model monitor configuration monitors.</p>
+ * @public
+ */
+export interface SageMakerEndpointSource {
+  /**
+   * <p>The name of the endpoint.</p>
+   * @public
+   */
+  EndpointName: string | undefined;
+
+  /**
+   * <p>The name of the production variant on the endpoint.</p>
+   * @public
+   */
+  VariantName?: string | undefined;
+}
+
+/**
+ * <p>The source that a model monitor configuration monitors. Specify exactly one member.</p>
+ * @public
+ */
+export type MonitoringSource =
+  | MonitoringSource.BedrockModelMember
+  | MonitoringSource.SageMakerEndpointMember
+  | MonitoringSource.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace MonitoringSource {
+  /**
+   * <p>A SageMaker AI endpoint to monitor.</p>
+   * @public
+   */
+  export interface SageMakerEndpointMember {
+    SageMakerEndpoint: SageMakerEndpointSource;
+    BedrockModel?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>An Amazon Bedrock model to monitor.</p>
+   * @public
+   */
+  export interface BedrockModelMember {
+    SageMakerEndpoint?: never;
+    BedrockModel: BedrockModelSource;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    SageMakerEndpoint?: never;
+    BedrockModel?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    SageMakerEndpoint: (value: SageMakerEndpointSource) => T;
+    BedrockModel: (value: BedrockModelSource) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>The schedule on which a model monitor configuration runs.</p>
+ * @public
+ */
+export interface ModelMonitorScheduleConfig {
+  /**
+   * <p>The schedule expression for the model monitor configuration.</p>
+   * @public
+   */
+  ScheduleExpression: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateModelMonitorConfigRequest {
+  /**
+   * <p>The name of the model monitor configuration.</p>
+   * @public
+   */
+  ModelMonitorConfigName: string | undefined;
+
+  /**
+   * <p>The source that the model monitor configuration monitors.</p>
+   * @public
+   */
+  MonitoringSource: MonitoringSource | undefined;
+
+  /**
+   * <p>The evaluation monitoring settings. Specify <code>EvaluationConfig</code>.</p>
+   * @public
+   */
+  EvaluationConfig?: EvaluationConfig | undefined;
+
+  /**
+   * <p>The schedule on which the model monitor configuration runs.</p>
+   * @public
+   */
+  ScheduleConfig: ModelMonitorScheduleConfig | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM role that the model monitor configuration uses.</p>
+   * @public
+   */
+  RoleArn: string | undefined;
+
+  /**
+   * <p>A list of key-value pairs to apply to the model monitor configuration. For information about tagging, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html">Tagging Amazon Web Services resources</a> in the <i>Amazon Web Services General Reference</i>.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, you get the result of the original request and no error.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateModelMonitorConfigResponse {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the model monitor configuration.</p>
+   * @public
+   */
+  ModelMonitorConfigArn: string | undefined;
 }
 
 /**
@@ -2730,6 +3187,36 @@ export interface CreateProcessingJobResponse {
 }
 
 /**
+ * <p>The source code repository configuration for a project. Specify exactly one repository type.</p>
+ * @public
+ */
+export interface RepositoryConfig {
+  /**
+   * <p>An existing Amazon Web Services CodeCommit repository to use for the project.</p>
+   * @public
+   */
+  CodeCommitConfig?: CodeCommitConfig | undefined;
+}
+
+/**
+ * <p>The configuration for a <code>STANDARD</code> project.</p> <p> <code>STANDARD</code> projects are available only in the US East (N. Virginia) and US West (Oregon) Regions.</p>
+ * @public
+ */
+export interface ProjectConfig {
+  /**
+   * <p>The source code repository for the project. If you don't specify a repository, SageMaker creates an Amazon Web Services CodeCommit repository named <code>sagemaker-</code> followed by the project ID.</p>
+   * @public
+   */
+  RepositoryConfig?: RepositoryConfig | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of an existing leaderboard to use for the project. If you don't specify a leaderboard, SageMaker creates one.</p>
+   * @public
+   */
+  LeaderboardArn?: string | undefined;
+}
+
+/**
  * <p>A key value pair used when you provision a project as a service catalog product. For information, see <a href="https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html">What is Amazon Web Services Service Catalog</a>.</p>
  * @public
  */
@@ -2822,6 +3309,12 @@ export interface CreateProjectInput {
    * @public
    */
   TemplateProviders?: CreateTemplateProvider[] | undefined;
+
+  /**
+   * <p>The configuration for a <code>STANDARD</code> project. Specify this to create a <code>STANDARD</code> project. You can't specify <code>ProjectConfig</code> together with <code>ServiceCatalogProvisioningDetails</code> or <code>TemplateProviders</code>.</p>
+   * @public
+   */
+  ProjectConfig?: ProjectConfig | undefined;
 }
 
 /**
@@ -4915,6 +5408,28 @@ export interface DeleteAssociationResponse {
 /**
  * @public
  */
+export interface DeleteCandidateRequest {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the leaderboard that the candidate belongs to.</p>
+   * @public
+   */
+  LeaderboardArn: string | undefined;
+
+  /**
+   * <p>The ID of the candidate to delete.</p>
+   * @public
+   */
+  CandidateId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteCandidateResponse {}
+
+/**
+ * @public
+ */
 export interface DeleteClusterRequest {
   /**
    * <p>The string name or the Amazon Resource Name (ARN) of the SageMaker HyperPod cluster to delete.</p>
@@ -5434,6 +5949,22 @@ export interface DeleteJobResponse {}
 /**
  * @public
  */
+export interface DeleteLeaderboardRequest {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the leaderboard to delete.</p>
+   * @public
+   */
+  Arn: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteLeaderboardResponse {}
+
+/**
+ * @public
+ */
 export interface DeleteMlflowAppRequest {
   /**
    * <p>The ARN of the MLflow App to delete.</p>
@@ -5518,6 +6049,22 @@ export interface DeleteModelExplainabilityJobDefinitionRequest {
    */
   JobDefinitionName: string | undefined;
 }
+
+/**
+ * @public
+ */
+export interface DeleteModelMonitorConfigRequest {
+  /**
+   * <p>The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:</p> <ul> <li> <p>The name of the model monitor configuration.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the model monitor configuration.</p> </li> </ul>
+   * @public
+   */
+  ModelMonitorConfigNameOrArn: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteModelMonitorConfigResponse {}
 
 /**
  * @public
@@ -6014,1220 +6561,4 @@ export interface DeregisterDevicesRequest {
    * @public
    */
   DeviceNames: string[] | undefined;
-}
-
-/**
- * <p>Information that SageMaker Neo automatically derived about the model.</p>
- * @public
- */
-export interface DerivedInformation {
-  /**
-   * <p>The data input configuration that SageMaker Neo automatically derived for the model. When SageMaker Neo derives this information, you don't need to specify the data input configuration when you create a compilation job.</p>
-   * @public
-   */
-  DerivedDataInputConfig?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeActionRequest {
-  /**
-   * <p>The name of the action to describe.</p>
-   * @public
-   */
-  ActionName: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeActionResponse {
-  /**
-   * <p>The name of the action.</p>
-   * @public
-   */
-  ActionName?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the action.</p>
-   * @public
-   */
-  ActionArn?: string | undefined;
-
-  /**
-   * <p>The source of the action.</p>
-   * @public
-   */
-  Source?: ActionSource | undefined;
-
-  /**
-   * <p>The type of the action.</p>
-   * @public
-   */
-  ActionType?: string | undefined;
-
-  /**
-   * <p>The description of the action.</p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>The status of the action.</p>
-   * @public
-   */
-  Status?: ActionStatus | undefined;
-
-  /**
-   * <p>A list of the action's properties.</p>
-   * @public
-   */
-  Properties?: Record<string, string> | undefined;
-
-  /**
-   * <p>When the action was created.</p>
-   * @public
-   */
-  CreationTime?: Date | undefined;
-
-  /**
-   * <p>Information about the user who created or modified a SageMaker resource.</p>
-   * @public
-   */
-  CreatedBy?: UserContext | undefined;
-
-  /**
-   * <p>When the action was last modified.</p>
-   * @public
-   */
-  LastModifiedTime?: Date | undefined;
-
-  /**
-   * <p>Information about the user who created or modified a SageMaker resource.</p>
-   * @public
-   */
-  LastModifiedBy?: UserContext | undefined;
-
-  /**
-   * <p>Metadata properties of the tracking entity, trial, or trial component.</p>
-   * @public
-   */
-  MetadataProperties?: MetadataProperties | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the lineage group.</p>
-   * @public
-   */
-  LineageGroupArn?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeAIBenchmarkJobRequest {
-  /**
-   * <p>The name of the AI benchmark job to describe.</p>
-   * @public
-   */
-  AIBenchmarkJobName: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeAIBenchmarkJobResponse {
-  /**
-   * <p>The name of the AI benchmark job.</p>
-   * @public
-   */
-  AIBenchmarkJobName: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the AI benchmark job.</p>
-   * @public
-   */
-  AIBenchmarkJobArn: string | undefined;
-
-  /**
-   * <p>The status of the AI benchmark job.</p>
-   * @public
-   */
-  AIBenchmarkJobStatus: AIBenchmarkJobStatus | undefined;
-
-  /**
-   * <p>If the benchmark job failed, the reason it failed.</p>
-   * @public
-   */
-  FailureReason?: string | undefined;
-
-  /**
-   * <p>The target endpoint that was benchmarked.</p>
-   * @public
-   */
-  BenchmarkTarget: AIBenchmarkTarget | undefined;
-
-  /**
-   * <p>The output configuration for the benchmark job, including the Amazon S3 output location and CloudWatch log information.</p>
-   * @public
-   */
-  OutputConfig: AIBenchmarkOutputResult | undefined;
-
-  /**
-   * <p>The name or Amazon Resource Name (ARN) of the AI workload configuration used for this benchmark job.</p>
-   * @public
-   */
-  AIWorkloadConfigIdentifier: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the IAM role used by the benchmark job.</p>
-   * @public
-   */
-  RoleArn: string | undefined;
-
-  /**
-   * <p>The network configuration for the benchmark job.</p>
-   * @public
-   */
-  NetworkConfig?: AIBenchmarkNetworkConfig | undefined;
-
-  /**
-   * <p>A timestamp that indicates when the benchmark job was created.</p>
-   * @public
-   */
-  CreationTime: Date | undefined;
-
-  /**
-   * <p>A timestamp that indicates when the benchmark job started running.</p>
-   * @public
-   */
-  StartTime?: Date | undefined;
-
-  /**
-   * <p>A timestamp that indicates when the benchmark job completed.</p>
-   * @public
-   */
-  EndTime?: Date | undefined;
-
-  /**
-   * <p>The tags associated with the benchmark job.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeAIRecommendationJobRequest {
-  /**
-   * <p>The name of the AI recommendation job to describe.</p>
-   * @public
-   */
-  AIRecommendationJobName: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeAIRecommendationJobResponse {
-  /**
-   * <p>The name of the AI recommendation job.</p>
-   * @public
-   */
-  AIRecommendationJobName: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the AI recommendation job.</p>
-   * @public
-   */
-  AIRecommendationJobArn: string | undefined;
-
-  /**
-   * <p>The status of the AI recommendation job.</p>
-   * @public
-   */
-  AIRecommendationJobStatus: AIRecommendationJobStatus | undefined;
-
-  /**
-   * <p>If the recommendation job failed, the reason it failed.</p>
-   * @public
-   */
-  FailureReason?: string | undefined;
-
-  /**
-   * <p>The source of the model that was analyzed.</p>
-   * @public
-   */
-  ModelSource: AIModelSource | undefined;
-
-  /**
-   * <p>The output configuration for the recommendation job.</p>
-   * @public
-   */
-  OutputConfig: AIRecommendationOutputResult | undefined;
-
-  /**
-   * <p>The inference framework configuration.</p>
-   * @public
-   */
-  InferenceSpecification?: AIRecommendationInferenceSpecification | undefined;
-
-  /**
-   * <p>The name or Amazon Resource Name (ARN) of the AI workload configuration used for this recommendation job.</p>
-   * @public
-   */
-  AIWorkloadConfigIdentifier: string | undefined;
-
-  /**
-   * <p>Whether model optimization techniques were allowed.</p>
-   * @public
-   */
-  OptimizeModel?: boolean | undefined;
-
-  /**
-   * <p>The performance targets specified for the recommendation job.</p>
-   * @public
-   */
-  PerformanceTarget?: AIRecommendationPerformanceTarget | undefined;
-
-  /**
-   * <p>The list of optimization recommendations generated by the job. Each recommendation includes optimization details, deployment configuration, expected performance metrics, and the associated benchmark job ARN.</p>
-   * @public
-   */
-  Recommendations?: AIRecommendation[] | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the IAM role used by the recommendation job.</p>
-   * @public
-   */
-  RoleArn: string | undefined;
-
-  /**
-   * <p>The compute resource specification for the recommendation job.</p>
-   * @public
-   */
-  ComputeSpec?: AIRecommendationComputeSpec | undefined;
-
-  /**
-   * <p>The LoRA adapter source that you specified when you created the recommendation job. This field is absent when you created the job without LoRA adapters.</p>
-   * @public
-   */
-  AdapterSource?: AIAdapterSource | undefined;
-
-  /**
-   * <p>A timestamp that indicates when the recommendation job was created.</p>
-   * @public
-   */
-  CreationTime: Date | undefined;
-
-  /**
-   * <p>A timestamp that indicates when the recommendation job started running.</p>
-   * @public
-   */
-  StartTime?: Date | undefined;
-
-  /**
-   * <p>A timestamp that indicates when the recommendation job completed.</p>
-   * @public
-   */
-  EndTime?: Date | undefined;
-
-  /**
-   * <p>The tags associated with the recommendation job.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeAIWorkloadConfigRequest {
-  /**
-   * <p>The name of the AI workload configuration to describe.</p>
-   * @public
-   */
-  AIWorkloadConfigName: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeAIWorkloadConfigResponse {
-  /**
-   * <p>The name of the AI workload configuration.</p>
-   * @public
-   */
-  AIWorkloadConfigName: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the AI workload configuration.</p>
-   * @public
-   */
-  AIWorkloadConfigArn: string | undefined;
-
-  /**
-   * <p>The dataset configuration for the workload.</p>
-   * @public
-   */
-  DatasetConfig?: AIDatasetConfig | undefined;
-
-  /**
-   * <p>The benchmark tool configuration and workload specification.</p>
-   * @public
-   */
-  AIWorkloadConfigs?: AIWorkloadConfigs | undefined;
-
-  /**
-   * <p>The tags associated with the AI workload configuration.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-
-  /**
-   * <p>A timestamp that indicates when the AI workload configuration was created.</p>
-   * @public
-   */
-  CreationTime: Date | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeAlgorithmInput {
-  /**
-   * <p>The name of the algorithm to describe.</p>
-   * @public
-   */
-  AlgorithmName: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeAlgorithmOutput {
-  /**
-   * <p>The name of the algorithm being described.</p>
-   * @public
-   */
-  AlgorithmName: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the algorithm.</p>
-   * @public
-   */
-  AlgorithmArn: string | undefined;
-
-  /**
-   * <p>A brief summary about the algorithm.</p>
-   * @public
-   */
-  AlgorithmDescription?: string | undefined;
-
-  /**
-   * <p>A timestamp specifying when the algorithm was created.</p>
-   * @public
-   */
-  CreationTime: Date | undefined;
-
-  /**
-   * <p>Details about training jobs run by this algorithm.</p>
-   * @public
-   */
-  TrainingSpecification: TrainingSpecification | undefined;
-
-  /**
-   * <p>Details about inference jobs that the algorithm runs.</p>
-   * @public
-   */
-  InferenceSpecification?: InferenceSpecification | undefined;
-
-  /**
-   * <p>Details about configurations for one or more training jobs that SageMaker runs to test the algorithm.</p>
-   * @public
-   */
-  ValidationSpecification?: AlgorithmValidationSpecification | undefined;
-
-  /**
-   * <p>The current status of the algorithm.</p>
-   * @public
-   */
-  AlgorithmStatus: AlgorithmStatus | undefined;
-
-  /**
-   * <p>Details about the current status of the algorithm.</p>
-   * @public
-   */
-  AlgorithmStatusDetails: AlgorithmStatusDetails | undefined;
-
-  /**
-   * <p>The product identifier of the algorithm.</p>
-   * @public
-   */
-  ProductId?: string | undefined;
-
-  /**
-   * <p>Whether the algorithm is certified to be listed in Amazon Web Services Marketplace.</p>
-   * @public
-   */
-  CertifyForMarketplace?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeAppRequest {
-  /**
-   * <p>The domain ID.</p>
-   * @public
-   */
-  DomainId: string | undefined;
-
-  /**
-   * <p>The user profile name. If this value is not set, then <code>SpaceName</code> must be set.</p>
-   * @public
-   */
-  UserProfileName?: string | undefined;
-
-  /**
-   * <p>The name of the space.</p>
-   * @public
-   */
-  SpaceName?: string | undefined;
-
-  /**
-   * <p>The type of app.</p>
-   * @public
-   */
-  AppType: AppType | undefined;
-
-  /**
-   * <p>The name of the app.</p>
-   * @public
-   */
-  AppName: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeAppResponse {
-  /**
-   * <p>The Amazon Resource Name (ARN) of the app.</p>
-   * @public
-   */
-  AppArn?: string | undefined;
-
-  /**
-   * <p>The type of app.</p>
-   * @public
-   */
-  AppType?: AppType | undefined;
-
-  /**
-   * <p>The name of the app.</p>
-   * @public
-   */
-  AppName?: string | undefined;
-
-  /**
-   * <p>The domain ID.</p>
-   * @public
-   */
-  DomainId?: string | undefined;
-
-  /**
-   * <p>The user profile name.</p>
-   * @public
-   */
-  UserProfileName?: string | undefined;
-
-  /**
-   * <p>The name of the space. If this value is not set, then <code>UserProfileName</code> must be set.</p>
-   * @public
-   */
-  SpaceName?: string | undefined;
-
-  /**
-   * <p>The status.</p>
-   * @public
-   */
-  Status?: AppStatus | undefined;
-
-  /**
-   * <p>The effective status of Trusted Identity Propagation (TIP) for this application. When enabled, user identities from IAM Identity Center are being propagated through the application to TIP enabled Amazon Web Services services. When disabled, standard IAM role-based access is used. </p>
-   * @public
-   */
-  EffectiveTrustedIdentityPropagationStatus?: FeatureStatus | undefined;
-
-  /**
-   * <p> Indicates whether the application is launched in recovery mode. </p>
-   * @public
-   */
-  RecoveryMode?: boolean | undefined;
-
-  /**
-   * <p>The timestamp of the last health check.</p>
-   * @public
-   */
-  LastHealthCheckTimestamp?: Date | undefined;
-
-  /**
-   * <p>The timestamp of the last user's activity. <code>LastUserActivityTimestamp</code> is also updated when SageMaker AI performs health checks without user activity. As a result, this value is set to the same value as <code>LastHealthCheckTimestamp</code>.</p>
-   * @public
-   */
-  LastUserActivityTimestamp?: Date | undefined;
-
-  /**
-   * <p>The creation time of the application.</p> <note> <p>After an application has been shut down for 24 hours, SageMaker AI deletes all metadata for the application. To be considered an update and retain application metadata, applications must be restarted within 24 hours after the previous application has been shut down. After this time window, creation of an application is considered a new application rather than an update of the previous application.</p> </note>
-   * @public
-   */
-  CreationTime?: Date | undefined;
-
-  /**
-   * <p>The failure reason.</p>
-   * @public
-   */
-  FailureReason?: string | undefined;
-
-  /**
-   * <p>The instance type and the Amazon Resource Name (ARN) of the SageMaker AI image created on the instance.</p>
-   * @public
-   */
-  ResourceSpec?: ResourceSpec | undefined;
-
-  /**
-   * <p>The lifecycle configuration that runs before the default lifecycle configuration</p>
-   * @public
-   */
-  BuiltInLifecycleConfigArn?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeAppImageConfigRequest {
-  /**
-   * <p>The name of the AppImageConfig to describe.</p>
-   * @public
-   */
-  AppImageConfigName: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeAppImageConfigResponse {
-  /**
-   * <p>The ARN of the AppImageConfig.</p>
-   * @public
-   */
-  AppImageConfigArn?: string | undefined;
-
-  /**
-   * <p>The name of the AppImageConfig.</p>
-   * @public
-   */
-  AppImageConfigName?: string | undefined;
-
-  /**
-   * <p>When the AppImageConfig was created.</p>
-   * @public
-   */
-  CreationTime?: Date | undefined;
-
-  /**
-   * <p>When the AppImageConfig was last modified.</p>
-   * @public
-   */
-  LastModifiedTime?: Date | undefined;
-
-  /**
-   * <p>The configuration of a KernelGateway app.</p>
-   * @public
-   */
-  KernelGatewayImageConfig?: KernelGatewayImageConfig | undefined;
-
-  /**
-   * <p>The configuration of the JupyterLab app.</p>
-   * @public
-   */
-  JupyterLabAppImageConfig?: JupyterLabAppImageConfig | undefined;
-
-  /**
-   * <p>The configuration of the Code Editor app.</p>
-   * @public
-   */
-  CodeEditorAppImageConfig?: CodeEditorAppImageConfig | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeArtifactRequest {
-  /**
-   * <p>The Amazon Resource Name (ARN) of the artifact to describe.</p>
-   * @public
-   */
-  ArtifactArn: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeArtifactResponse {
-  /**
-   * <p>The name of the artifact.</p>
-   * @public
-   */
-  ArtifactName?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the artifact.</p>
-   * @public
-   */
-  ArtifactArn?: string | undefined;
-
-  /**
-   * <p>The source of the artifact.</p>
-   * @public
-   */
-  Source?: ArtifactSource | undefined;
-
-  /**
-   * <p>The type of the artifact.</p>
-   * @public
-   */
-  ArtifactType?: string | undefined;
-
-  /**
-   * <p>A list of the artifact's properties.</p>
-   * @public
-   */
-  Properties?: Record<string, string> | undefined;
-
-  /**
-   * <p>When the artifact was created.</p>
-   * @public
-   */
-  CreationTime?: Date | undefined;
-
-  /**
-   * <p>Information about the user who created or modified a SageMaker resource.</p>
-   * @public
-   */
-  CreatedBy?: UserContext | undefined;
-
-  /**
-   * <p>When the artifact was last modified.</p>
-   * @public
-   */
-  LastModifiedTime?: Date | undefined;
-
-  /**
-   * <p>Information about the user who created or modified a SageMaker resource.</p>
-   * @public
-   */
-  LastModifiedBy?: UserContext | undefined;
-
-  /**
-   * <p>Metadata properties of the tracking entity, trial, or trial component.</p>
-   * @public
-   */
-  MetadataProperties?: MetadataProperties | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the lineage group.</p>
-   * @public
-   */
-  LineageGroupArn?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeAutoMLJobRequest {
-  /**
-   * <p>Requests information about an AutoML job using its unique name.</p>
-   * @public
-   */
-  AutoMLJobName: string | undefined;
-}
-
-/**
- * <p>Provides information about the endpoint of the model deployment.</p>
- * @public
- */
-export interface ModelDeployResult {
-  /**
-   * <p>The name of the endpoint to which the model has been deployed.</p> <note> <p>If model deployment fails, this field is omitted from the response.</p> </note>
-   * @public
-   */
-  EndpointName?: string | undefined;
-}
-
-/**
- * <p>The resolved attributes.</p>
- * @public
- */
-export interface ResolvedAttributes {
-  /**
-   * <p>Specifies a metric to minimize or maximize as the objective of an AutoML job.</p>
-   * @public
-   */
-  AutoMLJobObjective?: AutoMLJobObjective | undefined;
-
-  /**
-   * <p>The problem type.</p>
-   * @public
-   */
-  ProblemType?: ProblemType | undefined;
-
-  /**
-   * <p>How long a job is allowed to run, or how many candidates a job is allowed to generate.</p>
-   * @public
-   */
-  CompletionCriteria?: AutoMLJobCompletionCriteria | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeAutoMLJobResponse {
-  /**
-   * <p>Returns the name of the AutoML job.</p>
-   * @public
-   */
-  AutoMLJobName: string | undefined;
-
-  /**
-   * <p>Returns the ARN of the AutoML job.</p>
-   * @public
-   */
-  AutoMLJobArn: string | undefined;
-
-  /**
-   * <p>Returns the input data configuration for the AutoML job.</p>
-   * @public
-   */
-  InputDataConfig: AutoMLChannel[] | undefined;
-
-  /**
-   * <p>Returns the job's output data config.</p>
-   * @public
-   */
-  OutputDataConfig: AutoMLOutputDataConfig | undefined;
-
-  /**
-   * <p>The ARN of the IAM role that has read permission to the input data location and write permission to the output data location in Amazon S3.</p>
-   * @public
-   */
-  RoleArn: string | undefined;
-
-  /**
-   * <p>Returns the job's objective.</p>
-   * @public
-   */
-  AutoMLJobObjective?: AutoMLJobObjective | undefined;
-
-  /**
-   * <p>Returns the job's problem type.</p>
-   * @public
-   */
-  ProblemType?: ProblemType | undefined;
-
-  /**
-   * <p>Returns the configuration for the AutoML job.</p>
-   * @public
-   */
-  AutoMLJobConfig?: AutoMLJobConfig | undefined;
-
-  /**
-   * <p>Returns the creation time of the AutoML job.</p>
-   * @public
-   */
-  CreationTime: Date | undefined;
-
-  /**
-   * <p>Returns the end time of the AutoML job.</p>
-   * @public
-   */
-  EndTime?: Date | undefined;
-
-  /**
-   * <p>Returns the job's last modified time.</p>
-   * @public
-   */
-  LastModifiedTime: Date | undefined;
-
-  /**
-   * <p>Returns the failure reason for an AutoML job, when applicable.</p>
-   * @public
-   */
-  FailureReason?: string | undefined;
-
-  /**
-   * <p>Returns a list of reasons for partial failures within an AutoML job.</p>
-   * @public
-   */
-  PartialFailureReasons?: AutoMLPartialFailureReason[] | undefined;
-
-  /**
-   * <p>The best model candidate selected by SageMaker AI Autopilot using both the best objective metric and lowest <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html">InferenceLatency</a> for an experiment.</p>
-   * @public
-   */
-  BestCandidate?: AutoMLCandidate | undefined;
-
-  /**
-   * <p>Returns the status of the AutoML job.</p>
-   * @public
-   */
-  AutoMLJobStatus: AutoMLJobStatus | undefined;
-
-  /**
-   * <p>Returns the secondary status of the AutoML job.</p>
-   * @public
-   */
-  AutoMLJobSecondaryStatus: AutoMLJobSecondaryStatus | undefined;
-
-  /**
-   * <p>Indicates whether the output for an AutoML job generates candidate definitions only.</p>
-   * @public
-   */
-  GenerateCandidateDefinitionsOnly?: boolean | undefined;
-
-  /**
-   * <p>Returns information on the job's artifacts found in <code>AutoMLJobArtifacts</code>.</p>
-   * @public
-   */
-  AutoMLJobArtifacts?: AutoMLJobArtifacts | undefined;
-
-  /**
-   * <p>Contains <code>ProblemType</code>, <code>AutoMLJobObjective</code>, and <code>CompletionCriteria</code>. If you do not provide these values, they are inferred.</p>
-   * @public
-   */
-  ResolvedAttributes?: ResolvedAttributes | undefined;
-
-  /**
-   * <p>Indicates whether the model was deployed automatically to an endpoint and the name of that endpoint if deployed automatically.</p>
-   * @public
-   */
-  ModelDeployConfig?: ModelDeployConfig | undefined;
-
-  /**
-   * <p>Provides information about endpoint for the model deployment.</p>
-   * @public
-   */
-  ModelDeployResult?: ModelDeployResult | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeAutoMLJobV2Request {
-  /**
-   * <p>Requests information about an AutoML job V2 using its unique name.</p>
-   * @public
-   */
-  AutoMLJobName: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeAutoMLJobV2Response {
-  /**
-   * <p>Returns the name of the AutoML job V2.</p>
-   * @public
-   */
-  AutoMLJobName: string | undefined;
-
-  /**
-   * <p>Returns the Amazon Resource Name (ARN) of the AutoML job V2.</p>
-   * @public
-   */
-  AutoMLJobArn: string | undefined;
-
-  /**
-   * <p>Returns an array of channel objects describing the input data and their location.</p>
-   * @public
-   */
-  AutoMLJobInputDataConfig: AutoMLJobChannel[] | undefined;
-
-  /**
-   * <p>Returns the job's output data config.</p>
-   * @public
-   */
-  OutputDataConfig: AutoMLOutputDataConfig | undefined;
-
-  /**
-   * <p>The ARN of the IAM role that has read permission to the input data location and write permission to the output data location in Amazon S3.</p>
-   * @public
-   */
-  RoleArn: string | undefined;
-
-  /**
-   * <p>Returns the job's objective.</p>
-   * @public
-   */
-  AutoMLJobObjective?: AutoMLJobObjective | undefined;
-
-  /**
-   * <p>Returns the configuration settings of the problem type set for the AutoML job V2.</p>
-   * @public
-   */
-  AutoMLProblemTypeConfig?: AutoMLProblemTypeConfig | undefined;
-
-  /**
-   * <p>Returns the name of the problem type configuration set for the AutoML job V2.</p>
-   * @public
-   */
-  AutoMLProblemTypeConfigName?: AutoMLProblemTypeConfigName | undefined;
-
-  /**
-   * <p>Returns the creation time of the AutoML job V2.</p>
-   * @public
-   */
-  CreationTime: Date | undefined;
-
-  /**
-   * <p>Returns the end time of the AutoML job V2.</p>
-   * @public
-   */
-  EndTime?: Date | undefined;
-
-  /**
-   * <p>Returns the job's last modified time.</p>
-   * @public
-   */
-  LastModifiedTime: Date | undefined;
-
-  /**
-   * <p>Returns the reason for the failure of the AutoML job V2, when applicable.</p>
-   * @public
-   */
-  FailureReason?: string | undefined;
-
-  /**
-   * <p>Returns a list of reasons for partial failures within an AutoML job V2.</p>
-   * @public
-   */
-  PartialFailureReasons?: AutoMLPartialFailureReason[] | undefined;
-
-  /**
-   * <p>Information about the candidate produced by an AutoML training job V2, including its status, steps, and other properties.</p>
-   * @public
-   */
-  BestCandidate?: AutoMLCandidate | undefined;
-
-  /**
-   * <p>Returns the status of the AutoML job V2.</p>
-   * @public
-   */
-  AutoMLJobStatus: AutoMLJobStatus | undefined;
-
-  /**
-   * <p>Returns the secondary status of the AutoML job V2.</p>
-   * @public
-   */
-  AutoMLJobSecondaryStatus: AutoMLJobSecondaryStatus | undefined;
-
-  /**
-   * <p>The artifacts that are generated during an AutoML job.</p>
-   * @public
-   */
-  AutoMLJobArtifacts?: AutoMLJobArtifacts | undefined;
-
-  /**
-   * <p>Returns the resolved attributes used by the AutoML job V2.</p>
-   * @public
-   */
-  ResolvedAttributes?: AutoMLResolvedAttributes | undefined;
-
-  /**
-   * <p>Indicates whether the model was deployed automatically to an endpoint and the name of that endpoint if deployed automatically.</p>
-   * @public
-   */
-  ModelDeployConfig?: ModelDeployConfig | undefined;
-
-  /**
-   * <p>Provides information about endpoint for the model deployment.</p>
-   * @public
-   */
-  ModelDeployResult?: ModelDeployResult | undefined;
-
-  /**
-   * <p>Returns the configuration settings of how the data are split into train and validation datasets.</p>
-   * @public
-   */
-  DataSplitConfig?: AutoMLDataSplitConfig | undefined;
-
-  /**
-   * <p>Returns the security configuration for traffic encryption or Amazon VPC settings.</p>
-   * @public
-   */
-  SecurityConfig?: AutoMLSecurityConfig | undefined;
-
-  /**
-   * <p>The compute configuration used for the AutoML job V2.</p>
-   * @public
-   */
-  AutoMLComputeConfig?: AutoMLComputeConfig | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeCapacityReservationRequest {
-  /**
-   * <p>The Amazon Resource Name (ARN) of the SageMaker Capacity Reservation. The ARN has the format <code>arn:aws:sagemaker:region:account-id:sm-capacity-reservation/smcr-id</code>.</p>
-   * @public
-   */
-  SMCapacityReservationArn: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeCapacityReservationResponse {
-  /**
-   * <p>Details about the SageMaker Capacity Reservation.</p>
-   * @public
-   */
-  CapacityReservation: CapacityReservationDetail | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeClusterRequest {
-  /**
-   * <p>The string name or the Amazon Resource Name (ARN) of the SageMaker HyperPod cluster.</p>
-   * @public
-   */
-  ClusterName: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeClusterResponse {
-  /**
-   * <p>The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster.</p>
-   * @public
-   */
-  ClusterArn: string | undefined;
-
-  /**
-   * <p>The name of the SageMaker HyperPod cluster.</p>
-   * @public
-   */
-  ClusterName?: string | undefined;
-
-  /**
-   * <p>The status of the SageMaker HyperPod cluster.</p>
-   * @public
-   */
-  ClusterStatus: ClusterStatus | undefined;
-
-  /**
-   * <p>The time when the SageMaker Cluster is created.</p>
-   * @public
-   */
-  CreationTime?: Date | undefined;
-
-  /**
-   * <p>The failure message of the SageMaker HyperPod cluster.</p>
-   * @public
-   */
-  FailureMessage?: string | undefined;
-
-  /**
-   * <p>The instance groups of the SageMaker HyperPod cluster.</p>
-   * @public
-   */
-  InstanceGroups: ClusterInstanceGroupDetails[] | undefined;
-
-  /**
-   * <p>The specialized instance groups for training models like Amazon Nova to be created in the SageMaker HyperPod cluster.</p>
-   * @public
-   */
-  RestrictedInstanceGroups?: ClusterRestrictedInstanceGroupDetails[] | undefined;
-
-  /**
-   * <p>The configuration for the restricted instance groups (RIG) in the SageMaker HyperPod cluster.</p>
-   * @public
-   */
-  RestrictedInstanceGroupsConfig?: ClusterRestrictedInstanceGroupsConfigOutput | undefined;
-
-  /**
-   * <p>Specifies an Amazon Virtual Private Cloud (VPC) that your SageMaker jobs, hosted models, and compute resources have access to. You can control access to and from your resources by configuring a VPC. For more information, see <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/infrastructure-give-access.html">Give SageMaker Access to Resources in your Amazon VPC</a>. </p>
-   * @public
-   */
-  VpcConfig?: VpcConfig | undefined;
-
-  /**
-   * <p>The type of orchestrator used for the SageMaker HyperPod cluster. </p>
-   * @public
-   */
-  Orchestrator?: ClusterOrchestrator | undefined;
-
-  /**
-   * <p>The current configuration for managed tier checkpointing on the HyperPod cluster. For example, this shows whether the feature is enabled and the percentage of cluster memory allocated for checkpoint storage.</p>
-   * @public
-   */
-  TieredStorageConfig?: ClusterTieredStorageConfig | undefined;
-
-  /**
-   * <p>The node recovery mode configured for the SageMaker HyperPod cluster.</p>
-   * @public
-   */
-  NodeRecovery?: ClusterNodeRecovery | undefined;
-
-  /**
-   * <p>The mode used for provisioning nodes in the cluster.</p>
-   * @public
-   */
-  NodeProvisioningMode?: ClusterNodeProvisioningMode | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the IAM role that HyperPod uses for cluster autoscaling operations.</p>
-   * @public
-   */
-  ClusterRole?: string | undefined;
-
-  /**
-   * <p>The current autoscaling configuration and status for the autoscaler.</p>
-   * @public
-   */
-  AutoScaling?: ClusterAutoScalingConfigOutput | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeClusterEventRequest {
-  /**
-   * <p>The unique identifier (UUID) of the event to describe. This ID can be obtained from the <code>ListClusterEvents</code> operation.</p>
-   * @public
-   */
-  EventId: string | undefined;
-
-  /**
-   * <p>The name or Amazon Resource Name (ARN) of the HyperPod cluster associated with the event.</p>
-   * @public
-   */
-  ClusterName: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeClusterEventResponse {
-  /**
-   * <p>Detailed information about the requested cluster event, including event metadata for various resource types such as <code>Cluster</code>, <code>InstanceGroup</code>, <code>Instance</code>, and their associated attributes.</p>
-   * @public
-   */
-  EventDetails?: ClusterEventDetail | undefined;
 }

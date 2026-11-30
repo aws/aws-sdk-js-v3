@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { ListTrainingSessionsRequest, ListTrainingSessionsResponse } from "../models/models_4";
+import type { ListTrainingSessionsRequest, ListTrainingSessionsResponse } from "../models/models_5";
 import { ListTrainingSessions$ } from "../schemas/schemas_0";
 
 /**

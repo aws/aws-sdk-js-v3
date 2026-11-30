@@ -2,6 +2,8 @@ import {
   _InstanceType,
   AcceleratorPartitionConfig$,
   AcceleratorPartitionLayout$,
+  AccessControlConfiguration$,
+  AccessControlStatus,
   AccountDefaultStatus,
   ActionSource$,
   ActionStatus,
@@ -12,6 +14,10 @@ import {
   AddAssociationCommand,
   AddAssociationRequest$,
   AddAssociationResponse$,
+  AddCandidate$,
+  AddCandidateCommand,
+  AddCandidateRequest$,
+  AddCandidateResponse$,
   AddClusterNodeSpecification$,
   AddInferenceGateway$,
   AddInferenceGatewayCommand,
@@ -210,6 +216,7 @@ import {
   BedrockCustomModelDeploymentMetadata$,
   BedrockCustomModelMetadata$,
   BedrockModelImportMetadata$,
+  BedrockModelSource$,
   BedrockProvisionedModelThroughputMetadata$,
   BestObjectiveNotImproving$,
   Bias$,
@@ -349,6 +356,7 @@ import {
   ClusterStatus,
   ClusterSummary$,
   ClusterTieredStorageConfig$,
+  CodeCommitConfig$,
   CodeEditorAppImageConfig$,
   CodeEditorAppSettings$,
   CodeRepository$,
@@ -547,6 +555,10 @@ import {
   CreateLabelingJobCommand,
   CreateLabelingJobRequest$,
   CreateLabelingJobResponse$,
+  CreateLeaderboard$,
+  CreateLeaderboardCommand,
+  CreateLeaderboardRequest$,
+  CreateLeaderboardResponse$,
   CreateMlflowApp$,
   CreateMlflowAppCommand,
   CreateMlflowAppRequest$,
@@ -574,6 +586,10 @@ import {
   CreateModelExplainabilityJobDefinitionRequest$,
   CreateModelExplainabilityJobDefinitionResponse$,
   CreateModelInput$,
+  CreateModelMonitorConfig$,
+  CreateModelMonitorConfigCommand,
+  CreateModelMonitorConfigRequest$,
+  CreateModelMonitorConfigResponse$,
   CreateModelOutput$,
   CreateModelPackage$,
   CreateModelPackageCommand,
@@ -746,6 +762,10 @@ import {
   DeleteAssociationCommand,
   DeleteAssociationRequest$,
   DeleteAssociationResponse$,
+  DeleteCandidate$,
+  DeleteCandidateCommand,
+  DeleteCandidateRequest$,
+  DeleteCandidateResponse$,
   DeleteCluster$,
   DeleteClusterCommand,
   DeleteClusterExtension$,
@@ -848,6 +868,10 @@ import {
   DeleteJobCommand,
   DeleteJobRequest$,
   DeleteJobResponse$,
+  DeleteLeaderboard$,
+  DeleteLeaderboardCommand,
+  DeleteLeaderboardRequest$,
+  DeleteLeaderboardResponse$,
   DeleteMlflowApp$,
   DeleteMlflowAppCommand,
   DeleteMlflowAppRequest$,
@@ -868,6 +892,10 @@ import {
   DeleteModelExplainabilityJobDefinitionCommand,
   DeleteModelExplainabilityJobDefinitionRequest$,
   DeleteModelInput$,
+  DeleteModelMonitorConfig$,
+  DeleteModelMonitorConfigCommand,
+  DeleteModelMonitorConfigRequest$,
+  DeleteModelMonitorConfigResponse$,
   DeleteModelPackage$,
   DeleteModelPackageCommand,
   DeleteModelPackageGroup$,
@@ -1369,6 +1397,8 @@ import {
   EnvironmentParameter$,
   EnvironmentParameterRanges$,
   ErrorInfo$,
+  EvalCriteriaConfig$,
+  EvaluationConfig$,
   EvaluationType,
   EventDetails$,
   EventMetadata$,
@@ -1428,6 +1458,10 @@ import {
   FSxLustreFileSystem$,
   FSxLustreFileSystemConfig$,
   GenerativeAiSettings$,
+  GetCandidate$,
+  GetCandidateCommand,
+  GetCandidateRequest$,
+  GetCandidateResponse$,
   GetCapacityReservationUsage$,
   GetCapacityReservationUsageCommand,
   GetCapacityReservationUsageRequest$,
@@ -1440,10 +1474,22 @@ import {
   GetEndpointPolicyCommand,
   GetEndpointPolicyRequest$,
   GetEndpointPolicyResponse$,
+  GetLeaderboard$,
+  GetLeaderboardCommand,
+  GetLeaderboardRequest$,
+  GetLeaderboardResponse$,
   GetLineageGroupPolicy$,
   GetLineageGroupPolicyCommand,
   GetLineageGroupPolicyRequest$,
   GetLineageGroupPolicyResponse$,
+  GetModelMonitorConfig$,
+  GetModelMonitorConfigCommand,
+  GetModelMonitorConfigRequest$,
+  GetModelMonitorConfigResponse$,
+  GetModelMonitorExecution$,
+  GetModelMonitorExecutionCommand,
+  GetModelMonitorExecutionRequest$,
+  GetModelMonitorExecutionResponse$,
   GetModelPackageGroupPolicy$,
   GetModelPackageGroupPolicyCommand,
   GetModelPackageGroupPolicyInput$,
@@ -1634,6 +1680,20 @@ import {
   LambdaStepMetadata$,
   LastUpdateStatus$,
   LastUpdateStatusValue,
+  LeaderboardCandidateConfig$,
+  LeaderboardCandidateDimension$,
+  LeaderboardCandidateEvaluationResult$,
+  LeaderboardCandidateFilters$,
+  LeaderboardCandidateProducer,
+  LeaderboardCandidateSummary$,
+  LeaderboardCustomerModelConfig$,
+  LeaderboardEvaluationResult$,
+  LeaderboardRequiredMetric$,
+  LeaderboardSortBy,
+  LeaderboardSortMetric$,
+  LeaderboardSortOrder,
+  LeaderboardSummary$,
+  LeaderboardType,
   LifecycleManagement,
   LineageGroupSummary$,
   LineageMetadata$,
@@ -1685,10 +1745,14 @@ import {
   ListAutoMLJobsCommand,
   ListAutoMLJobsRequest$,
   ListAutoMLJobsResponse$,
+  ListCandidates$,
+  ListCandidatesCommand,
   ListCandidatesForAutoMLJob$,
   ListCandidatesForAutoMLJobCommand,
   ListCandidatesForAutoMLJobRequest$,
   ListCandidatesForAutoMLJobResponse$,
+  ListCandidatesRequest$,
+  ListCandidatesResponse$,
   ListCapacityReservations$,
   ListCapacityReservationsCommand,
   ListCapacityReservationsRequest$,
@@ -1859,6 +1923,10 @@ import {
   ListLabelingJobsForWorkteamSortByOptions,
   ListLabelingJobsRequest$,
   ListLabelingJobsResponse$,
+  ListLeaderboards$,
+  ListLeaderboardsCommand,
+  ListLeaderboardsRequest$,
+  ListLeaderboardsResponse$,
   ListLineageGroups$,
   ListLineageGroupsCommand,
   ListLineageGroupsRequest$,
@@ -1895,6 +1963,14 @@ import {
   ListModelMetadataCommand,
   ListModelMetadataRequest$,
   ListModelMetadataResponse$,
+  ListModelMonitorConfigs$,
+  ListModelMonitorConfigsCommand,
+  ListModelMonitorConfigsRequest$,
+  ListModelMonitorConfigsResponse$,
+  ListModelMonitorExecutions$,
+  ListModelMonitorExecutionsCommand,
+  ListModelMonitorExecutionsRequest$,
+  ListModelMonitorExecutionsResponse$,
   ListModelPackageGroups$,
   ListModelPackageGroupsCommand,
   ListModelPackageGroupsInput$,
@@ -2116,6 +2192,16 @@ import {
   ModelMetadataSearchExpression$,
   ModelMetadataSummary$,
   ModelMetrics$,
+  ModelMonitorConfigStatus,
+  ModelMonitorConfigSummary$,
+  ModelMonitorExecutionReasonCode,
+  ModelMonitorExecutionStatus,
+  ModelMonitorExecutionSummary$,
+  ModelMonitorSampling$,
+  ModelMonitorScheduleConfig$,
+  ModelMonitorScorerStat$,
+  ModelMonitorTarget$,
+  ModelMonitorTargetType,
   ModelPackage$,
   ModelPackageConfig$,
   ModelPackageContainerDefinition$,
@@ -2183,6 +2269,7 @@ import {
   MonitoringScheduleConfig$,
   MonitoringScheduleSortKey,
   MonitoringScheduleSummary$,
+  MonitoringSource$,
   MonitoringStatisticsResource$,
   MonitoringStoppingCondition$,
   MonitoringType,
@@ -2255,6 +2342,7 @@ import {
   paginateListArtifacts,
   paginateListAssociations,
   paginateListAutoMLJobs,
+  paginateListCandidates,
   paginateListCandidatesForAutoMLJob,
   paginateListCapacityReservations,
   paginateListClusterEvents,
@@ -2294,6 +2382,7 @@ import {
   paginateListJobSchemaVersions,
   paginateListLabelingJobs,
   paginateListLabelingJobsForWorkteam,
+  paginateListLeaderboards,
   paginateListLineageGroups,
   paginateListMlflowApps,
   paginateListMlflowTrackingServers,
@@ -2303,6 +2392,8 @@ import {
   paginateListModelCardVersions,
   paginateListModelExplainabilityJobDefinitions,
   paginateListModelMetadata,
+  paginateListModelMonitorConfigs,
+  paginateListModelMonitorExecutions,
   paginateListModelPackageGroups,
   paginateListModelPackages,
   paginateListModelQualityJobDefinitions,
@@ -2419,10 +2510,13 @@ import {
   ProfilerRuleEvaluationStatus$,
   ProfilingStatus,
   Project$,
+  ProjectConfig$,
+  ProjectConfigDetails$,
   ProjectSortBy,
   ProjectSortOrder,
   ProjectStatus,
   ProjectSummary$,
+  ProjectType,
   PropertyNameQuery$,
   PropertyNameSuggestion$,
   ProvisioningParameter$,
@@ -2481,6 +2575,7 @@ import {
   RenderUiTemplateResponse$,
   RepositoryAccessMode,
   RepositoryAuthConfig$,
+  RepositoryConfig$,
   ReservedCapacityInstanceType,
   ReservedCapacityOffering$,
   ReservedCapacityStatus,
@@ -2541,6 +2636,7 @@ import {
   S3StorageConfig$,
   SageMaker,
   SageMakerClient,
+  SageMakerEndpointSource$,
   SageMakerImageName,
   SageMakerResourceName,
   SagemakerServicecatalogStatus,
@@ -2763,6 +2859,7 @@ import {
   TimeSeriesForecastingSettings$,
   TimeSeriesTransformations$,
   TotalHits$,
+  TracingConfig$,
   TrackingServerMaintenanceStatus,
   TrackingServerSize,
   TrackingServerStatus,
@@ -2960,6 +3057,10 @@ import {
   UpdateModelCardCommand,
   UpdateModelCardRequest$,
   UpdateModelCardResponse$,
+  UpdateModelMonitorConfig$,
+  UpdateModelMonitorConfigCommand,
+  UpdateModelMonitorConfigRequest$,
+  UpdateModelMonitorConfigResponse$,
   UpdateModelPackage$,
   UpdateModelPackageCommand,
   UpdateModelPackageInput$,
@@ -3041,6 +3142,7 @@ import {
   VectorConfig$,
   VendorGuidance,
   Vertex$,
+  VertexSource$,
   VisibilityConditions$,
   VolumeAttachmentStatus,
   VpcConfig$,
@@ -3089,6 +3191,8 @@ assert(typeof SageMaker === "function");
 // commands
 assert(typeof AddAssociationCommand === "function");
 assert(typeof AddAssociation$ === "object");
+assert(typeof AddCandidateCommand === "function");
+assert(typeof AddCandidate$ === "object");
 assert(typeof AddInferenceGatewayCommand === "function");
 assert(typeof AddInferenceGateway$ === "object");
 assert(typeof AddTagsCommand === "function");
@@ -3193,6 +3297,8 @@ assert(typeof CreateJobCommand === "function");
 assert(typeof CreateJob$ === "object");
 assert(typeof CreateLabelingJobCommand === "function");
 assert(typeof CreateLabelingJob$ === "object");
+assert(typeof CreateLeaderboardCommand === "function");
+assert(typeof CreateLeaderboard$ === "object");
 assert(typeof CreateMlflowAppCommand === "function");
 assert(typeof CreateMlflowApp$ === "object");
 assert(typeof CreateMlflowTrackingServerCommand === "function");
@@ -3207,6 +3313,8 @@ assert(typeof CreateModelCardExportJobCommand === "function");
 assert(typeof CreateModelCardExportJob$ === "object");
 assert(typeof CreateModelExplainabilityJobDefinitionCommand === "function");
 assert(typeof CreateModelExplainabilityJobDefinition$ === "object");
+assert(typeof CreateModelMonitorConfigCommand === "function");
+assert(typeof CreateModelMonitorConfig$ === "object");
 assert(typeof CreateModelPackageCommand === "function");
 assert(typeof CreateModelPackage$ === "object");
 assert(typeof CreateModelPackageGroupCommand === "function");
@@ -3279,6 +3387,8 @@ assert(typeof DeleteArtifactCommand === "function");
 assert(typeof DeleteArtifact$ === "object");
 assert(typeof DeleteAssociationCommand === "function");
 assert(typeof DeleteAssociation$ === "object");
+assert(typeof DeleteCandidateCommand === "function");
+assert(typeof DeleteCandidate$ === "object");
 assert(typeof DeleteClusterCommand === "function");
 assert(typeof DeleteCluster$ === "object");
 assert(typeof DeleteClusterExtensionCommand === "function");
@@ -3339,6 +3449,8 @@ assert(typeof DeleteInferenceRouterCommand === "function");
 assert(typeof DeleteInferenceRouter$ === "object");
 assert(typeof DeleteJobCommand === "function");
 assert(typeof DeleteJob$ === "object");
+assert(typeof DeleteLeaderboardCommand === "function");
+assert(typeof DeleteLeaderboard$ === "object");
 assert(typeof DeleteMlflowAppCommand === "function");
 assert(typeof DeleteMlflowApp$ === "object");
 assert(typeof DeleteMlflowTrackingServerCommand === "function");
@@ -3351,6 +3463,8 @@ assert(typeof DeleteModelCardCommand === "function");
 assert(typeof DeleteModelCard$ === "object");
 assert(typeof DeleteModelExplainabilityJobDefinitionCommand === "function");
 assert(typeof DeleteModelExplainabilityJobDefinition$ === "object");
+assert(typeof DeleteModelMonitorConfigCommand === "function");
+assert(typeof DeleteModelMonitorConfig$ === "object");
 assert(typeof DeleteModelPackageCommand === "function");
 assert(typeof DeleteModelPackage$ === "object");
 assert(typeof DeleteModelPackageGroupCommand === "function");
@@ -3573,14 +3687,22 @@ assert(typeof EnableSagemakerServicecatalogPortfolioCommand === "function");
 assert(typeof EnableSagemakerServicecatalogPortfolio$ === "object");
 assert(typeof ExtendTrainingPlanCommand === "function");
 assert(typeof ExtendTrainingPlan$ === "object");
+assert(typeof GetCandidateCommand === "function");
+assert(typeof GetCandidate$ === "object");
 assert(typeof GetCapacityReservationUsageCommand === "function");
 assert(typeof GetCapacityReservationUsage$ === "object");
 assert(typeof GetDeviceFleetReportCommand === "function");
 assert(typeof GetDeviceFleetReport$ === "object");
 assert(typeof GetEndpointPolicyCommand === "function");
 assert(typeof GetEndpointPolicy$ === "object");
+assert(typeof GetLeaderboardCommand === "function");
+assert(typeof GetLeaderboard$ === "object");
 assert(typeof GetLineageGroupPolicyCommand === "function");
 assert(typeof GetLineageGroupPolicy$ === "object");
+assert(typeof GetModelMonitorConfigCommand === "function");
+assert(typeof GetModelMonitorConfig$ === "object");
+assert(typeof GetModelMonitorExecutionCommand === "function");
+assert(typeof GetModelMonitorExecution$ === "object");
 assert(typeof GetModelPackageGroupPolicyCommand === "function");
 assert(typeof GetModelPackageGroupPolicy$ === "object");
 assert(typeof GetSagemakerServicecatalogPortfolioStatusCommand === "function");
@@ -3613,6 +3735,8 @@ assert(typeof ListAssociationsCommand === "function");
 assert(typeof ListAssociations$ === "object");
 assert(typeof ListAutoMLJobsCommand === "function");
 assert(typeof ListAutoMLJobs$ === "object");
+assert(typeof ListCandidatesCommand === "function");
+assert(typeof ListCandidates$ === "object");
 assert(typeof ListCandidatesForAutoMLJobCommand === "function");
 assert(typeof ListCandidatesForAutoMLJob$ === "object");
 assert(typeof ListCapacityReservationsCommand === "function");
@@ -3697,6 +3821,8 @@ assert(typeof ListLabelingJobsCommand === "function");
 assert(typeof ListLabelingJobs$ === "object");
 assert(typeof ListLabelingJobsForWorkteamCommand === "function");
 assert(typeof ListLabelingJobsForWorkteam$ === "object");
+assert(typeof ListLeaderboardsCommand === "function");
+assert(typeof ListLeaderboards$ === "object");
 assert(typeof ListLineageGroupsCommand === "function");
 assert(typeof ListLineageGroups$ === "object");
 assert(typeof ListMlflowAppsCommand === "function");
@@ -3715,6 +3841,10 @@ assert(typeof ListModelExplainabilityJobDefinitionsCommand === "function");
 assert(typeof ListModelExplainabilityJobDefinitions$ === "object");
 assert(typeof ListModelMetadataCommand === "function");
 assert(typeof ListModelMetadata$ === "object");
+assert(typeof ListModelMonitorConfigsCommand === "function");
+assert(typeof ListModelMonitorConfigs$ === "object");
+assert(typeof ListModelMonitorExecutionsCommand === "function");
+assert(typeof ListModelMonitorExecutions$ === "object");
 assert(typeof ListModelPackageGroupsCommand === "function");
 assert(typeof ListModelPackageGroups$ === "object");
 assert(typeof ListModelPackagesCommand === "function");
@@ -3929,6 +4059,8 @@ assert(typeof UpdateMlflowTrackingServerCommand === "function");
 assert(typeof UpdateMlflowTrackingServer$ === "object");
 assert(typeof UpdateModelCardCommand === "function");
 assert(typeof UpdateModelCard$ === "object");
+assert(typeof UpdateModelMonitorConfigCommand === "function");
+assert(typeof UpdateModelMonitorConfig$ === "object");
 assert(typeof UpdateModelPackageCommand === "function");
 assert(typeof UpdateModelPackage$ === "object");
 assert(typeof UpdateMonitoringAlertCommand === "function");
@@ -3966,10 +4098,13 @@ assert(typeof UpdateWorkteam$ === "object");
 // structural schemas
 assert(typeof AcceleratorPartitionConfig$ === "object");
 assert(typeof AcceleratorPartitionLayout$ === "object");
+assert(typeof AccessControlConfiguration$ === "object");
 assert(typeof ActionSource$ === "object");
 assert(typeof ActionSummary$ === "object");
 assert(typeof AddAssociationRequest$ === "object");
 assert(typeof AddAssociationResponse$ === "object");
+assert(typeof AddCandidateRequest$ === "object");
+assert(typeof AddCandidateResponse$ === "object");
 assert(typeof AddClusterNodeSpecification$ === "object");
 assert(typeof AddInferenceGatewayRequest$ === "object");
 assert(typeof AddInferenceGatewayResponse$ === "object");
@@ -4101,6 +4236,7 @@ assert(typeof BatchTransformInput$ === "object");
 assert(typeof BedrockCustomModelDeploymentMetadata$ === "object");
 assert(typeof BedrockCustomModelMetadata$ === "object");
 assert(typeof BedrockModelImportMetadata$ === "object");
+assert(typeof BedrockModelSource$ === "object");
 assert(typeof BedrockProvisionedModelThroughputMetadata$ === "object");
 assert(typeof BestObjectiveNotImproving$ === "object");
 assert(typeof Bias$ === "object");
@@ -4197,6 +4333,7 @@ assert(typeof ClusterSlurmConfigDetails$ === "object");
 assert(typeof ClusterSpotOptions$ === "object");
 assert(typeof ClusterSummary$ === "object");
 assert(typeof ClusterTieredStorageConfig$ === "object");
+assert(typeof CodeCommitConfig$ === "object");
 assert(typeof CodeEditorAppImageConfig$ === "object");
 assert(typeof CodeEditorAppSettings$ === "object");
 assert(typeof CodeRepository$ === "object");
@@ -4300,6 +4437,8 @@ assert(typeof CreateJobRequest$ === "object");
 assert(typeof CreateJobResponse$ === "object");
 assert(typeof CreateLabelingJobRequest$ === "object");
 assert(typeof CreateLabelingJobResponse$ === "object");
+assert(typeof CreateLeaderboardRequest$ === "object");
+assert(typeof CreateLeaderboardResponse$ === "object");
 assert(typeof CreateMlflowAppRequest$ === "object");
 assert(typeof CreateMlflowAppResponse$ === "object");
 assert(typeof CreateMlflowTrackingServerRequest$ === "object");
@@ -4313,6 +4452,8 @@ assert(typeof CreateModelCardResponse$ === "object");
 assert(typeof CreateModelExplainabilityJobDefinitionRequest$ === "object");
 assert(typeof CreateModelExplainabilityJobDefinitionResponse$ === "object");
 assert(typeof CreateModelInput$ === "object");
+assert(typeof CreateModelMonitorConfigRequest$ === "object");
+assert(typeof CreateModelMonitorConfigResponse$ === "object");
 assert(typeof CreateModelOutput$ === "object");
 assert(typeof CreateModelPackageGroupInput$ === "object");
 assert(typeof CreateModelPackageGroupOutput$ === "object");
@@ -4407,6 +4548,8 @@ assert(typeof DeleteArtifactRequest$ === "object");
 assert(typeof DeleteArtifactResponse$ === "object");
 assert(typeof DeleteAssociationRequest$ === "object");
 assert(typeof DeleteAssociationResponse$ === "object");
+assert(typeof DeleteCandidateRequest$ === "object");
+assert(typeof DeleteCandidateResponse$ === "object");
 assert(typeof DeleteClusterExtensionRequest$ === "object");
 assert(typeof DeleteClusterExtensionResponse$ === "object");
 assert(typeof DeleteClusterRequest$ === "object");
@@ -4449,6 +4592,8 @@ assert(typeof DeleteInferenceExperimentResponse$ === "object");
 assert(typeof DeleteInferenceRouterInput$ === "object");
 assert(typeof DeleteJobRequest$ === "object");
 assert(typeof DeleteJobResponse$ === "object");
+assert(typeof DeleteLeaderboardRequest$ === "object");
+assert(typeof DeleteLeaderboardResponse$ === "object");
 assert(typeof DeleteMlflowAppRequest$ === "object");
 assert(typeof DeleteMlflowAppResponse$ === "object");
 assert(typeof DeleteMlflowTrackingServerRequest$ === "object");
@@ -4457,6 +4602,8 @@ assert(typeof DeleteModelBiasJobDefinitionRequest$ === "object");
 assert(typeof DeleteModelCardRequest$ === "object");
 assert(typeof DeleteModelExplainabilityJobDefinitionRequest$ === "object");
 assert(typeof DeleteModelInput$ === "object");
+assert(typeof DeleteModelMonitorConfigRequest$ === "object");
+assert(typeof DeleteModelMonitorConfigResponse$ === "object");
 assert(typeof DeleteModelPackageGroupInput$ === "object");
 assert(typeof DeleteModelPackageGroupPolicyInput$ === "object");
 assert(typeof DeleteModelPackageInput$ === "object");
@@ -4724,6 +4871,8 @@ assert(typeof EnvironmentConfigDetails$ === "object");
 assert(typeof EnvironmentParameter$ === "object");
 assert(typeof EnvironmentParameterRanges$ === "object");
 assert(typeof ErrorInfo$ === "object");
+assert(typeof EvalCriteriaConfig$ === "object");
+assert(typeof EvaluationConfig$ === "object");
 assert(typeof EventDetails$ === "object");
 assert(typeof EventMetadata$ === "object");
 assert(typeof Experiment$ === "object");
@@ -4760,14 +4909,22 @@ assert(typeof FSxLustreConfig$ === "object");
 assert(typeof FSxLustreFileSystem$ === "object");
 assert(typeof FSxLustreFileSystemConfig$ === "object");
 assert(typeof GenerativeAiSettings$ === "object");
+assert(typeof GetCandidateRequest$ === "object");
+assert(typeof GetCandidateResponse$ === "object");
 assert(typeof GetCapacityReservationUsageRequest$ === "object");
 assert(typeof GetCapacityReservationUsageResponse$ === "object");
 assert(typeof GetDeviceFleetReportRequest$ === "object");
 assert(typeof GetDeviceFleetReportResponse$ === "object");
 assert(typeof GetEndpointPolicyRequest$ === "object");
 assert(typeof GetEndpointPolicyResponse$ === "object");
+assert(typeof GetLeaderboardRequest$ === "object");
+assert(typeof GetLeaderboardResponse$ === "object");
 assert(typeof GetLineageGroupPolicyRequest$ === "object");
 assert(typeof GetLineageGroupPolicyResponse$ === "object");
+assert(typeof GetModelMonitorConfigRequest$ === "object");
+assert(typeof GetModelMonitorConfigResponse$ === "object");
+assert(typeof GetModelMonitorExecutionRequest$ === "object");
+assert(typeof GetModelMonitorExecutionResponse$ === "object");
 assert(typeof GetModelPackageGroupPolicyInput$ === "object");
 assert(typeof GetModelPackageGroupPolicyOutput$ === "object");
 assert(typeof GetSagemakerServicecatalogPortfolioStatusInput$ === "object");
@@ -4900,6 +5057,16 @@ assert(typeof LabelingJobStoppingConditions$ === "object");
 assert(typeof LabelingJobSummary$ === "object");
 assert(typeof LambdaStepMetadata$ === "object");
 assert(typeof LastUpdateStatus$ === "object");
+assert(typeof LeaderboardCandidateConfig$ === "object");
+assert(typeof LeaderboardCandidateDimension$ === "object");
+assert(typeof LeaderboardCandidateEvaluationResult$ === "object");
+assert(typeof LeaderboardCandidateFilters$ === "object");
+assert(typeof LeaderboardCandidateSummary$ === "object");
+assert(typeof LeaderboardCustomerModelConfig$ === "object");
+assert(typeof LeaderboardEvaluationResult$ === "object");
+assert(typeof LeaderboardRequiredMetric$ === "object");
+assert(typeof LeaderboardSortMetric$ === "object");
+assert(typeof LeaderboardSummary$ === "object");
 assert(typeof LineageGroupSummary$ === "object");
 assert(typeof LineageMetadata$ === "object");
 assert(typeof ListActionsRequest$ === "object");
@@ -4926,6 +5093,8 @@ assert(typeof ListAutoMLJobsRequest$ === "object");
 assert(typeof ListAutoMLJobsResponse$ === "object");
 assert(typeof ListCandidatesForAutoMLJobRequest$ === "object");
 assert(typeof ListCandidatesForAutoMLJobResponse$ === "object");
+assert(typeof ListCandidatesRequest$ === "object");
+assert(typeof ListCandidatesResponse$ === "object");
 assert(typeof ListCapacityReservationsRequest$ === "object");
 assert(typeof ListCapacityReservationsResponse$ === "object");
 assert(typeof ListClusterEventsRequest$ === "object");
@@ -5008,6 +5177,8 @@ assert(typeof ListLabelingJobsForWorkteamRequest$ === "object");
 assert(typeof ListLabelingJobsForWorkteamResponse$ === "object");
 assert(typeof ListLabelingJobsRequest$ === "object");
 assert(typeof ListLabelingJobsResponse$ === "object");
+assert(typeof ListLeaderboardsRequest$ === "object");
+assert(typeof ListLeaderboardsResponse$ === "object");
 assert(typeof ListLineageGroupsRequest$ === "object");
 assert(typeof ListLineageGroupsResponse$ === "object");
 assert(typeof ListMlflowAppsRequest$ === "object");
@@ -5026,6 +5197,10 @@ assert(typeof ListModelExplainabilityJobDefinitionsRequest$ === "object");
 assert(typeof ListModelExplainabilityJobDefinitionsResponse$ === "object");
 assert(typeof ListModelMetadataRequest$ === "object");
 assert(typeof ListModelMetadataResponse$ === "object");
+assert(typeof ListModelMonitorConfigsRequest$ === "object");
+assert(typeof ListModelMonitorConfigsResponse$ === "object");
+assert(typeof ListModelMonitorExecutionsRequest$ === "object");
+assert(typeof ListModelMonitorExecutionsResponse$ === "object");
 assert(typeof ListModelPackageGroupsInput$ === "object");
 assert(typeof ListModelPackageGroupsOutput$ === "object");
 assert(typeof ListModelPackagesInput$ === "object");
@@ -5150,6 +5325,12 @@ assert(typeof ModelMetadataFilter$ === "object");
 assert(typeof ModelMetadataSearchExpression$ === "object");
 assert(typeof ModelMetadataSummary$ === "object");
 assert(typeof ModelMetrics$ === "object");
+assert(typeof ModelMonitorConfigSummary$ === "object");
+assert(typeof ModelMonitorExecutionSummary$ === "object");
+assert(typeof ModelMonitorSampling$ === "object");
+assert(typeof ModelMonitorScheduleConfig$ === "object");
+assert(typeof ModelMonitorScorerStat$ === "object");
+assert(typeof ModelMonitorTarget$ === "object");
 assert(typeof ModelPackage$ === "object");
 assert(typeof ModelPackageConfig$ === "object");
 assert(typeof ModelPackageContainerDefinition$ === "object");
@@ -5199,6 +5380,7 @@ assert(typeof MonitoringS3Output$ === "object");
 assert(typeof MonitoringSchedule$ === "object");
 assert(typeof MonitoringScheduleConfig$ === "object");
 assert(typeof MonitoringScheduleSummary$ === "object");
+assert(typeof MonitoringSource$ === "object");
 assert(typeof MonitoringStatisticsResource$ === "object");
 assert(typeof MonitoringStoppingCondition$ === "object");
 assert(typeof MoveClusterNodeLogicalIdsError$ === "object");
@@ -5293,6 +5475,8 @@ assert(typeof ProfilerConfigForUpdate$ === "object");
 assert(typeof ProfilerRuleConfiguration$ === "object");
 assert(typeof ProfilerRuleEvaluationStatus$ === "object");
 assert(typeof Project$ === "object");
+assert(typeof ProjectConfig$ === "object");
+assert(typeof ProjectConfigDetails$ === "object");
 assert(typeof ProjectSummary$ === "object");
 assert(typeof PropertyNameQuery$ === "object");
 assert(typeof PropertyNameSuggestion$ === "object");
@@ -5330,6 +5514,7 @@ assert(typeof RenderingError$ === "object");
 assert(typeof RenderUiTemplateRequest$ === "object");
 assert(typeof RenderUiTemplateResponse$ === "object");
 assert(typeof RepositoryAuthConfig$ === "object");
+assert(typeof RepositoryConfig$ === "object");
 assert(typeof ReservedCapacityOffering$ === "object");
 assert(typeof ReservedCapacitySummary$ === "object");
 assert(typeof ResolvedAttributes$ === "object");
@@ -5361,6 +5546,7 @@ assert(typeof S3FileSystemConfig$ === "object");
 assert(typeof S3ModelDataSource$ === "object");
 assert(typeof S3Presign$ === "object");
 assert(typeof S3StorageConfig$ === "object");
+assert(typeof SageMakerEndpointSource$ === "object");
 assert(typeof ScalingPolicy$ === "object");
 assert(typeof ScalingPolicyMetric$ === "object");
 assert(typeof ScalingPolicyObjective$ === "object");
@@ -5469,6 +5655,7 @@ assert(typeof TimeSeriesForecastingJobConfig$ === "object");
 assert(typeof TimeSeriesForecastingSettings$ === "object");
 assert(typeof TimeSeriesTransformations$ === "object");
 assert(typeof TotalHits$ === "object");
+assert(typeof TracingConfig$ === "object");
 assert(typeof TrackingServerSummary$ === "object");
 assert(typeof TrafficPattern$ === "object");
 assert(typeof TrafficRoutingConfig$ === "object");
@@ -5583,6 +5770,8 @@ assert(typeof UpdateMlflowTrackingServerRequest$ === "object");
 assert(typeof UpdateMlflowTrackingServerResponse$ === "object");
 assert(typeof UpdateModelCardRequest$ === "object");
 assert(typeof UpdateModelCardResponse$ === "object");
+assert(typeof UpdateModelMonitorConfigRequest$ === "object");
+assert(typeof UpdateModelMonitorConfigResponse$ === "object");
 assert(typeof UpdateModelPackageInput$ === "object");
 assert(typeof UpdateModelPackageOutput$ === "object");
 assert(typeof UpdateMonitoringAlertRequest$ === "object");
@@ -5625,6 +5814,7 @@ assert(typeof UserSettings$ === "object");
 assert(typeof VariantProperty$ === "object");
 assert(typeof VectorConfig$ === "object");
 assert(typeof Vertex$ === "object");
+assert(typeof VertexSource$ === "object");
 assert(typeof VisibilityConditions$ === "object");
 assert(typeof VpcConfig$ === "object");
 assert(typeof WarmPoolStatus$ === "object");
@@ -5636,6 +5826,7 @@ assert(typeof WorkloadSpec$ === "object");
 assert(typeof WorkspaceSettings$ === "object");
 assert(typeof Workteam$ === "object");
 // enums
+assert(typeof AccessControlStatus === "object");
 assert(typeof AccountDefaultStatus === "object");
 assert(typeof ActionStatus === "object");
 assert(typeof ActivationState === "object");
@@ -5829,6 +6020,10 @@ assert(typeof JobType === "object");
 assert(typeof JoinSource === "object");
 assert(typeof LabelingJobStatus === "object");
 assert(typeof LastUpdateStatusValue === "object");
+assert(typeof LeaderboardCandidateProducer === "object");
+assert(typeof LeaderboardSortBy === "object");
+assert(typeof LeaderboardSortOrder === "object");
+assert(typeof LeaderboardType === "object");
 assert(typeof LifecycleManagement === "object");
 assert(typeof LineageType === "object");
 assert(typeof ListAIBenchmarkJobsSortBy === "object");
@@ -5865,6 +6060,10 @@ assert(typeof ModelCardVersionSortBy === "object");
 assert(typeof ModelCompressionType === "object");
 assert(typeof ModelInfrastructureType === "object");
 assert(typeof ModelMetadataFilterType === "object");
+assert(typeof ModelMonitorConfigStatus === "object");
+assert(typeof ModelMonitorExecutionReasonCode === "object");
+assert(typeof ModelMonitorExecutionStatus === "object");
+assert(typeof ModelMonitorTargetType === "object");
 assert(typeof ModelPackageGroupSortBy === "object");
 assert(typeof ModelPackageGroupStatus === "object");
 assert(typeof ModelPackageRegistrationType === "object");
@@ -5925,6 +6124,7 @@ assert(typeof ProfilingStatus === "object");
 assert(typeof ProjectSortBy === "object");
 assert(typeof ProjectSortOrder === "object");
 assert(typeof ProjectStatus === "object");
+assert(typeof ProjectType === "object");
 assert(typeof RecommendationJobStatus === "object");
 assert(typeof RecommendationJobSupportedEndpointType === "object");
 assert(typeof RecommendationJobType === "object");
@@ -6086,6 +6286,7 @@ assert(typeof paginateListApps === "function");
 assert(typeof paginateListArtifacts === "function");
 assert(typeof paginateListAssociations === "function");
 assert(typeof paginateListAutoMLJobs === "function");
+assert(typeof paginateListCandidates === "function");
 assert(typeof paginateListCandidatesForAutoMLJob === "function");
 assert(typeof paginateListCapacityReservations === "function");
 assert(typeof paginateListClusterEvents === "function");
@@ -6125,6 +6326,7 @@ assert(typeof paginateListJobSchemaVersions === "function");
 assert(typeof paginateListJobs === "function");
 assert(typeof paginateListLabelingJobs === "function");
 assert(typeof paginateListLabelingJobsForWorkteam === "function");
+assert(typeof paginateListLeaderboards === "function");
 assert(typeof paginateListLineageGroups === "function");
 assert(typeof paginateListMlflowApps === "function");
 assert(typeof paginateListMlflowTrackingServers === "function");
@@ -6134,6 +6336,8 @@ assert(typeof paginateListModelCardVersions === "function");
 assert(typeof paginateListModelCards === "function");
 assert(typeof paginateListModelExplainabilityJobDefinitions === "function");
 assert(typeof paginateListModelMetadata === "function");
+assert(typeof paginateListModelMonitorConfigs === "function");
+assert(typeof paginateListModelMonitorExecutions === "function");
 assert(typeof paginateListModelPackageGroups === "function");
 assert(typeof paginateListModelPackages === "function");
 assert(typeof paginateListModelQualityJobDefinitions === "function");

@@ -5,6 +5,7 @@ import type {
   AccountDefaultStatus,
   ActionStatus,
   ActivationState,
+  ActiveClusterOperationName,
   AppInstanceType,
   AppNetworkAccessType,
   AppSecurityGroupManagement,
@@ -18,12 +19,15 @@ import type {
   ClusterConfigMode,
   ClusterFSxLustreDeletionPolicy,
   ClusterImageVersionStatus,
+  ClusterInstanceStatus,
   ClusterInstanceType,
+  ClusterInterfaceType,
   ClusterNodeProvisioningMode,
   ClusterNodeRecovery,
   ClusterOperationStatus,
   ClusterOperationType,
   ClusterSlurmConfigStrategy,
+  ClusterSlurmNodeType,
   ClusterStatus,
   CollectionType,
   CompilationJobStatus,
@@ -59,12 +63,12 @@ import type {
   IPAddressType,
   JobCategory,
   JobType,
+  LeaderboardType,
   ManagedInstanceScalingScaleInStrategy,
   ManagedInstanceScalingStatus,
   MetricPublishFrequencyInSeconds,
   MlTools,
   ModelCacheSetting,
-  ModelCardStatus,
   ModelInfrastructureType,
   ModelRegistrationMode,
   NotebookOutputOption,
@@ -89,6 +93,7 @@ import type {
   RStudioServerProUserGroup,
   SageMakerImageName,
   SchedulerResourceStatus,
+  SoftwareUpdateStatus,
   StorageType,
   StudioWebPortal,
   TableFormat,
@@ -108,6 +113,7 @@ import type {
 } from "./enums";
 import type {
   AcceleratorPartitionLayout,
+  AccessControlConfiguration,
   ActionSource,
   AdditionalModelDataSource,
   AdditionalS3DataSource,
@@ -156,16 +162,21 @@ import type {
   CheckpointConfig,
   ClarifyExplainerConfig,
   ClusterAccountingDatabase,
+  ClusterAutoPatchConfig,
+  ClusterAutoPatchConfigDetails,
   ClusterAutoScalingConfig,
-  ClusterInstanceGroupSpecification,
-  ClusterInstancePlacement,
-  ClusterInstanceStatusDetails,
+  ClusterCapacityRequirements,
+  ClusterInstanceRequirementDetails,
   ClusterInstanceStorageConfig,
+  ClusterInstanceTypeDetail,
+  ClusterKubernetesConfigDetails,
   ClusterKubernetesTaint,
   ClusterLifeCycleConfig,
   ClusterNetworkInterfaceDetails,
+  ClusterSlurmConfigDetails,
   CodeEditorAppImageConfig,
   ComputeQuotaResourceConfig,
+  DeploymentConfiguration,
   GlobalInferenceGatewayMember,
   InferenceSpecification,
   JupyterLabAppImageConfig,
@@ -180,6 +191,420 @@ import type {
   Tag,
   VpcConfig,
 } from "./models_0";
+
+/**
+ * <p>Details of an instance group in a SageMaker HyperPod cluster.</p>
+ * @public
+ */
+export interface ClusterInstanceGroupDetails {
+  /**
+   * <p>The number of instances that are currently in the instance group of a SageMaker HyperPod cluster.</p>
+   * @public
+   */
+  CurrentCount?: number | undefined;
+
+  /**
+   * <p>The number of instances you specified to add to the instance group of a SageMaker HyperPod cluster.</p>
+   * @public
+   */
+  TargetCount?: number | undefined;
+
+  /**
+   * <p>The minimum number of instances that must be available in the instance group of a SageMaker HyperPod cluster before it transitions to <code>InService</code> status. </p>
+   * @public
+   */
+  MinCount?: number | undefined;
+
+  /**
+   * <p>The name of the instance group of a SageMaker HyperPod cluster.</p>
+   * @public
+   */
+  InstanceGroupName?: string | undefined;
+
+  /**
+   * <p>The instance type of the instance group of a SageMaker HyperPod cluster.</p>
+   * @public
+   */
+  InstanceType?: ClusterInstanceType | undefined;
+
+  /**
+   * <p>The instance requirements for the instance group, including the current and desired instance types. This field is present for flexible instance groups that support multiple instance types.</p>
+   * @public
+   */
+  InstanceRequirements?: ClusterInstanceRequirementDetails | undefined;
+
+  /**
+   * <p>Details about the instance types in the instance group, including the count and configuration of each instance type. This field is present for flexible instance groups that support multiple instance types.</p>
+   * @public
+   */
+  InstanceTypeDetails?: ClusterInstanceTypeDetail[] | undefined;
+
+  /**
+   * <p>Details of LifeCycle configuration for the instance group.</p>
+   * @public
+   */
+  LifeCycleConfig?: ClusterLifeCycleConfig | undefined;
+
+  /**
+   * <p>The execution role for the instance group to assume.</p>
+   * @public
+   */
+  ExecutionRole?: string | undefined;
+
+  /**
+   * <p>The number you specified to <code>TreadsPerCore</code> in <code>CreateCluster</code> for enabling or disabling multithreading. For instance types that support multithreading, you can specify 1 for disabling multithreading and 2 for enabling multithreading. For more information, see the reference table of <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/cpu-options-supported-instances-values.html">CPU cores and threads per CPU core per instance type</a> in the <i>Amazon Elastic Compute Cloud User Guide</i>.</p>
+   * @public
+   */
+  ThreadsPerCore?: number | undefined;
+
+  /**
+   * <p>The additional storage configurations for the instances in the SageMaker HyperPod cluster instance group.</p>
+   * @public
+   */
+  InstanceStorageConfigs?: ClusterInstanceStorageConfig[] | undefined;
+
+  /**
+   * <p>A flag indicating whether deep health checks should be performed when the cluster instance group is created or updated.</p>
+   * @public
+   */
+  OnStartDeepHealthChecks?: DeepHealthCheckType[] | undefined;
+
+  /**
+   * <p>The current status of the cluster instance group.</p> <ul> <li> <p> <code>InService</code>: The instance group is active and healthy.</p> </li> <li> <p> <code>Creating</code>: The instance group is being provisioned.</p> </li> <li> <p> <code>Updating</code>: The instance group is being updated.</p> </li> <li> <p> <code>Failed</code>: The instance group has failed to provision or is no longer healthy.</p> </li> <li> <p> <code>Degraded</code>: The instance group is degraded, meaning that some instances have failed to provision or are no longer healthy.</p> </li> <li> <p> <code>Deleting</code>: The instance group is being deleted.</p> </li> </ul>
+   * @public
+   */
+  Status?: InstanceGroupStatus | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN); of the training plan associated with this cluster instance group.</p> <p>For more information about how to reserve GPU capacity for your SageMaker HyperPod clusters using Amazon SageMaker Training Plan, see <code> <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingPlan.html">CreateTrainingPlan</a> </code>.</p>
+   * @public
+   */
+  TrainingPlanArn?: string | undefined;
+
+  /**
+   * <p>The current status of the training plan associated with this cluster instance group.</p>
+   * @public
+   */
+  TrainingPlanStatus?: string | undefined;
+
+  /**
+   * <p>The customized Amazon VPC configuration at the instance group level that overrides the default Amazon VPC configuration of the SageMaker HyperPod cluster.</p>
+   * @public
+   */
+  OverrideVpcConfig?: VpcConfig | undefined;
+
+  /**
+   * <p>The configuration object of the schedule that SageMaker follows when updating the AMI.</p>
+   * @public
+   */
+  ScheduledUpdateConfig?: ScheduledUpdateConfig | undefined;
+
+  /**
+   * <p>The auto-patching configuration for the instance group, including the current patching strategy and next scheduled patch date.</p>
+   * @public
+   */
+  AutoPatchConfig?: ClusterAutoPatchConfigDetails | undefined;
+
+  /**
+   * <p>The ID of the Amazon Machine Image (AMI) currently in use by the instance group.</p>
+   * @public
+   */
+  CurrentImageId?: string | undefined;
+
+  /**
+   * <p>The ID of the Amazon Machine Image (AMI) desired for the instance group.</p>
+   * @public
+   */
+  DesiredImageId?: string | undefined;
+
+  /**
+   * <p>The version of the HyperPod-managed AMI currently running on the instance group.</p>
+   * @public
+   */
+  CurrentImageReleaseVersion?: string | undefined;
+
+  /**
+   * <p>The desired version of the HyperPod-managed AMI for the instance group. This may differ from the current version when an update is pending.</p>
+   * @public
+   */
+  DesiredImageReleaseVersion?: string | undefined;
+
+  /**
+   * <p>The status of the image version for the instance group. Indicates whether the instance group is running the latest image version or if an update is available.</p>
+   * @public
+   */
+  ImageVersionStatus?: ClusterImageVersionStatus | undefined;
+
+  /**
+   * <p>A map indicating active operations currently in progress for the instance group of a SageMaker HyperPod cluster. When there is a scaling operation in progress, this map contains a key <code>Scaling</code> with value 1. </p>
+   * @public
+   */
+  ActiveOperations?: Partial<Record<ActiveClusterOperationName, number>> | undefined;
+
+  /**
+   * <p>The Kubernetes configuration for the instance group that contains labels and taints to be applied for the nodes in this instance group. </p>
+   * @public
+   */
+  KubernetesConfig?: ClusterKubernetesConfigDetails | undefined;
+
+  /**
+   * <p>The instance capacity requirements for the instance group.</p>
+   * @public
+   */
+  CapacityRequirements?: ClusterCapacityRequirements | undefined;
+
+  /**
+   * <p>Represents the number of running nodes using the desired Image ID.</p> <ol> <li> <p> <b>During software update operations:</b> This count shows the number of nodes running on the desired Image ID. If a rollback occurs, the current image ID and desired image ID (both included in the describe cluster response) swap values. The TargetStateCount then shows the number of nodes running on the newly designated desired image ID (which was previously the current image ID).</p> </li> <li> <p> <b>During simultaneous scaling and software update operations:</b> This count shows the number of instances running on the desired image ID, including any new instances created as part of the scaling request. New nodes are always created using the desired image ID, so TargetStateCount reflects the total count of nodes running on the desired image ID, even during rollback scenarios.</p> </li> </ol>
+   * @public
+   */
+  TargetStateCount?: number | undefined;
+
+  /**
+   * <p>Status of the last software udpate request.</p> <p>Status transitions follow these possible sequences:</p> <ul> <li> <p>Pending -&gt; InProgress -&gt; Succeeded</p> </li> <li> <p>Pending -&gt; InProgress -&gt; RollbackInProgress -&gt; RollbackComplete</p> </li> <li> <p>Pending -&gt; InProgress -&gt; RollbackInProgress -&gt; Failed</p> </li> </ul>
+   * @public
+   */
+  SoftwareUpdateStatus?: SoftwareUpdateStatus | undefined;
+
+  /**
+   * <p>The configuration to use when updating the AMI versions.</p>
+   * @public
+   */
+  ActiveSoftwareUpdateConfig?: DeploymentConfiguration | undefined;
+
+  /**
+   * <p>The Slurm configuration for the instance group.</p>
+   * @public
+   */
+  SlurmConfig?: ClusterSlurmConfigDetails | undefined;
+
+  /**
+   * <p>The network interface configuration for the instance group.</p>
+   * @public
+   */
+  NetworkInterface?: ClusterNetworkInterfaceDetails | undefined;
+}
+
+/**
+ * <p>The instance requirements for a flexible instance group. Use this to specify multiple instance types that the instance group can use. The order of instance types in the list determines the priority for instance provisioning.</p>
+ * @public
+ */
+export interface ClusterInstanceRequirements {
+  /**
+   * <p>The list of instance types that the instance group can use. The order of instance types determines the priority—HyperPod attempts to provision instances using the first instance type in the list and falls back to subsequent types if capacity is unavailable.</p>
+   * @public
+   */
+  InstanceTypes: ClusterInstanceType[] | undefined;
+}
+
+/**
+ * <p>Kubernetes configuration that specifies labels and taints to be applied to cluster nodes in an instance group. </p>
+ * @public
+ */
+export interface ClusterKubernetesConfig {
+  /**
+   * <p>Key-value pairs of labels to be applied to cluster nodes.</p>
+   * @public
+   */
+  Labels?: Record<string, string> | undefined;
+
+  /**
+   * <p>List of taints to be applied to cluster nodes.</p>
+   * @public
+   */
+  Taints?: ClusterKubernetesTaint[] | undefined;
+}
+
+/**
+ * <p>The network interface configuration for a Amazon SageMaker HyperPod cluster instance group.</p>
+ * @public
+ */
+export interface ClusterNetworkInterface {
+  /**
+   * <p>The type of network interface for the instance group. Valid values:</p> <ul> <li> <p> <code>efa</code> – An EFA with ENA interface, which provides both the EFA device for low-latency, high-throughput communication and the ENA device for IP networking.</p> </li> <li> <p> <code>efa-only</code> – An EFA-only interface, which provides only the EFA device capabilities without the ENA device for traditional IP networking.</p> </li> </ul> <p>For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html">Elastic Fabric Adapter</a>.</p>
+   * @public
+   */
+  InterfaceType?: ClusterInterfaceType | undefined;
+}
+
+/**
+ * <p>The Slurm configuration for an instance group in a SageMaker HyperPod cluster.</p>
+ * @public
+ */
+export interface ClusterSlurmConfig {
+  /**
+   * <p>The type of Slurm node for the instance group. Valid values are <code>Controller</code>, <code>Worker</code>, and <code>Login</code>.</p>
+   * @public
+   */
+  NodeType: ClusterSlurmNodeType | undefined;
+
+  /**
+   * <p>The list of Slurm partition names that the instance group belongs to.</p>
+   * @public
+   */
+  PartitionNames?: string[] | undefined;
+}
+
+/**
+ * <p>The specifications of an instance group that you need to define.</p>
+ * @public
+ */
+export interface ClusterInstanceGroupSpecification {
+  /**
+   * <p>Specifies the number of instances to add to the instance group of a SageMaker HyperPod cluster.</p>
+   * @public
+   */
+  InstanceCount: number | undefined;
+
+  /**
+   * <p>Defines the minimum number of instances required for an instance group to become <code>InService</code>. If this threshold isn't met within 3 hours, the instance group rolls back to its previous state - zero instances for new instance groups, or previous settings for existing instance groups. <code>MinInstanceCount</code> only affects the initial transition to <code>InService</code> and does not guarantee maintaining this minimum afterward. </p>
+   * @public
+   */
+  MinInstanceCount?: number | undefined;
+
+  /**
+   * <p>Specifies the name of the instance group.</p>
+   * @public
+   */
+  InstanceGroupName: string | undefined;
+
+  /**
+   * <p>Specifies the instance type of the instance group.</p>
+   * @public
+   */
+  InstanceType?: ClusterInstanceType | undefined;
+
+  /**
+   * <p>The instance requirements for the instance group, including the instance types to use. Use this to create a flexible instance group that supports multiple instance types. The <code>InstanceType</code> and <code>InstanceRequirements</code> properties are mutually exclusive.</p>
+   * @public
+   */
+  InstanceRequirements?: ClusterInstanceRequirements | undefined;
+
+  /**
+   * <p>Specifies the LifeCycle configuration for the instance group.</p>
+   * @public
+   */
+  LifeCycleConfig?: ClusterLifeCycleConfig | undefined;
+
+  /**
+   * <p>Specifies an IAM execution role to be assumed by the instance group.</p>
+   * @public
+   */
+  ExecutionRole: string | undefined;
+
+  /**
+   * <p>Specifies the value for <b>Threads per core</b>. For instance types that support multithreading, you can specify <code>1</code> for disabling multithreading and <code>2</code> for enabling multithreading. For instance types that doesn't support multithreading, specify <code>1</code>. For more information, see the reference table of <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/cpu-options-supported-instances-values.html">CPU cores and threads per CPU core per instance type</a> in the <i>Amazon Elastic Compute Cloud User Guide</i>.</p>
+   * @public
+   */
+  ThreadsPerCore?: number | undefined;
+
+  /**
+   * <p>Specifies the additional storage configurations for the instances in the SageMaker HyperPod cluster instance group.</p>
+   * @public
+   */
+  InstanceStorageConfigs?: ClusterInstanceStorageConfig[] | undefined;
+
+  /**
+   * <p>A flag indicating whether deep health checks should be performed when the cluster instance group is created or updated.</p>
+   * @public
+   */
+  OnStartDeepHealthChecks?: DeepHealthCheckType[] | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN); of the training plan to use for this cluster instance group.</p> <p>For more information about how to reserve GPU capacity for your SageMaker HyperPod clusters using Amazon SageMaker Training Plan, see <code> <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingPlan.html">CreateTrainingPlan</a> </code>.</p>
+   * @public
+   */
+  TrainingPlanArn?: string | undefined;
+
+  /**
+   * <p>To configure multi-AZ deployments, customize the Amazon VPC configuration at the instance group level. You can specify different subnets and security groups across different AZs in the instance group specification to override a SageMaker HyperPod cluster's default Amazon VPC configuration. For more information about deploying a cluster in multiple AZs, see <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-prerequisites.html#sagemaker-hyperpod-prerequisites-multiple-availability-zones">Setting up SageMaker HyperPod clusters across multiple AZs</a>.</p> <note> <p>When your Amazon VPC and subnets support IPv6, network communications differ based on the cluster orchestration platform:</p> <ul> <li> <p>Slurm-orchestrated clusters automatically configure nodes with dual IPv6 and IPv4 addresses, allowing immediate IPv6 network communications.</p> </li> <li> <p>In Amazon EKS-orchestrated clusters, nodes receive dual-stack addressing, but pods can only use IPv6 when the Amazon EKS cluster is explicitly IPv6-enabled. For information about deploying an IPv6 Amazon EKS cluster, see <a href="https://docs.aws.amazon.com/eks/latest/userguide/deploy-ipv6-cluster.html#_deploy_an_ipv6_cluster_with_eksctl">Amazon EKS IPv6 Cluster Deployment</a>.</p> </li> </ul> <p>Additional resources for IPv6 configuration:</p> <ul> <li> <p>For information about adding IPv6 support to your VPC, see to <a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-migrate-ipv6.html">IPv6 Support for VPC</a>.</p> </li> <li> <p>For information about creating a new IPv6-compatible VPC, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/create-vpc.html">Amazon VPC Creation Guide</a>.</p> </li> <li> <p>To configure SageMaker HyperPod with a custom Amazon VPC, see <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-prerequisites.html#sagemaker-hyperpod-prerequisites-optional-vpc">Custom Amazon VPC Setup for SageMaker HyperPod</a>.</p> </li> </ul> </note>
+   * @public
+   */
+  OverrideVpcConfig?: VpcConfig | undefined;
+
+  /**
+   * <p>The configuration object of the schedule that SageMaker uses to update the AMI.</p>
+   * @public
+   */
+  ScheduledUpdateConfig?: ScheduledUpdateConfig | undefined;
+
+  /**
+   * <p>When configuring your HyperPod cluster, you can specify an image ID using one of the following options:</p> <ul> <li> <p> <code>HyperPodPublicAmiId</code>: Use a HyperPod public AMI</p> </li> <li> <p> <code>CustomAmiId</code>: Use your custom AMI</p> </li> <li> <p> <code>default</code>: Use the default latest system image. For clusters with continuous scaling node provisioning mode, new instance groups inherit the AMI from the earliest existing instance group</p> </li> </ul> <p>If you choose to use a custom AMI (<code>CustomAmiId</code>), ensure it meets the following requirements:</p> <ul> <li> <p>Encryption: The custom AMI must be unencrypted.</p> </li> <li> <p>Ownership: The custom AMI must be owned by the same Amazon Web Services account that is creating the HyperPod cluster.</p> </li> <li> <p>Volume support: Only the primary AMI snapshot volume is supported; additional AMI volumes are not supported.</p> </li> </ul> <p>When updating the instance group's AMI through the <code>UpdateClusterSoftware</code> operation, if an instance group uses a custom AMI, you must provide an <code>ImageId</code> or use the default as input. Note that if you don't specify an instance group in your <code>UpdateClusterSoftware</code> request, then all of the instance groups are patched with the specified image.</p>
+   * @public
+   */
+  ImageId?: string | undefined;
+
+  /**
+   * <p>The configuration for automatic OS security patching. If present, the system automatically applies PATCH AMI updates to this instance group.</p>
+   * @public
+   */
+  AutoPatchConfig?: ClusterAutoPatchConfig | undefined;
+
+  /**
+   * <p>The version of the HyperPod-managed AMI to use for the instance group. Uses semantic versioning in the format <code>MAJOR.MINOR.PATCH</code> (for example, <code>1.2.3</code>). If omitted, the latest available version is used.</p>
+   * @public
+   */
+  ImageReleaseVersion?: string | undefined;
+
+  /**
+   * <p>Specifies the Kubernetes configuration for the instance group. You describe what you want the labels and taints to look like, and the cluster works to reconcile the actual state with the declared state for nodes in this instance group. </p>
+   * @public
+   */
+  KubernetesConfig?: ClusterKubernetesConfig | undefined;
+
+  /**
+   * <p>Specifies the Slurm configuration for the instance group.</p>
+   * @public
+   */
+  SlurmConfig?: ClusterSlurmConfig | undefined;
+
+  /**
+   * <p>Specifies the capacity requirements for the instance group.</p>
+   * @public
+   */
+  CapacityRequirements?: ClusterCapacityRequirements | undefined;
+
+  /**
+   * <p>The network interface configuration for the instance group.</p>
+   * @public
+   */
+  NetworkInterface?: ClusterNetworkInterface | undefined;
+}
+
+/**
+ * <p>Specifies the placement details for the node in the SageMaker HyperPod cluster, including the Availability Zone and the unique identifier (ID) of the Availability Zone.</p>
+ * @public
+ */
+export interface ClusterInstancePlacement {
+  /**
+   * <p>The Availability Zone where the node in the SageMaker HyperPod cluster is launched.</p>
+   * @public
+   */
+  AvailabilityZone?: string | undefined;
+
+  /**
+   * <p>The unique identifier (ID) of the Availability Zone where the node in the SageMaker HyperPod cluster is launched.</p>
+   * @public
+   */
+  AvailabilityZoneId?: string | undefined;
+}
+
+/**
+ * <p>Details of an instance in a SageMaker HyperPod cluster.</p>
+ * @public
+ */
+export interface ClusterInstanceStatusDetails {
+  /**
+   * <p>The status of an instance in a SageMaker HyperPod cluster.</p>
+   * @public
+   */
+  Status: ClusterInstanceStatus | undefined;
+
+  /**
+   * <p>The message from an instance in a SageMaker HyperPod cluster.</p>
+   * @public
+   */
+  Message?: string | undefined;
+}
 
 /**
  * <p>Node-specific Kubernetes configuration showing both current and desired state of labels and taints for an individual cluster node. </p>
@@ -983,6 +1408,18 @@ export interface ClusterTieredStorageConfig {
    * @public
    */
   InstanceMemoryAllocationPercentage?: number | undefined;
+}
+
+/**
+ * <p>Contains the name of an existing Amazon Web Services CodeCommit repository to use for a <code>STANDARD</code> project.</p>
+ * @public
+ */
+export interface CodeCommitConfig {
+  /**
+   * <p>The name of an existing CodeCommit repository in your account.</p>
+   * @public
+   */
+  RepositoryName: string | undefined;
 }
 
 /**
@@ -5131,6 +5568,36 @@ export interface ProductionVariant {
 }
 
 /**
+ * <p>The Amazon CloudWatch tracing configuration of a SageMaker endpoint. Traces include the request and response payloads, and SageMaker sends them to the Amazon CloudWatch Logs log group <code>/aws/sagemaker/Endpoints/&lt;endpoint-name&gt;/traces</code>.</p> <p>You can't enable tracing together with data capture (<code>EnableCapture</code> set to <code>True</code> in <code>DataCaptureConfig</code>), with serverless variants, or with multi-model endpoints.</p>
+ * @public
+ */
+export interface TracingConfig {
+  /**
+   * <p>Specifies whether tracing is enabled. Set to <code>true</code> to send traces to the log group. If you don't specify <code>TracingConfig</code>, tracing is disabled.</p>
+   * @public
+   */
+  EnableTracing: boolean | undefined;
+
+  /**
+   * <p>The percentage of inference requests to trace. Valid values: <code>0</code> to <code>100</code>. With <code>0</code>, SageMaker traces no requests.</p>
+   * @public
+   */
+  InitialSamplingPercentage: number | undefined;
+
+  /**
+   * <p>The Amazon S3 URI that SageMaker delivers large request and response payloads of traced requests to. SageMaker truncates payloads larger than 512 KiB in the trace and delivers the full payload to the specified S3 URI. If you don't specify one, only the truncated payload is available.</p>
+   * @public
+   */
+  LargePayloadDeliveryS3Uri?: string | undefined;
+
+  /**
+   * <p>The ID or ARN of the Key Management Service key that SageMaker uses to encrypt the payloads that it delivers to <code>LargePayloadDeliveryS3Uri</code>. If you specify a key, you also need to specify <code>LargePayloadDeliveryS3Uri</code>.</p> <p>The <code>KmsKeyId</code> can be any of the following formats, in the endpoint's Region:</p> <ul> <li> <p>Key ID – the unique identifier of the key</p> </li> <li> <p>Key ARN – the Amazon Resource Name (ARN) of the key</p> </li> <li> <p>Alias name – an alias for the key, starting with <code>alias/</code> </p> </li> <li> <p>Alias ARN – the ARN of the alias</p> </li> </ul>
+   * @public
+   */
+  KmsKeyId?: string | undefined;
+}
+
+/**
  * @public
  */
 export interface CreateEndpointConfigInput {
@@ -5205,6 +5672,12 @@ export interface CreateEndpointConfigInput {
    * @public
    */
   MetricsConfig?: MetricsConfig | undefined;
+
+  /**
+   * <p>The configuration for tracing the inference requests that the endpoint receives.</p>
+   * @public
+   */
+  TracingConfig?: TracingConfig | undefined;
 
   /**
    * <p>The cross-Region traffic cap for the endpoint. The cap limits the requests per second that the endpoint accepts from inference routers in other Amazon Web Services Regions. If you don't specify it, these requests aren't limited. You can't specify it with serverless variants or with <code>AsyncInferenceConfig</code>. For information about the cross-Region traffic cap, see <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/inference-router.html#inference-router-cross-region-limit">Limit requests from other Regions</a>.</p>
@@ -8223,6 +8696,76 @@ export interface CreateLabelingJobResponse {
 }
 
 /**
+ * <p>The metrics that candidates are expected to report for one evaluation criterion.</p>
+ * @public
+ */
+export interface LeaderboardRequiredMetric {
+  /**
+   * <p>The name of the evaluation criterion.</p>
+   * @public
+   */
+  CriterionName: string | undefined;
+
+  /**
+   * <p>The names of the metrics for the criterion.</p>
+   * @public
+   */
+  MetricNames: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateLeaderboardRequest {
+  /**
+   * <p>The name of the leaderboard. The name must be unique in your account in the current Region.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>The type of the leaderboard. The type determines what kind of candidates the leaderboard ranks.</p>
+   * @public
+   */
+  Type: LeaderboardType | undefined;
+
+  /**
+   * <p>A description of the leaderboard.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The metrics that you expect each candidate on the leaderboard to report, grouped by evaluation criterion. SageMaker stores this list with the leaderboard and returns it in <code>GetLeaderboard</code>. <code>AddCandidate</code> doesn't check evaluation metrics against this list. You can't change the list after you create the leaderboard.</p>
+   * @public
+   */
+  RequiredMetrics?: LeaderboardRequiredMetric[] | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier for the request. If you don't specify a client token, the Amazon Web Services SDKs and the Amazon Web Services CLI generate one for you.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+
+  /**
+   * <p>Tags to apply to the leaderboard. You can add tags to your leaderboard in the same way you add them in other Amazon Web Services services that support tagging. For more information about tagging Amazon Web Services resources, see <a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/tagging.html">Tagging your Amazon Web Services resources</a> in the <i>Tagging Amazon Web Services Resources User Guide</i>.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateLeaderboardResponse {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the leaderboard.</p>
+   * @public
+   */
+  Arn?: string | undefined;
+}
+
+/**
  * @public
  */
 export interface CreateMlflowAppRequest {
@@ -8249,6 +8792,12 @@ export interface CreateMlflowAppRequest {
    * @public
    */
   KmsKeyId?: string | undefined;
+
+  /**
+   * <p>Specifies the fine-grained access control (FGAC) configuration for the MLflow App, including whether FGAC is enabled and the Platform Admin. To enable FGAC when you create the app, set <code>Status</code> to <code>ENABLED</code> and specify an <code>AdminPrincipalArn</code>. If you don't specify this parameter, the app doesn't use FGAC.</p>
+   * @public
+   */
+  AccessControlConfiguration?: AccessControlConfiguration | undefined;
 
   /**
    * <p>Whether to enable or disable automatic registration of new MLflow models to the SageMaker Model Registry. To enable automatic model registration, set this value to <code>AutoModelRegistrationEnabled</code>. To disable automatic model registration, set this value to <code>AutoModelRegistrationDisabled</code>. If not specified, <code>AutomaticModelRegistration</code> defaults to <code>AutoModelRegistrationDisabled</code>.</p>
@@ -8431,279 +8980,4 @@ export interface CreateModelInput {
    * @public
    */
   EnableNetworkIsolation?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateModelOutput {
-  /**
-   * <p>The ARN of the model created in SageMaker.</p>
-   * @public
-   */
-  ModelArn: string | undefined;
-}
-
-/**
- * <p>Docker container image configuration object for the model bias job.</p>
- * @public
- */
-export interface ModelBiasAppSpecification {
-  /**
-   * <p>The container image to be run by the model bias job.</p>
-   * @public
-   */
-  ImageUri: string | undefined;
-
-  /**
-   * <p>JSON formatted S3 file that defines bias parameters. For more information on this JSON configuration file, see <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-config-json-monitor-bias-parameters.html">Configure bias parameters</a>.</p>
-   * @public
-   */
-  ConfigUri: string | undefined;
-
-  /**
-   * <p>Sets the environment variables in the Docker container.</p>
-   * @public
-   */
-  Environment?: Record<string, string> | undefined;
-}
-
-/**
- * <p>The configuration for a baseline model bias job.</p>
- * @public
- */
-export interface ModelBiasBaselineConfig {
-  /**
-   * <p>The name of the baseline model bias job.</p>
-   * @public
-   */
-  BaseliningJobName?: string | undefined;
-
-  /**
-   * <p>The constraints resource for a monitoring job.</p>
-   * @public
-   */
-  ConstraintsResource?: MonitoringConstraintsResource | undefined;
-}
-
-/**
- * <p>The ground truth labels for the dataset used for the monitoring job.</p>
- * @public
- */
-export interface MonitoringGroundTruthS3Input {
-  /**
-   * <p>The address of the Amazon S3 location of the ground truth labels.</p>
-   * @public
-   */
-  S3Uri?: string | undefined;
-}
-
-/**
- * <p>Inputs for the model bias job.</p>
- * @public
- */
-export interface ModelBiasJobInput {
-  /**
-   * <p>Input object for the endpoint</p>
-   * @public
-   */
-  EndpointInput?: EndpointInput | undefined;
-
-  /**
-   * <p>Input object for the batch transform job.</p>
-   * @public
-   */
-  BatchTransformInput?: BatchTransformInput | undefined;
-
-  /**
-   * <p>Location of ground truth labels to use in model bias job.</p>
-   * @public
-   */
-  GroundTruthS3Input: MonitoringGroundTruthS3Input | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateModelBiasJobDefinitionRequest {
-  /**
-   * <p>The name of the bias job definition. The name must be unique within an Amazon Web Services Region in the Amazon Web Services account.</p>
-   * @public
-   */
-  JobDefinitionName: string | undefined;
-
-  /**
-   * <p>The baseline configuration for a model bias job.</p>
-   * @public
-   */
-  ModelBiasBaselineConfig?: ModelBiasBaselineConfig | undefined;
-
-  /**
-   * <p>Configures the model bias job to run a specified Docker container image.</p>
-   * @public
-   */
-  ModelBiasAppSpecification: ModelBiasAppSpecification | undefined;
-
-  /**
-   * <p>Inputs for the model bias job.</p>
-   * @public
-   */
-  ModelBiasJobInput: ModelBiasJobInput | undefined;
-
-  /**
-   * <p>The output configuration for monitoring jobs.</p>
-   * @public
-   */
-  ModelBiasJobOutputConfig: MonitoringOutputConfig | undefined;
-
-  /**
-   * <p>Identifies the resources to deploy for a monitoring job.</p>
-   * @public
-   */
-  JobResources: MonitoringResources | undefined;
-
-  /**
-   * <p>Networking options for a model bias job.</p>
-   * @public
-   */
-  NetworkConfig?: MonitoringNetworkConfig | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of an IAM role that Amazon SageMaker AI can assume to perform tasks on your behalf.</p>
-   * @public
-   */
-  RoleArn: string | undefined;
-
-  /**
-   * <p>A time limit for how long the monitoring job is allowed to run before stopping.</p>
-   * @public
-   */
-  StoppingCondition?: MonitoringStoppingCondition | undefined;
-
-  /**
-   * <p>(Optional) An array of key-value pairs. For more information, see <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html#allocation-whatURL"> Using Cost Allocation Tags</a> in the <i>Amazon Web Services Billing and Cost Management User Guide</i>.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateModelBiasJobDefinitionResponse {
-  /**
-   * <p>The Amazon Resource Name (ARN) of the model bias job.</p>
-   * @public
-   */
-  JobDefinitionArn: string | undefined;
-}
-
-/**
- * <p>Configure the security settings to protect model card data.</p>
- * @public
- */
-export interface ModelCardSecurityConfig {
-  /**
-   * <p>A Key Management Service <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id-key-id">key ID</a> to use for encrypting a model card.</p>
-   * @public
-   */
-  KmsKeyId?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateModelCardRequest {
-  /**
-   * <p>The unique name of the model card.</p>
-   * @public
-   */
-  ModelCardName: string | undefined;
-
-  /**
-   * <p>An optional Key Management Service key to encrypt, decrypt, and re-encrypt model card content for regulated workloads with highly sensitive data.</p>
-   * @public
-   */
-  SecurityConfig?: ModelCardSecurityConfig | undefined;
-
-  /**
-   * <p>The content of the model card. Content must be in <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html#model-cards-json-schema">model card JSON schema</a> and provided as a string.</p>
-   * @public
-   */
-  Content: string | undefined;
-
-  /**
-   * <p>The approval status of the model card within your organization. Different organizations might have different criteria for model card review and approval.</p> <ul> <li> <p> <code>Draft</code>: The model card is a work in progress.</p> </li> <li> <p> <code>PendingReview</code>: The model card is pending review.</p> </li> <li> <p> <code>Approved</code>: The model card is approved.</p> </li> <li> <p> <code>Archived</code>: The model card is archived. No more updates should be made to the model card, but it can still be exported.</p> </li> </ul>
-   * @public
-   */
-  ModelCardStatus: ModelCardStatus | undefined;
-
-  /**
-   * <p>Key-value pairs used to manage metadata for model cards.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateModelCardResponse {
-  /**
-   * <p>The Amazon Resource Name (ARN) of the successfully created model card.</p>
-   * @public
-   */
-  ModelCardArn: string | undefined;
-}
-
-/**
- * <p>Configure the export output details for an Amazon SageMaker Model Card.</p>
- * @public
- */
-export interface ModelCardExportOutputConfig {
-  /**
-   * <p>The Amazon S3 output path to export your model card PDF.</p>
-   * @public
-   */
-  S3OutputPath: string | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateModelCardExportJobRequest {
-  /**
-   * <p>The name or Amazon Resource Name (ARN) of the model card to export.</p>
-   * @public
-   */
-  ModelCardName: string | undefined;
-
-  /**
-   * <p>The version of the model card to export. If a version is not provided, then the latest version of the model card is exported.</p>
-   * @public
-   */
-  ModelCardVersion?: number | undefined;
-
-  /**
-   * <p>The name of the model card export job.</p>
-   * @public
-   */
-  ModelCardExportJobName: string | undefined;
-
-  /**
-   * <p>The model card output configuration that specifies the Amazon S3 path for exporting.</p>
-   * @public
-   */
-  OutputConfig: ModelCardExportOutputConfig | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateModelCardExportJobResponse {
-  /**
-   * <p>The Amazon Resource Name (ARN) of the model card export job.</p>
-   * @public
-   */
-  ModelCardExportJobArn: string | undefined;
 }

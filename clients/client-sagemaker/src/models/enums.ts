@@ -262,6 +262,19 @@ export type ClusterInstanceType = (typeof ClusterInstanceType)[keyof typeof Clus
  * @public
  * @enum
  */
+export const AccessControlStatus = {
+  DISABLED: "DISABLED",
+  ENABLED: "ENABLED",
+} as const;
+/**
+ * @public
+ */
+export type AccessControlStatus = (typeof AccessControlStatus)[keyof typeof AccessControlStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const AccountDefaultStatus = {
   DISABLED: "DISABLED",
   ENABLED: "ENABLED",
@@ -328,6 +341,26 @@ export const AssociationEdgeType = {
  * @public
  */
 export type AssociationEdgeType = (typeof AssociationEdgeType)[keyof typeof AssociationEdgeType];
+
+/**
+ * @public
+ * @enum
+ */
+export const LeaderboardCandidateProducer = {
+  /**
+   * <p>The result was produced by a source other than MLflow.</p>
+   */
+  EXTERNAL: "EXTERNAL",
+  /**
+   * <p>The result was produced by MLflow.</p>
+   */
+  MLFLOW: "MLFLOW",
+} as const;
+/**
+ * @public
+ */
+export type LeaderboardCandidateProducer =
+  (typeof LeaderboardCandidateProducer)[keyof typeof LeaderboardCandidateProducer];
 
 /**
  * @public
@@ -3799,6 +3832,7 @@ export const MlTools = {
   LAKERA_GUARD: "LakeraGuard",
   MODELS: "Models",
   MODEL_EVALUATION: "ModelEvaluation",
+  OPTIMIZER: "Optimizer",
   PERFORMANCE_EVALUATION: "PerformanceEvaluation",
   PIPELINES: "Pipelines",
   PROJECTS: "Projects",
@@ -4341,12 +4375,29 @@ export const JobCategory = {
   AGENT_RFT_EVALUATION: "AgentRFTEvaluation",
   DATA_QUALITY_EVALUATION: "DataQualityEvaluation",
   DATA_TRANSFORMATION: "DataTransformation",
+  GAP_ANALYSIS: "GapAnalysis",
+  GEN_AI_EVALUATION: "GenAIEvaluation",
   SYNTHETIC_DATA_GENERATION: "SyntheticDataGeneration",
 } as const;
 /**
  * @public
  */
 export type JobCategory = (typeof JobCategory)[keyof typeof JobCategory];
+
+/**
+ * @public
+ * @enum
+ */
+export const LeaderboardType = {
+  /**
+   * <p>A leaderboard that ranks your own models. Each candidate has a <code>CustomerModelConfig</code>.</p>
+   */
+  CUSTOMER_MODEL: "CUSTOMER_MODEL",
+} as const;
+/**
+ * @public
+ */
+export type LeaderboardType = (typeof LeaderboardType)[keyof typeof LeaderboardType];
 
 /**
  * @public
@@ -5978,6 +6029,25 @@ export type ProjectStatus = (typeof ProjectStatus)[keyof typeof ProjectStatus];
  * @public
  * @enum
  */
+export const ProjectType = {
+  /**
+   * <p>A project that provisions resources from an Amazon Web Services Service Catalog product or from template providers.</p>
+   */
+  CLASSIC: "CLASSIC",
+  /**
+   * <p>A project that SageMaker sets up with an Amazon Web Services CodeCommit repository and a leaderboard.</p>
+   */
+  STANDARD: "STANDARD",
+} as const;
+/**
+ * @public
+ */
+export type ProjectType = (typeof ProjectType)[keyof typeof ProjectType];
+
+/**
+ * @public
+ * @enum
+ */
 export const ReservedCapacityInstanceType = {
   ML_P4DE_24XLARGE: "ml.p4de.24xlarge",
   ML_P4D_24XLARGE: "ml.p4d.24xlarge",
@@ -6339,6 +6409,125 @@ export type ForEachStatus = (typeof ForEachStatus)[keyof typeof ForEachStatus];
  * @public
  * @enum
  */
+export const ModelMonitorConfigStatus = {
+  /**
+   * <p>The configuration is enabled and runs on its schedule.</p>
+   */
+  ACTIVE: "Active",
+  /**
+   * <p>The configuration is being created.</p>
+   */
+  CREATING: "Creating",
+  /**
+   * <p>The configuration couldn't be deleted. For details, see <code>StatusReason</code>.</p>
+   */
+  DELETE_FAILED: "DeleteFailed",
+  /**
+   * <p>The configuration is being deleted.</p>
+   */
+  DELETING: "Deleting",
+  /**
+   * <p>The configuration failed. For details, see <code>StatusReason</code>.</p>
+   */
+  FAILED: "Failed",
+  /**
+   * <p>The configuration is paused. Its schedule is kept, but the configuration doesn't run.</p>
+   */
+  INACTIVE: "Inactive",
+  /**
+   * <p>The configuration is being updated.</p>
+   */
+  UPDATING: "Updating",
+} as const;
+/**
+ * @public
+ */
+export type ModelMonitorConfigStatus = (typeof ModelMonitorConfigStatus)[keyof typeof ModelMonitorConfigStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const ModelMonitorExecutionReasonCode = {
+  /**
+   * <p>Every sampled trace reached a scorer, but every scorer abstained, so there's no gradeable score.</p>
+   */
+  ALL_UNEVALUABLE: "AllUnevaluable",
+  /**
+   * <p>Most of the records in the window couldn't be parsed, so too few usable spans remained to score.</p>
+   */
+  MOSTLY_UNPARSABLE: "MostlyUnparsable",
+  /**
+   * <p>No traces were found in the window.</p>
+   */
+  NO_TRAFFIC: "NoTraffic",
+  /**
+   * <p>The records were parsed, but they produced no usable span content for the window.</p>
+   */
+  NO_USABLE_SPANS: "NoUsableSpans",
+  /**
+   * <p>Complete traces were available, but sampling excluded all of them for the window.</p>
+   */
+  SAMPLING_EXCLUDED_ALL: "SamplingExcludedAll",
+  /**
+   * <p>Spans were received, but none had a trace ID, so none could be grouped into a trace.</p>
+   */
+  SPANS_MISSING_TRACE_ID: "SpansMissingTraceId",
+  /**
+   * <p>Traces were assembled, but none had a captured response, so none could be sampled.</p>
+   */
+  TRACES_INCOMPLETE: "TracesIncomplete",
+  /**
+   * <p>None of the records in the window could be parsed in the configured trace format.</p>
+   */
+  TRACE_FORMAT_NOT_SUPPORTED: "TraceFormatNotSupported",
+} as const;
+/**
+ * @public
+ */
+export type ModelMonitorExecutionReasonCode =
+  (typeof ModelMonitorExecutionReasonCode)[keyof typeof ModelMonitorExecutionReasonCode];
+
+/**
+ * @public
+ * @enum
+ */
+export const ModelMonitorExecutionStatus = {
+  /**
+   * <p>The execution completed.</p>
+   */
+  COMPLETED: "Completed",
+  /**
+   * <p>The execution failed.</p>
+   */
+  FAILED: "Failed",
+  /**
+   * <p>The execution is in progress.</p>
+   */
+  IN_PROGRESS: "InProgress",
+  /**
+   * <p>The execution is pending.</p>
+   */
+  PENDING: "Pending",
+  /**
+   * <p>The execution stopped.</p>
+   */
+  STOPPED: "Stopped",
+  /**
+   * <p>The execution is stopping.</p>
+   */
+  STOPPING: "Stopping",
+} as const;
+/**
+ * @public
+ */
+export type ModelMonitorExecutionStatus =
+  (typeof ModelMonitorExecutionStatus)[keyof typeof ModelMonitorExecutionStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const SagemakerServicecatalogStatus = {
   DISABLED: "Disabled",
   ENABLED: "Enabled",
@@ -6553,6 +6742,44 @@ export const RecommendationStepType = {
  * @public
  */
 export type RecommendationStepType = (typeof RecommendationStepType)[keyof typeof RecommendationStepType];
+
+/**
+ * @public
+ * @enum
+ */
+export const LeaderboardSortBy = {
+  /**
+   * <p>Sort by when the candidate was added to the leaderboard.</p>
+   */
+  CREATION_TIME: "CREATION_TIME",
+  /**
+   * <p>Sort by the value of the metric in <code>SortMetric</code> from each candidate's most recent evaluation run.</p>
+   */
+  METRIC: "METRIC",
+} as const;
+/**
+ * @public
+ */
+export type LeaderboardSortBy = (typeof LeaderboardSortBy)[keyof typeof LeaderboardSortBy];
+
+/**
+ * @public
+ * @enum
+ */
+export const LeaderboardSortOrder = {
+  /**
+   * <p>Ascending order.</p>
+   */
+  ASCENDING: "ASCENDING",
+  /**
+   * <p>Descending order.</p>
+   */
+  DESCENDING: "DESCENDING",
+} as const;
+/**
+ * @public
+ */
+export type LeaderboardSortOrder = (typeof LeaderboardSortOrder)[keyof typeof LeaderboardSortOrder];
 
 /**
  * @public
@@ -6987,6 +7214,25 @@ export const ModelMetadataFilterType = {
  * @public
  */
 export type ModelMetadataFilterType = (typeof ModelMetadataFilterType)[keyof typeof ModelMetadataFilterType];
+
+/**
+ * @public
+ * @enum
+ */
+export const ModelMonitorTargetType = {
+  /**
+   * <p>An Amazon Bedrock model.</p>
+   */
+  BEDROCK_MODEL: "BedrockModel",
+  /**
+   * <p>A SageMaker AI endpoint.</p>
+   */
+  SAGEMAKER_ENDPOINT: "SageMakerEndpoint",
+} as const;
+/**
+ * @public
+ */
+export type ModelMonitorTargetType = (typeof ModelMonitorTargetType)[keyof typeof ModelMonitorTargetType];
 
 /**
  * @public

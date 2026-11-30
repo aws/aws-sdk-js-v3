@@ -32,17 +32,26 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
     {
       "Arn": "__Arn__",
       "Type": "__Type__",
-      "LineageType": "__LineageType__"
+      "LineageType": "__LineageType__",
+      "Source": {
+        "SourceUri": "__SourceUri__"
+      }
     },
     {
       "Arn": "__Arn__",
       "Type": "__Type__",
-      "LineageType": "__LineageType__"
+      "LineageType": "__LineageType__",
+      "Source": {
+        "SourceUri": "__SourceUri__"
+      }
     },
     {
       "Arn": "__Arn__",
       "Type": "__Type__",
-      "LineageType": "__LineageType__"
+      "LineageType": "__LineageType__",
+      "Source": {
+        "SourceUri": "__SourceUri__"
+      }
     }
   ],
   "Edges": [
@@ -72,17 +81,26 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
     {
       Arn: "__Arn__",
       Type: "__Type__",
-      LineageType: "__LineageType__"
+      LineageType: "__LineageType__",
+      Source: {
+        SourceUri: "__SourceUri__"
+      }
     },
     {
       Arn: "__Arn__",
       Type: "__Type__",
-      LineageType: "__LineageType__"
+      LineageType: "__LineageType__",
+      Source: {
+        SourceUri: "__SourceUri__"
+      }
     },
     {
       Arn: "__Arn__",
       Type: "__Type__",
-      LineageType: "__LineageType__"
+      LineageType: "__LineageType__",
+      Source: {
+        SourceUri: "__SourceUri__"
+      }
     }
   ],
   Edges: [
