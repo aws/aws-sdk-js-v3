@@ -1,9 +1,40 @@
 // @ts-check
 // NPM requests are retried.
 
+import { randomUUID } from "node:crypto";
+
 import { BACKOFF_SECONDS, REGISTRY_REQUEST_TIMEOUT_SECONDS } from "./tuning.mjs";
 
-const REGISTRY = "https://registry.npmjs.org";
+const DEFAULT_REGISTRY = "https://registry.npmjs.org";
+
+/**
+ * NPM_REGISTRY points a dry run at a registry that accepts its publishes.
+ *
+ * @param {Record<string, string | undefined>} [env]
+ * @returns {string} without a trailing slash.
+ */
+export const getRegistry = (env = process.env) => (env.NPM_REGISTRY || DEFAULT_REGISTRY).replace(/\/+$/, "");
+
+/**
+ * Registers a throwaway user, which the registry of a dry run accepts without credentials.
+ *
+ * @param {string} registry
+ * @returns {Promise<string>} the auth token.
+ */
+export const createRegistryToken = async (registry) => {
+  const name = "dry-run";
+  const response = await fetch(`${registry}/-/user/org.couchdb.user:${name}`, {
+    method: "PUT",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ name, password: randomUUID(), email: "dry-run@localhost", type: "user" }),
+    signal: AbortSignal.timeout(REGISTRY_REQUEST_TIMEOUT_SECONDS * 1000),
+  });
+  const body = /** @type {{ token?: string }} */ (await response.json().catch(() => ({})));
+  if (!response.ok || !body.token) {
+    throw new Error(`Could not get a token from ${registry}: status ${response.status}`);
+  }
+  return body.token;
+};
 
 /**
  * @param {number} ms
@@ -87,7 +118,7 @@ const getUrlStatus = async (url) => {
  * @param {{ name: string, version: string }} pkg
  * @returns {Promise<{ status: number, retryAfterSeconds: number | undefined }>}
  */
-const getStatus = ({ name, version }) => getUrlStatus(`${REGISTRY}/${name.replace("/", "%2f")}/${version}`);
+const getStatus = ({ name, version }) => getUrlStatus(`${getRegistry()}/${name.replace("/", "%2f")}/${version}`);
 
 /**
  * @param {number} status
@@ -123,7 +154,7 @@ export const isPublished = (pkg) =>
  */
 export const packageExists = ({ name }) =>
   retryWithBackoff(`NPM check for package ${name}`, async () => {
-    const { status, retryAfterSeconds } = await getUrlStatus(`${REGISTRY}/${encodeURIComponent(name)}/latest`);
+    const { status, retryAfterSeconds } = await getUrlStatus(`${getRegistry()}/${encodeURIComponent(name)}/latest`);
     if (is2xx(status)) {
       return { ok: true, value: true };
     }

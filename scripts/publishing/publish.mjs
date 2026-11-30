@@ -1,9 +1,11 @@
 // @ts-check
 // Publishes non-private workspace packages whose package.json version is not on NPM.
-// Dry run unless --confirm is passed.
+// Dry run unless --confirm is passed. A dry run with NPM_REGISTRY set publishes to that registry instead.
 
 import { execFile, execFileSync } from "node:child_process";
-import { relative } from "node:path";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, relative } from "node:path";
 import { promisify } from "node:util";
 
 import {
@@ -15,7 +17,7 @@ import {
 } from "./plan.mjs";
 import { isTransientPublishFailure, PermanentPublishError } from "./classify.mjs";
 import { checkReleaseCommit, checkTrustedPublishing, getNpmVersion, readGitCommits } from "./preflight.mjs";
-import { confirmPublished, isPublished, retryWithBackoff } from "./registry.mjs";
+import { confirmPublished, createRegistryToken, getRegistry, isPublished, retryWithBackoff } from "./registry.mjs";
 import {
   AVAILABILITY_DEADLINE_MINUTES,
   NPM_PUBLISH_TIMEOUT_MINUTES,
@@ -33,6 +35,15 @@ const availabilityDeadline = startedAt + AVAILABILITY_DEADLINE_MINUTES * 60 * 10
 const execFileAsync = promisify(execFile);
 const rootDir = new URL("../..", import.meta.url).pathname;
 const confirm = process.argv.includes("--confirm");
+const rehearsal = !confirm && Boolean(process.env.NPM_REGISTRY);
+const publishing = confirm || rehearsal;
+
+/**
+ * Points npm at the registry of a rehearsal.
+ *
+ * @type {Record<string, string>}
+ */
+let publishEnv = {};
 
 /**
  * @param {string} command
@@ -57,6 +68,7 @@ const publish = (pkg) => {
       try {
         const { stdout, stderr } = await execFileAsync("npm", ["publish", "--access", "public", "--ignore-scripts"], {
           cwd: pkg.dir,
+          env: { ...process.env, ...publishEnv },
           maxBuffer: 64 * 1024 * 1024,
           timeout: Math.max(1000, Math.min(NPM_PUBLISH_TIMEOUT_MINUTES * 60 * 1000, publishDeadline - Date.now())),
         });
@@ -109,6 +121,7 @@ const publicPackages = getPublicPackages();
 const preflight = checkTrustedPublishing({
   packages: publicPackages,
   env: process.env,
+  confirm,
   nodeVersion: process.versions.node,
   getNpmVersion,
 });
@@ -149,18 +162,18 @@ if (missingPackages.length > 0) {
       : "");
   failures.push(message);
   console.warn(
-    `${confirm ? "The rest will be published, and the run will fail at the end." : "The rest would be published."}\n${message}`
+    `${publishing ? "The rest will be published, and the run will fail at the end." : "The rest would be published."}\n${message}`
   );
 }
 
 /**
  * Ends the run, failing it if anything was skipped or did not become available.
- * A dry run reports the same problems without failing, because a failed dry run beside the real publisher aborts it.
+ * A dry run without a registry reports the same problems without failing.
  */
 const finish = () => {
   if (failures.length > 0) {
     console.error(failures.join("\n\n"));
-    process.exit(confirm ? 1 : 0);
+    process.exit(publishing ? 1 : 0);
   }
   process.exit(0);
 };
@@ -173,7 +186,7 @@ if (count === 0) {
   finish();
 }
 
-console.log(`${confirm ? "Publishing" : "Dry run, would publish"} ${count} package(s) in ${tiers.length} tier(s):`);
+console.log(`${publishing ? "Publishing" : "Dry run, would publish"} ${count} package(s) in ${tiers.length} tier(s):`);
 tiers.forEach((tier, i) => {
   console.log(`Tier ${i + 1} (${tier.length}):`);
   for (const { name, version, dir } of tier) {
@@ -181,9 +194,22 @@ tiers.forEach((tier, i) => {
   }
 });
 
-if (!confirm) {
+if (!publishing) {
   console.log("Dry run only. Pass CONFIRM=1 to build, run static analysis and publish.");
   finish();
+}
+
+if (rehearsal) {
+  const registry = getRegistry();
+  console.log(`Dry run against ${registry}. Nothing is published to NPM.`);
+  const npmrc = join(mkdtempSync(join(tmpdir(), "publish-")), ".npmrc");
+  writeFileSync(
+    npmrc,
+    `registry=${registry}/\n//${new URL(registry).host}/:_authToken=${await createRegistryToken(registry)}\n`,
+    { mode: 0o600 }
+  );
+  // Provenance and trusted publishing apply to NPM only.
+  publishEnv = { NPM_CONFIG_USERCONFIG: npmrc, NPM_CONFIG_REGISTRY: registry, NPM_CONFIG_PROVENANCE: "false" };
 }
 
 // Cache reads would let a stale artifact ship under a new version number.

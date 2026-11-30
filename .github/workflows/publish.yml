@@ -47,8 +47,17 @@ jobs:
       - name: Install dependencies
         run: yarn install --frozen-lockfile
 
+      - name: Start the dry run registry
+        if: ${{ !inputs.confirm }}
+        run: |
+          docker run --detach --name registry --publish 127.0.0.1:4873:4873 \
+            --volume "$GITHUB_WORKSPACE/scripts/publishing/verdaccio.yaml:/verdaccio/conf/config.yaml:ro" \
+            verdaccio/verdaccio:6.11.3@sha256:8c9cd40d28ef134140f4f6c4cef2032ac58bd554cce56757048f81b72717c09c
+          curl --fail --silent --retry 30 --retry-all-errors --retry-delay 1 http://127.0.0.1:4873/-/ping
+
       - name: Publish
         env:
           CONFIRM: ${{ inputs.confirm && '1' || '' }}
+          NPM_REGISTRY: ${{ !inputs.confirm && 'http://127.0.0.1:4873' || '' }}
           AWS_SDK_RELEASE_COMMIT: ${{ inputs.release_commit }}
         run: make publish

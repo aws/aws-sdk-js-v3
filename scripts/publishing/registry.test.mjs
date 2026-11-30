@@ -2,7 +2,14 @@
 import assert from "node:assert/strict";
 import { afterEach, describe, it, mock } from "node:test";
 
-import { isPublished, NonRetryableError, retryWithBackoff } from "./registry.mjs";
+import {
+  createRegistryToken,
+  getRegistry,
+  isPublished,
+  NonRetryableError,
+  packageExists,
+  retryWithBackoff,
+} from "./registry.mjs";
 
 const pkg = { name: "@aws-sdk/core", version: "1.0.0" };
 
@@ -40,6 +47,49 @@ describe("registry requests", () => {
 
     assert.equal(await result, false);
     assert.equal(calls, 2);
+  });
+});
+
+describe("registry selection", () => {
+  afterEach(() => {
+    mock.restoreAll();
+    delete process.env.NPM_REGISTRY;
+  });
+
+  it("defaults to NPM", () => {
+    assert.equal(getRegistry({}), "https://registry.npmjs.org");
+  });
+
+  it("uses NPM_REGISTRY without a trailing slash", () => {
+    assert.equal(getRegistry({ NPM_REGISTRY: "http://127.0.0.1:4873/" }), "http://127.0.0.1:4873");
+  });
+
+  it("sends version and package checks to the selected registry", async () => {
+    process.env.NPM_REGISTRY = "http://127.0.0.1:4873";
+    /** @type {string[]} */
+    const urls = [];
+    mock.method(globalThis, "fetch", async (/** @type {string} */ url) => {
+      urls.push(url);
+      return new Response(null, { status: 200 });
+    });
+
+    await isPublished(pkg);
+    await packageExists(pkg);
+
+    assert.deepEqual(urls, [
+      "http://127.0.0.1:4873/@aws-sdk%2fcore/1.0.0",
+      "http://127.0.0.1:4873/%40aws-sdk%2Fcore/latest",
+    ]);
+  });
+
+  it("returns the token the registry issues", async () => {
+    mock.method(globalThis, "fetch", async () => Response.json({ token: "abc" }, { status: 201 }));
+    assert.equal(await createRegistryToken("http://127.0.0.1:4873"), "abc");
+  });
+
+  it("fails when the registry issues no token", async () => {
+    mock.method(globalThis, "fetch", async () => new Response("no", { status: 409 }));
+    await assert.rejects(createRegistryToken("http://127.0.0.1:4873"), /status 409/);
   });
 });
 

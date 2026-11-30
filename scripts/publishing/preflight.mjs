@@ -99,18 +99,24 @@ export const checkReleaseCommit = ({ env, confirm, readCommits }) => {
 
 /**
  * Environment checks apply only inside GitHub Actions, so a local dry run is not blocked by a developer's Node version.
+ * A dry run skips the repository check only, so that it can run in a mirror of the repository.
  *
  * @param {{
  *   packages: PackageRepository[],
  *   env: Record<string, string | undefined>,
+ *   confirm: boolean,
  *   nodeVersion: string,
  *   getNpmVersion: () => string,
  * }} input
  * @returns {PreflightResult}
  */
-export const checkTrustedPublishing = ({ packages, env, nodeVersion, getNpmVersion: readNpmVersion }) => {
+export const checkTrustedPublishing = ({ packages, env, confirm, nodeVersion, getNpmVersion: readNpmVersion }) => {
   const errors = [];
   const warnings = [];
+
+  if (confirm && env.NPM_REGISTRY) {
+    errors.push(`A real publish must use the default registry, but NPM_REGISTRY is set to ${env.NPM_REGISTRY}`);
+  }
 
   for (const { name, repositoryUrl } of packages) {
     if (normalizeRepositoryUrl(repositoryUrl) !== `github.com/${EXPECTED_REPOSITORY}`) {
@@ -135,7 +141,7 @@ export const checkTrustedPublishing = ({ packages, env, nodeVersion, getNpmVersi
   if (env.RUNNER_ENVIRONMENT !== "github-hosted") {
     errors.push(`Runner environment is "${env.RUNNER_ENVIRONMENT}". Trusted publishing needs a GitHub-hosted runner`);
   }
-  if (env.GITHUB_REPOSITORY !== EXPECTED_REPOSITORY) {
+  if (confirm && env.GITHUB_REPOSITORY !== EXPECTED_REPOSITORY) {
     errors.push(`Repository is "${env.GITHUB_REPOSITORY}", not ${EXPECTED_REPOSITORY}`);
   }
   const workflowFile = env.GITHUB_WORKFLOW_REF?.split("@")[0].split("/").pop();

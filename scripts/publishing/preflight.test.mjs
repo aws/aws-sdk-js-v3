@@ -26,6 +26,7 @@ const check = (overrides = {}) =>
   checkTrustedPublishing({
     packages: [goodPackage],
     env: actionsEnv,
+    confirm: true,
     nodeVersion: "24.1.0",
     getNpmVersion: () => "11.6.0",
     ...overrides,
@@ -129,6 +130,36 @@ describe("checkTrustedPublishing", () => {
   it("reports a different repository", () => {
     const { errors } = check({ env: { ...actionsEnv, GITHUB_REPOSITORY: "someone/fork" } });
     assert.equal(errors.length, 1);
+  });
+
+  it("accepts a different repository in a dry run", () => {
+    const { errors } = check({ confirm: false, env: { ...actionsEnv, GITHUB_REPOSITORY: "someone/fork" } });
+    assert.deepEqual(errors, []);
+  });
+
+  it("keeps the other checks in a dry run in a different repository", () => {
+    const { errors } = check({
+      confirm: false,
+      nodeVersion: "20.0.0",
+      packages: [{ ...goodPackage, repositoryUrl: "https://github.com/someone/fork.git" }],
+      env: {
+        ...actionsEnv,
+        GITHUB_REPOSITORY: "someone/fork",
+        GITHUB_WORKFLOW_REF: "someone/fork/.github/workflows/other.yml@refs/heads/main",
+      },
+    });
+    assert.equal(errors.length, 3);
+  });
+
+  it("rejects a registry override in a real publish", () => {
+    const { errors } = check({ env: { ...actionsEnv, NPM_REGISTRY: "http://127.0.0.1:4873" } });
+    assert.equal(errors.length, 1);
+    assert.match(errors[0], /NPM_REGISTRY/);
+  });
+
+  it("accepts a registry override in a dry run", () => {
+    const { errors } = check({ confirm: false, env: { ...actionsEnv, NPM_REGISTRY: "http://127.0.0.1:4873" } });
+    assert.deepEqual(errors, []);
   });
 
   it("warns, without failing, on workflow_dispatch", () => {
