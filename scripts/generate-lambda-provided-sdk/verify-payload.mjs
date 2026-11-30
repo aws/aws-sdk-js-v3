@@ -12,6 +12,7 @@ import { createRequire, isBuiltin } from "node:module";
 import { homedir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import semver from "semver";
 
 // Local copy: the assembler imports this module, and the echo is part of the run output.
 const execFileSync = (cmd, args, opts) => {
@@ -112,8 +113,15 @@ const treePackages = (nodeModulesDir) => {
   return packages;
 };
 
+// Inherent in the published packages: middleware-sdk-eventbridge@3.193.0 pins
+// protocol-http at exactly 3.193.0 and resolves to 3.374.0. Both are frozen, so no
+// lockfile change can satisfy it. Keyed per edge, so other violations from the same
+// package still fail.
+const RANGE_EXEMPT_EDGES = new Set(["@aws-sdk/middleware-sdk-eventbridge -> @aws-sdk/protocol-http"]);
+
 /**
- * Assert every `dependencies` entry in the tree resolves inside the tree.
+ * Assert every `dependencies` entry in the tree resolves inside the tree, to a copy whose
+ * version satisfies the dependent's declared range.
  *
  * Resolution stops at `outDir`: payloads are usually assembled inside this repo, and an
  * unbounded upward walk would find the repo's own node_modules and pass a broken tree.
@@ -124,31 +132,45 @@ export const verifyTreeComplete = ({ outDir }) => {
   const nodeModulesDir = join(outDir, "node_modules");
   const packages = treePackages(nodeModulesDir);
 
-  /** Node's upward node_modules search, stopped at the payload root. */
+  const readManifest = (dir) => {
+    try {
+      return JSON.parse(readFileSync(join(dir, "package.json"), "utf-8"));
+    } catch {
+      return null;
+    }
+  };
+
+  /**
+   * Node's upward node_modules search, stopped at the payload root. Returns the directory
+   * of the copy that wins, so the caller can check its version, or null.
+   */
   const resolves = (fromDir, name) => {
     let dir = fromDir;
     for (;;) {
-      if (existsSync(join(dir, "node_modules", name, "package.json"))) {
-        return true;
+      const candidate = join(dir, "node_modules", name);
+      if (existsSync(join(candidate, "package.json"))) {
+        return candidate;
       }
       if (dir === outDir) {
-        return false;
+        return null;
       }
       const parent = dirname(dir);
       if (parent === dir || !dir.startsWith(outDir)) {
-        return false;
+        return null;
       }
       dir = parent;
     }
   };
 
   const missing = [];
+  const outOfRange = [];
   let edges = 0;
+  let satisfied = 0;
+  let skipped = 0;
+  let exempt = 0;
   for (const pkgDir of packages) {
-    let manifest;
-    try {
-      manifest = JSON.parse(readFileSync(join(pkgDir, "package.json"), "utf-8"));
-    } catch {
+    const manifest = readManifest(pkgDir);
+    if (manifest === null) {
       continue;
     }
     for (const [dep, range] of Object.entries(manifest.dependencies ?? {})) {
@@ -157,12 +179,34 @@ export const verifyTreeComplete = ({ outDir }) => {
         continue;
       }
       edges += 1;
-      if (!resolves(pkgDir, dep)) {
+      const depDir = resolves(pkgDir, dep);
+      if (depDir === null) {
         missing.push(
           `${manifest.name}@${manifest.version} requires ${dep} (${range}), absent from the tree\n` +
             `      at ${relative(nodeModulesDir, pkgDir)}`
         );
+        continue;
       }
+      const found = readManifest(depDir)?.version;
+      // A tag like `latest` is not a range, and a copy with no usable version is nothing
+      // to compare against. Counted so the tally is never silently zero.
+      if (typeof range !== "string" || !semver.validRange(range) || !semver.valid(found)) {
+        skipped += 1;
+        continue;
+      }
+      if (RANGE_EXEMPT_EDGES.has(`${manifest.name} -> ${dep}`)) {
+        exempt += 1;
+        continue;
+      }
+      // includePrerelease: a prerelease version is still in range for these dependents.
+      if (!semver.satisfies(found, range, { includePrerelease: true })) {
+        outOfRange.push(
+          `${manifest.name}@${manifest.version} requires ${dep} (${range}), tree has ${found}\n` +
+            `      at ${relative(nodeModulesDir, pkgDir)}, resolved from ${relative(nodeModulesDir, depDir)}`
+        );
+        continue;
+      }
+      satisfied += 1;
     }
   }
 
@@ -178,7 +222,28 @@ export const verifyTreeComplete = ({ outDir }) => {
     );
   }
 
-  console.log(gateLine("tree self-contained", edges, `edges across ${packages.length} packages`));
+  if (outOfRange.length) {
+    throw new Error(
+      `the assembled tree resolves ${outOfRange.length} dependency ` +
+        `${outOfRange.length === 1 ? "edge" : "edges"} to a version its declared range ` +
+        `excludes:\n  ` +
+        outOfRange.join("\n  ") +
+        `\n\n  The package named on the left loads, but against a version it does not claim to ` +
+        `support,\n  which breaks at call time rather than at require time. Most likely cause: ` +
+        `yarn gave the\n  dependent its own nested copy at a different version, and step 3 ` +
+        `copies each package name\n  only once from the hoisted root, so the dependent now ` +
+        `resolves the hoisted copy instead.`
+    );
+  }
+
+  console.log(
+    gateLine(
+      "tree self-contained",
+      edges,
+      `edges across ${packages.length} packages, ${satisfied.toLocaleString("en-US")} ranges ` +
+        `satisfied (skipped ${skipped} non-range specifiers, ${exempt} exempt)`
+    )
+  );
 };
 
 // A CJS `require()` matches only these. An entry offering only `import`/`types`/`module`/
