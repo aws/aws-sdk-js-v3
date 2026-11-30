@@ -29,6 +29,46 @@ export type AIAgentAssociationConfigurationType =
  * @public
  * @enum
  */
+export const DataRequestType = {
+  CASES: "CASES",
+  CUSTOMER_PROFILE: "CUSTOMER_PROFILE",
+  EMAIL: "EMAIL",
+  TASK: "TASK",
+} as const;
+/**
+ * @public
+ */
+export type DataRequestType = (typeof DataRequestType)[keyof typeof DataRequestType];
+
+/**
+ * @public
+ * @enum
+ */
+export const ContextFulfillmentTiming = {
+  BEFORE_EACH_TURN: "BEFORE_EACH_TURN",
+  SESSION_INITIALIZATION: "SESSION_INITIALIZATION",
+} as const;
+/**
+ * @public
+ */
+export type ContextFulfillmentTiming = (typeof ContextFulfillmentTiming)[keyof typeof ContextFulfillmentTiming];
+
+/**
+ * @public
+ * @enum
+ */
+export const DestinationType = {
+  CONTEXT_DATA: "CONTEXT_DATA",
+} as const;
+/**
+ * @public
+ */
+export type DestinationType = (typeof DestinationType)[keyof typeof DestinationType];
+
+/**
+ * @public
+ * @enum
+ */
 export const ToolOverrideInputValueType = {
   JSON_STRING: "JSON_STRING",
   NUMBER: "NUMBER",

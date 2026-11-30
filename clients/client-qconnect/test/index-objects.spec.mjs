@@ -74,6 +74,11 @@ import {
   ContentReference$,
   ContentStatus,
   ContentSummary$,
+  ContextConfiguration$,
+  ContextConfigurationEntry$,
+  ContextDataDestinationConfiguration$,
+  ContextFulfillmentConfiguration$,
+  ContextFulfillmentTiming,
   ConversationContext$,
   ConversationState$,
   ConversationStatus,
@@ -144,8 +149,11 @@ import {
   CreateSessionResponse$,
   CrossRegionStatus,
   CustomerProfileAttributes$,
+  DataConfiguration$,
   DataDetails$,
   DataReference$,
+  DataRequestFulfillmentConfiguration$,
+  DataRequestType,
   DataSummary$,
   DeactivateMessageTemplate$,
   DeactivateMessageTemplateCommand,
@@ -214,6 +222,9 @@ import {
   DeleteQuickResponseResponse$,
   DependencyFailedException,
   DependencyFailedException$,
+  DestinationConfiguration$,
+  DestinationType,
+  DestinationTypeConfiguration$,
   Document$,
   DocumentText$,
   EmailGenerativeAnswerAIAgentConfiguration$,
@@ -981,6 +992,10 @@ assert(typeof ContentDataDetails$ === "object");
 assert(typeof ContentFeedbackData$ === "object");
 assert(typeof ContentReference$ === "object");
 assert(typeof ContentSummary$ === "object");
+assert(typeof ContextConfiguration$ === "object");
+assert(typeof ContextConfigurationEntry$ === "object");
+assert(typeof ContextDataDestinationConfiguration$ === "object");
+assert(typeof ContextFulfillmentConfiguration$ === "object");
 assert(typeof ConversationContext$ === "object");
 assert(typeof ConversationState$ === "object");
 assert(typeof CreateAIAgentRequest$ === "object");
@@ -1016,8 +1031,10 @@ assert(typeof CreateQuickResponseResponse$ === "object");
 assert(typeof CreateSessionRequest$ === "object");
 assert(typeof CreateSessionResponse$ === "object");
 assert(typeof CustomerProfileAttributes$ === "object");
+assert(typeof DataConfiguration$ === "object");
 assert(typeof DataDetails$ === "object");
 assert(typeof DataReference$ === "object");
+assert(typeof DataRequestFulfillmentConfiguration$ === "object");
 assert(typeof DataSummary$ === "object");
 assert(typeof DeactivateMessageTemplateRequest$ === "object");
 assert(typeof DeactivateMessageTemplateResponse$ === "object");
@@ -1052,6 +1069,8 @@ assert(typeof DeleteMessageTemplateRequest$ === "object");
 assert(typeof DeleteMessageTemplateResponse$ === "object");
 assert(typeof DeleteQuickResponseRequest$ === "object");
 assert(typeof DeleteQuickResponseResponse$ === "object");
+assert(typeof DestinationConfiguration$ === "object");
+assert(typeof DestinationTypeConfiguration$ === "object");
 assert(typeof Document$ === "object");
 assert(typeof DocumentText$ === "object");
 assert(typeof EmailGenerativeAnswerAIAgentConfiguration$ === "object");
@@ -1353,9 +1372,12 @@ assert(typeof ChunkingStrategy === "object");
 assert(typeof ContentAssociationType === "object");
 assert(typeof ContentDisposition === "object");
 assert(typeof ContentStatus === "object");
+assert(typeof ContextFulfillmentTiming === "object");
 assert(typeof ConversationStatus === "object");
 assert(typeof ConversationStatusReason === "object");
 assert(typeof CrossRegionStatus === "object");
+assert(typeof DataRequestType === "object");
+assert(typeof DestinationType === "object");
 assert(typeof ExternalSource === "object");
 assert(typeof FilterField === "object");
 assert(typeof FilterOperator === "object");
