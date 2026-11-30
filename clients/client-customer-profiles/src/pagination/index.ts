@@ -5,6 +5,7 @@ export * from "./ListDomainLayoutsPaginator";
 export * from "./ListDomainObjectTypesPaginator";
 export * from "./ListEventStreamsPaginator";
 export * from "./ListEventTriggersPaginator";
+export * from "./ListIntentTypesPaginator";
 export * from "./ListObjectTypeAttributesPaginator";
 export * from "./ListRecommenderFiltersPaginator";
 export * from "./ListRecommenderRecipesPaginator";

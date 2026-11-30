@@ -23,6 +23,11 @@ import {
   BatchGetCalculatedAttributeForProfileCommand,
 } from "./commands/BatchGetCalculatedAttributeForProfileCommand";
 import {
+  type BatchGetIntentForProfileCommandInput,
+  type BatchGetIntentForProfileCommandOutput,
+  BatchGetIntentForProfileCommand,
+} from "./commands/BatchGetIntentForProfileCommand";
+import {
   type BatchGetProfileCommandInput,
   type BatchGetProfileCommandOutput,
   BatchGetProfileCommand,
@@ -138,6 +143,11 @@ import {
   DeleteIntegrationCommand,
 } from "./commands/DeleteIntegrationCommand";
 import {
+  type DeleteIntentDefinitionCommandInput,
+  type DeleteIntentDefinitionCommandOutput,
+  DeleteIntentDefinitionCommand,
+} from "./commands/DeleteIntentDefinitionCommand";
+import {
   type DeleteProfileCommandInput,
   type DeleteProfileCommandOutput,
   DeleteProfileCommand,
@@ -243,6 +253,11 @@ import {
   type GetIntegrationCommandOutput,
   GetIntegrationCommand,
 } from "./commands/GetIntegrationCommand";
+import {
+  type GetIntentDefinitionCommandInput,
+  type GetIntentDefinitionCommandOutput,
+  GetIntentDefinitionCommand,
+} from "./commands/GetIntentDefinitionCommand";
 import {
   type GetMatchesCommandInput,
   type GetMatchesCommandOutput,
@@ -394,6 +409,11 @@ import {
   ListIntegrationsCommand,
 } from "./commands/ListIntegrationsCommand";
 import {
+  type ListIntentTypesCommandInput,
+  type ListIntentTypesCommandOutput,
+  ListIntentTypesCommand,
+} from "./commands/ListIntentTypesCommand";
+import {
   type ListObjectTypeAttributesCommandInput,
   type ListObjectTypeAttributesCommandOutput,
   ListObjectTypeAttributesCommand,
@@ -494,6 +514,11 @@ import {
   PutIntegrationCommand,
 } from "./commands/PutIntegrationCommand";
 import {
+  type PutIntentDefinitionCommandInput,
+  type PutIntentDefinitionCommandOutput,
+  PutIntentDefinitionCommand,
+} from "./commands/PutIntentDefinitionCommand";
+import {
   type PutProfileObjectCommandInput,
   type PutProfileObjectCommandOutput,
   PutProfileObjectCommand,
@@ -584,6 +609,7 @@ import { paginateListDomainLayouts } from "./pagination/ListDomainLayoutsPaginat
 import { paginateListDomainObjectTypes } from "./pagination/ListDomainObjectTypesPaginator";
 import { paginateListEventStreams } from "./pagination/ListEventStreamsPaginator";
 import { paginateListEventTriggers } from "./pagination/ListEventTriggersPaginator";
+import { paginateListIntentTypes } from "./pagination/ListIntentTypesPaginator";
 import { paginateListObjectTypeAttributes } from "./pagination/ListObjectTypeAttributesPaginator";
 import { paginateListRecommenderFilters } from "./pagination/ListRecommenderFiltersPaginator";
 import { paginateListRecommenderRecipes } from "./pagination/ListRecommenderRecipesPaginator";
@@ -598,6 +624,7 @@ const commands = {
   AddProfileKeyCommand,
   AssociateStreamForSegmentsCommand,
   BatchGetCalculatedAttributeForProfileCommand,
+  BatchGetIntentForProfileCommand,
   BatchGetProfileCommand,
   BatchPutProfileObjectCommand,
   CreateCalculatedAttributeDefinitionCommand,
@@ -621,6 +648,7 @@ const commands = {
   DeleteEventStreamCommand,
   DeleteEventTriggerCommand,
   DeleteIntegrationCommand,
+  DeleteIntentDefinitionCommand,
   DeleteProfileCommand,
   DeleteProfileKeyCommand,
   DeleteProfileObjectCommand,
@@ -643,6 +671,7 @@ const commands = {
   GetEventTriggerCommand,
   GetIdentityResolutionJobCommand,
   GetIntegrationCommand,
+  GetIntentDefinitionCommand,
   GetMatchesCommand,
   GetObjectTypeAttributeStatisticsCommand,
   GetProfileHistoryRecordCommand,
@@ -673,6 +702,7 @@ const commands = {
   ListEventTriggersCommand,
   ListIdentityResolutionJobsCommand,
   ListIntegrationsCommand,
+  ListIntentTypesCommand,
   ListObjectTypeAttributesCommand,
   ListObjectTypeAttributeValuesCommand,
   ListProfileAttributeValuesCommand,
@@ -693,6 +723,7 @@ const commands = {
   MergeProfilesCommand,
   PutDomainObjectTypeCommand,
   PutIntegrationCommand,
+  PutIntentDefinitionCommand,
   PutProfileObjectCommand,
   PutProfileObjectTypeCommand,
   PutSegmentSubscriptionCommand,
@@ -717,6 +748,7 @@ const paginators = {
   paginateListDomainObjectTypes,
   paginateListEventStreams,
   paginateListEventTriggers,
+  paginateListIntentTypes,
   paginateListObjectTypeAttributes,
   paginateListRecommenderFilters,
   paginateListRecommenderRecipes,
@@ -785,6 +817,23 @@ export interface CustomerProfiles {
     args: BatchGetCalculatedAttributeForProfileCommandInput,
     options: CustomerProfilesRequestOptions,
     cb: (err: any, data?: BatchGetCalculatedAttributeForProfileCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link BatchGetIntentForProfileCommand}
+   */
+  batchGetIntentForProfile(
+    args: BatchGetIntentForProfileCommandInput,
+    options?: CustomerProfilesRequestOptions
+  ): Promise<BatchGetIntentForProfileCommandOutput>;
+  batchGetIntentForProfile(
+    args: BatchGetIntentForProfileCommandInput,
+    cb: (err: any, data?: BatchGetIntentForProfileCommandOutput) => void
+  ): void;
+  batchGetIntentForProfile(
+    args: BatchGetIntentForProfileCommandInput,
+    options: CustomerProfilesRequestOptions,
+    cb: (err: any, data?: BatchGetIntentForProfileCommandOutput) => void
   ): void;
 
   /**
@@ -1179,6 +1228,23 @@ export interface CustomerProfiles {
   ): void;
 
   /**
+   * @see {@link DeleteIntentDefinitionCommand}
+   */
+  deleteIntentDefinition(
+    args: DeleteIntentDefinitionCommandInput,
+    options?: CustomerProfilesRequestOptions
+  ): Promise<DeleteIntentDefinitionCommandOutput>;
+  deleteIntentDefinition(
+    args: DeleteIntentDefinitionCommandInput,
+    cb: (err: any, data?: DeleteIntentDefinitionCommandOutput) => void
+  ): void;
+  deleteIntentDefinition(
+    args: DeleteIntentDefinitionCommandInput,
+    options: CustomerProfilesRequestOptions,
+    cb: (err: any, data?: DeleteIntentDefinitionCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DeleteProfileCommand}
    */
   deleteProfile(
@@ -1550,6 +1616,23 @@ export interface CustomerProfiles {
     args: GetIntegrationCommandInput,
     options: CustomerProfilesRequestOptions,
     cb: (err: any, data?: GetIntegrationCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetIntentDefinitionCommand}
+   */
+  getIntentDefinition(
+    args: GetIntentDefinitionCommandInput,
+    options?: CustomerProfilesRequestOptions
+  ): Promise<GetIntentDefinitionCommandOutput>;
+  getIntentDefinition(
+    args: GetIntentDefinitionCommandInput,
+    cb: (err: any, data?: GetIntentDefinitionCommandOutput) => void
+  ): void;
+  getIntentDefinition(
+    args: GetIntentDefinitionCommandInput,
+    options: CustomerProfilesRequestOptions,
+    cb: (err: any, data?: GetIntentDefinitionCommandOutput) => void
   ): void;
 
   /**
@@ -2064,6 +2147,24 @@ export interface CustomerProfiles {
   ): void;
 
   /**
+   * @see {@link ListIntentTypesCommand}
+   */
+  listIntentTypes(): Promise<ListIntentTypesCommandOutput>;
+  listIntentTypes(
+    args: ListIntentTypesCommandInput,
+    options?: CustomerProfilesRequestOptions
+  ): Promise<ListIntentTypesCommandOutput>;
+  listIntentTypes(
+    args: ListIntentTypesCommandInput,
+    cb: (err: any, data?: ListIntentTypesCommandOutput) => void
+  ): void;
+  listIntentTypes(
+    args: ListIntentTypesCommandInput,
+    options: CustomerProfilesRequestOptions,
+    cb: (err: any, data?: ListIntentTypesCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListObjectTypeAttributesCommand}
    */
   listObjectTypeAttributes(
@@ -2403,6 +2504,23 @@ export interface CustomerProfiles {
     args: PutIntegrationCommandInput,
     options: CustomerProfilesRequestOptions,
     cb: (err: any, data?: PutIntegrationCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link PutIntentDefinitionCommand}
+   */
+  putIntentDefinition(
+    args: PutIntentDefinitionCommandInput,
+    options?: CustomerProfilesRequestOptions
+  ): Promise<PutIntentDefinitionCommandOutput>;
+  putIntentDefinition(
+    args: PutIntentDefinitionCommandInput,
+    cb: (err: any, data?: PutIntentDefinitionCommandOutput) => void
+  ): void;
+  putIntentDefinition(
+    args: PutIntentDefinitionCommandInput,
+    options: CustomerProfilesRequestOptions,
+    cb: (err: any, data?: PutIntentDefinitionCommandOutput) => void
   ): void;
 
   /**
@@ -2748,6 +2866,17 @@ export interface CustomerProfiles {
     args: ListEventTriggersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<ListEventTriggersCommandOutput>;
+
+  /**
+   * @see {@link ListIntentTypesCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListIntentTypesCommandOutput}.
+   */
+  paginateListIntentTypes(
+    args?: ListIntentTypesCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListIntentTypesCommandOutput>;
 
   /**
    * @see {@link ListObjectTypeAttributesCommand}

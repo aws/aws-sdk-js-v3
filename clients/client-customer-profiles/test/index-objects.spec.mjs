@@ -34,6 +34,10 @@ import {
   BatchGetCalculatedAttributeForProfileError$,
   BatchGetCalculatedAttributeForProfileRequest$,
   BatchGetCalculatedAttributeForProfileResponse$,
+  BatchGetIntentForProfile$,
+  BatchGetIntentForProfileCommand,
+  BatchGetIntentForProfileRequest$,
+  BatchGetIntentForProfileResponse$,
   BatchGetProfile$,
   BatchGetProfileCommand,
   BatchGetProfileError$,
@@ -152,6 +156,10 @@ import {
   DeleteIntegrationCommand,
   DeleteIntegrationRequest$,
   DeleteIntegrationResponse$,
+  DeleteIntentDefinition$,
+  DeleteIntentDefinitionCommand,
+  DeleteIntentDefinitionRequest$,
+  DeleteIntentDefinitionResponse$,
   DeleteProfile$,
   DeleteProfileCommand,
   DeleteProfileKey$,
@@ -278,6 +286,10 @@ import {
   GetIntegrationCommand,
   GetIntegrationRequest$,
   GetIntegrationResponse$,
+  GetIntentDefinition$,
+  GetIntentDefinitionCommand,
+  GetIntentDefinitionRequest$,
+  GetIntentDefinitionResponse$,
   GetMatches$,
   GetMatchesCommand,
   GetMatchesRequest$,
@@ -368,11 +380,25 @@ import {
   IncrementalPullConfig$,
   InferenceConfig$,
   IntegrationConfig$,
+  Intent$,
+  IntentConfig$,
+  IntentDomain,
+  IntentError$,
+  IntentErrorCode,
+  IntentFilterComparisonOperator,
+  IntentFilterCondition$,
+  IntentFilterDefinition$,
+  IntentFilterGroup$,
+  IntentResult$,
+  IntentType,
+  IntentTypeGroup$,
+  IntentTypeInfo$,
   InternalServerException,
   InternalServerException$,
   JobSchedule$,
   JobScheduleDayOfTheWeek,
   JobStats$,
+  LastSearchIntentConfig$,
   LayoutItem$,
   LayoutType,
   ListAccountIntegrations$,
@@ -419,6 +445,10 @@ import {
   ListIntegrationsCommand,
   ListIntegrationsRequest$,
   ListIntegrationsResponse$,
+  ListIntentTypes$,
+  ListIntentTypesCommand,
+  ListIntentTypesRequest$,
+  ListIntentTypesResponse$,
   ListObjectTypeAttributeItem$,
   ListObjectTypeAttributes$,
   ListObjectTypeAttributesCommand,
@@ -515,6 +545,7 @@ import {
   paginateListDomainObjectTypes,
   paginateListEventStreams,
   paginateListEventTriggers,
+  paginateListIntentTypes,
   paginateListObjectTypeAttributes,
   paginateListRecommenderFilters,
   paginateListRecommenderRecipes,
@@ -527,6 +558,7 @@ import {
   PartyType,
   Period$,
   PeriodUnit,
+  PriceSensitivityConfig$,
   Profile$,
   ProfileAttributes$,
   ProfileAttributeValuesRequest$,
@@ -546,6 +578,10 @@ import {
   PutIntegrationCommand,
   PutIntegrationRequest$,
   PutIntegrationResponse$,
+  PutIntentDefinition$,
+  PutIntentDefinitionCommand,
+  PutIntentDefinitionRequest$,
+  PutIntentDefinitionResponse$,
   PutProfileObject$,
   PutProfileObjectCommand,
   PutProfileObjectRequest$,
@@ -692,9 +728,11 @@ import {
   UpdateRecommenderCommand,
   UpdateRecommenderRequest$,
   UpdateRecommenderResponse$,
+  UpgradeUpsellPropensityConfig$,
   UploadJobItem$,
   UploadJobStatus,
   ValueRange$,
+  WebSessionSummaryConfig$,
   WorkflowAttributes$,
   WorkflowMetrics$,
   WorkflowStepItem$,
@@ -713,6 +751,8 @@ assert(typeof AssociateStreamForSegmentsCommand === "function");
 assert(typeof AssociateStreamForSegments$ === "object");
 assert(typeof BatchGetCalculatedAttributeForProfileCommand === "function");
 assert(typeof BatchGetCalculatedAttributeForProfile$ === "object");
+assert(typeof BatchGetIntentForProfileCommand === "function");
+assert(typeof BatchGetIntentForProfile$ === "object");
 assert(typeof BatchGetProfileCommand === "function");
 assert(typeof BatchGetProfile$ === "object");
 assert(typeof BatchPutProfileObjectCommand === "function");
@@ -759,6 +799,8 @@ assert(typeof DeleteEventTriggerCommand === "function");
 assert(typeof DeleteEventTrigger$ === "object");
 assert(typeof DeleteIntegrationCommand === "function");
 assert(typeof DeleteIntegration$ === "object");
+assert(typeof DeleteIntentDefinitionCommand === "function");
+assert(typeof DeleteIntentDefinition$ === "object");
 assert(typeof DeleteProfileCommand === "function");
 assert(typeof DeleteProfile$ === "object");
 assert(typeof DeleteProfileKeyCommand === "function");
@@ -803,6 +845,8 @@ assert(typeof GetIdentityResolutionJobCommand === "function");
 assert(typeof GetIdentityResolutionJob$ === "object");
 assert(typeof GetIntegrationCommand === "function");
 assert(typeof GetIntegration$ === "object");
+assert(typeof GetIntentDefinitionCommand === "function");
+assert(typeof GetIntentDefinition$ === "object");
 assert(typeof GetMatchesCommand === "function");
 assert(typeof GetMatches$ === "object");
 assert(typeof GetObjectTypeAttributeStatisticsCommand === "function");
@@ -863,6 +907,8 @@ assert(typeof ListIdentityResolutionJobsCommand === "function");
 assert(typeof ListIdentityResolutionJobs$ === "object");
 assert(typeof ListIntegrationsCommand === "function");
 assert(typeof ListIntegrations$ === "object");
+assert(typeof ListIntentTypesCommand === "function");
+assert(typeof ListIntentTypes$ === "object");
 assert(typeof ListObjectTypeAttributesCommand === "function");
 assert(typeof ListObjectTypeAttributes$ === "object");
 assert(typeof ListObjectTypeAttributeValuesCommand === "function");
@@ -903,6 +949,8 @@ assert(typeof PutDomainObjectTypeCommand === "function");
 assert(typeof PutDomainObjectType$ === "object");
 assert(typeof PutIntegrationCommand === "function");
 assert(typeof PutIntegration$ === "object");
+assert(typeof PutIntentDefinitionCommand === "function");
+assert(typeof PutIntentDefinition$ === "object");
 assert(typeof PutProfileObjectCommand === "function");
 assert(typeof PutProfileObject$ === "object");
 assert(typeof PutProfileObjectTypeCommand === "function");
@@ -960,6 +1008,8 @@ assert(typeof Batch$ === "object");
 assert(typeof BatchGetCalculatedAttributeForProfileError$ === "object");
 assert(typeof BatchGetCalculatedAttributeForProfileRequest$ === "object");
 assert(typeof BatchGetCalculatedAttributeForProfileResponse$ === "object");
+assert(typeof BatchGetIntentForProfileRequest$ === "object");
+assert(typeof BatchGetIntentForProfileResponse$ === "object");
 assert(typeof BatchGetProfileError$ === "object");
 assert(typeof BatchGetProfileRequest$ === "object");
 assert(typeof BatchGetProfileResponse$ === "object");
@@ -1022,6 +1072,8 @@ assert(typeof DeleteEventTriggerRequest$ === "object");
 assert(typeof DeleteEventTriggerResponse$ === "object");
 assert(typeof DeleteIntegrationRequest$ === "object");
 assert(typeof DeleteIntegrationResponse$ === "object");
+assert(typeof DeleteIntentDefinitionRequest$ === "object");
+assert(typeof DeleteIntentDefinitionResponse$ === "object");
 assert(typeof DeleteProfileKeyRequest$ === "object");
 assert(typeof DeleteProfileKeyResponse$ === "object");
 assert(typeof DeleteProfileObjectRequest$ === "object");
@@ -1093,6 +1145,8 @@ assert(typeof GetIdentityResolutionJobRequest$ === "object");
 assert(typeof GetIdentityResolutionJobResponse$ === "object");
 assert(typeof GetIntegrationRequest$ === "object");
 assert(typeof GetIntegrationResponse$ === "object");
+assert(typeof GetIntentDefinitionRequest$ === "object");
+assert(typeof GetIntentDefinitionResponse$ === "object");
 assert(typeof GetMatchesRequest$ === "object");
 assert(typeof GetMatchesResponse$ === "object");
 assert(typeof GetObjectTypeAttributeStatisticsPercentiles$ === "object");
@@ -1140,8 +1194,18 @@ assert(typeof IdentityResolutionJob$ === "object");
 assert(typeof IncrementalPullConfig$ === "object");
 assert(typeof InferenceConfig$ === "object");
 assert(typeof IntegrationConfig$ === "object");
+assert(typeof Intent$ === "object");
+assert(typeof IntentConfig$ === "object");
+assert(typeof IntentError$ === "object");
+assert(typeof IntentFilterCondition$ === "object");
+assert(typeof IntentFilterDefinition$ === "object");
+assert(typeof IntentFilterGroup$ === "object");
+assert(typeof IntentResult$ === "object");
+assert(typeof IntentTypeGroup$ === "object");
+assert(typeof IntentTypeInfo$ === "object");
 assert(typeof JobSchedule$ === "object");
 assert(typeof JobStats$ === "object");
+assert(typeof LastSearchIntentConfig$ === "object");
 assert(typeof LayoutItem$ === "object");
 assert(typeof ListAccountIntegrationsRequest$ === "object");
 assert(typeof ListAccountIntegrationsResponse$ === "object");
@@ -1167,6 +1231,8 @@ assert(typeof ListIdentityResolutionJobsResponse$ === "object");
 assert(typeof ListIntegrationItem$ === "object");
 assert(typeof ListIntegrationsRequest$ === "object");
 assert(typeof ListIntegrationsResponse$ === "object");
+assert(typeof ListIntentTypesRequest$ === "object");
+assert(typeof ListIntentTypesResponse$ === "object");
 assert(typeof ListObjectTypeAttributeItem$ === "object");
 assert(typeof ListObjectTypeAttributesRequest$ === "object");
 assert(typeof ListObjectTypeAttributesResponse$ === "object");
@@ -1218,6 +1284,7 @@ assert(typeof ObjectFilter$ === "object");
 assert(typeof ObjectTypeField$ === "object");
 assert(typeof ObjectTypeKey$ === "object");
 assert(typeof Period$ === "object");
+assert(typeof PriceSensitivityConfig$ === "object");
 assert(typeof Profile$ === "object");
 assert(typeof ProfileAttributes$ === "object");
 assert(typeof ProfileAttributeValuesRequest$ === "object");
@@ -1231,6 +1298,8 @@ assert(typeof PutDomainObjectTypeRequest$ === "object");
 assert(typeof PutDomainObjectTypeResponse$ === "object");
 assert(typeof PutIntegrationRequest$ === "object");
 assert(typeof PutIntegrationResponse$ === "object");
+assert(typeof PutIntentDefinitionRequest$ === "object");
+assert(typeof PutIntentDefinitionResponse$ === "object");
 assert(typeof PutProfileObjectRequest$ === "object");
 assert(typeof PutProfileObjectResponse$ === "object");
 assert(typeof PutProfileObjectTypeRequest$ === "object");
@@ -1307,8 +1376,10 @@ assert(typeof UpdateProfileRequest$ === "object");
 assert(typeof UpdateProfileResponse$ === "object");
 assert(typeof UpdateRecommenderRequest$ === "object");
 assert(typeof UpdateRecommenderResponse$ === "object");
+assert(typeof UpgradeUpsellPropensityConfig$ === "object");
 assert(typeof UploadJobItem$ === "object");
 assert(typeof ValueRange$ === "object");
+assert(typeof WebSessionSummaryConfig$ === "object");
 assert(typeof WorkflowAttributes$ === "object");
 assert(typeof WorkflowMetrics$ === "object");
 assert(typeof WorkflowStepItem$ === "object");
@@ -1338,6 +1409,10 @@ assert(typeof Gender === "object");
 assert(typeof IdentityResolutionJobStatus === "object");
 assert(typeof Include === "object");
 assert(typeof IncludeOptions === "object");
+assert(typeof IntentDomain === "object");
+assert(typeof IntentErrorCode === "object");
+assert(typeof IntentFilterComparisonOperator === "object");
+assert(typeof IntentType === "object");
 assert(typeof JobScheduleDayOfTheWeek === "object");
 assert(typeof LayoutType === "object");
 assert(typeof LogicalOperator === "object");
@@ -1402,6 +1477,7 @@ assert(typeof paginateListDomainLayouts === "function");
 assert(typeof paginateListDomainObjectTypes === "function");
 assert(typeof paginateListEventStreams === "function");
 assert(typeof paginateListEventTriggers === "function");
+assert(typeof paginateListIntentTypes === "function");
 assert(typeof paginateListObjectTypeAttributes === "function");
 assert(typeof paginateListRecommenderFilters === "function");
 assert(typeof paginateListRecommenderRecipes === "function");
