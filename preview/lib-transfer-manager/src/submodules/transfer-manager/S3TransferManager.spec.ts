@@ -2790,7 +2790,7 @@ describe.each(["RANGE", "PART"] as const)("S3TransferManager maxInMemoryBytes (w
       return { body: streams[streams.length - 1], streams };
     };
     const tick = () => new Promise((resolve) => setTimeout(resolve, 10));
-    return { run, started, finishers, finish: (i: number) => finishers.get(i)!(), tick };
+    return { tm, run, started, finishers, finish: (i: number) => finishers.get(i)!(), tick };
   };
 
   it("sends only as many requests as fit in maxInMemoryBytes", async () => {
@@ -2831,6 +2831,23 @@ describe.each(["RANGE", "PART"] as const)("S3TransferManager maxInMemoryBytes (w
     body.destroy();
     await tick();
 
+    expect(started).toEqual([0]);
+  });
+
+  it("stops the download when the download() Body is destroyed before it is read", async () => {
+    const { tm, started, tick } = setup(partSize);
+    tm.workerHttpHandler = {};
+    const controller = new AbortController();
+    const removeListener = vi.spyOn(controller.signal, "removeEventListener");
+    const { Body } = await tm.download({ Bucket: "b", Key: "k" }, { abortSignal: controller.signal });
+    await tick();
+    expect(started).toEqual([0]);
+
+    (Body as Readable).destroy();
+    await tick();
+
+    // The queue's stream was destroyed, so the dispatch loop stopped and removed its abort listener.
+    expect(removeListener).toHaveBeenCalledWith("abort", expect.any(Function));
     expect(started).toEqual([0]);
   });
 
