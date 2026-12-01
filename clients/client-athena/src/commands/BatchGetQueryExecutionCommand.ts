@@ -102,6 +102,7 @@ export interface BatchGetQueryExecutionCommandOutput extends BatchGetQueryExecut
  * //           ReusedPreviousResult: true || false, // required
  * //         },
  * //         DpuCount: Number("double"),
+ * //         DpuConsumedInMillis: Number("long"),
  * //       },
  * //       WorkGroup: "STRING_VALUE",
  * //       EngineVersion: { // EngineVersion
@@ -116,6 +117,42 @@ export interface BatchGetQueryExecutionCommandOutput extends BatchGetQueryExecut
  * //         EnableS3AccessGrants: true || false, // required
  * //         CreateUserLevelPrefix: true || false,
  * //         AuthenticationType: "DIRECTORY_IDENTITY", // required
+ * //       },
+ * //       EngineConfiguration: { // EngineConfiguration
+ * //         CoordinatorDpuSize: Number("int"),
+ * //         MaxConcurrentDpus: Number("int"),
+ * //         DefaultExecutorDpuSize: Number("int"),
+ * //         AdditionalConfigs: { // ParametersMap
+ * //           "<keys>": "STRING_VALUE",
+ * //         },
+ * //         SparkProperties: {
+ * //           "<keys>": "STRING_VALUE",
+ * //         },
+ * //         Classifications: [ // ClassificationList
+ * //           { // Classification
+ * //             Name: "STRING_VALUE",
+ * //             Properties: {
+ * //               "<keys>": "STRING_VALUE",
+ * //             },
+ * //           },
+ * //         ],
+ * //       },
+ * //       CompatibilityResult: { // CompatibilityResult
+ * //         Id: "STRING_VALUE",
+ * //         TargetQuery: "STRING_VALUE",
+ * //         Status: "SUCCEEDED" || "FAILED",
+ * //         Confidence: "NO_TRANSLATION_NEEDED" || "TRANSLATED_TO_TARGET_DIALECT" || "TRANSLATION_NEEDS_HUMAN_REVIEW",
+ * //         SourceQueryExecutionId: "STRING_VALUE",
+ * //         TargetQueryExecutionId: "STRING_VALUE",
+ * //         TargetQueryExecutionAttempts: [ // TargetQueryAttemptsList
+ * //           "STRING_VALUE",
+ * //         ],
+ * //         ResultSummary: "STRING_VALUE",
+ * //       },
+ * //       CompatibilityContext: { // CompatibilityContext
+ * //         Id: "STRING_VALUE",
+ * //         SourceQueryExecutionId: "STRING_VALUE",
+ * //         SourceWorkGroup: "STRING_VALUE",
  * //       },
  * //     },
  * //   ],

@@ -6,11 +6,14 @@ const _ADPUS = "ApplicationDPUSizes";
 const _ADPUSL = "ApplicationDPUSizesList";
 const _AE = "AthenaError";
 const _AEC = "AthenaErrorCode";
+const _AR = "AcceptRanges";
 const _ARI = "ApplicationRuntimeId";
+const _AR_ = "Accept-Ranges";
 const _AT = "AuthToken";
 const _ATET = "AuthTokenExpirationTime";
 const _ATG = "AttributesToGet";
 const _ATu = "AuthenticationType";
+const _B = "Body";
 const _BGNQ = "BatchGetNamedQuery";
 const _BGNQI = "BatchGetNamedQueryInput";
 const _BGNQO = "BatchGetNamedQueryOutput";
@@ -37,6 +40,7 @@ const _CCRIr = "CreateCapacityReservationInput";
 const _CCRO = "CancelCapacityReservationOutput";
 const _CCROr = "CreateCapacityReservationOutput";
 const _CCRr = "CreateCapacityReservation";
+const _CCo = "CompatibilityContext";
 const _CDC = "CreateDataCatalog";
 const _CDCI = "CreateDataCatalogInput";
 const _CDCO = "CreateDataCatalogOutput";
@@ -65,8 +69,11 @@ const _CR = "CalculationResult";
 const _CRL = "CapacityReservationsList";
 const _CRN = "CapacityReservationName";
 const _CRT = "ClientRequestToken";
+const _CR_ = "Content-Range";
 const _CRa = "CapacityReservation";
 const _CRap = "CapacityReservations";
+const _CRo = "CompatibilityResult";
+const _CRon = "ContentRange";
 const _CS = "CalculationStatistics";
 const _CSTC = "CreateSystemTableConfiguration";
 const _CSTCI = "CreateSystemTableConfigurationInput";
@@ -75,7 +82,9 @@ const _CSa = "CalculationStatus";
 const _CSal = "CalculationSummary";
 const _CSas = "CaseSensitive";
 const _CT = "CreationTime";
+const _CT_ = "Content-Type";
 const _CTo = "ConnectionType";
+const _CTon = "ContentType";
 const _CTr = "CreateTime";
 const _CU = "ConfigurationUpdates";
 const _CULP = "CreateUserLevelPrefix";
@@ -91,9 +100,11 @@ const _Cl = "Classifications";
 const _Co = "Column";
 const _Col = "Columns";
 const _Com = "Comment";
-const _Con = "Configuration";
+const _Con = "Confidence";
+const _Conf = "Configuration";
 const _D = "Description";
 const _DC = "DataCatalog";
+const _DCIM = "DpuConsumedInMillis";
 const _DCO = "DeleteCatalogOnly";
 const _DCR = "DeleteCapacityReservation";
 const _DCRI = "DeleteCapacityReservationInput";
@@ -202,9 +213,12 @@ const _GQEO = "GetQueryExecutionOutput";
 const _GQR = "GetQueryResults";
 const _GQRI = "GetQueryResultsInput";
 const _GQRO = "GetQueryResultsOutput";
-const _GQRS = "GetQueryRuntimeStatistics";
-const _GQRSI = "GetQueryRuntimeStatisticsInput";
-const _GQRSO = "GetQueryRuntimeStatisticsOutput";
+const _GQRS = "GetQueryResultStream";
+const _GQRSI = "GetQueryResultStreamInput";
+const _GQRSIe = "GetQueryRuntimeStatisticsInput";
+const _GQRSO = "GetQueryResultStreamOutput";
+const _GQRSOe = "GetQueryRuntimeStatisticsOutput";
+const _GQRSe = "GetQueryRuntimeStatistics";
 const _GRD = "GetResourceDashboard";
 const _GRDR = "GetResourceDashboardRequest";
 const _GRDRe = "GetResourceDashboardResponse";
@@ -226,7 +240,7 @@ const _GTMO = "GetTableMetadataOutput";
 const _GWG = "GetWorkGroup";
 const _GWGI = "GetWorkGroupInput";
 const _GWGO = "GetWorkGroupOutput";
-const _I = "Items";
+const _I = "Id";
 const _IB = "InputBytes";
 const _ICAA = "IdentityCenterApplicationArn";
 const _ICC = "IdentityCenterConfiguration";
@@ -240,6 +254,7 @@ const _ISDT = "IdleSinceDateTime";
 const _ISE = "InternalServerException";
 const _ITS = "IdleTimeoutSeconds";
 const _Id = "Identifier";
+const _It = "Items";
 const _K = "Key";
 const _KK = "KmsKey";
 const _KKA = "KmsKeyArn";
@@ -322,6 +337,7 @@ const _NM = "NotebookMetadata";
 const _NMA = "NotebookMetadataArray";
 const _NML = "NotebookMetadataList";
 const _NQ = "NamedQueries";
+const _NQCR = "NamedQueryCompatibilityResult";
 const _NQI = "NamedQueryIds";
 const _NQIa = "NamedQueryId";
 const _NQL = "NamedQueryList";
@@ -379,6 +395,7 @@ const _QSuer = "QueryStages";
 const _R = "Reason";
 const _RAC = "RemoveAclConfiguration";
 const _RARN = "ResourceARN";
+const _RB = "ResultsBlob";
 const _RBSCPQ = "RemoveBytesScannedCutoffPerQuery";
 const _RC = "ResultConfiguration";
 const _RCCEC = "RemoveCustomerContentEncryptionConfiguration";
@@ -390,18 +407,21 @@ const _REC = "RemoveEncryptionConfiguration";
 const _RL = "RowList";
 const _RN = "ResourceName";
 const _RNFE = "ResourceNotFoundException";
+const _RNSE = "RangeNotSatisfiableException";
 const _ROL = "RemoveOutputLocation";
 const _RPE = "RequesterPaysEnabled";
 const _RPR = "ReusedPreviousResult";
 const _RRBAC = "ResultReuseByAgeConfiguration";
 const _RRC = "ResultReuseConfiguration";
 const _RRI = "ResultReuseInformation";
-const _RS = "ResultSet";
+const _RS = "ResultSummary";
 const _RSM = "ResultSetMetadata";
 const _RSU = "ResultS3Uri";
-const _RSe = "RemoteSources";
+const _RSe = "ResultSet";
+const _RSem = "RemoteSources";
 const _RT = "ResultType";
 const _RTe = "RequestTime";
+const _Ra = "Range";
 const _Re = "Retryable";
 const _Res = "Result";
 const _Ro = "Rows";
@@ -436,8 +456,9 @@ const _SP = "SparkProperties";
 const _SPPTIM = "ServicePreProcessingTimeInMillis";
 const _SPTIM = "ServiceProcessingTimeInMillis";
 const _SQE = "StartQueryExecution";
-const _SQEI = "StartQueryExecutionInput";
-const _SQEIt = "StopQueryExecutionInput";
+const _SQEI = "SourceQueryExecutionId";
+const _SQEIt = "StartQueryExecutionInput";
+const _SQEIto = "StopQueryExecutionInput";
 const _SQEO = "StartQueryExecutionOutput";
 const _SQEOt = "StopQueryExecutionOutput";
 const _SQEt = "StopQueryExecution";
@@ -453,6 +474,7 @@ const _STS = "SystemTableStatus";
 const _STSL = "SystemTableStatusList";
 const _STSy = "SystemTableStatuses";
 const _STu = "SubstatementType";
+const _SWG = "SourceWorkGroup";
 const _Sc = "Scale";
 const _Se = "Sessions";
 const _St = "Status";
@@ -467,6 +489,9 @@ const _TM = "TableMetadata";
 const _TML = "TableMetadataList";
 const _TMRE = "TooManyRequestsException";
 const _TN = "TableName";
+const _TQ = "TargetQuery";
+const _TQEA = "TargetQueryExecutionAttempts";
+const _TQEI = "TargetQueryExecutionId";
 const _TR = "TagResource";
 const _TRI = "TagResourceInput";
 const _TRO = "TagResourceOutput";
@@ -529,8 +554,13 @@ const _WGo = "WorkGroups";
 const _c = "client";
 const _dL = "datumList";
 const _e = "error";
+const _h = "http";
+const _hE = "httpError";
+const _hH = "httpHeader";
+const _hQ = "httpQuery";
 const _s = "smithy.ts.sdk.synthetic.com.amazonaws.athena";
 const _se = "server";
+const _st = "streaming";
 const n0 = "com.amazonaws.athena";
 
 // smithy-typescript generated code
@@ -540,6 +570,7 @@ import type {
   StaticListSchema,
   StaticMapSchema,
   StaticOperationSchema,
+  StaticSimpleSchema,
   StaticStructureSchema,
 } from "@smithy/types";
 
@@ -548,6 +579,7 @@ import {
   InternalServerException,
   InvalidRequestException,
   MetadataException,
+  RangeNotSatisfiableException,
   ResourceNotFoundException,
   SessionAlreadyExistsException,
   TooManyRequestsException,
@@ -576,6 +608,12 @@ export var MetadataException$: StaticErrorSchema = [-3, n0, _ME,
   [0]
 ];
 n0_registry.registerError(MetadataException$, MetadataException);
+export var RangeNotSatisfiableException$: StaticErrorSchema = [-3, n0, _RNSE,
+  { [_e]: _c, [_hE]: 416 },
+  [_M],
+  [0]
+];
+n0_registry.registerError(RangeNotSatisfiableException$, RangeNotSatisfiableException);
 export var ResourceNotFoundException$: StaticErrorSchema = [-3, n0, _RNFE,
   { [_e]: _c },
   [_M, _RN],
@@ -603,6 +641,7 @@ export const errorTypeRegistries = [
   _s_registry,
   n0_registry,
 ]
+var ResultsBlob: StaticSimpleSchema = [0, n0, _RB, { [_st]: 1 }, 42];
 export var AclConfiguration$: StaticStructureSchema = [3, n0, _AC,
   0,
   [_SAO],
@@ -631,7 +670,7 @@ export var BatchGetNamedQueryOutput$: StaticStructureSchema = [3, n0, _BGNQO,
 export var BatchGetPreparedStatementInput$: StaticStructureSchema = [3, n0, _BGPSI,
   0,
   [_PSN, _WG],
-  [64 | 0, 0], 2
+  [64 | 0, [0, 1]], 2
 ];
 export var BatchGetPreparedStatementOutput$: StaticStructureSchema = [3, n0, _BGPSO,
   0,
@@ -676,7 +715,7 @@ export var CalculationSummary$: StaticStructureSchema = [3, n0, _CSal,
 export var CancelCapacityReservationInput$: StaticStructureSchema = [3, n0, _CCRI,
   0,
   [_N],
-  [0], 1
+  [[0, 1]], 1
 ];
 export var CancelCapacityReservationOutput$: StaticStructureSchema = [3, n0, _CCRO,
   0,
@@ -723,6 +762,16 @@ export var ColumnInfo$: StaticStructureSchema = [3, n0, _CI,
   [_N, _T, _CN, _SN, _TN, _L, _Pre, _Sc, _Nu, _CSas],
   [0, 0, 0, 0, 0, 0, 1, 1, 0, 2], 2
 ];
+export var CompatibilityContext$: StaticStructureSchema = [3, n0, _CCo,
+  0,
+  [_I, _SQEI, _SWG],
+  [0, 0, 0]
+];
+export var CompatibilityResult$: StaticStructureSchema = [3, n0, _CRo,
+  0,
+  [_I, _TQ, _St, _Con, _SQEI, _TQEI, _TQEA, _RS],
+  [0, 0, 0, 0, 0, 0, 64 | 0, 0]
+];
 export var CreateCapacityReservationInput$: StaticStructureSchema = [3, n0, _CCRIr,
   0,
   [_TD, _N, _Ta],
@@ -756,7 +805,7 @@ export var CreateNamedQueryOutput$: StaticStructureSchema = [3, n0, _CNQO,
 export var CreateNotebookInput$: StaticStructureSchema = [3, n0, _CNI,
   0,
   [_WG, _N, _CRT],
-  [0, 0, 0], 2
+  [[0, 1], 0, 0], 2
 ];
 export var CreateNotebookOutput$: StaticStructureSchema = [3, n0, _CNO,
   0,
@@ -766,7 +815,7 @@ export var CreateNotebookOutput$: StaticStructureSchema = [3, n0, _CNO,
 export var CreatePreparedStatementInput$: StaticStructureSchema = [3, n0, _CPSI,
   0,
   [_SNt, _WG, _QSu, _D],
-  [0, 0, 0, 0], 3
+  [0, [0, 1], 0, 0], 3
 ];
 export var CreatePreparedStatementOutput$: StaticStructureSchema = [3, n0, _CPSO,
   0,
@@ -776,7 +825,7 @@ export var CreatePreparedStatementOutput$: StaticStructureSchema = [3, n0, _CPSO
 export var CreatePresignedNotebookUrlRequest$: StaticStructureSchema = [3, n0, _CPNUR,
   0,
   [_SI],
-  [0], 1
+  [[0, 1]], 1
 ];
 export var CreatePresignedNotebookUrlResponse$: StaticStructureSchema = [3, n0, _CPNURr,
   0,
@@ -795,7 +844,7 @@ export var CreateSystemTableConfigurationOutput$: StaticStructureSchema = [3, n0
 ];
 export var CreateWorkGroupInput$: StaticStructureSchema = [3, n0, _CWGI,
   0,
-  [_N, _Con, _D, _Ta],
+  [_N, _Conf, _D, _Ta],
   [0, () => WorkGroupConfiguration$, 0, () => TagList], 1
 ];
 export var CreateWorkGroupOutput$: StaticStructureSchema = [3, n0, _CWGO,
@@ -831,7 +880,7 @@ export var Datum$: StaticStructureSchema = [3, n0, _Dat,
 export var DeleteCapacityReservationInput$: StaticStructureSchema = [3, n0, _DCRI,
   0,
   [_N],
-  [0], 1
+  [[0, 1]], 1
 ];
 export var DeleteCapacityReservationOutput$: StaticStructureSchema = [3, n0, _DCRO,
   0,
@@ -841,7 +890,7 @@ export var DeleteCapacityReservationOutput$: StaticStructureSchema = [3, n0, _DC
 export var DeleteDataCatalogInput$: StaticStructureSchema = [3, n0, _DDCI,
   0,
   [_N, _DCO],
-  [0, 2], 1
+  [[0, 1], [2, { [_hQ]: _DCO }]], 1
 ];
 export var DeleteDataCatalogOutput$: StaticStructureSchema = [3, n0, _DDCO,
   0,
@@ -851,7 +900,7 @@ export var DeleteDataCatalogOutput$: StaticStructureSchema = [3, n0, _DDCO,
 export var DeleteNamedQueryInput$: StaticStructureSchema = [3, n0, _DNQI,
   0,
   [_NQIa],
-  [[0, 4]]
+  [[0, 5]]
 ];
 export var DeleteNamedQueryOutput$: StaticStructureSchema = [3, n0, _DNQO,
   0,
@@ -861,7 +910,7 @@ export var DeleteNamedQueryOutput$: StaticStructureSchema = [3, n0, _DNQO,
 export var DeleteNotebookInput$: StaticStructureSchema = [3, n0, _DNI,
   0,
   [_NI],
-  [0], 1
+  [[0, 1]], 1
 ];
 export var DeleteNotebookOutput$: StaticStructureSchema = [3, n0, _DNO,
   0,
@@ -871,7 +920,7 @@ export var DeleteNotebookOutput$: StaticStructureSchema = [3, n0, _DNO,
 export var DeletePreparedStatementInput$: StaticStructureSchema = [3, n0, _DPSI,
   0,
   [_SNt, _WG],
-  [0, 0], 2
+  [[0, 1], [0, 1]], 2
 ];
 export var DeletePreparedStatementOutput$: StaticStructureSchema = [3, n0, _DPSO,
   0,
@@ -881,7 +930,7 @@ export var DeletePreparedStatementOutput$: StaticStructureSchema = [3, n0, _DPSO
 export var DeleteSystemTableConfigurationInput$: StaticStructureSchema = [3, n0, _DSTCI,
   0,
   [_TN],
-  [0], 1
+  [[0, 1]], 1
 ];
 export var DeleteSystemTableConfigurationOutput$: StaticStructureSchema = [3, n0, _DSTCO,
   0,
@@ -891,7 +940,7 @@ export var DeleteSystemTableConfigurationOutput$: StaticStructureSchema = [3, n0
 export var DeleteWorkGroupInput$: StaticStructureSchema = [3, n0, _DWGI,
   0,
   [_WG, _RDO],
-  [0, 2], 1
+  [[0, 1], [2, { [_hQ]: _RDO }]], 1
 ];
 export var DeleteWorkGroupOutput$: StaticStructureSchema = [3, n0, _DWGO,
   0,
@@ -921,7 +970,7 @@ export var ExecutorsSummary$: StaticStructureSchema = [3, n0, _ES,
 export var ExportNotebookInput$: StaticStructureSchema = [3, n0, _ENI,
   0,
   [_NI],
-  [0], 1
+  [[0, 1]], 1
 ];
 export var ExportNotebookOutput$: StaticStructureSchema = [3, n0, _ENO,
   0,
@@ -936,7 +985,7 @@ export var FilterDefinition$: StaticStructureSchema = [3, n0, _FD,
 export var GetCalculationExecutionCodeRequest$: StaticStructureSchema = [3, n0, _GCECR,
   0,
   [_CEI],
-  [0], 1
+  [[0, 1]], 1
 ];
 export var GetCalculationExecutionCodeResponse$: StaticStructureSchema = [3, n0, _GCECRe,
   0,
@@ -946,7 +995,7 @@ export var GetCalculationExecutionCodeResponse$: StaticStructureSchema = [3, n0,
 export var GetCalculationExecutionRequest$: StaticStructureSchema = [3, n0, _GCER,
   0,
   [_CEI],
-  [0], 1
+  [[0, 1]], 1
 ];
 export var GetCalculationExecutionResponse$: StaticStructureSchema = [3, n0, _GCERe,
   0,
@@ -956,7 +1005,7 @@ export var GetCalculationExecutionResponse$: StaticStructureSchema = [3, n0, _GC
 export var GetCalculationExecutionStatusRequest$: StaticStructureSchema = [3, n0, _GCESR,
   0,
   [_CEI],
-  [0], 1
+  [[0, 1]], 1
 ];
 export var GetCalculationExecutionStatusResponse$: StaticStructureSchema = [3, n0, _GCESRe,
   0,
@@ -966,7 +1015,7 @@ export var GetCalculationExecutionStatusResponse$: StaticStructureSchema = [3, n
 export var GetCapacityAssignmentConfigurationInput$: StaticStructureSchema = [3, n0, _GCACI,
   0,
   [_CRN],
-  [0], 1
+  [[0, 1]], 1
 ];
 export var GetCapacityAssignmentConfigurationOutput$: StaticStructureSchema = [3, n0, _GCACO,
   0,
@@ -976,7 +1025,7 @@ export var GetCapacityAssignmentConfigurationOutput$: StaticStructureSchema = [3
 export var GetCapacityReservationInput$: StaticStructureSchema = [3, n0, _GCRI,
   0,
   [_N],
-  [0], 1
+  [[0, 1]], 1
 ];
 export var GetCapacityReservationOutput$: StaticStructureSchema = [3, n0, _GCRO,
   0,
@@ -986,7 +1035,7 @@ export var GetCapacityReservationOutput$: StaticStructureSchema = [3, n0, _GCRO,
 export var GetDatabaseInput$: StaticStructureSchema = [3, n0, _GDI,
   0,
   [_CN, _DN, _WG],
-  [0, 0, 0], 2
+  [[0, 1], [0, 1], [0, { [_hQ]: _WG }]], 2
 ];
 export var GetDatabaseOutput$: StaticStructureSchema = [3, n0, _GDO,
   0,
@@ -996,7 +1045,7 @@ export var GetDatabaseOutput$: StaticStructureSchema = [3, n0, _GDO,
 export var GetDataCatalogInput$: StaticStructureSchema = [3, n0, _GDCI,
   0,
   [_N, _WG],
-  [0, 0], 1
+  [[0, 1], [0, { [_hQ]: _WG }]], 1
 ];
 export var GetDataCatalogOutput$: StaticStructureSchema = [3, n0, _GDCO,
   0,
@@ -1006,7 +1055,7 @@ export var GetDataCatalogOutput$: StaticStructureSchema = [3, n0, _GDCO,
 export var GetNamedQueryInput$: StaticStructureSchema = [3, n0, _GNQI,
   0,
   [_NQIa],
-  [0], 1
+  [[0, 1]], 1
 ];
 export var GetNamedQueryOutput$: StaticStructureSchema = [3, n0, _GNQO,
   0,
@@ -1016,7 +1065,7 @@ export var GetNamedQueryOutput$: StaticStructureSchema = [3, n0, _GNQO,
 export var GetNotebookMetadataInput$: StaticStructureSchema = [3, n0, _GNMI,
   0,
   [_NI],
-  [0], 1
+  [[0, 1]], 1
 ];
 export var GetNotebookMetadataOutput$: StaticStructureSchema = [3, n0, _GNMO,
   0,
@@ -1026,7 +1075,7 @@ export var GetNotebookMetadataOutput$: StaticStructureSchema = [3, n0, _GNMO,
 export var GetPreparedStatementInput$: StaticStructureSchema = [3, n0, _GPSI,
   0,
   [_SNt, _WG],
-  [0, 0], 2
+  [[0, 1], [0, 1]], 2
 ];
 export var GetPreparedStatementOutput$: StaticStructureSchema = [3, n0, _GPSO,
   0,
@@ -1036,7 +1085,7 @@ export var GetPreparedStatementOutput$: StaticStructureSchema = [3, n0, _GPSO,
 export var GetQueryExecutionInput$: StaticStructureSchema = [3, n0, _GQEI,
   0,
   [_QEIu],
-  [0], 1
+  [[0, 1]], 1
 ];
 export var GetQueryExecutionOutput$: StaticStructureSchema = [3, n0, _GQEO,
   0,
@@ -1046,19 +1095,29 @@ export var GetQueryExecutionOutput$: StaticStructureSchema = [3, n0, _GQEO,
 export var GetQueryResultsInput$: StaticStructureSchema = [3, n0, _GQRI,
   0,
   [_QEIu, _NT, _MR, _QRT],
-  [0, 0, 1, 0], 1
+  [[0, 1], [0, { [_hQ]: _NT }], [1, { [_hQ]: _MR }], [0, { [_hQ]: _QRT }]], 1
 ];
 export var GetQueryResultsOutput$: StaticStructureSchema = [3, n0, _GQRO,
   0,
-  [_UC, _RS, _NT],
+  [_UC, _RSe, _NT],
   [1, () => ResultSet$, 0]
 ];
-export var GetQueryRuntimeStatisticsInput$: StaticStructureSchema = [3, n0, _GQRSI,
+export var GetQueryResultStreamInput$: StaticStructureSchema = [3, n0, _GQRSI,
+  0,
+  [_QEIu, _Ra],
+  [[0, 1], [0, { [_hH]: _Ra }]], 1
+];
+export var GetQueryResultStreamOutput$: StaticStructureSchema = [3, n0, _GQRSO,
+  0,
+  [_B, _CTon, _CRon, _AR],
+  [[() => ResultsBlob, 16], [0, { [_hH]: _CT_ }], [0, { [_hH]: _CR_ }], [0, { [_hH]: _AR_ }]], 1
+];
+export var GetQueryRuntimeStatisticsInput$: StaticStructureSchema = [3, n0, _GQRSIe,
   0,
   [_QEIu],
-  [0], 1
+  [[0, 1]], 1
 ];
-export var GetQueryRuntimeStatisticsOutput$: StaticStructureSchema = [3, n0, _GQRSO,
+export var GetQueryRuntimeStatisticsOutput$: StaticStructureSchema = [3, n0, _GQRSOe,
   0,
   [_QRS],
   [() => QueryRuntimeStatistics$]
@@ -1066,7 +1125,7 @@ export var GetQueryRuntimeStatisticsOutput$: StaticStructureSchema = [3, n0, _GQ
 export var GetResourceDashboardRequest$: StaticStructureSchema = [3, n0, _GRDR,
   0,
   [_RARN],
-  [0], 1
+  [[0, 1]], 1
 ];
 export var GetResourceDashboardResponse$: StaticStructureSchema = [3, n0, _GRDRe,
   0,
@@ -1076,7 +1135,7 @@ export var GetResourceDashboardResponse$: StaticStructureSchema = [3, n0, _GRDRe
 export var GetSessionEndpointRequest$: StaticStructureSchema = [3, n0, _GSER,
   0,
   [_SI],
-  [0], 1
+  [[0, 1]], 1
 ];
 export var GetSessionEndpointResponse$: StaticStructureSchema = [3, n0, _GSERe,
   0,
@@ -1086,7 +1145,7 @@ export var GetSessionEndpointResponse$: StaticStructureSchema = [3, n0, _GSERe,
 export var GetSessionRequest$: StaticStructureSchema = [3, n0, _GSR,
   0,
   [_SI],
-  [0], 1
+  [[0, 1]], 1
 ];
 export var GetSessionResponse$: StaticStructureSchema = [3, n0, _GSRe,
   0,
@@ -1096,7 +1155,7 @@ export var GetSessionResponse$: StaticStructureSchema = [3, n0, _GSRe,
 export var GetSessionStatusRequest$: StaticStructureSchema = [3, n0, _GSSR,
   0,
   [_SI],
-  [0], 1
+  [[0, 1]], 1
 ];
 export var GetSessionStatusResponse$: StaticStructureSchema = [3, n0, _GSSRe,
   0,
@@ -1106,7 +1165,7 @@ export var GetSessionStatusResponse$: StaticStructureSchema = [3, n0, _GSSRe,
 export var GetSystemTableConfigurationInput$: StaticStructureSchema = [3, n0, _GSTCI,
   0,
   [_TN],
-  [0], 1
+  [[0, 1]], 1
 ];
 export var GetSystemTableConfigurationOutput$: StaticStructureSchema = [3, n0, _GSTCO,
   0,
@@ -1116,7 +1175,7 @@ export var GetSystemTableConfigurationOutput$: StaticStructureSchema = [3, n0, _
 export var GetTableMetadataInput$: StaticStructureSchema = [3, n0, _GTMI,
   0,
   [_CN, _DN, _TN, _WG],
-  [0, 0, 0, 0], 3
+  [[0, 1], [0, 1], [0, 1], [0, { [_hQ]: _WG }]], 3
 ];
 export var GetTableMetadataOutput$: StaticStructureSchema = [3, n0, _GTMO,
   0,
@@ -1126,7 +1185,7 @@ export var GetTableMetadataOutput$: StaticStructureSchema = [3, n0, _GTMO,
 export var GetWorkGroupInput$: StaticStructureSchema = [3, n0, _GWGI,
   0,
   [_WG],
-  [0], 1
+  [[0, 1]], 1
 ];
 export var GetWorkGroupOutput$: StaticStructureSchema = [3, n0, _GWGO,
   0,
@@ -1141,7 +1200,7 @@ export var IdentityCenterConfiguration$: StaticStructureSchema = [3, n0, _ICC,
 export var ImportNotebookInput$: StaticStructureSchema = [3, n0, _INI,
   0,
   [_WG, _N, _T, _Pay, _NSLU, _CRT],
-  [0, 0, 0, 0, 0, 0], 3
+  [[0, 1], 0, 0, 0, 0, 0], 3
 ];
 export var ImportNotebookOutput$: StaticStructureSchema = [3, n0, _INO,
   0,
@@ -1151,7 +1210,7 @@ export var ImportNotebookOutput$: StaticStructureSchema = [3, n0, _INO,
 export var ListApplicationDPUSizesInput$: StaticStructureSchema = [3, n0, _LADPUSI,
   0,
   [_MR, _NT],
-  [1, 0]
+  [[1, { [_hQ]: _MR }], [0, { [_hQ]: _NT }]]
 ];
 export var ListApplicationDPUSizesOutput$: StaticStructureSchema = [3, n0, _LADPUSO,
   0,
@@ -1161,7 +1220,7 @@ export var ListApplicationDPUSizesOutput$: StaticStructureSchema = [3, n0, _LADP
 export var ListCalculationExecutionsRequest$: StaticStructureSchema = [3, n0, _LCER,
   0,
   [_SI, _SF, _MR, _NT],
-  [0, 0, 1, 0], 1
+  [[0, 1], [0, { [_hQ]: _SF }], [1, { [_hQ]: _MR }], [0, { [_hQ]: _NT }]], 1
 ];
 export var ListCalculationExecutionsResponse$: StaticStructureSchema = [3, n0, _LCERi,
   0,
@@ -1171,7 +1230,7 @@ export var ListCalculationExecutionsResponse$: StaticStructureSchema = [3, n0, _
 export var ListCapacityReservationsInput$: StaticStructureSchema = [3, n0, _LCRI,
   0,
   [_NT, _MR],
-  [0, 1]
+  [[0, { [_hQ]: _NT }], [1, { [_hQ]: _MR }]]
 ];
 export var ListCapacityReservationsOutput$: StaticStructureSchema = [3, n0, _LCRO,
   0,
@@ -1181,7 +1240,7 @@ export var ListCapacityReservationsOutput$: StaticStructureSchema = [3, n0, _LCR
 export var ListDatabasesInput$: StaticStructureSchema = [3, n0, _LDI,
   0,
   [_CN, _NT, _MR, _WG, _ATG],
-  [0, 0, 1, 0, 64 | 0], 1
+  [[0, 1], [0, { [_hQ]: _NT }], [1, { [_hQ]: _MR }], [0, { [_hQ]: _WG }], [64 | 0, { [_hQ]: _ATG }]], 1
 ];
 export var ListDatabasesOutput$: StaticStructureSchema = [3, n0, _LDO,
   0,
@@ -1191,7 +1250,7 @@ export var ListDatabasesOutput$: StaticStructureSchema = [3, n0, _LDO,
 export var ListDataCatalogsInput$: StaticStructureSchema = [3, n0, _LDCI,
   0,
   [_NT, _MR, _WG],
-  [0, 1, 0]
+  [[0, { [_hQ]: _NT }], [1, { [_hQ]: _MR }], [0, { [_hQ]: _WG }]]
 ];
 export var ListDataCatalogsOutput$: StaticStructureSchema = [3, n0, _LDCO,
   0,
@@ -1201,7 +1260,7 @@ export var ListDataCatalogsOutput$: StaticStructureSchema = [3, n0, _LDCO,
 export var ListEngineVersionsInput$: StaticStructureSchema = [3, n0, _LEVI,
   0,
   [_NT, _MR],
-  [0, 1]
+  [[0, { [_hQ]: _NT }], [1, { [_hQ]: _MR }]]
 ];
 export var ListEngineVersionsOutput$: StaticStructureSchema = [3, n0, _LEVO,
   0,
@@ -1211,7 +1270,7 @@ export var ListEngineVersionsOutput$: StaticStructureSchema = [3, n0, _LEVO,
 export var ListExecutorsRequest$: StaticStructureSchema = [3, n0, _LER,
   0,
   [_SI, _ESF, _MR, _NT],
-  [0, 0, 1, 0], 1
+  [[0, 1], [0, { [_hQ]: _ESF }], [1, { [_hQ]: _MR }], [0, { [_hQ]: _NT }]], 1
 ];
 export var ListExecutorsResponse$: StaticStructureSchema = [3, n0, _LERi,
   0,
@@ -1221,7 +1280,7 @@ export var ListExecutorsResponse$: StaticStructureSchema = [3, n0, _LERi,
 export var ListNamedQueriesInput$: StaticStructureSchema = [3, n0, _LNQI,
   0,
   [_NT, _MR, _WG],
-  [0, 1, 0]
+  [[0, { [_hQ]: _NT }], [1, { [_hQ]: _MR }], [0, { [_hQ]: _WG }]]
 ];
 export var ListNamedQueriesOutput$: StaticStructureSchema = [3, n0, _LNQO,
   0,
@@ -1231,7 +1290,7 @@ export var ListNamedQueriesOutput$: StaticStructureSchema = [3, n0, _LNQO,
 export var ListNotebookMetadataInput$: StaticStructureSchema = [3, n0, _LNMI,
   0,
   [_WG, _F, _NT, _MR],
-  [0, () => FilterDefinition$, 0, 1], 1
+  [[0, 1], () => FilterDefinition$, 0, 1], 1
 ];
 export var ListNotebookMetadataOutput$: StaticStructureSchema = [3, n0, _LNMO,
   0,
@@ -1241,7 +1300,7 @@ export var ListNotebookMetadataOutput$: StaticStructureSchema = [3, n0, _LNMO,
 export var ListNotebookSessionsRequest$: StaticStructureSchema = [3, n0, _LNSR,
   0,
   [_NI, _MR, _NT],
-  [0, 1, 0], 1
+  [[0, 1], [1, { [_hQ]: _MR }], [0, { [_hQ]: _NT }]], 1
 ];
 export var ListNotebookSessionsResponse$: StaticStructureSchema = [3, n0, _LNSRi,
   0,
@@ -1251,7 +1310,7 @@ export var ListNotebookSessionsResponse$: StaticStructureSchema = [3, n0, _LNSRi
 export var ListPreparedStatementsInput$: StaticStructureSchema = [3, n0, _LPSI,
   0,
   [_WG, _NT, _MR],
-  [0, 0, 1], 1
+  [[0, 1], [0, { [_hQ]: _NT }], [1, { [_hQ]: _MR }]], 1
 ];
 export var ListPreparedStatementsOutput$: StaticStructureSchema = [3, n0, _LPSO,
   0,
@@ -1261,7 +1320,7 @@ export var ListPreparedStatementsOutput$: StaticStructureSchema = [3, n0, _LPSO,
 export var ListQueryExecutionsInput$: StaticStructureSchema = [3, n0, _LQEI,
   0,
   [_NT, _MR, _WG],
-  [0, 1, 0]
+  [[0, { [_hQ]: _NT }], [1, { [_hQ]: _MR }], [0, { [_hQ]: _WG }]]
 ];
 export var ListQueryExecutionsOutput$: StaticStructureSchema = [3, n0, _LQEO,
   0,
@@ -1271,7 +1330,7 @@ export var ListQueryExecutionsOutput$: StaticStructureSchema = [3, n0, _LQEO,
 export var ListSessionsRequest$: StaticStructureSchema = [3, n0, _LSR,
   0,
   [_WG, _SF, _MR, _NT],
-  [0, 0, 1, 0], 1
+  [[0, 1], [0, { [_hQ]: _SF }], [1, { [_hQ]: _MR }], [0, { [_hQ]: _NT }]], 1
 ];
 export var ListSessionsResponse$: StaticStructureSchema = [3, n0, _LSRi,
   0,
@@ -1281,17 +1340,17 @@ export var ListSessionsResponse$: StaticStructureSchema = [3, n0, _LSRi,
 export var ListSystemTableStatusesInput$: StaticStructureSchema = [3, n0, _LSTSI,
   0,
   [_NT, _MR],
-  [0, 1]
+  [[0, { [_hQ]: _NT }], [1, { [_hQ]: _MR }]]
 ];
 export var ListSystemTableStatusesOutput$: StaticStructureSchema = [3, n0, _LSTSO,
   0,
-  [_I, _NT],
+  [_It, _NT],
   [() => SystemTableStatusList, 0], 1
 ];
 export var ListTableMetadataInput$: StaticStructureSchema = [3, n0, _LTMI,
   0,
   [_CN, _DN, _Ex, _NT, _MR, _WG, _ATG],
-  [0, 0, 0, 0, 1, 0, 64 | 0], 2
+  [[0, 1], [0, 1], [0, { [_hQ]: _Ex }], [0, { [_hQ]: _NT }], [1, { [_hQ]: _MR }], [0, { [_hQ]: _WG }], [64 | 0, { [_hQ]: _ATG }]], 2
 ];
 export var ListTableMetadataOutput$: StaticStructureSchema = [3, n0, _LTMO,
   0,
@@ -1301,7 +1360,7 @@ export var ListTableMetadataOutput$: StaticStructureSchema = [3, n0, _LTMO,
 export var ListTagsForResourceInput$: StaticStructureSchema = [3, n0, _LTFRI,
   0,
   [_RARN, _NT, _MR],
-  [0, 0, 1], 1
+  [[0, 1], [0, { [_hQ]: _NT }], [1, { [_hQ]: _MR }]], 1
 ];
 export var ListTagsForResourceOutput$: StaticStructureSchema = [3, n0, _LTFRO,
   0,
@@ -1311,7 +1370,7 @@ export var ListTagsForResourceOutput$: StaticStructureSchema = [3, n0, _LTFRO,
 export var ListWorkGroupsInput$: StaticStructureSchema = [3, n0, _LWGI,
   0,
   [_NT, _MR],
-  [0, 1]
+  [[0, { [_hQ]: _NT }], [1, { [_hQ]: _MR }]]
 ];
 export var ListWorkGroupsOutput$: StaticStructureSchema = [3, n0, _LWGO,
   0,
@@ -1345,8 +1404,13 @@ export var MonitoringConfiguration$: StaticStructureSchema = [3, n0, _MC,
 ];
 export var NamedQuery$: StaticStructureSchema = [3, n0, _NQa,
   0,
-  [_N, _Da, _QS, _D, _NQIa, _WG],
-  [0, 0, 0, 0, 0, 0], 3
+  [_N, _Da, _QS, _D, _NQIa, _WG, _CRo],
+  [0, 0, 0, 0, 0, 0, () => NamedQueryCompatibilityResult$], 3
+];
+export var NamedQueryCompatibilityResult$: StaticStructureSchema = [3, n0, _NQCR,
+  0,
+  [_I, _TQ, _St, _Con, _RS],
+  [0, 0, 0, 0, 0]
 ];
 export var NotebookMetadata$: StaticStructureSchema = [3, n0, _NM,
   0,
@@ -1371,7 +1435,7 @@ export var PreparedStatementSummary$: StaticStructureSchema = [3, n0, _PSS,
 export var PutCapacityAssignmentConfigurationInput$: StaticStructureSchema = [3, n0, _PCACI,
   0,
   [_CRN, _CAap],
-  [0, () => CapacityAssignmentsList], 2
+  [[0, 1], () => CapacityAssignmentsList], 2
 ];
 export var PutCapacityAssignmentConfigurationOutput$: StaticStructureSchema = [3, n0, _PCACO,
   0,
@@ -1380,8 +1444,8 @@ export var PutCapacityAssignmentConfigurationOutput$: StaticStructureSchema = [3
 ];
 export var QueryExecution$: StaticStructureSchema = [3, n0, _QEu,
   0,
-  [_QEIu, _Q, _ST, _MQRC, _RC, _RRC, _QEC, _St, _Sta, _WG, _EV, _EP, _STu, _QRSAGC],
-  [0, 0, 0, () => ManagedQueryResultsConfiguration$, () => ResultConfiguration$, () => ResultReuseConfiguration$, () => QueryExecutionContext$, () => QueryExecutionStatus$, () => QueryExecutionStatistics$, 0, () => EngineVersion$, 64 | 0, 0, () => QueryResultsS3AccessGrantsConfiguration$]
+  [_QEIu, _Q, _ST, _MQRC, _RC, _RRC, _QEC, _St, _Sta, _WG, _EV, _EP, _STu, _QRSAGC, _ECng, _CRo, _CCo],
+  [0, 0, 0, () => ManagedQueryResultsConfiguration$, () => ResultConfiguration$, () => ResultReuseConfiguration$, () => QueryExecutionContext$, () => QueryExecutionStatus$, () => QueryExecutionStatistics$, 0, () => EngineVersion$, 64 | 0, 0, () => QueryResultsS3AccessGrantsConfiguration$, () => EngineConfiguration$, () => CompatibilityResult$, () => CompatibilityContext$]
 ];
 export var QueryExecutionContext$: StaticStructureSchema = [3, n0, _QEC,
   0,
@@ -1390,8 +1454,8 @@ export var QueryExecutionContext$: StaticStructureSchema = [3, n0, _QEC,
 ];
 export var QueryExecutionStatistics$: StaticStructureSchema = [3, n0, _QES,
   0,
-  [_EETIM, _DSIB, _DML, _TETIM, _QQTIM, _SPPTIM, _QPTIM, _SPTIM, _RRI, _DCp],
-  [1, 1, 0, 1, 1, 1, 1, 1, () => ResultReuseInformation$, 1]
+  [_EETIM, _DSIB, _DML, _TETIM, _QQTIM, _SPPTIM, _QPTIM, _SPTIM, _RRI, _DCp, _DCIM],
+  [1, 1, 0, 1, 1, 1, 1, 1, () => ResultReuseInformation$, 1, 1]
 ];
 export var QueryExecutionStatus$: StaticStructureSchema = [3, n0, _QESu,
   0,
@@ -1425,7 +1489,7 @@ export var QueryStage$: StaticStructureSchema = [3, n0, _QSue,
 ];
 export var QueryStagePlanNode$: StaticStructureSchema = [3, n0, _QSPN,
   0,
-  [_N, _Id, _Ch, _RSe],
+  [_N, _Id, _Ch, _RSem],
   [0, 0, () => QueryStagePlanNodes, 64 | 0]
 ];
 export var ResultConfiguration$: StaticStructureSchema = [3, n0, _RC,
@@ -1453,7 +1517,7 @@ export var ResultReuseInformation$: StaticStructureSchema = [3, n0, _RRI,
   [_RPR],
   [2], 1
 ];
-export var ResultSet$: StaticStructureSchema = [3, n0, _RS,
+export var ResultSet$: StaticStructureSchema = [3, n0, _RSe,
   0,
   [_Ro, _RSM],
   [() => RowList, () => ResultSetMetadata$]
@@ -1496,17 +1560,17 @@ export var SessionSummary$: StaticStructureSchema = [3, n0, _SSess,
 export var StartCalculationExecutionRequest$: StaticStructureSchema = [3, n0, _SCER,
   0,
   [_SI, _D, _CC, _CB, _CRT],
-  [0, 0, () => CalculationConfiguration$, 0, 0], 1
+  [[0, 1], 0, () => CalculationConfiguration$, 0, 0], 1
 ];
 export var StartCalculationExecutionResponse$: StaticStructureSchema = [3, n0, _SCERt,
   0,
   [_CEI, _S],
   [0, 0]
 ];
-export var StartQueryExecutionInput$: StaticStructureSchema = [3, n0, _SQEI,
+export var StartQueryExecutionInput$: StaticStructureSchema = [3, n0, _SQEIt,
   0,
-  [_QS, _CRT, _QEC, _RC, _WG, _EP, _RRC, _ECng],
-  [0, [0, 4], () => QueryExecutionContext$, () => ResultConfiguration$, 0, 64 | 0, () => ResultReuseConfiguration$, () => EngineConfiguration$], 1
+  [_QS, _CRT, _QEC, _RC, _WG, _EP, _RRC, _ECng, _EV],
+  [0, [0, 4], () => QueryExecutionContext$, () => ResultConfiguration$, 0, 64 | 0, () => ResultReuseConfiguration$, () => EngineConfiguration$, 0], 1
 ];
 export var StartQueryExecutionOutput$: StaticStructureSchema = [3, n0, _SQEO,
   0,
@@ -1516,7 +1580,7 @@ export var StartQueryExecutionOutput$: StaticStructureSchema = [3, n0, _SQEO,
 export var StartSessionRequest$: StaticStructureSchema = [3, n0, _SSR,
   0,
   [_WG, _ECng, _D, _ER, _MC, _NV, _SITIM, _CRT, _Ta, _CWGT],
-  [0, () => EngineConfiguration$, 0, 0, () => MonitoringConfiguration$, 0, 1, 0, () => TagList, 2], 2
+  [[0, 1], () => EngineConfiguration$, 0, 0, () => MonitoringConfiguration$, 0, 1, 0, () => TagList, 2], 2
 ];
 export var StartSessionResponse$: StaticStructureSchema = [3, n0, _SSRt,
   0,
@@ -1526,17 +1590,17 @@ export var StartSessionResponse$: StaticStructureSchema = [3, n0, _SSRt,
 export var StopCalculationExecutionRequest$: StaticStructureSchema = [3, n0, _SCERto,
   0,
   [_CEI],
-  [0], 1
+  [[0, 1]], 1
 ];
 export var StopCalculationExecutionResponse$: StaticStructureSchema = [3, n0, _SCERtop,
   0,
   [_S],
   [0]
 ];
-export var StopQueryExecutionInput$: StaticStructureSchema = [3, n0, _SQEIt,
+export var StopQueryExecutionInput$: StaticStructureSchema = [3, n0, _SQEIto,
   0,
   [_QEIu],
-  [[0, 4]]
+  [[0, 5]]
 ];
 export var StopQueryExecutionOutput$: StaticStructureSchema = [3, n0, _SQEOt,
   0,
@@ -1561,7 +1625,7 @@ export var Tag$: StaticStructureSchema = [3, n0, _Tag,
 export var TagResourceInput$: StaticStructureSchema = [3, n0, _TRI,
   0,
   [_RARN, _Ta],
-  [0, () => TagList], 2
+  [[0, 1], () => TagList], 2
 ];
 export var TagResourceOutput$: StaticStructureSchema = [3, n0, _TRO,
   0,
@@ -1571,7 +1635,7 @@ export var TagResourceOutput$: StaticStructureSchema = [3, n0, _TRO,
 export var TerminateSessionRequest$: StaticStructureSchema = [3, n0, _TSR,
   0,
   [_SI],
-  [0], 1
+  [[0, 1]], 1
 ];
 export var TerminateSessionResponse$: StaticStructureSchema = [3, n0, _TSRe,
   0,
@@ -1596,7 +1660,7 @@ export var UnprocessedQueryExecutionId$: StaticStructureSchema = [3, n0, _UQEIn,
 export var UntagResourceInput$: StaticStructureSchema = [3, n0, _URI,
   0,
   [_RARN, _TK],
-  [0, 64 | 0], 2
+  [[0, 1], [64 | 0, { [_hQ]: _TK }]], 2
 ];
 export var UntagResourceOutput$: StaticStructureSchema = [3, n0, _URO,
   0,
@@ -1606,7 +1670,7 @@ export var UntagResourceOutput$: StaticStructureSchema = [3, n0, _URO,
 export var UpdateCapacityReservationInput$: StaticStructureSchema = [3, n0, _UCRI,
   0,
   [_TD, _N],
-  [1, 0], 2
+  [1, [0, 1]], 2
 ];
 export var UpdateCapacityReservationOutput$: StaticStructureSchema = [3, n0, _UCRO,
   0,
@@ -1616,7 +1680,7 @@ export var UpdateCapacityReservationOutput$: StaticStructureSchema = [3, n0, _UC
 export var UpdateDataCatalogInput$: StaticStructureSchema = [3, n0, _UDCI,
   0,
   [_N, _T, _D, _Pa],
-  [0, 0, 0, 128 | 0], 2
+  [[0, 1], 0, 0, 128 | 0], 2
 ];
 export var UpdateDataCatalogOutput$: StaticStructureSchema = [3, n0, _UDCO,
   0,
@@ -1626,7 +1690,7 @@ export var UpdateDataCatalogOutput$: StaticStructureSchema = [3, n0, _UDCO,
 export var UpdateNamedQueryInput$: StaticStructureSchema = [3, n0, _UNQIp,
   0,
   [_NQIa, _N, _QS, _D],
-  [0, 0, 0, 0], 3
+  [[0, 1], 0, 0, 0], 3
 ];
 export var UpdateNamedQueryOutput$: StaticStructureSchema = [3, n0, _UNQO,
   0,
@@ -1636,12 +1700,12 @@ export var UpdateNamedQueryOutput$: StaticStructureSchema = [3, n0, _UNQO,
 export var UpdateNotebookInput$: StaticStructureSchema = [3, n0, _UNI,
   0,
   [_NI, _Pay, _T, _SI, _CRT],
-  [0, 0, 0, 0, 0], 3
+  [[0, 1], 0, 0, 0, 0], 3
 ];
 export var UpdateNotebookMetadataInput$: StaticStructureSchema = [3, n0, _UNMI,
   0,
   [_NI, _N, _CRT],
-  [0, 0, 0], 2
+  [[0, 1], 0, 0], 2
 ];
 export var UpdateNotebookMetadataOutput$: StaticStructureSchema = [3, n0, _UNMO,
   0,
@@ -1656,7 +1720,7 @@ export var UpdateNotebookOutput$: StaticStructureSchema = [3, n0, _UNO,
 export var UpdatePreparedStatementInput$: StaticStructureSchema = [3, n0, _UPSI,
   0,
   [_SNt, _WG, _QSu, _D],
-  [0, 0, 0, 0], 3
+  [[0, 1], [0, 1], 0, 0], 3
 ];
 export var UpdatePreparedStatementOutput$: StaticStructureSchema = [3, n0, _UPSO,
   0,
@@ -1666,7 +1730,7 @@ export var UpdatePreparedStatementOutput$: StaticStructureSchema = [3, n0, _UPSO
 export var UpdateSystemTableConfigurationInput$: StaticStructureSchema = [3, n0, _USTCI,
   0,
   [_TN, _KKA],
-  [0, 0], 1
+  [[0, 1], 0], 1
 ];
 export var UpdateSystemTableConfigurationOutput$: StaticStructureSchema = [3, n0, _USTCO,
   0,
@@ -1676,7 +1740,7 @@ export var UpdateSystemTableConfigurationOutput$: StaticStructureSchema = [3, n0
 export var UpdateWorkGroupInput$: StaticStructureSchema = [3, n0, _UWGI,
   0,
   [_WG, _D, _CU, _S],
-  [0, 0, () => WorkGroupConfigurationUpdates$, 0], 1
+  [[0, 1], 0, () => WorkGroupConfigurationUpdates$, 0], 1
 ];
 export var UpdateWorkGroupOutput$: StaticStructureSchema = [3, n0, _UWGO,
   0,
@@ -1685,7 +1749,7 @@ export var UpdateWorkGroupOutput$: StaticStructureSchema = [3, n0, _UWGO,
 ];
 export var WorkGroup$: StaticStructureSchema = [3, n0, _WG,
   0,
-  [_N, _S, _Con, _D, _CT, _ICAA],
+  [_N, _S, _Conf, _D, _CT, _ICAA],
   [0, 0, () => WorkGroupConfiguration$, 0, 4, 0], 1
 ];
 export var WorkGroupConfiguration$: StaticStructureSchema = [3, n0, _WGC,
@@ -1788,6 +1852,7 @@ var TagKeyList = 64 | 0;
 var TagList: StaticListSchema = [1, n0, _TL,
   0, () => Tag$
 ];
+var TargetQueryAttemptsList = 64 | 0;
 var UnprocessedNamedQueryIdList: StaticListSchema = [1, n0, _UNQIL,
   0, () => UnprocessedNamedQueryId$
 ];
@@ -1806,227 +1871,230 @@ var LogTypesMap: StaticMapSchema = [2, n0, _LTM,
 ];
 var ParametersMap = 128 | 0;
 export var BatchGetNamedQuery$: StaticOperationSchema = [9, n0, _BGNQ,
-  0, () => BatchGetNamedQueryInput$, () => BatchGetNamedQueryOutput$
+  { [_h]: ["POST", "/batch-get-named-queries", 200] }, () => BatchGetNamedQueryInput$, () => BatchGetNamedQueryOutput$
 ];
 export var BatchGetPreparedStatement$: StaticOperationSchema = [9, n0, _BGPS,
-  0, () => BatchGetPreparedStatementInput$, () => BatchGetPreparedStatementOutput$
+  { [_h]: ["POST", "/workgroups/{WorkGroup}/batch-get-prepared-statements", 200] }, () => BatchGetPreparedStatementInput$, () => BatchGetPreparedStatementOutput$
 ];
 export var BatchGetQueryExecution$: StaticOperationSchema = [9, n0, _BGQE,
-  0, () => BatchGetQueryExecutionInput$, () => BatchGetQueryExecutionOutput$
+  { [_h]: ["POST", "/batch-get-query-executions", 200] }, () => BatchGetQueryExecutionInput$, () => BatchGetQueryExecutionOutput$
 ];
 export var CancelCapacityReservation$: StaticOperationSchema = [9, n0, _CCR,
-  2, () => CancelCapacityReservationInput$, () => CancelCapacityReservationOutput$
+  { [_h]: ["POST", "/capacity-reservations/{Name}/cancel", 200] }, () => CancelCapacityReservationInput$, () => CancelCapacityReservationOutput$
 ];
 export var CreateCapacityReservation$: StaticOperationSchema = [9, n0, _CCRr,
-  2, () => CreateCapacityReservationInput$, () => CreateCapacityReservationOutput$
+  { [_h]: ["POST", "/capacity-reservations", 200] }, () => CreateCapacityReservationInput$, () => CreateCapacityReservationOutput$
 ];
 export var CreateDataCatalog$: StaticOperationSchema = [9, n0, _CDC,
-  0, () => CreateDataCatalogInput$, () => CreateDataCatalogOutput$
+  { [_h]: ["POST", "/data-catalogs", 200] }, () => CreateDataCatalogInput$, () => CreateDataCatalogOutput$
 ];
 export var CreateNamedQuery$: StaticOperationSchema = [9, n0, _CNQ,
-  2, () => CreateNamedQueryInput$, () => CreateNamedQueryOutput$
+  { [_h]: ["POST", "/named-queries", 200] }, () => CreateNamedQueryInput$, () => CreateNamedQueryOutput$
 ];
 export var CreateNotebook$: StaticOperationSchema = [9, n0, _CNr,
-  0, () => CreateNotebookInput$, () => CreateNotebookOutput$
+  { [_h]: ["POST", "/workgroups/{WorkGroup}/notebooks", 200] }, () => CreateNotebookInput$, () => CreateNotebookOutput$
 ];
 export var CreatePreparedStatement$: StaticOperationSchema = [9, n0, _CPS,
-  0, () => CreatePreparedStatementInput$, () => CreatePreparedStatementOutput$
+  { [_h]: ["POST", "/workgroups/{WorkGroup}/prepared-statements", 200] }, () => CreatePreparedStatementInput$, () => CreatePreparedStatementOutput$
 ];
 export var CreatePresignedNotebookUrl$: StaticOperationSchema = [9, n0, _CPNU,
-  0, () => CreatePresignedNotebookUrlRequest$, () => CreatePresignedNotebookUrlResponse$
+  { [_h]: ["POST", "/sessions/{SessionId}/presigned-notebook-url", 200] }, () => CreatePresignedNotebookUrlRequest$, () => CreatePresignedNotebookUrlResponse$
 ];
 export var CreateSystemTableConfiguration$: StaticOperationSchema = [9, n0, _CSTC,
-  0, () => CreateSystemTableConfigurationInput$, () => CreateSystemTableConfigurationOutput$
+  { [_h]: ["POST", "/system-tables/configurations", 200] }, () => CreateSystemTableConfigurationInput$, () => CreateSystemTableConfigurationOutput$
 ];
 export var CreateWorkGroup$: StaticOperationSchema = [9, n0, _CWG,
-  0, () => CreateWorkGroupInput$, () => CreateWorkGroupOutput$
+  { [_h]: ["POST", "/workgroups", 200] }, () => CreateWorkGroupInput$, () => CreateWorkGroupOutput$
 ];
 export var DeleteCapacityReservation$: StaticOperationSchema = [9, n0, _DCR,
-  2, () => DeleteCapacityReservationInput$, () => DeleteCapacityReservationOutput$
+  { [_h]: ["DELETE", "/capacity-reservations/{Name}", 200] }, () => DeleteCapacityReservationInput$, () => DeleteCapacityReservationOutput$
 ];
 export var DeleteDataCatalog$: StaticOperationSchema = [9, n0, _DDC,
-  0, () => DeleteDataCatalogInput$, () => DeleteDataCatalogOutput$
+  { [_h]: ["DELETE", "/data-catalogs/{Name}", 200] }, () => DeleteDataCatalogInput$, () => DeleteDataCatalogOutput$
 ];
 export var DeleteNamedQuery$: StaticOperationSchema = [9, n0, _DNQ,
-  2, () => DeleteNamedQueryInput$, () => DeleteNamedQueryOutput$
+  { [_h]: ["DELETE", "/named-queries/{NamedQueryId}", 200] }, () => DeleteNamedQueryInput$, () => DeleteNamedQueryOutput$
 ];
 export var DeleteNotebook$: StaticOperationSchema = [9, n0, _DNe,
-  0, () => DeleteNotebookInput$, () => DeleteNotebookOutput$
+  { [_h]: ["DELETE", "/notebooks/{NotebookId}", 200] }, () => DeleteNotebookInput$, () => DeleteNotebookOutput$
 ];
 export var DeletePreparedStatement$: StaticOperationSchema = [9, n0, _DPS,
-  0, () => DeletePreparedStatementInput$, () => DeletePreparedStatementOutput$
+  { [_h]: ["DELETE", "/workgroups/{WorkGroup}/prepared-statements/{StatementName}", 200] }, () => DeletePreparedStatementInput$, () => DeletePreparedStatementOutput$
 ];
 export var DeleteSystemTableConfiguration$: StaticOperationSchema = [9, n0, _DSTC,
-  2, () => DeleteSystemTableConfigurationInput$, () => DeleteSystemTableConfigurationOutput$
+  { [_h]: ["DELETE", "/system-tables/configurations/{TableName}", 200] }, () => DeleteSystemTableConfigurationInput$, () => DeleteSystemTableConfigurationOutput$
 ];
 export var DeleteWorkGroup$: StaticOperationSchema = [9, n0, _DWG,
-  2, () => DeleteWorkGroupInput$, () => DeleteWorkGroupOutput$
+  { [_h]: ["DELETE", "/workgroups/{WorkGroup}", 200] }, () => DeleteWorkGroupInput$, () => DeleteWorkGroupOutput$
 ];
 export var ExportNotebook$: StaticOperationSchema = [9, n0, _EN,
-  0, () => ExportNotebookInput$, () => ExportNotebookOutput$
+  { [_h]: ["GET", "/notebooks/{NotebookId}/export", 200] }, () => ExportNotebookInput$, () => ExportNotebookOutput$
 ];
 export var GetCalculationExecution$: StaticOperationSchema = [9, n0, _GCE,
-  0, () => GetCalculationExecutionRequest$, () => GetCalculationExecutionResponse$
+  { [_h]: ["GET", "/calculations/{CalculationExecutionId}", 200] }, () => GetCalculationExecutionRequest$, () => GetCalculationExecutionResponse$
 ];
 export var GetCalculationExecutionCode$: StaticOperationSchema = [9, n0, _GCEC,
-  0, () => GetCalculationExecutionCodeRequest$, () => GetCalculationExecutionCodeResponse$
+  { [_h]: ["GET", "/calculations/{CalculationExecutionId}/code", 200] }, () => GetCalculationExecutionCodeRequest$, () => GetCalculationExecutionCodeResponse$
 ];
 export var GetCalculationExecutionStatus$: StaticOperationSchema = [9, n0, _GCES,
-  0, () => GetCalculationExecutionStatusRequest$, () => GetCalculationExecutionStatusResponse$
+  { [_h]: ["GET", "/calculations/{CalculationExecutionId}/status", 200] }, () => GetCalculationExecutionStatusRequest$, () => GetCalculationExecutionStatusResponse$
 ];
 export var GetCapacityAssignmentConfiguration$: StaticOperationSchema = [9, n0, _GCAC,
-  0, () => GetCapacityAssignmentConfigurationInput$, () => GetCapacityAssignmentConfigurationOutput$
+  { [_h]: ["GET", "/capacity-reservations/{CapacityReservationName}/assignment-configuration", 200] }, () => GetCapacityAssignmentConfigurationInput$, () => GetCapacityAssignmentConfigurationOutput$
 ];
 export var GetCapacityReservation$: StaticOperationSchema = [9, n0, _GCR,
-  0, () => GetCapacityReservationInput$, () => GetCapacityReservationOutput$
+  { [_h]: ["GET", "/capacity-reservations/{Name}", 200] }, () => GetCapacityReservationInput$, () => GetCapacityReservationOutput$
 ];
 export var GetDatabase$: StaticOperationSchema = [9, n0, _GD,
-  0, () => GetDatabaseInput$, () => GetDatabaseOutput$
+  { [_h]: ["GET", "/data-catalogs/{CatalogName}/databases/{DatabaseName}", 200] }, () => GetDatabaseInput$, () => GetDatabaseOutput$
 ];
 export var GetDataCatalog$: StaticOperationSchema = [9, n0, _GDC,
-  0, () => GetDataCatalogInput$, () => GetDataCatalogOutput$
+  { [_h]: ["GET", "/data-catalogs/{Name}", 200] }, () => GetDataCatalogInput$, () => GetDataCatalogOutput$
 ];
 export var GetNamedQuery$: StaticOperationSchema = [9, n0, _GNQ,
-  0, () => GetNamedQueryInput$, () => GetNamedQueryOutput$
+  { [_h]: ["GET", "/named-queries/{NamedQueryId}", 200] }, () => GetNamedQueryInput$, () => GetNamedQueryOutput$
 ];
 export var GetNotebookMetadata$: StaticOperationSchema = [9, n0, _GNM,
-  0, () => GetNotebookMetadataInput$, () => GetNotebookMetadataOutput$
+  { [_h]: ["GET", "/notebooks/{NotebookId}/metadata", 200] }, () => GetNotebookMetadataInput$, () => GetNotebookMetadataOutput$
 ];
 export var GetPreparedStatement$: StaticOperationSchema = [9, n0, _GPS,
-  0, () => GetPreparedStatementInput$, () => GetPreparedStatementOutput$
+  { [_h]: ["GET", "/workgroups/{WorkGroup}/prepared-statements/{StatementName}", 200] }, () => GetPreparedStatementInput$, () => GetPreparedStatementOutput$
 ];
 export var GetQueryExecution$: StaticOperationSchema = [9, n0, _GQE,
-  0, () => GetQueryExecutionInput$, () => GetQueryExecutionOutput$
+  { [_h]: ["GET", "/query-executions/{QueryExecutionId}", 200] }, () => GetQueryExecutionInput$, () => GetQueryExecutionOutput$
 ];
 export var GetQueryResults$: StaticOperationSchema = [9, n0, _GQR,
-  0, () => GetQueryResultsInput$, () => GetQueryResultsOutput$
+  { [_h]: ["GET", "/query-executions/{QueryExecutionId}/results", 200] }, () => GetQueryResultsInput$, () => GetQueryResultsOutput$
 ];
-export var GetQueryRuntimeStatistics$: StaticOperationSchema = [9, n0, _GQRS,
-  0, () => GetQueryRuntimeStatisticsInput$, () => GetQueryRuntimeStatisticsOutput$
+export var GetQueryResultStream$: StaticOperationSchema = [9, n0, _GQRS,
+  { [_h]: ["GET", "/query-executions/{QueryExecutionId}/result-stream", 200] }, () => GetQueryResultStreamInput$, () => GetQueryResultStreamOutput$
+];
+export var GetQueryRuntimeStatistics$: StaticOperationSchema = [9, n0, _GQRSe,
+  { [_h]: ["GET", "/query-executions/{QueryExecutionId}/runtime-statistics", 200] }, () => GetQueryRuntimeStatisticsInput$, () => GetQueryRuntimeStatisticsOutput$
 ];
 export var GetResourceDashboard$: StaticOperationSchema = [9, n0, _GRD,
-  0, () => GetResourceDashboardRequest$, () => GetResourceDashboardResponse$
+  { [_h]: ["GET", "/resource-dashboard/{ResourceARN}", 200] }, () => GetResourceDashboardRequest$, () => GetResourceDashboardResponse$
 ];
 export var GetSession$: StaticOperationSchema = [9, n0, _GS,
-  0, () => GetSessionRequest$, () => GetSessionResponse$
+  { [_h]: ["GET", "/sessions/{SessionId}", 200] }, () => GetSessionRequest$, () => GetSessionResponse$
 ];
 export var GetSessionEndpoint$: StaticOperationSchema = [9, n0, _GSE,
-  0, () => GetSessionEndpointRequest$, () => GetSessionEndpointResponse$
+  { [_h]: ["GET", "/sessions/{SessionId}/endpoint", 200] }, () => GetSessionEndpointRequest$, () => GetSessionEndpointResponse$
 ];
 export var GetSessionStatus$: StaticOperationSchema = [9, n0, _GSS,
-  0, () => GetSessionStatusRequest$, () => GetSessionStatusResponse$
+  { [_h]: ["GET", "/sessions/{SessionId}/status", 200] }, () => GetSessionStatusRequest$, () => GetSessionStatusResponse$
 ];
 export var GetSystemTableConfiguration$: StaticOperationSchema = [9, n0, _GSTC,
-  0, () => GetSystemTableConfigurationInput$, () => GetSystemTableConfigurationOutput$
+  { [_h]: ["GET", "/system-tables/configurations/{TableName}", 200] }, () => GetSystemTableConfigurationInput$, () => GetSystemTableConfigurationOutput$
 ];
 export var GetTableMetadata$: StaticOperationSchema = [9, n0, _GTM,
-  0, () => GetTableMetadataInput$, () => GetTableMetadataOutput$
+  { [_h]: ["GET", "/data-catalogs/{CatalogName}/databases/{DatabaseName}/tables/{TableName}", 200] }, () => GetTableMetadataInput$, () => GetTableMetadataOutput$
 ];
 export var GetWorkGroup$: StaticOperationSchema = [9, n0, _GWG,
-  0, () => GetWorkGroupInput$, () => GetWorkGroupOutput$
+  { [_h]: ["GET", "/workgroups/{WorkGroup}", 200] }, () => GetWorkGroupInput$, () => GetWorkGroupOutput$
 ];
 export var ImportNotebook$: StaticOperationSchema = [9, n0, _IN,
-  0, () => ImportNotebookInput$, () => ImportNotebookOutput$
+  { [_h]: ["POST", "/workgroups/{WorkGroup}/notebooks/import", 200] }, () => ImportNotebookInput$, () => ImportNotebookOutput$
 ];
 export var ListApplicationDPUSizes$: StaticOperationSchema = [9, n0, _LADPUS,
-  0, () => ListApplicationDPUSizesInput$, () => ListApplicationDPUSizesOutput$
+  { [_h]: ["GET", "/application-dpu-sizes", 200] }, () => ListApplicationDPUSizesInput$, () => ListApplicationDPUSizesOutput$
 ];
 export var ListCalculationExecutions$: StaticOperationSchema = [9, n0, _LCE,
-  0, () => ListCalculationExecutionsRequest$, () => ListCalculationExecutionsResponse$
+  { [_h]: ["GET", "/sessions/{SessionId}/calculations", 200] }, () => ListCalculationExecutionsRequest$, () => ListCalculationExecutionsResponse$
 ];
 export var ListCapacityReservations$: StaticOperationSchema = [9, n0, _LCR,
-  0, () => ListCapacityReservationsInput$, () => ListCapacityReservationsOutput$
+  { [_h]: ["GET", "/capacity-reservations", 200] }, () => ListCapacityReservationsInput$, () => ListCapacityReservationsOutput$
 ];
 export var ListDatabases$: StaticOperationSchema = [9, n0, _LD,
-  0, () => ListDatabasesInput$, () => ListDatabasesOutput$
+  { [_h]: ["GET", "/data-catalogs/{CatalogName}/databases", 200] }, () => ListDatabasesInput$, () => ListDatabasesOutput$
 ];
 export var ListDataCatalogs$: StaticOperationSchema = [9, n0, _LDC,
-  0, () => ListDataCatalogsInput$, () => ListDataCatalogsOutput$
+  { [_h]: ["GET", "/data-catalogs", 200] }, () => ListDataCatalogsInput$, () => ListDataCatalogsOutput$
 ];
 export var ListEngineVersions$: StaticOperationSchema = [9, n0, _LEV,
-  0, () => ListEngineVersionsInput$, () => ListEngineVersionsOutput$
+  { [_h]: ["GET", "/engine-versions", 200] }, () => ListEngineVersionsInput$, () => ListEngineVersionsOutput$
 ];
 export var ListExecutors$: StaticOperationSchema = [9, n0, _LE,
-  0, () => ListExecutorsRequest$, () => ListExecutorsResponse$
+  { [_h]: ["GET", "/sessions/{SessionId}/executors", 200] }, () => ListExecutorsRequest$, () => ListExecutorsResponse$
 ];
 export var ListNamedQueries$: StaticOperationSchema = [9, n0, _LNQ,
-  0, () => ListNamedQueriesInput$, () => ListNamedQueriesOutput$
+  { [_h]: ["GET", "/named-queries", 200] }, () => ListNamedQueriesInput$, () => ListNamedQueriesOutput$
 ];
 export var ListNotebookMetadata$: StaticOperationSchema = [9, n0, _LNM,
-  0, () => ListNotebookMetadataInput$, () => ListNotebookMetadataOutput$
+  { [_h]: ["POST", "/workgroups/{WorkGroup}/notebooks/list", 200] }, () => ListNotebookMetadataInput$, () => ListNotebookMetadataOutput$
 ];
 export var ListNotebookSessions$: StaticOperationSchema = [9, n0, _LNS,
-  0, () => ListNotebookSessionsRequest$, () => ListNotebookSessionsResponse$
+  { [_h]: ["GET", "/notebooks/{NotebookId}/sessions", 200] }, () => ListNotebookSessionsRequest$, () => ListNotebookSessionsResponse$
 ];
 export var ListPreparedStatements$: StaticOperationSchema = [9, n0, _LPS,
-  0, () => ListPreparedStatementsInput$, () => ListPreparedStatementsOutput$
+  { [_h]: ["GET", "/workgroups/{WorkGroup}/prepared-statements", 200] }, () => ListPreparedStatementsInput$, () => ListPreparedStatementsOutput$
 ];
 export var ListQueryExecutions$: StaticOperationSchema = [9, n0, _LQE,
-  0, () => ListQueryExecutionsInput$, () => ListQueryExecutionsOutput$
+  { [_h]: ["GET", "/query-executions", 200] }, () => ListQueryExecutionsInput$, () => ListQueryExecutionsOutput$
 ];
 export var ListSessions$: StaticOperationSchema = [9, n0, _LS,
-  0, () => ListSessionsRequest$, () => ListSessionsResponse$
+  { [_h]: ["GET", "/workgroups/{WorkGroup}/sessions", 200] }, () => ListSessionsRequest$, () => ListSessionsResponse$
 ];
 export var ListSystemTableStatuses$: StaticOperationSchema = [9, n0, _LSTS,
-  0, () => ListSystemTableStatusesInput$, () => ListSystemTableStatusesOutput$
+  { [_h]: ["GET", "/system-tables/statuses", 200] }, () => ListSystemTableStatusesInput$, () => ListSystemTableStatusesOutput$
 ];
 export var ListTableMetadata$: StaticOperationSchema = [9, n0, _LTMi,
-  0, () => ListTableMetadataInput$, () => ListTableMetadataOutput$
+  { [_h]: ["GET", "/data-catalogs/{CatalogName}/databases/{DatabaseName}/tables", 200] }, () => ListTableMetadataInput$, () => ListTableMetadataOutput$
 ];
 export var ListTagsForResource$: StaticOperationSchema = [9, n0, _LTFR,
-  0, () => ListTagsForResourceInput$, () => ListTagsForResourceOutput$
+  { [_h]: ["GET", "/tags/{ResourceARN}", 200] }, () => ListTagsForResourceInput$, () => ListTagsForResourceOutput$
 ];
 export var ListWorkGroups$: StaticOperationSchema = [9, n0, _LWG,
-  0, () => ListWorkGroupsInput$, () => ListWorkGroupsOutput$
+  { [_h]: ["GET", "/workgroups", 200] }, () => ListWorkGroupsInput$, () => ListWorkGroupsOutput$
 ];
 export var PutCapacityAssignmentConfiguration$: StaticOperationSchema = [9, n0, _PCAC,
-  2, () => PutCapacityAssignmentConfigurationInput$, () => PutCapacityAssignmentConfigurationOutput$
+  { [_h]: ["PUT", "/capacity-reservations/{CapacityReservationName}/assignment-configuration", 200] }, () => PutCapacityAssignmentConfigurationInput$, () => PutCapacityAssignmentConfigurationOutput$
 ];
 export var StartCalculationExecution$: StaticOperationSchema = [9, n0, _SCE,
-  0, () => StartCalculationExecutionRequest$, () => StartCalculationExecutionResponse$
+  { [_h]: ["POST", "/sessions/{SessionId}/calculations", 200] }, () => StartCalculationExecutionRequest$, () => StartCalculationExecutionResponse$
 ];
 export var StartQueryExecution$: StaticOperationSchema = [9, n0, _SQE,
-  2, () => StartQueryExecutionInput$, () => StartQueryExecutionOutput$
+  { [_h]: ["POST", "/query-executions", 200] }, () => StartQueryExecutionInput$, () => StartQueryExecutionOutput$
 ];
 export var StartSession$: StaticOperationSchema = [9, n0, _SSt,
-  0, () => StartSessionRequest$, () => StartSessionResponse$
+  { [_h]: ["POST", "/workgroups/{WorkGroup}/sessions", 200] }, () => StartSessionRequest$, () => StartSessionResponse$
 ];
 export var StopCalculationExecution$: StaticOperationSchema = [9, n0, _SCEt,
-  0, () => StopCalculationExecutionRequest$, () => StopCalculationExecutionResponse$
+  { [_h]: ["POST", "/calculations/{CalculationExecutionId}/stop", 200] }, () => StopCalculationExecutionRequest$, () => StopCalculationExecutionResponse$
 ];
 export var StopQueryExecution$: StaticOperationSchema = [9, n0, _SQEt,
-  2, () => StopQueryExecutionInput$, () => StopQueryExecutionOutput$
+  { [_h]: ["POST", "/query-executions/{QueryExecutionId}/stop", 200] }, () => StopQueryExecutionInput$, () => StopQueryExecutionOutput$
 ];
 export var TagResource$: StaticOperationSchema = [9, n0, _TR,
-  0, () => TagResourceInput$, () => TagResourceOutput$
+  { [_h]: ["POST", "/tags/{ResourceARN}", 200] }, () => TagResourceInput$, () => TagResourceOutput$
 ];
 export var TerminateSession$: StaticOperationSchema = [9, n0, _TS,
-  0, () => TerminateSessionRequest$, () => TerminateSessionResponse$
+  { [_h]: ["POST", "/sessions/{SessionId}/terminate", 200] }, () => TerminateSessionRequest$, () => TerminateSessionResponse$
 ];
 export var UntagResource$: StaticOperationSchema = [9, n0, _UR,
-  0, () => UntagResourceInput$, () => UntagResourceOutput$
+  { [_h]: ["DELETE", "/tags/{ResourceARN}", 200] }, () => UntagResourceInput$, () => UntagResourceOutput$
 ];
 export var UpdateCapacityReservation$: StaticOperationSchema = [9, n0, _UCR,
-  0, () => UpdateCapacityReservationInput$, () => UpdateCapacityReservationOutput$
+  { [_h]: ["PATCH", "/capacity-reservations/{Name}", 200] }, () => UpdateCapacityReservationInput$, () => UpdateCapacityReservationOutput$
 ];
 export var UpdateDataCatalog$: StaticOperationSchema = [9, n0, _UDC,
-  0, () => UpdateDataCatalogInput$, () => UpdateDataCatalogOutput$
+  { [_h]: ["PATCH", "/data-catalogs/{Name}", 200] }, () => UpdateDataCatalogInput$, () => UpdateDataCatalogOutput$
 ];
 export var UpdateNamedQuery$: StaticOperationSchema = [9, n0, _UNQ,
-  2, () => UpdateNamedQueryInput$, () => UpdateNamedQueryOutput$
+  { [_h]: ["PATCH", "/named-queries/{NamedQueryId}", 200] }, () => UpdateNamedQueryInput$, () => UpdateNamedQueryOutput$
 ];
 export var UpdateNotebook$: StaticOperationSchema = [9, n0, _UN,
-  0, () => UpdateNotebookInput$, () => UpdateNotebookOutput$
+  { [_h]: ["PATCH", "/notebooks/{NotebookId}", 200] }, () => UpdateNotebookInput$, () => UpdateNotebookOutput$
 ];
 export var UpdateNotebookMetadata$: StaticOperationSchema = [9, n0, _UNM,
-  0, () => UpdateNotebookMetadataInput$, () => UpdateNotebookMetadataOutput$
+  { [_h]: ["PATCH", "/notebooks/{NotebookId}/metadata", 200] }, () => UpdateNotebookMetadataInput$, () => UpdateNotebookMetadataOutput$
 ];
 export var UpdatePreparedStatement$: StaticOperationSchema = [9, n0, _UPS,
-  0, () => UpdatePreparedStatementInput$, () => UpdatePreparedStatementOutput$
+  { [_h]: ["PATCH", "/workgroups/{WorkGroup}/prepared-statements/{StatementName}", 200] }, () => UpdatePreparedStatementInput$, () => UpdatePreparedStatementOutput$
 ];
 export var UpdateSystemTableConfiguration$: StaticOperationSchema = [9, n0, _USTC,
-  2, () => UpdateSystemTableConfigurationInput$, () => UpdateSystemTableConfigurationOutput$
+  { [_h]: ["PATCH", "/system-tables/configurations/{TableName}", 200] }, () => UpdateSystemTableConfigurationInput$, () => UpdateSystemTableConfigurationOutput$
 ];
 export var UpdateWorkGroup$: StaticOperationSchema = [9, n0, _UWG,
-  0, () => UpdateWorkGroupInput$, () => UpdateWorkGroupOutput$
+  { [_h]: ["PATCH", "/workgroups/{WorkGroup}", 200] }, () => UpdateWorkGroupInput$, () => UpdateWorkGroupOutput$
 ];

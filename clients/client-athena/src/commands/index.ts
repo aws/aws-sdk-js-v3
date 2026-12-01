@@ -30,6 +30,7 @@ export * from "./GetNamedQueryCommand";
 export * from "./GetNotebookMetadataCommand";
 export * from "./GetPreparedStatementCommand";
 export * from "./GetQueryExecutionCommand";
+export * from "./GetQueryResultStreamCommand";
 export * from "./GetQueryResultsCommand";
 export * from "./GetQueryRuntimeStatisticsCommand";
 export * from "./GetResourceDashboardCommand";

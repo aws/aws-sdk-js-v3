@@ -1,10 +1,10 @@
 // smithy-typescript generated code
 import { AwsSdkSigV4Signer } from "@aws-sdk/core/httpAuthSchemes";
-import { AwsJson1_1Protocol } from "@aws-sdk/core/protocols";
+import { AwsRestJsonProtocol } from "@aws-sdk/core/protocols";
 import { Sha256 } from "@smithy/core/checksum";
 import { NoOpLogger } from "@smithy/core/client";
 import { parseUrl } from "@smithy/core/protocols";
-import { fromBase64, fromUtf8, toBase64, toUtf8 } from "@smithy/core/serde";
+import { fromBase64, fromUtf8, sdkStreamMixin, toBase64, toUtf8 } from "@smithy/core/serde";
 import type { IdentityProviderConfig } from "@smithy/types";
 
 import type { AthenaClientConfig } from "./AthenaClient";
@@ -33,13 +33,14 @@ export const getRuntimeConfig = (config: AthenaClientConfig) => {
       },
     ],
     logger: config?.logger ?? new NoOpLogger(),
-    protocol: config?.protocol ?? AwsJson1_1Protocol,
+    protocol: config?.protocol ?? AwsRestJsonProtocol,
     protocolSettings: config?.protocolSettings ?? {
       defaultNamespace: "com.amazonaws.athena",
       errorTypeRegistries,
       version: "2017-05-18",
       serviceTarget: "AmazonAthena",
     },
+    sdkStreamMixin: config?.sdkStreamMixin ?? sdkStreamMixin,
     serviceId: config?.serviceId ?? "Athena",
     sha256: config?.sha256 ?? Sha256,
     urlParser: config?.urlParser ?? parseUrl,

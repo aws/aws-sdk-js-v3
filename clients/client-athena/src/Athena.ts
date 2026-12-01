@@ -169,6 +169,11 @@ import {
   GetQueryResultsCommand,
 } from "./commands/GetQueryResultsCommand";
 import {
+  type GetQueryResultStreamCommandInput,
+  type GetQueryResultStreamCommandOutput,
+  GetQueryResultStreamCommand,
+} from "./commands/GetQueryResultStreamCommand";
+import {
   type GetQueryRuntimeStatisticsCommandInput,
   type GetQueryRuntimeStatisticsCommandOutput,
   GetQueryRuntimeStatisticsCommand,
@@ -433,6 +438,7 @@ const commands = {
   GetPreparedStatementCommand,
   GetQueryExecutionCommand,
   GetQueryResultsCommand,
+  GetQueryResultStreamCommand,
   GetQueryRuntimeStatisticsCommand,
   GetResourceDashboardCommand,
   GetSessionCommand,
@@ -1046,6 +1052,23 @@ export interface Athena {
     args: GetQueryResultsCommandInput,
     options: AthenaRequestOptions,
     cb: (err: any, data?: GetQueryResultsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetQueryResultStreamCommand}
+   */
+  getQueryResultStream(
+    args: GetQueryResultStreamCommandInput,
+    options?: AthenaRequestOptions
+  ): Promise<GetQueryResultStreamCommandOutput>;
+  getQueryResultStream(
+    args: GetQueryResultStreamCommandInput,
+    cb: (err: any, data?: GetQueryResultStreamCommandOutput) => void
+  ): void;
+  getQueryResultStream(
+    args: GetQueryResultStreamCommandInput,
+    options: AthenaRequestOptions,
+    cb: (err: any, data?: GetQueryResultStreamCommandOutput) => void
   ): void;
 
   /**

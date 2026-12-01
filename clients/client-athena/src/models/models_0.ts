@@ -1,10 +1,14 @@
 // smithy-typescript generated code
+import type { StreamingBlobTypes } from "@smithy/types";
+
 import type {
   AuthenticationType,
   CalculationExecutionState,
   CapacityAllocationStatus,
   CapacityReservationStatus,
   ColumnNullable,
+  CompatibilityConfidence,
+  CompatibilityStatus,
   ConnectionType,
   DatabaseAttributes,
   DataCatalogStatus,
@@ -60,6 +64,46 @@ export interface BatchGetNamedQueryInput {
 }
 
 /**
+ * <p>The result of translating a named query to DuckDB.</p>
+ * @public
+ */
+export interface NamedQueryCompatibilityResult {
+  /**
+   * <p>The unique ID of the translation.</p>
+   * @public
+   */
+  Id?: string | undefined;
+
+  /**
+   * <p>The translated query string for DuckDB.</p>
+   * @public
+   */
+  TargetQuery?: string | undefined;
+
+  /**
+   * <p>The status of the translation. Valid values are <code>SUCCEEDED</code> and
+   *                 <code>FAILED</code>.</p>
+   * @public
+   */
+  Status?: CompatibilityStatus | undefined;
+
+  /**
+   * <p>The confidence that the translated query is equivalent to the original query. Valid
+   *                 values are <code>NO_TRANSLATION_NEEDED</code>, <code>TRANSLATED_TO_TARGET_DIALECT</code>,
+   *                 and <code>TRANSLATION_NEEDS_HUMAN_REVIEW</code>.</p>
+   * @public
+   */
+  Confidence?: CompatibilityConfidence | undefined;
+
+  /**
+   * <p>A JSON-formatted summary of the translation, including any validation checks that were
+   *                 run and their results.</p>
+   * @public
+   */
+  ResultSummary?: string | undefined;
+}
+
+/**
  * <p>A query, where <code>QueryString</code> contains the SQL statements that make up the
  *             query.</p>
  * @public
@@ -100,6 +144,13 @@ export interface NamedQuery {
    * @public
    */
   WorkGroup?: string | undefined;
+
+  /**
+   * <p>The result of translating the named query to DuckDB, if a
+   *                 translation has been performed.</p>
+   * @public
+   */
+  CompatibilityResult?: NamedQueryCompatibilityResult | undefined;
 }
 
 /**
@@ -268,6 +319,167 @@ export interface BatchGetQueryExecutionInput {
    * @public
    */
   QueryExecutionIds: string[] | undefined;
+}
+
+/**
+ * <p>Identifies the original query that a DuckDB query was
+ *                 translated from as part of a compatibility validation.</p>
+ * @public
+ */
+export interface CompatibilityContext {
+  /**
+   * <p>The unique ID of the translation.</p>
+   * @public
+   */
+  Id?: string | undefined;
+
+  /**
+   * <p>The ID of the original query execution that was translated.</p>
+   * @public
+   */
+  SourceQueryExecutionId?: string | undefined;
+
+  /**
+   * <p>The name of the workgroup that ran the original query.</p>
+   * @public
+   */
+  SourceWorkGroup?: string | undefined;
+}
+
+/**
+ * <p>The result of translating a query to DuckDB, and of
+ *                 validating the translated query, if performed.</p>
+ * @public
+ */
+export interface CompatibilityResult {
+  /**
+   * <p>The unique ID of the translation.</p>
+   * @public
+   */
+  Id?: string | undefined;
+
+  /**
+   * <p>The translated query string for DuckDB.</p>
+   * @public
+   */
+  TargetQuery?: string | undefined;
+
+  /**
+   * <p>The status of the translation, and of the validation if one was run. Valid values are
+   *                 <code>SUCCEEDED</code> and <code>FAILED</code>.</p>
+   * @public
+   */
+  Status?: CompatibilityStatus | undefined;
+
+  /**
+   * <p>The confidence that the translated query is equivalent to the original query. Valid
+   *                 values are <code>NO_TRANSLATION_NEEDED</code>, <code>TRANSLATED_TO_TARGET_DIALECT</code>,
+   *                 and <code>TRANSLATION_NEEDS_HUMAN_REVIEW</code>.</p>
+   * @public
+   */
+  Confidence?: CompatibilityConfidence | undefined;
+
+  /**
+   * <p>The ID of a previous query execution whose translation result was reused for this
+   *                 query, if any.</p>
+   * @public
+   */
+  SourceQueryExecutionId?: string | undefined;
+
+  /**
+   * <p>The ID of the query execution that ran the translated query on DuckDB for
+   *                 validation.</p>
+   * @public
+   */
+  TargetQueryExecutionId?: string | undefined;
+
+  /**
+   * <p>The IDs of all query executions that were attempted to validate the translated query on
+   *                     DuckDB. Present only when the translated query was
+   *                 validated.</p>
+   * @public
+   */
+  TargetQueryExecutionAttempts?: string[] | undefined;
+
+  /**
+   * <p>A JSON-formatted summary of the validation, including execution and data validation
+   *                 checks, the checks that passed and failed, and the execution times of the original and
+   *                 translated queries.</p>
+   * @public
+   */
+  ResultSummary?: string | undefined;
+}
+
+/**
+ * <p>A classification refers to a set of specific configurations.</p>
+ * @public
+ */
+export interface Classification {
+  /**
+   * <p>The name of the configuration classification.</p>
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * <p>A set of properties specified within a configuration classification.</p>
+   * @public
+   */
+  Properties?: Record<string, string> | undefined;
+}
+
+/**
+ * <p>The engine configuration for the workgroup, which includes the minimum/maximum number of Data Processing Units (DPU) that queries should use when
+ *             running in provisioned capacity. If not specified, Athena uses default values (Default value for min is 4 and for max is Minimum of 124 and allocated DPUs).</p>
+ *          <p>To specify DPU values for PC queries the WG containing EngineConfiguration should have the following values:
+ *         The name of the Classifications should be <code>athena-query-engine-properties</code>, with the only allowed properties as <code>max-dpu-count</code> and <code>min-dpu-count</code>.</p>
+ * @public
+ */
+export interface EngineConfiguration {
+  /**
+   * <p>The number of DPUs to use for the coordinator. A coordinator is a special executor
+   *             that orchestrates processing work and manages other executors in a notebook session. The
+   *             default is 1.</p>
+   * @public
+   */
+  CoordinatorDpuSize?: number | undefined;
+
+  /**
+   * <p>The maximum number of DPUs that can run concurrently.</p>
+   * @public
+   */
+  MaxConcurrentDpus?: number | undefined;
+
+  /**
+   * <p>The default number of DPUs to use for executors. An executor is the smallest unit of
+   *             compute that a notebook session can request from Athena. The default is
+   *             1.</p>
+   * @public
+   */
+  DefaultExecutorDpuSize?: number | undefined;
+
+  /**
+   * <p>Contains additional notebook engine <code>MAP<string, string></code> parameter
+   *             mappings in the form of key-value pairs. To specify an Athena notebook that
+   *             the Jupyter server will download and serve, specify a value for the <a>StartSessionRequest$NotebookVersion</a> field, and then add a key named
+   *                 <code>NotebookId</code> to <code>AdditionalConfigs</code> that has the value of the
+   *                 Athena notebook ID.</p>
+   * @public
+   */
+  AdditionalConfigs?: Record<string, string> | undefined;
+
+  /**
+   * <p>Specifies custom jar files and Spark properties for use cases like cluster encryption,
+   *             table formats, and general Spark tuning.</p>
+   * @public
+   */
+  SparkProperties?: Record<string, string> | undefined;
+
+  /**
+   * <p>The configuration classifications that can be specified for the engine.</p>
+   * @public
+   */
+  Classifications?: Classification[] | undefined;
 }
 
 /**
@@ -593,6 +805,13 @@ export interface QueryExecutionStatistics {
    * @public
    */
   DpuCount?: number | undefined;
+
+  /**
+   * <p>The compute that the query consumed, in DPU-milliseconds (the number of DPUs
+   *                 multiplied by the time, in milliseconds, that they were used).</p>
+   * @public
+   */
+  DpuConsumedInMillis?: number | undefined;
 }
 
 /**
@@ -790,6 +1009,28 @@ export interface QueryExecution {
    * @public
    */
   QueryResultsS3AccessGrantsConfiguration?: QueryResultsS3AccessGrantsConfiguration | undefined;
+
+  /**
+   * <p>The effective engine configuration that was applied to the query, such as the minimum
+   *                 and maximum number of DPUs used when the query runs in a capacity reservation.</p>
+   * @public
+   */
+  EngineConfiguration?: EngineConfiguration | undefined;
+
+  /**
+   * <p>The result of translating this query to DuckDB, and of
+   *                 validating the translated query, if performed. Returned only for queries in the
+   *                 <code>SUCCEEDED</code> state.</p>
+   * @public
+   */
+  CompatibilityResult?: CompatibilityResult | undefined;
+
+  /**
+   * <p>For a query that ran on DuckDB as part of a compatibility
+   *                 validation, identifies the original query that it was translated from.</p>
+   * @public
+   */
+  CompatibilityContext?: CompatibilityContext | undefined;
 }
 
 /**
@@ -1478,7 +1719,7 @@ export interface CreateSystemTableConfigurationInput {
   TableName: SystemTableName | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key to use
+   * <p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use
    *             for encrypting the system table data.</p>
    * @public
    */
@@ -1502,7 +1743,7 @@ export interface CreateSystemTableConfigurationOutput {
   TableName?: SystemTableName | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key used
+   * <p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key used
    *             for encrypting the system table data.</p>
    * @public
    */
@@ -1533,78 +1774,6 @@ export interface CustomerContentEncryptionConfiguration {
    * @public
    */
   KmsKey: string | undefined;
-}
-
-/**
- * <p>A classification refers to a set of specific configurations.</p>
- * @public
- */
-export interface Classification {
-  /**
-   * <p>The name of the configuration classification.</p>
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * <p>A set of properties specified within a configuration classification.</p>
-   * @public
-   */
-  Properties?: Record<string, string> | undefined;
-}
-
-/**
- * <p>The engine configuration for the workgroup, which includes the minimum/maximum number of Data Processing Units (DPU) that queries should use when
- *             running in provisioned capacity. If not specified, Athena uses default values (Default value for min is 4 and for max is Minimum of 124 and allocated DPUs).</p>
- *          <p>To specify DPU values for PC queries the WG containing EngineConfiguration should have the following values:
- *         The name of the Classifications should be <code>athena-query-engine-properties</code>, with the only allowed properties as <code>max-dpu-count</code> and <code>min-dpu-count</code>.</p>
- * @public
- */
-export interface EngineConfiguration {
-  /**
-   * <p>The number of DPUs to use for the coordinator. A coordinator is a special executor
-   *             that orchestrates processing work and manages other executors in a notebook session. The
-   *             default is 1.</p>
-   * @public
-   */
-  CoordinatorDpuSize?: number | undefined;
-
-  /**
-   * <p>The maximum number of DPUs that can run concurrently.</p>
-   * @public
-   */
-  MaxConcurrentDpus?: number | undefined;
-
-  /**
-   * <p>The default number of DPUs to use for executors. An executor is the smallest unit of
-   *             compute that a notebook session can request from Athena. The default is
-   *             1.</p>
-   * @public
-   */
-  DefaultExecutorDpuSize?: number | undefined;
-
-  /**
-   * <p>Contains additional notebook engine <code>MAP<string, string></code> parameter
-   *             mappings in the form of key-value pairs. To specify an Athena notebook that
-   *             the Jupyter server will download and serve, specify a value for the <a>StartSessionRequest$NotebookVersion</a> field, and then add a key named
-   *                 <code>NotebookId</code> to <code>AdditionalConfigs</code> that has the value of the
-   *                 Athena notebook ID.</p>
-   * @public
-   */
-  AdditionalConfigs?: Record<string, string> | undefined;
-
-  /**
-   * <p>Specifies custom jar files and Spark properties for use cases like cluster encryption,
-   *             table formats, and general Spark tuning.</p>
-   * @public
-   */
-  SparkProperties?: Record<string, string> | undefined;
-
-  /**
-   * <p>The configuration classifications that can be specified for the engine.</p>
-   * @public
-   */
-  Classifications?: Classification[] | undefined;
 }
 
 /**
@@ -2885,6 +3054,53 @@ export interface GetQueryResultsOutput {
 /**
  * @public
  */
+export interface GetQueryResultStreamInput {
+  /**
+   * <p>The unique ID of the query execution.</p>
+   * @public
+   */
+  QueryExecutionId: string | undefined;
+
+  /**
+   * <p>An optional byte range header. Format: <code>bytes=N-M</code>. When specified,
+   *                 returns HTTP 206 with the requested byte slice.</p>
+   * @public
+   */
+  Range?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetQueryResultStreamOutput {
+  /**
+   * <p>The raw binary stream of query result data.</p>
+   * @public
+   */
+  Body: StreamingBlobTypes | undefined;
+
+  /**
+   * <p>The MIME type of the result data.</p>
+   * @public
+   */
+  ContentType?: string | undefined;
+
+  /**
+   * <p>The content range for partial responses (HTTP 206).</p>
+   * @public
+   */
+  ContentRange?: string | undefined;
+
+  /**
+   * <p>Indicates the server accepts byte-range requests. Value: <code>bytes</code>.</p>
+   * @public
+   */
+  AcceptRanges?: string | undefined;
+}
+
+/**
+ * @public
+ */
 export interface GetQueryRuntimeStatisticsInput {
   /**
    * <p>The unique ID of the query execution.</p>
@@ -3274,7 +3490,7 @@ export interface GetSystemTableConfigurationOutput {
   TableName?: SystemTableName | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key used
+   * <p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key used
    *             for encrypting the system table data.</p>
    * @public
    */
@@ -4919,6 +5135,15 @@ export interface StartQueryExecutionInput {
    * @public
    */
   EngineConfiguration?: EngineConfiguration | undefined;
+
+  /**
+   * <p>The engine version to run this query on, overriding the engine version of the workgroup for this
+   *             query only. Possible values are determined by the output of <code>ListEngineVersions</code>.
+   *             <code>AUTO</code> is not supported. If not specified, the query runs on the engine version of the
+   *             workgroup.</p>
+   * @public
+   */
+  EngineVersion?: string | undefined;
 }
 
 /**
@@ -5454,7 +5679,7 @@ export interface UpdateSystemTableConfigurationInput {
   TableName: SystemTableName | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key to use
+   * <p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use
    *             for encrypting the system table data. The encryption key is immutable while the system
    *             table exists, so a change takes effect only after the table has been deleted.</p>
    * @public
@@ -5473,7 +5698,7 @@ export interface UpdateSystemTableConfigurationOutput {
   TableName?: SystemTableName | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key used
+   * <p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key used
    *             for encrypting the system table data.</p>
    * @public
    */

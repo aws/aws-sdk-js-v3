@@ -415,6 +415,13 @@ GetQueryResults
 </details>
 <details>
 <summary>
+GetQueryResultStream
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/athena/command/GetQueryResultStreamCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-athena/Interface/GetQueryResultStreamCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-athena/Interface/GetQueryResultStreamCommandOutput/)
+</details>
+<details>
+<summary>
 GetQueryRuntimeStatistics
 </summary>
 

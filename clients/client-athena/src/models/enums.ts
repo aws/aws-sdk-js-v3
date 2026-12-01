@@ -15,6 +15,33 @@ export type S3AclOption = (typeof S3AclOption)[keyof typeof S3AclOption];
  * @public
  * @enum
  */
+export const CompatibilityConfidence = {
+  NO_TRANSLATION_NEEDED: "NO_TRANSLATION_NEEDED",
+  TRANSLATED_TO_TARGET_DIALECT: "TRANSLATED_TO_TARGET_DIALECT",
+  TRANSLATION_NEEDS_HUMAN_REVIEW: "TRANSLATION_NEEDS_HUMAN_REVIEW",
+} as const;
+/**
+ * @public
+ */
+export type CompatibilityConfidence = (typeof CompatibilityConfidence)[keyof typeof CompatibilityConfidence];
+
+/**
+ * @public
+ * @enum
+ */
+export const CompatibilityStatus = {
+  FAILED: "FAILED",
+  SUCCEEDED: "SUCCEEDED",
+} as const;
+/**
+ * @public
+ */
+export type CompatibilityStatus = (typeof CompatibilityStatus)[keyof typeof CompatibilityStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const AuthenticationType = {
   DIRECTORY_IDENTITY: "DIRECTORY_IDENTITY",
 } as const;
