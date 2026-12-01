@@ -1,5 +1,6 @@
 // smithy-typescript generated code
 import type {
+  ExpressS3TableGranularity,
   IdentityFederationMode,
   LakehouseIdcRegistration,
   LakehouseRegistration,
@@ -919,6 +920,160 @@ export interface CreateReservationResponse {
    * @public
    */
   reservation?: Reservation | undefined;
+}
+
+/**
+ * <p>An IAM role or IAM user, identified by its ARN.</p>
+ * @public
+ */
+export interface IamPrincipalInput {
+  /**
+   * <p>The ARN of the IAM role or IAM user. The principal must be in the same account as the caller.</p>
+   * @public
+   */
+  arn: string | undefined;
+}
+
+/**
+ * <p>An identity principal to associate with or remove from a role type. Only IAM principals are supported.</p>
+ * @public
+ */
+export type PrincipalInput =
+  | PrincipalInput.IamMember
+  | PrincipalInput.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace PrincipalInput {
+  /**
+   * <p>An IAM role or IAM user.</p>
+   * @public
+   */
+  export interface IamMember {
+    iam: IamPrincipalInput;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    iam?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    iam: (value: IamPrincipalInput) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * @public
+ */
+export interface CreateRoleAssociationRequest {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the default endpoint. Only <code>express-default</code> is supported, and it must be in the same Amazon Web Services account as the caller. The ARN format is <code>arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default</code>, for example <code>arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default</code>.</p>
+   * @public
+   */
+  targetArn: string | undefined;
+
+  /**
+   * <p>The case-sensitive system-defined role to associate the principal with. Valid values are <code>sys:superuser</code>, <code>sys:operator</code>, <code>sys:dba</code>, <code>sys:secadmin</code>, and <code>sys:monitor</code>. On the express configuration, <code>sys:operator</code>, <code>sys:dba</code>, and <code>sys:superuser</code> give the same permissions.</p>
+   * @public
+   */
+  roleType: string | undefined;
+
+  /**
+   * <p>The IAM role or IAM user to associate with the role type, specified by its ARN. The principal must exist and must be in the same Amazon Web Services account as the caller.</p>
+   * @public
+   */
+  principal: PrincipalInput | undefined;
+}
+
+/**
+ * <p>An IAM role or IAM user in a role association.</p>
+ * @public
+ */
+export interface IamPrincipalOutput {
+  /**
+   * <p>The ARN of the IAM role or IAM user.</p>
+   * @public
+   */
+  arn: string | undefined;
+
+  /**
+   * <p>The unique ID that IAM assigned to the principal. Amazon Redshift looks up this ID from the principal ARN when it creates the association. Role IDs begin with <code>AROA</code>, and user IDs begin with <code>AIDA</code>. The association is tied to this ID. A deleted and recreated IAM principal with the same ARN doesn't inherit the previous principal's association. The response omits this field when an idempotent <code>DeleteRoleAssociation</code> request finds no existing association.</p>
+   * @public
+   */
+  resolvedUniqueId?: string | undefined;
+}
+
+/**
+ * <p>An identity principal returned in a role association.</p>
+ * @public
+ */
+export type PrincipalOutput =
+  | PrincipalOutput.IamMember
+  | PrincipalOutput.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace PrincipalOutput {
+  /**
+   * <p>An IAM role or IAM user.</p>
+   * @public
+   */
+  export interface IamMember {
+    iam: IamPrincipalOutput;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    iam?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    iam: (value: IamPrincipalOutput) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * @public
+ */
+export interface CreateRoleAssociationResponse {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the default endpoint.</p>
+   * @public
+   */
+  targetArn?: string | undefined;
+
+  /**
+   * <p>The system-defined role the principal is associated with.</p>
+   * @public
+   */
+  roleType?: string | undefined;
+
+  /**
+   * <p>The associated principal, including its resolved unique ID.</p>
+   * @public
+   */
+  principal?: PrincipalOutput | undefined;
 }
 
 /**
@@ -1910,6 +2065,52 @@ export interface DeleteResourcePolicyResponse {}
 /**
  * @public
  */
+export interface DeleteRoleAssociationRequest {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the default endpoint. Only <code>express-default</code> is supported, and it must be in the same Amazon Web Services account as the caller. The ARN format is <code>arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default</code>, for example <code>arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default</code>.</p>
+   * @public
+   */
+  targetArn: string | undefined;
+
+  /**
+   * <p>The case-sensitive system-defined role to remove the principal from. Valid values are <code>sys:superuser</code>, <code>sys:operator</code>, <code>sys:dba</code>, <code>sys:secadmin</code>, and <code>sys:monitor</code>.</p>
+   * @public
+   */
+  roleType: string | undefined;
+
+  /**
+   * <p>The IAM role or IAM user to remove from the role type. Specify the ARN used to create the association. The IAM principal doesn't need to exist when you delete the association.</p>
+   * @public
+   */
+  principal: PrincipalInput | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteRoleAssociationResponse {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the default endpoint.</p>
+   * @public
+   */
+  targetArn?: string | undefined;
+
+  /**
+   * <p>The system-defined role specified in the request.</p>
+   * @public
+   */
+  roleType?: string | undefined;
+
+  /**
+   * <p>The principal from the request. If the request removed an existing association, the response includes its resolved unique ID. If no association existed, the response omits the resolved unique ID.</p>
+   * @public
+   */
+  principal?: PrincipalOutput | undefined;
+}
+
+/**
+ * @public
+ */
 export interface DeleteScheduledActionRequest {
   /**
    * <p>The name of the scheduled action to delete.</p>
@@ -2015,6 +2216,200 @@ export interface DeleteWorkgroupResponse {
    * @public
    */
   workgroup: Workgroup | undefined;
+}
+
+/**
+ * <p>Describes the state of publishing system tables to Amazon S3 Tables for Amazon Redshift Serverless with express configuration.</p>
+ * @public
+ */
+export interface ExpressS3TablePublishStatus {
+  /**
+   * <p>The system tables currently being published.</p>
+   * @public
+   */
+  s3Tables?: string[] | undefined;
+
+  /**
+   * <p>The identifier of the namespace in the S3 table bucket that holds the published tables.</p>
+   * @public
+   */
+  s3TableNamespace?: string | undefined;
+
+  /**
+   * <p>The scope currently in effect: <code>workgroup</code> (Amazon Redshift Serverless with express configuration) or <code>account</code> (the Amazon Web Services account).</p>
+   * @public
+   */
+  s3TableGranularity?: ExpressS3TableGranularity | undefined;
+
+  /**
+   * <p> <code>true</code> when every current and future system table is published, rather than an explicit list of tables.</p>
+   * @public
+   */
+  enabledAll?: boolean | undefined;
+
+  /**
+   * <p>A map of system table name to the time that table last received data, as an ISO-8601 timestamp. A table that hasn't been ingested yet is absent from the map. Use it to judge data freshness.</p>
+   * @public
+   */
+  lastIngestionTimes?: Record<string, string> | undefined;
+}
+
+/**
+ * <p>The current logging configuration of Amazon Redshift Serverless with express configuration.</p>
+ * @public
+ */
+export interface LoggingConfigurationStatus {
+  /**
+   * <p>The types of logs exported to Amazon CloudWatch for Amazon Redshift Serverless with express configuration. An empty list means no logs are exported.</p>
+   * @public
+   */
+  logExports?: LogExport[] | undefined;
+
+  /**
+   * <p>The current status of publishing system tables to Amazon S3 Tables. This field is present only when publishing to S3 Tables is configured. An <code>UpdateExpressConfiguration</code> response includes it only when the request enables publishing to S3 Tables. To read the status after any other update, call <code>GetExpressConfiguration</code>.</p>
+   * @public
+   */
+  s3TablePublishStatus?: ExpressS3TablePublishStatus | undefined;
+}
+
+/**
+ * <p>The configuration of Amazon Redshift Serverless with express configuration.</p>
+ * @public
+ */
+export interface ExpressConfiguration {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the default endpoint, in the form <code>arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default</code>.</p>
+   * @public
+   */
+  workgroupArn?: string | undefined;
+
+  /**
+   * <p>The name of the default endpoint. The value is always <code>express-default</code>.</p>
+   * @public
+   */
+  workgroupName?: string | undefined;
+
+  /**
+   * <p>An array of parameters that are set for Amazon Redshift Serverless with express configuration. The response includes default values for parameters that you haven't set. Query monitoring rule parameters such as <code>max_join_row_count</code> are not returned when they are not set or are set to <code>-1</code>. The exception is <code>max_query_execution_time</code>, which defaults to <code>14400</code>.</p>
+   * @public
+   */
+  configParameters?: ConfigParameter[] | undefined;
+
+  /**
+   * <p>The maximum capacity that Amazon Redshift Serverless with express configuration uses to serve queries, in Redshift Processing Units (RPUs). The response omits this field when no maximum capacity is set. In that case, capacity scales up to 512 RPUs.</p>
+   * @public
+   */
+  maxCapacity?: number | undefined;
+
+  /**
+   * <p>The service-managed regional endpoint that you run queries against, in the form <code>express-default.express.region.redshift-serverless.amazonaws.com</code>. The port is always <code>5439</code>.</p>
+   * @public
+   */
+  endpoint?: Endpoint | undefined;
+
+  /**
+   * <p>The name of the database. The value is always <code>dev</code>.</p>
+   * @public
+   */
+  dbName?: string | undefined;
+
+  /**
+   * <p>The logging configuration of Amazon Redshift Serverless with express configuration: the audit logs exported to Amazon CloudWatch and the status of publishing system tables to Amazon S3 Tables.</p>
+   * @public
+   */
+  loggingConfiguration?: LoggingConfigurationStatus | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetExpressConfigurationRequest {}
+
+/**
+ * @public
+ */
+export interface GetExpressConfigurationResponse {
+  /**
+   * <p>The configuration of Amazon Redshift Serverless with express configuration.</p>
+   * @public
+   */
+  expressConfiguration: ExpressConfiguration | undefined;
+}
+
+/**
+ * <p>Specifies a change to the logging configuration of Amazon Redshift Serverless with express configuration. <code>logDestinationType</code> selects the destination. When it is <code>s3table</code>, the S3 Tables members apply. Omit <code>logExports</code> in this case. When it is <code>cloudwatch</code> or omitted, <code>logExports</code> is required. Omit the S3 Tables members in this case.</p>
+ * @public
+ */
+export interface LoggingConfiguration {
+  /**
+   * <p>The types of logs to export to Amazon CloudWatch. Available export types are <code>userlog</code>, <code>connectionlog</code>, and <code>useractivitylog</code>. Specify an empty list to stop exporting logs. Required when <code>logDestinationType</code> is <code>cloudwatch</code> or omitted. Can't be specified when <code>logDestinationType</code> is <code>s3table</code>.</p>
+   * @public
+   */
+  logExports?: LogExport[] | undefined;
+
+  /**
+   * <p>The destination for the log data. Valid values:</p> <ul> <li> <p> <code>cloudwatch</code> - Exports audit logs to Amazon CloudWatch. This is the default.</p> </li> <li> <p> <code>s3table</code> - Publishes system tables to Amazon S3 Tables.</p> </li> </ul>
+   * @public
+   */
+  logDestinationType?: LogDestinationType | undefined;
+
+  /**
+   * <p>Whether to enable or disable publishing system tables to Amazon S3 Tables. Valid values are <code>Enable</code> and <code>Disable</code>, and they are case-sensitive. When omitted, defaults to <code>Enable</code>. Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>
+   * @public
+   */
+  s3TableAction?: S3TableAction | undefined;
+
+  /**
+   * <p>The system tables to publish (on enable) or to stop publishing (on disable). Each value is either a system table view name that begins with <code>sys_</code> or the keyword <code>all</code>, in lowercase. Omitting this field, passing an empty list, or including <code>all</code> each select every current and future system table. Each name must be 1-128 characters, and the list can contain up to 256 names. Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>
+   * @public
+   */
+  s3TableNames?: string[] | undefined;
+
+  /**
+   * <p>The identifier of the Key Management Service key used to encrypt the published Amazon S3 Tables data. When omitted, the data is encrypted with SSE-S3 (Amazon S3 managed keys). Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>
+   * @public
+   */
+  s3TableKmsKeyId?: string | undefined;
+
+  /**
+   * <p>The scope of the Amazon S3 Tables destination. Valid only when <code>logDestinationType</code> is <code>s3table</code>. Valid values are case-sensitive:</p> <ul> <li> <p> <code>workgroup</code> - Scopes the published tables to Amazon Redshift Serverless with express configuration. This is the default.</p> </li> <li> <p> <code>account</code> - Scopes the published tables to the Amazon Web Services account.</p> </li> </ul>
+   * @public
+   */
+  s3TableGranularity?: ExpressS3TableGranularity | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateExpressConfigurationRequest {
+  /**
+   * <p>An array of parameters to set for advanced control over a database. The update merges with the current parameters: a parameter that you leave out of the request keeps its current value. You can set the following parameters:</p> <ul> <li> <p> <code>datestyle</code>, <code>enable_case_sensitive_identifier</code>, <code>enable_large_strings_opt_in</code>, <code>enable_user_activity_logging</code>, <code>query_group</code>, <code>search_path</code>, and <code>use_fips_ssl</code>.</p> </li> <li> <p>Query monitoring rules. To remove a rule, set its value to <code>-1</code>. Setting <code>max_query_execution_time</code> to <code>-1</code> also removes its default limit. The rules and their valid ranges are as follows:</p> <ul> <li> <p> <code>max_io_skew</code> – 0–99</p> </li> <li> <p> <code>max_join_row_count</code> – 0–999,999,999,999,999</p> </li> <li> <p> <code>max_nested_loop_join_row_count</code> – 0–999,999,999,999,999</p> </li> <li> <p> <code>max_query_blocks_read</code> – 0–1,048,575 (1 MB blocks)</p> </li> <li> <p> <code>max_query_execution_time</code> – 0–86,399 seconds (default <code>14400</code>)</p> </li> <li> <p> <code>max_query_queue_time</code> – 0–86,399 seconds</p> </li> <li> <p> <code>max_query_temp_blocks_to_disk</code> – 0–319,815,679 (1 MB blocks)</p> </li> <li> <p> <code>max_return_row_count</code> – 0–999,999,999,999,999</p> </li> <li> <p> <code>max_scan_row_count</code> – 0–999,999,999,999,999</p> </li> </ul> </li> </ul> <p>The following parameters, which Amazon Redshift Serverless supports, aren't supported on the express configuration: <code>wlm_json_configuration</code>, <code>require_ssl</code>, <code>max_query_cpu_time</code>, <code>max_query_cpu_usage_percent</code>, and <code>max_cpu_skew</code>. TLS is always required.</p>
+   * @public
+   */
+  configParameters?: ConfigParameter[] | undefined;
+
+  /**
+   * <p>The maximum capacity that Amazon Redshift Serverless with express configuration uses to serve queries, in Redshift Processing Units (RPUs). Valid values are 64–1024, in multiples of 8. To remove a previously set maximum capacity, specify <code>-1</code>. Without a maximum capacity, capacity scales up to 512 RPUs.</p>
+   * @public
+   */
+  maxCapacity?: number | undefined;
+
+  /**
+   * <p>The logging configuration to update: either the audit logs exported to Amazon CloudWatch, or publishing system tables to Amazon S3 Tables. You can change only one of the two in a single request.</p>
+   * @public
+   */
+  loggingConfiguration?: LoggingConfiguration | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateExpressConfigurationResponse {
+  /**
+   * <p>The updated configuration of Amazon Redshift Serverless with express configuration.</p>
+   * @public
+   */
+  expressConfiguration: ExpressConfiguration | undefined;
 }
 
 /**
@@ -2887,6 +3282,58 @@ export interface ListReservationsResponse {
    * @public
    */
   nextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListRoleAssociationsRequest {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the default endpoint. Only <code>express-default</code> is supported, and it must be in the same Amazon Web Services account as the caller. The ARN format is <code>arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default</code>, for example <code>arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default</code>.</p>
+   * @public
+   */
+  targetArn: string | undefined;
+
+  /**
+   * <p>The case-sensitive system-defined role to list principals for. Valid values are <code>sys:superuser</code>, <code>sys:operator</code>, <code>sys:dba</code>, <code>sys:secadmin</code>, and <code>sys:monitor</code>. When omitted, returns all existing role associations for the target, grouped by role type.</p>
+   * @public
+   */
+  roleType?: string | undefined;
+}
+
+/**
+ * <p>A system-defined role and the principals associated with it.</p>
+ * @public
+ */
+export interface RoleAssociationEntry {
+  /**
+   * <p>The system-defined role.</p>
+   * @public
+   */
+  roleType: string | undefined;
+
+  /**
+   * <p>The principals associated with the role type.</p>
+   * @public
+   */
+  principals: PrincipalOutput[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListRoleAssociationsResponse {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the default endpoint.</p>
+   * @public
+   */
+  targetArn?: string | undefined;
+
+  /**
+   * <p>The existing role associations, grouped by role type. The list is empty when no associations match the request.</p>
+   * @public
+   */
+  roleAssociations: RoleAssociationEntry[] | undefined;
 }
 
 /**

@@ -25,6 +25,10 @@ import {
   CreateReservationCommand,
   CreateReservationRequest$,
   CreateReservationResponse$,
+  CreateRoleAssociation$,
+  CreateRoleAssociationCommand,
+  CreateRoleAssociationRequest$,
+  CreateRoleAssociationResponse$,
   CreateScheduledAction$,
   CreateScheduledActionCommand,
   CreateScheduledActionRequest$,
@@ -62,6 +66,10 @@ import {
   DeleteResourcePolicyCommand,
   DeleteResourcePolicyRequest$,
   DeleteResourcePolicyResponse$,
+  DeleteRoleAssociation$,
+  DeleteRoleAssociationCommand,
+  DeleteRoleAssociationRequest$,
+  DeleteRoleAssociationResponse$,
   DeleteScheduledAction$,
   DeleteScheduledActionCommand,
   DeleteScheduledActionRequest$,
@@ -86,6 +94,9 @@ import {
   DryRunException$,
   Endpoint$,
   EndpointAccess$,
+  ExpressConfiguration$,
+  ExpressS3TableGranularity,
+  ExpressS3TablePublishStatus$,
   GetCredentials$,
   GetCredentialsCommand,
   GetCredentialsRequest$,
@@ -98,6 +109,10 @@ import {
   GetEndpointAccessCommand,
   GetEndpointAccessRequest$,
   GetEndpointAccessResponse$,
+  GetExpressConfiguration$,
+  GetExpressConfigurationCommand,
+  GetExpressConfigurationRequest$,
+  GetExpressConfigurationResponse$,
   GetIdentityCenterAuthToken$,
   GetIdentityCenterAuthTokenCommand,
   GetIdentityCenterAuthTokenRequest$,
@@ -146,6 +161,8 @@ import {
   GetWorkgroupCommand,
   GetWorkgroupRequest$,
   GetWorkgroupResponse$,
+  IamPrincipalInput$,
+  IamPrincipalOutput$,
   IdentityConfiguration$,
   IdentityFederationMode,
   IdentityFederationSetting$,
@@ -187,6 +204,10 @@ import {
   ListReservationsCommand,
   ListReservationsRequest$,
   ListReservationsResponse$,
+  ListRoleAssociations$,
+  ListRoleAssociationsCommand,
+  ListRoleAssociationsRequest$,
+  ListRoleAssociationsResponse$,
   ListScheduledActions$,
   ListScheduledActionsCommand,
   ListScheduledActionsRequest$,
@@ -221,6 +242,8 @@ import {
   ListWorkgroupsResponse$,
   LogDestinationType,
   LogExport,
+  LoggingConfiguration$,
+  LoggingConfigurationStatus$,
   ManagedWorkgroupListItem$,
   ManagedWorkgroupStatus,
   Namespace$,
@@ -243,6 +266,8 @@ import {
   paginateListWorkgroups,
   PerformanceTarget$,
   PerformanceTargetStatus,
+  PrincipalInput$,
+  PrincipalOutput$,
   PutResourcePolicy$,
   PutResourcePolicyCommand,
   PutResourcePolicyRequest$,
@@ -272,6 +297,7 @@ import {
   RestoreTableFromSnapshotCommand,
   RestoreTableFromSnapshotRequest$,
   RestoreTableFromSnapshotResponse$,
+  RoleAssociationEntry$,
   S3TableAction,
   S3TableGranularity,
   S3TablePublishStatus$,
@@ -309,6 +335,10 @@ import {
   UpdateEndpointAccessCommand,
   UpdateEndpointAccessRequest$,
   UpdateEndpointAccessResponse$,
+  UpdateExpressConfiguration$,
+  UpdateExpressConfigurationCommand,
+  UpdateExpressConfigurationRequest$,
+  UpdateExpressConfigurationResponse$,
   UpdateLakehouseConfiguration$,
   UpdateLakehouseConfigurationCommand,
   UpdateLakehouseConfigurationRequest$,
@@ -364,6 +394,8 @@ assert(typeof CreateNamespaceCommand === "function");
 assert(typeof CreateNamespace$ === "object");
 assert(typeof CreateReservationCommand === "function");
 assert(typeof CreateReservation$ === "object");
+assert(typeof CreateRoleAssociationCommand === "function");
+assert(typeof CreateRoleAssociation$ === "object");
 assert(typeof CreateScheduledActionCommand === "function");
 assert(typeof CreateScheduledAction$ === "object");
 assert(typeof CreateSnapshotCommand === "function");
@@ -382,6 +414,8 @@ assert(typeof DeleteNamespaceCommand === "function");
 assert(typeof DeleteNamespace$ === "object");
 assert(typeof DeleteResourcePolicyCommand === "function");
 assert(typeof DeleteResourcePolicy$ === "object");
+assert(typeof DeleteRoleAssociationCommand === "function");
+assert(typeof DeleteRoleAssociation$ === "object");
 assert(typeof DeleteScheduledActionCommand === "function");
 assert(typeof DeleteScheduledAction$ === "object");
 assert(typeof DeleteSnapshotCommand === "function");
@@ -398,6 +432,8 @@ assert(typeof GetCustomDomainAssociationCommand === "function");
 assert(typeof GetCustomDomainAssociation$ === "object");
 assert(typeof GetEndpointAccessCommand === "function");
 assert(typeof GetEndpointAccess$ === "object");
+assert(typeof GetExpressConfigurationCommand === "function");
+assert(typeof GetExpressConfiguration$ === "object");
 assert(typeof GetIdentityCenterAuthTokenCommand === "function");
 assert(typeof GetIdentityCenterAuthToken$ === "object");
 assert(typeof GetNamespaceCommand === "function");
@@ -436,6 +472,8 @@ assert(typeof ListReservationOfferingsCommand === "function");
 assert(typeof ListReservationOfferings$ === "object");
 assert(typeof ListReservationsCommand === "function");
 assert(typeof ListReservations$ === "object");
+assert(typeof ListRoleAssociationsCommand === "function");
+assert(typeof ListRoleAssociations$ === "object");
 assert(typeof ListScheduledActionsCommand === "function");
 assert(typeof ListScheduledActions$ === "object");
 assert(typeof ListSnapshotCopyConfigurationsCommand === "function");
@@ -470,6 +508,8 @@ assert(typeof UpdateCustomDomainAssociationCommand === "function");
 assert(typeof UpdateCustomDomainAssociation$ === "object");
 assert(typeof UpdateEndpointAccessCommand === "function");
 assert(typeof UpdateEndpointAccess$ === "object");
+assert(typeof UpdateExpressConfigurationCommand === "function");
+assert(typeof UpdateExpressConfiguration$ === "object");
 assert(typeof UpdateLakehouseConfigurationCommand === "function");
 assert(typeof UpdateLakehouseConfiguration$ === "object");
 assert(typeof UpdateNamespaceCommand === "function");
@@ -497,6 +537,8 @@ assert(typeof CreateNamespaceRequest$ === "object");
 assert(typeof CreateNamespaceResponse$ === "object");
 assert(typeof CreateReservationRequest$ === "object");
 assert(typeof CreateReservationResponse$ === "object");
+assert(typeof CreateRoleAssociationRequest$ === "object");
+assert(typeof CreateRoleAssociationResponse$ === "object");
 assert(typeof CreateScheduledActionRequest$ === "object");
 assert(typeof CreateScheduledActionResponse$ === "object");
 assert(typeof CreateSnapshotCopyConfigurationRequest$ === "object");
@@ -516,6 +558,8 @@ assert(typeof DeleteNamespaceRequest$ === "object");
 assert(typeof DeleteNamespaceResponse$ === "object");
 assert(typeof DeleteResourcePolicyRequest$ === "object");
 assert(typeof DeleteResourcePolicyResponse$ === "object");
+assert(typeof DeleteRoleAssociationRequest$ === "object");
+assert(typeof DeleteRoleAssociationResponse$ === "object");
 assert(typeof DeleteScheduledActionRequest$ === "object");
 assert(typeof DeleteScheduledActionResponse$ === "object");
 assert(typeof DeleteSnapshotCopyConfigurationRequest$ === "object");
@@ -528,12 +572,16 @@ assert(typeof DeleteWorkgroupRequest$ === "object");
 assert(typeof DeleteWorkgroupResponse$ === "object");
 assert(typeof Endpoint$ === "object");
 assert(typeof EndpointAccess$ === "object");
+assert(typeof ExpressConfiguration$ === "object");
+assert(typeof ExpressS3TablePublishStatus$ === "object");
 assert(typeof GetCredentialsRequest$ === "object");
 assert(typeof GetCredentialsResponse$ === "object");
 assert(typeof GetCustomDomainAssociationRequest$ === "object");
 assert(typeof GetCustomDomainAssociationResponse$ === "object");
 assert(typeof GetEndpointAccessRequest$ === "object");
 assert(typeof GetEndpointAccessResponse$ === "object");
+assert(typeof GetExpressConfigurationRequest$ === "object");
+assert(typeof GetExpressConfigurationResponse$ === "object");
 assert(typeof GetIdentityCenterAuthTokenRequest$ === "object");
 assert(typeof GetIdentityCenterAuthTokenResponse$ === "object");
 assert(typeof GetNamespaceRequest$ === "object");
@@ -558,6 +606,8 @@ assert(typeof GetUsageLimitRequest$ === "object");
 assert(typeof GetUsageLimitResponse$ === "object");
 assert(typeof GetWorkgroupRequest$ === "object");
 assert(typeof GetWorkgroupResponse$ === "object");
+assert(typeof IamPrincipalInput$ === "object");
+assert(typeof IamPrincipalOutput$ === "object");
 assert(typeof IdentityConfiguration$ === "object");
 assert(typeof IdentityFederationSetting$ === "object");
 assert(typeof ListCustomDomainAssociationsRequest$ === "object");
@@ -574,6 +624,8 @@ assert(typeof ListReservationOfferingsRequest$ === "object");
 assert(typeof ListReservationOfferingsResponse$ === "object");
 assert(typeof ListReservationsRequest$ === "object");
 assert(typeof ListReservationsResponse$ === "object");
+assert(typeof ListRoleAssociationsRequest$ === "object");
+assert(typeof ListRoleAssociationsResponse$ === "object");
 assert(typeof ListScheduledActionsRequest$ === "object");
 assert(typeof ListScheduledActionsResponse$ === "object");
 assert(typeof ListSnapshotCopyConfigurationsRequest$ === "object");
@@ -590,10 +642,14 @@ assert(typeof ListUsageLimitsRequest$ === "object");
 assert(typeof ListUsageLimitsResponse$ === "object");
 assert(typeof ListWorkgroupsRequest$ === "object");
 assert(typeof ListWorkgroupsResponse$ === "object");
+assert(typeof LoggingConfiguration$ === "object");
+assert(typeof LoggingConfigurationStatus$ === "object");
 assert(typeof ManagedWorkgroupListItem$ === "object");
 assert(typeof Namespace$ === "object");
 assert(typeof NetworkInterface$ === "object");
 assert(typeof PerformanceTarget$ === "object");
+assert(typeof PrincipalInput$ === "object");
+assert(typeof PrincipalOutput$ === "object");
 assert(typeof PutResourcePolicyRequest$ === "object");
 assert(typeof PutResourcePolicyResponse$ === "object");
 assert(typeof RecoveryPoint$ === "object");
@@ -608,6 +664,7 @@ assert(typeof RestoreTableFromRecoveryPointRequest$ === "object");
 assert(typeof RestoreTableFromRecoveryPointResponse$ === "object");
 assert(typeof RestoreTableFromSnapshotRequest$ === "object");
 assert(typeof RestoreTableFromSnapshotResponse$ === "object");
+assert(typeof RoleAssociationEntry$ === "object");
 assert(typeof S3TablePublishStatus$ === "object");
 assert(typeof Schedule$ === "object");
 assert(typeof ScheduledActionAssociation$ === "object");
@@ -627,6 +684,8 @@ assert(typeof UpdateCustomDomainAssociationRequest$ === "object");
 assert(typeof UpdateCustomDomainAssociationResponse$ === "object");
 assert(typeof UpdateEndpointAccessRequest$ === "object");
 assert(typeof UpdateEndpointAccessResponse$ === "object");
+assert(typeof UpdateExpressConfigurationRequest$ === "object");
+assert(typeof UpdateExpressConfigurationResponse$ === "object");
 assert(typeof UpdateLakehouseConfigurationRequest$ === "object");
 assert(typeof UpdateLakehouseConfigurationResponse$ === "object");
 assert(typeof UpdateNamespaceRequest$ === "object");
@@ -647,6 +706,7 @@ assert(typeof VpcEndpoint$ === "object");
 assert(typeof VpcSecurityGroupMembership$ === "object");
 assert(typeof Workgroup$ === "object");
 // enums
+assert(typeof ExpressS3TableGranularity === "object");
 assert(typeof IdentityFederationMode === "object");
 assert(typeof LakehouseIdcRegistration === "object");
 assert(typeof LakehouseRegistration === "object");

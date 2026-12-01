@@ -14,6 +14,9 @@ const _CNRr = "CreateNamespaceResponse";
 const _CP = "ConfigParameter";
 const _CPL = "ConfigParameterList";
 const _CR = "CreateReservation";
+const _CRA = "CreateRoleAssociation";
+const _CRAR = "CreateRoleAssociationRequest";
+const _CRARr = "CreateRoleAssociationResponse";
 const _CRPTS = "ConvertRecoveryPointToSnapshot";
 const _CRPTSR = "ConvertRecoveryPointToSnapshotRequest";
 const _CRPTSRo = "ConvertRecoveryPointToSnapshotResponse";
@@ -45,6 +48,9 @@ const _DN = "DeleteNamespace";
 const _DNR = "DeleteNamespaceRequest";
 const _DNRe = "DeleteNamespaceResponse";
 const _DP = "DbPassword";
+const _DRA = "DeleteRoleAssociation";
+const _DRAR = "DeleteRoleAssociationRequest";
+const _DRARe = "DeleteRoleAssociationResponse";
 const _DRE = "DryRunException";
 const _DRP = "DeleteResourcePolicy";
 const _DRPR = "DeleteResourcePolicyRequest";
@@ -68,6 +74,8 @@ const _DWRe = "DeleteWorkgroupResponse";
 const _E = "Endpoint";
 const _EA = "EndpointAccess";
 const _EAL = "EndpointAccessList";
+const _EC = "ExpressConfiguration";
+const _ESTPS = "ExpressS3TablePublishStatus";
 const _ET = "ExpirationTime";
 const _GC = "GetCredentials";
 const _GCDA = "GetCustomDomainAssociation";
@@ -78,6 +86,9 @@ const _GCRe = "GetCredentialsResponse";
 const _GEA = "GetEndpointAccess";
 const _GEAR = "GetEndpointAccessRequest";
 const _GEARe = "GetEndpointAccessResponse";
+const _GEC = "GetExpressConfiguration";
+const _GECR = "GetExpressConfigurationRequest";
+const _GECRe = "GetExpressConfigurationResponse";
 const _GICAT = "GetIdentityCenterAuthToken";
 const _GICATR = "GetIdentityCenterAuthTokenRequest";
 const _GICATRe = "GetIdentityCenterAuthTokenResponse";
@@ -119,10 +130,14 @@ const _ICBNFE = "Ipv6CidrBlockNotFoundException";
 const _ICE = "InsufficientCapacityException";
 const _IFS = "IdentityFederationSetting";
 const _IPE = "InvalidPaginationException";
+const _IPI = "IamPrincipalInput";
+const _IPO = "IamPrincipalOutput";
 const _ISE = "InternalServerException";
+const _LC = "LoggingConfiguration";
 const _LCDA = "ListCustomDomainAssociations";
 const _LCDAR = "ListCustomDomainAssociationsRequest";
 const _LCDARi = "ListCustomDomainAssociationsResponse";
+const _LCS = "LoggingConfigurationStatus";
 const _LEA = "ListEndpointAccess";
 const _LEAR = "ListEndpointAccessRequest";
 const _LEARi = "ListEndpointAccessResponse";
@@ -133,6 +148,9 @@ const _LN = "ListNamespaces";
 const _LNR = "ListNamespacesRequest";
 const _LNRi = "ListNamespacesResponse";
 const _LR = "ListReservations";
+const _LRA = "ListRoleAssociations";
+const _LRAR = "ListRoleAssociationsRequest";
+const _LRARi = "ListRoleAssociationsResponse";
 const _LRO = "ListReservationOfferings";
 const _LROR = "ListReservationOfferingsRequest";
 const _LRORi = "ListReservationOfferingsResponse";
@@ -171,11 +189,16 @@ const _N = "Namespace";
 const _NI = "NetworkInterface";
 const _NIL = "NetworkInterfaceList";
 const _NL = "NamespaceList";
+const _PI = "PrincipalInput";
+const _PO = "PrincipalOutput";
+const _POL = "PrincipalOutputList";
 const _PRP = "PutResourcePolicy";
 const _PRPR = "PutResourcePolicyRequest";
 const _PRPRu = "PutResourcePolicyResponse";
 const _PT = "PerformanceTarget";
 const _R = "Reservation";
+const _RAE = "RoleAssociationEntry";
+const _RAL = "RoleAssociationList";
 const _RFRP = "RestoreFromRecoveryPoint";
 const _RFRPR = "RestoreFromRecoveryPointRequest";
 const _RFRPRe = "RestoreFromRecoveryPointResponse";
@@ -225,6 +248,9 @@ const _UCDARp = "UpdateCustomDomainAssociationResponse";
 const _UEA = "UpdateEndpointAccess";
 const _UEAR = "UpdateEndpointAccessRequest";
 const _UEARp = "UpdateEndpointAccessResponse";
+const _UEC = "UpdateExpressConfiguration";
+const _UECR = "UpdateExpressConfigurationRequest";
+const _UECRp = "UpdateExpressConfigurationResponse";
 const _UL = "UsageLimit";
 const _ULC = "UpdateLakehouseConfiguration";
 const _ULCR = "UpdateLakehouseConfigurationRequest";
@@ -271,6 +297,7 @@ const _aWPRA = "accountsWithProvisionedRestoreAccess";
 const _aWRA = "accountsWithRestoreAccess";
 const _aZ = "availabilityZone";
 const _ad = "address";
+const _ar = "arn";
 const _as = "associations";
 const _at = "at";
 const _bA = "breachAction";
@@ -304,6 +331,7 @@ const _dU = "dbUser";
 const _e = "error";
 const _eA = "endpointArn";
 const _eAn = "enabledAll";
+const _eC = "expressConfiguration";
 const _eCFAO = "extraComputeForAutomaticOptimization";
 const _eCT = "endpointCreateTime";
 const _eD = "endDate";
@@ -329,10 +357,12 @@ const _iAT = "ipAddressType";
 const _iC = "identityConfiguration";
 const _iF = "identityFederation";
 const _iR = "iamRoles";
+const _ia = "iam";
 const _jN = "jsonName";
 const _k = "key";
 const _kKI = "kmsKeyId";
 const _l = "level";
+const _lC = "loggingConfiguration";
 const _lDT = "logDestinationType";
 const _lE = "logExports";
 const _lIAA = "lakehouseIdcApplicationArn";
@@ -364,7 +394,7 @@ const _o = "offering";
 const _oA = "ownerAccount";
 const _oI = "offeringId";
 const _oT = "offeringType";
-const _p = "period";
+const _p = "principal";
 const _pA = "publiclyAccessible";
 const _pIA = "privateIpAddress";
 const _pIMB = "progressInMegaBytes";
@@ -373,12 +403,15 @@ const _pPT = "pricePerformanceTarget";
 const _pTN = "pendingTrackName";
 const _pV = "parameterValue";
 const _pVa = "patchVersion";
+const _pe = "period";
 const _po = "port";
 const _pol = "policy";
+const _pr = "principals";
 const _r = "reservation";
 const _rA = "roleArn";
 const _rAe = "resourceArn";
 const _rAes = "reservationArn";
+const _rAo = "roleAssociations";
 const _rI = "reservationId";
 const _rIAA = "redshiftIdcApplicationArn";
 const _rL = "reservationsList";
@@ -391,7 +424,9 @@ const _rPI = "recoveryPointId";
 const _rPe = "recoveryPoint";
 const _rPec = "recoveryPoints";
 const _rPes = "resourcePolicy";
-const _rT = "requestTime";
+const _rT = "roleType";
+const _rTe = "requestTime";
+const _rUI = "resolvedUniqueId";
 const _ro = "roles";
 const _s = "smithy.ts.sdk.synthetic.com.amazonaws.redshiftserverless";
 const _sA = "scheduledAction";
@@ -422,9 +457,9 @@ const _sT = "startTime";
 const _sTA = "s3TableAction";
 const _sTG = "s3TableGranularity";
 const _sTKKI = "s3TableKmsKeyId";
-const _sTN = "sourceTableName";
-const _sTNa = "s3TableNamespace";
-const _sTNab = "s3TableNames";
+const _sTN = "s3TableNamespace";
+const _sTNa = "s3TableNames";
+const _sTNo = "sourceTableName";
 const _sTPS = "s3TablePublishStatus";
 const _sTa = "s3Tables";
 const _sc = "schedule";
@@ -434,7 +469,8 @@ const _sna = "snapshots";
 const _st = "status";
 const _sta = "state";
 const _t = "tags";
-const _tA = "targetAction";
+const _tA = "targetArn";
+const _tAa = "targetAction";
 const _tBSIMB = "totalBackupSizeInMegaBytes";
 const _tDIMB = "totalDataInMegaBytes";
 const _tDN = "targetDatabaseName";
@@ -648,9 +684,19 @@ export var CreateReservationResponse$: StaticStructureSchema = [3, n0, _CRRr,
   [_r],
   [() => Reservation$]
 ];
+export var CreateRoleAssociationRequest$: StaticStructureSchema = [3, n0, _CRAR,
+  0,
+  [_tA, _rT, _p],
+  [0, 0, () => PrincipalInput$], 3
+];
+export var CreateRoleAssociationResponse$: StaticStructureSchema = [3, n0, _CRARr,
+  0,
+  [_tA, _rT, _p],
+  [0, 0, () => PrincipalOutput$]
+];
 export var CreateScheduledActionRequest$: StaticStructureSchema = [3, n0, _CSAR,
   0,
-  [_sAN, _tA, _sc, _rA, _nN, _ena, _sAD, _sT, _eT],
+  [_sAN, _tAa, _sc, _rA, _nN, _ena, _sAD, _sT, _eT],
   [0, () => TargetAction$, () => Schedule$, 0, 0, 2, 0, 4, 4], 5
 ];
 export var CreateScheduledActionResponse$: StaticStructureSchema = [3, n0, _CSARr,
@@ -685,7 +731,7 @@ export var CreateSnapshotScheduleActionParameters$: StaticStructureSchema = [3, 
 ];
 export var CreateUsageLimitRequest$: StaticStructureSchema = [3, n0, _CULR,
   0,
-  [_rAe, _uT, _a, _p, _bA],
+  [_rAe, _uT, _a, _pe, _bA],
   [0, 0, 1, 0, 0], 3
 ];
 export var CreateUsageLimitResponse$: StaticStructureSchema = [3, n0, _CULRr,
@@ -742,6 +788,16 @@ export var DeleteResourcePolicyResponse$: StaticStructureSchema = [3, n0, _DRPRe
   0,
   [],
   []
+];
+export var DeleteRoleAssociationRequest$: StaticStructureSchema = [3, n0, _DRAR,
+  0,
+  [_tA, _rT, _p],
+  [0, 0, () => PrincipalInput$], 3
+];
+export var DeleteRoleAssociationResponse$: StaticStructureSchema = [3, n0, _DRARe,
+  0,
+  [_tA, _rT, _p],
+  [0, 0, () => PrincipalOutput$]
 ];
 export var DeleteScheduledActionRequest$: StaticStructureSchema = [3, n0, _DSAR,
   0,
@@ -803,6 +859,16 @@ export var EndpointAccess$: StaticStructureSchema = [3, n0, _EA,
   [_eN, _eS, _wN, _eCT, _po, _ad, _sI, _vSG, _vEp, _eA],
   [0, 0, 0, 5, 1, 0, 64 | 0, () => VpcSecurityGroupMembershipList, () => VpcEndpoint$, 0]
 ];
+export var ExpressConfiguration$: StaticStructureSchema = [3, n0, _EC,
+  0,
+  [_wA, _wN, _cP, _mC, _en, _dN, _lC],
+  [0, 0, () => ConfigParameterList, 1, () => Endpoint$, 0, () => LoggingConfigurationStatus$]
+];
+export var ExpressS3TablePublishStatus$: StaticStructureSchema = [3, n0, _ESTPS,
+  0,
+  [_sTa, _sTN, _sTG, _eAn, _lIT],
+  [64 | 0, 0, 0, 2, 128 | 0]
+];
 export var GetCredentialsRequest$: StaticStructureSchema = [3, n0, _GCR,
   0,
   [_dN, _dS, _wN, _cDN],
@@ -832,6 +898,16 @@ export var GetEndpointAccessResponse$: StaticStructureSchema = [3, n0, _GEARe,
   0,
   [_en],
   [() => EndpointAccess$]
+];
+export var GetExpressConfigurationRequest$: StaticStructureSchema = [3, n0, _GECR,
+  0,
+  [],
+  []
+];
+export var GetExpressConfigurationResponse$: StaticStructureSchema = [3, n0, _GECRe,
+  0,
+  [_eC],
+  [() => ExpressConfiguration$], 1
 ];
 export var GetIdentityCenterAuthTokenRequest$: StaticStructureSchema = [3, n0, _GICATR,
   0,
@@ -953,6 +1029,16 @@ export var GetWorkgroupResponse$: StaticStructureSchema = [3, n0, _GWRe,
   [_w],
   [() => Workgroup$], 1
 ];
+export var IamPrincipalInput$: StaticStructureSchema = [3, n0, _IPI,
+  0,
+  [_ar],
+  [0], 1
+];
+export var IamPrincipalOutput$: StaticStructureSchema = [3, n0, _IPO,
+  0,
+  [_ar, _rUI],
+  [0, 0], 1
+];
 export var IdentityConfiguration$: StaticStructureSchema = [3, n0, _IC,
   0,
   [_iF, _sRF],
@@ -1032,6 +1118,16 @@ export var ListReservationsResponse$: StaticStructureSchema = [3, n0, _LRRi,
   0,
   [_rL, _nT],
   [() => ReservationsList, 0], 1
+];
+export var ListRoleAssociationsRequest$: StaticStructureSchema = [3, n0, _LRAR,
+  0,
+  [_tA, _rT],
+  [0, 0], 1
+];
+export var ListRoleAssociationsResponse$: StaticStructureSchema = [3, n0, _LRARi,
+  0,
+  [_rAo, _tA],
+  [() => RoleAssociationList, 0], 1
 ];
 export var ListScheduledActionsRequest$: StaticStructureSchema = [3, n0, _LSAR,
   0,
@@ -1113,6 +1209,16 @@ export var ListWorkgroupsResponse$: StaticStructureSchema = [3, n0, _LWRi,
   [_wo, _nT],
   [() => WorkgroupList, 0], 1
 ];
+export var LoggingConfiguration$: StaticStructureSchema = [3, n0, _LC,
+  0,
+  [_lE, _lDT, _sTA, _sTNa, _sTKKI, _sTG],
+  [64 | 0, 0, 0, 64 | 0, 0, 0]
+];
+export var LoggingConfigurationStatus$: StaticStructureSchema = [3, n0, _LCS,
+  0,
+  [_lE, _sTPS],
+  [64 | 0, () => ExpressS3TablePublishStatus$]
+];
 export var ManagedWorkgroupListItem$: StaticStructureSchema = [3, n0, _MWLI,
   0,
   [_mWN, _mWI, _sAo, _st, _cD],
@@ -1185,7 +1291,7 @@ export var RestoreFromSnapshotResponse$: StaticStructureSchema = [3, n0, _RFSRe,
 ];
 export var RestoreTableFromRecoveryPointRequest$: StaticStructureSchema = [3, n0, _RTFRPR,
   0,
-  [_nN, _wN, _rPI, _sDN, _sTN, _nTN, _sSN, _tDN, _tSN, _aCSI],
+  [_nN, _wN, _rPI, _sDN, _sTNo, _nTN, _sSN, _tDN, _tSN, _aCSI],
   [0, 0, 0, 0, 0, 0, 0, 0, 0, 2], 6
 ];
 export var RestoreTableFromRecoveryPointResponse$: StaticStructureSchema = [3, n0, _RTFRPRe,
@@ -1195,7 +1301,7 @@ export var RestoreTableFromRecoveryPointResponse$: StaticStructureSchema = [3, n
 ];
 export var RestoreTableFromSnapshotRequest$: StaticStructureSchema = [3, n0, _RTFSR,
   0,
-  [_nN, _wN, _sN, _sDN, _sTN, _nTN, _sSN, _tDN, _tSN, _aCSI],
+  [_nN, _wN, _sN, _sDN, _sTNo, _nTN, _sSN, _tDN, _tSN, _aCSI],
   [0, 0, 0, 0, 0, 0, 0, 0, 0, 2], 6
 ];
 export var RestoreTableFromSnapshotResponse$: StaticStructureSchema = [3, n0, _RTFSRe,
@@ -1203,9 +1309,14 @@ export var RestoreTableFromSnapshotResponse$: StaticStructureSchema = [3, n0, _R
   [_tRS],
   [() => TableRestoreStatus$]
 ];
+export var RoleAssociationEntry$: StaticStructureSchema = [3, n0, _RAE,
+  0,
+  [_rT, _pr],
+  [0, () => PrincipalOutputList], 2
+];
 export var S3TablePublishStatus$: StaticStructureSchema = [3, n0, _STPS,
   0,
-  [_sTa, _sTNa, _sTG, _eAn, _lIT],
+  [_sTa, _sTN, _sTG, _eAn, _lIT],
   [64 | 0, 0, 0, 2, 128 | 0]
 ];
 export var ScheduledActionAssociation$: StaticStructureSchema = [3, n0, _SAA,
@@ -1215,7 +1326,7 @@ export var ScheduledActionAssociation$: StaticStructureSchema = [3, n0, _SAA,
 ];
 export var ScheduledActionResponse$: StaticStructureSchema = [3, n0, _SAR,
   0,
-  [_sAN, _sc, _sAD, _nIe, _rA, _sta, _sT, _eT, _tA, _nN, _sAU],
+  [_sAN, _sc, _sAD, _nIe, _rA, _sta, _sT, _eT, _tAa, _nN, _sAU],
   [0, () => Schedule$, 0, 64 | 4, 0, 0, 4, 4, () => TargetAction$, 0, 0]
 ];
 export var ServerlessTrack$: StaticStructureSchema = [3, n0, _ST,
@@ -1240,7 +1351,7 @@ export var SystemRolesFederationSetting$: StaticStructureSchema = [3, n0, _SRFS,
 ];
 export var TableRestoreStatus$: StaticStructureSchema = [3, n0, _TRS,
   0,
-  [_tRRI, _st, _m, _rT, _nN, _wN, _sN, _pIMB, _tDIMB, _sDN, _sSN, _sTN, _tDN, _tSN, _nTN, _rPI],
+  [_tRRI, _st, _m, _rTe, _nN, _wN, _sN, _pIMB, _tDIMB, _sDN, _sSN, _sTNo, _tDN, _tSN, _nTN, _rPI],
   [0, 0, 0, 4, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0]
 ];
 export var Tag$: StaticStructureSchema = [3, n0, _Ta,
@@ -1288,6 +1399,16 @@ export var UpdateEndpointAccessResponse$: StaticStructureSchema = [3, n0, _UEARp
   [_en],
   [() => EndpointAccess$]
 ];
+export var UpdateExpressConfigurationRequest$: StaticStructureSchema = [3, n0, _UECR,
+  0,
+  [_cP, _mC, _lC],
+  [() => ConfigParameterList, 1, () => LoggingConfiguration$]
+];
+export var UpdateExpressConfigurationResponse$: StaticStructureSchema = [3, n0, _UECRp,
+  0,
+  [_eC],
+  [() => ExpressConfiguration$], 1
+];
 export var UpdateLakehouseConfigurationRequest$: StaticStructureSchema = [3, n0, _ULCR,
   0,
   [_nN, _lR, _cN, _lIR, _lIAA, _dRr],
@@ -1300,7 +1421,7 @@ export var UpdateLakehouseConfigurationResponse$: StaticStructureSchema = [3, n0
 ];
 export var UpdateNamespaceRequest$: StaticStructureSchema = [3, n0, _UNR,
   0,
-  [_nN, _aUP, _aU, _kKI, _dIRA, _iR, _lE, _mAP, _aPSKKI, _lDT, _sTA, _sTNab, _sTKKI, _sTG, _iC],
+  [_nN, _aUP, _aU, _kKI, _dIRA, _iR, _lE, _mAP, _aPSKKI, _lDT, _sTA, _sTNa, _sTKKI, _sTG, _iC],
   [0, [() => DbPassword, 0], [() => DbUser, 0], 0, 0, 64 | 0, 64 | 0, 2, 0, 0, 0, 64 | 0, 0, 0, () => IdentityConfiguration$], 1
 ];
 export var UpdateNamespaceResponse$: StaticStructureSchema = [3, n0, _UNRp,
@@ -1310,7 +1431,7 @@ export var UpdateNamespaceResponse$: StaticStructureSchema = [3, n0, _UNRp,
 ];
 export var UpdateScheduledActionRequest$: StaticStructureSchema = [3, n0, _USAR,
   0,
-  [_sAN, _tA, _sc, _rA, _ena, _sAD, _sT, _eT],
+  [_sAN, _tAa, _sc, _rA, _ena, _sAD, _sT, _eT],
   [0, () => TargetAction$, () => Schedule$, 0, 2, 0, 4, 4], 1
 ];
 export var UpdateScheduledActionResponse$: StaticStructureSchema = [3, n0, _USARp,
@@ -1365,7 +1486,7 @@ export var UpdateWorkgroupResponse$: StaticStructureSchema = [3, n0, _UWRp,
 ];
 export var UsageLimit$: StaticStructureSchema = [3, n0, _UL,
   0,
-  [_uLI, _uLA, _rAe, _uT, _a, _p, _bA],
+  [_uLI, _uLA, _rAe, _uT, _a, _pe, _bA],
   [0, 0, 0, 0, 1, 0, 0]
 ];
 export var VpcEndpoint$: StaticStructureSchema = [3, n0, _VEp,
@@ -1406,6 +1527,9 @@ var NetworkInterfaceList: StaticListSchema = [1, n0, _NIL,
   0, () => NetworkInterface$
 ];
 var NextInvocationsList = 64 | 4;
+var PrincipalOutputList: StaticListSchema = [1, n0, _POL,
+  0, () => PrincipalOutput$
+];
 var RecoveryPointList: StaticListSchema = [1, n0, _RPL,
   0, () => RecoveryPoint$
 ];
@@ -1414,6 +1538,9 @@ var ReservationOfferingsList: StaticListSchema = [1, n0, _ROL,
 ];
 var ReservationsList: StaticListSchema = [1, n0, _RL,
   0, () => Reservation$
+];
+var RoleAssociationList: StaticListSchema = [1, n0, _RAL,
+  0, () => RoleAssociationEntry$
 ];
 var S3TableNameList = 64 | 0;
 var ScheduledActionsList: StaticListSchema = [1, n0, _SAL,
@@ -1457,6 +1584,16 @@ var WorkgroupList: StaticListSchema = [1, n0, _WL,
 ];
 var WorkgroupNameList = 64 | 0;
 var S3TableLastIngestionTimeMap = 128 | 0;
+export var PrincipalInput$: StaticUnionSchema = [4, n0, _PI,
+  0,
+  [_ia],
+  [() => IamPrincipalInput$]
+];
+export var PrincipalOutput$: StaticUnionSchema = [4, n0, _PO,
+  0,
+  [_ia],
+  [() => IamPrincipalOutput$]
+];
 export var Schedule$: StaticUnionSchema = [4, n0, _Sc,
   0,
   [_at, _cr],
@@ -1481,6 +1618,9 @@ export var CreateNamespace$: StaticOperationSchema = [9, n0, _CN,
 ];
 export var CreateReservation$: StaticOperationSchema = [9, n0, _CR,
   2, () => CreateReservationRequest$, () => CreateReservationResponse$
+];
+export var CreateRoleAssociation$: StaticOperationSchema = [9, n0, _CRA,
+  0, () => CreateRoleAssociationRequest$, () => CreateRoleAssociationResponse$
 ];
 export var CreateScheduledAction$: StaticOperationSchema = [9, n0, _CSA,
   2, () => CreateScheduledActionRequest$, () => CreateScheduledActionResponse$
@@ -1509,6 +1649,9 @@ export var DeleteNamespace$: StaticOperationSchema = [9, n0, _DN,
 export var DeleteResourcePolicy$: StaticOperationSchema = [9, n0, _DRP,
   0, () => DeleteResourcePolicyRequest$, () => DeleteResourcePolicyResponse$
 ];
+export var DeleteRoleAssociation$: StaticOperationSchema = [9, n0, _DRA,
+  2, () => DeleteRoleAssociationRequest$, () => DeleteRoleAssociationResponse$
+];
 export var DeleteScheduledAction$: StaticOperationSchema = [9, n0, _DSA,
   2, () => DeleteScheduledActionRequest$, () => DeleteScheduledActionResponse$
 ];
@@ -1532,6 +1675,9 @@ export var GetCustomDomainAssociation$: StaticOperationSchema = [9, n0, _GCDA,
 ];
 export var GetEndpointAccess$: StaticOperationSchema = [9, n0, _GEA,
   0, () => GetEndpointAccessRequest$, () => GetEndpointAccessResponse$
+];
+export var GetExpressConfiguration$: StaticOperationSchema = [9, n0, _GEC,
+  0, () => GetExpressConfigurationRequest$, () => GetExpressConfigurationResponse$
 ];
 export var GetIdentityCenterAuthToken$: StaticOperationSchema = [9, n0, _GICAT,
   0, () => GetIdentityCenterAuthTokenRequest$, () => GetIdentityCenterAuthTokenResponse$
@@ -1590,6 +1736,9 @@ export var ListReservationOfferings$: StaticOperationSchema = [9, n0, _LRO,
 export var ListReservations$: StaticOperationSchema = [9, n0, _LR,
   0, () => ListReservationsRequest$, () => ListReservationsResponse$
 ];
+export var ListRoleAssociations$: StaticOperationSchema = [9, n0, _LRA,
+  0, () => ListRoleAssociationsRequest$, () => ListRoleAssociationsResponse$
+];
 export var ListScheduledActions$: StaticOperationSchema = [9, n0, _LSA,
   0, () => ListScheduledActionsRequest$, () => ListScheduledActionsResponse$
 ];
@@ -1640,6 +1789,9 @@ export var UpdateCustomDomainAssociation$: StaticOperationSchema = [9, n0, _UCDA
 ];
 export var UpdateEndpointAccess$: StaticOperationSchema = [9, n0, _UEA,
   0, () => UpdateEndpointAccessRequest$, () => UpdateEndpointAccessResponse$
+];
+export var UpdateExpressConfiguration$: StaticOperationSchema = [9, n0, _UEC,
+  2, () => UpdateExpressConfigurationRequest$, () => UpdateExpressConfigurationResponse$
 ];
 export var UpdateLakehouseConfiguration$: StaticOperationSchema = [9, n0, _ULC,
   0, () => UpdateLakehouseConfigurationRequest$, () => UpdateLakehouseConfigurationResponse$
