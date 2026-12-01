@@ -7750,13 +7750,13 @@ export interface SourceServerVolumeConfiguration {
   volumeType?: VolumeType | undefined;
 
   /**
-   * <p>Provisioned IOPS, for io1, io2 and gp3 volumes.</p>
+   * <p>Provisioned IOPS, for io1, io2, io2a, gp3 and gp3a volumes.</p>
    * @public
    */
   iops?: number | undefined;
 
   /**
-   * <p>Throughput in MiB/s, for gp3 volumes only.</p>
+   * <p>Throughput in MiB/s, for gp3 and gp3a volumes only.</p>
    * @public
    */
   throughput?: number | undefined;

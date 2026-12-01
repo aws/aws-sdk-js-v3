@@ -267,8 +267,10 @@ export type BootMode = (typeof BootMode)[keyof typeof BootMode];
 export const VolumeType = {
   gp2: "gp2",
   gp3: "gp3",
+  gp3a: "gp3a",
   io1: "io1",
   io2: "io2",
+  io2a: "io2a",
   sc1: "sc1",
   st1: "st1",
   standard: "standard",
