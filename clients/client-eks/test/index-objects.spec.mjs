@@ -551,6 +551,8 @@ import {
   waitUntilNodegroupDeleted,
   WarmPoolConfig$,
   WarmPoolState,
+  WorkloadIdentityConfigRequest$,
+  WorkloadIdentityConfigResponse$,
   ZonalShiftConfigRequest$,
   ZonalShiftConfigResponse$,
 } from "../dist-cjs/index.js";
@@ -996,6 +998,8 @@ assert(typeof UpgradePolicyResponse$ === "object");
 assert(typeof VpcConfigRequest$ === "object");
 assert(typeof VpcConfigResponse$ === "object");
 assert(typeof WarmPoolConfig$ === "object");
+assert(typeof WorkloadIdentityConfigRequest$ === "object");
+assert(typeof WorkloadIdentityConfigResponse$ === "object");
 assert(typeof ZonalShiftConfigRequest$ === "object");
 assert(typeof ZonalShiftConfigResponse$ === "object");
 // enums

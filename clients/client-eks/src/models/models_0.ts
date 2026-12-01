@@ -1425,7 +1425,7 @@ export interface CreateAccessEntryRequest {
    *             creation.</p>
    *          <p>The valid principals differ depending on the type of the access entry in the
    *                 <code>type</code> field. For <code>STANDARD</code> access entries, you can use every
-   *             IAM principal type. For nodes (<code>EC2</code> (for EKS Auto Mode),
+   *             IAM principal type. For nodes (<code>EC2</code>,
    *                 <code>EC2_LINUX</code>, <code>EC2_WINDOWS</code>, <code>FARGATE_LINUX</code>, and
    *                 <code>HYBRID_LINUX</code>), the only valid ARN is IAM roles.
    *
@@ -1491,7 +1491,7 @@ export interface CreateAccessEntryRequest {
   /**
    * <p>The type of the new access entry. Valid values are <code>STANDARD</code>,
    *                 <code>FARGATE_LINUX</code>, <code>EC2_LINUX</code>, <code>EC2_WINDOWS</code>,
-   *                 <code>EC2</code> (for EKS Auto Mode), <code>HYBRID_LINUX</code>, and
+   *                 <code>EC2</code>, <code>HYBRID_LINUX</code>, and
    *                 <code>HYPERPOD_LINUX</code>. </p>
    *          <p>If the <code>principalArn</code> is for an IAM role that's used for self-managed
    *             Amazon EC2 nodes, specify <code>EC2_LINUX</code> or <code>EC2_WINDOWS</code>. Amazon EKS grants
@@ -4999,6 +4999,41 @@ export interface CreateNodegroupResponse {
 }
 
 /**
+ * <p>The workload identity configuration for an EKS Pod Identity association.</p>
+ * @public
+ */
+export interface WorkloadIdentityConfigRequest {
+  /**
+   * <p>Whether workload identity is enabled for the association. This value is required when you
+   *             include <code>workloadIdentityConfig</code> in a create request. When you update an
+   *             association, omit this value to keep the current value.</p>
+   * @public
+   */
+  enabled?: boolean | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM workload identity template to use for the association. The
+   *             template defines how attested facts about the workload, such as its Kubernetes namespace,
+   *             service account, and Pod, are rendered into the workload's SPIFFE ID. The template's
+   *             policy defines the attestation that a Pod must satisfy to receive a workload
+   *             identity.</p>
+   *          <p>The template must be in the same Amazon Web Services account as the cluster. Provide
+   *                 <code>templateArn</code> and <code>providerArn</code> together.</p>
+   * @public
+   */
+  templateArn?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM Workload Identity Provider to use for the association. The
+   *             provider is the authority that issues the workload's identity context. It can be in the
+   *             same Amazon Web Services account as the cluster, or it can be an organization-level provider. Provide
+   *                 <code>providerArn</code> and <code>templateArn</code> together.</p>
+   * @public
+   */
+  providerArn?: string | undefined;
+}
+
+/**
  * @public
  */
 export interface CreatePodIdentityAssociationRequest {
@@ -5140,6 +5175,53 @@ export interface CreatePodIdentityAssociationRequest {
    * @public
    */
   policy?: string | undefined;
+
+  /**
+   * <p>The workload identity configuration for the association. Workload identity gives each
+   *             workload a SPIFFE ID in addition to the permissions that the IAM role grants. By
+   *             default, the SPIFFE ID is carried in the workload's Amazon Web Services credentials, with no
+   *             additional configuration. It can also be delivered as an X.509 certificate or a JWT.
+   *             Workload identity applies only to Pods that are created after it's enabled.</p>
+   *          <p>To enable workload identity, set <code>enabled</code> to <code>true</code> and provide
+   *                 <code>templateArn</code> and <code>providerArn</code>. You can't enable workload
+   *             identity on an association that also sets <code>targetRoleArn</code>.</p>
+   *          <p>You create the workload identity template, its policy, and the IAM Workload Identity
+   *             Provider before you create the association. EKS Pod Identity doesn't create them for you. The trust
+   *             policy of the IAM role in <code>roleArn</code> must also allow the
+   *                 <code>sts:SetContext</code> action in addition to <code>sts:AssumeRole</code>.
+   *             EKS Pod Identity can't add this permission. If it's missing, credential requests from workloads
+   *             that use this association fail.</p>
+   * @public
+   */
+  workloadIdentityConfig?: WorkloadIdentityConfigRequest | undefined;
+}
+
+/**
+ * <p>The workload identity configuration that's stored on an EKS Pod Identity association.</p>
+ * @public
+ */
+export interface WorkloadIdentityConfigResponse {
+  /**
+   * <p>Whether workload identity is enabled for the association. When this value is
+   *                 <code>false</code>, the <code>templateArn</code> and <code>providerArn</code>
+   *             values, if present, aren't in effect.</p>
+   * @public
+   */
+  enabled?: boolean | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM workload identity template that's stored on the
+   *             association.</p>
+   * @public
+   */
+  templateArn?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM Workload Identity Provider that's stored on the
+   *             association.</p>
+   * @public
+   */
+  providerArn?: string | undefined;
 }
 
 /**
@@ -5290,6 +5372,15 @@ export interface PodIdentityAssociation {
    * @public
    */
   policy?: string | undefined;
+
+  /**
+   * <p>The workload identity configuration of the association. This object is absent if workload
+   *             identity was never configured for the association. It shows the stored configuration. After
+   *             a change, workloads that are already running might use the previous configuration until
+   *             their current session expires.</p>
+   * @public
+   */
+  workloadIdentityConfig?: WorkloadIdentityConfigResponse | undefined;
 }
 
 /**
@@ -9210,6 +9301,46 @@ export interface UpdatePodIdentityAssociationRequest {
    * @public
    */
   policy?: string | undefined;
+
+  /**
+   * <p>The workload identity configuration to change on the association. Omit a member to keep its
+   *             current value. To change the template or provider, provide both ARNs, even if only one
+   *             changes. Changing the ARNs doesn't change <code>enabled</code>.</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <b>Enable:</b> Set <code>enabled</code> to
+   *                         <code>true</code>. Provide <code>templateArn</code> and
+   *                         <code>providerArn</code> unless the association already has them. The trust
+   *                     policy of the IAM role must allow <code>sts:SetContext</code>. Workload
+   *                     identity applies only to Pods that are created after it's enabled. Recreate
+   *                     existing Pods to have them receive the identity.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <b>Disable:</b> Set <code>enabled</code> to
+   *                         <code>false</code>. The association keeps its ARNs, so you can enable workload
+   *                     identity again without providing them.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <b>Clear the ARNs:</b> Set <code>templateArn</code>
+   *                     and <code>providerArn</code> to an empty string. You can do this only while
+   *                     workload identity is disabled, or in the same request that disables it.</p>
+   *             </li>
+   *          </ul>
+   *          <p>You can't use <code>targetRoleArn</code> while workload identity is enabled. To switch
+   *             to workload identity, set <code>enabled</code> to <code>true</code> and clear
+   *                 <code>targetRoleArn</code> in the same request. To switch back, set
+   *                 <code>enabled</code> to <code>false</code> and set <code>targetRoleArn</code> in the
+   *             same request.</p>
+   *          <p>Changes to workload identity can take several hours to take effect. Workloads that are
+   *             already running might continue to receive new workload identities until their current
+   *             session expires, and identities that were already issued remain valid until they
+   *             expire.</p>
+   * @public
+   */
+  workloadIdentityConfig?: WorkloadIdentityConfigRequest | undefined;
 }
 
 /**

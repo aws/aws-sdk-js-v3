@@ -23,7 +23,8 @@ export interface UpdatePodIdentityAssociationCommandInput extends UpdatePodIdent
 export interface UpdatePodIdentityAssociationCommandOutput extends UpdatePodIdentityAssociationResponse, __MetadataBearer {}
 
 /**
- * <p>Updates a EKS Pod Identity association. In an update, you can change the IAM role, the target IAM role, or <code>disableSessionTags</code>.
+ * <p>Updates a EKS Pod Identity association. In an update, you can change the IAM role, the target IAM role,
+ *             <code>disableSessionTags</code>, or <code>workloadIdentityConfig</code>.
  *             You must change at least one of these in an update. An association can't be moved
  *             between clusters, namespaces, or service accounts. If you need to edit the namespace
  *             or service account, you need to delete the association and then create a new
@@ -56,6 +57,11 @@ export interface UpdatePodIdentityAssociationCommandOutput extends UpdatePodIden
  *   disableSessionTags: true || false,
  *   targetRoleArn: "STRING_VALUE",
  *   policy: "STRING_VALUE",
+ *   workloadIdentityConfig: { // WorkloadIdentityConfigRequest
+ *     enabled: true || false,
+ *     templateArn: "STRING_VALUE",
+ *     providerArn: "STRING_VALUE",
+ *   },
  * };
  * const command = new UpdatePodIdentityAssociationCommand(input);
  * const response = await client.send(command);
@@ -77,6 +83,11 @@ export interface UpdatePodIdentityAssociationCommandOutput extends UpdatePodIden
  * //     targetRoleArn: "STRING_VALUE",
  * //     externalId: "STRING_VALUE",
  * //     policy: "STRING_VALUE",
+ * //     workloadIdentityConfig: { // WorkloadIdentityConfigResponse
+ * //       enabled: true || false,
+ * //       templateArn: "STRING_VALUE",
+ * //       providerArn: "STRING_VALUE",
+ * //     },
  * //   },
  * // };
  *

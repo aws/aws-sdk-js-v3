@@ -557,6 +557,8 @@ export type {
   VpcConfigRequest,
   VpcConfigResponse,
   WarmPoolConfig,
+  WorkloadIdentityConfigRequest,
+  WorkloadIdentityConfigResponse,
   ZonalShiftConfigRequest,
   ZonalShiftConfigResponse,
   AccessDeniedException,
