@@ -2743,11 +2743,11 @@ export interface VolumeConfiguration {
    *          <p>The volume types can be the following:</p>
    *          <ul>
    *             <li>
-   *                <p>General Purpose SSD <code>gp2</code> and <code>gp3</code>
+   *                <p>General Purpose SSD <code>gp2</code>, <code>gp3</code>, and <code>gp3a</code>
    *                </p>
    *             </li>
    *             <li>
-   *                <p>Provisioned IOPS SSD <code>io1</code>, <code>io2</code>, and <code>io2 Block Express</code>
+   *                <p>Provisioned IOPS SSD <code>io1</code>, <code>io2</code>, <code>io2 Block Express</code>, and <code>io2a</code>
    *                </p>
    *             </li>
    *             <li>
@@ -2923,6 +2923,12 @@ export interface EBSUtilizationMetric {
    *                     a value of <code>0</code> means it was not.</p>
    *                <p>Unit: None</p>
    *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>VolumeConsumedBytes</code> - The peak bytes consumed on the volume in
+   *                     a specified period of time.</p>
+   *                <p>Unit: Bytes</p>
+   *             </li>
    *          </ul>
    * @public
    */
@@ -3082,11 +3088,11 @@ export interface VolumeRecommendation {
    *          <ul>
    *             <li>
    *                <p>
-   *                   <b>
-   *                      <code>NotOptimized</code>
-   *                   </b>—A volume is
-   *                     considered not optimized when Compute Optimizer identifies a recommendation
-   *                     that can provide better performance for your workload.</p>
+   *                   <code>NotOptimized</code> - A volume is considered not optimized when
+   *                     Compute Optimizer identifies a recommendation that can provide better
+   *                     performance or cost for your workload. If the top recommendation for a volume is
+   *                     <code>gp3a</code> or <code>io2a</code>, the finding is
+   *                     <code>NotOptimized</code>.</p>
    *             </li>
    *             <li>
    *                <p>

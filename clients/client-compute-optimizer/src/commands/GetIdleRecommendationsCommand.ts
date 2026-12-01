@@ -86,7 +86,7 @@ export interface GetIdleRecommendationsCommandOutput extends GetIdleRecommendati
  * //       },
  * //       utilizationMetrics: [ // IdleUtilizationMetrics
  * //         { // IdleUtilizationMetric
- * //           name: "CPU" || "Memory" || "NetworkOutBytesPerSecond" || "NetworkInBytesPerSecond" || "DatabaseConnections" || "EBSVolumeReadIOPS" || "EBSVolumeWriteIOPS" || "VolumeReadOpsPerSecond" || "VolumeWriteOpsPerSecond" || "ActiveConnectionCount" || "PacketsInFromSource" || "PacketsInFromDestination" || "ConsumedReadCapacityUnits" || "ConsumedWriteCapacityUnits" || "ConsumedChangeDataCaptureUnits" || "NewConnections" || "EngineCPUUtilization" || "CacheHits" || "CacheMisses" || "KeyspaceHits" || "KeyspaceMisses" || "IsIdle" || "UserConnected" || "Invocations" || "GetTypeCmds" || "SetTypeCmds" || "ElastiCacheProcessingUnits" || "CurrConnections",
+ * //           name: "CPU" || "Memory" || "NetworkOutBytesPerSecond" || "NetworkInBytesPerSecond" || "DatabaseConnections" || "EBSVolumeReadIOPS" || "EBSVolumeWriteIOPS" || "VolumeReadOpsPerSecond" || "VolumeWriteOpsPerSecond" || "ActiveConnectionCount" || "PacketsInFromSource" || "PacketsInFromDestination" || "ConsumedReadCapacityUnits" || "ConsumedWriteCapacityUnits" || "ConsumedChangeDataCaptureUnits" || "NewConnections" || "EngineCPUUtilization" || "CacheHits" || "CacheMisses" || "KeyspaceHits" || "KeyspaceMisses" || "IsIdle" || "UserConnected" || "Invocations" || "GetTypeCmds" || "SetTypeCmds" || "ElastiCacheProcessingUnits" || "CurrConnections" || "VolumeConsumedBytes",
  * //           statistic: "Maximum" || "Average",
  * //           value: Number("double"),
  * //           dimensions: [ // IdleDimensions

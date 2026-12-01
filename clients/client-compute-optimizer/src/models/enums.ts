@@ -540,6 +540,7 @@ export const ExportableVolumeField = {
   RECOMMENDATION_OPTIONS_SAVINGS_OPPORTUNITY_PERCENTAGE: "RecommendationOptionsSavingsOpportunityPercentage",
   ROOT_VOLUME: "RootVolume",
   TAGS: "Tags",
+  UTILIZATION_METRICS_VOLUME_CONSUMED_BYTES_MAXIMUM: "UtilizationMetricsVolumeConsumedBytesMaximum",
   UTILIZATION_METRICS_VOLUME_IOPS_EXCEEDED_MAXIMUM: "UtilizationMetricsVolumeIOPSExceededMaximum",
   UTILIZATION_METRICS_VOLUME_READ_BYTES_PER_SECOND_MAXIMUM: "UtilizationMetricsVolumeReadBytesPerSecondMaximum",
   UTILIZATION_METRICS_VOLUME_READ_OPS_PER_SECOND_MAXIMUM: "UtilizationMetricsVolumeReadOpsPerSecondMaximum",
@@ -743,6 +744,7 @@ export const ExportableIdleField = {
   UTILIZATION_METRICS_PACKETS_IN_FROM_SOURCE_MAXIMUM: "UtilizationMetricsPacketsInFromSourceMaximum",
   UTILIZATION_METRICS_SET_TYPE_CMDS_SUM: "UtilizationMetricsSetTypeCmdsSum",
   UTILIZATION_METRICS_USER_CONNECTED_SUM: "UtilizationMetricsUserConnectedSum",
+  UTILIZATION_METRICS_VOLUME_CONSUMED_BYTES_MAXIMUM: "UtilizationMetricsVolumeConsumedBytesMaximum",
   UTILIZATION_METRICS_VOLUME_READ_OPS_PER_SECOND_MAXIMUM: "UtilizationMetricsVolumeReadOpsPerSecondMaximum",
   UTILIZATION_METRICS_VOLUME_WRITE_OPS_PER_SECOND_MAXIMUM: "UtilizationMetricsVolumeWriteOpsPerSecondMaximum",
 } as const;
@@ -1012,6 +1014,7 @@ export type EBSFinding = (typeof EBSFinding)[keyof typeof EBSFinding];
  * @enum
  */
 export const EBSMetricName = {
+  VOLUME_CONSUMED_BYTES: "VolumeConsumedBytes",
   VOLUME_IOPS_EXCEEDED: "VolumeIOPSExceeded",
   VOLUME_READ_BYTES_PER_SECOND: "VolumeReadBytesPerSecond",
   VOLUME_READ_OPS_PER_SECOND: "VolumeReadOpsPerSecond",
@@ -1343,6 +1346,7 @@ export const IdleMetricName = {
   PACKETS_IN_FROM_SOURCE: "PacketsInFromSource",
   SET_TYPE_CMDS: "SetTypeCmds",
   USER_CONNECTED: "UserConnected",
+  VOLUME_CONSUMED_BYTES: "VolumeConsumedBytes",
   VOLUME_READ_OPS_PER_SECOND: "VolumeReadOpsPerSecond",
   VOLUME_WRITE_OPS_PER_SECOND: "VolumeWriteOpsPerSecond",
 } as const;
