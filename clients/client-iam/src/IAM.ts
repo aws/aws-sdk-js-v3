@@ -134,6 +134,21 @@ import {
   CreateVirtualMFADeviceCommand,
 } from "./commands/CreateVirtualMFADeviceCommand";
 import {
+  type CreateWorkloadIdentityProviderCommandInput,
+  type CreateWorkloadIdentityProviderCommandOutput,
+  CreateWorkloadIdentityProviderCommand,
+} from "./commands/CreateWorkloadIdentityProviderCommand";
+import {
+  type CreateWorkloadIdentityProviderOutboundSignerCommandInput,
+  type CreateWorkloadIdentityProviderOutboundSignerCommandOutput,
+  CreateWorkloadIdentityProviderOutboundSignerCommand,
+} from "./commands/CreateWorkloadIdentityProviderOutboundSignerCommand";
+import {
+  type CreateWorkloadIdentityTemplateCommandInput,
+  type CreateWorkloadIdentityTemplateCommandOutput,
+  CreateWorkloadIdentityTemplateCommand,
+} from "./commands/CreateWorkloadIdentityTemplateCommand";
+import {
   type DeactivateMFADeviceCommandInput,
   type DeactivateMFADeviceCommandOutput,
   DeactivateMFADeviceCommand,
@@ -254,6 +269,31 @@ import {
   DeleteVirtualMFADeviceCommand,
 } from "./commands/DeleteVirtualMFADeviceCommand";
 import {
+  type DeleteWorkloadIdentityProviderCommandInput,
+  type DeleteWorkloadIdentityProviderCommandOutput,
+  DeleteWorkloadIdentityProviderCommand,
+} from "./commands/DeleteWorkloadIdentityProviderCommand";
+import {
+  type DeleteWorkloadIdentityProviderOutboundSignerCommandInput,
+  type DeleteWorkloadIdentityProviderOutboundSignerCommandOutput,
+  DeleteWorkloadIdentityProviderOutboundSignerCommand,
+} from "./commands/DeleteWorkloadIdentityProviderOutboundSignerCommand";
+import {
+  type DeleteWorkloadIdentityProviderResourcePolicyCommandInput,
+  type DeleteWorkloadIdentityProviderResourcePolicyCommandOutput,
+  DeleteWorkloadIdentityProviderResourcePolicyCommand,
+} from "./commands/DeleteWorkloadIdentityProviderResourcePolicyCommand";
+import {
+  type DeleteWorkloadIdentityTemplateAttestationPolicyCommandInput,
+  type DeleteWorkloadIdentityTemplateAttestationPolicyCommandOutput,
+  DeleteWorkloadIdentityTemplateAttestationPolicyCommand,
+} from "./commands/DeleteWorkloadIdentityTemplateAttestationPolicyCommand";
+import {
+  type DeleteWorkloadIdentityTemplateCommandInput,
+  type DeleteWorkloadIdentityTemplateCommandOutput,
+  DeleteWorkloadIdentityTemplateCommand,
+} from "./commands/DeleteWorkloadIdentityTemplateCommand";
+import {
   type DetachGroupPolicyCommandInput,
   type DetachGroupPolicyCommandOutput,
   DetachGroupPolicyCommand,
@@ -268,6 +308,11 @@ import {
   type DetachUserPolicyCommandOutput,
   DetachUserPolicyCommand,
 } from "./commands/DetachUserPolicyCommand";
+import {
+  type DisableOrganizationLevelResourcesCommandInput,
+  type DisableOrganizationLevelResourcesCommandOutput,
+  DisableOrganizationLevelResourcesCommand,
+} from "./commands/DisableOrganizationLevelResourcesCommand";
 import {
   type DisableOrganizationsRootCredentialsManagementCommandInput,
   type DisableOrganizationsRootCredentialsManagementCommandOutput,
@@ -284,10 +329,20 @@ import {
   DisableOutboundWebIdentityFederationCommand,
 } from "./commands/DisableOutboundWebIdentityFederationCommand";
 import {
+  type DisableWorkloadIdentityProviderOutboundSignerCommandInput,
+  type DisableWorkloadIdentityProviderOutboundSignerCommandOutput,
+  DisableWorkloadIdentityProviderOutboundSignerCommand,
+} from "./commands/DisableWorkloadIdentityProviderOutboundSignerCommand";
+import {
   type EnableMFADeviceCommandInput,
   type EnableMFADeviceCommandOutput,
   EnableMFADeviceCommand,
 } from "./commands/EnableMFADeviceCommand";
+import {
+  type EnableOrganizationLevelResourcesCommandInput,
+  type EnableOrganizationLevelResourcesCommandOutput,
+  EnableOrganizationLevelResourcesCommand,
+} from "./commands/EnableOrganizationLevelResourcesCommand";
 import {
   type EnableOrganizationsRootCredentialsManagementCommandInput,
   type EnableOrganizationsRootCredentialsManagementCommandOutput,
@@ -303,6 +358,11 @@ import {
   type EnableOutboundWebIdentityFederationCommandOutput,
   EnableOutboundWebIdentityFederationCommand,
 } from "./commands/EnableOutboundWebIdentityFederationCommand";
+import {
+  type EnableWorkloadIdentityProviderOutboundSignerCommandInput,
+  type EnableWorkloadIdentityProviderOutboundSignerCommandOutput,
+  EnableWorkloadIdentityProviderOutboundSignerCommand,
+} from "./commands/EnableWorkloadIdentityProviderOutboundSignerCommand";
 import {
   type GenerateCredentialReportCommandInput,
   type GenerateCredentialReportCommandOutput,
@@ -457,6 +517,31 @@ import {
   type GetUserPolicyCommandOutput,
   GetUserPolicyCommand,
 } from "./commands/GetUserPolicyCommand";
+import {
+  type GetWorkloadIdentityProviderCommandInput,
+  type GetWorkloadIdentityProviderCommandOutput,
+  GetWorkloadIdentityProviderCommand,
+} from "./commands/GetWorkloadIdentityProviderCommand";
+import {
+  type GetWorkloadIdentityProviderDeletionStatusCommandInput,
+  type GetWorkloadIdentityProviderDeletionStatusCommandOutput,
+  GetWorkloadIdentityProviderDeletionStatusCommand,
+} from "./commands/GetWorkloadIdentityProviderDeletionStatusCommand";
+import {
+  type GetWorkloadIdentityProviderResourcePolicyCommandInput,
+  type GetWorkloadIdentityProviderResourcePolicyCommandOutput,
+  GetWorkloadIdentityProviderResourcePolicyCommand,
+} from "./commands/GetWorkloadIdentityProviderResourcePolicyCommand";
+import {
+  type GetWorkloadIdentityTemplateAttestationPolicyCommandInput,
+  type GetWorkloadIdentityTemplateAttestationPolicyCommandOutput,
+  GetWorkloadIdentityTemplateAttestationPolicyCommand,
+} from "./commands/GetWorkloadIdentityTemplateAttestationPolicyCommand";
+import {
+  type GetWorkloadIdentityTemplateCommandInput,
+  type GetWorkloadIdentityTemplateCommandOutput,
+  GetWorkloadIdentityTemplateCommand,
+} from "./commands/GetWorkloadIdentityTemplateCommand";
 import {
   type ListAccessKeysCommandInput,
   type ListAccessKeysCommandOutput,
@@ -630,6 +715,31 @@ import {
   ListVirtualMFADevicesCommand,
 } from "./commands/ListVirtualMFADevicesCommand";
 import {
+  type ListWorkloadIdentityProviderOutboundSignersCommandInput,
+  type ListWorkloadIdentityProviderOutboundSignersCommandOutput,
+  ListWorkloadIdentityProviderOutboundSignersCommand,
+} from "./commands/ListWorkloadIdentityProviderOutboundSignersCommand";
+import {
+  type ListWorkloadIdentityProvidersCommandInput,
+  type ListWorkloadIdentityProvidersCommandOutput,
+  ListWorkloadIdentityProvidersCommand,
+} from "./commands/ListWorkloadIdentityProvidersCommand";
+import {
+  type ListWorkloadIdentityProviderTagsCommandInput,
+  type ListWorkloadIdentityProviderTagsCommandOutput,
+  ListWorkloadIdentityProviderTagsCommand,
+} from "./commands/ListWorkloadIdentityProviderTagsCommand";
+import {
+  type ListWorkloadIdentityTemplatesCommandInput,
+  type ListWorkloadIdentityTemplatesCommandOutput,
+  ListWorkloadIdentityTemplatesCommand,
+} from "./commands/ListWorkloadIdentityTemplatesCommand";
+import {
+  type ListWorkloadIdentityTemplateTagsCommandInput,
+  type ListWorkloadIdentityTemplateTagsCommandOutput,
+  ListWorkloadIdentityTemplateTagsCommand,
+} from "./commands/ListWorkloadIdentityTemplateTagsCommand";
+import {
   type PutAccountPropertiesCommandInput,
   type PutAccountPropertiesCommandOutput,
   PutAccountPropertiesCommand,
@@ -659,6 +769,16 @@ import {
   type PutUserPolicyCommandOutput,
   PutUserPolicyCommand,
 } from "./commands/PutUserPolicyCommand";
+import {
+  type PutWorkloadIdentityProviderResourcePolicyCommandInput,
+  type PutWorkloadIdentityProviderResourcePolicyCommandOutput,
+  PutWorkloadIdentityProviderResourcePolicyCommand,
+} from "./commands/PutWorkloadIdentityProviderResourcePolicyCommand";
+import {
+  type PutWorkloadIdentityTemplateAttestationPolicyCommandInput,
+  type PutWorkloadIdentityTemplateAttestationPolicyCommandOutput,
+  PutWorkloadIdentityTemplateAttestationPolicyCommand,
+} from "./commands/PutWorkloadIdentityTemplateAttestationPolicyCommand";
 import {
   type RejectDelegationRequestCommandInput,
   type RejectDelegationRequestCommandOutput,
@@ -743,6 +863,16 @@ import {
 } from "./commands/TagServerCertificateCommand";
 import { type TagUserCommandInput, type TagUserCommandOutput, TagUserCommand } from "./commands/TagUserCommand";
 import {
+  type TagWorkloadIdentityProviderCommandInput,
+  type TagWorkloadIdentityProviderCommandOutput,
+  TagWorkloadIdentityProviderCommand,
+} from "./commands/TagWorkloadIdentityProviderCommand";
+import {
+  type TagWorkloadIdentityTemplateCommandInput,
+  type TagWorkloadIdentityTemplateCommandOutput,
+  TagWorkloadIdentityTemplateCommand,
+} from "./commands/TagWorkloadIdentityTemplateCommand";
+import {
   type UntagInstanceProfileCommandInput,
   type UntagInstanceProfileCommandOutput,
   UntagInstanceProfileCommand,
@@ -774,6 +904,16 @@ import {
   UntagServerCertificateCommand,
 } from "./commands/UntagServerCertificateCommand";
 import { type UntagUserCommandInput, type UntagUserCommandOutput, UntagUserCommand } from "./commands/UntagUserCommand";
+import {
+  type UntagWorkloadIdentityProviderCommandInput,
+  type UntagWorkloadIdentityProviderCommandOutput,
+  UntagWorkloadIdentityProviderCommand,
+} from "./commands/UntagWorkloadIdentityProviderCommand";
+import {
+  type UntagWorkloadIdentityTemplateCommandInput,
+  type UntagWorkloadIdentityTemplateCommandOutput,
+  UntagWorkloadIdentityTemplateCommand,
+} from "./commands/UntagWorkloadIdentityTemplateCommand";
 import {
   type UpdateAccessKeyCommandInput,
   type UpdateAccessKeyCommandOutput,
@@ -855,6 +995,11 @@ import {
   UpdateUserCommand,
 } from "./commands/UpdateUserCommand";
 import {
+  type UpdateWorkloadIdentityProviderOutboundSignerCommandInput,
+  type UpdateWorkloadIdentityProviderOutboundSignerCommandOutput,
+  UpdateWorkloadIdentityProviderOutboundSignerCommand,
+} from "./commands/UpdateWorkloadIdentityProviderOutboundSignerCommand";
+import {
   type UploadServerCertificateCommandInput,
   type UploadServerCertificateCommandOutput,
   UploadServerCertificateCommand,
@@ -903,6 +1048,13 @@ import { paginateListUserPolicies } from "./pagination/ListUserPoliciesPaginator
 import { paginateListUsers } from "./pagination/ListUsersPaginator";
 import { paginateListUserTags } from "./pagination/ListUserTagsPaginator";
 import { paginateListVirtualMFADevices } from "./pagination/ListVirtualMFADevicesPaginator";
+import {
+  paginateListWorkloadIdentityProviderOutboundSigners,
+} from "./pagination/ListWorkloadIdentityProviderOutboundSignersPaginator";
+import { paginateListWorkloadIdentityProviders } from "./pagination/ListWorkloadIdentityProvidersPaginator";
+import { paginateListWorkloadIdentityProviderTags } from "./pagination/ListWorkloadIdentityProviderTagsPaginator";
+import { paginateListWorkloadIdentityTemplates } from "./pagination/ListWorkloadIdentityTemplatesPaginator";
+import { paginateListWorkloadIdentityTemplateTags } from "./pagination/ListWorkloadIdentityTemplateTagsPaginator";
 import { paginateSimulateCustomPolicy } from "./pagination/SimulateCustomPolicyPaginator";
 import { paginateSimulatePrincipalPolicy } from "./pagination/SimulatePrincipalPolicyPaginator";
 import { waitUntilInstanceProfileExists } from "./waiters/waitForInstanceProfileExists";
@@ -936,6 +1088,9 @@ const commands = {
   CreateServiceSpecificCredentialCommand,
   CreateUserCommand,
   CreateVirtualMFADeviceCommand,
+  CreateWorkloadIdentityProviderCommand,
+  CreateWorkloadIdentityProviderOutboundSignerCommand,
+  CreateWorkloadIdentityTemplateCommand,
   DeactivateMFADeviceCommand,
   DeleteAccessKeyCommand,
   DeleteAccountAliasCommand,
@@ -960,16 +1115,25 @@ const commands = {
   DeleteUserPermissionsBoundaryCommand,
   DeleteUserPolicyCommand,
   DeleteVirtualMFADeviceCommand,
+  DeleteWorkloadIdentityProviderCommand,
+  DeleteWorkloadIdentityProviderOutboundSignerCommand,
+  DeleteWorkloadIdentityProviderResourcePolicyCommand,
+  DeleteWorkloadIdentityTemplateCommand,
+  DeleteWorkloadIdentityTemplateAttestationPolicyCommand,
   DetachGroupPolicyCommand,
   DetachRolePolicyCommand,
   DetachUserPolicyCommand,
+  DisableOrganizationLevelResourcesCommand,
   DisableOrganizationsRootCredentialsManagementCommand,
   DisableOrganizationsRootSessionsCommand,
   DisableOutboundWebIdentityFederationCommand,
+  DisableWorkloadIdentityProviderOutboundSignerCommand,
   EnableMFADeviceCommand,
+  EnableOrganizationLevelResourcesCommand,
   EnableOrganizationsRootCredentialsManagementCommand,
   EnableOrganizationsRootSessionsCommand,
   EnableOutboundWebIdentityFederationCommand,
+  EnableWorkloadIdentityProviderOutboundSignerCommand,
   GenerateCredentialReportCommand,
   GenerateOrganizationsAccessReportCommand,
   GenerateServiceLastAccessedDetailsCommand,
@@ -1004,6 +1168,11 @@ const commands = {
   GetSSHPublicKeyCommand,
   GetUserCommand,
   GetUserPolicyCommand,
+  GetWorkloadIdentityProviderCommand,
+  GetWorkloadIdentityProviderDeletionStatusCommand,
+  GetWorkloadIdentityProviderResourcePolicyCommand,
+  GetWorkloadIdentityTemplateCommand,
+  GetWorkloadIdentityTemplateAttestationPolicyCommand,
   ListAccessKeysCommand,
   ListAccountAliasesCommand,
   ListAttachedGroupPoliciesCommand,
@@ -1040,12 +1209,19 @@ const commands = {
   ListUsersCommand,
   ListUserTagsCommand,
   ListVirtualMFADevicesCommand,
+  ListWorkloadIdentityProviderOutboundSignersCommand,
+  ListWorkloadIdentityProvidersCommand,
+  ListWorkloadIdentityProviderTagsCommand,
+  ListWorkloadIdentityTemplatesCommand,
+  ListWorkloadIdentityTemplateTagsCommand,
   PutAccountPropertiesCommand,
   PutGroupPolicyCommand,
   PutRolePermissionsBoundaryCommand,
   PutRolePolicyCommand,
   PutUserPermissionsBoundaryCommand,
   PutUserPolicyCommand,
+  PutWorkloadIdentityProviderResourcePolicyCommand,
+  PutWorkloadIdentityTemplateAttestationPolicyCommand,
   RejectDelegationRequestCommand,
   RemoveClientIDFromOpenIDConnectProviderCommand,
   RemoveRoleFromInstanceProfileCommand,
@@ -1065,6 +1241,8 @@ const commands = {
   TagSAMLProviderCommand,
   TagServerCertificateCommand,
   TagUserCommand,
+  TagWorkloadIdentityProviderCommand,
+  TagWorkloadIdentityTemplateCommand,
   UntagInstanceProfileCommand,
   UntagMFADeviceCommand,
   UntagOpenIDConnectProviderCommand,
@@ -1073,6 +1251,8 @@ const commands = {
   UntagSAMLProviderCommand,
   UntagServerCertificateCommand,
   UntagUserCommand,
+  UntagWorkloadIdentityProviderCommand,
+  UntagWorkloadIdentityTemplateCommand,
   UpdateAccessKeyCommand,
   UpdateAccountPasswordPolicyCommand,
   UpdateAssumeRolePolicyCommand,
@@ -1089,6 +1269,7 @@ const commands = {
   UpdateSigningCertificateCommand,
   UpdateSSHPublicKeyCommand,
   UpdateUserCommand,
+  UpdateWorkloadIdentityProviderOutboundSignerCommand,
   UploadServerCertificateCommand,
   UploadSigningCertificateCommand,
   UploadSSHPublicKeyCommand,
@@ -1126,6 +1307,11 @@ const paginators = {
   paginateListUsers,
   paginateListUserTags,
   paginateListVirtualMFADevices,
+  paginateListWorkloadIdentityProviderOutboundSigners,
+  paginateListWorkloadIdentityProviders,
+  paginateListWorkloadIdentityProviderTags,
+  paginateListWorkloadIdentityTemplates,
+  paginateListWorkloadIdentityTemplateTags,
   paginateSimulateCustomPolicy,
   paginateSimulatePrincipalPolicy,
 };
@@ -1572,6 +1758,58 @@ export interface IAM {
   ): void;
 
   /**
+   * @see {@link CreateWorkloadIdentityProviderCommand}
+   */
+  createWorkloadIdentityProvider(
+    args: CreateWorkloadIdentityProviderCommandInput,
+    options?: IAMRequestOptions
+  ): Promise<CreateWorkloadIdentityProviderCommandOutput>;
+  createWorkloadIdentityProvider(
+    args: CreateWorkloadIdentityProviderCommandInput,
+    cb: (err: any, data?: CreateWorkloadIdentityProviderCommandOutput) => void
+  ): void;
+  createWorkloadIdentityProvider(
+    args: CreateWorkloadIdentityProviderCommandInput,
+    options: IAMRequestOptions,
+    cb: (err: any, data?: CreateWorkloadIdentityProviderCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateWorkloadIdentityProviderOutboundSignerCommand}
+   */
+  createWorkloadIdentityProviderOutboundSigner(
+    args: CreateWorkloadIdentityProviderOutboundSignerCommandInput,
+    options?: IAMRequestOptions
+  ): Promise<CreateWorkloadIdentityProviderOutboundSignerCommandOutput>;
+  createWorkloadIdentityProviderOutboundSigner(
+    args: CreateWorkloadIdentityProviderOutboundSignerCommandInput,
+    cb: (err: any, data?: CreateWorkloadIdentityProviderOutboundSignerCommandOutput) => void
+  ): void;
+  createWorkloadIdentityProviderOutboundSigner(
+    args: CreateWorkloadIdentityProviderOutboundSignerCommandInput,
+    options: IAMRequestOptions,
+    cb: (err: any, data?: CreateWorkloadIdentityProviderOutboundSignerCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateWorkloadIdentityTemplateCommand}
+   */
+  createWorkloadIdentityTemplate(): Promise<CreateWorkloadIdentityTemplateCommandOutput>;
+  createWorkloadIdentityTemplate(
+    args: CreateWorkloadIdentityTemplateCommandInput,
+    options?: IAMRequestOptions
+  ): Promise<CreateWorkloadIdentityTemplateCommandOutput>;
+  createWorkloadIdentityTemplate(
+    args: CreateWorkloadIdentityTemplateCommandInput,
+    cb: (err: any, data?: CreateWorkloadIdentityTemplateCommandOutput) => void
+  ): void;
+  createWorkloadIdentityTemplate(
+    args: CreateWorkloadIdentityTemplateCommandInput,
+    options: IAMRequestOptions,
+    cb: (err: any, data?: CreateWorkloadIdentityTemplateCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DeactivateMFADeviceCommand}
    */
   deactivateMFADevice(
@@ -1982,6 +2220,91 @@ export interface IAM {
   ): void;
 
   /**
+   * @see {@link DeleteWorkloadIdentityProviderCommand}
+   */
+  deleteWorkloadIdentityProvider(
+    args: DeleteWorkloadIdentityProviderCommandInput,
+    options?: IAMRequestOptions
+  ): Promise<DeleteWorkloadIdentityProviderCommandOutput>;
+  deleteWorkloadIdentityProvider(
+    args: DeleteWorkloadIdentityProviderCommandInput,
+    cb: (err: any, data?: DeleteWorkloadIdentityProviderCommandOutput) => void
+  ): void;
+  deleteWorkloadIdentityProvider(
+    args: DeleteWorkloadIdentityProviderCommandInput,
+    options: IAMRequestOptions,
+    cb: (err: any, data?: DeleteWorkloadIdentityProviderCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteWorkloadIdentityProviderOutboundSignerCommand}
+   */
+  deleteWorkloadIdentityProviderOutboundSigner(
+    args: DeleteWorkloadIdentityProviderOutboundSignerCommandInput,
+    options?: IAMRequestOptions
+  ): Promise<DeleteWorkloadIdentityProviderOutboundSignerCommandOutput>;
+  deleteWorkloadIdentityProviderOutboundSigner(
+    args: DeleteWorkloadIdentityProviderOutboundSignerCommandInput,
+    cb: (err: any, data?: DeleteWorkloadIdentityProviderOutboundSignerCommandOutput) => void
+  ): void;
+  deleteWorkloadIdentityProviderOutboundSigner(
+    args: DeleteWorkloadIdentityProviderOutboundSignerCommandInput,
+    options: IAMRequestOptions,
+    cb: (err: any, data?: DeleteWorkloadIdentityProviderOutboundSignerCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteWorkloadIdentityProviderResourcePolicyCommand}
+   */
+  deleteWorkloadIdentityProviderResourcePolicy(
+    args: DeleteWorkloadIdentityProviderResourcePolicyCommandInput,
+    options?: IAMRequestOptions
+  ): Promise<DeleteWorkloadIdentityProviderResourcePolicyCommandOutput>;
+  deleteWorkloadIdentityProviderResourcePolicy(
+    args: DeleteWorkloadIdentityProviderResourcePolicyCommandInput,
+    cb: (err: any, data?: DeleteWorkloadIdentityProviderResourcePolicyCommandOutput) => void
+  ): void;
+  deleteWorkloadIdentityProviderResourcePolicy(
+    args: DeleteWorkloadIdentityProviderResourcePolicyCommandInput,
+    options: IAMRequestOptions,
+    cb: (err: any, data?: DeleteWorkloadIdentityProviderResourcePolicyCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteWorkloadIdentityTemplateCommand}
+   */
+  deleteWorkloadIdentityTemplate(
+    args: DeleteWorkloadIdentityTemplateCommandInput,
+    options?: IAMRequestOptions
+  ): Promise<DeleteWorkloadIdentityTemplateCommandOutput>;
+  deleteWorkloadIdentityTemplate(
+    args: DeleteWorkloadIdentityTemplateCommandInput,
+    cb: (err: any, data?: DeleteWorkloadIdentityTemplateCommandOutput) => void
+  ): void;
+  deleteWorkloadIdentityTemplate(
+    args: DeleteWorkloadIdentityTemplateCommandInput,
+    options: IAMRequestOptions,
+    cb: (err: any, data?: DeleteWorkloadIdentityTemplateCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteWorkloadIdentityTemplateAttestationPolicyCommand}
+   */
+  deleteWorkloadIdentityTemplateAttestationPolicy(
+    args: DeleteWorkloadIdentityTemplateAttestationPolicyCommandInput,
+    options?: IAMRequestOptions
+  ): Promise<DeleteWorkloadIdentityTemplateAttestationPolicyCommandOutput>;
+  deleteWorkloadIdentityTemplateAttestationPolicy(
+    args: DeleteWorkloadIdentityTemplateAttestationPolicyCommandInput,
+    cb: (err: any, data?: DeleteWorkloadIdentityTemplateAttestationPolicyCommandOutput) => void
+  ): void;
+  deleteWorkloadIdentityTemplateAttestationPolicy(
+    args: DeleteWorkloadIdentityTemplateAttestationPolicyCommandInput,
+    options: IAMRequestOptions,
+    cb: (err: any, data?: DeleteWorkloadIdentityTemplateAttestationPolicyCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DetachGroupPolicyCommand}
    */
   detachGroupPolicy(
@@ -2030,6 +2353,24 @@ export interface IAM {
     args: DetachUserPolicyCommandInput,
     options: IAMRequestOptions,
     cb: (err: any, data?: DetachUserPolicyCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DisableOrganizationLevelResourcesCommand}
+   */
+  disableOrganizationLevelResources(): Promise<DisableOrganizationLevelResourcesCommandOutput>;
+  disableOrganizationLevelResources(
+    args: DisableOrganizationLevelResourcesCommandInput,
+    options?: IAMRequestOptions
+  ): Promise<DisableOrganizationLevelResourcesCommandOutput>;
+  disableOrganizationLevelResources(
+    args: DisableOrganizationLevelResourcesCommandInput,
+    cb: (err: any, data?: DisableOrganizationLevelResourcesCommandOutput) => void
+  ): void;
+  disableOrganizationLevelResources(
+    args: DisableOrganizationLevelResourcesCommandInput,
+    options: IAMRequestOptions,
+    cb: (err: any, data?: DisableOrganizationLevelResourcesCommandOutput) => void
   ): void;
 
   /**
@@ -2087,6 +2428,23 @@ export interface IAM {
   ): void;
 
   /**
+   * @see {@link DisableWorkloadIdentityProviderOutboundSignerCommand}
+   */
+  disableWorkloadIdentityProviderOutboundSigner(
+    args: DisableWorkloadIdentityProviderOutboundSignerCommandInput,
+    options?: IAMRequestOptions
+  ): Promise<DisableWorkloadIdentityProviderOutboundSignerCommandOutput>;
+  disableWorkloadIdentityProviderOutboundSigner(
+    args: DisableWorkloadIdentityProviderOutboundSignerCommandInput,
+    cb: (err: any, data?: DisableWorkloadIdentityProviderOutboundSignerCommandOutput) => void
+  ): void;
+  disableWorkloadIdentityProviderOutboundSigner(
+    args: DisableWorkloadIdentityProviderOutboundSignerCommandInput,
+    options: IAMRequestOptions,
+    cb: (err: any, data?: DisableWorkloadIdentityProviderOutboundSignerCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link EnableMFADeviceCommand}
    */
   enableMFADevice(
@@ -2101,6 +2459,24 @@ export interface IAM {
     args: EnableMFADeviceCommandInput,
     options: IAMRequestOptions,
     cb: (err: any, data?: EnableMFADeviceCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link EnableOrganizationLevelResourcesCommand}
+   */
+  enableOrganizationLevelResources(): Promise<EnableOrganizationLevelResourcesCommandOutput>;
+  enableOrganizationLevelResources(
+    args: EnableOrganizationLevelResourcesCommandInput,
+    options?: IAMRequestOptions
+  ): Promise<EnableOrganizationLevelResourcesCommandOutput>;
+  enableOrganizationLevelResources(
+    args: EnableOrganizationLevelResourcesCommandInput,
+    cb: (err: any, data?: EnableOrganizationLevelResourcesCommandOutput) => void
+  ): void;
+  enableOrganizationLevelResources(
+    args: EnableOrganizationLevelResourcesCommandInput,
+    options: IAMRequestOptions,
+    cb: (err: any, data?: EnableOrganizationLevelResourcesCommandOutput) => void
   ): void;
 
   /**
@@ -2155,6 +2531,23 @@ export interface IAM {
     args: EnableOutboundWebIdentityFederationCommandInput,
     options: IAMRequestOptions,
     cb: (err: any, data?: EnableOutboundWebIdentityFederationCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link EnableWorkloadIdentityProviderOutboundSignerCommand}
+   */
+  enableWorkloadIdentityProviderOutboundSigner(
+    args: EnableWorkloadIdentityProviderOutboundSignerCommandInput,
+    options?: IAMRequestOptions
+  ): Promise<EnableWorkloadIdentityProviderOutboundSignerCommandOutput>;
+  enableWorkloadIdentityProviderOutboundSigner(
+    args: EnableWorkloadIdentityProviderOutboundSignerCommandInput,
+    cb: (err: any, data?: EnableWorkloadIdentityProviderOutboundSignerCommandOutput) => void
+  ): void;
+  enableWorkloadIdentityProviderOutboundSigner(
+    args: EnableWorkloadIdentityProviderOutboundSignerCommandInput,
+    options: IAMRequestOptions,
+    cb: (err: any, data?: EnableWorkloadIdentityProviderOutboundSignerCommandOutput) => void
   ): void;
 
   /**
@@ -2742,6 +3135,91 @@ export interface IAM {
     args: GetUserPolicyCommandInput,
     options: IAMRequestOptions,
     cb: (err: any, data?: GetUserPolicyCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetWorkloadIdentityProviderCommand}
+   */
+  getWorkloadIdentityProvider(
+    args: GetWorkloadIdentityProviderCommandInput,
+    options?: IAMRequestOptions
+  ): Promise<GetWorkloadIdentityProviderCommandOutput>;
+  getWorkloadIdentityProvider(
+    args: GetWorkloadIdentityProviderCommandInput,
+    cb: (err: any, data?: GetWorkloadIdentityProviderCommandOutput) => void
+  ): void;
+  getWorkloadIdentityProvider(
+    args: GetWorkloadIdentityProviderCommandInput,
+    options: IAMRequestOptions,
+    cb: (err: any, data?: GetWorkloadIdentityProviderCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetWorkloadIdentityProviderDeletionStatusCommand}
+   */
+  getWorkloadIdentityProviderDeletionStatus(
+    args: GetWorkloadIdentityProviderDeletionStatusCommandInput,
+    options?: IAMRequestOptions
+  ): Promise<GetWorkloadIdentityProviderDeletionStatusCommandOutput>;
+  getWorkloadIdentityProviderDeletionStatus(
+    args: GetWorkloadIdentityProviderDeletionStatusCommandInput,
+    cb: (err: any, data?: GetWorkloadIdentityProviderDeletionStatusCommandOutput) => void
+  ): void;
+  getWorkloadIdentityProviderDeletionStatus(
+    args: GetWorkloadIdentityProviderDeletionStatusCommandInput,
+    options: IAMRequestOptions,
+    cb: (err: any, data?: GetWorkloadIdentityProviderDeletionStatusCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetWorkloadIdentityProviderResourcePolicyCommand}
+   */
+  getWorkloadIdentityProviderResourcePolicy(
+    args: GetWorkloadIdentityProviderResourcePolicyCommandInput,
+    options?: IAMRequestOptions
+  ): Promise<GetWorkloadIdentityProviderResourcePolicyCommandOutput>;
+  getWorkloadIdentityProviderResourcePolicy(
+    args: GetWorkloadIdentityProviderResourcePolicyCommandInput,
+    cb: (err: any, data?: GetWorkloadIdentityProviderResourcePolicyCommandOutput) => void
+  ): void;
+  getWorkloadIdentityProviderResourcePolicy(
+    args: GetWorkloadIdentityProviderResourcePolicyCommandInput,
+    options: IAMRequestOptions,
+    cb: (err: any, data?: GetWorkloadIdentityProviderResourcePolicyCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetWorkloadIdentityTemplateCommand}
+   */
+  getWorkloadIdentityTemplate(
+    args: GetWorkloadIdentityTemplateCommandInput,
+    options?: IAMRequestOptions
+  ): Promise<GetWorkloadIdentityTemplateCommandOutput>;
+  getWorkloadIdentityTemplate(
+    args: GetWorkloadIdentityTemplateCommandInput,
+    cb: (err: any, data?: GetWorkloadIdentityTemplateCommandOutput) => void
+  ): void;
+  getWorkloadIdentityTemplate(
+    args: GetWorkloadIdentityTemplateCommandInput,
+    options: IAMRequestOptions,
+    cb: (err: any, data?: GetWorkloadIdentityTemplateCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetWorkloadIdentityTemplateAttestationPolicyCommand}
+   */
+  getWorkloadIdentityTemplateAttestationPolicy(
+    args: GetWorkloadIdentityTemplateAttestationPolicyCommandInput,
+    options?: IAMRequestOptions
+  ): Promise<GetWorkloadIdentityTemplateAttestationPolicyCommandOutput>;
+  getWorkloadIdentityTemplateAttestationPolicy(
+    args: GetWorkloadIdentityTemplateAttestationPolicyCommandInput,
+    cb: (err: any, data?: GetWorkloadIdentityTemplateAttestationPolicyCommandOutput) => void
+  ): void;
+  getWorkloadIdentityTemplateAttestationPolicy(
+    args: GetWorkloadIdentityTemplateAttestationPolicyCommandInput,
+    options: IAMRequestOptions,
+    cb: (err: any, data?: GetWorkloadIdentityTemplateAttestationPolicyCommandOutput) => void
   ): void;
 
   /**
@@ -3374,6 +3852,92 @@ export interface IAM {
   ): void;
 
   /**
+   * @see {@link ListWorkloadIdentityProviderOutboundSignersCommand}
+   */
+  listWorkloadIdentityProviderOutboundSigners(
+    args: ListWorkloadIdentityProviderOutboundSignersCommandInput,
+    options?: IAMRequestOptions
+  ): Promise<ListWorkloadIdentityProviderOutboundSignersCommandOutput>;
+  listWorkloadIdentityProviderOutboundSigners(
+    args: ListWorkloadIdentityProviderOutboundSignersCommandInput,
+    cb: (err: any, data?: ListWorkloadIdentityProviderOutboundSignersCommandOutput) => void
+  ): void;
+  listWorkloadIdentityProviderOutboundSigners(
+    args: ListWorkloadIdentityProviderOutboundSignersCommandInput,
+    options: IAMRequestOptions,
+    cb: (err: any, data?: ListWorkloadIdentityProviderOutboundSignersCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListWorkloadIdentityProvidersCommand}
+   */
+  listWorkloadIdentityProviders(): Promise<ListWorkloadIdentityProvidersCommandOutput>;
+  listWorkloadIdentityProviders(
+    args: ListWorkloadIdentityProvidersCommandInput,
+    options?: IAMRequestOptions
+  ): Promise<ListWorkloadIdentityProvidersCommandOutput>;
+  listWorkloadIdentityProviders(
+    args: ListWorkloadIdentityProvidersCommandInput,
+    cb: (err: any, data?: ListWorkloadIdentityProvidersCommandOutput) => void
+  ): void;
+  listWorkloadIdentityProviders(
+    args: ListWorkloadIdentityProvidersCommandInput,
+    options: IAMRequestOptions,
+    cb: (err: any, data?: ListWorkloadIdentityProvidersCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListWorkloadIdentityProviderTagsCommand}
+   */
+  listWorkloadIdentityProviderTags(
+    args: ListWorkloadIdentityProviderTagsCommandInput,
+    options?: IAMRequestOptions
+  ): Promise<ListWorkloadIdentityProviderTagsCommandOutput>;
+  listWorkloadIdentityProviderTags(
+    args: ListWorkloadIdentityProviderTagsCommandInput,
+    cb: (err: any, data?: ListWorkloadIdentityProviderTagsCommandOutput) => void
+  ): void;
+  listWorkloadIdentityProviderTags(
+    args: ListWorkloadIdentityProviderTagsCommandInput,
+    options: IAMRequestOptions,
+    cb: (err: any, data?: ListWorkloadIdentityProviderTagsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListWorkloadIdentityTemplatesCommand}
+   */
+  listWorkloadIdentityTemplates(
+    args: ListWorkloadIdentityTemplatesCommandInput,
+    options?: IAMRequestOptions
+  ): Promise<ListWorkloadIdentityTemplatesCommandOutput>;
+  listWorkloadIdentityTemplates(
+    args: ListWorkloadIdentityTemplatesCommandInput,
+    cb: (err: any, data?: ListWorkloadIdentityTemplatesCommandOutput) => void
+  ): void;
+  listWorkloadIdentityTemplates(
+    args: ListWorkloadIdentityTemplatesCommandInput,
+    options: IAMRequestOptions,
+    cb: (err: any, data?: ListWorkloadIdentityTemplatesCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListWorkloadIdentityTemplateTagsCommand}
+   */
+  listWorkloadIdentityTemplateTags(
+    args: ListWorkloadIdentityTemplateTagsCommandInput,
+    options?: IAMRequestOptions
+  ): Promise<ListWorkloadIdentityTemplateTagsCommandOutput>;
+  listWorkloadIdentityTemplateTags(
+    args: ListWorkloadIdentityTemplateTagsCommandInput,
+    cb: (err: any, data?: ListWorkloadIdentityTemplateTagsCommandOutput) => void
+  ): void;
+  listWorkloadIdentityTemplateTags(
+    args: ListWorkloadIdentityTemplateTagsCommandInput,
+    options: IAMRequestOptions,
+    cb: (err: any, data?: ListWorkloadIdentityTemplateTagsCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link PutAccountPropertiesCommand}
    */
   putAccountProperties(
@@ -3473,6 +4037,40 @@ export interface IAM {
     args: PutUserPolicyCommandInput,
     options: IAMRequestOptions,
     cb: (err: any, data?: PutUserPolicyCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link PutWorkloadIdentityProviderResourcePolicyCommand}
+   */
+  putWorkloadIdentityProviderResourcePolicy(
+    args: PutWorkloadIdentityProviderResourcePolicyCommandInput,
+    options?: IAMRequestOptions
+  ): Promise<PutWorkloadIdentityProviderResourcePolicyCommandOutput>;
+  putWorkloadIdentityProviderResourcePolicy(
+    args: PutWorkloadIdentityProviderResourcePolicyCommandInput,
+    cb: (err: any, data?: PutWorkloadIdentityProviderResourcePolicyCommandOutput) => void
+  ): void;
+  putWorkloadIdentityProviderResourcePolicy(
+    args: PutWorkloadIdentityProviderResourcePolicyCommandInput,
+    options: IAMRequestOptions,
+    cb: (err: any, data?: PutWorkloadIdentityProviderResourcePolicyCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link PutWorkloadIdentityTemplateAttestationPolicyCommand}
+   */
+  putWorkloadIdentityTemplateAttestationPolicy(
+    args: PutWorkloadIdentityTemplateAttestationPolicyCommandInput,
+    options?: IAMRequestOptions
+  ): Promise<PutWorkloadIdentityTemplateAttestationPolicyCommandOutput>;
+  putWorkloadIdentityTemplateAttestationPolicy(
+    args: PutWorkloadIdentityTemplateAttestationPolicyCommandInput,
+    cb: (err: any, data?: PutWorkloadIdentityTemplateAttestationPolicyCommandOutput) => void
+  ): void;
+  putWorkloadIdentityTemplateAttestationPolicy(
+    args: PutWorkloadIdentityTemplateAttestationPolicyCommandInput,
+    options: IAMRequestOptions,
+    cb: (err: any, data?: PutWorkloadIdentityTemplateAttestationPolicyCommandOutput) => void
   ): void;
 
   /**
@@ -3799,6 +4397,40 @@ export interface IAM {
   ): void;
 
   /**
+   * @see {@link TagWorkloadIdentityProviderCommand}
+   */
+  tagWorkloadIdentityProvider(
+    args: TagWorkloadIdentityProviderCommandInput,
+    options?: IAMRequestOptions
+  ): Promise<TagWorkloadIdentityProviderCommandOutput>;
+  tagWorkloadIdentityProvider(
+    args: TagWorkloadIdentityProviderCommandInput,
+    cb: (err: any, data?: TagWorkloadIdentityProviderCommandOutput) => void
+  ): void;
+  tagWorkloadIdentityProvider(
+    args: TagWorkloadIdentityProviderCommandInput,
+    options: IAMRequestOptions,
+    cb: (err: any, data?: TagWorkloadIdentityProviderCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link TagWorkloadIdentityTemplateCommand}
+   */
+  tagWorkloadIdentityTemplate(
+    args: TagWorkloadIdentityTemplateCommandInput,
+    options?: IAMRequestOptions
+  ): Promise<TagWorkloadIdentityTemplateCommandOutput>;
+  tagWorkloadIdentityTemplate(
+    args: TagWorkloadIdentityTemplateCommandInput,
+    cb: (err: any, data?: TagWorkloadIdentityTemplateCommandOutput) => void
+  ): void;
+  tagWorkloadIdentityTemplate(
+    args: TagWorkloadIdentityTemplateCommandInput,
+    options: IAMRequestOptions,
+    cb: (err: any, data?: TagWorkloadIdentityTemplateCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link UntagInstanceProfileCommand}
    */
   untagInstanceProfile(
@@ -3932,6 +4564,40 @@ export interface IAM {
     args: UntagUserCommandInput,
     options: IAMRequestOptions,
     cb: (err: any, data?: UntagUserCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UntagWorkloadIdentityProviderCommand}
+   */
+  untagWorkloadIdentityProvider(
+    args: UntagWorkloadIdentityProviderCommandInput,
+    options?: IAMRequestOptions
+  ): Promise<UntagWorkloadIdentityProviderCommandOutput>;
+  untagWorkloadIdentityProvider(
+    args: UntagWorkloadIdentityProviderCommandInput,
+    cb: (err: any, data?: UntagWorkloadIdentityProviderCommandOutput) => void
+  ): void;
+  untagWorkloadIdentityProvider(
+    args: UntagWorkloadIdentityProviderCommandInput,
+    options: IAMRequestOptions,
+    cb: (err: any, data?: UntagWorkloadIdentityProviderCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UntagWorkloadIdentityTemplateCommand}
+   */
+  untagWorkloadIdentityTemplate(
+    args: UntagWorkloadIdentityTemplateCommandInput,
+    options?: IAMRequestOptions
+  ): Promise<UntagWorkloadIdentityTemplateCommandOutput>;
+  untagWorkloadIdentityTemplate(
+    args: UntagWorkloadIdentityTemplateCommandInput,
+    cb: (err: any, data?: UntagWorkloadIdentityTemplateCommandOutput) => void
+  ): void;
+  untagWorkloadIdentityTemplate(
+    args: UntagWorkloadIdentityTemplateCommandInput,
+    options: IAMRequestOptions,
+    cb: (err: any, data?: UntagWorkloadIdentityTemplateCommandOutput) => void
   ): void;
 
   /**
@@ -4205,6 +4871,23 @@ export interface IAM {
     args: UpdateUserCommandInput,
     options: IAMRequestOptions,
     cb: (err: any, data?: UpdateUserCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UpdateWorkloadIdentityProviderOutboundSignerCommand}
+   */
+  updateWorkloadIdentityProviderOutboundSigner(
+    args: UpdateWorkloadIdentityProviderOutboundSignerCommandInput,
+    options?: IAMRequestOptions
+  ): Promise<UpdateWorkloadIdentityProviderOutboundSignerCommandOutput>;
+  updateWorkloadIdentityProviderOutboundSigner(
+    args: UpdateWorkloadIdentityProviderOutboundSignerCommandInput,
+    cb: (err: any, data?: UpdateWorkloadIdentityProviderOutboundSignerCommandOutput) => void
+  ): void;
+  updateWorkloadIdentityProviderOutboundSigner(
+    args: UpdateWorkloadIdentityProviderOutboundSignerCommandInput,
+    options: IAMRequestOptions,
+    cb: (err: any, data?: UpdateWorkloadIdentityProviderOutboundSignerCommandOutput) => void
   ): void;
 
   /**
@@ -4609,6 +5292,61 @@ export interface IAM {
     args?: ListVirtualMFADevicesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<ListVirtualMFADevicesCommandOutput>;
+
+  /**
+   * @see {@link ListWorkloadIdentityProviderOutboundSignersCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListWorkloadIdentityProviderOutboundSignersCommandOutput}.
+   */
+  paginateListWorkloadIdentityProviderOutboundSigners(
+    args: ListWorkloadIdentityProviderOutboundSignersCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListWorkloadIdentityProviderOutboundSignersCommandOutput>;
+
+  /**
+   * @see {@link ListWorkloadIdentityProvidersCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListWorkloadIdentityProvidersCommandOutput}.
+   */
+  paginateListWorkloadIdentityProviders(
+    args?: ListWorkloadIdentityProvidersCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListWorkloadIdentityProvidersCommandOutput>;
+
+  /**
+   * @see {@link ListWorkloadIdentityProviderTagsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListWorkloadIdentityProviderTagsCommandOutput}.
+   */
+  paginateListWorkloadIdentityProviderTags(
+    args: ListWorkloadIdentityProviderTagsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListWorkloadIdentityProviderTagsCommandOutput>;
+
+  /**
+   * @see {@link ListWorkloadIdentityTemplatesCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListWorkloadIdentityTemplatesCommandOutput}.
+   */
+  paginateListWorkloadIdentityTemplates(
+    args: ListWorkloadIdentityTemplatesCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListWorkloadIdentityTemplatesCommandOutput>;
+
+  /**
+   * @see {@link ListWorkloadIdentityTemplateTagsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListWorkloadIdentityTemplateTagsCommandOutput}.
+   */
+  paginateListWorkloadIdentityTemplateTags(
+    args: ListWorkloadIdentityTemplateTagsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListWorkloadIdentityTemplateTagsCommandOutput>;
 
   /**
    * @see {@link SimulateCustomPolicyCommand}

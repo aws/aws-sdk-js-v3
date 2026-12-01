@@ -39,7 +39,7 @@ export interface ListOrganizationsFeaturesCommandOutput extends ListOrganization
  * // { // ListOrganizationsFeaturesResponse
  * //   OrganizationId: "STRING_VALUE",
  * //   EnabledFeatures: [ // FeaturesListType
- * //     "RootCredentialsManagement" || "RootSessions",
+ * //     "RootCredentialsManagement" || "RootSessions" || "OrganizationIamResources",
  * //   ],
  * // };
  *

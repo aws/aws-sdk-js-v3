@@ -1,0 +1,212 @@
+======================== minimal response ========================
+[status] 200
+  
+content-type: application/xml
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (xml)]
+<ListWorkloadIdentityProviderOutboundSignersResponse xmlns="https://placeholder.amazonaws.com">
+    <OutboundSigners>
+        <member>
+            <SignerType>
+                __SignerType__
+            </SignerType>
+            <StartSigningTime>
+                2000-01-01T04:59:59.999Z
+            </StartSigningTime>
+            <Configuration/>
+<Status>
+                __Status__
+            </Status>
+            <SigningAlgorithm>
+                __SigningAlgorithm__
+            </SigningAlgorithm>
+            <EndSigningTime>
+                2000-01-01T04:59:59.999Z
+            </EndSigningTime>
+            <DiscoveryExpirationTime>
+                2000-01-01T04:59:59.999Z
+            </DiscoveryExpirationTime>
+        </member>
+        <member>
+            <SignerType>
+                __SignerType__
+            </SignerType>
+            <StartSigningTime>
+                2000-01-01T04:59:59.999Z
+            </StartSigningTime>
+            <Configuration/>
+<Status>
+                __Status__
+            </Status>
+            <SigningAlgorithm>
+                __SigningAlgorithm__
+            </SigningAlgorithm>
+            <EndSigningTime>
+                2000-01-01T04:59:59.999Z
+            </EndSigningTime>
+            <DiscoveryExpirationTime>
+                2000-01-01T04:59:59.999Z
+            </DiscoveryExpirationTime>
+        </member>
+        <member>
+            <SignerType>
+                __SignerType__
+            </SignerType>
+            <StartSigningTime>
+                2000-01-01T04:59:59.999Z
+            </StartSigningTime>
+            <Configuration/>
+<Status>
+                __Status__
+            </Status>
+            <SigningAlgorithm>
+                __SigningAlgorithm__
+            </SigningAlgorithm>
+            <EndSigningTime>
+                2000-01-01T04:59:59.999Z
+            </EndSigningTime>
+            <DiscoveryExpirationTime>
+                2000-01-01T04:59:59.999Z
+            </DiscoveryExpirationTime>
+        </member>
+    </OutboundSigners>
+    <IsTruncated>
+        false
+    </IsTruncated>
+    <Marker>
+        __Marker__
+    </Marker>
+</ListWorkloadIdentityProviderOutboundSignersResponse>
+
+
+--- [output object] ---
+{
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+
+======================== w/ optional fields ========================
+[status] 200
+  
+content-type: application/xml
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (xml)]
+<ListWorkloadIdentityProviderOutboundSignersResponse xmlns="https://placeholder.amazonaws.com">
+    <OutboundSigners>
+        <member>
+            <SignerType>
+                __SignerType__
+            </SignerType>
+            <StartSigningTime>
+                2000-01-01T04:59:59.999Z
+            </StartSigningTime>
+            <Configuration>
+                <X509>
+                    <CertificateAuthorityId>
+                        __CertificateAuthorityId__
+                    </CertificateAuthorityId>
+                    <AccountId>
+                        123456789012
+                    </AccountId>
+                </X509>
+            </Configuration>
+            <Status>
+                __Status__
+            </Status>
+            <SigningAlgorithm>
+                __SigningAlgorithm__
+            </SigningAlgorithm>
+            <EndSigningTime>
+                2000-01-01T04:59:59.999Z
+            </EndSigningTime>
+            <DiscoveryExpirationTime>
+                2000-01-01T04:59:59.999Z
+            </DiscoveryExpirationTime>
+        </member>
+        <member>
+            <SignerType>
+                __SignerType__
+            </SignerType>
+            <StartSigningTime>
+                2000-01-01T04:59:59.999Z
+            </StartSigningTime>
+            <Configuration>
+                <Jwt>
+                    <KeyAlgorithm>
+                        __KeyAlgorithm__
+                    </KeyAlgorithm>
+                </Jwt>
+            </Configuration>
+            <Status>
+                __Status__
+            </Status>
+            <SigningAlgorithm>
+                __SigningAlgorithm__
+            </SigningAlgorithm>
+            <EndSigningTime>
+                2000-01-01T04:59:59.999Z
+            </EndSigningTime>
+            <DiscoveryExpirationTime>
+                2000-01-01T04:59:59.999Z
+            </DiscoveryExpirationTime>
+        </member>
+        <member>
+            <SignerType>
+                __SignerType__
+            </SignerType>
+            <StartSigningTime>
+                2000-01-01T04:59:59.999Z
+            </StartSigningTime>
+            <Configuration>
+                <X509>
+                    <CertificateAuthorityId>
+                        __CertificateAuthorityId__
+                    </CertificateAuthorityId>
+                    <AccountId>
+                        123456789012
+                    </AccountId>
+                </X509>
+            </Configuration>
+            <Status>
+                __Status__
+            </Status>
+            <SigningAlgorithm>
+                __SigningAlgorithm__
+            </SigningAlgorithm>
+            <EndSigningTime>
+                2000-01-01T04:59:59.999Z
+            </EndSigningTime>
+            <DiscoveryExpirationTime>
+                2000-01-01T04:59:59.999Z
+            </DiscoveryExpirationTime>
+        </member>
+    </OutboundSigners>
+    <IsTruncated>
+        false
+    </IsTruncated>
+    <Marker>
+        __Marker__
+    </Marker>
+</ListWorkloadIdentityProviderOutboundSignersResponse>
+
+
+--- [output object] ---
+{
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+

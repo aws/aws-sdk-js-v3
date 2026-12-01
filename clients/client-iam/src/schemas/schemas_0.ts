@@ -18,6 +18,7 @@ const _AEM = "AssertionEncryptionMode";
 const _AGP = "AttachGroupPolicy";
 const _AGPR = "AttachGroupPolicyRequest";
 const _AI = "ApproverId";
+const _AIc = "AccountId";
 const _AK = "AccessKey";
 const _AKI = "AccessKeyId";
 const _AKLU = "AccessKeyLastUsed";
@@ -30,7 +31,8 @@ const _ANct = "ActionName";
 const _AP = "AttachedPolicy";
 const _APB = "AttachedPermissionsBoundary";
 const _APK = "AddPrivateKey";
-const _APt = "AttachedPolicies";
+const _APt = "AttestationPolicy";
+const _APtt = "AttachedPolicies";
 const _AR = "AcquireRole";
 const _ARP = "AttachRolePolicy";
 const _ARPD = "AssumeRolePolicyDocument";
@@ -50,12 +52,14 @@ const _AUTG = "AddUserToGroup";
 const _AUTGR = "AddUserToGroupRequest";
 const _AWSSN = "AWSServiceName";
 const _BD = "BootstrapDatum";
+const _BEU = "BundleEndpointUrl";
 const _BSS = "Base32StringSeed";
 const _C = "Code";
 const _CA = "CallerArn";
 const _CAA = "CreateAccountAlias";
 const _CAAR = "CreateAccountAliasRequest";
 const _CAD = "CredentialAgeDays";
+const _CAI = "CertificateAuthorityId";
 const _CAK = "CreateAccessKey";
 const _CAKR = "CreateAccessKeyRequest";
 const _CAKRr = "CreateAccessKeyResponse";
@@ -123,11 +127,21 @@ const _CURr = "CreateUserResponse";
 const _CVMFAD = "CreateVirtualMFADevice";
 const _CVMFADR = "CreateVirtualMFADeviceRequest";
 const _CVMFADRr = "CreateVirtualMFADeviceResponse";
+const _CWIP = "CreateWorkloadIdentityProvider";
+const _CWIPOS = "CreateWorkloadIdentityProviderOutboundSigner";
+const _CWIPOSR = "CreateWorkloadIdentityProviderOutboundSignerRequest";
+const _CWIPOSRr = "CreateWorkloadIdentityProviderOutboundSignerResponse";
+const _CWIPR = "CreateWorkloadIdentityProviderRequest";
+const _CWIPRr = "CreateWorkloadIdentityProviderResponse";
+const _CWIT = "CreateWorkloadIdentityTemplate";
+const _CWITR = "CreateWorkloadIdentityTemplateRequest";
+const _CWITRr = "CreateWorkloadIdentityTemplateResponse";
 const _Ce = "Certifications";
 const _Cer = "Certificates";
 const _Cert = "Certificate";
 const _Co = "Content";
 const _Col = "Column";
+const _Con = "Configuration";
 const _D = "Description";
 const _DAA = "DeleteAccountAlias";
 const _DAAR = "DeleteAccountAliasRequest";
@@ -136,6 +150,7 @@ const _DAKR = "DeleteAccessKeyRequest";
 const _DAPP = "DeleteAccountPasswordPolicy";
 const _DCE = "DeleteConflictException";
 const _DCEu = "DuplicateCertificateException";
+const _DET = "DiscoveryExpirationTime";
 const _DG = "DeleteGroup";
 const _DGP = "DeleteGroupPolicy";
 const _DGPR = "DeleteGroupPolicyRequest";
@@ -151,6 +166,9 @@ const _DMFADR = "DeactivateMFADeviceRequest";
 const _DMV = "DefaultMinorVersion";
 const _DOIDCP = "DeleteOpenIDConnectProvider";
 const _DOIDCPR = "DeleteOpenIDConnectProviderRequest";
+const _DOLR = "DisableOrganizationLevelResources";
+const _DOLRR = "DisableOrganizationLevelResourcesRequest";
+const _DOLRRi = "DisableOrganizationLevelResourcesResponse";
 const _DORCM = "DisableOrganizationsRootCredentialsManagement";
 const _DORCMR = "DisableOrganizationsRootCredentialsManagementRequest";
 const _DORCMRi = "DisableOrganizationsRootCredentialsManagementResponse";
@@ -203,6 +221,24 @@ const _DV = "DefaultValue";
 const _DVI = "DefaultVersionId";
 const _DVMFAD = "DeleteVirtualMFADevice";
 const _DVMFADR = "DeleteVirtualMFADeviceRequest";
+const _DWIP = "DeleteWorkloadIdentityProvider";
+const _DWIPOS = "DeleteWorkloadIdentityProviderOutboundSigner";
+const _DWIPOSR = "DeleteWorkloadIdentityProviderOutboundSignerRequest";
+const _DWIPOSRe = "DeleteWorkloadIdentityProviderOutboundSignerResponse";
+const _DWIPOSRi = "DisableWorkloadIdentityProviderOutboundSignerRequest";
+const _DWIPOSRis = "DisableWorkloadIdentityProviderOutboundSignerResponse";
+const _DWIPOSi = "DisableWorkloadIdentityProviderOutboundSigner";
+const _DWIPR = "DeleteWorkloadIdentityProviderRequest";
+const _DWIPRP = "DeleteWorkloadIdentityProviderResourcePolicy";
+const _DWIPRPR = "DeleteWorkloadIdentityProviderResourcePolicyRequest";
+const _DWIPRPRe = "DeleteWorkloadIdentityProviderResourcePolicyResponse";
+const _DWIPRe = "DeleteWorkloadIdentityProviderResponse";
+const _DWIT = "DeleteWorkloadIdentityTemplate";
+const _DWITAP = "DeleteWorkloadIdentityTemplateAttestationPolicy";
+const _DWITAPR = "DeleteWorkloadIdentityTemplateAttestationPolicyRequest";
+const _DWITAPRe = "DeleteWorkloadIdentityTemplateAttestationPolicyResponse";
+const _DWITR = "DeleteWorkloadIdentityTemplateRequest";
+const _DWITRe = "DeleteWorkloadIdentityTemplateResponse";
 const _Do = "Document";
 const _E = "Error";
 const _EA = "EntityArn";
@@ -221,6 +257,9 @@ const _EI = "EntityInfo";
 const _EMFAD = "EnableMFADevice";
 const _EMFADR = "EnableMFADeviceRequest";
 const _EN = "EntityName";
+const _EOLR = "EnableOrganizationLevelResources";
+const _EOLRR = "EnableOrganizationLevelResourcesRequest";
+const _EOLRRn = "EnableOrganizationLevelResourcesResponse";
 const _EORCM = "EnableOrganizationsRootCredentialsManagement";
 const _EORCMR = "EnableOrganizationsRootCredentialsManagementRequest";
 const _EORCMRn = "EnableOrganizationsRootCredentialsManagementResponse";
@@ -237,9 +276,13 @@ const _ERD = "EvalResourceDecision";
 const _ERLT = "EvaluationResultsListType";
 const _ERN = "EvalResourceName";
 const _ERv = "EvaluationResults";
+const _EST = "EndSigningTime";
 const _ET = "ExpirationTime";
 const _ETUE = "EntityTemporarilyUnmodifiableException";
 const _ETn = "EntityType";
+const _EWIPOS = "EnableWorkloadIdentityProviderOutboundSigner";
+const _EWIPOSR = "EnableWorkloadIdentityProviderOutboundSignerRequest";
+const _EWIPOSRn = "EnableWorkloadIdentityProviderOutboundSignerResponse";
 const _En = "Encoding";
 const _Ena = "Enabled";
 const _Ex = "Expiration";
@@ -352,6 +395,21 @@ const _GUPR = "GetUserPolicyRequest";
 const _GUPRe = "GetUserPolicyResponse";
 const _GUR = "GetUserRequest";
 const _GURe = "GetUserResponse";
+const _GWIP = "GetWorkloadIdentityProvider";
+const _GWIPDS = "GetWorkloadIdentityProviderDeletionStatus";
+const _GWIPDSR = "GetWorkloadIdentityProviderDeletionStatusRequest";
+const _GWIPDSRe = "GetWorkloadIdentityProviderDeletionStatusResponse";
+const _GWIPR = "GetWorkloadIdentityProviderRequest";
+const _GWIPRP = "GetWorkloadIdentityProviderResourcePolicy";
+const _GWIPRPR = "GetWorkloadIdentityProviderResourcePolicyRequest";
+const _GWIPRPRe = "GetWorkloadIdentityProviderResourcePolicyResponse";
+const _GWIPRe = "GetWorkloadIdentityProviderResponse";
+const _GWIT = "GetWorkloadIdentityTemplate";
+const _GWITAP = "GetWorkloadIdentityTemplateAttestationPolicy";
+const _GWITAPR = "GetWorkloadIdentityTemplateAttestationPolicyRequest";
+const _GWITAPRe = "GetWorkloadIdentityTemplateAttestationPolicyResponse";
+const _GWITR = "GetWorkloadIdentityTemplateRequest";
+const _GWITRe = "GetWorkloadIdentityTemplateResponse";
 const _Gr = "Granularity";
 const _Gro = "Groups";
 const _HE = "HardExpiry";
@@ -380,6 +438,7 @@ const _ITIPE = "IsTrustedIdentityPropagationEnabled";
 const _IURL = "IssuerURL";
 const _IUTE = "InvalidUserTypeException";
 const _Im = "Immutable";
+const _J = "Jwt";
 const _JCD = "JobCreationDate";
 const _JCDo = "JobCompletionDate";
 const _JI = "JobId";
@@ -387,6 +446,7 @@ const _JS = "JobStatus";
 const _JT = "JobType";
 const _JVE = "JwtVendingEnabled";
 const _K = "Key";
+const _KA = "KeyAlgorithm";
 const _KDL = "KeyDefinitionList";
 const _KH = "KeyHashes";
 const _KI = "KeyId";
@@ -511,6 +571,21 @@ const _LUTRi = "ListUserTagsResponse";
 const _LVMFAD = "ListVirtualMFADevices";
 const _LVMFADR = "ListVirtualMFADevicesRequest";
 const _LVMFADRi = "ListVirtualMFADevicesResponse";
+const _LWIP = "ListWorkloadIdentityProviders";
+const _LWIPOS = "ListWorkloadIdentityProviderOutboundSigners";
+const _LWIPOSR = "ListWorkloadIdentityProviderOutboundSignersRequest";
+const _LWIPOSRi = "ListWorkloadIdentityProviderOutboundSignersResponse";
+const _LWIPR = "ListWorkloadIdentityProvidersRequest";
+const _LWIPRi = "ListWorkloadIdentityProvidersResponse";
+const _LWIPT = "ListWorkloadIdentityProviderTags";
+const _LWIPTR = "ListWorkloadIdentityProviderTagsRequest";
+const _LWIPTRi = "ListWorkloadIdentityProviderTagsResponse";
+const _LWIT = "ListWorkloadIdentityTemplates";
+const _LWITR = "ListWorkloadIdentityTemplatesRequest";
+const _LWITRi = "ListWorkloadIdentityTemplatesResponse";
+const _LWITT = "ListWorkloadIdentityTemplateTags";
+const _LWITTR = "ListWorkloadIdentityTemplateTagsRequest";
+const _LWITTRi = "ListWorkloadIdentityTemplateTagsResponse";
 const _Li = "Line";
 const _M = "Message";
 const _MBT = "ManagedByType";
@@ -553,7 +628,9 @@ const _OIDCPL = "OpenIDConnectProviderList";
 const _OIDCPLE = "OpenIDConnectProviderListEntry";
 const _OIDCPLT = "OpenIDConnectProviderListType";
 const _OIICEE = "OpenIdIdpCommunicationErrorException";
+const _OIU = "OidcIssuerUri";
 const _OIr = "OrganizationId";
+const _OLREE = "OrganizationLevelResourcesExistException";
 const _ONFE = "OrganizationNotFoundException";
 const _ONIAFME = "OrganizationNotInAllFeaturesModeException";
 const _OOPIL = "OrderedOrganizationPolicyInputList";
@@ -561,7 +638,9 @@ const _OOPT = "OrderedOrganizationPolicyType";
 const _OP = "OldPassword";
 const _OPI = "OrganizationsPolicyId";
 const _OPLT = "OrganizationPolicyListType";
+const _OS = "OutboundSigner";
 const _OSBO = "OnlySendByOwner";
+const _OSu = "OutboundSigners";
 const _P = "Permissions";
 const _PA = "PolicyArn";
 const _PAP = "PutAccountProperties";
@@ -590,19 +669,22 @@ const _PGPR = "PutGroupPolicyRequest";
 const _PGSA = "PoliciesGrantingServiceAccess";
 const _PGSAo = "PolicyGrantingServiceAccess";
 const _PGo = "PolicyGroup";
-const _PI = "PolicyId";
+const _PI = "ProviderId";
 const _PIL = "PolicyInputList";
-const _PIo = "PolicyIdentifier";
+const _PIo = "PolicyId";
+const _PIol = "PolicyIdentifier";
 const _PK = "PrivateKey";
 const _PKL = "PrivateKeyList";
 const _PLU = "PasswordLastUsed";
 const _PN = "PolicyName";
 const _PNAE = "PolicyNotAttachableException";
 const _PNo = "PolicyNames";
-const _PP = "PermissionPolicy";
+const _PNr = "ProviderName";
+const _PP = "PathPrefix";
 const _PPVE = "PasswordPolicyViolationException";
-const _PPa = "PasswordPolicy";
-const _PPat = "PathPrefix";
+const _PPa = "PathPattern";
+const _PPas = "PasswordPolicy";
+const _PPe = "PermissionPolicy";
 const _PPo = "PolicyParameter";
 const _PR = "PolicyRoles";
 const _PRLT = "PolicyRoleListType";
@@ -626,6 +708,12 @@ const _PUPR = "PutUserPolicyRequest";
 const _PUo = "PolicyUser";
 const _PV = "PolicyVersion";
 const _PVL = "PolicyVersionList";
+const _PWIPRP = "PutWorkloadIdentityProviderResourcePolicy";
+const _PWIPRPR = "PutWorkloadIdentityProviderResourcePolicyRequest";
+const _PWIPRPRu = "PutWorkloadIdentityProviderResourcePolicyResponse";
+const _PWITAP = "PutWorkloadIdentityTemplateAttestationPolicy";
+const _PWITAPR = "PutWorkloadIdentityTemplateAttestationPolicyRequest";
+const _PWITAPRu = "PutWorkloadIdentityTemplateAttestationPolicyResponse";
 const _Pa = "Path";
 const _Par = "Parameters";
 const _Pas = "Password";
@@ -670,13 +758,14 @@ const _RPRA = "RolePermissionRestrictionArns";
 const _RR = "RejectionReason";
 const _RRFIP = "RemoveRoleFromInstanceProfile";
 const _RRFIPR = "RemoveRoleFromInstanceProfileRequest";
-const _RS = "RequireSymbols";
+const _RS = "ResourceScope";
 const _RSR = "ResourceSpecificResults";
 const _RSRLT = "ResourceSpecificResultListType";
 const _RSRe = "ResourceSpecificResult";
 const _RSSC = "ResetServiceSpecificCredential";
 const _RSSCR = "ResetServiceSpecificCredentialRequest";
 const _RSSCRe = "ResetServiceSpecificCredentialResponse";
+const _RSe = "RequireSymbols";
 const _RTDE = "RoleTemplateDisabledException";
 const _RTT = "RoleTagsTemplate";
 const _RTV = "RoleTemplateVersion";
@@ -695,6 +784,7 @@ const _Res = "Resources";
 const _Ro = "Role";
 const _Rol = "Roles";
 const _S = "Status";
+const _SA = "SigningAlgorithm";
 const _SAD = "SetAsDefault";
 const _SAK = "SecretAccessKey";
 const _SAMLKH = "SAMLKeyHashes";
@@ -721,6 +811,7 @@ const _SCS = "ServiceCredentialSecret";
 const _SCe = "ServerCertificate";
 const _SCi = "SigningCertificate";
 const _SD = "SessionDuration";
+const _SDIH = "SigningDelayInHours";
 const _SDPV = "SetDefaultPolicyVersion";
 const _SDPVR = "SetDefaultPolicyVersionRequest";
 const _SDT = "SendDelegationToken";
@@ -758,13 +849,16 @@ const _SSHPKLT = "SSHPublicKeyListType";
 const _SSHPKM = "SSHPublicKeyMetadata";
 const _SSHPKu = "SSHPublicKeys";
 const _SSK = "SubjectSourceKey";
+const _SST = "StartSigningTime";
 const _SSTSP = "SetSecurityTokenServicePreferences";
 const _SSTSPR = "SetSecurityTokenServicePreferencesRequest";
-const _ST = "SubType";
+const _ST = "SignerType";
 const _STSK = "SubjectTypeSourceKey";
 const _STV = "SubjectTypeValue";
+const _STu = "SubType";
 const _SUN = "ServiceUserName";
-const _Sc = "Scope";
+const _Sc = "Scheme";
+const _Sco = "Scope";
 const _St = "State";
 const _Sta = "Statement";
 const _T = "Tags";
@@ -772,6 +866,9 @@ const _TA = "TemplateArn";
 const _TAE = "TotalAuthenticatedEntities";
 const _TALA = "TrackedActionsLastAccessed";
 const _TALAr = "TrackedActionLastAccessed";
+const _TD = "TemplateDefinition";
+const _TDA = "TemplateDefinitionArn";
+const _TI = "TemplateId";
 const _TIP = "TagInstanceProfile";
 const _TIPR = "TagInstanceProfileRequest";
 const _TK = "TargetKey";
@@ -795,6 +892,10 @@ const _TT = "TagTemplate";
 const _TU = "TagUser";
 const _TUR = "TagUserRequest";
 const _TVI = "TemplateVersionId";
+const _TWIP = "TagWorkloadIdentityProvider";
+const _TWIPR = "TagWorkloadIdentityProviderRequest";
+const _TWIT = "TagWorkloadIdentityTemplate";
+const _TWITR = "TagWorkloadIdentityTemplateRequest";
 const _Ta = "Tag";
 const _Ti = "Timestamp";
 const _Ty = "Type";
@@ -870,6 +971,13 @@ const _UU = "UntagUser";
 const _UUR = "UntagUserRequest";
 const _UURp = "UpdateUserRequest";
 const _UUp = "UpdateUser";
+const _UWIP = "UntagWorkloadIdentityProvider";
+const _UWIPOS = "UpdateWorkloadIdentityProviderOutboundSigner";
+const _UWIPOSR = "UpdateWorkloadIdentityProviderOutboundSignerRequest";
+const _UWIPOSRp = "UpdateWorkloadIdentityProviderOutboundSignerResponse";
+const _UWIPR = "UntagWorkloadIdentityProviderRequest";
+const _UWIT = "UntagWorkloadIdentityTemplate";
+const _UWITR = "UntagWorkloadIdentityTemplateRequest";
 const _Us = "User";
 const _Use = "Users";
 const _V = "Versions";
@@ -881,6 +989,24 @@ const _VMFADi = "VirtualMFADevices";
 const _VU = "ValidUntil";
 const _Va = "Values";
 const _Val = "Value";
+const _WID = "WorkloadIdentityDomain";
+const _WIJOSD = "WorkloadIdentityJwtOutboundSignerDetail";
+const _WIJSC = "WorkloadIdentityJwtSignerConfiguration";
+const _WIOS = "WorkloadIdentityOutboundSigners";
+const _WIOSC = "WorkloadIdentityOutboundSignerConfiguration";
+const _WIOSDC = "WorkloadIdentityOutboundSignerDetailConfiguration";
+const _WIOSS = "WorkloadIdentityOutboundSignerSummary";
+const _WIP = "WorkloadIdentityProviders";
+const _WIPA = "WorkloadIdentityProviderArn";
+const _WIPC = "WorkloadIdentityPrivateCa";
+const _WIPLE = "WorkloadIdentityProviderListEntry";
+const _WIRVE = "WorkloadIdentityReplacementValueEntry";
+const _WIT = "WorkloadIdentityTemplates";
+const _WITA = "WorkloadIdentityTemplateArn";
+const _WITDT = "WorkloadIdentityTemplateDefinitionType";
+const _WITS = "WorkloadIdentityTemplateSummary";
+const _WIXOSD = "WorkloadIdentityX509OutboundSignerDetail";
+const _X = "X509";
 const _aKMLT = "accessKeyMetadataListType";
 const _aKST = "accessKeySecretType";
 const _aPLT = "attachedPoliciesListType";
@@ -901,6 +1027,7 @@ const _lPGSARLT = "listPolicyGrantingServiceAccessResponseListType";
 const _m = "message";
 const _mDLT = "mfaDeviceListType";
 const _mSRVE = "mapStringReplacementValueEntry";
+const _mSWIRVE = "mapStringWorkloadIdentityReplacementValueEntry";
 const _pDLT = "parametersDefinitionListType";
 const _pDLTo = "policyDetailListType";
 const _pDVLT = "policyDocumentVersionListType";
@@ -922,6 +1049,11 @@ const _tTLT = "tagTemplateListType";
 const _uDLT = "userDetailListType";
 const _uLT = "userListType";
 const _vMFADLT = "virtualMFADeviceListType";
+const _wIJOSLT = "workloadIdentityJwtOutboundSignerListType";
+const _wIOSSLT = "workloadIdentityOutboundSignerSummaryListType";
+const _wIPLT = "workloadIdentityProviderListType";
+const _wITSLT = "workloadIdentityTemplateSummaryListType";
+const _wIXOSLT = "workloadIdentityX509OutboundSignerListType";
 const n0 = "com.amazonaws.iam";
 
 // smithy-typescript generated code
@@ -962,6 +1094,7 @@ import {
   NameConflictException,
   NoSuchEntityException,
   OpenIdIdpCommunicationErrorException,
+  OrganizationLevelResourcesExistException,
   OrganizationNotFoundException,
   OrganizationNotInAllFeaturesModeException,
   PasswordPolicyViolationException,
@@ -1133,6 +1266,12 @@ export var OpenIdIdpCommunicationErrorException$: StaticErrorSchema = [-3, n0, _
   [0]
 ];
 n0_registry.registerError(OpenIdIdpCommunicationErrorException$, OpenIdIdpCommunicationErrorException);
+export var OrganizationLevelResourcesExistException$: StaticErrorSchema = [-3, n0, _OLREE,
+  { [_e]: _c, [_hE]: 400 },
+  [_M],
+  [0]
+];
+n0_registry.registerError(OrganizationLevelResourcesExistException$, OrganizationLevelResourcesExistException);
 export var OrganizationNotFoundException$: StaticErrorSchema = [-3, n0, _ONFE,
   { [_e]: _c, [_hE]: 400 },
   [_M],
@@ -1471,6 +1610,36 @@ export var CreateVirtualMFADeviceResponse$: StaticStructureSchema = [3, n0, _CVM
   [_VMFAD],
   [[() => VirtualMFADevice$, 0]], 1
 ];
+export var CreateWorkloadIdentityProviderOutboundSignerRequest$: StaticStructureSchema = [3, n0, _CWIPOSR,
+  0,
+  [_WIPA, _OS, _SDIH],
+  [0, () => WorkloadIdentityOutboundSignerConfiguration$, 1], 2
+];
+export var CreateWorkloadIdentityProviderOutboundSignerResponse$: StaticStructureSchema = [3, n0, _CWIPOSRr,
+  0,
+  [],
+  []
+];
+export var CreateWorkloadIdentityProviderRequest$: StaticStructureSchema = [3, n0, _CWIPR,
+  0,
+  [_PNr, _Sc, _D, _WID, _RS, _T],
+  [0, 0, 0, 0, 0, () => tagListType], 2
+];
+export var CreateWorkloadIdentityProviderResponse$: StaticStructureSchema = [3, n0, _CWIPRr,
+  0,
+  [_A, _RS, _PNr, _PI, _Sc, _CD, _D, _WID, _OSu, _T],
+  [0, 0, 0, 0, 0, 4, 0, 0, () => WorkloadIdentityOutboundSigners$, () => tagListType], 6
+];
+export var CreateWorkloadIdentityTemplateRequest$: StaticStructureSchema = [3, n0, _CWITR,
+  0,
+  [_N, _D, _RS, _WIPA, _PP, _PPa, _APt, _T, _TD],
+  [0, 0, 0, 0, 0, 0, 0, () => tagListType, () => WorkloadIdentityTemplateDefinitionType$]
+];
+export var CreateWorkloadIdentityTemplateResponse$: StaticStructureSchema = [3, n0, _CWITRr,
+  0,
+  [_N, _TI, _RS, _A, _WIPA, _PPa, _CD, _D, _PP, _APt, _T],
+  [0, 0, 0, 0, 0, 0, 4, 0, 0, 0, () => tagListType], 7
+];
 export var DeactivateMFADeviceRequest$: StaticStructureSchema = [3, n0, _DMFADR,
   0,
   [_SNer, _UN],
@@ -1483,7 +1652,7 @@ export var DelegationPermission$: StaticStructureSchema = [3, n0, _DP,
 ];
 export var DelegationRequest$: StaticStructureSchema = [3, n0, _DR,
   0,
-  [_DRI, _OAI, _D, _RM, _P, _PP, _RPRA, _OI, _AI, _St, _ET, _RI, _RNe, _CD, _SD, _RU, _No, _RR, _OSBO, _UT],
+  [_DRI, _OAI, _D, _RM, _P, _PPe, _RPRA, _OI, _AI, _St, _ET, _RI, _RNe, _CD, _SD, _RU, _No, _RR, _OSBO, _UT],
   [0, 0, 0, 0, () => DelegationPermission$, 0, 64 | 0, 0, 0, 0, 4, 0, 0, 4, 1, 0, 0, 0, 2, 4]
 ];
 export var DeleteAccessKeyRequest$: StaticStructureSchema = [3, n0, _DAKR,
@@ -1601,6 +1770,56 @@ export var DeleteVirtualMFADeviceRequest$: StaticStructureSchema = [3, n0, _DVMF
   [_SNer],
   [0], 1
 ];
+export var DeleteWorkloadIdentityProviderOutboundSignerRequest$: StaticStructureSchema = [3, n0, _DWIPOSR,
+  0,
+  [_WIPA, _OS],
+  [0, () => WorkloadIdentityOutboundSignerConfiguration$], 2
+];
+export var DeleteWorkloadIdentityProviderOutboundSignerResponse$: StaticStructureSchema = [3, n0, _DWIPOSRe,
+  0,
+  [_WIPA, _OS, _S],
+  [0, () => WorkloadIdentityOutboundSignerConfiguration$, 0], 3
+];
+export var DeleteWorkloadIdentityProviderRequest$: StaticStructureSchema = [3, n0, _DWIPR,
+  0,
+  [_WIPA],
+  [0], 1
+];
+export var DeleteWorkloadIdentityProviderResourcePolicyRequest$: StaticStructureSchema = [3, n0, _DWIPRPR,
+  0,
+  [_WIPA],
+  [0], 1
+];
+export var DeleteWorkloadIdentityProviderResourcePolicyResponse$: StaticStructureSchema = [3, n0, _DWIPRPRe,
+  0,
+  [],
+  []
+];
+export var DeleteWorkloadIdentityProviderResponse$: StaticStructureSchema = [3, n0, _DWIPRe,
+  0,
+  [_DTI],
+  [0]
+];
+export var DeleteWorkloadIdentityTemplateAttestationPolicyRequest$: StaticStructureSchema = [3, n0, _DWITAPR,
+  0,
+  [_WITA],
+  [0], 1
+];
+export var DeleteWorkloadIdentityTemplateAttestationPolicyResponse$: StaticStructureSchema = [3, n0, _DWITAPRe,
+  0,
+  [],
+  []
+];
+export var DeleteWorkloadIdentityTemplateRequest$: StaticStructureSchema = [3, n0, _DWITR,
+  0,
+  [_WITA],
+  [0], 1
+];
+export var DeleteWorkloadIdentityTemplateResponse$: StaticStructureSchema = [3, n0, _DWITRe,
+  0,
+  [_WITA, _S],
+  [0, 0], 2
+];
 export var DeletionTaskFailureReasonType$: StaticStructureSchema = [3, n0, _DTFRT,
   0,
   [_Re, _RUL],
@@ -1620,6 +1839,16 @@ export var DetachUserPolicyRequest$: StaticStructureSchema = [3, n0, _DUPRe,
   0,
   [_UN, _PA],
   [0, 0], 2
+];
+export var DisableOrganizationLevelResourcesRequest$: StaticStructureSchema = [3, n0, _DOLRR,
+  0,
+  [],
+  []
+];
+export var DisableOrganizationLevelResourcesResponse$: StaticStructureSchema = [3, n0, _DOLRRi,
+  0,
+  [_OIr, _EF],
+  [0, 64 | 0]
 ];
 export var DisableOrganizationsRootCredentialsManagementRequest$: StaticStructureSchema = [3, n0, _DORCMR,
   0,
@@ -1641,10 +1870,30 @@ export var DisableOrganizationsRootSessionsResponse$: StaticStructureSchema = [3
   [_OIr, _EF],
   [0, 64 | 0]
 ];
+export var DisableWorkloadIdentityProviderOutboundSignerRequest$: StaticStructureSchema = [3, n0, _DWIPOSRi,
+  0,
+  [_WIPA, _ST],
+  [0, 0], 2
+];
+export var DisableWorkloadIdentityProviderOutboundSignerResponse$: StaticStructureSchema = [3, n0, _DWIPOSRis,
+  0,
+  [],
+  []
+];
 export var EnableMFADeviceRequest$: StaticStructureSchema = [3, n0, _EMFADR,
   0,
   [_UN, _SNer, _AC, _ACu],
   [0, 0, 0, 0], 4
+];
+export var EnableOrganizationLevelResourcesRequest$: StaticStructureSchema = [3, n0, _EOLRR,
+  0,
+  [],
+  []
+];
+export var EnableOrganizationLevelResourcesResponse$: StaticStructureSchema = [3, n0, _EOLRRn,
+  0,
+  [_OIr, _EF],
+  [0, 64 | 0]
 ];
 export var EnableOrganizationsRootCredentialsManagementRequest$: StaticStructureSchema = [3, n0, _EORCMR,
   0,
@@ -1670,6 +1919,16 @@ export var EnableOutboundWebIdentityFederationResponse$: StaticStructureSchema =
   0,
   [_II],
   [0]
+];
+export var EnableWorkloadIdentityProviderOutboundSignerRequest$: StaticStructureSchema = [3, n0, _EWIPOSR,
+  0,
+  [_WIPA, _ST, _SDIH],
+  [0, 0, 1], 2
+];
+export var EnableWorkloadIdentityProviderOutboundSignerResponse$: StaticStructureSchema = [3, n0, _EWIPOSRn,
+  0,
+  [],
+  []
 ];
 export var EntityDetails$: StaticStructureSchema = [3, n0, _ED,
   0,
@@ -1738,7 +1997,7 @@ export var GetAccountAuthorizationDetailsResponse$: StaticStructureSchema = [3, 
 ];
 export var GetAccountPasswordPolicyResponse$: StaticStructureSchema = [3, n0, _GAPPR,
   0,
-  [_PPa],
+  [_PPas],
   [() => PasswordPolicy$], 1
 ];
 export var GetAccountPropertiesRequest$: StaticStructureSchema = [3, n0, _GAPR,
@@ -2001,6 +2260,56 @@ export var GetUserResponse$: StaticStructureSchema = [3, n0, _GURe,
   [_Us],
   [() => User$], 1
 ];
+export var GetWorkloadIdentityProviderDeletionStatusRequest$: StaticStructureSchema = [3, n0, _GWIPDSR,
+  0,
+  [_DTI],
+  [0], 1
+];
+export var GetWorkloadIdentityProviderDeletionStatusResponse$: StaticStructureSchema = [3, n0, _GWIPDSRe,
+  0,
+  [_WIPA, _S],
+  [0, 0], 2
+];
+export var GetWorkloadIdentityProviderRequest$: StaticStructureSchema = [3, n0, _GWIPR,
+  0,
+  [_WIPA],
+  [0], 1
+];
+export var GetWorkloadIdentityProviderResourcePolicyRequest$: StaticStructureSchema = [3, n0, _GWIPRPR,
+  0,
+  [_WIPA],
+  [0], 1
+];
+export var GetWorkloadIdentityProviderResourcePolicyResponse$: StaticStructureSchema = [3, n0, _GWIPRPRe,
+  0,
+  [_A, _PD],
+  [0, 0], 2
+];
+export var GetWorkloadIdentityProviderResponse$: StaticStructureSchema = [3, n0, _GWIPRe,
+  0,
+  [_A, _RS, _PNr, _PI, _Sc, _CD, _D, _WID, _OSu, _T],
+  [0, 0, 0, 0, 0, 4, 0, 0, () => WorkloadIdentityOutboundSigners$, () => tagListType], 6
+];
+export var GetWorkloadIdentityTemplateAttestationPolicyRequest$: StaticStructureSchema = [3, n0, _GWITAPR,
+  0,
+  [_WITA],
+  [0], 1
+];
+export var GetWorkloadIdentityTemplateAttestationPolicyResponse$: StaticStructureSchema = [3, n0, _GWITAPRe,
+  0,
+  [_WITA, _APt],
+  [0, 0], 2
+];
+export var GetWorkloadIdentityTemplateRequest$: StaticStructureSchema = [3, n0, _GWITR,
+  0,
+  [_WITA],
+  [0], 1
+];
+export var GetWorkloadIdentityTemplateResponse$: StaticStructureSchema = [3, n0, _GWITRe,
+  0,
+  [_N, _TI, _RS, _A, _WIPA, _PPa, _CD, _D, _PP, _T],
+  [0, 0, 0, 0, 0, 0, 4, 0, 0, () => tagListType], 7
+];
 export var Group$: StaticStructureSchema = [3, n0, _G,
   0,
   [_Pa, _GN, _GI, _A, _CD],
@@ -2048,32 +2357,32 @@ export var ListAccountAliasesResponse$: StaticStructureSchema = [3, n0, _LAARi,
 ];
 export var ListAttachedGroupPoliciesRequest$: StaticStructureSchema = [3, n0, _LAGPR,
   0,
-  [_GN, _PPat, _Ma, _MI],
+  [_GN, _PP, _Ma, _MI],
   [0, 0, 0, 1], 1
 ];
 export var ListAttachedGroupPoliciesResponse$: StaticStructureSchema = [3, n0, _LAGPRi,
   0,
-  [_APt, _IT, _Ma],
+  [_APtt, _IT, _Ma],
   [() => attachedPoliciesListType, 2, 0]
 ];
 export var ListAttachedRolePoliciesRequest$: StaticStructureSchema = [3, n0, _LARPR,
   0,
-  [_RN, _PPat, _Ma, _MI],
+  [_RN, _PP, _Ma, _MI],
   [0, 0, 0, 1], 1
 ];
 export var ListAttachedRolePoliciesResponse$: StaticStructureSchema = [3, n0, _LARPRi,
   0,
-  [_APt, _IT, _Ma],
+  [_APtt, _IT, _Ma],
   [() => attachedPoliciesListType, 2, 0]
 ];
 export var ListAttachedUserPoliciesRequest$: StaticStructureSchema = [3, n0, _LAUPR,
   0,
-  [_UN, _PPat, _Ma, _MI],
+  [_UN, _PP, _Ma, _MI],
   [0, 0, 0, 1], 1
 ];
 export var ListAttachedUserPoliciesResponse$: StaticStructureSchema = [3, n0, _LAUPRi,
   0,
-  [_APt, _IT, _Ma],
+  [_APtt, _IT, _Ma],
   [() => attachedPoliciesListType, 2, 0]
 ];
 export var ListDelegationRequestsRequest$: StaticStructureSchema = [3, n0, _LDRR,
@@ -2088,7 +2397,7 @@ export var ListDelegationRequestsResponse$: StaticStructureSchema = [3, n0, _LDR
 ];
 export var ListEntitiesForPolicyRequest$: StaticStructureSchema = [3, n0, _LEFPR,
   0,
-  [_PA, _EFn, _PPat, _PUF, _Ma, _MI],
+  [_PA, _EFn, _PP, _PUF, _Ma, _MI],
   [0, 0, 0, 0, 0, 1], 1
 ];
 export var ListEntitiesForPolicyResponse$: StaticStructureSchema = [3, n0, _LEFPRi,
@@ -2118,7 +2427,7 @@ export var ListGroupsForUserResponse$: StaticStructureSchema = [3, n0, _LGFURi,
 ];
 export var ListGroupsRequest$: StaticStructureSchema = [3, n0, _LGR,
   0,
-  [_PPat, _Ma, _MI],
+  [_PP, _Ma, _MI],
   [0, 0, 1]
 ];
 export var ListGroupsResponse$: StaticStructureSchema = [3, n0, _LGRi,
@@ -2138,7 +2447,7 @@ export var ListInstanceProfilesForRoleResponse$: StaticStructureSchema = [3, n0,
 ];
 export var ListInstanceProfilesRequest$: StaticStructureSchema = [3, n0, _LIPR,
   0,
-  [_PPat, _Ma, _MI],
+  [_PP, _Ma, _MI],
   [0, 0, 1]
 ];
 export var ListInstanceProfilesResponse$: StaticStructureSchema = [3, n0, _LIPRi,
@@ -2223,7 +2532,7 @@ export var ListPoliciesGrantingServiceAccessResponse$: StaticStructureSchema = [
 ];
 export var ListPoliciesRequest$: StaticStructureSchema = [3, n0, _LPR,
   0,
-  [_Sc, _OA, _PPat, _PUF, _Ma, _MI],
+  [_Sco, _OA, _PP, _PUF, _Ma, _MI],
   [0, 2, 0, 0, 0, 1]
 ];
 export var ListPoliciesResponse$: StaticStructureSchema = [3, n0, _LPRi,
@@ -2263,7 +2572,7 @@ export var ListRolePoliciesResponse$: StaticStructureSchema = [3, n0, _LRPRi,
 ];
 export var ListRolesRequest$: StaticStructureSchema = [3, n0, _LRR,
   0,
-  [_PPat, _Ma, _MI],
+  [_PP, _Ma, _MI],
   [0, 0, 1]
 ];
 export var ListRolesResponse$: StaticStructureSchema = [3, n0, _LRRi,
@@ -2303,7 +2612,7 @@ export var ListSAMLProviderTagsResponse$: StaticStructureSchema = [3, n0, _LSAML
 ];
 export var ListServerCertificatesRequest$: StaticStructureSchema = [3, n0, _LSCR,
   0,
-  [_PPat, _Ma, _MI],
+  [_PP, _Ma, _MI],
   [0, 0, 1]
 ];
 export var ListServerCertificatesResponse$: StaticStructureSchema = [3, n0, _LSCRi,
@@ -2363,7 +2672,7 @@ export var ListUserPoliciesResponse$: StaticStructureSchema = [3, n0, _LUPRi,
 ];
 export var ListUsersRequest$: StaticStructureSchema = [3, n0, _LUR,
   0,
-  [_PPat, _Ma, _MI],
+  [_PP, _Ma, _MI],
   [0, 0, 1]
 ];
 export var ListUsersResponse$: StaticStructureSchema = [3, n0, _LURi,
@@ -2391,6 +2700,56 @@ export var ListVirtualMFADevicesResponse$: StaticStructureSchema = [3, n0, _LVMF
   [_VMFADi, _IT, _Ma],
   [[() => virtualMFADeviceListType, 0], 2, 0], 1
 ];
+export var ListWorkloadIdentityProviderOutboundSignersRequest$: StaticStructureSchema = [3, n0, _LWIPOSR,
+  0,
+  [_WIPA, _Ma, _MI],
+  [0, 0, 1], 1
+];
+export var ListWorkloadIdentityProviderOutboundSignersResponse$: StaticStructureSchema = [3, n0, _LWIPOSRi,
+  0,
+  [_OSu, _IT, _Ma],
+  [() => workloadIdentityOutboundSignerSummaryListType, 2, 0], 2
+];
+export var ListWorkloadIdentityProvidersRequest$: StaticStructureSchema = [3, n0, _LWIPR,
+  0,
+  [_RS, _Ma, _MI],
+  [0, 0, 1]
+];
+export var ListWorkloadIdentityProvidersResponse$: StaticStructureSchema = [3, n0, _LWIPRi,
+  0,
+  [_WIP, _IT, _Ma],
+  [() => workloadIdentityProviderListType, 2, 0], 1
+];
+export var ListWorkloadIdentityProviderTagsRequest$: StaticStructureSchema = [3, n0, _LWIPTR,
+  0,
+  [_WIPA, _Ma, _MI],
+  [0, 0, 1], 1
+];
+export var ListWorkloadIdentityProviderTagsResponse$: StaticStructureSchema = [3, n0, _LWIPTRi,
+  0,
+  [_T, _IT, _Ma],
+  [() => tagListType, 2, 0], 1
+];
+export var ListWorkloadIdentityTemplatesRequest$: StaticStructureSchema = [3, n0, _LWITR,
+  0,
+  [_WIPA, _RS, _Ma, _MI, _F],
+  [0, 0, 0, 1, 0], 1
+];
+export var ListWorkloadIdentityTemplatesResponse$: StaticStructureSchema = [3, n0, _LWITRi,
+  0,
+  [_WIT, _IT, _Ma],
+  [() => workloadIdentityTemplateSummaryListType, 2, 0], 2
+];
+export var ListWorkloadIdentityTemplateTagsRequest$: StaticStructureSchema = [3, n0, _LWITTR,
+  0,
+  [_WITA, _Ma, _MI],
+  [0, 0, 1], 1
+];
+export var ListWorkloadIdentityTemplateTagsResponse$: StaticStructureSchema = [3, n0, _LWITTRi,
+  0,
+  [_T, _IT, _Ma],
+  [() => tagListType, 2, 0], 1
+];
 export var LoginProfile$: StaticStructureSchema = [3, n0, _LP,
   0,
   [_UN, _CD, _PRR, _MSSD],
@@ -2398,7 +2757,7 @@ export var LoginProfile$: StaticStructureSchema = [3, n0, _LP,
 ];
 export var ManagedPolicyDetail$: StaticStructureSchema = [3, n0, _MPD,
   0,
-  [_PN, _PI, _A, _Pa, _DVI, _ACt, _PBUC, _IA, _D, _CD, _UD, _PVL],
+  [_PN, _PIo, _A, _Pa, _DVI, _ACt, _PBUC, _IA, _D, _CD, _UD, _PVL],
   [0, 0, 0, 0, 0, 1, 1, 2, 0, 4, 4, () => policyDocumentVersionListType]
 ];
 export var MFADevice$: StaticStructureSchema = [3, n0, _MFADe,
@@ -2423,12 +2782,12 @@ export var OrganizationsDecisionDetail$: StaticStructureSchema = [3, n0, _ODD,
 ];
 export var ParameterDefinition$: StaticStructureSchema = [3, n0, _PDa,
   0,
-  [_N, _Ty, _ST, _D, _IR, _DV, _Im],
+  [_N, _Ty, _STu, _D, _IR, _DV, _Im],
   [0, 0, 0, 0, 2, 0, 2], 2
 ];
-export var PasswordPolicy$: StaticStructureSchema = [3, n0, _PPa,
+export var PasswordPolicy$: StaticStructureSchema = [3, n0, _PPas,
   0,
-  [_MPL, _RS, _RNeq, _RUC, _RLC, _AUTCP, _EPx, _MPA, _PRP, _HE],
+  [_MPL, _RSe, _RNeq, _RUC, _RLC, _AUTCP, _EPx, _MPA, _PRP, _HE],
   [1, 2, 2, 2, 2, 2, 2, 1, 1, 2]
 ];
 export var PermissionsBoundaryDecisionDetail$: StaticStructureSchema = [3, n0, _PBDD,
@@ -2438,7 +2797,7 @@ export var PermissionsBoundaryDecisionDetail$: StaticStructureSchema = [3, n0, _
 ];
 export var Policy$: StaticStructureSchema = [3, n0, _Po,
   0,
-  [_PN, _PI, _A, _Pa, _DVI, _ACt, _PBUC, _IA, _D, _CD, _UD, _T],
+  [_PN, _PIo, _A, _Pa, _DVI, _ACt, _PBUC, _IA, _D, _CD, _UD, _T],
   [0, 0, 0, 0, 0, 1, 1, 2, 0, 4, 4, () => tagListType]
 ];
 export var PolicyDetail$: StaticStructureSchema = [3, n0, _PDo,
@@ -2515,6 +2874,26 @@ export var PutUserPolicyRequest$: StaticStructureSchema = [3, n0, _PUPR,
   0,
   [_UN, _PN, _PD],
   [0, 0, 0], 3
+];
+export var PutWorkloadIdentityProviderResourcePolicyRequest$: StaticStructureSchema = [3, n0, _PWIPRPR,
+  0,
+  [_WIPA, _PD],
+  [0, 0], 2
+];
+export var PutWorkloadIdentityProviderResourcePolicyResponse$: StaticStructureSchema = [3, n0, _PWIPRPRu,
+  0,
+  [],
+  []
+];
+export var PutWorkloadIdentityTemplateAttestationPolicyRequest$: StaticStructureSchema = [3, n0, _PWITAPR,
+  0,
+  [_WITA, _APt],
+  [0, 0], 2
+];
+export var PutWorkloadIdentityTemplateAttestationPolicyResponse$: StaticStructureSchema = [3, n0, _PWITAPRu,
+  0,
+  [],
+  []
 ];
 export var RejectDelegationRequestRequest$: StaticStructureSchema = [3, n0, _RDRR,
   0,
@@ -2731,6 +3110,16 @@ export var TagUserRequest$: StaticStructureSchema = [3, n0, _TUR,
   [_UN, _T],
   [0, () => tagListType], 2
 ];
+export var TagWorkloadIdentityProviderRequest$: StaticStructureSchema = [3, n0, _TWIPR,
+  0,
+  [_WIPA, _T],
+  [0, () => tagListType], 2
+];
+export var TagWorkloadIdentityTemplateRequest$: StaticStructureSchema = [3, n0, _TWITR,
+  0,
+  [_WITA, _T],
+  [0, () => tagListType], 2
+];
 export var TrackedActionLastAccessed$: StaticStructureSchema = [3, n0, _TALAr,
   0,
   [_ANct, _LAEa, _LATa, _LARa],
@@ -2776,6 +3165,16 @@ export var UntagUserRequest$: StaticStructureSchema = [3, n0, _UUR,
   [_UN, _TKa],
   [0, 64 | 0], 2
 ];
+export var UntagWorkloadIdentityProviderRequest$: StaticStructureSchema = [3, n0, _UWIPR,
+  0,
+  [_WIPA, _TKa],
+  [0, 64 | 0], 2
+];
+export var UntagWorkloadIdentityTemplateRequest$: StaticStructureSchema = [3, n0, _UWITR,
+  0,
+  [_WITA, _TKa],
+  [0, 64 | 0], 2
+];
 export var UpdateAccessKeyRequest$: StaticStructureSchema = [3, n0, _UAKR,
   0,
   [_AKI, _S, _UN],
@@ -2783,7 +3182,7 @@ export var UpdateAccessKeyRequest$: StaticStructureSchema = [3, n0, _UAKR,
 ];
 export var UpdateAccountPasswordPolicyRequest$: StaticStructureSchema = [3, n0, _UAPPR,
   0,
-  [_MPL, _RS, _RNeq, _RUC, _RLC, _AUTCP, _MPA, _PRP, _HE],
+  [_MPL, _RSe, _RNeq, _RUC, _RLC, _AUTCP, _MPA, _PRP, _HE],
   [1, 2, 2, 2, 2, 2, 1, 1, 2]
 ];
 export var UpdateAssumeRolePolicyRequest$: StaticStructureSchema = [3, n0, _UARPR,
@@ -2871,6 +3270,16 @@ export var UpdateUserRequest$: StaticStructureSchema = [3, n0, _UURp,
   [_UN, _NPe, _NUN],
   [0, 0, 0], 1
 ];
+export var UpdateWorkloadIdentityProviderOutboundSignerRequest$: StaticStructureSchema = [3, n0, _UWIPOSR,
+  0,
+  [_WIPA, _OS, _SDIH],
+  [0, () => WorkloadIdentityOutboundSignerConfiguration$, 1], 2
+];
+export var UpdateWorkloadIdentityProviderOutboundSignerResponse$: StaticStructureSchema = [3, n0, _UWIPOSRp,
+  0,
+  [],
+  []
+];
 export var UploadServerCertificateRequest$: StaticStructureSchema = [3, n0, _USCRpl,
   0,
   [_SCN, _CB, _PK, _Pa, _CC, _T],
@@ -2915,6 +3324,56 @@ export var VirtualMFADevice$: StaticStructureSchema = [3, n0, _VMFAD,
   0,
   [_SNer, _BSS, _QRCPNG, _Us, _EDn, _T],
   [0, [() => BootstrapDatum, 0], [() => BootstrapDatum, 0], () => User$, 4, () => tagListType], 1
+];
+export var WorkloadIdentityJwtOutboundSignerDetail$: StaticStructureSchema = [3, n0, _WIJOSD,
+  0,
+  [_SA, _Con, _SST],
+  [0, () => WorkloadIdentityJwtSignerConfiguration$, 4]
+];
+export var WorkloadIdentityJwtSignerConfiguration$: StaticStructureSchema = [3, n0, _WIJSC,
+  0,
+  [_KA],
+  [0], 1
+];
+export var WorkloadIdentityOutboundSigners$: StaticStructureSchema = [3, n0, _WIOS,
+  0,
+  [_X, _J, _OIU, _BEU],
+  [() => workloadIdentityX509OutboundSignerListType, () => workloadIdentityJwtOutboundSignerListType, 0, 0]
+];
+export var WorkloadIdentityOutboundSignerSummary$: StaticStructureSchema = [3, n0, _WIOSS,
+  0,
+  [_ST, _SST, _Con, _S, _SA, _EST, _DET],
+  [0, 4, () => WorkloadIdentityOutboundSignerDetailConfiguration$, 0, 0, 4, 4], 2
+];
+export var WorkloadIdentityPrivateCa$: StaticStructureSchema = [3, n0, _WIPC,
+  0,
+  [_CAI, _AIc],
+  [0, 0], 2
+];
+export var WorkloadIdentityProviderListEntry$: StaticStructureSchema = [3, n0, _WIPLE,
+  0,
+  [_A, _PNr, _PI, _RS, _Sc, _CD, _D, _WID],
+  [0, 0, 0, 0, 0, 4, 0, 0], 6
+];
+export var WorkloadIdentityReplacementValueEntry$: StaticStructureSchema = [3, n0, _WIRVE,
+  0,
+  [_Va],
+  [64 | 0], 1
+];
+export var WorkloadIdentityTemplateDefinitionType$: StaticStructureSchema = [3, n0, _WITDT,
+  0,
+  [_TDA, _RV],
+  [0, () => mapStringWorkloadIdentityReplacementValueEntry], 1
+];
+export var WorkloadIdentityTemplateSummary$: StaticStructureSchema = [3, n0, _WITS,
+  0,
+  [_N, _A, _WIPA, _RS, _PPa, _CD, _D, _PP],
+  [0, 0, 0, 0, 0, 4, 0, 0], 6
+];
+export var WorkloadIdentityX509OutboundSignerDetail$: StaticStructureSchema = [3, n0, _WIXOSD,
+  0,
+  [_Con, _S, _SST, _EST, _DET],
+  [() => WorkloadIdentityPrivateCa$, 0, 4, 4, 4]
 ];
 var __Unit = "unit" as const;
 var AccessDetails: StaticListSchema = [1, n0, _ADc,
@@ -3076,17 +3535,46 @@ var virtualMFADeviceListType: StaticListSchema = [1, n0, _vMFADLT,
   0, [() => VirtualMFADevice$,
     0]
 ];
+var workloadIdentityJwtOutboundSignerListType: StaticListSchema = [1, n0, _wIJOSLT,
+  0, () => WorkloadIdentityJwtOutboundSignerDetail$
+];
+var workloadIdentityOutboundSignerSummaryListType: StaticListSchema = [1, n0, _wIOSSLT,
+  0, () => WorkloadIdentityOutboundSignerSummary$
+];
+var workloadIdentityProviderListType: StaticListSchema = [1, n0, _wIPLT,
+  0, () => WorkloadIdentityProviderListEntry$
+];
+var workloadIdentityReplacementValueListType = 64 | 0;
+var workloadIdentityTemplateSummaryListType: StaticListSchema = [1, n0, _wITSLT,
+  0, () => WorkloadIdentityTemplateSummary$
+];
+var workloadIdentityX509OutboundSignerListType: StaticListSchema = [1, n0, _wIXOSLT,
+  0, () => WorkloadIdentityX509OutboundSignerDetail$
+];
 var accountPropertiesMapType = 128 | 0;
 var CertificationMapType = 128 | 0;
 var EvalDecisionDetailsType = 128 | 0;
 var mapStringReplacementValueEntry: StaticMapSchema = [2, n0, _mSRVE,
   0, 0, () => ReplacementValueEntry$
 ];
+var mapStringWorkloadIdentityReplacementValueEntry: StaticMapSchema = [2, n0, _mSWIRVE,
+  0, 0, () => WorkloadIdentityReplacementValueEntry$
+];
 var summaryMapType = 128 | 1;
-export var PolicyIdentifier$: StaticUnionSchema = [4, n0, _PIo,
+export var PolicyIdentifier$: StaticUnionSchema = [4, n0, _PIol,
   0,
   [_PT, _PA, _IPIn],
   [0, 0, () => InlinePolicyIdentifierType$]
+];
+export var WorkloadIdentityOutboundSignerConfiguration$: StaticUnionSchema = [4, n0, _WIOSC,
+  0,
+  [_X],
+  [() => WorkloadIdentityPrivateCa$]
+];
+export var WorkloadIdentityOutboundSignerDetailConfiguration$: StaticUnionSchema = [4, n0, _WIOSDC,
+  0,
+  [_X, _J],
+  [() => WorkloadIdentityPrivateCa$, () => WorkloadIdentityJwtSignerConfiguration$]
 ];
 export var AcceptDelegationRequest$: StaticOperationSchema = [9, n0, _ADR,
   0, () => AcceptDelegationRequestRequest$, () => __Unit
@@ -3163,6 +3651,15 @@ export var CreateUser$: StaticOperationSchema = [9, n0, _CU,
 export var CreateVirtualMFADevice$: StaticOperationSchema = [9, n0, _CVMFAD,
   0, () => CreateVirtualMFADeviceRequest$, () => CreateVirtualMFADeviceResponse$
 ];
+export var CreateWorkloadIdentityProvider$: StaticOperationSchema = [9, n0, _CWIP,
+  0, () => CreateWorkloadIdentityProviderRequest$, () => CreateWorkloadIdentityProviderResponse$
+];
+export var CreateWorkloadIdentityProviderOutboundSigner$: StaticOperationSchema = [9, n0, _CWIPOS,
+  0, () => CreateWorkloadIdentityProviderOutboundSignerRequest$, () => CreateWorkloadIdentityProviderOutboundSignerResponse$
+];
+export var CreateWorkloadIdentityTemplate$: StaticOperationSchema = [9, n0, _CWIT,
+  0, () => CreateWorkloadIdentityTemplateRequest$, () => CreateWorkloadIdentityTemplateResponse$
+];
 export var DeactivateMFADevice$: StaticOperationSchema = [9, n0, _DMFAD,
   0, () => DeactivateMFADeviceRequest$, () => __Unit
 ];
@@ -3235,6 +3732,21 @@ export var DeleteUserPolicy$: StaticOperationSchema = [9, n0, _DUP,
 export var DeleteVirtualMFADevice$: StaticOperationSchema = [9, n0, _DVMFAD,
   0, () => DeleteVirtualMFADeviceRequest$, () => __Unit
 ];
+export var DeleteWorkloadIdentityProvider$: StaticOperationSchema = [9, n0, _DWIP,
+  0, () => DeleteWorkloadIdentityProviderRequest$, () => DeleteWorkloadIdentityProviderResponse$
+];
+export var DeleteWorkloadIdentityProviderOutboundSigner$: StaticOperationSchema = [9, n0, _DWIPOS,
+  0, () => DeleteWorkloadIdentityProviderOutboundSignerRequest$, () => DeleteWorkloadIdentityProviderOutboundSignerResponse$
+];
+export var DeleteWorkloadIdentityProviderResourcePolicy$: StaticOperationSchema = [9, n0, _DWIPRP,
+  0, () => DeleteWorkloadIdentityProviderResourcePolicyRequest$, () => DeleteWorkloadIdentityProviderResourcePolicyResponse$
+];
+export var DeleteWorkloadIdentityTemplate$: StaticOperationSchema = [9, n0, _DWIT,
+  0, () => DeleteWorkloadIdentityTemplateRequest$, () => DeleteWorkloadIdentityTemplateResponse$
+];
+export var DeleteWorkloadIdentityTemplateAttestationPolicy$: StaticOperationSchema = [9, n0, _DWITAP,
+  0, () => DeleteWorkloadIdentityTemplateAttestationPolicyRequest$, () => DeleteWorkloadIdentityTemplateAttestationPolicyResponse$
+];
 export var DetachGroupPolicy$: StaticOperationSchema = [9, n0, _DGPe,
   0, () => DetachGroupPolicyRequest$, () => __Unit
 ];
@@ -3243,6 +3755,9 @@ export var DetachRolePolicy$: StaticOperationSchema = [9, n0, _DRPe,
 ];
 export var DetachUserPolicy$: StaticOperationSchema = [9, n0, _DUPe,
   0, () => DetachUserPolicyRequest$, () => __Unit
+];
+export var DisableOrganizationLevelResources$: StaticOperationSchema = [9, n0, _DOLR,
+  0, () => DisableOrganizationLevelResourcesRequest$, () => DisableOrganizationLevelResourcesResponse$
 ];
 export var DisableOrganizationsRootCredentialsManagement$: StaticOperationSchema = [9, n0, _DORCM,
   0, () => DisableOrganizationsRootCredentialsManagementRequest$, () => DisableOrganizationsRootCredentialsManagementResponse$
@@ -3253,8 +3768,14 @@ export var DisableOrganizationsRootSessions$: StaticOperationSchema = [9, n0, _D
 export var DisableOutboundWebIdentityFederation$: StaticOperationSchema = [9, n0, _DOWIF,
   0, () => __Unit, () => __Unit
 ];
+export var DisableWorkloadIdentityProviderOutboundSigner$: StaticOperationSchema = [9, n0, _DWIPOSi,
+  0, () => DisableWorkloadIdentityProviderOutboundSignerRequest$, () => DisableWorkloadIdentityProviderOutboundSignerResponse$
+];
 export var EnableMFADevice$: StaticOperationSchema = [9, n0, _EMFAD,
   0, () => EnableMFADeviceRequest$, () => __Unit
+];
+export var EnableOrganizationLevelResources$: StaticOperationSchema = [9, n0, _EOLR,
+  0, () => EnableOrganizationLevelResourcesRequest$, () => EnableOrganizationLevelResourcesResponse$
 ];
 export var EnableOrganizationsRootCredentialsManagement$: StaticOperationSchema = [9, n0, _EORCM,
   0, () => EnableOrganizationsRootCredentialsManagementRequest$, () => EnableOrganizationsRootCredentialsManagementResponse$
@@ -3264,6 +3785,9 @@ export var EnableOrganizationsRootSessions$: StaticOperationSchema = [9, n0, _EO
 ];
 export var EnableOutboundWebIdentityFederation$: StaticOperationSchema = [9, n0, _EOWIF,
   0, () => __Unit, () => EnableOutboundWebIdentityFederationResponse$
+];
+export var EnableWorkloadIdentityProviderOutboundSigner$: StaticOperationSchema = [9, n0, _EWIPOS,
+  0, () => EnableWorkloadIdentityProviderOutboundSignerRequest$, () => EnableWorkloadIdentityProviderOutboundSignerResponse$
 ];
 export var GenerateCredentialReport$: StaticOperationSchema = [9, n0, _GCR,
   0, () => __Unit, () => GenerateCredentialReportResponse$
@@ -3366,6 +3890,21 @@ export var GetUser$: StaticOperationSchema = [9, n0, _GU,
 ];
 export var GetUserPolicy$: StaticOperationSchema = [9, n0, _GUP,
   0, () => GetUserPolicyRequest$, () => GetUserPolicyResponse$
+];
+export var GetWorkloadIdentityProvider$: StaticOperationSchema = [9, n0, _GWIP,
+  0, () => GetWorkloadIdentityProviderRequest$, () => GetWorkloadIdentityProviderResponse$
+];
+export var GetWorkloadIdentityProviderDeletionStatus$: StaticOperationSchema = [9, n0, _GWIPDS,
+  0, () => GetWorkloadIdentityProviderDeletionStatusRequest$, () => GetWorkloadIdentityProviderDeletionStatusResponse$
+];
+export var GetWorkloadIdentityProviderResourcePolicy$: StaticOperationSchema = [9, n0, _GWIPRP,
+  0, () => GetWorkloadIdentityProviderResourcePolicyRequest$, () => GetWorkloadIdentityProviderResourcePolicyResponse$
+];
+export var GetWorkloadIdentityTemplate$: StaticOperationSchema = [9, n0, _GWIT,
+  0, () => GetWorkloadIdentityTemplateRequest$, () => GetWorkloadIdentityTemplateResponse$
+];
+export var GetWorkloadIdentityTemplateAttestationPolicy$: StaticOperationSchema = [9, n0, _GWITAP,
+  0, () => GetWorkloadIdentityTemplateAttestationPolicyRequest$, () => GetWorkloadIdentityTemplateAttestationPolicyResponse$
 ];
 export var ListAccessKeys$: StaticOperationSchema = [9, n0, _LAK,
   0, () => ListAccessKeysRequest$, () => ListAccessKeysResponse$
@@ -3475,6 +4014,21 @@ export var ListUserTags$: StaticOperationSchema = [9, n0, _LUT,
 export var ListVirtualMFADevices$: StaticOperationSchema = [9, n0, _LVMFAD,
   0, () => ListVirtualMFADevicesRequest$, () => ListVirtualMFADevicesResponse$
 ];
+export var ListWorkloadIdentityProviderOutboundSigners$: StaticOperationSchema = [9, n0, _LWIPOS,
+  0, () => ListWorkloadIdentityProviderOutboundSignersRequest$, () => ListWorkloadIdentityProviderOutboundSignersResponse$
+];
+export var ListWorkloadIdentityProviders$: StaticOperationSchema = [9, n0, _LWIP,
+  0, () => ListWorkloadIdentityProvidersRequest$, () => ListWorkloadIdentityProvidersResponse$
+];
+export var ListWorkloadIdentityProviderTags$: StaticOperationSchema = [9, n0, _LWIPT,
+  0, () => ListWorkloadIdentityProviderTagsRequest$, () => ListWorkloadIdentityProviderTagsResponse$
+];
+export var ListWorkloadIdentityTemplates$: StaticOperationSchema = [9, n0, _LWIT,
+  0, () => ListWorkloadIdentityTemplatesRequest$, () => ListWorkloadIdentityTemplatesResponse$
+];
+export var ListWorkloadIdentityTemplateTags$: StaticOperationSchema = [9, n0, _LWITT,
+  0, () => ListWorkloadIdentityTemplateTagsRequest$, () => ListWorkloadIdentityTemplateTagsResponse$
+];
 export var PutAccountProperties$: StaticOperationSchema = [9, n0, _PAP,
   0, () => PutAccountPropertiesRequest$, () => PutAccountPropertiesResponse$
 ];
@@ -3492,6 +4046,12 @@ export var PutUserPermissionsBoundary$: StaticOperationSchema = [9, n0, _PUPB,
 ];
 export var PutUserPolicy$: StaticOperationSchema = [9, n0, _PUP,
   0, () => PutUserPolicyRequest$, () => __Unit
+];
+export var PutWorkloadIdentityProviderResourcePolicy$: StaticOperationSchema = [9, n0, _PWIPRP,
+  0, () => PutWorkloadIdentityProviderResourcePolicyRequest$, () => PutWorkloadIdentityProviderResourcePolicyResponse$
+];
+export var PutWorkloadIdentityTemplateAttestationPolicy$: StaticOperationSchema = [9, n0, _PWITAP,
+  0, () => PutWorkloadIdentityTemplateAttestationPolicyRequest$, () => PutWorkloadIdentityTemplateAttestationPolicyResponse$
 ];
 export var RejectDelegationRequest$: StaticOperationSchema = [9, n0, _RDR,
   0, () => RejectDelegationRequestRequest$, () => __Unit
@@ -3550,6 +4110,12 @@ export var TagServerCertificate$: StaticOperationSchema = [9, n0, _TSC,
 export var TagUser$: StaticOperationSchema = [9, n0, _TU,
   0, () => TagUserRequest$, () => __Unit
 ];
+export var TagWorkloadIdentityProvider$: StaticOperationSchema = [9, n0, _TWIP,
+  0, () => TagWorkloadIdentityProviderRequest$, () => __Unit
+];
+export var TagWorkloadIdentityTemplate$: StaticOperationSchema = [9, n0, _TWIT,
+  0, () => TagWorkloadIdentityTemplateRequest$, () => __Unit
+];
 export var UntagInstanceProfile$: StaticOperationSchema = [9, n0, _UIP,
   0, () => UntagInstanceProfileRequest$, () => __Unit
 ];
@@ -3573,6 +4139,12 @@ export var UntagServerCertificate$: StaticOperationSchema = [9, n0, _USC,
 ];
 export var UntagUser$: StaticOperationSchema = [9, n0, _UU,
   0, () => UntagUserRequest$, () => __Unit
+];
+export var UntagWorkloadIdentityProvider$: StaticOperationSchema = [9, n0, _UWIP,
+  0, () => UntagWorkloadIdentityProviderRequest$, () => __Unit
+];
+export var UntagWorkloadIdentityTemplate$: StaticOperationSchema = [9, n0, _UWIT,
+  0, () => UntagWorkloadIdentityTemplateRequest$, () => __Unit
 ];
 export var UpdateAccessKey$: StaticOperationSchema = [9, n0, _UAK,
   0, () => UpdateAccessKeyRequest$, () => __Unit
@@ -3621,6 +4193,9 @@ export var UpdateSSHPublicKey$: StaticOperationSchema = [9, n0, _USSHPK,
 ];
 export var UpdateUser$: StaticOperationSchema = [9, n0, _UUp,
   0, () => UpdateUserRequest$, () => __Unit
+];
+export var UpdateWorkloadIdentityProviderOutboundSigner$: StaticOperationSchema = [9, n0, _UWIPOS,
+  0, () => UpdateWorkloadIdentityProviderOutboundSignerRequest$, () => UpdateWorkloadIdentityProviderOutboundSignerResponse$
 ];
 export var UploadServerCertificate$: StaticOperationSchema = [9, n0, _USCpl,
   0, () => UploadServerCertificateRequest$, () => UploadServerCertificateResponse$
