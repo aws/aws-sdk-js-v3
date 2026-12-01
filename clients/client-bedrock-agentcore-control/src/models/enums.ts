@@ -130,6 +130,30 @@ export type AgentRuntimeEndpointStatus = (typeof AgentRuntimeEndpointStatus)[key
  * @public
  * @enum
  */
+export const AgentRuntimeQuarantineStatus = {
+  /**
+   * <p>The resource is quarantined and can't be invoked.</p>
+   */
+  QUARANTINED: "QUARANTINED",
+  /**
+   * <p>Quarantine is being applied.</p>
+   */
+  QUARANTINING: "QUARANTINING",
+  /**
+   * <p>The quarantine is being lifted.</p>
+   */
+  UNQUARANTINING: "UNQUARANTINING",
+} as const;
+/**
+ * @public
+ */
+export type AgentRuntimeQuarantineStatus =
+  (typeof AgentRuntimeQuarantineStatus)[keyof typeof AgentRuntimeQuarantineStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const AgentInsightStoreEnablementStatus = {
   DISABLED: "DISABLED",
   ENABLED: "ENABLED",
@@ -954,11 +978,25 @@ export type OAuthGrantType = (typeof OAuthGrantType)[keyof typeof OAuthGrantType
  * @public
  * @enum
  */
+export const SvidSigningAlgorithm = {
+  ES384: "ES384",
+  RS256: "RS256",
+} as const;
+/**
+ * @public
+ */
+export type SvidSigningAlgorithm = (typeof SvidSigningAlgorithm)[keyof typeof SvidSigningAlgorithm];
+
+/**
+ * @public
+ * @enum
+ */
 export const CredentialProviderType = {
   API_KEY: "API_KEY",
   CALLER_IAM_CREDENTIALS: "CALLER_IAM_CREDENTIALS",
   GATEWAY_IAM_ROLE: "GATEWAY_IAM_ROLE",
   JWT_PASSTHROUGH: "JWT_PASSTHROUGH",
+  JWT_SVID: "JWT_SVID",
   OAUTH: "OAUTH",
 } as const;
 /**
@@ -1780,6 +1818,25 @@ export const CoinbaseCdpSecret = {
  * @public
  */
 export type CoinbaseCdpSecret = (typeof CoinbaseCdpSecret)[keyof typeof CoinbaseCdpSecret];
+
+/**
+ * @public
+ * @enum
+ */
+export const PolicyInformationProviderParameterTypeName = {
+  BOOL: "bool",
+  DECIMAL: "decimal",
+  INTEGER: "integer",
+  LONG: "long",
+  RECORD: "record",
+  SET: "set",
+  STRING: "string",
+} as const;
+/**
+ * @public
+ */
+export type PolicyInformationProviderParameterTypeName =
+  (typeof PolicyInformationProviderParameterTypeName)[keyof typeof PolicyInformationProviderParameterTypeName];
 
 /**
  * @public

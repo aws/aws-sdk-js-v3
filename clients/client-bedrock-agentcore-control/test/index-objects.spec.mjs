@@ -20,6 +20,7 @@ import {
   AgentRuntimeArtifact$,
   AgentRuntimeEndpoint$,
   AgentRuntimeEndpointStatus,
+  AgentRuntimeQuarantineStatus,
   AgentRuntimeStatus,
   AgentRuntimeVersionSummary$,
   AgentSkillsDescriptor$,
@@ -228,6 +229,7 @@ import {
   CreatePolicyEngineCommand,
   CreatePolicyEngineRequest$,
   CreatePolicyEngineResponse$,
+  CreatePolicyInformationProviderConfiguration$,
   CreatePolicyRequest$,
   CreatePolicyResponse$,
   CreateRegistry$,
@@ -1018,6 +1020,14 @@ import {
   PolicyGenerationDetails$,
   PolicyGenerationStatus,
   PolicyGenerationSummary$,
+  PolicyInformationProviderApiKeyCredentialProvider$,
+  PolicyInformationProviderCapability$,
+  PolicyInformationProviderConfiguration$,
+  PolicyInformationProviderCredentialProvider$,
+  PolicyInformationProviderIamCredentials$,
+  PolicyInformationProviderMethod$,
+  PolicyInformationProviderParameterType$,
+  PolicyInformationProviderParameterTypeName,
   PolicyStatement$,
   PolicyStatus,
   PolicySummary$,
@@ -1157,6 +1167,8 @@ import {
   SummaryMemoryStrategyInput$,
   SummaryOverrideConfigurationInput$,
   SummaryOverrideConsolidationConfigurationInput$,
+  SvidCredentialProvider$,
+  SvidSigningAlgorithm,
   SynchronizationConfiguration$,
   SynchronizationType,
   SynchronizeGatewayTargets$,
@@ -1245,6 +1257,8 @@ import {
   UpdatedHarnessMemoryConfiguration$,
   UpdatedMcpDescriptor$,
   UpdatedMcpDescriptorFields$,
+  UpdatedPolicyInformationProviderConfiguration$,
+  UpdatedPolicyInformationProviderUrl$,
   UpdatedServerDefinition$,
   UpdatedSkillDefinition$,
   UpdatedSkillMdDefinition$,
@@ -1309,6 +1323,7 @@ import {
   UpdatePolicyEngineCommand,
   UpdatePolicyEngineRequest$,
   UpdatePolicyEngineResponse$,
+  UpdatePolicyInformationProviderConfiguration$,
   UpdatePolicyRequest$,
   UpdatePolicyResponse$,
   UpdateRegistry$,
@@ -1852,6 +1867,7 @@ assert(typeof CreatePaymentManagerRequest$ === "object");
 assert(typeof CreatePaymentManagerResponse$ === "object");
 assert(typeof CreatePolicyEngineRequest$ === "object");
 assert(typeof CreatePolicyEngineResponse$ === "object");
+assert(typeof CreatePolicyInformationProviderConfiguration$ === "object");
 assert(typeof CreatePolicyRequest$ === "object");
 assert(typeof CreatePolicyResponse$ === "object");
 assert(typeof CreateRegistryRecordRequest$ === "object");
@@ -2312,6 +2328,13 @@ assert(typeof PolicyGeneration$ === "object");
 assert(typeof PolicyGenerationAsset$ === "object");
 assert(typeof PolicyGenerationDetails$ === "object");
 assert(typeof PolicyGenerationSummary$ === "object");
+assert(typeof PolicyInformationProviderApiKeyCredentialProvider$ === "object");
+assert(typeof PolicyInformationProviderCapability$ === "object");
+assert(typeof PolicyInformationProviderConfiguration$ === "object");
+assert(typeof PolicyInformationProviderCredentialProvider$ === "object");
+assert(typeof PolicyInformationProviderIamCredentials$ === "object");
+assert(typeof PolicyInformationProviderMethod$ === "object");
+assert(typeof PolicyInformationProviderParameterType$ === "object");
 assert(typeof PolicyStatement$ === "object");
 assert(typeof PolicySummary$ === "object");
 assert(typeof PortRange$ === "object");
@@ -2405,6 +2428,7 @@ assert(typeof SummaryConsolidationOverride$ === "object");
 assert(typeof SummaryMemoryStrategyInput$ === "object");
 assert(typeof SummaryOverrideConfigurationInput$ === "object");
 assert(typeof SummaryOverrideConsolidationConfigurationInput$ === "object");
+assert(typeof SvidCredentialProvider$ === "object");
 assert(typeof SynchronizationConfiguration$ === "object");
 assert(typeof SynchronizeGatewayTargetsRequest$ === "object");
 assert(typeof SynchronizeGatewayTargetsResponse$ === "object");
@@ -2459,6 +2483,8 @@ assert(typeof UpdatedHarnessEnvironmentArtifact$ === "object");
 assert(typeof UpdatedHarnessMemoryConfiguration$ === "object");
 assert(typeof UpdatedMcpDescriptor$ === "object");
 assert(typeof UpdatedMcpDescriptorFields$ === "object");
+assert(typeof UpdatedPolicyInformationProviderConfiguration$ === "object");
+assert(typeof UpdatedPolicyInformationProviderUrl$ === "object");
 assert(typeof UpdatedServerDefinition$ === "object");
 assert(typeof UpdatedSkillDefinition$ === "object");
 assert(typeof UpdatedSkillMdDefinition$ === "object");
@@ -2493,6 +2519,7 @@ assert(typeof UpdatePaymentManagerRequest$ === "object");
 assert(typeof UpdatePaymentManagerResponse$ === "object");
 assert(typeof UpdatePolicyEngineRequest$ === "object");
 assert(typeof UpdatePolicyEngineResponse$ === "object");
+assert(typeof UpdatePolicyInformationProviderConfiguration$ === "object");
 assert(typeof UpdatePolicyRequest$ === "object");
 assert(typeof UpdatePolicyResponse$ === "object");
 assert(typeof UpdateRegistryRecordRequest$ === "object");
@@ -2530,6 +2557,7 @@ assert(typeof AgentInsightStoreStatus === "object");
 assert(typeof AgentManagedRuntimeType === "object");
 assert(typeof AgentRuntimeArchitecture === "object");
 assert(typeof AgentRuntimeEndpointStatus === "object");
+assert(typeof AgentRuntimeQuarantineStatus === "object");
 assert(typeof AgentRuntimeStatus === "object");
 assert(typeof AmazonPayEnvironmentType === "object");
 assert(typeof AmazonPayRegionType === "object");
@@ -2618,6 +2646,7 @@ assert(typeof PayPalEnvironmentType === "object");
 assert(typeof Period === "object");
 assert(typeof PolicyEngineStatus === "object");
 assert(typeof PolicyGenerationStatus === "object");
+assert(typeof PolicyInformationProviderParameterTypeName === "object");
 assert(typeof PolicyStatus === "object");
 assert(typeof PolicyValidationMode === "object");
 assert(typeof PrincipalMatchOperator === "object");
@@ -2640,6 +2669,7 @@ assert(typeof ServerProtocol === "object");
 assert(typeof SigningAlgorithm === "object");
 assert(typeof StaticQueryParameterConflictResolution === "object");
 assert(typeof Status === "object");
+assert(typeof SvidSigningAlgorithm === "object");
 assert(typeof SynchronizationType === "object");
 assert(typeof TargetProtocolType === "object");
 assert(typeof TargetStatus === "object");

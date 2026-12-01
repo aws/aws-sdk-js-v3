@@ -50,6 +50,7 @@ export interface GetAgentRuntimeEndpointCommandOutput extends GetAgentRuntimeEnd
  * //   failureReason: "STRING_VALUE",
  * //   name: "STRING_VALUE", // required
  * //   id: "STRING_VALUE", // required
+ * //   quarantineStatus: "QUARANTINING" || "QUARANTINED" || "UNQUARANTINING",
  * // };
  *
  * ```

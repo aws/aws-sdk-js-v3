@@ -37,6 +37,21 @@ export interface UpdatePolicyEngineCommandOutput extends UpdatePolicyEngineRespo
  *   description: { // UpdatedDescription
  *     optionalValue: "STRING_VALUE",
  *   },
+ *   policyInformationProviderConfiguration: { // UpdatePolicyInformationProviderConfigurations
+ *     "<keys>": { // UpdatedPolicyInformationProviderConfiguration
+ *       providerConfiguration: { // UpdatePolicyInformationProviderConfiguration
+ *         credentialProvider: { // PolicyInformationProviderCredentialProvider Union: only one key present
+ *           apiKey: { // PolicyInformationProviderApiKeyCredentialProvider
+ *             arn: "STRING_VALUE", // required
+ *           },
+ *           iam: {},
+ *         },
+ *         url: { // UpdatedPolicyInformationProviderUrl
+ *           optionalValue: "STRING_VALUE",
+ *         },
+ *       },
+ *     },
+ *   },
  * };
  * const command = new UpdatePolicyEngineCommand(input);
  * const response = await client.send(command);
@@ -52,6 +67,55 @@ export interface UpdatePolicyEngineCommandOutput extends UpdatePolicyEngineRespo
  * //   statusReasons: [ // PolicyStatusReasons // required
  * //     "STRING_VALUE",
  * //   ],
+ * //   policyInformationProviderConfiguration: { // PolicyInformationProviderConfigurations
+ * //     "<keys>": { // PolicyInformationProviderConfiguration
+ * //       credentialProvider: { // PolicyInformationProviderCredentialProvider Union: only one key present
+ * //         apiKey: { // PolicyInformationProviderApiKeyCredentialProvider
+ * //           arn: "STRING_VALUE", // required
+ * //         },
+ * //         iam: {},
+ * //       },
+ * //       url: "STRING_VALUE", // required
+ * //       settings: { // PolicyInformationProviderSettings // required
+ * //         "<keys>": "DOCUMENT_VALUE",
+ * //       },
+ * //       providerCapabilities: { // PolicyInformationProviderCapabilities // required
+ * //         "<keys>": { // PolicyInformationProviderCapability
+ * //           argumentTypes: [ // PolicyInformationProviderParameterTypes // required
+ * //             { // PolicyInformationProviderParameterType
+ * //               parameterType: "string" || "integer" || "long" || "bool" || "decimal" || "set" || "record", // required
+ * //               items: {
+ * //                 parameterType: "string" || "integer" || "long" || "bool" || "decimal" || "set" || "record", // required
+ * //                 items: "<PolicyInformationProviderParameterType>",
+ * //                 fields: { // PolicyInformationProviderFields
+ * //                   "<keys>": "<PolicyInformationProviderParameterType>",
+ * //                 },
+ * //                 required: [ // PolicyInformationProviderRequiredFields
+ * //                   "STRING_VALUE",
+ * //                 ],
+ * //               },
+ * //               fields: {
+ * //                 "<keys>": "<PolicyInformationProviderParameterType>",
+ * //               },
+ * //               required: [
+ * //                 "STRING_VALUE",
+ * //               ],
+ * //             },
+ * //           ],
+ * //           outputType: "<PolicyInformationProviderParameterType>", // required
+ * //           availableMethods: { // PolicyInformationProviderMethods
+ * //             "<keys>": { // PolicyInformationProviderMethod
+ * //               inputType: "<PolicyInformationProviderParameterType>", // required
+ * //               argumentTypes: [ // required
+ * //                 "<PolicyInformationProviderParameterType>",
+ * //               ],
+ * //               outputType: "<PolicyInformationProviderParameterType>", // required
+ * //             },
+ * //           },
+ * //         },
+ * //       },
+ * //     },
+ * //   },
  * // };
  *
  * ```
@@ -73,6 +137,9 @@ export interface UpdatePolicyEngineCommandOutput extends UpdatePolicyEngineRespo
  *
  * @throws {@link ResourceNotFoundException} (client fault)
  *  <p>This exception is thrown when a resource referenced by the operation does not exist</p>
+ *
+ * @throws {@link ServiceQuotaExceededException} (client fault)
+ *  <p>This exception is thrown when a request is made beyond the service quota</p>
  *
  * @throws {@link ThrottlingException} (client fault)
  *  <p>This exception is thrown when the number of requests exceeds the limit</p>

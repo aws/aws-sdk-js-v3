@@ -47,6 +47,7 @@ import type {
   SigningAlgorithm,
   StaticQueryParameterConflictResolution,
   Status,
+  SvidSigningAlgorithm,
   TargetStatus,
   TargetType,
   WafFailureMode,
@@ -262,6 +263,12 @@ export interface CreateGatewayRequest {
    * @public
    */
   domainOverride?: DomainOverride | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+   * @public
+   */
+  workloadIdentityTemplateArn?: string | undefined;
 }
 
 /**
@@ -441,6 +448,12 @@ export interface CreateGatewayResponse {
    * @public
    */
   domainOverride?: DomainOverride | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+   * @public
+   */
+  workloadIdentityTemplateArn?: string | undefined;
 }
 
 /**
@@ -629,6 +642,12 @@ export interface GetGatewayResponse {
    * @public
    */
   domainOverride?: DomainOverride | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+   * @public
+   */
+  workloadIdentityTemplateArn?: string | undefined;
 }
 
 /**
@@ -700,6 +719,12 @@ export interface GatewaySummary {
    * @public
    */
   protocolType?: GatewayProtocolType | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+   * @public
+   */
+  workloadIdentityTemplateArn?: string | undefined;
 }
 
 /**
@@ -812,6 +837,12 @@ export interface UpdateGatewayRequest {
    * @public
    */
   domainOverride?: DomainOverride | undefined;
+
+  /**
+   * <p>The updated Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+   * @public
+   */
+  workloadIdentityTemplateArn?: string | undefined;
 }
 
 /**
@@ -955,6 +986,12 @@ export interface UpdateGatewayResponse {
    * @public
    */
   domainOverride?: DomainOverride | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+   * @public
+   */
+  workloadIdentityTemplateArn?: string | undefined;
 }
 
 /**
@@ -1666,6 +1703,24 @@ export interface OAuthCredentialProvider {
 }
 
 /**
+ * <p>A JSON Web Token SVID (JWT-SVID) credential provider for gateway authentication. This structure contains the configuration for authenticating with the target endpoint using a JWT-SVID that represents the gateway's workload identity, scoped to the audience that you specify.</p>
+ * @public
+ */
+export interface SvidCredentialProvider {
+  /**
+   * <p>The intended recipient of the web identity token. This value populates the <code>aud</code> claim in the JWT and should identify the service or application that will validate and use the token. The external service should verify this claim to ensure the token was intended for their use. Currently, you can specify only one audience.</p>
+   * @public
+   */
+  audiences?: string[] | undefined;
+
+  /**
+   * <p>The cryptographic algorithm to use for signing the JSON Web Token (JWT). Valid values:</p> <ul> <li> <p> <code>RS256</code> - RSA with SHA-256</p> </li> <li> <p> <code>ES384</code> - ECDSA using the P-384 curve with SHA-384</p> </li> </ul>
+   * @public
+   */
+  signingAlgorithm?: SvidSigningAlgorithm | undefined;
+}
+
+/**
  * <p>A credential provider for gateway authentication. This structure contains the configuration for authenticating with the target endpoint.</p>
  * @public
  */
@@ -1673,6 +1728,7 @@ export type CredentialProvider =
   | CredentialProvider.ApiKeyCredentialProviderMember
   | CredentialProvider.IamCredentialProviderMember
   | CredentialProvider.OauthCredentialProviderMember
+  | CredentialProvider.SvidCredentialProviderMember
   | CredentialProvider.$UnknownMember;
 
 /**
@@ -1687,6 +1743,7 @@ export namespace CredentialProvider {
     oauthCredentialProvider: OAuthCredentialProvider;
     apiKeyCredentialProvider?: never;
     iamCredentialProvider?: never;
+    svidCredentialProvider?: never;
     $unknown?: never;
   }
 
@@ -1698,6 +1755,7 @@ export namespace CredentialProvider {
     oauthCredentialProvider?: never;
     apiKeyCredentialProvider: GatewayApiKeyCredentialProvider;
     iamCredentialProvider?: never;
+    svidCredentialProvider?: never;
     $unknown?: never;
   }
 
@@ -1709,6 +1767,19 @@ export namespace CredentialProvider {
     oauthCredentialProvider?: never;
     apiKeyCredentialProvider?: never;
     iamCredentialProvider: IamCredentialProvider;
+    svidCredentialProvider?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The JSON Web Token SVID (JWT-SVID) credential provider. This provider uses a JWT-SVID to authenticate with the target endpoint.</p>
+   * @public
+   */
+  export interface SvidCredentialProviderMember {
+    oauthCredentialProvider?: never;
+    apiKeyCredentialProvider?: never;
+    iamCredentialProvider?: never;
+    svidCredentialProvider: SvidCredentialProvider;
     $unknown?: never;
   }
 
@@ -1719,6 +1790,7 @@ export namespace CredentialProvider {
     oauthCredentialProvider?: never;
     apiKeyCredentialProvider?: never;
     iamCredentialProvider?: never;
+    svidCredentialProvider?: never;
     $unknown: [string, any];
   }
 
@@ -1730,6 +1802,7 @@ export namespace CredentialProvider {
     oauthCredentialProvider: (value: OAuthCredentialProvider) => T;
     apiKeyCredentialProvider: (value: GatewayApiKeyCredentialProvider) => T;
     iamCredentialProvider: (value: IamCredentialProvider) => T;
+    svidCredentialProvider: (value: SvidCredentialProvider) => T;
     _: (name: string, value: any) => T;
   }
 }
@@ -10085,81 +10158,4 @@ export interface Rule {
    * @public
    */
   sessionConfig?: SessionConfig | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateOnlineEvaluationConfigRequest {
-  /**
-   * <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-   * @public
-   */
-  clientToken?: string | undefined;
-
-  /**
-   * <p> The name of the online evaluation configuration. Must be unique within your account. </p>
-   * @public
-   */
-  onlineEvaluationConfigName: string | undefined;
-
-  /**
-   * <p> The description of the online evaluation configuration that explains its monitoring purpose and scope. </p>
-   * @public
-   */
-  description?: string | undefined;
-
-  /**
-   * <p> The evaluation rule that defines sampling configuration, filters, and session detection settings for the online evaluation. </p>
-   * @public
-   */
-  rule: Rule | undefined;
-
-  /**
-   * <p> The data source configuration that specifies CloudWatch log groups and service names to monitor for agent traces. </p>
-   * @public
-   */
-  dataSourceConfig: DataSourceConfig | undefined;
-
-  /**
-   * <p> The list of evaluators to apply during online evaluation. Can include both built-in evaluators and custom evaluators created with <code>CreateEvaluator</code>. </p>
-   * @public
-   */
-  evaluators?: EvaluatorReference[] | undefined;
-
-  /**
-   * <p>The list of insight types to run against agent sessions.</p>
-   * @public
-   */
-  insights?: Insight[] | undefined;
-
-  /**
-   * <p>Configuration for periodic batch evaluation clustering of insight results.</p>
-   * @public
-   */
-  clusteringConfig?: ClusteringConfig | undefined;
-
-  /**
-   * <p> The configuration that specifies where evaluation results should be written for monitoring and analysis. </p>
-   * @public
-   */
-  outputConfig?: OutputConfig | undefined;
-
-  /**
-   * <p> The Amazon Resource Name (ARN) of the IAM role that grants permissions to read from CloudWatch logs, write evaluation results, and invoke Amazon Bedrock models for evaluation. If the configuration references evaluators encrypted with a customer managed KMS key, this role must also have <code>kms:Decrypt</code> permission on the KMS key. The service validates this permission at configuration creation time. For more information, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations-encryption.html">Encryption at rest for AgentCore Evaluations</a>. </p>
-   * @public
-   */
-  evaluationExecutionRoleArn: string | undefined;
-
-  /**
-   * <p> Whether to enable the online evaluation configuration immediately upon creation. If true, evaluation begins automatically. </p>
-   * @public
-   */
-  enableOnCreate: boolean | undefined;
-
-  /**
-   * <p>A map of tag keys and values to assign to an AgentCore Online Evaluation Config. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
-   * @public
-   */
-  tags?: Record<string, string> | undefined;
 }

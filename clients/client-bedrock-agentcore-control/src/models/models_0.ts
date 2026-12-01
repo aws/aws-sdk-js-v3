@@ -8,6 +8,7 @@ import type {
   AgentManagedRuntimeType,
   AgentRuntimeArchitecture,
   AgentRuntimeEndpointStatus,
+  AgentRuntimeQuarantineStatus,
   AgentRuntimeStatus,
   BrowserEnterprisePolicyType,
   BrowserNetworkMode,
@@ -878,6 +879,12 @@ export interface GetAgentRuntimeEndpointResponse {
    * @public
    */
   id: string | undefined;
+
+  /**
+   * <p>The quarantine status of the AgentCore Runtime endpoint. This field is present only when the endpoint is quarantined or its quarantine is being applied. Use GetAgentRuntime for the runtime's quarantine status.</p>
+   * @public
+   */
+  quarantineStatus?: AgentRuntimeQuarantineStatus | undefined;
 }
 
 /**
@@ -2625,6 +2632,12 @@ export interface CreateAgentRuntimeRequest {
    * @public
    */
   resourceConfigurations?: ResourceConfiguration[] | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of a workload identity template that gives the AgentCore Runtime an identity, so that the agent's AWS calls carry that identity. The template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it. Supported only on a runtime that uses platform version V2 or the Instances compute type. Agent and workload identity is in preview.</p>
+   * @public
+   */
+  workloadIdentityTemplateArn?: string | undefined;
 }
 
 /**
@@ -2654,6 +2667,12 @@ export interface CreateAgentRuntimeResponse {
    * @public
    */
   workloadIdentityDetails?: WorkloadIdentityDetails | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the workload identity template that the AgentCore Runtime uses.</p>
+   * @public
+   */
+  workloadIdentityTemplateArn?: string | undefined;
 
   /**
    * <p>The unique identifier of the AgentCore Runtime.</p>
@@ -2844,6 +2863,12 @@ export interface GetAgentRuntimeResponse {
   workloadIdentityDetails?: WorkloadIdentityDetails | undefined;
 
   /**
+   * <p>The Amazon Resource Name (ARN) of the workload identity template that the AgentCore Runtime uses, if any. A runtime that uses a template doesn't have an AgentCore Identity workload identity, so <code>workloadIdentityDetails</code> isn't returned for it.</p>
+   * @public
+   */
+  workloadIdentityTemplateArn?: string | undefined;
+
+  /**
    * <p>The artifact of the AgentCore Runtime.</p>
    * @public
    */
@@ -2914,6 +2939,12 @@ export interface GetAgentRuntimeResponse {
    * @public
    */
   cpuConfigurations?: CpuConfiguration[] | undefined;
+
+  /**
+   * <p>The quarantine status of the AgentCore Runtime. This field is present only when the runtime is quarantined or its quarantine is being applied or lifted. A quarantined AgentCore Runtime can't be invoked.</p>
+   * @public
+   */
+  quarantineStatus?: AgentRuntimeQuarantineStatus | undefined;
 }
 
 /**
@@ -3155,6 +3186,12 @@ export interface UpdateAgentRuntimeRequest {
    * @public
    */
   cpuConfigurations?: CpuConfiguration[] | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of a workload identity template to replace the runtime's current template. You can change the template only on a runtime that was created with one; a runtime created without a template can't have one added. Omit this field to keep the runtime's current template. The new template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it.</p>
+   * @public
+   */
+  workloadIdentityTemplateArn?: string | undefined;
 }
 
 /**
@@ -3178,6 +3215,12 @@ export interface UpdateAgentRuntimeResponse {
    * @public
    */
   workloadIdentityDetails?: WorkloadIdentityDetails | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the workload identity template that the updated AgentCore Runtime uses.</p>
+   * @public
+   */
+  workloadIdentityTemplateArn?: string | undefined;
 
   /**
    * <p>The version of the updated AgentCore Runtime.</p>

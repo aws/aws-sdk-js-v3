@@ -249,6 +249,7 @@ export interface UpdateAgentRuntimeCommandOutput extends UpdateAgentRuntimeRespo
  *       architecture: "ARM64" || "X86_64", // required
  *     },
  *   ],
+ *   workloadIdentityTemplateArn: "STRING_VALUE",
  * };
  * const command = new UpdateAgentRuntimeCommand(input);
  * const response = await client.send(command);
@@ -258,6 +259,7 @@ export interface UpdateAgentRuntimeCommandOutput extends UpdateAgentRuntimeRespo
  * //   workloadIdentityDetails: { // WorkloadIdentityDetails
  * //     workloadIdentityArn: "STRING_VALUE", // required
  * //   },
+ * //   workloadIdentityTemplateArn: "STRING_VALUE",
  * //   agentRuntimeVersion: "STRING_VALUE", // required
  * //   createdAt: new Date("TIMESTAMP"), // required
  * //   lastUpdatedAt: new Date("TIMESTAMP"), // required

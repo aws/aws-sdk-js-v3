@@ -49,6 +49,7 @@ export interface ListGatewaysCommandOutput extends ListGatewaysResponse, __Metad
  * //       updatedAt: new Date("TIMESTAMP"), // required
  * //       authorizerType: "CUSTOM_JWT" || "AWS_IAM" || "NONE" || "AUTHENTICATE_ONLY", // required
  * //       protocolType: "MCP",
+ * //       workloadIdentityTemplateArn: "STRING_VALUE",
  * //     },
  * //   ],
  * //   nextToken: "STRING_VALUE",

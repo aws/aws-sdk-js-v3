@@ -2,8 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { CreateOnlineEvaluationConfigRequest } from "../models/models_1";
-import type { CreateOnlineEvaluationConfigResponse } from "../models/models_2";
+import type { CreateOnlineEvaluationConfigRequest, CreateOnlineEvaluationConfigResponse } from "../models/models_2";
 import { CreateOnlineEvaluationConfig$ } from "../schemas/schemas_0";
 
 /**

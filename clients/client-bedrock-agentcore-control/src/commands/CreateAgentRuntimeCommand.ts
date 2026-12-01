@@ -247,6 +247,7 @@ export interface CreateAgentRuntimeCommandOutput extends CreateAgentRuntimeRespo
  *       minimumMemoryInMiB: Number("int"), // required
  *     },
  *   ],
+ *   workloadIdentityTemplateArn: "STRING_VALUE",
  * };
  * const command = new CreateAgentRuntimeCommand(input);
  * const response = await client.send(command);
@@ -255,6 +256,7 @@ export interface CreateAgentRuntimeCommandOutput extends CreateAgentRuntimeRespo
  * //   workloadIdentityDetails: { // WorkloadIdentityDetails
  * //     workloadIdentityArn: "STRING_VALUE", // required
  * //   },
+ * //   workloadIdentityTemplateArn: "STRING_VALUE",
  * //   agentRuntimeId: "STRING_VALUE", // required
  * //   agentRuntimeVersion: "STRING_VALUE", // required
  * //   createdAt: new Date("TIMESTAMP"), // required

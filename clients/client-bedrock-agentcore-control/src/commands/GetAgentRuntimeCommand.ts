@@ -80,6 +80,7 @@ export interface GetAgentRuntimeCommandOutput extends GetAgentRuntimeResponse, _
  * //   workloadIdentityDetails: { // WorkloadIdentityDetails
  * //     workloadIdentityArn: "STRING_VALUE", // required
  * //   },
+ * //   workloadIdentityTemplateArn: "STRING_VALUE",
  * //   agentRuntimeArtifact: { // AgentRuntimeArtifact Union: only one key present
  * //     containerConfiguration: { // ContainerConfiguration
  * //       containerUri: "STRING_VALUE", // required
@@ -264,6 +265,7 @@ export interface GetAgentRuntimeCommandOutput extends GetAgentRuntimeResponse, _
  * //       architecture: "ARM64" || "X86_64", // required
  * //     },
  * //   ],
+ * //   quarantineStatus: "QUARANTINING" || "QUARANTINED" || "UNQUARANTINING",
  * // };
  *
  * ```

@@ -214,6 +214,7 @@ export interface GetGatewayCommandOutput extends GetGatewayResponse, __MetadataB
  * //       "STRING_VALUE",
  * //     ],
  * //   },
+ * //   workloadIdentityTemplateArn: "STRING_VALUE",
  * // };
  *
  * ```

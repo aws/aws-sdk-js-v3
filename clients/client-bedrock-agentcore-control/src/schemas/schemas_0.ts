@@ -184,6 +184,8 @@ const _CPE = "CreatePolicyEngine";
 const _CPER = "CreatePolicyEngineRequest";
 const _CPERr = "CreatePolicyEngineResponse";
 const _CPIC = "ConsentPortalIdpConfig";
+const _CPIPC = "CreatePolicyInformationProviderConfiguration";
+const _CPIPCr = "CreatePolicyInformationProviderConfigurations";
 const _CPL = "CapacityProviderList";
 const _CPM = "CreatePaymentManager";
 const _CPMR = "CreatePaymentManagerRequest";
@@ -850,6 +852,18 @@ const _PGD = "PolicyGenerationDetails";
 const _PGS = "PolicyGenerationSummary";
 const _PGSL = "PolicyGenerationSummaryList";
 const _PGo = "PolicyGenerations";
+const _PIPAKCP = "PolicyInformationProviderApiKeyCredentialProvider";
+const _PIPC = "PolicyInformationProviderCapability";
+const _PIPCP = "PolicyInformationProviderCredentialProvider";
+const _PIPCo = "PolicyInformationProviderConfiguration";
+const _PIPCol = "PolicyInformationProviderCapabilities";
+const _PIPColi = "PolicyInformationProviderConfigurations";
+const _PIPF = "PolicyInformationProviderFields";
+const _PIPIC = "PolicyInformationProviderIamCredentials";
+const _PIPM = "PolicyInformationProviderMethod";
+const _PIPMo = "PolicyInformationProviderMethods";
+const _PIPPT = "PolicyInformationProviderParameterType";
+const _PIPPTo = "PolicyInformationProviderParameterTypes";
 const _PKJC = "PrivateKeyJwtConfig";
 const _PKS = "PrivateKeySource";
 const _PMS = "PaymentManagerSummary";
@@ -914,6 +928,7 @@ const _SCI = "StripeConfigurationInput";
 const _SCO = "SemanticConsolidationOverride";
 const _SCOt = "StripeConfigurationOutput";
 const _SCOu = "SummaryConsolidationOverride";
+const _SCP = "SvidCredentialProvider";
 const _SCa = "SamplingConfig";
 const _SCe = "SessionConfig";
 const _SCes = "SessionConfiguration";
@@ -1091,6 +1106,10 @@ const _UPE = "UpdatePolicyEngine";
 const _UPEO = "UserPreferenceExtractionOverride";
 const _UPER = "UpdatePolicyEngineRequest";
 const _UPERp = "UpdatePolicyEngineResponse";
+const _UPIPC = "UpdatedPolicyInformationProviderConfiguration";
+const _UPIPCp = "UpdatePolicyInformationProviderConfiguration";
+const _UPIPCpd = "UpdatePolicyInformationProviderConfigurations";
+const _UPIPU = "UpdatedPolicyInformationProviderUrl";
 const _UPM = "UpdatePaymentManager";
 const _UPMR = "UpdatePaymentManagerRequest";
 const _UPMRp = "UpdatePaymentManagerResponse";
@@ -1180,6 +1199,7 @@ const _aKSA = "apiKeySecretArn";
 const _aKSC = "apiKeySecretConfig";
 const _aKSJK = "apiKeySecretJsonKey";
 const _aKSS = "apiKeySecretSource";
+const _aM = "availableMethods";
 const _aMRF = "additionalModelRequestFields";
 const _aMS = "addMemoryStrategies";
 const _aO = "anyOf";
@@ -1229,6 +1249,7 @@ const _aTP = "appendToPrompt";
 const _aTS = "authorizationTokenSource";
 const _aTSc = "actorTokenScopes";
 const _aTl = "allowedTools";
+const _aTr = "argumentTypes";
 const _aTu = "authorizerType";
 const _aU = "authorizationUrl";
 const _aV = "allowedValues";
@@ -1239,6 +1260,7 @@ const _act = "action";
 const _ar = "architecture";
 const _arn = "arn";
 const _au = "auth";
+const _aud = "audiences";
 const _b = "bundles";
 const _bA = "browserArn";
 const _bAu = "bundleArn";
@@ -1447,7 +1469,8 @@ const _fSGB = "freeSpaceGiB";
 const _fU = "fromUrl";
 const _fa = "fallback";
 const _fi = "findings";
-const _fie = "field";
+const _fie = "fields";
+const _fiel = "field";
 const _fil = "filter";
 const _filt = "filters";
 const _fr = "from";
@@ -1504,6 +1527,8 @@ const _iST = "idleSessionTimeout";
 const _iT = "idempotencyToken";
 const _iTCN = "inboundTokenClaimName";
 const _iTCVT = "inboundTokenClaimValueType";
+const _iTn = "inputType";
+const _ia = "iam";
 const _id = "identifier";
 const _in = "insights";
 const _inf = "inference";
@@ -1638,6 +1663,7 @@ const _oPCO = "oauth2ProviderConfigOutput";
 const _oS = "operatingSystem";
 const _oSC = "operatingSystemConfiguration";
 const _oSu = "outputSchema";
+const _oT = "outputType";
 const _oV = "optionalValue";
 const _oa = "oauth2";
 const _oau = "oauth";
@@ -1652,6 +1678,8 @@ const _pCIr = "providerConfigurationInput";
 const _pCO = "providerConfigurationOutput";
 const _pCa = "paymentConnectors";
 const _pCe = "permissionsConfiguration";
+const _pCr = "providerCapabilities";
+const _pCro = "providerConfiguration";
 const _pDBN = "payloadDeliveryBucketName";
 const _pE = "privateEndpoint";
 const _pEA = "policyEngineArn";
@@ -1668,6 +1696,7 @@ const _pGAo = "policyGenerationAssets";
 const _pGI = "policyGenerationId";
 const _pGo = "policyGeneration";
 const _pI = "profileId";
+const _pIPC = "policyInformationProviderConfiguration";
 const _pIo = "policyId";
 const _pK = "publishableKey";
 const _pKJC = "privateKeyJwtConfig";
@@ -1688,6 +1717,8 @@ const _pRH = "passRequestHeaders";
 const _pRM = "preserveRecentMessages";
 const _pS = "profileSummaries";
 const _pT = "protocolType";
+const _pTa = "parameterType";
+const _pTar = "paramType";
 const _pTr = "propagatedTags";
 const _pU = "portalUrl";
 const _pV = "parameterValues";
@@ -1706,6 +1737,7 @@ const _pre = "prefix";
 const _pro = "provider";
 const _prop = "properties";
 const _q = "qualifier";
+const _qS = "quarantineStatus";
 const _r = "reason";
 const _rA = "roleArn";
 const _rAA = "resourceAssociationArn";
@@ -1773,6 +1805,7 @@ const _sBR = "s3BucketRegion";
 const _sC = "synchronizationConfiguration";
 const _sCO = "semanticConsolidationOverride";
 const _sCOu = "summaryConsolidationOverride";
+const _sCP = "svidCredentialProvider";
 const _sCa = "samplingConfig";
 const _sCe = "sessionConfiguration";
 const _sCes = "sessionConfig";
@@ -1844,6 +1877,7 @@ const _se = "server";
 const _sec = "secrets";
 const _sep = "separator";
 const _ser = "service";
+const _set = "settings";
 const _sk = "skills";
 const _sn = "sns";
 const _so = "source";
@@ -1933,6 +1967,7 @@ const _wC = "wafConfiguration";
 const _wI = "workloadIdentities";
 const _wIA = "workloadIdentityArn";
 const _wID = "workloadIdentityDetails";
+const _wITA = "workloadIdentityTemplateArn";
 const _wO = "weightedOverride";
 const _wR = "weightedRoute";
 const _wS = "walletSecret";
@@ -2467,13 +2502,13 @@ export var CreateAgentRuntimeEndpointResponse$: StaticStructureSchema = [3, n0, 
 ];
 export var CreateAgentRuntimeRequest$: StaticStructureSchema = [3, n0, _CARR,
   0,
-  [_aRN, _aRAg, _rA, _nC, _cT, _d, _aCu, _rHC, _pC, _lC, _hC, _eV, _fC, _cPC, _cC, _ta, _pVl, _aP, _rC],
-  [0, () => AgentRuntimeArtifact$, 0, () => NetworkConfiguration$, [0, 4], [() => Description, 0], () => AuthorizerConfiguration$, () => RequestHeaderConfiguration$, () => ProtocolConfiguration$, () => LifecycleConfiguration$, () => RuntimeHooksConfiguration$, [() => EnvironmentVariablesMap, 0], () => FilesystemConfigurations, () => CapacityProviderConfiguration$, () => CpuConfigurations, 128 | 0, 0, () => AllowedPorts, () => ResourceConfigurations], 3
+  [_aRN, _aRAg, _rA, _nC, _cT, _d, _aCu, _rHC, _pC, _lC, _hC, _eV, _fC, _cPC, _cC, _ta, _pVl, _aP, _rC, _wITA],
+  [0, () => AgentRuntimeArtifact$, 0, () => NetworkConfiguration$, [0, 4], [() => Description, 0], () => AuthorizerConfiguration$, () => RequestHeaderConfiguration$, () => ProtocolConfiguration$, () => LifecycleConfiguration$, () => RuntimeHooksConfiguration$, [() => EnvironmentVariablesMap, 0], () => FilesystemConfigurations, () => CapacityProviderConfiguration$, () => CpuConfigurations, 128 | 0, 0, () => AllowedPorts, () => ResourceConfigurations, 0], 3
 ];
 export var CreateAgentRuntimeResponse$: StaticStructureSchema = [3, n0, _CARRr,
   0,
-  [_aRA, _aRI, _aRV, _cA, _st, _wID],
-  [0, 0, 0, 5, 0, () => WorkloadIdentityDetails$], 5
+  [_aRA, _aRI, _aRV, _cA, _st, _wID, _wITA],
+  [0, 0, 0, 5, 0, () => WorkloadIdentityDetails$, 0], 5
 ];
 export var CreateApiKeyCredentialProviderRequest$: StaticStructureSchema = [3, n0, _CAKCPR,
   0,
@@ -2587,13 +2622,13 @@ export var CreateGatewayRateLimitResponse$: StaticStructureSchema = [3, n0, _CGR
 ];
 export var CreateGatewayRequest$: StaticStructureSchema = [3, n0, _CGR,
   0,
-  [_n, _rA, _aTu, _d, _cT, _pT, _pC, _aCu, _kKA, _iCnt, _pEC, _eL, _ta, _dO],
-  [0, 0, 0, [() => GatewayDescription, 0], [0, 4], 0, [() => GatewayProtocolConfiguration$, 0], () => AuthorizerConfiguration$, 0, () => GatewayInterceptorConfigurations, () => GatewayPolicyEngineConfiguration$, 0, 128 | 0, [() => DomainOverride$, 0]], 3
+  [_n, _rA, _aTu, _d, _cT, _pT, _pC, _aCu, _kKA, _iCnt, _pEC, _eL, _ta, _dO, _wITA],
+  [0, 0, 0, [() => GatewayDescription, 0], [0, 4], 0, [() => GatewayProtocolConfiguration$, 0], () => AuthorizerConfiguration$, 0, () => GatewayInterceptorConfigurations, () => GatewayPolicyEngineConfiguration$, 0, 128 | 0, [() => DomainOverride$, 0], 0], 3
 ];
 export var CreateGatewayResponse$: StaticStructureSchema = [3, n0, _CGRr,
   0,
-  [_gA, _gIa, _cA, _uA, _st, _n, _aTu, _gU, _sRt, _d, _rA, _pT, _pC, _aCu, _kKA, _cTC, _iCnt, _pEC, _wID, _eL, _wAA, _wC, _dO],
-  [0, 0, 5, 5, 0, 0, 0, 0, 64 | 0, [() => GatewayDescription, 0], 0, 0, [() => GatewayProtocolConfiguration$, 0], () => AuthorizerConfiguration$, 0, () => CustomTransformConfiguration$, () => GatewayInterceptorConfigurations, () => GatewayPolicyEngineConfiguration$, () => WorkloadIdentityDetails$, 0, 0, () => WafConfiguration$, [() => DomainOverride$, 0]], 7
+  [_gA, _gIa, _cA, _uA, _st, _n, _aTu, _gU, _sRt, _d, _rA, _pT, _pC, _aCu, _kKA, _cTC, _iCnt, _pEC, _wID, _eL, _wAA, _wC, _dO, _wITA],
+  [0, 0, 5, 5, 0, 0, 0, 0, 64 | 0, [() => GatewayDescription, 0], 0, 0, [() => GatewayProtocolConfiguration$, 0], () => AuthorizerConfiguration$, 0, () => CustomTransformConfiguration$, () => GatewayInterceptorConfigurations, () => GatewayPolicyEngineConfiguration$, () => WorkloadIdentityDetails$, 0, 0, () => WafConfiguration$, [() => DomainOverride$, 0], 0], 7
 ];
 export var CreateGatewayRuleRequest$: StaticStructureSchema = [3, n0, _CGRR,
   0,
@@ -2697,13 +2732,18 @@ export var CreatePaymentManagerResponse$: StaticStructureSchema = [3, n0, _CPMRr
 ];
 export var CreatePolicyEngineRequest$: StaticStructureSchema = [3, n0, _CPER,
   0,
-  [_n, _d, _cT, _eKA, _ta],
-  [0, [() => Description, 0], [0, 4], 0, 128 | 0], 1
+  [_n, _d, _cT, _eKA, _ta, _pIPC],
+  [0, [() => Description, 0], [0, 4], 0, 128 | 0, () => CreatePolicyInformationProviderConfigurations], 1
 ];
 export var CreatePolicyEngineResponse$: StaticStructureSchema = [3, n0, _CPERr,
   0,
-  [_pEI, _n, _cA, _uA, _pEA, _st, _sRt, _eKA, _d],
-  [0, 0, 5, 5, 0, 0, 64 | 0, 0, [() => Description, 0]], 7
+  [_pEI, _n, _cA, _uA, _pEA, _st, _sRt, _eKA, _d, _pIPC],
+  [0, 0, 5, 5, 0, 0, 64 | 0, 0, [() => Description, 0], [() => PolicyInformationProviderConfigurations, 0]], 7
+];
+export var CreatePolicyInformationProviderConfiguration$: StaticStructureSchema = [3, n0, _CPIPC,
+  0,
+  [_cP, _u],
+  [() => PolicyInformationProviderCredentialProvider$, 0], 1
 ];
 export var CreatePolicyRequest$: StaticStructureSchema = [3, n0, _CPR,
   0,
@@ -3047,8 +3087,8 @@ export var DeletePolicyEngineRequest$: StaticStructureSchema = [3, n0, _DPER,
 ];
 export var DeletePolicyEngineResponse$: StaticStructureSchema = [3, n0, _DPERe,
   0,
-  [_pEI, _n, _cA, _uA, _pEA, _st, _sRt, _eKA, _d],
-  [0, 0, 5, 5, 0, 0, 64 | 0, 0, [() => Description, 0]], 7
+  [_pEI, _n, _cA, _uA, _pEA, _st, _sRt, _eKA, _d, _pIPC],
+  [0, 0, 5, 5, 0, 0, 64 | 0, 0, [() => Description, 0], [() => PolicyInformationProviderConfigurations, 0]], 7
 ];
 export var DeletePolicyRequest$: StaticStructureSchema = [3, n0, _DPR,
   0,
@@ -3277,8 +3317,8 @@ export var GatewayRuleDetail$: StaticStructureSchema = [3, n0, _GRD,
 ];
 export var GatewaySummary$: StaticStructureSchema = [3, n0, _GS,
   0,
-  [_gIa, _n, _st, _cA, _uA, _aTu, _d, _pT],
-  [0, 0, 0, 5, 5, 0, [() => GatewayDescription, 0], 0], 6
+  [_gIa, _n, _st, _cA, _uA, _aTu, _d, _pT, _wITA],
+  [0, 0, 0, 5, 5, 0, [() => GatewayDescription, 0], 0, 0], 6
 ];
 export var GatewayTarget$: StaticStructureSchema = [3, n0, _GT,
   0,
@@ -3302,8 +3342,8 @@ export var GetAgentRuntimeEndpointRequest$: StaticStructureSchema = [3, n0, _GAR
 ];
 export var GetAgentRuntimeEndpointResponse$: StaticStructureSchema = [3, n0, _GARERe,
   0,
-  [_aREA, _aRA, _st, _cA, _lUA, _n, _i, _lV, _tV, _d, _fR],
-  [0, 0, 0, 5, 5, [() => EndpointName, 0], 0, 0, 0, 0, 0], 7
+  [_aREA, _aRA, _st, _cA, _lUA, _n, _i, _lV, _tV, _d, _fR, _qS],
+  [0, 0, 0, 5, 5, [() => EndpointName, 0], 0, 0, 0, 0, 0, 0], 7
 ];
 export var GetAgentRuntimeRequest$: StaticStructureSchema = [3, n0, _GARR,
   0,
@@ -3312,8 +3352,8 @@ export var GetAgentRuntimeRequest$: StaticStructureSchema = [3, n0, _GARR,
 ];
 export var GetAgentRuntimeResponse$: StaticStructureSchema = [3, n0, _GARRe,
   0,
-  [_aRA, _aRN, _aRI, _aRV, _cA, _lUA, _rA, _st, _lC, _nC, _hC, _fR, _d, _wID, _aRAg, _pC, _eV, _aCu, _rHC, _mC, _fC, _cPC, _pVl, _aP, _rC, _cC],
-  [0, 0, 0, 0, 5, 5, 0, 0, () => LifecycleConfiguration$, () => NetworkConfiguration$, () => RuntimeHooksConfiguration$, 0, [() => Description, 0], () => WorkloadIdentityDetails$, () => AgentRuntimeArtifact$, () => ProtocolConfiguration$, [() => EnvironmentVariablesMap, 0], () => AuthorizerConfiguration$, () => RequestHeaderConfiguration$, () => RuntimeMetadataConfiguration$, () => FilesystemConfigurations, () => CapacityProviderConfiguration$, 0, () => AllowedPorts, () => ResourceConfigurations, () => CpuConfigurations], 9
+  [_aRA, _aRN, _aRI, _aRV, _cA, _lUA, _rA, _st, _lC, _nC, _hC, _fR, _d, _wID, _wITA, _aRAg, _pC, _eV, _aCu, _rHC, _mC, _fC, _cPC, _pVl, _aP, _rC, _cC, _qS],
+  [0, 0, 0, 0, 5, 5, 0, 0, () => LifecycleConfiguration$, () => NetworkConfiguration$, () => RuntimeHooksConfiguration$, 0, [() => Description, 0], () => WorkloadIdentityDetails$, 0, () => AgentRuntimeArtifact$, () => ProtocolConfiguration$, [() => EnvironmentVariablesMap, 0], () => AuthorizerConfiguration$, () => RequestHeaderConfiguration$, () => RuntimeMetadataConfiguration$, () => FilesystemConfigurations, () => CapacityProviderConfiguration$, 0, () => AllowedPorts, () => ResourceConfigurations, () => CpuConfigurations, 0], 9
 ];
 export var GetApiKeyCredentialProviderRequest$: StaticStructureSchema = [3, n0, _GAKCPR,
   0,
@@ -3432,8 +3472,8 @@ export var GetGatewayRequest$: StaticStructureSchema = [3, n0, _GGR,
 ];
 export var GetGatewayResponse$: StaticStructureSchema = [3, n0, _GGRe,
   0,
-  [_gA, _gIa, _cA, _uA, _st, _n, _aTu, _gU, _sRt, _d, _rA, _pT, _pC, _aCu, _kKA, _cTC, _iCnt, _pEC, _wID, _eL, _wAA, _wC, _dO],
-  [0, 0, 5, 5, 0, 0, 0, 0, 64 | 0, [() => GatewayDescription, 0], 0, 0, [() => GatewayProtocolConfiguration$, 0], () => AuthorizerConfiguration$, 0, () => CustomTransformConfiguration$, () => GatewayInterceptorConfigurations, () => GatewayPolicyEngineConfiguration$, () => WorkloadIdentityDetails$, 0, 0, () => WafConfiguration$, [() => DomainOverride$, 0]], 7
+  [_gA, _gIa, _cA, _uA, _st, _n, _aTu, _gU, _sRt, _d, _rA, _pT, _pC, _aCu, _kKA, _cTC, _iCnt, _pEC, _wID, _eL, _wAA, _wC, _dO, _wITA],
+  [0, 0, 5, 5, 0, 0, 0, 0, 64 | 0, [() => GatewayDescription, 0], 0, 0, [() => GatewayProtocolConfiguration$, 0], () => AuthorizerConfiguration$, 0, () => CustomTransformConfiguration$, () => GatewayInterceptorConfigurations, () => GatewayPolicyEngineConfiguration$, () => WorkloadIdentityDetails$, 0, 0, () => WafConfiguration$, [() => DomainOverride$, 0], 0], 7
 ];
 export var GetGatewayRuleRequest$: StaticStructureSchema = [3, n0, _GGRR,
   0,
@@ -3542,8 +3582,8 @@ export var GetPolicyEngineRequest$: StaticStructureSchema = [3, n0, _GPER,
 ];
 export var GetPolicyEngineResponse$: StaticStructureSchema = [3, n0, _GPERe,
   0,
-  [_pEI, _n, _cA, _uA, _pEA, _st, _sRt, _eKA, _d],
-  [0, 0, 5, 5, 0, 0, 64 | 0, 0, [() => Description, 0]], 7
+  [_pEI, _n, _cA, _uA, _pEA, _st, _sRt, _eKA, _d, _pIPC],
+  [0, 0, 5, 5, 0, 0, 64 | 0, 0, [() => Description, 0], [() => PolicyInformationProviderConfigurations, 0]], 7
 ];
 export var GetPolicyEngineSummaryRequest$: StaticStructureSchema = [3, n0, _GPESR,
   0,
@@ -4707,8 +4747,8 @@ export var Policy$: StaticStructureSchema = [3, n0, _Po,
 ];
 export var PolicyEngine$: StaticStructureSchema = [3, n0, _PE,
   0,
-  [_pEI, _n, _cA, _uA, _pEA, _st, _sRt, _eKA, _d],
-  [0, 0, 5, 5, 0, 0, 64 | 0, 0, [() => Description, 0]], 7
+  [_pEI, _n, _cA, _uA, _pEA, _st, _sRt, _eKA, _d, _pIPC],
+  [0, 0, 5, 5, 0, 0, 64 | 0, 0, [() => Description, 0], [() => PolicyInformationProviderConfigurations, 0]], 7
 ];
 export var PolicyEngineSummary$: StaticStructureSchema = [3, n0, _PES,
   0,
@@ -4734,6 +4774,36 @@ export var PolicyGenerationSummary$: StaticStructureSchema = [3, n0, _PGS,
   0,
   [_pEI, _pGI, _n, _pGA, _res, _cA, _uA, _st, _fi],
   [0, 0, 0, 0, () => Resource$, 5, 5, 0, 0], 8
+];
+export var PolicyInformationProviderApiKeyCredentialProvider$: StaticStructureSchema = [3, n0, _PIPAKCP,
+  0,
+  [_arn],
+  [0], 1
+];
+export var PolicyInformationProviderCapability$: StaticStructureSchema = [3, n0, _PIPC,
+  0,
+  [_aTr, _oT, _aM],
+  [[() => PolicyInformationProviderParameterTypes, 0], [() => PolicyInformationProviderParameterType$, 0], [() => PolicyInformationProviderMethods, 0]], 2
+];
+export var PolicyInformationProviderConfiguration$: StaticStructureSchema = [3, n0, _PIPCo,
+  0,
+  [_cP, _u, _set, _pCr],
+  [() => PolicyInformationProviderCredentialProvider$, 0, 128 | 15, [() => PolicyInformationProviderCapabilities, 0]], 4
+];
+export var PolicyInformationProviderIamCredentials$: StaticStructureSchema = [3, n0, _PIPIC,
+  0,
+  [],
+  []
+];
+export var PolicyInformationProviderMethod$: StaticStructureSchema = [3, n0, _PIPM,
+  0,
+  [_iTn, _aTr, _oT],
+  [[() => PolicyInformationProviderParameterType$, 0], [() => PolicyInformationProviderParameterTypes, 0], [() => PolicyInformationProviderParameterType$, 0]], 3
+];
+export var PolicyInformationProviderParameterType$: StaticStructureSchema = [3, n0, _PIPPT,
+  0,
+  [_pTa, _it, _fie, _requ],
+  [[0, { [_jN]: _pTar }], [() => PolicyInformationProviderParameterType$, 0], [() => PolicyInformationProviderFields, 0], 64 | 0], 1
 ];
 export var PolicyStatement$: StaticStructureSchema = [3, n0, _PS,
   0,
@@ -5140,6 +5210,11 @@ export var SummaryOverrideConsolidationConfigurationInput$: StaticStructureSchem
   [_aTP, _mIo],
   [[() => Prompt, 0], 0], 2
 ];
+export var SvidCredentialProvider$: StaticStructureSchema = [3, n0, _SCP,
+  0,
+  [_aud, _sA],
+  [64 | 0, 0]
+];
 export var SynchronizationConfiguration$: StaticStructureSchema = [3, n0, _SCy,
   0,
   [_fU],
@@ -5252,13 +5327,13 @@ export var UpdateAgentRuntimeEndpointResponse$: StaticStructureSchema = [3, n0, 
 ];
 export var UpdateAgentRuntimeRequest$: StaticStructureSchema = [3, n0, _UARR,
   0,
-  [_aRI, _aRAg, _rA, _nC, _d, _aCu, _rHC, _pC, _lC, _hC, _mC, _eV, _fC, _cPC, _pVl, _aP, _rC, _cT, _cC],
-  [[0, 1], () => AgentRuntimeArtifact$, 0, () => NetworkConfiguration$, [() => Description, 0], () => AuthorizerConfiguration$, () => RequestHeaderConfiguration$, () => ProtocolConfiguration$, () => LifecycleConfiguration$, () => RuntimeHooksConfiguration$, () => RuntimeMetadataConfiguration$, [() => EnvironmentVariablesMap, 0], () => FilesystemConfigurations, () => CapacityProviderConfiguration$, 0, () => AllowedPorts, () => ResourceConfigurations, [0, 4], () => CpuConfigurations], 3
+  [_aRI, _aRAg, _rA, _nC, _d, _aCu, _rHC, _pC, _lC, _hC, _mC, _eV, _fC, _cPC, _pVl, _aP, _rC, _cT, _cC, _wITA],
+  [[0, 1], () => AgentRuntimeArtifact$, 0, () => NetworkConfiguration$, [() => Description, 0], () => AuthorizerConfiguration$, () => RequestHeaderConfiguration$, () => ProtocolConfiguration$, () => LifecycleConfiguration$, () => RuntimeHooksConfiguration$, () => RuntimeMetadataConfiguration$, [() => EnvironmentVariablesMap, 0], () => FilesystemConfigurations, () => CapacityProviderConfiguration$, 0, () => AllowedPorts, () => ResourceConfigurations, [0, 4], () => CpuConfigurations, 0], 3
 ];
 export var UpdateAgentRuntimeResponse$: StaticStructureSchema = [3, n0, _UARRp,
   0,
-  [_aRA, _aRI, _aRV, _cA, _lUA, _st, _wID],
-  [0, 0, 0, 5, 5, 0, () => WorkloadIdentityDetails$], 6
+  [_aRA, _aRI, _aRV, _cA, _lUA, _st, _wID, _wITA],
+  [0, 0, 0, 5, 5, 0, () => WorkloadIdentityDetails$, 0], 6
 ];
 export var UpdateApiKeyCredentialProviderRequest$: StaticStructureSchema = [3, n0, _UAKCPR,
   0,
@@ -5385,6 +5460,16 @@ export var UpdatedMcpDescriptorFields$: StaticStructureSchema = [3, n0, _UMDF,
   [_se, _to],
   [() => UpdatedServerDefinition$, () => UpdatedToolsDefinition$]
 ];
+export var UpdatedPolicyInformationProviderConfiguration$: StaticStructureSchema = [3, n0, _UPIPC,
+  0,
+  [_pCro],
+  [() => UpdatePolicyInformationProviderConfiguration$]
+];
+export var UpdatedPolicyInformationProviderUrl$: StaticStructureSchema = [3, n0, _UPIPU,
+  0,
+  [_oV],
+  [0]
+];
 export var UpdatedServerDefinition$: StaticStructureSchema = [3, n0, _USD,
   0,
   [_oV],
@@ -5437,13 +5522,13 @@ export var UpdateGatewayRateLimitResponse$: StaticStructureSchema = [3, n0, _UGR
 ];
 export var UpdateGatewayRequest$: StaticStructureSchema = [3, n0, _UGR,
   0,
-  [_gI, _n, _rA, _aTu, _d, _pT, _pC, _aCu, _kKA, _cTC, _iCnt, _pEC, _eL, _wC, _dO],
-  [[0, 1], 0, 0, 0, [() => GatewayDescription, 0], 0, [() => GatewayProtocolConfiguration$, 0], () => AuthorizerConfiguration$, 0, () => CustomTransformConfiguration$, () => GatewayInterceptorConfigurations, () => GatewayPolicyEngineConfiguration$, 0, () => WafConfiguration$, [() => DomainOverride$, 0]], 4
+  [_gI, _n, _rA, _aTu, _d, _pT, _pC, _aCu, _kKA, _cTC, _iCnt, _pEC, _eL, _wC, _dO, _wITA],
+  [[0, 1], 0, 0, 0, [() => GatewayDescription, 0], 0, [() => GatewayProtocolConfiguration$, 0], () => AuthorizerConfiguration$, 0, () => CustomTransformConfiguration$, () => GatewayInterceptorConfigurations, () => GatewayPolicyEngineConfiguration$, 0, () => WafConfiguration$, [() => DomainOverride$, 0], 0], 4
 ];
 export var UpdateGatewayResponse$: StaticStructureSchema = [3, n0, _UGRp,
   0,
-  [_gA, _gIa, _cA, _uA, _st, _n, _aTu, _gU, _sRt, _d, _rA, _pT, _pC, _aCu, _kKA, _cTC, _iCnt, _pEC, _wID, _eL, _wAA, _wC, _dO],
-  [0, 0, 5, 5, 0, 0, 0, 0, 64 | 0, [() => GatewayDescription, 0], 0, 0, [() => GatewayProtocolConfiguration$, 0], () => AuthorizerConfiguration$, 0, () => CustomTransformConfiguration$, () => GatewayInterceptorConfigurations, () => GatewayPolicyEngineConfiguration$, () => WorkloadIdentityDetails$, 0, 0, () => WafConfiguration$, [() => DomainOverride$, 0]], 7
+  [_gA, _gIa, _cA, _uA, _st, _n, _aTu, _gU, _sRt, _d, _rA, _pT, _pC, _aCu, _kKA, _cTC, _iCnt, _pEC, _wID, _eL, _wAA, _wC, _dO, _wITA],
+  [0, 0, 5, 5, 0, 0, 0, 0, 64 | 0, [() => GatewayDescription, 0], 0, 0, [() => GatewayProtocolConfiguration$, 0], () => AuthorizerConfiguration$, 0, () => CustomTransformConfiguration$, () => GatewayInterceptorConfigurations, () => GatewayPolicyEngineConfiguration$, () => WorkloadIdentityDetails$, 0, 0, () => WafConfiguration$, [() => DomainOverride$, 0], 0], 7
 ];
 export var UpdateGatewayRuleRequest$: StaticStructureSchema = [3, n0, _UGRR,
   0,
@@ -5547,13 +5632,18 @@ export var UpdatePaymentManagerResponse$: StaticStructureSchema = [3, n0, _UPMRp
 ];
 export var UpdatePolicyEngineRequest$: StaticStructureSchema = [3, n0, _UPER,
   0,
-  [_pEI, _d],
-  [[0, 1], [() => UpdatedDescription$, 0]], 1
+  [_pEI, _d, _pIPC],
+  [[0, 1], [() => UpdatedDescription$, 0], () => UpdatePolicyInformationProviderConfigurations], 1
 ];
 export var UpdatePolicyEngineResponse$: StaticStructureSchema = [3, n0, _UPERp,
   0,
-  [_pEI, _n, _cA, _uA, _pEA, _st, _sRt, _eKA, _d],
-  [0, 0, 5, 5, 0, 0, 64 | 0, 0, [() => Description, 0]], 7
+  [_pEI, _n, _cA, _uA, _pEA, _st, _sRt, _eKA, _d, _pIPC],
+  [0, 0, 5, 5, 0, 0, 64 | 0, 0, [() => Description, 0], [() => PolicyInformationProviderConfigurations, 0]], 7
+];
+export var UpdatePolicyInformationProviderConfiguration$: StaticStructureSchema = [3, n0, _UPIPCp,
+  0,
+  [_cP, _u],
+  [() => PolicyInformationProviderCredentialProvider$, () => UpdatedPolicyInformationProviderUrl$]
 ];
 export var UpdatePolicyRequest$: StaticStructureSchema = [3, n0, _UPR,
   0,
@@ -5912,6 +6002,7 @@ var InstanceTypeList = 64 | 0;
 var InterceptorPayloadExclusionSelectorList: StaticListSchema = [1, n0, _IPESL,
   0, () => InterceptorPayloadExclusionSelector$
 ];
+var JWTSvidAudienceList = 64 | 0;
 var LicenseSpecificationList: StaticListSchema = [1, n0, _LSL,
   0, () => LicenseSpecification$
 ];
@@ -5997,6 +6088,11 @@ var PolicyGenerations: StaticListSchema = [1, n0, _PGo,
 var PolicyGenerationSummaryList: StaticListSchema = [1, n0, _PGSL,
   0, () => PolicyGenerationSummary$
 ];
+var PolicyInformationProviderParameterTypes: StaticListSchema = [1, n0, _PIPPTo,
+  0, [() => PolicyInformationProviderParameterType$,
+    0]
+];
+var PolicyInformationProviderRequiredFields = 64 | 0;
 var PolicyStatusReasons = 64 | 0;
 var PolicySummaryList: StaticListSchema = [1, n0, _PSL,
   0, () => PolicySummary$
@@ -6097,6 +6193,9 @@ var ComponentConfigurationMap: StaticMapSchema = [2, n0, _CCM,
   , [() => ComponentConfiguration$,
     0]
 ];
+var CreatePolicyInformationProviderConfigurations: StaticMapSchema = [2, n0, _CPIPCr,
+  0, 0, () => CreatePolicyInformationProviderConfiguration$
+];
 var CustomParameterMap = 128 | 0;
 var Dimensions = 128 | 0;
 var EnvironmentVariablesMap: StaticMapSchema = [2, n0, _EVM,
@@ -6115,6 +6214,31 @@ var OAuthCustomParameters: StaticMapSchema = [2, n0, _OACPu,
   , [() => OAuthCustomParametersValue,
     0]
 ];
+var PolicyInformationProviderCapabilities: StaticMapSchema = [2, n0, _PIPCol,
+  0, [0,
+    0]
+  , [() => PolicyInformationProviderCapability$,
+    0]
+];
+var PolicyInformationProviderConfigurations: StaticMapSchema = [2, n0, _PIPColi,
+  0, [0,
+    0]
+  , [() => PolicyInformationProviderConfiguration$,
+    0]
+];
+var PolicyInformationProviderFields: StaticMapSchema = [2, n0, _PIPF,
+  0, [0,
+    0]
+  , [() => PolicyInformationProviderParameterType$,
+    0]
+];
+var PolicyInformationProviderMethods: StaticMapSchema = [2, n0, _PIPMo,
+  0, [0,
+    0]
+  , [() => PolicyInformationProviderMethod$,
+    0]
+];
+var PolicyInformationProviderSettings = 128 | 15;
 var SchemaProperties: StaticMapSchema = [2, n0, _SP,
   0, 0, () => SchemaDefinition$
 ];
@@ -6126,6 +6250,9 @@ var StaticQueryParameters: StaticMapSchema = [2, n0, _SQP,
 ];
 var TagsMap = 128 | 0;
 var TrafficSplitMetadataMap = 128 | 0;
+var UpdatePolicyInformationProviderConfigurations: StaticMapSchema = [2, n0, _UPIPCpd,
+  0, 0, () => UpdatedPolicyInformationProviderConfiguration$
+];
 export var Action$: StaticUnionSchema = [4, n0, _Ac,
   0,
   [_cBo, _rTT],
@@ -6208,8 +6335,8 @@ export var Content$: StaticUnionSchema = [4, n0, _Cont,
 ];
 export var CredentialProvider$: StaticUnionSchema = [4, n0, _CPr,
   0,
-  [_oCP, _aKCP, _iCP],
-  [[() => OAuthCredentialProvider$, 0], () => GatewayApiKeyCredentialProvider$, () => IamCredentialProvider$]
+  [_oCP, _aKCP, _iCP, _sCP],
+  [[() => OAuthCredentialProvider$, 0], () => GatewayApiKeyCredentialProvider$, () => IamCredentialProvider$, () => SvidCredentialProvider$]
 ];
 export var CredentialRotationConfig$: StaticUnionSchema = [4, n0, _CRC,
   0,
@@ -6393,7 +6520,7 @@ export var InterceptorConfiguration$: StaticUnionSchema = [4, n0, _ICnt,
 ];
 export var InterceptorPayloadExclusionSelector$: StaticUnionSchema = [4, n0, _IPES,
   0,
-  [_fie],
+  [_fiel],
   [0]
 ];
 export var LaunchTemplateSource$: StaticUnionSchema = [4, n0, _LTS,
@@ -6475,6 +6602,11 @@ export var PolicyDefinition$: StaticUnionSchema = [4, n0, _PD,
   0,
   [_ced, _pGo, _po],
   [() => CedarPolicy$, () => PolicyGenerationDetails$, () => PolicyStatement$]
+];
+export var PolicyInformationProviderCredentialProvider$: StaticUnionSchema = [4, n0, _PIPCP,
+  0,
+  [_aK, _ia],
+  [() => PolicyInformationProviderApiKeyCredentialProvider$, () => PolicyInformationProviderIamCredentials$]
 ];
 export var PrivateEndpoint$: StaticUnionSchema = [4, n0, _PEr,
   0,

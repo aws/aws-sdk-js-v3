@@ -190,6 +190,7 @@ export interface CreateGatewayCommandOutput extends CreateGatewayResponse, __Met
  *       "STRING_VALUE",
  *     ],
  *   },
+ *   workloadIdentityTemplateArn: "STRING_VALUE",
  * };
  * const command = new CreateGatewayCommand(input);
  * const response = await client.send(command);
@@ -370,6 +371,7 @@ export interface CreateGatewayCommandOutput extends CreateGatewayResponse, __Met
  * //       "STRING_VALUE",
  * //     ],
  * //   },
+ * //   workloadIdentityTemplateArn: "STRING_VALUE",
  * // };
  *
  * ```
