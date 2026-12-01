@@ -157,7 +157,13 @@ export interface ListCertificateAuthoritiesCommandOutput extends ListCertificate
  * //       },
  * //       RestorableUntil: new Date("TIMESTAMP"),
  * //       KeyStorageSecurityStandard: "FIPS_140_2_LEVEL_2_OR_HIGHER" || "FIPS_140_2_LEVEL_3_OR_HIGHER" || "CCPC_LEVEL_1_OR_HIGHER",
- * //       UsageMode: "GENERAL_PURPOSE" || "SHORT_LIVED_CERTIFICATE",
+ * //       UsageMode: "GENERAL_PURPOSE" || "SHORT_LIVED_CERTIFICATE" || "SERVICE_AFFILIATED",
+ * //       ServiceAffiliation: { // ServiceAffiliation
+ * //         ServiceAffiliationCode: "STRING_VALUE", // required
+ * //       },
+ * //       MultiRegionConfiguration: { // MultiRegionConfiguration
+ * //         MultiRegionType: "PRIMARY" || "REPLICA",
+ * //       },
  * //     },
  * //   ],
  * // };

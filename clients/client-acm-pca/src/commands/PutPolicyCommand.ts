@@ -57,6 +57,9 @@ export interface PutPolicyCommandOutput extends __MetadataBearer {}
  * @throws {@link InvalidPolicyException} (client fault)
  *  <p>The resource policy is invalid or is missing a required statement. For general information about IAM policy and statement structure, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#access_policies-json">Overview of JSON Policies</a>.</p>
  *
+ * @throws {@link InvalidRequestException} (client fault)
+ *  <p>The request action cannot be performed or is prohibited.</p>
+ *
  * @throws {@link InvalidStateException} (client fault)
  *  <p>The state of the private CA does not allow this action to occur.</p>
  *

@@ -10,9 +10,12 @@ import type {
   CrlType,
   ExtendedKeyUsageType,
   FailureReason,
+  IssueCertificateReturnValue,
   KeyAlgorithm,
   KeyStorageSecurityStandard,
+  MultiRegionType,
   PolicyQualifierId,
+  ReplicaFailureReason,
   ResourceOwner,
   RevocationReason,
   S3ObjectAcl,
@@ -261,6 +264,136 @@ export interface AccessDescription {
 }
 
 /**
+ * <p>Tags are labels that you can use to identify and organize your private CAs. Each tag consists of a key and an optional value. You can associate up to 50 tags with a private CA. To add one or more tags to a private CA, call the <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_TagCertificateAuthority.html">TagCertificateAuthority</a> action. To remove a tag, call the <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_UntagCertificateAuthority.html">UntagCertificateAuthority</a> action. </p>
+ * @public
+ */
+export interface Tag {
+  /**
+   * <p>Key (name) of the tag.</p>
+   * @public
+   */
+  Key: string | undefined;
+
+  /**
+   * <p>Value of the tag.</p>
+   * @public
+   */
+  Value?: string | undefined;
+}
+
+/**
+ * <p>Describes a replica to create in a <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_BatchCreateCertificateAuthorityReplica.html">BatchCreateCertificateAuthorityReplica</a> request.</p>
+ * @public
+ */
+export interface BatchCreateCertificateAuthorityReplicaRequestEntry {
+  /**
+   * <p>The Amazon Web Services Region in which to create the replica. Specify a Region other than the Region of the primary CA. If the Region is an opt-in Region, you must enable it for your account first.</p>
+   * @public
+   */
+  ReplicaRegion: string | undefined;
+
+  /**
+   * <p>The key-value pairs to attach to the replica. You can attach up to 50 tags to a private CA. Amazon Web Services Private CA doesn't copy the tags of the primary CA to the replica.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+
+  /**
+   * <p>A unique, case-sensitive string that ensures the <code>BatchCreateCertificateAuthorityReplica</code> request for this Region completes no more than one time. If this token matches a previous request, Amazon Web Services Private CA returns the same replica instead of creating another one.</p>
+   * @public
+   */
+  IdempotencyToken: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface BatchCreateCertificateAuthorityReplicaRequest {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the primary CA to replicate. This must be of the form:</p> <p> <code>arn:aws:acm-pca:<i>region</i>:<i>account</i>:certificate-authority/<i>a1b2c3d4-5678-90ab-cdef-EXAMPLE11111</i> </code> </p>
+   * @public
+   */
+  CertificateAuthorityArn: string | undefined;
+
+  /**
+   * <p>The replicas to create, one entry for each replica Region. You can specify up to 20 entries.</p>
+   * @public
+   */
+  Replicas: BatchCreateCertificateAuthorityReplicaRequestEntry[] | undefined;
+}
+
+/**
+ * <p>Describes a replica Region where a <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_BatchCreateCertificateAuthorityReplica.html">BatchCreateCertificateAuthorityReplica</a> request failed.</p>
+ * @public
+ */
+export interface FailedReplica {
+  /**
+   * <p>The replica Region where the request failed.</p>
+   * @public
+   */
+  Region: string | undefined;
+
+  /**
+   * <p>The reason Amazon Web Services Private CA could not create the replica. Valid values:</p> <ul> <li> <p> <code>CONFLICT</code> – The Region already has a replica of the CA. You don't need to retry this Region.</p> </li> <li> <p> <code>INVALID_TAG</code> – A tag for the replica is not valid. Fix the tag, and then retry the Region.</p> </li> <li> <p> <code>LIMIT_EXCEEDED</code> – The Region is at its quota for CAs. Delete a CA in the Region or request a quota increase, and then retry the Region.</p> </li> <li> <p> <code>OTHER</code> – The request failed for another reason. For details, see <code>Message</code>.</p> </li> <li> <p> <code>REQUEST_IN_PROGRESS</code> – An earlier request with the same idempotency token hasn't finished. Retry the Region later.</p> </li> <li> <p> <code>REQUEST_TIMED_OUT</code> – The request for the Region didn't finish in time. Retry the Region.</p> </li> </ul>
+   * @public
+   */
+  FailureReason: ReplicaFailureReason | undefined;
+
+  /**
+   * <p>A description of the failure.</p>
+   * @public
+   */
+  Message: string | undefined;
+}
+
+/**
+ * <p>Contains information about a replica of a multi-Region private certificate authority (CA).</p>
+ * @public
+ */
+export interface Replica {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the replica.</p>
+   * @public
+   */
+  Arn?: string | undefined;
+
+  /**
+   * <p>The Amazon Web Services Region of the replica.</p>
+   * @public
+   */
+  Region?: string | undefined;
+
+  /**
+   * <p>The status of the replica. Valid values:</p> <ul> <li> <p> <code>CREATING</code> – Amazon Web Services Private CA is creating the replica.</p> </li> <li> <p> <code>ACTIVE</code> – The replica is active.</p> </li> <li> <p> <code>DISABLED</code> – The replica is disabled.</p> </li> <li> <p> <code>FAILED</code> – Amazon Web Services Private CA could not create the replica. For the cause, see <code>FailureReason</code>.</p> </li> </ul>
+   * @public
+   */
+  Status?: CertificateAuthorityStatus | undefined;
+
+  /**
+   * <p>The reason Amazon Web Services Private CA could not create the replica.</p>
+   * @public
+   */
+  FailureReason?: FailureReason | undefined;
+}
+
+/**
+ * @public
+ */
+export interface BatchCreateCertificateAuthorityReplicaResponse {
+  /**
+   * <p>The replicas that Amazon Web Services Private CA started to create. A new replica has the status <code>CREATING</code>. If you retry an entry with the same idempotency token, Amazon Web Services Private CA returns the replica from the original request.</p>
+   * @public
+   */
+  Successful?: Replica[] | undefined;
+
+  /**
+   * <p>The replica Regions where the request failed, with the reason for each failure.</p>
+   * @public
+   */
+  Failed?: FailedReplica[] | undefined;
+}
+
+/**
  * <p>Defines one or more purposes for which the key contained in the certificate can be used. Default value for each option is false.</p>
  * @public
  */
@@ -471,21 +604,15 @@ export interface RevocationConfiguration {
 }
 
 /**
- * <p>Tags are labels that you can use to identify and organize your private CAs. Each tag consists of a key and an optional value. You can associate up to 50 tags with a private CA. To add one or more tags to a private CA, call the <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_TagCertificateAuthority.html">TagCertificateAuthority</a> action. To remove a tag, call the <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_UntagCertificateAuthority.html">UntagCertificateAuthority</a> action. </p>
+ * <p>Contains service-affiliation details, such as the affiliated Amazon Web Services service code, for a service-affiliated private certificate authority (CA). Only the Amazon Web Services service that the CA is affiliated with can issue certificates from it. This field is present only for service-affiliated CAs.</p>
  * @public
  */
-export interface Tag {
+export interface ServiceAffiliation {
   /**
-   * <p>Key (name) of the tag.</p>
+   * <p>A code identifying the Amazon Web Services service that the private CA is affiliated with.</p>
    * @public
    */
-  Key: string | undefined;
-
-  /**
-   * <p>Value of the tag.</p>
-   * @public
-   */
-  Value?: string | undefined;
+  ServiceAffiliationCode: string | undefined;
 }
 
 /**
@@ -529,10 +656,16 @@ export interface CreateCertificateAuthorityRequest {
   Tags?: Tag[] | undefined;
 
   /**
-   * <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, or short-lived certificates that may optionally omit revocation because they expire quickly. Short-lived certificate validity is limited to seven days.</p> <p>The default value is GENERAL_PURPOSE.</p>
+   * <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, short-lived certificates that might omit revocation because they expire quickly, or certificates that only an affiliated Amazon Web Services service can issue. Short-lived certificate validity is limited to seven days. For <code>SERVICE_AFFILIATED</code>, you must also specify <code>ServiceAffiliation</code>.</p> <p>You can't change the usage mode after you create the CA.</p> <p>The default value is GENERAL_PURPOSE.</p>
    * @public
    */
   UsageMode?: CertificateAuthorityUsageMode | undefined;
+
+  /**
+   * <p>Specifies the Amazon Web Services service that can issue certificates from the new private CA. Specify this parameter when you set <code>UsageMode</code> to <code>SERVICE_AFFILIATED</code>. You can't change the service affiliation after you create the CA.</p>
+   * @public
+   */
+  ServiceAffiliation?: ServiceAffiliation | undefined;
 }
 
 /**
@@ -544,6 +677,23 @@ export interface CreateCertificateAuthorityResponse {
    * @public
    */
   CertificateAuthorityArn?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateCertificateAuthorityAssociationRequest {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the service-affiliated private CA to associate the resource with.</p>
+   * @public
+   */
+  CertificateAuthorityArn: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Amazon Web Services resource to associate with the private CA.</p>
+   * @public
+   */
+  AssociatedResourceArn: string | undefined;
 }
 
 /**
@@ -584,6 +734,46 @@ export interface CreateCertificateAuthorityAuditReportResponse {
    * @public
    */
   S3Key?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateCertificateAuthorityReplicaRequest {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the primary CA to replicate. This must be of the form:</p> <p> <code>arn:aws:acm-pca:<i>region</i>:<i>account</i>:certificate-authority/<i>a1b2c3d4-5678-90ab-cdef-EXAMPLE11111</i> </code> </p>
+   * @public
+   */
+  CertificateAuthorityArn: string | undefined;
+
+  /**
+   * <p>The Amazon Web Services Region in which to create the replica. Specify a Region other than the Region of the primary CA. If the Region is an opt-in Region, you must enable it for your account first.</p>
+   * @public
+   */
+  ReplicaRegion: string | undefined;
+
+  /**
+   * <p>The key-value pairs to attach to the replica. You can attach up to 50 tags to a private CA. Amazon Web Services Private CA doesn't copy the tags of the primary CA to the replica.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+
+  /**
+   * <p>A unique, case-sensitive string that ensures the request completes no more than one time. If this token matches a previous request, Amazon Web Services Private CA returns the same replica instead of creating another one.</p> <p>If you don't specify an idempotency token, the Amazon Web Services SDK generates one for you.</p>
+   * @public
+   */
+  IdempotencyToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateCertificateAuthorityReplicaResponse {
+  /**
+   * <p>The replica that Amazon Web Services Private CA started to create. A new replica has the status <code>CREATING</code>. If you retry the request with the same idempotency token, Amazon Web Services Private CA returns the replica from the original request.</p>
+   * @public
+   */
+  Replica?: Replica | undefined;
 }
 
 /**
@@ -635,6 +825,23 @@ export interface DeleteCertificateAuthorityRequest {
 /**
  * @public
  */
+export interface DeleteCertificateAuthorityAssociationRequest {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the service-affiliated private CA whose association you want to remove.</p>
+   * @public
+   */
+  CertificateAuthorityArn: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the associated Amazon Web Services resource to remove.</p>
+   * @public
+   */
+  AssociatedResourceArn: string | undefined;
+}
+
+/**
+ * @public
+ */
 export interface DeletePermissionRequest {
   /**
    * <p>The Amazon Resource Number (ARN) of the private CA that issued the permissions. You can find the CA's ARN by calling the <a href="https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListCertificateAuthorities.html">ListCertificateAuthorities</a> action. This must have the following form: </p> <p> <code>arn:aws:acm-pca:<i>region</i>:<i>account</i>:certificate-authority/<i>12345678-1234-1234-1234-123456789012</i> </code>. </p>
@@ -675,6 +882,18 @@ export interface DescribeCertificateAuthorityRequest {
    * @public
    */
   CertificateAuthorityArn: string | undefined;
+}
+
+/**
+ * <p>Contains information about the role of a private CA in a multi-Region CA.</p>
+ * @public
+ */
+export interface MultiRegionConfiguration {
+  /**
+   * <p>Whether the private CA is the primary (<code>PRIMARY</code>) or a replica (<code>REPLICA</code>) of a multi-Region CA.</p>
+   * @public
+   */
+  MultiRegionType?: MultiRegionType | undefined;
 }
 
 /**
@@ -767,10 +986,22 @@ export interface CertificateAuthority {
   KeyStorageSecurityStandard?: KeyStorageSecurityStandard | undefined;
 
   /**
-   * <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, or short-lived certificates that may optionally omit revocation because they expire quickly. Short-lived certificate validity is limited to seven days.</p> <p>The default value is GENERAL_PURPOSE.</p>
+   * <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, short-lived certificates that might omit revocation because they expire quickly, or certificates that only an affiliated Amazon Web Services service can issue. Short-lived certificate validity is limited to seven days. For <code>SERVICE_AFFILIATED</code>, you must also specify <code>ServiceAffiliation</code>.</p> <p>You can't change the usage mode after you create the CA.</p> <p>The default value is GENERAL_PURPOSE.</p>
    * @public
    */
   UsageMode?: CertificateAuthorityUsageMode | undefined;
+
+  /**
+   * <p>Service-affiliation details for the CA. Present only when the CA is service-affiliated.</p>
+   * @public
+   */
+  ServiceAffiliation?: ServiceAffiliation | undefined;
+
+  /**
+   * <p>The multi-Region configuration of the private CA. This field is present only when the private CA is the primary or a replica of a multi-Region CA.</p>
+   * @public
+   */
+  MultiRegionConfiguration?: MultiRegionConfiguration | undefined;
 }
 
 /**
@@ -1172,6 +1403,12 @@ export interface IssueCertificateRequest {
    * @public
    */
   IdempotencyToken?: string | undefined;
+
+  /**
+   * <p>Specifies what the response contains. With <code>ARN</code>, the default, the response contains only the ARN of the issued certificate. With <code>CERTIFICATE</code>, the response also contains the issued certificate and its certificate chain. To use <code>CERTIFICATE</code>, you must have the <code>acm-pca:GetCertificate</code> permission on the private CA.</p>
+   * @public
+   */
+  ReturnValues?: IssueCertificateReturnValue | undefined;
 }
 
 /**
@@ -1183,6 +1420,18 @@ export interface IssueCertificateResponse {
    * @public
    */
   CertificateArn?: string | undefined;
+
+  /**
+   * <p>The base64 PEM-encoded issued certificate. This field is present only when the <code>ReturnValues</code> parameter is <code>CERTIFICATE</code>.</p>
+   * @public
+   */
+  Certificate?: string | undefined;
+
+  /**
+   * <p>The base64 PEM-encoded certificate chain that chains up to the root CA certificate. This field is present only when the <code>ReturnValues</code> parameter is <code>CERTIFICATE</code>.</p>
+   * @public
+   */
+  CertificateChain?: string | undefined;
 }
 
 /**
@@ -1223,6 +1472,116 @@ export interface ListCertificateAuthoritiesResponse {
    * @public
    */
   CertificateAuthorities?: CertificateAuthority[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListCertificateAuthorityAssociationsRequest {
+  /**
+   * <p>Use this parameter when paginating results to specify the maximum number of associations to return in the response on each page. If additional associations exist beyond the number you specify, the <code>NextToken</code> element is sent in the response. Use this <code>NextToken</code> value in a subsequent request to retrieve additional associations.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the <code>NextToken</code> parameter from the response you just received.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the service-affiliated private CA whose associations you want to list.</p>
+   * @public
+   */
+  CertificateAuthorityArn: string | undefined;
+}
+
+/**
+ * <p>Represents an association between a service-affiliated private certificate authority (CA) and an Amazon Web Services resource. The affiliated Amazon Web Services service uses the private CA to issue certificates for the associated resource.</p>
+ * @public
+ */
+export interface Association {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the service-affiliated private CA.</p>
+   * @public
+   */
+  CertificateAuthorityArn?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Amazon Web Services resource associated with the private CA.</p>
+   * @public
+   */
+  AssociatedResourceArn?: string | undefined;
+
+  /**
+   * <p>The date and time at which the association was created.</p>
+   * @public
+   */
+  CreatedAt?: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListCertificateAuthorityAssociationsResponse {
+  /**
+   * <p>When the list is truncated, this value is present and should be used for the <code>NextToken</code> parameter in a subsequent pagination request.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>Summary information about each Amazon Web Services resource associated with the private CA.</p>
+   * @public
+   */
+  Associations?: Association[] | undefined;
+
+  /**
+   * <p>Service-affiliation details for the CA whose associations are listed. Present only when the CA is service-affiliated.</p>
+   * @public
+   */
+  ServiceAffiliation?: ServiceAffiliation | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListCertificateAuthorityReplicasRequest {
+  /**
+   * <p>The maximum number of replicas to return on each page. If more replicas exist, the response includes a <code>NextToken</code> value that you can use in a subsequent request to retrieve them.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the <code>NextToken</code> parameter from the response you just received.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the primary CA whose replicas you want to list. This must be of the form:</p> <p> <code>arn:aws:acm-pca:<i>region</i>:<i>account</i>:certificate-authority/<i>a1b2c3d4-5678-90ab-cdef-EXAMPLE11111</i> </code> </p>
+   * @public
+   */
+  CertificateAuthorityArn: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListCertificateAuthorityReplicasResponse {
+  /**
+   * <p>When the list is truncated, the response includes this value. To retrieve the next page, pass it as the <code>NextToken</code> parameter in a subsequent request.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>Summary information about each replica of the primary CA.</p>
+   * @public
+   */
+  Replicas?: Replica[] | undefined;
 }
 
 /**

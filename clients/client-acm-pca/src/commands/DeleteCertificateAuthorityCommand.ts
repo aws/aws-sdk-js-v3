@@ -57,6 +57,9 @@ export interface DeleteCertificateAuthorityCommandOutput extends __MetadataBeare
  * @throws {@link InvalidStateException} (client fault)
  *  <p>The state of the private CA does not allow this action to occur.</p>
  *
+ * @throws {@link ResourceInUseException} (client fault)
+ *  <p>The requested resource can not be deleted or modified because it is currently in use.</p>
+ *
  * @throws {@link ResourceNotFoundException} (client fault)
  *  <p>A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot be found.</p>
  *

@@ -10,6 +10,16 @@ import type {
 
 import { ACMPCAClient } from "./ACMPCAClient";
 import {
+  type BatchCreateCertificateAuthorityReplicaCommandInput,
+  type BatchCreateCertificateAuthorityReplicaCommandOutput,
+  BatchCreateCertificateAuthorityReplicaCommand,
+} from "./commands/BatchCreateCertificateAuthorityReplicaCommand";
+import {
+  type CreateCertificateAuthorityAssociationCommandInput,
+  type CreateCertificateAuthorityAssociationCommandOutput,
+  CreateCertificateAuthorityAssociationCommand,
+} from "./commands/CreateCertificateAuthorityAssociationCommand";
+import {
   type CreateCertificateAuthorityAuditReportCommandInput,
   type CreateCertificateAuthorityAuditReportCommandOutput,
   CreateCertificateAuthorityAuditReportCommand,
@@ -20,10 +30,20 @@ import {
   CreateCertificateAuthorityCommand,
 } from "./commands/CreateCertificateAuthorityCommand";
 import {
+  type CreateCertificateAuthorityReplicaCommandInput,
+  type CreateCertificateAuthorityReplicaCommandOutput,
+  CreateCertificateAuthorityReplicaCommand,
+} from "./commands/CreateCertificateAuthorityReplicaCommand";
+import {
   type CreatePermissionCommandInput,
   type CreatePermissionCommandOutput,
   CreatePermissionCommand,
 } from "./commands/CreatePermissionCommand";
+import {
+  type DeleteCertificateAuthorityAssociationCommandInput,
+  type DeleteCertificateAuthorityAssociationCommandOutput,
+  DeleteCertificateAuthorityAssociationCommand,
+} from "./commands/DeleteCertificateAuthorityAssociationCommand";
 import {
   type DeleteCertificateAuthorityCommandInput,
   type DeleteCertificateAuthorityCommandOutput,
@@ -81,6 +101,16 @@ import {
   ListCertificateAuthoritiesCommand,
 } from "./commands/ListCertificateAuthoritiesCommand";
 import {
+  type ListCertificateAuthorityAssociationsCommandInput,
+  type ListCertificateAuthorityAssociationsCommandOutput,
+  ListCertificateAuthorityAssociationsCommand,
+} from "./commands/ListCertificateAuthorityAssociationsCommand";
+import {
+  type ListCertificateAuthorityReplicasCommandInput,
+  type ListCertificateAuthorityReplicasCommandOutput,
+  ListCertificateAuthorityReplicasCommand,
+} from "./commands/ListCertificateAuthorityReplicasCommand";
+import {
   type ListPermissionsCommandInput,
   type ListPermissionsCommandOutput,
   ListPermissionsCommand,
@@ -114,6 +144,10 @@ import {
 } from "./commands/UpdateCertificateAuthorityCommand";
 import type { ACMPCAServiceException } from "./models/ACMPCAServiceException";
 import { paginateListCertificateAuthorities } from "./pagination/ListCertificateAuthoritiesPaginator";
+import {
+  paginateListCertificateAuthorityAssociations,
+} from "./pagination/ListCertificateAuthorityAssociationsPaginator";
+import { paginateListCertificateAuthorityReplicas } from "./pagination/ListCertificateAuthorityReplicasPaginator";
 import { paginateListPermissions } from "./pagination/ListPermissionsPaginator";
 import { paginateListTags } from "./pagination/ListTagsPaginator";
 import { waitUntilAuditReportCreated } from "./waiters/waitForAuditReportCreated";
@@ -121,10 +155,14 @@ import { waitUntilCertificateAuthorityCSRCreated } from "./waiters/waitForCertif
 import { waitUntilCertificateIssued } from "./waiters/waitForCertificateIssued";
 
 const commands = {
+  BatchCreateCertificateAuthorityReplicaCommand,
   CreateCertificateAuthorityCommand,
+  CreateCertificateAuthorityAssociationCommand,
   CreateCertificateAuthorityAuditReportCommand,
+  CreateCertificateAuthorityReplicaCommand,
   CreatePermissionCommand,
   DeleteCertificateAuthorityCommand,
+  DeleteCertificateAuthorityAssociationCommand,
   DeletePermissionCommand,
   DeletePolicyCommand,
   DescribeCertificateAuthorityCommand,
@@ -136,6 +174,8 @@ const commands = {
   ImportCertificateAuthorityCertificateCommand,
   IssueCertificateCommand,
   ListCertificateAuthoritiesCommand,
+  ListCertificateAuthorityAssociationsCommand,
+  ListCertificateAuthorityReplicasCommand,
   ListPermissionsCommand,
   ListTagsCommand,
   PutPolicyCommand,
@@ -147,6 +187,8 @@ const commands = {
 };
 const paginators = {
   paginateListCertificateAuthorities,
+  paginateListCertificateAuthorityAssociations,
+  paginateListCertificateAuthorityReplicas,
   paginateListPermissions,
   paginateListTags,
 };
@@ -165,6 +207,23 @@ export interface ACMPCARequestOptions extends __HttpHandlerOptions {
 
 export interface ACMPCA {
   /**
+   * @see {@link BatchCreateCertificateAuthorityReplicaCommand}
+   */
+  batchCreateCertificateAuthorityReplica(
+    args: BatchCreateCertificateAuthorityReplicaCommandInput,
+    options?: ACMPCARequestOptions
+  ): Promise<BatchCreateCertificateAuthorityReplicaCommandOutput>;
+  batchCreateCertificateAuthorityReplica(
+    args: BatchCreateCertificateAuthorityReplicaCommandInput,
+    cb: (err: any, data?: BatchCreateCertificateAuthorityReplicaCommandOutput) => void
+  ): void;
+  batchCreateCertificateAuthorityReplica(
+    args: BatchCreateCertificateAuthorityReplicaCommandInput,
+    options: ACMPCARequestOptions,
+    cb: (err: any, data?: BatchCreateCertificateAuthorityReplicaCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link CreateCertificateAuthorityCommand}
    */
   createCertificateAuthority(
@@ -182,6 +241,23 @@ export interface ACMPCA {
   ): void;
 
   /**
+   * @see {@link CreateCertificateAuthorityAssociationCommand}
+   */
+  createCertificateAuthorityAssociation(
+    args: CreateCertificateAuthorityAssociationCommandInput,
+    options?: ACMPCARequestOptions
+  ): Promise<CreateCertificateAuthorityAssociationCommandOutput>;
+  createCertificateAuthorityAssociation(
+    args: CreateCertificateAuthorityAssociationCommandInput,
+    cb: (err: any, data?: CreateCertificateAuthorityAssociationCommandOutput) => void
+  ): void;
+  createCertificateAuthorityAssociation(
+    args: CreateCertificateAuthorityAssociationCommandInput,
+    options: ACMPCARequestOptions,
+    cb: (err: any, data?: CreateCertificateAuthorityAssociationCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link CreateCertificateAuthorityAuditReportCommand}
    */
   createCertificateAuthorityAuditReport(
@@ -196,6 +272,23 @@ export interface ACMPCA {
     args: CreateCertificateAuthorityAuditReportCommandInput,
     options: ACMPCARequestOptions,
     cb: (err: any, data?: CreateCertificateAuthorityAuditReportCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateCertificateAuthorityReplicaCommand}
+   */
+  createCertificateAuthorityReplica(
+    args: CreateCertificateAuthorityReplicaCommandInput,
+    options?: ACMPCARequestOptions
+  ): Promise<CreateCertificateAuthorityReplicaCommandOutput>;
+  createCertificateAuthorityReplica(
+    args: CreateCertificateAuthorityReplicaCommandInput,
+    cb: (err: any, data?: CreateCertificateAuthorityReplicaCommandOutput) => void
+  ): void;
+  createCertificateAuthorityReplica(
+    args: CreateCertificateAuthorityReplicaCommandInput,
+    options: ACMPCARequestOptions,
+    cb: (err: any, data?: CreateCertificateAuthorityReplicaCommandOutput) => void
   ): void;
 
   /**
@@ -230,6 +323,23 @@ export interface ACMPCA {
     args: DeleteCertificateAuthorityCommandInput,
     options: ACMPCARequestOptions,
     cb: (err: any, data?: DeleteCertificateAuthorityCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteCertificateAuthorityAssociationCommand}
+   */
+  deleteCertificateAuthorityAssociation(
+    args: DeleteCertificateAuthorityAssociationCommandInput,
+    options?: ACMPCARequestOptions
+  ): Promise<DeleteCertificateAuthorityAssociationCommandOutput>;
+  deleteCertificateAuthorityAssociation(
+    args: DeleteCertificateAuthorityAssociationCommandInput,
+    cb: (err: any, data?: DeleteCertificateAuthorityAssociationCommandOutput) => void
+  ): void;
+  deleteCertificateAuthorityAssociation(
+    args: DeleteCertificateAuthorityAssociationCommandInput,
+    options: ACMPCARequestOptions,
+    cb: (err: any, data?: DeleteCertificateAuthorityAssociationCommandOutput) => void
   ): void;
 
   /**
@@ -421,6 +531,40 @@ export interface ACMPCA {
   ): void;
 
   /**
+   * @see {@link ListCertificateAuthorityAssociationsCommand}
+   */
+  listCertificateAuthorityAssociations(
+    args: ListCertificateAuthorityAssociationsCommandInput,
+    options?: ACMPCARequestOptions
+  ): Promise<ListCertificateAuthorityAssociationsCommandOutput>;
+  listCertificateAuthorityAssociations(
+    args: ListCertificateAuthorityAssociationsCommandInput,
+    cb: (err: any, data?: ListCertificateAuthorityAssociationsCommandOutput) => void
+  ): void;
+  listCertificateAuthorityAssociations(
+    args: ListCertificateAuthorityAssociationsCommandInput,
+    options: ACMPCARequestOptions,
+    cb: (err: any, data?: ListCertificateAuthorityAssociationsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListCertificateAuthorityReplicasCommand}
+   */
+  listCertificateAuthorityReplicas(
+    args: ListCertificateAuthorityReplicasCommandInput,
+    options?: ACMPCARequestOptions
+  ): Promise<ListCertificateAuthorityReplicasCommandOutput>;
+  listCertificateAuthorityReplicas(
+    args: ListCertificateAuthorityReplicasCommandInput,
+    cb: (err: any, data?: ListCertificateAuthorityReplicasCommandOutput) => void
+  ): void;
+  listCertificateAuthorityReplicas(
+    args: ListCertificateAuthorityReplicasCommandInput,
+    options: ACMPCARequestOptions,
+    cb: (err: any, data?: ListCertificateAuthorityReplicasCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListPermissionsCommand}
    */
   listPermissions(
@@ -566,6 +710,28 @@ export interface ACMPCA {
     args?: ListCertificateAuthoritiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<ListCertificateAuthoritiesCommandOutput>;
+
+  /**
+   * @see {@link ListCertificateAuthorityAssociationsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListCertificateAuthorityAssociationsCommandOutput}.
+   */
+  paginateListCertificateAuthorityAssociations(
+    args: ListCertificateAuthorityAssociationsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListCertificateAuthorityAssociationsCommandOutput>;
+
+  /**
+   * @see {@link ListCertificateAuthorityReplicasCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListCertificateAuthorityReplicasCommandOutput}.
+   */
+  paginateListCertificateAuthorityReplicas(
+    args: ListCertificateAuthorityReplicasCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListCertificateAuthorityReplicasCommandOutput>;
 
   /**
    * @see {@link ListPermissionsCommand}

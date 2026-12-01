@@ -55,6 +55,14 @@ import {
   resolveHttpAuthSchemeConfig,
 } from "./auth/httpAuthSchemeProvider";
 import type {
+  BatchCreateCertificateAuthorityReplicaCommandInput,
+  BatchCreateCertificateAuthorityReplicaCommandOutput,
+} from "./commands/BatchCreateCertificateAuthorityReplicaCommand";
+import type {
+  CreateCertificateAuthorityAssociationCommandInput,
+  CreateCertificateAuthorityAssociationCommandOutput,
+} from "./commands/CreateCertificateAuthorityAssociationCommand";
+import type {
   CreateCertificateAuthorityAuditReportCommandInput,
   CreateCertificateAuthorityAuditReportCommandOutput,
 } from "./commands/CreateCertificateAuthorityAuditReportCommand";
@@ -62,7 +70,15 @@ import type {
   CreateCertificateAuthorityCommandInput,
   CreateCertificateAuthorityCommandOutput,
 } from "./commands/CreateCertificateAuthorityCommand";
+import type {
+  CreateCertificateAuthorityReplicaCommandInput,
+  CreateCertificateAuthorityReplicaCommandOutput,
+} from "./commands/CreateCertificateAuthorityReplicaCommand";
 import type { CreatePermissionCommandInput, CreatePermissionCommandOutput } from "./commands/CreatePermissionCommand";
+import type {
+  DeleteCertificateAuthorityAssociationCommandInput,
+  DeleteCertificateAuthorityAssociationCommandOutput,
+} from "./commands/DeleteCertificateAuthorityAssociationCommand";
 import type {
   DeleteCertificateAuthorityCommandInput,
   DeleteCertificateAuthorityCommandOutput,
@@ -96,6 +112,14 @@ import type {
   ListCertificateAuthoritiesCommandInput,
   ListCertificateAuthoritiesCommandOutput,
 } from "./commands/ListCertificateAuthoritiesCommand";
+import type {
+  ListCertificateAuthorityAssociationsCommandInput,
+  ListCertificateAuthorityAssociationsCommandOutput,
+} from "./commands/ListCertificateAuthorityAssociationsCommand";
+import type {
+  ListCertificateAuthorityReplicasCommandInput,
+  ListCertificateAuthorityReplicasCommandOutput,
+} from "./commands/ListCertificateAuthorityReplicasCommand";
 import type { ListPermissionsCommandInput, ListPermissionsCommandOutput } from "./commands/ListPermissionsCommand";
 import type { ListTagsCommandInput, ListTagsCommandOutput } from "./commands/ListTagsCommand";
 import type { PutPolicyCommandInput, PutPolicyCommandOutput } from "./commands/PutPolicyCommand";
@@ -134,9 +158,13 @@ export { __Client };
  * @public
  */
 export type ServiceInputTypes =
+  | BatchCreateCertificateAuthorityReplicaCommandInput
+  | CreateCertificateAuthorityAssociationCommandInput
   | CreateCertificateAuthorityAuditReportCommandInput
   | CreateCertificateAuthorityCommandInput
+  | CreateCertificateAuthorityReplicaCommandInput
   | CreatePermissionCommandInput
+  | DeleteCertificateAuthorityAssociationCommandInput
   | DeleteCertificateAuthorityCommandInput
   | DeletePermissionCommandInput
   | DeletePolicyCommandInput
@@ -149,6 +177,8 @@ export type ServiceInputTypes =
   | ImportCertificateAuthorityCertificateCommandInput
   | IssueCertificateCommandInput
   | ListCertificateAuthoritiesCommandInput
+  | ListCertificateAuthorityAssociationsCommandInput
+  | ListCertificateAuthorityReplicasCommandInput
   | ListPermissionsCommandInput
   | ListTagsCommandInput
   | PutPolicyCommandInput
@@ -162,9 +192,13 @@ export type ServiceInputTypes =
  * @public
  */
 export type ServiceOutputTypes =
+  | BatchCreateCertificateAuthorityReplicaCommandOutput
+  | CreateCertificateAuthorityAssociationCommandOutput
   | CreateCertificateAuthorityAuditReportCommandOutput
   | CreateCertificateAuthorityCommandOutput
+  | CreateCertificateAuthorityReplicaCommandOutput
   | CreatePermissionCommandOutput
+  | DeleteCertificateAuthorityAssociationCommandOutput
   | DeleteCertificateAuthorityCommandOutput
   | DeletePermissionCommandOutput
   | DeletePolicyCommandOutput
@@ -177,6 +211,8 @@ export type ServiceOutputTypes =
   | ImportCertificateAuthorityCertificateCommandOutput
   | IssueCertificateCommandOutput
   | ListCertificateAuthoritiesCommandOutput
+  | ListCertificateAuthorityAssociationsCommandOutput
+  | ListCertificateAuthorityReplicasCommandOutput
   | ListPermissionsCommandOutput
   | ListTagsCommandOutput
   | PutPolicyCommandOutput

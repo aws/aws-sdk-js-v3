@@ -17,6 +17,55 @@ export type AccessMethodType = (typeof AccessMethodType)[keyof typeof AccessMeth
  * @public
  * @enum
  */
+export const ReplicaFailureReason = {
+  CONFLICT: "CONFLICT",
+  INVALID_TAG: "INVALID_TAG",
+  LIMIT_EXCEEDED: "LIMIT_EXCEEDED",
+  OTHER: "OTHER",
+  REQUEST_IN_PROGRESS: "REQUEST_IN_PROGRESS",
+  REQUEST_TIMED_OUT: "REQUEST_TIMED_OUT",
+} as const;
+/**
+ * @public
+ */
+export type ReplicaFailureReason = (typeof ReplicaFailureReason)[keyof typeof ReplicaFailureReason];
+
+/**
+ * @public
+ * @enum
+ */
+export const FailureReason = {
+  OTHER: "OTHER",
+  REQUEST_TIMED_OUT: "REQUEST_TIMED_OUT",
+  UNSUPPORTED_ALGORITHM: "UNSUPPORTED_ALGORITHM",
+} as const;
+/**
+ * @public
+ */
+export type FailureReason = (typeof FailureReason)[keyof typeof FailureReason];
+
+/**
+ * @public
+ * @enum
+ */
+export const CertificateAuthorityStatus = {
+  ACTIVE: "ACTIVE",
+  CREATING: "CREATING",
+  DELETED: "DELETED",
+  DISABLED: "DISABLED",
+  EXPIRED: "EXPIRED",
+  FAILED: "FAILED",
+  PENDING_CERTIFICATE: "PENDING_CERTIFICATE",
+} as const;
+/**
+ * @public
+ */
+export type CertificateAuthorityStatus = (typeof CertificateAuthorityStatus)[keyof typeof CertificateAuthorityStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const KeyAlgorithm = {
   EC_prime256v1: "EC_prime256v1",
   EC_secp384r1: "EC_secp384r1",
@@ -117,6 +166,10 @@ export type S3ObjectAcl = (typeof S3ObjectAcl)[keyof typeof S3ObjectAcl];
  */
 export const CertificateAuthorityUsageMode = {
   GENERAL_PURPOSE: "GENERAL_PURPOSE",
+  /**
+   * <p>Only the Amazon Web Services service that the CA is affiliated with can issue certificates from it, on behalf of its resources.</p>
+   */
+  SERVICE_AFFILIATED: "SERVICE_AFFILIATED",
   SHORT_LIVED_CERTIFICATE: "SHORT_LIVED_CERTIFICATE",
 } as const;
 /**
@@ -143,7 +196,11 @@ export type AuditReportResponseFormat = (typeof AuditReportResponseFormat)[keyof
  * @enum
  */
 export const ActionType = {
+  CreateCertificateAuthorityAssociation: "CreateCertificateAuthorityAssociation",
+  DeleteCertificateAuthorityAssociation: "DeleteCertificateAuthorityAssociation",
+  DescribeCertificateAuthority: "DescribeCertificateAuthority",
   GetCertificate: "GetCertificate",
+  GetCertificateAuthorityCertificate: "GetCertificateAuthorityCertificate",
   IssueCertificate: "IssueCertificate",
   ListPermissions: "ListPermissions",
 } as const;
@@ -156,33 +213,14 @@ export type ActionType = (typeof ActionType)[keyof typeof ActionType];
  * @public
  * @enum
  */
-export const FailureReason = {
-  OTHER: "OTHER",
-  REQUEST_TIMED_OUT: "REQUEST_TIMED_OUT",
-  UNSUPPORTED_ALGORITHM: "UNSUPPORTED_ALGORITHM",
+export const MultiRegionType = {
+  PRIMARY: "PRIMARY",
+  REPLICA: "REPLICA",
 } as const;
 /**
  * @public
  */
-export type FailureReason = (typeof FailureReason)[keyof typeof FailureReason];
-
-/**
- * @public
- * @enum
- */
-export const CertificateAuthorityStatus = {
-  ACTIVE: "ACTIVE",
-  CREATING: "CREATING",
-  DELETED: "DELETED",
-  DISABLED: "DISABLED",
-  EXPIRED: "EXPIRED",
-  FAILED: "FAILED",
-  PENDING_CERTIFICATE: "PENDING_CERTIFICATE",
-} as const;
-/**
- * @public
- */
-export type CertificateAuthorityStatus = (typeof CertificateAuthorityStatus)[keyof typeof CertificateAuthorityStatus];
+export type MultiRegionType = (typeof MultiRegionType)[keyof typeof MultiRegionType];
 
 /**
  * @public
@@ -229,6 +267,20 @@ export const ExtendedKeyUsageType = {
  * @public
  */
 export type ExtendedKeyUsageType = (typeof ExtendedKeyUsageType)[keyof typeof ExtendedKeyUsageType];
+
+/**
+ * @public
+ * @enum
+ */
+export const IssueCertificateReturnValue = {
+  ARN: "ARN",
+  CERTIFICATE: "CERTIFICATE",
+} as const;
+/**
+ * @public
+ */
+export type IssueCertificateReturnValue =
+  (typeof IssueCertificateReturnValue)[keyof typeof IssueCertificateReturnValue];
 
 /**
  * @public

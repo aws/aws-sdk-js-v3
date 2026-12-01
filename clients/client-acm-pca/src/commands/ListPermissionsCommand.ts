@@ -48,7 +48,7 @@ export interface ListPermissionsCommandOutput extends ListPermissionsResponse, _
  * //       Principal: "STRING_VALUE",
  * //       SourceAccount: "STRING_VALUE",
  * //       Actions: [ // ActionList
- * //         "IssueCertificate" || "GetCertificate" || "ListPermissions",
+ * //         "IssueCertificate" || "GetCertificate" || "ListPermissions" || "CreateCertificateAuthorityAssociation" || "DescribeCertificateAuthority" || "GetCertificateAuthorityCertificate" || "DeleteCertificateAuthorityAssociation",
  * //       ],
  * //       Policy: "STRING_VALUE",
  * //     },
