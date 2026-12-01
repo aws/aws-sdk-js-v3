@@ -23,7 +23,7 @@ export interface ListPublishersCommandInput extends ListPublishersRequest {}
 export interface ListPublishersCommandOutput extends ListPublishersResponse, __MetadataBearer {}
 
 /**
- * List the publishers your account owns, followed by the ACTIVE publishers shared with your account.
+ * <p>Lists the publishers that your account owns, followed by the <code>ACTIVE</code> publishers that are shared with your account.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

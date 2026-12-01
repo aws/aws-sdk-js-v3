@@ -23,13 +23,7 @@ export interface DeletePublisherCommandInput extends DeletePublisherRequest {}
 export interface DeletePublisherCommandOutput extends __MetadataBearer {}
 
 /**
- * Delete a publisher. A successful call returns an empty response. You can't delete a publisher
- * that has registry record associations; disassociate every registry record from it first. The
- * request fails with ConflictException while the publisher has associations or another delete is in
- * progress. Association removals can take a few seconds to be reflected, so a delete that follows a
- * disassociation can briefly fail with ConflictException; retry after a short wait. If the publisher
- * ARN names your account and the publisher doesn't exist, the request fails with
- * ResourceNotFoundException.
+ * <p>Deletes a publisher. You can't delete a publisher that has registry record associations. Call <code>DisassociatePublisher</code> for each associated registry record first. The request fails with <code>ConflictException</code> while the publisher has associations or while another delete of the publisher is in progress. Association removals can take a few seconds to take effect, so a delete that follows a disassociation can briefly fail with <code>ConflictException</code>. Retry after a short wait. If the publisher ARN is in your account and the publisher doesn't exist, the request fails with <code>ResourceNotFoundException</code>.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

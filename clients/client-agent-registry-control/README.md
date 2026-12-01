@@ -293,6 +293,13 @@ ListTagsForResource
 </details>
 <details>
 <summary>
+QuarantineRegisteredWorkload
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/agent-registry-control/command/QuarantineRegisteredWorkloadCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-agent-registry-control/Interface/QuarantineRegisteredWorkloadCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-agent-registry-control/Interface/QuarantineRegisteredWorkloadCommandOutput/)
+</details>
+<details>
+<summary>
 SubmitRegistryRecordForApproval
 </summary>
 
@@ -304,6 +311,13 @@ TagResource
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/agent-registry-control/command/TagResourceCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-agent-registry-control/Interface/TagResourceCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-agent-registry-control/Interface/TagResourceCommandOutput/)
+</details>
+<details>
+<summary>
+UnquarantineRegisteredWorkload
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/agent-registry-control/command/UnquarantineRegisteredWorkloadCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-agent-registry-control/Interface/UnquarantineRegisteredWorkloadCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-agent-registry-control/Interface/UnquarantineRegisteredWorkloadCommandOutput/)
 </details>
 <details>
 <summary>

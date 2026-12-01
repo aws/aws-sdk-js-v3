@@ -238,7 +238,7 @@ export interface CreateRegistryRecordCommandOutput extends CreateRegistryRecordR
  *     { // Provenance
  *       relation: "DETECTED_FROM", // required
  *       sourceId: "STRING_VALUE", // required
- *       sourceType: "AWS::BedrockAgentCore::Runtime" || "AWS::BedrockAgentCore::Gateway",
+ *       sourceType: "AWS::BedrockAgentCore::Runtime" || "AWS::BedrockAgentCore::Gateway" || "AWS::QuickSight::Agent" || "AWS::DevOpsAgent::AgentSpace" || "AWS::EKS::Deployment",
  *       sourceDetails: { // SourceDetails Union: only one key present
  *         agentcoreRuntime: { // AgentCoreRuntimeSourceDetails
  *           protocolConfiguration: { // AgentCoreRuntimeProtocolConfiguration
@@ -319,6 +319,7 @@ export interface CreateRegistryRecordCommandOutput extends CreateRegistryRecordR
  *           workloadIdentityDetails: { // WorkloadIdentityDetails
  *             workloadIdentityArn: "STRING_VALUE", // required
  *           },
+ *           workloadIdentityTemplateArn: "STRING_VALUE",
  *         },
  *         agentcoreGateway: { // AgentCoreGatewaySourceDetails
  *           protocolType: "MCP",
@@ -398,6 +399,23 @@ export interface CreateRegistryRecordCommandOutput extends CreateRegistryRecordR
  *           workloadIdentityDetails: {
  *             workloadIdentityArn: "STRING_VALUE", // required
  *           },
+ *           workloadIdentityTemplateArn: "STRING_VALUE",
+ *         },
+ *         quickAgent: { // QuickAgentSourceDetails
+ *           createdAt: new Date("TIMESTAMP"),
+ *           updatedAt: new Date("TIMESTAMP"),
+ *         },
+ *         devopsAgentAgentSpace: { // DevOpsAgentAgentSpaceSourceDetails
+ *           createdAt: new Date("TIMESTAMP"),
+ *           updatedAt: new Date("TIMESTAMP"),
+ *         },
+ *         eksDeployment: { // EksDeploymentSourceDetails
+ *           clusterArn: "STRING_VALUE", // required
+ *           namespace: "STRING_VALUE", // required
+ *           deploymentName: "STRING_VALUE", // required
+ *           serviceAccountName: "STRING_VALUE",
+ *           workloadType: "STRING_VALUE", // required
+ *           workloadIdentityTemplateArn: "STRING_VALUE",
  *         },
  *       },
  *     },

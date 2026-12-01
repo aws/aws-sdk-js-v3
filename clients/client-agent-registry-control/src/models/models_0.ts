@@ -17,7 +17,9 @@ import type {
   IdentifierType,
   InboundTokenClaimValueType,
   ProvenanceRelation,
+  QuarantineStatus,
   RecordType,
+  RecordVisibilityConfigurationChange,
   RegistryAuthorizerType,
   RegistryFilterName,
   RegistryRecordCredentialProviderType,
@@ -588,6 +590,12 @@ export interface AgentCoreGatewaySourceDetails {
    * @public
    */
   workloadIdentityDetails?: WorkloadIdentityDetails | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM workload identity template associated with the AgentCore Gateway resource. Present when the gateway has a workload identity template configured. Otherwise, this field is absent.</p>
+   * @public
+   */
+  workloadIdentityTemplateArn?: string | undefined;
 }
 
 /**
@@ -624,6 +632,12 @@ export interface AgentCoreRuntimeSourceDetails {
    * @public
    */
   workloadIdentityDetails?: WorkloadIdentityDetails | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM workload identity template associated with the AgentCore Runtime resource. Present when the runtime has a workload identity template configured. Otherwise, this field is absent.</p>
+   * @public
+   */
+  workloadIdentityTemplateArn?: string | undefined;
 }
 
 /**
@@ -631,95 +645,67 @@ export interface AgentCoreRuntimeSourceDetails {
  */
 export interface AssociatePublisherRequest {
   /**
-   * The Record being associated.
+   * <p>The Amazon Resource Name (ARN) of the registry record to associate with the publisher. The registry record must be <code>APPROVED</code>.</p>
    * @public
    */
   recordArn: string | undefined;
 
   /**
-   * The Publisher to associate the Record with.
+   * <p>The Amazon Resource Name (ARN) of the publisher to associate the registry record with. The publisher must be <code>ACTIVE</code>.</p>
    * @public
    */
   publisherArn: string | undefined;
 
   /**
-   * Optional single DNS label placed in front of the publisher domain (e.g. "agents" ->
-   * agents.acme.com). Absent means the Record sits directly on the publisher domain.
+   * <p>An optional Domain Name System (DNS) label to place in front of the publisher's domain in the public identifier. For example, <code>agents</code> with the domain <code>example.com</code> produces the authority <code>agents.example.com</code>. If you omit it, the public identifier uses the publisher's domain. The label can contain letters, digits, and hyphens, can't start or end with a hyphen, and can be up to 63 characters long.</p>
    * @public
    */
   subdomain?: string | undefined;
 
   /**
-   * Optional categorization/hierarchy applied to the public identifier.
+   * <p>An optional ordered list of categories to include in the public identifier, after the domain. You can specify up to 8 categories. Each category can be up to 64 characters long and can contain lowercase letters, digits, periods (.), underscores (_), and hyphens (-).</p>
    * @public
    */
   categories?: string[] | undefined;
 
   /**
-   * Optional client-provided idempotency token. Retries carrying the same token return the
-   * originally-created association instead of creating a duplicate.
+   * <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the service returns the original association instead of creating a new one.</p>
    * @public
    */
   clientToken?: string | undefined;
 }
 
 /**
- * The new association between the registry record and the publisher, including the record's public
- * identifier. A retry with the original clientToken returns the original association.
+ * <p>The association between the registry record and the publisher, including the record's public identifier. A retry with the original <code>clientToken</code> returns the original association.</p>
  * @public
  */
 export interface AssociatePublisherResponse {
   /**
-   * <p>Registry Record Amazon Resource Name</p>
+   * <p>The Amazon Resource Name (ARN) of the associated registry record.</p>
    * @public
    */
   recordArn: string | undefined;
 
   /**
-   * Server-generated public identifier. This is a URN, NOT an ARN: the public identifier is a
-   * public-facing, provider-neutral name (a Record may be hosted outside AWS), so it deliberately
-   * does not use the arn: scheme.
-   *
-   * Layout: `urn:air:[<subdomain>.]<domain>:<namespace>:<identity>[;<kind>]`
-   *   - authority `[<subdomain>.]<domain>` — the publisher FQDN, with the optional subdomain folded
-   *     in as a leading label (e.g. `agents.acme.com`; without a subdomain, just `acme.com`).
-   *   - `<namespace>` — the association's category values concatenated with `:` (zero-or-more
-   *     segments; absent when no categories were supplied).
-   *   - `<identity>` — the Record name: letters, digits, `.`, `_`, `/` and `-`, as Vestry allows.
-   *   - `<kind>` — the artifact kind from the Record's `recordType` (ai-catalog issue 59): `MCP` is `mcp`,
-   *     `AGENT` and `CUSTOM` are `agent`, `SKILL` is `skill`, `WEB_BOT` is `webbot`. Absent for `GATEWAY`
-   *     and when the association carried no `recordType`. The kind is part of the identifier, so
-   *     `urn:air:acme.com:x;mcp` and `urn:air:acme.com:x` are two identifiers. Belfry mints `;`; the
-   *     pattern also admits `#`, `+`, `$` and `@`, so identifiers minted with `#` before the delimiter
-   *     settled on `;` stay valid until they're re-minted.
-   * Examples: `urn:air:acme.com:finance-agent` (no subdomain/categories),
-   * `urn:air:agents.acme.com:financial:money:finance-agent`, `urn:air:acme.com:weather;mcp`.
+   * <p>The public identifier assigned to the registry record. It has the form <code>urn:air:authority:[category/...]name[:kind]</code>:</p> <ul> <li> <p> <code>authority</code> - The publisher's domain, prefixed by the subdomain if you specified one, in lowercase.</p> </li> <li> <p> <code>category</code> - The categories that you specified, in order, each followed by <code>/</code>. Absent if you specified none.</p> </li> <li> <p> <code>name</code> - The registry record's name.</p> </li> <li> <p> <code>kind</code> - A suffix derived from the record type: <code>mcp</code> for <code>MCP</code>, <code>agent</code> for <code>AGENT</code> and <code>CUSTOM</code>, <code>skill</code> for <code>SKILL</code>, and <code>webbot</code> for <code>WEB_BOT</code>. Gateway records have no suffix.</p> </li> </ul> <p>For example, <code>urn:air:example.com:finance-agent</code>, <code>urn:air:agents.example.com:financial/money/finance-agent</code>, and <code>urn:air:example.com:weather:mcp</code>.</p>
    * @public
    */
   publicIdentifier: string | undefined;
 
   /**
-   * ARN for an Identifier resource. Global (region-less) resource, so the region field is
-   * empty; the resource segment carries the identifier value, which may contain dots.
-   *
-   * Named `PublisherIdentifierArn` (RegionalCP's local name) so RegionalCP consumes it
-   * without a rename — which keeps its c2j/SDK model (generated from the un-projected
-   * source, where the top-level c2j plugin runs to preserve @idempotencyToken) showing the
-   * correct shape name. GlobalCP renames this to `identifierArn` in its own coral-export
-   * projection.
+   * <p>The Amazon Resource Name (ARN) of the publisher that the registry record is associated with.</p>
    * @public
    */
   publisher: string | undefined;
 
   /**
-   * The Record<->Publisher association's status.
+   * <p>The status of the association. A newly created association is <code>PENDING_APPROVAL</code>. A retry with the original <code>clientToken</code> returns the association's current status, which is one of the following:</p> <ul> <li> <p> <code>PENDING_APPROVAL</code> - The association is waiting for a curator to approve or reject it.</p> </li> <li> <p> <code>APPROVED</code> - A curator approved the association.</p> </li> <li> <p> <code>REJECTED</code> - A curator rejected the association.</p> </li> <li> <p> <code>SUSPENDED</code> - The association was approved but is suspended, for example because the publisher's domain could no longer be verified. <code>statusReason</code>, when present, describes why.</p> </li> </ul>
    * @public
    */
   status: AssociationStatus | undefined;
 
   /**
-   * The reason for the association's current status, such as why it is suspended. Present only
-   * when a reason is available.
+   * <p>The reason for the association's current status. Present only when a reason is available.</p>
    * @public
    */
   statusReason?: string | undefined;
@@ -748,7 +734,7 @@ export interface ValidationExceptionField {
  */
 export interface DisassociatePublisherRequest {
   /**
-   * <p>Registry Record Amazon Resource Name</p>
+   * <p>The Amazon Resource Name (ARN) of the registry record to disassociate from its publisher.</p>
    * @public
    */
   recordArn: string | undefined;
@@ -759,88 +745,55 @@ export interface DisassociatePublisherRequest {
  */
 export interface ListPublisherAssociationsRequest {
   /**
-   * ARN for an Identifier resource. Global (region-less) resource, so the region field is
-   * empty; the resource segment carries the identifier value, which may contain dots.
-   *
-   * Named `PublisherIdentifierArn` (RegionalCP's local name) so RegionalCP consumes it
-   * without a rename — which keeps its c2j/SDK model (generated from the un-projected
-   * source, where the top-level c2j plugin runs to preserve @idempotencyToken) showing the
-   * correct shape name. GlobalCP renames this to `identifierArn` in its own coral-export
-   * projection.
+   * <p>The Amazon Resource Name (ARN) of a publisher. If you specify it, only the associations for this publisher are returned.</p>
    * @public
    */
   publisherArn?: string | undefined;
 
   /**
-   * <p>Maximum number of items to be listed</p>
+   * <p>The maximum number of results to return in a single call.</p>
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>Opaque continuation token of previous paginated response</p>
+   * <p>The token for the next page of results. Use the value returned in the previous response.</p>
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * An association between a registry record and a publisher, including the record's public
- * identifier.
+ * <p>An association between a registry record and a publisher, including the public identifier assigned to the registry record.</p>
  * @public
  */
 export interface PublisherAssociation {
   /**
-   * <p>Registry Record Amazon Resource Name</p>
+   * <p>The Amazon Resource Name (ARN) of the associated registry record.</p>
    * @public
    */
   recordArn: string | undefined;
 
   /**
-   * Server-generated public identifier. This is a URN, NOT an ARN: the public identifier is a
-   * public-facing, provider-neutral name (a Record may be hosted outside AWS), so it deliberately
-   * does not use the arn: scheme.
-   *
-   * Layout: `urn:air:[<subdomain>.]<domain>:<namespace>:<identity>[;<kind>]`
-   *   - authority `[<subdomain>.]<domain>` — the publisher FQDN, with the optional subdomain folded
-   *     in as a leading label (e.g. `agents.acme.com`; without a subdomain, just `acme.com`).
-   *   - `<namespace>` — the association's category values concatenated with `:` (zero-or-more
-   *     segments; absent when no categories were supplied).
-   *   - `<identity>` — the Record name: letters, digits, `.`, `_`, `/` and `-`, as Vestry allows.
-   *   - `<kind>` — the artifact kind from the Record's `recordType` (ai-catalog issue 59): `MCP` is `mcp`,
-   *     `AGENT` and `CUSTOM` are `agent`, `SKILL` is `skill`, `WEB_BOT` is `webbot`. Absent for `GATEWAY`
-   *     and when the association carried no `recordType`. The kind is part of the identifier, so
-   *     `urn:air:acme.com:x;mcp` and `urn:air:acme.com:x` are two identifiers. Belfry mints `;`; the
-   *     pattern also admits `#`, `+`, `$` and `@`, so identifiers minted with `#` before the delimiter
-   *     settled on `;` stay valid until they're re-minted.
-   * Examples: `urn:air:acme.com:finance-agent` (no subdomain/categories),
-   * `urn:air:agents.acme.com:financial:money:finance-agent`, `urn:air:acme.com:weather;mcp`.
+   * <p>The public identifier assigned to the registry record. It has the form <code>urn:air:authority:[category/...]name[:kind]</code>:</p> <ul> <li> <p> <code>authority</code> - The publisher's domain, prefixed by the subdomain if you specified one, in lowercase.</p> </li> <li> <p> <code>category</code> - The categories that you specified, in order, each followed by <code>/</code>. Absent if you specified none.</p> </li> <li> <p> <code>name</code> - The registry record's name.</p> </li> <li> <p> <code>kind</code> - A suffix derived from the record type: <code>mcp</code> for <code>MCP</code>, <code>agent</code> for <code>AGENT</code> and <code>CUSTOM</code>, <code>skill</code> for <code>SKILL</code>, and <code>webbot</code> for <code>WEB_BOT</code>. Gateway records have no suffix.</p> </li> </ul> <p>For example, <code>urn:air:example.com:finance-agent</code>, <code>urn:air:agents.example.com:financial/money/finance-agent</code>, and <code>urn:air:example.com:weather:mcp</code>.</p>
    * @public
    */
   publicIdentifier: string | undefined;
 
   /**
-   * ARN for an Identifier resource. Global (region-less) resource, so the region field is
-   * empty; the resource segment carries the identifier value, which may contain dots.
-   *
-   * Named `PublisherIdentifierArn` (RegionalCP's local name) so RegionalCP consumes it
-   * without a rename — which keeps its c2j/SDK model (generated from the un-projected
-   * source, where the top-level c2j plugin runs to preserve @idempotencyToken) showing the
-   * correct shape name. GlobalCP renames this to `identifierArn` in its own coral-export
-   * projection.
+   * <p>The Amazon Resource Name (ARN) of the publisher that the registry record is associated with.</p>
    * @public
    */
   publisher: string | undefined;
 
   /**
-   * The Record<->Publisher association's status.
+   * <p>The status of the association is one of the following:</p> <ul> <li> <p> <code>PENDING_APPROVAL</code> - The association is waiting for a curator to approve or reject it.</p> </li> <li> <p> <code>APPROVED</code> - A curator approved the association.</p> </li> <li> <p> <code>REJECTED</code> - A curator rejected the association.</p> </li> <li> <p> <code>SUSPENDED</code> - The association was approved but is suspended, for example because the publisher's domain could no longer be verified. <code>statusReason</code>, when present, describes why.</p> </li> </ul>
    * @public
    */
   status: AssociationStatus | undefined;
 
   /**
-   * The reason for the association's current status, such as why it is suspended. Present only
-   * when a reason is available.
+   * <p>The reason for the association's current status, such as why it is suspended. Present only when a reason is available.</p>
    * @public
    */
   statusReason?: string | undefined;
@@ -851,13 +804,13 @@ export interface PublisherAssociation {
  */
 export interface ListPublisherAssociationsResponse {
   /**
-   * The publisher associations on this page of results.
+   * <p>The publisher associations on this page of results.</p>
    * @public
    */
   items: PublisherAssociation[] | undefined;
 
   /**
-   * <p>Opaque continuation token of previous paginated response</p>
+   * <p>The token to use to get the next page of results. Absent when there are no more results.</p>
    * @public
    */
   nextToken?: string | undefined;
@@ -868,19 +821,19 @@ export interface ListPublisherAssociationsResponse {
  */
 export interface UpdatePublisherAssociationApprovalStatusRequest {
   /**
-   * <p>Registry Record Amazon Resource Name</p>
+   * <p>The Amazon Resource Name (ARN) of the registry record whose publisher association you're deciding on.</p>
    * @public
    */
   recordArn: string | undefined;
 
   /**
-   * The curator's decision on a Record's Publisher association.
+   * <p>The decision on the association: <code>APPROVED</code> or <code>REJECTED</code>.</p>
    * @public
    */
   approvalStatus: AssociationApprovalStatus | undefined;
 
   /**
-   * The curator's reason for the decision; may be empty.
+   * <p>The reason for the decision. Can be an empty string, and can be up to 255 characters long.</p>
    * @public
    */
   approvalStatusReason: string | undefined;
@@ -914,9 +867,7 @@ export interface ListTagsForResourceResponse {
 }
 
 /**
- * The identifier value. Discriminated union — exactly one member is set.
- * GA supports `domain` only; other identifier types are added as new members
- * (backward-compatible) in a later task.
+ * <p>Identifies a publisher by one of the supported identifier types. A domain name is the only supported type.</p>
  * @public
  */
 export type Identifier =
@@ -928,7 +879,7 @@ export type Identifier =
  */
 export namespace Identifier {
   /**
-   * FQDN per RFC-1035/1123, case-insensitive, at least two labels.
+   * <p>The fully qualified domain name of the publisher, such as <code>example.com</code>. The name must have at least two labels and can be up to 253 characters long. Domain names aren't case sensitive.</p>
    * @public
    */
   export interface DomainMember {
@@ -959,125 +910,97 @@ export namespace Identifier {
  */
 export interface CreatePublisherRequest {
   /**
-   * The identifier value. Discriminated union — exactly one member is set.
-   * GA supports `domain` only; other identifier types are added as new members
-   * (backward-compatible) in a later task.
+   * <p>The domain that the publisher represents.</p>
    * @public
    */
   value: Identifier | undefined;
 
   /**
-   * The tags to attach to the publisher. Each tag is a key-value pair. You can attach up to
-   * 50 tags.
+   * <p>The tags to attach to the publisher. Each tag is a key-value pair. You can attach up to 50 tags.</p>
    * @public
    */
   tags?: Record<string, string> | undefined;
 
   /**
-   * Optional client-provided idempotency token. Retries of the same Create request carrying the
-   * same token return the originally-created resource instead of creating a duplicate. Forwarded
-   * to BelfryGlobalCP. Optional and backward-compatible.
+   * <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the service returns the existing publisher instead of creating a new one.</p>
    * @public
    */
   clientToken?: string | undefined;
 }
 
 /**
- * Server-generated DNS-01 challenge the caller must publish to prove ownership.
+ * <p>The Domain Name System (DNS) TXT record that you create to prove that you control a publisher's domain.</p>
  * @public
  */
 export interface DomainChallenge {
   /**
-   * The name of the DNS TXT record to create, such as `_acme-challenge.example.com`.
+   * <p>The name of the DNS TXT record to create, such as <code>_acme-challenge.example.com</code>.</p>
    * @public
    */
   recordName: string | undefined;
 
   /**
-   * The value to publish in the DNS TXT record. A new value is issued each time verification
-   * restarts, and earlier values no longer verify the domain.
+   * <p>The value to publish in the DNS TXT record. A new value is issued each time verification restarts, and earlier values no longer verify the domain.</p>
    * @public
    */
   recordValue: string | undefined;
 }
 
 /**
- * The new publisher, in ACTION_REQUIRED, with the domainChallenge to publish as a DNS TXT record.
- * A retry with the original clientToken returns the existing publisher.
+ * <p>The new publisher, in <code>ACTION_REQUIRED</code>, with the <code>domainChallenge</code> to publish as a DNS TXT record. A retry with the original <code>clientToken</code> returns the existing publisher.</p>
  * @public
  */
 export interface CreatePublisherResponse {
   /**
-   * The identifier value. Discriminated union — exactly one member is set.
-   * GA supports `domain` only; other identifier types are added as new members
-   * (backward-compatible) in a later task.
+   * <p>The domain that the publisher represents.</p>
    * @public
    */
   value: Identifier | undefined;
 
   /**
-   * The identifier type. `DOMAIN` is the only supported value.
+   * <p>The type of the publisher's identifier. <code>DOMAIN</code> is the only supported value.</p>
    * @public
    */
   identifierType?: IdentifierType | undefined;
 
   /**
-   * The domain verification status of the publisher:
-   *
-   * - `ACTION_REQUIRED`: The registry is waiting to find the DNS TXT record described by
-   *   `domainChallenge`.
-   * - `ACTIVE`: The domain is verified. You can associate registry records with the publisher.
-   * - `SUSPENDED`: The domain was verified, but a later check found the TXT record missing or
-   *   changed. The publisher returns to `ACTIVE` when the record is found again, and becomes
-   *   `FAILED` if the record stays missing.
-   * - `FAILED`: Verification didn't succeed, for example because the TXT record wasn't found
-   *   in time or another account verified the domain first. Call `ValidatePublisher` to try
-   *   again.
-   * - `DELETING`: A delete is in progress.
+   * <p>The domain verification status of the publisher. A newly created publisher is <code>ACTION_REQUIRED</code>. A retry with the original <code>clientToken</code> returns the publisher's current status.</p>
    * @public
    */
   status: VerificationStatus | undefined;
 
   /**
-   * The reason for the publisher's current status, such as why verification failed. Present
-   * only when a reason is available.
+   * <p>The reason for the publisher's current status. Present only when a reason is available.</p>
    * @public
    */
   statusReason?: string | undefined;
 
   /**
-   * Server-generated DNS-01 challenge the caller must publish to prove ownership.
+   * <p>The Domain Name System (DNS) TXT record to create to prove that you control the publisher's domain. While the publisher is <code>ACTION_REQUIRED</code>, create a TXT record with this <code>recordName</code> and <code>recordValue</code>. After the registry finds the record, the publisher becomes <code>ACTIVE</code>. You can then associate registry records with it by calling <code>AssociatePublisher</code>.</p>
    * @public
    */
   domainChallenge?: DomainChallenge | undefined;
 
   /**
-   * The tags attached to the publisher.
+   * <p>The tags attached to the publisher.</p>
    * @public
    */
   tags?: Record<string, string> | undefined;
 
   /**
-   * The date and time that the publisher was created.
+   * <p>The date and time that the publisher was created.</p>
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * The date and time that the publisher was last updated.
+   * <p>The date and time that the publisher was last updated.</p>
    * @public
    */
   updatedAt: Date | undefined;
 
   /**
-   * ARN for an Identifier resource. Global (region-less) resource, so the region field is
-   * empty; the resource segment carries the identifier value, which may contain dots.
-   *
-   * Named `PublisherIdentifierArn` (RegionalCP's local name) so RegionalCP consumes it
-   * without a rename — which keeps its c2j/SDK model (generated from the un-projected
-   * source, where the top-level c2j plugin runs to preserve @idempotencyToken) showing the
-   * correct shape name. GlobalCP renames this to `identifierArn` in its own coral-export
-   * projection.
+   * <p>The Amazon Resource Name (ARN) of the publisher.</p>
    * @public
    */
   publisherArn: string | undefined;
@@ -1088,14 +1011,7 @@ export interface CreatePublisherResponse {
  */
 export interface DeletePublisherRequest {
   /**
-   * ARN for an Identifier resource. Global (region-less) resource, so the region field is
-   * empty; the resource segment carries the identifier value, which may contain dots.
-   *
-   * Named `PublisherIdentifierArn` (RegionalCP's local name) so RegionalCP consumes it
-   * without a rename — which keeps its c2j/SDK model (generated from the un-projected
-   * source, where the top-level c2j plugin runs to preserve @idempotencyToken) showing the
-   * correct shape name. GlobalCP renames this to `identifierArn` in its own coral-export
-   * projection.
+   * <p>The Amazon Resource Name (ARN) of the publisher to delete.</p>
    * @public
    */
   publisherArn: string | undefined;
@@ -1106,95 +1022,67 @@ export interface DeletePublisherRequest {
  */
 export interface GetPublisherRequest {
   /**
-   * ARN for an Identifier resource. Global (region-less) resource, so the region field is
-   * empty; the resource segment carries the identifier value, which may contain dots.
-   *
-   * Named `PublisherIdentifierArn` (RegionalCP's local name) so RegionalCP consumes it
-   * without a rename — which keeps its c2j/SDK model (generated from the un-projected
-   * source, where the top-level c2j plugin runs to preserve @idempotencyToken) showing the
-   * correct shape name. GlobalCP renames this to `identifierArn` in its own coral-export
-   * projection.
+   * <p>The Amazon Resource Name (ARN) of the publisher to get.</p>
    * @public
    */
   publisherArn: string | undefined;
 }
 
 /**
- * A publisher, including its verification status and the DNS challenge for its domain.
+ * <p>A publisher, including its verification status and the DNS challenge for its domain.</p>
  * @public
  */
 export interface Publisher {
   /**
-   * The identifier value. Discriminated union — exactly one member is set.
-   * GA supports `domain` only; other identifier types are added as new members
-   * (backward-compatible) in a later task.
+   * <p>The domain that the publisher represents.</p>
    * @public
    */
   value: Identifier | undefined;
 
   /**
-   * The identifier type. `DOMAIN` is the only supported value.
+   * <p>The type of the publisher's identifier. <code>DOMAIN</code> is the only supported value.</p>
    * @public
    */
   identifierType?: IdentifierType | undefined;
 
   /**
-   * The domain verification status of the publisher:
-   *
-   * - `ACTION_REQUIRED`: The registry is waiting to find the DNS TXT record described by
-   *   `domainChallenge`.
-   * - `ACTIVE`: The domain is verified. You can associate registry records with the publisher.
-   * - `SUSPENDED`: The domain was verified, but a later check found the TXT record missing or
-   *   changed. The publisher returns to `ACTIVE` when the record is found again, and becomes
-   *   `FAILED` if the record stays missing.
-   * - `FAILED`: Verification didn't succeed, for example because the TXT record wasn't found
-   *   in time or another account verified the domain first. Call `ValidatePublisher` to try
-   *   again.
-   * - `DELETING`: A delete is in progress.
+   * <p>The domain verification status of the publisher:</p> <ul> <li> <p> <code>ACTION_REQUIRED</code> - The registry is waiting to find the DNS TXT record described by <code>domainChallenge</code>.</p> </li> <li> <p> <code>ACTIVE</code> - The domain is verified. You can associate registry records with the publisher.</p> </li> <li> <p> <code>SUSPENDED</code> - The domain was verified, but a later check found the TXT record missing or changed. The publisher returns to <code>ACTIVE</code> when the record is found again, and becomes <code>FAILED</code> if the record stays missing. If you can't restore the record, call <code>ValidatePublisher</code> to restart verification with a new challenge.</p> </li> <li> <p> <code>FAILED</code> - Verification didn't succeed, for example because the TXT record wasn't found in time or another account verified the domain first. Call <code>ValidatePublisher</code> to try again.</p> </li> <li> <p> <code>DELETING</code> - A delete is in progress. You can't associate registry records with the publisher.</p> </li> </ul>
    * @public
    */
   status: VerificationStatus | undefined;
 
   /**
-   * The reason for the publisher's current status, such as why verification failed. Present
-   * only when a reason is available.
+   * <p>The reason for the publisher's current status, such as why verification failed. Present only when a reason is available.</p>
    * @public
    */
   statusReason?: string | undefined;
 
   /**
-   * Server-generated DNS-01 challenge the caller must publish to prove ownership.
+   * <p>The DNS TXT record to create to verify that you control the publisher's domain.</p>
    * @public
    */
   domainChallenge?: DomainChallenge | undefined;
 
   /**
-   * The tags attached to the publisher.
+   * <p>The tags attached to the publisher.</p>
    * @public
    */
   tags?: Record<string, string> | undefined;
 
   /**
-   * The date and time that the publisher was created.
+   * <p>The date and time that the publisher was created.</p>
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * The date and time that the publisher was last updated.
+   * <p>The date and time that the publisher was last updated.</p>
    * @public
    */
   updatedAt: Date | undefined;
 
   /**
-   * ARN for an Identifier resource. Global (region-less) resource, so the region field is
-   * empty; the resource segment carries the identifier value, which may contain dots.
-   *
-   * Named `PublisherIdentifierArn` (RegionalCP's local name) so RegionalCP consumes it
-   * without a rename — which keeps its c2j/SDK model (generated from the un-projected
-   * source, where the top-level c2j plugin runs to preserve @idempotencyToken) showing the
-   * correct shape name. GlobalCP renames this to `identifierArn` in its own coral-export
-   * projection.
+   * <p>The Amazon Resource Name (ARN) of the publisher.</p>
    * @public
    */
   publisherArn: string | undefined;
@@ -1205,73 +1093,61 @@ export interface Publisher {
  */
 export interface ListPublishersRequest {
   /**
-   * <p>Maximum number of items to be listed</p>
+   * <p>The maximum number of results to return in a single call.</p>
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>Opaque continuation token of previous paginated response</p>
+   * <p>The token for the next page of results. Use the value returned in the previous response.</p>
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * Lightweight projection for list results.
+ * <p>Summary information about a publisher.</p>
  * @public
  */
 export interface PublisherSummary {
   /**
-   * The identifier value. Discriminated union — exactly one member is set.
-   * GA supports `domain` only; other identifier types are added as new members
-   * (backward-compatible) in a later task.
+   * <p>The domain that the publisher represents.</p>
    * @public
    */
   value: Identifier | undefined;
 
   /**
-   * The identifier type. `DOMAIN` is the only supported value.
+   * <p>The type of the publisher's identifier. <code>DOMAIN</code> is the only supported value.</p>
    * @public
    */
   identifierType?: IdentifierType | undefined;
 
   /**
-   * The domain verification status of the publisher: `ACTION_REQUIRED`, `ACTIVE`, `SUSPENDED`,
-   * `FAILED`, or `DELETING`. Only an `ACTIVE` publisher accepts new registry record associations.
+   * <p>The domain verification status of the publisher. Only an <code>ACTIVE</code> publisher accepts new registry record associations. The status is one of the following:</p> <ul> <li> <p> <code>ACTION_REQUIRED</code> - The registry is waiting to find the Domain Name System (DNS) TXT record described by the publisher's <code>domainChallenge</code>, which <code>GetPublisher</code> returns.</p> </li> <li> <p> <code>ACTIVE</code> - The domain is verified. You can associate registry records with the publisher.</p> </li> <li> <p> <code>SUSPENDED</code> - The domain was verified, but a later check found the TXT record missing or changed. The publisher returns to <code>ACTIVE</code> when the record is found again, and becomes <code>FAILED</code> if the record stays missing. If you can't restore the record, call <code>ValidatePublisher</code> to restart verification with a new challenge.</p> </li> <li> <p> <code>FAILED</code> - Verification didn't succeed, for example because the TXT record wasn't found in time or another account verified the domain first. Call <code>ValidatePublisher</code> to try again.</p> </li> <li> <p> <code>DELETING</code> - A delete is in progress. You can't associate registry records with the publisher.</p> </li> </ul>
    * @public
    */
   status: VerificationStatus | undefined;
 
   /**
-   * The date and time that the publisher was created.
+   * <p>The date and time that the publisher was created.</p>
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * ARN for an Identifier resource. Global (region-less) resource, so the region field is
-   * empty; the resource segment carries the identifier value, which may contain dots.
-   *
-   * Named `PublisherIdentifierArn` (RegionalCP's local name) so RegionalCP consumes it
-   * without a rename — which keeps its c2j/SDK model (generated from the un-projected
-   * source, where the top-level c2j plugin runs to preserve @idempotencyToken) showing the
-   * correct shape name. GlobalCP renames this to `identifierArn` in its own coral-export
-   * projection.
+   * <p>The Amazon Resource Name (ARN) of the publisher.</p>
    * @public
    */
   publisherArn: string | undefined;
 
   /**
-   * The number of registry records associated with the publisher, in any association status.
-   * Omitted when the count isn't available.
+   * <p>The number of registry records associated with the publisher, in any association status. Absent when the count isn't available.</p>
    * @public
    */
   associationCount?: number | undefined;
 
   /**
-   * The number of the publisher's associations that are in PENDING_APPROVAL. Omitted when the
-   * count isn't available.
+   * <p>The number of the publisher's associations that are <code>PENDING_APPROVAL</code>. Absent when the count isn't available.</p>
    * @public
    */
   pendingAssociationApprovalCount?: number | undefined;
@@ -1282,13 +1158,13 @@ export interface PublisherSummary {
  */
 export interface ListPublishersResponse {
   /**
-   * Summaries of the publishers on this page of results.
+   * <p>Summaries of the publishers on this page of results.</p>
    * @public
    */
   items: PublisherSummary[] | undefined;
 
   /**
-   * <p>Opaque continuation token of previous paginated response</p>
+   * <p>The token to use to get the next page of results. Absent when there are no more results.</p>
    * @public
    */
   nextToken?: string | undefined;
@@ -1299,95 +1175,67 @@ export interface ListPublishersResponse {
  */
 export interface ValidatePublisherRequest {
   /**
-   * ARN for an Identifier resource. Global (region-less) resource, so the region field is
-   * empty; the resource segment carries the identifier value, which may contain dots.
-   *
-   * Named `PublisherIdentifierArn` (RegionalCP's local name) so RegionalCP consumes it
-   * without a rename — which keeps its c2j/SDK model (generated from the un-projected
-   * source, where the top-level c2j plugin runs to preserve @idempotencyToken) showing the
-   * correct shape name. GlobalCP renames this to `identifierArn` in its own coral-export
-   * projection.
+   * <p>The Amazon Resource Name (ARN) of the publisher to verify again.</p>
    * @public
    */
   publisherArn: string | undefined;
 }
 
 /**
- * The publisher after verification restarts, in ACTION_REQUIRED with a new domainChallenge.
+ * <p>The publisher after verification restarts, in <code>ACTION_REQUIRED</code> with a new <code>domainChallenge</code>.</p>
  * @public
  */
 export interface ValidatePublisherResponse {
   /**
-   * The identifier value. Discriminated union — exactly one member is set.
-   * GA supports `domain` only; other identifier types are added as new members
-   * (backward-compatible) in a later task.
+   * <p>The domain that the publisher represents.</p>
    * @public
    */
   value: Identifier | undefined;
 
   /**
-   * The identifier type. `DOMAIN` is the only supported value.
+   * <p>The type of the publisher's identifier. <code>DOMAIN</code> is the only supported value.</p>
    * @public
    */
   identifierType?: IdentifierType | undefined;
 
   /**
-   * The domain verification status of the publisher:
-   *
-   * - `ACTION_REQUIRED`: The registry is waiting to find the DNS TXT record described by
-   *   `domainChallenge`.
-   * - `ACTIVE`: The domain is verified. You can associate registry records with the publisher.
-   * - `SUSPENDED`: The domain was verified, but a later check found the TXT record missing or
-   *   changed. The publisher returns to `ACTIVE` when the record is found again, and becomes
-   *   `FAILED` if the record stays missing.
-   * - `FAILED`: Verification didn't succeed, for example because the TXT record wasn't found
-   *   in time or another account verified the domain first. Call `ValidatePublisher` to try
-   *   again.
-   * - `DELETING`: A delete is in progress.
+   * <p>The domain verification status of the publisher. After verification restarts, the status is <code>ACTION_REQUIRED</code>.</p>
    * @public
    */
   status: VerificationStatus | undefined;
 
   /**
-   * The reason for the publisher's current status, such as why verification failed. Present
-   * only when a reason is available.
+   * <p>The reason for the publisher's current status. Present only when a reason is available.</p>
    * @public
    */
   statusReason?: string | undefined;
 
   /**
-   * Server-generated DNS-01 challenge the caller must publish to prove ownership.
+   * <p>The new DNS TXT record to create to verify that you control the publisher's domain.</p>
    * @public
    */
   domainChallenge?: DomainChallenge | undefined;
 
   /**
-   * The tags attached to the publisher.
+   * <p>The tags attached to the publisher.</p>
    * @public
    */
   tags?: Record<string, string> | undefined;
 
   /**
-   * The date and time that the publisher was created.
+   * <p>The date and time that the publisher was created.</p>
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * The date and time that the publisher was last updated.
+   * <p>The date and time that the publisher was last updated.</p>
    * @public
    */
   updatedAt: Date | undefined;
 
   /**
-   * ARN for an Identifier resource. Global (region-less) resource, so the region field is
-   * empty; the resource segment carries the identifier value, which may contain dots.
-   *
-   * Named `PublisherIdentifierArn` (RegionalCP's local name) so RegionalCP consumes it
-   * without a rename — which keeps its c2j/SDK model (generated from the un-projected
-   * source, where the top-level c2j plugin runs to preserve @idempotencyToken) showing the
-   * correct shape name. GlobalCP renames this to `identifierArn` in its own coral-export
-   * projection.
+   * <p>The Amazon Resource Name (ARN) of the publisher.</p>
    * @public
    */
   publisherArn: string | undefined;
@@ -1739,12 +1587,93 @@ export interface Descriptors {
 }
 
 /**
+ * <p>The source details for a registry record that was auto-detected from an Amazon Web Services DevOps Agent agent space.</p>
+ * @public
+ */
+export interface DevOpsAgentAgentSpaceSourceDetails {
+  /**
+   * <p>The timestamp when you created the agent space in Amazon Web Services DevOps Agent. This differs from the creation time of the registry record.</p>
+   * @public
+   */
+  createdAt?: Date | undefined;
+
+  /**
+   * <p>The timestamp when you last updated the agent space in Amazon Web Services DevOps Agent. This differs from the last update time of the registry record.</p>
+   * @public
+   */
+  updatedAt?: Date | undefined;
+}
+
+/**
+ * <p>The source details for a registry record that was auto-detected from an Amazon Elastic Kubernetes Service (Amazon EKS) Deployment.</p>
+ * @public
+ */
+export interface EksDeploymentSourceDetails {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Amazon Elastic Kubernetes Service (Amazon EKS) cluster that runs the Deployment.</p>
+   * @public
+   */
+  clusterArn: string | undefined;
+
+  /**
+   * <p>The Kubernetes namespace of the Deployment.</p>
+   * @public
+   */
+  namespace: string | undefined;
+
+  /**
+   * <p>The name of the Kubernetes Deployment.</p>
+   * @public
+   */
+  deploymentName: string | undefined;
+
+  /**
+   * <p>The Kubernetes service account that the Deployment's pods run as. Absent when the pod template does not set one, in which case the pods run as the namespace's default service account.</p>
+   * @public
+   */
+  serviceAccountName?: string | undefined;
+
+  /**
+   * <p>The value of the <code>agent-registry.amazonaws.com/workload-type</code> label on the Deployment. The registry record type is derived from this value.</p>
+   * @public
+   */
+  workloadType: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM workload identity template of the Amazon EKS Pod Identity association for the Deployment's service account. Absent when the service account has no association, the association has no template, or its workload identity is disabled.</p>
+   * @public
+   */
+  workloadIdentityTemplateArn?: string | undefined;
+}
+
+/**
+ * <p>The source details for a registry record that was auto-detected from an Amazon Quick agent.</p>
+ * @public
+ */
+export interface QuickAgentSourceDetails {
+  /**
+   * <p>The timestamp when you created the agent in Amazon Quick. This differs from the creation time of the registry record.</p>
+   * @public
+   */
+  createdAt?: Date | undefined;
+
+  /**
+   * <p>The timestamp when you last updated the agent in Amazon Quick. This differs from the last update time of the registry record.</p>
+   * @public
+   */
+  updatedAt?: Date | undefined;
+}
+
+/**
  * <p>The details about the upstream source from which a registry record was detected. Exactly one member is populated, corresponding to the source type.</p>
  * @public
  */
 export type SourceDetails =
   | SourceDetails.AgentcoreGatewayMember
   | SourceDetails.AgentcoreRuntimeMember
+  | SourceDetails.DevopsAgentAgentSpaceMember
+  | SourceDetails.EksDeploymentMember
+  | SourceDetails.QuickAgentMember
   | SourceDetails.$UnknownMember;
 
 /**
@@ -1758,6 +1687,9 @@ export namespace SourceDetails {
   export interface AgentcoreRuntimeMember {
     agentcoreRuntime: AgentCoreRuntimeSourceDetails;
     agentcoreGateway?: never;
+    quickAgent?: never;
+    devopsAgentAgentSpace?: never;
+    eksDeployment?: never;
     $unknown?: never;
   }
 
@@ -1768,6 +1700,48 @@ export namespace SourceDetails {
   export interface AgentcoreGatewayMember {
     agentcoreRuntime?: never;
     agentcoreGateway: AgentCoreGatewaySourceDetails;
+    quickAgent?: never;
+    devopsAgentAgentSpace?: never;
+    eksDeployment?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The source details for a registry record that was auto-detected from an Amazon Quick agent. Populated when the source type is <code>AWS::QuickSight::Agent</code>.</p>
+   * @public
+   */
+  export interface QuickAgentMember {
+    agentcoreRuntime?: never;
+    agentcoreGateway?: never;
+    quickAgent: QuickAgentSourceDetails;
+    devopsAgentAgentSpace?: never;
+    eksDeployment?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The source details for a registry record that was auto-detected from an Amazon Web Services DevOps Agent agent space. Populated when the source type is <code>AWS::DevOpsAgent::AgentSpace</code>.</p>
+   * @public
+   */
+  export interface DevopsAgentAgentSpaceMember {
+    agentcoreRuntime?: never;
+    agentcoreGateway?: never;
+    quickAgent?: never;
+    devopsAgentAgentSpace: DevOpsAgentAgentSpaceSourceDetails;
+    eksDeployment?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The source details for a registry record that was auto-detected from an Amazon Elastic Kubernetes Service (Amazon EKS) Deployment. Populated when the source type is <code>AWS::EKS::Deployment</code>.</p>
+   * @public
+   */
+  export interface EksDeploymentMember {
+    agentcoreRuntime?: never;
+    agentcoreGateway?: never;
+    quickAgent?: never;
+    devopsAgentAgentSpace?: never;
+    eksDeployment: EksDeploymentSourceDetails;
     $unknown?: never;
   }
 
@@ -1777,6 +1751,9 @@ export namespace SourceDetails {
   export interface $UnknownMember {
     agentcoreRuntime?: never;
     agentcoreGateway?: never;
+    quickAgent?: never;
+    devopsAgentAgentSpace?: never;
+    eksDeployment?: never;
     $unknown: [string, any];
   }
 
@@ -1787,6 +1764,9 @@ export namespace SourceDetails {
   export interface Visitor<T> {
     agentcoreRuntime: (value: AgentCoreRuntimeSourceDetails) => T;
     agentcoreGateway: (value: AgentCoreGatewaySourceDetails) => T;
+    quickAgent: (value: QuickAgentSourceDetails) => T;
+    devopsAgentAgentSpace: (value: DevOpsAgentAgentSpaceSourceDetails) => T;
+    eksDeployment: (value: EksDeploymentSourceDetails) => T;
     _: (name: string, value: any) => T;
   }
 }
@@ -1859,7 +1839,7 @@ export interface CreateRegistryRecordRequest {
    * <p>The typed descriptor content for the registry record</p>
    * @public
    */
-  descriptors: Descriptors | undefined;
+  descriptors?: Descriptors | undefined;
 
   /**
    * <p>The skill package to store with the record, for a record of type <code>SKILL</code> with an <code>agentSkillsDefinition</code> descriptor. The registry validates the package after the operation returns and sets <code>skillMd.data</code> from the package's SKILL.md. A request that uploads a package can't also set a skill source or send new <code>skillMd.data</code>.</p>
@@ -2047,6 +2027,36 @@ export interface RegistryRecordArtifactDownload {
    * @public
    */
   downloadUrl?: string | undefined;
+}
+
+/**
+ * <p>The association between a registry record and a publisher.</p>
+ * @public
+ */
+export interface RegistryRecordPublisherAssociation {
+  /**
+   * <p>The public identifier assigned to the registry record. It has the form <code>urn:air:authority:[category/...]name[:kind]</code>:</p> <ul> <li> <p> <code>authority</code> - The publisher's domain, prefixed by the subdomain if you specified one, in lowercase.</p> </li> <li> <p> <code>category</code> - The categories that you specified, in order, each followed by <code>/</code>. Absent if you specified none.</p> </li> <li> <p> <code>name</code> - The registry record's name.</p> </li> <li> <p> <code>kind</code> - A suffix derived from the record type: <code>mcp</code> for <code>MCP</code>, <code>agent</code> for <code>AGENT</code> and <code>CUSTOM</code>, <code>skill</code> for <code>SKILL</code>, and <code>webbot</code> for <code>WEB_BOT</code>. Gateway records have no suffix.</p> </li> </ul> <p>For example, <code>urn:air:example.com:finance-agent</code>, <code>urn:air:agents.example.com:financial/money/finance-agent</code>, and <code>urn:air:example.com:weather:mcp</code>.</p>
+   * @public
+   */
+  publicIdentifier: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the publisher that the registry record is associated with.</p>
+   * @public
+   */
+  publisherArn: string | undefined;
+
+  /**
+   * <p>The status of the association.</p>
+   * @public
+   */
+  status: AssociationStatus | undefined;
+
+  /**
+   * <p>The reason for the association's current status, such as why it is suspended. Present only when a reason is available.</p>
+   * @public
+   */
+  statusReason?: string | undefined;
 }
 
 /**
@@ -2270,6 +2280,36 @@ export interface GetRegistryRecordResponse {
   customMetadataSchemaComplianceStatus?: CustomMetadataSchemaComplianceStatus | undefined;
 
   /**
+   * <p>The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.</p>
+   * @public
+   */
+  quarantineStatus?: QuarantineStatus | undefined;
+
+  /**
+   * <p>The Amazon Web Services account ID that quarantined the workload.</p>
+   * @public
+   */
+  quarantinedBy?: string | undefined;
+
+  /**
+   * <p>The timestamp when the workload was quarantined.</p>
+   * @public
+   */
+  quarantinedAt?: Date | undefined;
+
+  /**
+   * <p>The reason that the account in <code>quarantinedBy</code> gave for the quarantine.</p>
+   * @public
+   */
+  quarantineReason?: string | undefined;
+
+  /**
+   * <p>The association between the registry record and a publisher. Present only when the registry record is associated with a publisher.</p>
+   * @public
+   */
+  publisherAssociation?: RegistryRecordPublisherAssociation | undefined;
+
+  /**
    * <p>The skill package of the record's latest revision, including a revision in <code>DRAFT</code> or <code>PENDING_APPROVAL</code> status, as a download URL and a SHA-256 checksum. While an update of the record is in progress or after it fails, this is the last package that passed validation, unless the update switches between an uploaded package and a synchronized one: then it is absent until the update succeeds. Absent while the record is being created or after its creation fails, and when the record has no package, for example when its content is inline or it synchronizes only SKILL.md.</p>
    * @public
    */
@@ -2443,10 +2483,22 @@ export interface RegistryRecordSummary {
   provenanceSummaryList?: ProvenanceSummary[] | undefined;
 
   /**
+   * <p>The association between the registry record and a publisher. Present only when the registry record is associated with a publisher.</p>
+   * @public
+   */
+  publisherAssociation?: RegistryRecordPublisherAssociation | undefined;
+
+  /**
    * <p>Indicates whether this record's custom metadata conforms to the registry's current schema.</p>
    * @public
    */
   customMetadataSchemaComplianceStatus?: CustomMetadataSchemaComplianceStatus | undefined;
+
+  /**
+   * <p>The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.</p>
+   * @public
+   */
+  quarantineStatus?: QuarantineStatus | undefined;
 }
 
 /**
@@ -2465,6 +2517,70 @@ export interface ListRegistryRecordsResponse {
    * @public
    */
   nextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface QuarantineRegisteredWorkloadRequest {
+  /**
+   * <p>The identifier of the registry. You can specify:</p> <ul> <li> <p>The registry ARN.</p> </li> <li> <p>The registry ID.</p> </li> </ul>
+   * @public
+   */
+  registryId: string | undefined;
+
+  /**
+   * <p>The identifier of the registry record. You can specify:</p> <ul> <li> <p>The registry record ARN.</p> </li> <li> <p>The registry record ID.</p> </li> </ul>
+   * @public
+   */
+  recordId: string | undefined;
+
+  /**
+   * <p>The reason for quarantining the workload.</p>
+   * @public
+   */
+  reason: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface QuarantineRegisteredWorkloadResponse {
+  /**
+   * <p>The ARN of the registry.</p>
+   * @public
+   */
+  registryArn: string | undefined;
+
+  /**
+   * <p>The ARN of the registry record.</p>
+   * @public
+   */
+  recordArn: string | undefined;
+
+  /**
+   * <p>The ID of the registry record.</p>
+   * @public
+   */
+  recordId: string | undefined;
+
+  /**
+   * <p>The quarantine status of the record. Because the operation is asynchronous, this is <code>QUARANTINING</code>.</p>
+   * @public
+   */
+  quarantineStatus: QuarantineStatus | undefined;
+
+  /**
+   * <p>The reason you provided for the quarantine.</p>
+   * @public
+   */
+  reason: string | undefined;
+
+  /**
+   * <p>The timestamp when you requested the quarantine.</p>
+   * @public
+   */
+  quarantineRequestedAt: Date | undefined;
 }
 
 /**
@@ -2518,6 +2634,52 @@ export interface SubmitRegistryRecordForApprovalResponse {
    * @public
    */
   updatedAt: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UnquarantineRegisteredWorkloadRequest {
+  /**
+   * <p>The identifier of the registry. You can specify:</p> <ul> <li> <p>The registry ARN.</p> </li> <li> <p>The registry ID.</p> </li> </ul>
+   * @public
+   */
+  registryId: string | undefined;
+
+  /**
+   * <p>The identifier of the registry record. You can specify:</p> <ul> <li> <p>The registry record ARN.</p> </li> <li> <p>The registry record ID.</p> </li> </ul>
+   * @public
+   */
+  recordId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UnquarantineRegisteredWorkloadResponse {
+  /**
+   * <p>The ARN of the registry.</p>
+   * @public
+   */
+  registryArn: string | undefined;
+
+  /**
+   * <p>The ARN of the registry record.</p>
+   * @public
+   */
+  recordArn: string | undefined;
+
+  /**
+   * <p>The ID of the registry record.</p>
+   * @public
+   */
+  recordId: string | undefined;
+
+  /**
+   * <p>The quarantine status of the record. Because the operation is asynchronous, this is <code>UNQUARANTINING</code>.</p>
+   * @public
+   */
+  quarantineStatus: QuarantineStatus | undefined;
 }
 
 /**
@@ -3293,6 +3455,30 @@ export interface UpdateRegistryRecordResponse {
   customMetadataSchemaComplianceStatus?: CustomMetadataSchemaComplianceStatus | undefined;
 
   /**
+   * <p>The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.</p>
+   * @public
+   */
+  quarantineStatus?: QuarantineStatus | undefined;
+
+  /**
+   * <p>The Amazon Web Services account ID that quarantined the workload.</p>
+   * @public
+   */
+  quarantinedBy?: string | undefined;
+
+  /**
+   * <p>The timestamp when the workload was quarantined.</p>
+   * @public
+   */
+  quarantinedAt?: Date | undefined;
+
+  /**
+   * <p>The reason that the account in <code>quarantinedBy</code> gave for the quarantine.</p>
+   * @public
+   */
+  quarantineReason?: string | undefined;
+
+  /**
    * <p>The authorization that a GitHub user must complete before the record's synchronization starts. Present only in this response, and only while the status is <code>UPDATE_PENDING_AUTH</code>. If the status is <code>UPDATE_PENDING_AUTH</code> but this member is absent, call <code>UpdateRegistryRecord</code> again with <code>triggerSynchronization</code> to get a new authorization link.</p>
    * @public
    */
@@ -3388,7 +3574,7 @@ export interface ApprovalConfiguration {
  */
 export interface AutoDetectionConfiguration {
   /**
-   * <p>The source from which resources are detected. For example, <code>ORGANIZATION</code> sources resources from all member accounts of an Amazon Web Services organization.</p>
+   * <p>The registry detects resources from this source. Valid values are:</p> <ul> <li> <p> <code>ORGANIZATION</code> – Sources resources from the management account and all member accounts of an Amazon Web Services organization.</p> </li> <li> <p> <code>ACCOUNT</code> – Sources resources from only the Amazon Web Services account that owns the registry, and doesn't require an organization.</p> </li> </ul>
    * @public
    */
   scope: AutoDetectionScope | undefined;
@@ -3524,6 +3710,12 @@ export interface CreateRegistryRequest {
    * @public
    */
   autoDetectionConfiguration?: AutoDetectionConfiguration | undefined;
+
+  /**
+   * <p>The registry's record visibility configuration, as a stringified JSON object. It controls which records each caller can discover. To use this field, you must also have the <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on <code>registry/*</code>.</p>
+   * @public
+   */
+  recordVisibilityConfiguration?: string | undefined;
 }
 
 /**
@@ -3599,6 +3791,60 @@ export interface AutoDetection {
 }
 
 /**
+ * <p>The record visibility configuration in force for a registry.</p>
+ * @public
+ */
+export interface CurrentRecordVisibilityConfiguration {
+  /**
+   * <p>The configuration document, as a stringified JSON object.</p>
+   * @public
+   */
+  document: string | undefined;
+
+  /**
+   * <p>The revision of the configuration. Pass it as <code>revision</code> in a <code>put</code> or <code>delete</code> to apply the change only if the configuration hasn't changed since you read it.</p>
+   * @public
+   */
+  revision: string | undefined;
+}
+
+/**
+ * <p>A record visibility configuration change that hasn't taken effect yet.</p>
+ * @public
+ */
+export interface PendingRecordVisibilityConfiguration {
+  /**
+   * <p>The type of change.</p>
+   * @public
+   */
+  change: RecordVisibilityConfigurationChange | undefined;
+
+  /**
+   * <p>The configuration document to apply, as a stringified JSON object. Present only for a <code>PUT</code> change.</p>
+   * @public
+   */
+  document?: string | undefined;
+}
+
+/**
+ * <p>A registry's record visibility configuration: the configuration in force and any change that hasn't taken effect yet.</p>
+ * @public
+ */
+export interface RecordVisibilityConfigurationState {
+  /**
+   * <p>The configuration in force. Absent when the registry has no configuration.</p>
+   * @public
+   */
+  current?: CurrentRecordVisibilityConfiguration | undefined;
+
+  /**
+   * <p>The change that hasn't taken effect yet. While the registry is <code>UPDATE_FAILED</code> with this change pending, an <code>UpdateRegistry</code> request without <code>recordVisibilityConfiguration</code> fails with a <code>ConflictException</code>.</p>
+   * @public
+   */
+  pending?: PendingRecordVisibilityConfiguration | undefined;
+}
+
+/**
  * <p>Response structure for getting a registry</p>
  * @public
  */
@@ -3668,6 +3914,12 @@ export interface GetRegistryResponse {
    * @public
    */
   autoDetection?: AutoDetection | undefined;
+
+  /**
+   * <p>The registry's record visibility configuration and any pending change. Only the registry owner's account receives this member. Absent when the registry has no configuration and no pending change.</p>
+   * @public
+   */
+  recordVisibilityConfigurationState?: RecordVisibilityConfigurationState | undefined;
 
   /**
    * <p>The timestamp when the registry was created</p>
@@ -3869,6 +4121,89 @@ export interface UpdatedDiscoveryConfiguration {
 }
 
 /**
+ * <p>Removes a registry's record visibility configuration.</p>
+ * @public
+ */
+export interface RecordVisibilityConfigurationDelete {
+  /**
+   * <p>The <code>recordVisibilityConfigurationState.current.revision</code> value from your last read of the registry. If it doesn't match the configuration in force, the request fails with a <code>ConflictException</code>. <code>NO_CONFIG</code> on a delete fails with a <code>ValidationException</code>. Omit the revision to remove the configuration unconditionally.</p>
+   * @public
+   */
+  revision?: string | undefined;
+}
+
+/**
+ * <p>Adds a record visibility configuration or replaces the whole existing configuration.</p>
+ * @public
+ */
+export interface RecordVisibilityConfigurationPut {
+  /**
+   * <p>The configuration document, as a stringified JSON object.</p>
+   * @public
+   */
+  document: string | undefined;
+
+  /**
+   * <p>The <code>recordVisibilityConfigurationState.current.revision</code> value from your last read of the registry, or <code>NO_CONFIG</code> to put the configuration only if the registry has none. If the precondition isn't met, the request fails with a <code>ConflictException</code>. Omit the revision to put the configuration unconditionally.</p>
+   * @public
+   */
+  revision?: string | undefined;
+}
+
+/**
+ * <p>A change to a registry's record visibility configuration. Specify exactly one of the following members:</p> <ul> <li> <p> <code>put</code> – Adds a configuration or replaces the whole existing configuration.</p> </li> <li> <p> <code>delete</code> – Removes the configuration.</p> </li> </ul>
+ * @public
+ */
+export type RecordVisibilityConfigurationUpdate =
+  | RecordVisibilityConfigurationUpdate.DeleteMember
+  | RecordVisibilityConfigurationUpdate.PutMember
+  | RecordVisibilityConfigurationUpdate.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace RecordVisibilityConfigurationUpdate {
+  /**
+   * <p>Adds a record visibility configuration or replaces the whole existing configuration.</p>
+   * @public
+   */
+  export interface PutMember {
+    put: RecordVisibilityConfigurationPut;
+    delete?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Removes the record visibility configuration.</p>
+   * @public
+   */
+  export interface DeleteMember {
+    put?: never;
+    delete: RecordVisibilityConfigurationDelete;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    put?: never;
+    delete?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    put: (value: RecordVisibilityConfigurationPut) => T;
+    delete: (value: RecordVisibilityConfigurationDelete) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
  * <p>Request structure for updating a registry</p>
  * @public
  */
@@ -3914,6 +4249,12 @@ export interface UpdateRegistryRequest {
    * @public
    */
   autoDetectionConfiguration?: UpdatedAutoDetectionConfiguration | undefined;
+
+  /**
+   * <p>The change to the registry's record visibility configuration. Omit this field to leave the configuration unchanged, unless a failed update left a <code>pending</code> change. To use this field, you must also have the <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on the registry.</p>
+   * @public
+   */
+  recordVisibilityConfiguration?: RecordVisibilityConfigurationUpdate | undefined;
 }
 
 /**
@@ -3986,6 +4327,12 @@ export interface UpdateRegistryResponse {
    * @public
    */
   autoDetection?: AutoDetection | undefined;
+
+  /**
+   * <p>The registry's record visibility configuration and any pending change, as this update leaves them. Absent when the registry has no configuration and no pending change.</p>
+   * @public
+   */
+  recordVisibilityConfigurationState?: RecordVisibilityConfigurationState | undefined;
 
   /**
    * <p>The timestamp when the registry was created</p>

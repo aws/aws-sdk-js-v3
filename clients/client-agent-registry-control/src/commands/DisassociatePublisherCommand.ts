@@ -23,9 +23,7 @@ export interface DisassociatePublisherCommandInput extends DisassociatePublisher
 export interface DisassociatePublisherCommandOutput extends __MetadataBearer {}
 
 /**
- * Remove a registry record's publisher association and release its public identifier. A successful
- * call returns an empty response. Disassociating a registry record that has no association succeeds.
- * If another account created the association, the request fails with AccessDeniedException.
+ * <p>Removes the publisher association from a registry record and releases the record's public identifier. Disassociating a registry record that has no association succeeds. If another account created the association, the request fails with <code>AccessDeniedException</code>.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

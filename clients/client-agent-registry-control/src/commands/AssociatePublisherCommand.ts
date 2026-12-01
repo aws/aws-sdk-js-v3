@@ -23,15 +23,7 @@ export interface AssociatePublisherCommandInput extends AssociatePublisherReques
 export interface AssociatePublisherCommandOutput extends AssociatePublisherResponse, __MetadataBearer {}
 
 /**
- * Associate a registry record with a publisher and assign the record a public identifier under the
- * publisher's domain. The registry record must be APPROVED and the publisher must be ACTIVE. A
- * registry record can have only one publisher association. The new association starts in
- * PENDING_APPROVAL until a curator approves or rejects it.
- * A ConflictException (HTTP 409) means the publisher is not ACTIVE yet, the registry record already
- * has an association, or another registry record already holds the public identifier. To retry
- * safely, repeat the request with the same clientToken; a retry returns the original association.
- * If the publisher has reached its association quota, the request fails with
- * ServiceQuotaExceededException (HTTP 402). Remove an unused association or request a quota increase.
+ * <p>Associates a registry record in Amazon Web Services Agent Registry with a publisher and assigns the record a public identifier under the publisher's verified domain. The registry record must be <code>APPROVED</code>, and the publisher must be <code>ACTIVE</code>. A registry record supports only one publisher association. The new association starts in <code>PENDING_APPROVAL</code>. A curator approves or rejects it by calling <code>UpdatePublisherAssociationApprovalStatus</code>.</p> <p>The request fails with <code>ConflictException</code> in these cases:</p> <ul> <li> <p>The publisher isn't <code>ACTIVE</code>. Call <code>GetPublisher</code> to check its status.</p> </li> <li> <p>The registry record already has an association. To change it, call <code>DisassociatePublisher</code> first.</p> </li> <li> <p>Another registry record already uses the same public identifier. Specify a different <code>subdomain</code> or different <code>categories</code>.</p> </li> </ul> <p>To retry safely, repeat the request with the same <code>clientToken</code>. A retry returns the original association instead of failing.</p> <p>If the publisher has reached its association quota, the request fails with <code>ServiceQuotaExceededException</code>. You can remove an unused association or request a quota increase.</p> <p>If your account doesn't own the registry record, the request fails with <code>AccessDeniedException</code>. Call the operation from the account that owns the registry record.</p> <p>If a service that the request depends on is temporarily unavailable, the request fails with <code>DependencyException</code>. Retry the request.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -74,10 +66,7 @@ export interface AssociatePublisherCommandOutput extends AssociatePublisherRespo
  *  <p>The request conflicts with the current state of the resource.</p>
  *
  * @throws {@link DependencyException} (server fault)
- *  This exception is thrown on a database (or other dependency) error. Modeled as a
- * server error so SDKs retry it (5xx) and it feeds server-error alarming. Marked
- * @retryable because it represents a transient downstream failure that is safe to retry
- * (matches the forwarder's own retry-on-DependencyException behavior).
+ *  <p>A service that the request depends on returned an error or was unavailable. Retry the request.</p>
  *
  * @throws {@link InternalServerException} (server fault)
  *  <p>The request failed due to an unexpected internal error; the caller may retry.</p>

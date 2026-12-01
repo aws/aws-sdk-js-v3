@@ -49,6 +49,7 @@ import {
   CreateRegistryRecordResponse$,
   CreateRegistryRequest$,
   CreateRegistryResponse$,
+  CurrentRecordVisibilityConfiguration$,
   CustomClaimValidationType$,
   CustomDescriptor$,
   CustomJWTAuthorizerConfiguration$,
@@ -70,11 +71,13 @@ import {
   Descriptors$,
   DescriptorSource$,
   DescriptorSourceFromUrl$,
+  DevOpsAgentAgentSpaceSourceDetails$,
   DisassociatePublisher$,
   DisassociatePublisherCommand,
   DisassociatePublisherRequest$,
   DiscoveryConfiguration$,
   DomainChallenge$,
+  EksDeploymentSourceDetails$,
   EncryptionConfiguration$,
   EndpointIpAddressType,
   GetPublisher$,
@@ -124,6 +127,7 @@ import {
   paginateListPublishers,
   paginateListRegistries,
   paginateListRegistryRecords,
+  PendingRecordVisibilityConfiguration$,
   PrivateEndpoint$,
   PrivateEndpointOverride$,
   Provenance$,
@@ -132,8 +136,19 @@ import {
   Publisher$,
   PublisherAssociation$,
   PublisherSummary$,
+  QuarantineRegisteredWorkload$,
+  QuarantineRegisteredWorkloadCommand,
+  QuarantineRegisteredWorkloadRequest$,
+  QuarantineRegisteredWorkloadResponse$,
+  QuarantineStatus,
+  QuickAgentSourceDetails$,
   RecordType,
   RecordTypeSchemaOverride$,
+  RecordVisibilityConfigurationChange,
+  RecordVisibilityConfigurationDelete$,
+  RecordVisibilityConfigurationPut$,
+  RecordVisibilityConfigurationState$,
+  RecordVisibilityConfigurationUpdate$,
   RegistryAuthorizerType,
   RegistryFilter$,
   RegistryFilterName,
@@ -147,6 +162,7 @@ import {
   RegistryRecordIamCredentialProvider$,
   RegistryRecordOAuthCredentialProvider$,
   RegistryRecordOAuthGrantType,
+  RegistryRecordPublisherAssociation$,
   RegistryRecordStatus,
   RegistryRecordSummary$,
   RegistryRecordSynchronizedSource$,
@@ -173,6 +189,10 @@ import {
   TagResourceResponse$,
   ThrottlingException,
   ThrottlingException$,
+  UnquarantineRegisteredWorkload$,
+  UnquarantineRegisteredWorkloadCommand,
+  UnquarantineRegisteredWorkloadRequest$,
+  UnquarantineRegisteredWorkloadResponse$,
   UntagResource$,
   UntagResourceCommand,
   UntagResourceRequest$,
@@ -287,10 +307,14 @@ assert(typeof ListRegistryRecordsCommand === "function");
 assert(typeof ListRegistryRecords$ === "object");
 assert(typeof ListTagsForResourceCommand === "function");
 assert(typeof ListTagsForResource$ === "object");
+assert(typeof QuarantineRegisteredWorkloadCommand === "function");
+assert(typeof QuarantineRegisteredWorkload$ === "object");
 assert(typeof SubmitRegistryRecordForApprovalCommand === "function");
 assert(typeof SubmitRegistryRecordForApproval$ === "object");
 assert(typeof TagResourceCommand === "function");
 assert(typeof TagResource$ === "object");
+assert(typeof UnquarantineRegisteredWorkloadCommand === "function");
+assert(typeof UnquarantineRegisteredWorkload$ === "object");
 assert(typeof UntagResourceCommand === "function");
 assert(typeof UntagResource$ === "object");
 assert(typeof UpdatePublisherAssociationApprovalStatusCommand === "function");
@@ -329,6 +353,7 @@ assert(typeof CreateRegistryRecordRequest$ === "object");
 assert(typeof CreateRegistryRecordResponse$ === "object");
 assert(typeof CreateRegistryRequest$ === "object");
 assert(typeof CreateRegistryResponse$ === "object");
+assert(typeof CurrentRecordVisibilityConfiguration$ === "object");
 assert(typeof CustomClaimValidationType$ === "object");
 assert(typeof CustomDescriptor$ === "object");
 assert(typeof CustomJWTAuthorizerConfiguration$ === "object");
@@ -341,9 +366,11 @@ assert(typeof DeleteRegistryResponse$ === "object");
 assert(typeof Descriptors$ === "object");
 assert(typeof DescriptorSource$ === "object");
 assert(typeof DescriptorSourceFromUrl$ === "object");
+assert(typeof DevOpsAgentAgentSpaceSourceDetails$ === "object");
 assert(typeof DisassociatePublisherRequest$ === "object");
 assert(typeof DiscoveryConfiguration$ === "object");
 assert(typeof DomainChallenge$ === "object");
+assert(typeof EksDeploymentSourceDetails$ === "object");
 assert(typeof EncryptionConfiguration$ === "object");
 assert(typeof GetPublisherRequest$ === "object");
 assert(typeof GetRegistryRecordRequest$ === "object");
@@ -368,6 +395,7 @@ assert(typeof McpServerAdditionalData$ === "object");
 assert(typeof McpServerDescriptor$ === "object");
 assert(typeof McpToolsDescriptor$ === "object");
 assert(typeof OAuth2AuthorizationData$ === "object");
+assert(typeof PendingRecordVisibilityConfiguration$ === "object");
 assert(typeof PrivateEndpoint$ === "object");
 assert(typeof PrivateEndpointOverride$ === "object");
 assert(typeof Provenance$ === "object");
@@ -375,7 +403,14 @@ assert(typeof ProvenanceSummary$ === "object");
 assert(typeof Publisher$ === "object");
 assert(typeof PublisherAssociation$ === "object");
 assert(typeof PublisherSummary$ === "object");
+assert(typeof QuarantineRegisteredWorkloadRequest$ === "object");
+assert(typeof QuarantineRegisteredWorkloadResponse$ === "object");
+assert(typeof QuickAgentSourceDetails$ === "object");
 assert(typeof RecordTypeSchemaOverride$ === "object");
+assert(typeof RecordVisibilityConfigurationDelete$ === "object");
+assert(typeof RecordVisibilityConfigurationPut$ === "object");
+assert(typeof RecordVisibilityConfigurationState$ === "object");
+assert(typeof RecordVisibilityConfigurationUpdate$ === "object");
 assert(typeof RegistryFilter$ === "object");
 assert(typeof RegistryRecordArtifactDownload$ === "object");
 assert(typeof RegistryRecordArtifactUpload$ === "object");
@@ -384,6 +419,7 @@ assert(typeof RegistryRecordCredentialProviderUnion$ === "object");
 assert(typeof RegistryRecordFilter$ === "object");
 assert(typeof RegistryRecordIamCredentialProvider$ === "object");
 assert(typeof RegistryRecordOAuthCredentialProvider$ === "object");
+assert(typeof RegistryRecordPublisherAssociation$ === "object");
 assert(typeof RegistryRecordSummary$ === "object");
 assert(typeof RegistryRecordSynchronizedSource$ === "object");
 assert(typeof RegistrySummary$ === "object");
@@ -397,6 +433,8 @@ assert(typeof SubmitRegistryRecordForApprovalRequest$ === "object");
 assert(typeof SubmitRegistryRecordForApprovalResponse$ === "object");
 assert(typeof TagResourceRequest$ === "object");
 assert(typeof TagResourceResponse$ === "object");
+assert(typeof UnquarantineRegisteredWorkloadRequest$ === "object");
+assert(typeof UnquarantineRegisteredWorkloadResponse$ === "object");
 assert(typeof UntagResourceRequest$ === "object");
 assert(typeof UntagResourceResponse$ === "object");
 assert(typeof UpdatedA2aAgentCardDescriptor$ === "object");
@@ -469,7 +507,9 @@ assert(typeof EndpointIpAddressType === "object");
 assert(typeof IdentifierType === "object");
 assert(typeof InboundTokenClaimValueType === "object");
 assert(typeof ProvenanceRelation === "object");
+assert(typeof QuarantineStatus === "object");
 assert(typeof RecordType === "object");
+assert(typeof RecordVisibilityConfigurationChange === "object");
 assert(typeof RegistryAuthorizerType === "object");
 assert(typeof RegistryFilterName === "object");
 assert(typeof RegistryRecordCredentialProviderType === "object");

@@ -90,6 +90,11 @@ import {
   ListTagsForResourceCommand,
 } from "./commands/ListTagsForResourceCommand";
 import {
+  type QuarantineRegisteredWorkloadCommandInput,
+  type QuarantineRegisteredWorkloadCommandOutput,
+  QuarantineRegisteredWorkloadCommand,
+} from "./commands/QuarantineRegisteredWorkloadCommand";
+import {
   type SubmitRegistryRecordForApprovalCommandInput,
   type SubmitRegistryRecordForApprovalCommandOutput,
   SubmitRegistryRecordForApprovalCommand,
@@ -99,6 +104,11 @@ import {
   type TagResourceCommandOutput,
   TagResourceCommand,
 } from "./commands/TagResourceCommand";
+import {
+  type UnquarantineRegisteredWorkloadCommandInput,
+  type UnquarantineRegisteredWorkloadCommandOutput,
+  UnquarantineRegisteredWorkloadCommand,
+} from "./commands/UnquarantineRegisteredWorkloadCommand";
 import {
   type UntagResourceCommandInput,
   type UntagResourceCommandOutput,
@@ -154,8 +164,10 @@ const commands = {
   ListRegistriesCommand,
   ListRegistryRecordsCommand,
   ListTagsForResourceCommand,
+  QuarantineRegisteredWorkloadCommand,
   SubmitRegistryRecordForApprovalCommand,
   TagResourceCommand,
+  UnquarantineRegisteredWorkloadCommand,
   UntagResourceCommand,
   UpdatePublisherAssociationApprovalStatusCommand,
   UpdateRegistryCommand,
@@ -458,6 +470,23 @@ export interface AgentRegistryControl {
   ): void;
 
   /**
+   * @see {@link QuarantineRegisteredWorkloadCommand}
+   */
+  quarantineRegisteredWorkload(
+    args: QuarantineRegisteredWorkloadCommandInput,
+    options?: AgentRegistryControlRequestOptions
+  ): Promise<QuarantineRegisteredWorkloadCommandOutput>;
+  quarantineRegisteredWorkload(
+    args: QuarantineRegisteredWorkloadCommandInput,
+    cb: (err: any, data?: QuarantineRegisteredWorkloadCommandOutput) => void
+  ): void;
+  quarantineRegisteredWorkload(
+    args: QuarantineRegisteredWorkloadCommandInput,
+    options: AgentRegistryControlRequestOptions,
+    cb: (err: any, data?: QuarantineRegisteredWorkloadCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link SubmitRegistryRecordForApprovalCommand}
    */
   submitRegistryRecordForApproval(
@@ -489,6 +518,23 @@ export interface AgentRegistryControl {
     args: TagResourceCommandInput,
     options: AgentRegistryControlRequestOptions,
     cb: (err: any, data?: TagResourceCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UnquarantineRegisteredWorkloadCommand}
+   */
+  unquarantineRegisteredWorkload(
+    args: UnquarantineRegisteredWorkloadCommandInput,
+    options?: AgentRegistryControlRequestOptions
+  ): Promise<UnquarantineRegisteredWorkloadCommandOutput>;
+  unquarantineRegisteredWorkload(
+    args: UnquarantineRegisteredWorkloadCommandInput,
+    cb: (err: any, data?: UnquarantineRegisteredWorkloadCommandOutput) => void
+  ): void;
+  unquarantineRegisteredWorkload(
+    args: UnquarantineRegisteredWorkloadCommandInput,
+    options: AgentRegistryControlRequestOptions,
+    cb: (err: any, data?: UnquarantineRegisteredWorkloadCommandOutput) => void
   ): void;
 
   /**

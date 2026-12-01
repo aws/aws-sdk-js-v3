@@ -95,10 +95,18 @@ import type {
   ListTagsForResourceCommandOutput,
 } from "./commands/ListTagsForResourceCommand";
 import type {
+  QuarantineRegisteredWorkloadCommandInput,
+  QuarantineRegisteredWorkloadCommandOutput,
+} from "./commands/QuarantineRegisteredWorkloadCommand";
+import type {
   SubmitRegistryRecordForApprovalCommandInput,
   SubmitRegistryRecordForApprovalCommandOutput,
 } from "./commands/SubmitRegistryRecordForApprovalCommand";
 import type { TagResourceCommandInput, TagResourceCommandOutput } from "./commands/TagResourceCommand";
+import type {
+  UnquarantineRegisteredWorkloadCommandInput,
+  UnquarantineRegisteredWorkloadCommandOutput,
+} from "./commands/UnquarantineRegisteredWorkloadCommand";
 import type { UntagResourceCommandInput, UntagResourceCommandOutput } from "./commands/UntagResourceCommand";
 import type {
   UpdatePublisherAssociationApprovalStatusCommandInput,
@@ -148,8 +156,10 @@ export type ServiceInputTypes =
   | ListRegistriesCommandInput
   | ListRegistryRecordsCommandInput
   | ListTagsForResourceCommandInput
+  | QuarantineRegisteredWorkloadCommandInput
   | SubmitRegistryRecordForApprovalCommandInput
   | TagResourceCommandInput
+  | UnquarantineRegisteredWorkloadCommandInput
   | UntagResourceCommandInput
   | UpdatePublisherAssociationApprovalStatusCommandInput
   | UpdateRegistryCommandInput
@@ -177,8 +187,10 @@ export type ServiceOutputTypes =
   | ListRegistriesCommandOutput
   | ListRegistryRecordsCommandOutput
   | ListTagsForResourceCommandOutput
+  | QuarantineRegisteredWorkloadCommandOutput
   | SubmitRegistryRecordForApprovalCommandOutput
   | TagResourceCommandOutput
+  | UnquarantineRegisteredWorkloadCommandOutput
   | UntagResourceCommandOutput
   | UpdatePublisherAssociationApprovalStatusCommandOutput
   | UpdateRegistryCommandOutput

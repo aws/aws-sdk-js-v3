@@ -23,9 +23,7 @@ export interface GetPublisherCommandInput extends GetPublisherRequest {}
 export interface GetPublisherCommandOutput extends Publisher, __MetadataBearer {}
 
 /**
- * Get a publisher, including its verification status and the DNS challenge for its domain. If the
- * publisher ARN names your account and the publisher doesn't exist, the request fails with
- * ResourceNotFoundException.
+ * <p>Gets a publisher, including its domain verification status and the Domain Name System (DNS) challenge for its domain. If the publisher ARN is in your account and the publisher doesn't exist, the request fails with <code>ResourceNotFoundException</code>.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

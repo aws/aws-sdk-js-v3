@@ -26,13 +26,7 @@ export interface UpdatePublisherAssociationApprovalStatusCommandInput extends Up
 export interface UpdatePublisherAssociationApprovalStatusCommandOutput extends UpdatePublisherAssociationApprovalStatusResponse, __MetadataBearer {}
 
 /**
- * Record the curator's decision (APPROVED or REJECTED) on a registry record's publisher association.
- * A successful call returns an empty response. Repeating the decision the association already holds
- * changes nothing; the same approvalStatus with a different approvalStatusReason updates the reason.
- * If the caller has no publisher association for the registry record, the request fails with
- * AccessDeniedException. A ConflictException (HTTP 409) means the association is not in a state
- * that accepts the decision (e.g. not PENDING_APPROVAL/APPROVED/REJECTED) or it changed while the
- * request was being applied; read it again before deciding whether to resubmit.
+ * <p>Records a curator's decision, <code>APPROVED</code> or <code>REJECTED</code>, on the publisher association of a registry record. Repeating the decision that the association already has changes nothing. The same <code>approvalStatus</code> with a different <code>approvalStatusReason</code> updates the reason. If you have no access to a publisher association for the registry record, the request fails with <code>AccessDeniedException</code>. The request fails with <code>ConflictException</code> if the association isn't in a status that accepts the decision, such as <code>SUSPENDED</code>, or if it changed while the request was being applied. Get the association again before you decide whether to resubmit.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

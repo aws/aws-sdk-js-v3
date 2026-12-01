@@ -245,7 +245,7 @@ export interface GetRegistryRecordCommandOutput extends GetRegistryRecordRespons
  * //     { // Provenance
  * //       relation: "DETECTED_FROM", // required
  * //       sourceId: "STRING_VALUE", // required
- * //       sourceType: "AWS::BedrockAgentCore::Runtime" || "AWS::BedrockAgentCore::Gateway",
+ * //       sourceType: "AWS::BedrockAgentCore::Runtime" || "AWS::BedrockAgentCore::Gateway" || "AWS::QuickSight::Agent" || "AWS::DevOpsAgent::AgentSpace" || "AWS::EKS::Deployment",
  * //       sourceDetails: { // SourceDetails Union: only one key present
  * //         agentcoreRuntime: { // AgentCoreRuntimeSourceDetails
  * //           protocolConfiguration: { // AgentCoreRuntimeProtocolConfiguration
@@ -326,6 +326,7 @@ export interface GetRegistryRecordCommandOutput extends GetRegistryRecordRespons
  * //           workloadIdentityDetails: { // WorkloadIdentityDetails
  * //             workloadIdentityArn: "STRING_VALUE", // required
  * //           },
+ * //           workloadIdentityTemplateArn: "STRING_VALUE",
  * //         },
  * //         agentcoreGateway: { // AgentCoreGatewaySourceDetails
  * //           protocolType: "MCP",
@@ -405,6 +406,23 @@ export interface GetRegistryRecordCommandOutput extends GetRegistryRecordRespons
  * //           workloadIdentityDetails: {
  * //             workloadIdentityArn: "STRING_VALUE", // required
  * //           },
+ * //           workloadIdentityTemplateArn: "STRING_VALUE",
+ * //         },
+ * //         quickAgent: { // QuickAgentSourceDetails
+ * //           createdAt: new Date("TIMESTAMP"),
+ * //           updatedAt: new Date("TIMESTAMP"),
+ * //         },
+ * //         devopsAgentAgentSpace: { // DevOpsAgentAgentSpaceSourceDetails
+ * //           createdAt: new Date("TIMESTAMP"),
+ * //           updatedAt: new Date("TIMESTAMP"),
+ * //         },
+ * //         eksDeployment: { // EksDeploymentSourceDetails
+ * //           clusterArn: "STRING_VALUE", // required
+ * //           namespace: "STRING_VALUE", // required
+ * //           deploymentName: "STRING_VALUE", // required
+ * //           serviceAccountName: "STRING_VALUE",
+ * //           workloadType: "STRING_VALUE", // required
+ * //           workloadIdentityTemplateArn: "STRING_VALUE",
  * //         },
  * //       },
  * //     },
@@ -413,6 +431,16 @@ export interface GetRegistryRecordCommandOutput extends GetRegistryRecordRespons
  * //   createdBy: "STRING_VALUE",
  * //   customMetadata: "DOCUMENT_VALUE",
  * //   customMetadataSchemaComplianceStatus: "COMPLIANT" || "NON_COMPLIANT",
+ * //   quarantineStatus: "QUARANTINING" || "QUARANTINED" || "UNQUARANTINING",
+ * //   quarantinedBy: "STRING_VALUE",
+ * //   quarantinedAt: new Date("TIMESTAMP"),
+ * //   quarantineReason: "STRING_VALUE",
+ * //   publisherAssociation: { // RegistryRecordPublisherAssociation
+ * //     publicIdentifier: "STRING_VALUE", // required
+ * //     publisherArn: "STRING_VALUE", // required
+ * //     status: "PENDING_APPROVAL" || "APPROVED" || "REJECTED" || "SUSPENDED", // required
+ * //     statusReason: "STRING_VALUE",
+ * //   },
  * //   artifact: { // RegistryRecordArtifactDownload
  * //     sha256: "STRING_VALUE",
  * //     downloadUrl: "STRING_VALUE",

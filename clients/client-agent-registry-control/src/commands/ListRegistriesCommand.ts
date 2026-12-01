@@ -132,7 +132,7 @@ export interface ListRegistriesCommandOutput extends ListRegistriesResponse, __M
  * //       statusReason: "STRING_VALUE",
  * //       autoDetection: { // AutoDetection
  * //         configuration: { // AutoDetectionConfiguration
- * //           scope: "ORGANIZATION", // required
+ * //           scope: "ORGANIZATION" || "ACCOUNT", // required
  * //           enabled: true || false, // required
  * //         },
  * //         status: "ACTIVE" || "INACTIVE", // required

@@ -138,11 +138,21 @@ export interface GetRegistryCommandOutput extends GetRegistryResponse, __Metadat
  * //   statusReason: "STRING_VALUE",
  * //   autoDetection: { // AutoDetection
  * //     configuration: { // AutoDetectionConfiguration
- * //       scope: "ORGANIZATION", // required
+ * //       scope: "ORGANIZATION" || "ACCOUNT", // required
  * //       enabled: true || false, // required
  * //     },
  * //     status: "ACTIVE" || "INACTIVE", // required
  * //     statusReason: "STRING_VALUE",
+ * //   },
+ * //   recordVisibilityConfigurationState: { // RecordVisibilityConfigurationState
+ * //     current: { // CurrentRecordVisibilityConfiguration
+ * //       document: "STRING_VALUE", // required
+ * //       revision: "STRING_VALUE", // required
+ * //     },
+ * //     pending: { // PendingRecordVisibilityConfiguration
+ * //       change: "PUT" || "DELETE", // required
+ * //       document: "STRING_VALUE",
+ * //     },
  * //   },
  * //   createdAt: new Date("TIMESTAMP"), // required
  * //   updatedAt: new Date("TIMESTAMP"), // required

@@ -23,11 +23,7 @@ export interface ValidatePublisherCommandInput extends ValidatePublisherRequest 
 export interface ValidatePublisherCommandOutput extends ValidatePublisherResponse, __MetadataBearer {}
 
 /**
- * Restart domain verification for a publisher in FAILED or SUSPENDED. The publisher returns to
- * ACTION_REQUIRED with a new domainChallenge, which the response includes. Update the DNS TXT record
- * with the new recordValue; the previous value no longer verifies the domain. The request fails with
- * ConflictException when the publisher is ACTIVE, verification is already in progress
- * (ACTION_REQUIRED), or the publisher is being deleted.
+ * <p>Restarts domain verification for a publisher that is <code>FAILED</code> or <code>SUSPENDED</code>. The publisher returns to <code>ACTION_REQUIRED</code> with a new <code>domainChallenge</code>, which the response includes. Update the Domain Name System (DNS) TXT record with the new <code>recordValue</code>. The previous value no longer verifies the domain. The request fails with <code>ConflictException</code> if the publisher is <code>ACTIVE</code>, verification is already in progress (<code>ACTION_REQUIRED</code>), or the publisher is being deleted.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

@@ -17,6 +17,7 @@ const _ASAD = "AgentSkillsAdditionalData";
 const _ASDD = "AgentSkillsDefinitionDescriptor";
 const _ASMD = "AgentSkillsMdDescriptor";
 const _ASPD = "AgentSkillsPackageDescriptor";
+const _ASR = "AssociationStatusReason";
 const _ASSC = "AgentSkillsSourceConfiguration";
 const _AUD = "AgUiDescriptor";
 const _CCVT = "CustomClaimValidationType";
@@ -38,11 +39,13 @@ const _CRRR = "CreateRegistryRecordRequest";
 const _CRRRr = "CreateRegistryRecordResponse";
 const _CRRr = "CreateRegistryResponse";
 const _CRRre = "CreateRegistryRecord";
+const _CRVC = "CurrentRecordVisibilityConfiguration";
 const _D = "Description";
 const _DC = "DiscoveryConfiguration";
 const _DCo = "DomainChallenge";
 const _DD = "DescriptorData";
 const _DE = "DependencyException";
+const _DOAASSD = "DevOpsAgentAgentSpaceSourceDetails";
 const _DP = "DeletePublisher";
 const _DPR = "DeletePublisherRequest";
 const _DPRi = "DisassociatePublisherRequest";
@@ -57,6 +60,7 @@ const _DS = "DescriptorSource";
 const _DSFU = "DescriptorSourceFromUrl";
 const _De = "Descriptors";
 const _EC = "EncryptionConfiguration";
+const _EDSD = "EksDeploymentSourceDetails";
 const _GHSS = "GitHubSynchronizedSource";
 const _GP = "GetPublisher";
 const _GPR = "GetPublisherRequest";
@@ -99,11 +103,17 @@ const _PE = "PrivateEndpoint";
 const _PEO = "PrivateEndpointOverride";
 const _PEOr = "PrivateEndpointOverrides";
 const _PL = "ProvenanceList";
+const _PRVC = "PendingRecordVisibilityConfiguration";
 const _PS = "ProvenanceSummary";
 const _PSL = "ProvenanceSummaryList";
 const _PSLu = "PublisherSummaryList";
 const _PSu = "PublisherSummary";
 const _Pu = "Publisher";
+const _QAR = "QuarantineActionReason";
+const _QASD = "QuickAgentSourceDetails";
+const _QRW = "QuarantineRegisteredWorkload";
+const _QRWR = "QuarantineRegisteredWorkloadRequest";
+const _QRWRu = "QuarantineRegisteredWorkloadResponse";
 const _RF = "RegistryFilter";
 const _RFL = "RegistryFilterList";
 const _RNFE = "ResourceNotFoundException";
@@ -116,6 +126,7 @@ const _RRF = "RegistryRecordFilter";
 const _RRFL = "RegistryRecordFilterList";
 const _RRICP = "RegistryRecordIamCredentialProvider";
 const _RROACP = "RegistryRecordOAuthCredentialProvider";
+const _RRPA = "RegistryRecordPublisherAssociation";
 const _RRS = "RegistryRecordSummary";
 const _RRSL = "RegistryRecordSummaryList";
 const _RRSS = "RegistryRecordSynchronizedSource";
@@ -123,11 +134,17 @@ const _RS = "RegistrySummary";
 const _RSL = "RegistrySummaryList";
 const _RTSO = "RecordTypeSchemaOverride";
 const _RTSOL = "RecordTypeSchemaOverrideList";
+const _RVCD = "RecordVisibilityConfigurationDocument";
+const _RVCDe = "RecordVisibilityConfigurationDelete";
+const _RVCP = "RecordVisibilityConfigurationPut";
+const _RVCS = "RecordVisibilityConfigurationState";
+const _RVCU = "RecordVisibilityConfigurationUpdate";
 const _SACAD = "SignatureAgentCardAdditionalData";
 const _SACD = "SignatureAgentCardDescriptor";
 const _SD = "SourceDetails";
 const _SMLR = "SelfManagedLatticeResource";
 const _SQEE = "ServiceQuotaExceededException";
+const _SR = "StatusReason";
 const _SRRFA = "SubmitRegistryRecordForApproval";
 const _SRRFAR = "SubmitRegistryRecordForApprovalRequest";
 const _SRRFARu = "SubmitRegistryRecordForApprovalResponse";
@@ -190,6 +207,9 @@ const _URRn = "UntagResourceResponse";
 const _URRp = "UpdateRegistryRequest";
 const _URRpd = "UpdateRegistryResponse";
 const _URRpda = "UpdateRegistryRecord";
+const _URW = "UnquarantineRegisteredWorkload";
+const _URWR = "UnquarantineRegisteredWorkloadRequest";
+const _URWRn = "UnquarantineRegisteredWorkloadResponse";
 const _URp = "UpdateRegistry";
 const _USACAD = "UpdatedSignatureAgentCardAdditionalData";
 const _USACADF = "UpdatedSignatureAgentCardAdditionalDataFields";
@@ -228,6 +248,7 @@ const _ag = "agui";
 const _bOAI = "bucketOwnerAccountId";
 const _c = "client";
 const _cA = "createdAt";
+const _cAl = "clusterArn";
 const _cB = "createdBy";
 const _cBAD = "createdByAutoDetection";
 const _cC = "customClaims";
@@ -245,23 +266,30 @@ const _cPu = "customParameters";
 const _cT = "clientToken";
 const _ca = "categories";
 const _cat = "category";
+const _ch = "change";
 const _co = "configuration";
 const _con = "content";
 const _cu = "custom";
+const _cur = "current";
 const _d = "data";
+const _dAAS = "devopsAgentAgentSpace";
 const _dC = "domainChallenge";
 const _dCi = "discoveryConfiguration";
 const _dN = "displayName";
+const _dNe = "deploymentName";
 const _dS = "defaultSchema";
 const _dSV = "dataSchemaVersion";
 const _dU = "discoveryUrl";
 const _dUo = "downloadUrl";
-const _de = "descriptors";
-const _des = "description";
-const _do = "domain";
+const _de = "description";
+const _del = "delete";
+const _des = "descriptors";
+const _do = "document";
+const _dom = "domain";
 const _e = "error";
 const _eA = "expiresAt";
 const _eC = "encryptionConfiguration";
+const _eD = "eksDeployment";
 const _eIAT = "endpointIpAddressType";
 const _eT = "eTag";
 const _en = "enabled";
@@ -288,6 +316,7 @@ const _mVS = "matchValueString";
 const _mVSL = "matchValueStringList";
 const _n = "name";
 const _nT = "nextToken";
+const _na = "namespace";
 const _o = "oauth2";
 const _oCP = "oauthCredentialProvider";
 const _oV = "optionalValue";
@@ -295,13 +324,22 @@ const _p = "publisher";
 const _pA = "publisherArn";
 const _pAAC = "pendingAssociationApprovalCount";
 const _pAr = "providerArn";
+const _pAu = "publisherAssociation";
 const _pC = "protocolConfiguration";
 const _pE = "privateEndpoint";
 const _pEO = "privateEndpointOverrides";
 const _pI = "publicIdentifier";
 const _pSL = "provenanceSummaryList";
 const _pT = "protocolType";
+const _pe = "pending";
 const _pr = "provenance";
+const _pu = "put";
+const _qA = "quarantinedAt";
+const _qAu = "quickAgent";
+const _qB = "quarantinedBy";
+const _qR = "quarantineReason";
+const _qRA = "quarantineRequestedAt";
+const _qS = "quarantineStatus";
 const _r = "reason";
 const _rA = "recordArn";
 const _rAe = "registryArn";
@@ -318,13 +356,17 @@ const _rT = "recordType";
 const _rTSO = "recordTypeSchemaOverrides";
 const _rU = "returnUrl";
 const _rV = "recordVersion";
+const _rVC = "recordVisibilityConfiguration";
+const _rVCS = "recordVisibilityConfigurationState";
 const _rVe = "recordValue";
-const _re = "registries";
-const _reg = "region";
+const _re = "revision";
+const _reg = "registries";
+const _regi = "region";
 const _rel = "relation";
 const _s = "smithy.ts.sdk.synthetic.com.amazonaws.agentregistrycontrol";
 const _sA = "synchronizedAt";
 const _sAC = "signatureAgentCard";
+const _sAN = "serviceAccountName";
 const _sC = "sourceConfiguration";
 const _sD = "sourceDetails";
 const _sGI = "securityGroupIds";
@@ -360,6 +402,8 @@ const _vIe = "versionId";
 const _va = "values";
 const _wIA = "workloadIdentityArn";
 const _wID = "workloadIdentityDetails";
+const _wITA = "workloadIdentityTemplateArn";
+const _wT = "workloadType";
 const n0 = "com.amazonaws.agentregistrycontrol";
 
 // smithy-typescript generated code
@@ -449,6 +493,7 @@ export const errorTypeRegistries = [
   n0_registry,
 ]
 var ArtifactContent: StaticSimpleSchema = [0, n0, _AC, 8, 21];
+var AssociationStatusReason: StaticSimpleSchema = [0, n0, _ASR, 8, 0];
 var CustomMetadataDocument: StaticSimpleSchema = [0, n0, _CMD, 8, 15];
 var CustomMetadataSchemaDefinition: StaticSimpleSchema = [0, n0, _CMSD, 8, 0];
 var Description: StaticSimpleSchema = [0, n0, _D, 8, 0];
@@ -456,6 +501,9 @@ var DescriptorData: StaticSimpleSchema = [0, n0, _DD, 8, 0];
 var OAuthAuthorizationUrl: StaticSimpleSchema = [0, n0, _OAAU, 8, 0];
 var OAuthUserId: StaticSimpleSchema = [0, n0, _OAUI, 8, 0];
 var PresignedDownloadUrl: StaticSimpleSchema = [0, n0, _PDU, 8, 0];
+var QuarantineActionReason: StaticSimpleSchema = [0, n0, _QAR, 8, 0];
+var RecordVisibilityConfigurationDocument: StaticSimpleSchema = [0, n0, _RVCD, 8, 0];
+var StatusReason: StaticSimpleSchema = [0, n0, _SR, 8, 0];
 var SynchronizedSourceUrl: StaticSimpleSchema = [0, n0, _SSU, 8, 0];
 export var A2aAgentCardDescriptor$: StaticStructureSchema = [3, n0, _AACD,
   0,
@@ -464,8 +512,8 @@ export var A2aAgentCardDescriptor$: StaticStructureSchema = [3, n0, _AACD,
 ];
 export var AgentCoreGatewaySourceDetails$: StaticStructureSchema = [3, n0, _ACGSD,
   0,
-  [_pT, _aT, _aC, _wID],
-  [0, 0, () => AuthorizerConfiguration$, () => WorkloadIdentityDetails$]
+  [_pT, _aT, _aC, _wID, _wITA],
+  [0, 0, () => AuthorizerConfiguration$, () => WorkloadIdentityDetails$, 0]
 ];
 export var AgentCoreRuntimeProtocolConfiguration$: StaticStructureSchema = [3, n0, _ACRPC,
   0,
@@ -474,8 +522,8 @@ export var AgentCoreRuntimeProtocolConfiguration$: StaticStructureSchema = [3, n
 ];
 export var AgentCoreRuntimeSourceDetails$: StaticStructureSchema = [3, n0, _ACRSD,
   0,
-  [_pC, _aC, _wID],
-  [() => AgentCoreRuntimeProtocolConfiguration$, () => AuthorizerConfiguration$, () => WorkloadIdentityDetails$]
+  [_pC, _aC, _wID, _wITA],
+  [() => AgentCoreRuntimeProtocolConfiguration$, () => AuthorizerConfiguration$, () => WorkloadIdentityDetails$, 0]
 ];
 export var AgentSkillsAdditionalData$: StaticStructureSchema = [3, n0, _ASAD,
   0,
@@ -515,7 +563,7 @@ export var AssociatePublisherRequest$: StaticStructureSchema = [3, n0, _APR,
 export var AssociatePublisherResponse$: StaticStructureSchema = [3, n0, _APRs,
   0,
   [_rA, _pI, _p, _st, _sR],
-  [0, 0, 0, 0, 0], 4
+  [0, 0, 0, 0, [() => StatusReason, 0]], 4
 ];
 export var AuthorizingClaimMatchValueType$: StaticStructureSchema = [3, n0, _ACMVT,
   0,
@@ -540,12 +588,12 @@ export var CreatePublisherRequest$: StaticStructureSchema = [3, n0, _CPR,
 export var CreatePublisherResponse$: StaticStructureSchema = [3, n0, _CPRr,
   0,
   [_v, _st, _cA, _uA, _pA, _iT, _sR, _dC, _t],
-  [() => Identifier$, 0, 4, 4, 0, 0, 0, () => DomainChallenge$, 128 | 0], 5
+  [() => Identifier$, 0, 4, 4, 0, 0, [() => StatusReason, 0], () => DomainChallenge$, 128 | 0], 5
 ];
 export var CreateRegistryRecordRequest$: StaticStructureSchema = [3, n0, _CRRR,
   0,
-  [_rI, _n, _rT, _de, _dN, _des, _a, _rV, _cT, _pr, _cM, _t],
-  [[0, 1], 0, 0, [() => Descriptors$, 0], 0, [() => Description, 0], [() => RegistryRecordArtifactUpload$, 0], 0, [0, 4], () => ProvenanceList, [() => CustomMetadataDocument, 0], 128 | 0], 4
+  [_rI, _n, _rT, _dN, _de, _des, _a, _rV, _cT, _pr, _cM, _t],
+  [[0, 1], 0, 0, 0, [() => Description, 0], [() => Descriptors$, 0], [() => RegistryRecordArtifactUpload$, 0], 0, [0, 4], () => ProvenanceList, [() => CustomMetadataDocument, 0], 128 | 0], 3
 ];
 export var CreateRegistryRecordResponse$: StaticStructureSchema = [3, n0, _CRRRr,
   0,
@@ -554,13 +602,18 @@ export var CreateRegistryRecordResponse$: StaticStructureSchema = [3, n0, _CRRRr
 ];
 export var CreateRegistryRequest$: StaticStructureSchema = [3, n0, _CRR,
   0,
-  [_n, _des, _eC, _dCi, _cT, _t, _aCp, _cMSC, _aDC],
-  [0, [() => Description, 0], () => EncryptionConfiguration$, () => DiscoveryConfiguration$, [0, 4], 128 | 0, () => ApprovalConfiguration$, [() => CustomMetadataSchemaConfiguration$, 0], () => AutoDetectionConfiguration$], 1
+  [_n, _de, _eC, _dCi, _cT, _t, _aCp, _cMSC, _aDC, _rVC],
+  [0, [() => Description, 0], () => EncryptionConfiguration$, () => DiscoveryConfiguration$, [0, 4], 128 | 0, () => ApprovalConfiguration$, [() => CustomMetadataSchemaConfiguration$, 0], () => AutoDetectionConfiguration$, [() => RecordVisibilityConfigurationDocument, 0]], 1
 ];
 export var CreateRegistryResponse$: StaticStructureSchema = [3, n0, _CRRr,
   0,
   [_rAe],
   [0], 1
+];
+export var CurrentRecordVisibilityConfiguration$: StaticStructureSchema = [3, n0, _CRVC,
+  0,
+  [_do, _re],
+  [[() => RecordVisibilityConfigurationDocument, 0], 0], 2
 ];
 export var CustomClaimValidationType$: StaticStructureSchema = [3, n0, _CCVT,
   0,
@@ -622,6 +675,11 @@ export var DescriptorSourceFromUrl$: StaticStructureSchema = [3, n0, _DSFU,
   [_u, _cPC],
   [0, [() => RegistryRecordCredentialProviderConfigurationList, 0]], 1
 ];
+export var DevOpsAgentAgentSpaceSourceDetails$: StaticStructureSchema = [3, n0, _DOAASSD,
+  0,
+  [_cA, _uA],
+  [5, 5]
+];
 export var DisassociatePublisherRequest$: StaticStructureSchema = [3, n0, _DPRi,
   0,
   [_rA],
@@ -636,6 +694,11 @@ export var DomainChallenge$: StaticStructureSchema = [3, n0, _DCo,
   0,
   [_rN, _rVe],
   [0, 0], 2
+];
+export var EksDeploymentSourceDetails$: StaticStructureSchema = [3, n0, _EDSD,
+  0,
+  [_cAl, _na, _dNe, _wT, _sAN, _wITA],
+  [0, 0, 0, 0, 0, 0], 4
 ];
 export var EncryptionConfiguration$: StaticStructureSchema = [3, n0, _EC,
   0,
@@ -654,8 +717,8 @@ export var GetRegistryRecordRequest$: StaticStructureSchema = [3, n0, _GRRR,
 ];
 export var GetRegistryRecordResponse$: StaticStructureSchema = [3, n0, _GRRRe,
   0,
-  [_rAe, _rA, _rIe, _n, _rT, _st, _cA, _uA, _dN, _des, _de, _rV, _sR, _pr, _cBAD, _cB, _cM, _cMSCS, _a, _sS],
-  [0, 0, 0, 0, 0, 0, 5, 5, 0, [() => Description, 0], [() => Descriptors$, 0], 0, 0, () => ProvenanceList, 2, 0, [() => CustomMetadataDocument, 0], 0, [() => RegistryRecordArtifactDownload$, 0], [() => RegistryRecordSynchronizedSource$, 0]], 8
+  [_rAe, _rA, _rIe, _n, _rT, _st, _cA, _uA, _dN, _de, _des, _rV, _sR, _pr, _cBAD, _cB, _cM, _cMSCS, _qS, _qB, _qA, _qR, _pAu, _a, _sS],
+  [0, 0, 0, 0, 0, 0, 5, 5, 0, [() => Description, 0], [() => Descriptors$, 0], 0, 0, () => ProvenanceList, 2, 0, [() => CustomMetadataDocument, 0], 0, 0, 0, 5, [() => QuarantineActionReason, 0], [() => RegistryRecordPublisherAssociation$, 0], [() => RegistryRecordArtifactDownload$, 0], [() => RegistryRecordSynchronizedSource$, 0]], 8
 ];
 export var GetRegistryRequest$: StaticStructureSchema = [3, n0, _GRR,
   0,
@@ -664,8 +727,8 @@ export var GetRegistryRequest$: StaticStructureSchema = [3, n0, _GRR,
 ];
 export var GetRegistryResponse$: StaticStructureSchema = [3, n0, _GRRe,
   0,
-  [_n, _rI, _rAe, _st, _cA, _uA, _des, _dCi, _eC, _aCp, _cMSC, _sR, _aDut],
-  [0, 0, 0, 0, 5, 5, [() => Description, 0], () => DiscoveryConfiguration$, () => EncryptionConfiguration$, () => ApprovalConfiguration$, [() => CustomMetadataSchemaConfiguration$, 0], 0, () => AutoDetection$], 6
+  [_n, _rI, _rAe, _st, _cA, _uA, _de, _dCi, _eC, _aCp, _cMSC, _sR, _aDut, _rVCS],
+  [0, 0, 0, 0, 5, 5, [() => Description, 0], () => DiscoveryConfiguration$, () => EncryptionConfiguration$, () => ApprovalConfiguration$, [() => CustomMetadataSchemaConfiguration$, 0], 0, () => AutoDetection$, [() => RecordVisibilityConfigurationState$, 0]], 6
 ];
 export var GitHubSynchronizedSource$: StaticStructureSchema = [3, n0, _GHSS,
   0,
@@ -685,7 +748,7 @@ export var ListPublisherAssociationsRequest$: StaticStructureSchema = [3, n0, _L
 export var ListPublisherAssociationsResponse$: StaticStructureSchema = [3, n0, _LPARi,
   0,
   [_i, _nT],
-  [() => PublisherAssociationList, 0], 1
+  [[() => PublisherAssociationList, 0], 0], 1
 ];
 export var ListPublishersRequest$: StaticStructureSchema = [3, n0, _LPR,
   0,
@@ -704,7 +767,7 @@ export var ListRegistriesRequest$: StaticStructureSchema = [3, n0, _LRR,
 ];
 export var ListRegistriesResponse$: StaticStructureSchema = [3, n0, _LRRi,
   0,
-  [_re, _nT],
+  [_reg, _nT],
   [[() => RegistrySummaryList, 0], 0], 1
 ];
 export var ListRegistryRecordsRequest$: StaticStructureSchema = [3, n0, _LRRR,
@@ -752,9 +815,14 @@ export var OAuth2AuthorizationData$: StaticStructureSchema = [3, n0, _OAAD,
   [_aU, _uI, _aAI, _eA],
   [[() => OAuthAuthorizationUrl, 0], [() => OAuthUserId, 0], 0, 5], 1
 ];
+export var PendingRecordVisibilityConfiguration$: StaticStructureSchema = [3, n0, _PRVC,
+  0,
+  [_ch, _do],
+  [0, [() => RecordVisibilityConfigurationDocument, 0]], 1
+];
 export var PrivateEndpointOverride$: StaticStructureSchema = [3, n0, _PEO,
   0,
-  [_do, _pE],
+  [_dom, _pE],
   [0, () => PrivateEndpoint$], 2
 ];
 export var Provenance$: StaticStructureSchema = [3, n0, _P,
@@ -770,22 +838,52 @@ export var ProvenanceSummary$: StaticStructureSchema = [3, n0, _PS,
 export var Publisher$: StaticStructureSchema = [3, n0, _Pu,
   0,
   [_v, _st, _cA, _uA, _pA, _iT, _sR, _dC, _t],
-  [() => Identifier$, 0, 4, 4, 0, 0, 0, () => DomainChallenge$, 128 | 0], 5
+  [() => Identifier$, 0, 4, 4, 0, 0, [() => StatusReason, 0], () => DomainChallenge$, 128 | 0], 5
 ];
 export var PublisherAssociation$: StaticStructureSchema = [3, n0, _PA,
   0,
   [_rA, _pI, _p, _st, _sR],
-  [0, 0, 0, 0, 0], 4
+  [0, 0, 0, 0, [() => StatusReason, 0]], 4
 ];
 export var PublisherSummary$: StaticStructureSchema = [3, n0, _PSu,
   0,
   [_v, _st, _cA, _pA, _iT, _aCs, _pAAC],
   [() => Identifier$, 0, 4, 0, 0, 1, 1], 4
 ];
+export var QuarantineRegisteredWorkloadRequest$: StaticStructureSchema = [3, n0, _QRWR,
+  0,
+  [_rI, _rIe, _r],
+  [[0, 1], [0, 1], [() => QuarantineActionReason, 0]], 3
+];
+export var QuarantineRegisteredWorkloadResponse$: StaticStructureSchema = [3, n0, _QRWRu,
+  0,
+  [_rAe, _rA, _rIe, _qS, _r, _qRA],
+  [0, 0, 0, 0, [() => QuarantineActionReason, 0], 5], 6
+];
+export var QuickAgentSourceDetails$: StaticStructureSchema = [3, n0, _QASD,
+  0,
+  [_cA, _uA],
+  [5, 5]
+];
 export var RecordTypeSchemaOverride$: StaticStructureSchema = [3, n0, _RTSO,
   0,
   [_rT, _sch],
   [0, [() => CustomMetadataSchemaDefinition, 0]], 2
+];
+export var RecordVisibilityConfigurationDelete$: StaticStructureSchema = [3, n0, _RVCDe,
+  0,
+  [_re],
+  [0]
+];
+export var RecordVisibilityConfigurationPut$: StaticStructureSchema = [3, n0, _RVCP,
+  0,
+  [_do, _re],
+  [[() => RecordVisibilityConfigurationDocument, 0], 0], 1
+];
+export var RecordVisibilityConfigurationState$: StaticStructureSchema = [3, n0, _RVCS,
+  0,
+  [_cur, _pe],
+  [[() => CurrentRecordVisibilityConfiguration$, 0], [() => PendingRecordVisibilityConfiguration$, 0]]
 ];
 export var RegistryFilter$: StaticStructureSchema = [3, n0, _RF,
   0,
@@ -814,7 +912,7 @@ export var RegistryRecordFilter$: StaticStructureSchema = [3, n0, _RRF,
 ];
 export var RegistryRecordIamCredentialProvider$: StaticStructureSchema = [3, n0, _RRICP,
   0,
-  [_rAo, _ser, _reg],
+  [_rAo, _ser, _regi],
   [0, 0, 0]
 ];
 export var RegistryRecordOAuthCredentialProvider$: StaticStructureSchema = [3, n0, _RROACP,
@@ -822,14 +920,19 @@ export var RegistryRecordOAuthCredentialProvider$: StaticStructureSchema = [3, n
   [_pAr, _gT, _sco, _cPu, _rU],
   [0, 0, 64 | 0, [() => CustomParameterMap, 0], 0], 1
 ];
+export var RegistryRecordPublisherAssociation$: StaticStructureSchema = [3, n0, _RRPA,
+  0,
+  [_pI, _pA, _st, _sR],
+  [0, 0, 0, [() => AssociationStatusReason, 0]], 3
+];
 export var RegistryRecordSummary$: StaticStructureSchema = [3, n0, _RRS,
   0,
-  [_rAe, _rA, _rIe, _n, _rT, _rV, _st, _cA, _uA, _dN, _des, _cBAD, _cB, _pSL, _cMSCS],
-  [0, 0, 0, 0, 0, 0, 0, 5, 5, 0, [() => Description, 0], 2, 0, () => ProvenanceSummaryList, 0], 9
+  [_rAe, _rA, _rIe, _n, _rT, _rV, _st, _cA, _uA, _dN, _de, _cBAD, _cB, _pSL, _pAu, _cMSCS, _qS],
+  [0, 0, 0, 0, 0, 0, 0, 5, 5, 0, [() => Description, 0], 2, 0, () => ProvenanceSummaryList, [() => RegistryRecordPublisherAssociation$, 0], 0, 0], 9
 ];
 export var RegistrySummary$: StaticStructureSchema = [3, n0, _RS,
   0,
-  [_n, _rI, _rAe, _st, _cA, _uA, _des, _dCi, _sR, _aDut],
+  [_n, _rI, _rAe, _st, _cA, _uA, _de, _dCi, _sR, _aDut],
   [0, 0, 0, 0, 5, 5, [() => Description, 0], () => DiscoveryConfiguration$, 0, () => AutoDetection$], 6
 ];
 export var S3SourceConfiguration$: StaticStructureSchema = [3, n0, _SSC,
@@ -871,6 +974,16 @@ export var TagResourceResponse$: StaticStructureSchema = [3, n0, _TRRa,
   0,
   [],
   []
+];
+export var UnquarantineRegisteredWorkloadRequest$: StaticStructureSchema = [3, n0, _URWR,
+  0,
+  [_rI, _rIe],
+  [[0, 1], [0, 1]], 2
+];
+export var UnquarantineRegisteredWorkloadResponse$: StaticStructureSchema = [3, n0, _URWRn,
+  0,
+  [_rAe, _rA, _rIe, _qS],
+  [0, 0, 0, 0], 4
 ];
 export var UntagResourceRequest$: StaticStructureSchema = [3, n0, _URR,
   0,
@@ -1095,7 +1208,7 @@ export var UpdatedSignatureAgentCardDescriptorFields$: StaticStructureSchema = [
 export var UpdatePublisherAssociationApprovalStatusRequest$: StaticStructureSchema = [3, n0, _UPAASR,
   0,
   [_rA, _aSp, _aSR],
-  [[0, 1], 0, 0], 3
+  [[0, 1], 0, [() => StatusReason, 0]], 3
 ];
 export var UpdatePublisherAssociationApprovalStatusResponse$: StaticStructureSchema = [3, n0, _UPAASRp,
   0,
@@ -1104,13 +1217,13 @@ export var UpdatePublisherAssociationApprovalStatusResponse$: StaticStructureSch
 ];
 export var UpdateRegistryRecordRequest$: StaticStructureSchema = [3, n0, _URRR,
   0,
-  [_rI, _rIe, _n, _dN, _des, _rT, _de, _a, _rV, _cM, _tS, _fA, _pr],
+  [_rI, _rIe, _n, _dN, _de, _rT, _des, _a, _rV, _cM, _tS, _fA, _pr],
   [[0, 1], [0, 1], 0, () => UpdatedDisplayName$, [() => UpdatedDescription$, 0], 0, [() => UpdatedDescriptors$, 0], [() => UpdatedRegistryRecordArtifact$, 0], 0, [() => UpdatedCustomMetadataMap$, 0], 2, 2, () => ProvenanceList], 2
 ];
 export var UpdateRegistryRecordResponse$: StaticStructureSchema = [3, n0, _URRRp,
   0,
-  [_rAe, _rA, _rIe, _n, _rT, _st, _cA, _uA, _dN, _des, _de, _rV, _sR, _pr, _cBAD, _cB, _cM, _cMSCS, _aDu],
-  [0, 0, 0, 0, 0, 0, 5, 5, 0, [() => Description, 0], [() => Descriptors$, 0], 0, 0, () => ProvenanceList, 2, 0, [() => CustomMetadataDocument, 0], 0, [() => AuthorizationData$, 0]], 8
+  [_rAe, _rA, _rIe, _n, _rT, _st, _cA, _uA, _dN, _de, _des, _rV, _sR, _pr, _cBAD, _cB, _cM, _cMSCS, _qS, _qB, _qA, _qR, _aDu],
+  [0, 0, 0, 0, 0, 0, 5, 5, 0, [() => Description, 0], [() => Descriptors$, 0], 0, 0, () => ProvenanceList, 2, 0, [() => CustomMetadataDocument, 0], 0, 0, 0, 5, [() => QuarantineActionReason, 0], [() => AuthorizationData$, 0]], 8
 ];
 export var UpdateRegistryRecordStatusRequest$: StaticStructureSchema = [3, n0, _URRSR,
   0,
@@ -1124,13 +1237,13 @@ export var UpdateRegistryRecordStatusResponse$: StaticStructureSchema = [3, n0, 
 ];
 export var UpdateRegistryRequest$: StaticStructureSchema = [3, n0, _URRp,
   0,
-  [_rI, _n, _des, _dCi, _aCp, _cMSC, _aDC],
-  [[0, 1], 0, [() => UpdatedDescription$, 0], () => UpdatedDiscoveryConfiguration$, () => UpdatedApprovalConfiguration$, [() => UpdatedCustomMetadataSchemaConfiguration$, 0], () => UpdatedAutoDetectionConfiguration$], 1
+  [_rI, _n, _de, _dCi, _aCp, _cMSC, _aDC, _rVC],
+  [[0, 1], 0, [() => UpdatedDescription$, 0], () => UpdatedDiscoveryConfiguration$, () => UpdatedApprovalConfiguration$, [() => UpdatedCustomMetadataSchemaConfiguration$, 0], () => UpdatedAutoDetectionConfiguration$, [() => RecordVisibilityConfigurationUpdate$, 0]], 1
 ];
 export var UpdateRegistryResponse$: StaticStructureSchema = [3, n0, _URRpd,
   0,
-  [_n, _rI, _rAe, _st, _cA, _uA, _des, _dCi, _eC, _aCp, _cMSC, _sR, _aDut],
-  [0, 0, 0, 0, 5, 5, [() => Description, 0], () => DiscoveryConfiguration$, () => EncryptionConfiguration$, () => ApprovalConfiguration$, [() => CustomMetadataSchemaConfiguration$, 0], 0, () => AutoDetection$], 6
+  [_n, _rI, _rAe, _st, _cA, _uA, _de, _dCi, _eC, _aCp, _cMSC, _sR, _aDut, _rVCS],
+  [0, 0, 0, 0, 5, 5, [() => Description, 0], () => DiscoveryConfiguration$, () => EncryptionConfiguration$, () => ApprovalConfiguration$, [() => CustomMetadataSchemaConfiguration$, 0], 0, () => AutoDetection$, [() => RecordVisibilityConfigurationState$, 0]], 6
 ];
 export var ValidatePublisherRequest$: StaticStructureSchema = [3, n0, _VPR,
   0,
@@ -1140,7 +1253,7 @@ export var ValidatePublisherRequest$: StaticStructureSchema = [3, n0, _VPR,
 export var ValidatePublisherResponse$: StaticStructureSchema = [3, n0, _VPRa,
   0,
   [_v, _st, _cA, _uA, _pA, _iT, _sR, _dC, _t],
-  [() => Identifier$, 0, 4, 4, 0, 0, 0, () => DomainChallenge$, 128 | 0], 5
+  [() => Identifier$, 0, 4, 4, 0, 0, [() => StatusReason, 0], () => DomainChallenge$, 128 | 0], 5
 ];
 export var ValidationExceptionField$: StaticStructureSchema = [3, n0, _VEF,
   0,
@@ -1173,7 +1286,8 @@ var ProvenanceSummaryList: StaticListSchema = [1, n0, _PSL,
   0, () => ProvenanceSummary$
 ];
 var PublisherAssociationList: StaticListSchema = [1, n0, _PAL,
-  0, () => PublisherAssociation$
+  0, [() => PublisherAssociation$,
+    0]
 ];
 var PublisherSummaryList: StaticListSchema = [1, n0, _PSLu,
   0, () => PublisherSummary$
@@ -1235,13 +1349,18 @@ export var ClaimMatchValueType$: StaticUnionSchema = [4, n0, _CMVT,
 ];
 export var Identifier$: StaticUnionSchema = [4, n0, _I,
   0,
-  [_do],
+  [_dom],
   [0]
 ];
 export var PrivateEndpoint$: StaticUnionSchema = [4, n0, _PE,
   0,
   [_sMLR, _mVR],
   [() => SelfManagedLatticeResource$, () => ManagedVpcResource$]
+];
+export var RecordVisibilityConfigurationUpdate$: StaticUnionSchema = [4, n0, _RVCU,
+  0,
+  [_pu, _del],
+  [[() => RecordVisibilityConfigurationPut$, 0], () => RecordVisibilityConfigurationDelete$]
 ];
 export var RegistryRecordCredentialProviderUnion$: StaticUnionSchema = [4, n0, _RRCPU,
   0,
@@ -1260,8 +1379,8 @@ export var SelfManagedLatticeResource$: StaticUnionSchema = [4, n0, _SMLR,
 ];
 export var SourceDetails$: StaticUnionSchema = [4, n0, _SD,
   0,
-  [_aR, _aG],
-  [() => AgentCoreRuntimeSourceDetails$, () => AgentCoreGatewaySourceDetails$]
+  [_aR, _aG, _qAu, _dAAS, _eD],
+  [() => AgentCoreRuntimeSourceDetails$, () => AgentCoreGatewaySourceDetails$, () => QuickAgentSourceDetails$, () => DevOpsAgentAgentSpaceSourceDetails$, () => EksDeploymentSourceDetails$]
 ];
 export var AssociatePublisher$: StaticOperationSchema = [9, n0, _AP,
   { [_h]: ["POST", "/associations", 201] }, () => AssociatePublisherRequest$, () => AssociatePublisherResponse$
@@ -1311,11 +1430,17 @@ export var ListRegistryRecords$: StaticOperationSchema = [9, n0, _LRRis,
 export var ListTagsForResource$: StaticOperationSchema = [9, n0, _LTFR,
   { [_h]: ["GET", "/tags/{resourceArn+}", 200] }, () => ListTagsForResourceRequest$, () => ListTagsForResourceResponse$
 ];
+export var QuarantineRegisteredWorkload$: StaticOperationSchema = [9, n0, _QRW,
+  { [_h]: ["POST", "/registries/{registryId}/records/{recordId}/quarantine", 202] }, () => QuarantineRegisteredWorkloadRequest$, () => QuarantineRegisteredWorkloadResponse$
+];
 export var SubmitRegistryRecordForApproval$: StaticOperationSchema = [9, n0, _SRRFA,
   { [_h]: ["POST", "/registries/{registryId}/records/{recordId}/submit-for-approval", 202] }, () => SubmitRegistryRecordForApprovalRequest$, () => SubmitRegistryRecordForApprovalResponse$
 ];
 export var TagResource$: StaticOperationSchema = [9, n0, _TR,
   { [_h]: ["POST", "/tags/{resourceArn+}", 204] }, () => TagResourceRequest$, () => TagResourceResponse$
+];
+export var UnquarantineRegisteredWorkload$: StaticOperationSchema = [9, n0, _URW,
+  { [_h]: ["POST", "/registries/{registryId}/records/{recordId}/unquarantine", 202] }, () => UnquarantineRegisteredWorkloadRequest$, () => UnquarantineRegisteredWorkloadResponse$
 ];
 export var UntagResource$: StaticOperationSchema = [9, n0, _UR,
   { [_h]: ["DELETE", "/tags/{resourceArn+}", 204] }, () => UntagResourceRequest$, () => UntagResourceResponse$

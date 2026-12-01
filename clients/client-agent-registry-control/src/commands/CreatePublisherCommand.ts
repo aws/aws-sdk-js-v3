@@ -23,16 +23,7 @@ export interface CreatePublisherCommandInput extends CreatePublisherRequest {}
 export interface CreatePublisherCommandOutput extends CreatePublisherResponse, __MetadataBearer {}
 
 /**
- * Create a publisher for a domain you control. The publisher starts in ACTION_REQUIRED, and the
- * response includes a domainChallenge. To verify the domain, create a DNS TXT record with the
- * challenge's recordName and recordValue. When the registry finds the record, the publisher becomes
- * ACTIVE and you can associate registry records with it.
- * Your account can have one publisher per domain. Creating a second publisher for the same domain
- * fails with ConflictException unless the request repeats the original clientToken, which returns the
- * existing publisher. The request also fails with ConflictException when another account has already
- * verified the domain.
- * If your account has reached its Publisher quota, the request fails with
- * ServiceQuotaExceededException (HTTP 402). Delete an unused Publisher or request a quota increase.
+ * <p>Creates a publisher for a domain that you control. With a publisher, you can assign public identifiers under your domain to registry records. The publisher starts in <code>ACTION_REQUIRED</code> and becomes <code>ACTIVE</code> after you complete the <code>domainChallenge</code> in the response.</p> <p>Your account can have one publisher for each domain. Creating a second publisher for the same domain fails with <code>ConflictException</code>, unless the request repeats the original <code>clientToken</code>, which returns the existing publisher. The request also fails with <code>ConflictException</code> if another account has already verified the domain. If your account has reached its publisher quota, the request fails with <code>ServiceQuotaExceededException</code>. You can delete an unused publisher or request a quota increase.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

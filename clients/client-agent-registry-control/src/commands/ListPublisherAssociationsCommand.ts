@@ -23,10 +23,7 @@ export interface ListPublisherAssociationsCommandInput extends ListPublisherAsso
 export interface ListPublisherAssociationsCommandOutput extends ListPublisherAssociationsResponse, __MetadataBearer {}
 
 /**
- * List the registry record associations your account created. Pass publisherArn to list only the
- * associations for that publisher; omit it to list associations across all publishers. Results are
- * eventually consistent, so an association you just created or removed can take a few seconds to
- * appear in or disappear from the list.
+ * <p>Lists the registry record associations that your account created. Specify <code>publisherArn</code> to list only the associations for that publisher, or omit it to list associations across all of your publishers. Results are eventually consistent, so an association that you just created or removed can take a few seconds to appear in or disappear from the list.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

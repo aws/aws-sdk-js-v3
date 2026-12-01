@@ -161,7 +161,7 @@ export const VerificationStatus = {
   ACTION_REQUIRED: "ACTION_REQUIRED",
   ACTIVE: "ACTIVE",
   /**
-   * A delete is in progress.
+   * <p>A delete is in progress.</p>
    */
   DELETING: "DELETING",
   FAILED: "FAILED",
@@ -233,6 +233,9 @@ export type ProvenanceRelation = (typeof ProvenanceRelation)[keyof typeof Proven
 export const SourceType = {
   AWS_BEDROCK_AGENTCORE_GATEWAY: "AWS::BedrockAgentCore::Gateway",
   AWS_BEDROCK_AGENTCORE_RUNTIME: "AWS::BedrockAgentCore::Runtime",
+  AWS_DEVOPSAGENT_AGENTSPACE: "AWS::DevOpsAgent::AgentSpace",
+  AWS_EKS_DEPLOYMENT: "AWS::EKS::Deployment",
+  AWS_QUICK_AGENT: "AWS::QuickSight::Agent",
 } as const;
 /**
  * @public
@@ -296,6 +299,20 @@ export type CustomMetadataSchemaComplianceStatus =
  * @public
  * @enum
  */
+export const QuarantineStatus = {
+  QUARANTINED: "QUARANTINED",
+  QUARANTINING: "QUARANTINING",
+  UNQUARANTINING: "UNQUARANTINING",
+} as const;
+/**
+ * @public
+ */
+export type QuarantineStatus = (typeof QuarantineStatus)[keyof typeof QuarantineStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const RegistryRecordFilterName = {
   NAME: "name",
   RECORD_TYPE: "recordType",
@@ -323,6 +340,7 @@ export type AutoApprovalRule = (typeof AutoApprovalRule)[keyof typeof AutoApprov
  * @enum
  */
 export const AutoDetectionScope = {
+  ACCOUNT: "ACCOUNT",
   ORGANIZATION: "ORGANIZATION",
 } as const;
 /**
@@ -373,6 +391,20 @@ export const AutoDetectionStatus = {
  * @public
  */
 export type AutoDetectionStatus = (typeof AutoDetectionStatus)[keyof typeof AutoDetectionStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const RecordVisibilityConfigurationChange = {
+  DELETE: "DELETE",
+  PUT: "PUT",
+} as const;
+/**
+ * @public
+ */
+export type RecordVisibilityConfigurationChange =
+  (typeof RecordVisibilityConfigurationChange)[keyof typeof RecordVisibilityConfigurationChange];
 
 /**
  * @public

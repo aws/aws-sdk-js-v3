@@ -67,10 +67,17 @@ export interface ListRegistryRecordsCommandOutput extends ListRegistryRecordsRes
  * //         { // ProvenanceSummary
  * //           relation: "DETECTED_FROM", // required
  * //           sourceId: "STRING_VALUE", // required
- * //           sourceType: "AWS::BedrockAgentCore::Runtime" || "AWS::BedrockAgentCore::Gateway",
+ * //           sourceType: "AWS::BedrockAgentCore::Runtime" || "AWS::BedrockAgentCore::Gateway" || "AWS::QuickSight::Agent" || "AWS::DevOpsAgent::AgentSpace" || "AWS::EKS::Deployment",
  * //         },
  * //       ],
+ * //       publisherAssociation: { // RegistryRecordPublisherAssociation
+ * //         publicIdentifier: "STRING_VALUE", // required
+ * //         publisherArn: "STRING_VALUE", // required
+ * //         status: "PENDING_APPROVAL" || "APPROVED" || "REJECTED" || "SUSPENDED", // required
+ * //         statusReason: "STRING_VALUE",
+ * //       },
  * //       customMetadataSchemaComplianceStatus: "COMPLIANT" || "NON_COMPLIANT",
+ * //       quarantineStatus: "QUARANTINING" || "QUARANTINED" || "UNQUARANTINING",
  * //     },
  * //   ],
  * //   nextToken: "STRING_VALUE",

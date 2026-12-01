@@ -130,9 +130,10 @@ export interface CreateRegistryCommandOutput extends CreateRegistryResponse, __M
  *     ],
  *   },
  *   autoDetectionConfiguration: { // AutoDetectionConfiguration
- *     scope: "ORGANIZATION", // required
+ *     scope: "ORGANIZATION" || "ACCOUNT", // required
  *     enabled: true || false, // required
  *   },
+ *   recordVisibilityConfiguration: "STRING_VALUE",
  * };
  * const command = new CreateRegistryCommand(input);
  * const response = await client.send(command);
