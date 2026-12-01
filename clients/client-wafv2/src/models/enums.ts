@@ -1098,6 +1098,7 @@ export type EventSortBy = (typeof EventSortBy)[keyof typeof EventSortBy];
 export const ResourceType = {
   AGENTCORE_GATEWAY: "AGENTCORE_GATEWAY",
   AMPLIFY: "AMPLIFY",
+  AMPLIFY_GEN_3: "AMPLIFY_GEN_3",
   API_GATEWAY: "API_GATEWAY",
   APPLICATION_LOAD_BALANCER: "APPLICATION_LOAD_BALANCER",
   APPSYNC: "APPSYNC",
