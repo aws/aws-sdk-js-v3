@@ -622,13 +622,22 @@ export interface AnomalyDateInterval {
 
 /**
  * <p>The Cost Categories values used for filtering the costs.</p>
- *          <p>If <code>Values</code> and <code>Key</code> are not specified, the <code>ABSENT</code>
- *             <code>MatchOption</code> is applied to all Cost Categories. That is, it filters on
- *             resources that aren't mapped to any Cost Categories.</p>
- *          <p>If <code>Values</code> is provided and <code>Key</code> isn't specified, the
- *                 <code>ABSENT</code>
- *             <code>MatchOption</code> is applied to the Cost Categories <code>Key</code> only. That
- *             is, it filters on resources without the given Cost Categories key.</p>
+ *          <p>In operations that support <code>ABSENT</code>, such as <code>GetCostAndUsage</code>,
+ *             you can filter on resources that aren't mapped to any Cost Categories. Set
+ *                 <code>MatchOptions</code> to <code>ABSENT</code> and omit <code>Key</code> and
+ *                 <code>Values</code>. Not all operations support <code>ABSENT</code>. For example,
+ *                 <code>GetReservationCoverage</code>, <code>GetSavingsPlansCoverage</code>, and cost
+ *             category rules don't.</p>
+ *          <p>To filter on resources without a given Cost Categories key, set
+ *                 <code>MatchOptions</code> to <code>ABSENT</code>, specify the <code>Key</code>,
+ *             and omit <code>Values</code>.</p>
+ *          <p>A <code>Key</code> without <code>Values</code> doesn't apply <code>ABSENT</code>. In
+ *             Cost Explorer operations such as <code>GetCostAndUsage</code>, unless
+ *                 <code>MatchOptions</code> includes <code>ABSENT</code>, you must specify both
+ *                 <code>Key</code> and <code>Values</code>, or the request fails with a
+ *                 <code>ValidationException</code>.</p>
+ *          <p>If <code>MatchOptions</code> includes <code>ABSENT</code> and you also specify
+ *                 <code>Values</code>, the request fails with a <code>ValidationException</code>.</p>
  * @public
  */
 export interface CostCategoryValues {
@@ -645,10 +654,27 @@ export interface CostCategoryValues {
   Values?: string[] | undefined;
 
   /**
-   * <p>The match options that you can use to filter your results. MatchOptions is only
-   *             applicable for actions related to cost category. The default values for
-   *                 <code>MatchOptions</code> is <code>EQUALS</code> and <code>CASE_SENSITIVE</code>.
-   *         </p>
+   * <p>The match options that you can use to filter your results. The supported values
+   *             depend on the operation. Refer to the documentation for each specific API to see what is
+   *             supported. For example, <code>GetCostAndUsage</code> supports the following
+   *             values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>EQUALS</code> - Matches values exactly.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ABSENT</code> - Matches costs that don't have a value for the
+   *                     key.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>CASE_SENSITIVE</code> - Matches values with case sensitivity.</p>
+   *             </li>
+   *          </ul>
+   *          <p>The default values for <code>MatchOptions</code> are <code>EQUALS</code> and
+   *                 <code>CASE_SENSITIVE</code>.</p>
    * @public
    */
   MatchOptions?: MatchOption[] | undefined;
@@ -688,10 +714,12 @@ export interface DimensionValues {
 
   /**
    * <p>The match options that you can use to filter your results.</p>
-   *          <p>
-   *             <code>MatchOptions</code> is only applicable for actions related to cost category and
-   *             Anomaly Subscriptions. Refer to the documentation for each specific API to see what is
-   *             supported.</p>
+   *          <p>The supported <code>MatchOptions</code> values depend on the operation. Refer to the
+   *             documentation for each specific API to see what is supported. For example, for
+   *                 <code>Dimensions</code> filters, <code>GetCostAndUsage</code> supports only
+   *                 <code>EQUALS</code> and <code>CASE_SENSITIVE</code>. Other match options are
+   *             supported only by specific operations, such as cost category rules and anomaly
+   *             subscriptions.</p>
    *          <p>The default values for <code>MatchOptions</code> are <code>EQUALS</code> and
    *                 <code>CASE_SENSITIVE</code>.</p>
    * @public
@@ -824,18 +852,29 @@ export interface ProductAttributeValues {
 
 /**
  * <p>The values that are available for a tag.</p>
- *          <p>If <code>Values</code> and <code>Key</code> aren't specified, the <code>ABSENT</code>
- *             <code>MatchOption</code> is applied to all tags. That is, it's filtered on resources
- *             with no tags.</p>
- *          <p>If <code>Key</code> is provided and <code>Values</code> isn't specified, the
- *                 <code>ABSENT</code>
- *             <code>MatchOption</code> is applied to the tag <code>Key</code> only. That is, it's
- *             filtered on resources without the given tag key.</p>
+ *          <p>In operations that support <code>ABSENT</code>, such as <code>GetCostAndUsage</code>,
+ *             you can filter on resources with no tags. Set <code>MatchOptions</code> to
+ *                 <code>ABSENT</code> and omit <code>Key</code> and <code>Values</code>. Not all
+ *             operations support <code>ABSENT</code>. For example, <code>GetReservationCoverage</code>
+ *             and <code>GetSavingsPlansCoverage</code> don't.</p>
+ *          <p>To filter on resources without a given tag key, set <code>MatchOptions</code> to
+ *                 <code>ABSENT</code>, specify the <code>Key</code>, and omit
+ *             <code>Values</code>.</p>
+ *          <p>A <code>Key</code> without <code>Values</code> doesn't apply <code>ABSENT</code>. In
+ *             Cost Explorer operations such as <code>GetCostAndUsage</code>, unless
+ *                 <code>MatchOptions</code> includes <code>ABSENT</code>, you must specify both
+ *                 <code>Key</code> and <code>Values</code>, or the request fails with a
+ *                 <code>ValidationException</code>.</p>
+ *          <p>If <code>MatchOptions</code> includes <code>ABSENT</code> and you also specify
+ *                 <code>Values</code>, the request fails with a <code>ValidationException</code>.</p>
  * @public
  */
 export interface TagValues {
   /**
    * <p>The key for the tag.</p>
+   *          <p>Specify user-defined tag keys without the <code>user:</code> prefix. For example, use
+   *                 <code>team</code>, not <code>user:team</code>. Tag keys that Amazon Web Services
+   *             generates keep their <code>aws:</code> prefix.</p>
    * @public
    */
   Key?: string | undefined;
@@ -847,10 +886,27 @@ export interface TagValues {
   Values?: string[] | undefined;
 
   /**
-   * <p>The match options that you can use to filter your results. <code>MatchOptions</code>
-   *             is only applicable for actions related to cost category. The default values for
-   *                 <code>MatchOptions</code> are <code>EQUALS</code> and
-   *             <code>CASE_SENSITIVE</code>.</p>
+   * <p>The match options that you can use to filter your results. The supported values
+   *             depend on the operation. Refer to the documentation for each specific API to see what is
+   *             supported. For example, <code>GetCostAndUsage</code> supports the following
+   *             values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>EQUALS</code> - Matches values exactly.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ABSENT</code> - Matches costs that don't have a value for the
+   *                     key.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>CASE_SENSITIVE</code> - Matches values with case sensitivity.</p>
+   *             </li>
+   *          </ul>
+   *          <p>The default values for <code>MatchOptions</code> are <code>EQUALS</code> and
+   *                 <code>CASE_SENSITIVE</code>.</p>
    * @public
    */
   MatchOptions?: MatchOption[] | undefined;
@@ -1639,7 +1695,10 @@ export interface GetCostCategoriesResponse {
   ReturnSize: number | undefined;
 
   /**
-   * <p>The total number of objects.</p>
+   * <p>The total number of objects. When you specify <code>SortBy</code>, <code>TotalSize</code> equals
+   *         <code>ReturnSize</code>: the number of values that Cost Explorer returns after it applies
+   *       the <code>MaxResults</code> limit, not the number of values that match the request. Without <code>SortBy</code>,
+   *         <code>TotalSize</code> can be greater than <code>ReturnSize</code>.</p>
    * @public
    */
   TotalSize: number | undefined;
@@ -1729,7 +1788,7 @@ export interface GetCostForecastResponse {
  */
 export interface GetDimensionValuesResponse {
   /**
-   * <p>The filters that you used to filter your request. Some dimensions are available only
+   * <p>The dimension values that match your request. Some dimensions are available only
    *       for a specific context.</p>
    *          <p>If you set the context to <code>COST_AND_USAGE</code>, you can use the following
    *       dimensions for searching:</p>
@@ -1738,8 +1797,9 @@ export interface GetDimensionValuesResponse {
    *                <p>AZ - The Availability Zone. An example is <code>us-east-1a</code>.</p>
    *             </li>
    *             <li>
-   *                <p>DATABASE_ENGINE - The Amazon Relational Database Service database. Examples are
-   *           Aurora or MySQL.</p>
+   *                <p>DATABASE_ENGINE - The Amazon Relational Database Service database engine. Examples
+   *           are <code>Aurora MySQL</code>, <code>Aurora PostgreSQL</code>, and
+   *           <code>MySQL</code>.</p>
    *             </li>
    *             <li>
    *                <p>INSTANCE_TYPE - The type of Amazon EC2 instance. An example is
@@ -1755,19 +1815,22 @@ export interface GetDimensionValuesResponse {
    *           account.</p>
    *             </li>
    *             <li>
-   *                <p>OPERATING_SYSTEM - The operating system. Examples are Windows or Linux.</p>
+   *                <p>OPERATING_SYSTEM - The operating system. Examples are <code>Linux/UNIX</code>,
+   *             <code>Windows (Amazon VPC)</code>, and <code>Red Hat Enterprise Linux</code>.</p>
    *             </li>
    *             <li>
    *                <p>OPERATION - The action performed. Examples include <code>RunInstance</code> and
    *             <code>CreateBucket</code>.</p>
    *             </li>
    *             <li>
-   *                <p>PLATFORM - The Amazon EC2 operating system. Examples are Windows or
-   *           Linux.</p>
+   *                <p>PLATFORM - The operating system or platform of the usage. Examples are
+   *             <code>Linux/UNIX</code>, <code>Windows (Amazon VPC)</code>, and <code>Red Hat Enterprise
+   *             Linux</code>.</p>
    *             </li>
    *             <li>
    *                <p>PURCHASE_TYPE - The reservation type of the purchase to which this usage is
-   *           related. Examples include On-Demand Instances and Standard Reserved Instances.</p>
+   *           related. Examples include <code>On Demand Instances</code>, <code>Standard Reserved
+   *             Instances</code>, <code>Spot Instances</code>, and <code>Savings Plans</code>.</p>
    *             </li>
    *             <li>
    *                <p>SERVICE - The Amazon Web Services service such as Amazon DynamoDB.</p>
@@ -1783,12 +1846,13 @@ export interface GetDimensionValuesResponse {
    *             </li>
    *             <li>
    *                <p>RECORD_TYPE - The different types of charges such as RI fees, usage costs, tax
-   *           refunds, and credits.</p>
+   *           refunds, and credits. Examples include <code>Usage</code>, <code>Credit</code>, <code>Tax</code>,
+   *             <code>Recurring</code>, <code>Upfront</code>, and <code>Support</code>.</p>
    *             </li>
    *             <li>
    *                <p>RESOURCE_ID - The unique identifier of the resource. ResourceId is an opt-in
-   *           feature only available for last 14 days for EC2-Compute Service. You can opt-in by
-   *           enabling <code>Hourly</code> and <code>Resource Level Data</code> in Cost Management Console preferences.</p>
+   *           feature that is available for the last 14 days. You can opt in by enabling resource-level
+   *           data for the services that you want in Cost Management Console preferences.</p>
    *             </li>
    *          </ul>
    *          <p>If you set the context to <code>RESERVATIONS</code>, you can use the following
@@ -1798,46 +1862,48 @@ export interface GetDimensionValuesResponse {
    *                <p>AZ - The Availability Zone. An example is <code>us-east-1a</code>.</p>
    *             </li>
    *             <li>
-   *                <p>CACHE_ENGINE - The Amazon ElastiCache operating system. Examples are Windows or
-   *           Linux.</p>
-   *             </li>
-   *             <li>
-   *                <p>DEPLOYMENT_OPTION - The scope of Amazon Relational Database Service deployments.
-   *           Valid values are <code>SingleAZ</code> and <code>MultiAZ</code>.</p>
-   *             </li>
-   *             <li>
    *                <p>INSTANCE_TYPE - The type of Amazon EC2 instance. An example is
    *             <code>m4.xlarge</code>.</p>
    *             </li>
    *             <li>
-   *                <p>LINKED_ACCOUNT - The description in the attribute map that includes the full name
-   *           of the member account. The value field contains the Amazon Web Services ID of the member
-   *           account.</p>
+   *                <p>INSTANCE_TYPE_FAMILY - The family of the instance type. An example is
+   *             <code>m5</code>.</p>
    *             </li>
    *             <li>
-   *                <p>PLATFORM - The Amazon EC2 operating system. Examples are Windows or
-   *           Linux.</p>
+   *                <p>LINKED_ACCOUNT - The Amazon Web Services ID of the member account. The
+   *             <code>name</code> attribute contains the full name of the member account.</p>
+   *             </li>
+   *             <li>
+   *                <p>PLATFORM - The platform of the reservation. For Amazon EC2, examples are
+   *             <code>Linux/UNIX</code>, <code>Windows</code>, and <code>Red Hat Enterprise Linux</code>.
+   *           For Amazon Relational Database Service and Amazon ElastiCache, the value is the engine,
+   *           such as <code>MySQL</code> or <code>Redis</code>. These values can differ from the
+   *             <code>COST_AND_USAGE</code> values, for example <code>Windows</code> instead of
+   *             <code>Windows (Amazon VPC)</code>.</p>
    *             </li>
    *             <li>
    *                <p>REGION - The Amazon Web Services Region.</p>
    *             </li>
    *             <li>
    *                <p>SCOPE (Utilization only) - The scope of a Reserved Instance (RI). Values are
-   *           regional or a single Availability Zone.</p>
+   *             <code>Region</code> and <code>Availability Zone</code>.</p>
    *             </li>
    *             <li>
-   *                <p>TAG (Coverage only) - The tags that are associated with a Reserved Instance
-   *           (RI).</p>
+   *                <p>SERVICE - The Amazon Web Services service of the reservation, such as Amazon
+   *           Relational Database Service.</p>
    *             </li>
    *             <li>
-   *                <p>TENANCY - The tenancy of a resource. Examples are shared or dedicated.</p>
+   *                <p>TENANCY - The tenancy of the reservation. Values are <code>Shared</code> and
+   *             <code>Dedicated</code>.</p>
    *             </li>
    *          </ul>
    *          <p>If you set the context to <code>SAVINGS_PLANS</code>, you can use the following
    *       dimensions for searching:</p>
    *          <ul>
    *             <li>
-   *                <p>SAVINGS_PLANS_TYPE - Type of Savings Plans (EC2 Instance or Compute)</p>
+   *                <p>SAVINGS_PLANS_TYPE - Type of Savings Plans. Examples are
+   *             <code>ComputeSavingsPlans</code>, <code>EC2InstanceSavingsPlans</code>,
+   *             <code>SageMakerSavingsPlans</code>, and <code>DatabaseSavingsPlans</code>.</p>
    *             </li>
    *             <li>
    *                <p>PAYMENT_OPTION - Payment option for the given Savings Plans (for example, All
@@ -1851,9 +1917,8 @@ export interface GetDimensionValuesResponse {
    *           <code>m5</code>)</p>
    *             </li>
    *             <li>
-   *                <p>LINKED_ACCOUNT - The description in the attribute map that includes the full name
-   *           of the member account. The value field contains the Amazon Web Services ID of the member
-   *           account.</p>
+   *                <p>LINKED_ACCOUNT - The Amazon Web Services ID of the member account. The
+   *             <code>name</code> attribute contains the full name of the member account.</p>
    *             </li>
    *             <li>
    *                <p>SAVINGS_PLAN_ARN - The unique identifier for your Savings Plan</p>
@@ -1870,7 +1935,11 @@ export interface GetDimensionValuesResponse {
   ReturnSize: number | undefined;
 
   /**
-   * <p>The total number of search results.</p>
+   * <p>The total number of search results. When you specify <code>SortBy</code>, <code>TotalSize</code> equals
+   *         <code>ReturnSize</code>: the number of values that Cost Explorer returns after it applies
+   *       the <code>MaxResults</code> limit, not the number of values that match the request. In the <code>COST_AND_USAGE</code>
+   *       context without <code>SortBy</code>, <code>TotalSize</code> can be greater than
+   *         <code>ReturnSize</code>.</p>
    * @public
    */
   TotalSize: number | undefined;
@@ -1884,12 +1953,15 @@ export interface GetDimensionValuesResponse {
 }
 
 /**
- * <p>How much it costs to run an instance.</p>
+ * <p>The cost of the On-Demand Instance usage that reservations didn't cover.</p>
  * @public
  */
 export interface CoverageCost {
   /**
-   * <p>How much an On-Demand Instance costs.</p>
+   * <p>The cost of the On-Demand Instance usage that reservations didn't cover (the usage in
+   *                 <code>OnDemandHours</code>), at public On-Demand rates. It doesn't include Spot
+   *             usage or usage that Savings Plans covered. This isn't your billed cost. It's 0 for usage
+   *             that has no public On-Demand rate.</p>
    * @public
    */
   OnDemandCost?: string | undefined;
@@ -1984,7 +2056,8 @@ export interface Coverage {
   CoverageNormalizedUnits?: CoverageNormalizedUnits | undefined;
 
   /**
-   * <p>The amount of cost that the reservation covered.</p>
+   * <p>The cost of the On-Demand Instance usage that reservations didn't cover, at public
+   *             On-Demand rates.</p>
    * @public
    */
   CoverageCost?: CoverageCost | undefined;
@@ -4361,13 +4434,19 @@ export interface GetSavingsPlansUtilizationDetailsResponse {
   SavingsPlansUtilizationDetails: SavingsPlansUtilizationDetail[] | undefined;
 
   /**
-   * <p>The total Savings Plans utilization, regardless of time period.</p>
+   * <p>The total Savings Plans utilization for the Savings Plans in this page of results.
+   *         <code>Total</code> covers only the current page, not the whole query. If the response
+   *       includes a <code>NextToken</code>, add <code>TotalCommitment</code> and
+   *         <code>UsedCommitment</code> across all pages, and then compute the utilization percentage
+   *       from those sums.</p>
    * @public
    */
   Total?: SavingsPlansUtilizationAggregates | undefined;
 
   /**
-   * <p>The time period of the request. </p>
+   * <p>The time period that the response covers. <code>End</code> can be earlier than the
+   *         <code>End</code> date in the request if utilization data isn't complete for the whole
+   *       period.</p>
    * @public
    */
   TimePeriod: DateInterval | undefined;
@@ -4404,7 +4483,10 @@ export interface GetTagsResponse {
   ReturnSize: number | undefined;
 
   /**
-   * <p>The total number of query results.</p>
+   * <p>The total number of query results. When you specify <code>SortBy</code>, <code>TotalSize</code> equals
+   *         <code>ReturnSize</code>: the number of values that Cost Explorer returns after it applies
+   *       the <code>MaxResults</code> limit, not the number of values that match the request. Without <code>SortBy</code>,
+   *         <code>TotalSize</code> can be greater than <code>ReturnSize</code>.</p>
    * @public
    */
   TotalSize: number | undefined;
@@ -4688,7 +4770,7 @@ export interface ListCostCategoryDefinitionsRequest {
 
   /**
    * <p>
-   *       Filter cost category definitions that are supported by given resource types based on the latest version. If the filter is present, the result only includes Cost Categories that supports input resource type. If the filter isn't provided, no filtering is applied. The valid values are <code>billing:rispgroupsharing</code>, <code>billing:billingview</code>, and <code>billing:creditsharing</code>.
+   *       Filter cost category definitions that are supported by given resource types based on the latest version. If the filter is present, the result only includes Cost Categories that supports input resource type. If the filter isn't provided, no filtering is applied. The valid values are <code>billing:rispgroupsharing</code>, <code>billing:billingview</code>, <code>billing:creditsharing</code>, <code>billing:benefitlevelsharing</code>, and <code>billing:benefitgroupsharing</code>.
    *     </p>
    * @public
    */
@@ -4755,7 +4837,7 @@ export interface CostCategoryReference {
 
   /**
    * <p>
-   *             The resource types supported by a specific cost category.
+   *             The resource types supported by a specific cost category. The valid values are <code>billing:rispgroupsharing</code>, <code>billing:billingview</code>, <code>billing:creditsharing</code>, <code>billing:benefitlevelsharing</code>, and <code>billing:benefitgroupsharing</code>.
    *         </p>
    * @public
    */
@@ -4816,7 +4898,7 @@ export interface ListCostCategoryResourceAssociationsRequest {
 export interface CostCategoryResourceAssociation {
   /**
    * <p>
-   *             The unique identifier for an associated resource.
+   *             The unique identifier for an associated resource. For benefit level sharing, the ARN is <code>arn:aws:billing::<accountId>:benefitlevelsharing/<ri|sp>/<benefitId>/<prioritized|restricted></code> or <code>arn:aws:billing::<payerAccountId>:benefitlevelsharing/credit/<creditId></code>. For a Reserved Instance, <code><accountId></code> is the management account. For a Savings Plan, it's the account that owns the Savings Plan. For benefit group sharing, the ARN is <code>arn:aws:billing::<payerAccountId>:benefitgroupsharing/<risp|credit>/<payerAccountId></code>.
    *         </p>
    * @public
    */
@@ -6334,13 +6416,18 @@ export interface GetCostAndUsageRequest {
    *         <code>NetAmortizedCost</code>, <code>NetUnblendedCost</code>,
    *         <code>NormalizedUsageAmount</code>, <code>UnblendedCost</code>,
    *         <code>UsageQuantity</code>, <code>BilledCost</code>, <code>ContractedCost</code>,
-   *         <code>ListCost</code>, <code>PublicEquivalentBilledCost</code>, and
-   *         <code>PublicOnDemandCost</code>. </p>
+   *         <code>ListCost</code>, <code>PublicEquivalentBilledCost</code>,
+   *         <code>PublicOnDemandCost</code>, and <code>EstimatedContractedCost</code>. </p>
    *          <p>
    *             <code>BilledCost</code>, <code>ContractedCost</code>, <code>ListCost</code>,
    *         <code>PublicEquivalentBilledCost</code>, and <code>PublicOnDemandCost</code> are cost
    *         analytics metrics. They use the same definitions as the cost analytics columns in Cost and
    *         Usage Report (CUR) 2.0.</p>
+   *          <p>
+   *             <code>EstimatedContractedCost</code> is supported only in requests that filter on an
+   *       artificial intelligence (AI) usage type group with the <code>USAGE_TYPE_GROUP</code> dimension, such as <code>Bedrock: Inference
+   *         Model (Token)</code>. These requests can use only the <code>PublicOnDemandCost</code>,
+   *         <code>EstimatedContractedCost</code>, and <code>UsageQuantity</code> metrics.</p>
    *          <note>
    *             <p>If you return the <code>UsageQuantity</code> metric, the service aggregates all usage
    *         numbers without taking into account the units. For example, if you aggregate
@@ -6364,6 +6451,21 @@ export interface GetCostAndUsageRequest {
    *         <code>LINKED_ACCOUNT</code>, <code>OPERATION</code>, <code>PLATFORM</code>,
    *         <code>PURCHASE_TYPE</code>, <code>SERVICE</code>, <code>TENANCY</code>,
    *         <code>RECORD_TYPE</code>, and <code>USAGE_TYPE</code>.</p>
+   *          <p>In requests that filter on an AI usage type group, the <code>DIMENSION</code> type also
+   *       accepts the following values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>IAM_PRINCIPAL – The IAM principal that made your AI requests.</p>
+   *             </li>
+   *             <li>
+   *                <p>IDENTITY_CENTER_GROUP – The IAM Identity Center group ID on your AI usage.</p>
+   *             </li>
+   *             <li>
+   *                <p>IDENTITY_CENTER_USER – The IAM Identity Center user ID on your AI usage.</p>
+   *             </li>
+   *          </ul>
+   *          <p>These requests support only one group. For more information about these values, see
+   *         <code>Context</code> in <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetDimensionValues.html">GetDimensionValues</a>.</p>
    *          <p>When you group by the <code>TAG</code> type and include a valid tag key, you get all
    *       tag values, including empty strings.</p>
    *          <p>To group by the <code>PRODUCT_ATTRIBUTE</code> type, set <code>Key</code> to a
@@ -6428,8 +6530,8 @@ export interface GetCostAndUsageWithResourcesRequest {
    *       with that account's usage of that service. You can nest <code>Expression</code> objects to
    *       define any combination of dimension filters. For more information, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a>. </p>
    *          <p>The <code>GetCostAndUsageWithResources</code> operation requires that you either group
-   *       by or filter by a <code>ResourceId</code>. It requires the <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a>
-   *             <code>"SERVICE = Amazon Elastic Compute Cloud - Compute"</code> in the filter.</p>
+   *       by or filter by a <code>ResourceId</code>. Resource-level data is available for the services
+   *       that you opt in to in Cost Management Console preferences.</p>
    *          <p>Valid values for <code>MatchOptions</code> for <code>Dimensions</code> are
    *         <code>EQUALS</code> and <code>CASE_SENSITIVE</code>.</p>
    *          <p>Valid values for <code>MatchOptions</code> for <code>CostCategories</code>,
@@ -6754,11 +6856,12 @@ export interface GetCostCategoriesRequest {
   BillingViewArn?: string | undefined;
 
   /**
-   * <p>This field is only used when the <code>SortBy</code> value is provided in the
-   *       request.</p>
-   *          <p>The maximum number of objects that are returned for this request. If
+   * <p>The maximum number of objects that are returned for this request. If
    *         <code>MaxResults</code> isn't specified with the <code>SortBy</code> value, the request
    *       returns 1000 results as the default value for this parameter.</p>
+   *          <p>You can use this field only when you specify the <code>SortBy</code> value in the
+   *       request. If you specify a nonzero <code>MaxResults</code> without <code>SortBy</code>, the
+   *       request fails with a <code>ValidationException</code>.</p>
    *          <p>For <code>GetCostCategories</code>, MaxResults has an upper quota of 1000.</p>
    * @public
    */
@@ -7188,6 +7291,10 @@ export interface GetDimensionValuesRequest {
    *       your costs of supported services, or the values of the key that you specify in
    *         <code>DimensionKey</code>. <code>PRODUCT_ATTRIBUTE</code> is supported only in the
    *         <code>COST_AND_USAGE</code> context.</p>
+   *          <p>
+   *             <code>IAM_PRINCIPAL</code>, <code>IDENTITY_CENTER_GROUP</code>, and
+   *         <code>IDENTITY_CENTER_USER</code> return values from your artificial intelligence (AI) usage
+   *       only.</p>
    * @public
    */
   Dimension: Dimension | undefined;
@@ -7211,11 +7318,16 @@ export interface GetDimensionValuesRequest {
 
   /**
    * <p>The context for the call to <code>GetDimensionValues</code>. This can be
-   *         <code>RESERVATIONS</code> or <code>COST_AND_USAGE</code>. The default value is
-   *         <code>COST_AND_USAGE</code>. If the context is set to <code>RESERVATIONS</code>, the
-   *       resulting dimension values can be used in the <code>GetReservationUtilization</code>
-   *       operation. If the context is set to <code>COST_AND_USAGE</code>, the resulting dimension
-   *       values can be used in the <code>GetCostAndUsage</code> operation.</p>
+   *         <code>COST_AND_USAGE</code>, <code>RESERVATIONS</code>, or <code>SAVINGS_PLANS</code>. The
+   *       default value is <code>COST_AND_USAGE</code>. If the context is set to
+   *         <code>RESERVATIONS</code>, the resulting dimension values can be used in the
+   *         <code>GetReservationUtilization</code> operation. <code>GetReservationCoverage</code>
+   *       filters match cost and usage data, so use <code>COST_AND_USAGE</code> values for them. If
+   *       the context is set to <code>SAVINGS_PLANS</code>, the resulting dimension values can be used
+   *       in the <code>GetSavingsPlansUtilization</code> and
+   *         <code>GetSavingsPlansUtilizationDetails</code> operations. If the context is set to
+   *         <code>COST_AND_USAGE</code>, the resulting dimension values can be used in the
+   *         <code>GetCostAndUsage</code> operation.</p>
    *          <p>If you set the context to <code>COST_AND_USAGE</code>, you can use the following
    *       dimensions for searching:</p>
    *          <ul>
@@ -7232,16 +7344,17 @@ export interface GetDimensionValuesRequest {
    *             Amazon Web Services by third-party software providers.</p>
    *             </li>
    *             <li>
-   *                <p>CACHE_ENGINE - The Amazon ElastiCache operating system. Examples are Windows or
-   *           Linux.</p>
+   *                <p>CACHE_ENGINE - The Amazon ElastiCache engine. Examples are <code>Redis</code>,
+   *             <code>Valkey</code>, and <code>Memcached</code>.</p>
    *             </li>
    *             <li>
    *                <p>DEPLOYMENT_OPTION - The scope of Amazon Relational Database Service deployments.
-   *           Valid values are <code>SingleAZ</code> and <code>MultiAZ</code>.</p>
+   *           Examples are <code>Single-AZ</code> and <code>Multi-AZ</code>.</p>
    *             </li>
    *             <li>
-   *                <p>DATABASE_ENGINE - The Amazon Relational Database Service database. Examples are
-   *           Aurora or MySQL.</p>
+   *                <p>DATABASE_ENGINE - The Amazon Relational Database Service database engine. Examples
+   *           are <code>Aurora MySQL</code>, <code>Aurora PostgreSQL</code>, and
+   *           <code>MySQL</code>.</p>
    *             </li>
    *             <li>
    *                <p>INSTANCE_TYPE - The type of Amazon EC2 instance. An example is
@@ -7249,10 +7362,9 @@ export interface GetDimensionValuesRequest {
    *             </li>
    *             <li>
    *                <p>INSTANCE_TYPE_FAMILY - A family of instance types optimized to fit different use
-   *           cases. Examples are <code>Compute Optimized</code> (for example, <code>C4</code>,
-   *             <code>C5</code>, <code>C6g</code>, and <code>C7g</code>), <code>Memory
-   *             Optimization</code> (for example, <code>R4</code>, <code>R5n</code>, <code>R5b</code>,
-   *           and <code>R6g</code>).</p>
+   *           cases. The value is the family code, such as <code>m5</code> or <code>c6g</code> for
+   *           Amazon EC2. The casing of the code follows each service's product catalog, for example
+   *             <code>R6G</code> for Amazon Relational Database Service.</p>
    *             </li>
    *             <li>
    *                <p>INVOICING_ENTITY - The name of the entity that issues the Amazon Web Services
@@ -7268,15 +7380,17 @@ export interface GetDimensionValuesRequest {
    *           account.</p>
    *             </li>
    *             <li>
-   *                <p>OPERATING_SYSTEM - The operating system. Examples are Windows or Linux.</p>
+   *                <p>OPERATING_SYSTEM - The operating system. Examples are <code>Linux/UNIX</code>,
+   *             <code>Windows (Amazon VPC)</code>, and <code>Red Hat Enterprise Linux</code>.</p>
    *             </li>
    *             <li>
    *                <p>OPERATION - The action performed. Examples include <code>RunInstance</code> and
    *             <code>CreateBucket</code>.</p>
    *             </li>
    *             <li>
-   *                <p>PLATFORM - The Amazon EC2 operating system. Examples are Windows or
-   *           Linux.</p>
+   *                <p>PLATFORM - The operating system or platform of the usage. Examples are
+   *             <code>Linux/UNIX</code>, <code>Windows (Amazon VPC)</code>, and <code>Red Hat Enterprise
+   *             Linux</code>.</p>
    *             </li>
    *             <li>
    *                <p>PRODUCT_ATTRIBUTE - The product attributes of supported services, such as the model
@@ -7284,7 +7398,8 @@ export interface GetDimensionValuesRequest {
    *             </li>
    *             <li>
    *                <p>PURCHASE_TYPE - The reservation type of the purchase that this usage is related to.
-   *           Examples include On-Demand Instances and Standard Reserved Instances.</p>
+   *           Examples include <code>On Demand Instances</code>, <code>Standard Reserved
+   *             Instances</code>, <code>Spot Instances</code>, and <code>Savings Plans</code>.</p>
    *             </li>
    *             <li>
    *                <p>RESERVATION_ID - The unique identifier for an Amazon Web Services Reservation
@@ -7294,13 +7409,15 @@ export interface GetDimensionValuesRequest {
    *                <p>SAVINGS_PLAN_ARN - The unique identifier for your Savings Plans.</p>
    *             </li>
    *             <li>
-   *                <p>SAVINGS_PLANS_TYPE - Type of Savings Plans (EC2 Instance or Compute).</p>
+   *                <p>SAVINGS_PLANS_TYPE - Type of Savings Plans. Examples are
+   *             <code>ComputeSavingsPlans</code> and <code>EC2InstanceSavingsPlans</code>.</p>
    *             </li>
    *             <li>
    *                <p>SERVICE - The Amazon Web Services service such as Amazon DynamoDB.</p>
    *             </li>
    *             <li>
-   *                <p>TENANCY - The tenancy of a resource. Examples are shared or dedicated.</p>
+   *                <p>TENANCY - The tenancy of a resource. Examples are <code>Shared</code>,
+   *             <code>Dedicated</code>, and <code>Host</code>.</p>
    *             </li>
    *             <li>
    *                <p>USAGE_TYPE - The type of usage. An example is DataTransfer-In-Bytes. The response
@@ -7316,13 +7433,30 @@ export interface GetDimensionValuesRequest {
    *             </li>
    *             <li>
    *                <p>RECORD_TYPE - The different types of charges such as Reserved Instance (RI) fees,
-   *           usage costs, tax refunds, and credits.</p>
+   *           usage costs, tax refunds, and credits. Examples include <code>Usage</code>, <code>Credit</code>, <code>Tax</code>,
+   *             <code>Recurring</code>, <code>Upfront</code>, and <code>Support</code>.</p>
    *             </li>
    *             <li>
    *                <p>RESOURCE_ID - The unique identifier of the resource. ResourceId is an opt-in
-   *           feature only available for last 14 days for EC2-Compute Service.</p>
+   *           feature that is available for the last 14 days, for the services that you opt in to in
+   *             Cost Management Console preferences.</p>
+   *             </li>
+   *             <li>
+   *                <p>IAM_PRINCIPAL – The IAM principal that made your AI requests. Cost Explorer removes
+   *           the session name from an assumed role, and keeps it for an IAM Identity Center
+   *           session.</p>
+   *             </li>
+   *             <li>
+   *                <p>IDENTITY_CENTER_GROUP – The IAM Identity Center group ID on your AI usage. Your usage
+   *           counts under every group that its IAM Identity Center user belongs to.</p>
+   *             </li>
+   *             <li>
+   *                <p>IDENTITY_CENTER_USER – The IAM Identity Center user ID on your AI usage.</p>
    *             </li>
    *          </ul>
+   *          <p>Dimension values are case-sensitive and must match exactly when you use them in a
+   *       filter. Use <code>GetDimensionValues</code> to list the values that are available for your
+   *       account.</p>
    *          <p>If you set the context to <code>RESERVATIONS</code>, you can use the following
    *       dimensions for searching:</p>
    *          <ul>
@@ -7330,46 +7464,48 @@ export interface GetDimensionValuesRequest {
    *                <p>AZ - The Availability Zone. An example is <code>us-east-1a</code>.</p>
    *             </li>
    *             <li>
-   *                <p>CACHE_ENGINE - The Amazon ElastiCache operating system. Examples are Windows or
-   *           Linux.</p>
-   *             </li>
-   *             <li>
-   *                <p>DEPLOYMENT_OPTION - The scope of Amazon Relational Database Service deployments.
-   *           Valid values are <code>SingleAZ</code> and <code>MultiAZ</code>.</p>
-   *             </li>
-   *             <li>
    *                <p>INSTANCE_TYPE - The type of Amazon EC2 instance. An example is
    *             <code>m4.xlarge</code>.</p>
    *             </li>
    *             <li>
-   *                <p>LINKED_ACCOUNT - The description in the attribute map that includes the full name
-   *           of the member account. The value field contains the Amazon Web Services ID of the member
-   *           account.</p>
+   *                <p>INSTANCE_TYPE_FAMILY - The family of the instance type. An example is
+   *             <code>m5</code>.</p>
    *             </li>
    *             <li>
-   *                <p>PLATFORM - The Amazon EC2 operating system. Examples are Windows or
-   *           Linux.</p>
+   *                <p>LINKED_ACCOUNT - The Amazon Web Services ID of the member account. The
+   *             <code>name</code> attribute contains the full name of the member account.</p>
+   *             </li>
+   *             <li>
+   *                <p>PLATFORM - The platform of the reservation. For Amazon EC2, examples are
+   *             <code>Linux/UNIX</code>, <code>Windows</code>, and <code>Red Hat Enterprise Linux</code>.
+   *           For Amazon Relational Database Service and Amazon ElastiCache, the value is the engine,
+   *           such as <code>MySQL</code> or <code>Redis</code>. These values can differ from the
+   *             <code>COST_AND_USAGE</code> values, for example <code>Windows</code> instead of
+   *             <code>Windows (Amazon VPC)</code>.</p>
    *             </li>
    *             <li>
    *                <p>REGION - The Amazon Web Services Region.</p>
    *             </li>
    *             <li>
    *                <p>SCOPE (Utilization only) - The scope of a Reserved Instance (RI). Values are
-   *           regional or a single Availability Zone.</p>
+   *             <code>Region</code> and <code>Availability Zone</code>.</p>
    *             </li>
    *             <li>
-   *                <p>TAG (Coverage only) - The tags that are associated with a Reserved Instance
-   *           (RI).</p>
+   *                <p>SERVICE - The Amazon Web Services service of the reservation, such as Amazon
+   *           Relational Database Service.</p>
    *             </li>
    *             <li>
-   *                <p>TENANCY - The tenancy of a resource. Examples are shared or dedicated.</p>
+   *                <p>TENANCY - The tenancy of the reservation. Values are <code>Shared</code> and
+   *             <code>Dedicated</code>.</p>
    *             </li>
    *          </ul>
    *          <p>If you set the context to <code>SAVINGS_PLANS</code>, you can use the following
    *       dimensions for searching:</p>
    *          <ul>
    *             <li>
-   *                <p>SAVINGS_PLANS_TYPE - Type of Savings Plans (EC2 Instance or Compute)</p>
+   *                <p>SAVINGS_PLANS_TYPE - Type of Savings Plans. Examples are
+   *             <code>ComputeSavingsPlans</code>, <code>EC2InstanceSavingsPlans</code>,
+   *             <code>SageMakerSavingsPlans</code>, and <code>DatabaseSavingsPlans</code>.</p>
    *             </li>
    *             <li>
    *                <p>PAYMENT_OPTION - The payment option for the given Savings Plans (for example, All
@@ -7383,9 +7519,8 @@ export interface GetDimensionValuesRequest {
    *           <code>m5</code>)</p>
    *             </li>
    *             <li>
-   *                <p>LINKED_ACCOUNT - The description in the attribute map that includes the full name
-   *           of the member account. The value field contains the Amazon Web Services ID of the member
-   *           account.</p>
+   *                <p>LINKED_ACCOUNT - The Amazon Web Services ID of the member account. The
+   *             <code>name</code> attribute contains the full name of the member account.</p>
    *             </li>
    *             <li>
    *                <p>SAVINGS_PLAN_ARN - The unique identifier for your Savings Plans.</p>
@@ -7396,143 +7531,36 @@ export interface GetDimensionValuesRequest {
   Context?: Context | undefined;
 
   /**
-   * <p>Use <code>Expression</code> to filter in various Cost Explorer APIs.</p>
-   *          <p>Not all <code>Expression</code> types are supported in each API. Refer to the
-   *             documentation for each specific API to see what is supported.</p>
-   *          <p>There are two patterns:</p>
+   * <p>To filter your results, use an <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a>
+   *       object.</p>
+   *          <p>The supported filter shapes depend on <code>Context</code> and on whether you specify
+   *         <code>SortBy</code>:</p>
    *          <ul>
    *             <li>
-   *                <p>Simple dimension values.</p>
-   *                <ul>
-   *                   <li>
-   *                      <p>There are four types of simple dimension values:
-   *                                 <code>CostCategories</code>, <code>Tags</code>,
-   *                                 <code>Dimensions</code>, and
-   *                             <code>ProductAttributes</code>.</p>
-   *                      <ul>
-   *                         <li>
-   *                            <p>Specify the <code>CostCategories</code> field to define a
-   *                                     filter that acts on Cost Categories.</p>
-   *                         </li>
-   *                         <li>
-   *                            <p>Specify the <code>Tags</code> field to define a filter that
-   *                                     acts on Cost Allocation Tags.</p>
-   *                         </li>
-   *                         <li>
-   *                            <p>Specify the <code>Dimensions</code> field to define a filter
-   *                                     that acts on the <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html">
-   *                                  <code>DimensionValues</code>
-   *                               </a>.</p>
-   *                         </li>
-   *                         <li>
-   *                            <p>Specify the <code>ProductAttributes</code> field to define a
-   *                                     filter that acts on the product attributes of supported
-   *                                     services, such as Amazon Bedrock. Only
-   *                                         <code>GetCostAndUsage</code>,
-   *                                         <code>GetCostAndUsageWithResources</code>,
-   *                                         <code>GetDimensionValues</code> (in the
-   *                                         <code>COST_AND_USAGE</code> context),
-   *                                         <code>GetTags</code>, and <code>GetCostCategories</code>
-   *                                     support <code>ProductAttributes</code>. For the supported
-   *                                     services, keys and <code>SERVICE</code> filter rules, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html">
-   *                                  <code>ProductAttributeValues</code>
-   *                               </a>.</p>
-   *                         </li>
-   *                      </ul>
-   *                   </li>
-   *                   <li>
-   *                      <p>For each filter type, you can set the dimension name and values for
-   *                             the filters that you plan to use.</p>
-   *                      <ul>
-   *                         <li>
-   *                            <p>For example, you can filter for <code>REGION==us-east-1 OR
-   *                                         REGION==us-west-1</code>. For
-   *                                         <code>GetRightsizingRecommendation</code>, the Region is a
-   *                                     full name (for example, <code>REGION==US East (N.
-   *                                         Virginia)</code>.</p>
-   *                         </li>
-   *                         <li>
-   *                            <p>The corresponding <code>Expression</code> for this example is
-   *                                     as follows: <code>\{ "Dimensions": \{ "Key": "REGION", "Values": [
-   *                                         "us-east-1", "us-west-1" ] \} \}</code>
-   *                            </p>
-   *                         </li>
-   *                         <li>
-   *                            <p>As shown in the previous example, lists of dimension values
-   *                                     are combined with <code>OR</code> when applying the
-   *                                     filter.</p>
-   *                         </li>
-   *                      </ul>
-   *                   </li>
-   *                   <li>
-   *                      <p>You can also set different match options to further control how the
-   *                             filter behaves. Not all APIs support match options. Refer to the
-   *                             documentation for each specific API to see what is supported.</p>
-   *                      <ul>
-   *                         <li>
-   *                            <p>For example, you can filter for linked account names that
-   *                                     start with "a".</p>
-   *                         </li>
-   *                         <li>
-   *                            <p>The corresponding <code>Expression</code> for this example is
-   *                                     as follows: <code>\{ "Dimensions": \{ "Key":
-   *                                         "LINKED_ACCOUNT_NAME", "MatchOptions": [ "STARTS_WITH" ],
-   *                                         "Values": [ "a" ] \} \}</code>
-   *                            </p>
-   *                         </li>
-   *                      </ul>
-   *                   </li>
-   *                </ul>
+   *                <p>
+   *                   <code>COST_AND_USAGE</code> without <code>SortBy</code>: a single
+   *             <code>Dimensions</code>, <code>Tags</code>, or <code>CostCategories</code> expression,
+   *           or one <code>And</code> of such expressions. <code>Or</code>, <code>Not</code>, and an
+   *             <code>And</code> inside another <code>And</code> aren't supported.</p>
    *             </li>
    *             <li>
-   *                <p>Compound <code>Expression</code> types with logical operations.</p>
-   *                <ul>
-   *                   <li>
-   *                      <p>You can use multiple <code>Expression</code> types and the logical
-   *                             operators <code>AND/OR/NOT</code> to create a list of one or more
-   *                                 <code>Expression</code> objects. By doing this, you can filter by
-   *                             more advanced options.</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>For example, you can filter by <code>((REGION == us-east-1 OR REGION
-   *                                 == us-west-1) OR (TAG.Type == Type1)) AND (USAGE_TYPE !=
-   *                                 DataTransfer)</code>.</p>
-   *                   </li>
-   *                   <li>
-   *                      <p>The corresponding <code>Expression</code> for this example is as
-   *                             follows: <code>\{ "And": [ \{"Or": [ \{"Dimensions": \{ "Key": "REGION",
-   *                                 "Values": [ "us-east-1", "us-west-1" ] \}\}, \{"Tags": \{ "Key":
-   *                                 "TagName", "Values": ["Value1"] \} \} ]\}, \{"Not": \{"Dimensions": \{
-   *                                 "Key": "USAGE_TYPE", "Values": ["DataTransfer"] \}\}\} ] \}
-   *                             </code>
-   *                      </p>
-   *                   </li>
-   *                </ul>
-   *                <note>
-   *                   <p>Because each <code>Expression</code> can have only one operator, the
-   *                         service returns an error if more than one is specified. The following
-   *                         example shows an <code>Expression</code> object that creates an error:
-   *                             <code> \{ "And": [ ... ], "Dimensions": \{ "Key": "USAGE_TYPE", "Values":
-   *                             [ "DataTransfer" ] \} \} </code>
-   *                   </p>
-   *                   <p>The following is an example of the corresponding error message:
-   *                             <code>"Expression has more than one roots. Only one root operator is
-   *                             allowed for each expression: And, Or, Not, Dimensions, Tags,
-   *                             CostCategories"</code>
-   *                   </p>
-   *                </note>
+   *                <p>
+   *                   <code>COST_AND_USAGE</code> with <code>SortBy</code>: <code>And</code>,
+   *             <code>Or</code>, and <code>Not</code> are supported, nested up to four levels.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>RESERVATIONS</code> and <code>SAVINGS_PLANS</code>: a single
+   *             <code>Dimensions</code> expression, a <code>Not</code> expression that contains one
+   *             <code>Dimensions</code> expression, or one <code>And</code> of such expressions. Each
+   *           dimension can appear only once. <code>Or</code>, <code>Tags</code>,
+   *             <code>CostCategories</code>, and an <code>And</code> inside another <code>And</code>
+   *           aren't supported. For <code>RESERVATIONS</code>, don't specify <code>MatchOptions</code>.
+   *           For <code>SAVINGS_PLANS</code>, <code>MatchOptions</code> can be only <code>EQUALS</code>,
+   *           or <code>EQUALS</code> and <code>CASE_SENSITIVE</code>. <code>SortBy</code> isn't
+   *           supported in these contexts.</p>
    *             </li>
    *          </ul>
-   *          <note>
-   *             <p>For the <code>GetRightsizingRecommendation</code> action, a combination of OR and
-   *                 NOT isn't supported. OR isn't supported between different dimensions, or dimensions
-   *                 and tags. NOT operators aren't supported. Dimensions are also limited to
-   *                     <code>LINKED_ACCOUNT</code>, <code>REGION</code>, or
-   *                     <code>RIGHTSIZING_TYPE</code>.</p>
-   *             <p>For the <code>GetReservationPurchaseRecommendation</code> action, only NOT is
-   *                 supported. AND and OR aren't supported. Dimensions are limited to
-   *                     <code>LINKED_ACCOUNT</code>.</p>
-   *          </note>
    * @public
    */
   Filter?: Expression | undefined;
@@ -7622,9 +7650,10 @@ export interface GetDimensionValuesRequest {
   BillingViewArn?: string | undefined;
 
   /**
-   * <p>This field is only used when SortBy is provided in the request. The maximum number of
-   *       objects that are returned for this request. If MaxResults isn't specified with SortBy, the
-   *       request returns 1000 results as the default value for this parameter.</p>
+   * <p>The maximum number of objects that are returned for this request. If MaxResults isn't
+   *       specified with SortBy, the request returns 1000 results as the default value for this
+   *       parameter. This field takes effect only when you specify SortBy in the request. If you don't
+   *       specify SortBy, Cost Explorer ignores MaxResults.</p>
    *          <p>For <code>GetDimensionValues</code>, MaxResults has an upper limit of 1000.</p>
    * @public
    */
@@ -7760,12 +7789,18 @@ export interface GetReservationCoverageRequest {
    *       two <code>SERVICE</code> values, use only dimensions that both services support.</p>
    *          <p>
    *             <code>GetReservationCoverage</code> uses the same <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a> object
-   *       as the other operations, but only <code>AND</code> is supported among each dimension. You can
-   *       nest only one level deep. If there are multiple values for a dimension, they are OR'd
-   *       together.</p>
+   *       as the other operations, with the following limits. <code>Filter</code> accepts one
+   *         <code>Dimensions</code>, <code>Tags</code>, or <code>CostCategories</code> expression, a
+   *         <code>Not</code> of one of these expressions, or one <code>And</code> of two or more of
+   *       these. The operation doesn't support <code>Or</code>, an <code>And</code> inside an
+   *         <code>And</code>, or a <code>Not</code> around any other expression.</p>
+   *          <p>Each dimension can appear only once in a filter, including inside a
+   *         <code>Not</code>. <code>Tags</code> is the only exception: you can filter on more than one
+   *       tag key. You can use only one <code>CostCategories</code> expression. To filter on several
+   *       values of a dimension, put them in one expression. The operation ORs multiple values for a
+   *       dimension together.</p>
    *          <p>If you don't provide a <code>SERVICE</code> filter, Cost Explorer defaults to
    *       EC2.</p>
-   *          <p>Cost category is also supported.</p>
    * @public
    */
   Filter?: Expression | undefined;
@@ -7844,7 +7879,8 @@ export interface GetReservationCoverageRequest {
    *                </p>
    *             </li>
    *          </ul>
-   *          <p>Supported values for <code>SortOrder</code> are <code>ASCENDING</code> or
+   *          <p>If you specify <code>SortBy</code>, you must also specify <code>SortOrder</code>. There
+   *       is no default. Supported values for <code>SortOrder</code> are <code>ASCENDING</code> or
    *         <code>DESCENDING</code>.</p>
    * @public
    */
@@ -8133,6 +8169,20 @@ export interface GetReservationUtilizationRequest {
    *             </li>
    *             <li>
    *                <p>SCOPE</p>
+   *                <p>The valid values for <code>SCOPE</code> are the following. Use them exactly as
+   *           shown, including capitalization.</p>
+   *                <ul>
+   *                   <li>
+   *                      <p>
+   *                         <code>Region</code> - Matches reservations that aren't tied to an Availability
+   *               Zone.</p>
+   *                   </li>
+   *                   <li>
+   *                      <p>
+   *                         <code>Availability Zone</code> - Matches reservations for a specific
+   *               Availability Zone.</p>
+   *                   </li>
+   *                </ul>
    *             </li>
    *             <li>
    *                <p>SUBSCRIPTION_ID</p>
@@ -8146,9 +8196,14 @@ export interface GetReservationUtilizationRequest {
    *          </ul>
    *          <p>
    *             <code>GetReservationUtilization</code> uses the same <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a> object
-   *       as the other operations, but only <code>AND</code> is supported among each dimension, and
-   *       nesting is supported up to only one level deep. If there are multiple values for a dimension,
-   *       they are OR'd together.</p>
+   *       as the other operations, with the following limits. <code>Filter</code> accepts one
+   *         <code>Dimensions</code> expression, a <code>Not</code> of one <code>Dimensions</code>
+   *       expression, or one <code>And</code> of two or more of these. The operation doesn't support
+   *         <code>Or</code>, an <code>And</code> inside an <code>And</code>, a <code>Not</code> around
+   *       any other expression, <code>Tags</code>, or <code>CostCategories</code>.</p>
+   *          <p>Each dimension can appear only once in a filter, including inside a
+   *       <code>Not</code>. To filter on several values of a dimension, put them in one expression.
+   *       The operation ORs multiple values for a dimension together.</p>
    * @public
    */
   Filter?: Expression | undefined;
@@ -8243,8 +8298,13 @@ export interface GetReservationUtilizationRequest {
    *                </p>
    *             </li>
    *          </ul>
-   *          <p>The supported values for <code>SortOrder</code> are <code>ASCENDING</code> and
-   *         <code>DESCENDING</code>.</p>
+   *          <p>
+   *             <code>SortBy</code> applies only when you set <code>GroupBy</code>. If you don't set
+   *         <code>GroupBy</code>, the operation ignores <code>SortBy</code>, including its
+   *         <code>Key</code>.</p>
+   *          <p>If you specify <code>SortBy</code> with <code>GroupBy</code>, you must also specify
+   *         <code>SortOrder</code>. There is no default. The supported values for
+   *         <code>SortOrder</code> are <code>ASCENDING</code> and <code>DESCENDING</code>.</p>
    * @public
    */
   SortBy?: SortDefinition | undefined;
@@ -8455,7 +8515,7 @@ export interface GetSavingsPlansCoverageRequest {
   TimePeriod: DateInterval | undefined;
 
   /**
-   * <p>You can group the data using the attributes <code>INSTANCE_FAMILY</code>,
+   * <p>You can group the data using the attributes <code>INSTANCE_TYPE_FAMILY</code>,
    *         <code>REGION</code>, or <code>SERVICE</code>.</p>
    * @public
    */
@@ -8491,15 +8551,34 @@ export interface GetSavingsPlansCoverageRequest {
    *             </li>
    *             <li>
    *                <p>
-   *                   <code>INSTANCE_FAMILY</code>
+   *                   <code>INSTANCE_TYPE_FAMILY</code>
    *                </p>
    *             </li>
    *          </ul>
    *          <p>
    *             <code>GetSavingsPlansCoverage</code> uses the same <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a> object
-   *       as the other operations, but only <code>AND</code> is supported among each dimension. If there
-   *       are multiple values for a dimension, they are OR'd together.</p>
-   *          <p>Cost category is also supported.</p>
+   *       as the other operations. The filter must have one of the following shapes:</p>
+   *          <ul>
+   *             <li>
+   *                <p>A <code>Dimensions</code> or <code>CostCategories</code> expression.</p>
+   *             </li>
+   *             <li>
+   *                <p>A <code>Not</code> expression that contains one <code>Dimensions</code> or
+   *             <code>CostCategories</code> expression.</p>
+   *             </li>
+   *             <li>
+   *                <p>An <code>And</code> expression with two or more operands, where each operand has one
+   *           of the two shapes above.</p>
+   *             </li>
+   *          </ul>
+   *          <p>
+   *             <code>Or</code> and <code>Tags</code> expressions aren't supported. An <code>And</code>
+   *       expression can't contain another <code>And</code>, and a <code>Not</code> expression can't
+   *       contain an <code>And</code> or another <code>Not</code>.</p>
+   *          <p>Each dimension can appear only once in the filter, including inside <code>Not</code>, and
+   *       you can use only one <code>CostCategories</code> expression. To filter on several values of a
+   *       dimension, put all of the values in one expression. Cost Explorer combines the values in one
+   *       expression with OR.</p>
    * @public
    */
   Filter?: Expression | undefined;
@@ -8644,8 +8723,12 @@ export interface GetSavingsPlansPurchaseRecommendationRequest {
 export interface GetSavingsPlansUtilizationDetailsRequest {
   /**
    * <p>The time period that you want the usage and costs for. The <code>Start</code> date must be
-   *       within 13 months. The <code>End</code> date must be after the <code>Start</code> date, and
-   *       before the current date. Future dates can't be used as an <code>End</code> date.</p>
+   *       within 13 months. The <code>End</code> date must be after the <code>Start</code>
+   *       date.</p>
+   *          <p>The <code>End</code> date is exclusive. If utilization data isn't complete for the whole
+   *       period, Cost Explorer moves <code>End</code> earlier to the first day without complete data,
+   *       unless <code>DataType</code> is only <code>ATTRIBUTES</code>. The response
+   *         <code>TimePeriod</code> shows the period used.</p>
    * @public
    */
   TimePeriod: DateInterval | undefined;
@@ -8666,6 +8749,11 @@ export interface GetSavingsPlansUtilizationDetailsRequest {
    *             </li>
    *             <li>
    *                <p>
+   *                   <code>SAVINGS_PLANS_TYPE</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
    *                   <code>REGION</code>
    *                </p>
    *             </li>
@@ -8682,7 +8770,28 @@ export interface GetSavingsPlansUtilizationDetailsRequest {
    *          </ul>
    *          <p>
    *             <code>GetSavingsPlansUtilizationDetails</code> uses the same <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a> object
-   *       as the other operations, but only <code>AND</code> is supported among each dimension.</p>
+   *       as the other operations. The filter must have one of the following shapes:</p>
+   *          <ul>
+   *             <li>
+   *                <p>A <code>Dimensions</code> expression.</p>
+   *             </li>
+   *             <li>
+   *                <p>A <code>Not</code> expression that contains one <code>Dimensions</code>
+   *           expression.</p>
+   *             </li>
+   *             <li>
+   *                <p>An <code>And</code> expression with two or more operands, where each operand has one
+   *           of the two shapes above.</p>
+   *             </li>
+   *          </ul>
+   *          <p>
+   *             <code>Or</code>, <code>Tags</code>, and <code>CostCategories</code> expressions aren't
+   *       supported. An <code>And</code> expression can't contain another <code>And</code>, and a
+   *         <code>Not</code> expression can't contain an <code>And</code> or another
+   *         <code>Not</code>.</p>
+   *          <p>Each dimension can appear only once in the filter, including inside <code>Not</code>. To
+   *       filter on several values of a dimension, put all of the values in one expression. Cost
+   *       Explorer combines the values in one expression with OR.</p>
    * @public
    */
   Filter?: Expression | undefined;
@@ -8767,10 +8876,16 @@ export interface GetSavingsPlansUtilizationRequest {
   TimePeriod: DateInterval | undefined;
 
   /**
-   * <p>The granularity of the Amazon Web Services utillization data for your Savings
+   * <p>The granularity of the Amazon Web Services utilization data for your Savings
    *       Plans.</p>
    *          <p>The <code>GetSavingsPlansUtilization</code> operation supports only <code>DAILY</code> and
    *         <code>MONTHLY</code> granularities.</p>
+   *          <p>With <code>MONTHLY</code>, each result's <code>TimePeriod</code> shows a full calendar
+   *       month, but its amounts include only the days inside the requested <code>TimePeriod</code>. If
+   *         <code>TimePeriod</code> doesn't start on the first day of a month, the first result covers
+   *       only part of that month. The same applies to the last result if <code>TimePeriod</code>
+   *       doesn't end on the first day of a month. For the current month, the result's
+   *         <code>End</code> is the first day without complete data.</p>
    * @public
    */
   Granularity?: Granularity | undefined;
@@ -8812,7 +8927,28 @@ export interface GetSavingsPlansUtilizationRequest {
    *          </ul>
    *          <p>
    *             <code>GetSavingsPlansUtilization</code> uses the same <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a> object
-   *       as the other operations, but only <code>AND</code> is supported among each dimension.</p>
+   *       as the other operations. The filter must have one of the following shapes:</p>
+   *          <ul>
+   *             <li>
+   *                <p>A <code>Dimensions</code> expression.</p>
+   *             </li>
+   *             <li>
+   *                <p>A <code>Not</code> expression that contains one <code>Dimensions</code>
+   *           expression.</p>
+   *             </li>
+   *             <li>
+   *                <p>An <code>And</code> expression with two or more operands, where each operand has one
+   *           of the two shapes above.</p>
+   *             </li>
+   *          </ul>
+   *          <p>
+   *             <code>Or</code>, <code>Tags</code>, and <code>CostCategories</code> expressions aren't
+   *       supported. An <code>And</code> expression can't contain another <code>And</code>, and a
+   *         <code>Not</code> expression can't contain an <code>And</code> or another
+   *         <code>Not</code>.</p>
+   *          <p>Each dimension can appear only once in the filter, including inside <code>Not</code>. To
+   *       filter on several values of a dimension, put all of the values in one expression. Cost
+   *       Explorer combines the values in one expression with OR.</p>
    * @public
    */
   Filter?: Expression | undefined;
@@ -9106,9 +9242,11 @@ export interface GetTagsRequest {
   BillingViewArn?: string | undefined;
 
   /**
-   * <p>This field is only used when SortBy is provided in the request. The maximum number of
-   *       objects that are returned for this request. If MaxResults isn't specified with SortBy, the
-   *       request returns 1000 results as the default value for this parameter.</p>
+   * <p>The maximum number of objects that are returned for this request. If MaxResults isn't
+   *       specified with SortBy, the request returns 1000 results as the default value for this
+   *       parameter. You can use this field only when you specify SortBy in the request. If you
+   *       specify a nonzero MaxResults without SortBy, the request fails with a
+   *         <code>ValidationException</code>.</p>
    *          <p>For <code>GetTags</code>, MaxResults has an upper quota of 1000.</p>
    * @public
    */
