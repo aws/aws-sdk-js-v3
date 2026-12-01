@@ -3,6 +3,31 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1182.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1181.0...v3.1182.0) (2026-12-01)
+
+
+### Bug Fixes
+
+* **credential-provider-http:** throw when the request timeout is exceeded ([#8431](https://github.com/aws/aws-sdk-js-v3/issues/8431)) ([794703e](https://github.com/aws/aws-sdk-js-v3/commit/794703ea66987e735376ead253fed4c2cb10775a))
+
+
+### Features
+
+* **client-amplifygen3:** Release of AWS Amplify - reimagined service provides webapp hosting, database, and user sign-in. ([5f69905](https://github.com/aws/aws-sdk-js-v3/commit/5f69905fcc5a650be1e263447a1b0aec533e3652))
+* **client-bedrock-agent:** Adds support for identity-enhanced retrieval in Amazon Bedrock Knowledge Bases. CreateKnowledgeBase and UpdateKnowledgeBase now accept userContextModeForRetrieval and trustedIdentitySources to control which end-user identity is used for document access filtering. ([cd99bf6](https://github.com/aws/aws-sdk-js-v3/commit/cd99bf61ed591b52d8c4b0825f3138eb457e3b10))
+* **client-compute-optimizer:** This release adds Amazon EBS gp3a and io2a volume types to Compute Optimizer EBS volume and idle recommendations, and adds the VolumeConsumedBytes utilization metric to EBS recommendation and export APIs. ([2d8b08d](https://github.com/aws/aws-sdk-js-v3/commit/2d8b08d50c725767e87f1aaddb6903d19c7c1e4f))
+* **client-dlm:** Amazon Data Lifecycle Manager now supports MultiAvailabilityZone policies for Amazon EBS Multi-AZ volumes. One policy per Region automatically snapshots every Multi-AZ volume every 15 minutes and keeps the latest snapshot, with optional cross-Region copy for disaster recovery. ([e513252](https://github.com/aws/aws-sdk-js-v3/commit/e5132524a1891dd22779192c580543404d034a45))
+* **client-drs:** AWS Elastic Disaster Recovery now supports Amazon EC2 source servers with Amazon EBS Multi-AZ volumes. After the volumes fail over to a standby instance in another Availability Zone, the same source server keeps replicating. DescribeSourceServers returns the new multiAzEnabledType field. ([e9fa2b4](https://github.com/aws/aws-sdk-js-v3/commit/e9fa2b4cafe84580424488807bad3c21056b388d))
+* **client-ec2:** Amazon EBS now supports multi-AZ volumes that synchronously replicate writes across two AZs, with RPO 0 and sub-10-second failover. New Adaptive Volumes (gp3a, io2a) charge only for data stored, not provisioned size, so you can size for growth. Adds TRIM support for all volume types. ([6ce4586](https://github.com/aws/aws-sdk-js-v3/commit/6ce458605bc8d22a2a8825c544ae138dc0cff1b8))
+* **client-lakeformation:** AWS Lake Formation introduces AnalyzeAccess to inspect effective permissions, contributing grants, and restrictions on rows, columns, and cells. PutDataLakeSettings now support identity provider settings to configure trusted external accounts, organizations, and organizational units. ([c5edb43](https://github.com/aws/aws-sdk-js-v3/commit/c5edb43d3b60cb58c44bda6c2f83c3a0ff04fbe9))
+* **client-mgn:** Adds support for the gp3a and io2a EBS volume types in launch configuration templates and launch configuration defaults. ([3b13911](https://github.com/aws/aws-sdk-js-v3/commit/3b139111ac611abd7ffe0cf9c762de91bb159d21))
+* **client-wafv2:** AWS WAFv2 added support for associating AWS WAFv2 web ACLs with AWS Amplify Gen 3 apps. You can now use AssociateWebACL, DisassociateWebACL, GetWebACLForResource, and ListResourcesForWebACL to protect your Amplify Gen 3 apps with AWS WAFv2. ([ebd575c](https://github.com/aws/aws-sdk-js-v3/commit/ebd575c277ab977754759e55efab48b1d68d6e6e))
+* **clients:** update client endpoints as of 2026-12-01 ([5d59676](https://github.com/aws/aws-sdk-js-v3/commit/5d59676cf9785efdd5853535bf5a54bd2508b5c7))
+
+
+
+
+
 # [3.1181.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1180.0...v3.1181.0) (2026-11-30)
 
 

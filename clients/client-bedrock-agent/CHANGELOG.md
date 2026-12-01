@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1182.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1181.0...v3.1182.0) (2026-12-01)
+
+
+### Features
+
+* **client-bedrock-agent:** Adds support for identity-enhanced retrieval in Amazon Bedrock Knowledge Bases. CreateKnowledgeBase and UpdateKnowledgeBase now accept userContextModeForRetrieval and trustedIdentitySources to control which end-user identity is used for document access filtering. ([cd99bf6](https://github.com/aws/aws-sdk-js-v3/commit/cd99bf61ed591b52d8c4b0825f3138eb457e3b10))
+
+
+
+
+
 # [3.1181.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1180.0...v3.1181.0) (2026-11-30)
 
 **Note:** Version bump only for package @aws-sdk/client-bedrock-agent

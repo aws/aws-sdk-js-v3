@@ -1,0 +1,11 @@
+# Change Log
+
+All notable changes to this project will be documented in this file.
+See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+
+# [3.1182.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1181.0...v3.1182.0) (2026-12-01)
+
+
+### Features
+
+* **client-amplifygen3:** Release of AWS Amplify - reimagined service provides webapp hosting, database, and user sign-in. ([5f69905](https://github.com/aws/aws-sdk-js-v3/commit/5f69905fcc5a650be1e263447a1b0aec533e3652))

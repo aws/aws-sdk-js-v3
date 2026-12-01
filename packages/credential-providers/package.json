@@ -1,6 +1,6 @@
 {
   "name": "@aws-sdk/credential-providers",
-  "version": "3.1181.0",
+  "version": "3.1182.0",
   "description": "A collection of credential providers, without requiring service clients like STS, Cognito",
   "keywords": [
     "aws",
@@ -57,10 +57,10 @@
     "@aws-sdk/core": "workspace:^3.981.2",
     "@aws-sdk/credential-provider-cognito-identity": "workspace:^3.972.85",
     "@aws-sdk/credential-provider-env": "workspace:^3.972.86",
-    "@aws-sdk/credential-provider-http": "workspace:^3.972.88",
-    "@aws-sdk/credential-provider-ini": "workspace:^3.973.32",
+    "@aws-sdk/credential-provider-http": "workspace:^3.972.89",
+    "@aws-sdk/credential-provider-ini": "workspace:^3.973.33",
     "@aws-sdk/credential-provider-login": "workspace:^3.972.94",
-    "@aws-sdk/credential-provider-node": "workspace:^3.972.99",
+    "@aws-sdk/credential-provider-node": "workspace:^3.972.100",
     "@aws-sdk/credential-provider-process": "workspace:^3.972.86",
     "@aws-sdk/credential-provider-sso": "workspace:^3.973.30",
     "@aws-sdk/credential-provider-web-identity": "workspace:^3.972.92",

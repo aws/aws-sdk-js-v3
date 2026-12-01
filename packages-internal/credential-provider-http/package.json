@@ -1,6 +1,6 @@
 {
   "name": "@aws-sdk/credential-provider-http",
-  "version": "3.972.88",
+  "version": "3.972.89",
   "description": "AWS credential provider for containers and HTTP sources",
   "keywords": [
     "aws",

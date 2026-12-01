@@ -1,6 +1,6 @@
 {
   "name": "@aws-sdk/weather-legacy-auth",
-  "version": "3.1181.0",
+  "version": "3.1182.0",
   "private": true,
   "description": "@aws-sdk/weather-legacy-auth client",
   "homepage": "https://github.com/aws/aws-sdk-js-v3/tree/main/clients/weather-legacy-auth",
@@ -45,7 +45,7 @@
   },
   "dependencies": {
     "@aws-sdk/core": "workspace:^3.981.2",
-    "@aws-sdk/credential-provider-node": "workspace:^3.972.99",
+    "@aws-sdk/credential-provider-node": "workspace:^3.972.100",
     "@aws-sdk/middleware-signing": "workspace:^3.973.14",
     "@aws-sdk/middleware-token": "workspace:^3.972.40",
     "@aws-sdk/types": "workspace:^3.975.1",

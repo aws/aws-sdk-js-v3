@@ -1,6 +1,6 @@
 {
   "name": "@aws-sdk/credential-provider-node",
-  "version": "3.972.99",
+  "version": "3.972.100",
   "description": "AWS credential provider that sources credentials from a Node.JS environment. ",
   "keywords": [
     "aws",
@@ -46,8 +46,8 @@
   },
   "dependencies": {
     "@aws-sdk/credential-provider-env": "workspace:^3.972.86",
-    "@aws-sdk/credential-provider-http": "workspace:^3.972.88",
-    "@aws-sdk/credential-provider-ini": "workspace:^3.973.32",
+    "@aws-sdk/credential-provider-http": "workspace:^3.972.89",
+    "@aws-sdk/credential-provider-ini": "workspace:^3.973.33",
     "@aws-sdk/credential-provider-process": "workspace:^3.972.86",
     "@aws-sdk/credential-provider-sso": "workspace:^3.973.30",
     "@aws-sdk/credential-provider-web-identity": "workspace:^3.972.92",
