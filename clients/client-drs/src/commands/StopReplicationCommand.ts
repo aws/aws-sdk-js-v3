@@ -144,6 +144,7 @@ export interface StopReplicationCommandOutput extends StopReplicationResponse, _
  * //     reversedDirectionSourceServerArn: "STRING_VALUE",
  * //     sourceNetworkID: "STRING_VALUE",
  * //     agentVersion: "STRING_VALUE",
+ * //     multiAzEnabledType: "STRING_VALUE",
  * //   },
  * // };
  *

@@ -143,6 +143,7 @@ export interface DisconnectSourceServerCommandOutput extends SourceServer, __Met
  * //   reversedDirectionSourceServerArn: "STRING_VALUE",
  * //   sourceNetworkID: "STRING_VALUE",
  * //   agentVersion: "STRING_VALUE",
+ * //   multiAzEnabledType: "STRING_VALUE",
  * // };
  *
  * ```

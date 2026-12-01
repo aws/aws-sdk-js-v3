@@ -147,6 +147,7 @@ export interface CreateExtendedSourceServerCommandOutput extends CreateExtendedS
  * //     reversedDirectionSourceServerArn: "STRING_VALUE",
  * //     sourceNetworkID: "STRING_VALUE",
  * //     agentVersion: "STRING_VALUE",
+ * //     multiAzEnabledType: "STRING_VALUE",
  * //   },
  * // };
  *

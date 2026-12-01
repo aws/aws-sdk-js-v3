@@ -145,6 +145,7 @@ export interface RetryDataReplicationCommandOutput extends SourceServer, __Metad
  * //   reversedDirectionSourceServerArn: "STRING_VALUE",
  * //   sourceNetworkID: "STRING_VALUE",
  * //   agentVersion: "STRING_VALUE",
+ * //   multiAzEnabledType: "STRING_VALUE",
  * // };
  *
  * ```

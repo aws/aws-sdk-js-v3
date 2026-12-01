@@ -312,6 +312,18 @@ export type LastLaunchType = (typeof LastLaunchType)[keyof typeof LastLaunchType
  * @public
  * @enum
  */
+export const MultiAzEnabledType = {
+  MULTI_AZ_ENABLED_VOLUME: "MULTI_AZ_ENABLED_VOLUME",
+} as const;
+/**
+ * @public
+ */
+export type MultiAzEnabledType = (typeof MultiAzEnabledType)[keyof typeof MultiAzEnabledType];
+
+/**
+ * @public
+ * @enum
+ */
 export const ReplicationDirection = {
   FAILBACK: "FAILBACK",
   FAILOVER: "FAILOVER",
@@ -765,6 +777,7 @@ export const ReplicationConfigurationReplicatedDiskStagingDiskType = {
   GP2: "GP2",
   GP3: "GP3",
   IO1: "IO1",
+  IO2: "IO2",
   SC1: "SC1",
   ST1: "ST1",
   STANDARD: "STANDARD",
