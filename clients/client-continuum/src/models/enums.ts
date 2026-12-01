@@ -36,6 +36,27 @@ export type EnvironmentStatus = (typeof EnvironmentStatus)[keyof typeof Environm
  * @public
  * @enum
  */
+export const FocusMode = {
+  /**
+   * Pursue every finding Continuum would otherwise pursue.
+   */
+  COMPREHENSIVE: "COMPREHENSIVE",
+  /**
+   * Do not pursue findings whose reported severity is INFORMATIONAL, LOW or
+   * MEDIUM. Every other finding is pursued, including findings whose severity
+   * is UNKNOWN or OTHER.
+   */
+  FOCUSED: "FOCUSED",
+} as const;
+/**
+ * @public
+ */
+export type FocusMode = (typeof FocusMode)[keyof typeof FocusMode];
+
+/**
+ * @public
+ * @enum
+ */
 export const PatchCreationPolicy = {
   DISABLED: "DISABLED",
   ENABLED: "ENABLED",
@@ -150,6 +171,14 @@ export const FindingStatus = {
    */
   DISCARDED: "DISCARDED",
   /**
+   * The environment's focus mode excluded the finding's reported severity when
+   * it was created, so Continuum did not pursue it: no issue is created and no
+   * exploitability validation, severity scoring or remediation runs. The finding
+   * remains readable with the severity its producer assigned. A later focus
+   * mode change does not revisit it.
+   */
+  NOT_PURSUED: "NOT_PURSUED",
+  /**
    * The finding has been submitted and is queued for processing.
    */
   SUBMITTED: "SUBMITTED",
@@ -223,6 +252,27 @@ export const FindingDiscardReason = {
  * @public
  */
 export type FindingDiscardReason = (typeof FindingDiscardReason)[keyof typeof FindingDiscardReason];
+
+/**
+ * @public
+ * @enum
+ */
+export const NotPursuedReason = {
+  /**
+   * The finding's reported severity is below the environment's focus mode.
+   */
+  FOCUS_MODE: "FOCUS_MODE",
+  /**
+   * The scan that produced the finding reached its issue budget. Never applies
+   * to a finding submitted with CreateCodeFinding. A finding with this reason
+   * is not returned by GetCodeFinding or ListCodeFindings.
+   */
+  ISSUE_BUDGET: "ISSUE_BUDGET",
+} as const;
+/**
+ * @public
+ */
+export type NotPursuedReason = (typeof NotPursuedReason)[keyof typeof NotPursuedReason];
 
 /**
  * @public
@@ -408,6 +458,10 @@ export const DeliveryReason = {
   EXPORT_ROLE_ASSUMPTION_FAILED: "EXPORT_ROLE_ASSUMPTION_FAILED",
   GITHUB_ACCESS_DENIED: "GITHUB_ACCESS_DENIED",
   /**
+   * Continuum's GitHub App installation no longer has access to the repository.
+   */
+  GITHUB_ACCESS_LOST: "GITHUB_ACCESS_LOST",
+  /**
    * The pinned Build commit or one of its trees is no longer readable.
    */
   GITHUB_BASE_NOT_FOUND: "GITHUB_BASE_NOT_FOUND",
@@ -415,7 +469,15 @@ export const DeliveryReason = {
    * The deterministic delivery branch or its pull request names different content.
    */
   GITHUB_BRANCH_CONFLICT: "GITHUB_BRANCH_CONFLICT",
+  /**
+   * GitHub refused to create the branch used to deliver the patch.
+   */
+  GITHUB_BRANCH_CREATION_REFUSED: "GITHUB_BRANCH_CREATION_REFUSED",
   GITHUB_DESTINATION_NOT_ENABLED: "github_destination_not_enabled",
+  /**
+   * Miyu reported that the GitHub App installation no longer exists.
+   */
+  GITHUB_INSTALLATION_NOT_FOUND: "GITHUB_INSTALLATION_NOT_FOUND",
   GITHUB_NOT_FOUND: "GITHUB_NOT_FOUND",
   GITHUB_RATE_LIMITED: "GITHUB_RATE_LIMITED",
   GITHUB_REPOSITORY_CHANGED: "GITHUB_REPOSITORY_CHANGED",
@@ -423,6 +485,22 @@ export const DeliveryReason = {
   GITHUB_REQUEST_FAILED: "GITHUB_REQUEST_FAILED",
   GITHUB_REQUEST_REJECTED: "GITHUB_REQUEST_REJECTED",
   GITHUB_RESPONSE_INVALID: "GITHUB_RESPONSE_INVALID",
+  GITLAB_ACCESS_DENIED: "GITLAB_ACCESS_DENIED",
+  GITLAB_BASE_NOT_FOUND: "GITLAB_BASE_NOT_FOUND",
+  GITLAB_BRANCH_CONFLICT: "GITLAB_BRANCH_CONFLICT",
+  /**
+   * A protected-branch rule of the project covers the delivery branch, whose
+   * pipelines would get protected CI/CD variables and runners.
+   */
+  GITLAB_BRANCH_PROTECTED: "GITLAB_BRANCH_PROTECTED",
+  GITLAB_DESTINATION_NOT_ENABLED: "gitlab_destination_not_enabled",
+  GITLAB_NOT_FOUND: "GITLAB_NOT_FOUND",
+  GITLAB_PROJECT_CHANGED: "GITLAB_PROJECT_CHANGED",
+  GITLAB_PROJECT_NOT_FOUND: "GITLAB_PROJECT_NOT_FOUND",
+  GITLAB_RATE_LIMITED: "GITLAB_RATE_LIMITED",
+  GITLAB_REQUEST_FAILED: "GITLAB_REQUEST_FAILED",
+  GITLAB_REQUEST_REJECTED: "GITLAB_REQUEST_REJECTED",
+  GITLAB_RESPONSE_INVALID: "GITLAB_RESPONSE_INVALID",
   /**
    * The GREEN attempt that staged the patch ended without PatchDelivered, or a later attempt superseded it.
    */
@@ -437,6 +515,7 @@ export const DeliveryReason = {
   INVALID_COMPLETED_MANIFEST: "INVALID_COMPLETED_MANIFEST",
   INVALID_EXPORT_RECEIPT: "INVALID_EXPORT_RECEIPT",
   INVALID_GITHUB_PROVENANCE: "INVALID_GITHUB_PROVENANCE",
+  INVALID_GITLAB_PROVENANCE: "INVALID_GITLAB_PROVENANCE",
   INVALID_S3_DESTINATION: "INVALID_S3_DESTINATION",
   INVALID_SERVICE_RECEIPT: "INVALID_SERVICE_RECEIPT",
   INVALID_SOURCE_INVENTORY: "INVALID_SOURCE_INVENTORY",
@@ -464,7 +543,8 @@ export const DeliveryReason = {
   PATCH_NOT_SELECTED: "PATCH_NOT_SELECTED",
   PATCH_STORAGE_IDENTITY_MISSING: "PATCH_STORAGE_IDENTITY_MISSING",
   /**
-   * Rename, mode change, binary content, workflow file or unsafe path.
+   * Rename, mode change, binary content, workflow file, unsafe path, or a
+   * symlink or submodule at a patched path.
    */
   PATCH_UNSUPPORTED: "PATCH_UNSUPPORTED",
   PUBLICATION_OUTCOME_UNKNOWN_AFTER_RETRY_LIMIT: "PUBLICATION_OUTCOME_UNKNOWN_AFTER_RETRY_LIMIT",
@@ -611,6 +691,30 @@ export const IssueArtifactType = {
  * @public
  */
 export type IssueArtifactType = (typeof IssueArtifactType)[keyof typeof IssueArtifactType];
+
+/**
+ * @public
+ * @enum
+ */
+export const DeliveredChangeRequestState = {
+  /**
+   * Closed without being merged.
+   */
+  CLOSED: "CLOSED",
+  /**
+   * Merged.
+   */
+  MERGED: "MERGED",
+  /**
+   * Open and waiting for review.
+   */
+  OPEN: "OPEN",
+} as const;
+/**
+ * @public
+ */
+export type DeliveredChangeRequestState =
+  (typeof DeliveredChangeRequestState)[keyof typeof DeliveredChangeRequestState];
 
 /**
  * @public
@@ -894,6 +998,22 @@ export type ExploitEffect = (typeof ExploitEffect)[keyof typeof ExploitEffect];
  * @public
  * @enum
  */
+export const ValidationProofResultChange = {
+  CREATED: "CREATED",
+  DELETED: "DELETED",
+  MODIFIED: "MODIFIED",
+  UNCHANGED: "UNCHANGED",
+} as const;
+/**
+ * @public
+ */
+export type ValidationProofResultChange =
+  (typeof ValidationProofResultChange)[keyof typeof ValidationProofResultChange];
+
+/**
+ * @public
+ * @enum
+ */
 export const FlowVerdictValue = {
   CONFIRMED: "CONFIRMED",
   DENIED: "DENIED",
@@ -974,6 +1094,276 @@ export type CollectorStatus = (typeof CollectorStatus)[keyof typeof CollectorSta
  * @public
  * @enum
  */
+export const Operator = {
+  /**
+   * <p>The severity is at least the value.</p>
+   */
+  AT_LEAST: "AT_LEAST",
+  /**
+   * <p>The signal equals the value.</p>
+   */
+  EQUALS: "EQUALS",
+  /**
+   * <p>The signal is one of the values in the set.</p>
+   */
+  IN: "IN",
+  /**
+   * <p>The package matches the package identity.</p>
+   */
+  MATCHES: "MATCHES",
+  /**
+   * <p>The signal doesn't equal the value.</p>
+   */
+  NOT_EQUALS: "NOT_EQUALS",
+  /**
+   * <p>The signal is present. Takes no value.</p>
+   */
+  PRESENT: "PRESENT",
+} as const;
+/**
+ * @public
+ */
+export type Operator = (typeof Operator)[keyof typeof Operator];
+
+/**
+ * @public
+ * @enum
+ */
+export const Signal = {
+  /**
+   * <p>The Amazon Inspector severity of the package's known vulnerabilities.</p>
+   */
+  INSPECTOR_SEVERITY: "INSPECTOR_SEVERITY",
+  /**
+   * <p>Whether the package has a vulnerability in the CISA Known Exploited Vulnerabilities catalog.</p>
+   */
+  KEV: "KEV",
+  /**
+   * <p>Whether Amazon Inspector identifies the package as malicious. Reserved for service-managed policies.</p>
+   */
+  MALICIOUS: "MALICIOUS",
+  /**
+   * <p>The ecosystem, name, and version of the package.</p>
+   */
+  PACKAGE_IDENTITY: "PACKAGE_IDENTITY",
+} as const;
+/**
+ * @public
+ */
+export type Signal = (typeof Signal)[keyof typeof Signal];
+
+/**
+ * @public
+ * @enum
+ */
+export const InspectorSeverity = {
+  /**
+   * <p>Critical severity.</p>
+   */
+  CRITICAL: "CRITICAL",
+  /**
+   * <p>High severity.</p>
+   */
+  HIGH: "HIGH",
+  /**
+   * <p>Low severity.</p>
+   */
+  LOW: "LOW",
+  /**
+   * <p>Medium severity.</p>
+   */
+  MEDIUM: "MEDIUM",
+  /**
+   * <p>Amazon Inspector hasn't assigned a severity yet.</p>
+   */
+  UNTRIAGED: "UNTRIAGED",
+} as const;
+/**
+ * @public
+ */
+export type InspectorSeverity = (typeof InspectorSeverity)[keyof typeof InspectorSeverity];
+
+/**
+ * @public
+ * @enum
+ */
+export const PackageAction = {
+  /**
+   * <p>Allow the package.</p>
+   */
+  ALLOW: "ALLOW",
+  /**
+   * <p>Deny the package.</p>
+   */
+  DENY: "DENY",
+} as const;
+/**
+ * @public
+ */
+export type PackageAction = (typeof PackageAction)[keyof typeof PackageAction];
+
+/**
+ * @public
+ * @enum
+ */
+export const EnforcementMode = {
+  /**
+   * <p>An audit-mode rule matched and no policy exception suppressed it. The match is recorded and the package is allowed.</p>
+   */
+  AUDIT: "AUDIT",
+  /**
+   * <p>The malicious-package baseline or an enforced rule matched, and no policy exception suppressed it. The package is denied.</p>
+   */
+  ENFORCE: "ENFORCE",
+  /**
+   * <p>No match applied: nothing matched, or policy exceptions suppressed every match.</p>
+   */
+  NONE: "NONE",
+} as const;
+/**
+ * @public
+ */
+export type EnforcementMode = (typeof EnforcementMode)[keyof typeof EnforcementMode];
+
+/**
+ * @public
+ * @enum
+ */
+export const DecisionReason = {
+  /**
+   * <p>The service-managed malicious-package baseline matched the package and no policy exception suppressed it.</p>
+   */
+  MALICIOUS_PACKAGE: "MALICIOUS_PACKAGE",
+  /**
+   * <p>No baseline or deny rule match applied to the package: nothing matched, or policy exceptions suppressed every match.</p>
+   */
+  NO_DENY_MATCH: "NO_DENY_MATCH",
+  /**
+   * <p>A rule in one of your policies matched the package and no policy exception suppressed it.</p>
+   */
+  POLICY_RULE_MATCHED: "POLICY_RULE_MATCHED",
+} as const;
+/**
+ * @public
+ */
+export type DecisionReason = (typeof DecisionReason)[keyof typeof DecisionReason];
+
+/**
+ * @public
+ * @enum
+ */
+export const PolicyEnforcementMode = {
+  /**
+   * <p>Record the match and allow the package.</p>
+   */
+  AUDIT: "AUDIT",
+  /**
+   * <p>Deny the package.</p>
+   */
+  ENFORCE: "ENFORCE",
+} as const;
+/**
+ * @public
+ */
+export type PolicyEnforcementMode = (typeof PolicyEnforcementMode)[keyof typeof PolicyEnforcementMode];
+
+/**
+ * @public
+ * @enum
+ */
+export const ExceptionStatus = {
+  /**
+   * <p>The exception hasn't expired. It applies to a decision only when the package, policy, and rules of the decision match the exception.</p>
+   */
+  ACTIVE: "ACTIVE",
+  /**
+   * <p>The exception has expired and is no longer applied.</p>
+   */
+  EXPIRED: "EXPIRED",
+} as const;
+/**
+ * @public
+ */
+export type ExceptionStatus = (typeof ExceptionStatus)[keyof typeof ExceptionStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const VulnerabilityAnalysisState = {
+  /**
+   * <p>The vulnerability may be directly or indirectly exploitable.</p>
+   */
+  EXPLOITABLE: "EXPLOITABLE",
+  /**
+   * <p>The vulnerability was falsely identified or isn't specific to the component.</p>
+   */
+  FALSE_POSITIVE: "FALSE_POSITIVE",
+  /**
+   * <p>The vulnerability is being investigated.</p>
+   */
+  IN_TRIAGE: "IN_TRIAGE",
+  /**
+   * <p>The component isn't affected by the vulnerability.</p>
+   */
+  NOT_AFFECTED: "NOT_AFFECTED",
+  /**
+   * <p>The vulnerability has been remediated.</p>
+   */
+  RESOLVED: "RESOLVED",
+  /**
+   * <p>The vulnerability has been remediated, with evidence of the change in the component's pedigree.</p>
+   */
+  RESOLVED_WITH_PEDIGREE: "RESOLVED_WITH_PEDIGREE",
+} as const;
+/**
+ * @public
+ */
+export type VulnerabilityAnalysisState = (typeof VulnerabilityAnalysisState)[keyof typeof VulnerabilityAnalysisState];
+
+/**
+ * @public
+ * @enum
+ */
+export const VulnerabilitySeverity = {
+  /**
+   * <p>Critical severity.</p>
+   */
+  CRITICAL: "CRITICAL",
+  /**
+   * <p>High severity.</p>
+   */
+  HIGH: "HIGH",
+  /**
+   * <p>Informational, with no direct security impact.</p>
+   */
+  INFO: "INFO",
+  /**
+   * <p>Low severity.</p>
+   */
+  LOW: "LOW",
+  /**
+   * <p>Medium severity.</p>
+   */
+  MEDIUM: "MEDIUM",
+  /**
+   * <p>No severity is assigned.</p>
+   */
+  NONE: "NONE",
+  /**
+   * <p>The severity isn't known.</p>
+   */
+  UNKNOWN: "UNKNOWN",
+} as const;
+/**
+ * @public
+ */
+export type VulnerabilitySeverity = (typeof VulnerabilitySeverity)[keyof typeof VulnerabilitySeverity];
+
+/**
+ * @public
+ * @enum
+ */
 export const GitLabTargetType = {
   GROUP: "GROUP",
   PROJECT: "PROJECT",
@@ -1020,6 +1410,25 @@ export type GitLabTokenRotation = (typeof GitLabTokenRotation)[keyof typeof GitL
  * @public
  * @enum
  */
+export const SupplyChainPolicyType = {
+  /**
+   * <p>Policies that you create and manage.</p>
+   */
+  CUSTOMER_MANAGED: "CUSTOMER_MANAGED",
+  /**
+   * <p>Policies that an AWS service creates and manages.</p>
+   */
+  SERVICE_MANAGED: "SERVICE_MANAGED",
+} as const;
+/**
+ * @public
+ */
+export type SupplyChainPolicyType = (typeof SupplyChainPolicyType)[keyof typeof SupplyChainPolicyType];
+
+/**
+ * @public
+ * @enum
+ */
 export const IntegrationAuthorizationProviderType = {
   /**
    * GitHub.com. The authorization code is exchanged by a GitHub CreateIntegration.
@@ -1038,7 +1447,7 @@ export type IntegrationAuthorizationProviderType =
  */
 export const OAuthCodeChallengeMethod = {
   /**
-   * The challenge is BASE64URL(SHA256(code verifier)), without padding.
+   * <p>The challenge is BASE64URL(SHA256(code verifier)), without padding.</p>
    */
   S256: "S256",
 } as const;

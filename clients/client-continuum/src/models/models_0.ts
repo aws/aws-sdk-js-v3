@@ -5,9 +5,13 @@ import type {
   ArtifactHttpMethod,
   CollectorStatus,
   CollectorType,
+  DecisionReason,
+  DeliveredChangeRequestState,
   DeliveryReason,
   DeliveryStatus,
+  EnforcementMode,
   EnvironmentStatus,
+  ExceptionStatus,
   ExploitabilityVerdict,
   ExploitEffect,
   FindingBlockingReason,
@@ -19,8 +23,10 @@ import type {
   FindingType,
   FindingVerdict,
   FlowVerdictValue,
+  FocusMode,
   GitLabTargetType,
   GitLabTokenRotation,
+  InspectorSeverity,
   IntegrationAuthorizationProviderType,
   IntegrationType,
   IssueArtifactType,
@@ -30,12 +36,17 @@ import type {
   IssueSeverity,
   IssueStatus,
   IssueStatusReason,
+  NotPursuedReason,
   OAuthCodeChallengeMethod,
+  Operator,
+  PackageAction,
   PatchCreationPolicy,
   PatchFormat,
+  PolicyEnforcementMode,
   ScanFailureStage,
   ScanOrigin,
   ScanStatus,
+  Signal,
   SignalAccessLevel,
   SignalAttackerGains,
   SignalBand,
@@ -44,8 +55,12 @@ import type {
   SignalDimension,
   SignalStrength,
   SignalTargetValue,
+  SupplyChainPolicyType,
   ValidationConfidenceTier,
+  ValidationProofResultChange,
   ValidationTerminalStatus,
+  VulnerabilityAnalysisState,
+  VulnerabilitySeverity,
 } from "./enums";
 
 /**
@@ -163,10 +178,20 @@ export interface AssociateCollectorOutput {
 }
 
 /**
+ * <p>A field that failed validation.</p>
  * @public
  */
 export interface ValidationExceptionField {
+  /**
+   * <p>The path to the field that failed validation.</p>
+   * @public
+   */
   path: string | undefined;
+
+  /**
+   * <p>Why the field failed validation.</p>
+   * @public
+   */
   message: string | undefined;
 }
 
@@ -226,6 +251,26 @@ export interface CollectorDetails {
 }
 
 /**
+ * Per-scan cap on new issues. When a scan produces more pursued findings than
+ * the cap, Continuum starts issues for the highest-ranked findings (severity,
+ * then CVSS base score) after the scan completes, and records the rest as
+ * NOT_PURSUED with notPursuedReason ISSUE_BUDGET. Like scan-produced findings
+ * not pursued because of the focus mode, those findings are retained by the
+ * service but are not returned by GetCodeFinding or ListCodeFindings. The cap
+ * applies only to findings a scan produces, never to findings submitted with
+ * CreateCodeFinding. 0 removes the cap. The cap in force when a scan starts
+ * applies to that scan; a change takes effect at the next scan.
+ * @public
+ */
+export interface IssueBudget {
+  /**
+   * Maximum new issues per scan, 1 to 1000. 0 removes the cap.
+   * @public
+   */
+  maxIssuesPerScan: number | undefined;
+}
+
+/**
  * Network policy for agent execution.
  * @public
  */
@@ -260,6 +305,20 @@ export interface EnvironmentConfiguration {
    * @public
    */
   patchCreationPolicy?: PatchCreationPolicy | undefined;
+
+  /**
+   * Which findings Continuum pursues, by the severity reported when the finding
+   * is created. Defaults to COMPREHENSIVE.
+   * @public
+   */
+  focusMode?: FocusMode | undefined;
+
+  /**
+   * Caps the new issues each scan may start. Absent, or maxIssuesPerScan 0,
+   * means no cap. A change takes effect at the next scan.
+   * @public
+   */
+  issueBudget?: IssueBudget | undefined;
 }
 
 /**
@@ -323,7 +382,8 @@ export interface EnvironmentRepositorySource {
   integrationId: string | undefined;
 
   /**
-   * Repository selected from that integration in owner/repository form.
+   * Repository selected from that integration: owner/repository for GitHub, or the
+   * project's full (possibly nested) path for GitLab.
    * @public
    */
   repository: string | undefined;
@@ -1222,6 +1282,14 @@ export interface GetCodeFindingOutput {
    * @public
    */
   completedAt?: Date | undefined;
+
+  /**
+   * May be present when status is NOT_PURSUED: why Continuum did not pursue
+   * it. Only findings submitted with CreateCodeFinding are returned when not
+   * pursued, so in practice FOCUS_MODE.
+   * @public
+   */
+  notPursuedReason?: NotPursuedReason | undefined;
 }
 
 /**
@@ -1396,6 +1464,14 @@ export interface FindingSummary {
    * @public
    */
   filePath?: string | undefined;
+
+  /**
+   * May be present when status is NOT_PURSUED: why Continuum did not pursue
+   * it. Only findings submitted with CreateCodeFinding are listed when not
+   * pursued, so in practice FOCUS_MODE.
+   * @public
+   */
+  notPursuedReason?: NotPursuedReason | undefined;
 }
 
 /**
@@ -1476,6 +1552,13 @@ export interface IssuePatchDelivery {
    * @public
    */
   failureReasons?: DeliveryReason[] | undefined;
+
+  /**
+   * Distinct modeled reasons of the skipped deliveries, in ascending order.
+   * Absent when no skipped delivery has a reason.
+   * @public
+   */
+  skippedReasons?: DeliveryReason[] | undefined;
 }
 
 /**
@@ -1633,6 +1716,40 @@ export interface GetCodeIssueArtifactInput {
 }
 
 /**
+ * The state of a delivered pull or merge request, as Continuum last read it
+ * from GitHub or GitLab. Continuum reads it again each time a scan of the
+ * environment is queued.
+ * @public
+ */
+export interface DeliveredChangeRequest {
+  /**
+   * Whether the pull or merge request is still open, was merged, or was
+   * closed without being merged.
+   * @public
+   */
+  state: DeliveredChangeRequestState | undefined;
+
+  /**
+   * When it was merged. Present only when `state` is MERGED and the provider
+   * reported the time.
+   * @public
+   */
+  mergedAt?: Date | undefined;
+
+  /**
+   * When it was closed, merged or not. Absent while it is open.
+   * @public
+   */
+  closedAt?: Date | undefined;
+
+  /**
+   * When Continuum last read it from the provider.
+   * @public
+   */
+  checkedAt: Date | undefined;
+}
+
+/**
  * The GitHub repository a patch is delivered to, and the pull request that
  * carries it once opened.
  * @public
@@ -1658,6 +1775,41 @@ export interface GitHubTarget {
 
   /**
    * The head commit SHA of the pull request. Absent until the pull request
+   * is opened.
+   * @public
+   */
+  headSha?: string | undefined;
+}
+
+/**
+ * The GitLab project a patch is delivered to, and the merge request that
+ * carries it once opened.
+ * @public
+ */
+export interface GitLabTarget {
+  /**
+   * The project's full path (for example `group/subgroup/project`) as the
+   * Build recorded it.
+   * @public
+   */
+  projectPath: string | undefined;
+
+  /**
+   * Project-scoped merge request number assigned by GitLab (the `!N` it
+   * shows; its API calls it the IID).
+   * @public
+   */
+  mergeRequestNumber?: number | undefined;
+
+  /**
+   * Canonical HTTPS URL returned by GitLab for the opened merge request.
+   * Absent until publication has returned a merge request.
+   * @public
+   */
+  mergeRequestUri?: string | undefined;
+
+  /**
+   * The head commit SHA of the merge request. Absent until the merge request
    * is opened.
    * @public
    */
@@ -1694,6 +1846,7 @@ export interface S3Target {
  */
 export type DestinationTarget =
   | DestinationTarget.GithubMember
+  | DestinationTarget.GitlabMember
   | DestinationTarget.S3Member
   | DestinationTarget.$UnknownMember;
 
@@ -1708,6 +1861,7 @@ export namespace DestinationTarget {
   export interface S3Member {
     s3: S3Target;
     github?: never;
+    gitlab?: never;
     $unknown?: never;
   }
 
@@ -1719,6 +1873,19 @@ export namespace DestinationTarget {
   export interface GithubMember {
     s3?: never;
     github: GitHubTarget;
+    gitlab?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * The GitLab project the patch is delivered to, including the merge
+   * request once it is opened.
+   * @public
+   */
+  export interface GitlabMember {
+    s3?: never;
+    github?: never;
+    gitlab: GitLabTarget;
     $unknown?: never;
   }
 
@@ -1728,6 +1895,7 @@ export namespace DestinationTarget {
   export interface $UnknownMember {
     s3?: never;
     github?: never;
+    gitlab?: never;
     $unknown: [string, any];
   }
 
@@ -1738,6 +1906,7 @@ export namespace DestinationTarget {
   export interface Visitor<T> {
     s3: (value: S3Target) => T;
     github: (value: GitHubTarget) => T;
+    gitlab: (value: GitLabTarget) => T;
     _: (name: string, value: any) => T;
   }
 }
@@ -1766,6 +1935,15 @@ export interface PatchDelivery {
    * @public
    */
   updatedAt: Date | undefined;
+
+  /**
+   * The pull request (GitHub) or merge request (GitLab) this patch was
+   * delivered as, as Continuum last read it from the provider. Absent until
+   * Continuum first reads it, and for deliveries that are not a pull or
+   * merge request.
+   * @public
+   */
+  changeRequest?: DeliveredChangeRequest | undefined;
 }
 
 /**
@@ -2280,23 +2458,44 @@ export interface RemediationProposalBody {
  */
 export interface ValidationProofMaterial {
   /**
-   * The file's non-blank text, exactly as retained.
+   * Pre-gate file text, including whitespace-only files, or the actual command for command-only.
    * @public
    */
   content: string | undefined;
+
+  /**
+   * Where the file lived, relative to the validation workspace root,
+   * e.g. ".scanner/harness/ctxmod.py". Absent on command-only entries or when not recorded.
+   * @public
+   */
+  path?: string | undefined;
 }
 
 /**
- * The executed proof's program. Further members, such as command,
- * workingDirectory and supportingInputs, can be added later as optional details.
+ * The whole declared harness and its invocation. Declaration completeness is not guaranteed.
  * @public
  */
 export interface ValidationProofCode {
   /**
-   * Proof program files, main file first, in their retained order.
+   * Runtime pre-gate text of declared program files, helpers, payloads, fixtures and configuration,
+   * in declaration order with the main file first when retained. Zero-byte helpers are skipped;
+   * whitespace-only nonempty files are retained. Legacy content has one unnamed payload entry.
+   * Command present and no entry having a path means command-only: one actual command entry.
    * @public
    */
   proofCode: ValidationProofMaterial[] | undefined;
+
+  /**
+   * Exact command the existing gate ran. Absent: invocation was not recorded.
+   * @public
+   */
+  command?: string | undefined;
+
+  /**
+   * Repository-relative gate directory; a single dot means root. Absent: not recorded.
+   * @public
+   */
+  workingDirectory?: string | undefined;
 }
 
 /**
@@ -2311,6 +2510,62 @@ export interface ValidationProofOutput {
    * @public
    */
   consoleOutput: string | undefined;
+}
+
+/**
+ * One predeclared result path, read by the runtime around the existing gate.
+ * @public
+ */
+export interface ValidationProofResultMaterial {
+  /**
+   * Canonical workspace-relative path or sandbox /tmp/... path.
+   * @public
+   */
+  path: string | undefined;
+
+  /**
+   * Computed by comparing runtime reads, never selected by the agent.
+   * @public
+   */
+  change: ValidationProofResultChange | undefined;
+
+  /**
+   * Present iff the result existed before the gate. Empty text is a real zero-byte file.
+   * MODIFIED and DELETED require it. UNCHANGED has both contents present and equal, or both absent.
+   * @public
+   */
+  before?: string | undefined;
+
+  /**
+   * Present iff the result existed after the gate. Empty text is a real zero-byte file.
+   * CREATED and MODIFIED require it. UNCHANGED has both contents present and equal, or both absent.
+   * @public
+   */
+  after?: string | undefined;
+}
+
+/**
+ * Agent-declared boundary, prerequisites and substitutions, not verified inventory.
+ * @public
+ */
+export interface ValidationProofSetting {
+  /**
+   * What was exercised for real. Plain text, including literal technical expressions.
+   * @public
+   */
+  testBoundary: string | undefined;
+
+  /**
+   * Preconditions the agent declared. Empty means none declared.
+   * @public
+   */
+  conditions: string[] | undefined;
+
+  /**
+   * Mocks or substitutes the agent declared. Empty means none declared.
+   * @public
+   */
+  substitutions: string[] | undefined;
 }
 
 /**
@@ -2339,6 +2594,20 @@ export interface ValidationExecutedProof {
    * @public
    */
   observedEffect?: ExploitEffect | undefined;
+
+  /**
+   * Agent-declared real boundary, conditions and substitutions.
+   * Absent: not recorded.
+   * @public
+   */
+  setting?: ValidationProofSetting | undefined;
+
+  /**
+   * Runtime before/after states of paths declared before the gate. Empty means none declared.
+   * Absent: result materials were not recorded.
+   * @public
+   */
+  resultMaterials?: ValidationProofResultMaterial[] | undefined;
 }
 
 /**
@@ -2492,6 +2761,42 @@ export interface PerFindingResult {
 }
 
 /**
+ * Source lines retained by the runtime, apart from secret redaction.
+ * @public
+ */
+export interface ValidationSourceReference {
+  /**
+   * The diagram node supported by these lines.
+   * @public
+   */
+  nodeId: string | undefined;
+
+  /**
+   * File relative to the validation workspace root.
+   * @public
+   */
+  path: string | undefined;
+
+  /**
+   * First line, one-based and inclusive.
+   * @public
+   */
+  startLine: number | undefined;
+
+  /**
+   * Last line, inclusive. Absent means one line.
+   * @public
+   */
+  endLine?: number | undefined;
+
+  /**
+   * Exact source text read by the runtime, apart from secret redaction.
+   * @public
+   */
+  excerpt: string | undefined;
+}
+
+/**
  * Proof of exploitability the validation agent produced by reading the repository's source, with nothing built or run. Further members, such as diagram and references, can be added later as optional details.
  * @public
  */
@@ -2510,6 +2815,18 @@ export interface ValidationSourceAnalysis {
    * @public
    */
   inferredEffect?: ExploitEffect | undefined;
+
+  /**
+   * Mermaid flowchart of the entry-to-sink path. Absent: none produced.
+   * @public
+   */
+  diagram?: string | undefined;
+
+  /**
+   * Exact source lines cited by diagram nodes. Absent: none retained.
+   * @public
+   */
+  references?: ValidationSourceReference[] | undefined;
 }
 
 /**
@@ -3595,6 +3912,471 @@ export interface UpdateCollectorOutput {
 }
 
 /**
+ * <p>Identifies a package or a set of versions of a package. The ecosystem and name are required; the version members narrow the match when present. Omitting both version members matches every version.</p>
+ * @public
+ */
+export interface PackageIdentity {
+  /**
+   * <p>The package ecosystem, such as <code>npm</code> or <code>pypi</code>.</p>
+   * @public
+   */
+  ecosystem: string | undefined;
+
+  /**
+   * <p>The package name, as used in its ecosystem.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>Exact version. Mutually exclusive with versionRange, validated server-side.</p>
+   * @public
+   */
+  version?: string | undefined;
+
+  /**
+   * <p>A version range as one or more comparisons separated by commas, such as <code>&gt;=1.0, &lt;2.0</code>. Each comparison is <code>=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code>, or <code>&lt;=</code> followed by a version in the ecosystem's own format. Ecosystem shorthands such as <code>^1.0</code> or <code>~=1.2</code> aren't accepted. Mutually exclusive with version.</p>
+   * @public
+   */
+  versionRange?: string | undefined;
+}
+
+/**
+ * <p>The value of a condition. Specify exactly one member, matching the signal and operator: <code>packageIdentity</code> for PACKAGE_IDENTITY with MATCHES, <code>severity</code> for INSPECTOR_SEVERITY with AT_LEAST, EQUALS, or NOT_EQUALS, <code>stringValue</code> for EQUALS or NOT_EQUALS, and <code>stringSet</code> for IN.</p>
+ * @public
+ */
+export type ConditionValue =
+  | ConditionValue.PackageIdentityMember
+  | ConditionValue.SeverityMember
+  | ConditionValue.StringSetMember
+  | ConditionValue.StringValueMember
+  | ConditionValue.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace ConditionValue {
+  /**
+   * <p>The package to match, for the PACKAGE_IDENTITY signal.</p>
+   * @public
+   */
+  export interface PackageIdentityMember {
+    packageIdentity: PackageIdentity;
+    severity?: never;
+    stringValue?: never;
+    stringSet?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>An Amazon Inspector severity, for the INSPECTOR_SEVERITY signal.</p>
+   * @public
+   */
+  export interface SeverityMember {
+    packageIdentity?: never;
+    severity: InspectorSeverity;
+    stringValue?: never;
+    stringSet?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>A single value, for the EQUALS and NOT_EQUALS operators.</p>
+   * @public
+   */
+  export interface StringValueMember {
+    packageIdentity?: never;
+    severity?: never;
+    stringValue: string;
+    stringSet?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>A set of up to 20 values, for the IN operator.</p>
+   * @public
+   */
+  export interface StringSetMember {
+    packageIdentity?: never;
+    severity?: never;
+    stringValue?: never;
+    stringSet: string[];
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    packageIdentity?: never;
+    severity?: never;
+    stringValue?: never;
+    stringSet?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    packageIdentity: (value: PackageIdentity) => T;
+    severity: (value: InspectorSeverity) => T;
+    stringValue: (value: string) => T;
+    stringSet: (value: string[]) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>A single condition: a signal, an operator, and a value. The service checks that the operator and value are valid for the signal when the policy is created or updated.</p>
+ * @public
+ */
+export interface Condition {
+  /**
+   * <p>The package attribute that the condition tests.</p>
+   * @public
+   */
+  signal: Signal | undefined;
+
+  /**
+   * <p>How the signal is compared with the value.</p>
+   * @public
+   */
+  operator: Operator | undefined;
+
+  /**
+   * <p>The value to compare the signal with. Omit it for the PRESENT operator, which takes no value.</p>
+   * @public
+   */
+  value?: ConditionValue | undefined;
+}
+
+/**
+ * <p>Input for <code>CreatePackageDecision</code>.</p>
+ * @public
+ */
+export interface CreatePackageDecisionRequest {
+  /**
+   * <p>The package URL (purl) of the package version to evaluate, such as <code>pkg:npm/lodash@4.17.21</code>.</p>
+   * @public
+   */
+  purl: string | undefined;
+
+  /**
+   * <p>Idempotency token. Generated SDKs fill it automatically. Within one hour, the same token with the same parameters returns the original decision, and the same token with different parameters returns ValidationException. Requests without a token are rejected with ValidationException.</p>
+   * @public
+   */
+  clientToken?: string | undefined;
+}
+
+/**
+ * <p>Output for <code>CreatePackageDecision</code>.</p>
+ * @public
+ */
+export interface CreatePackageDecisionResponse {
+  /**
+   * <p>The ID of the decision. Use it with GetPackageDecision and ListDecisionEvidence.</p>
+   * @public
+   */
+  decisionId: string | undefined;
+
+  /**
+   * <p>The package URL (purl) that was evaluated, as accepted by the service.</p>
+   * @public
+   */
+  canonicalPurl: string | undefined;
+
+  /**
+   * <p>The result of policy evaluation: DENY when the malicious-package baseline or a deny rule matched and no policy exception suppressed it, otherwise ALLOW.</p>
+   * @public
+   */
+  evaluatedAction: PackageAction | undefined;
+
+  /**
+   * <p>The action to take. It differs from evaluatedAction only when enforcementMode is AUDIT: evaluatedAction is then DENY and enforcementAction is ALLOW.</p>
+   * @public
+   */
+  enforcementAction: PackageAction | undefined;
+
+  /**
+   * <p>The strongest enforcement mode among matches that a policy exception didn't suppress: ENFORCE for the malicious-package baseline or an enforced rule, AUDIT for an audit-mode rule. NONE when there is no such match, including when policy exceptions suppressed every match.</p>
+   * @public
+   */
+  enforcementMode: EnforcementMode | undefined;
+
+  /**
+   * <p>Why the decision was made.</p>
+   * @public
+   */
+  reason: DecisionReason | undefined;
+}
+
+/**
+ * <p>The conditions of a rule. All of them must be true for the rule to match.</p>
+ * @public
+ */
+export interface DenyWhen {
+  /**
+   * <p>The conditions, from 1 to 20. All of them must be true for the rule to match.</p>
+   * @public
+   */
+  allOf: Condition[] | undefined;
+}
+
+/**
+ * <p>A single deny rule. The rule matches a package when all of its conditions are true. When several rules match, the strongest enforcement mode wins.</p>
+ * @public
+ */
+export interface Rule {
+  /**
+   * <p>The identifier of the rule, unique within the policy. Policy exceptions and decision evidence refer to rules by this ID.</p>
+   * @public
+   */
+  ruleId: string | undefined;
+
+  /**
+   * <p>What happens when the rule matches. ENFORCE denies the package. AUDIT records the match and allows the package.</p>
+   * @public
+   */
+  enforcementMode: PolicyEnforcementMode | undefined;
+
+  /**
+   * <p>The conditions that must all be true for the rule to match.</p>
+   * @public
+   */
+  denyWhen: DenyWhen | undefined;
+}
+
+/**
+ * <p>A deny-only policy owned by one account in one Region. A policy holds up to five rules, and each rule is evaluated on its own. A package is denied when an ENFORCE rule matches it and no active policy exception suppresses that rule.</p>
+ * @public
+ */
+export interface SupplyChainPolicy {
+  /**
+   * <p>The display name of the policy.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>A description of the policy.</p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p>The deny rules of the policy, from 1 to 5.</p>
+   * @public
+   */
+  rules: Rule[] | undefined;
+}
+
+/**
+ * <p>Input for <code>CreateSupplyChainPolicy</code>.</p>
+ * @public
+ */
+export interface CreateSupplyChainPolicyRequest {
+  /**
+   * <p>The policy to create: its name, description, and rules.</p>
+   * @public
+   */
+  policy: SupplyChainPolicy | undefined;
+
+  /**
+   * <p>Tags to add to the policy when it's created.</p>
+   * @public
+   */
+  tags?: Record<string, string> | undefined;
+
+  /**
+   * <p>Idempotency token. Generated SDKs fill it automatically. Within one hour, the same token with the same policy returns the policy it created. The same token with a different policy, or after that policy was deleted, returns ConflictException. Tags are not compared, and a repeated create leaves the policy's tags unchanged.</p>
+   * @public
+   */
+  clientToken?: string | undefined;
+}
+
+/**
+ * <p>Output for <code>CreateSupplyChainPolicy</code>.</p>
+ * @public
+ */
+export interface CreateSupplyChainPolicyResponse {
+  /**
+   * <p>Opaque identifier generated by the service.</p>
+   * @public
+   */
+  id: string | undefined;
+
+  /**
+   * <p>The ARN of the policy.</p>
+   * @public
+   */
+  arn: string | undefined;
+
+  /**
+   * <p>The policy as stored.</p>
+   * @public
+   */
+  policy: SupplyChainPolicy | undefined;
+
+  /**
+   * <p>The time the policy was created.</p>
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * <p>The time the policy was last updated. Equal to createdAt for a new policy.</p>
+   * @public
+   */
+  updatedAt: Date | undefined;
+
+  /**
+   * <p>The tags on the policy.</p>
+   * @public
+   */
+  tags?: Record<string, string> | undefined;
+}
+
+/**
+ * <p>Temporarily suppresses specific rules of exactly one referenced customer or service-managed policy. An exception never produces an allow decision.</p>
+ * @public
+ */
+export interface SupplyChainPolicyException {
+  /**
+   * <p>Customer-chosen display name.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The ARN of the policy that the exception applies to, either a customer-managed or a service-managed policy in the same account and Region.</p>
+   * @public
+   */
+  policyArn: string | undefined;
+
+  /**
+   * <p>The IDs of the rules in that policy to suppress.</p>
+   * @public
+   */
+  ruleIds: string[] | undefined;
+
+  /**
+   * <p>The package that the exception applies to. Rules are suppressed only for packages that match this identity.</p>
+   * @public
+   */
+  package: PackageIdentity | undefined;
+
+  /**
+   * <p>Why the exception is needed.</p>
+   * @public
+   */
+  justification: string | undefined;
+
+  /**
+   * <p>Must be in the future and no later than 365 days after the exception was originally created.</p>
+   * @public
+   */
+  expiresAt: Date | undefined;
+}
+
+/**
+ * <p>Input for <code>CreateSupplyChainPolicyException</code>.</p>
+ * @public
+ */
+export interface CreateSupplyChainPolicyExceptionRequest {
+  /**
+   * <p>The exception to create: the policy and rules it suppresses, the package it applies to, a justification, and an expiry time.</p>
+   * @public
+   */
+  exception: SupplyChainPolicyException | undefined;
+
+  /**
+   * <p>Tags to add to the policy exception when it's created.</p>
+   * @public
+   */
+  tags?: Record<string, string> | undefined;
+
+  /**
+   * <p>Idempotency token. Generated SDKs fill it automatically. Within one hour, the same token with the same exception returns the exception it created. The same token with a different exception, or after that exception was deleted, returns ConflictException. Tags are not compared, and a repeated create leaves the exception's tags unchanged.</p>
+   * @public
+   */
+  clientToken?: string | undefined;
+}
+
+/**
+ * <p>Output for <code>CreateSupplyChainPolicyException</code>.</p>
+ * @public
+ */
+export interface CreateSupplyChainPolicyExceptionResponse {
+  /**
+   * <p>Opaque identifier generated by the service.</p>
+   * @public
+   */
+  id: string | undefined;
+
+  /**
+   * <p>The ARN of the policy exception.</p>
+   * @public
+   */
+  arn: string | undefined;
+
+  /**
+   * <p>The policy exception as stored.</p>
+   * @public
+   */
+  exception: SupplyChainPolicyException | undefined;
+
+  /**
+   * <p>Computed from expiresAt at read time.</p>
+   * @public
+   */
+  status: ExceptionStatus | undefined;
+
+  /**
+   * <p>The time the policy exception was created.</p>
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * <p>The time the policy exception was last updated. Equal to createdAt for a new exception.</p>
+   * @public
+   */
+  updatedAt: Date | undefined;
+
+  /**
+   * <p>The tags on the policy exception.</p>
+   * @public
+   */
+  tags?: Record<string, string> | undefined;
+}
+
+/**
+ * <p>Input for <code>DeleteSupplyChainPolicy</code>.</p>
+ * @public
+ */
+export interface DeleteSupplyChainPolicyRequest {
+  /**
+   * <p>The ID of the policy to delete.</p>
+   * @public
+   */
+  id: string | undefined;
+}
+
+/**
+ * <p>Input for <code>DeleteSupplyChainPolicyException</code>.</p>
+ * @public
+ */
+export interface DeleteSupplyChainPolicyExceptionRequest {
+  /**
+   * <p>The ID of the policy exception to delete.</p>
+   * @public
+   */
+  id: string | undefined;
+}
+
+/**
  * Source and operating-policy settings for a new code environment.
  * @public
  */
@@ -3626,7 +4408,7 @@ export interface CreateEnvironmentConfiguration {
 }
 
 /**
- * Specifies the name and type-specific configuration of the new environment. Source and operating-policy settings belong to configuration.codeConfiguration.
+ * Specifies the name and type-specific configuration of the new environment. Source and operating-policy settings belong to configuration.codeConfiguration. Pentest settings belong to configuration.pentestConfiguration.
  * @public
  */
 export interface CreateEnvironmentInput {
@@ -3939,6 +4721,8 @@ export interface UpdateCodeConfiguration {
    * a network without allowedDomains allows no domains. Builds accepted before
    * the change keep the domains they were accepted with. patchCreationPolicy
    * replaces the patch creation policy. scanFrequency updates scan cadence.
+   * focusMode replaces the focus mode and applies only to findings created
+   * after the change; findings created before it are unaffected.
    * Omitted members preserve their stored values.
    * @public
    */
@@ -3958,7 +4742,7 @@ export interface UpdateEnvironmentConfiguration {
 }
 
 /**
- * Specifies the mutable environment properties. Supply a name or a change under configuration.codeConfiguration. Its sourceConfiguration.s3Sources and sourceConfiguration.repositorySources replace the S3 source and repository selections. Its environmentConfiguration has patch semantics: omitted members preserve stored values, scanFrequency updates scan cadence, and network and patchCreationPolicy replace the corresponding policies.
+ * Specifies the mutable environment properties. Supply a name, a change under configuration.codeConfiguration, or configuration.pentestConfiguration. Its sourceConfiguration.s3Sources and sourceConfiguration.repositorySources replace the S3 source and repository selections. Its environmentConfiguration has patch semantics: omitted members preserve stored values, scanFrequency updates scan cadence, and network, patchCreationPolicy and focusMode replace the corresponding policies. A focusMode change applies only to findings created after it; findings created before it are unaffected.
  * @public
  */
 export interface UpdateEnvironmentInput {
@@ -4031,11 +4815,78 @@ export interface UpdateEnvironmentOutput {
   createdAt: Date | undefined;
 
   /**
-   * Type-specific state, including Collector details and the latest scan.
-   * Read source and operating-policy settings through GetEnvironment.
+   * Type-specific state, including Collector details, the latest scan, and the
+   * pentest configuration. Read source and operating-policy settings through
+   * GetEnvironment.
    * @public
    */
   configuration: EnvironmentConfigurationDetails | undefined;
+}
+
+/**
+ * <p>Input for <code>GetPackageDecision</code>.</p>
+ * @public
+ */
+export interface GetPackageDecisionRequest {
+  /**
+   * <p>The ID of the decision, as returned by CreatePackageDecision.</p>
+   * @public
+   */
+  decisionId: string | undefined;
+}
+
+/**
+ * <p>Output for <code>GetPackageDecision</code>.</p>
+ * @public
+ */
+export interface GetPackageDecisionResponse {
+  /**
+   * <p>The ID of the decision.</p>
+   * @public
+   */
+  decisionId: string | undefined;
+
+  /**
+   * <p>The time the package was evaluated. Policy exceptions are applied based on this time.</p>
+   * @public
+   */
+  evaluatedAt: Date | undefined;
+
+  /**
+   * <p>The time the decision was recorded.</p>
+   * @public
+   */
+  completedAt: Date | undefined;
+
+  /**
+   * <p>The package URL (purl) that was evaluated, as accepted by the service.</p>
+   * @public
+   */
+  canonicalPurl: string | undefined;
+
+  /**
+   * <p>The result of policy evaluation: DENY when the malicious-package baseline or a deny rule matched and no policy exception suppressed it, otherwise ALLOW.</p>
+   * @public
+   */
+  evaluatedAction: PackageAction | undefined;
+
+  /**
+   * <p>The action the caller was told to take. It differs from evaluatedAction only when enforcementMode is AUDIT.</p>
+   * @public
+   */
+  enforcementAction: PackageAction | undefined;
+
+  /**
+   * <p>The strongest enforcement mode among matches that a policy exception didn't suppress: ENFORCE for the malicious-package baseline or an enforced rule, AUDIT for an audit-mode rule. NONE when there is no such match, including when policy exceptions suppressed every match.</p>
+   * @public
+   */
+  enforcementMode: EnforcementMode | undefined;
+
+  /**
+   * <p>Why the decision was made.</p>
+   * @public
+   */
+  reason: DecisionReason | undefined;
 }
 
 /**
@@ -4077,32 +4928,244 @@ export interface GetResourcePolicyOutput {
 }
 
 /**
+ * <p>Input for <code>GetSupplyChainManagedPolicy</code>.</p>
+ * @public
+ */
+export interface GetSupplyChainManagedPolicyRequest {
+  /**
+   * <p>The ID of the service-managed policy. ListSupplyChainPolicies returns the IDs.</p>
+   * @public
+   */
+  id: string | undefined;
+}
+
+/**
+ * <p>Output for <code>GetSupplyChainManagedPolicy</code>.</p>
+ * @public
+ */
+export interface GetSupplyChainManagedPolicyResponse {
+  /**
+   * <p>The ID of the service-managed policy.</p>
+   * @public
+   */
+  id: string | undefined;
+
+  /**
+   * <p>The ARN of the service-managed policy.</p>
+   * @public
+   */
+  arn: string | undefined;
+
+  /**
+   * <p>The AWS service that manages the policy, as a service principal.</p>
+   * @public
+   */
+  managedBy: string | undefined;
+
+  /**
+   * <p>The name, description, and rules of the policy.</p>
+   * @public
+   */
+  policy: SupplyChainPolicy | undefined;
+}
+
+/**
+ * <p>Input for <code>GetSupplyChainPolicy</code>.</p>
+ * @public
+ */
+export interface GetSupplyChainPolicyRequest {
+  /**
+   * <p>The ID of the policy.</p>
+   * @public
+   */
+  id: string | undefined;
+}
+
+/**
+ * <p>Output for <code>GetSupplyChainPolicy</code>.</p>
+ * @public
+ */
+export interface GetSupplyChainPolicyResponse {
+  /**
+   * <p>The ID of the policy.</p>
+   * @public
+   */
+  id: string | undefined;
+
+  /**
+   * <p>The ARN of the policy.</p>
+   * @public
+   */
+  arn: string | undefined;
+
+  /**
+   * <p>The name, description, and rules of the policy.</p>
+   * @public
+   */
+  policy: SupplyChainPolicy | undefined;
+
+  /**
+   * <p>The time the policy was created.</p>
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * <p>The time the policy was last updated.</p>
+   * @public
+   */
+  updatedAt: Date | undefined;
+
+  /**
+   * <p>The tags on the policy.</p>
+   * @public
+   */
+  tags?: Record<string, string> | undefined;
+}
+
+/**
+ * <p>Input for <code>GetSupplyChainPolicyException</code>.</p>
+ * @public
+ */
+export interface GetSupplyChainPolicyExceptionRequest {
+  /**
+   * <p>The ID of the policy exception.</p>
+   * @public
+   */
+  id: string | undefined;
+}
+
+/**
+ * <p>Output for <code>GetSupplyChainPolicyException</code>.</p>
+ * @public
+ */
+export interface GetSupplyChainPolicyExceptionResponse {
+  /**
+   * <p>The ID of the policy exception.</p>
+   * @public
+   */
+  id: string | undefined;
+
+  /**
+   * <p>The ARN of the policy exception.</p>
+   * @public
+   */
+  arn: string | undefined;
+
+  /**
+   * <p>The definition of the policy exception.</p>
+   * @public
+   */
+  exception: SupplyChainPolicyException | undefined;
+
+  /**
+   * <p>Computed from expiresAt at read time.</p>
+   * @public
+   */
+  status: ExceptionStatus | undefined;
+
+  /**
+   * <p>The time the policy exception was created.</p>
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * <p>The time the policy exception was last updated.</p>
+   * @public
+   */
+  updatedAt: Date | undefined;
+
+  /**
+   * <p>The tags on the policy exception.</p>
+   * @public
+   */
+  tags?: Record<string, string> | undefined;
+}
+
+/**
+ * <p>Input for <code>GetVulnerability</code>.</p>
+ * @public
+ */
+export interface GetVulnerabilityRequest {
+  /**
+   * <p>The vulnerability ID, such as CVE-2024-1234 or an ID from MandatoryBaselineEvidence.vulnerabilityIds.</p>
+   * @public
+   */
+  vulnerabilityId: string | undefined;
+}
+
+/**
+ * <p>Output for <code>GetVulnerability</code>.</p>
+ * @public
+ */
+export interface GetVulnerabilityResponse {
+  /**
+   * <p>The vulnerability ID.</p>
+   * @public
+   */
+  id: string | undefined;
+
+  /**
+   * <p>Whether Amazon Inspector classifies this vulnerability as malicious.</p>
+   * @public
+   */
+  malicious?: boolean | undefined;
+
+  /**
+   * <p>Amazon Inspector's severity rating.</p>
+   * @public
+   */
+  severity?: VulnerabilitySeverity | undefined;
+
+  /**
+   * <p>Amazon Inspector's analysis state.</p>
+   * @public
+   */
+  analysisState?: VulnerabilityAnalysisState | undefined;
+
+  /**
+   * <p>A description of the vulnerability.</p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p>The CWE numbers of the weaknesses behind the vulnerability.</p>
+   * @public
+   */
+  cwes?: number[] | undefined;
+
+  /**
+   * <p>URLs of advisories that describe the vulnerability.</p>
+   * @public
+   */
+  advisoryUrls?: string[] | undefined;
+}
+
+/**
  * Write-only OAuth credentials used to authorize a GitHub.com integration. Not stored or returned after creation.
  * @public
  */
 export interface GitHubAuthorizationConfiguration {
   /**
-   * The OAuth authorization code returned by GitHub after the user authorizes the application.
+   * OAuth authorization code returned by GitHub after the user authorizes the application.
    * @public
    */
   authorizationCode: string | undefined;
 
   /**
-   * The `state` returned by GitHub in the OAuth callback. It must be the state
-   * that StartIntegrationAuthorization returned to the same AWS account, and the
-   * authorization request must have sent that call's codeChallenge. The state can
-   * be redeemed once. A stage that enforces authorization sessions rejects a
-   * missing, expired, already used, or other-account state with
-   * ValidationException; restart the authorization with
-   * StartIntegrationAuthorization.
+   * Opaque `state` echoed back by GitHub in its OAuth callback. Must match the state that
+   * StartIntegrationAuthorization returned to the same AWS account; the authorization request
+   * must have sent that call's codeChallenge. The state can be redeemed once.
    * @public
    */
   state: string | undefined;
 
   /**
-   * The redirect URL used to obtain the authorization code. Must match one of the
-   * redirect URLs registered on the GitHub App. If omitted, the App's default
-   * redirect URL is used. Not stored or returned after creation.
+   * Optional redirect URL used to obtain the authorization code. Must match one of the
+   * redirect URLs registered on the GitHub App. If omitted, the App's default redirect URL
+   * is used. Not stored or returned.
    * @public
    */
   redirectUrl?: string | undefined;
@@ -4121,8 +5184,8 @@ export interface GitHubConfiguration {
   authorization: GitHubAuthorizationConfiguration | undefined;
 
   /**
-   * The name of the GitHub organization to associate with the integration.
-   * If not specified, the integration is associated with the authenticated user's personal account.
+   * Optional name of the GitHub organization to associate with the integration. If omitted,
+   * the integration is associated with the authenticated user's personal account.
    * @public
    */
   organizationName?: string | undefined;
@@ -4134,7 +5197,7 @@ export interface GitHubConfiguration {
  */
 export interface GitLabConfiguration {
   /**
-   * The HTTPS base URL of the GitLab instance (gitlab.com or self-managed).
+   * HTTPS base URL of the GitLab instance (gitlab.com or self-managed).
    * @public
    */
   instanceUrl: string | undefined;
@@ -4146,15 +5209,13 @@ export interface GitLabConfiguration {
   targetType: GitLabTargetType | undefined;
 
   /**
-   * The group or project path the integration targets.
+   * Group or project path the integration targets.
    * @public
    */
   targetPath: string | undefined;
 
   /**
-   * The GitLab access token (personal, group or project). Write-only; not
-   * stored or returned after creation. If the token carries the self-rotate
-   * scope, rotation is opted in and Continuum manages the token thereafter.
+   * GitLab access token. Write-only; not stored or returned after creation.
    * @public
    */
   accessToken: string | undefined;
@@ -4172,21 +5233,21 @@ export interface S3Configuration {
   bucket: string | undefined;
 
   /**
-   * Role Continuum will assume to read from the source bucket.
+   * IAM role Continuum assumes to read from the source bucket.
    * @public
    */
   roleArn: string | undefined;
 
   /**
-   * Caller-provided external ID required by the role trust policy.
+   * Caller-provided external ID required by the role's trust policy. Sensitive; never
+   * returned on read operations.
    * @public
    */
   externalId: string | undefined;
 }
 
 /**
- * Provider-specific configuration for creating an integration.
- * Only one member may be specified.
+ * Provider-specific configuration for a Continuum integration. Exactly one member is set.
  * @public
  */
 export type ProviderConfiguration =
@@ -4255,81 +5316,101 @@ export namespace ProviderConfiguration {
 }
 
 /**
- * Specifies the provider configuration and name for the new integration.
+ * <p>Specifies the provider configuration and name for the new integration.</p>
  * @public
  */
 export interface CreateIntegrationInput {
   /**
-   * An optional token identifying one create attempt within the caller's account,
-   * Region, and operation. SDKs generate a token when omitted. If a request reaches
-   * the service without a token, the service generates one for that request.
-   * Each request without a token starts a new attempt. To replay an attempt,
-   * supply the same token and identical input. Authorized users and roles in
-   * the same account can retry an attempt this way.
-   * Token records are retained for eight hours after success or terminal failure,
-   * including after deletion of a successfully created integration.
-   * Different input with the same token returns ValidationException.
+   * Optional idempotency token identifying one create attempt within the caller's account,
+   * Region, and operation. The service treats requests with the same token and identical
+   * input as replays of the first attempt.
    * @public
    */
   clientToken?: string | undefined;
 
   /**
-   * The name for the integration.
+   * Caller-provided name for the new integration. Unique per account.
    * @public
    */
   name: string | undefined;
 
   /**
-   * The provider-specific configuration required to create the integration.
-   * Only one member may be specified.
+   * Provider-specific configuration. Exactly one union member is set.
    * @public
    */
   providerConfiguration: ProviderConfiguration | undefined;
+
+  /**
+   * Optional customer managed KMS key ID. If present, Continuum provisions a Miyu CMK
+   * domain on this key and binds the integration's secrets to it.
+   * @public
+   */
+  kmsKeyId?: string | undefined;
+
+  /**
+   * Tags to add to the integration when it's created.
+   * @public
+   */
+  tags?: Record<string, string> | undefined;
 }
 
 /**
- * Contains the original identifier, ARN, and creation time of the new or replayed integration. A replay can refer to an integration that has since been deleted.
+ * <p>Contains the original identifier, ARN, and creation time of the new or replayed integration. A replay can refer to an integration that has since been deleted.</p>
  * @public
  */
 export interface CreateIntegrationOutput {
   /**
-   * The unique identifier of the created integration.
+   * Unique identifier of the created integration.
    * @public
    */
   integrationId: string | undefined;
 
   /**
-   * The ARN of the created integration.
+   * ARN of the created integration.
    * @public
    */
   integrationArn: string | undefined;
 
   /**
-   * The timestamp when the integration was created.
+   * Time at which the integration was created.
    * @public
    */
   createdAt: Date | undefined;
+
+  /**
+   * Identifier of the customer managed KMS key, in key ARN form, resolved from the
+   * request's kmsKeyId. As in KMS responses, the key ID is returned as the key ARN.
+   * Present only when the request supplied kmsKeyId.
+   * @public
+   */
+  kmsKeyId?: string | undefined;
+
+  /**
+   * The tags on the integration.
+   * @public
+   */
+  tags?: Record<string, string> | undefined;
 }
 
 /**
- * Specifies the integration to delete.
+ * <p>Specifies the integration to delete.</p>
  * @public
  */
 export interface DeleteIntegrationInput {
   /**
-   * The unique identifier of the integration to delete.
+   * <p>The unique identifier of the integration to delete.</p>
    * @public
    */
   integrationId: string | undefined;
 }
 
 /**
- * Specifies the integration to retrieve.
+ * <p>Specifies the integration to retrieve.</p>
  * @public
  */
 export interface GetIntegrationInput {
   /**
-   * The unique identifier of the integration to retrieve.
+   * <p>The unique identifier of the integration to retrieve.</p>
    * @public
    */
   integrationId: string | undefined;
@@ -4341,7 +5422,7 @@ export interface GetIntegrationInput {
  */
 export interface GitHubDetails {
   /**
-   * The name of the GitHub organization associated with the integration.
+   * <p>The name of the GitHub organization associated with the integration.</p>
    * @public
    */
   organizationName?: string | undefined;
@@ -4353,42 +5434,38 @@ export interface GitHubDetails {
  */
 export interface GitLabDetails {
   /**
-   * The HTTPS base URL of the GitLab instance.
+   * <p>The HTTPS base URL of the GitLab instance.</p>
    * @public
    */
   instanceUrl: string | undefined;
 
   /**
-   * Whether the integration targets a group or a single project.
+   * <p>Whether the integration targets a group or a single project.</p>
    * @public
    */
   targetType: GitLabTargetType | undefined;
 
   /**
-   * The group or project path the integration targets.
+   * <p>The group or project path the integration targets.</p>
    * @public
    */
   targetPath: string | undefined;
 
   /**
-   * How the integration's access token is rotated. AUTOMATIC only when the
-   * pasted token had the self-rotate scope and rotation was opted in at
-   * installation time.
+   * <p>How the integration's access token is rotated. AUTOMATIC only when the pasted token had the self-rotate scope and rotation was opted in at installation time.</p>
    * @public
    */
   tokenRotation: GitLabTokenRotation | undefined;
 
   /**
-   * The expiry of the stored access token, for non-rotating tokens only. A
-   * rotated token's original expiry is stale, so this is omitted when
-   * tokenRotation is AUTOMATIC.
+   * <p>The expiry of the stored access token, for non-rotating tokens only. A rotated token's original expiry is stale, so this is omitted when tokenRotation is AUTOMATIC.</p>
    * @public
    */
   expiresAt?: Date | undefined;
 }
 
 /**
- * Public details for a customer-managed S3 integration. The sensitive external ID is intentionally omitted.
+ * Public details for a customer-managed S3 integration. The sensitive external ID is omitted.
  * @public
  */
 export interface S3Details {
@@ -4399,14 +5476,14 @@ export interface S3Details {
   bucket: string | undefined;
 
   /**
-   * IAM role assumed by Continuum to read a customer-managed S3 integration.
+   * IAM role Continuum assumes to read from a customer-managed S3 bucket.
    * @public
    */
   roleArn: string | undefined;
 }
 
 /**
- * Provider-specific details for an integration. Only one member will be present.
+ * Provider-specific details for an integration. Exactly one member is present.
  * @public
  */
 export type ProviderDetails =
@@ -4420,7 +5497,7 @@ export type ProviderDetails =
  */
 export namespace ProviderDetails {
   /**
-   * Details for a GitHub.com integration.
+   * <p>Details for a GitHub.com integration.</p>
    * @public
    */
   export interface GithubMember {
@@ -4431,7 +5508,7 @@ export namespace ProviderDetails {
   }
 
   /**
-   * Details for a GitLab integration.
+   * <p>Details for a GitLab integration.</p>
    * @public
    */
   export interface GitlabMember {
@@ -4442,7 +5519,7 @@ export namespace ProviderDetails {
   }
 
   /**
-   * Public details for a customer-managed S3 integration.
+   * <p>Public details for a customer-managed S3 integration.</p>
    * @public
    */
   export interface S3Member {
@@ -4475,134 +5552,150 @@ export namespace ProviderDetails {
 }
 
 /**
- * Contains metadata for the requested integration.
+ * <p>Contains metadata for the requested integration.</p>
  * @public
  */
 export interface GetIntegrationOutput {
   /**
-   * The unique identifier of the integration.
+   * <p>The unique identifier of the integration.</p>
    * @public
    */
   integrationId: string | undefined;
 
   /**
-   * The ARN of the integration.
+   * <p>The ARN of the integration.</p>
    * @public
    */
   integrationArn: string | undefined;
 
   /**
-   * The name of the integration.
+   * <p>The name of the integration.</p>
    * @public
    */
   name: string | undefined;
 
   /**
-   * The immutable provider type for the integration.
+   * <p>The immutable provider type for the integration.</p>
    * @public
    */
   integrationType: IntegrationType | undefined;
 
   /**
-   * Provider-specific details for the integration.
+   * <p>Provider-specific details for the integration.</p>
    * @public
    */
   providerDetails: ProviderDetails | undefined;
 
   /**
-   * The timestamp when the integration was created.
+   * <p>The timestamp when the integration was created.</p>
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * The timestamp when the integration was last updated.
+   * <p>The timestamp when the integration was last updated.</p>
    * @public
    */
   updatedAt: Date | undefined;
+
+  /**
+   * Customer managed KMS key ID, if the integration was created with one.
+   * @public
+   */
+  kmsKeyId?: string | undefined;
+
+  /**
+   * The tags on the integration.
+   * @public
+   */
+  tags?: Record<string, string> | undefined;
 }
 
 /**
- * Specifies pagination parameters for listing integrations.
+ * <p>Specifies pagination parameters for listing integrations.</p>
  * @public
  */
 export interface ListIntegrationsInput {
   /**
-   * The maximum number of results to return in a single call.
+   * Maximum number of integrations to return per page.
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * A pagination token returned by a previous call.
-   * Set to null for the first request; use the returned token for subsequent calls.
+   * Pagination token returned by a previous call. Omit for the first request.
    * @public
    */
   nextToken?: string | undefined;
 }
 
 /**
- * A summary of an integration returned in list responses.
+ * Summary of a Continuum integration returned in list responses.
  * @public
  */
 export interface IntegrationSummary {
   /**
-   * The unique identifier of the integration.
+   * <p>The unique identifier of the integration.</p>
    * @public
    */
   integrationId: string | undefined;
 
   /**
-   * The ARN of the integration.
+   * <p>The ARN of the integration.</p>
    * @public
    */
   integrationArn: string | undefined;
 
   /**
-   * The name of the integration.
+   * <p>The name of the integration.</p>
    * @public
    */
   name: string | undefined;
 
   /**
-   * The immutable provider type for the integration.
+   * <p>The immutable provider type for the integration.</p>
    * @public
    */
   integrationType: IntegrationType | undefined;
 
   /**
-   * Provider-specific details for the integration.
+   * <p>Provider-specific details for the integration.</p>
    * @public
    */
   providerDetails: ProviderDetails | undefined;
 
   /**
-   * The timestamp when the integration was created.
+   * <p>The timestamp when the integration was created.</p>
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * The timestamp when the integration was last updated.
+   * <p>The timestamp when the integration was last updated.</p>
    * @public
    */
   updatedAt: Date | undefined;
+
+  /**
+   * ARN of the customer managed KMS key, if the integration was created with one.
+   * @public
+   */
+  kmsKeyId?: string | undefined;
 }
 
 /**
- * Contains the list of integration summaries and an optional pagination token.
+ * <p>Contains the list of integration summaries and an optional pagination token.</p>
  * @public
  */
 export interface ListIntegrationsOutput {
   /**
-   * The integrations in the account, ordered by integrationId descending.
+   * <p>The integrations in the account, ordered by integrationId descending.</p>
    * @public
    */
   items: IntegrationSummary[] | undefined;
 
   /**
-   * A pagination token to retrieve the next page of results.
-   * Absent when there are no more results.
+   * Pagination token for the next page. Absent when there are no more results.
    * @public
    */
   nextToken?: string | undefined;
@@ -4614,24 +5707,20 @@ export interface ListIntegrationsOutput {
  */
 export interface UpdateS3Configuration {
   /**
-   * The role to use. Supply the current role when rotating only the external ID.
-   * The caller must be allowed to pass this exact role to Continuum.
+   * Role to use. Supply the current role when rotating only the external ID.
    * @public
    */
   roleArn: string | undefined;
 
   /**
-   * The replacement external ID used when assuming the supplied role.
-   * If omitted, the existing external ID is preserved. This value is sensitive
-   * and is never included in the public integration response.
+   * If omitted, the existing external ID is preserved. Sensitive; never included on read.
    * @public
    */
   externalId?: string | undefined;
 }
 
 /**
- * Provider-specific changes for updating an integration.
- * Only S3 integrations can be updated, so S3 is the only member.
+ * Provider-specific changes for updating a Continuum integration. Only S3 is supported.
  * @public
  */
 export type UpdateProviderConfiguration =
@@ -4670,71 +5759,640 @@ export namespace UpdateProviderConfiguration {
 }
 
 /**
- * Specifies the S3 integration and the credentials to validate and save.
+ * <p>Specifies the S3 integration and the credentials to validate and save.</p>
  * @public
  */
 export interface UpdateIntegrationInput {
   /**
-   * The unique identifier of the S3 integration to update.
+   * <p>The unique identifier of the S3 integration to update.</p>
    * @public
    */
   integrationId: string | undefined;
 
   /**
-   * The provider-specific changes to apply. The member must match the
-   * integration's provider type, and only S3 integrations can be updated.
+   * Provider-specific changes to apply. The union member must match the integration's
+   * provider type, and only S3 integrations can be updated.
    * @public
    */
   providerConfiguration: UpdateProviderConfiguration | undefined;
 }
 
 /**
- * Contains the current state of the updated S3 integration. The sensitive external ID is omitted.
+ * <p>Contains the current state of the updated S3 integration. The sensitive external ID is omitted.</p>
  * @public
  */
 export interface UpdateIntegrationOutput {
   /**
-   * The unique identifier for an Integration resource.
+   * <p>Unique identifier of a Continuum integration.</p>
    * @public
    */
   integrationId: string | undefined;
 
   /**
-   * The Amazon Resource Name (ARN) of an Integration resource,
-   * of the form arn:\{partition\}:continuum:\{region\}:\{account\}:integrations/\{integrationId\}.
+   * <p>ARN of a Continuum integration, of the form arn:\{partition\}:continuum:\{region\}:\{account\}:integrations/\{integrationId\}.</p>
    * @public
    */
   integrationArn: string | undefined;
 
   /**
-   * The name for an integration.
+   * Caller-provided name of a Continuum integration.
    * @public
    */
   name: string | undefined;
 
   /**
-   * The immutable provider type for an integration.
+   * Provider type for a Continuum integration.
    * @public
    */
   integrationType: IntegrationType | undefined;
 
   /**
-   * Provider-specific details for an integration. Only one member will be present.
+   * Provider-specific details for an integration. Exactly one member is present.
    * @public
    */
   providerDetails: ProviderDetails | undefined;
 
   /**
-   * When the integration was created.
+   * <p>When the integration was created.</p>
    * @public
    */
   createdAt: Date | undefined;
 
   /**
-   * When the integration was last updated.
+   * <p>When the integration was last updated.</p>
    * @public
    */
   updatedAt: Date | undefined;
+}
+
+/**
+ * <p>Input for <code>ListDecisionEvidence</code>.</p>
+ * @public
+ */
+export interface ListDecisionEvidenceRequest {
+  /**
+   * <p>The ID of the decision, as returned by CreatePackageDecision.</p>
+   * @public
+   */
+  decisionId: string | undefined;
+
+  /**
+   * <p>The maximum number of evidence items to return, from 1 to 100.</p>
+   * @public
+   */
+  maxResults?: number | undefined;
+
+  /**
+   * <p>The token returned by a previous call, to get the next page of evidence.</p>
+   * @public
+   */
+  nextToken?: string | undefined;
+}
+
+/**
+ * <p>Evidence that the service-managed malicious-package baseline matched the package.</p>
+ * @public
+ */
+export interface MandatoryBaselineEvidence {
+  /**
+   * <p>The ARN of the service-managed policy that matched.</p>
+   * @public
+   */
+  baselineArn: string | undefined;
+
+  /**
+   * <p>The vulnerability IDs that Amazon Inspector associated with the package at evaluation time, returned unchanged. The list doesn't say which ID caused the malicious verdict. Pass any of them to GetVulnerability.</p>
+   * @public
+   */
+  vulnerabilityIds?: string[] | undefined;
+}
+
+/**
+ * <p>Evidence that a policy exception applied to the decision.</p>
+ * @public
+ */
+export interface PolicyExceptionEvidence {
+  /**
+   * <p>The ARN of the policy exception.</p>
+   * @public
+   */
+  exceptionArn: string | undefined;
+
+  /**
+   * <p>The ARN of the policy that the exception applies to.</p>
+   * @public
+   */
+  policyArn: string | undefined;
+
+  /**
+   * <p>The IDs of the rules that the exception suppressed.</p>
+   * @public
+   */
+  ruleIds: string[] | undefined;
+}
+
+/**
+ * <p>Evidence that a rule in one of your policies matched the package.</p>
+ * @public
+ */
+export interface PolicyRuleMatchEvidence {
+  /**
+   * <p>The ARN of the policy.</p>
+   * @public
+   */
+  policyArn: string | undefined;
+
+  /**
+   * <p>The ID of the rule that matched.</p>
+   * @public
+   */
+  ruleId: string | undefined;
+
+  /**
+   * <p>The enforcement mode of the rule.</p>
+   * @public
+   */
+  enforcementMode: EnforcementMode | undefined;
+}
+
+/**
+ * <p>One item of evidence recorded for a decision. Exactly one member is set.</p>
+ * @public
+ */
+export type DecisionEvidence =
+  | DecisionEvidence.MandatoryBaselineMember
+  | DecisionEvidence.PolicyExceptionMember
+  | DecisionEvidence.PolicyRuleMatchMember
+  | DecisionEvidence.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace DecisionEvidence {
+  /**
+   * <p>The service-managed malicious-package baseline matched the package.</p>
+   * @public
+   */
+  export interface MandatoryBaselineMember {
+    mandatoryBaseline: MandatoryBaselineEvidence;
+    policyRuleMatch?: never;
+    policyException?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>A rule in one of your policies matched the package.</p>
+   * @public
+   */
+  export interface PolicyRuleMatchMember {
+    mandatoryBaseline?: never;
+    policyRuleMatch: PolicyRuleMatchEvidence;
+    policyException?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>A policy exception suppressed one or more matching rules.</p>
+   * @public
+   */
+  export interface PolicyExceptionMember {
+    mandatoryBaseline?: never;
+    policyRuleMatch?: never;
+    policyException: PolicyExceptionEvidence;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    mandatoryBaseline?: never;
+    policyRuleMatch?: never;
+    policyException?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    mandatoryBaseline: (value: MandatoryBaselineEvidence) => T;
+    policyRuleMatch: (value: PolicyRuleMatchEvidence) => T;
+    policyException: (value: PolicyExceptionEvidence) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>Output for <code>ListDecisionEvidence</code>.</p>
+ * @public
+ */
+export interface ListDecisionEvidenceResponse {
+  /**
+   * <p>The evidence recorded for the decision.</p>
+   * @public
+   */
+  evidence: DecisionEvidence[] | undefined;
+
+  /**
+   * <p>The token to pass in the next call to get the next page of evidence. Absent when there is no more evidence.</p>
+   * @public
+   */
+  nextToken?: string | undefined;
+}
+
+/**
+ * <p>Input for <code>ListPackageDecisions</code>.</p>
+ * @public
+ */
+export interface ListPackageDecisionsRequest {
+  /**
+   * <p>Only return decisions completed at or after this time.</p>
+   * @public
+   */
+  completedAfter?: Date | undefined;
+
+  /**
+   * <p>Only return decisions completed before this time.</p>
+   * @public
+   */
+  completedBefore?: Date | undefined;
+
+  /**
+   * <p>The maximum number of decisions to return, from 1 to 100.</p>
+   * @public
+   */
+  maxResults?: number | undefined;
+
+  /**
+   * <p>The token returned by a previous call, to get the next page of decisions.</p>
+   * @public
+   */
+  nextToken?: string | undefined;
+}
+
+/**
+ * <p>A package decision returned by ListPackageDecisions.</p>
+ * @public
+ */
+export interface PackageDecisionSummary {
+  /**
+   * <p>The ID of the decision.</p>
+   * @public
+   */
+  decisionId: string | undefined;
+
+  /**
+   * <p>The time the package was evaluated. Policy exceptions are applied based on this time.</p>
+   * @public
+   */
+  evaluatedAt: Date | undefined;
+
+  /**
+   * <p>The time the decision was recorded.</p>
+   * @public
+   */
+  completedAt: Date | undefined;
+
+  /**
+   * <p>The package URL (purl) that was evaluated, as accepted by the service.</p>
+   * @public
+   */
+  canonicalPurl: string | undefined;
+
+  /**
+   * <p>The result of policy evaluation: DENY when the malicious-package baseline or a deny rule matched and no policy exception suppressed it, otherwise ALLOW.</p>
+   * @public
+   */
+  evaluatedAction: PackageAction | undefined;
+
+  /**
+   * <p>The action the caller was told to take. It differs from evaluatedAction only when enforcementMode is AUDIT.</p>
+   * @public
+   */
+  enforcementAction: PackageAction | undefined;
+
+  /**
+   * <p>The strongest enforcement mode among matches that a policy exception didn't suppress: ENFORCE for the malicious-package baseline or an enforced rule, AUDIT for an audit-mode rule. NONE when there is no such match, including when policy exceptions suppressed every match.</p>
+   * @public
+   */
+  enforcementMode: EnforcementMode | undefined;
+
+  /**
+   * <p>Why the decision was made.</p>
+   * @public
+   */
+  reason: DecisionReason | undefined;
+}
+
+/**
+ * <p>Output for <code>ListPackageDecisions</code>.</p>
+ * @public
+ */
+export interface ListPackageDecisionsResponse {
+  /**
+   * <p>The decisions, newest first.</p>
+   * @public
+   */
+  decisions: PackageDecisionSummary[] | undefined;
+
+  /**
+   * <p>The token to pass in the next call to get the next page of decisions. Absent when there are no more decisions.</p>
+   * @public
+   */
+  nextToken?: string | undefined;
+}
+
+/**
+ * <p>Input for <code>ListSupplyChainPolicies</code>.</p>
+ * @public
+ */
+export interface ListSupplyChainPoliciesRequest {
+  /**
+   * <p>Filters the response by policy ownership. When omitted, both customer-managed and service-managed policies are returned.</p>
+   * @public
+   */
+  policyType?: SupplyChainPolicyType | undefined;
+
+  /**
+   * <p>The maximum number of policies to return, from 1 to 100.</p>
+   * @public
+   */
+  maxResults?: number | undefined;
+
+  /**
+   * <p>The token returned by a previous call, to get the next page of policies.</p>
+   * @public
+   */
+  nextToken?: string | undefined;
+}
+
+/**
+ * <p>Metadata for a read-only policy managed by an AWS service.</p>
+ * @public
+ */
+export interface ManagedPolicySummary {
+  /**
+   * <p>The ID of the service-managed policy.</p>
+   * @public
+   */
+  id: string | undefined;
+
+  /**
+   * <p>Identifies this entry as a service-managed policy.</p>
+   * @public
+   */
+  policyType: SupplyChainPolicyType | undefined;
+
+  /**
+   * <p>The ARN of the service-managed policy.</p>
+   * @public
+   */
+  arn: string | undefined;
+
+  /**
+   * <p>The AWS service that manages the policy, as a service principal.</p>
+   * @public
+   */
+  managedBy: string | undefined;
+
+  /**
+   * <p>The display name of the policy.</p>
+   * @public
+   */
+  name: string | undefined;
+}
+
+/**
+ * <p>Metadata returned by ListSupplyChainPolicies. Use GetSupplyChainPolicy to retrieve rules and description.</p>
+ * @public
+ */
+export interface PolicySummary {
+  /**
+   * <p>The ID of the policy.</p>
+   * @public
+   */
+  id: string | undefined;
+
+  /**
+   * <p>Identifies this entry as a customer-managed policy.</p>
+   * @public
+   */
+  policyType: SupplyChainPolicyType | undefined;
+
+  /**
+   * <p>The ARN of the policy.</p>
+   * @public
+   */
+  arn: string | undefined;
+
+  /**
+   * <p>The display name of the policy.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The time the policy was created.</p>
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * <p>The time the policy was last updated.</p>
+   * @public
+   */
+  updatedAt: Date | undefined;
+}
+
+/**
+ * <p>One customer-owned or service-managed policy returned by the list operation.</p>
+ * @public
+ */
+export type PolicyListEntry =
+  | PolicyListEntry.ManagedPolicyMember
+  | PolicyListEntry.PolicyMember
+  | PolicyListEntry.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace PolicyListEntry {
+  /**
+   * <p>A customer-managed policy.</p>
+   * @public
+   */
+  export interface PolicyMember {
+    policy: PolicySummary;
+    managedPolicy?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>A service-managed policy.</p>
+   * @public
+   */
+  export interface ManagedPolicyMember {
+    policy?: never;
+    managedPolicy: ManagedPolicySummary;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    policy?: never;
+    managedPolicy?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    policy: (value: PolicySummary) => T;
+    managedPolicy: (value: ManagedPolicySummary) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>Output for <code>ListSupplyChainPolicies</code>.</p>
+ * @public
+ */
+export interface ListSupplyChainPoliciesResponse {
+  /**
+   * <p>The policies, one entry per policy.</p>
+   * @public
+   */
+  policies: PolicyListEntry[] | undefined;
+
+  /**
+   * <p>The token to pass in the next call to get the next page of policies. Absent when there are no more policies.</p>
+   * @public
+   */
+  nextToken?: string | undefined;
+}
+
+/**
+ * <p>Input for <code>ListSupplyChainPolicyExceptions</code>.</p>
+ * @public
+ */
+export interface ListSupplyChainPolicyExceptionsRequest {
+  /**
+   * <p>The maximum number of policy exceptions to return, from 1 to 100.</p>
+   * @public
+   */
+  maxResults?: number | undefined;
+
+  /**
+   * <p>The token returned by a previous call, to get the next page of policy exceptions.</p>
+   * @public
+   */
+  nextToken?: string | undefined;
+}
+
+/**
+ * <p>Metadata returned by ListSupplyChainPolicyExceptions. Use GetSupplyChainPolicyException to retrieve package scope and justification.</p>
+ * @public
+ */
+export interface PolicyExceptionSummary {
+  /**
+   * <p>The ID of the policy exception.</p>
+   * @public
+   */
+  id: string | undefined;
+
+  /**
+   * <p>The ARN of the policy exception.</p>
+   * @public
+   */
+  arn: string | undefined;
+
+  /**
+   * <p>The display name of the policy exception.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The ARN of the policy that the exception applies to.</p>
+   * @public
+   */
+  policyArn: string | undefined;
+
+  /**
+   * <p>The IDs of the rules that the exception suppresses.</p>
+   * @public
+   */
+  ruleIds: string[] | undefined;
+
+  /**
+   * <p>Computed from expiresAt at read time.</p>
+   * @public
+   */
+  status: ExceptionStatus | undefined;
+
+  /**
+   * <p>The time the policy exception expires.</p>
+   * @public
+   */
+  expiresAt: Date | undefined;
+
+  /**
+   * <p>The time the policy exception was created.</p>
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * <p>The time the policy exception was last updated.</p>
+   * @public
+   */
+  updatedAt: Date | undefined;
+}
+
+/**
+ * <p>Output for <code>ListSupplyChainPolicyExceptions</code>.</p>
+ * @public
+ */
+export interface ListSupplyChainPolicyExceptionsResponse {
+  /**
+   * <p>The policy exceptions.</p>
+   * @public
+   */
+  exceptions: PolicyExceptionSummary[] | undefined;
+
+  /**
+   * <p>The token to pass in the next call to get the next page of policy exceptions. Absent when there are no more policy exceptions.</p>
+   * @public
+   */
+  nextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListTagsForResourceInput {
+  /**
+   * <p>The ARN of the resource whose tags to return.</p>
+   * @public
+   */
+  resourceArn: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListTagsForResourceOutput {
+  /**
+   * <p>The tags on the resource, as a map of tag keys to tag values.</p>
+   * @public
+   */
+  tags?: Record<string, string> | undefined;
 }
 
 /**
@@ -4791,54 +6449,210 @@ export interface PutResourcePolicyOutput {
 }
 
 /**
- * Specifies the provider to authorize and, optionally, the name the new integration will use.
+ * <p>Specifies the provider to authorize and, optionally, the name the new integration will use.</p>
  * @public
  */
 export interface StartIntegrationAuthorizationInput {
   /**
-   * The provider to authorize. Only GITHUB is supported.
+   * Provider to authorize.
    * @public
    */
   providerType: IntegrationAuthorizationProviderType | undefined;
 
   /**
-   * The name the integration will be created with. When specified, the request
-   * fails with ConflictException if an integration with this name already exists
-   * in the account, before the caller leaves for the provider. The name is only
-   * checked: it is not reserved, stored, or authorized. CreateIntegration requires
-   * its own name, checks it again, and may use a different one.
+   * Optional name the resulting integration will be created with. When set, the service
+   * pre-reserves the name against the forwarded customer account.
    * @public
    */
   name?: string | undefined;
 }
 
 /**
- * Contains the values to send to the provider's authorization endpoint.
+ * <p>Contains the values to send to the provider's authorization endpoint.</p>
  * @public
  */
 export interface StartIntegrationAuthorizationOutput {
   /**
-   * An opaque value to send as the OAuth `state` parameter. Pass the value the
-   * provider returns in its callback to CreateIntegration as `authorization.state`.
+   * Opaque value to send as the OAuth `state` parameter. Pass the value the provider returns
+   * in its callback to CreateIntegration as `providerConfiguration.github.authorization.state`.
    * @public
    */
   state: string | undefined;
 
   /**
-   * The PKCE code challenge to send as the OAuth `code_challenge` parameter.
+   * PKCE code challenge to send as the OAuth `code_challenge` parameter.
    * @public
    */
   codeChallenge: string | undefined;
 
   /**
-   * The PKCE challenge method to send as the OAuth `code_challenge_method` parameter.
+   * PKCE challenge method to send as the OAuth `code_challenge_method` parameter.
    * @public
    */
   codeChallengeMethod: OAuthCodeChallengeMethod | undefined;
 
   /**
-   * The time after which CreateIntegration no longer accepts this authorization.
+   * Time after which CreateIntegration no longer accepts this authorization. Uses the same
+   * date-time wire format as every other Continuum integration timestamp.
    * @public
    */
   expiresAt: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface TagResourceInput {
+  /**
+   * <p>The ARN of the resource to tag.</p>
+   * @public
+   */
+  resourceArn: string | undefined;
+
+  /**
+   * <p>The tags to add, as a map of tag keys to tag values.</p>
+   * @public
+   */
+  tags: Record<string, string> | undefined;
+}
+
+/**
+ * @public
+ */
+export interface TagResourceOutput {}
+
+/**
+ * @public
+ */
+export interface UntagResourceInput {
+  /**
+   * <p>The ARN of the resource to untag.</p>
+   * @public
+   */
+  resourceArn: string | undefined;
+
+  /**
+   * <p>The keys of the tags to remove.</p>
+   * @public
+   */
+  tagKeys: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UntagResourceOutput {}
+
+/**
+ * <p>Input for <code>UpdateSupplyChainPolicy</code>.</p>
+ * @public
+ */
+export interface UpdateSupplyChainPolicyRequest {
+  /**
+   * <p>The ID of the policy to update.</p>
+   * @public
+   */
+  id: string | undefined;
+
+  /**
+   * <p>The updated policy. The name must match the existing name, and the rules must include every existing rule ID.</p>
+   * @public
+   */
+  policy: SupplyChainPolicy | undefined;
+}
+
+/**
+ * <p>Output for <code>UpdateSupplyChainPolicy</code>.</p>
+ * @public
+ */
+export interface UpdateSupplyChainPolicyResponse {
+  /**
+   * <p>The ID of the policy.</p>
+   * @public
+   */
+  id: string | undefined;
+
+  /**
+   * <p>The ARN of the policy.</p>
+   * @public
+   */
+  arn: string | undefined;
+
+  /**
+   * <p>The policy as stored after the update.</p>
+   * @public
+   */
+  policy: SupplyChainPolicy | undefined;
+
+  /**
+   * <p>The time the policy was created.</p>
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * <p>The time of this update.</p>
+   * @public
+   */
+  updatedAt: Date | undefined;
+}
+
+/**
+ * <p>Input for <code>UpdateSupplyChainPolicyException</code>.</p>
+ * @public
+ */
+export interface UpdateSupplyChainPolicyExceptionRequest {
+  /**
+   * <p>The ID of the policy exception to update.</p>
+   * @public
+   */
+  id: string | undefined;
+
+  /**
+   * <p>The updated policy exception. The name and policyArn must match the existing exception.</p>
+   * @public
+   */
+  exception: SupplyChainPolicyException | undefined;
+}
+
+/**
+ * <p>Output for <code>UpdateSupplyChainPolicyException</code>.</p>
+ * @public
+ */
+export interface UpdateSupplyChainPolicyExceptionResponse {
+  /**
+   * <p>The ID of the policy exception.</p>
+   * @public
+   */
+  id: string | undefined;
+
+  /**
+   * <p>The ARN of the policy exception.</p>
+   * @public
+   */
+  arn: string | undefined;
+
+  /**
+   * <p>The policy exception as stored after the update.</p>
+   * @public
+   */
+  exception: SupplyChainPolicyException | undefined;
+
+  /**
+   * <p>Computed from expiresAt at read time.</p>
+   * @public
+   */
+  status: ExceptionStatus | undefined;
+
+  /**
+   * <p>The time the policy exception was created.</p>
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * <p>The time of this update.</p>
+   * @public
+   */
+  updatedAt: Date | undefined;
 }

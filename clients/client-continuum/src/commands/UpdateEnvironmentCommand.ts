@@ -23,7 +23,7 @@ export interface UpdateEnvironmentCommandInput extends UpdateEnvironmentInput {}
 export interface UpdateEnvironmentCommandOutput extends UpdateEnvironmentOutput, __MetadataBearer {}
 
 /**
- * Updates the customer-controlled mutable properties of an environment. Only the name, the environment's S3 integration source and repository selections, its scan frequency, its network policy, and its patch creation policy can be changed.
+ * Updates the customer-controlled mutable properties of an environment. Only the name, the environment's S3 integration source and repository selections, its scan frequency, its network policy, its patch creation policy, its focus mode, and its pentest configuration can be changed.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -61,6 +61,10 @@ export interface UpdateEnvironmentCommandOutput extends UpdateEnvironmentOutput,
  *         },
  *         scanFrequency: "STRING_VALUE",
  *         patchCreationPolicy: "ENABLED" || "DISABLED",
+ *         focusMode: "COMPREHENSIVE" || "FOCUSED",
+ *         issueBudget: { // IssueBudget
+ *           maxIssuesPerScan: Number("int"), // required
+ *         },
  *       },
  *     },
  *   },
@@ -104,6 +108,10 @@ export interface UpdateEnvironmentCommandOutput extends UpdateEnvironmentOutput,
  * //         },
  * //         scanFrequency: "STRING_VALUE",
  * //         patchCreationPolicy: "ENABLED" || "DISABLED",
+ * //         focusMode: "COMPREHENSIVE" || "FOCUSED",
+ * //         issueBudget: { // IssueBudget
+ * //           maxIssuesPerScan: Number("int"), // required
+ * //         },
  * //       },
  * //       latestScan: { // CodeScanSummary
  * //         scanRunId: "STRING_VALUE", // required
@@ -127,21 +135,22 @@ export interface UpdateEnvironmentCommandOutput extends UpdateEnvironmentOutput,
  * @see {@link ContinuumClientResolvedConfig | config} for ContinuumClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
+ *  <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
  *
  * @throws {@link ConflictException} (client fault)
- *  The request could not be completed due to a conflict with the current state of the resource.
+ *  <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
  *
  * @throws {@link InternalServerException} (server fault)
- *  The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
+ *  <p>An unexpected error occurred on the server. Try the request again.</p>
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
+ *  <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
  *
  * @throws {@link ThrottlingException} (client fault)
- *  The request was denied due to request throttling.
+ *  <p>The request was denied due to request throttling.</p>
  *
  * @throws {@link ValidationException} (client fault)
+ *  <p>The request isn't valid. Check the request parameters and try again.</p>
  *
  * @throws {@link ContinuumServiceException}
  * <p>Base exception class for all service exceptions from Continuum service.</p>

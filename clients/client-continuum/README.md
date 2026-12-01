@@ -6,8 +6,7 @@
 
 AWS SDK for JavaScript Continuum Client for Node.js, Browser and React Native.
 
-AWS Continuum finds, validates, prioritizes, and remediates code vulnerabilities
-across the source repositories and AWS resources in your environments.
+AWS Continuum finds, validates, prioritizes, and remediates code vulnerabilities across the source repositories and AWS resources in your environments.
 
 ## Installing
 
@@ -224,6 +223,27 @@ CreateIntegration
 </details>
 <details>
 <summary>
+CreatePackageDecision
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/CreatePackageDecisionCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/CreatePackageDecisionCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/CreatePackageDecisionCommandOutput/)
+</details>
+<details>
+<summary>
+CreateSupplyChainPolicy
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/CreateSupplyChainPolicyCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/CreateSupplyChainPolicyCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/CreateSupplyChainPolicyCommandOutput/)
+</details>
+<details>
+<summary>
+CreateSupplyChainPolicyException
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/CreateSupplyChainPolicyExceptionCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/CreateSupplyChainPolicyExceptionCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/CreateSupplyChainPolicyExceptionCommandOutput/)
+</details>
+<details>
+<summary>
 DeleteCollector
 </summary>
 
@@ -242,6 +262,20 @@ DeleteIntegration
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/DeleteIntegrationCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/DeleteIntegrationCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/DeleteIntegrationCommandOutput/)
+</details>
+<details>
+<summary>
+DeleteSupplyChainPolicy
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/DeleteSupplyChainPolicyCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/DeleteSupplyChainPolicyCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/DeleteSupplyChainPolicyCommandOutput/)
+</details>
+<details>
+<summary>
+DeleteSupplyChainPolicyException
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/DeleteSupplyChainPolicyExceptionCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/DeleteSupplyChainPolicyExceptionCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/DeleteSupplyChainPolicyExceptionCommandOutput/)
 </details>
 <details>
 <summary>
@@ -308,10 +342,45 @@ GetIntegration
 </details>
 <details>
 <summary>
+GetPackageDecision
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/GetPackageDecisionCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/GetPackageDecisionCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/GetPackageDecisionCommandOutput/)
+</details>
+<details>
+<summary>
 GetResourcePolicy
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/GetResourcePolicyCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/GetResourcePolicyCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/GetResourcePolicyCommandOutput/)
+</details>
+<details>
+<summary>
+GetSupplyChainManagedPolicy
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/GetSupplyChainManagedPolicyCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/GetSupplyChainManagedPolicyCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/GetSupplyChainManagedPolicyCommandOutput/)
+</details>
+<details>
+<summary>
+GetSupplyChainPolicy
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/GetSupplyChainPolicyCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/GetSupplyChainPolicyCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/GetSupplyChainPolicyCommandOutput/)
+</details>
+<details>
+<summary>
+GetSupplyChainPolicyException
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/GetSupplyChainPolicyExceptionCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/GetSupplyChainPolicyExceptionCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/GetSupplyChainPolicyExceptionCommandOutput/)
+</details>
+<details>
+<summary>
+GetVulnerability
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/GetVulnerabilityCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/GetVulnerabilityCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/GetVulnerabilityCommandOutput/)
 </details>
 <details>
 <summary>
@@ -364,6 +433,13 @@ ListCollectors
 </details>
 <details>
 <summary>
+ListDecisionEvidence
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/ListDecisionEvidenceCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/ListDecisionEvidenceCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/ListDecisionEvidenceCommandOutput/)
+</details>
+<details>
+<summary>
 ListEnvironments
 </summary>
 
@@ -378,6 +454,34 @@ ListIntegrations
 </details>
 <details>
 <summary>
+ListPackageDecisions
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/ListPackageDecisionsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/ListPackageDecisionsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/ListPackageDecisionsCommandOutput/)
+</details>
+<details>
+<summary>
+ListSupplyChainPolicies
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/ListSupplyChainPoliciesCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/ListSupplyChainPoliciesCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/ListSupplyChainPoliciesCommandOutput/)
+</details>
+<details>
+<summary>
+ListSupplyChainPolicyExceptions
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/ListSupplyChainPolicyExceptionsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/ListSupplyChainPolicyExceptionsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/ListSupplyChainPolicyExceptionsCommandOutput/)
+</details>
+<details>
+<summary>
+ListTagsForResource
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/ListTagsForResourceCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/ListTagsForResourceCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/ListTagsForResourceCommandOutput/)
+</details>
+<details>
+<summary>
 PutResourcePolicy
 </summary>
 
@@ -389,6 +493,20 @@ StartIntegrationAuthorization
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/StartIntegrationAuthorizationCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/StartIntegrationAuthorizationCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/StartIntegrationAuthorizationCommandOutput/)
+</details>
+<details>
+<summary>
+TagResource
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/TagResourceCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/TagResourceCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/TagResourceCommandOutput/)
+</details>
+<details>
+<summary>
+UntagResource
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/UntagResourceCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/UntagResourceCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/UntagResourceCommandOutput/)
 </details>
 <details>
 <summary>
@@ -410,4 +528,18 @@ UpdateIntegration
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/UpdateIntegrationCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/UpdateIntegrationCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/UpdateIntegrationCommandOutput/)
+</details>
+<details>
+<summary>
+UpdateSupplyChainPolicy
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/UpdateSupplyChainPolicyCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/UpdateSupplyChainPolicyCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/UpdateSupplyChainPolicyCommandOutput/)
+</details>
+<details>
+<summary>
+UpdateSupplyChainPolicyException
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/UpdateSupplyChainPolicyExceptionCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/UpdateSupplyChainPolicyExceptionCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/UpdateSupplyChainPolicyExceptionCommandOutput/)
 </details>

@@ -23,7 +23,11 @@ export interface StartIntegrationAuthorizationCommandInput extends StartIntegrat
 export interface StartIntegrationAuthorizationCommandOutput extends StartIntegrationAuthorizationOutput, __MetadataBearer {}
 
 /**
- * Starts an OAuth authorization for a new integration and returns the values the caller sends to the provider's authorization endpoint. The authorization belongs to the calling AWS account, can be redeemed once by CreateIntegration from that same account, and expires after ten minutes.
+ * Starts an OAuth authorization for a new Continuum integration. Returns a server-stored OAuth
+ * `state` nonce and the PKCE code challenge for the matching code verifier HoFES retains. The
+ * caller sends the state and code challenge to the provider's authorize endpoint; CreateIntegration
+ * redeems the authorization code with the matching state.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -54,18 +58,19 @@ export interface StartIntegrationAuthorizationCommandOutput extends StartIntegra
  * @see {@link ContinuumClientResolvedConfig | config} for ContinuumClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
+ *  <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
  *
  * @throws {@link ConflictException} (client fault)
- *  The request could not be completed due to a conflict with the current state of the resource.
+ *  <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
  *
  * @throws {@link InternalServerException} (server fault)
- *  The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
+ *  <p>An unexpected error occurred on the server. Try the request again.</p>
  *
  * @throws {@link ThrottlingException} (client fault)
- *  The request was denied due to request throttling.
+ *  <p>The request was denied due to request throttling.</p>
  *
  * @throws {@link ValidationException} (client fault)
+ *  <p>The request isn't valid. Check the request parameters and try again.</p>
  *
  * @throws {@link ContinuumServiceException}
  * <p>Base exception class for all service exceptions from Continuum service.</p>

@@ -23,24 +23,8 @@ export interface CreateIntegrationCommandInput extends CreateIntegrationInput {}
 export interface CreateIntegrationCommandOutput extends CreateIntegrationOutput, __MetadataBearer {}
 
 /**
- * Creates a new integration with an external source provider. Repeating an identical
- * request with the same clientToken returns the original integrationId, integrationArn,
- * and createdAt. Token records are retained for eight hours after success or terminal failure,
- * including after the integration is deleted; replaying a deleted integration's token
- * does not recreate it. An identical request with a retained terminal failure returns
- * the recorded error.
- *
- * Reusing a token with different parameters returns ValidationException. A fresh token
- * starts a new create attempt; if the name is already owned by another integration,
- * ConflictException includes that integration's identifier. An attempt still in progress
- * may return ThrottlingException with retryAfterSeconds set to 1; retry with the same token
- * and identical parameters.
- *
- * GitHub authorization codes are single use. Retry an unresolved attempt with its
- * original token and unchanged parameters first. If the service reports a terminal
- * failure, an expired attempt, or a successful token exchange whose integration could
- * not be saved, restart GitHub authorization with a fresh token and authorization code.
- * The service does not checkpoint provider results for recovery by another request.
+ * Creates a Continuum Integration. The ContinuumControlPlane adapter Lambda forwards the API
+ * Gateway event (customer identity + FAS) to HoFES, which executes this operation.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
@@ -74,6 +58,10 @@ export interface CreateIntegrationCommandOutput extends CreateIntegrationOutput,
  *       externalId: "STRING_VALUE", // required
  *     },
  *   },
+ *   kmsKeyId: "STRING_VALUE",
+ *   tags: { // TagMap
+ *     "<keys>": "STRING_VALUE",
+ *   },
  * };
  * const command = new CreateIntegrationCommand(input);
  * const response = await client.send(command);
@@ -81,6 +69,10 @@ export interface CreateIntegrationCommandOutput extends CreateIntegrationOutput,
  * //   integrationId: "STRING_VALUE", // required
  * //   integrationArn: "STRING_VALUE", // required
  * //   createdAt: new Date("TIMESTAMP"), // required
+ * //   kmsKeyId: "STRING_VALUE",
+ * //   tags: { // TagMap
+ * //     "<keys>": "STRING_VALUE",
+ * //   },
  * // };
  *
  * ```
@@ -92,21 +84,22 @@ export interface CreateIntegrationCommandOutput extends CreateIntegrationOutput,
  * @see {@link ContinuumClientResolvedConfig | config} for ContinuumClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
+ *  <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
  *
  * @throws {@link ConflictException} (client fault)
- *  The request could not be completed due to a conflict with the current state of the resource.
+ *  <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
  *
  * @throws {@link InternalServerException} (server fault)
- *  The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
+ *  <p>An unexpected error occurred on the server. Try the request again.</p>
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  The request would exceed a service quota. Review your quota and request an increase if needed.
+ *  <p>The request would exceed a service quota. Request a quota increase or reduce your usage, then try again.</p>
  *
  * @throws {@link ThrottlingException} (client fault)
- *  The request was denied due to request throttling.
+ *  <p>The request was denied due to request throttling.</p>
  *
  * @throws {@link ValidationException} (client fault)
+ *  <p>The request isn't valid. Check the request parameters and try again.</p>
  *
  * @throws {@link ContinuumServiceException}
  * <p>Base exception class for all service exceptions from Continuum service.</p>

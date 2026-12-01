@@ -1,8 +1,7 @@
 // smithy-typescript generated code
 /* eslint-disable */
 /**
- * AWS Continuum finds, validates, prioritizes, and remediates code vulnerabilities
- * across the source repositories and AWS resources in your environments.
+ * AWS Continuum finds, validates, prioritizes, and remediates code vulnerabilities across the source repositories and AWS resources in your environments.
  *
  * @packageDocumentation
  */

@@ -72,6 +72,18 @@ import type {
   CreateIntegrationCommandInput,
   CreateIntegrationCommandOutput,
 } from "./commands/CreateIntegrationCommand";
+import type {
+  CreatePackageDecisionCommandInput,
+  CreatePackageDecisionCommandOutput,
+} from "./commands/CreatePackageDecisionCommand";
+import type {
+  CreateSupplyChainPolicyCommandInput,
+  CreateSupplyChainPolicyCommandOutput,
+} from "./commands/CreateSupplyChainPolicyCommand";
+import type {
+  CreateSupplyChainPolicyExceptionCommandInput,
+  CreateSupplyChainPolicyExceptionCommandOutput,
+} from "./commands/CreateSupplyChainPolicyExceptionCommand";
 import type { DeleteCollectorCommandInput, DeleteCollectorCommandOutput } from "./commands/DeleteCollectorCommand";
 import type {
   DeleteEnvironmentCommandInput,
@@ -81,6 +93,14 @@ import type {
   DeleteIntegrationCommandInput,
   DeleteIntegrationCommandOutput,
 } from "./commands/DeleteIntegrationCommand";
+import type {
+  DeleteSupplyChainPolicyCommandInput,
+  DeleteSupplyChainPolicyCommandOutput,
+} from "./commands/DeleteSupplyChainPolicyCommand";
+import type {
+  DeleteSupplyChainPolicyExceptionCommandInput,
+  DeleteSupplyChainPolicyExceptionCommandOutput,
+} from "./commands/DeleteSupplyChainPolicyExceptionCommand";
 import type {
   DisassociateCollectorCommandInput,
   DisassociateCollectorCommandOutput,
@@ -100,9 +120,26 @@ import type {
 import type { GetEnvironmentCommandInput, GetEnvironmentCommandOutput } from "./commands/GetEnvironmentCommand";
 import type { GetIntegrationCommandInput, GetIntegrationCommandOutput } from "./commands/GetIntegrationCommand";
 import type {
+  GetPackageDecisionCommandInput,
+  GetPackageDecisionCommandOutput,
+} from "./commands/GetPackageDecisionCommand";
+import type {
   GetResourcePolicyCommandInput,
   GetResourcePolicyCommandOutput,
 } from "./commands/GetResourcePolicyCommand";
+import type {
+  GetSupplyChainManagedPolicyCommandInput,
+  GetSupplyChainManagedPolicyCommandOutput,
+} from "./commands/GetSupplyChainManagedPolicyCommand";
+import type {
+  GetSupplyChainPolicyCommandInput,
+  GetSupplyChainPolicyCommandOutput,
+} from "./commands/GetSupplyChainPolicyCommand";
+import type {
+  GetSupplyChainPolicyExceptionCommandInput,
+  GetSupplyChainPolicyExceptionCommandOutput,
+} from "./commands/GetSupplyChainPolicyExceptionCommand";
+import type { GetVulnerabilityCommandInput, GetVulnerabilityCommandOutput } from "./commands/GetVulnerabilityCommand";
 import type {
   ListAssociatedCollectorsCommandInput,
   ListAssociatedCollectorsCommandOutput,
@@ -119,8 +156,28 @@ import type {
 import type { ListCodeIssuesCommandInput, ListCodeIssuesCommandOutput } from "./commands/ListCodeIssuesCommand";
 import type { ListCodeScansCommandInput, ListCodeScansCommandOutput } from "./commands/ListCodeScansCommand";
 import type { ListCollectorsCommandInput, ListCollectorsCommandOutput } from "./commands/ListCollectorsCommand";
+import type {
+  ListDecisionEvidenceCommandInput,
+  ListDecisionEvidenceCommandOutput,
+} from "./commands/ListDecisionEvidenceCommand";
 import type { ListEnvironmentsCommandInput, ListEnvironmentsCommandOutput } from "./commands/ListEnvironmentsCommand";
 import type { ListIntegrationsCommandInput, ListIntegrationsCommandOutput } from "./commands/ListIntegrationsCommand";
+import type {
+  ListPackageDecisionsCommandInput,
+  ListPackageDecisionsCommandOutput,
+} from "./commands/ListPackageDecisionsCommand";
+import type {
+  ListSupplyChainPoliciesCommandInput,
+  ListSupplyChainPoliciesCommandOutput,
+} from "./commands/ListSupplyChainPoliciesCommand";
+import type {
+  ListSupplyChainPolicyExceptionsCommandInput,
+  ListSupplyChainPolicyExceptionsCommandOutput,
+} from "./commands/ListSupplyChainPolicyExceptionsCommand";
+import type {
+  ListTagsForResourceCommandInput,
+  ListTagsForResourceCommandOutput,
+} from "./commands/ListTagsForResourceCommand";
 import type {
   PutResourcePolicyCommandInput,
   PutResourcePolicyCommandOutput,
@@ -129,6 +186,8 @@ import type {
   StartIntegrationAuthorizationCommandInput,
   StartIntegrationAuthorizationCommandOutput,
 } from "./commands/StartIntegrationAuthorizationCommand";
+import type { TagResourceCommandInput, TagResourceCommandOutput } from "./commands/TagResourceCommand";
+import type { UntagResourceCommandInput, UntagResourceCommandOutput } from "./commands/UntagResourceCommand";
 import type { UpdateCollectorCommandInput, UpdateCollectorCommandOutput } from "./commands/UpdateCollectorCommand";
 import type {
   UpdateEnvironmentCommandInput,
@@ -138,6 +197,14 @@ import type {
   UpdateIntegrationCommandInput,
   UpdateIntegrationCommandOutput,
 } from "./commands/UpdateIntegrationCommand";
+import type {
+  UpdateSupplyChainPolicyCommandInput,
+  UpdateSupplyChainPolicyCommandOutput,
+} from "./commands/UpdateSupplyChainPolicyCommand";
+import type {
+  UpdateSupplyChainPolicyExceptionCommandInput,
+  UpdateSupplyChainPolicyExceptionCommandOutput,
+} from "./commands/UpdateSupplyChainPolicyExceptionCommand";
 import {
   type ClientInputEndpointParameters,
   type ClientResolvedEndpointParameters,
@@ -159,9 +226,14 @@ export type ServiceInputTypes =
   | CreateCollectorCommandInput
   | CreateEnvironmentCommandInput
   | CreateIntegrationCommandInput
+  | CreatePackageDecisionCommandInput
+  | CreateSupplyChainPolicyCommandInput
+  | CreateSupplyChainPolicyExceptionCommandInput
   | DeleteCollectorCommandInput
   | DeleteEnvironmentCommandInput
   | DeleteIntegrationCommandInput
+  | DeleteSupplyChainPolicyCommandInput
+  | DeleteSupplyChainPolicyExceptionCommandInput
   | DisassociateCollectorCommandInput
   | GetCodeFindingCommandInput
   | GetCodeIssueArtifactCommandInput
@@ -171,7 +243,12 @@ export type ServiceInputTypes =
   | GetCollectorDataAccessAuthorizationCommandInput
   | GetEnvironmentCommandInput
   | GetIntegrationCommandInput
+  | GetPackageDecisionCommandInput
   | GetResourcePolicyCommandInput
+  | GetSupplyChainManagedPolicyCommandInput
+  | GetSupplyChainPolicyCommandInput
+  | GetSupplyChainPolicyExceptionCommandInput
+  | GetVulnerabilityCommandInput
   | ListAssociatedCollectorsCommandInput
   | ListAssociatedEnvironmentsCommandInput
   | ListCodeFindingsCommandInput
@@ -179,13 +256,22 @@ export type ServiceInputTypes =
   | ListCodeIssuesCommandInput
   | ListCodeScansCommandInput
   | ListCollectorsCommandInput
+  | ListDecisionEvidenceCommandInput
   | ListEnvironmentsCommandInput
   | ListIntegrationsCommandInput
+  | ListPackageDecisionsCommandInput
+  | ListSupplyChainPoliciesCommandInput
+  | ListSupplyChainPolicyExceptionsCommandInput
+  | ListTagsForResourceCommandInput
   | PutResourcePolicyCommandInput
   | StartIntegrationAuthorizationCommandInput
+  | TagResourceCommandInput
+  | UntagResourceCommandInput
   | UpdateCollectorCommandInput
   | UpdateEnvironmentCommandInput
-  | UpdateIntegrationCommandInput;
+  | UpdateIntegrationCommandInput
+  | UpdateSupplyChainPolicyCommandInput
+  | UpdateSupplyChainPolicyExceptionCommandInput;
 
 /**
  * @public
@@ -197,9 +283,14 @@ export type ServiceOutputTypes =
   | CreateCollectorCommandOutput
   | CreateEnvironmentCommandOutput
   | CreateIntegrationCommandOutput
+  | CreatePackageDecisionCommandOutput
+  | CreateSupplyChainPolicyCommandOutput
+  | CreateSupplyChainPolicyExceptionCommandOutput
   | DeleteCollectorCommandOutput
   | DeleteEnvironmentCommandOutput
   | DeleteIntegrationCommandOutput
+  | DeleteSupplyChainPolicyCommandOutput
+  | DeleteSupplyChainPolicyExceptionCommandOutput
   | DisassociateCollectorCommandOutput
   | GetCodeFindingCommandOutput
   | GetCodeIssueArtifactCommandOutput
@@ -209,7 +300,12 @@ export type ServiceOutputTypes =
   | GetCollectorDataAccessAuthorizationCommandOutput
   | GetEnvironmentCommandOutput
   | GetIntegrationCommandOutput
+  | GetPackageDecisionCommandOutput
   | GetResourcePolicyCommandOutput
+  | GetSupplyChainManagedPolicyCommandOutput
+  | GetSupplyChainPolicyCommandOutput
+  | GetSupplyChainPolicyExceptionCommandOutput
+  | GetVulnerabilityCommandOutput
   | ListAssociatedCollectorsCommandOutput
   | ListAssociatedEnvironmentsCommandOutput
   | ListCodeFindingsCommandOutput
@@ -217,13 +313,22 @@ export type ServiceOutputTypes =
   | ListCodeIssuesCommandOutput
   | ListCodeScansCommandOutput
   | ListCollectorsCommandOutput
+  | ListDecisionEvidenceCommandOutput
   | ListEnvironmentsCommandOutput
   | ListIntegrationsCommandOutput
+  | ListPackageDecisionsCommandOutput
+  | ListSupplyChainPoliciesCommandOutput
+  | ListSupplyChainPolicyExceptionsCommandOutput
+  | ListTagsForResourceCommandOutput
   | PutResourcePolicyCommandOutput
   | StartIntegrationAuthorizationCommandOutput
+  | TagResourceCommandOutput
+  | UntagResourceCommandOutput
   | UpdateCollectorCommandOutput
   | UpdateEnvironmentCommandOutput
-  | UpdateIntegrationCommandOutput;
+  | UpdateIntegrationCommandOutput
+  | UpdateSupplyChainPolicyCommandOutput
+  | UpdateSupplyChainPolicyExceptionCommandOutput;
 
 /**
  * @public
@@ -417,8 +522,7 @@ export type ContinuumClientResolvedConfigType = __SmithyResolvedConfiguration<__
 export interface ContinuumClientResolvedConfig extends ContinuumClientResolvedConfigType {}
 
 /**
- * AWS Continuum finds, validates, prioritizes, and remediates code vulnerabilities
- * across the source repositories and AWS resources in your environments.
+ * AWS Continuum finds, validates, prioritizes, and remediates code vulnerabilities across the source repositories and AWS resources in your environments.
  * @public
  */
 export class ContinuumClient extends __Client<

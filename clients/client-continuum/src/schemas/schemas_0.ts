@@ -9,6 +9,7 @@ const _AE = "AssociatedEnvironment";
 const _AEs = "AssociatedEnvironments";
 const _AP = "AffectedPackage";
 const _APL = "AffectedPackageList";
+const _C = "Condition";
 const _CC = "CreateCollector";
 const _CCC = "CreateCodeConfiguration";
 const _CCD = "CodeConfigurationDetails";
@@ -32,20 +33,39 @@ const _CIAI = "CodeIssueArtifactItems";
 const _CII = "CreateIntegrationInput";
 const _CIO = "CreateIntegrationOutput";
 const _CIS = "CodeIssueSummaries";
+const _CL = "ConditionList";
+const _CPD = "CreatePackageDecision";
+const _CPDR = "CreatePackageDecisionRequest";
+const _CPDRr = "CreatePackageDecisionResponse";
 const _CS = "CollectorSummary";
+const _CSCP = "CreateSupplyChainPolicy";
+const _CSCPE = "CreateSupplyChainPolicyException";
+const _CSCPER = "CreateSupplyChainPolicyExceptionRequest";
+const _CSCPERr = "CreateSupplyChainPolicyExceptionResponse";
+const _CSCPR = "CreateSupplyChainPolicyRequest";
+const _CSCPRr = "CreateSupplyChainPolicyResponse";
 const _CSD = "CodeScanData";
 const _CSS = "CodeScanSummary";
 const _CSSo = "CodeScanSummaries";
 const _CSo = "CollectorSummaries";
+const _CV = "ConditionValue";
 const _DC = "DeleteCollector";
 const _DCI = "DeleteCollectorInput";
 const _DCIi = "DisassociateCollectorInput";
+const _DCR = "DeliveredChangeRequest";
 const _DCi = "DisassociateCollector";
-const _DE = "DeleteEnvironment";
+const _DE = "DecisionEvidence";
 const _DEI = "DeleteEnvironmentInput";
+const _DEP = "DecisionEvidencePage";
+const _DEe = "DeleteEnvironment";
 const _DI = "DeleteIntegration";
 const _DII = "DeleteIntegrationInput";
+const _DSCP = "DeleteSupplyChainPolicy";
+const _DSCPE = "DeleteSupplyChainPolicyException";
+const _DSCPER = "DeleteSupplyChainPolicyExceptionRequest";
+const _DSCPR = "DeleteSupplyChainPolicyRequest";
 const _DT = "DestinationTarget";
+const _DW = "DenyWhen";
 const _EC = "EnvironmentConfiguration";
 const _ECD = "EnvironmentConfigurationDetails";
 const _ELE = "EnvironmentListEntry";
@@ -102,12 +122,29 @@ const _GIO = "GetIntegrationOutput";
 const _GLAT = "GitLabAccessToken";
 const _GLC = "GitLabConfiguration";
 const _GLD = "GitLabDetails";
+const _GLT = "GitLabTarget";
+const _GPD = "GetPackageDecision";
+const _GPDR = "GetPackageDecisionRequest";
+const _GPDRe = "GetPackageDecisionResponse";
 const _GRP = "GetResourcePolicy";
 const _GRPI = "GetResourcePolicyInput";
 const _GRPO = "GetResourcePolicyOutput";
+const _GSCMP = "GetSupplyChainManagedPolicy";
+const _GSCMPR = "GetSupplyChainManagedPolicyRequest";
+const _GSCMPRe = "GetSupplyChainManagedPolicyResponse";
+const _GSCP = "GetSupplyChainPolicy";
+const _GSCPE = "GetSupplyChainPolicyException";
+const _GSCPER = "GetSupplyChainPolicyExceptionRequest";
+const _GSCPERe = "GetSupplyChainPolicyExceptionResponse";
+const _GSCPR = "GetSupplyChainPolicyRequest";
+const _GSCPRe = "GetSupplyChainPolicyResponse";
+const _GV = "GetVulnerability";
+const _GVR = "GetVulnerabilityRequest";
+const _GVRe = "GetVulnerabilityResponse";
 const _IAB = "IssueArtifactBody";
 const _IAI = "IssueArtifactItem";
 const _IAPS = "IssueArtifactProducerSummary";
+const _IB = "IssueBudget";
 const _IPD = "IssuePatchDelivery";
 const _IS = "IntegrationSummary";
 const _ISE = "InternalServerException";
@@ -138,36 +175,68 @@ const _LCO = "ListCollectorsOutput";
 const _LCS = "ListCodeScans";
 const _LCSI = "ListCodeScansInput";
 const _LCSO = "ListCodeScansOutput";
+const _LDE = "ListDecisionEvidence";
+const _LDER = "ListDecisionEvidenceRequest";
+const _LDERi = "ListDecisionEvidenceResponse";
 const _LE = "ListEnvironments";
 const _LEI = "ListEnvironmentsInput";
 const _LEO = "ListEnvironmentsOutput";
 const _LI = "ListIntegrations";
 const _LII = "ListIntegrationsInput";
 const _LIO = "ListIntegrationsOutput";
+const _LPD = "ListPackageDecisions";
+const _LPDR = "ListPackageDecisionsRequest";
+const _LPDRi = "ListPackageDecisionsResponse";
+const _LSCP = "ListSupplyChainPolicies";
+const _LSCPE = "ListSupplyChainPolicyExceptions";
+const _LSCPER = "ListSupplyChainPolicyExceptionsRequest";
+const _LSCPERi = "ListSupplyChainPolicyExceptionsResponse";
+const _LSCPR = "ListSupplyChainPoliciesRequest";
+const _LSCPRi = "ListSupplyChainPoliciesResponse";
+const _LTFR = "ListTagsForResource";
+const _LTFRI = "ListTagsForResourceInput";
+const _LTFRO = "ListTagsForResourceOutput";
+const _MBE = "MandatoryBaselineEvidence";
+const _MPS = "ManagedPolicySummary";
 const _OAS = "OAuthState";
 const _PB = "PatchBody";
 const _PC = "ProviderConfiguration";
 const _PD = "PatchDelivery";
+const _PDS = "PackageDecisionSummary";
+const _PDSL = "PackageDecisionSummaryList";
 const _PDr = "ProviderDetails";
+const _PEE = "PolicyExceptionEvidence";
+const _PES = "PolicyExceptionSummary";
+const _PESL = "PolicyExceptionSummaryList";
 const _PFR = "PerFindingResult";
 const _PFRe = "PerFindingResults";
+const _PI = "PackageIdentity";
+const _PL = "PolicyList";
+const _PLE = "PolicyListEntry";
+const _PRME = "PolicyRuleMatchEvidence";
 const _PRP = "PutResourcePolicy";
 const _PRPI = "PutResourcePolicyInput";
 const _PRPO = "PutResourcePolicyOutput";
-const _PS = "PrevalidationSignal";
+const _PS = "PolicySummary";
 const _PSB = "PrevalidationSignalsBody";
-const _PSr = "PrevalidationSignals";
+const _PSr = "PrevalidationSignal";
+const _PSre = "PrevalidationSignals";
+const _R = "Rule";
 const _RKCR = "RemoveKubernetesClusterRole";
+const _RL = "RuleList";
 const _RNFE = "ResourceNotFoundException";
 const _RPB = "RemediationProposalBody";
 const _RPD = "ResourcePolicyDocument";
 const _RPID = "ResourcePolicyInputDocument";
 const _RS = "ReasoningStep";
 const _RSe = "ReasoningSteps";
+const _RU = "RedirectUrl";
 const _SAGD = "SignalAttackerGainsDimension";
 const _SAP = "SignalAccessPrecondition";
 const _SBRD = "SignalBlastRadiusDimension";
 const _SC = "S3Configuration";
+const _SCP = "SupplyChainPolicy";
+const _SCPE = "SupplyChainPolicyException";
 const _SCR = "SignalConfidenceReasoning";
 const _SCi = "SignalComputation";
 const _SD = "S3Details";
@@ -182,6 +251,9 @@ const _SQEE = "ServiceQuotaExceededException";
 const _ST = "S3Target";
 const _STVD = "SignalTargetValueDimension";
 const _TE = "ThrottlingException";
+const _TR = "TagResource";
+const _TRI = "TagResourceInput";
+const _TRO = "TagResourceOutput";
 const _UC = "UpdateCollector";
 const _UCC = "UpdateCodeConfiguration";
 const _UCI = "UpdateCollectorInput";
@@ -194,7 +266,16 @@ const _UI = "UpdateIntegration";
 const _UII = "UpdateIntegrationInput";
 const _UIO = "UpdateIntegrationOutput";
 const _UPC = "UpdateProviderConfiguration";
+const _UR = "UntagResource";
+const _URI = "UntagResourceInput";
+const _URO = "UntagResourceOutput";
 const _USC = "UpdateS3Configuration";
+const _USCP = "UpdateSupplyChainPolicy";
+const _USCPE = "UpdateSupplyChainPolicyException";
+const _USCPER = "UpdateSupplyChainPolicyExceptionRequest";
+const _USCPERp = "UpdateSupplyChainPolicyExceptionResponse";
+const _USCPR = "UpdateSupplyChainPolicyRequest";
+const _USCPRp = "UpdateSupplyChainPolicyResponse";
 const _VE = "ValidationException";
 const _VEA = "ValidationExploitArtifact";
 const _VEB = "ValidationEvidenceBody";
@@ -205,8 +286,13 @@ const _VPC = "ValidationProofCode";
 const _VPM = "ValidationProofMaterial";
 const _VPMa = "ValidationProofMaterials";
 const _VPO = "ValidationProofOutput";
+const _VPRM = "ValidationProofResultMaterial";
+const _VPRMa = "ValidationProofResultMaterials";
+const _VPS = "ValidationProofSetting";
 const _VSA = "ValidationSourceAnalysis";
-const _a = "application";
+const _VSR = "ValidationSourceReference";
+const _VSRa = "ValidationSourceReferences";
+const _a = "arn";
 const _aC = "associatedCollector";
 const _aCI = "additionalCweIds";
 const _aCs = "associatedCollectors";
@@ -218,24 +304,34 @@ const _aG = "attackerGains";
 const _aI = "artifactId";
 const _aIc = "accountId";
 const _aL = "accessLevel";
+const _aO = "allOf";
 const _aP = "affectedPackages";
+const _aS = "analysisState";
 const _aT = "artifactType";
 const _aTc = "accessToken";
 const _aU = "applicationUid";
+const _aUd = "advisoryUrls";
 const _aV = "applicationVersion";
+const _af = "after";
 const _ag = "agent";
-const _ar = "arn";
+const _ap = "application";
 const _au = "authorization";
 const _b = "body";
+const _bA = "baselineArn";
 const _bR = "blockingReason";
 const _bRl = "blastRadius";
 const _ba = "basis";
 const _bar = "barriers";
+const _be = "before";
 const _bu = "bucket";
 const _c = "client";
 const _cA = "collectorArn";
+const _cAh = "checkedAt";
+const _cAl = "closedAt";
 const _cAo = "completedAt";
+const _cAom = "completedAfter";
 const _cAr = "createdAt";
+const _cB = "completedBefore";
 const _cBS = "cvssBaseScore";
 const _cC = "codeConfiguration";
 const _cCM = "codeChallengeMethod";
@@ -250,47 +346,67 @@ const _cIw = "cweId";
 const _cIwe = "cweIds";
 const _cN = "configurationNeeded";
 const _cO = "consoleOutput";
-const _cP = "codePrefix";
-const _cPo = "contextPrefix";
-const _cR = "confidenceReasoning";
+const _cP = "canonicalPurl";
+const _cPo = "codePrefix";
+const _cPon = "contextPrefix";
+const _cR = "changeRequest";
 const _cRA = "configRecorderArn";
+const _cRo = "confidenceReasoning";
 const _cSB = "contentSizeBytes";
 const _cT = "clientToken";
 const _cTo = "confidenceTier";
 const _ca = "category";
 const _ch = "checks";
+const _cha = "change";
 const _cl = "claim";
 const _co = "configuration";
 const _cod = "code";
 const _com = "computed";
+const _comm = "command";
 const _con = "control";
 const _conc = "conclusion";
+const _cond = "conditions";
 const _conf = "confidence";
 const _cont = "content";
+const _cw = "cwes";
 const _d = "description";
 const _dB = "defaultBranch";
 const _dD = "detailedDescription";
+const _dI = "decisionId";
 const _dOII = "duplicateOfIssueId";
 const _dR = "discardReason";
 const _dRi = "discardReasoning";
+const _dW = "denyWhen";
 const _de = "details";
+const _dec = "decisions";
 const _del = "delivery";
 const _di = "dimension";
+const _dia = "diagram";
 const _e = "error";
 const _eA = "environmentArn";
-const _eAv = "evidenceAvailability";
+const _eAn = "enforcementAction";
+const _eAv = "evaluatedAction";
+const _eAva = "evaluatedAt";
+const _eAvi = "evidenceAvailability";
 const _eAx = "expiresAt";
+const _eAxc = "exceptionArn";
 const _eAxp = "exploitArtifact";
 const _eC = "environmentConfiguration";
 const _eI = "environmentId";
 const _eIx = "externalId";
 const _eL = "endLine";
+const _eM = "enforcementMode";
 const _eP = "executedProof";
 const _eRI = "expectedRevisionId";
+const _ec = "ecosystem";
 const _ef = "effect";
+const _en = "endpoint";
 const _ev = "evidence";
-const _ex = "exploitable";
-const _exp = "exploitability";
+const _ex = "exception";
+const _exc = "exceptions";
+const _exce = "excerpt";
+const _exp = "exploitable";
+const _expl = "exploitability";
 const _f = "file";
 const _fA = "findingArn";
 const _fC = "fixCoverage";
@@ -302,6 +418,7 @@ const _fIi = "findingIds";
 const _fIl = "flowId";
 const _fL = "fieldList";
 const _fM = "failureMessage";
+const _fMo = "focusMode";
 const _fP = "filePath";
 const _fR = "failureReasons";
 const _fS = "failureStage";
@@ -320,35 +437,49 @@ const _hM = "httpMethod";
 const _hQ = "httpQuery";
 const _hS = "headSha";
 const _ht = "http";
-const _i = "items";
+const _i = "id";
 const _iA = "integrationArn";
 const _iAs = "issueArn";
-const _iB = "impactBand";
+const _iB = "issueBudget";
+const _iBm = "impactBand";
 const _iD = "impactDimensions";
 const _iE = "inferredEffect";
 const _iI = "integrationId";
 const _iIs = "issueId";
 const _iT = "integrationType";
 const _iU = "instanceUrl";
+const _it = "items";
+const _j = "justification";
 const _jN = "jsonName";
 const _k = "key";
 const _kCR = "kubernetesClusterRole";
 const _kCRA = "kubernetesClusterRoleArn";
 const _kCRl = "k8ClusterRole";
+const _kKI = "kmsKeyId";
 const _l = "line";
 const _lB = "likelihoodBand";
 const _lN = "lineNumber";
 const _lS = "latestScan";
 const _lo = "locations";
 const _m = "message";
+const _mA = "mergedAt";
+const _mB = "managedBy";
+const _mBa = "mandatoryBaseline";
 const _mC = "mitigatingControls";
 const _mI = "missingInfo";
+const _mIPS = "maxIssuesPerScan";
+const _mP = "managedPolicy";
 const _mR = "maxResults";
+const _mRN = "mergeRequestNumber";
+const _mRU = "mergeRequestUri";
 const _mT = "mitreTechniques";
 const _mTe = "mediaType";
+const _ma = "malicious";
 const _me = "metadata";
 const _mi = "mitigation";
 const _n = "name";
+const _nI = "nodeId";
+const _nPR = "notPursuedReason";
 const _nT = "nextToken";
 const _ne = "network";
 const _o = "origin";
@@ -358,9 +489,11 @@ const _oD = "ocsfDocument";
 const _oE = "observedEffect";
 const _oN = "organizationName";
 const _oSV = "ocsfSchemaVersion";
+const _op = "operator";
 const _ou = "output";
 const _ow = "owner";
-const _p = "preconditions";
+const _p = "purl";
+const _pA = "policyArn";
 const _pB = "producedBy";
 const _pC = "providerConfiguration";
 const _pCP = "patchCreationPolicy";
@@ -368,33 +501,45 @@ const _pCa = "patchCount";
 const _pCr = "proofCode";
 const _pD = "patchDelivery";
 const _pDr = "providerDetails";
+const _pE = "policyException";
 const _pFR = "perFindingResults";
 const _pI = "producerId";
+const _pIa = "packageIdentity";
 const _pM = "packageManager";
 const _pN = "productName";
+const _pP = "projectPath";
+const _pRM = "policyRuleMatch";
 const _pRN = "pullRequestNumber";
 const _pS = "patchSha256";
 const _pSr = "prevalidationSignals";
-const _pT = "providerType";
+const _pT = "policyType";
+const _pTr = "providerType";
 const _pV = "productVersion";
 const _pVN = "productVendorName";
 const _pVr = "producerVersion";
 const _pa = "patch";
+const _pac = "package";
 const _pat = "path";
 const _pay = "payload";
 const _ph = "phase";
-const _po = "posture";
-const _pol = "policy";
-const _pr = "producer";
+const _po = "policy";
+const _pol = "policies";
+const _pos = "posture";
+const _pr = "preconditions";
+const _pro = "producer";
 const _qC = "quotaCode";
-const _r = "repository";
+const _r = "reason";
 const _rA = "reportedAt";
+const _rAe = "resourceArn";
 const _rAo = "roleArn";
 const _rC = "reasoningChain";
 const _rCJ = "reachedCrownJewels";
 const _rFA = "reachableFromAttacker";
 const _rI = "relevantInputs";
 const _rIe = "revisionId";
+const _rIu = "ruleIds";
+const _rIul = "ruleId";
+const _rM = "resultMaterials";
 const _rN = "repositoryName";
 const _rP = "remediationProposal";
 const _rR = "remediationReferences";
@@ -404,12 +549,14 @@ const _rSes = "responseSnippet";
 const _rU = "redirectUrl";
 const _ra = "rationale";
 const _raw = "raw";
-const _re = "requirements";
-const _rea = "reason";
+const _re = "repository";
+const _ref = "references";
 const _reg = "region";
 const _rem = "remediation";
 const _remo = "remove";
+const _req = "requirements";
 const _res = "resources";
+const _ru = "rules";
 const _s = "smithy.ts.sdk.synthetic.com.amazonaws.continuum";
 const _sA = "severityAdjustment";
 const _sAo = "sourceAnalysis";
@@ -425,39 +572,48 @@ const _sL = "startLine";
 const _sM = "statusMessage";
 const _sR = "severityReasoning";
 const _sRI = "scanRunId";
+const _sRk = "skippedReasons";
 const _sRt = "statusReason";
 const _sRu = "subjectRef";
 const _sS = "s3Sources";
 const _sSI = "sourceStatusId";
 const _sSi = "signalStrength";
 const _sSo = "sourceStatus";
+const _sSt = "stringSet";
 const _sTR = "stepsToReproduce";
 const _sUA = "statusUpdatedAt";
+const _sV = "stringValue";
 const _sVAI = "sourceValidationArtifactId";
 const _s_ = "s3";
 const _sc = "scan";
 const _sca = "scans";
 const _scr = "scriptable";
 const _se = "server";
-const _set = "set";
+const _set = "setting";
+const _set_ = "set";
 const _sev = "severity";
-const _si = "signals";
+const _si = "signal";
+const _sig = "signals";
 const _sn = "snippet";
 const _so = "source";
 const _st = "status";
-const _sta = "standards";
-const _stat = "state";
+const _sta = "state";
+const _stan = "standards";
 const _ste = "step";
 const _su = "summary";
+const _sub = "substitutions";
 const _sy = "synopsis";
 const _t = "type";
+const _tB = "testBoundary";
+const _tK = "tagKeys";
 const _tP = "targetPath";
 const _tR = "tokenRotation";
 const _tS = "terminalStatus";
 const _tT = "targetType";
 const _tU = "targetUrl";
 const _tV = "targetValue";
-const _ta = "target";
+const _ta = "tags";
+const _tar = "target";
 const _ti = "title";
 const _u = "uid";
 const _uA = "updatedAt";
@@ -465,10 +621,14 @@ const _uIR = "userInteractionRequired";
 const _v = "version";
 const _vC = "vulnerableCode";
 const _vE = "validationEvidence";
-const _va = "validation";
-const _val = "value";
+const _vI = "vulnerabilityId";
+const _vIu = "vulnerabilityIds";
+const _vR = "versionRange";
+const _va = "value";
+const _val = "validation";
 const _ve = "verdict";
 const _vu = "vulnerabilities";
+const _wD = "workingDirectory";
 const n0 = "com.amazonaws.continuum";
 
 // smithy-typescript generated code
@@ -555,6 +715,7 @@ var GitLabAccessToken: StaticSimpleSchema = [0, n0, _GLAT, 8, 0];
 var IntegrationS3ExternalId: StaticSimpleSchema = [0, n0, _ISEI, 8, 0];
 var KubernetesClusterExternalId: StaticSimpleSchema = [0, n0, _KCEI, 8, 0];
 var OAuthState: StaticSimpleSchema = [0, n0, _OAS, 8, 0];
+var RedirectUrl: StaticSimpleSchema = [0, n0, _RU, 8, 0];
 var ResourcePolicyDocument: StaticSimpleSchema = [0, n0, _RPD, 8, 0];
 var ResourcePolicyInputDocument: StaticSimpleSchema = [0, n0, _RPID, 8, 0];
 export var AffectedPackage$: StaticStructureSchema = [3, n0, _AP,
@@ -606,6 +767,11 @@ export var CollectorSummary$: StaticStructureSchema = [3, n0, _CS,
   0,
   [_cI, _cA, _t, _st, _cAr],
   [0, 0, 0, 0, 5], 5
+];
+export var Condition$: StaticStructureSchema = [3, n0, _C,
+  0,
+  [_si, _op, _va],
+  [0, 0, () => ConditionValue$], 2
 ];
 export var CreateCodeConfiguration$: StaticStructureSchema = [3, n0, _CCC,
   0,
@@ -659,13 +825,43 @@ export var CreateEnvironmentOutput$: StaticStructureSchema = [3, n0, _CEO,
 ];
 export var CreateIntegrationInput$: StaticStructureSchema = [3, n0, _CII,
   0,
-  [_n, _pC, _cT],
-  [0, [() => ProviderConfiguration$, 0], [0, 4]], 2
+  [_n, _pC, _cT, _kKI, _ta],
+  [0, [() => ProviderConfiguration$, 0], [0, 4], 0, 128 | 0], 2
 ];
 export var CreateIntegrationOutput$: StaticStructureSchema = [3, n0, _CIO,
   0,
-  [_iI, _iA, _cAr],
-  [0, 0, 5], 3
+  [_iI, _iA, _cAr, _kKI, _ta],
+  [0, 0, 5, 0, 128 | 0], 3
+];
+export var CreatePackageDecisionRequest$: StaticStructureSchema = [3, n0, _CPDR,
+  0,
+  [_p, _cT],
+  [0, [0, 4]], 1
+];
+export var CreatePackageDecisionResponse$: StaticStructureSchema = [3, n0, _CPDRr,
+  0,
+  [_dI, _cP, _eAv, _eAn, _eM, _r],
+  [0, 0, 0, 0, 0, 0], 6
+];
+export var CreateSupplyChainPolicyExceptionRequest$: StaticStructureSchema = [3, n0, _CSCPER,
+  0,
+  [_ex, _ta, _cT],
+  [() => SupplyChainPolicyException$, 128 | 0, [0, 4]], 1
+];
+export var CreateSupplyChainPolicyExceptionResponse$: StaticStructureSchema = [3, n0, _CSCPERr,
+  0,
+  [_i, _a, _ex, _st, _cAr, _uA, _ta],
+  [0, 0, () => SupplyChainPolicyException$, 0, 5, 5, 128 | 0], 6
+];
+export var CreateSupplyChainPolicyRequest$: StaticStructureSchema = [3, n0, _CSCPR,
+  0,
+  [_po, _ta, _cT],
+  [() => SupplyChainPolicy$, 128 | 0, [0, 4]], 1
+];
+export var CreateSupplyChainPolicyResponse$: StaticStructureSchema = [3, n0, _CSCPRr,
+  0,
+  [_i, _a, _po, _cAr, _uA, _ta],
+  [0, 0, () => SupplyChainPolicy$, 5, 5, 128 | 0], 5
 ];
 export var DeleteCollectorInput$: StaticStructureSchema = [3, n0, _DCI,
   0,
@@ -682,6 +878,26 @@ export var DeleteIntegrationInput$: StaticStructureSchema = [3, n0, _DII,
   [_iI],
   [[0, 1]], 1
 ];
+export var DeleteSupplyChainPolicyExceptionRequest$: StaticStructureSchema = [3, n0, _DSCPER,
+  0,
+  [_i],
+  [[0, 1]], 1
+];
+export var DeleteSupplyChainPolicyRequest$: StaticStructureSchema = [3, n0, _DSCPR,
+  0,
+  [_i],
+  [[0, 1]], 1
+];
+export var DeliveredChangeRequest$: StaticStructureSchema = [3, n0, _DCR,
+  0,
+  [_sta, _cAh, _mA, _cAl],
+  [0, 5, 5, 5], 2
+];
+export var DenyWhen$: StaticStructureSchema = [3, n0, _DW,
+  0,
+  [_aO],
+  [() => ConditionList], 1
+];
 export var DisassociateCollectorInput$: StaticStructureSchema = [3, n0, _DCIi,
   0,
   [_eI, _cA],
@@ -689,8 +905,8 @@ export var DisassociateCollectorInput$: StaticStructureSchema = [3, n0, _DCIi,
 ];
 export var EnvironmentConfiguration$: StaticStructureSchema = [3, n0, _EC,
   0,
-  [_ne, _sF, _pCP],
-  [() => EnvironmentNetworkConfiguration$, 0, 0]
+  [_ne, _sF, _pCP, _fMo, _iB],
+  [() => EnvironmentNetworkConfiguration$, 0, 0, 0, () => IssueBudget$]
 ];
 export var EnvironmentConfigurationDetails$: StaticStructureSchema = [3, n0, _ECD,
   0,
@@ -709,12 +925,12 @@ export var EnvironmentNetworkConfiguration$: StaticStructureSchema = [3, n0, _EN
 ];
 export var EnvironmentRepositorySource$: StaticStructureSchema = [3, n0, _ERS,
   0,
-  [_iI, _r, _dB],
+  [_iI, _re, _dB],
   [0, 0, 0], 2
 ];
 export var EnvironmentS3IntegrationSource$: StaticStructureSchema = [3, n0, _ESIS,
   0,
-  [_iI, _cP, _cPo],
+  [_iI, _cPo, _cPon],
   [0, 0, 0], 1
 ];
 export var EnvironmentSourceConfiguration$: StaticStructureSchema = [3, n0, _ESC,
@@ -739,7 +955,7 @@ export var FindingLocation$: StaticStructureSchema = [3, n0, _FL,
 ];
 export var FindingPosture$: StaticStructureSchema = [3, n0, _FP,
   0,
-  [_a, _aU, _aV, _con, _d, _sta, _re, _ch, _st, _sI, _rem, _rR],
+  [_ap, _aU, _aV, _con, _d, _stan, _req, _ch, _st, _sI, _rem, _rR],
   [0, 0, 0, 0, 0, 64 | 0, 64 | 0, () => FindingComplianceCheckList, 0, 1, 0, 64 | 0]
 ];
 export var FindingResource$: StaticStructureSchema = [3, n0, _FR,
@@ -749,12 +965,12 @@ export var FindingResource$: StaticStructureSchema = [3, n0, _FR,
 ];
 export var FindingSummary$: StaticStructureSchema = [3, n0, _FS,
   0,
-  [_fI, _fA, _eI, _so, _sFI, _rA, _st, _sUA, _cAr, _t, _ti, _sev, _sRI, _sM, _dR, _dRi, _dOII, _cII, _cAo, _ca, _fP],
-  [0, 0, 0, 0, 0, 5, 0, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0], 12
+  [_fI, _fA, _eI, _so, _sFI, _rA, _st, _sUA, _cAr, _t, _ti, _sev, _sRI, _sM, _dR, _dRi, _dOII, _cII, _cAo, _ca, _fP, _nPR],
+  [0, 0, 0, 0, 0, 5, 0, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0], 12
 ];
 export var FindingValidation$: StaticStructureSchema = [3, n0, _FV,
   0,
-  [_ve, _bR, _conf, _ra, _sA, _mC, _p, _ev],
+  [_ve, _bR, _conf, _ra, _sA, _mC, _pr, _ev],
   [0, 0, 1, 0, 0, 64 | 0, 64 | 0, () => FindingEvidenceList], 1
 ];
 export var FindingVulnerability$: StaticStructureSchema = [3, n0, _FVi,
@@ -774,8 +990,8 @@ export var GetCodeFindingInput$: StaticStructureSchema = [3, n0, _GCFI,
 ];
 export var GetCodeFindingOutput$: StaticStructureSchema = [3, n0, _GCFO,
   0,
-  [_t, _ti, _sev, _fI, _fA, _eI, _so, _sFI, _rA, _st, _sUA, _cAr, _su, _dD, _ca, _sCu, _cIwe, _oC, _mi, _fP, _lN, _cIv, _cBS, _aP, _vC, _rI, _sTR, _va, _eL, _mT, _rR, _oCc, _oSV, _pN, _pVN, _pV, _sSo, _sSI, _fSA, _fT, _vu, _res, _po, _sRI, _sM, _dR, _dRi, _dOII, _cII, _cAo],
-  [0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 5, 5, 0, 0, 0, 0, 64 | 0, 0, 0, 0, 1, 0, 1, () => AffectedPackageList, 0, 64 | 0, 64 | 0, () => FindingValidation$, 1, 64 | 0, 64 | 0, 0, 0, 0, 0, 0, 0, 1, 5, 64 | 0, () => FindingVulnerabilityList, () => FindingResourceList, () => FindingPosture$, 0, 0, 0, 0, 0, 0, 5], 12
+  [_t, _ti, _sev, _fI, _fA, _eI, _so, _sFI, _rA, _st, _sUA, _cAr, _su, _dD, _ca, _sCu, _cIwe, _oC, _mi, _fP, _lN, _cIv, _cBS, _aP, _vC, _rI, _sTR, _val, _eL, _mT, _rR, _oCc, _oSV, _pN, _pVN, _pV, _sSo, _sSI, _fSA, _fT, _vu, _res, _pos, _sRI, _sM, _dR, _dRi, _dOII, _cII, _cAo, _nPR],
+  [0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 5, 5, 0, 0, 0, 0, 64 | 0, 0, 0, 0, 1, 0, 1, () => AffectedPackageList, 0, 64 | 0, 64 | 0, () => FindingValidation$, 1, 64 | 0, 64 | 0, 0, 0, 0, 0, 0, 0, 1, 5, 64 | 0, () => FindingVulnerabilityList, () => FindingResourceList, () => FindingPosture$, 0, 0, 0, 0, 0, 0, 5, 0], 12
 ];
 export var GetCodeIssueArtifactInput$: StaticStructureSchema = [3, n0, _GCIAI,
   0,
@@ -784,7 +1000,7 @@ export var GetCodeIssueArtifactInput$: StaticStructureSchema = [3, n0, _GCIAI,
 ];
 export var GetCodeIssueArtifactOutput$: StaticStructureSchema = [3, n0, _GCIAO,
   0,
-  [_aI, _aT, _mTe, _b, _pr, _cAr, _me],
+  [_aI, _aT, _mTe, _b, _pro, _cAr, _me],
   [0, 0, 0, () => IssueArtifactBody$, () => IssueArtifactProducerSummary$, 5, 15], 6
 ];
 export var GetCodeIssueInput$: StaticStructureSchema = [3, n0, _GCII,
@@ -794,7 +1010,7 @@ export var GetCodeIssueInput$: StaticStructureSchema = [3, n0, _GCII,
 ];
 export var GetCodeIssueOutput$: StaticStructureSchema = [3, n0, _GCIO,
   0,
-  [_iIs, _iAs, _n, _sy, _fIi, _st, _sUA, _cAr, _sev, _conf, _sR, _su, _ph, _sRt, _sM, _uA, _eAv, _pD],
+  [_iIs, _iAs, _n, _sy, _fIi, _st, _sUA, _cAr, _sev, _conf, _sR, _su, _ph, _sRt, _sM, _uA, _eAvi, _pD],
   [0, 0, 0, 0, 64 | 0, 0, 5, 5, 0, 1, 0, 0, 0, 0, 0, 5, 0, () => IssuePatchDelivery$], 8
 ];
 export var GetCodeScanInput$: StaticStructureSchema = [3, n0, _GCSI,
@@ -844,23 +1060,73 @@ export var GetIntegrationInput$: StaticStructureSchema = [3, n0, _GII,
 ];
 export var GetIntegrationOutput$: StaticStructureSchema = [3, n0, _GIO,
   0,
-  [_iI, _iA, _n, _iT, _pDr, _cAr, _uA],
-  [0, 0, 0, 0, () => ProviderDetails$, 5, 5], 7
+  [_iI, _iA, _n, _iT, _pDr, _cAr, _uA, _kKI, _ta],
+  [0, 0, 0, 0, () => ProviderDetails$, 5, 5, 0, 128 | 0], 7
+];
+export var GetPackageDecisionRequest$: StaticStructureSchema = [3, n0, _GPDR,
+  0,
+  [_dI],
+  [[0, 1]], 1
+];
+export var GetPackageDecisionResponse$: StaticStructureSchema = [3, n0, _GPDRe,
+  0,
+  [_dI, _eAva, _cAo, _cP, _eAv, _eAn, _eM, _r],
+  [0, 5, 5, 0, 0, 0, 0, 0], 8
 ];
 export var GetResourcePolicyInput$: StaticStructureSchema = [3, n0, _GRPI,
   0,
-  [_ar],
-  [[0, { [_hQ]: _ar }]], 1
+  [_a],
+  [[0, { [_hQ]: _a }]], 1
 ];
 export var GetResourcePolicyOutput$: StaticStructureSchema = [3, n0, _GRPO,
   0,
-  [_ar, _pol, _rIe],
+  [_a, _po, _rIe],
   [0, [() => ResourcePolicyDocument, 0], 0], 3
+];
+export var GetSupplyChainManagedPolicyRequest$: StaticStructureSchema = [3, n0, _GSCMPR,
+  0,
+  [_i],
+  [[0, 1]], 1
+];
+export var GetSupplyChainManagedPolicyResponse$: StaticStructureSchema = [3, n0, _GSCMPRe,
+  0,
+  [_i, _a, _mB, _po],
+  [0, 0, 0, () => SupplyChainPolicy$], 4
+];
+export var GetSupplyChainPolicyExceptionRequest$: StaticStructureSchema = [3, n0, _GSCPER,
+  0,
+  [_i],
+  [[0, 1]], 1
+];
+export var GetSupplyChainPolicyExceptionResponse$: StaticStructureSchema = [3, n0, _GSCPERe,
+  0,
+  [_i, _a, _ex, _st, _cAr, _uA, _ta],
+  [0, 0, () => SupplyChainPolicyException$, 0, 5, 5, 128 | 0], 6
+];
+export var GetSupplyChainPolicyRequest$: StaticStructureSchema = [3, n0, _GSCPR,
+  0,
+  [_i],
+  [[0, 1]], 1
+];
+export var GetSupplyChainPolicyResponse$: StaticStructureSchema = [3, n0, _GSCPRe,
+  0,
+  [_i, _a, _po, _cAr, _uA, _ta],
+  [0, 0, () => SupplyChainPolicy$, 5, 5, 128 | 0], 5
+];
+export var GetVulnerabilityRequest$: StaticStructureSchema = [3, n0, _GVR,
+  0,
+  [_vI],
+  [[0, 1]], 1
+];
+export var GetVulnerabilityResponse$: StaticStructureSchema = [3, n0, _GVRe,
+  0,
+  [_i, _ma, _sev, _aS, _d, _cw, _aUd],
+  [0, 2, 0, 0, 0, 64 | 1, 64 | 0], 1
 ];
 export var GitHubAuthorizationConfiguration$: StaticStructureSchema = [3, n0, _GHAC,
   0,
-  [_aCu, _stat, _rU],
-  [[() => AuthorizationCode, 0], [() => OAuthState, 0], 0], 2
+  [_aCu, _sta, _rU],
+  [[() => AuthorizationCode, 0], [() => OAuthState, 0], [() => RedirectUrl, 0]], 2
 ];
 export var GitHubConfiguration$: StaticStructureSchema = [3, n0, _GHC,
   0,
@@ -874,7 +1140,7 @@ export var GitHubDetails$: StaticStructureSchema = [3, n0, _GHD,
 ];
 export var GitHubTarget$: StaticStructureSchema = [3, n0, _GHT,
   0,
-  [_ow, _r, _pRN, _hS],
+  [_ow, _re, _pRN, _hS],
   [0, 0, 1, 0], 2
 ];
 export var GitLabConfiguration$: StaticStructureSchema = [3, n0, _GLC,
@@ -887,14 +1153,19 @@ export var GitLabDetails$: StaticStructureSchema = [3, n0, _GLD,
   [_iU, _tT, _tP, _tR, _eAx],
   [0, 0, 0, 0, 5], 4
 ];
+export var GitLabTarget$: StaticStructureSchema = [3, n0, _GLT,
+  0,
+  [_pP, _mRN, _mRU, _hS],
+  [0, 1, 0, 0], 1
+];
 export var IntegrationSummary$: StaticStructureSchema = [3, n0, _IS,
   0,
-  [_iI, _iA, _n, _iT, _pDr, _cAr, _uA],
-  [0, 0, 0, 0, () => ProviderDetails$, 5, 5], 7
+  [_iI, _iA, _n, _iT, _pDr, _cAr, _uA, _kKI],
+  [0, 0, 0, 0, () => ProviderDetails$, 5, 5, 0], 7
 ];
 export var IssueArtifactItem$: StaticStructureSchema = [3, n0, _IAI,
   0,
-  [_aI, _aT, _mTe, _pr, _cSB, _cAr],
+  [_aI, _aT, _mTe, _pro, _cSB, _cAr],
   [0, 0, 0, () => IssueArtifactProducerSummary$, 1, 5], 6
 ];
 export var IssueArtifactProducerSummary$: StaticStructureSchema = [3, n0, _IAPS,
@@ -902,10 +1173,15 @@ export var IssueArtifactProducerSummary$: StaticStructureSchema = [3, n0, _IAPS,
   [_ag],
   [0], 1
 ];
+export var IssueBudget$: StaticStructureSchema = [3, n0, _IB,
+  0,
+  [_mIPS],
+  [1], 1
+];
 export var IssuePatchDelivery$: StaticStructureSchema = [3, n0, _IPD,
   0,
-  [_st, _pCa, _sCuc, _fCa, _fR],
-  [0, 1, 1, 1, 64 | 0], 4
+  [_st, _pCa, _sCuc, _fCa, _fR, _sRk],
+  [0, 1, 1, 1, 64 | 0, 64 | 0], 4
 ];
 export var IssueSummary$: StaticStructureSchema = [3, n0, _ISs,
   0,
@@ -944,7 +1220,7 @@ export var ListCodeFindingsInput$: StaticStructureSchema = [3, n0, _LCFI,
 ];
 export var ListCodeFindingsOutput$: StaticStructureSchema = [3, n0, _LCFO,
   0,
-  [_i, _nT],
+  [_it, _nT],
   [() => CodeFindingSummaries, 0], 1
 ];
 export var ListCodeIssueArtifactsInput$: StaticStructureSchema = [3, n0, _LCIAI,
@@ -954,7 +1230,7 @@ export var ListCodeIssueArtifactsInput$: StaticStructureSchema = [3, n0, _LCIAI,
 ];
 export var ListCodeIssueArtifactsOutput$: StaticStructureSchema = [3, n0, _LCIAO,
   0,
-  [_i, _nT],
+  [_it, _nT],
   [() => CodeIssueArtifactItems, 0], 1
 ];
 export var ListCodeIssuesInput$: StaticStructureSchema = [3, n0, _LCII,
@@ -964,7 +1240,7 @@ export var ListCodeIssuesInput$: StaticStructureSchema = [3, n0, _LCII,
 ];
 export var ListCodeIssuesOutput$: StaticStructureSchema = [3, n0, _LCIO,
   0,
-  [_i, _nT],
+  [_it, _nT],
   [() => CodeIssueSummaries, 0], 1
 ];
 export var ListCodeScansInput$: StaticStructureSchema = [3, n0, _LCSI,
@@ -984,8 +1260,18 @@ export var ListCollectorsInput$: StaticStructureSchema = [3, n0, _LCI,
 ];
 export var ListCollectorsOutput$: StaticStructureSchema = [3, n0, _LCO,
   0,
-  [_i],
+  [_it],
   [() => CollectorSummaries], 1
+];
+export var ListDecisionEvidenceRequest$: StaticStructureSchema = [3, n0, _LDER,
+  0,
+  [_dI, _mR, _nT],
+  [[0, 1], [1, { [_hQ]: _mR }], [0, { [_hQ]: _nT }]], 1
+];
+export var ListDecisionEvidenceResponse$: StaticStructureSchema = [3, n0, _LDERi,
+  0,
+  [_ev, _nT],
+  [() => DecisionEvidencePage, 0], 1
 ];
 export var ListEnvironmentsInput$: StaticStructureSchema = [3, n0, _LEI,
   0,
@@ -994,7 +1280,7 @@ export var ListEnvironmentsInput$: StaticStructureSchema = [3, n0, _LEI,
 ];
 export var ListEnvironmentsOutput$: StaticStructureSchema = [3, n0, _LEO,
   0,
-  [_i, _nT],
+  [_it, _nT],
   [() => EnvironmentListEntries, 0], 1
 ];
 export var ListIntegrationsInput$: StaticStructureSchema = [3, n0, _LII,
@@ -1004,8 +1290,68 @@ export var ListIntegrationsInput$: StaticStructureSchema = [3, n0, _LII,
 ];
 export var ListIntegrationsOutput$: StaticStructureSchema = [3, n0, _LIO,
   0,
-  [_i, _nT],
+  [_it, _nT],
   [() => IntegrationSummaries, 0], 1
+];
+export var ListPackageDecisionsRequest$: StaticStructureSchema = [3, n0, _LPDR,
+  0,
+  [_cAom, _cB, _mR, _nT],
+  [[4, { [_hQ]: _cAom }], [4, { [_hQ]: _cB }], [1, { [_hQ]: _mR }], [0, { [_hQ]: _nT }]]
+];
+export var ListPackageDecisionsResponse$: StaticStructureSchema = [3, n0, _LPDRi,
+  0,
+  [_dec, _nT],
+  [() => PackageDecisionSummaryList, 0], 1
+];
+export var ListSupplyChainPoliciesRequest$: StaticStructureSchema = [3, n0, _LSCPR,
+  0,
+  [_pT, _mR, _nT],
+  [[0, { [_hQ]: _pT }], [1, { [_hQ]: _mR }], [0, { [_hQ]: _nT }]]
+];
+export var ListSupplyChainPoliciesResponse$: StaticStructureSchema = [3, n0, _LSCPRi,
+  0,
+  [_pol, _nT],
+  [() => PolicyList, 0], 1
+];
+export var ListSupplyChainPolicyExceptionsRequest$: StaticStructureSchema = [3, n0, _LSCPER,
+  0,
+  [_mR, _nT],
+  [[1, { [_hQ]: _mR }], [0, { [_hQ]: _nT }]]
+];
+export var ListSupplyChainPolicyExceptionsResponse$: StaticStructureSchema = [3, n0, _LSCPERi,
+  0,
+  [_exc, _nT],
+  [() => PolicyExceptionSummaryList, 0], 1
+];
+export var ListTagsForResourceInput$: StaticStructureSchema = [3, n0, _LTFRI,
+  0,
+  [_rAe],
+  [[0, 1]], 1
+];
+export var ListTagsForResourceOutput$: StaticStructureSchema = [3, n0, _LTFRO,
+  0,
+  [_ta],
+  [128 | 0]
+];
+export var ManagedPolicySummary$: StaticStructureSchema = [3, n0, _MPS,
+  0,
+  [_i, _pT, _a, _mB, _n],
+  [0, 0, 0, 0, 0], 5
+];
+export var MandatoryBaselineEvidence$: StaticStructureSchema = [3, n0, _MBE,
+  0,
+  [_bA, _vIu],
+  [0, 64 | 0], 1
+];
+export var PackageDecisionSummary$: StaticStructureSchema = [3, n0, _PDS,
+  0,
+  [_dI, _eAva, _cAo, _cP, _eAv, _eAn, _eM, _r],
+  [0, 5, 5, 0, 0, 0, 0, 0], 8
+];
+export var PackageIdentity$: StaticStructureSchema = [3, n0, _PI,
+  0,
+  [_ec, _n, _v, _vR],
+  [0, 0, 0, 0], 2
 ];
 export var PatchBody$: StaticStructureSchema = [3, n0, _PB,
   0,
@@ -1014,32 +1360,52 @@ export var PatchBody$: StaticStructureSchema = [3, n0, _PB,
 ];
 export var PatchDelivery$: StaticStructureSchema = [3, n0, _PD,
   0,
-  [_st, _uA, _ta],
-  [0, 5, () => DestinationTarget$], 2
+  [_st, _uA, _tar, _cR],
+  [0, 5, () => DestinationTarget$, () => DeliveredChangeRequest$], 2
 ];
 export var PerFindingResult$: StaticStructureSchema = [3, n0, _PFR,
   0,
-  [_fI, _ex, _conf, _fV, _rC, _eAxp],
+  [_fI, _exp, _conf, _fV, _rC, _eAxp],
   [0, 0, 1, () => FlowVerdicts, () => ReasoningSteps, () => ValidationExploitArtifact$], 2
 ];
-export var PrevalidationSignal$: StaticStructureSchema = [3, n0, _PS,
+export var PolicyExceptionEvidence$: StaticStructureSchema = [3, n0, _PEE,
   0,
-  [_sRu, _di, _sSi, _conc, _pI, _pVr, _conf, _cR, _com, _p, _iD, _exp],
+  [_eAxc, _pA, _rIu],
+  [0, 0, 64 | 0], 3
+];
+export var PolicyExceptionSummary$: StaticStructureSchema = [3, n0, _PES,
+  0,
+  [_i, _a, _n, _pA, _rIu, _st, _eAx, _cAr, _uA],
+  [0, 0, 0, 0, 64 | 0, 0, 5, 5, 5], 9
+];
+export var PolicyRuleMatchEvidence$: StaticStructureSchema = [3, n0, _PRME,
+  0,
+  [_pA, _rIul, _eM],
+  [0, 0, 0], 3
+];
+export var PolicySummary$: StaticStructureSchema = [3, n0, _PS,
+  0,
+  [_i, _pT, _a, _n, _cAr, _uA],
+  [0, 0, 0, 0, 5, 5], 6
+];
+export var PrevalidationSignal$: StaticStructureSchema = [3, n0, _PSr,
+  0,
+  [_sRu, _di, _sSi, _conc, _pI, _pVr, _conf, _cRo, _com, _pr, _iD, _expl],
   [0, 0, 0, 0, 0, 0, 1, () => SignalConfidenceReasoning$, () => SignalComputation$, () => SignalPreconditions$, () => SignalImpactDimensions$, () => SignalExploitability$]
 ];
 export var PrevalidationSignalsBody$: StaticStructureSchema = [3, n0, _PSB,
   0,
-  [_pB, _si],
+  [_pB, _sig],
   [0, () => PrevalidationSignals]
 ];
 export var PutResourcePolicyInput$: StaticStructureSchema = [3, n0, _PRPI,
   0,
-  [_ar, _pol, _eRI],
+  [_a, _po, _eRI],
   [0, [() => ResourcePolicyInputDocument, 0], 0], 1
 ];
 export var PutResourcePolicyOutput$: StaticStructureSchema = [3, n0, _PRPO,
   0,
-  [_ar, _pol, _rIe],
+  [_a, _po, _rIe],
   [0, [() => ResourcePolicyDocument, 0], 0], 3
 ];
 export var ReasoningStep$: StaticStructureSchema = [3, n0, _RS,
@@ -1056,6 +1422,11 @@ export var RemoveKubernetesClusterRole$: StaticStructureSchema = [3, n0, _RKCR,
   0,
   [],
   []
+];
+export var Rule$: StaticStructureSchema = [3, n0, _R,
+  0,
+  [_rIul, _eM, _dW],
+  [0, 0, () => DenyWhen$], 3
 ];
 export var S3Configuration$: StaticStructureSchema = [3, n0, _SC,
   0,
@@ -1074,22 +1445,22 @@ export var S3Target$: StaticStructureSchema = [3, n0, _ST,
 ];
 export var SignalAccessPrecondition$: StaticStructureSchema = [3, n0, _SAP,
   0,
-  [_val, _ba, _rea, _mI],
+  [_va, _ba, _r, _mI],
   [0, 0, 0, 0]
 ];
 export var SignalAttackerGainsDimension$: StaticStructureSchema = [3, n0, _SAGD,
   0,
-  [_val, _ba, _rea, _mI],
+  [_va, _ba, _r, _mI],
   [0, 0, 0, 0]
 ];
 export var SignalBlastRadiusDimension$: StaticStructureSchema = [3, n0, _SBRD,
   0,
-  [_val, _ba, _rea, _mI],
+  [_va, _ba, _r, _mI],
   [0, 0, 0, 0]
 ];
 export var SignalComputation$: StaticStructureSchema = [3, n0, _SCi,
   0,
-  [_lB, _iB, _bar],
+  [_lB, _iBm, _bar],
   [0, 0, 1]
 ];
 export var SignalConfidenceReasoning$: StaticStructureSchema = [3, n0, _SCR,
@@ -1109,7 +1480,7 @@ export var SignalImpactDimensions$: StaticStructureSchema = [3, n0, _SID,
 ];
 export var SignalPrecondition$: StaticStructureSchema = [3, n0, _SP,
   0,
-  [_val, _ba, _rea, _mI],
+  [_va, _ba, _r, _mI],
   [2, 0, 0, 0]
 ];
 export var SignalPreconditions$: StaticStructureSchema = [3, n0, _SPi,
@@ -1119,18 +1490,48 @@ export var SignalPreconditions$: StaticStructureSchema = [3, n0, _SPi,
 ];
 export var SignalTargetValueDimension$: StaticStructureSchema = [3, n0, _STVD,
   0,
-  [_val, _ba, _rea, _mI],
+  [_va, _ba, _r, _mI],
   [0, 0, 0, 0]
 ];
 export var StartIntegrationAuthorizationInput$: StaticStructureSchema = [3, n0, _SIAI,
   0,
-  [_pT, _n],
+  [_pTr, _n],
   [0, 0], 1
 ];
 export var StartIntegrationAuthorizationOutput$: StaticStructureSchema = [3, n0, _SIAO,
   0,
-  [_stat, _cCo, _cCM, _eAx],
+  [_sta, _cCo, _cCM, _eAx],
   [[() => OAuthState, 0], 0, 0, 5], 4
+];
+export var SupplyChainPolicy$: StaticStructureSchema = [3, n0, _SCP,
+  0,
+  [_n, _ru, _d],
+  [0, () => RuleList, 0], 2
+];
+export var SupplyChainPolicyException$: StaticStructureSchema = [3, n0, _SCPE,
+  0,
+  [_n, _pA, _rIu, _pac, _j, _eAx],
+  [0, 0, 64 | 0, () => PackageIdentity$, 0, 5], 6
+];
+export var TagResourceInput$: StaticStructureSchema = [3, n0, _TRI,
+  0,
+  [_rAe, _ta],
+  [[0, 1], 128 | 0], 2
+];
+export var TagResourceOutput$: StaticStructureSchema = [3, n0, _TRO,
+  0,
+  [],
+  []
+];
+export var UntagResourceInput$: StaticStructureSchema = [3, n0, _URI,
+  0,
+  [_rAe, _tK],
+  [[0, 1], [64 | 0, { [_hQ]: _tK }]], 2
+];
+export var UntagResourceOutput$: StaticStructureSchema = [3, n0, _URO,
+  0,
+  [],
+  []
 ];
 export var UpdateCodeConfiguration$: StaticStructureSchema = [3, n0, _UCC,
   0,
@@ -1177,9 +1578,29 @@ export var UpdateS3Configuration$: StaticStructureSchema = [3, n0, _USC,
   [_rAo, _eIx],
   [0, [() => IntegrationS3ExternalId, 0]], 1
 ];
+export var UpdateSupplyChainPolicyExceptionRequest$: StaticStructureSchema = [3, n0, _USCPER,
+  0,
+  [_i, _ex],
+  [[0, 1], () => SupplyChainPolicyException$], 2
+];
+export var UpdateSupplyChainPolicyExceptionResponse$: StaticStructureSchema = [3, n0, _USCPERp,
+  0,
+  [_i, _a, _ex, _st, _cAr, _uA],
+  [0, 0, () => SupplyChainPolicyException$, 0, 5, 5], 6
+];
+export var UpdateSupplyChainPolicyRequest$: StaticStructureSchema = [3, n0, _USCPR,
+  0,
+  [_i, _po],
+  [[0, 1], () => SupplyChainPolicy$], 2
+];
+export var UpdateSupplyChainPolicyResponse$: StaticStructureSchema = [3, n0, _USCPRp,
+  0,
+  [_i, _a, _po, _cAr, _uA],
+  [0, 0, () => SupplyChainPolicy$, 5, 5], 5
+];
 export var ValidationEvidenceBody$: StaticStructureSchema = [3, n0, _VEB,
   0,
-  [_ex, _tS, _fV, _aFC, _eAxp, _eP, _sAo, _pFR],
+  [_exp, _tS, _fV, _aFC, _eAxp, _eP, _sAo, _pFR],
   [0, 0, () => FlowVerdicts, 64 | 0, () => ValidationExploitArtifact$, () => ValidationExecutedProof$, () => ValidationSourceAnalysis$, () => PerFindingResults], 1
 ];
 export var ValidationExceptionField$: StaticStructureSchema = [3, n0, _VEF,
@@ -1189,8 +1610,8 @@ export var ValidationExceptionField$: StaticStructureSchema = [3, n0, _VEF,
 ];
 export var ValidationExecutedProof$: StaticStructureSchema = [3, n0, _VEP,
   0,
-  [_cod, _ou, _oE],
-  [() => ValidationProofCode$, () => ValidationProofOutput$, 0], 1
+  [_cod, _ou, _oE, _set, _rM],
+  [() => ValidationProofCode$, () => ValidationProofOutput$, 0, () => ValidationProofSetting$, () => ValidationProofResultMaterials], 1
 ];
 export var ValidationExploitArtifact$: StaticStructureSchema = [3, n0, _VEA,
   0,
@@ -1199,25 +1620,41 @@ export var ValidationExploitArtifact$: StaticStructureSchema = [3, n0, _VEA,
 ];
 export var ValidationProofCode$: StaticStructureSchema = [3, n0, _VPC,
   0,
-  [_pCr],
-  [() => ValidationProofMaterials], 1
+  [_pCr, _comm, _wD],
+  [() => ValidationProofMaterials, 0, 0], 1
 ];
 export var ValidationProofMaterial$: StaticStructureSchema = [3, n0, _VPM,
   0,
-  [_cont],
-  [0], 1
+  [_cont, _pat],
+  [0, 0], 1
 ];
 export var ValidationProofOutput$: StaticStructureSchema = [3, n0, _VPO,
   0,
   [_cO],
   [0], 1
 ];
+export var ValidationProofResultMaterial$: StaticStructureSchema = [3, n0, _VPRM,
+  0,
+  [_pat, _cha, _be, _af],
+  [0, 0, 0, 0], 2
+];
+export var ValidationProofSetting$: StaticStructureSchema = [3, n0, _VPS,
+  0,
+  [_tB, _cond, _sub],
+  [0, 64 | 0, 64 | 0], 3
+];
 export var ValidationSourceAnalysis$: StaticStructureSchema = [3, n0, _VSA,
   0,
-  [_su, _iE],
-  [0, 0], 1
+  [_su, _iE, _dia, _ref],
+  [0, 0, 0, () => ValidationSourceReferences], 1
+];
+export var ValidationSourceReference$: StaticStructureSchema = [3, n0, _VSR,
+  0,
+  [_nI, _pat, _sL, _exce, _eL],
+  [0, 0, 1, 0, 1], 4
 ];
 var __Unit = "unit" as const;
+var AdvisoryUrlList = 64 | 0;
 var AffectedPackageList: StaticListSchema = [1, n0, _APL,
   0, () => AffectedPackage$
 ];
@@ -1244,7 +1681,15 @@ var CodeScanSummaries: StaticListSchema = [1, n0, _CSSo,
 var CollectorSummaries: StaticListSchema = [1, n0, _CSo,
   0, () => CollectorSummary$
 ];
+var ConditionList: StaticListSchema = [1, n0, _CL,
+  0, () => Condition$
+];
+var ConditionStringSet = 64 | 0;
 var CweIdList = 64 | 0;
+var CweList = 64 | 1;
+var DecisionEvidencePage: StaticListSchema = [1, n0, _DEP,
+  0, () => DecisionEvidence$
+];
 var DomainNames = 64 | 0;
 var EnvironmentListEntries: StaticListSchema = [1, n0, _ELEn,
   0, () => EnvironmentListEntry$
@@ -1279,26 +1724,60 @@ var IntegrationSummaries: StaticListSchema = [1, n0, _ISn,
 ];
 var IssueFindingIds = 64 | 0;
 var IssuePatchDeliveryFailureReasons = 64 | 0;
+var IssuePatchDeliverySkippedReasons = 64 | 0;
+var PackageDecisionSummaryList: StaticListSchema = [1, n0, _PDSL,
+  0, () => PackageDecisionSummary$
+];
 var PerFindingResults: StaticListSchema = [1, n0, _PFRe,
   0, () => PerFindingResult$
 ];
-var PrevalidationSignals: StaticListSchema = [1, n0, _PSr,
+var PolicyExceptionSummaryList: StaticListSchema = [1, n0, _PESL,
+  0, () => PolicyExceptionSummary$
+];
+var PolicyList: StaticListSchema = [1, n0, _PL,
+  0, () => PolicyListEntry$
+];
+var PrevalidationSignals: StaticListSchema = [1, n0, _PSre,
   0, () => PrevalidationSignal$
 ];
 var ReasoningSteps: StaticListSchema = [1, n0, _RSe,
   0, () => ReasoningStep$
 ];
+var RuleIdList = 64 | 0;
+var RuleList: StaticListSchema = [1, n0, _RL,
+  0, () => Rule$
+];
+var TagKeyList = 64 | 0;
 var ValidationExceptionFieldList: StaticListSchema = [1, n0, _VEFL,
   0, () => ValidationExceptionField$
 ];
 var ValidationProofMaterials: StaticListSchema = [1, n0, _VPMa,
   0, () => ValidationProofMaterial$
 ];
+var ValidationProofResultMaterials: StaticListSchema = [1, n0, _VPRMa,
+  0, () => ValidationProofResultMaterial$
+];
+var ValidationProofSettingItems = 64 | 0;
+var ValidationSourceReferences: StaticListSchema = [1, n0, _VSRa,
+  0, () => ValidationSourceReference$
+];
+var VulnerabilityIdList = 64 | 0;
 var ArtifactHeaders = 128 | 0;
+var TagMap = 128 | 0;
+export var ConditionValue$: StaticUnionSchema = [4, n0, _CV,
+  0,
+  [_pIa, _sev, _sV, _sSt],
+  [() => PackageIdentity$, 0, 0, 64 | 0]
+];
+export var DecisionEvidence$: StaticUnionSchema = [4, n0, _DE,
+  0,
+  [_mBa, _pRM, _pE],
+  [() => MandatoryBaselineEvidence$, () => PolicyRuleMatchEvidence$, () => PolicyExceptionEvidence$]
+];
 export var DestinationTarget$: StaticUnionSchema = [4, n0, _DT,
   0,
-  [_s_, _g],
-  [() => S3Target$, () => GitHubTarget$]
+  [_s_, _g, _gi],
+  [() => S3Target$, () => GitHubTarget$, () => GitLabTarget$]
 ];
 export var IssueArtifactBody$: StaticUnionSchema = [4, n0, _IAB,
   0,
@@ -1307,8 +1786,13 @@ export var IssueArtifactBody$: StaticUnionSchema = [4, n0, _IAB,
 ];
 export var KubernetesClusterRoleUpdate$: StaticUnionSchema = [4, n0, _KCRU,
   0,
-  [_set, _remo],
+  [_set_, _remo],
   [[() => KubernetesClusterRoleConfiguration$, 0], () => RemoveKubernetesClusterRole$]
+];
+export var PolicyListEntry$: StaticUnionSchema = [4, n0, _PLE,
+  0,
+  [_po, _mP],
+  [() => PolicySummary$, () => ManagedPolicySummary$]
 ];
 export var ProviderConfiguration$: StaticUnionSchema = [4, n0, _PC,
   0,
@@ -1343,14 +1827,29 @@ export var CreateEnvironment$: StaticOperationSchema = [9, n0, _CEr,
 export var CreateIntegration$: StaticOperationSchema = [9, n0, _CI,
   { [_ht]: ["POST", "/integrations", 201] }, () => CreateIntegrationInput$, () => CreateIntegrationOutput$
 ];
+export var CreatePackageDecision$: StaticOperationSchema = [9, n0, _CPD,
+  { [_en]: ["data-"], [_ht]: ["POST", "/supplychain/package-decisions", 200] }, () => CreatePackageDecisionRequest$, () => CreatePackageDecisionResponse$
+];
+export var CreateSupplyChainPolicy$: StaticOperationSchema = [9, n0, _CSCP,
+  { [_ht]: ["POST", "/supplychain/policies", 200] }, () => CreateSupplyChainPolicyRequest$, () => CreateSupplyChainPolicyResponse$
+];
+export var CreateSupplyChainPolicyException$: StaticOperationSchema = [9, n0, _CSCPE,
+  { [_ht]: ["POST", "/supplychain/policy-exceptions", 200] }, () => CreateSupplyChainPolicyExceptionRequest$, () => CreateSupplyChainPolicyExceptionResponse$
+];
 export var DeleteCollector$: StaticOperationSchema = [9, n0, _DC,
   { [_ht]: ["DELETE", "/collectors/{collectorId}", 204] }, () => DeleteCollectorInput$, () => __Unit
 ];
-export var DeleteEnvironment$: StaticOperationSchema = [9, n0, _DE,
+export var DeleteEnvironment$: StaticOperationSchema = [9, n0, _DEe,
   { [_ht]: ["DELETE", "/environments/{environmentId}", 204] }, () => DeleteEnvironmentInput$, () => __Unit
 ];
 export var DeleteIntegration$: StaticOperationSchema = [9, n0, _DI,
   { [_ht]: ["DELETE", "/integrations/{integrationId}", 204] }, () => DeleteIntegrationInput$, () => __Unit
+];
+export var DeleteSupplyChainPolicy$: StaticOperationSchema = [9, n0, _DSCP,
+  { [_ht]: ["DELETE", "/supplychain/policies/{id}", 204] }, () => DeleteSupplyChainPolicyRequest$, () => __Unit
+];
+export var DeleteSupplyChainPolicyException$: StaticOperationSchema = [9, n0, _DSCPE,
+  { [_ht]: ["DELETE", "/supplychain/policy-exceptions/{id}", 204] }, () => DeleteSupplyChainPolicyExceptionRequest$, () => __Unit
 ];
 export var DisassociateCollector$: StaticOperationSchema = [9, n0, _DCi,
   { [_ht]: ["POST", "/environments/{environmentId}/collectors/disassociate", 204] }, () => DisassociateCollectorInput$, () => __Unit
@@ -1379,8 +1878,23 @@ export var GetEnvironment$: StaticOperationSchema = [9, n0, _GE,
 export var GetIntegration$: StaticOperationSchema = [9, n0, _GI,
   { [_ht]: ["GET", "/integrations/{integrationId}", 200] }, () => GetIntegrationInput$, () => GetIntegrationOutput$
 ];
+export var GetPackageDecision$: StaticOperationSchema = [9, n0, _GPD,
+  { [_en]: ["data-"], [_ht]: ["GET", "/supplychain/package-decisions/{decisionId}", 200] }, () => GetPackageDecisionRequest$, () => GetPackageDecisionResponse$
+];
 export var GetResourcePolicy$: StaticOperationSchema = [9, n0, _GRP,
   { [_ht]: ["GET", "/resourcepolicy", 200] }, () => GetResourcePolicyInput$, () => GetResourcePolicyOutput$
+];
+export var GetSupplyChainManagedPolicy$: StaticOperationSchema = [9, n0, _GSCMP,
+  { [_ht]: ["GET", "/supplychain/managed-policies/{id}", 200] }, () => GetSupplyChainManagedPolicyRequest$, () => GetSupplyChainManagedPolicyResponse$
+];
+export var GetSupplyChainPolicy$: StaticOperationSchema = [9, n0, _GSCP,
+  { [_ht]: ["GET", "/supplychain/policies/{id}", 200] }, () => GetSupplyChainPolicyRequest$, () => GetSupplyChainPolicyResponse$
+];
+export var GetSupplyChainPolicyException$: StaticOperationSchema = [9, n0, _GSCPE,
+  { [_ht]: ["GET", "/supplychain/policy-exceptions/{id}", 200] }, () => GetSupplyChainPolicyExceptionRequest$, () => GetSupplyChainPolicyExceptionResponse$
+];
+export var GetVulnerability$: StaticOperationSchema = [9, n0, _GV,
+  { [_en]: ["data-"], [_ht]: ["GET", "/supplychain/vulnerabilities/{vulnerabilityId}", 200] }, () => GetVulnerabilityRequest$, () => GetVulnerabilityResponse$
 ];
 export var ListAssociatedCollectors$: StaticOperationSchema = [9, n0, _LAC,
   { [_ht]: ["GET", "/environments/{environmentId}/collectors", 200] }, () => ListAssociatedCollectorsInput$, () => ListAssociatedCollectorsOutput$
@@ -1403,17 +1917,38 @@ export var ListCodeScans$: StaticOperationSchema = [9, n0, _LCS,
 export var ListCollectors$: StaticOperationSchema = [9, n0, _LC,
   { [_ht]: ["GET", "/collectors", 200] }, () => ListCollectorsInput$, () => ListCollectorsOutput$
 ];
+export var ListDecisionEvidence$: StaticOperationSchema = [9, n0, _LDE,
+  { [_en]: ["data-"], [_ht]: ["GET", "/supplychain/package-decisions/{decisionId}/evidence", 200] }, () => ListDecisionEvidenceRequest$, () => ListDecisionEvidenceResponse$
+];
 export var ListEnvironments$: StaticOperationSchema = [9, n0, _LE,
   { [_ht]: ["GET", "/environments", 200] }, () => ListEnvironmentsInput$, () => ListEnvironmentsOutput$
 ];
 export var ListIntegrations$: StaticOperationSchema = [9, n0, _LI,
   { [_ht]: ["GET", "/integrations", 200] }, () => ListIntegrationsInput$, () => ListIntegrationsOutput$
 ];
+export var ListPackageDecisions$: StaticOperationSchema = [9, n0, _LPD,
+  { [_en]: ["data-"], [_ht]: ["GET", "/supplychain/package-decisions", 200] }, () => ListPackageDecisionsRequest$, () => ListPackageDecisionsResponse$
+];
+export var ListSupplyChainPolicies$: StaticOperationSchema = [9, n0, _LSCP,
+  { [_ht]: ["GET", "/supplychain/policies", 200] }, () => ListSupplyChainPoliciesRequest$, () => ListSupplyChainPoliciesResponse$
+];
+export var ListSupplyChainPolicyExceptions$: StaticOperationSchema = [9, n0, _LSCPE,
+  { [_ht]: ["GET", "/supplychain/policy-exceptions", 200] }, () => ListSupplyChainPolicyExceptionsRequest$, () => ListSupplyChainPolicyExceptionsResponse$
+];
+export var ListTagsForResource$: StaticOperationSchema = [9, n0, _LTFR,
+  { [_ht]: ["GET", "/tags/{resourceArn}", 200] }, () => ListTagsForResourceInput$, () => ListTagsForResourceOutput$
+];
 export var PutResourcePolicy$: StaticOperationSchema = [9, n0, _PRP,
   { [_ht]: ["PUT", "/resourcepolicy", 200] }, () => PutResourcePolicyInput$, () => PutResourcePolicyOutput$
 ];
 export var StartIntegrationAuthorization$: StaticOperationSchema = [9, n0, _SIA,
   { [_ht]: ["POST", "/integration-authorizations", 201] }, () => StartIntegrationAuthorizationInput$, () => StartIntegrationAuthorizationOutput$
+];
+export var TagResource$: StaticOperationSchema = [9, n0, _TR,
+  { [_ht]: ["POST", "/tags/{resourceArn}", 204] }, () => TagResourceInput$, () => TagResourceOutput$
+];
+export var UntagResource$: StaticOperationSchema = [9, n0, _UR,
+  { [_ht]: ["DELETE", "/tags/{resourceArn}", 204] }, () => UntagResourceInput$, () => UntagResourceOutput$
 ];
 export var UpdateCollector$: StaticOperationSchema = [9, n0, _UC,
   { [_ht]: ["PATCH", "/collectors/{collectorId}", 200] }, () => UpdateCollectorInput$, () => UpdateCollectorOutput$
@@ -1423,4 +1958,10 @@ export var UpdateEnvironment$: StaticOperationSchema = [9, n0, _UE,
 ];
 export var UpdateIntegration$: StaticOperationSchema = [9, n0, _UI,
   { [_ht]: ["PATCH", "/integrations/{integrationId}", 200] }, () => UpdateIntegrationInput$, () => UpdateIntegrationOutput$
+];
+export var UpdateSupplyChainPolicy$: StaticOperationSchema = [9, n0, _USCP,
+  { [_ht]: ["PATCH", "/supplychain/policies/{id}", 200] }, () => UpdateSupplyChainPolicyRequest$, () => UpdateSupplyChainPolicyResponse$
+];
+export var UpdateSupplyChainPolicyException$: StaticOperationSchema = [9, n0, _USCPE,
+  { [_ht]: ["PATCH", "/supplychain/policy-exceptions/{id}", 200] }, () => UpdateSupplyChainPolicyExceptionRequest$, () => UpdateSupplyChainPolicyExceptionResponse$
 ];

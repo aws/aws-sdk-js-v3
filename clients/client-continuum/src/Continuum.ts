@@ -39,6 +39,21 @@ import {
   CreateIntegrationCommand,
 } from "./commands/CreateIntegrationCommand";
 import {
+  type CreatePackageDecisionCommandInput,
+  type CreatePackageDecisionCommandOutput,
+  CreatePackageDecisionCommand,
+} from "./commands/CreatePackageDecisionCommand";
+import {
+  type CreateSupplyChainPolicyCommandInput,
+  type CreateSupplyChainPolicyCommandOutput,
+  CreateSupplyChainPolicyCommand,
+} from "./commands/CreateSupplyChainPolicyCommand";
+import {
+  type CreateSupplyChainPolicyExceptionCommandInput,
+  type CreateSupplyChainPolicyExceptionCommandOutput,
+  CreateSupplyChainPolicyExceptionCommand,
+} from "./commands/CreateSupplyChainPolicyExceptionCommand";
+import {
   type DeleteCollectorCommandInput,
   type DeleteCollectorCommandOutput,
   DeleteCollectorCommand,
@@ -53,6 +68,16 @@ import {
   type DeleteIntegrationCommandOutput,
   DeleteIntegrationCommand,
 } from "./commands/DeleteIntegrationCommand";
+import {
+  type DeleteSupplyChainPolicyCommandInput,
+  type DeleteSupplyChainPolicyCommandOutput,
+  DeleteSupplyChainPolicyCommand,
+} from "./commands/DeleteSupplyChainPolicyCommand";
+import {
+  type DeleteSupplyChainPolicyExceptionCommandInput,
+  type DeleteSupplyChainPolicyExceptionCommandOutput,
+  DeleteSupplyChainPolicyExceptionCommand,
+} from "./commands/DeleteSupplyChainPolicyExceptionCommand";
 import {
   type DisassociateCollectorCommandInput,
   type DisassociateCollectorCommandOutput,
@@ -99,10 +124,35 @@ import {
   GetIntegrationCommand,
 } from "./commands/GetIntegrationCommand";
 import {
+  type GetPackageDecisionCommandInput,
+  type GetPackageDecisionCommandOutput,
+  GetPackageDecisionCommand,
+} from "./commands/GetPackageDecisionCommand";
+import {
   type GetResourcePolicyCommandInput,
   type GetResourcePolicyCommandOutput,
   GetResourcePolicyCommand,
 } from "./commands/GetResourcePolicyCommand";
+import {
+  type GetSupplyChainManagedPolicyCommandInput,
+  type GetSupplyChainManagedPolicyCommandOutput,
+  GetSupplyChainManagedPolicyCommand,
+} from "./commands/GetSupplyChainManagedPolicyCommand";
+import {
+  type GetSupplyChainPolicyCommandInput,
+  type GetSupplyChainPolicyCommandOutput,
+  GetSupplyChainPolicyCommand,
+} from "./commands/GetSupplyChainPolicyCommand";
+import {
+  type GetSupplyChainPolicyExceptionCommandInput,
+  type GetSupplyChainPolicyExceptionCommandOutput,
+  GetSupplyChainPolicyExceptionCommand,
+} from "./commands/GetSupplyChainPolicyExceptionCommand";
+import {
+  type GetVulnerabilityCommandInput,
+  type GetVulnerabilityCommandOutput,
+  GetVulnerabilityCommand,
+} from "./commands/GetVulnerabilityCommand";
 import {
   type ListAssociatedCollectorsCommandInput,
   type ListAssociatedCollectorsCommandOutput,
@@ -139,6 +189,11 @@ import {
   ListCollectorsCommand,
 } from "./commands/ListCollectorsCommand";
 import {
+  type ListDecisionEvidenceCommandInput,
+  type ListDecisionEvidenceCommandOutput,
+  ListDecisionEvidenceCommand,
+} from "./commands/ListDecisionEvidenceCommand";
+import {
   type ListEnvironmentsCommandInput,
   type ListEnvironmentsCommandOutput,
   ListEnvironmentsCommand,
@@ -149,6 +204,26 @@ import {
   ListIntegrationsCommand,
 } from "./commands/ListIntegrationsCommand";
 import {
+  type ListPackageDecisionsCommandInput,
+  type ListPackageDecisionsCommandOutput,
+  ListPackageDecisionsCommand,
+} from "./commands/ListPackageDecisionsCommand";
+import {
+  type ListSupplyChainPoliciesCommandInput,
+  type ListSupplyChainPoliciesCommandOutput,
+  ListSupplyChainPoliciesCommand,
+} from "./commands/ListSupplyChainPoliciesCommand";
+import {
+  type ListSupplyChainPolicyExceptionsCommandInput,
+  type ListSupplyChainPolicyExceptionsCommandOutput,
+  ListSupplyChainPolicyExceptionsCommand,
+} from "./commands/ListSupplyChainPolicyExceptionsCommand";
+import {
+  type ListTagsForResourceCommandInput,
+  type ListTagsForResourceCommandOutput,
+  ListTagsForResourceCommand,
+} from "./commands/ListTagsForResourceCommand";
+import {
   type PutResourcePolicyCommandInput,
   type PutResourcePolicyCommandOutput,
   PutResourcePolicyCommand,
@@ -158,6 +233,16 @@ import {
   type StartIntegrationAuthorizationCommandOutput,
   StartIntegrationAuthorizationCommand,
 } from "./commands/StartIntegrationAuthorizationCommand";
+import {
+  type TagResourceCommandInput,
+  type TagResourceCommandOutput,
+  TagResourceCommand,
+} from "./commands/TagResourceCommand";
+import {
+  type UntagResourceCommandInput,
+  type UntagResourceCommandOutput,
+  UntagResourceCommand,
+} from "./commands/UntagResourceCommand";
 import {
   type UpdateCollectorCommandInput,
   type UpdateCollectorCommandOutput,
@@ -173,6 +258,16 @@ import {
   type UpdateIntegrationCommandOutput,
   UpdateIntegrationCommand,
 } from "./commands/UpdateIntegrationCommand";
+import {
+  type UpdateSupplyChainPolicyCommandInput,
+  type UpdateSupplyChainPolicyCommandOutput,
+  UpdateSupplyChainPolicyCommand,
+} from "./commands/UpdateSupplyChainPolicyCommand";
+import {
+  type UpdateSupplyChainPolicyExceptionCommandInput,
+  type UpdateSupplyChainPolicyExceptionCommandOutput,
+  UpdateSupplyChainPolicyExceptionCommand,
+} from "./commands/UpdateSupplyChainPolicyExceptionCommand";
 import { ContinuumClient } from "./ContinuumClient";
 import type { ContinuumServiceException } from "./models/ContinuumServiceException";
 import { paginateListAssociatedCollectors } from "./pagination/ListAssociatedCollectorsPaginator";
@@ -181,8 +276,12 @@ import { paginateListCodeFindings } from "./pagination/ListCodeFindingsPaginator
 import { paginateListCodeIssueArtifacts } from "./pagination/ListCodeIssueArtifactsPaginator";
 import { paginateListCodeIssues } from "./pagination/ListCodeIssuesPaginator";
 import { paginateListCodeScans } from "./pagination/ListCodeScansPaginator";
+import { paginateListDecisionEvidence } from "./pagination/ListDecisionEvidencePaginator";
 import { paginateListEnvironments } from "./pagination/ListEnvironmentsPaginator";
 import { paginateListIntegrations } from "./pagination/ListIntegrationsPaginator";
+import { paginateListPackageDecisions } from "./pagination/ListPackageDecisionsPaginator";
+import { paginateListSupplyChainPolicies } from "./pagination/ListSupplyChainPoliciesPaginator";
+import { paginateListSupplyChainPolicyExceptions } from "./pagination/ListSupplyChainPolicyExceptionsPaginator";
 import { waitUntilCodeScanSucceeded } from "./waiters/waitForCodeScanSucceeded";
 
 const commands = {
@@ -192,9 +291,14 @@ const commands = {
   CreateCollectorCommand,
   CreateEnvironmentCommand,
   CreateIntegrationCommand,
+  CreatePackageDecisionCommand,
+  CreateSupplyChainPolicyCommand,
+  CreateSupplyChainPolicyExceptionCommand,
   DeleteCollectorCommand,
   DeleteEnvironmentCommand,
   DeleteIntegrationCommand,
+  DeleteSupplyChainPolicyCommand,
+  DeleteSupplyChainPolicyExceptionCommand,
   DisassociateCollectorCommand,
   GetCodeFindingCommand,
   GetCodeIssueCommand,
@@ -204,7 +308,12 @@ const commands = {
   GetCollectorDataAccessAuthorizationCommand,
   GetEnvironmentCommand,
   GetIntegrationCommand,
+  GetPackageDecisionCommand,
   GetResourcePolicyCommand,
+  GetSupplyChainManagedPolicyCommand,
+  GetSupplyChainPolicyCommand,
+  GetSupplyChainPolicyExceptionCommand,
+  GetVulnerabilityCommand,
   ListAssociatedCollectorsCommand,
   ListAssociatedEnvironmentsCommand,
   ListCodeFindingsCommand,
@@ -212,13 +321,22 @@ const commands = {
   ListCodeIssuesCommand,
   ListCodeScansCommand,
   ListCollectorsCommand,
+  ListDecisionEvidenceCommand,
   ListEnvironmentsCommand,
   ListIntegrationsCommand,
+  ListPackageDecisionsCommand,
+  ListSupplyChainPoliciesCommand,
+  ListSupplyChainPolicyExceptionsCommand,
+  ListTagsForResourceCommand,
   PutResourcePolicyCommand,
   StartIntegrationAuthorizationCommand,
+  TagResourceCommand,
+  UntagResourceCommand,
   UpdateCollectorCommand,
   UpdateEnvironmentCommand,
   UpdateIntegrationCommand,
+  UpdateSupplyChainPolicyCommand,
+  UpdateSupplyChainPolicyExceptionCommand,
 };
 const paginators = {
   paginateListAssociatedCollectors,
@@ -227,8 +345,12 @@ const paginators = {
   paginateListCodeIssueArtifacts,
   paginateListCodeIssues,
   paginateListCodeScans,
+  paginateListDecisionEvidence,
   paginateListEnvironments,
   paginateListIntegrations,
+  paginateListPackageDecisions,
+  paginateListSupplyChainPolicies,
+  paginateListSupplyChainPolicyExceptions,
 };
 const waiters = {
   waitUntilCodeScanSucceeded,
@@ -346,6 +468,57 @@ export interface Continuum {
   ): void;
 
   /**
+   * @see {@link CreatePackageDecisionCommand}
+   */
+  createPackageDecision(
+    args: CreatePackageDecisionCommandInput,
+    options?: ContinuumRequestOptions
+  ): Promise<CreatePackageDecisionCommandOutput>;
+  createPackageDecision(
+    args: CreatePackageDecisionCommandInput,
+    cb: (err: any, data?: CreatePackageDecisionCommandOutput) => void
+  ): void;
+  createPackageDecision(
+    args: CreatePackageDecisionCommandInput,
+    options: ContinuumRequestOptions,
+    cb: (err: any, data?: CreatePackageDecisionCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateSupplyChainPolicyCommand}
+   */
+  createSupplyChainPolicy(
+    args: CreateSupplyChainPolicyCommandInput,
+    options?: ContinuumRequestOptions
+  ): Promise<CreateSupplyChainPolicyCommandOutput>;
+  createSupplyChainPolicy(
+    args: CreateSupplyChainPolicyCommandInput,
+    cb: (err: any, data?: CreateSupplyChainPolicyCommandOutput) => void
+  ): void;
+  createSupplyChainPolicy(
+    args: CreateSupplyChainPolicyCommandInput,
+    options: ContinuumRequestOptions,
+    cb: (err: any, data?: CreateSupplyChainPolicyCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateSupplyChainPolicyExceptionCommand}
+   */
+  createSupplyChainPolicyException(
+    args: CreateSupplyChainPolicyExceptionCommandInput,
+    options?: ContinuumRequestOptions
+  ): Promise<CreateSupplyChainPolicyExceptionCommandOutput>;
+  createSupplyChainPolicyException(
+    args: CreateSupplyChainPolicyExceptionCommandInput,
+    cb: (err: any, data?: CreateSupplyChainPolicyExceptionCommandOutput) => void
+  ): void;
+  createSupplyChainPolicyException(
+    args: CreateSupplyChainPolicyExceptionCommandInput,
+    options: ContinuumRequestOptions,
+    cb: (err: any, data?: CreateSupplyChainPolicyExceptionCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DeleteCollectorCommand}
    */
   deleteCollector(
@@ -394,6 +567,40 @@ export interface Continuum {
     args: DeleteIntegrationCommandInput,
     options: ContinuumRequestOptions,
     cb: (err: any, data?: DeleteIntegrationCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteSupplyChainPolicyCommand}
+   */
+  deleteSupplyChainPolicy(
+    args: DeleteSupplyChainPolicyCommandInput,
+    options?: ContinuumRequestOptions
+  ): Promise<DeleteSupplyChainPolicyCommandOutput>;
+  deleteSupplyChainPolicy(
+    args: DeleteSupplyChainPolicyCommandInput,
+    cb: (err: any, data?: DeleteSupplyChainPolicyCommandOutput) => void
+  ): void;
+  deleteSupplyChainPolicy(
+    args: DeleteSupplyChainPolicyCommandInput,
+    options: ContinuumRequestOptions,
+    cb: (err: any, data?: DeleteSupplyChainPolicyCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteSupplyChainPolicyExceptionCommand}
+   */
+  deleteSupplyChainPolicyException(
+    args: DeleteSupplyChainPolicyExceptionCommandInput,
+    options?: ContinuumRequestOptions
+  ): Promise<DeleteSupplyChainPolicyExceptionCommandOutput>;
+  deleteSupplyChainPolicyException(
+    args: DeleteSupplyChainPolicyExceptionCommandInput,
+    cb: (err: any, data?: DeleteSupplyChainPolicyExceptionCommandOutput) => void
+  ): void;
+  deleteSupplyChainPolicyException(
+    args: DeleteSupplyChainPolicyExceptionCommandInput,
+    options: ContinuumRequestOptions,
+    cb: (err: any, data?: DeleteSupplyChainPolicyExceptionCommandOutput) => void
   ): void;
 
   /**
@@ -550,6 +757,23 @@ export interface Continuum {
   ): void;
 
   /**
+   * @see {@link GetPackageDecisionCommand}
+   */
+  getPackageDecision(
+    args: GetPackageDecisionCommandInput,
+    options?: ContinuumRequestOptions
+  ): Promise<GetPackageDecisionCommandOutput>;
+  getPackageDecision(
+    args: GetPackageDecisionCommandInput,
+    cb: (err: any, data?: GetPackageDecisionCommandOutput) => void
+  ): void;
+  getPackageDecision(
+    args: GetPackageDecisionCommandInput,
+    options: ContinuumRequestOptions,
+    cb: (err: any, data?: GetPackageDecisionCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link GetResourcePolicyCommand}
    */
   getResourcePolicy(
@@ -564,6 +788,74 @@ export interface Continuum {
     args: GetResourcePolicyCommandInput,
     options: ContinuumRequestOptions,
     cb: (err: any, data?: GetResourcePolicyCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetSupplyChainManagedPolicyCommand}
+   */
+  getSupplyChainManagedPolicy(
+    args: GetSupplyChainManagedPolicyCommandInput,
+    options?: ContinuumRequestOptions
+  ): Promise<GetSupplyChainManagedPolicyCommandOutput>;
+  getSupplyChainManagedPolicy(
+    args: GetSupplyChainManagedPolicyCommandInput,
+    cb: (err: any, data?: GetSupplyChainManagedPolicyCommandOutput) => void
+  ): void;
+  getSupplyChainManagedPolicy(
+    args: GetSupplyChainManagedPolicyCommandInput,
+    options: ContinuumRequestOptions,
+    cb: (err: any, data?: GetSupplyChainManagedPolicyCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetSupplyChainPolicyCommand}
+   */
+  getSupplyChainPolicy(
+    args: GetSupplyChainPolicyCommandInput,
+    options?: ContinuumRequestOptions
+  ): Promise<GetSupplyChainPolicyCommandOutput>;
+  getSupplyChainPolicy(
+    args: GetSupplyChainPolicyCommandInput,
+    cb: (err: any, data?: GetSupplyChainPolicyCommandOutput) => void
+  ): void;
+  getSupplyChainPolicy(
+    args: GetSupplyChainPolicyCommandInput,
+    options: ContinuumRequestOptions,
+    cb: (err: any, data?: GetSupplyChainPolicyCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetSupplyChainPolicyExceptionCommand}
+   */
+  getSupplyChainPolicyException(
+    args: GetSupplyChainPolicyExceptionCommandInput,
+    options?: ContinuumRequestOptions
+  ): Promise<GetSupplyChainPolicyExceptionCommandOutput>;
+  getSupplyChainPolicyException(
+    args: GetSupplyChainPolicyExceptionCommandInput,
+    cb: (err: any, data?: GetSupplyChainPolicyExceptionCommandOutput) => void
+  ): void;
+  getSupplyChainPolicyException(
+    args: GetSupplyChainPolicyExceptionCommandInput,
+    options: ContinuumRequestOptions,
+    cb: (err: any, data?: GetSupplyChainPolicyExceptionCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetVulnerabilityCommand}
+   */
+  getVulnerability(
+    args: GetVulnerabilityCommandInput,
+    options?: ContinuumRequestOptions
+  ): Promise<GetVulnerabilityCommandOutput>;
+  getVulnerability(
+    args: GetVulnerabilityCommandInput,
+    cb: (err: any, data?: GetVulnerabilityCommandOutput) => void
+  ): void;
+  getVulnerability(
+    args: GetVulnerabilityCommandInput,
+    options: ContinuumRequestOptions,
+    cb: (err: any, data?: GetVulnerabilityCommandOutput) => void
   ): void;
 
   /**
@@ -687,6 +979,23 @@ export interface Continuum {
   ): void;
 
   /**
+   * @see {@link ListDecisionEvidenceCommand}
+   */
+  listDecisionEvidence(
+    args: ListDecisionEvidenceCommandInput,
+    options?: ContinuumRequestOptions
+  ): Promise<ListDecisionEvidenceCommandOutput>;
+  listDecisionEvidence(
+    args: ListDecisionEvidenceCommandInput,
+    cb: (err: any, data?: ListDecisionEvidenceCommandOutput) => void
+  ): void;
+  listDecisionEvidence(
+    args: ListDecisionEvidenceCommandInput,
+    options: ContinuumRequestOptions,
+    cb: (err: any, data?: ListDecisionEvidenceCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListEnvironmentsCommand}
    */
   listEnvironments(): Promise<ListEnvironmentsCommandOutput>;
@@ -723,6 +1032,77 @@ export interface Continuum {
   ): void;
 
   /**
+   * @see {@link ListPackageDecisionsCommand}
+   */
+  listPackageDecisions(): Promise<ListPackageDecisionsCommandOutput>;
+  listPackageDecisions(
+    args: ListPackageDecisionsCommandInput,
+    options?: ContinuumRequestOptions
+  ): Promise<ListPackageDecisionsCommandOutput>;
+  listPackageDecisions(
+    args: ListPackageDecisionsCommandInput,
+    cb: (err: any, data?: ListPackageDecisionsCommandOutput) => void
+  ): void;
+  listPackageDecisions(
+    args: ListPackageDecisionsCommandInput,
+    options: ContinuumRequestOptions,
+    cb: (err: any, data?: ListPackageDecisionsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListSupplyChainPoliciesCommand}
+   */
+  listSupplyChainPolicies(): Promise<ListSupplyChainPoliciesCommandOutput>;
+  listSupplyChainPolicies(
+    args: ListSupplyChainPoliciesCommandInput,
+    options?: ContinuumRequestOptions
+  ): Promise<ListSupplyChainPoliciesCommandOutput>;
+  listSupplyChainPolicies(
+    args: ListSupplyChainPoliciesCommandInput,
+    cb: (err: any, data?: ListSupplyChainPoliciesCommandOutput) => void
+  ): void;
+  listSupplyChainPolicies(
+    args: ListSupplyChainPoliciesCommandInput,
+    options: ContinuumRequestOptions,
+    cb: (err: any, data?: ListSupplyChainPoliciesCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListSupplyChainPolicyExceptionsCommand}
+   */
+  listSupplyChainPolicyExceptions(): Promise<ListSupplyChainPolicyExceptionsCommandOutput>;
+  listSupplyChainPolicyExceptions(
+    args: ListSupplyChainPolicyExceptionsCommandInput,
+    options?: ContinuumRequestOptions
+  ): Promise<ListSupplyChainPolicyExceptionsCommandOutput>;
+  listSupplyChainPolicyExceptions(
+    args: ListSupplyChainPolicyExceptionsCommandInput,
+    cb: (err: any, data?: ListSupplyChainPolicyExceptionsCommandOutput) => void
+  ): void;
+  listSupplyChainPolicyExceptions(
+    args: ListSupplyChainPolicyExceptionsCommandInput,
+    options: ContinuumRequestOptions,
+    cb: (err: any, data?: ListSupplyChainPolicyExceptionsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListTagsForResourceCommand}
+   */
+  listTagsForResource(
+    args: ListTagsForResourceCommandInput,
+    options?: ContinuumRequestOptions
+  ): Promise<ListTagsForResourceCommandOutput>;
+  listTagsForResource(
+    args: ListTagsForResourceCommandInput,
+    cb: (err: any, data?: ListTagsForResourceCommandOutput) => void
+  ): void;
+  listTagsForResource(
+    args: ListTagsForResourceCommandInput,
+    options: ContinuumRequestOptions,
+    cb: (err: any, data?: ListTagsForResourceCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link PutResourcePolicyCommand}
    */
   putResourcePolicy(
@@ -754,6 +1134,40 @@ export interface Continuum {
     args: StartIntegrationAuthorizationCommandInput,
     options: ContinuumRequestOptions,
     cb: (err: any, data?: StartIntegrationAuthorizationCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link TagResourceCommand}
+   */
+  tagResource(
+    args: TagResourceCommandInput,
+    options?: ContinuumRequestOptions
+  ): Promise<TagResourceCommandOutput>;
+  tagResource(
+    args: TagResourceCommandInput,
+    cb: (err: any, data?: TagResourceCommandOutput) => void
+  ): void;
+  tagResource(
+    args: TagResourceCommandInput,
+    options: ContinuumRequestOptions,
+    cb: (err: any, data?: TagResourceCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UntagResourceCommand}
+   */
+  untagResource(
+    args: UntagResourceCommandInput,
+    options?: ContinuumRequestOptions
+  ): Promise<UntagResourceCommandOutput>;
+  untagResource(
+    args: UntagResourceCommandInput,
+    cb: (err: any, data?: UntagResourceCommandOutput) => void
+  ): void;
+  untagResource(
+    args: UntagResourceCommandInput,
+    options: ContinuumRequestOptions,
+    cb: (err: any, data?: UntagResourceCommandOutput) => void
   ): void;
 
   /**
@@ -805,6 +1219,40 @@ export interface Continuum {
     args: UpdateIntegrationCommandInput,
     options: ContinuumRequestOptions,
     cb: (err: any, data?: UpdateIntegrationCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UpdateSupplyChainPolicyCommand}
+   */
+  updateSupplyChainPolicy(
+    args: UpdateSupplyChainPolicyCommandInput,
+    options?: ContinuumRequestOptions
+  ): Promise<UpdateSupplyChainPolicyCommandOutput>;
+  updateSupplyChainPolicy(
+    args: UpdateSupplyChainPolicyCommandInput,
+    cb: (err: any, data?: UpdateSupplyChainPolicyCommandOutput) => void
+  ): void;
+  updateSupplyChainPolicy(
+    args: UpdateSupplyChainPolicyCommandInput,
+    options: ContinuumRequestOptions,
+    cb: (err: any, data?: UpdateSupplyChainPolicyCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UpdateSupplyChainPolicyExceptionCommand}
+   */
+  updateSupplyChainPolicyException(
+    args: UpdateSupplyChainPolicyExceptionCommandInput,
+    options?: ContinuumRequestOptions
+  ): Promise<UpdateSupplyChainPolicyExceptionCommandOutput>;
+  updateSupplyChainPolicyException(
+    args: UpdateSupplyChainPolicyExceptionCommandInput,
+    cb: (err: any, data?: UpdateSupplyChainPolicyExceptionCommandOutput) => void
+  ): void;
+  updateSupplyChainPolicyException(
+    args: UpdateSupplyChainPolicyExceptionCommandInput,
+    options: ContinuumRequestOptions,
+    cb: (err: any, data?: UpdateSupplyChainPolicyExceptionCommandOutput) => void
   ): void;
 
   /**
@@ -874,6 +1322,17 @@ export interface Continuum {
   ): Paginator<ListCodeScansCommandOutput>;
 
   /**
+   * @see {@link ListDecisionEvidenceCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListDecisionEvidenceCommandOutput}.
+   */
+  paginateListDecisionEvidence(
+    args: ListDecisionEvidenceCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListDecisionEvidenceCommandOutput>;
+
+  /**
    * @see {@link ListEnvironmentsCommand}
    * @param args - command input.
    * @param paginationConfig - optional pagination config.
@@ -896,6 +1355,39 @@ export interface Continuum {
   ): Paginator<ListIntegrationsCommandOutput>;
 
   /**
+   * @see {@link ListPackageDecisionsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListPackageDecisionsCommandOutput}.
+   */
+  paginateListPackageDecisions(
+    args?: ListPackageDecisionsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListPackageDecisionsCommandOutput>;
+
+  /**
+   * @see {@link ListSupplyChainPoliciesCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListSupplyChainPoliciesCommandOutput}.
+   */
+  paginateListSupplyChainPolicies(
+    args?: ListSupplyChainPoliciesCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListSupplyChainPoliciesCommandOutput>;
+
+  /**
+   * @see {@link ListSupplyChainPolicyExceptionsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListSupplyChainPolicyExceptionsCommandOutput}.
+   */
+  paginateListSupplyChainPolicyExceptions(
+    args?: ListSupplyChainPolicyExceptionsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListSupplyChainPolicyExceptionsCommandOutput>;
+
+  /**
    * @see {@link GetCodeScanCommand}
    * @param args - command input.
    * @param waiterConfig - `maxWaitTime` in seconds or waiter config object.
@@ -907,8 +1399,7 @@ export interface Continuum {
 }
 
 /**
- * AWS Continuum finds, validates, prioritizes, and remediates code vulnerabilities
- * across the source repositories and AWS resources in your environments.
+ * AWS Continuum finds, validates, prioritizes, and remediates code vulnerabilities across the source repositories and AWS resources in your environments.
  * @public
  */
 export class Continuum extends ContinuumClient implements Continuum {}

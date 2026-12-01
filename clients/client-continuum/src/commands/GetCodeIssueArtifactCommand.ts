@@ -76,17 +76,47 @@ export interface GetCodeIssueArtifactCommandOutput extends GetCodeIssueArtifactO
  * //           proofCode: [ // ValidationProofMaterials // required
  * //             { // ValidationProofMaterial
  * //               content: "STRING_VALUE", // required
+ * //               path: "STRING_VALUE",
  * //             },
  * //           ],
+ * //           command: "STRING_VALUE",
+ * //           workingDirectory: "STRING_VALUE",
  * //         },
  * //         output: { // ValidationProofOutput
  * //           consoleOutput: "STRING_VALUE", // required
  * //         },
  * //         observedEffect: "DATA_LEAKED" || "ERROR_REVEALED" || "BEHAVIOR_CHANGED" || "NO_EFFECT",
+ * //         setting: { // ValidationProofSetting
+ * //           testBoundary: "STRING_VALUE", // required
+ * //           conditions: [ // ValidationProofSettingItems // required
+ * //             "STRING_VALUE",
+ * //           ],
+ * //           substitutions: [ // required
+ * //             "STRING_VALUE",
+ * //           ],
+ * //         },
+ * //         resultMaterials: [ // ValidationProofResultMaterials
+ * //           { // ValidationProofResultMaterial
+ * //             path: "STRING_VALUE", // required
+ * //             change: "CREATED" || "MODIFIED" || "DELETED" || "UNCHANGED", // required
+ * //             before: "STRING_VALUE",
+ * //             after: "STRING_VALUE",
+ * //           },
+ * //         ],
  * //       },
  * //       sourceAnalysis: { // ValidationSourceAnalysis
  * //         summary: "STRING_VALUE", // required
  * //         inferredEffect: "DATA_LEAKED" || "ERROR_REVEALED" || "BEHAVIOR_CHANGED" || "NO_EFFECT",
+ * //         diagram: "STRING_VALUE",
+ * //         references: [ // ValidationSourceReferences
+ * //           { // ValidationSourceReference
+ * //             nodeId: "STRING_VALUE", // required
+ * //             path: "STRING_VALUE", // required
+ * //             startLine: Number("int"), // required
+ * //             endLine: Number("int"),
+ * //             excerpt: "STRING_VALUE", // required
+ * //           },
+ * //         ],
  * //       },
  * //       perFindingResults: [ // PerFindingResults
  * //         { // PerFindingResult
@@ -228,8 +258,20 @@ export interface GetCodeIssueArtifactCommandOutput extends GetCodeIssueArtifactO
  * //             pullRequestNumber: Number("long"),
  * //             headSha: "STRING_VALUE",
  * //           },
+ * //           gitlab: { // GitLabTarget
+ * //             projectPath: "STRING_VALUE", // required
+ * //             mergeRequestNumber: Number("long"),
+ * //             mergeRequestUri: "STRING_VALUE",
+ * //             headSha: "STRING_VALUE",
+ * //           },
  * //         },
  * //         updatedAt: new Date("TIMESTAMP"), // required
+ * //         changeRequest: { // DeliveredChangeRequest
+ * //           state: "OPEN" || "MERGED" || "CLOSED", // required
+ * //           mergedAt: new Date("TIMESTAMP"),
+ * //           closedAt: new Date("TIMESTAMP"),
+ * //           checkedAt: new Date("TIMESTAMP"), // required
+ * //         },
  * //       },
  * //     },
  * //     raw: "STRING_VALUE",
@@ -250,18 +292,19 @@ export interface GetCodeIssueArtifactCommandOutput extends GetCodeIssueArtifactO
  * @see {@link ContinuumClientResolvedConfig | config} for ContinuumClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
+ *  <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
  *
  * @throws {@link InternalServerException} (server fault)
- *  The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
+ *  <p>An unexpected error occurred on the server. Try the request again.</p>
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
+ *  <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
  *
  * @throws {@link ThrottlingException} (client fault)
- *  The request was denied due to request throttling.
+ *  <p>The request was denied due to request throttling.</p>
  *
  * @throws {@link ValidationException} (client fault)
+ *  <p>The request isn't valid. Check the request parameters and try again.</p>
  *
  * @throws {@link ContinuumServiceException}
  * <p>Base exception class for all service exceptions from Continuum service.</p>

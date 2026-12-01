@@ -38,7 +38,7 @@ export const getRuntimeConfig = (config: ContinuumClientConfig) => {
       defaultNamespace: "com.amazonaws.continuum",
       errorTypeRegistries,
       version: "2022-07-26",
-      serviceTarget: "ContinuumControlPlane",
+      serviceTarget: "Continuum",
     },
     serviceId: config?.serviceId ?? "Continuum",
     sha256: config?.sha256 ?? Sha256,
