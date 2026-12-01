@@ -27,6 +27,7 @@ import type {
   RetrievalInstructionStatus,
   SearchableStatus,
   SupplementalDataStorageLocationType,
+  UserContextModeForRetrieval,
   VpcConfigurationStatus,
   VpcProtocol,
   VpcResolutionMode,
@@ -1167,6 +1168,59 @@ export interface StorageConfiguration {
 }
 
 /**
+ * <p>An identity source that you want a knowledge base to trust for identity-enhanced sessions. Specify exactly one of <code>identityStoreArn</code> or <code>identityProviderArn</code>.</p>
+ * @public
+ */
+export type TrustedIdentitySource =
+  | TrustedIdentitySource.IdentityProviderArnMember
+  | TrustedIdentitySource.IdentityStoreArnMember
+  | TrustedIdentitySource.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace TrustedIdentitySource {
+  /**
+   * <p>The Amazon Resource Name (ARN) of an AWS IAM Identity Center identity store. The knowledge base trusts sessions whose user comes from this identity store.</p>
+   * @public
+   */
+  export interface IdentityStoreArnMember {
+    identityStoreArn: string;
+    identityProviderArn?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of an AWS Identity and Access Management (IAM) Security Assertion Markup Language (SAML) or OpenID Connect (OIDC) identity provider. The knowledge base trusts sessions that are federated through this identity provider.</p>
+   * @public
+   */
+  export interface IdentityProviderArnMember {
+    identityStoreArn?: never;
+    identityProviderArn: string;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    identityStoreArn?: never;
+    identityProviderArn?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    identityStoreArn: (value: string) => T;
+    identityProviderArn: (value: string) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
  * @public
  */
 export interface CreateKnowledgeBaseRequest {
@@ -1205,6 +1259,18 @@ export interface CreateKnowledgeBaseRequest {
    * @public
    */
   storageConfiguration?: StorageConfiguration | undefined;
+
+  /**
+   * <p>Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base uses <code>API_INPUT_ONLY</code>.</p>
+   * @public
+   */
+  userContextModeForRetrieval?: UserContextModeForRetrieval | undefined;
+
+  /**
+   * <p>Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider.</p> <p>By default, the knowledge base trusts sessions from an identity store or identity provider in your account. Use this list to also trust identity sources in other accounts. The list applies only when <code>userContextModeForRetrieval</code> isn't <code>API_INPUT_ONLY</code>.</p>
+   * @public
+   */
+  trustedIdentitySources?: TrustedIdentitySource[] | undefined;
 
   /**
    * <p>Specify the key-value pairs for the tags that you want to attach to your knowledge base in this object.</p>
@@ -1313,6 +1379,18 @@ export interface KnowledgeBase {
    * @public
    */
   metadataConfigurations?: MetadataConfiguration[] | undefined;
+
+  /**
+   * <p>The end-user identity that your knowledge base uses to filter retrieval results by document access controls.</p>
+   * @public
+   */
+  userContextModeForRetrieval?: UserContextModeForRetrieval | undefined;
+
+  /**
+   * <p>The identity sources that your knowledge base trusts for identity-enhanced sessions, in addition to identity sources in your account.</p>
+   * @public
+   */
+  trustedIdentitySources?: TrustedIdentitySource[] | undefined;
 }
 
 /**
@@ -1645,6 +1723,18 @@ export interface UpdateKnowledgeBaseRequest {
    * @public
    */
   metadataConfigurations?: MetadataConfiguration[] | undefined;
+
+  /**
+   * <p>Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base keeps its current value.</p>
+   * @public
+   */
+  userContextModeForRetrieval?: UserContextModeForRetrieval | undefined;
+
+  /**
+   * <p>Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider.</p> <p>The list that you specify replaces the existing list. To remove all identity sources, specify an empty list. If you don't specify a list, the knowledge base keeps its current identity sources.</p>
+   * @public
+   */
+  trustedIdentitySources?: TrustedIdentitySource[] | undefined;
 }
 
 /**
