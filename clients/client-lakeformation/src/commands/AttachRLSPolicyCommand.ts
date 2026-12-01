@@ -37,7 +37,7 @@ export interface AttachRLSPolicyCommandOutput extends AttachRLSPolicyResponse, _
  *   Resource: { // Resource
  *     AnyResource: { // AnyResource
  *       CatalogId: "STRING_VALUE",
- *       ResourceType: "TABLE", // required
+ *       ResourceType: "TABLE" || "ALL", // required
  *     },
  *     Catalog: { // CatalogResource
  *       Id: "STRING_VALUE",

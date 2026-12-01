@@ -3,7 +3,36 @@
  * @public
  * @enum
  */
+export const Permission = {
+  ALL: "ALL",
+  ALTER: "ALTER",
+  ASSOCIATE: "ASSOCIATE",
+  CREATE_CATALOG: "CREATE_CATALOG",
+  CREATE_DATABASE: "CREATE_DATABASE",
+  CREATE_LF_TAG: "CREATE_LF_TAG",
+  CREATE_LF_TAG_EXPRESSION: "CREATE_LF_TAG_EXPRESSION",
+  CREATE_TABLE: "CREATE_TABLE",
+  DATA_LOCATION_ACCESS: "DATA_LOCATION_ACCESS",
+  DELETE: "DELETE",
+  DESCRIBE: "DESCRIBE",
+  DROP: "DROP",
+  EXECUTE: "EXECUTE",
+  GRANT_WITH_LF_TAG_EXPRESSION: "GRANT_WITH_LF_TAG_EXPRESSION",
+  INSERT: "INSERT",
+  SELECT: "SELECT",
+  SUPER_USER: "SUPER_USER",
+} as const;
+/**
+ * @public
+ */
+export type Permission = (typeof Permission)[keyof typeof Permission];
+
+/**
+ * @public
+ * @enum
+ */
 export const AnyResourceSupportedTypes = {
+  ALL: "ALL",
   TABLE: "TABLE",
 } as const;
 /**
@@ -28,6 +57,38 @@ export type ResourceType = (typeof ResourceType)[keyof typeof ResourceType];
  * @public
  * @enum
  */
+export const ContextAttributeProviderType = {
+  IAM: "IAM",
+  IDP: "IDP",
+} as const;
+/**
+ * @public
+ */
+export type ContextAttributeProviderType =
+  (typeof ContextAttributeProviderType)[keyof typeof ContextAttributeProviderType];
+
+/**
+ * @public
+ * @enum
+ */
+export const FederationSourceErrorCode = {
+  AccessDeniedException: "AccessDeniedException",
+  EntityNotFoundException: "EntityNotFoundException",
+  InternalServiceException: "InternalServiceException",
+  InvalidInputException: "InvalidInputException",
+  InvalidResponseException: "InvalidResponseException",
+  OperationNotSupportedException: "OperationNotSupportedException",
+  ThrottlingException: "ThrottlingException",
+} as const;
+/**
+ * @public
+ */
+export type FederationSourceErrorCode = (typeof FederationSourceErrorCode)[keyof typeof FederationSourceErrorCode];
+
+/**
+ * @public
+ * @enum
+ */
 export const ApplicationStatus = {
   DISABLED: "DISABLED",
   ENABLED: "ENABLED",
@@ -36,34 +97,6 @@ export const ApplicationStatus = {
  * @public
  */
 export type ApplicationStatus = (typeof ApplicationStatus)[keyof typeof ApplicationStatus];
-
-/**
- * @public
- * @enum
- */
-export const Permission = {
-  ALL: "ALL",
-  ALTER: "ALTER",
-  ASSOCIATE: "ASSOCIATE",
-  CREATE_CATALOG: "CREATE_CATALOG",
-  CREATE_DATABASE: "CREATE_DATABASE",
-  CREATE_LF_TAG: "CREATE_LF_TAG",
-  CREATE_LF_TAG_EXPRESSION: "CREATE_LF_TAG_EXPRESSION",
-  CREATE_TABLE: "CREATE_TABLE",
-  DATA_LOCATION_ACCESS: "DATA_LOCATION_ACCESS",
-  DELETE: "DELETE",
-  DESCRIBE: "DESCRIBE",
-  DROP: "DROP",
-  EXECUTE: "EXECUTE",
-  GRANT_WITH_LF_TAG_EXPRESSION: "GRANT_WITH_LF_TAG_EXPRESSION",
-  INSERT: "INSERT",
-  SELECT: "SELECT",
-  SUPER_USER: "SUPER_USER",
-} as const;
-/**
- * @public
- */
-export type Permission = (typeof Permission)[keyof typeof Permission];
 
 /**
  * @public

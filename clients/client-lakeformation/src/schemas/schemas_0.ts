@@ -1,15 +1,23 @@
-const _A = "Authorization";
-const _AA = "ApplicationArn";
+const _A = "Actions";
+const _AA = "AuthorizedActions";
 const _AAC = "AdditionalAuditContext";
-const _AC = "AuditContext";
+const _AAR = "AnalyzeAccessRequest";
+const _AARn = "AnalyzeAccessResponse";
+const _AAn = "AnalyzeAccess";
+const _AAp = "ApplicationArn";
+const _AC = "AccessContribution";
+const _ACL = "AccessContributionList";
 const _ACd = "AdditionalContext";
 const _ACt = "AttachmentColumns";
-const _AD = "AdditionalDetails";
+const _ACu = "AuditContext";
+const _ACut = "AuthorizedColumns";
+const _AD = "AccessDecision";
 const _ADE = "AccessDeniedException";
 const _ADL = "AccessibleDataLocations";
 const _ADRWSAML = "AssumeDecoratedRoleWithSAML";
 const _ADRWSAMLR = "AssumeDecoratedRoleWithSAMLRequest";
 const _ADRWSAMLRs = "AssumeDecoratedRoleWithSAMLResponse";
+const _ADd = "AdditionalDetails";
 const _AEDF = "AllowExternalDataFiltering";
 const _AEE = "AlreadyExistsException";
 const _AETM = "AverageExecutionTimeMillis";
@@ -28,6 +36,7 @@ const _ARW = "AllRowsWildcard";
 const _AS = "ApplicationStatus";
 const _ASTVL = "AuthorizedSessionTagValueList";
 const _AT = "AuthorizedTargets";
+const _Au = "Authorization";
 const _BGP = "BatchGrantPermissions";
 const _BGPR = "BatchGrantPermissionsRequest";
 const _BGPRa = "BatchGrantPermissionsResponse";
@@ -39,11 +48,17 @@ const _BRP = "BatchRevokePermissions";
 const _BRPR = "BatchRevokePermissionsRequest";
 const _BRPRa = "BatchRevokePermissionsResponse";
 const _C = "Condition";
+const _CA = "ContextAttributes";
+const _CAL = "ContextAttributesList";
+const _CAo = "ContextAttribute";
 const _CDCF = "CreateDataCellsFilter";
 const _CDCFR = "CreateDataCellsFilterRequest";
 const _CDCFRr = "CreateDataCellsFilterResponse";
 const _CDDP = "CreateDatabaseDefaultPermissions";
 const _CE = "ConflictException";
+const _CF = "CellFilter";
+const _CFe = "CellFilters";
+const _CG = "ContributingGrants";
 const _CI = "CatalogId";
 const _CIl = "ClusterId";
 const _CL = "ColumnList";
@@ -62,12 +77,14 @@ const _CLFTR = "CreateLFTagRequest";
 const _CLFTRr = "CreateLFTagResponse";
 const _CLFTr = "CreateLFTag";
 const _CME = "ConcurrentModificationException";
-const _CN = "ColumnNames";
+const _CN = "ColumnName";
+const _CNo = "ColumnNames";
 const _CO = "ComparisonOperator";
 const _CR = "CatalogResource";
-const _CRLSP = "CreateRLSPolicy";
+const _CRLSP = "ContributingRLSPolicies";
 const _CRLSPR = "CreateRLSPolicyRequest";
 const _CRLSPRr = "CreateRLSPolicyResponse";
+const _CRLSPr = "CreateRLSPolicy";
 const _CS = "CredentialsScope";
 const _CT = "CancelTransaction";
 const _CTDP = "CreateTableDefaultPermissions";
@@ -166,7 +183,11 @@ const _F = "Failures";
 const _FC = "FilterCondition";
 const _FCL = "FilterConditionList";
 const _FE = "FilterExpression";
+const _FSE = "FederationSourceException";
+const _FSEC = "FederationSourceErrorCode";
+const _FSRE = "FederationSourceRetryableException";
 const _Fi = "Field";
+const _G = "Groups";
 const _GDCF = "GetDataCellsFilter";
 const _GDCFR = "GetDataCellsFilterRequest";
 const _GDCFRe = "GetDataCellsFilterResponse";
@@ -230,8 +251,12 @@ const _I = "Id";
 const _IA = "InstanceArn";
 const _IIE = "InvalidInputException";
 const _IR = "IncludeRelated";
+const _IS = "IssuingSource";
 const _ISE = "InternalServiceException";
+const _ISL = "IdpScopeList";
+const _ISd = "IdpSettings";
 const _Id = "Identity";
+const _K = "Key";
 const _LDCF = "ListDataCellsFilter";
 const _LDCFR = "ListDataCellsFilterRequest";
 const _LDCFRi = "ListDataCellsFilterResponse";
@@ -304,6 +329,7 @@ const _PRP = "PrincipalResourcePermissions";
 const _PRPL = "PrincipalResourcePermissionsList";
 const _PS = "PlanningStatistics";
 const _PSa = "PageSize";
+const _PT = "ProviderType";
 const _PTM = "PlanningTimeMillis";
 const _PTME = "PermissionTypeMismatchException";
 const _PTOL = "PartitionedTableObjectsList";
@@ -330,11 +356,14 @@ const _RC = "RedshiftConnect";
 const _RD = "RemoveDefault";
 const _RE = "RequestEntry";
 const _RF = "RowFilter";
+const _RFE = "RowFilterExpression";
 const _RI = "ResourceInfo";
 const _RIL = "ResourceInfoList";
 const _RLFTFR = "RemoveLFTagsFromResource";
 const _RLFTFRR = "RemoveLFTagsFromResourceRequest";
 const _RLFTFRRe = "RemoveLFTagsFromResourceResponse";
+const _RLSC = "RLSContribution";
+const _RLSCL = "RLSContributionList";
 const _RLSP = "RLSPolicy";
 const _RLSPA = "RLSPolicyAttachments";
 const _RLSPAL = "RLSPolicyAttachmentList";
@@ -360,6 +389,7 @@ const _RT = "ResourceType";
 const _Re = "Result";
 const _Red = "Redshift";
 const _S = "Size";
+const _SAD = "SelectActionDetails";
 const _SAK = "SecretAccessKey";
 const _SALFT = "ShowAssignedLFTags";
 const _SAMLA = "SAMLAssertion";
@@ -395,6 +425,7 @@ const _STR = "StartTransactionRequest";
 const _STRt = "StartTransactionResponse";
 const _STt = "StartTransaction";
 const _SVL = "StringValueList";
+const _Sc = "Scope";
 const _St = "Status";
 const _Sta = "State";
 const _T = "Type";
@@ -440,6 +471,7 @@ const _UDFA = "UserDefinedFunctionArns";
 const _UDFAs = "UserDefinedFunctionArn";
 const _UDFR = "UserDefinedFunctionResource";
 const _UDFW = "UserDefinedFunctionWildcard";
+const _UIAMRG = "UseIAMRoleGrants";
 const _ULFICC = "UpdateLakeFormationIdentityCenterConfiguration";
 const _ULFICCR = "UpdateLakeFormationIdentityCenterConfigurationRequest";
 const _ULFICCRp = "UpdateLakeFormationIdentityCenterConfigurationResponse";
@@ -462,12 +494,13 @@ const _UTORp = "UpdateTableObjectsResponse";
 const _UTSO = "UpdateTableStorageOptimizer";
 const _UTSOR = "UpdateTableStorageOptimizerRequest";
 const _UTSORp = "UpdateTableStorageOptimizerResponse";
-const _V = "Values";
+const _V = "Value";
 const _VI = "VersionId";
 const _VO = "VirtualObject";
 const _VOL = "VirtualObjectList";
 const _VS = "VerificationStatus";
 const _VSP = "VendedS3Path";
+const _Va = "Values";
 const _W = "Warnings";
 const _WF = "WithFederation";
 const _WO = "WriteOperations";
@@ -513,6 +546,8 @@ import {
   ConflictException,
   EntityNotFoundException,
   ExpiredException,
+  FederationSourceException,
+  FederationSourceRetryableException,
   GlueEncryptionException,
   InternalServiceException,
   InvalidInputException,
@@ -570,6 +605,18 @@ export var ExpiredException$: StaticErrorSchema = [-3, n0, _EE,
   [0]
 ];
 n0_registry.registerError(ExpiredException$, ExpiredException);
+export var FederationSourceException$: StaticErrorSchema = [-3, n0, _FSE,
+  { [_e]: _c },
+  [_FSEC, _M],
+  [0, 0]
+];
+n0_registry.registerError(FederationSourceException$, FederationSourceException);
+export var FederationSourceRetryableException$: StaticErrorSchema = [-3, n0, _FSRE,
+  { [_e]: _c },
+  [_M],
+  [0]
+];
+n0_registry.registerError(FederationSourceRetryableException$, FederationSourceRetryableException);
 export var GlueEncryptionException$: StaticErrorSchema = [-3, n0, _GEE,
   { [_e]: _c },
   [_M],
@@ -660,6 +707,16 @@ export const errorTypeRegistries = [
 var ResultStream: StaticSimpleSchema = [0, n0, _RS, { [_st]: 1 }, 42];
 var SyntheticGetWorkUnitResultsRequestWorkUnitTokenString: StaticSimpleSchema = [0, n0, _SGWURRWUTS, 8, 0];
 var SyntheticStartQueryPlanningRequestQueryString: StaticSimpleSchema = [0, n0, _SSQPRQS, 8, 0];
+export var AccessContribution$: StaticStructureSchema = [3, n0, _AC,
+  0,
+  [_P, _R, _A, _IS, _C],
+  [() => DataLakePrincipal$, () => Resource$, 64 | 0, 0, () => Condition$]
+];
+export var AccessDecision$: StaticStructureSchema = [3, n0, _AD,
+  0,
+  [_P, _AA, _SAD, _CG, _CRLSP],
+  [() => DataLakePrincipal$, 64 | 0, () => SelectActionDetails$, () => AccessContributionList, () => RLSContributionList]
+];
 export var AddLFTagsToResourceRequest$: StaticStructureSchema = [3, n0, _ALFTTRR,
   0,
   [_R, _LFT, _CI],
@@ -679,6 +736,16 @@ export var AllRowsWildcard$: StaticStructureSchema = [3, n0, _ARW,
   0,
   [],
   []
+];
+export var AnalyzeAccessRequest$: StaticStructureSchema = [3, n0, _AAR,
+  0,
+  [_P, _R, _G, _CA],
+  [() => DataLakePrincipal$, () => Resource$, 64 | 0, () => ContextAttributesList], 2
+];
+export var AnalyzeAccessResponse$: StaticStructureSchema = [3, n0, _AARn,
+  0,
+  [_AD],
+  [() => AccessDecision$]
 ];
 export var AnyResource$: StaticStructureSchema = [3, n0, _AR,
   0,
@@ -705,7 +772,7 @@ export var AttachRLSPolicyResponse$: StaticStructureSchema = [3, n0, _ARLSPRt,
   [],
   []
 ];
-export var AuditContext$: StaticStructureSchema = [3, n0, _AC,
+export var AuditContext$: StaticStructureSchema = [3, n0, _ACu,
   0,
   [_AAC],
   [0]
@@ -755,6 +822,11 @@ export var CatalogResource$: StaticStructureSchema = [3, n0, _CR,
   [_I],
   [0]
 ];
+export var CellFilter$: StaticStructureSchema = [3, n0, _CF,
+  0,
+  [_CN, _RFE],
+  [0, 0]
+];
 export var Column$: StaticStructureSchema = [3, n0, _Co,
   0,
   [_N, _T],
@@ -785,6 +857,11 @@ export var Condition$: StaticStructureSchema = [3, n0, _C,
   [_Ex],
   [0]
 ];
+export var ContextAttribute$: StaticStructureSchema = [3, n0, _CAo,
+  0,
+  [_K, _V, _PT],
+  [0, 0, 0]
+];
 export var CreateDataCellsFilterRequest$: StaticStructureSchema = [3, n0, _CDCFR,
   0,
   [_TD],
@@ -802,7 +879,7 @@ export var CreateLakeFormationIdentityCenterConfigurationRequest$: StaticStructu
 ];
 export var CreateLakeFormationIdentityCenterConfigurationResponse$: StaticStructureSchema = [3, n0, _CLFICCRr,
   0,
-  [_AA],
+  [_AAp],
   [0]
 ];
 export var CreateLakeFormationOptInRequest$: StaticStructureSchema = [3, n0, _CLFOIR,
@@ -852,7 +929,7 @@ export var DatabaseResource$: StaticStructureSchema = [3, n0, _DR,
 ];
 export var DataCellsFilter$: StaticStructureSchema = [3, n0, _DCF,
   0,
-  [_TCI, _DN, _TN, _N, _RF, _CN, _CW, _VI],
+  [_TCI, _DN, _TN, _N, _RF, _CNo, _CW, _VI],
   [0, 0, 0, 0, () => RowFilter$, 64 | 0, () => ColumnWildcard$, 0], 4
 ];
 export var DataCellsFilterResource$: StaticStructureSchema = [3, n0, _DCFR,
@@ -867,8 +944,8 @@ export var DataLakePrincipal$: StaticStructureSchema = [3, n0, _DLP,
 ];
 export var DataLakeSettings$: StaticStructureSchema = [3, n0, _DLS,
   0,
-  [_DLA, _ROA, _CDDP, _CTDP, _Pa, _TRO, _AEDF, _AFTEDA, _EDFAL, _ASTVL],
-  [() => DataLakePrincipalList, () => DataLakePrincipalList, () => PrincipalPermissionsList, () => PrincipalPermissionsList, 128 | 0, 64 | 0, 2, 2, () => DataLakePrincipalList, 64 | 0]
+  [_DLA, _ROA, _CDDP, _CTDP, _Pa, _TRO, _AEDF, _AFTEDA, _EDFAL, _ASTVL, _ISd],
+  [() => DataLakePrincipalList, () => DataLakePrincipalList, () => PrincipalPermissionsList, () => PrincipalPermissionsList, 128 | 0, 64 | 0, 2, 2, () => DataLakePrincipalList, 64 | 0, () => IdpSettings$]
 ];
 export var DataLocationResource$: StaticStructureSchema = [3, n0, _DLR,
   0,
@@ -967,7 +1044,7 @@ export var DescribeLakeFormationIdentityCenterConfigurationRequest$: StaticStruc
 ];
 export var DescribeLakeFormationIdentityCenterConfigurationResponse$: StaticStructureSchema = [3, n0, _DLFICCResc,
   0,
-  [_CI, _IA, _AA, _EF, _SR, _SI, _RSe],
+  [_CI, _IA, _AAp, _EF, _SR, _SI, _RSe],
   [0, 0, 0, () => ExternalFilteringConfiguration$, () => DataLakePrincipalList, () => ServiceIntegrationList, 0]
 ];
 export var DescribeResourceRequest$: StaticStructureSchema = [3, n0, _DRRes,
@@ -1157,7 +1234,7 @@ export var GetTableObjectsResponse$: StaticStructureSchema = [3, n0, _GTORe,
 ];
 export var GetTemporaryDataLocationCredentialsRequest$: StaticStructureSchema = [3, n0, _GTDLCR,
   0,
-  [_DS, _AC, _DL, _CS],
+  [_DS, _ACu, _DL, _CS],
   [1, () => AuditContext$, 64 | 0, 0]
 ];
 export var GetTemporaryDataLocationCredentialsResponse$: StaticStructureSchema = [3, n0, _GTDLCRe,
@@ -1167,7 +1244,7 @@ export var GetTemporaryDataLocationCredentialsResponse$: StaticStructureSchema =
 ];
 export var GetTemporaryGlueFunctionCredentialsRequest$: StaticStructureSchema = [3, n0, _GTGFCR,
   0,
-  [_UDFAs, _AC],
+  [_UDFAs, _ACu],
   [0, () => AuditContext$], 1
 ];
 export var GetTemporaryGlueFunctionCredentialsResponse$: StaticStructureSchema = [3, n0, _GTGFCRe,
@@ -1177,7 +1254,7 @@ export var GetTemporaryGlueFunctionCredentialsResponse$: StaticStructureSchema =
 ];
 export var GetTemporaryGluePartitionCredentialsRequest$: StaticStructureSchema = [3, n0, _GTGPCR,
   0,
-  [_TA, _Par, _Pe, _DS, _AC, _SPT],
+  [_TA, _Par, _Pe, _DS, _ACu, _SPT],
   [0, () => PartitionValueList$, 64 | 0, 1, () => AuditContext$, 64 | 0], 2
 ];
 export var GetTemporaryGluePartitionCredentialsResponse$: StaticStructureSchema = [3, n0, _GTGPCRe,
@@ -1187,7 +1264,7 @@ export var GetTemporaryGluePartitionCredentialsResponse$: StaticStructureSchema 
 ];
 export var GetTemporaryGlueTableCredentialsRequest$: StaticStructureSchema = [3, n0, _GTGTCR,
   0,
-  [_TA, _Pe, _DS, _AC, _SPT, _SP, _QSC],
+  [_TA, _Pe, _DS, _ACu, _SPT, _SP, _QSC],
   [0, 64 | 0, 1, () => AuditContext$, 64 | 0, 0, () => QuerySessionContext$], 1
 ];
 export var GetTemporaryGlueTableCredentialsResponse$: StaticStructureSchema = [3, n0, _GTGTCRe,
@@ -1224,6 +1301,11 @@ export var GrantPermissionsResponse$: StaticStructureSchema = [3, n0, _GPRr,
   0,
   [],
   []
+];
+export var IdpSettings$: StaticStructureSchema = [3, n0, _ISd,
+  0,
+  [_Sc, _UIAMRG],
+  [() => IdpScopeList, 2]
 ];
 export var LakeFormationOptInsInfo$: StaticStructureSchema = [3, n0, _LFOII,
   0,
@@ -1372,7 +1454,7 @@ export var PartitionObjects$: StaticStructureSchema = [3, n0, _PO,
 ];
 export var PartitionValueList$: StaticStructureSchema = [3, n0, _PVL,
   0,
-  [_V],
+  [_Va],
   [64 | 0], 1
 ];
 export var PlanningStatistics$: StaticStructureSchema = [3, n0, _PS,
@@ -1387,7 +1469,7 @@ export var PrincipalPermissions$: StaticStructureSchema = [3, n0, _PPr,
 ];
 export var PrincipalResourcePermissions$: StaticStructureSchema = [3, n0, _PRP,
   0,
-  [_P, _R, _C, _Pe, _PWGO, _AD, _LU, _LUB],
+  [_P, _R, _C, _Pe, _PWGO, _ADd, _LU, _LUB],
   [() => DataLakePrincipal$, () => Resource$, () => Condition$, 64 | 0, 64 | 0, () => DetailsMap$, 4, 0]
 ];
 export var PutDataLakeSettingsRequest$: StaticStructureSchema = [3, n0, _PDLSR,
@@ -1412,7 +1494,7 @@ export var QuerySessionContext$: StaticStructureSchema = [3, n0, _QSC,
 ];
 export var RedshiftConnect$: StaticStructureSchema = [3, n0, _RC,
   0,
-  [_A],
+  [_Au],
   [0], 1
 ];
 export var RegisterResourceRequest$: StaticStructureSchema = [3, n0, _RRR,
@@ -1455,6 +1537,11 @@ export var RevokePermissionsResponse$: StaticStructureSchema = [3, n0, _RPRe,
   [],
   []
 ];
+export var RLSContribution$: StaticStructureSchema = [3, n0, _RLSC,
+  0,
+  [_P, _R, _PN, _IS, _C],
+  [() => DataLakePrincipal$, () => Resource$, 0, 0, () => Condition$]
+];
 export var RLSPolicy$: StaticStructureSchema = [3, n0, _RLSP,
   0,
   [_CI, _N, _ACt, _FE, _St, _SRt],
@@ -1494,6 +1581,11 @@ export var SearchTablesByLFTagsResponse$: StaticStructureSchema = [3, n0, _STBLF
   0,
   [_NT, _TL],
   [0, () => TableLFTagsList]
+];
+export var SelectActionDetails$: StaticStructureSchema = [3, n0, _SAD,
+  0,
+  [_ACut, _RF, _CFe],
+  [64 | 0, () => RowFilter$, () => CellFilters]
 ];
 export var StartQueryPlanningRequest$: StaticStructureSchema = [3, n0, _SQPR,
   0,
@@ -1537,7 +1629,7 @@ export var TableWildcard$: StaticStructureSchema = [3, n0, _TW,
 ];
 export var TableWithColumnsResource$: StaticStructureSchema = [3, n0, _TWCR,
   0,
-  [_DN, _N, _CI, _CN, _CW],
+  [_DN, _N, _CI, _CNo, _CW],
   [0, 0, 0, 64 | 0, () => ColumnWildcard$], 2
 ];
 export var TaggedDatabase$: StaticStructureSchema = [3, n0, _TDa,
@@ -1665,12 +1757,19 @@ export var WriteOperation$: StaticStructureSchema = [3, n0, _WOr,
   [_AO, _DO],
   [() => AddObjectInput$, () => DeleteObjectInput$]
 ];
+var AccessContributionList: StaticListSchema = [1, n0, _ACL,
+  0, () => AccessContribution$
+];
+var AnalyzeAccessGroupList = 64 | 0;
 var AuthorizedSessionTagValueList = 64 | 0;
 var BatchPermissionsFailureList: StaticListSchema = [1, n0, _BPFL,
   0, () => BatchPermissionsFailureEntry$
 ];
 var BatchPermissionsRequestEntryList: StaticListSchema = [1, n0, _BPREL,
   0, () => BatchPermissionsRequestEntry$
+];
+var CellFilters: StaticListSchema = [1, n0, _CFe,
+  0, () => CellFilter$
 ];
 var ColumnLFTagsList: StaticListSchema = [1, n0, _CLFTL,
   0, () => ColumnLFTag$
@@ -1679,6 +1778,9 @@ var ColumnList: StaticListSchema = [1, n0, _CL,
   0, () => Column$
 ];
 var ColumnNames = 64 | 0;
+var ContextAttributesList: StaticListSchema = [1, n0, _CAL,
+  0, () => ContextAttribute$
+];
 var DatabaseLFTagsList: StaticListSchema = [1, n0, _DLFTL,
   0, () => TaggedDatabase$
 ];
@@ -1693,6 +1795,9 @@ var Expression: StaticListSchema = [1, n0, _Ex,
 ];
 var FilterConditionList: StaticListSchema = [1, n0, _FCL,
   0, () => FilterCondition$
+];
+var IdpScopeList: StaticListSchema = [1, n0, _ISL,
+  0, () => DataLakePrincipal$
 ];
 var LakeFormationOptInsInfoList: StaticListSchema = [1, n0, _LFOIIL,
   0, () => LakeFormationOptInsInfo$
@@ -1727,6 +1832,9 @@ var ResourceInfoList: StaticListSchema = [1, n0, _RIL,
   0, () => ResourceInfo$
 ];
 var ResourceShareList = 64 | 0;
+var RLSContributionList: StaticListSchema = [1, n0, _RLSCL,
+  0, () => RLSContribution$
+];
 var RLSPolicyAttachmentList: StaticListSchema = [1, n0, _RLSPAL,
   0, () => RLSPolicyAttachment$
 ];
@@ -1782,6 +1890,9 @@ export var ServiceIntegrationUnion$: StaticUnionSchema = [4, n0, _SIU,
 export var AddLFTagsToResource$: StaticOperationSchema = [9, n0, _ALFTTR,
   { [_h]: ["POST", "/AddLFTagsToResource", 200] }, () => AddLFTagsToResourceRequest$, () => AddLFTagsToResourceResponse$
 ];
+export var AnalyzeAccess$: StaticOperationSchema = [9, n0, _AAn,
+  { [_h]: ["POST", "/AnalyzeAccess", 200] }, () => AnalyzeAccessRequest$, () => AnalyzeAccessResponse$
+];
 export var AssumeDecoratedRoleWithSAML$: StaticOperationSchema = [9, n0, _ADRWSAML,
   { [_h]: ["POST", "/AssumeDecoratedRoleWithSAML", 200] }, () => AssumeDecoratedRoleWithSAMLRequest$, () => AssumeDecoratedRoleWithSAMLResponse$
 ];
@@ -1815,7 +1926,7 @@ export var CreateLFTag$: StaticOperationSchema = [9, n0, _CLFTr,
 export var CreateLFTagExpression$: StaticOperationSchema = [9, n0, _CLFTE,
   { [_h]: ["POST", "/CreateLFTagExpression", 200] }, () => CreateLFTagExpressionRequest$, () => CreateLFTagExpressionResponse$
 ];
-export var CreateRLSPolicy$: StaticOperationSchema = [9, n0, _CRLSP,
+export var CreateRLSPolicy$: StaticOperationSchema = [9, n0, _CRLSPr,
   { [_h]: ["POST", "/CreateRLSPolicy", 200] }, () => CreateRLSPolicyRequest$, () => CreateRLSPolicyResponse$
 ];
 export var DeleteDataCellsFilter$: StaticOperationSchema = [9, n0, _DDCF,

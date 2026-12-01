@@ -59,6 +59,7 @@ import type {
   AddLFTagsToResourceCommandInput,
   AddLFTagsToResourceCommandOutput,
 } from "./commands/AddLFTagsToResourceCommand";
+import type { AnalyzeAccessCommandInput, AnalyzeAccessCommandOutput } from "./commands/AnalyzeAccessCommand";
 import type {
   AssumeDecoratedRoleWithSAMLCommandInput,
   AssumeDecoratedRoleWithSAMLCommandOutput,
@@ -286,6 +287,7 @@ export { __Client };
  */
 export type ServiceInputTypes =
   | AddLFTagsToResourceCommandInput
+  | AnalyzeAccessCommandInput
   | AssumeDecoratedRoleWithSAMLCommandInput
   | AttachRLSPolicyCommandInput
   | BatchGrantPermissionsCommandInput
@@ -362,6 +364,7 @@ export type ServiceInputTypes =
  */
 export type ServiceOutputTypes =
   | AddLFTagsToResourceCommandOutput
+  | AnalyzeAccessCommandOutput
   | AssumeDecoratedRoleWithSAMLCommandOutput
   | AttachRLSPolicyCommandOutput
   | BatchGrantPermissionsCommandOutput

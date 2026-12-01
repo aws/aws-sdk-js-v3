@@ -13,6 +13,11 @@ import {
   AddLFTagsToResourceCommand,
 } from "./commands/AddLFTagsToResourceCommand";
 import {
+  type AnalyzeAccessCommandInput,
+  type AnalyzeAccessCommandOutput,
+  AnalyzeAccessCommand,
+} from "./commands/AnalyzeAccessCommand";
+import {
   type AssumeDecoratedRoleWithSAMLCommandInput,
   type AssumeDecoratedRoleWithSAMLCommandOutput,
   AssumeDecoratedRoleWithSAMLCommand,
@@ -377,6 +382,7 @@ import { paginateSearchTablesByLFTags } from "./pagination/SearchTablesByLFTagsP
 
 const commands = {
   AddLFTagsToResourceCommand,
+  AnalyzeAccessCommand,
   AssumeDecoratedRoleWithSAMLCommand,
   AttachRLSPolicyCommand,
   BatchGrantPermissionsCommand,
@@ -489,6 +495,23 @@ export interface LakeFormation {
     args: AddLFTagsToResourceCommandInput,
     options: LakeFormationRequestOptions,
     cb: (err: any, data?: AddLFTagsToResourceCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link AnalyzeAccessCommand}
+   */
+  analyzeAccess(
+    args: AnalyzeAccessCommandInput,
+    options?: LakeFormationRequestOptions
+  ): Promise<AnalyzeAccessCommandOutput>;
+  analyzeAccess(
+    args: AnalyzeAccessCommandInput,
+    cb: (err: any, data?: AnalyzeAccessCommandOutput) => void
+  ): void;
+  analyzeAccess(
+    args: AnalyzeAccessCommandInput,
+    options: LakeFormationRequestOptions,
+    cb: (err: any, data?: AnalyzeAccessCommandOutput) => void
   ): void;
 
   /**

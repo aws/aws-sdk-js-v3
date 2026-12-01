@@ -82,6 +82,12 @@ export interface PutDataLakeSettingsCommandOutput extends PutDataLakeSettingsRes
  *     AuthorizedSessionTagValueList: [ // AuthorizedSessionTagValueList
  *       "STRING_VALUE",
  *     ],
+ *     IdpSettings: { // IdpSettings
+ *       Scope: [ // IdpScopeList
+ *         "<DataLakePrincipal>",
+ *       ],
+ *       UseIAMRoleGrants: true || false,
+ *     },
  *   },
  * };
  * const command = new PutDataLakeSettingsCommand(input);

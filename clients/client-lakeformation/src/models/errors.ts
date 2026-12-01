@@ -1,6 +1,7 @@
 // smithy-typescript generated code
 import type { ExceptionOptionType as __ExceptionOptionType } from "@smithy/core/client";
 
+import type { FederationSourceErrorCode } from "./enums";
 import { LakeFormationServiceException as __BaseException } from "./LakeFormationServiceException";
 
 /**
@@ -188,6 +189,94 @@ export class AlreadyExistsException extends __BaseException {
       ...opts,
     });
     Object.setPrototypeOf(this, AlreadyExistsException.prototype);
+    this.Message = opts.Message;
+  }
+}
+
+/**
+ * <p>A generic exception encapsulating exceptions from the federation source that are not actionable by query engines.</p>
+ * @public
+ */
+export class FederationSourceException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.lakeformation#FederationSourceException";
+  readonly name = "FederationSourceException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * <p>The error code that the federation source returned, such as <code>AccessDeniedException</code> or <code>ThrottlingException</code>.</p>
+   * @public
+   */
+  FederationSourceErrorCode?: FederationSourceErrorCode | undefined;
+
+  /**
+   * <p>A message describing the problem.</p>
+   * @public
+   */
+  Message?: string | undefined;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<FederationSourceException, __BaseException>) {
+    super({
+      name: "FederationSourceException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, FederationSourceException.prototype);
+    this.FederationSourceErrorCode = opts.FederationSourceErrorCode;
+    this.Message = opts.Message;
+  }
+}
+
+/**
+ * <p>The federation source failed. This failure might be temporary. Retry the request.</p>
+ * @public
+ */
+export class FederationSourceRetryableException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.lakeformation#FederationSourceRetryableException";
+  readonly name = "FederationSourceRetryableException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * <p>The error message that the federation source returned, which describes why the request failed.</p>
+   * @public
+   */
+  Message?: string | undefined;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<FederationSourceRetryableException, __BaseException>) {
+    super({
+      name: "FederationSourceRetryableException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, FederationSourceRetryableException.prototype);
+    this.Message = opts.Message;
+  }
+}
+
+/**
+ * <p>An encryption operation failed.</p>
+ * @public
+ */
+export class GlueEncryptionException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.lakeformation#GlueEncryptionException";
+  readonly name = "GlueEncryptionException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * <p>A message describing the problem.</p>
+   * @public
+   */
+  Message?: string | undefined;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<GlueEncryptionException, __BaseException>) {
+    super({
+      name: "GlueEncryptionException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, GlueEncryptionException.prototype);
     this.Message = opts.Message;
   }
 }
@@ -407,33 +496,6 @@ export class ThrottledException extends __BaseException {
       ...opts,
     });
     Object.setPrototypeOf(this, ThrottledException.prototype);
-    this.Message = opts.Message;
-  }
-}
-
-/**
- * <p>An encryption operation failed.</p>
- * @public
- */
-export class GlueEncryptionException extends __BaseException {
-  public static readonly shapeId: string = "com.amazonaws.lakeformation#GlueEncryptionException";
-  readonly name = "GlueEncryptionException" as const;
-  readonly $fault = "client" as const;
-  /**
-   * <p>A message describing the problem.</p>
-   * @public
-   */
-  Message?: string | undefined;
-  /**
-   * @internal
-   */
-  constructor(opts: __ExceptionOptionType<GlueEncryptionException, __BaseException>) {
-    super({
-      name: "GlueEncryptionException",
-      $fault: "client",
-      ...opts,
-    });
-    Object.setPrototypeOf(this, GlueEncryptionException.prototype);
     this.Message = opts.Message;
   }
 }
