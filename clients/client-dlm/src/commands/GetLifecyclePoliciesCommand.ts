@@ -48,6 +48,7 @@ export interface GetLifecyclePoliciesCommandOutput extends GetLifecyclePoliciesR
  *     "STRING_VALUE",
  *   ],
  *   DefaultPolicyType: "VOLUME" || "INSTANCE" || "ALL",
+ *   PolicyClass: "MULTI_AVAILABILITY_ZONE_POLICY",
  * };
  * const command = new GetLifecyclePoliciesCommand(input);
  * const response = await client.send(command);
@@ -62,6 +63,7 @@ export interface GetLifecyclePoliciesCommandOutput extends GetLifecyclePoliciesR
  * //       },
  * //       PolicyType: "EBS_SNAPSHOT_MANAGEMENT" || "IMAGE_MANAGEMENT" || "EVENT_BASED_POLICY",
  * //       DefaultPolicy: true || false,
+ * //       PolicyClass: "MULTI_AVAILABILITY_ZONE_POLICY",
  * //     },
  * //   ],
  * // };

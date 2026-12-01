@@ -40,12 +40,17 @@ export interface CreateLifecyclePolicyCommandOutput extends CreateLifecyclePolic
  *             <li>
  *                <p>Default policy for EBS-backed AMIs</p>
  *             </li>
+ *             <li>
+ *                <p>MultiAvailabilityZone policy for EBS snapshots</p>
+ *             </li>
  *          </ul>
  *          <p>For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/policy-differences.html">
  * 			Default policies vs custom policies</a>.</p>
  *          <important>
  *             <p>If you create a default policy, you can specify the request parameters either in
  * 				the request body, or in the PolicyDetails request structure, but not both.</p>
+ *             <p>If you create a MultiAvailabilityZone policy, specify the request parameters in
+ * 				the request body. You can't use the PolicyDetails request structure.</p>
  *          </important>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
@@ -213,6 +218,17 @@ export interface CreateLifecyclePolicyCommandOutput extends CreateLifecyclePolic
  *         TargetRegion: "STRING_VALUE",
  *       },
  *     ],
+ *     CrossRegionCopyConfiguration: { // CrossRegionCopyConfiguration
+ *       CopyInterval: { // CopyInterval
+ *         Interval: Number("int"), // required
+ *         IntervalUnit: "HOURS" || "DAYS", // required
+ *       },
+ *       Destinations: [ // CrossRegionCopyDestinationList
+ *         {
+ *           TargetRegion: "STRING_VALUE",
+ *         },
+ *       ],
+ *     },
  *     ExtendDeletion: true || false,
  *     Exclusions: { // Exclusions
  *       ExcludeBootVolumes: true || false,
@@ -228,15 +244,23 @@ export interface CreateLifecyclePolicyCommandOutput extends CreateLifecyclePolic
  *     "<keys>": "STRING_VALUE",
  *   },
  *   DefaultPolicy: "VOLUME" || "INSTANCE",
+ *   PolicyClass: "MULTI_AVAILABILITY_ZONE_POLICY",
  *   CreateInterval: Number("int"),
  *   RetainInterval: Number("int"),
  *   CopyTags: true || false,
  *   ExtendDeletion: true || false,
  *   CrossRegionCopyTargets: [
- *     {
- *       TargetRegion: "STRING_VALUE",
- *     },
+ *     "<CrossRegionCopyTarget>",
  *   ],
+ *   CrossRegionCopyConfiguration: {
+ *     CopyInterval: {
+ *       Interval: Number("int"), // required
+ *       IntervalUnit: "HOURS" || "DAYS", // required
+ *     },
+ *     Destinations: [
+ *       "<CrossRegionCopyTarget>",
+ *     ],
+ *   },
  *   Exclusions: {
  *     ExcludeBootVolumes: true || false,
  *     ExcludeVolumeTypes: [

@@ -193,6 +193,17 @@ export interface UpdateLifecyclePolicyCommandOutput extends UpdateLifecyclePolic
  *         TargetRegion: "STRING_VALUE",
  *       },
  *     ],
+ *     CrossRegionCopyConfiguration: { // CrossRegionCopyConfiguration
+ *       CopyInterval: { // CopyInterval
+ *         Interval: Number("int"), // required
+ *         IntervalUnit: "HOURS" || "DAYS", // required
+ *       },
+ *       Destinations: [ // CrossRegionCopyDestinationList
+ *         {
+ *           TargetRegion: "STRING_VALUE",
+ *         },
+ *       ],
+ *     },
  *     ExtendDeletion: true || false,
  *     Exclusions: { // Exclusions
  *       ExcludeBootVolumes: true || false,
@@ -209,10 +220,17 @@ export interface UpdateLifecyclePolicyCommandOutput extends UpdateLifecyclePolic
  *   CopyTags: true || false,
  *   ExtendDeletion: true || false,
  *   CrossRegionCopyTargets: [
- *     {
- *       TargetRegion: "STRING_VALUE",
- *     },
+ *     "<CrossRegionCopyTarget>",
  *   ],
+ *   CrossRegionCopyConfiguration: {
+ *     CopyInterval: {
+ *       Interval: Number("int"), // required
+ *       IntervalUnit: "HOURS" || "DAYS", // required
+ *     },
+ *     Destinations: [
+ *       "<CrossRegionCopyTarget>",
+ *     ],
+ *   },
  *   Exclusions: {
  *     ExcludeBootVolumes: true || false,
  *     ExcludeVolumeTypes: [

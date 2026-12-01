@@ -19,6 +19,19 @@ export type RetentionIntervalUnitValues =
  * @public
  * @enum
  */
+export const CopyIntervalUnitValues = {
+  DAYS: "DAYS",
+  HOURS: "HOURS",
+} as const;
+/**
+ * @public
+ */
+export type CopyIntervalUnitValues = (typeof CopyIntervalUnitValues)[keyof typeof CopyIntervalUnitValues];
+
+/**
+ * @public
+ * @enum
+ */
 export const DefaultPolicyTypeValues = {
   INSTANCE: "INSTANCE",
   VOLUME: "VOLUME",
@@ -27,6 +40,18 @@ export const DefaultPolicyTypeValues = {
  * @public
  */
 export type DefaultPolicyTypeValues = (typeof DefaultPolicyTypeValues)[keyof typeof DefaultPolicyTypeValues];
+
+/**
+ * @public
+ * @enum
+ */
+export const PolicyClassValues = {
+  MULTI_AVAILABILITY_ZONE_POLICY: "MULTI_AVAILABILITY_ZONE_POLICY",
+} as const;
+/**
+ * @public
+ */
+export type PolicyClassValues = (typeof PolicyClassValues)[keyof typeof PolicyClassValues];
 
 /**
  * @public
