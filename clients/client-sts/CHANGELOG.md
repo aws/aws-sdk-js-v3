@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1183.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1182.0...v3.1183.0) (2026-12-01)
+
+
+### Features
+
+* **client-sts:** Adds support for agent and workload identity (preview). AWS services can attest workloads and obtain verified identities for them from AWS STS. These identities are carried into role sessions, can be used to request JWT-SVIDs and X.509-SVIDs, and can be referenced in IAM policy conditions. ([07c7e30](https://github.com/aws/aws-sdk-js-v3/commit/07c7e30de046a7470b0dc9ccaf4c491d531d6722))
+
+
+
+
+
 # [3.1182.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1181.0...v3.1182.0) (2026-12-01)
 
 **Note:** Version bump only for package @aws-sdk/client-sts

@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1183.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1182.0...v3.1183.0) (2026-12-01)
+
+
+### Features
+
+* **client-redshift-serverless:** Added support for Amazon Redshift Serverless with express configuration. Use GetExpressConfiguration and UpdateExpressConfiguration to manage its settings, and CreateRoleAssociation, DeleteRoleAssociation, and ListRoleAssociations to grant system-defined roles. ([aeb0488](https://github.com/aws/aws-sdk-js-v3/commit/aeb048823c3fb3360e768479d5ade61e8d3b076f))
+
+
+
+
+
 # [3.1182.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1181.0...v3.1182.0) (2026-12-01)
 
 **Note:** Version bump only for package @aws-sdk/client-redshift-serverless

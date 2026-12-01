@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1183.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1182.0...v3.1183.0) (2026-12-01)
+
+
+### Features
+
+* **client-cost-explorer:** Cost Explorer adds dimensions for, IAM center user, IAM principal and IAM Identity Center group, and an estimated contracted cost metric. ([37caeea](https://github.com/aws/aws-sdk-js-v3/commit/37caeea77de07847e111fb82b630bb11c810c043))
+
+
+
+
+
 # [3.1182.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1181.0...v3.1182.0) (2026-12-01)
 
 **Note:** Version bump only for package @aws-sdk/client-cost-explorer

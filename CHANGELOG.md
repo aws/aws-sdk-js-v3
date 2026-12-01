@@ -3,6 +3,30 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1183.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1182.0...v3.1183.0) (2026-12-01)
+
+
+### Features
+
+* **client-acm-pca:** AWS Private CA adds a service-affiliated usage mode for CAs that only issues certificates to an affiliated AWS service. Today, we support AWS IAM for agents and workloads (in preview), which includes APIs to replicate a CA to multiple Regions and list CA replicas. ([855aee1](https://github.com/aws/aws-sdk-js-v3/commit/855aee169e9165c23598f14b9a2a01d0558d1693))
+* **client-agent-registry-control:** Adds QuarantineRegisteredWorkload and UnquarantineRegisteredWorkload, registry record visibility, account-scoped auto-detection, auto-detection of Amazon Quick agents, AWS DevOps Agent agent spaces and Amazon EKS deployments with workload identity template ARN, and publisher associations on records. ([ec91ce8](https://github.com/aws/aws-sdk-js-v3/commit/ec91ce87e61b781a86039193da7f027f32f85a27))
+* **client-assurance:** Released on December 1, 2026, this SDK introduces AWS Assurance, a new continuous compliance and audit readiness service ([52e58ed](https://github.com/aws/aws-sdk-js-v3/commit/52e58edc562ffe72e98f737dc3299c8bff389fc7))
+* **client-athena:** Amazon Athena, powered by DuckDB, is now in preview. Applications can submit DuckDB queries to new or existing workgroups and get results in Apache Arrow format with the new GetQueryResultStream API. The AWS SDKs for Athena now use the REST-JSON format. ([eded4c9](https://github.com/aws/aws-sdk-js-v3/commit/eded4c986e70608df8759506c1d7c1976bc1f9d2))
+* **client-bedrock-agentcore-control:** Amazon Bedrock AgentCore adds IAM for agents support in Gateway and Runtime, third-party guardrail providers in Policy, and a quarantineStatus field in Runtime. ([4a1d4e8](https://github.com/aws/aws-sdk-js-v3/commit/4a1d4e87f4668b82dbfe5a761ba343222eec82ee))
+* **client-budgets:** AI Cost Governance - Account-level and user-based cost budgets ([8b69a02](https://github.com/aws/aws-sdk-js-v3/commit/8b69a02bd54a5cc174db390cecb093252fe1256c))
+* **client-context:** Initial release of AWS Context. AWS Context helps agents understand how your business works. It connects to your data where it lives, maps what it means, and gets smarter every time agents and experts use it. ([09d1e20](https://github.com/aws/aws-sdk-js-v3/commit/09d1e203c2f19f995d25385a0202fa98172172d9))
+* **client-continuum:** Adds Continuum for Software Supply Chain APIs to check open source packages against known malicious packages and your own policies, and to manage those policies and their exceptions. ([ffd0f5a](https://github.com/aws/aws-sdk-js-v3/commit/ffd0f5a9b80bfdffbdb9a7844e1a794105c4fa5e))
+* **client-cost-explorer:** Cost Explorer adds dimensions for, IAM center user, IAM principal and IAM Identity Center group, and an estimated contracted cost metric. ([37caeea](https://github.com/aws/aws-sdk-js-v3/commit/37caeea77de07847e111fb82b630bb11c810c043))
+* **client-eks:** Adds workload identity support for EKS Pod Identity associations. Use the new workloadIdentityConfig field to give each workload a SPIFFE ID in addition to its IAM role permissions. The SPIFFE ID is delivered in the workload's AWS credentials, or as an X.509 certificate or JWT. ([8b881bd](https://github.com/aws/aws-sdk-js-v3/commit/8b881bdb669c40fd2bc333221786183c3f2c9db2))
+* **client-iam:** Adds support for agent and workload identity (preview). New APIs let you create and manage workload identity providers, workload identity templates and their attestation policies, outbound signers, and tags, and turn on organization-level resources. ([dff721c](https://github.com/aws/aws-sdk-js-v3/commit/dff721c2455ad226349c5d81280ad9e5eb5dfa55))
+* **client-redshift-serverless:** Added support for Amazon Redshift Serverless with express configuration. Use GetExpressConfiguration and UpdateExpressConfiguration to manage its settings, and CreateRoleAssociation, DeleteRoleAssociation, and ListRoleAssociations to grant system-defined roles. ([aeb0488](https://github.com/aws/aws-sdk-js-v3/commit/aeb048823c3fb3360e768479d5ade61e8d3b076f))
+* **client-sts:** Adds support for agent and workload identity (preview). AWS services can attest workloads and obtain verified identities for them from AWS STS. These identities are carried into role sessions, can be used to request JWT-SVIDs and X.509-SVIDs, and can be referenced in IAM policy conditions. ([07c7e30](https://github.com/aws/aws-sdk-js-v3/commit/07c7e30de046a7470b0dc9ccaf4c491d531d6722))
+* **clients:** update client endpoints as of 2026-12-01 ([3d0b801](https://github.com/aws/aws-sdk-js-v3/commit/3d0b8017e384cfa4615b63ea5e39e7c760693d66))
+
+
+
+
+
 # [3.1182.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1181.0...v3.1182.0) (2026-12-01)
 
 
