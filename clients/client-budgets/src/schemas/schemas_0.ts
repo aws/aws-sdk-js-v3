@@ -25,10 +25,13 @@ const _BAAA = "BudgetedAndActualAmounts";
 const _BAAAL = "BudgetedAndActualAmountsList";
 const _BAP = "BudgetAdjustmentPeriod";
 const _BL = "BudgetLimit";
+const _BLD = "BudgetLimitDimensions";
+const _BLDu = "BudgetLimitDimension";
 const _BN = "BudgetName";
 const _BNFA = "BudgetNotificationsForAccount";
 const _BNFAL = "BudgetNotificationsForAccountList";
 const _BPH = "BudgetPerformanceHistory";
+const _BSAD = "BlockServiceActionDefinition";
 const _BT = "BudgetType";
 const _BVA = "BillingViewArn";
 const _BVHSE = "BillingViewHealthStatusException";
@@ -81,6 +84,12 @@ const _DBRes = "DescribeBudgetRequest";
 const _DBResc = "DescribeBudgetResponse";
 const _DBRescr = "DescribeBudgetsRequest";
 const _DBRescri = "DescribeBudgetsResponse";
+const _DBS = "DescribeBudgetSpend";
+const _DBSFP = "DescribeBudgetSpendForPrincipal";
+const _DBSFPR = "DescribeBudgetSpendForPrincipalRequest";
+const _DBSFPRe = "DescribeBudgetSpendForPrincipalResponse";
+const _DBSR = "DescribeBudgetSpendRequest";
+const _DBSRe = "DescribeBudgetSpendResponse";
 const _DBe = "DescribeBudget";
 const _DBes = "DescribeBudgets";
 const _DN = "DeleteNotification";
@@ -111,10 +120,19 @@ const _Ex = "Expressions";
 const _FE = "FilterExpression";
 const _FS = "ForecastedSpend";
 const _G = "Groups";
+const _GB = "GroupBy";
+const _GD = "GroupDefinitions";
+const _GDr = "GroupDefinition";
 const _HO = "HistoricalOptions";
 const _HS = "HealthStatus";
+const _I = "Id";
+const _IAC = "InAlarmCount";
 const _IAD = "IamActionDefinition";
 const _IC = "IncludeCredit";
+const _ICA = "IdentityCenterAttributes";
+const _ICAV = "IdentityCenterAttributeValue";
+const _ICAVL = "IdentityCenterAttributeValueList";
+const _ICAVd = "IdentityCenterAttributeValues";
 const _ID = "IncludeDiscount";
 const _IEE = "InternalErrorException";
 const _II = "InstanceIds";
@@ -128,12 +146,16 @@ const _ISn = "IncludeSupport";
 const _IT = "IncludeTax";
 const _IU = "IncludeUpfront";
 const _K = "Key";
+const _Ke = "Keys";
 const _LAAT = "LastAutoAdjustTime";
 const _LBAP = "LookBackAvailablePeriods";
+const _LR = "LimitsReached";
+const _LS = "LimitStatus";
 const _LTFR = "ListTagsForResource";
 const _LTFRR = "ListTagsForResourceRequest";
 const _LTFRRi = "ListTagsForResourceResponse";
 const _LUT = "LastUpdatedTime";
+const _LUTa = "LastUsageTime";
 const _M = "Message";
 const _MO = "MatchOptions";
 const _MR = "MaxResults";
@@ -156,11 +178,15 @@ const _O = "Or";
 const _OA = "OldAction";
 const _ON = "OldNotification";
 const _OS = "OldSubscriber";
+const _P = "Principal";
 const _PA = "ProductAttributes";
 const _PAV = "ProductAttributeValues";
 const _PAo = "PolicyArn";
 const _PBL = "PlannedBudgetLimits";
+const _PBSI = "PerBudgetSpendItem";
+const _PBSIL = "PerBudgetSpendItemList";
 const _PI = "PolicyId";
+const _PWS = "PrincipalsWithSpend";
 const _R = "Roles";
 const _RARN = "ResourceARN";
 const _RLE = "ResourceLockedException";
@@ -173,10 +199,22 @@ const _S = "Status";
 const _SA = "SubscriberAddress";
 const _SAD = "ScpActionDefinition";
 const _SADs = "SsmActionDefinition";
+const _SAp = "SpendAttributions";
+const _SBB = "SpendByBudget";
+const _SBG = "SpendByGroup";
 const _SFE = "ShowFilterExpression";
+const _SG = "SpendGroup";
+const _SGK = "SpendGroupKey";
+const _SGKp = "SpendGroupKeys";
+const _SGL = "SpendGroupList";
+const _SP = "SpendPrincipal";
+const _SPII = "SpendPrincipalInputId";
+const _SPT = "SpendPaginationToken";
 const _SQEE = "ServiceQuotaExceededException";
 const _SR = "StatusReason";
+const _SS = "SpendSummary";
 const _ST = "SubscriptionType";
+const _Se = "Service";
 const _Sp = "Spend";
 const _St = "Start";
 const _Su = "Subscribers";
@@ -188,11 +226,13 @@ const _TP = "TimePeriod";
 const _TR = "TagResource";
 const _TRR = "TagResourceRequest";
 const _TRRa = "TagResourceResponse";
+const _TS = "TotalSpend";
 const _TT = "ThresholdType";
 const _TU = "TimeUnit";
 const _TV = "TagValues";
 const _Ta = "Tags";
 const _Th = "Threshold";
+const _Ty = "Type";
 const _U = "Users";
 const _UA = "UseAmortized";
 const _UB = "UseBlended";
@@ -334,6 +374,10 @@ export const errorTypeRegistries = [
   _s_registry,
   n0_registry,
 ]
+var IdentityCenterAttributeValue: StaticSimpleSchema = [0, n0, _ICAV, 8, 0];
+var SpendGroupKey: StaticSimpleSchema = [0, n0, _SGK, 8, 0];
+var SpendPaginationToken: StaticSimpleSchema = [0, n0, _SPT, 8, 0];
+var SpendPrincipalInputId: StaticSimpleSchema = [0, n0, _SPII, 8, 0];
 var SubscriberAddress: StaticSimpleSchema = [0, n0, _SA, 8, 0];
 export var Action$: StaticStructureSchema = [3, n0, _A,
   0,
@@ -360,15 +404,25 @@ export var AutoAdjustData$: StaticStructureSchema = [3, n0, _AAD,
   [_AAT, _HO, _LAAT],
   [0, () => HistoricalOptions$, 4], 1
 ];
+export var BlockServiceActionDefinition$: StaticStructureSchema = [3, n0, _BSAD,
+  0,
+  [_Se],
+  [0], 1
+];
 export var Budget$: StaticStructureSchema = [3, n0, _B,
   0,
-  [_BN, _TU, _BT, _BL, _PBL, _CF, _CT, _TP, _CS, _LUT, _AAD, _FE, _Me, _BVA, _HS],
-  [0, 0, 0, () => Spend$, () => PlannedBudgetLimits, [2, n0, _CF, 0, 0, 64 | 0], () => CostTypes$, () => TimePeriod$, () => CalculatedSpend$, 4, () => AutoAdjustData$, () => Expression$, 64 | 0, 0, () => HealthStatus$], 3
+  [_BN, _TU, _BT, _BL, _BLD, _SAp, _PBL, _CF, _CT, _TP, _CS, _LUT, _AAD, _FE, _Me, _BVA, _HS, _SS],
+  [0, 0, 0, () => Spend$, () => BudgetLimitDimensions, 64 | 0, () => PlannedBudgetLimits, [2, n0, _CF, 0, 0, 64 | 0], () => CostTypes$, () => TimePeriod$, () => CalculatedSpend$, 4, () => AutoAdjustData$, () => Expression$, 64 | 0, 0, () => HealthStatus$, () => SpendSummary$], 3
 ];
 export var BudgetedAndActualAmounts$: StaticStructureSchema = [3, n0, _BAAA,
   0,
   [_BA, _AA, _TP],
   [() => Spend$, () => Spend$, () => TimePeriod$]
+];
+export var BudgetLimitDimension$: StaticStructureSchema = [3, n0, _BLDu,
+  0,
+  [_Ty, _K],
+  [0, 0], 2
 ];
 export var BudgetNotificationsForAccount$: StaticStructureSchema = [3, n0, _BNFA,
   0,
@@ -437,8 +491,8 @@ export var CreateSubscriberResponse$: StaticStructureSchema = [3, n0, _CSRr,
 ];
 export var Definition$: StaticStructureSchema = [3, n0, _D,
   0,
-  [_IAD, _SAD, _SADs],
-  [() => IamActionDefinition$, () => ScpActionDefinition$, () => SsmActionDefinition$]
+  [_IAD, _SAD, _SADs, _BSAD],
+  [() => IamActionDefinition$, () => ScpActionDefinition$, () => SsmActionDefinition$, () => BlockServiceActionDefinition$]
 ];
 export var DeleteBudgetActionRequest$: StaticStructureSchema = [3, n0, _DBAR,
   0,
@@ -502,8 +556,8 @@ export var DescribeBudgetActionResponse$: StaticStructureSchema = [3, n0, _DBARe
 ];
 export var DescribeBudgetActionsForAccountRequest$: StaticStructureSchema = [3, n0, _DBAFAR,
   0,
-  [_AIc, _MR, _NTe],
-  [0, 1, 0], 1
+  [_AIc, _MR, _NTe, _Me],
+  [0, 1, 0, 64 | 0], 1
 ];
 export var DescribeBudgetActionsForAccountResponse$: StaticStructureSchema = [3, n0, _DBAFARe,
   0,
@@ -522,8 +576,8 @@ export var DescribeBudgetActionsForBudgetResponse$: StaticStructureSchema = [3, 
 ];
 export var DescribeBudgetNotificationsForAccountRequest$: StaticStructureSchema = [3, n0, _DBNFAR,
   0,
-  [_AIc, _MR, _NTe],
-  [0, 1, 0], 1
+  [_AIc, _MR, _NTe, _Me],
+  [0, 1, 0, 64 | 0], 1
 ];
 export var DescribeBudgetNotificationsForAccountResponse$: StaticStructureSchema = [3, n0, _DBNFARe,
   0,
@@ -550,10 +604,30 @@ export var DescribeBudgetResponse$: StaticStructureSchema = [3, n0, _DBResc,
   [_B],
   [() => Budget$]
 ];
+export var DescribeBudgetSpendForPrincipalRequest$: StaticStructureSchema = [3, n0, _DBSFPR,
+  0,
+  [_AIc, _P, _MR, _NTe],
+  [0, [() => SpendPrincipal$, 0], 1, [() => SpendPaginationToken, 0]], 2
+];
+export var DescribeBudgetSpendForPrincipalResponse$: StaticStructureSchema = [3, n0, _DBSFPRe,
+  0,
+  [_SBB, _NTe],
+  [[() => PerBudgetSpendItemList, 0], [() => SpendPaginationToken, 0]], 1
+];
+export var DescribeBudgetSpendRequest$: StaticStructureSchema = [3, n0, _DBSR,
+  0,
+  [_AIc, _BN, _GB, _FE, _MR, _NTe],
+  [0, 0, () => GroupDefinitions, () => Expression$, 1, [() => SpendPaginationToken, 0]], 2
+];
+export var DescribeBudgetSpendResponse$: StaticStructureSchema = [3, n0, _DBSRe,
+  0,
+  [_BL, _BLD, _GD, _SBG, _TP, _LUT, _NTe],
+  [() => Spend$, () => BudgetLimitDimensions, () => GroupDefinitions, [() => SpendGroupList, 0], () => TimePeriod$, 4, [() => SpendPaginationToken, 0]]
+];
 export var DescribeBudgetsRequest$: StaticStructureSchema = [3, n0, _DBRescr,
   0,
-  [_AIc, _MR, _NTe, _SFE],
-  [0, 1, 0, 2], 1
+  [_AIc, _MR, _NTe, _SFE, _Me],
+  [0, 1, 0, 2, 64 | 0], 1
 ];
 export var DescribeBudgetsResponse$: StaticStructureSchema = [3, n0, _DBRescri,
   0,
@@ -592,13 +666,18 @@ export var ExecuteBudgetActionResponse$: StaticStructureSchema = [3, n0, _EBARx,
 ];
 export var Expression$: StaticStructureSchema = [3, n0, _E,
   0,
-  [_O, _An, _Not, _Di, _Ta, _CC, _PA],
-  [() => Expressions, () => Expressions, () => Expression$, () => ExpressionDimensionValues$, () => TagValues$, () => CostCategoryValues$, () => ProductAttributeValues$]
+  [_O, _An, _Not, _Di, _ICA, _Ta, _CC, _PA],
+  [() => Expressions, () => Expressions, () => Expression$, () => ExpressionDimensionValues$, () => IdentityCenterAttributeValues$, () => TagValues$, () => CostCategoryValues$, () => ProductAttributeValues$]
 ];
 export var ExpressionDimensionValues$: StaticStructureSchema = [3, n0, _EDV,
   0,
   [_K, _V, _MO],
   [0, 64 | 0, 64 | 0], 2
+];
+export var GroupDefinition$: StaticStructureSchema = [3, n0, _GDr,
+  0,
+  [_Ty, _K],
+  [0, 0], 2
 ];
 export var HealthStatus$: StaticStructureSchema = [3, n0, _HS,
   0,
@@ -615,6 +694,11 @@ export var IamActionDefinition$: StaticStructureSchema = [3, n0, _IAD,
   [_PAo, _R, _G, _U],
   [0, 64 | 0, 64 | 0, 64 | 0], 1
 ];
+export var IdentityCenterAttributeValues$: StaticStructureSchema = [3, n0, _ICAVd,
+  0,
+  [_K, _V, _MO],
+  [0, [() => IdentityCenterAttributeValueList, 0], 64 | 0], 1
+];
 export var ListTagsForResourceRequest$: StaticStructureSchema = [3, n0, _LTFRR,
   0,
   [_RARN],
@@ -627,13 +711,18 @@ export var ListTagsForResourceResponse$: StaticStructureSchema = [3, n0, _LTFRRi
 ];
 export var Notification$: StaticStructureSchema = [3, n0, _No,
   0,
-  [_NT, _CO, _Th, _TT, _NS],
-  [0, 0, 1, 0, 0], 3
+  [_NT, _CO, _Th, _TT, _NS, _IAC],
+  [0, 0, 1, 0, 0, 1], 3
 ];
 export var NotificationWithSubscribers$: StaticStructureSchema = [3, n0, _NWSo,
   0,
   [_No, _Su],
   [() => Notification$, [() => Subscribers, 0]], 2
+];
+export var PerBudgetSpendItem$: StaticStructureSchema = [3, n0, _PBSI,
+  0,
+  [_BN, _BL, _TP, _Sp, _LS, _LUTa, _BLD, _LUT, _Ke],
+  [0, () => Spend$, () => TimePeriod$, () => Spend$, 0, 4, () => BudgetLimitDimensions, 4, [() => SpendGroupKeys, 0]]
 ];
 export var ProductAttributeValues$: StaticStructureSchema = [3, n0, _PAV,
   0,
@@ -654,6 +743,21 @@ export var Spend$: StaticStructureSchema = [3, n0, _Sp,
   0,
   [_Am, _Un],
   [0, 0], 2
+];
+export var SpendGroup$: StaticStructureSchema = [3, n0, _SG,
+  0,
+  [_Ke, _Sp, _LS, _LUTa],
+  [[() => SpendGroupKeys, 0], () => Spend$, 0, 4]
+];
+export var SpendPrincipal$: StaticStructureSchema = [3, n0, _SP,
+  0,
+  [_Ty, _I],
+  [0, [() => SpendPrincipalInputId, 0]], 2
+];
+export var SpendSummary$: StaticStructureSchema = [3, n0, _SS,
+  0,
+  [_PWS, _LR, _TS, _LUT],
+  [1, 1, () => Spend$, 4]
 ];
 export var SsmActionDefinition$: StaticStructureSchema = [3, n0, _SADs,
   0,
@@ -746,6 +850,9 @@ var Actions: StaticListSchema = [1, n0, _Ac,
 var BudgetedAndActualAmountsList: StaticListSchema = [1, n0, _BAAAL,
   0, () => BudgetedAndActualAmounts$
 ];
+var BudgetLimitDimensions: StaticListSchema = [1, n0, _BLD,
+  0, () => BudgetLimitDimension$
+];
 var BudgetNotificationsForAccountList: StaticListSchema = [1, n0, _BNFAL,
   0, () => BudgetNotificationsForAccount$
 ];
@@ -756,10 +863,18 @@ var DimensionValues = 64 | 0;
 var Expressions: StaticListSchema = [1, n0, _Ex,
   0, () => Expression$
 ];
+var GroupDefinitions: StaticListSchema = [1, n0, _GD,
+  0, () => GroupDefinition$
+];
 var Groups = 64 | 0;
+var IdentityCenterAttributeValueList: StaticListSchema = [1, n0, _ICAVL,
+  8, [() => IdentityCenterAttributeValue,
+    0]
+];
 var InstanceIds = 64 | 0;
 var MatchOptions = 64 | 0;
 var Metrics = 64 | 0;
+var MetricsFilter = 64 | 0;
 var Notifications: StaticListSchema = [1, n0, _N,
   0, () => Notification$
 ];
@@ -767,11 +882,24 @@ var NotificationWithSubscribersList: StaticListSchema = [1, n0, _NWSL,
   0, [() => NotificationWithSubscribers$,
     0]
 ];
+var PerBudgetSpendItemList: StaticListSchema = [1, n0, _PBSIL,
+  0, [() => PerBudgetSpendItem$,
+    0]
+];
 var ResourceTagKeyList = 64 | 0;
 var ResourceTagList: StaticListSchema = [1, n0, _RTL,
   0, () => ResourceTag$
 ];
 var Roles = 64 | 0;
+var SpendAttributions = 64 | 0;
+var SpendGroupKeys: StaticListSchema = [1, n0, _SGKp,
+  8, [() => SpendGroupKey,
+    0]
+];
+var SpendGroupList: StaticListSchema = [1, n0, _SGL,
+  0, [() => SpendGroup$,
+    0]
+];
 var Subscribers: StaticListSchema = [1, n0, _Su,
   0, [() => Subscriber$,
     0]
@@ -832,6 +960,12 @@ export var DescribeBudgetPerformanceHistory$: StaticOperationSchema = [9, n0, _D
 ];
 export var DescribeBudgets$: StaticOperationSchema = [9, n0, _DBes,
   0, () => DescribeBudgetsRequest$, () => DescribeBudgetsResponse$
+];
+export var DescribeBudgetSpend$: StaticOperationSchema = [9, n0, _DBS,
+  0, () => DescribeBudgetSpendRequest$, () => DescribeBudgetSpendResponse$
+];
+export var DescribeBudgetSpendForPrincipal$: StaticOperationSchema = [9, n0, _DBSFP,
+  0, () => DescribeBudgetSpendForPrincipalRequest$, () => DescribeBudgetSpendForPrincipalResponse$
 ];
 export var DescribeNotificationsForBudget$: StaticOperationSchema = [9, n0, _DNFB,
   0, () => DescribeNotificationsForBudgetRequest$, () => DescribeNotificationsForBudgetResponse$

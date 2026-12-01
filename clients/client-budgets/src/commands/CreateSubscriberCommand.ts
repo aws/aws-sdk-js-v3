@@ -41,6 +41,7 @@ export interface CreateSubscriberCommandOutput extends CreateSubscriberResponse,
  *     Threshold: Number("double"), // required
  *     ThresholdType: "PERCENTAGE" || "ABSOLUTE_VALUE",
  *     NotificationState: "OK" || "ALARM",
+ *     InAlarmCount: Number("int"),
  *   },
  *   Subscriber: { // Subscriber
  *     SubscriptionType: "SNS" || "EMAIL", // required

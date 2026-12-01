@@ -5,6 +5,8 @@ import type {
   ActionType,
   ApprovalModel,
   AutoAdjustType,
+  BlockedService,
+  BudgetLimitDimensionType,
   BudgetType,
   ComparisonOperator,
   Dimension,
@@ -12,10 +14,14 @@ import type {
   ExecutionType,
   HealthStatusReason,
   HealthStatusValue,
+  IdentityCenterAttributeName,
+  LimitStatus,
   MatchOption,
   Metric,
   NotificationState,
   NotificationType,
+  SpendAttribution,
+  SpendPrincipalType,
   SubscriptionType,
   ThresholdType,
   TimeUnit,
@@ -37,6 +43,21 @@ export interface ActionThreshold {
    * @public
    */
   ActionThresholdType: ThresholdType | undefined;
+}
+
+/**
+ * <p>The block service action definition details. A <code>BLOCK_SERVICE</code> action
+ * 			blocks new requests to the specified service when the action runs. You can use this action only
+ * 			with a <code>COST</code> budget whose metric is <code>PublicOnDemandCost</code> or
+ * 			<code>EstimatedContractedCost</code>.</p>
+ * @public
+ */
+export interface BlockServiceActionDefinition {
+  /**
+   * <p>The service to block.</p>
+   * @public
+   */
+  Service: BlockedService | undefined;
 }
 
 /**
@@ -133,6 +154,12 @@ export interface Definition {
    * @public
    */
   SsmActionDefinition?: SsmActionDefinition | undefined;
+
+  /**
+   * <p>The block service action definition details. </p>
+   * @public
+   */
+  BlockServiceActionDefinition?: BlockServiceActionDefinition | undefined;
 }
 
 /**
@@ -411,6 +438,37 @@ export interface Spend {
 }
 
 /**
+ * <p>A dimension that a budget limit applies to separately for each value.</p>
+ * @public
+ */
+export interface BudgetLimitDimension {
+  /**
+   * <p>The type of the dimension. The only valid value is <code>DIMENSION</code>.</p>
+   * @public
+   */
+  Type: BudgetLimitDimensionType | undefined;
+
+  /**
+   * <p>The key of the dimension. The key must be the same value as the budget's
+   * 				<code>SpendAttributions</code>. Valid values are the following:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>IDENTITY_CENTER_USER</code> – Applies separately to each IAM
+   * 					Identity Center user.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>IAM_PRINCIPAL</code> – Applies separately to each IAM user or
+   * 					role.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Key: string | undefined;
+}
+
+/**
  * <p>The spend objects that are associated with this budget. The <code>actualSpend</code>
  * 			tracks how much you've used, cost, usage, RI units, or Savings Plans units and the
  * 				<code>forecastedSpend</code> tracks how much that you're predicted to spend based on
@@ -574,6 +632,35 @@ export interface ExpressionDimensionValues {
 }
 
 /**
+ * <p>The IAM Identity Center user attribute values used for filtering
+ * 			the costs by key and value pairs.</p>
+ * @public
+ */
+export interface IdentityCenterAttributeValues {
+  /**
+   * <p>The name of the Identity Center user attribute to filter on. Valid values are
+   * 				<code>organization</code>, <code>division</code>, <code>department</code>, and
+   * 				<code>costCenter</code>.</p>
+   * @public
+   */
+  Key: IdentityCenterAttributeName | undefined;
+
+  /**
+   * <p>The specific values of the Identity Center user attribute. You can specify 1 to 200
+   * 			values. Each value is 1 to 1,024 characters long and can't contain control
+   * 			characters.</p>
+   * @public
+   */
+  Values?: string[] | undefined;
+
+  /**
+   * <p>The match options that you can use to filter your results.</p>
+   * @public
+   */
+  MatchOptions?: MatchOption[] | undefined;
+}
+
+/**
  * <p>The product attribute values used for filtering the costs by key and value pairs.
  * 			Product attributes are supported for Amazon Bedrock only.</p>
  * @public
@@ -702,6 +789,10 @@ export interface HealthStatus {
    *                <p>
    *                   <code>MULTI_YEAR_HISTORICAL_DATA_DISABLED</code>: The budget is not being updated. Enable multi-year historical data in your Cost Management preferences.</p>
    *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>IDENTITY_CENTER_PREFERENCE_CHANGED</code>: The IAM Identity Center instance that the budget uses no longer matches the instance in your account's Cost Management preferences.</p>
+   *             </li>
    *          </ul>
    * @public
    */
@@ -709,6 +800,41 @@ export interface HealthStatus {
 
   /**
    * <p> A generic time stamp. In Java, it's transformed to a <code>Date</code> object.</p>
+   * @public
+   */
+  LastUpdatedTime?: Date | undefined;
+}
+
+/**
+ * <p>A read-only summary of a budget's spend for the current budget period.</p>
+ * @public
+ */
+export interface SpendSummary {
+  /**
+   * <p>The number of principals that have spend in the current period. Amazon Web Services
+   * 			Budgets doesn't return this field for a budget without
+   * 				<code>BudgetLimitDimensions</code>.</p>
+   * @public
+   */
+  PrincipalsWithSpend?: number | undefined;
+
+  /**
+   * <p>The number of budget limits that have been reached in the current period.
+   * 				Amazon Web Services Budgets doesn't return this field for a budget that has no
+   * 				<code>BudgetLimitDimensions</code>.</p>
+   * @public
+   */
+  LimitsReached?: number | undefined;
+
+  /**
+   * <p>The total spend of the budget in the current period.</p>
+   * @public
+   */
+  TotalSpend?: Spend | undefined;
+
+  /**
+   * <p>The time when Amazon Web Services Budgets last updated the spend for the current
+   * 			period.</p>
    * @public
    */
   LastUpdatedTime?: Date | undefined;
@@ -815,6 +941,16 @@ export interface Notification {
    * @public
    */
   NotificationState?: NotificationState | undefined;
+
+  /**
+   * <p>The number of budget limits that are at or above the notification threshold in the
+   * 			current period. Amazon Web Services Budgets returns this field only for a budget that
+   * 			has <code>BudgetLimitDimensions</code> set and uses the
+   * 				<code>PublicOnDemandCost</code> or <code>EstimatedContractedCost</code> metric.
+   * 			Amazon Web Services Budgets ignores this field in a request.</p>
+   * @public
+   */
+  InAlarmCount?: number | undefined;
 }
 
 /**
@@ -1351,6 +1487,15 @@ export interface DescribeBudgetActionsForAccountRequest {
    * @public
    */
   NextToken?: string | undefined;
+
+  /**
+   * <p>
+   *          The metrics to filter by. If you specify this parameter, the response includes only
+   *          the actions for budgets that use one of the specified metrics.
+   *       </p>
+   * @public
+   */
+  Metrics?: Metric[] | undefined;
 }
 
 /**
@@ -1446,6 +1591,13 @@ export interface DescribeBudgetNotificationsForAccountRequest {
    * @public
    */
   NextToken?: string | undefined;
+
+  /**
+   * <p>The metrics to filter by. If you specify this parameter, the response includes only
+   * 			the notifications for budgets that use one of the specified metrics.</p>
+   * @public
+   */
+  Metrics?: Metric[] | undefined;
 }
 
 /**
@@ -1584,6 +1736,266 @@ export interface DescribeBudgetsRequest {
    * @public
    */
   ShowFilterExpression?: boolean | undefined;
+
+  /**
+   * <p>The metrics to filter by. If you specify this parameter, the response includes only
+   * 			budgets that use one of the specified metrics.</p>
+   * @public
+   */
+  Metrics?: Metric[] | undefined;
+}
+
+/**
+ * <p>How to group the spend of a budget. A group definition has the same shape as the
+ * 			group definition of the Cost Explorer <code>GetCostAndUsage</code> operation.</p>
+ * @public
+ */
+export interface GroupDefinition {
+  /**
+   * <p>The type of the group. The only valid value is <code>DIMENSION</code>.</p>
+   * @public
+   */
+  Type: BudgetLimitDimensionType | undefined;
+
+  /**
+   * <p>The key to group by. The key must be the same value as the budget's
+   * 				<code>SpendAttributions</code>. Valid values are <code>IDENTITY_CENTER_USER</code>
+   * 			and <code>IAM_PRINCIPAL</code>.</p>
+   * @public
+   */
+  Key: string | undefined;
+}
+
+/**
+ * <p>One row of a budget's spend for the current period. The row is the spend of one limit,
+ * 			or of one principal's share when you group by the budget's
+ * 				<code>SpendAttributions</code> key.</p>
+ * @public
+ */
+export interface SpendGroup {
+  /**
+   * <p>The values that identify the row, one for each entry in
+   * 				<code>GroupDefinitions</code>, in the same order. When you group by the budget's
+   * 				<code>SpendAttributions</code> key, the value is the ID of the principal. The list
+   * 			is empty for the total spend of a budget without <code>BudgetLimitDimensions</code>.</p>
+   * @public
+   */
+  Keys?: string[] | undefined;
+
+  /**
+   * <p>The spend of the row in the current period.</p>
+   * @public
+   */
+  Spend?: Spend | undefined;
+
+  /**
+   * <p>Specifies whether the spend has reached the budget limit that the row counts toward.
+   * 			That limit is the principal's own limit, or the limit of the whole budget.</p>
+   * @public
+   */
+  LimitStatus?: LimitStatus | undefined;
+
+  /**
+   * <p>The time of the most recent usage that counts toward the row. Amazon Web Services
+   * 			Budgets doesn't return this field when the budget has no
+   * 				<code>BudgetLimitDimensions</code> or when the budget has no usage in the current
+   * 			period yet.</p>
+   * @public
+   */
+  LastUsageTime?: Date | undefined;
+}
+
+/**
+ * <p> Response of DescribeBudgetSpend </p>
+ * @public
+ */
+export interface DescribeBudgetSpendResponse {
+  /**
+   * <p>The budget limit of the budget.</p>
+   * @public
+   */
+  BudgetLimit?: Spend | undefined;
+
+  /**
+   * <p>The dimension that the budget limit applies to. With this value and
+   *             <code>BudgetLimit</code>, you can tell whether a row is a principal's own limit or a
+   *          share of a limit for all principals.</p>
+   * @public
+   */
+  BudgetLimitDimensions?: BudgetLimitDimension[] | undefined;
+
+  /**
+   * <p>The grouping that the response uses. The <code>Keys</code> of each row in
+   *             <code>SpendByGroup</code> follow this order.</p>
+   * @public
+   */
+  GroupDefinitions?: GroupDefinition[] | undefined;
+
+  /**
+   * <p>The rows of spend for the current period.</p>
+   * @public
+   */
+  SpendByGroup?: SpendGroup[] | undefined;
+
+  /**
+   * <p>The current period of the budget.</p>
+   * @public
+   */
+  TimePeriod?: TimePeriod | undefined;
+
+  /**
+   * <p>The time when Amazon Web Services Budgets last updated the spend for the current
+   *          period.</p>
+   * @public
+   */
+  LastUpdatedTime?: Date | undefined;
+
+  /**
+   * <p>The pagination token in the service response that indicates the next set of results that you can retrieve.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * <p>A principal whose spend you want to query.</p>
+ * @public
+ */
+export interface SpendPrincipal {
+  /**
+   * <p>The kind of principal. Valid values are <code>IDENTITY_CENTER_USER</code> and
+   * 				<code>IAM_PRINCIPAL</code>.</p>
+   * @public
+   */
+  Type: SpendPrincipalType | undefined;
+
+  /**
+   * <p>The ID of the principal. The value depends on the principal type:</p>
+   *          <ul>
+   *             <li>
+   *                <p>For an Identity Center user, specify the user ID.</p>
+   *             </li>
+   *             <li>
+   *                <p>For an IAM principal, specify the ARN of the IAM root user, IAM user or
+   * 					role, or the STS assumed-role or federated-user ARN.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Id: string | undefined;
+}
+
+/**
+ * <p> Request of DescribeBudgetSpendForPrincipal </p>
+ * @public
+ */
+export interface DescribeBudgetSpendForPrincipalRequest {
+  /**
+   * <p>The <code>accountId</code> that is associated with the budgets.</p>
+   * @public
+   */
+  AccountId: string | undefined;
+
+  /**
+   * <p>The principal whose spend you want to describe.</p>
+   * @public
+   */
+  Principal: SpendPrincipal | undefined;
+
+  /**
+   * <p>The maximum number of results to return in one page. Valid range is 1 to 1000. If you
+   *          don't specify <code>MaxResults</code>, the default is 100.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The pagination token that you include in your request to indicate the next set of results that you want to retrieve.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * <p>A principal's spend in one budget for that budget's current period.</p>
+ * @public
+ */
+export interface PerBudgetSpendItem {
+  /**
+   * <p>The name of the budget.</p>
+   * @public
+   */
+  BudgetName?: string | undefined;
+
+  /**
+   * <p>The budget limit that applies to the principal.</p>
+   * @public
+   */
+  BudgetLimit?: Spend | undefined;
+
+  /**
+   * <p>The current period of the budget.</p>
+   * @public
+   */
+  TimePeriod?: TimePeriod | undefined;
+
+  /**
+   * <p>The principal's spend in the budget for the current period.</p>
+   * @public
+   */
+  Spend?: Spend | undefined;
+
+  /**
+   * <p>Specifies whether the principal's spend has reached the budget limit.</p>
+   * @public
+   */
+  LimitStatus?: LimitStatus | undefined;
+
+  /**
+   * <p>The time of the principal's most recent usage that counts toward the budget.</p>
+   * @public
+   */
+  LastUsageTime?: Date | undefined;
+
+  /**
+   * <p>The dimension that the budget limit applies to.</p>
+   * @public
+   */
+  BudgetLimitDimensions?: BudgetLimitDimension[] | undefined;
+
+  /**
+   * <p>The time when Amazon Web Services Budgets last updated the spend for the current
+   * 			period.</p>
+   * @public
+   */
+  LastUpdatedTime?: Date | undefined;
+
+  /**
+   * <p>The values of the budget's <code>BudgetLimitDimensions</code>, in the same order. For
+   * 			a budget with a limit for each principal, this is the ID of the principal. For a
+   * 			budget with one limit for all principals, the list is empty.</p>
+   * @public
+   */
+  Keys?: string[] | undefined;
+}
+
+/**
+ * <p> Response of DescribeBudgetSpendForPrincipal </p>
+ * @public
+ */
+export interface DescribeBudgetSpendForPrincipalResponse {
+  /**
+   * <p>The principal's spend in each budget. Each item has the budget's own current
+   *          period.</p>
+   * @public
+   */
+  SpendByBudget: PerBudgetSpendItem[] | undefined;
+
+  /**
+   * <p>The pagination token in the service response that indicates the next set of results that you can retrieve.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
 }
 
 /**
@@ -2045,6 +2457,13 @@ export interface Expression {
   Dimensions?: ExpressionDimensionValues | undefined;
 
   /**
+   * <p>The filter that limits results based on the attributes of IAM
+   * 			Identity Center users.</p>
+   * @public
+   */
+  IdentityCenterAttributes?: IdentityCenterAttributeValues | undefined;
+
+  /**
    * <p>The specific Tag to use for Expression.</p>
    * @public
    */
@@ -2097,6 +2516,26 @@ export interface Budget {
    * @public
    */
   BudgetLimit?: Spend | undefined;
+
+  /**
+   * <p>The dimension that the budget limit applies to. When you set a dimension, the
+   * 				<code>BudgetLimit</code> applies to each value of that dimension separately instead
+   * 			of to the budget as a whole. For example, with the <code>IDENTITY_CENTER_USER</code>
+   * 			key, each IAM Identity Center user gets their own limit of
+   * 				<code>BudgetLimit</code>.</p>
+   *          <p>If you don't set <code>BudgetLimitDimensions</code>, the limit applies to the total
+   * 			spend of the budget. You can specify at most one dimension. The dimension key must be
+   * 			the same value as the budget's <code>SpendAttributions</code>.</p>
+   * @public
+   */
+  BudgetLimitDimensions?: BudgetLimitDimension[] | undefined;
+
+  /**
+   * <p>The kind of principal whose spend counts toward the budget. You can specify exactly
+   * 			one value.</p>
+   * @public
+   */
+  SpendAttributions?: SpendAttribution[] | undefined;
 
   /**
    * <p>A map containing multiple <code>BudgetLimit</code>, including current or future
@@ -2247,6 +2686,16 @@ export interface Budget {
    * @public
    */
   HealthStatus?: HealthStatus | undefined;
+
+  /**
+   * <p>A read-only summary of the budget's spend for the current period.
+   * 				<code>DescribeBudget</code> and <code>DescribeBudgets</code> return this field for
+   * 			budgets that use the <code>PublicOnDemandCost</code> or
+   * 				<code>EstimatedContractedCost</code> metric. You can't set it in
+   * 				<code>CreateBudget</code> or <code>UpdateBudget</code>.</p>
+   * @public
+   */
+  SpendSummary?: SpendSummary | undefined;
 }
 
 /**
@@ -2320,6 +2769,56 @@ export interface BudgetPerformanceHistory {
    * @public
    */
   Metrics?: Metric[] | undefined;
+}
+
+/**
+ * <p> Request of DescribeBudgetSpend </p>
+ * @public
+ */
+export interface DescribeBudgetSpendRequest {
+  /**
+   * <p>The <code>accountId</code> that is associated with the budget.</p>
+   * @public
+   */
+  AccountId: string | undefined;
+
+  /**
+   * <p>The name of the budget whose spend you want to describe.</p>
+   * @public
+   */
+  BudgetName: string | undefined;
+
+  /**
+   * <p>How to group the spend. You can specify no entry or one entry. To get one row for each
+   *          principal, specify one <code>DIMENSION</code> entry whose key is the budget's
+   *             <code>SpendAttributions</code> value. If you don't specify <code>GroupBy</code>, the
+   *          response uses the budget's <code>BudgetLimitDimensions</code>.</p>
+   * @public
+   */
+  GroupBy?: GroupDefinition[] | undefined;
+
+  /**
+   * <p>The principals to return spend for. Specify one <code>Dimensions</code> clause whose
+   *          key is the budget's <code>SpendAttributions</code> value, with the <code>EQUALS</code>
+   *          match option and 1 to 20 principal IDs. If you don't specify
+   *             <code>FilterExpression</code>, Amazon Web Services Budgets returns spend for every
+   *          principal that has spend in the budget.</p>
+   * @public
+   */
+  FilterExpression?: Expression | undefined;
+
+  /**
+   * <p>The maximum number of results to return in one page. Valid range is 1 to 1000. If you
+   *          don't specify <code>MaxResults</code>, the default is 100.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The pagination token that you include in your request to indicate the next set of results that you want to retrieve.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
 }
 
 /**

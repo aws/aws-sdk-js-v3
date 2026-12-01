@@ -44,6 +44,7 @@ export interface DescribeSubscribersForNotificationCommandOutput extends Describ
  *     Threshold: Number("double"), // required
  *     ThresholdType: "PERCENTAGE" || "ABSOLUTE_VALUE",
  *     NotificationState: "OK" || "ALARM",
+ *     InAlarmCount: Number("int"),
  *   },
  *   MaxResults: Number("int"),
  *   NextToken: "STRING_VALUE",

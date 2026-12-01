@@ -69,7 +69,7 @@ export interface DescribeBudgetPerformanceHistoryCommandOutput extends DescribeB
  * //       IncludeDiscount: true || false,
  * //       UseAmortized: true || false,
  * //     },
- * //     TimeUnit: "DAILY" || "MONTHLY" || "QUARTERLY" || "ANNUALLY" || "CUSTOM",
+ * //     TimeUnit: "DAILY" || "WEEKLY" || "MONTHLY" || "QUARTERLY" || "ANNUALLY" || "CUSTOM",
  * //     BillingViewArn: "STRING_VALUE",
  * //     BudgetedAndActualAmountsList: [ // BudgetedAndActualAmountsList
  * //       { // BudgetedAndActualAmounts
@@ -98,11 +98,20 @@ export interface DescribeBudgetPerformanceHistoryCommandOutput extends DescribeB
  * //           ],
  * //           Not: "<Expression>",
  * //           Dimensions: { // ExpressionDimensionValues
- * //             Key: "AZ" || "INSTANCE_TYPE" || "LINKED_ACCOUNT" || "LINKED_ACCOUNT_NAME" || "OPERATION" || "PURCHASE_TYPE" || "REGION" || "SERVICE" || "SERVICE_CODE" || "USAGE_TYPE" || "USAGE_TYPE_GROUP" || "RECORD_TYPE" || "OPERATING_SYSTEM" || "TENANCY" || "SCOPE" || "PLATFORM" || "SUBSCRIPTION_ID" || "LEGAL_ENTITY_NAME" || "INVOICING_ENTITY" || "DEPLOYMENT_OPTION" || "DATABASE_ENGINE" || "CACHE_ENGINE" || "INSTANCE_TYPE_FAMILY" || "BILLING_ENTITY" || "RESERVATION_ID" || "RESOURCE_ID" || "RIGHTSIZING_TYPE" || "SAVINGS_PLANS_TYPE" || "SAVINGS_PLAN_ARN" || "PAYMENT_OPTION" || "RESERVATION_MODIFIED" || "TAG_KEY" || "COST_CATEGORY_NAME", // required
+ * //             Key: "AZ" || "INSTANCE_TYPE" || "LINKED_ACCOUNT" || "LINKED_ACCOUNT_NAME" || "OPERATION" || "PURCHASE_TYPE" || "REGION" || "IDENTITY_CENTER_USER" || "IDENTITY_CENTER_GROUP" || "IAM_PRINCIPAL" || "SERVICE" || "SERVICE_CODE" || "USAGE_TYPE" || "USAGE_TYPE_GROUP" || "RECORD_TYPE" || "OPERATING_SYSTEM" || "TENANCY" || "SCOPE" || "PLATFORM" || "SUBSCRIPTION_ID" || "LEGAL_ENTITY_NAME" || "INVOICING_ENTITY" || "DEPLOYMENT_OPTION" || "DATABASE_ENGINE" || "CACHE_ENGINE" || "INSTANCE_TYPE_FAMILY" || "BILLING_ENTITY" || "RESERVATION_ID" || "RESOURCE_ID" || "RIGHTSIZING_TYPE" || "SAVINGS_PLANS_TYPE" || "SAVINGS_PLAN_ARN" || "PAYMENT_OPTION" || "RESERVATION_MODIFIED" || "TAG_KEY" || "COST_CATEGORY_NAME", // required
  * //             Values: [ // Values // required
  * //               "STRING_VALUE",
  * //             ],
  * //             MatchOptions: [ // MatchOptions
+ * //               "EQUALS" || "ABSENT" || "STARTS_WITH" || "ENDS_WITH" || "CONTAINS" || "GREATER_THAN_OR_EQUAL" || "CASE_SENSITIVE" || "CASE_INSENSITIVE",
+ * //             ],
+ * //           },
+ * //           IdentityCenterAttributes: { // IdentityCenterAttributeValues
+ * //             Key: "organization" || "division" || "department" || "costCenter", // required
+ * //             Values: [ // IdentityCenterAttributeValueList
+ * //               "STRING_VALUE",
+ * //             ],
+ * //             MatchOptions: [
  * //               "EQUALS" || "ABSENT" || "STARTS_WITH" || "ENDS_WITH" || "CONTAINS" || "GREATER_THAN_OR_EQUAL" || "CASE_SENSITIVE" || "CASE_INSENSITIVE",
  * //             ],
  * //           },
@@ -140,13 +149,18 @@ export interface DescribeBudgetPerformanceHistoryCommandOutput extends DescribeB
  * //       ],
  * //       Not: "<Expression>",
  * //       Dimensions: {
- * //         Key: "AZ" || "INSTANCE_TYPE" || "LINKED_ACCOUNT" || "LINKED_ACCOUNT_NAME" || "OPERATION" || "PURCHASE_TYPE" || "REGION" || "SERVICE" || "SERVICE_CODE" || "USAGE_TYPE" || "USAGE_TYPE_GROUP" || "RECORD_TYPE" || "OPERATING_SYSTEM" || "TENANCY" || "SCOPE" || "PLATFORM" || "SUBSCRIPTION_ID" || "LEGAL_ENTITY_NAME" || "INVOICING_ENTITY" || "DEPLOYMENT_OPTION" || "DATABASE_ENGINE" || "CACHE_ENGINE" || "INSTANCE_TYPE_FAMILY" || "BILLING_ENTITY" || "RESERVATION_ID" || "RESOURCE_ID" || "RIGHTSIZING_TYPE" || "SAVINGS_PLANS_TYPE" || "SAVINGS_PLAN_ARN" || "PAYMENT_OPTION" || "RESERVATION_MODIFIED" || "TAG_KEY" || "COST_CATEGORY_NAME", // required
+ * //         Key: "AZ" || "INSTANCE_TYPE" || "LINKED_ACCOUNT" || "LINKED_ACCOUNT_NAME" || "OPERATION" || "PURCHASE_TYPE" || "REGION" || "IDENTITY_CENTER_USER" || "IDENTITY_CENTER_GROUP" || "IAM_PRINCIPAL" || "SERVICE" || "SERVICE_CODE" || "USAGE_TYPE" || "USAGE_TYPE_GROUP" || "RECORD_TYPE" || "OPERATING_SYSTEM" || "TENANCY" || "SCOPE" || "PLATFORM" || "SUBSCRIPTION_ID" || "LEGAL_ENTITY_NAME" || "INVOICING_ENTITY" || "DEPLOYMENT_OPTION" || "DATABASE_ENGINE" || "CACHE_ENGINE" || "INSTANCE_TYPE_FAMILY" || "BILLING_ENTITY" || "RESERVATION_ID" || "RESOURCE_ID" || "RIGHTSIZING_TYPE" || "SAVINGS_PLANS_TYPE" || "SAVINGS_PLAN_ARN" || "PAYMENT_OPTION" || "RESERVATION_MODIFIED" || "TAG_KEY" || "COST_CATEGORY_NAME", // required
  * //         Values: [ // required
  * //           "STRING_VALUE",
  * //         ],
- * //         MatchOptions: [
- * //           "EQUALS" || "ABSENT" || "STARTS_WITH" || "ENDS_WITH" || "CONTAINS" || "GREATER_THAN_OR_EQUAL" || "CASE_SENSITIVE" || "CASE_INSENSITIVE",
+ * //         MatchOptions: "<MatchOptions>",
+ * //       },
+ * //       IdentityCenterAttributes: {
+ * //         Key: "organization" || "division" || "department" || "costCenter", // required
+ * //         Values: [
+ * //           "STRING_VALUE",
  * //         ],
+ * //         MatchOptions: "<MatchOptions>",
  * //       },
  * //       Tags: {
  * //         Key: "STRING_VALUE",
@@ -165,7 +179,7 @@ export interface DescribeBudgetPerformanceHistoryCommandOutput extends DescribeB
  * //       },
  * //     },
  * //     Metrics: [ // Metrics
- * //       "BlendedCost" || "UnblendedCost" || "AmortizedCost" || "NetUnblendedCost" || "NetAmortizedCost" || "UsageQuantity" || "NormalizedUsageAmount" || "Hours",
+ * //       "BlendedCost" || "UnblendedCost" || "AmortizedCost" || "NetUnblendedCost" || "NetAmortizedCost" || "UsageQuantity" || "NormalizedUsageAmount" || "Hours" || "PublicOnDemandCost" || "EstimatedContractedCost",
  * //     ],
  * //   },
  * //   NextToken: "STRING_VALUE",

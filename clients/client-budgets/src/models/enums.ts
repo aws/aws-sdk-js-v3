@@ -17,6 +17,7 @@ export type ThresholdType = (typeof ThresholdType)[keyof typeof ThresholdType];
  * @enum
  */
 export const ActionType = {
+  BlockService: "BLOCK_SERVICE",
   IAM: "APPLY_IAM_POLICY",
   SCP: "APPLY_SCP_POLICY",
   SSM: "RUN_SSM_DOCUMENTS",
@@ -38,6 +39,18 @@ export const ApprovalModel = {
  * @public
  */
 export type ApprovalModel = (typeof ApprovalModel)[keyof typeof ApprovalModel];
+
+/**
+ * @public
+ * @enum
+ */
+export const BlockedService = {
+  BEDROCK: "BEDROCK",
+} as const;
+/**
+ * @public
+ */
+export type BlockedService = (typeof BlockedService)[keyof typeof BlockedService];
 
 /**
  * @public
@@ -132,6 +145,18 @@ export type AutoAdjustType = (typeof AutoAdjustType)[keyof typeof AutoAdjustType
  * @public
  * @enum
  */
+export const BudgetLimitDimensionType = {
+  DIMENSION: "DIMENSION",
+} as const;
+/**
+ * @public
+ */
+export type BudgetLimitDimensionType = (typeof BudgetLimitDimensionType)[keyof typeof BudgetLimitDimensionType];
+
+/**
+ * @public
+ * @enum
+ */
 export const BudgetType = {
   Cost: "COST",
   RICoverage: "RI_COVERAGE",
@@ -175,6 +200,9 @@ export const Dimension = {
   COST_CATEGORY_NAME: "COST_CATEGORY_NAME",
   DATABASE_ENGINE: "DATABASE_ENGINE",
   DEPLOYMENT_OPTION: "DEPLOYMENT_OPTION",
+  IAM_PRINCIPAL: "IAM_PRINCIPAL",
+  IDENTITY_CENTER_GROUP: "IDENTITY_CENTER_GROUP",
+  IDENTITY_CENTER_USER: "IDENTITY_CENTER_USER",
   INSTANCE_TYPE: "INSTANCE_TYPE",
   INSTANCE_TYPE_FAMILY: "INSTANCE_TYPE_FAMILY",
   INVOICING_ENTITY: "INVOICING_ENTITY",
@@ -212,6 +240,22 @@ export type Dimension = (typeof Dimension)[keyof typeof Dimension];
  * @public
  * @enum
  */
+export const IdentityCenterAttributeName = {
+  COSTCENTER: "costCenter",
+  DEPARTMENT: "department",
+  DIVISION: "division",
+  ORGANIZATION: "organization",
+} as const;
+/**
+ * @public
+ */
+export type IdentityCenterAttributeName =
+  (typeof IdentityCenterAttributeName)[keyof typeof IdentityCenterAttributeName];
+
+/**
+ * @public
+ * @enum
+ */
 export const HealthStatusValue = {
   HEALTHY: "HEALTHY",
   UNHEALTHY: "UNHEALTHY",
@@ -229,6 +273,7 @@ export const HealthStatusReason = {
   BILLING_VIEW_NO_ACCESS: "BILLING_VIEW_NO_ACCESS",
   BILLING_VIEW_UNHEALTHY: "BILLING_VIEW_UNHEALTHY",
   FILTER_INVALID: "FILTER_INVALID",
+  IDENTITY_CENTER_PREFERENCE_CHANGED: "IDENTITY_CENTER_PREFERENCE_CHANGED",
   MULTI_YEAR_HISTORICAL_DATA_DISABLED: "MULTI_YEAR_HISTORICAL_DATA_DISABLED",
 } as const;
 /**
@@ -243,10 +288,12 @@ export type HealthStatusReason = (typeof HealthStatusReason)[keyof typeof Health
 export const Metric = {
   AMORTIZED_COST: "AmortizedCost",
   BLENDED_COST: "BlendedCost",
+  ESTIMATED_CONTRACTED_COST: "EstimatedContractedCost",
   HOURS: "Hours",
   NET_AMORTIZED_COST: "NetAmortizedCost",
   NET_UNBLENDED_COST: "NetUnblendedCost",
   NORMALIZED_USAGE_AMOUNT: "NormalizedUsageAmount",
+  PUBLIC_ON_DEMAND_COST: "PublicOnDemandCost",
   UNBLENDED_COST: "UnblendedCost",
   USAGE_QUANTITY: "UsageQuantity",
 } as const;
@@ -259,12 +306,26 @@ export type Metric = (typeof Metric)[keyof typeof Metric];
  * @public
  * @enum
  */
+export const SpendAttribution = {
+  IAM_PRINCIPAL: "IAM_PRINCIPAL",
+  IDENTITY_CENTER_USER: "IDENTITY_CENTER_USER",
+} as const;
+/**
+ * @public
+ */
+export type SpendAttribution = (typeof SpendAttribution)[keyof typeof SpendAttribution];
+
+/**
+ * @public
+ * @enum
+ */
 export const TimeUnit = {
   ANNUALLY: "ANNUALLY",
   CUSTOM: "CUSTOM",
   DAILY: "DAILY",
   MONTHLY: "MONTHLY",
   QUARTERLY: "QUARTERLY",
+  WEEKLY: "WEEKLY",
 } as const;
 /**
  * @public
@@ -297,6 +358,32 @@ export const NotificationState = {
  * @public
  */
 export type NotificationState = (typeof NotificationState)[keyof typeof NotificationState];
+
+/**
+ * @public
+ * @enum
+ */
+export const LimitStatus = {
+  LIMIT_REACHED: "LIMIT_REACHED",
+  WITHIN_LIMIT: "WITHIN_LIMIT",
+} as const;
+/**
+ * @public
+ */
+export type LimitStatus = (typeof LimitStatus)[keyof typeof LimitStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const SpendPrincipalType = {
+  IAM_PRINCIPAL: "IAM_PRINCIPAL",
+  IDENTITY_CENTER_USER: "IDENTITY_CENTER_USER",
+} as const;
+/**
+ * @public
+ */
+export type SpendPrincipalType = (typeof SpendPrincipalType)[keyof typeof SpendPrincipalType];
 
 /**
  * @public

@@ -13,8 +13,12 @@ import {
   AutoAdjustType,
   BillingViewHealthStatusException,
   BillingViewHealthStatusException$,
+  BlockedService,
+  BlockServiceActionDefinition$,
   Budget$,
   BudgetedAndActualAmounts$,
+  BudgetLimitDimension$,
+  BudgetLimitDimensionType,
   BudgetNotificationsForAccount$,
   BudgetPerformanceHistory$,
   Budgets,
@@ -90,6 +94,14 @@ import {
   DescribeBudgetResponse$,
   DescribeBudgets$,
   DescribeBudgetsCommand,
+  DescribeBudgetSpend$,
+  DescribeBudgetSpendCommand,
+  DescribeBudgetSpendForPrincipal$,
+  DescribeBudgetSpendForPrincipalCommand,
+  DescribeBudgetSpendForPrincipalRequest$,
+  DescribeBudgetSpendForPrincipalResponse$,
+  DescribeBudgetSpendRequest$,
+  DescribeBudgetSpendResponse$,
   DescribeBudgetsRequest$,
   DescribeBudgetsResponse$,
   DescribeNotificationsForBudget$,
@@ -113,17 +125,21 @@ import {
   ExpiredNextTokenException$,
   Expression$,
   ExpressionDimensionValues$,
+  GroupDefinition$,
   HealthStatus$,
   HealthStatusReason,
   HealthStatusValue,
   HistoricalOptions$,
   IamActionDefinition$,
+  IdentityCenterAttributeName,
+  IdentityCenterAttributeValues$,
   InternalErrorException,
   InternalErrorException$,
   InvalidNextTokenException,
   InvalidNextTokenException$,
   InvalidParameterException,
   InvalidParameterException$,
+  LimitStatus,
   ListTagsForResource$,
   ListTagsForResourceCommand,
   ListTagsForResourceRequest$,
@@ -142,8 +158,11 @@ import {
   paginateDescribeBudgetNotificationsForAccount,
   paginateDescribeBudgetPerformanceHistory,
   paginateDescribeBudgets,
+  paginateDescribeBudgetSpend,
+  paginateDescribeBudgetSpendForPrincipal,
   paginateDescribeNotificationsForBudget,
   paginateDescribeSubscribersForNotification,
+  PerBudgetSpendItem$,
   ProductAttributeValues$,
   ResourceLockedException,
   ResourceLockedException$,
@@ -152,6 +171,11 @@ import {
   ServiceQuotaExceededException,
   ServiceQuotaExceededException$,
   Spend$,
+  SpendAttribution,
+  SpendGroup$,
+  SpendPrincipal$,
+  SpendPrincipalType,
+  SpendSummary$,
   SsmActionDefinition$,
   Subscriber$,
   SubscriptionType,
@@ -223,6 +247,10 @@ assert(typeof DescribeBudgetPerformanceHistoryCommand === "function");
 assert(typeof DescribeBudgetPerformanceHistory$ === "object");
 assert(typeof DescribeBudgetsCommand === "function");
 assert(typeof DescribeBudgets$ === "object");
+assert(typeof DescribeBudgetSpendCommand === "function");
+assert(typeof DescribeBudgetSpend$ === "object");
+assert(typeof DescribeBudgetSpendForPrincipalCommand === "function");
+assert(typeof DescribeBudgetSpendForPrincipal$ === "object");
 assert(typeof DescribeNotificationsForBudgetCommand === "function");
 assert(typeof DescribeNotificationsForBudget$ === "object");
 assert(typeof DescribeSubscribersForNotificationCommand === "function");
@@ -249,8 +277,10 @@ assert(typeof ActionHistory$ === "object");
 assert(typeof ActionHistoryDetails$ === "object");
 assert(typeof ActionThreshold$ === "object");
 assert(typeof AutoAdjustData$ === "object");
+assert(typeof BlockServiceActionDefinition$ === "object");
 assert(typeof Budget$ === "object");
 assert(typeof BudgetedAndActualAmounts$ === "object");
+assert(typeof BudgetLimitDimension$ === "object");
 assert(typeof BudgetNotificationsForAccount$ === "object");
 assert(typeof BudgetPerformanceHistory$ === "object");
 assert(typeof CalculatedSpend$ === "object");
@@ -287,6 +317,10 @@ assert(typeof DescribeBudgetPerformanceHistoryRequest$ === "object");
 assert(typeof DescribeBudgetPerformanceHistoryResponse$ === "object");
 assert(typeof DescribeBudgetRequest$ === "object");
 assert(typeof DescribeBudgetResponse$ === "object");
+assert(typeof DescribeBudgetSpendForPrincipalRequest$ === "object");
+assert(typeof DescribeBudgetSpendForPrincipalResponse$ === "object");
+assert(typeof DescribeBudgetSpendRequest$ === "object");
+assert(typeof DescribeBudgetSpendResponse$ === "object");
 assert(typeof DescribeBudgetsRequest$ === "object");
 assert(typeof DescribeBudgetsResponse$ === "object");
 assert(typeof DescribeNotificationsForBudgetRequest$ === "object");
@@ -297,17 +331,23 @@ assert(typeof ExecuteBudgetActionRequest$ === "object");
 assert(typeof ExecuteBudgetActionResponse$ === "object");
 assert(typeof Expression$ === "object");
 assert(typeof ExpressionDimensionValues$ === "object");
+assert(typeof GroupDefinition$ === "object");
 assert(typeof HealthStatus$ === "object");
 assert(typeof HistoricalOptions$ === "object");
 assert(typeof IamActionDefinition$ === "object");
+assert(typeof IdentityCenterAttributeValues$ === "object");
 assert(typeof ListTagsForResourceRequest$ === "object");
 assert(typeof ListTagsForResourceResponse$ === "object");
 assert(typeof Notification$ === "object");
 assert(typeof NotificationWithSubscribers$ === "object");
+assert(typeof PerBudgetSpendItem$ === "object");
 assert(typeof ProductAttributeValues$ === "object");
 assert(typeof ResourceTag$ === "object");
 assert(typeof ScpActionDefinition$ === "object");
 assert(typeof Spend$ === "object");
+assert(typeof SpendGroup$ === "object");
+assert(typeof SpendPrincipal$ === "object");
+assert(typeof SpendSummary$ === "object");
 assert(typeof SsmActionDefinition$ === "object");
 assert(typeof Subscriber$ === "object");
 assert(typeof TagResourceRequest$ === "object");
@@ -330,6 +370,8 @@ assert(typeof ActionSubType === "object");
 assert(typeof ActionType === "object");
 assert(typeof ApprovalModel === "object");
 assert(typeof AutoAdjustType === "object");
+assert(typeof BlockedService === "object");
+assert(typeof BudgetLimitDimensionType === "object");
 assert(typeof BudgetType === "object");
 assert(typeof ComparisonOperator === "object");
 assert(typeof Dimension === "object");
@@ -337,10 +379,14 @@ assert(typeof EventType === "object");
 assert(typeof ExecutionType === "object");
 assert(typeof HealthStatusReason === "object");
 assert(typeof HealthStatusValue === "object");
+assert(typeof IdentityCenterAttributeName === "object");
+assert(typeof LimitStatus === "object");
 assert(typeof MatchOption === "object");
 assert(typeof Metric === "object");
 assert(typeof NotificationState === "object");
 assert(typeof NotificationType === "object");
+assert(typeof SpendAttribution === "object");
+assert(typeof SpendPrincipalType === "object");
 assert(typeof SubscriptionType === "object");
 assert(typeof ThresholdType === "object");
 assert(typeof TimeUnit === "object");
@@ -376,6 +422,8 @@ assert(typeof paginateDescribeBudgetActionsForAccount === "function");
 assert(typeof paginateDescribeBudgetActionsForBudget === "function");
 assert(typeof paginateDescribeBudgetNotificationsForAccount === "function");
 assert(typeof paginateDescribeBudgetPerformanceHistory === "function");
+assert(typeof paginateDescribeBudgetSpend === "function");
+assert(typeof paginateDescribeBudgetSpendForPrincipal === "function");
 assert(typeof paginateDescribeBudgets === "function");
 assert(typeof paginateDescribeNotificationsForBudget === "function");
 assert(typeof paginateDescribeSubscribersForNotification === "function");

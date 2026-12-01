@@ -41,6 +41,9 @@ export interface DescribeBudgetsCommandOutput extends DescribeBudgetsResponse, _
  *   MaxResults: Number("int"),
  *   NextToken: "STRING_VALUE",
  *   ShowFilterExpression: true || false,
+ *   Metrics: [ // MetricsFilter
+ *     "BlendedCost" || "UnblendedCost" || "AmortizedCost" || "NetUnblendedCost" || "NetAmortizedCost" || "UsageQuantity" || "NormalizedUsageAmount" || "Hours" || "PublicOnDemandCost" || "EstimatedContractedCost",
+ *   ],
  * };
  * const command = new DescribeBudgetsCommand(input);
  * const response = await client.send(command);
@@ -52,6 +55,15 @@ export interface DescribeBudgetsCommandOutput extends DescribeBudgetsResponse, _
  * //         Amount: "STRING_VALUE", // required
  * //         Unit: "STRING_VALUE", // required
  * //       },
+ * //       BudgetLimitDimensions: [ // BudgetLimitDimensions
+ * //         { // BudgetLimitDimension
+ * //           Type: "DIMENSION", // required
+ * //           Key: "STRING_VALUE", // required
+ * //         },
+ * //       ],
+ * //       SpendAttributions: [ // SpendAttributions
+ * //         "IDENTITY_CENTER_USER" || "IAM_PRINCIPAL",
+ * //       ],
  * //       PlannedBudgetLimits: { // PlannedBudgetLimits
  * //         "<keys>": {
  * //           Amount: "STRING_VALUE", // required
@@ -76,7 +88,7 @@ export interface DescribeBudgetsCommandOutput extends DescribeBudgetsResponse, _
  * //         IncludeDiscount: true || false,
  * //         UseAmortized: true || false,
  * //       },
- * //       TimeUnit: "DAILY" || "MONTHLY" || "QUARTERLY" || "ANNUALLY" || "CUSTOM", // required
+ * //       TimeUnit: "DAILY" || "WEEKLY" || "MONTHLY" || "QUARTERLY" || "ANNUALLY" || "CUSTOM", // required
  * //       TimePeriod: { // TimePeriod
  * //         Start: new Date("TIMESTAMP"),
  * //         End: new Date("TIMESTAMP"),
@@ -112,11 +124,20 @@ export interface DescribeBudgetsCommandOutput extends DescribeBudgetsResponse, _
  * //             ],
  * //             Not: "<Expression>",
  * //             Dimensions: { // ExpressionDimensionValues
- * //               Key: "AZ" || "INSTANCE_TYPE" || "LINKED_ACCOUNT" || "LINKED_ACCOUNT_NAME" || "OPERATION" || "PURCHASE_TYPE" || "REGION" || "SERVICE" || "SERVICE_CODE" || "USAGE_TYPE" || "USAGE_TYPE_GROUP" || "RECORD_TYPE" || "OPERATING_SYSTEM" || "TENANCY" || "SCOPE" || "PLATFORM" || "SUBSCRIPTION_ID" || "LEGAL_ENTITY_NAME" || "INVOICING_ENTITY" || "DEPLOYMENT_OPTION" || "DATABASE_ENGINE" || "CACHE_ENGINE" || "INSTANCE_TYPE_FAMILY" || "BILLING_ENTITY" || "RESERVATION_ID" || "RESOURCE_ID" || "RIGHTSIZING_TYPE" || "SAVINGS_PLANS_TYPE" || "SAVINGS_PLAN_ARN" || "PAYMENT_OPTION" || "RESERVATION_MODIFIED" || "TAG_KEY" || "COST_CATEGORY_NAME", // required
+ * //               Key: "AZ" || "INSTANCE_TYPE" || "LINKED_ACCOUNT" || "LINKED_ACCOUNT_NAME" || "OPERATION" || "PURCHASE_TYPE" || "REGION" || "IDENTITY_CENTER_USER" || "IDENTITY_CENTER_GROUP" || "IAM_PRINCIPAL" || "SERVICE" || "SERVICE_CODE" || "USAGE_TYPE" || "USAGE_TYPE_GROUP" || "RECORD_TYPE" || "OPERATING_SYSTEM" || "TENANCY" || "SCOPE" || "PLATFORM" || "SUBSCRIPTION_ID" || "LEGAL_ENTITY_NAME" || "INVOICING_ENTITY" || "DEPLOYMENT_OPTION" || "DATABASE_ENGINE" || "CACHE_ENGINE" || "INSTANCE_TYPE_FAMILY" || "BILLING_ENTITY" || "RESERVATION_ID" || "RESOURCE_ID" || "RIGHTSIZING_TYPE" || "SAVINGS_PLANS_TYPE" || "SAVINGS_PLAN_ARN" || "PAYMENT_OPTION" || "RESERVATION_MODIFIED" || "TAG_KEY" || "COST_CATEGORY_NAME", // required
  * //               Values: [ // Values // required
  * //                 "STRING_VALUE",
  * //               ],
  * //               MatchOptions: [ // MatchOptions
+ * //                 "EQUALS" || "ABSENT" || "STARTS_WITH" || "ENDS_WITH" || "CONTAINS" || "GREATER_THAN_OR_EQUAL" || "CASE_SENSITIVE" || "CASE_INSENSITIVE",
+ * //               ],
+ * //             },
+ * //             IdentityCenterAttributes: { // IdentityCenterAttributeValues
+ * //               Key: "organization" || "division" || "department" || "costCenter", // required
+ * //               Values: [ // IdentityCenterAttributeValueList
+ * //                 "STRING_VALUE",
+ * //               ],
+ * //               MatchOptions: [
  * //                 "EQUALS" || "ABSENT" || "STARTS_WITH" || "ENDS_WITH" || "CONTAINS" || "GREATER_THAN_OR_EQUAL" || "CASE_SENSITIVE" || "CASE_INSENSITIVE",
  * //               ],
  * //             },
@@ -154,13 +175,18 @@ export interface DescribeBudgetsCommandOutput extends DescribeBudgetsResponse, _
  * //         ],
  * //         Not: "<Expression>",
  * //         Dimensions: {
- * //           Key: "AZ" || "INSTANCE_TYPE" || "LINKED_ACCOUNT" || "LINKED_ACCOUNT_NAME" || "OPERATION" || "PURCHASE_TYPE" || "REGION" || "SERVICE" || "SERVICE_CODE" || "USAGE_TYPE" || "USAGE_TYPE_GROUP" || "RECORD_TYPE" || "OPERATING_SYSTEM" || "TENANCY" || "SCOPE" || "PLATFORM" || "SUBSCRIPTION_ID" || "LEGAL_ENTITY_NAME" || "INVOICING_ENTITY" || "DEPLOYMENT_OPTION" || "DATABASE_ENGINE" || "CACHE_ENGINE" || "INSTANCE_TYPE_FAMILY" || "BILLING_ENTITY" || "RESERVATION_ID" || "RESOURCE_ID" || "RIGHTSIZING_TYPE" || "SAVINGS_PLANS_TYPE" || "SAVINGS_PLAN_ARN" || "PAYMENT_OPTION" || "RESERVATION_MODIFIED" || "TAG_KEY" || "COST_CATEGORY_NAME", // required
+ * //           Key: "AZ" || "INSTANCE_TYPE" || "LINKED_ACCOUNT" || "LINKED_ACCOUNT_NAME" || "OPERATION" || "PURCHASE_TYPE" || "REGION" || "IDENTITY_CENTER_USER" || "IDENTITY_CENTER_GROUP" || "IAM_PRINCIPAL" || "SERVICE" || "SERVICE_CODE" || "USAGE_TYPE" || "USAGE_TYPE_GROUP" || "RECORD_TYPE" || "OPERATING_SYSTEM" || "TENANCY" || "SCOPE" || "PLATFORM" || "SUBSCRIPTION_ID" || "LEGAL_ENTITY_NAME" || "INVOICING_ENTITY" || "DEPLOYMENT_OPTION" || "DATABASE_ENGINE" || "CACHE_ENGINE" || "INSTANCE_TYPE_FAMILY" || "BILLING_ENTITY" || "RESERVATION_ID" || "RESOURCE_ID" || "RIGHTSIZING_TYPE" || "SAVINGS_PLANS_TYPE" || "SAVINGS_PLAN_ARN" || "PAYMENT_OPTION" || "RESERVATION_MODIFIED" || "TAG_KEY" || "COST_CATEGORY_NAME", // required
  * //           Values: [ // required
  * //             "STRING_VALUE",
  * //           ],
- * //           MatchOptions: [
- * //             "EQUALS" || "ABSENT" || "STARTS_WITH" || "ENDS_WITH" || "CONTAINS" || "GREATER_THAN_OR_EQUAL" || "CASE_SENSITIVE" || "CASE_INSENSITIVE",
+ * //           MatchOptions: "<MatchOptions>",
+ * //         },
+ * //         IdentityCenterAttributes: {
+ * //           Key: "organization" || "division" || "department" || "costCenter", // required
+ * //           Values: [
+ * //             "STRING_VALUE",
  * //           ],
+ * //           MatchOptions: "<MatchOptions>",
  * //         },
  * //         Tags: {
  * //           Key: "STRING_VALUE",
@@ -179,12 +205,21 @@ export interface DescribeBudgetsCommandOutput extends DescribeBudgetsResponse, _
  * //         },
  * //       },
  * //       Metrics: [ // Metrics
- * //         "BlendedCost" || "UnblendedCost" || "AmortizedCost" || "NetUnblendedCost" || "NetAmortizedCost" || "UsageQuantity" || "NormalizedUsageAmount" || "Hours",
+ * //         "BlendedCost" || "UnblendedCost" || "AmortizedCost" || "NetUnblendedCost" || "NetAmortizedCost" || "UsageQuantity" || "NormalizedUsageAmount" || "Hours" || "PublicOnDemandCost" || "EstimatedContractedCost",
  * //       ],
  * //       BillingViewArn: "STRING_VALUE",
  * //       HealthStatus: { // HealthStatus
  * //         Status: "HEALTHY" || "UNHEALTHY",
- * //         StatusReason: "BILLING_VIEW_NO_ACCESS" || "BILLING_VIEW_UNHEALTHY" || "FILTER_INVALID" || "MULTI_YEAR_HISTORICAL_DATA_DISABLED",
+ * //         StatusReason: "BILLING_VIEW_NO_ACCESS" || "BILLING_VIEW_UNHEALTHY" || "FILTER_INVALID" || "MULTI_YEAR_HISTORICAL_DATA_DISABLED" || "IDENTITY_CENTER_PREFERENCE_CHANGED",
+ * //         LastUpdatedTime: new Date("TIMESTAMP"),
+ * //       },
+ * //       SpendSummary: { // SpendSummary
+ * //         PrincipalsWithSpend: Number("int"),
+ * //         LimitsReached: Number("int"),
+ * //         TotalSpend: {
+ * //           Amount: "STRING_VALUE", // required
+ * //           Unit: "STRING_VALUE", // required
+ * //         },
  * //         LastUpdatedTime: new Date("TIMESTAMP"),
  * //       },
  * //     },

@@ -41,6 +41,7 @@ export interface UpdateNotificationCommandOutput extends UpdateNotificationRespo
  *     Threshold: Number("double"), // required
  *     ThresholdType: "PERCENTAGE" || "ABSOLUTE_VALUE",
  *     NotificationState: "OK" || "ALARM",
+ *     InAlarmCount: Number("int"),
  *   },
  *   NewNotification: {
  *     NotificationType: "ACTUAL" || "FORECASTED", // required
@@ -48,6 +49,7 @@ export interface UpdateNotificationCommandOutput extends UpdateNotificationRespo
  *     Threshold: Number("double"), // required
  *     ThresholdType: "PERCENTAGE" || "ABSOLUTE_VALUE",
  *     NotificationState: "OK" || "ALARM",
+ *     InAlarmCount: Number("int"),
  *   },
  * };
  * const command = new UpdateNotificationCommand(input);

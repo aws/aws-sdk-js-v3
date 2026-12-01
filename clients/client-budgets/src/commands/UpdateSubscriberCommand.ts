@@ -41,6 +41,7 @@ export interface UpdateSubscriberCommandOutput extends UpdateSubscriberResponse,
  *     Threshold: Number("double"), // required
  *     ThresholdType: "PERCENTAGE" || "ABSOLUTE_VALUE",
  *     NotificationState: "OK" || "ALARM",
+ *     InAlarmCount: Number("int"),
  *   },
  *   OldSubscriber: { // Subscriber
  *     SubscriptionType: "SNS" || "EMAIL", // required

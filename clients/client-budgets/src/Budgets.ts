@@ -89,6 +89,16 @@ import {
   DescribeBudgetsCommand,
 } from "./commands/DescribeBudgetsCommand";
 import {
+  type DescribeBudgetSpendCommandInput,
+  type DescribeBudgetSpendCommandOutput,
+  DescribeBudgetSpendCommand,
+} from "./commands/DescribeBudgetSpendCommand";
+import {
+  type DescribeBudgetSpendForPrincipalCommandInput,
+  type DescribeBudgetSpendForPrincipalCommandOutput,
+  DescribeBudgetSpendForPrincipalCommand,
+} from "./commands/DescribeBudgetSpendForPrincipalCommand";
+import {
   type DescribeNotificationsForBudgetCommandInput,
   type DescribeNotificationsForBudgetCommandOutput,
   DescribeNotificationsForBudgetCommand,
@@ -146,6 +156,8 @@ import {
 } from "./pagination/DescribeBudgetNotificationsForAccountPaginator";
 import { paginateDescribeBudgetPerformanceHistory } from "./pagination/DescribeBudgetPerformanceHistoryPaginator";
 import { paginateDescribeBudgets } from "./pagination/DescribeBudgetsPaginator";
+import { paginateDescribeBudgetSpendForPrincipal } from "./pagination/DescribeBudgetSpendForPrincipalPaginator";
+import { paginateDescribeBudgetSpend } from "./pagination/DescribeBudgetSpendPaginator";
 import { paginateDescribeNotificationsForBudget } from "./pagination/DescribeNotificationsForBudgetPaginator";
 import { paginateDescribeSubscribersForNotification } from "./pagination/DescribeSubscribersForNotificationPaginator";
 
@@ -166,6 +178,8 @@ const commands = {
   DescribeBudgetNotificationsForAccountCommand,
   DescribeBudgetPerformanceHistoryCommand,
   DescribeBudgetsCommand,
+  DescribeBudgetSpendCommand,
+  DescribeBudgetSpendForPrincipalCommand,
   DescribeNotificationsForBudgetCommand,
   DescribeSubscribersForNotificationCommand,
   ExecuteBudgetActionCommand,
@@ -184,6 +198,8 @@ const paginators = {
   paginateDescribeBudgetNotificationsForAccount,
   paginateDescribeBudgetPerformanceHistory,
   paginateDescribeBudgets,
+  paginateDescribeBudgetSpend,
+  paginateDescribeBudgetSpendForPrincipal,
   paginateDescribeNotificationsForBudget,
   paginateDescribeSubscribersForNotification,
 };
@@ -469,6 +485,40 @@ export interface Budgets {
   ): void;
 
   /**
+   * @see {@link DescribeBudgetSpendCommand}
+   */
+  describeBudgetSpend(
+    args: DescribeBudgetSpendCommandInput,
+    options?: BudgetsRequestOptions
+  ): Promise<DescribeBudgetSpendCommandOutput>;
+  describeBudgetSpend(
+    args: DescribeBudgetSpendCommandInput,
+    cb: (err: any, data?: DescribeBudgetSpendCommandOutput) => void
+  ): void;
+  describeBudgetSpend(
+    args: DescribeBudgetSpendCommandInput,
+    options: BudgetsRequestOptions,
+    cb: (err: any, data?: DescribeBudgetSpendCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DescribeBudgetSpendForPrincipalCommand}
+   */
+  describeBudgetSpendForPrincipal(
+    args: DescribeBudgetSpendForPrincipalCommandInput,
+    options?: BudgetsRequestOptions
+  ): Promise<DescribeBudgetSpendForPrincipalCommandOutput>;
+  describeBudgetSpendForPrincipal(
+    args: DescribeBudgetSpendForPrincipalCommandInput,
+    cb: (err: any, data?: DescribeBudgetSpendForPrincipalCommandOutput) => void
+  ): void;
+  describeBudgetSpendForPrincipal(
+    args: DescribeBudgetSpendForPrincipalCommandInput,
+    options: BudgetsRequestOptions,
+    cb: (err: any, data?: DescribeBudgetSpendForPrincipalCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DescribeNotificationsForBudgetCommand}
    */
   describeNotificationsForBudget(
@@ -703,6 +753,28 @@ export interface Budgets {
     args: DescribeBudgetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<DescribeBudgetsCommandOutput>;
+
+  /**
+   * @see {@link DescribeBudgetSpendCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link DescribeBudgetSpendCommandOutput}.
+   */
+  paginateDescribeBudgetSpend(
+    args: DescribeBudgetSpendCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<DescribeBudgetSpendCommandOutput>;
+
+  /**
+   * @see {@link DescribeBudgetSpendForPrincipalCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link DescribeBudgetSpendForPrincipalCommandOutput}.
+   */
+  paginateDescribeBudgetSpendForPrincipal(
+    args: DescribeBudgetSpendForPrincipalCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<DescribeBudgetSpendForPrincipalCommandOutput>;
 
   /**
    * @see {@link DescribeNotificationsForBudgetCommand}

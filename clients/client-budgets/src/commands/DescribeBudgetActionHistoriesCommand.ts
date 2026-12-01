@@ -59,7 +59,7 @@ export interface DescribeBudgetActionHistoriesCommandOutput extends DescribeBudg
  * //           ActionId: "STRING_VALUE", // required
  * //           BudgetName: "STRING_VALUE", // required
  * //           NotificationType: "ACTUAL" || "FORECASTED", // required
- * //           ActionType: "APPLY_IAM_POLICY" || "APPLY_SCP_POLICY" || "RUN_SSM_DOCUMENTS", // required
+ * //           ActionType: "APPLY_IAM_POLICY" || "APPLY_SCP_POLICY" || "RUN_SSM_DOCUMENTS" || "BLOCK_SERVICE", // required
  * //           ActionThreshold: { // ActionThreshold
  * //             ActionThresholdValue: Number("double"), // required
  * //             ActionThresholdType: "PERCENTAGE" || "ABSOLUTE_VALUE", // required
@@ -89,6 +89,9 @@ export interface DescribeBudgetActionHistoriesCommandOutput extends DescribeBudg
  * //               InstanceIds: [ // InstanceIds // required
  * //                 "STRING_VALUE",
  * //               ],
+ * //             },
+ * //             BlockServiceActionDefinition: { // BlockServiceActionDefinition
+ * //               Service: "BEDROCK", // required
  * //             },
  * //           },
  * //           ExecutionRoleArn: "STRING_VALUE", // required

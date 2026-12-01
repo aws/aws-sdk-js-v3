@@ -44,6 +44,7 @@ export interface DeleteNotificationCommandOutput extends DeleteNotificationRespo
  *     Threshold: Number("double"), // required
  *     ThresholdType: "PERCENTAGE" || "ABSOLUTE_VALUE",
  *     NotificationState: "OK" || "ALARM",
+ *     InAlarmCount: Number("int"),
  *   },
  * };
  * const command = new DeleteNotificationCommand(input);

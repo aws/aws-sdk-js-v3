@@ -41,6 +41,7 @@ export interface CreateNotificationCommandOutput extends CreateNotificationRespo
  *     Threshold: Number("double"), // required
  *     ThresholdType: "PERCENTAGE" || "ABSOLUTE_VALUE",
  *     NotificationState: "OK" || "ALARM",
+ *     InAlarmCount: Number("int"),
  *   },
  *   Subscribers: [ // Subscribers // required
  *     { // Subscriber
