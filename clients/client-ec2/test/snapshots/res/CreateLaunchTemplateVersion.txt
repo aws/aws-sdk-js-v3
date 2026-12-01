@@ -104,6 +104,37 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <ebsCardIndex>
                             0
                         </ebsCardIndex>
+                        <multiAvailabilityZoneConfiguration>
+                            <configurationType>
+                                __ConfigurationType__
+                            </configurationType>
+                            <standbyAvailabilityZoneSet>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                            </standbyAvailabilityZoneSet>
+                        </multiAvailabilityZoneConfiguration>
                     </ebs>
                     <noDevice>
                         __NoDevice__
@@ -147,6 +178,37 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <ebsCardIndex>
                             0
                         </ebsCardIndex>
+                        <multiAvailabilityZoneConfiguration>
+                            <configurationType>
+                                __ConfigurationType__
+                            </configurationType>
+                            <standbyAvailabilityZoneSet>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                            </standbyAvailabilityZoneSet>
+                        </multiAvailabilityZoneConfiguration>
                     </ebs>
                     <noDevice>
                         __NoDevice__
@@ -190,6 +252,37 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <ebsCardIndex>
                             0
                         </ebsCardIndex>
+                        <multiAvailabilityZoneConfiguration>
+                            <configurationType>
+                                __ConfigurationType__
+                            </configurationType>
+                            <standbyAvailabilityZoneSet>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                            </standbyAvailabilityZoneSet>
+                        </multiAvailabilityZoneConfiguration>
                     </ebs>
                     <noDevice>
                         __NoDevice__
@@ -1540,7 +1633,24 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             VolumeType: "__VolumeType__",
             Throughput: (number) 0,
             VolumeInitializationRate: (number) 0,
-            EbsCardIndex: (number) 0
+            EbsCardIndex: (number) 0,
+            MultiAvailabilityZoneConfiguration: {
+              ConfigurationType: "__ConfigurationType__",
+              StandbyAvailabilityZones: [
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                }
+              ]
+            }
           },
           NoDevice: "__NoDevice__"
         },
@@ -1557,7 +1667,24 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             VolumeType: "__VolumeType__",
             Throughput: (number) 0,
             VolumeInitializationRate: (number) 0,
-            EbsCardIndex: (number) 0
+            EbsCardIndex: (number) 0,
+            MultiAvailabilityZoneConfiguration: {
+              ConfigurationType: "__ConfigurationType__",
+              StandbyAvailabilityZones: [
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                }
+              ]
+            }
           },
           NoDevice: "__NoDevice__"
         },
@@ -1574,7 +1701,24 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             VolumeType: "__VolumeType__",
             Throughput: (number) 0,
             VolumeInitializationRate: (number) 0,
-            EbsCardIndex: (number) 0
+            EbsCardIndex: (number) 0,
+            MultiAvailabilityZoneConfiguration: {
+              ConfigurationType: "__ConfigurationType__",
+              StandbyAvailabilityZones: [
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                }
+              ]
+            }
           },
           NoDevice: "__NoDevice__"
         }

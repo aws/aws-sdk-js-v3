@@ -77,7 +77,7 @@ export interface DescribeVolumesCommandOutput extends DescribeVolumesResult, __M
  * //           Value: "STRING_VALUE",
  * //         },
  * //       ],
- * //       VolumeType: "standard" || "io1" || "io2" || "gp2" || "sc1" || "st1" || "gp3",
+ * //       VolumeType: "standard" || "io1" || "io2" || "gp2" || "sc1" || "st1" || "gp3" || "gp3a" || "io2a",
  * //       FastRestored: true || false,
  * //       MultiAttachEnabled: true || false,
  * //       Throughput: Number("int"),
@@ -90,6 +90,16 @@ export interface DescribeVolumesCommandOutput extends DescribeVolumesResult, __M
  * //       VolumeInitializationRate: Number("int"),
  * //       VolumeArn: "STRING_VALUE",
  * //       OwnerId: "STRING_VALUE",
+ * //       MultiAvailabilityZoneConfiguration: { // MultiAvailabilityZoneVolumeConfiguration
+ * //         ConfigurationType: "multi-az-1",
+ * //         StandbyAvailabilityZones: [ // StandbyVolumeAvailabilityZoneList
+ * //           { // StandbyVolumeAvailabilityZone
+ * //             AvailabilityZone: "STRING_VALUE",
+ * //             AvailabilityZoneId: "STRING_VALUE",
+ * //           },
+ * //         ],
+ * //       },
+ * //       TrimOnAttach: "enabled" || "disabled",
  * //       VolumeId: "STRING_VALUE",
  * //       Size: Number("int"),
  * //       SnapshotId: "STRING_VALUE",
@@ -102,6 +112,9 @@ export interface DescribeVolumesCommandOutput extends DescribeVolumesResult, __M
  * //           AssociatedResource: "STRING_VALUE",
  * //           InstanceOwningService: "STRING_VALUE",
  * //           EbsCardIndex: Number("int"),
+ * //           AvailabilityZone: "STRING_VALUE",
+ * //           AvailabilityZoneId: "STRING_VALUE",
+ * //           TrimState: "enabled" || "disabled",
  * //           VolumeId: "STRING_VALUE",
  * //           InstanceId: "STRING_VALUE",
  * //           Device: "STRING_VALUE",
@@ -126,6 +139,92 @@ export interface DescribeVolumesCommandOutput extends DescribeVolumesResult, __M
  * @throws {@link EC2ServiceException}
  * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ *
+ * @example To describe the TRIM setting and state of a volume
+ * ```javascript
+ * // This example describes the volume ``vol-1234567890abcdef0``. The response shows the volume's TrimOnAttach setting and the TrimState of its attachment to the instance ``i-1234567890abcdef0``.
+ * const input = {
+ *   VolumeIds: [
+ *     "vol-1234567890abcdef0"
+ *   ]
+ * };
+ * const command = new DescribeVolumesCommand(input);
+ * const response = await client.send(command);
+ * /* response is
+ * {
+ *   Volumes: [
+ *     {
+ *       Attachments: [
+ *         {
+ *           AttachTime: "2026-11-23T19:02:11.000Z",
+ *           DeleteOnTermination: false,
+ *           Device: "/dev/sdf",
+ *           InstanceId: "i-1234567890abcdef0",
+ *           State: "attached",
+ *           TrimState: "enabled",
+ *           VolumeId: "vol-1234567890abcdef0"
+ *         }
+ *       ],
+ *       AvailabilityZone: "us-east-1a",
+ *       AvailabilityZoneId: "use1-az1",
+ *       CreateTime: "2026-11-23T18:52:32.724Z",
+ *       Encrypted: false,
+ *       Iops: 3000,
+ *       MultiAttachEnabled: false,
+ *       Size: 100,
+ *       SnapshotId: "",
+ *       State: "in-use",
+ *       Throughput: 125,
+ *       TrimOnAttach: "enabled",
+ *       VolumeId: "vol-1234567890abcdef0",
+ *       VolumeType: "gp3a"
+ *     }
+ *   ]
+ * }
+ * *\/
+ * ```
+ *
+ * @example To describe a Multi-AZ volume
+ * ```javascript
+ * // This example describes the Multi-AZ volume ``vol-1234567890abcdef0``. The response includes the volume's Multi-AZ configuration, which lists its standby Availability Zone.
+ * const input = {
+ *   VolumeIds: [
+ *     "vol-1234567890abcdef0"
+ *   ]
+ * };
+ * const command = new DescribeVolumesCommand(input);
+ * const response = await client.send(command);
+ * /* response is
+ * {
+ *   Volumes: [
+ *     {
+ *       Attachments:       [],
+ *       AvailabilityZone: "us-east-1a",
+ *       AvailabilityZoneId: "use1-az1",
+ *       CreateTime: "2026-11-11T18:52:32.724Z",
+ *       Encrypted: false,
+ *       Iops: 3000,
+ *       MultiAttachEnabled: false,
+ *       MultiAvailabilityZoneConfiguration: {
+ *         ConfigurationType: "multi-az-1",
+ *         StandbyAvailabilityZones: [
+ *           {
+ *             AvailabilityZone: "us-east-1b",
+ *             AvailabilityZoneId: "use1-az2"
+ *           }
+ *         ]
+ *       },
+ *       Size: 100,
+ *       SnapshotId: "",
+ *       State: "available",
+ *       Throughput: 125,
+ *       VolumeId: "vol-1234567890abcdef0",
+ *       VolumeType: "gp3"
+ *     }
+ *   ]
+ * }
+ * *\/
+ * ```
  *
  * @example To describe all volumes
  * ```javascript

@@ -181,6 +181,37 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                 <availabilityZone>
                     __AvailabilityZone__
                 </availabilityZone>
+                <multiAvailabilityZoneConfiguration>
+                    <configurationType>
+                        __ConfigurationType__
+                    </configurationType>
+                    <standbyAvailabilityZoneSet>
+                        <item>
+                            <availabilityZone>
+                                __AvailabilityZone__
+                            </availabilityZone>
+                            <availabilityZoneId>
+                                __AvailabilityZoneId__
+                            </availabilityZoneId>
+                        </item>
+                        <item>
+                            <availabilityZone>
+                                __AvailabilityZone__
+                            </availabilityZone>
+                            <availabilityZoneId>
+                                __AvailabilityZoneId__
+                            </availabilityZoneId>
+                        </item>
+                        <item>
+                            <availabilityZone>
+                                __AvailabilityZone__
+                            </availabilityZone>
+                            <availabilityZoneId>
+                                __AvailabilityZoneId__
+                            </availabilityZoneId>
+                        </item>
+                    </standbyAvailabilityZoneSet>
+                </multiAvailabilityZoneConfiguration>
                 <encrypted>
                     false
                 </encrypted>
@@ -233,6 +264,37 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                 <availabilityZone>
                     __AvailabilityZone__
                 </availabilityZone>
+                <multiAvailabilityZoneConfiguration>
+                    <configurationType>
+                        __ConfigurationType__
+                    </configurationType>
+                    <standbyAvailabilityZoneSet>
+                        <item>
+                            <availabilityZone>
+                                __AvailabilityZone__
+                            </availabilityZone>
+                            <availabilityZoneId>
+                                __AvailabilityZoneId__
+                            </availabilityZoneId>
+                        </item>
+                        <item>
+                            <availabilityZone>
+                                __AvailabilityZone__
+                            </availabilityZone>
+                            <availabilityZoneId>
+                                __AvailabilityZoneId__
+                            </availabilityZoneId>
+                        </item>
+                        <item>
+                            <availabilityZone>
+                                __AvailabilityZone__
+                            </availabilityZone>
+                            <availabilityZoneId>
+                                __AvailabilityZoneId__
+                            </availabilityZoneId>
+                        </item>
+                    </standbyAvailabilityZoneSet>
+                </multiAvailabilityZoneConfiguration>
                 <encrypted>
                     false
                 </encrypted>
@@ -285,6 +347,37 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                 <availabilityZone>
                     __AvailabilityZone__
                 </availabilityZone>
+                <multiAvailabilityZoneConfiguration>
+                    <configurationType>
+                        __ConfigurationType__
+                    </configurationType>
+                    <standbyAvailabilityZoneSet>
+                        <item>
+                            <availabilityZone>
+                                __AvailabilityZone__
+                            </availabilityZone>
+                            <availabilityZoneId>
+                                __AvailabilityZoneId__
+                            </availabilityZoneId>
+                        </item>
+                        <item>
+                            <availabilityZone>
+                                __AvailabilityZone__
+                            </availabilityZone>
+                            <availabilityZoneId>
+                                __AvailabilityZoneId__
+                            </availabilityZoneId>
+                        </item>
+                        <item>
+                            <availabilityZone>
+                                __AvailabilityZone__
+                            </availabilityZone>
+                            <availabilityZoneId>
+                                __AvailabilityZoneId__
+                            </availabilityZoneId>
+                        </item>
+                    </standbyAvailabilityZoneSet>
+                </multiAvailabilityZoneConfiguration>
                 <encrypted>
                     false
                 </encrypted>
@@ -391,6 +484,23 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         Throughput: (number) 0,
         OutpostArn: "__OutpostArn__",
         AvailabilityZone: "__AvailabilityZone__",
+        MultiAvailabilityZoneConfiguration: {
+          ConfigurationType: "__ConfigurationType__",
+          StandbyAvailabilityZones: [
+            {
+              AvailabilityZone: "__AvailabilityZone__",
+              AvailabilityZoneId: "__AvailabilityZoneId__"
+            },
+            {
+              AvailabilityZone: "__AvailabilityZone__",
+              AvailabilityZoneId: "__AvailabilityZoneId__"
+            },
+            {
+              AvailabilityZone: "__AvailabilityZone__",
+              AvailabilityZoneId: "__AvailabilityZoneId__"
+            }
+          ]
+        },
         Encrypted: (boolean) false,
         VolumeInitializationRate: (number) 0,
         AvailabilityZoneId: "__AvailabilityZoneId__",
@@ -411,6 +521,23 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         Throughput: (number) 0,
         OutpostArn: "__OutpostArn__",
         AvailabilityZone: "__AvailabilityZone__",
+        MultiAvailabilityZoneConfiguration: {
+          ConfigurationType: "__ConfigurationType__",
+          StandbyAvailabilityZones: [
+            {
+              AvailabilityZone: "__AvailabilityZone__",
+              AvailabilityZoneId: "__AvailabilityZoneId__"
+            },
+            {
+              AvailabilityZone: "__AvailabilityZone__",
+              AvailabilityZoneId: "__AvailabilityZoneId__"
+            },
+            {
+              AvailabilityZone: "__AvailabilityZone__",
+              AvailabilityZoneId: "__AvailabilityZoneId__"
+            }
+          ]
+        },
         Encrypted: (boolean) false,
         VolumeInitializationRate: (number) 0,
         AvailabilityZoneId: "__AvailabilityZoneId__",
@@ -431,6 +558,23 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         Throughput: (number) 0,
         OutpostArn: "__OutpostArn__",
         AvailabilityZone: "__AvailabilityZone__",
+        MultiAvailabilityZoneConfiguration: {
+          ConfigurationType: "__ConfigurationType__",
+          StandbyAvailabilityZones: [
+            {
+              AvailabilityZone: "__AvailabilityZone__",
+              AvailabilityZoneId: "__AvailabilityZoneId__"
+            },
+            {
+              AvailabilityZone: "__AvailabilityZone__",
+              AvailabilityZoneId: "__AvailabilityZoneId__"
+            },
+            {
+              AvailabilityZone: "__AvailabilityZone__",
+              AvailabilityZoneId: "__AvailabilityZoneId__"
+            }
+          ]
+        },
         Encrypted: (boolean) false,
         VolumeInitializationRate: (number) 0,
         AvailabilityZoneId: "__AvailabilityZoneId__",

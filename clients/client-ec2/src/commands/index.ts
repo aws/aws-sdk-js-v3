@@ -595,6 +595,7 @@ export * from "./ExportClientVpnClientConfigurationCommand";
 export * from "./ExportImageCommand";
 export * from "./ExportTransitGatewayRoutesCommand";
 export * from "./ExportVerifiedAccessInstanceClientConfigurationCommand";
+export * from "./FailoverVolumesCommand";
 export * from "./GetActiveVpnTunnelStatusCommand";
 export * from "./GetAllowedImagesSettingsCommand";
 export * from "./GetAssociatedEnclaveCertificateIamRolesCommand";

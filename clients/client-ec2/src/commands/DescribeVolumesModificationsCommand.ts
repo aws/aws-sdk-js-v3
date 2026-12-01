@@ -2,7 +2,8 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { DescribeVolumesModificationsRequest, DescribeVolumesModificationsResult } from "../models/models_5";
+import type { DescribeVolumesModificationsRequest } from "../models/models_5";
+import type { DescribeVolumesModificationsResult } from "../models/models_6";
 import { DescribeVolumesModifications$ } from "../schemas/schemas_0";
 
 /**
@@ -62,12 +63,12 @@ export interface DescribeVolumesModificationsCommandOutput extends DescribeVolum
  * //       StatusMessage: "STRING_VALUE",
  * //       TargetSize: Number("int"),
  * //       TargetIops: Number("int"),
- * //       TargetVolumeType: "standard" || "io1" || "io2" || "gp2" || "sc1" || "st1" || "gp3",
+ * //       TargetVolumeType: "standard" || "io1" || "io2" || "gp2" || "sc1" || "st1" || "gp3" || "gp3a" || "io2a",
  * //       TargetThroughput: Number("int"),
  * //       TargetMultiAttachEnabled: true || false,
  * //       OriginalSize: Number("int"),
  * //       OriginalIops: Number("int"),
- * //       OriginalVolumeType: "standard" || "io1" || "io2" || "gp2" || "sc1" || "st1" || "gp3",
+ * //       OriginalVolumeType: "standard" || "io1" || "io2" || "gp2" || "sc1" || "st1" || "gp3" || "gp3a" || "io2a",
  * //       OriginalThroughput: Number("int"),
  * //       OriginalMultiAttachEnabled: true || false,
  * //       Progress: Number("long"),
@@ -78,6 +79,26 @@ export interface DescribeVolumesModificationsCommandOutput extends DescribeVolum
  * //         Principal: "STRING_VALUE",
  * //         HiddenByDefault: true || false,
  * //       },
+ * //       OriginalMultiAvailabilityZoneConfiguration: { // MultiAvailabilityZoneVolumeConfiguration
+ * //         ConfigurationType: "multi-az-1",
+ * //         StandbyAvailabilityZones: [ // StandbyVolumeAvailabilityZoneList
+ * //           { // StandbyVolumeAvailabilityZone
+ * //             AvailabilityZone: "STRING_VALUE",
+ * //             AvailabilityZoneId: "STRING_VALUE",
+ * //           },
+ * //         ],
+ * //       },
+ * //       TargetMultiAvailabilityZoneConfiguration: {
+ * //         ConfigurationType: "multi-az-1",
+ * //         StandbyAvailabilityZones: [
+ * //           {
+ * //             AvailabilityZone: "STRING_VALUE",
+ * //             AvailabilityZoneId: "STRING_VALUE",
+ * //           },
+ * //         ],
+ * //       },
+ * //       TargetTrimOnAttach: "enabled" || "disabled",
+ * //       OriginalTrimOnAttach: "enabled" || "disabled",
  * //     },
  * //   ],
  * // };
@@ -93,6 +114,96 @@ export interface DescribeVolumesModificationsCommandOutput extends DescribeVolum
  * @throws {@link EC2ServiceException}
  * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ *
+ * @example To describe a modification of the TRIM setting of a volume
+ * ```javascript
+ * // This example describes the modification that changed the TrimOnAttach setting of the volume ``vol-1234567890abcdef0`` from ``enabled`` to ``disabled``.
+ * const input = {
+ *   VolumeIds: [
+ *     "vol-1234567890abcdef0"
+ *   ]
+ * };
+ * const command = new DescribeVolumesModificationsCommand(input);
+ * const response = await client.send(command);
+ * /* response is
+ * {
+ *   VolumesModifications: [
+ *     {
+ *       EndTime: "2026-11-23T20:16:37.000Z",
+ *       ModificationState: "completed",
+ *       OriginalIops: 3000,
+ *       OriginalMultiAttachEnabled: false,
+ *       OriginalSize: 100,
+ *       OriginalThroughput: 125,
+ *       OriginalTrimOnAttach: "enabled",
+ *       OriginalVolumeType: "gp3a",
+ *       Progress: 100,
+ *       StartTime: "2026-11-23T20:15:10.000Z",
+ *       TargetIops: 3000,
+ *       TargetMultiAttachEnabled: false,
+ *       TargetSize: 100,
+ *       TargetThroughput: 125,
+ *       TargetTrimOnAttach: "disabled",
+ *       TargetVolumeType: "gp3a",
+ *       VolumeId: "vol-1234567890abcdef0"
+ *     }
+ *   ]
+ * }
+ * *\/
+ * ```
+ *
+ * @example To describe a modification of a Multi-AZ volume
+ * ```javascript
+ * // This example describes the modification that moved the standby replica of the Multi-AZ volume ``vol-1234567890abcdef0`` from the Availability Zone ``us-east-1b`` to the Availability Zone ``us-east-1c``.
+ * const input = {
+ *   VolumeIds: [
+ *     "vol-1234567890abcdef0"
+ *   ]
+ * };
+ * const command = new DescribeVolumesModificationsCommand(input);
+ * const response = await client.send(command);
+ * /* response is
+ * {
+ *   VolumesModifications: [
+ *     {
+ *       EndTime: "2026-11-11T20:42:37.000Z",
+ *       ModificationState: "completed",
+ *       OriginalIops: 3000,
+ *       OriginalMultiAttachEnabled: false,
+ *       OriginalMultiAvailabilityZoneConfiguration: {
+ *         ConfigurationType: "multi-az-1",
+ *         StandbyAvailabilityZones: [
+ *           {
+ *             AvailabilityZone: "us-east-1b",
+ *             AvailabilityZoneId: "use1-az2"
+ *           }
+ *         ]
+ *       },
+ *       OriginalSize: 100,
+ *       OriginalThroughput: 125,
+ *       OriginalVolumeType: "gp3",
+ *       Progress: 100,
+ *       StartTime: "2026-11-11T20:15:10.000Z",
+ *       TargetIops: 3000,
+ *       TargetMultiAttachEnabled: false,
+ *       TargetMultiAvailabilityZoneConfiguration: {
+ *         ConfigurationType: "multi-az-1",
+ *         StandbyAvailabilityZones: [
+ *           {
+ *             AvailabilityZone: "us-east-1c",
+ *             AvailabilityZoneId: "use1-az4"
+ *           }
+ *         ]
+ *       },
+ *       TargetSize: 100,
+ *       TargetThroughput: 125,
+ *       TargetVolumeType: "gp3",
+ *       VolumeId: "vol-1234567890abcdef0"
+ *     }
+ *   ]
+ * }
+ * *\/
+ * ```
  *
  * @public
  */

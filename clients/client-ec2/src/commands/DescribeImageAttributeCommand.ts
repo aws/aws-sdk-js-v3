@@ -87,11 +87,20 @@ export interface DescribeImageAttributeCommandOutput extends ImageAttribute, __M
  * //         Iops: Number("int"),
  * //         SnapshotId: "STRING_VALUE",
  * //         VolumeSize: Number("int"),
- * //         VolumeType: "standard" || "io1" || "io2" || "gp2" || "sc1" || "st1" || "gp3",
+ * //         VolumeType: "standard" || "io1" || "io2" || "gp2" || "sc1" || "st1" || "gp3" || "gp3a" || "io2a",
  * //         KmsKeyId: "STRING_VALUE",
  * //         Throughput: Number("int"),
  * //         OutpostArn: "STRING_VALUE",
  * //         AvailabilityZone: "STRING_VALUE",
+ * //         MultiAvailabilityZoneConfiguration: { // MultiAvailabilityZoneVolumeConfiguration
+ * //           ConfigurationType: "multi-az-1",
+ * //           StandbyAvailabilityZones: [ // StandbyVolumeAvailabilityZoneList
+ * //             { // StandbyVolumeAvailabilityZone
+ * //               AvailabilityZone: "STRING_VALUE",
+ * //               AvailabilityZoneId: "STRING_VALUE",
+ * //             },
+ * //           ],
+ * //         },
  * //         Encrypted: true || false,
  * //         VolumeInitializationRate: Number("int"),
  * //         AvailabilityZoneId: "STRING_VALUE",

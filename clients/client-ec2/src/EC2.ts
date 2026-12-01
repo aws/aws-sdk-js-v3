@@ -2977,6 +2977,11 @@ import {
   ExportVerifiedAccessInstanceClientConfigurationCommand,
 } from "./commands/ExportVerifiedAccessInstanceClientConfigurationCommand";
 import {
+  type FailoverVolumesCommandInput,
+  type FailoverVolumesCommandOutput,
+  FailoverVolumesCommand,
+} from "./commands/FailoverVolumesCommand";
+import {
   type GetActiveVpnTunnelStatusCommandInput,
   type GetActiveVpnTunnelStatusCommandOutput,
   GetActiveVpnTunnelStatusCommand,
@@ -5254,6 +5259,7 @@ const commands = {
   ExportImageCommand,
   ExportTransitGatewayRoutesCommand,
   ExportVerifiedAccessInstanceClientConfigurationCommand,
+  FailoverVolumesCommand,
   GetActiveVpnTunnelStatusCommand,
   GetAllowedImagesSettingsCommand,
   GetAssociatedEnclaveCertificateIamRolesCommand,
@@ -16130,6 +16136,24 @@ export interface EC2 {
     args: ExportVerifiedAccessInstanceClientConfigurationCommandInput,
     options: EC2RequestOptions,
     cb: (err: any, data?: ExportVerifiedAccessInstanceClientConfigurationCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link FailoverVolumesCommand}
+   */
+  failoverVolumes(): Promise<FailoverVolumesCommandOutput>;
+  failoverVolumes(
+    args: FailoverVolumesCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<FailoverVolumesCommandOutput>;
+  failoverVolumes(
+    args: FailoverVolumesCommandInput,
+    cb: (err: any, data?: FailoverVolumesCommandOutput) => void
+  ): void;
+  failoverVolumes(
+    args: FailoverVolumesCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: FailoverVolumesCommandOutput) => void
   ): void;
 
   /**

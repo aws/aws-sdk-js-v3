@@ -83,6 +83,37 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             <recycleBinExitTime>
                 2000-01-01T04:59:59.999Z
             </recycleBinExitTime>
+            <multiAvailabilityZoneConfiguration>
+                <configurationType>
+                    __ConfigurationType__
+                </configurationType>
+                <standbyAvailabilityZoneSet>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                </standbyAvailabilityZoneSet>
+            </multiAvailabilityZoneConfiguration>
         </item>
         <item>
             <volumeId>
@@ -138,6 +169,37 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             <recycleBinExitTime>
                 2000-01-01T04:59:59.999Z
             </recycleBinExitTime>
+            <multiAvailabilityZoneConfiguration>
+                <configurationType>
+                    __ConfigurationType__
+                </configurationType>
+                <standbyAvailabilityZoneSet>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                </standbyAvailabilityZoneSet>
+            </multiAvailabilityZoneConfiguration>
         </item>
         <item>
             <volumeId>
@@ -193,6 +255,37 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             <recycleBinExitTime>
                 2000-01-01T04:59:59.999Z
             </recycleBinExitTime>
+            <multiAvailabilityZoneConfiguration>
+                <configurationType>
+                    __ConfigurationType__
+                </configurationType>
+                <standbyAvailabilityZoneSet>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                </standbyAvailabilityZoneSet>
+            </multiAvailabilityZoneConfiguration>
         </item>
     </volumeSet>
     <nextToken>
@@ -223,7 +316,24 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
       },
       CreateTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
       RecycleBinEnterTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-      RecycleBinExitTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
+      RecycleBinExitTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+      MultiAvailabilityZoneConfiguration: {
+        ConfigurationType: "__ConfigurationType__",
+        StandbyAvailabilityZones: [
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          },
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          },
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          }
+        ]
+      }
     },
     {
       VolumeId: "__VolumeId__",
@@ -244,7 +354,24 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
       },
       CreateTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
       RecycleBinEnterTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-      RecycleBinExitTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
+      RecycleBinExitTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+      MultiAvailabilityZoneConfiguration: {
+        ConfigurationType: "__ConfigurationType__",
+        StandbyAvailabilityZones: [
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          },
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          },
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          }
+        ]
+      }
     },
     {
       VolumeId: "__VolumeId__",
@@ -265,7 +392,24 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
       },
       CreateTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
       RecycleBinEnterTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-      RecycleBinExitTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
+      RecycleBinExitTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+      MultiAvailabilityZoneConfiguration: {
+        ConfigurationType: "__ConfigurationType__",
+        StandbyAvailabilityZones: [
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          },
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          },
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          }
+        ]
+      }
     }
   ],
   NextToken: "__NextToken__",

@@ -46,7 +46,7 @@ export interface ListVolumesInRecycleBinCommandOutput extends ListVolumesInRecyc
  * //   Volumes: [ // VolumeRecycleBinInfoList
  * //     { // VolumeRecycleBinInfo
  * //       VolumeId: "STRING_VALUE",
- * //       VolumeType: "standard" || "io1" || "io2" || "gp2" || "sc1" || "st1" || "gp3",
+ * //       VolumeType: "standard" || "io1" || "io2" || "gp2" || "sc1" || "st1" || "gp3" || "gp3a" || "io2a",
  * //       State: "creating" || "available" || "in-use" || "deleting" || "deleted" || "error",
  * //       Size: Number("int"),
  * //       Iops: Number("int"),
@@ -64,6 +64,15 @@ export interface ListVolumesInRecycleBinCommandOutput extends ListVolumesInRecyc
  * //       CreateTime: new Date("TIMESTAMP"),
  * //       RecycleBinEnterTime: new Date("TIMESTAMP"),
  * //       RecycleBinExitTime: new Date("TIMESTAMP"),
+ * //       MultiAvailabilityZoneConfiguration: { // MultiAvailabilityZoneVolumeConfiguration
+ * //         ConfigurationType: "multi-az-1",
+ * //         StandbyAvailabilityZones: [ // StandbyVolumeAvailabilityZoneList
+ * //           { // StandbyVolumeAvailabilityZone
+ * //             AvailabilityZone: "STRING_VALUE",
+ * //             AvailabilityZoneId: "STRING_VALUE",
+ * //           },
+ * //         ],
+ * //       },
  * //     },
  * //   ],
  * //   NextToken: "STRING_VALUE",

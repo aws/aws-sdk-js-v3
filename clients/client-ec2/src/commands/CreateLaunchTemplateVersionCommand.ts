@@ -67,10 +67,19 @@ export interface CreateLaunchTemplateVersionCommandOutput extends CreateLaunchTe
  *           KmsKeyId: "STRING_VALUE",
  *           SnapshotId: "STRING_VALUE",
  *           VolumeSize: Number("int"),
- *           VolumeType: "standard" || "io1" || "io2" || "gp2" || "sc1" || "st1" || "gp3",
+ *           VolumeType: "standard" || "io1" || "io2" || "gp2" || "sc1" || "st1" || "gp3" || "gp3a" || "io2a",
  *           Throughput: Number("int"),
  *           VolumeInitializationRate: Number("int"),
  *           EbsCardIndex: Number("int"),
+ *           MultiAvailabilityZoneConfiguration: { // MultiAvailabilityZoneVolumeConfigurationRequest
+ *             ConfigurationType: "multi-az-1",
+ *             StandbyAvailabilityZones: [ // StandbyVolumeAvailabilityZonesRequestList
+ *               { // StandbyVolumeAvailabilityZoneRequest
+ *                 AvailabilityZone: "STRING_VALUE",
+ *                 AvailabilityZoneId: "STRING_VALUE",
+ *               },
+ *             ],
+ *           },
  *         },
  *         NoDevice: "STRING_VALUE",
  *       },
@@ -376,10 +385,19 @@ export interface CreateLaunchTemplateVersionCommandOutput extends CreateLaunchTe
  * //             KmsKeyId: "STRING_VALUE",
  * //             SnapshotId: "STRING_VALUE",
  * //             VolumeSize: Number("int"),
- * //             VolumeType: "standard" || "io1" || "io2" || "gp2" || "sc1" || "st1" || "gp3",
+ * //             VolumeType: "standard" || "io1" || "io2" || "gp2" || "sc1" || "st1" || "gp3" || "gp3a" || "io2a",
  * //             Throughput: Number("int"),
  * //             VolumeInitializationRate: Number("int"),
  * //             EbsCardIndex: Number("int"),
+ * //             MultiAvailabilityZoneConfiguration: { // MultiAvailabilityZoneVolumeConfiguration
+ * //               ConfigurationType: "multi-az-1",
+ * //               StandbyAvailabilityZones: [ // StandbyVolumeAvailabilityZoneList
+ * //                 { // StandbyVolumeAvailabilityZone
+ * //                   AvailabilityZone: "STRING_VALUE",
+ * //                   AvailabilityZoneId: "STRING_VALUE",
+ * //                 },
+ * //               ],
+ * //             },
  * //           },
  * //           NoDevice: "STRING_VALUE",
  * //         },

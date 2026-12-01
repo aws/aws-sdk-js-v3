@@ -8,9 +8,6 @@ import type {
   AmdSevSnpSpecification,
   ApplyCancellationCharges,
   AttachmentStatus,
-  AutoProvisionZonesState,
-  AutoScalingIpsState,
-  AvailabilityMode,
   BareMetal,
   BlockPublicAccessMode,
   BootModeOverrideValues,
@@ -25,7 +22,6 @@ import type {
   ClientVpnDeviceTrustProviderType,
   ClientVpnEndpointStatusCode,
   ClientVpnRouteStatusCode,
-  ConnectivityType,
   ContainerFormat,
   CpuManufacturer,
   DefaultTargetCapacityType,
@@ -97,10 +93,7 @@ import type {
   MacModificationTaskType,
   MacSystemIntegrityProtectionSettingStatus,
   MarketType,
-  NatGatewayApplianceModifyState,
-  NatGatewayApplianceState,
-  NatGatewayApplianceType,
-  NatGatewayState,
+  MultiAzConfigurationType,
   NestedVirtualizationSpecification,
   NetworkFirewallConnectivityType,
   PlatformValues,
@@ -140,9 +133,10 @@ import type {
   AcceleratorTotalMemoryMiBRequest,
   AddIpamOperatingRegion,
   AddPrefixListEntry,
+  CapacityReservation,
   InstanceEventWindow,
   IpamRoutingPolicyRegistrationDelta,
-  NatGatewayAddress,
+  MultiAvailabilityZoneVolumeConfiguration,
   OperatorResponse,
   SubnetIpv6CidrBlockAssociation,
   Tag,
@@ -151,6 +145,59 @@ import type {
   VpcCidrBlockAssociation,
   VpcIpv6CidrBlockAssociation,
 } from "./models_0";
+
+/**
+ * @public
+ */
+export interface CreateCapacityReservationBySplittingResult {
+  /**
+   * <p> Information about the source Capacity Reservation. </p>
+   * @public
+   */
+  SourceCapacityReservation?: CapacityReservation | undefined;
+
+  /**
+   * <p> Information about the destination Capacity Reservation. </p>
+   * @public
+   */
+  DestinationCapacityReservation?: CapacityReservation | undefined;
+
+  /**
+   * <p> The number of instances in the new Capacity Reservation. The number of instances in
+   * 			the source Capacity Reservation was reduced by this amount. </p>
+   * @public
+   */
+  InstanceCount?: number | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateCapacityReservationCancellationQuoteRequest {
+  /**
+   * <p>The ID of the Capacity Reservation.</p>
+   * @public
+   */
+  CapacityReservationId: string | undefined;
+
+  /**
+   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensure Idempotency</a>.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+
+  /**
+   * <p>The tags to apply to the cancellation quote.</p>
+   * @public
+   */
+  TagSpecifications?: TagSpecification[] | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
 
 /**
  * <p>Describes the cancellation terms for cancelling a future-dated Capacity Reservation
@@ -2999,11 +3046,11 @@ export interface NetworkFirewallAssociation {
    *             </li>
    *             <li>
    *                <p>
-   *                   <code>disabling</code>: Amazon Web Services is removing the firewall from the VPC.</p>
+   *                   <code>disabling</code>: AWS is removing the firewall from the VPC.</p>
    *             </li>
    *             <li>
    *                <p>
-   *                   <code>pending</code>: Amazon Web Services is setting up the firewall for the VPC. The firewall might not inspect traffic yet.</p>
+   *                   <code>pending</code>: AWS is setting up the firewall for the VPC. The firewall might not inspect traffic yet.</p>
    *             </li>
    *          </ul>
    * @public
@@ -3570,6 +3617,49 @@ export interface FleetLaunchTemplateSpecificationRequest {
 }
 
 /**
+ * <p>A standby Availability Zone for a Multi-Availability Zone volume.</p>
+ * @public
+ */
+export interface StandbyVolumeAvailabilityZoneRequest {
+  /**
+   * <p>The name of the standby Availability Zone. For example, <code>us-east-1a</code>.</p>
+   *          <p>Either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code> must be specified, but not
+   *       both.</p>
+   * @public
+   */
+  AvailabilityZone?: string | undefined;
+
+  /**
+   * <p>The ID of the standby Availability Zone. For example, <code>use1-az1</code>.</p>
+   *          <p>Either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code> must be specified, but not
+   *       both.</p>
+   * @public
+   */
+  AvailabilityZoneId?: string | undefined;
+}
+
+/**
+ * <p>The Multi-Availability Zone configuration to apply to a volume.</p>
+ * @public
+ */
+export interface MultiAvailabilityZoneVolumeConfigurationRequest {
+  /**
+   * <p>The type of Multi-Availability Zone configuration for the volume.</p>
+   *          <p>Valid values: <code>multi-az-1</code>. For this configuration, the volume is synchronously
+   *       replicated to a standby replica in a second Availability Zone.</p>
+   * @public
+   */
+  ConfigurationType?: MultiAzConfigurationType | undefined;
+
+  /**
+   * <p>The standby Availability Zone for the Multi-Availability Zone volume. You must specify exactly
+   *       one.</p>
+   * @public
+   */
+  StandbyAvailabilityZones?: StandbyVolumeAvailabilityZoneRequest[] | undefined;
+}
+
+/**
  * <p>Describes a block device for an EBS volume.</p>
  * @public
  */
@@ -3627,8 +3717,8 @@ export interface FleetEbsBlockDeviceRequest {
   DeleteOnTermination?: boolean | undefined;
 
   /**
-   * <p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>io1</code>, and <code>io2</code> volumes,
-   *          this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code>
+   * <p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and <code>io2a</code>
+   *             volumes, this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code>
    *          volumes, this represents the baseline performance of the volume and the rate at which
    *          the volume accumulates I/O credits for bursting.</p>
    *          <p>The following are the supported values for each volume type:</p>
@@ -3639,17 +3729,25 @@ export interface FleetEbsBlockDeviceRequest {
    *             </li>
    *             <li>
    *                <p>
+   *                   <code>gp3a</code>: 1,000 - 80,000 IOPS</p>
+   *             </li>
+   *             <li>
+   *                <p>
    *                   <code>io1</code>: 100 - 64,000 IOPS</p>
    *             </li>
    *             <li>
    *                <p>
    *                   <code>io2</code>: 100 - 256,000 IOPS</p>
    *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>io2a</code>: 100 - 256,000 IOPS</p>
+   *             </li>
    *          </ul>
-   *          <p>For <code>io2</code> volumes, you can achieve up to 256,000 IOPS on
+   *          <p>For <code>io2</code> and <code>io2a</code> volumes, you can achieve up to 256,000 IOPS on
    * <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances">instances
    * built on the Nitro System</a>. On other instances, you can achieve performance up to 32,000 IOPS.</p>
-   *          <p>This parameter is required for <code>io1</code> and <code>io2</code> volumes. The default for <code>gp3</code> volumes
+   *          <p>This parameter is required for <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes. The default for <code>gp3</code> and <code>gp3a</code> volumes
    *          is 3,000 IOPS.</p>
    * @public
    */
@@ -3657,7 +3755,7 @@ export interface FleetEbsBlockDeviceRequest {
 
   /**
    * <p>The throughput that the volume supports, in MiB/s.</p>
-   *          <p>This parameter is valid only for <code>gp3</code> volumes.</p>
+   *          <p>This parameter is valid only for <code>gp3</code> and <code>gp3a</code> volumes.</p>
    *          <p>Valid Range: Minimum value of 125. Maximum value of 2,000.</p>
    * @public
    */
@@ -3694,11 +3792,19 @@ export interface FleetEbsBlockDeviceRequest {
    *             </li>
    *             <li>
    *                <p>
+   *                   <code>gp3a</code>: 1 - 65,536 GiB</p>
+   *             </li>
+   *             <li>
+   *                <p>
    *                   <code>io1</code>: 4 - 16,384 GiB</p>
    *             </li>
    *             <li>
    *                <p>
    *                   <code>io2</code>: 4 - 65,536 GiB</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>io2a</code>: 4 - 65,536 GiB</p>
    *             </li>
    *             <li>
    *                <p>
@@ -3719,6 +3825,13 @@ export interface FleetEbsBlockDeviceRequest {
    * @public
    */
   VolumeType?: VolumeType | undefined;
+
+  /**
+   * <p>The Multi-Availability Zone configuration for the volume. To create a Multi-Availability Zone
+   *          volume, specify the configuration type and the standby Availability Zone.</p>
+   * @public
+   */
+  MultiAvailabilityZoneConfiguration?: MultiAvailabilityZoneVolumeConfigurationRequest | undefined;
 }
 
 /**
@@ -4801,8 +4914,8 @@ export interface EbsBlockDeviceResponse {
   DeleteOnTermination?: boolean | undefined;
 
   /**
-   * <p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>io1</code>, and <code>io2</code> volumes,
-   *          this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code>
+   * <p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and <code>io2a</code>
+   *             volumes, this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code>
    *          volumes, this represents the baseline performance of the volume and the rate at which
    *          the volume accumulates I/O credits for bursting.</p>
    * @public
@@ -4840,6 +4953,13 @@ export interface EbsBlockDeviceResponse {
    * @public
    */
   VolumeType?: VolumeType | undefined;
+
+  /**
+   * <p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone
+   *          volumes.</p>
+   * @public
+   */
+  MultiAvailabilityZoneConfiguration?: MultiAvailabilityZoneVolumeConfiguration | undefined;
 }
 
 /**
@@ -6264,8 +6384,8 @@ export interface EbsBlockDevice {
   DeleteOnTermination?: boolean | undefined;
 
   /**
-   * <p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>io1</code>, and <code>io2</code> volumes,
-   *             this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code>
+   * <p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and <code>io2a</code>
+   *             volumes, this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code>
    *             volumes, this represents the baseline performance of the volume and the rate at which
    *             the volume accumulates I/O credits for bursting.</p>
    *          <p>The following are the supported values for each volume type:</p>
@@ -6276,17 +6396,25 @@ export interface EbsBlockDevice {
    *             </li>
    *             <li>
    *                <p>
+   *                   <code>gp3a</code>: 1,000 - 80,000 IOPS</p>
+   *             </li>
+   *             <li>
+   *                <p>
    *                   <code>io1</code>: 100 - 64,000 IOPS</p>
    *             </li>
    *             <li>
    *                <p>
    *                   <code>io2</code>: 100 - 256,000 IOPS</p>
    *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>io2a</code>: 100 - 256,000 IOPS</p>
+   *             </li>
    *          </ul>
-   *          <p>For <code>io2</code> volumes, you can achieve up to 256,000 IOPS on
+   *          <p>For <code>io2</code> and <code>io2a</code> volumes, you can achieve up to 256,000 IOPS on
    * <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances">instances
    * built on the Nitro System</a>. On other instances, you can achieve performance up to 32,000 IOPS.</p>
-   *          <p>This parameter is required for <code>io1</code> and <code>io2</code> volumes. The default for <code>gp3</code> volumes
+   *          <p>This parameter is required for <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes. The default for <code>gp3</code> and <code>gp3a</code> volumes
    *             is 3,000 IOPS.</p>
    * @public
    */
@@ -6314,11 +6442,19 @@ export interface EbsBlockDevice {
    *             </li>
    *             <li>
    *                <p>
+   *                   <code>gp3a</code>: 1 - 65,536 GiB</p>
+   *             </li>
+   *             <li>
+   *                <p>
    *                   <code>io1</code>: 4 - 16,384 GiB</p>
    *             </li>
    *             <li>
    *                <p>
    *                   <code>io2</code>: 4 - 65,536 GiB</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>io2a</code>: 4 - 65,536 GiB</p>
    *             </li>
    *             <li>
    *                <p>
@@ -6352,7 +6488,7 @@ export interface EbsBlockDevice {
 
   /**
    * <p>The throughput that the volume supports, in MiB/s.</p>
-   *          <p>This parameter is valid only for <code>gp3</code> volumes.</p>
+   *          <p>This parameter is valid only for <code>gp3</code> and <code>gp3a</code> volumes.</p>
    *          <p>Valid Range: Minimum value of 125. Maximum value of 2,000.</p>
    * @public
    */
@@ -6381,6 +6517,13 @@ export interface EbsBlockDevice {
    * @public
    */
   AvailabilityZone?: string | undefined;
+
+  /**
+   * <p>The Multi-Availability Zone configuration for the volume. To create a Multi-Availability Zone
+   *             volume, specify the configuration type and the standby Availability Zone.</p>
+   * @public
+   */
+  MultiAvailabilityZoneConfiguration?: MultiAvailabilityZoneVolumeConfiguration | undefined;
 
   /**
    * <p>Indicates whether the encryption state of an EBS volume is changed while being
@@ -9614,8 +9757,8 @@ export interface LaunchTemplateEbsBlockDeviceRequest {
   DeleteOnTermination?: boolean | undefined;
 
   /**
-   * <p>The number of I/O operations per second (IOPS). For <code>gp3</code>,
-   *             <code>io1</code>, and <code>io2</code> volumes, this represents the number of IOPS that
+   * <p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>gp3a</code>,
+   *             <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes, this represents the number of IOPS that
    *             are provisioned for the volume. For <code>gp2</code> volumes, this represents the
    *             baseline performance of the volume and the rate at which the volume accumulates I/O
    *             credits for bursting.</p>
@@ -9627,17 +9770,25 @@ export interface LaunchTemplateEbsBlockDeviceRequest {
    *             </li>
    *             <li>
    *                <p>
+   *                   <code>gp3a</code>: 1,000 - 80,000 IOPS</p>
+   *             </li>
+   *             <li>
+   *                <p>
    *                   <code>io1</code>: 100 - 64,000 IOPS</p>
    *             </li>
    *             <li>
    *                <p>
    *                   <code>io2</code>: 100 - 256,000 IOPS</p>
    *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>io2a</code>: 100 - 256,000 IOPS</p>
+   *             </li>
    *          </ul>
-   *          <p>For <code>io2</code> volumes, you can achieve up to 256,000 IOPS on
+   *          <p>For <code>io2</code> and <code>io2a</code> volumes, you can achieve up to 256,000 IOPS on
    * <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html">instances
    * built on the Nitro System</a>. On other instances, you can achieve performance up to 32,000 IOPS.</p>
-   *          <p>This parameter is supported for <code>io1</code>, <code>io2</code>, and <code>gp3</code> volumes only.</p>
+   *          <p>This parameter is supported for <code>io1</code>, <code>io2</code>, <code>io2a</code>, <code>gp3</code>, and <code>gp3a</code> volumes only.</p>
    * @public
    */
   Iops?: number | undefined;
@@ -9668,11 +9819,19 @@ export interface LaunchTemplateEbsBlockDeviceRequest {
    *             </li>
    *             <li>
    *                <p>
+   *                   <code>gp3a</code>: 1 - 65,536 GiB</p>
+   *             </li>
+   *             <li>
+   *                <p>
    *                   <code>io1</code>: 4 - 16,384 GiB</p>
    *             </li>
    *             <li>
    *                <p>
    *                   <code>io2</code>: 4 - 65,536 GiB</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>io2a</code>: 4 - 65,536 GiB</p>
    *             </li>
    *             <li>
    *                <p>
@@ -9695,7 +9854,7 @@ export interface LaunchTemplateEbsBlockDeviceRequest {
   VolumeType?: VolumeType | undefined;
 
   /**
-   * <p>The throughput to provision for a <code>gp3</code> volume, with a maximum of 2,000
+   * <p>The throughput to provision for a <code>gp3</code> or <code>gp3a</code> volume, with a maximum of 2,000
    *             MiB/s.</p>
    *          <p>Valid Range: Minimum value of 125. Maximum value of 2,000.</p>
    * @public
@@ -9735,6 +9894,13 @@ export interface LaunchTemplateEbsBlockDeviceRequest {
    * @public
    */
   EbsCardIndex?: number | undefined;
+
+  /**
+   * <p>The Multi-Availability Zone configuration for the volume. To create a Multi-Availability Zone
+   *             volume, specify the configuration type and the standby Availability Zone.</p>
+   * @public
+   */
+  MultiAvailabilityZoneConfiguration?: MultiAvailabilityZoneVolumeConfigurationRequest | undefined;
 }
 
 /**
@@ -11439,6 +11605,13 @@ export interface LaunchTemplateEbsBlockDevice {
    * @public
    */
   EbsCardIndex?: number | undefined;
+
+  /**
+   * <p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone
+   *             volumes.</p>
+   * @public
+   */
+  MultiAvailabilityZoneConfiguration?: MultiAvailabilityZoneVolumeConfiguration | undefined;
 }
 
 /**
@@ -13881,351 +14054,4 @@ export interface AvailabilityZoneAddress {
    * @public
    */
   AllocationIds?: string[] | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateNatGatewayRequest {
-  /**
-   * <p>Specifies whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Defaults to <code>zonal</code>.</p>
-   *          <p>A zonal NAT gateway is a NAT Gateway that provides redundancy and scalability within a single availability zone. A regional NAT gateway is a single NAT Gateway that works across multiple availability zones (AZs) in your VPC, providing redundancy, scalability and availability across all the AZs in a Region.</p>
-   *          <p>For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html">Regional NAT gateways for automatic multi-AZ expansion</a> in the <i>Amazon VPC User Guide</i>.</p>
-   * @public
-   */
-  AvailabilityMode?: AvailabilityMode | undefined;
-
-  /**
-   * <p>[Public NAT gateways only] The allocation ID of an Elastic IP address to associate
-   *           with the NAT gateway. You cannot specify an Elastic IP address with a private NAT gateway.
-   *           If the Elastic IP address is associated with another resource, you must first disassociate it.</p>
-   * @public
-   */
-  AllocationId?: string | undefined;
-
-  /**
-   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the
-   * 			request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensuring idempotency</a>.</p>
-   *          <p>Constraint: Maximum 64 ASCII characters.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The ID of the subnet in which to create the NAT gateway.</p>
-   * @public
-   */
-  SubnetId?: string | undefined;
-
-  /**
-   * <p>The ID of the VPC where you want to create a regional NAT gateway.</p>
-   * @public
-   */
-  VpcId?: string | undefined;
-
-  /**
-   * <p>For regional NAT gateways only: Specifies which Availability Zones you want the NAT gateway to support and the Elastic IP addresses (EIPs) to use in each AZ. The regional NAT gateway uses these EIPs to handle outbound NAT traffic from their respective AZs. If not specified, the NAT gateway will automatically expand to new AZs and associate EIPs upon detection of an elastic network interface. If you specify this parameter, auto-expansion is disabled and you must manually manage AZ coverage.</p>
-   *          <p>A regional NAT gateway is a single NAT Gateway that works across multiple availability zones (AZs) in your VPC, providing redundancy, scalability and availability across all the AZs in a Region.</p>
-   *          <p>For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html">Regional NAT gateways for automatic multi-AZ expansion</a> in the <i>Amazon VPC User Guide</i>.</p>
-   * @public
-   */
-  AvailabilityZoneAddresses?: AvailabilityZoneAddress[] | undefined;
-
-  /**
-   * <p>The tags to assign to the NAT gateway.</p>
-   * @public
-   */
-  TagSpecifications?: TagSpecification[] | undefined;
-
-  /**
-   * <p>Indicates whether the NAT gateway supports public or private connectivity.
-   *           The default is public connectivity.</p>
-   * @public
-   */
-  ConnectivityType?: ConnectivityType | undefined;
-
-  /**
-   * <p>The private IPv4 address to assign to the NAT gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.</p>
-   * @public
-   */
-  PrivateIpAddress?: string | undefined;
-
-  /**
-   * <p>Secondary EIP allocation IDs. For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-working-with.html">Create a NAT gateway</a>
-   *             in the <i>Amazon VPC User Guide</i>.</p>
-   * @public
-   */
-  SecondaryAllocationIds?: string[] | undefined;
-
-  /**
-   * <p>Secondary private IPv4 addresses. For more information about secondary addresses, see
-   *             <a href="https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-working-with.html">Create a NAT gateway</a> in the <i>Amazon VPC User Guide</i>.</p>
-   * @public
-   */
-  SecondaryPrivateIpAddresses?: string[] | undefined;
-
-  /**
-   * <p>[Private NAT gateway only] The number of secondary private IPv4 addresses you want to assign to the NAT gateway.
-   *             For more information about secondary addresses, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-working-with.html">Create a NAT gateway</a>
-   *             in the <i>Amazon VPC User Guide</i>.</p>
-   * @public
-   */
-  SecondaryPrivateIpAddressCount?: number | undefined;
-}
-
-/**
- * <p>Information about an appliance attached to a NAT Gateway, providing managed security solutions for traffic filtering and inspection.</p>
- * @public
- */
-export interface NatGatewayAttachedAppliance {
-  /**
-   * <p>The type of appliance attached to the NAT Gateway. For network firewall proxy functionality, this will be "network-firewall-proxy".</p>
-   * @public
-   */
-  Type?: NatGatewayApplianceType | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the attached appliance, identifying the specific proxy or security appliance resource.</p>
-   * @public
-   */
-  ApplianceArn?: string | undefined;
-
-  /**
-   * <p>The VPC endpoint ID used to route traffic from application VPCs to the proxy for inspection and filtering.</p>
-   * @public
-   */
-  VpcEndpointId?: string | undefined;
-
-  /**
-   * <p>The current attachment state of the appliance.</p>
-   * @public
-   */
-  AttachmentState?: NatGatewayApplianceState | undefined;
-
-  /**
-   * <p>The current modification state of the appliance.</p>
-   * @public
-   */
-  ModificationState?: NatGatewayApplianceModifyState | undefined;
-
-  /**
-   * <p>The failure code if the appliance attachment or modification operation failed.</p>
-   * @public
-   */
-  FailureCode?: string | undefined;
-
-  /**
-   * <p>A descriptive message explaining the failure if the appliance attachment or modification operation failed.</p>
-   * @public
-   */
-  FailureMessage?: string | undefined;
-}
-
-/**
- * <p>Reserved. If you need to sustain traffic greater than the <a href="https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-gateways">documented limits</a>,
- *           contact Amazon Web Services Support.</p>
- * @public
- */
-export interface ProvisionedBandwidth {
-  /**
-   * <p>Reserved.</p>
-   * @public
-   */
-  ProvisionTime?: Date | undefined;
-
-  /**
-   * <p>Reserved.</p>
-   * @public
-   */
-  Provisioned?: string | undefined;
-
-  /**
-   * <p>Reserved.</p>
-   * @public
-   */
-  RequestTime?: Date | undefined;
-
-  /**
-   * <p>Reserved.</p>
-   * @public
-   */
-  Requested?: string | undefined;
-
-  /**
-   * <p>Reserved.</p>
-   * @public
-   */
-  Status?: string | undefined;
-}
-
-/**
- * <p>Describes a NAT gateway.</p>
- * @public
- */
-export interface NatGateway {
-  /**
-   * <p>The date and time the NAT gateway was created.</p>
-   * @public
-   */
-  CreateTime?: Date | undefined;
-
-  /**
-   * <p>The date and time the NAT gateway was deleted, if applicable.</p>
-   * @public
-   */
-  DeleteTime?: Date | undefined;
-
-  /**
-   * <p>If the NAT gateway could not be created, specifies the error code for the failure.
-   *         (<code>InsufficientFreeAddressesInSubnet</code> | <code>Gateway.NotAttached</code> |
-   *          <code>InvalidAllocationID.NotFound</code> | <code>Resource.AlreadyAssociated</code> |
-   *          <code>InternalError</code> | <code>InvalidSubnetID.NotFound</code>)</p>
-   * @public
-   */
-  FailureCode?: string | undefined;
-
-  /**
-   * <p>If the NAT gateway could not be created, specifies the error message for the failure, that corresponds to the error code.</p>
-   *          <ul>
-   *             <li>
-   *                <p>For InsufficientFreeAddressesInSubnet: "Subnet has insufficient free addresses to create this NAT gateway"</p>
-   *             </li>
-   *             <li>
-   *                <p>For Gateway.NotAttached: "Network vpc-xxxxxxxx has no Internet gateway attached"</p>
-   *             </li>
-   *             <li>
-   *                <p>For InvalidAllocationID.NotFound: "Elastic IP address eipalloc-xxxxxxxx could not be associated with this NAT gateway"</p>
-   *             </li>
-   *             <li>
-   *                <p>For Resource.AlreadyAssociated: "Elastic IP address eipalloc-xxxxxxxx is already associated"</p>
-   *             </li>
-   *             <li>
-   *                <p>For InternalError: "Network interface eni-xxxxxxxx, created and used internally by this NAT gateway is in an invalid state. Please try again."</p>
-   *             </li>
-   *             <li>
-   *                <p>For InvalidSubnetID.NotFound: "The specified subnet subnet-xxxxxxxx does not exist or could not be found."</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  FailureMessage?: string | undefined;
-
-  /**
-   * <p>Information about the IP addresses and network interface associated with the NAT gateway.</p>
-   * @public
-   */
-  NatGatewayAddresses?: NatGatewayAddress[] | undefined;
-
-  /**
-   * <p>The ID of the NAT gateway.</p>
-   * @public
-   */
-  NatGatewayId?: string | undefined;
-
-  /**
-   * <p>Reserved. If you need to sustain traffic greater than the <a href="https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-gateways">documented limits</a>,
-   *           contact Amazon Web Services Support.</p>
-   * @public
-   */
-  ProvisionedBandwidth?: ProvisionedBandwidth | undefined;
-
-  /**
-   * <p>The state of the NAT gateway.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>pending</code>: The NAT gateway is being created and is not ready to process
-   *           traffic.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>failed</code>: The NAT gateway could not be created. Check the
-   *             <code>failureCode</code> and <code>failureMessage</code> fields for the reason.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>available</code>: The NAT gateway is able to process traffic. This status remains
-   *           until you delete the NAT gateway, and does not indicate the health of the NAT gateway.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>deleting</code>: The NAT gateway is in the process of being terminated and may
-   *           still be processing traffic.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>deleted</code>: The NAT gateway has been terminated and is no longer processing
-   *           traffic.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  State?: NatGatewayState | undefined;
-
-  /**
-   * <p>The ID of the subnet in which the NAT gateway is located.</p>
-   * @public
-   */
-  SubnetId?: string | undefined;
-
-  /**
-   * <p>The ID of the VPC in which the NAT gateway is located.</p>
-   * @public
-   */
-  VpcId?: string | undefined;
-
-  /**
-   * <p>The tags for the NAT gateway.</p>
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-
-  /**
-   * <p>Indicates whether the NAT gateway supports public or private connectivity.</p>
-   * @public
-   */
-  ConnectivityType?: ConnectivityType | undefined;
-
-  /**
-   * <p>Indicates whether this is a zonal (single-AZ) or regional (multi-AZ) NAT gateway.</p>
-   *          <p>A zonal NAT gateway is a NAT Gateway that provides redundancy and scalability within a single availability zone. A regional NAT gateway is a single NAT Gateway that works across multiple availability zones (AZs) in your VPC, providing redundancy, scalability and availability across all the AZs in a Region.</p>
-   *          <p>For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html">Regional NAT gateways for automatic multi-AZ expansion</a> in the <i>Amazon VPC User Guide</i>.</p>
-   * @public
-   */
-  AvailabilityMode?: AvailabilityMode | undefined;
-
-  /**
-   * <p>For regional NAT gateways only: Indicates whether Amazon Web Services automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.</p>
-   *          <p>For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html">Regional NAT gateways for automatic multi-AZ expansion</a> in the <i>Amazon VPC User Guide</i>.</p>
-   * @public
-   */
-  AutoScalingIps?: AutoScalingIpsState | undefined;
-
-  /**
-   * <p>For regional NAT gateways only: Indicates whether Amazon Web Services automatically manages AZ coverage. When enabled, the NAT gateway associates EIPs in all AZs where your VPC has subnets to handle outbound NAT traffic, expands to new AZs when you create subnets there, and retracts from AZs where you've removed all subnets. When disabled, you must manually manage which AZs the NAT gateway supports and their corresponding EIPs.</p>
-   *          <p>A regional NAT gateway is a single NAT Gateway that works across multiple availability zones (AZs) in your VPC, providing redundancy, scalability and availability across all the AZs in a Region.</p>
-   *          <p>For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html">Regional NAT gateways for automatic multi-AZ expansion</a> in the <i>Amazon VPC User Guide</i>.</p>
-   * @public
-   */
-  AutoProvisionZones?: AutoProvisionZonesState | undefined;
-
-  /**
-   * <p>The proxy appliances attached to the NAT Gateway for filtering and inspecting traffic to prevent data exfiltration.</p>
-   * @public
-   */
-  AttachedAppliances?: NatGatewayAttachedAppliance[] | undefined;
-
-  /**
-   * <p>For regional NAT gateways only, this is the ID of the NAT gateway.</p>
-   * @public
-   */
-  RouteTableId?: string | undefined;
 }

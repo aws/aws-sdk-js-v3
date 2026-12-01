@@ -972,6 +972,7 @@ const _CPIRo = "ConfirmProductInstanceResult";
 const _CPIS = "CoipPoolIdSet";
 const _CPIo = "ConfirmProductInstance";
 const _CPS = "CoipPoolSet";
+const _CPa = "CatchupProgress";
 const _CPo = "CoipPools";
 const _CR = "CancelReason";
 const _CRA = "CapacityReservationArn";
@@ -1130,6 +1131,7 @@ const _CSreat = "CreateSubnet";
 const _CSu = "CurrentState";
 const _CSur = "CurrentStatus";
 const _CT = "ClientToken";
+const _CTB = "CatchupTotalBytes";
 const _CTC = "ConnectionTrackingConfiguration";
 const _CTFS = "CopyTagsFromSource";
 const _CTG = "CreateTransitGateway";
@@ -1208,6 +1210,7 @@ const _CTo = "ConversionTask";
 const _CTom = "CompleteTime";
 const _CTomp = "CompletionTime";
 const _CTon = "ConnectivityType";
+const _CTonf = "ConfigurationType";
 const _CTonv = "ConversionTasks";
 const _CTr = "CreationTime";
 const _CTre = "CreateTime";
@@ -2929,6 +2932,8 @@ const _FA = "FederatedAuthentication";
 const _FAD = "FilterAtDestination";
 const _FAR = "FederatedAuthenticationRequest";
 const _FAS = "FilterAtSource";
+const _FAZ = "FailoverAvailabilityZone";
+const _FAZL = "FailoverAvailabilityZoneList";
 const _FAi = "FirewallArn";
 const _FAir = "FirstAddress";
 const _FAix = "FixAvailable";
@@ -2971,6 +2976,7 @@ const _FDI = "FpgaDeviceInfo";
 const _FDIL = "FpgaDeviceInfoList";
 const _FDMI = "FpgaDeviceMemoryInfo";
 const _FDN = "FipsDnsName";
+const _FDS = "ForceDetachStandby";
 const _FDl = "FleetData";
 const _FE = "FipsEnabled";
 const _FEBDR = "FleetEbsBlockDeviceRequest";
@@ -3047,7 +3053,8 @@ const _FQPD = "FailedQueuedPurchaseDeletions";
 const _FQPDS = "FailedQueuedPurchaseDeletionSet";
 const _FQPDa = "FailedQueuedPurchaseDeletion";
 const _FR = "FailureReason";
-const _FRa = "FastRestored";
+const _FRa = "FailoverReadiness";
+const _FRas = "FastRestored";
 const _FRi = "FilteredReason";
 const _FS = "FleetState";
 const _FSCR = "FleetSpotCapacityRebalance";
@@ -3065,6 +3072,9 @@ const _FSSTR = "FirstSlotStartTimeRange";
 const _FSl = "FleetSet";
 const _FT = "FailureThreshold";
 const _FTE = "FreeTierEligible";
+const _FV = "FailoverVolumes";
+const _FVR = "FailoverVolumesRequest";
+const _FVRa = "FailoverVolumesResult";
 const _Fa = "Failed";
 const _Fau = "Fault";
 const _Fi = "Filters";
@@ -4300,9 +4310,14 @@ const _MATVRo = "MoveAddressToVpcResult";
 const _MAVEC = "ModifyAccountVpcEncryptionControl";
 const _MAVECR = "ModifyAccountVpcEncryptionControlRequest";
 const _MAVECRo = "ModifyAccountVpcEncryptionControlResult";
+const _MAZC = "MultiAvailabilityZoneConfiguration";
 const _MAZG = "ModifyAvailabilityZoneGroup";
 const _MAZGR = "ModifyAvailabilityZoneGroupRequest";
 const _MAZGRo = "ModifyAvailabilityZoneGroupResult";
+const _MAZSD = "MultiAvailabilityZoneStatusDetails";
+const _MAZVC = "MultiAvailabilityZoneVolumeConfiguration";
+const _MAZVCMR = "MultiAvailabilityZoneVolumeConfigurationModifyRequest";
+const _MAZVCR = "MultiAvailabilityZoneVolumeConfigurationRequest";
 const _MAa = "MacAddress";
 const _MAe = "MeteredAccount";
 const _MB = "ManagedBy";
@@ -4918,6 +4933,7 @@ const _OLIu = "OutpostLagIds";
 const _OLS = "OutpostLagSet";
 const _OLu = "OutpostLag";
 const _OMAE = "OriginalMultiAttachEnabled";
+const _OMAZC = "OriginalMultiAvailabilityZoneConfiguration";
 const _ON = "OptionName";
 const _ONA = "OdbNetworkArn";
 const _OO = "OidcOptions";
@@ -4935,6 +4951,7 @@ const _OSr = "OriginalSize";
 const _OSv = "OverlapStatus";
 const _OT = "OptimizingTime";
 const _OTI = "OrganizationTargetId";
+const _OTOA = "OriginalTrimOnAttach";
 const _OTf = "OfferingType";
 const _OTp = "OperationType";
 const _OTr = "OrganizationTargets";
@@ -5343,6 +5360,7 @@ const _RDIA = "RdsDbInstanceArn";
 const _RDN = "RootDeviceName";
 const _RDPA = "RdsDbProxyArn";
 const _RDS = "ResourceDiscoveryStatus";
+const _RDSe = "ReplicationDataState";
 const _RDT = "RootDeviceType";
 const _RDTL = "RootDeviceTypeList";
 const _RE = "RdsEndpoint";
@@ -5738,6 +5756,8 @@ const _Ru = "Rules";
 const _Rul = "Rule";
 const _S = "Source";
 const _SA = "SourceAddresses";
+const _SAAZ = "SourceActiveAvailabilityZone";
+const _SAAZI = "SourceActiveAvailabilityZoneId";
 const _SAI = "SecondaryAllocationIds";
 const _SAIe = "SecondaryAllocationId";
 const _SAL = "SubnetAssociationList";
@@ -5746,6 +5766,8 @@ const _SAPFL = "SupportedAdditionalProcessorFeatureList";
 const _SARO = "SuccessfulAssociationResponseObject";
 const _SARS = "SuccessfulAssociationResponseSet";
 const _SAZ = "SingleAvailabilityZone";
+const _SAZt = "StandbyAvailabilityZones";
+const _SAZta = "StandbyAvailabilityZone";
 const _SAo = "SourceArn";
 const _SAou = "SourceAddress";
 const _SAt = "StartupAction";
@@ -6091,6 +6113,7 @@ const _SRu = "SupportedRegions";
 const _SRup = "SupportedRegion";
 const _SS = "SensitiveString";
 const _SSA = "SecondarySubnetArn";
+const _SSAZ = "SourceStandbyAvailabilityZones";
 const _SSC = "SqlServerCredentials";
 const _SSG = "StaleSecurityGroup";
 const _SSGN = "SourceSecurityGroupName";
@@ -6163,6 +6186,10 @@ const _SUC = "SupportedUsageClasses";
 const _SUD = "SensitiveUserData";
 const _SUe = "ServiceUri";
 const _SV = "SourceVersion";
+const _SVAZ = "StandbyVolumeAvailabilityZone";
+const _SVAZL = "StandbyVolumeAvailabilityZoneList";
+const _SVAZR = "StandbyVolumeAvailabilityZoneRequest";
+const _SVAZRL = "StandbyVolumeAvailabilityZonesRequestList";
 const _SVESPDV = "StartVpcEndpointServicePrivateDnsVerification";
 const _SVESPDVR = "StartVpcEndpointServicePrivateDnsVerificationRequest";
 const _SVESPDVRt = "StartVpcEndpointServicePrivateDnsVerificationResult";
@@ -6202,6 +6229,8 @@ const _Suc = "Successful";
 const _Succ = "Success";
 const _T = "Tags";
 const _TAAC = "TotalAvailableAddressCount";
+const _TAAZ = "TargetActiveAvailabilityZone";
+const _TAAZI = "TargetActiveAvailabilityZoneId";
 const _TAC = "TotalAvailableCapacity";
 const _TACo = "TotalAddressCount";
 const _TAI = "TransferAccountId";
@@ -6401,6 +6430,7 @@ const _TLSGB = "TotalLocalStorageGB";
 const _TLSGBR = "TotalLocalStorageGBRequest";
 const _TLV = "TrackLatestVersion";
 const _TMAE = "TargetMultiAttachEnabled";
+const _TMAZC = "TargetMultiAvailabilityZoneConfiguration";
 const _TMF = "TrafficMirrorFilter";
 const _TMFI = "TrafficMirrorFilterId";
 const _TMFIL = "TrafficMirrorFilterIdList";
@@ -6437,6 +6467,7 @@ const _TNI = "TargetNetworkId";
 const _TNS = "TargetNetworkSet";
 const _TNa = "TargetNetwork";
 const _TO = "TunnelOptions";
+const _TOA = "TrimOnAttach";
 const _TOAT = "TransferOfferAcceptedTimestamp";
 const _TOET = "TransferOfferExpirationTimestamp";
 const _TOL = "TunnelOptionsList";
@@ -6462,6 +6493,7 @@ const _TRh = "ThroughResource";
 const _TRi = "TimeRanges";
 const _TRim = "TimeRange";
 const _TS = "TagSpecifications";
+const _TSAZ = "TargetStandbyAvailabilityZones";
 const _TSD = "TermStartDate";
 const _TSIGB = "TotalSizeInGB";
 const _TSIH = "TotalScheduledInstanceHours";
@@ -6474,11 +6506,13 @@ const _TSar = "TargetSubnet";
 const _TSarg = "TargetSize";
 const _TSas = "TaskState";
 const _TSp = "TpmSupport";
+const _TSr = "TrimState";
 const _TT = "TrafficType";
 const _TTA = "TargetTagAssociations";
 const _TTAa = "TargetTagAssociation";
 const _TTC = "TotalTargetCapacity";
 const _TTGAI = "TransportTransitGatewayAttachmentId";
+const _TTOA = "TargetTrimOnAttach";
 const _TTa = "TaskType";
 const _TTar = "TargetType";
 const _TTarg = "TargetThroughput";
@@ -6800,7 +6834,10 @@ const _VET = "VpcEndpointType";
 const _VEa = "ValidationError";
 const _VEp = "VpcEndpoints";
 const _VF = "ValidFrom";
+const _VFI = "VolumeFailoverInfo";
+const _VFIL = "VolumeFailoverInfoList";
 const _VFR = "ValidationFailureReason";
+const _VFo = "VolumeFailovers";
 const _VG = "VpnGateway";
 const _VGI = "VpnGatewayId";
 const _VGISL = "VpnGatewayIdStringList";
@@ -7260,6 +7297,7 @@ const _cP = "coipPool";
 const _cPC = "connectPeerConfiguration";
 const _cPI = "coipPoolId";
 const _cPS = "coipPoolSet";
+const _cPa = "catchupProgress";
 const _cR = "capacityReservation";
 const _cRA = "capacityReservationArn";
 const _cRBRS = "capacityReservationBillingRequestSet";
@@ -7302,6 +7340,7 @@ const _cSr = "creditSpecification";
 const _cSu = "currentState";
 const _cSur = "currentStatus";
 const _cT = "clientToken";
+const _cTB = "catchupTotalBytes";
 const _cTC = "connectionTrackingConfiguration";
 const _cTI = "conversionTaskId";
 const _cTS = "cancellationTermSet";
@@ -7311,6 +7350,7 @@ const _cTo = "conversionTasks";
 const _cTom = "completeTime";
 const _cTomp = "completionTime";
 const _cTon = "conversionTask";
+const _cTonf = "configurationType";
 const _cTonn = "connectivityType";
 const _cTr = "creationTime";
 const _cTre = "createTime";
@@ -7623,7 +7663,8 @@ const _fPi = "filesystemProtections";
 const _fPix = "fixedPrice";
 const _fQPDS = "failedQueuedPurchaseDeletionSet";
 const _fR = "failureReason";
-const _fRa = "fastRestored";
+const _fRa = "failoverReadiness";
+const _fRas = "fastRestored";
 const _fRi = "filteredReason";
 const _fS = "fleetSet";
 const _fSD = "findingScanDate";
@@ -8093,6 +8134,8 @@ const _mAI = "maxAggregationInterval";
 const _mAIS = "middleboxAttachmentIdSet";
 const _mAIe = "mediaAcceleratorInfo";
 const _mASS = "movingAddressStatusSet";
+const _mAZC = "multiAvailabilityZoneConfiguration";
+const _mAZSD = "multiAvailabilityZoneStatusDetails";
 const _mAa = "macAddress";
 const _mAe = "meteredAccount";
 const _mB = "managedBy";
@@ -8312,6 +8355,7 @@ const _oK = "objectKey";
 const _oLI = "outpostLagId";
 const _oLS = "outpostLagSet";
 const _oMAE = "originalMultiAttachEnabled";
+const _oMAZC = "originalMultiAvailabilityZoneConfiguration";
 const _oN = "optionName";
 const _oNA = "odbNetworkArn";
 const _oO = "oidcOptions";
@@ -8325,6 +8369,7 @@ const _oSr = "originalSize";
 const _oSv = "overlapStatus";
 const _oT = "optimizingTime";
 const _oTI = "organizationTargetId";
+const _oTOA = "originalTrimOnAttach";
 const _oTS = "organizationTargetSet";
 const _oTf = "offeringType";
 const _oTr = "originalThroughput";
@@ -8547,6 +8592,7 @@ const _rDIA = "rdsDbInstanceArn";
 const _rDN = "rootDeviceName";
 const _rDPA = "rdsDbProxyArn";
 const _rDS = "resourceDiscoveryStatus";
+const _rDSe = "replicationDataState";
 const _rDT = "rootDeviceType";
 const _rE = "responseError";
 const _rEDT = "reservationEndDateType";
@@ -8690,9 +8736,12 @@ const _ro = "route";
 const _rou = "routes";
 const _s = "smithy.ts.sdk.synthetic.com.amazonaws.ec2";
 const _sA = "sourceArn";
+const _sAAZ = "sourceActiveAvailabilityZone";
+const _sAAZI = "sourceActiveAvailabilityZoneId";
 const _sAS = "sourceAddressSet";
 const _sASu = "suggestedAccountSet";
 const _sAZ = "singleAvailabilityZone";
+const _sAZS = "standbyAvailabilityZoneSet";
 const _sAo = "sourceAddress";
 const _sAt = "startupAction";
 const _sAu = "supportedArchitectures";
@@ -8854,6 +8903,7 @@ const _sRo = "sourceResource";
 const _sRt = "stateReason";
 const _sS = "statusSince";
 const _sSA = "secondarySubnetArn";
+const _sSAZS = "sourceStandbyAvailabilityZoneSet";
 const _sSC = "sqlServerCredentials";
 const _sSGN = "sourceSecurityGroupName";
 const _sSGOI = "sourceSecurityGroupOwnerId";
@@ -8925,6 +8975,8 @@ const _suc = "successful";
 const _succ = "success";
 const _t = "timeout";
 const _tAAC = "totalAvailableAddressCount";
+const _tAAZ = "targetActiveAvailabilityZone";
+const _tAAZI = "targetActiveAvailabilityZoneId";
 const _tAC = "totalAvailableCapacity";
 const _tACo = "totalAddressCount";
 const _tAI = "transferAccountId";
@@ -9017,6 +9069,7 @@ const _tKS = "tagKeySet";
 const _tLSGB = "totalLocalStorageGB";
 const _tLV = "trackLatestVersion";
 const _tMAE = "targetMultiAttachEnabled";
+const _tMAZC = "targetMultiAvailabilityZoneConfiguration";
 const _tMF = "trafficMirrorFilter";
 const _tMFI = "trafficMirrorFilterId";
 const _tMFR = "trafficMirrorFilterRule";
@@ -9033,6 +9086,7 @@ const _tMTS = "trafficMirrorTargetSet";
 const _tN = "tokenName";
 const _tNDMIMB = "totalNeuronDeviceMemoryInMiB";
 const _tNI = "targetNetworkId";
+const _tOA = "trimOnAttach";
 const _tOAT = "transferOfferAcceptedTimestamp";
 const _tOET = "transferOfferExpirationTimestamp";
 const _tOS = "tunnelOptionSet";
@@ -9046,6 +9100,7 @@ const _tRS = "throughResourceSet";
 const _tRSi = "timeRangeSet";
 const _tRTI = "targetRouteTableId";
 const _tS = "tagSet";
+const _tSAZS = "targetStandbyAvailabilityZoneSet";
 const _tSD = "termStartDate";
 const _tSIGB = "totalSizeInGB";
 const _tSIH = "totalScheduledInstanceHours";
@@ -9057,11 +9112,13 @@ const _tSar = "targetSet";
 const _tSarg = "targetSize";
 const _tSas = "taskState";
 const _tSp = "tpmSupport";
+const _tSr = "trimState";
 const _tSy = "typeSet";
 const _tT = "trafficType";
 const _tTAS = "targetTagAssociationSet";
 const _tTC = "totalTargetCapacity";
 const _tTGAI = "transportTransitGatewayAttachmentId";
+const _tTOA = "targetTrimOnAttach";
 const _tTa = "taskType";
 const _tTar = "targetType";
 const _tTarg = "targetThroughput";
@@ -9194,6 +9251,7 @@ const _vESpn = "vpnEcmpSupport";
 const _vET = "vpcEndpointType";
 const _vF = "validFrom";
 const _vFR = "validationFailureReason";
+const _vFS = "volumeFailoverSet";
 const _vG = "vpnGateway";
 const _vGI = "vpnGatewayId";
 const _vGS = "vpnGatewaySet";
@@ -12949,9 +13007,9 @@ export var CreateVolumePermissionModifications$: StaticStructureSchema = [3, n0,
 ];
 export var CreateVolumeRequest$: StaticStructureSchema = [3, n0, _CVRr,
   0,
-  [_AZ, _AZI, _Enc, _Io, _KKI, _OA, _Siz, _SIn, _VT, _TS, _MAE, _Th, _CT, _VIR, _Op, _DR],
+  [_AZ, _AZI, _Enc, _Io, _KKI, _OA, _Siz, _SIn, _VT, _TS, _MAE, _Th, _CT, _VIR, _Op, _MAZC, _TOA, _DR],
   [0, 0, [2, { [_eQN]: `Encrypted`
-  , [_xN]: _enc }], 1, 0, 0, 1, 0, 0, [() => TagSpecificationList, { [_xN]: _TSa }], 2, 1, [0, 4], 1, () => OperatorRequest$, [2, { [_eQN]: `DryRun`
+  , [_xN]: _enc }], 1, 0, 0, 1, 0, 0, [() => TagSpecificationList, { [_xN]: _TSa }], 2, 1, [0, 4], 1, () => OperatorRequest$, [() => MultiAvailabilityZoneVolumeConfigurationRequest$, 0], 0, [2, { [_eQN]: `DryRun`
   , [_xN]: _dR }]]
 ];
 export var CreateVpcBlockPublicAccessExclusionRequest$: StaticStructureSchema = [3, n0, _CVBPAER,
@@ -17818,7 +17876,7 @@ export var DnsServersOptionsModifyStructure$: StaticStructureSchema = [3, n0, _D
 ];
 export var EbsBlockDevice$: StaticStructureSchema = [3, n0, _EBD,
   0,
-  [_DOT, _Io, _SIn, _VSo, _VT, _KKI, _Th, _OA, _AZ, _Enc, _VIR, _AZI, _ECI],
+  [_DOT, _Io, _SIn, _VSo, _VT, _KKI, _Th, _OA, _AZ, _MAZC, _Enc, _VIR, _AZI, _ECI],
   [[2, { [_eQN]: `DeleteOnTermination`
   , [_xN]: _dOT }], [1, { [_eQN]: `Iops`
   , [_xN]: _io }], [0, { [_eQN]: `SnapshotId`
@@ -17828,12 +17886,13 @@ export var EbsBlockDevice$: StaticStructureSchema = [3, n0, _EBD,
   , [_xN]: _kKI }], [1, { [_eQN]: `Throughput`
   , [_xN]: _th }], [0, { [_eQN]: `OutpostArn`
   , [_xN]: _oA }], [0, { [_eQN]: `AvailabilityZone`
-  , [_xN]: _aZ }], [2, { [_eQN]: `Encrypted`
+  , [_xN]: _aZ }], [() => MultiAvailabilityZoneVolumeConfiguration$, { [_eQN]: `MultiAvailabilityZoneConfiguration`
+  , [_xN]: _mAZC }], [2, { [_eQN]: `Encrypted`
   , [_xN]: _enc }], 1, 0, 1]
 ];
 export var EbsBlockDeviceResponse$: StaticStructureSchema = [3, n0, _EBDR,
   0,
-  [_Enc, _DOT, _Io, _Th, _KKI, _SIn, _VSo, _VT],
+  [_Enc, _DOT, _Io, _Th, _KKI, _SIn, _VSo, _VT, _MAZC],
   [[2, { [_eQN]: `Encrypted`
   , [_xN]: _enc }], [2, { [_eQN]: `DeleteOnTermination`
   , [_xN]: _dOT }], [1, { [_eQN]: `Iops`
@@ -17842,7 +17901,8 @@ export var EbsBlockDeviceResponse$: StaticStructureSchema = [3, n0, _EBDR,
   , [_xN]: _kKI }], [0, { [_eQN]: `SnapshotId`
   , [_xN]: _sIn }], [1, { [_eQN]: `VolumeSize`
   , [_xN]: _vSo }], [0, { [_eQN]: `VolumeType`
-  , [_xN]: _vT }]]
+  , [_xN]: _vT }], [() => MultiAvailabilityZoneVolumeConfiguration$, { [_eQN]: `MultiAvailabilityZoneConfiguration`
+  , [_xN]: _mAZC }]]
 ];
 export var EbsCardInfo$: StaticStructureSchema = [3, n0, _ECIb,
   0,
@@ -17871,7 +17931,7 @@ export var EbsInfo$: StaticStructureSchema = [3, n0, _EIb,
 ];
 export var EbsInstanceBlockDevice$: StaticStructureSchema = [3, n0, _EIBD,
   0,
-  [_ATtt, _DOT, _Sta, _VIo, _ARss, _VOI, _Op, _ECI],
+  [_ATtt, _DOT, _Sta, _VIo, _ARss, _VOI, _Op, _ECI, _MAZC, _TSr],
   [[4, { [_eQN]: `AttachTime`
   , [_xN]: _aTt }], [2, { [_eQN]: `DeleteOnTermination`
   , [_xN]: _dOT }], [0, { [_eQN]: `Status`
@@ -17880,7 +17940,9 @@ export var EbsInstanceBlockDevice$: StaticStructureSchema = [3, n0, _EIBD,
   , [_xN]: _aRs }], [0, { [_eQN]: `VolumeOwnerId`
   , [_xN]: _vOI }], [() => OperatorResponse$, { [_eQN]: `Operator`
   , [_xN]: _ope }], [1, { [_eQN]: `EbsCardIndex`
-  , [_xN]: _eCI }]]
+  , [_xN]: _eCI }], [() => MultiAvailabilityZoneVolumeConfiguration$, { [_eQN]: `MultiAvailabilityZoneConfiguration`
+  , [_xN]: _mAZC }], [0, { [_eQN]: `TrimState`
+  , [_xN]: _tSr }]]
 ];
 export var EbsInstanceBlockDeviceSpecification$: StaticStructureSchema = [3, n0, _EIBDS,
   0,
@@ -18572,6 +18634,24 @@ export var FailedQueuedPurchaseDeletion$: StaticStructureSchema = [3, n0, _FQPDa
   , [_xN]: _er }], [0, { [_eQN]: `ReservedInstancesId`
   , [_xN]: _rII }]]
 ];
+export var FailoverAvailabilityZone$: StaticStructureSchema = [3, n0, _FAZ,
+  0,
+  [_AZ, _AZI],
+  [[0, { [_eQN]: `AvailabilityZone`
+  , [_xN]: _aZ }], [0, { [_eQN]: `AvailabilityZoneId`
+  , [_xN]: _aZI }]]
+];
+export var FailoverVolumesRequest$: StaticStructureSchema = [3, n0, _FVR,
+  0,
+  [_VIo, _II, _SAAZ, _SAAZI, _DR],
+  [0, 0, 0, 0, 2]
+];
+export var FailoverVolumesResult$: StaticStructureSchema = [3, n0, _FVRa,
+  0,
+  [_VFo],
+  [[() => VolumeFailoverInfoList, { [_eQN]: `VolumeFailoverSet`
+  , [_xN]: _vFS }]]
+];
 export var FastLaunchLaunchTemplateSpecificationRequest$: StaticStructureSchema = [3, n0, _FLLTSR,
   0,
   [_Ver, _LTI, _LTN],
@@ -18649,7 +18729,7 @@ export var FirewallStatelessRule$: StaticStructureSchema = [3, n0, _FSRi,
 export var FleetBlockDeviceMappingRequest$: StaticStructureSchema = [3, n0, _FBDMR,
   0,
   [_DN, _VN, _Eb, _ND],
-  [0, 0, () => FleetEbsBlockDeviceRequest$, 0]
+  [0, 0, [() => FleetEbsBlockDeviceRequest$, 0], 0]
 ];
 export var FleetCapacityReservation$: StaticStructureSchema = [3, n0, _FCRl,
   0,
@@ -18701,8 +18781,8 @@ export var FleetData$: StaticStructureSchema = [3, n0, _FDl,
 ];
 export var FleetEbsBlockDeviceRequest$: StaticStructureSchema = [3, n0, _FEBDR,
   0,
-  [_Enc, _DOT, _Io, _Th, _KKI, _SIn, _VSo, _VT],
-  [2, 2, 1, 1, 0, 0, 1, 0]
+  [_Enc, _DOT, _Io, _Th, _KKI, _SIn, _VSo, _VT, _MAZC],
+  [2, 2, 1, 1, 0, 0, 1, 0, [() => MultiAvailabilityZoneVolumeConfigurationRequest$, 0]]
 ];
 export var FleetIamInstanceProfileSpecificationRequest$: StaticStructureSchema = [3, n0, _FIIPSR,
   0,
@@ -22065,7 +22145,7 @@ export var LaunchTemplateBlockDeviceMapping$: StaticStructureSchema = [3, n0, _L
 export var LaunchTemplateBlockDeviceMappingRequest$: StaticStructureSchema = [3, n0, _LTBDMR,
   0,
   [_DN, _VN, _Eb, _ND],
-  [0, 0, () => LaunchTemplateEbsBlockDeviceRequest$, 0]
+  [0, 0, [() => LaunchTemplateEbsBlockDeviceRequest$, 0], 0]
 ];
 export var LaunchTemplateCapacityReservationSpecificationRequest$: StaticStructureSchema = [3, n0, _LTCRSR,
   0,
@@ -22102,7 +22182,7 @@ export var LaunchTemplateCpuOptionsRequest$: StaticStructureSchema = [3, n0, _LT
 ];
 export var LaunchTemplateEbsBlockDevice$: StaticStructureSchema = [3, n0, _LTEBD,
   0,
-  [_Enc, _DOT, _Io, _KKI, _SIn, _VSo, _VT, _Th, _VIR, _ECI],
+  [_Enc, _DOT, _Io, _KKI, _SIn, _VSo, _VT, _Th, _VIR, _ECI, _MAZC],
   [[2, { [_eQN]: `Encrypted`
   , [_xN]: _enc }], [2, { [_eQN]: `DeleteOnTermination`
   , [_xN]: _dOT }], [1, { [_eQN]: `Iops`
@@ -22113,12 +22193,13 @@ export var LaunchTemplateEbsBlockDevice$: StaticStructureSchema = [3, n0, _LTEBD
   , [_xN]: _vT }], [1, { [_eQN]: `Throughput`
   , [_xN]: _th }], [1, { [_eQN]: `VolumeInitializationRate`
   , [_xN]: _vIR }], [1, { [_eQN]: `EbsCardIndex`
-  , [_xN]: _eCI }]]
+  , [_xN]: _eCI }], [() => MultiAvailabilityZoneVolumeConfiguration$, { [_eQN]: `MultiAvailabilityZoneConfiguration`
+  , [_xN]: _mAZC }]]
 ];
 export var LaunchTemplateEbsBlockDeviceRequest$: StaticStructureSchema = [3, n0, _LTEBDR,
   0,
-  [_Enc, _DOT, _Io, _KKI, _SIn, _VSo, _VT, _Th, _VIR, _ECI],
-  [2, 2, 1, 0, 0, 1, 0, 1, 1, 1]
+  [_Enc, _DOT, _Io, _KKI, _SIn, _VSo, _VT, _Th, _VIR, _ECI, _MAZC],
+  [2, 2, 1, 0, 0, 1, 0, 1, 1, 1, [() => MultiAvailabilityZoneVolumeConfigurationRequest$, 0]]
 ];
 export var LaunchTemplateElasticInferenceAccelerator$: StaticStructureSchema = [3, n0, _LTEIA,
   0,
@@ -23656,8 +23737,8 @@ export var ModifyVolumeAttributeRequest$: StaticStructureSchema = [3, n0, _MVAR,
 ];
 export var ModifyVolumeRequest$: StaticStructureSchema = [3, n0, _MVR,
   0,
-  [_VIo, _DR, _Siz, _VT, _Io, _Th, _MAE],
-  [0, 2, 1, 0, 1, 1, 2], 1
+  [_VIo, _DR, _Siz, _VT, _Io, _Th, _MAE, _MAZC, _TOA],
+  [0, 2, 1, 0, 1, 1, 2, [() => MultiAvailabilityZoneVolumeConfigurationModifyRequest$, 0], 0], 1
 ];
 export var ModifyVolumeResult$: StaticStructureSchema = [3, n0, _MVRo,
   0,
@@ -23907,6 +23988,32 @@ export var MovingAddressStatus$: StaticStructureSchema = [3, n0, _MASo,
   [[0, { [_eQN]: `MoveStatus`
   , [_xN]: _mSo }], [0, { [_eQN]: `PublicIp`
   , [_xN]: _pI }]]
+];
+export var MultiAvailabilityZoneStatusDetails$: StaticStructureSchema = [3, n0, _MAZSD,
+  0,
+  [_RDSe, _FRa, _CPa, _CTB],
+  [[0, { [_eQN]: `ReplicationDataState`
+  , [_xN]: _rDSe }], [0, { [_eQN]: `FailoverReadiness`
+  , [_xN]: _fRa }], [1, { [_eQN]: `CatchupProgress`
+  , [_xN]: _cPa }], [1, { [_eQN]: `CatchupTotalBytes`
+  , [_xN]: _cTB }]]
+];
+export var MultiAvailabilityZoneVolumeConfiguration$: StaticStructureSchema = [3, n0, _MAZVC,
+  0,
+  [_CTonf, _SAZt],
+  [[0, { [_eQN]: `ConfigurationType`
+  , [_xN]: _cTonf }], [() => StandbyVolumeAvailabilityZoneList, { [_eQN]: `StandbyAvailabilityZone`
+  , [_xN]: _sAZS }]]
+];
+export var MultiAvailabilityZoneVolumeConfigurationModifyRequest$: StaticStructureSchema = [3, n0, _MAZVCMR,
+  0,
+  [_CTonf, _FDS, _SAZt],
+  [0, 2, [() => StandbyVolumeAvailabilityZonesRequestList, { [_xN]: _SAZta }]]
+];
+export var MultiAvailabilityZoneVolumeConfigurationRequest$: StaticStructureSchema = [3, n0, _MAZVCR,
+  0,
+  [_CTonf, _SAZt],
+  [0, [() => StandbyVolumeAvailabilityZonesRequestList, { [_xN]: _SAZta }]]
 ];
 export var NatFlexCostAllocationPolicyDocument$: StaticStructureSchema = [3, n0, _NFCAPD,
   0,
@@ -26891,6 +26998,18 @@ export var StaleSecurityGroup$: StaticStructureSchema = [3, n0, _SSG,
   , [_xN]: _sIPE }], [0, { [_eQN]: `VpcId`
   , [_xN]: _vI }]]
 ];
+export var StandbyVolumeAvailabilityZone$: StaticStructureSchema = [3, n0, _SVAZ,
+  0,
+  [_AZ, _AZI],
+  [[0, { [_eQN]: `AvailabilityZone`
+  , [_xN]: _aZ }], [0, { [_eQN]: `AvailabilityZoneId`
+  , [_xN]: _aZI }]]
+];
+export var StandbyVolumeAvailabilityZoneRequest$: StaticStructureSchema = [3, n0, _SVAZR,
+  0,
+  [_AZ, _AZI],
+  [0, 0]
+];
 export var StartDeclarativePoliciesReportRequest$: StaticStructureSchema = [3, n0, _SDPRR,
   0,
   [_SBu, _TIa, _DR, _SP, _TS],
@@ -28597,7 +28716,7 @@ export var VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest$: StaticStructureS
 ];
 export var Volume$: StaticStructureSchema = [3, n0, _Vol,
   0,
-  [_AZI, _OA, _SVI, _Io, _T, _VT, _FRa, _MAE, _Th, _STs, _Op, _VIR, _VAo, _OI, _VIo, _Siz, _SIn, _AZ, _St, _CTre, _Atta, _Enc, _KKI],
+  [_AZI, _OA, _SVI, _Io, _T, _VT, _FRas, _MAE, _Th, _STs, _Op, _VIR, _VAo, _OI, _MAZC, _TOA, _VIo, _Siz, _SIn, _AZ, _St, _CTre, _Atta, _Enc, _KKI],
   [[0, { [_eQN]: `AvailabilityZoneId`
   , [_xN]: _aZI }], [0, { [_eQN]: `OutpostArn`
   , [_xN]: _oA }], [0, { [_eQN]: `SourceVolumeId`
@@ -28605,14 +28724,16 @@ export var Volume$: StaticStructureSchema = [3, n0, _Vol,
   , [_xN]: _io }], [() => TagList, { [_eQN]: `TagSet`
   , [_xN]: _tS }], [0, { [_eQN]: `VolumeType`
   , [_xN]: _vT }], [2, { [_eQN]: `FastRestored`
-  , [_xN]: _fRa }], [2, { [_eQN]: `MultiAttachEnabled`
+  , [_xN]: _fRas }], [2, { [_eQN]: `MultiAttachEnabled`
   , [_xN]: _mAE }], [1, { [_eQN]: `Throughput`
   , [_xN]: _th }], [0, { [_eQN]: `SseType`
   , [_xN]: _sTs }], [() => OperatorResponse$, { [_eQN]: `Operator`
   , [_xN]: _ope }], [1, { [_eQN]: `VolumeInitializationRate`
   , [_xN]: _vIR }], [0, { [_eQN]: `VolumeArn`
   , [_xN]: _vA }], [0, { [_eQN]: `OwnerId`
-  , [_xN]: _oI }], [0, { [_eQN]: `VolumeId`
+  , [_xN]: _oI }], [() => MultiAvailabilityZoneVolumeConfiguration$, { [_eQN]: `MultiAvailabilityZoneConfiguration`
+  , [_xN]: _mAZC }], [0, { [_eQN]: `TrimOnAttach`
+  , [_xN]: _tOA }], [0, { [_eQN]: `VolumeId`
   , [_xN]: _vIo }], [1, { [_eQN]: `Size`
   , [_xN]: _si }], [0, { [_eQN]: `SnapshotId`
   , [_xN]: _sIn }], [0, { [_eQN]: `AvailabilityZone`
@@ -28625,12 +28746,15 @@ export var Volume$: StaticStructureSchema = [3, n0, _Vol,
 ];
 export var VolumeAttachment$: StaticStructureSchema = [3, n0, _VAol,
   0,
-  [_DOT, _ARss, _IOS, _ECI, _VIo, _II, _Dev, _St, _ATtt],
+  [_DOT, _ARss, _IOS, _ECI, _AZ, _AZI, _TSr, _VIo, _II, _Dev, _St, _ATtt],
   [[2, { [_eQN]: `DeleteOnTermination`
   , [_xN]: _dOT }], [0, { [_eQN]: `AssociatedResource`
   , [_xN]: _aRs }], [0, { [_eQN]: `InstanceOwningService`
   , [_xN]: _iOS }], [1, { [_eQN]: `EbsCardIndex`
-  , [_xN]: _eCI }], [0, { [_eQN]: `VolumeId`
+  , [_xN]: _eCI }], [0, { [_eQN]: `AvailabilityZone`
+  , [_xN]: _aZ }], [0, { [_eQN]: `AvailabilityZoneId`
+  , [_xN]: _aZI }], [0, { [_eQN]: `TrimState`
+  , [_xN]: _tSr }], [0, { [_eQN]: `VolumeId`
   , [_xN]: _vIo }], [0, { [_eQN]: `InstanceId`
   , [_xN]: _iI }], [0, { [_eQN]: `Device`
   , [_xN]: _dev }], [0, { [_eQN]: `Status`
@@ -28643,9 +28767,21 @@ export var VolumeDetail$: StaticStructureSchema = [3, n0, _VDo,
   [[1, { [_eQN]: `Size`
   , [_xN]: _si }]], 1
 ];
+export var VolumeFailoverInfo$: StaticStructureSchema = [3, n0, _VFI,
+  0,
+  [_VIo, _SAAZ, _SAAZI, _SSAZ, _TAAZ, _TAAZI, _TSAZ],
+  [[0, { [_eQN]: `VolumeId`
+  , [_xN]: _vIo }], [0, { [_eQN]: `SourceActiveAvailabilityZone`
+  , [_xN]: _sAAZ }], [0, { [_eQN]: `SourceActiveAvailabilityZoneId`
+  , [_xN]: _sAAZI }], [() => FailoverAvailabilityZoneList, { [_eQN]: `SourceStandbyAvailabilityZoneSet`
+  , [_xN]: _sSAZS }], [0, { [_eQN]: `TargetActiveAvailabilityZone`
+  , [_xN]: _tAAZ }], [0, { [_eQN]: `TargetActiveAvailabilityZoneId`
+  , [_xN]: _tAAZI }], [() => FailoverAvailabilityZoneList, { [_eQN]: `TargetStandbyAvailabilityZoneSet`
+  , [_xN]: _tSAZS }]]
+];
 export var VolumeModification$: StaticStructureSchema = [3, n0, _VMol,
   0,
-  [_VIo, _MSod, _SMt, _TSarg, _TIar, _TVT, _TTarg, _TMAE, _OSr, _OIr, _OVT, _OTri, _OMAE, _Pro, _STt, _ETnd, _Op],
+  [_VIo, _MSod, _SMt, _TSarg, _TIar, _TVT, _TTarg, _TMAE, _OSr, _OIr, _OVT, _OTri, _OMAE, _Pro, _STt, _ETnd, _Op, _OMAZC, _TMAZC, _TTOA, _OTOA],
   [[0, { [_eQN]: `VolumeId`
   , [_xN]: _vIo }], [0, { [_eQN]: `ModificationState`
   , [_xN]: _mSod }], [0, { [_eQN]: `StatusMessage`
@@ -28663,11 +28799,15 @@ export var VolumeModification$: StaticStructureSchema = [3, n0, _VMol,
   , [_xN]: _pro }], [4, { [_eQN]: `StartTime`
   , [_xN]: _sTt }], [4, { [_eQN]: `EndTime`
   , [_xN]: _eTn }], [() => OperatorResponse$, { [_eQN]: `Operator`
-  , [_xN]: _ope }]]
+  , [_xN]: _ope }], [() => MultiAvailabilityZoneVolumeConfiguration$, { [_eQN]: `OriginalMultiAvailabilityZoneConfiguration`
+  , [_xN]: _oMAZC }], [() => MultiAvailabilityZoneVolumeConfiguration$, { [_eQN]: `TargetMultiAvailabilityZoneConfiguration`
+  , [_xN]: _tMAZC }], [0, { [_eQN]: `TargetTrimOnAttach`
+  , [_xN]: _tTOA }], [0, { [_eQN]: `OriginalTrimOnAttach`
+  , [_xN]: _oTOA }]]
 ];
 export var VolumeRecycleBinInfo$: StaticStructureSchema = [3, n0, _VRBI,
   0,
-  [_VIo, _VT, _St, _Siz, _Io, _Th, _OA, _AZ, _AZI, _SVI, _SIn, _Op, _CTre, _RBET, _RBETe],
+  [_VIo, _VT, _St, _Siz, _Io, _Th, _OA, _AZ, _AZI, _SVI, _SIn, _Op, _CTre, _RBET, _RBETe, _MAZC],
   [[0, { [_eQN]: `VolumeId`
   , [_xN]: _vIo }], [0, { [_eQN]: `VolumeType`
   , [_xN]: _vT }], [0, { [_eQN]: `State`
@@ -28683,7 +28823,8 @@ export var VolumeRecycleBinInfo$: StaticStructureSchema = [3, n0, _VRBI,
   , [_xN]: _ope }], [4, { [_eQN]: `CreateTime`
   , [_xN]: _cTre }], [4, { [_eQN]: `RecycleBinEnterTime`
   , [_xN]: _rBET }], [4, { [_eQN]: `RecycleBinExitTime`
-  , [_xN]: _rBETe }]]
+  , [_xN]: _rBETe }], [() => MultiAvailabilityZoneVolumeConfiguration$, { [_eQN]: `MultiAvailabilityZoneConfiguration`
+  , [_xN]: _mAZC }]]
 ];
 export var VolumeStatusAction$: StaticStructureSchema = [3, n0, _VSA,
   0,
@@ -28728,7 +28869,7 @@ export var VolumeStatusInfo$: StaticStructureSchema = [3, n0, _VSI,
 ];
 export var VolumeStatusItem$: StaticStructureSchema = [3, n0, _VSIo,
   0,
-  [_Actio, _AZ, _OA, _Ev, _VIo, _VSol, _ASttac, _ISD, _AZI, _Op],
+  [_Actio, _AZ, _OA, _Ev, _VIo, _VSol, _ASttac, _ISD, _AZI, _Op, _MAZSD],
   [[() => VolumeStatusActionsList, { [_eQN]: `ActionsSet`
   , [_xN]: _aSct }], [0, { [_eQN]: `AvailabilityZone`
   , [_xN]: _aZ }], [0, { [_eQN]: `OutpostArn`
@@ -28739,7 +28880,8 @@ export var VolumeStatusItem$: StaticStructureSchema = [3, n0, _VSIo,
   , [_xN]: _aStta }], [() => InitializationStatusDetails$, { [_eQN]: `InitializationStatusDetails`
   , [_xN]: _iSD }], [0, { [_eQN]: `AvailabilityZoneId`
   , [_xN]: _aZI }], [() => OperatorResponse$, { [_eQN]: `Operator`
-  , [_xN]: _ope }]]
+  , [_xN]: _ope }], [() => MultiAvailabilityZoneStatusDetails$, { [_eQN]: `MultiAvailabilityZoneStatusDetails`
+  , [_xN]: _mAZSD }]]
 ];
 export var Vpc$: StaticStructureSchema = [3, n0, _Vp,
   0,
@@ -29861,6 +30003,10 @@ var FailedCapacityReservationFleetCancellationResultSet: StaticListSchema = [1, 
 ];
 var FailedQueuedPurchaseDeletionSet: StaticListSchema = [1, n0, _FQPDS,
   0, [() => FailedQueuedPurchaseDeletion$,
+    { [_xN]: _it }]
+];
+var FailoverAvailabilityZoneList: StaticListSchema = [1, n0, _FAZL,
+  0, [() => FailoverAvailabilityZone$,
     { [_xN]: _it }]
 ];
 var FastLaunchImageIdList: StaticListSchema = [1, n0, _FLIIL,
@@ -31714,6 +31860,14 @@ var StaleSecurityGroupSet: StaticListSchema = [1, n0, _SSGS,
   0, [() => StaleSecurityGroup$,
     { [_xN]: _it }]
 ];
+var StandbyVolumeAvailabilityZoneList: StaticListSchema = [1, n0, _SVAZL,
+  0, [() => StandbyVolumeAvailabilityZone$,
+    { [_xN]: _it }]
+];
+var StandbyVolumeAvailabilityZonesRequestList: StaticListSchema = [1, n0, _SVAZRL,
+  0, [() => StandbyVolumeAvailabilityZoneRequest$,
+    { [_xN]: _SAZta }]
+];
 var StoreImageTaskResultSet: StaticListSchema = [1, n0, _SITRS,
   0, [() => StoreImageTaskResult$,
     { [_xN]: _it }]
@@ -32267,6 +32421,10 @@ var VirtualizationTypeSet: StaticListSchema = [1, n0, _VTS,
 ];
 var VolumeAttachmentList: StaticListSchema = [1, n0, _VALo,
   0, [() => VolumeAttachment$,
+    { [_xN]: _it }]
+];
+var VolumeFailoverInfoList: StaticListSchema = [1, n0, _VFIL,
+  0, [() => VolumeFailoverInfo$,
     { [_xN]: _it }]
 ];
 var VolumeIdStringList: StaticListSchema = [1, n0, _VISL,
@@ -34228,6 +34386,9 @@ export var ExportTransitGatewayRoutes$: StaticOperationSchema = [9, n0, _ETGR,
 ];
 export var ExportVerifiedAccessInstanceClientConfiguration$: StaticOperationSchema = [9, n0, _EVAICC,
   0, () => ExportVerifiedAccessInstanceClientConfigurationRequest$, () => ExportVerifiedAccessInstanceClientConfigurationResult$
+];
+export var FailoverVolumes$: StaticOperationSchema = [9, n0, _FV,
+  0, () => FailoverVolumesRequest$, () => FailoverVolumesResult$
 ];
 export var GetActiveVpnTunnelStatus$: StaticOperationSchema = [9, n0, _GAVTS,
   0, () => GetActiveVpnTunnelStatusRequest$, () => GetActiveVpnTunnelStatusResult$

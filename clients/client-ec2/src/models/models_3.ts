@@ -9,8 +9,6 @@ import type {
   AssociationTypeEnum,
   AvailabilityZoneOptInStatus,
   AvailabilityZoneState,
-  CapacityBlockExtensionStatus,
-  CapacityReservationTenancy,
   ClientVpnAuthorizationPolicyStatus,
   DeleteFleetErrorCode,
   DeleteQueuedReservedInstancesErrorCode,
@@ -53,6 +51,7 @@ import type {
   VerifiedAccessTrustProvider,
   VpcAttachment,
   VpnAdditionalKeyExchange,
+  VpnAdditionalKeyExchangeRequest,
 } from "./models_0";
 import type {
   CarrierGateway,
@@ -81,6 +80,12 @@ import type {
   VpcEncryptionControl,
 } from "./models_1";
 import type {
+  IKEVersionsRequestListValue,
+  Phase1DHGroupNumbersRequestListValue,
+  Phase1EncryptionAlgorithmsRequestListValue,
+  Phase1IntegrityAlgorithmsRequestListValue,
+  Phase2DHGroupNumbersRequestListValue,
+  Phase2EncryptionAlgorithmsRequestListValue,
   RouteServer,
   RouteServerEndpoint,
   RouteServerPeer,
@@ -112,7 +117,442 @@ import type {
   VirtualEdgeNetworkGatewayRouteTableAssociation,
   VirtualEdgeNetworkRouteServerPeer,
   VpcBlockPublicAccessExclusion,
+  VpnTunnelLogOptionsSpecification,
 } from "./models_2";
+
+/**
+ * <p>Specifies the integrity algorithm for the VPN tunnel for phase 2 IKE
+ *             negotiations.</p>
+ * @public
+ */
+export interface Phase2IntegrityAlgorithmsRequestListValue {
+  /**
+   * <p>The integrity algorithm.</p>
+   * @public
+   */
+  Value?: string | undefined;
+}
+
+/**
+ * <p>The tunnel options for a single VPN tunnel.</p>
+ * @public
+ */
+export interface VpnTunnelOptionsSpecification {
+  /**
+   * <p>The range of inside IPv4 addresses for the tunnel. Any specified CIDR blocks must be
+   *             unique across all VPN connections that use the same virtual private gateway. </p>
+   *          <p>Constraints: A size /30 CIDR block from the <code>169.254.0.0/16</code> range. The
+   *             following CIDR blocks are reserved and cannot be used:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>169.254.0.0/30</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>169.254.1.0/30</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>169.254.2.0/30</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>169.254.3.0/30</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>169.254.4.0/30</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>169.254.5.0/30</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>169.254.169.252/30</code>
+   *                </p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  TunnelInsideCidr?: string | undefined;
+
+  /**
+   * <p>The range of inside IPv6 addresses for the tunnel. Any specified CIDR blocks must be
+   *             unique across all VPN connections that use the same transit gateway.</p>
+   *          <p>Constraints: A size /126 CIDR block from the local <code>fd00::/8</code> range.</p>
+   * @public
+   */
+  TunnelInsideIpv6Cidr?: string | undefined;
+
+  /**
+   * <p>The pre-shared key (PSK) to establish initial authentication between the virtual
+   *             private gateway and customer gateway.</p>
+   *          <p>Constraints: Allowed characters are alphanumeric characters, periods (.), and
+   *             underscores (_). Must be between 8 and 64 characters in length and cannot start with
+   *             zero (0).</p>
+   * @public
+   */
+  PreSharedKey?: string | undefined;
+
+  /**
+   * <p>The lifetime for phase 1 of the IKE negotiation, in seconds.</p>
+   *          <p>Constraints: A value between 900 and 28,800.</p>
+   *          <p>Default: <code>28800</code>
+   *          </p>
+   * @public
+   */
+  Phase1LifetimeSeconds?: number | undefined;
+
+  /**
+   * <p>The lifetime for phase 2 of the IKE negotiation, in seconds.</p>
+   *          <p>Constraints: A value between 900 and 3,600. The value must be less than the value for
+   *                 <code>Phase1LifetimeSeconds</code>.</p>
+   *          <p>Default: <code>3600</code>
+   *          </p>
+   * @public
+   */
+  Phase2LifetimeSeconds?: number | undefined;
+
+  /**
+   * <p>The margin time, in seconds, before the phase 2 lifetime expires, during which the
+   *                 Amazon Web Services side of the VPN connection performs an IKE rekey. The exact time
+   *             of the rekey is randomly selected based on the value for
+   *                 <code>RekeyFuzzPercentage</code>.</p>
+   *          <p>Constraints: A value between 60 and half of <code>Phase2LifetimeSeconds</code>.</p>
+   *          <p>Default: <code>270</code>
+   *          </p>
+   * @public
+   */
+  RekeyMarginTimeSeconds?: number | undefined;
+
+  /**
+   * <p>The percentage of the rekey window (determined by <code>RekeyMarginTimeSeconds</code>)
+   *             during which the rekey time is randomly selected.</p>
+   *          <p>Constraints: A value between 0 and 100.</p>
+   *          <p>Default: <code>100</code>
+   *          </p>
+   * @public
+   */
+  RekeyFuzzPercentage?: number | undefined;
+
+  /**
+   * <p>The number of packets in an IKE replay window.</p>
+   *          <p>Constraints: A value between 64 and 2048.</p>
+   *          <p>Default: <code>1024</code>
+   *          </p>
+   * @public
+   */
+  ReplayWindowSize?: number | undefined;
+
+  /**
+   * <p>The number of seconds after which a DPD timeout occurs.</p>
+   *          <p>Constraints: A value greater than or equal to 30.</p>
+   *          <p>Default: <code>30</code>
+   *          </p>
+   * @public
+   */
+  DPDTimeoutSeconds?: number | undefined;
+
+  /**
+   * <p>The action to take after DPD timeout occurs. Specify <code>restart</code> to restart
+   *             the IKE initiation. Specify <code>clear</code> to end the IKE session.</p>
+   *          <p>Valid Values: <code>clear</code> | <code>none</code> | <code>restart</code>
+   *          </p>
+   *          <p>Default: <code>clear</code>
+   *          </p>
+   * @public
+   */
+  DPDTimeoutAction?: string | undefined;
+
+  /**
+   * <p>One or more encryption algorithms that are permitted for the VPN tunnel for phase 1
+   *             IKE negotiations.</p>
+   *          <p>Valid values: <code>AES128</code> | <code>AES256</code> | <code>AES128-GCM-16</code> |
+   *                 <code>AES256-GCM-16</code>
+   *          </p>
+   * @public
+   */
+  Phase1EncryptionAlgorithms?: Phase1EncryptionAlgorithmsRequestListValue[] | undefined;
+
+  /**
+   * <p>One or more encryption algorithms that are permitted for the VPN tunnel for phase 2
+   *             IKE negotiations.</p>
+   *          <p>Valid values: <code>AES128</code> | <code>AES256</code> | <code>AES128-GCM-16</code> |
+   *                 <code>AES256-GCM-16</code>
+   *          </p>
+   * @public
+   */
+  Phase2EncryptionAlgorithms?: Phase2EncryptionAlgorithmsRequestListValue[] | undefined;
+
+  /**
+   * <p>One or more integrity algorithms that are permitted for the VPN tunnel for phase 1 IKE
+   *             negotiations.</p>
+   *          <p>Valid values: <code>SHA1</code> | <code>SHA2-256</code> | <code>SHA2-384</code> |
+   *                 <code>SHA2-512</code>
+   *          </p>
+   * @public
+   */
+  Phase1IntegrityAlgorithms?: Phase1IntegrityAlgorithmsRequestListValue[] | undefined;
+
+  /**
+   * <p>One or more integrity algorithms that are permitted for the VPN tunnel for phase 2 IKE
+   *             negotiations.</p>
+   *          <p>Valid values: <code>SHA1</code> | <code>SHA2-256</code> | <code>SHA2-384</code> |
+   *                 <code>SHA2-512</code>
+   *          </p>
+   * @public
+   */
+  Phase2IntegrityAlgorithms?: Phase2IntegrityAlgorithmsRequestListValue[] | undefined;
+
+  /**
+   * <p>One or more Diffie-Hellman group numbers that are permitted for the VPN tunnel for
+   *             phase 1 IKE negotiations.</p>
+   *          <p>Valid values: <code>2</code> | <code>14</code> | <code>15</code> | <code>16</code> |
+   *                 <code>17</code> | <code>18</code> | <code>19</code> | <code>20</code> |
+   *                 <code>21</code> | <code>22</code> | <code>23</code> | <code>24</code> |
+   *                 <code>35</code>
+   *          </p>
+   * @public
+   */
+  Phase1DHGroupNumbers?: Phase1DHGroupNumbersRequestListValue[] | undefined;
+
+  /**
+   * <p>One or more Diffie-Hellman group numbers that are permitted for the VPN tunnel for
+   *             phase 2 IKE negotiations.</p>
+   *          <p>Valid values: <code>2</code> | <code>5</code> | <code>14</code> | <code>15</code> |
+   *                 <code>16</code> | <code>17</code> | <code>18</code> | <code>19</code> |
+   *                 <code>20</code> | <code>21</code> | <code>22</code> | <code>23</code> |
+   *                 <code>24</code> | <code>35</code> | <code>36</code> | <code>37</code>
+   *          </p>
+   * @public
+   */
+  Phase2DHGroupNumbers?: Phase2DHGroupNumbersRequestListValue[] | undefined;
+
+  /**
+   * <p>The IKE versions that are permitted for the VPN tunnel.</p>
+   *          <p>Valid values: <code>ikev1</code> | <code>ikev2</code>
+   *          </p>
+   * @public
+   */
+  IKEVersions?: IKEVersionsRequestListValue[] | undefined;
+
+  /**
+   * <p>The action to take when the establishing the tunnel for the VPN connection. By
+   *             default, your customer gateway device must initiate the IKE negotiation and bring up the
+   *             tunnel. Specify <code>start</code> for Amazon Web Services to initiate the IKE
+   *             negotiation.</p>
+   *          <p>Valid Values: <code>add</code> | <code>start</code>
+   *          </p>
+   *          <p>Default: <code>add</code>
+   *          </p>
+   * @public
+   */
+  StartupAction?: string | undefined;
+
+  /**
+   * <p>Options for logging VPN tunnel activity.</p>
+   * @public
+   */
+  LogOptions?: VpnTunnelLogOptionsSpecification | undefined;
+
+  /**
+   * <p>Turn on or off tunnel endpoint lifecycle control feature.</p>
+   * @public
+   */
+  EnableTunnelLifecycleControl?: boolean | undefined;
+
+  /**
+   * <p>One or more additional key exchange rounds that are permitted for the VPN tunnel for
+   *             phase 1 IKE negotiations. Additional key exchanges occur after the initial
+   *             Diffie-Hellman exchange. Each round must have a unique round number.</p>
+   *          <p>Additional key exchanges are supported only with IKEv2. You can't specify a
+   *             <code>required</code> round if <code>IKEVersions</code> contains only
+   *             <code>ikev1</code>.</p>
+   * @public
+   */
+  Phase1AdditionalKeyExchanges?: VpnAdditionalKeyExchangeRequest[] | undefined;
+
+  /**
+   * <p>One or more additional key exchange rounds that are permitted for the VPN tunnel for
+   *             phase 2 IKE negotiations. Additional key exchanges occur after the initial
+   *             Diffie-Hellman exchange. Each round must have a unique round number.</p>
+   *          <p>Additional key exchanges are supported only with IKEv2. You can't specify a
+   *             <code>required</code> round if <code>IKEVersions</code> contains only
+   *             <code>ikev1</code>.</p>
+   * @public
+   */
+  Phase2AdditionalKeyExchanges?: VpnAdditionalKeyExchangeRequest[] | undefined;
+}
+
+/**
+ * <p>Describes VPN connection options.</p>
+ * @public
+ */
+export interface VpnConnectionOptionsSpecification {
+  /**
+   * <p>Indicate whether to enable acceleration for the VPN connection.</p>
+   *          <p>Default: <code>false</code>
+   *          </p>
+   * @public
+   */
+  EnableAcceleration?: boolean | undefined;
+
+  /**
+   * <p>Indicate whether the VPN tunnels process IPv4 or IPv6 traffic.</p>
+   *          <p>Default: <code>ipv4</code>
+   *          </p>
+   * @public
+   */
+  TunnelInsideIpVersion?: TunnelInsideIpVersion | undefined;
+
+  /**
+   * <p>The tunnel options for the VPN connection.</p>
+   * @public
+   */
+  TunnelOptions?: VpnTunnelOptionsSpecification[] | undefined;
+
+  /**
+   * <p>The IPv4 CIDR on the customer gateway (on-premises) side of the VPN connection.</p>
+   *          <p>Default: <code>0.0.0.0/0</code>
+   *          </p>
+   * @public
+   */
+  LocalIpv4NetworkCidr?: string | undefined;
+
+  /**
+   * <p>The IPv4 CIDR on the Amazon Web Services side of the VPN connection.</p>
+   *          <p>Default: <code>0.0.0.0/0</code>
+   *          </p>
+   * @public
+   */
+  RemoteIpv4NetworkCidr?: string | undefined;
+
+  /**
+   * <p>The IPv6 CIDR on the customer gateway (on-premises) side of the VPN connection.</p>
+   *          <p>Default: <code>::/0</code>
+   *          </p>
+   * @public
+   */
+  LocalIpv6NetworkCidr?: string | undefined;
+
+  /**
+   * <p>The IPv6 CIDR on the Amazon Web Services side of the VPN connection.</p>
+   *          <p>Default: <code>::/0</code>
+   *          </p>
+   * @public
+   */
+  RemoteIpv6NetworkCidr?: string | undefined;
+
+  /**
+   * <p>The type of IP address assigned to the outside interface of the customer gateway device.</p>
+   *          <p>Valid values: <code>PrivateIpv4</code> | <code>PublicIpv4</code>  | <code>Ipv6</code>
+   *          </p>
+   *          <p>Default: <code>PublicIpv4</code>
+   *          </p>
+   * @public
+   */
+  OutsideIpAddressType?: string | undefined;
+
+  /**
+   * <p>The transit gateway attachment ID to use for the VPN tunnel.</p>
+   *          <p>Required if <code>OutsideIpAddressType</code> is set to <code>PrivateIpv4</code>.</p>
+   * @public
+   */
+  TransportTransitGatewayAttachmentId?: string | undefined;
+
+  /**
+   * <p>
+   * 			The desired bandwidth specification for the VPN tunnel, used when creating or modifying VPN connection options to set the tunnel's throughput
+   * 			capacity. <code>standard</code> supports up to 1.25 Gbps per tunnel, while <code>large</code> supports up to 5 Gbps per tunnel. The default value is <code>standard</code>. Existing
+   * 			VPN connections without a bandwidth setting will automatically default to <code>standard</code>.
+   * 		</p>
+   * @public
+   */
+  TunnelBandwidth?: VpnTunnelBandwidth | undefined;
+
+  /**
+   * <p>Indicate whether the VPN connection uses static routes only. If you are creating a VPN
+   *             connection for a device that does not support BGP, you must specify <code>true</code>.
+   *             Use <a>CreateVpnConnectionRoute</a> to create a static route.</p>
+   *          <p>Default: <code>false</code>
+   *          </p>
+   * @public
+   */
+  StaticRoutesOnly?: boolean | undefined;
+}
+
+/**
+ * <p>Contains the parameters for CreateVpnConnection.</p>
+ * @public
+ */
+export interface CreateVpnConnectionRequest {
+  /**
+   * <p>The ID of the customer gateway.</p>
+   * @public
+   */
+  CustomerGatewayId: string | undefined;
+
+  /**
+   * <p>The type of VPN connection (<code>ipsec.1</code>).</p>
+   * @public
+   */
+  Type: string | undefined;
+
+  /**
+   * <p>The ID of the virtual private gateway. If you specify a virtual private gateway, you
+   *             cannot specify a transit gateway.</p>
+   * @public
+   */
+  VpnGatewayId?: string | undefined;
+
+  /**
+   * <p>The ID of the transit gateway. If you specify a transit gateway, you cannot specify a virtual private
+   *             gateway.</p>
+   * @public
+   */
+  TransitGatewayId?: string | undefined;
+
+  /**
+   * <p>The ID of the VPN concentrator to associate with the VPN connection.</p>
+   * @public
+   */
+  VpnConcentratorId?: string | undefined;
+
+  /**
+   * <p>The tags to apply to the VPN connection.</p>
+   * @public
+   */
+  TagSpecifications?: TagSpecification[] | undefined;
+
+  /**
+   * <p>Specifies the storage mode for the pre-shared key (PSK). Valid values are <code>Standard</code>" (stored in the Site-to-Site VPN service) or <code>SecretsManager</code> (stored in Amazon Web Services Secrets Manager).</p>
+   * @public
+   */
+  PreSharedKeyStorage?: string | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually
+   *             making the request, and provides an error response. If you have the required
+   *             permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is
+   *                 <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The options for the VPN connection.</p>
+   * @public
+   */
+  Options?: VpnConnectionOptionsSpecification | undefined;
+}
 
 /**
  * <p>The internet key exchange (IKE) version permitted for the VPN tunnel.</p>
@@ -6423,271 +6863,4 @@ export interface DescribeCapacityBlockExtensionHistoryRequest {
    * @public
    */
   DryRun?: boolean | undefined;
-}
-
-/**
- * <p>Describes a Capacity Block extension. With an extension, you can extend the duration
- * 			of time for an existing Capacity Block.</p>
- * @public
- */
-export interface CapacityBlockExtension {
-  /**
-   * <p>The reservation ID of the Capacity Block extension.</p>
-   * @public
-   */
-  CapacityReservationId?: string | undefined;
-
-  /**
-   * <p>The instance type of the Capacity Block extension.</p>
-   * @public
-   */
-  InstanceType?: string | undefined;
-
-  /**
-   * <p>The number of instances in the Capacity Block extension.</p>
-   * @public
-   */
-  InstanceCount?: number | undefined;
-
-  /**
-   * <p>The Availability Zone of the Capacity Block extension.</p>
-   * @public
-   */
-  AvailabilityZone?: string | undefined;
-
-  /**
-   * <p>The Availability Zone ID of the Capacity Block extension.</p>
-   * @public
-   */
-  AvailabilityZoneId?: string | undefined;
-
-  /**
-   * <p>The ID of the Capacity Block extension offering.</p>
-   * @public
-   */
-  CapacityBlockExtensionOfferingId?: string | undefined;
-
-  /**
-   * <p>The duration of the Capacity Block extension in hours.</p>
-   * @public
-   */
-  CapacityBlockExtensionDurationHours?: number | undefined;
-
-  /**
-   * <p>The status of the Capacity Block extension. A Capacity Block extension can have one of
-   * 			the following statuses:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>payment-pending</code> - The Capacity Block extension payment is
-   * 					processing. If your payment can't be processed within 12 hours, the Capacity
-   * 					Block extension is failed.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>payment-failed</code> - Payment for the Capacity Block extension request
-   * 					was not successful.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>payment-succeeded</code> - Payment for the Capacity Block extension
-   * 					request was successful. You receive an invoice that reflects the one-time
-   * 					upfront payment. In the invoice, you can associate the paid amount with the
-   * 					Capacity Block reservation ID.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  CapacityBlockExtensionStatus?: CapacityBlockExtensionStatus | undefined;
-
-  /**
-   * <p>The date when the Capacity Block extension was purchased.</p>
-   * @public
-   */
-  CapacityBlockExtensionPurchaseDate?: Date | undefined;
-
-  /**
-   * <p>The start date of the Capacity Block extension.</p>
-   * @public
-   */
-  CapacityBlockExtensionStartDate?: Date | undefined;
-
-  /**
-   * <p>The end date of the Capacity Block extension.</p>
-   * @public
-   */
-  CapacityBlockExtensionEndDate?: Date | undefined;
-
-  /**
-   * <p>The total price to be paid up front.</p>
-   * @public
-   */
-  UpfrontFee?: string | undefined;
-
-  /**
-   * <p>The currency of the payment for the Capacity Block extension.</p>
-   * @public
-   */
-  CurrencyCode?: string | undefined;
-
-  /**
-   * <p>The type of zone where the Capacity Block extension is located.</p>
-   * @public
-   */
-  ZoneType?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeCapacityBlockExtensionHistoryResult {
-  /**
-   * <p>Describes one or more of your Capacity Block extensions. The results describe only the
-   * 			Capacity Block extensions in the Amazon Web Services Region that you're currently using.</p>
-   * @public
-   */
-  CapacityBlockExtensions?: CapacityBlockExtension[] | undefined;
-
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeCapacityBlockExtensionOfferingsRequest {
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The duration of the Capacity Block extension offering in hours.</p>
-   * @public
-   */
-  CapacityBlockExtensionDurationHours: number | undefined;
-
-  /**
-   * <p>The ID of the Capacity reservation to be extended.</p>
-   * @public
-   */
-  CapacityReservationId: string | undefined;
-
-  /**
-   * <p>The token to use to retrieve the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information,
-   *     see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-}
-
-/**
- * <p>The recommended Capacity Block extension that fits your search requirements.</p>
- * @public
- */
-export interface CapacityBlockExtensionOffering {
-  /**
-   * <p>The ID of the Capacity Block extension offering.</p>
-   * @public
-   */
-  CapacityBlockExtensionOfferingId?: string | undefined;
-
-  /**
-   * <p>The instance type of the Capacity Block that will be extended.</p>
-   * @public
-   */
-  InstanceType?: string | undefined;
-
-  /**
-   * <p>The number of instances in the Capacity Block extension offering.</p>
-   * @public
-   */
-  InstanceCount?: number | undefined;
-
-  /**
-   * <p>The Availability Zone of the Capacity Block that will be extended.</p>
-   * @public
-   */
-  AvailabilityZone?: string | undefined;
-
-  /**
-   * <p>The Availability Zone ID of the Capacity Block that will be extended.</p>
-   * @public
-   */
-  AvailabilityZoneId?: string | undefined;
-
-  /**
-   * <p>The start date of the Capacity Block that will be extended.</p>
-   * @public
-   */
-  StartDate?: Date | undefined;
-
-  /**
-   * <p>The date and time at which the Capacity Block extension will start. This date is also
-   * 			the same as the end date of the Capacity Block that will be extended.</p>
-   * @public
-   */
-  CapacityBlockExtensionStartDate?: Date | undefined;
-
-  /**
-   * <p>The date and time at which the Capacity Block extension expires. When a Capacity Block
-   * 			expires, the reserved capacity is released and you can no longer launch instances into
-   * 			it. The Capacity Block's state changes to <code>expired</code> when it reaches its end
-   * 			date</p>
-   * @public
-   */
-  CapacityBlockExtensionEndDate?: Date | undefined;
-
-  /**
-   * <p>The amount of time of the Capacity Block extension offering in hours.</p>
-   * @public
-   */
-  CapacityBlockExtensionDurationHours?: number | undefined;
-
-  /**
-   * <p>The total price of the Capacity Block extension offering, to be paid up front.</p>
-   * @public
-   */
-  UpfrontFee?: string | undefined;
-
-  /**
-   * <p>The currency of the payment for the Capacity Block extension offering.</p>
-   * @public
-   */
-  CurrencyCode?: string | undefined;
-
-  /**
-   * <p>Indicates the tenancy of the Capacity Block extension offering. A Capacity Block can
-   * 			have one of the following tenancy settings:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>default</code> - The Capacity Block is created on hardware that is
-   * 					shared with other Amazon Web Services accounts.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>dedicated</code> - The Capacity Block is created on single-tenant
-   * 					hardware that is dedicated to a single Amazon Web Services account.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Tenancy?: CapacityReservationTenancy | undefined;
-
-  /**
-   * <p>The type of zone where the Capacity Block extension offering is available.</p>
-   * @public
-   */
-  ZoneType?: string | undefined;
 }

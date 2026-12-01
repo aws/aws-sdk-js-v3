@@ -2,10 +2,8 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type {
-  CreateCapacityReservationBySplittingRequest,
-  CreateCapacityReservationBySplittingResult,
-} from "../models/models_0";
+import type { CreateCapacityReservationBySplittingRequest } from "../models/models_0";
+import type { CreateCapacityReservationBySplittingResult } from "../models/models_1";
 import { CreateCapacityReservationBySplitting$ } from "../schemas/schemas_0";
 
 /**

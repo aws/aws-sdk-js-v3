@@ -15,6 +15,7 @@ import type {
   BootModeType,
   BootModeValues,
   CallerRole,
+  CapacityBlockExtensionStatus,
   CapacityBlockInterconnectStatus,
   CapacityBlockResourceState,
   CapacityManagerDataExportStatus,
@@ -124,6 +125,7 @@ import type {
   TrafficIpAddressType,
   TrafficType,
   TransportProtocol,
+  TrimState,
   UsageClassType,
   VirtualizationType,
   VpnProtocol,
@@ -136,6 +138,7 @@ import type {
   IamInstanceProfile,
   IamInstanceProfileAssociation,
   InstanceEventWindow,
+  MultiAvailabilityZoneVolumeConfiguration,
   OperatorResponse,
   Tag,
 } from "./models_0";
@@ -160,19 +163,279 @@ import type {
   InstanceIpv6Address,
   InstanceRequirementsRequest,
   InternetGateway,
-  IpamExternalResourceVerificationToken,
   LaunchTemplateAndOverridesResponse,
   Placement,
   StateReason,
 } from "./models_1";
 import type { GroupIdentifier } from "./models_2";
-import type {
-  Byoasn,
-  CapacityBlockExtensionOffering,
-  Filter,
-  IdFormat,
-  InstanceTagNotificationAttribute,
-} from "./models_3";
+import type { Filter, IdFormat, InstanceTagNotificationAttribute } from "./models_3";
+
+/**
+ * <p>Describes a Capacity Block extension. With an extension, you can extend the duration
+ * 			of time for an existing Capacity Block.</p>
+ * @public
+ */
+export interface CapacityBlockExtension {
+  /**
+   * <p>The reservation ID of the Capacity Block extension.</p>
+   * @public
+   */
+  CapacityReservationId?: string | undefined;
+
+  /**
+   * <p>The instance type of the Capacity Block extension.</p>
+   * @public
+   */
+  InstanceType?: string | undefined;
+
+  /**
+   * <p>The number of instances in the Capacity Block extension.</p>
+   * @public
+   */
+  InstanceCount?: number | undefined;
+
+  /**
+   * <p>The Availability Zone of the Capacity Block extension.</p>
+   * @public
+   */
+  AvailabilityZone?: string | undefined;
+
+  /**
+   * <p>The Availability Zone ID of the Capacity Block extension.</p>
+   * @public
+   */
+  AvailabilityZoneId?: string | undefined;
+
+  /**
+   * <p>The ID of the Capacity Block extension offering.</p>
+   * @public
+   */
+  CapacityBlockExtensionOfferingId?: string | undefined;
+
+  /**
+   * <p>The duration of the Capacity Block extension in hours.</p>
+   * @public
+   */
+  CapacityBlockExtensionDurationHours?: number | undefined;
+
+  /**
+   * <p>The status of the Capacity Block extension. A Capacity Block extension can have one of
+   * 			the following statuses:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>payment-pending</code> - The Capacity Block extension payment is
+   * 					processing. If your payment can't be processed within 12 hours, the Capacity
+   * 					Block extension is failed.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>payment-failed</code> - Payment for the Capacity Block extension request
+   * 					was not successful.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>payment-succeeded</code> - Payment for the Capacity Block extension
+   * 					request was successful. You receive an invoice that reflects the one-time
+   * 					upfront payment. In the invoice, you can associate the paid amount with the
+   * 					Capacity Block reservation ID.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  CapacityBlockExtensionStatus?: CapacityBlockExtensionStatus | undefined;
+
+  /**
+   * <p>The date when the Capacity Block extension was purchased.</p>
+   * @public
+   */
+  CapacityBlockExtensionPurchaseDate?: Date | undefined;
+
+  /**
+   * <p>The start date of the Capacity Block extension.</p>
+   * @public
+   */
+  CapacityBlockExtensionStartDate?: Date | undefined;
+
+  /**
+   * <p>The end date of the Capacity Block extension.</p>
+   * @public
+   */
+  CapacityBlockExtensionEndDate?: Date | undefined;
+
+  /**
+   * <p>The total price to be paid up front.</p>
+   * @public
+   */
+  UpfrontFee?: string | undefined;
+
+  /**
+   * <p>The currency of the payment for the Capacity Block extension.</p>
+   * @public
+   */
+  CurrencyCode?: string | undefined;
+
+  /**
+   * <p>The type of zone where the Capacity Block extension is located.</p>
+   * @public
+   */
+  ZoneType?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeCapacityBlockExtensionHistoryResult {
+  /**
+   * <p>Describes one or more of your Capacity Block extensions. The results describe only the
+   * 			Capacity Block extensions in the Amazon Web Services Region that you're currently using.</p>
+   * @public
+   */
+  CapacityBlockExtensions?: CapacityBlockExtension[] | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeCapacityBlockExtensionOfferingsRequest {
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The duration of the Capacity Block extension offering in hours.</p>
+   * @public
+   */
+  CapacityBlockExtensionDurationHours: number | undefined;
+
+  /**
+   * <p>The ID of the Capacity reservation to be extended.</p>
+   * @public
+   */
+  CapacityReservationId: string | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information,
+   *     see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+}
+
+/**
+ * <p>The recommended Capacity Block extension that fits your search requirements.</p>
+ * @public
+ */
+export interface CapacityBlockExtensionOffering {
+  /**
+   * <p>The ID of the Capacity Block extension offering.</p>
+   * @public
+   */
+  CapacityBlockExtensionOfferingId?: string | undefined;
+
+  /**
+   * <p>The instance type of the Capacity Block that will be extended.</p>
+   * @public
+   */
+  InstanceType?: string | undefined;
+
+  /**
+   * <p>The number of instances in the Capacity Block extension offering.</p>
+   * @public
+   */
+  InstanceCount?: number | undefined;
+
+  /**
+   * <p>The Availability Zone of the Capacity Block that will be extended.</p>
+   * @public
+   */
+  AvailabilityZone?: string | undefined;
+
+  /**
+   * <p>The Availability Zone ID of the Capacity Block that will be extended.</p>
+   * @public
+   */
+  AvailabilityZoneId?: string | undefined;
+
+  /**
+   * <p>The start date of the Capacity Block that will be extended.</p>
+   * @public
+   */
+  StartDate?: Date | undefined;
+
+  /**
+   * <p>The date and time at which the Capacity Block extension will start. This date is also
+   * 			the same as the end date of the Capacity Block that will be extended.</p>
+   * @public
+   */
+  CapacityBlockExtensionStartDate?: Date | undefined;
+
+  /**
+   * <p>The date and time at which the Capacity Block extension expires. When a Capacity Block
+   * 			expires, the reserved capacity is released and you can no longer launch instances into
+   * 			it. The Capacity Block's state changes to <code>expired</code> when it reaches its end
+   * 			date</p>
+   * @public
+   */
+  CapacityBlockExtensionEndDate?: Date | undefined;
+
+  /**
+   * <p>The amount of time of the Capacity Block extension offering in hours.</p>
+   * @public
+   */
+  CapacityBlockExtensionDurationHours?: number | undefined;
+
+  /**
+   * <p>The total price of the Capacity Block extension offering, to be paid up front.</p>
+   * @public
+   */
+  UpfrontFee?: string | undefined;
+
+  /**
+   * <p>The currency of the payment for the Capacity Block extension offering.</p>
+   * @public
+   */
+  CurrencyCode?: string | undefined;
+
+  /**
+   * <p>Indicates the tenancy of the Capacity Block extension offering. A Capacity Block can
+   * 			have one of the following tenancy settings:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>default</code> - The Capacity Block is created on hardware that is
+   * 					shared with other Amazon Web Services accounts.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>dedicated</code> - The Capacity Block is created on single-tenant
+   * 					hardware that is dedicated to a single Amazon Web Services account.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Tenancy?: CapacityReservationTenancy | undefined;
+
+  /**
+   * <p>The type of zone where the Capacity Block extension offering is available.</p>
+   * @public
+   */
+  ZoneType?: string | undefined;
+}
 
 /**
  * @public
@@ -7384,7 +7647,8 @@ export interface DescribeImagesRequest {
    *             <li>
    *                <p>
    *                   <code>block-device-mapping.volume-type</code> - The volume type of the Amazon EBS volume
-   *             (<code>io1</code> | <code>io2</code> | <code>gp2</code> | <code>gp3</code> | <code>sc1
+   *             (<code>io1</code> | <code>io2</code> | <code>io2a</code> | <code>gp2</code> | <code>gp3</code> |
+   *             <code>gp3a</code> | <code>sc1
    *           </code>| <code>st1</code> | <code>standard</code>).</p>
    *             </li>
    *             <li>
@@ -9006,6 +9270,30 @@ export interface EbsInstanceBlockDevice {
    * @public
    */
   EbsCardIndex?: number | undefined;
+
+  /**
+   * <p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone
+   *             volumes.</p>
+   * @public
+   */
+  MultiAvailabilityZoneConfiguration?: MultiAvailabilityZoneVolumeConfiguration | undefined;
+
+  /**
+   * <p>A read-only value that indicates whether the volume is reporting TRIM support to the operating system for this attachment. Amazon EBS sets this value from the volume's <code>TrimOnAttach</code> setting when the volume attaches, and the value doesn't change for the life of the attachment. You can't set <code>TrimState</code> directly. To change it, modify <code>TrimOnAttach</code>, then detach and reattach the volume. For volumes with Multi-Attach enabled, each attachment has its own <code>TrimState</code>. This value isn't returned for unattached volumes.</p>
+   *          <p>Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>enabled</code>: The volume reports TRIM support to the operating system.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>disabled</code>: The volume does not report TRIM support to the operating system.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  TrimState?: TrimState | undefined;
 }
 
 /**
@@ -14422,158 +14710,4 @@ export interface DescribeIpamByoasnRequest {
    * @public
    */
   NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeIpamByoasnResult {
-  /**
-   * <p>ASN and BYOIP CIDR associations.</p>
-   * @public
-   */
-  Byoasns?: Byoasn[] | undefined;
-
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeIpamExternalResourceVerificationTokensRequest {
-  /**
-   * <p>A check for whether you have the required permissions for the action without actually making the request
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>One or more filters for the request. For more information about filtering, see <a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html">Filtering CLI output</a>.</p>
-   *          <p>Available filters:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>ipam-arn</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ipam-external-resource-verification-token-arn</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ipam-external-resource-verification-token-id</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ipam-id</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>ipam-region</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>state</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>status</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>token-name</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>token-value</code>
-   *                </p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of tokens to return in one page of results.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>Verification token IDs.</p>
-   * @public
-   */
-  IpamExternalResourceVerificationTokenIds?: string[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeIpamExternalResourceVerificationTokensResult {
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>Verification tokens.</p>
-   * @public
-   */
-  IpamExternalResourceVerificationTokens?: IpamExternalResourceVerificationToken[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeIpamInternetRegistryAssociationsRequest {
-  /**
-   * <p>Checks whether you have the required permissions for the operation, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The IDs of the internet registry associations to describe.</p>
-   * @public
-   */
-  IpamInternetRegistryAssociationIds?: string[] | undefined;
-
-  /**
-   * <p>The maximum number of results to return in a single call. If not specified, all available results are returned. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>One or more filters to apply to the results.</p>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
 }

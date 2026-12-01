@@ -4,9 +4,13 @@ import type {
   AttachmentStatus,
   AutoAcceptSharedAssociationsValue,
   AutoAcceptSharedAttachmentsValue,
+  AutoProvisionZonesState,
+  AutoScalingIpsState,
+  AvailabilityMode,
   BgpStatus,
   ConnectionNotificationState,
   ConnectionNotificationType,
+  ConnectivityType,
   CopyTagsFromSource,
   CurrencyCodeValues,
   DatafeedSubscriptionState,
@@ -29,6 +33,10 @@ import type {
   Ipv6SupportValue,
   MulticastSupportValue,
   MultipathResilienceMode,
+  NatGatewayApplianceModifyState,
+  NatGatewayApplianceState,
+  NatGatewayApplianceType,
+  NatGatewayState,
   NetworkInterfaceCreationType,
   NetworkInterfacePermissionStateCode,
   NetworkInterfaceStatus,
@@ -98,8 +106,8 @@ import type {
   TransitGatewayRouteTableState,
   TransitGatewayRouteType,
   TransitGatewayState,
+  TrimOnAttach,
   TrustProviderType,
-  TunnelInsideIpVersion,
   UserTrustProviderType,
   VerifiedAccessEndpointAttachmentType,
   VerifiedAccessEndpointProtocol,
@@ -123,12 +131,12 @@ import type {
   VpcEndpointType,
   VpnConcentratorType,
   VpnEcmpSupportValue,
-  VpnTunnelBandwidth,
 } from "./enums";
 import type {
   AccessScopePath,
   AccessScopePathRequest,
   Ipv4PrefixSpecification,
+  NatGatewayAddress,
   OperatorResponse,
   PortRange,
   ReservedInstancesListing,
@@ -141,20 +149,367 @@ import type {
   VerifiedAccessSseSpecificationResponse,
   VerifiedAccessTrustProvider,
   VpcPeeringConnection,
-  VpnAdditionalKeyExchangeRequest,
 } from "./models_0";
 import type {
+  AvailabilityZoneAddress,
   ConnectionTrackingSpecificationRequest,
   InstanceIpv6Address,
   Ipv4PrefixSpecificationRequest,
   Ipv6PrefixSpecificationRequest,
-  NatGateway,
+  MultiAvailabilityZoneVolumeConfigurationRequest,
   OperatorRequest,
   PrivateIpAddressSpecification,
   Subnet,
   Vpc,
   VpcEncryptionControl,
 } from "./models_1";
+
+/**
+ * @public
+ */
+export interface CreateNatGatewayRequest {
+  /**
+   * <p>Specifies whether to create a zonal (single-AZ) or regional (multi-AZ) NAT gateway. Defaults to <code>zonal</code>.</p>
+   *          <p>A zonal NAT gateway is a NAT Gateway that provides redundancy and scalability within a single availability zone. A regional NAT gateway is a single NAT Gateway that works across multiple availability zones (AZs) in your VPC, providing redundancy, scalability and availability across all the AZs in a Region.</p>
+   *          <p>For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html">Regional NAT gateways for automatic multi-AZ expansion</a> in the <i>Amazon VPC User Guide</i>.</p>
+   * @public
+   */
+  AvailabilityMode?: AvailabilityMode | undefined;
+
+  /**
+   * <p>[Public NAT gateways only] The allocation ID of an Elastic IP address to associate
+   *           with the NAT gateway. You cannot specify an Elastic IP address with a private NAT gateway.
+   *           If the Elastic IP address is associated with another resource, you must first disassociate it.</p>
+   * @public
+   */
+  AllocationId?: string | undefined;
+
+  /**
+   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the
+   * 			request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensuring idempotency</a>.</p>
+   *          <p>Constraint: Maximum 64 ASCII characters.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The ID of the subnet in which to create the NAT gateway.</p>
+   * @public
+   */
+  SubnetId?: string | undefined;
+
+  /**
+   * <p>The ID of the VPC where you want to create a regional NAT gateway.</p>
+   * @public
+   */
+  VpcId?: string | undefined;
+
+  /**
+   * <p>For regional NAT gateways only: Specifies which Availability Zones you want the NAT gateway to support and the Elastic IP addresses (EIPs) to use in each AZ. The regional NAT gateway uses these EIPs to handle outbound NAT traffic from their respective AZs. If not specified, the NAT gateway will automatically expand to new AZs and associate EIPs upon detection of an elastic network interface. If you specify this parameter, auto-expansion is disabled and you must manually manage AZ coverage.</p>
+   *          <p>A regional NAT gateway is a single NAT Gateway that works across multiple availability zones (AZs) in your VPC, providing redundancy, scalability and availability across all the AZs in a Region.</p>
+   *          <p>For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html">Regional NAT gateways for automatic multi-AZ expansion</a> in the <i>Amazon VPC User Guide</i>.</p>
+   * @public
+   */
+  AvailabilityZoneAddresses?: AvailabilityZoneAddress[] | undefined;
+
+  /**
+   * <p>The tags to assign to the NAT gateway.</p>
+   * @public
+   */
+  TagSpecifications?: TagSpecification[] | undefined;
+
+  /**
+   * <p>Indicates whether the NAT gateway supports public or private connectivity.
+   *           The default is public connectivity.</p>
+   * @public
+   */
+  ConnectivityType?: ConnectivityType | undefined;
+
+  /**
+   * <p>The private IPv4 address to assign to the NAT gateway. If you don't provide an address, a private IPv4 address will be automatically assigned.</p>
+   * @public
+   */
+  PrivateIpAddress?: string | undefined;
+
+  /**
+   * <p>Secondary EIP allocation IDs. For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-working-with.html">Create a NAT gateway</a>
+   *             in the <i>Amazon VPC User Guide</i>.</p>
+   * @public
+   */
+  SecondaryAllocationIds?: string[] | undefined;
+
+  /**
+   * <p>Secondary private IPv4 addresses. For more information about secondary addresses, see
+   *             <a href="https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-working-with.html">Create a NAT gateway</a> in the <i>Amazon VPC User Guide</i>.</p>
+   * @public
+   */
+  SecondaryPrivateIpAddresses?: string[] | undefined;
+
+  /**
+   * <p>[Private NAT gateway only] The number of secondary private IPv4 addresses you want to assign to the NAT gateway.
+   *             For more information about secondary addresses, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-working-with.html">Create a NAT gateway</a>
+   *             in the <i>Amazon VPC User Guide</i>.</p>
+   * @public
+   */
+  SecondaryPrivateIpAddressCount?: number | undefined;
+}
+
+/**
+ * <p>Information about an appliance attached to a NAT Gateway, providing managed security solutions for traffic filtering and inspection.</p>
+ * @public
+ */
+export interface NatGatewayAttachedAppliance {
+  /**
+   * <p>The type of appliance attached to the NAT Gateway. For network firewall proxy functionality, this will be "network-firewall-proxy".</p>
+   * @public
+   */
+  Type?: NatGatewayApplianceType | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the attached appliance, identifying the specific proxy or security appliance resource.</p>
+   * @public
+   */
+  ApplianceArn?: string | undefined;
+
+  /**
+   * <p>The VPC endpoint ID used to route traffic from application VPCs to the proxy for inspection and filtering.</p>
+   * @public
+   */
+  VpcEndpointId?: string | undefined;
+
+  /**
+   * <p>The current attachment state of the appliance.</p>
+   * @public
+   */
+  AttachmentState?: NatGatewayApplianceState | undefined;
+
+  /**
+   * <p>The current modification state of the appliance.</p>
+   * @public
+   */
+  ModificationState?: NatGatewayApplianceModifyState | undefined;
+
+  /**
+   * <p>The failure code if the appliance attachment or modification operation failed.</p>
+   * @public
+   */
+  FailureCode?: string | undefined;
+
+  /**
+   * <p>A descriptive message explaining the failure if the appliance attachment or modification operation failed.</p>
+   * @public
+   */
+  FailureMessage?: string | undefined;
+}
+
+/**
+ * <p>Reserved. If you need to sustain traffic greater than the <a href="https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-gateways">documented limits</a>,
+ *           contact Amazon Web Services Support.</p>
+ * @public
+ */
+export interface ProvisionedBandwidth {
+  /**
+   * <p>Reserved.</p>
+   * @public
+   */
+  ProvisionTime?: Date | undefined;
+
+  /**
+   * <p>Reserved.</p>
+   * @public
+   */
+  Provisioned?: string | undefined;
+
+  /**
+   * <p>Reserved.</p>
+   * @public
+   */
+  RequestTime?: Date | undefined;
+
+  /**
+   * <p>Reserved.</p>
+   * @public
+   */
+  Requested?: string | undefined;
+
+  /**
+   * <p>Reserved.</p>
+   * @public
+   */
+  Status?: string | undefined;
+}
+
+/**
+ * <p>Describes a NAT gateway.</p>
+ * @public
+ */
+export interface NatGateway {
+  /**
+   * <p>The date and time the NAT gateway was created.</p>
+   * @public
+   */
+  CreateTime?: Date | undefined;
+
+  /**
+   * <p>The date and time the NAT gateway was deleted, if applicable.</p>
+   * @public
+   */
+  DeleteTime?: Date | undefined;
+
+  /**
+   * <p>If the NAT gateway could not be created, specifies the error code for the failure.
+   *         (<code>InsufficientFreeAddressesInSubnet</code> | <code>Gateway.NotAttached</code> |
+   *          <code>InvalidAllocationID.NotFound</code> | <code>Resource.AlreadyAssociated</code> |
+   *          <code>InternalError</code> | <code>InvalidSubnetID.NotFound</code>)</p>
+   * @public
+   */
+  FailureCode?: string | undefined;
+
+  /**
+   * <p>If the NAT gateway could not be created, specifies the error message for the failure, that corresponds to the error code.</p>
+   *          <ul>
+   *             <li>
+   *                <p>For InsufficientFreeAddressesInSubnet: "Subnet has insufficient free addresses to create this NAT gateway"</p>
+   *             </li>
+   *             <li>
+   *                <p>For Gateway.NotAttached: "Network vpc-xxxxxxxx has no Internet gateway attached"</p>
+   *             </li>
+   *             <li>
+   *                <p>For InvalidAllocationID.NotFound: "Elastic IP address eipalloc-xxxxxxxx could not be associated with this NAT gateway"</p>
+   *             </li>
+   *             <li>
+   *                <p>For Resource.AlreadyAssociated: "Elastic IP address eipalloc-xxxxxxxx is already associated"</p>
+   *             </li>
+   *             <li>
+   *                <p>For InternalError: "Network interface eni-xxxxxxxx, created and used internally by this NAT gateway is in an invalid state. Please try again."</p>
+   *             </li>
+   *             <li>
+   *                <p>For InvalidSubnetID.NotFound: "The specified subnet subnet-xxxxxxxx does not exist or could not be found."</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  FailureMessage?: string | undefined;
+
+  /**
+   * <p>Information about the IP addresses and network interface associated with the NAT gateway.</p>
+   * @public
+   */
+  NatGatewayAddresses?: NatGatewayAddress[] | undefined;
+
+  /**
+   * <p>The ID of the NAT gateway.</p>
+   * @public
+   */
+  NatGatewayId?: string | undefined;
+
+  /**
+   * <p>Reserved. If you need to sustain traffic greater than the <a href="https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-gateways">documented limits</a>,
+   *           contact Amazon Web Services Support.</p>
+   * @public
+   */
+  ProvisionedBandwidth?: ProvisionedBandwidth | undefined;
+
+  /**
+   * <p>The state of the NAT gateway.</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>pending</code>: The NAT gateway is being created and is not ready to process
+   *           traffic.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>failed</code>: The NAT gateway could not be created. Check the
+   *             <code>failureCode</code> and <code>failureMessage</code> fields for the reason.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>available</code>: The NAT gateway is able to process traffic. This status remains
+   *           until you delete the NAT gateway, and does not indicate the health of the NAT gateway.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>deleting</code>: The NAT gateway is in the process of being terminated and may
+   *           still be processing traffic.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>deleted</code>: The NAT gateway has been terminated and is no longer processing
+   *           traffic.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  State?: NatGatewayState | undefined;
+
+  /**
+   * <p>The ID of the subnet in which the NAT gateway is located.</p>
+   * @public
+   */
+  SubnetId?: string | undefined;
+
+  /**
+   * <p>The ID of the VPC in which the NAT gateway is located.</p>
+   * @public
+   */
+  VpcId?: string | undefined;
+
+  /**
+   * <p>The tags for the NAT gateway.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+
+  /**
+   * <p>Indicates whether the NAT gateway supports public or private connectivity.</p>
+   * @public
+   */
+  ConnectivityType?: ConnectivityType | undefined;
+
+  /**
+   * <p>Indicates whether this is a zonal (single-AZ) or regional (multi-AZ) NAT gateway.</p>
+   *          <p>A zonal NAT gateway is a NAT Gateway that provides redundancy and scalability within a single availability zone. A regional NAT gateway is a single NAT Gateway that works across multiple availability zones (AZs) in your VPC, providing redundancy, scalability and availability across all the AZs in a Region.</p>
+   *          <p>For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html">Regional NAT gateways for automatic multi-AZ expansion</a> in the <i>Amazon VPC User Guide</i>.</p>
+   * @public
+   */
+  AvailabilityMode?: AvailabilityMode | undefined;
+
+  /**
+   * <p>For regional NAT gateways only: Indicates whether Amazon Web Services automatically allocates additional Elastic IP addresses (EIPs) in an AZ when the NAT gateway needs more ports due to increased concurrent connections to a single destination from that AZ.</p>
+   *          <p>For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html">Regional NAT gateways for automatic multi-AZ expansion</a> in the <i>Amazon VPC User Guide</i>.</p>
+   * @public
+   */
+  AutoScalingIps?: AutoScalingIpsState | undefined;
+
+  /**
+   * <p>For regional NAT gateways only: Indicates whether Amazon Web Services automatically manages AZ coverage. When enabled, the NAT gateway associates EIPs in all AZs where your VPC has subnets to handle outbound NAT traffic, expands to new AZs when you create subnets there, and retracts from AZs where you've removed all subnets. When disabled, you must manually manage which AZs the NAT gateway supports and their corresponding EIPs.</p>
+   *          <p>A regional NAT gateway is a single NAT Gateway that works across multiple availability zones (AZs) in your VPC, providing redundancy, scalability and availability across all the AZs in a Region.</p>
+   *          <p>For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html">Regional NAT gateways for automatic multi-AZ expansion</a> in the <i>Amazon VPC User Guide</i>.</p>
+   * @public
+   */
+  AutoProvisionZones?: AutoProvisionZonesState | undefined;
+
+  /**
+   * <p>The proxy appliances attached to the NAT Gateway for filtering and inspecting traffic to prevent data exfiltration.</p>
+   * @public
+   */
+  AttachedAppliances?: NatGatewayAttachedAppliance[] | undefined;
+
+  /**
+   * <p>For regional NAT gateways only, this is the ID of the NAT gateway.</p>
+   * @public
+   */
+  RouteTableId?: string | undefined;
+}
 
 /**
  * @public
@@ -9813,7 +10168,7 @@ export interface CreateVirtualEdgeNetworkRouteServerPeerResult {
  */
 export interface CreateVolumeRequest {
   /**
-   * <p>The ID of the Availability Zone in which to create the volume. For example, <code>us-east-1a</code>.</p>
+   * <p>The name of the Availability Zone in which to create the volume. For example, <code>us-east-1a</code>.</p>
    *          <p>Either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code> must be specified,
    *       but not both.</p>
    * @public
@@ -9843,18 +10198,25 @@ export interface CreateVolumeRequest {
 
   /**
    * <p>The number of I/O operations per second (IOPS) to provision for the volume.
-   *       Required for <code>io1</code> and <code>io2</code> volumes. Optional for <code>gp3</code>
-   *       volumes. Omit for all other volume types. </p>
+   *       Required for <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes. Optional for
+   *       <code>gp3</code> and <code>gp3a</code> volumes. Omit for all other volume types. </p>
    *          <p>Valid ranges:</p>
    *          <ul>
    *             <li>
    *                <p>gp3: <code>3,000 </code>(<i>default</i>)<code> - 80,000</code> IOPS</p>
    *             </li>
    *             <li>
+   *                <p>gp3a: <code>1,000 - 80,000</code> IOPS. Default: <code>3,000</code>
+   *                </p>
+   *             </li>
+   *             <li>
    *                <p>io1: <code>100 - 64,000</code> IOPS</p>
    *             </li>
    *             <li>
    *                <p>io2: <code>100 - 256,000</code> IOPS</p>
+   *             </li>
+   *             <li>
+   *                <p>io2a: <code>100 - 256,000</code> IOPS</p>
    *             </li>
    *          </ul>
    *          <note>
@@ -9914,10 +10276,16 @@ export interface CreateVolumeRequest {
    *                <p>gp3: <code>1 - 65,536</code> GiB</p>
    *             </li>
    *             <li>
+   *                <p>gp3a: <code>1 - 65,536</code> GiB</p>
+   *             </li>
+   *             <li>
    *                <p>io1: <code>4 - 16,384</code> GiB</p>
    *             </li>
    *             <li>
    *                <p>io2: <code>4 - 65,536</code> GiB</p>
+   *             </li>
+   *             <li>
+   *                <p>io2a: <code>4 - 65,536</code> GiB</p>
    *             </li>
    *             <li>
    *                <p>st1 and sc1: <code>125 - 16,384</code> GiB</p>
@@ -9944,7 +10312,15 @@ export interface CreateVolumeRequest {
    *                </p>
    *             </li>
    *             <li>
+   *                <p>General Purpose Adaptive SSD: <code>gp3a</code>
+   *                </p>
+   *             </li>
+   *             <li>
    *                <p>Provisioned IOPS SSD: <code>io1</code> | <code>io2</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>Provisioned IOPS Adaptive SSD: <code>io2a</code>
    *                </p>
    *             </li>
    *             <li>
@@ -9980,7 +10356,7 @@ export interface CreateVolumeRequest {
   /**
    * <p>Indicates whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the
    *       volume to up to 16 <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html">Instances built on the Nitro System</a> in the same Availability Zone. This parameter is
-   *     	supported with <code>io1</code> and <code>io2</code> volumes only. For more information,
+   *     	supported with <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes only. For more information,
    *     	see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html">
    *     		Amazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>
    * @public
@@ -9989,7 +10365,7 @@ export interface CreateVolumeRequest {
 
   /**
    * <p>The throughput to provision for the volume, in MiB/s. Supported for <code>gp3</code>
-   *       volumes only. Omit for all other volume types.</p>
+   *       and <code>gp3a</code> volumes only. Omit for all other volume types.</p>
    *          <p>Valid Range: <code>125 - 2000</code> MiB/s</p>
    * @public
    */
@@ -10036,6 +10412,31 @@ export interface CreateVolumeRequest {
    * @public
    */
   Operator?: OperatorRequest | undefined;
+
+  /**
+   * <p>The Multi-Availability Zone configuration for the volume. To create a Multi-Availability Zone
+   *       volume, specify the configuration type and the standby Availability Zone.</p>
+   * @public
+   */
+  MultiAvailabilityZoneConfiguration?: MultiAvailabilityZoneVolumeConfigurationRequest | undefined;
+
+  /**
+   * <p>Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use <code>TrimState</code> in the attachments of the volume using <code>DescribeVolumes</code>. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html">Amazon EBS TRIM</a> in the <i>Amazon EBS User Guide</i>.</p>
+   *          <p>If you omit this parameter, the default is <code>enabled</code> for <code>gp3a</code> and <code>io2a</code> volumes, and <code>disabled</code> for <code>gp2</code>, <code>gp3</code>, <code>io1</code>, <code>io2</code>, <code>sc1</code>, and <code>st1</code> volumes.</p>
+   *          <p>Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>enabled</code>: The volume reports TRIM support to the operating system.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>disabled</code>: The volume does not report TRIM support to the operating system.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  TrimOnAttach?: TrimOnAttach | undefined;
 
   /**
    * <p>Checks whether you have the required permissions for the action, without actually making the request,
@@ -11661,438 +12062,4 @@ export interface Phase2EncryptionAlgorithmsRequestListValue {
    * @public
    */
   Value?: string | undefined;
-}
-
-/**
- * <p>Specifies the integrity algorithm for the VPN tunnel for phase 2 IKE
- *             negotiations.</p>
- * @public
- */
-export interface Phase2IntegrityAlgorithmsRequestListValue {
-  /**
-   * <p>The integrity algorithm.</p>
-   * @public
-   */
-  Value?: string | undefined;
-}
-
-/**
- * <p>The tunnel options for a single VPN tunnel.</p>
- * @public
- */
-export interface VpnTunnelOptionsSpecification {
-  /**
-   * <p>The range of inside IPv4 addresses for the tunnel. Any specified CIDR blocks must be
-   *             unique across all VPN connections that use the same virtual private gateway. </p>
-   *          <p>Constraints: A size /30 CIDR block from the <code>169.254.0.0/16</code> range. The
-   *             following CIDR blocks are reserved and cannot be used:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>169.254.0.0/30</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>169.254.1.0/30</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>169.254.2.0/30</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>169.254.3.0/30</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>169.254.4.0/30</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>169.254.5.0/30</code>
-   *                </p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>169.254.169.252/30</code>
-   *                </p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  TunnelInsideCidr?: string | undefined;
-
-  /**
-   * <p>The range of inside IPv6 addresses for the tunnel. Any specified CIDR blocks must be
-   *             unique across all VPN connections that use the same transit gateway.</p>
-   *          <p>Constraints: A size /126 CIDR block from the local <code>fd00::/8</code> range.</p>
-   * @public
-   */
-  TunnelInsideIpv6Cidr?: string | undefined;
-
-  /**
-   * <p>The pre-shared key (PSK) to establish initial authentication between the virtual
-   *             private gateway and customer gateway.</p>
-   *          <p>Constraints: Allowed characters are alphanumeric characters, periods (.), and
-   *             underscores (_). Must be between 8 and 64 characters in length and cannot start with
-   *             zero (0).</p>
-   * @public
-   */
-  PreSharedKey?: string | undefined;
-
-  /**
-   * <p>The lifetime for phase 1 of the IKE negotiation, in seconds.</p>
-   *          <p>Constraints: A value between 900 and 28,800.</p>
-   *          <p>Default: <code>28800</code>
-   *          </p>
-   * @public
-   */
-  Phase1LifetimeSeconds?: number | undefined;
-
-  /**
-   * <p>The lifetime for phase 2 of the IKE negotiation, in seconds.</p>
-   *          <p>Constraints: A value between 900 and 3,600. The value must be less than the value for
-   *                 <code>Phase1LifetimeSeconds</code>.</p>
-   *          <p>Default: <code>3600</code>
-   *          </p>
-   * @public
-   */
-  Phase2LifetimeSeconds?: number | undefined;
-
-  /**
-   * <p>The margin time, in seconds, before the phase 2 lifetime expires, during which the
-   *                 Amazon Web Services side of the VPN connection performs an IKE rekey. The exact time
-   *             of the rekey is randomly selected based on the value for
-   *                 <code>RekeyFuzzPercentage</code>.</p>
-   *          <p>Constraints: A value between 60 and half of <code>Phase2LifetimeSeconds</code>.</p>
-   *          <p>Default: <code>270</code>
-   *          </p>
-   * @public
-   */
-  RekeyMarginTimeSeconds?: number | undefined;
-
-  /**
-   * <p>The percentage of the rekey window (determined by <code>RekeyMarginTimeSeconds</code>)
-   *             during which the rekey time is randomly selected.</p>
-   *          <p>Constraints: A value between 0 and 100.</p>
-   *          <p>Default: <code>100</code>
-   *          </p>
-   * @public
-   */
-  RekeyFuzzPercentage?: number | undefined;
-
-  /**
-   * <p>The number of packets in an IKE replay window.</p>
-   *          <p>Constraints: A value between 64 and 2048.</p>
-   *          <p>Default: <code>1024</code>
-   *          </p>
-   * @public
-   */
-  ReplayWindowSize?: number | undefined;
-
-  /**
-   * <p>The number of seconds after which a DPD timeout occurs.</p>
-   *          <p>Constraints: A value greater than or equal to 30.</p>
-   *          <p>Default: <code>30</code>
-   *          </p>
-   * @public
-   */
-  DPDTimeoutSeconds?: number | undefined;
-
-  /**
-   * <p>The action to take after DPD timeout occurs. Specify <code>restart</code> to restart
-   *             the IKE initiation. Specify <code>clear</code> to end the IKE session.</p>
-   *          <p>Valid Values: <code>clear</code> | <code>none</code> | <code>restart</code>
-   *          </p>
-   *          <p>Default: <code>clear</code>
-   *          </p>
-   * @public
-   */
-  DPDTimeoutAction?: string | undefined;
-
-  /**
-   * <p>One or more encryption algorithms that are permitted for the VPN tunnel for phase 1
-   *             IKE negotiations.</p>
-   *          <p>Valid values: <code>AES128</code> | <code>AES256</code> | <code>AES128-GCM-16</code> |
-   *                 <code>AES256-GCM-16</code>
-   *          </p>
-   * @public
-   */
-  Phase1EncryptionAlgorithms?: Phase1EncryptionAlgorithmsRequestListValue[] | undefined;
-
-  /**
-   * <p>One or more encryption algorithms that are permitted for the VPN tunnel for phase 2
-   *             IKE negotiations.</p>
-   *          <p>Valid values: <code>AES128</code> | <code>AES256</code> | <code>AES128-GCM-16</code> |
-   *                 <code>AES256-GCM-16</code>
-   *          </p>
-   * @public
-   */
-  Phase2EncryptionAlgorithms?: Phase2EncryptionAlgorithmsRequestListValue[] | undefined;
-
-  /**
-   * <p>One or more integrity algorithms that are permitted for the VPN tunnel for phase 1 IKE
-   *             negotiations.</p>
-   *          <p>Valid values: <code>SHA1</code> | <code>SHA2-256</code> | <code>SHA2-384</code> |
-   *                 <code>SHA2-512</code>
-   *          </p>
-   * @public
-   */
-  Phase1IntegrityAlgorithms?: Phase1IntegrityAlgorithmsRequestListValue[] | undefined;
-
-  /**
-   * <p>One or more integrity algorithms that are permitted for the VPN tunnel for phase 2 IKE
-   *             negotiations.</p>
-   *          <p>Valid values: <code>SHA1</code> | <code>SHA2-256</code> | <code>SHA2-384</code> |
-   *                 <code>SHA2-512</code>
-   *          </p>
-   * @public
-   */
-  Phase2IntegrityAlgorithms?: Phase2IntegrityAlgorithmsRequestListValue[] | undefined;
-
-  /**
-   * <p>One or more Diffie-Hellman group numbers that are permitted for the VPN tunnel for
-   *             phase 1 IKE negotiations.</p>
-   *          <p>Valid values: <code>2</code> | <code>14</code> | <code>15</code> | <code>16</code> |
-   *                 <code>17</code> | <code>18</code> | <code>19</code> | <code>20</code> |
-   *                 <code>21</code> | <code>22</code> | <code>23</code> | <code>24</code> |
-   *                 <code>35</code>
-   *          </p>
-   * @public
-   */
-  Phase1DHGroupNumbers?: Phase1DHGroupNumbersRequestListValue[] | undefined;
-
-  /**
-   * <p>One or more Diffie-Hellman group numbers that are permitted for the VPN tunnel for
-   *             phase 2 IKE negotiations.</p>
-   *          <p>Valid values: <code>2</code> | <code>5</code> | <code>14</code> | <code>15</code> |
-   *                 <code>16</code> | <code>17</code> | <code>18</code> | <code>19</code> |
-   *                 <code>20</code> | <code>21</code> | <code>22</code> | <code>23</code> |
-   *                 <code>24</code> | <code>35</code> | <code>36</code> | <code>37</code>
-   *          </p>
-   * @public
-   */
-  Phase2DHGroupNumbers?: Phase2DHGroupNumbersRequestListValue[] | undefined;
-
-  /**
-   * <p>The IKE versions that are permitted for the VPN tunnel.</p>
-   *          <p>Valid values: <code>ikev1</code> | <code>ikev2</code>
-   *          </p>
-   * @public
-   */
-  IKEVersions?: IKEVersionsRequestListValue[] | undefined;
-
-  /**
-   * <p>The action to take when the establishing the tunnel for the VPN connection. By
-   *             default, your customer gateway device must initiate the IKE negotiation and bring up the
-   *             tunnel. Specify <code>start</code> for Amazon Web Services to initiate the IKE
-   *             negotiation.</p>
-   *          <p>Valid Values: <code>add</code> | <code>start</code>
-   *          </p>
-   *          <p>Default: <code>add</code>
-   *          </p>
-   * @public
-   */
-  StartupAction?: string | undefined;
-
-  /**
-   * <p>Options for logging VPN tunnel activity.</p>
-   * @public
-   */
-  LogOptions?: VpnTunnelLogOptionsSpecification | undefined;
-
-  /**
-   * <p>Turn on or off tunnel endpoint lifecycle control feature.</p>
-   * @public
-   */
-  EnableTunnelLifecycleControl?: boolean | undefined;
-
-  /**
-   * <p>One or more additional key exchange rounds that are permitted for the VPN tunnel for
-   *             phase 1 IKE negotiations. Additional key exchanges occur after the initial
-   *             Diffie-Hellman exchange. Each round must have a unique round number.</p>
-   *          <p>Additional key exchanges are supported only with IKEv2. You can't specify a
-   *             <code>required</code> round if <code>IKEVersions</code> contains only
-   *             <code>ikev1</code>.</p>
-   * @public
-   */
-  Phase1AdditionalKeyExchanges?: VpnAdditionalKeyExchangeRequest[] | undefined;
-
-  /**
-   * <p>One or more additional key exchange rounds that are permitted for the VPN tunnel for
-   *             phase 2 IKE negotiations. Additional key exchanges occur after the initial
-   *             Diffie-Hellman exchange. Each round must have a unique round number.</p>
-   *          <p>Additional key exchanges are supported only with IKEv2. You can't specify a
-   *             <code>required</code> round if <code>IKEVersions</code> contains only
-   *             <code>ikev1</code>.</p>
-   * @public
-   */
-  Phase2AdditionalKeyExchanges?: VpnAdditionalKeyExchangeRequest[] | undefined;
-}
-
-/**
- * <p>Describes VPN connection options.</p>
- * @public
- */
-export interface VpnConnectionOptionsSpecification {
-  /**
-   * <p>Indicate whether to enable acceleration for the VPN connection.</p>
-   *          <p>Default: <code>false</code>
-   *          </p>
-   * @public
-   */
-  EnableAcceleration?: boolean | undefined;
-
-  /**
-   * <p>Indicate whether the VPN tunnels process IPv4 or IPv6 traffic.</p>
-   *          <p>Default: <code>ipv4</code>
-   *          </p>
-   * @public
-   */
-  TunnelInsideIpVersion?: TunnelInsideIpVersion | undefined;
-
-  /**
-   * <p>The tunnel options for the VPN connection.</p>
-   * @public
-   */
-  TunnelOptions?: VpnTunnelOptionsSpecification[] | undefined;
-
-  /**
-   * <p>The IPv4 CIDR on the customer gateway (on-premises) side of the VPN connection.</p>
-   *          <p>Default: <code>0.0.0.0/0</code>
-   *          </p>
-   * @public
-   */
-  LocalIpv4NetworkCidr?: string | undefined;
-
-  /**
-   * <p>The IPv4 CIDR on the Amazon Web Services side of the VPN connection.</p>
-   *          <p>Default: <code>0.0.0.0/0</code>
-   *          </p>
-   * @public
-   */
-  RemoteIpv4NetworkCidr?: string | undefined;
-
-  /**
-   * <p>The IPv6 CIDR on the customer gateway (on-premises) side of the VPN connection.</p>
-   *          <p>Default: <code>::/0</code>
-   *          </p>
-   * @public
-   */
-  LocalIpv6NetworkCidr?: string | undefined;
-
-  /**
-   * <p>The IPv6 CIDR on the Amazon Web Services side of the VPN connection.</p>
-   *          <p>Default: <code>::/0</code>
-   *          </p>
-   * @public
-   */
-  RemoteIpv6NetworkCidr?: string | undefined;
-
-  /**
-   * <p>The type of IP address assigned to the outside interface of the customer gateway device.</p>
-   *          <p>Valid values: <code>PrivateIpv4</code> | <code>PublicIpv4</code>  | <code>Ipv6</code>
-   *          </p>
-   *          <p>Default: <code>PublicIpv4</code>
-   *          </p>
-   * @public
-   */
-  OutsideIpAddressType?: string | undefined;
-
-  /**
-   * <p>The transit gateway attachment ID to use for the VPN tunnel.</p>
-   *          <p>Required if <code>OutsideIpAddressType</code> is set to <code>PrivateIpv4</code>.</p>
-   * @public
-   */
-  TransportTransitGatewayAttachmentId?: string | undefined;
-
-  /**
-   * <p>
-   * 			The desired bandwidth specification for the VPN tunnel, used when creating or modifying VPN connection options to set the tunnel's throughput
-   * 			capacity. <code>standard</code> supports up to 1.25 Gbps per tunnel, while <code>large</code> supports up to 5 Gbps per tunnel. The default value is <code>standard</code>. Existing
-   * 			VPN connections without a bandwidth setting will automatically default to <code>standard</code>.
-   * 		</p>
-   * @public
-   */
-  TunnelBandwidth?: VpnTunnelBandwidth | undefined;
-
-  /**
-   * <p>Indicate whether the VPN connection uses static routes only. If you are creating a VPN
-   *             connection for a device that does not support BGP, you must specify <code>true</code>.
-   *             Use <a>CreateVpnConnectionRoute</a> to create a static route.</p>
-   *          <p>Default: <code>false</code>
-   *          </p>
-   * @public
-   */
-  StaticRoutesOnly?: boolean | undefined;
-}
-
-/**
- * <p>Contains the parameters for CreateVpnConnection.</p>
- * @public
- */
-export interface CreateVpnConnectionRequest {
-  /**
-   * <p>The ID of the customer gateway.</p>
-   * @public
-   */
-  CustomerGatewayId: string | undefined;
-
-  /**
-   * <p>The type of VPN connection (<code>ipsec.1</code>).</p>
-   * @public
-   */
-  Type: string | undefined;
-
-  /**
-   * <p>The ID of the virtual private gateway. If you specify a virtual private gateway, you
-   *             cannot specify a transit gateway.</p>
-   * @public
-   */
-  VpnGatewayId?: string | undefined;
-
-  /**
-   * <p>The ID of the transit gateway. If you specify a transit gateway, you cannot specify a virtual private
-   *             gateway.</p>
-   * @public
-   */
-  TransitGatewayId?: string | undefined;
-
-  /**
-   * <p>The ID of the VPN concentrator to associate with the VPN connection.</p>
-   * @public
-   */
-  VpnConcentratorId?: string | undefined;
-
-  /**
-   * <p>The tags to apply to the VPN connection.</p>
-   * @public
-   */
-  TagSpecifications?: TagSpecification[] | undefined;
-
-  /**
-   * <p>Specifies the storage mode for the pre-shared key (PSK). Valid values are <code>Standard</code>" (stored in the Site-to-Site VPN service) or <code>SecretsManager</code> (stored in Amazon Web Services Secrets Manager).</p>
-   * @public
-   */
-  PreSharedKeyStorage?: string | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually
-   *             making the request, and provides an error response. If you have the required
-   *             permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is
-   *                 <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The options for the VPN connection.</p>
-   * @public
-   */
-  Options?: VpnConnectionOptionsSpecification | undefined;
 }

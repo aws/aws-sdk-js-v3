@@ -42,6 +42,7 @@ import type {
   TargetCapacityUnitType,
   Tenancy,
   TieringOperationStatus,
+  TrimOnAttach,
   VerifiedAccessLogDeliveryStatusCode,
   VirtualEdgeNetworkGatewayRouteAnnouncementTarget,
   VirtualEdgeNetworkGatewayRouteBorderScope,
@@ -63,6 +64,7 @@ import type {
   IpamPoolAllocation,
   IpamResourceDiscoveryAssociation,
   IpPermission,
+  MultiAvailabilityZoneVolumeConfiguration,
   OperatorResponse,
   PathComponent,
   ReservedInstancesListing,
@@ -87,6 +89,7 @@ import type {
   InstanceIpv6Address,
   InstanceRequirements,
   Ipam,
+  IpamExternalResourceVerificationToken,
   IpamInternetRegistryAssociation,
   IpamPolicy,
   IpamPool,
@@ -106,7 +109,6 @@ import type {
   MacModificationTask,
   ManagedPrefixList,
   MetricCategory,
-  NatGateway,
   PrivateIpAddressSpecification,
   Subnet,
 } from "./models_1";
@@ -114,6 +116,7 @@ import type {
   GroupIdentifier,
   InstanceFlexCostAllocationPolicyDocument,
   NatFlexCostAllocationPolicyDocument,
+  NatGateway,
   NetworkAcl,
   NetworkInsightsAccessScope,
   NetworkInsightsPath,
@@ -158,8 +161,162 @@ import type {
   VirtualEdgeNetworkGatewayRouteTarget,
   VirtualEdgeNetworkRouteServerPeer,
 } from "./models_2";
-import type { Filter, IdFormat } from "./models_3";
+import type { Byoasn, Filter, IdFormat } from "./models_3";
 import type { AttributeBooleanValue, EventInformation, ProductCode } from "./models_4";
+
+/**
+ * @public
+ */
+export interface DescribeIpamByoasnResult {
+  /**
+   * <p>ASN and BYOIP CIDR associations.</p>
+   * @public
+   */
+  Byoasns?: Byoasn[] | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeIpamExternalResourceVerificationTokensRequest {
+  /**
+   * <p>A check for whether you have the required permissions for the action without actually making the request
+   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>One or more filters for the request. For more information about filtering, see <a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html">Filtering CLI output</a>.</p>
+   *          <p>Available filters:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>ipam-arn</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ipam-external-resource-verification-token-arn</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ipam-external-resource-verification-token-id</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ipam-id</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ipam-region</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>state</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>status</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>token-name</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>token-value</code>
+   *                </p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+
+  /**
+   * <p>The token for the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of tokens to return in one page of results.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>Verification token IDs.</p>
+   * @public
+   */
+  IpamExternalResourceVerificationTokenIds?: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeIpamExternalResourceVerificationTokensResult {
+  /**
+   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>Verification tokens.</p>
+   * @public
+   */
+  IpamExternalResourceVerificationTokens?: IpamExternalResourceVerificationToken[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeIpamInternetRegistryAssociationsRequest {
+  /**
+   * <p>Checks whether you have the required permissions for the operation, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The IDs of the internet registry associations to describe.</p>
+   * @public
+   */
+  IpamInternetRegistryAssociationIds?: string[] | undefined;
+
+  /**
+   * <p>The maximum number of results to return in a single call. If not specified, all available results are returned. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token for the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>One or more filters to apply to the results.</p>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+}
 
 /**
  * @public
@@ -9263,8 +9420,9 @@ export interface DescribeSpotInstanceRequestsRequest {
    *             <li>
    *                <p>
    *                   <code>launch.block-device-mapping.volume-type</code> - The type of EBS volume:
-   *                     <code>gp2</code> or <code>gp3</code> for General Purpose SSD, <code>io1</code>
-   *                     or <code>io2</code> for Provisioned IOPS SSD, <code>st1</code> for Throughput
+   *                     <code>gp2</code> or <code>gp3</code> for General Purpose SSD, <code>gp3a</code>
+   *                     for General Purpose Adaptive SSD, <code>io1</code> or <code>io2</code> for
+   *                     Provisioned IOPS SSD, <code>io2a</code> for Provisioned IOPS Adaptive SSD, <code>st1</code> for Throughput
    *                     Optimized HDD, <code>sc1</code> for Cold HDD, or <code>standard</code> for
    *                     Magnetic.</p>
    *             </li>
@@ -13415,8 +13573,8 @@ export interface DescribeVolumesRequest {
    *             </li>
    *             <li>
    *                <p>
-   *                   <code>volume-type</code> - The Amazon EBS volume type (<code>gp2</code> | <code>gp3</code> | <code>io1</code> | <code>io2</code> |
-   *           <code>st1</code> | <code>sc1</code>| <code>standard</code>)</p>
+   *                   <code>volume-type</code> - The Amazon EBS volume type (<code>gp2</code> | <code>gp3</code> | <code>gp3a</code> | <code>io1</code> | <code>io2</code> |
+   *           <code>io2a</code> | <code>st1</code> | <code>sc1</code>| <code>standard</code>)</p>
    *             </li>
    *          </ul>
    * @public
@@ -13494,7 +13652,7 @@ export interface DescribeVolumesModificationsRequest {
    *             <li>
    *                <p>
    *                   <code>original-volume-type</code> - The original volume type of the volume (standard |
-   *           io1 | io2 | gp2 | sc1 | st1).</p>
+   *           io1 | io2 | io2a | gp2 | gp3 | gp3a | sc1 | st1).</p>
    *             </li>
    *             <li>
    *                <p>
@@ -13515,7 +13673,7 @@ export interface DescribeVolumesModificationsRequest {
    *             <li>
    *                <p>
    *                   <code>target-volume-type</code> - The target volume type of the volume (standard |
-   *           io1 | io2 | gp2 | sc1 | st1).</p>
+   *           io1 | io2 | io2a | gp2 | gp3 | gp3a | sc1 | st1).</p>
    *             </li>
    *             <li>
    *                <p>
@@ -13657,188 +13815,28 @@ export interface VolumeModification {
    * @public
    */
   Operator?: OperatorResponse | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeVolumesModificationsResult {
-  /**
-   * <p>The token to include in another request to get the next page of items.
-   *   This value is <code>null</code> when there are no more items to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
 
   /**
-   * <p>Information about the volume modifications.</p>
+   * <p>The Multi-Availability Zone configuration of the volume before the modification.</p>
    * @public
    */
-  VolumesModifications?: VolumeModification[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeVolumeStatusRequest {
-  /**
-   * <p>The maximum number of items to return for this request.
-   * 	To get the next page of items, make another request with the token returned in the output.
-   * 	For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
+  OriginalMultiAvailabilityZoneConfiguration?: MultiAvailabilityZoneVolumeConfiguration | undefined;
 
   /**
-   * <p>The token returned from a previous paginated request.
-   *   Pagination continues from the end of the items returned by the previous request.</p>
+   * <p>The Multi-Availability Zone configuration that the volume is being modified to.</p>
    * @public
    */
-  NextToken?: string | undefined;
+  TargetMultiAvailabilityZoneConfiguration?: MultiAvailabilityZoneVolumeConfiguration | undefined;
 
   /**
-   * <p>The IDs of the volumes.</p>
-   *          <p>Default: Describes all your volumes.</p>
+   * <p>The <code>TrimOnAttach</code> setting that the volume is being modified to.</p>
    * @public
    */
-  VolumeIds?: string[] | undefined;
+  TargetTrimOnAttach?: TrimOnAttach | undefined;
 
   /**
-   * <p>Indicates whether to include managed resources in the output. If this parameter is set to <code>true</code>, the output includes resources that are managed by Amazon Web Services services, even if managed resource visibility is set to hidden.</p>
+   * <p>The <code>TrimOnAttach</code> setting of the volume before the modification.</p>
    * @public
    */
-  IncludeManagedResources?: boolean | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The filters.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>action.code</code> - The action code for the event (for example,
-   *             <code>enable-volume-io</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>action.description</code> - A description of the action.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>action.event-id</code> - The event ID associated with the action.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>attachment-status.instance-id</code> - The ID of the instance that the
-   *           volume is attached to.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>attachment-status.io-performance</code> - The I/O performance status of the
-   *           volume's attachment to the instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>availability-zone</code> - The Availability Zone of the instance.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>event.description</code> - A description of the event.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>event.event-id</code> - The event ID.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>event.event-type</code> - The event type (for <code>io-enabled</code>:
-   *             <code>passed</code> | <code>failed</code>; for <code>io-performance</code>:
-   *             <code>io-performance:degraded</code> | <code>io-performance:severely-degraded</code> |
-   *             <code>io-performance:stalled</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>event.not-after</code> - The latest end time for the event.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>event.not-before</code> - The earliest start time for the event.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>volume-status.details-name</code> - The cause for
-   *             <code>volume-status.status</code> (<code>io-enabled</code> |
-   *           <code>io-performance</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>volume-status.details-status</code> - The status of
-   *             <code>volume-status.details-name</code> (for <code>io-enabled</code>:
-   *             <code>passed</code> | <code>failed</code>; for <code>io-performance</code>:
-   *             <code>normal</code> | <code>degraded</code> | <code>severely-degraded</code> |
-   *             <code>stalled</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>volume-status.status</code> - The status of the volume (<code>ok</code> |
-   *             <code>impaired</code> | <code>warning</code> | <code>insufficient-data</code>).</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-}
-
-/**
- * <p>Describes a volume status operation code.</p>
- * @public
- */
-export interface VolumeStatusAction {
-  /**
-   * <p>The code identifying the operation, for example, <code>enable-volume-io</code>.</p>
-   * @public
-   */
-  Code?: string | undefined;
-
-  /**
-   * <p>A description of the operation.</p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>The ID of the event associated with this operation.</p>
-   * @public
-   */
-  EventId?: string | undefined;
-
-  /**
-   * <p>The event type associated with this operation.</p>
-   * @public
-   */
-  EventType?: string | undefined;
-}
-
-/**
- * <p>Information about the instances to which the volume is attached.</p>
- * @public
- */
-export interface VolumeStatusAttachmentStatus {
-  /**
-   * <p>The maximum IOPS supported by the attached instance.</p>
-   * @public
-   */
-  IoPerformance?: string | undefined;
-
-  /**
-   * <p>The ID of the attached instance.</p>
-   * @public
-   */
-  InstanceId?: string | undefined;
+  OriginalTrimOnAttach?: TrimOnAttach | undefined;
 }

@@ -38,7 +38,7 @@ export interface CopyVolumesCommandOutput extends CopyVolumesResult, __MetadataB
  *   SourceVolumeId: "STRING_VALUE", // required
  *   Iops: Number("int"),
  *   Size: Number("int"),
- *   VolumeType: "standard" || "io1" || "io2" || "gp2" || "sc1" || "st1" || "gp3",
+ *   VolumeType: "standard" || "io1" || "io2" || "gp2" || "sc1" || "st1" || "gp3" || "gp3a" || "io2a",
  *   DryRun: true || false,
  *   TagSpecifications: [ // TagSpecificationList
  *     { // TagSpecification
@@ -72,7 +72,7 @@ export interface CopyVolumesCommandOutput extends CopyVolumesResult, __MetadataB
  * //           Value: "STRING_VALUE",
  * //         },
  * //       ],
- * //       VolumeType: "standard" || "io1" || "io2" || "gp2" || "sc1" || "st1" || "gp3",
+ * //       VolumeType: "standard" || "io1" || "io2" || "gp2" || "sc1" || "st1" || "gp3" || "gp3a" || "io2a",
  * //       FastRestored: true || false,
  * //       MultiAttachEnabled: true || false,
  * //       Throughput: Number("int"),
@@ -85,6 +85,16 @@ export interface CopyVolumesCommandOutput extends CopyVolumesResult, __MetadataB
  * //       VolumeInitializationRate: Number("int"),
  * //       VolumeArn: "STRING_VALUE",
  * //       OwnerId: "STRING_VALUE",
+ * //       MultiAvailabilityZoneConfiguration: { // MultiAvailabilityZoneVolumeConfiguration
+ * //         ConfigurationType: "multi-az-1",
+ * //         StandbyAvailabilityZones: [ // StandbyVolumeAvailabilityZoneList
+ * //           { // StandbyVolumeAvailabilityZone
+ * //             AvailabilityZone: "STRING_VALUE",
+ * //             AvailabilityZoneId: "STRING_VALUE",
+ * //           },
+ * //         ],
+ * //       },
+ * //       TrimOnAttach: "enabled" || "disabled",
  * //       VolumeId: "STRING_VALUE",
  * //       Size: Number("int"),
  * //       SnapshotId: "STRING_VALUE",
@@ -97,6 +107,9 @@ export interface CopyVolumesCommandOutput extends CopyVolumesResult, __MetadataB
  * //           AssociatedResource: "STRING_VALUE",
  * //           InstanceOwningService: "STRING_VALUE",
  * //           EbsCardIndex: Number("int"),
+ * //           AvailabilityZone: "STRING_VALUE",
+ * //           AvailabilityZoneId: "STRING_VALUE",
+ * //           TrimState: "enabled" || "disabled",
  * //           VolumeId: "STRING_VALUE",
  * //           InstanceId: "STRING_VALUE",
  * //           Device: "STRING_VALUE",

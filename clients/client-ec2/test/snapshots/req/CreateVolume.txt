@@ -2,14 +2,14 @@ POST https://ec2.us-east-1.amazonaws.com
 /
 
 content-type: application/x-www-form-urlencoded
-content-length: 555
+content-length: 1266
 x-amz-user-agent: aws-sdk-js/3.___._
 user-agent: aws-sdk-js/3.___._ ua/2.1 lang/js md/nodejs#_.__ api/ec2#_.__ m/E,e
 host: ec2.us-east-1.amazonaws.com
 amz-sdk-invocation-id: 1111abcd-uuid-uuid-uuid-000000001111
 amz-sdk-request: attempt=1; max=3
 x-amz-date: 19991231T235959Z
-x-amz-content-sha256: 17d726d9fd9d8a1d01df43734baf9bdd1022b0792f2976c4c4261cb76e2d513f
+x-amz-content-sha256: e61fad3ad17c588b98b43e9d95abe7b18078e62d1d5dd26dc5ff0cb6d2d18691
 authorization: AWS4-HMAC-SHA256 Credential=***/19991231/us-east-1/ec2/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=***
 
 [string (query)]
@@ -32,4 +32,12 @@ Throughput=0&
 ClientToken=1111abcd-uuid-uuid-uuid-000000001111&
 VolumeInitializationRate=0&
 Operator.Principal=__Principal__&
+MultiAvailabilityZoneConfiguration.ConfigurationType=__ConfigurationType__&
+MultiAvailabilityZoneConfiguration.StandbyAvailabilityZone.1.AvailabilityZone=__AvailabilityZone__&
+MultiAvailabilityZoneConfiguration.StandbyAvailabilityZone.1.AvailabilityZoneId=__AvailabilityZoneId__&
+MultiAvailabilityZoneConfiguration.StandbyAvailabilityZone.2.AvailabilityZone=__AvailabilityZone__&
+MultiAvailabilityZoneConfiguration.StandbyAvailabilityZone.2.AvailabilityZoneId=__AvailabilityZoneId__&
+MultiAvailabilityZoneConfiguration.StandbyAvailabilityZone.3.AvailabilityZone=__AvailabilityZone__&
+MultiAvailabilityZoneConfiguration.StandbyAvailabilityZone.3.AvailabilityZoneId=__AvailabilityZoneId__&
+TrimOnAttach=__TrimOnAttach__&
 DryRun=false

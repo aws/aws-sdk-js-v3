@@ -2,8 +2,10 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { CreateCapacityReservationCancellationQuoteRequest } from "../models/models_0";
-import type { CreateCapacityReservationCancellationQuoteResult } from "../models/models_1";
+import type {
+  CreateCapacityReservationCancellationQuoteRequest,
+  CreateCapacityReservationCancellationQuoteResult,
+} from "../models/models_1";
 import { CreateCapacityReservationCancellationQuote$ } from "../schemas/schemas_0";
 
 /**

@@ -52,7 +52,7 @@ export interface CreateVolumeCommandOutput extends Volume, __MetadataBearer {}
  *   OutpostArn: "STRING_VALUE",
  *   Size: Number("int"),
  *   SnapshotId: "STRING_VALUE",
- *   VolumeType: "standard" || "io1" || "io2" || "gp2" || "sc1" || "st1" || "gp3",
+ *   VolumeType: "standard" || "io1" || "io2" || "gp2" || "sc1" || "st1" || "gp3" || "gp3a" || "io2a",
  *   TagSpecifications: [ // TagSpecificationList
  *     { // TagSpecification
  *       ResourceType: "capacity-reservation" || "client-vpn-endpoint" || "customer-gateway" || "carrier-gateway" || "coip-pool" || "declarative-policies-report" || "dedicated-host" || "dhcp-options" || "egress-only-internet-gateway" || "elastic-ip" || "elastic-gpu" || "export-image-task" || "export-instance-task" || "fca-policy" || "fleet" || "fpga-image" || "host-reservation" || "image" || "image-usage-report" || "import-image-task" || "import-snapshot-task" || "instance" || "instance-event-window" || "internet-gateway" || "ipam" || "ipam-pool" || "ipam-scope" || "ipv4pool-ec2" || "ipv6pool-ec2" || "key-pair" || "launch-template" || "local-gateway" || "local-gateway-route-table" || "local-gateway-virtual-interface" || "local-gateway-virtual-interface-group" || "local-gateway-route-table-vpc-association" || "local-gateway-route-table-virtual-interface-group-association" || "natgateway" || "network-acl" || "network-interface" || "network-insights-analysis" || "network-insights-path" || "network-insights-access-scope" || "network-insights-access-scope-analysis" || "outpost-lag" || "placement-group" || "prefix-list" || "replace-root-volume-task" || "reserved-instances" || "route-table" || "security-group" || "security-group-rule" || "service-link-virtual-interface" || "snapshot" || "spot-fleet-request" || "spot-instances-request" || "subnet" || "subnet-cidr-reservation" || "traffic-mirror-filter" || "traffic-mirror-session" || "traffic-mirror-target" || "transit-gateway" || "transit-gateway-attachment" || "transit-gateway-connect-peer" || "transit-gateway-multicast-domain" || "transit-gateway-policy-table" || "transit-gateway-metering-policy" || "transit-gateway-route-table" || "transit-gateway-route-table-announcement" || "volume" || "vpc" || "vpc-endpoint" || "vpc-endpoint-connection" || "vpc-endpoint-service" || "vpc-endpoint-service-permission" || "vpc-peering-connection" || "vpn-connection" || "vpn-gateway" || "vpc-flow-log" || "capacity-reservation-fleet" || "traffic-mirror-filter-rule" || "vpc-endpoint-connection-device-type" || "verified-access-instance" || "verified-access-group" || "verified-access-endpoint" || "verified-access-policy" || "verified-access-trust-provider" || "vpn-connection-device-type" || "vpc-block-public-access-exclusion" || "vpc-encryption-control" || "route-server" || "route-server-endpoint" || "route-server-peer" || "ipam-resource-discovery" || "ipam-resource-discovery-association" || "instance-connect-endpoint" || "verified-access-endpoint-target" || "ipam-external-resource-verification-token" || "capacity-block" || "mac-modification-task" || "ipam-prefix-list-resolver" || "ipam-policy" || "ipam-prefix-list-resolver-target" || "ipam-internet-registry-association" || "secondary-interface" || "secondary-network" || "secondary-subnet" || "capacity-manager-data-export" || "vpn-concentrator" || "ipam-pool-allocation" || "capacity-reservation-cancellation-quote" || "application-status-check" || "capacity-reservation-modification-quote" || "secondary-network-acl" || "secondary-network-acl-association" || "metric-category" || "virtual-edge-network-gateway" || "virtual-edge-network-gateway-route-table" || "virtual-edge-network-gateway-route-table-association" || "virtual-edge-network-route-server-peer",
@@ -71,6 +71,16 @@ export interface CreateVolumeCommandOutput extends Volume, __MetadataBearer {}
  *   Operator: { // OperatorRequest
  *     Principal: "STRING_VALUE",
  *   },
+ *   MultiAvailabilityZoneConfiguration: { // MultiAvailabilityZoneVolumeConfigurationRequest
+ *     ConfigurationType: "multi-az-1",
+ *     StandbyAvailabilityZones: [ // StandbyVolumeAvailabilityZonesRequestList
+ *       { // StandbyVolumeAvailabilityZoneRequest
+ *         AvailabilityZone: "STRING_VALUE",
+ *         AvailabilityZoneId: "STRING_VALUE",
+ *       },
+ *     ],
+ *   },
+ *   TrimOnAttach: "enabled" || "disabled",
  *   DryRun: true || false,
  * };
  * const command = new CreateVolumeCommand(input);
@@ -86,7 +96,7 @@ export interface CreateVolumeCommandOutput extends Volume, __MetadataBearer {}
  * //       Value: "STRING_VALUE",
  * //     },
  * //   ],
- * //   VolumeType: "standard" || "io1" || "io2" || "gp2" || "sc1" || "st1" || "gp3",
+ * //   VolumeType: "standard" || "io1" || "io2" || "gp2" || "sc1" || "st1" || "gp3" || "gp3a" || "io2a",
  * //   FastRestored: true || false,
  * //   MultiAttachEnabled: true || false,
  * //   Throughput: Number("int"),
@@ -99,6 +109,16 @@ export interface CreateVolumeCommandOutput extends Volume, __MetadataBearer {}
  * //   VolumeInitializationRate: Number("int"),
  * //   VolumeArn: "STRING_VALUE",
  * //   OwnerId: "STRING_VALUE",
+ * //   MultiAvailabilityZoneConfiguration: { // MultiAvailabilityZoneVolumeConfiguration
+ * //     ConfigurationType: "multi-az-1",
+ * //     StandbyAvailabilityZones: [ // StandbyVolumeAvailabilityZoneList
+ * //       { // StandbyVolumeAvailabilityZone
+ * //         AvailabilityZone: "STRING_VALUE",
+ * //         AvailabilityZoneId: "STRING_VALUE",
+ * //       },
+ * //     ],
+ * //   },
+ * //   TrimOnAttach: "enabled" || "disabled",
  * //   VolumeId: "STRING_VALUE",
  * //   Size: Number("int"),
  * //   SnapshotId: "STRING_VALUE",
@@ -111,6 +131,9 @@ export interface CreateVolumeCommandOutput extends Volume, __MetadataBearer {}
  * //       AssociatedResource: "STRING_VALUE",
  * //       InstanceOwningService: "STRING_VALUE",
  * //       EbsCardIndex: Number("int"),
+ * //       AvailabilityZone: "STRING_VALUE",
+ * //       AvailabilityZoneId: "STRING_VALUE",
+ * //       TrimState: "enabled" || "disabled",
  * //       VolumeId: "STRING_VALUE",
  * //       InstanceId: "STRING_VALUE",
  * //       Device: "STRING_VALUE",
@@ -133,6 +156,79 @@ export interface CreateVolumeCommandOutput extends Volume, __MetadataBearer {}
  * @throws {@link EC2ServiceException}
  * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ *
+ * @example To create a volume that reports TRIM support
+ * ```javascript
+ * // This example creates a 100 GiB General Purpose SSD (gp3a) volume in the Availability Zone ``us-east-1a`` that reports TRIM support to the operating system when it is attached to an instance.
+ * const input = {
+ *   AvailabilityZone: "us-east-1a",
+ *   Size: 100,
+ *   TrimOnAttach: "enabled",
+ *   VolumeType: "gp3a"
+ * };
+ * const command = new CreateVolumeCommand(input);
+ * const response = await client.send(command);
+ * /* response is
+ * {
+ *   AvailabilityZone: "us-east-1a",
+ *   AvailabilityZoneId: "use1-az1",
+ *   CreateTime: "2026-11-23T18:52:32.724Z",
+ *   Iops: 3000,
+ *   MultiAttachEnabled: false,
+ *   Size: 100,
+ *   SnapshotId: "",
+ *   State: "creating",
+ *   Throughput: 125,
+ *   TrimOnAttach: "enabled",
+ *   VolumeId: "vol-1234567890abcdef0",
+ *   VolumeType: "gp3a"
+ * }
+ * *\/
+ * ```
+ *
+ * @example To create a Multi-AZ volume
+ * ```javascript
+ * // This example creates a 100 GiB General Purpose SSD (gp3) Multi-AZ volume with its active replica in the Availability Zone ``us-east-1a`` and its standby replica in the Availability Zone ``us-east-1b``.
+ * const input = {
+ *   AvailabilityZone: "us-east-1a",
+ *   MultiAvailabilityZoneConfiguration: {
+ *     ConfigurationType: "multi-az-1",
+ *     StandbyAvailabilityZones: [
+ *       {
+ *         AvailabilityZone: "us-east-1b"
+ *       }
+ *     ]
+ *   },
+ *   Size: 100,
+ *   VolumeType: "gp3"
+ * };
+ * const command = new CreateVolumeCommand(input);
+ * const response = await client.send(command);
+ * /* response is
+ * {
+ *   AvailabilityZone: "us-east-1a",
+ *   AvailabilityZoneId: "use1-az1",
+ *   CreateTime: "2026-11-11T18:52:32.724Z",
+ *   Iops: 3000,
+ *   MultiAttachEnabled: false,
+ *   MultiAvailabilityZoneConfiguration: {
+ *     ConfigurationType: "multi-az-1",
+ *     StandbyAvailabilityZones: [
+ *       {
+ *         AvailabilityZone: "us-east-1b",
+ *         AvailabilityZoneId: "use1-az2"
+ *       }
+ *     ]
+ *   },
+ *   Size: 100,
+ *   SnapshotId: "",
+ *   State: "creating",
+ *   Throughput: 125,
+ *   VolumeId: "vol-1234567890abcdef0",
+ *   VolumeType: "gp3"
+ * }
+ * *\/
+ * ```
  *
  * @example To create a new Provisioned IOPS (SSD) volume from a snapshot
  * ```javascript

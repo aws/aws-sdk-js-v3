@@ -14,6 +14,7 @@ import type {
   ChronologicalOrder,
   ClientVpnAuthorizationPolicyShadowMode,
   ClientVpnAuthorizationPolicyStatus,
+  CurrencyCodeValues,
   DefaultHttpTokensEnforcedState,
   DefaultInstanceMetadataEndpointState,
   DefaultInstanceMetadataTagsState,
@@ -25,7 +26,6 @@ import type {
   FlexCostAllocationNetworkResourceType,
   FpgaImageAttributeName,
   HostMaintenance,
-  HostnameType,
   HostRecovery,
   HostTenancy,
   HttpTokensEnforcedState,
@@ -71,9 +71,9 @@ import type {
   NestedVirtualizationSpecification,
   NetworkProtocolEnum,
   OperationType,
+  PaymentOption,
   PermissionGroup,
   PlatformValues,
-  PublicIpDnsOption,
   RouteServerRouteInstallationStatus,
   RouteServerRouteStatus,
   SelfServicePortal,
@@ -103,11 +103,11 @@ import type {
   AddressAttribute,
   ApplicationStatusCheckResponseObject,
   CapacityReservationAdjustmentDetails,
-  EnaSrdSpecification,
   HealthCheckPathRequestObject,
   InstanceEventWindow,
   IpamPoolAllocation,
   IpamRoutingPolicyRegistrationDelta,
+  MultiAvailabilityZoneVolumeConfiguration,
   OperatorResponse,
   RouteServerAssociation,
   SubnetAssociation,
@@ -124,7 +124,6 @@ import type {
   ClientLoginBannerOptions,
   ClientRouteEnforcementOptions,
   ConnectionLogOptions,
-  ConnectionTrackingSpecificationRequest,
   DevicePostureOptions,
   ExternalAuthorityConfiguration,
   FleetLaunchTemplateConfigRequest,
@@ -141,7 +140,6 @@ import type {
   LaunchTemplate,
   LocalGatewayRoute,
   ManagedPrefixList,
-  MetricCategory,
   Placement,
   RequestIpamResourceTag,
   ResponseLaunchTemplateData,
@@ -175,6 +173,270 @@ import type {
   InstanceRequirementsWithMetadataRequest,
   RouteServerPropagation,
 } from "./models_6";
+
+/**
+ * @public
+ */
+export interface GetHostReservationPurchasePreviewRequest {
+  /**
+   * <p>The IDs of the Dedicated Hosts with which the reservation is associated.</p>
+   * @public
+   */
+  HostIdSet: string[] | undefined;
+
+  /**
+   * <p>The offering ID of the reservation.</p>
+   * @public
+   */
+  OfferingId: string | undefined;
+}
+
+/**
+ * <p>Describes the result of the purchase.</p>
+ * @public
+ */
+export interface Purchase {
+  /**
+   * <p>The currency in which the <code>UpfrontPrice</code> and <code>HourlyPrice</code>
+   *             amounts are specified. At this time, the only supported currency is
+   *             <code>USD</code>.</p>
+   * @public
+   */
+  CurrencyCode?: CurrencyCodeValues | undefined;
+
+  /**
+   * <p>The duration of the reservation's term in seconds.</p>
+   * @public
+   */
+  Duration?: number | undefined;
+
+  /**
+   * <p>The IDs of the Dedicated Hosts associated with the reservation.</p>
+   * @public
+   */
+  HostIdSet?: string[] | undefined;
+
+  /**
+   * <p>The ID of the reservation.</p>
+   * @public
+   */
+  HostReservationId?: string | undefined;
+
+  /**
+   * <p>The hourly price of the reservation per hour.</p>
+   * @public
+   */
+  HourlyPrice?: string | undefined;
+
+  /**
+   * <p>The instance family on the Dedicated Host that the reservation can be associated
+   *             with.</p>
+   * @public
+   */
+  InstanceFamily?: string | undefined;
+
+  /**
+   * <p>The payment option for the reservation.</p>
+   * @public
+   */
+  PaymentOption?: PaymentOption | undefined;
+
+  /**
+   * <p>The upfront price of the reservation.</p>
+   * @public
+   */
+  UpfrontPrice?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetHostReservationPurchasePreviewResult {
+  /**
+   * <p>The currency in which the <code>totalUpfrontPrice</code> and
+   *                 <code>totalHourlyPrice</code> amounts are specified. At this time, the only
+   *             supported currency is <code>USD</code>.</p>
+   * @public
+   */
+  CurrencyCode?: CurrencyCodeValues | undefined;
+
+  /**
+   * <p>The purchase information of the Dedicated Host reservation and the Dedicated Hosts
+   *             associated with it.</p>
+   * @public
+   */
+  Purchase?: Purchase[] | undefined;
+
+  /**
+   * <p>The potential total hourly price of the reservation per hour.</p>
+   * @public
+   */
+  TotalHourlyPrice?: string | undefined;
+
+  /**
+   * <p>The potential total upfront price. This is billed immediately.</p>
+   * @public
+   */
+  TotalUpfrontPrice?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetImageAncestryRequest {
+  /**
+   * <p>The ID of the AMI whose ancestry you want to trace.</p>
+   * @public
+   */
+  ImageId: string | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   * 			and provides an error response. If you have the required permissions, the error response is
+   * 			<code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * <p>Information about a single AMI in the ancestry chain and its source (parent) AMI.</p>
+ * @public
+ */
+export interface ImageAncestryEntry {
+  /**
+   * <p>The date and time when this AMI was created.</p>
+   * @public
+   */
+  CreationDate?: Date | undefined;
+
+  /**
+   * <p>The ID of this AMI.</p>
+   * @public
+   */
+  ImageId?: string | undefined;
+
+  /**
+   * <p>The owner alias (<code>amazon</code> | <code>aws-backup-vault</code> |
+   *       <code>aws-marketplace</code> ) of this AMI, if one is assigned. Otherwise, the value is
+   *       <code>null</code>.</p>
+   * @public
+   */
+  ImageOwnerAlias?: string | undefined;
+
+  /**
+   * <p>The ID of the parent AMI.</p>
+   * @public
+   */
+  SourceImageId?: string | undefined;
+
+  /**
+   * <p>The Amazon Web Services Region of the parent AMI.</p>
+   * @public
+   */
+  SourceImageRegion?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetImageAncestryResult {
+  /**
+   * <p>A list of entries in the AMI ancestry chain, from the specified AMI to the root
+   *       AMI.</p>
+   * @public
+   */
+  ImageAncestryEntries?: ImageAncestryEntry[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetImageBlockPublicAccessStateRequest {
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   * 			and provides an error response. If you have the required permissions, the error response is
+   * 			<code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetImageBlockPublicAccessStateResult {
+  /**
+   * <p>The current state of block public access for AMIs at the account level in the specified
+   *       Amazon Web Services Region.</p>
+   *          <p>Possible values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>block-new-sharing</code> - Any attempt to publicly share your AMIs in the
+   *           specified Region is blocked.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>unblocked</code> - Your AMIs in the specified Region can be publicly
+   *           shared.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  ImageBlockPublicAccessState?: string | undefined;
+
+  /**
+   * <p>The entity that manages the state for block public access for AMIs. Possible values
+   *             include:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>account</code> -  The state is managed by the account.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>declarative-policy</code> - The state is managed by a declarative policy and
+   *             can't be modified by the account.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  ManagedBy?: ManagedBy | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetImageFindingsRequest {
+  /**
+   * <p>The ID of the AMI.</p>
+   * @public
+   */
+  ImageId: string | undefined;
+
+  /**
+   * <p>The maximum number of items to return for this request.
+   *          To get the next page of items, make another request with the token returned in the output.
+   * 	        For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   * 			and provides an error response. If you have the required permissions, the error response is
+   * 			<code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
 
 /**
  * <p>Describes an Amazon Inspector vulnerability finding for an AMI.</p>
@@ -6718,6 +6980,13 @@ export interface VolumeRecycleBinInfo {
    * @public
    */
   RecycleBinExitTime?: Date | undefined;
+
+  /**
+   * <p>The Multi-Availability Zone configuration of the volume when it was sent to the Recycle Bin.
+   *       Returned only for Multi-Availability Zone volumes.</p>
+   * @public
+   */
+  MultiAvailabilityZoneConfiguration?: MultiAvailabilityZoneVolumeConfiguration | undefined;
 }
 
 /**
@@ -10198,355 +10467,4 @@ export interface ModifyManagedResourceVisibilityResult {
    * @public
    */
   Visibility?: ManagedResourceVisibilitySettings | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyMetricCategoryRequest {
-  /**
-   * <p>The ID of the metric category.</p>
-   * @public
-   */
-  MetricCategoryId: string | undefined;
-
-  /**
-   * <p>The names of the metrics for the metric category. These metrics replace the existing
-   *             metrics, and must differ from the current set.</p>
-   *          <p>Specify each metric by its Amazon CloudWatch metric name or its OpenTelemetry metric name. The two
-   *   names for a measurement are separate entries, and you can include both.</p>
-   *          <p>In Regions where Amazon CloudWatch OpenTelemetry metrics aren't available, you can't specify
-   *   OpenTelemetry metric names.</p>
-   * @public
-   */
-  Metrics: string[] | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the operation, without actually making the
-   *   request, and provides an error response. If you have the required permissions, the error response is
-   *   <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyMetricCategoryResult {
-  /**
-   * <p>Information about the metric category.</p>
-   * @public
-   */
-  MetricCategory?: MetricCategory | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyNetworkingFlexCostAllocationPolicyRequest {
-  /**
-   * <p>The ID of the flex cost allocation policy to modify. This parameter is required.</p>
-   * @public
-   */
-  FcaPolicyId: string | undefined;
-
-  /**
-   * <p>The updated policy document that defines cost allocation for NAT gateways.</p>
-   * @public
-   */
-  NatFcaPolicyDocument?: NatFlexCostAllocationPolicyDocument | undefined;
-
-  /**
-   * <p>The updated policy document that defines cost allocation for EC2 instances.</p>
-   * @public
-   */
-  InstanceFcaPolicyDocument?: InstanceFlexCostAllocationPolicyDocument | undefined;
-
-  /**
-   * <p>The updated policy document that defines cost allocation for Amazon VPC peering connections.</p>
-   * @public
-   */
-  PcxFcaPolicyDocument?: PcxFlexCostAllocationPolicyDocument | undefined;
-
-  /**
-   * <p>Specifies whether showback reporting is enabled for the policy. If you omit this parameter, the
-   *             current setting is unchanged.</p>
-   * @public
-   */
-  ShowBackEnabled?: boolean | undefined;
-
-  /**
-   * <p>A description for the policy. The description can be up to 1024 characters long.</p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the
-   *             request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensuring idempotency</a>.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyNetworkingFlexCostAllocationPolicyResult {
-  /**
-   * <p>The ID of the flex cost allocation policy.</p>
-   * @public
-   */
-  FcaPolicyId?: string | undefined;
-
-  /**
-   * <p>The date and time when the policy was updated.</p>
-   * @public
-   */
-  UpdatedAt?: Date | undefined;
-
-  /**
-   * <p>The version number of the policy that this modification created.</p>
-   * @public
-   */
-  Version?: number | undefined;
-
-  /**
-   * <p>The date and time when the new version of the policy is expected to apply to network traffic.</p>
-   * @public
-   */
-  VersionExpectedEffectiveAt?: Date | undefined;
-}
-
-/**
- * <p>Describes an attachment change.</p>
- * @public
- */
-export interface NetworkInterfaceAttachmentChanges {
-  /**
-   * <p>The default number of the ENA queues.</p>
-   * @public
-   */
-  DefaultEnaQueueCount?: boolean | undefined;
-
-  /**
-   * <p>The number of ENA queues to be created with the instance.</p>
-   * @public
-   */
-  EnaQueueCount?: number | undefined;
-
-  /**
-   * <p>The ID of the network interface attachment.</p>
-   * @public
-   */
-  AttachmentId?: string | undefined;
-
-  /**
-   * <p>Indicates whether the network interface is deleted when the instance is
-   *             terminated.</p>
-   * @public
-   */
-  DeleteOnTermination?: boolean | undefined;
-}
-
-/**
- * <p>Contains the parameters for ModifyNetworkInterfaceAttribute.</p>
- * @public
- */
-export interface ModifyNetworkInterfaceAttributeRequest {
-  /**
-   * <p>Updates the ENA Express configuration for the network interface that’s attached to the
-   *             instance.</p>
-   * @public
-   */
-  EnaSrdSpecification?: EnaSrdSpecification | undefined;
-
-  /**
-   * <p>If you’re modifying a network interface in a dual-stack or IPv6-only subnet, you have
-   *             the option to assign a primary IPv6 IP address. A primary IPv6 address is an IPv6 GUA
-   *             address associated with an ENI that you have enabled to use a primary IPv6 address. Use
-   *             this option if the instance that this ENI will be attached to relies on its IPv6 address
-   *             not changing. Amazon Web Services will automatically assign an IPv6 address associated
-   *             with the ENI attached to your instance to be the primary IPv6 address. Once you enable
-   *             an IPv6 GUA address to be a primary IPv6, you cannot disable it. When you enable an IPv6
-   *             GUA address to be a primary IPv6, the first IPv6 GUA will be made the primary IPv6
-   *             address until the instance is terminated or the network interface is detached. If you
-   *             have multiple IPv6 addresses associated with an ENI attached to your instance and you
-   *             enable a primary IPv6 address, the first IPv6 GUA address associated with the ENI
-   *             becomes the primary IPv6 address.</p>
-   * @public
-   */
-  EnablePrimaryIpv6?: boolean | undefined;
-
-  /**
-   * <p>A connection tracking specification.</p>
-   * @public
-   */
-  ConnectionTrackingSpecification?: ConnectionTrackingSpecificationRequest | undefined;
-
-  /**
-   * <p>Indicates whether to assign a public IPv4 address to a network interface. This option
-   *             can be enabled for any network interface but will only apply to the primary network
-   *             interface (eth0).</p>
-   * @public
-   */
-  AssociatePublicIpAddress?: boolean | undefined;
-
-  /**
-   * <p>A list of subnet IDs to associate with the network interface.</p>
-   * @public
-   */
-  AssociatedSubnetIds?: string[] | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually
-   *             making the request, and provides an error response. If you have the required
-   *             permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is
-   *                 <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The ID of the network interface.</p>
-   * @public
-   */
-  NetworkInterfaceId: string | undefined;
-
-  /**
-   * <p>A description for the network interface.</p>
-   * @public
-   */
-  Description?: AttributeValue | undefined;
-
-  /**
-   * <p>Enable or disable source/destination checks, which ensure that the instance is either
-   *             the source or the destination of any traffic that it receives. If the value is
-   *                 <code>true</code>, source/destination checks are enabled; otherwise, they are
-   *             disabled. The default value is <code>true</code>. You must disable source/destination
-   *             checks if the instance runs services such as network address translation, routing, or
-   *             firewalls.</p>
-   * @public
-   */
-  SourceDestCheck?: AttributeBooleanValue | undefined;
-
-  /**
-   * <p>Changes the security groups for the network interface. The new set of groups you
-   *             specify replaces the current set. You must specify at least one group, even if it's just
-   *             the default security group in the VPC. You must specify the ID of the security group,
-   *             not the name.</p>
-   * @public
-   */
-  Groups?: string[] | undefined;
-
-  /**
-   * <p>Information about the interface attachment. If modifying the <code>delete on
-   *                 termination</code> attribute, you must specify the ID of the interface
-   *             attachment.</p>
-   * @public
-   */
-  Attachment?: NetworkInterfaceAttachmentChanges | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyPrivateDnsNameOptionsRequest {
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually
-   *             making the request, and provides an error response. If you have the required
-   *             permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is
-   *                 <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The ID of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The type of hostname for EC2 instances. For IPv4 only subnets, an instance DNS name
-   *             must be based on the instance IPv4 address. For IPv6 only subnets, an instance DNS name
-   *             must be based on the instance ID. For dual-stack subnets, you can specify whether DNS
-   *             names use the instance IPv4 address or the instance ID.</p>
-   * @public
-   */
-  PrivateDnsHostnameType?: HostnameType | undefined;
-
-  /**
-   * <p>Indicates whether to respond to DNS queries for instance hostnames with DNS A
-   *             records.</p>
-   * @public
-   */
-  EnableResourceNameDnsARecord?: boolean | undefined;
-
-  /**
-   * <p>Indicates whether to respond to DNS queries for instance hostnames with DNS AAAA
-   *             records.</p>
-   * @public
-   */
-  EnableResourceNameDnsAAAARecord?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyPrivateDnsNameOptionsResult {
-  /**
-   * <p>Returns <code>true</code> if the request succeeds; otherwise, it returns an
-   *             error.</p>
-   * @public
-   */
-  Return?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyPublicIpDnsNameOptionsRequest {
-  /**
-   * <p>A network interface ID.</p>
-   * @public
-   */
-  NetworkInterfaceId: string | undefined;
-
-  /**
-   * <p>The public hostname type. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-naming.html">EC2 instance hostnames, DNS names, and domains</a> in the <i>Amazon EC2 User Guide</i>.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>public-dual-stack-dns-name</code>: A dual-stack public hostname for a network interface. Requests from within the VPC resolve to both the private IPv4 address and the IPv6 Global Unicast Address of the network interface. Requests from the internet resolve to both the public IPv4 and the IPv6 GUA address of the network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>public-ipv4-dns-name</code>: An IPv4-enabled public hostname for a network interface. Requests from within the VPC resolve to the private primary IPv4 address of the network interface. Requests from the internet resolve to the public IPv4 address of the network interface.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>public-ipv6-dns-name</code>: An IPv6-enabled public hostname for a network interface. Requests from within the VPC or from the internet resolve to the IPv6 GUA of the network interface. </p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  HostnameType: PublicIpDnsOption | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the operation, without actually making the
-   *   request, and provides an error response. If you have the required permissions, the error response is
-   *   <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
 }

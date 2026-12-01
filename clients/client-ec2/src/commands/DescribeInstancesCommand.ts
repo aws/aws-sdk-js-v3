@@ -115,6 +115,16 @@ export interface DescribeInstancesCommandOutput extends DescribeInstancesResult,
  * //                   HiddenByDefault: true || false,
  * //                 },
  * //                 EbsCardIndex: Number("int"),
+ * //                 MultiAvailabilityZoneConfiguration: { // MultiAvailabilityZoneVolumeConfiguration
+ * //                   ConfigurationType: "multi-az-1",
+ * //                   StandbyAvailabilityZones: [ // StandbyVolumeAvailabilityZoneList
+ * //                     { // StandbyVolumeAvailabilityZone
+ * //                       AvailabilityZone: "STRING_VALUE",
+ * //                       AvailabilityZoneId: "STRING_VALUE",
+ * //                     },
+ * //                   ],
+ * //                 },
+ * //                 TrimState: "enabled" || "disabled",
  * //               },
  * //             },
  * //           ],

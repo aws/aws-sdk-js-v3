@@ -2,14 +2,14 @@ POST https://ec2.us-east-1.amazonaws.com
 /
 
 content-type: application/x-www-form-urlencoded
-content-length: 24458
+content-length: 27425
 x-amz-user-agent: aws-sdk-js/3.___._
 user-agent: aws-sdk-js/3.___._ ua/2.1 lang/js md/nodejs#_.__ api/ec2#_.__ m/E,e
 host: ec2.us-east-1.amazonaws.com
 amz-sdk-invocation-id: 1111abcd-uuid-uuid-uuid-000000001111
 amz-sdk-request: attempt=1; max=3
 x-amz-date: 19991231T235959Z
-x-amz-content-sha256: 0602ac2489da2fc961961a1cd586b67911b3c603c92bf10e79aa74430a484553
+x-amz-content-sha256: 0a3e93c8a09ab213e5f5713c1b6bed785b9008410edc6e9f598c140d5f279c18
 authorization: AWS4-HMAC-SHA256 Credential=***/19991231/us-east-1/ec2/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=***
 
 [string (query)]
@@ -32,6 +32,13 @@ LaunchTemplateData.BlockDeviceMapping.1.Ebs.VolumeType=__VolumeType__&
 LaunchTemplateData.BlockDeviceMapping.1.Ebs.Throughput=0&
 LaunchTemplateData.BlockDeviceMapping.1.Ebs.VolumeInitializationRate=0&
 LaunchTemplateData.BlockDeviceMapping.1.Ebs.EbsCardIndex=0&
+LaunchTemplateData.BlockDeviceMapping.1.Ebs.MultiAvailabilityZoneConfiguration.ConfigurationType=__ConfigurationType__&
+LaunchTemplateData.BlockDeviceMapping.1.Ebs.MultiAvailabilityZoneConfiguration.StandbyAvailabilityZone.1.AvailabilityZone=__AvailabilityZone__&
+LaunchTemplateData.BlockDeviceMapping.1.Ebs.MultiAvailabilityZoneConfiguration.StandbyAvailabilityZone.1.AvailabilityZoneId=__AvailabilityZoneId__&
+LaunchTemplateData.BlockDeviceMapping.1.Ebs.MultiAvailabilityZoneConfiguration.StandbyAvailabilityZone.2.AvailabilityZone=__AvailabilityZone__&
+LaunchTemplateData.BlockDeviceMapping.1.Ebs.MultiAvailabilityZoneConfiguration.StandbyAvailabilityZone.2.AvailabilityZoneId=__AvailabilityZoneId__&
+LaunchTemplateData.BlockDeviceMapping.1.Ebs.MultiAvailabilityZoneConfiguration.StandbyAvailabilityZone.3.AvailabilityZone=__AvailabilityZone__&
+LaunchTemplateData.BlockDeviceMapping.1.Ebs.MultiAvailabilityZoneConfiguration.StandbyAvailabilityZone.3.AvailabilityZoneId=__AvailabilityZoneId__&
 LaunchTemplateData.BlockDeviceMapping.1.NoDevice=__NoDevice__&
 LaunchTemplateData.BlockDeviceMapping.2.DeviceName=__DeviceName__&
 LaunchTemplateData.BlockDeviceMapping.2.VirtualName=__VirtualName__&
@@ -45,6 +52,13 @@ LaunchTemplateData.BlockDeviceMapping.2.Ebs.VolumeType=__VolumeType__&
 LaunchTemplateData.BlockDeviceMapping.2.Ebs.Throughput=0&
 LaunchTemplateData.BlockDeviceMapping.2.Ebs.VolumeInitializationRate=0&
 LaunchTemplateData.BlockDeviceMapping.2.Ebs.EbsCardIndex=0&
+LaunchTemplateData.BlockDeviceMapping.2.Ebs.MultiAvailabilityZoneConfiguration.ConfigurationType=__ConfigurationType__&
+LaunchTemplateData.BlockDeviceMapping.2.Ebs.MultiAvailabilityZoneConfiguration.StandbyAvailabilityZone.1.AvailabilityZone=__AvailabilityZone__&
+LaunchTemplateData.BlockDeviceMapping.2.Ebs.MultiAvailabilityZoneConfiguration.StandbyAvailabilityZone.1.AvailabilityZoneId=__AvailabilityZoneId__&
+LaunchTemplateData.BlockDeviceMapping.2.Ebs.MultiAvailabilityZoneConfiguration.StandbyAvailabilityZone.2.AvailabilityZone=__AvailabilityZone__&
+LaunchTemplateData.BlockDeviceMapping.2.Ebs.MultiAvailabilityZoneConfiguration.StandbyAvailabilityZone.2.AvailabilityZoneId=__AvailabilityZoneId__&
+LaunchTemplateData.BlockDeviceMapping.2.Ebs.MultiAvailabilityZoneConfiguration.StandbyAvailabilityZone.3.AvailabilityZone=__AvailabilityZone__&
+LaunchTemplateData.BlockDeviceMapping.2.Ebs.MultiAvailabilityZoneConfiguration.StandbyAvailabilityZone.3.AvailabilityZoneId=__AvailabilityZoneId__&
 LaunchTemplateData.BlockDeviceMapping.2.NoDevice=__NoDevice__&
 LaunchTemplateData.BlockDeviceMapping.3.DeviceName=__DeviceName__&
 LaunchTemplateData.BlockDeviceMapping.3.VirtualName=__VirtualName__&
@@ -58,6 +72,13 @@ LaunchTemplateData.BlockDeviceMapping.3.Ebs.VolumeType=__VolumeType__&
 LaunchTemplateData.BlockDeviceMapping.3.Ebs.Throughput=0&
 LaunchTemplateData.BlockDeviceMapping.3.Ebs.VolumeInitializationRate=0&
 LaunchTemplateData.BlockDeviceMapping.3.Ebs.EbsCardIndex=0&
+LaunchTemplateData.BlockDeviceMapping.3.Ebs.MultiAvailabilityZoneConfiguration.ConfigurationType=__ConfigurationType__&
+LaunchTemplateData.BlockDeviceMapping.3.Ebs.MultiAvailabilityZoneConfiguration.StandbyAvailabilityZone.1.AvailabilityZone=__AvailabilityZone__&
+LaunchTemplateData.BlockDeviceMapping.3.Ebs.MultiAvailabilityZoneConfiguration.StandbyAvailabilityZone.1.AvailabilityZoneId=__AvailabilityZoneId__&
+LaunchTemplateData.BlockDeviceMapping.3.Ebs.MultiAvailabilityZoneConfiguration.StandbyAvailabilityZone.2.AvailabilityZone=__AvailabilityZone__&
+LaunchTemplateData.BlockDeviceMapping.3.Ebs.MultiAvailabilityZoneConfiguration.StandbyAvailabilityZone.2.AvailabilityZoneId=__AvailabilityZoneId__&
+LaunchTemplateData.BlockDeviceMapping.3.Ebs.MultiAvailabilityZoneConfiguration.StandbyAvailabilityZone.3.AvailabilityZone=__AvailabilityZone__&
+LaunchTemplateData.BlockDeviceMapping.3.Ebs.MultiAvailabilityZoneConfiguration.StandbyAvailabilityZone.3.AvailabilityZoneId=__AvailabilityZoneId__&
 LaunchTemplateData.BlockDeviceMapping.3.NoDevice=__NoDevice__&
 LaunchTemplateData.NetworkInterface.1.AssociateCarrierIpAddress=false&
 LaunchTemplateData.NetworkInterface.1.AssociatePublicIpAddress=false&

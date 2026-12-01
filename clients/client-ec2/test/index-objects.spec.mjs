@@ -2747,6 +2747,12 @@ import {
   ExternalAuthorityConfiguration$,
   FailedCapacityReservationFleetCancellationResult$,
   FailedQueuedPurchaseDeletion$,
+  FailoverAvailabilityZone$,
+  FailoverReadiness,
+  FailoverVolumes$,
+  FailoverVolumesCommand,
+  FailoverVolumesRequest$,
+  FailoverVolumesResult$,
   FastLaunchLaunchTemplateSpecificationRequest$,
   FastLaunchLaunchTemplateSpecificationResponse$,
   FastLaunchResourceType,
@@ -3984,6 +3990,11 @@ import {
   MoveCapacityReservationInstancesResult$,
   MoveStatus,
   MovingAddressStatus$,
+  MultiAvailabilityZoneStatusDetails$,
+  MultiAvailabilityZoneVolumeConfiguration$,
+  MultiAvailabilityZoneVolumeConfigurationModifyRequest$,
+  MultiAvailabilityZoneVolumeConfigurationRequest$,
+  MultiAzConfigurationType,
   MulticastSupportValue,
   MultipathResilienceMode,
   MultipathResilienceStatus,
@@ -4459,6 +4470,7 @@ import {
   ReplaceVpnTunnelCommand,
   ReplaceVpnTunnelRequest$,
   ReplaceVpnTunnelResult$,
+  ReplicationDataState,
   ReportInstanceReasonCodes,
   ReportInstanceStatus$,
   ReportInstanceStatusCommand,
@@ -4747,6 +4759,8 @@ import {
   SSEType,
   StaleIpPermission$,
   StaleSecurityGroup$,
+  StandbyVolumeAvailabilityZone$,
+  StandbyVolumeAvailabilityZoneRequest$,
   StartDeclarativePoliciesReport$,
   StartDeclarativePoliciesReportCommand,
   StartDeclarativePoliciesReportRequest$,
@@ -4930,6 +4944,8 @@ import {
   TransitGatewayVpcAttachment$,
   TransitGatewayVpcAttachmentOptions$,
   TransportProtocol,
+  TrimOnAttach,
+  TrimState,
   TrunkInterfaceAssociation$,
   TrustProviderType,
   TunnelInsideIpVersion,
@@ -5073,6 +5089,7 @@ import {
   VolumeAttachmentState,
   VolumeAttributeName,
   VolumeDetail$,
+  VolumeFailoverInfo$,
   VolumeModification$,
   VolumeModificationState,
   VolumeRecycleBinInfo$,
@@ -6452,6 +6469,8 @@ assert(typeof ExportTransitGatewayRoutesCommand === "function");
 assert(typeof ExportTransitGatewayRoutes$ === "object");
 assert(typeof ExportVerifiedAccessInstanceClientConfigurationCommand === "function");
 assert(typeof ExportVerifiedAccessInstanceClientConfiguration$ === "object");
+assert(typeof FailoverVolumesCommand === "function");
+assert(typeof FailoverVolumes$ === "object");
 assert(typeof GetActiveVpnTunnelStatusCommand === "function");
 assert(typeof GetActiveVpnTunnelStatus$ === "object");
 assert(typeof GetAllowedImagesSettingsCommand === "function");
@@ -8399,6 +8418,9 @@ assert(typeof ExportVerifiedAccessInstanceClientConfigurationResult$ === "object
 assert(typeof ExternalAuthorityConfiguration$ === "object");
 assert(typeof FailedCapacityReservationFleetCancellationResult$ === "object");
 assert(typeof FailedQueuedPurchaseDeletion$ === "object");
+assert(typeof FailoverAvailabilityZone$ === "object");
+assert(typeof FailoverVolumesRequest$ === "object");
+assert(typeof FailoverVolumesResult$ === "object");
 assert(typeof FastLaunchLaunchTemplateSpecificationRequest$ === "object");
 assert(typeof FastLaunchLaunchTemplateSpecificationResponse$ === "object");
 assert(typeof FastLaunchSnapshotConfigurationRequest$ === "object");
@@ -9103,6 +9125,10 @@ assert(typeof MoveByoipCidrToIpamResult$ === "object");
 assert(typeof MoveCapacityReservationInstancesRequest$ === "object");
 assert(typeof MoveCapacityReservationInstancesResult$ === "object");
 assert(typeof MovingAddressStatus$ === "object");
+assert(typeof MultiAvailabilityZoneStatusDetails$ === "object");
+assert(typeof MultiAvailabilityZoneVolumeConfiguration$ === "object");
+assert(typeof MultiAvailabilityZoneVolumeConfigurationModifyRequest$ === "object");
+assert(typeof MultiAvailabilityZoneVolumeConfigurationRequest$ === "object");
 assert(typeof NatFlexCostAllocationPolicyDocument$ === "object");
 assert(typeof NatGateway$ === "object");
 assert(typeof NatGatewayAddress$ === "object");
@@ -9446,6 +9472,8 @@ assert(typeof SpotPlacementScore$ === "object");
 assert(typeof SpotPrice$ === "object");
 assert(typeof StaleIpPermission$ === "object");
 assert(typeof StaleSecurityGroup$ === "object");
+assert(typeof StandbyVolumeAvailabilityZone$ === "object");
+assert(typeof StandbyVolumeAvailabilityZoneRequest$ === "object");
 assert(typeof StartDeclarativePoliciesReportRequest$ === "object");
 assert(typeof StartDeclarativePoliciesReportResult$ === "object");
 assert(typeof StartInstancesRequest$ === "object");
@@ -9644,6 +9672,7 @@ assert(typeof VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest$ === "object");
 assert(typeof Volume$ === "object");
 assert(typeof VolumeAttachment$ === "object");
 assert(typeof VolumeDetail$ === "object");
+assert(typeof VolumeFailoverInfo$ === "object");
 assert(typeof VolumeModification$ === "object");
 assert(typeof VolumeRecycleBinInfo$ === "object");
 assert(typeof VolumeStatusAction$ === "object");
@@ -9823,6 +9852,7 @@ assert(typeof EventType === "object");
 assert(typeof ExcessCapacityTerminationPolicy === "object");
 assert(typeof ExportEnvironment === "object");
 assert(typeof ExportTaskState === "object");
+assert(typeof FailoverReadiness === "object");
 assert(typeof FastLaunchResourceType === "object");
 assert(typeof FastLaunchStateCode === "object");
 assert(typeof FastSnapshotRestoreStateCode === "object");
@@ -9985,6 +10015,7 @@ assert(typeof MetricType === "object");
 assert(typeof ModifyAvailabilityZoneOptInStatus === "object");
 assert(typeof MonitoringState === "object");
 assert(typeof MoveStatus === "object");
+assert(typeof MultiAzConfigurationType === "object");
 assert(typeof MulticastSupportValue === "object");
 assert(typeof MultipathResilienceMode === "object");
 assert(typeof MultipathResilienceStatus === "object");
@@ -10032,6 +10063,7 @@ assert(typeof RebootMigrationSupport === "object");
 assert(typeof RecurringChargeFrequency === "object");
 assert(typeof ReplacementStrategy === "object");
 assert(typeof ReplaceRootVolumeTaskState === "object");
+assert(typeof ReplicationDataState === "object");
 assert(typeof ReportInstanceReasonCodes === "object");
 assert(typeof ReportState === "object");
 assert(typeof ReportStatusType === "object");
@@ -10159,6 +10191,8 @@ assert(typeof TransitGatewayRouteTableState === "object");
 assert(typeof TransitGatewayRouteType === "object");
 assert(typeof TransitGatewayState === "object");
 assert(typeof TransportProtocol === "object");
+assert(typeof TrimOnAttach === "object");
+assert(typeof TrimState === "object");
 assert(typeof TrustProviderType === "object");
 assert(typeof TunnelInsideIpVersion === "object");
 assert(typeof UnlimitedSupportedInstanceFamily === "object");

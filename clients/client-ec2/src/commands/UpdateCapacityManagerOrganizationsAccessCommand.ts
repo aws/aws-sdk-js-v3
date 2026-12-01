@@ -5,7 +5,7 @@ import { _ep0, _mw0, command } from "../commandBuilder";
 import type {
   UpdateCapacityManagerOrganizationsAccessRequest,
   UpdateCapacityManagerOrganizationsAccessResult,
-} from "../models/models_8";
+} from "../models/models_9";
 import { UpdateCapacityManagerOrganizationsAccess$ } from "../schemas/schemas_0";
 
 /**

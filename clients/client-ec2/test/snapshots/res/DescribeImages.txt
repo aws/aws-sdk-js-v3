@@ -69,6 +69,37 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <availabilityZone>
                             __AvailabilityZone__
                         </availabilityZone>
+                        <multiAvailabilityZoneConfiguration>
+                            <configurationType>
+                                __ConfigurationType__
+                            </configurationType>
+                            <standbyAvailabilityZoneSet>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                            </standbyAvailabilityZoneSet>
+                        </multiAvailabilityZoneConfiguration>
                         <encrypted>
                             false
                         </encrypted>
@@ -121,6 +152,37 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <availabilityZone>
                             __AvailabilityZone__
                         </availabilityZone>
+                        <multiAvailabilityZoneConfiguration>
+                            <configurationType>
+                                __ConfigurationType__
+                            </configurationType>
+                            <standbyAvailabilityZoneSet>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                            </standbyAvailabilityZoneSet>
+                        </multiAvailabilityZoneConfiguration>
                         <encrypted>
                             false
                         </encrypted>
@@ -173,440 +235,37 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <availabilityZone>
                             __AvailabilityZone__
                         </availabilityZone>
-                        <encrypted>
-                            false
-                        </encrypted>
-                        <VolumeInitializationRate>
-                            0
-                        </VolumeInitializationRate>
-                        <AvailabilityZoneId>
-                            __AvailabilityZoneId__
-                        </AvailabilityZoneId>
-                        <EbsCardIndex>
-                            0
-                        </EbsCardIndex>
-                    </ebs>
-                    <noDevice>
-                        __NoDevice__
-                    </noDevice>
-                    <deviceName>
-                        __DeviceName__
-                    </deviceName>
-                    <virtualName>
-                        __VirtualName__
-                    </virtualName>
-                </item>
-            </blockDeviceMapping>
-            <description>
-                __Description__
-            </description>
-            <enaSupport>
-                false
-            </enaSupport>
-            <hypervisor>
-                __Hypervisor__
-            </hypervisor>
-            <imageOwnerAlias>
-                __ImageOwnerAlias__
-            </imageOwnerAlias>
-            <name>
-                __Name__
-            </name>
-            <rootDeviceName>
-                __RootDeviceName__
-            </rootDeviceName>
-            <rootDeviceType>
-                __RootDeviceType__
-            </rootDeviceType>
-            <sriovNetSupport>
-                __SriovNetSupport__
-            </sriovNetSupport>
-            <stateReason>
-                <code>
-                    __Code__
-                </code>
-                <message>
-                    __Message__
-                </message>
-            </stateReason>
-            <tagSet>
-                <item>
-                    <key>
-                        __Key__
-                    </key>
-                    <value>
-                        __Value__
-                    </value>
-                </item>
-                <item>
-                    <key>
-                        __Key__
-                    </key>
-                    <value>
-                        __Value__
-                    </value>
-                </item>
-                <item>
-                    <key>
-                        __Key__
-                    </key>
-                    <value>
-                        __Value__
-                    </value>
-                </item>
-            </tagSet>
-            <virtualizationType>
-                __VirtualizationType__
-            </virtualizationType>
-            <bootMode>
-                __BootMode__
-            </bootMode>
-            <tpmSupport>
-                __TpmSupport__
-            </tpmSupport>
-            <deprecationTime>
-                __DeprecationTime__
-            </deprecationTime>
-            <imdsSupport>
-                __ImdsSupport__
-            </imdsSupport>
-            <sourceInstanceId>
-                __SourceInstanceId__
-            </sourceInstanceId>
-            <deregistrationProtection>
-                __DeregistrationProtection__
-            </deregistrationProtection>
-            <lastLaunchedTime>
-                __LastLaunchedTime__
-            </lastLaunchedTime>
-            <imageAllowed>
-                false
-            </imageAllowed>
-            <sourceImageId>
-                __SourceImageId__
-            </sourceImageId>
-            <sourceImageRegion>
-                __SourceImageRegion__
-            </sourceImageRegion>
-            <freeTierEligible>
-                false
-            </freeTierEligible>
-            <publicSsmParameterName>
-                __PublicSsmParameterName__
-            </publicSsmParameterName>
-            <imageWatermarkSet>
-                <item>
-                    <watermarkKey>
-                        __WatermarkKey__
-                    </watermarkKey>
-                    <sourceImageRegion>
-                        __SourceImageRegion__
-                    </sourceImageRegion>
-                    <sourceImageId>
-                        __SourceImageId__
-                    </sourceImageId>
-                    <sourceImageCreationTime>
-                        2000-01-01T04:59:59.999Z
-                    </sourceImageCreationTime>
-                    <watermarkCreationTime>
-                        2000-01-01T04:59:59.999Z
-                    </watermarkCreationTime>
-                </item>
-                <item>
-                    <watermarkKey>
-                        __WatermarkKey__
-                    </watermarkKey>
-                    <sourceImageRegion>
-                        __SourceImageRegion__
-                    </sourceImageRegion>
-                    <sourceImageId>
-                        __SourceImageId__
-                    </sourceImageId>
-                    <sourceImageCreationTime>
-                        2000-01-01T04:59:59.999Z
-                    </sourceImageCreationTime>
-                    <watermarkCreationTime>
-                        2000-01-01T04:59:59.999Z
-                    </watermarkCreationTime>
-                </item>
-                <item>
-                    <watermarkKey>
-                        __WatermarkKey__
-                    </watermarkKey>
-                    <sourceImageRegion>
-                        __SourceImageRegion__
-                    </sourceImageRegion>
-                    <sourceImageId>
-                        __SourceImageId__
-                    </sourceImageId>
-                    <sourceImageCreationTime>
-                        2000-01-01T04:59:59.999Z
-                    </sourceImageCreationTime>
-                    <watermarkCreationTime>
-                        2000-01-01T04:59:59.999Z
-                    </watermarkCreationTime>
-                </item>
-            </imageWatermarkSet>
-            <scanResults>
-                <highestFindingSeverityLabel>
-                    __HighestFindingSeverityLabel__
-                </highestFindingSeverityLabel>
-                <findingScanDate>
-                    2000-01-01T04:59:59.999Z
-                </findingScanDate>
-                <informationalFixAvailableSince>
-                    2000-01-01T04:59:59.999Z
-                </informationalFixAvailableSince>
-                <lowFixAvailableSince>
-                    2000-01-01T04:59:59.999Z
-                </lowFixAvailableSince>
-                <mediumFixAvailableSince>
-                    2000-01-01T04:59:59.999Z
-                </mediumFixAvailableSince>
-                <highFixAvailableSince>
-                    2000-01-01T04:59:59.999Z
-                </highFixAvailableSince>
-                <criticalFixAvailableSince>
-                    2000-01-01T04:59:59.999Z
-                </criticalFixAvailableSince>
-            </scanResults>
-            <instanceTypeSpecification>
-                <supportedInstanceTypeSet>
-                    <item>
-                        <instanceType>
-                            __InstanceType__
-                        </instanceType>
-                    </item>
-                    <item>
-                        <instanceType>
-                            __InstanceType__
-                        </instanceType>
-                    </item>
-                    <item>
-                        <instanceType>
-                            __InstanceType__
-                        </instanceType>
-                    </item>
-                </supportedInstanceTypeSet>
-                <unsupportedInstanceTypeSet>
-                    <item>
-                        <instanceType>
-                            __InstanceType__
-                        </instanceType>
-                    </item>
-                    <item>
-                        <instanceType>
-                            __InstanceType__
-                        </instanceType>
-                    </item>
-                    <item>
-                        <instanceType>
-                            __InstanceType__
-                        </instanceType>
-                    </item>
-                </unsupportedInstanceTypeSet>
-            </instanceTypeSpecification>
-            <imageId>
-                __ImageId__
-            </imageId>
-            <imageLocation>
-                __ImageLocation__
-            </imageLocation>
-            <imageState>
-                __State__
-            </imageState>
-            <imageOwnerId>
-                __OwnerId__
-            </imageOwnerId>
-            <creationDate>
-                __CreationDate__
-            </creationDate>
-            <isPublic>
-                false
-            </isPublic>
-            <productCodes>
-                <item>
-                    <productCode>
-                        __ProductCodeId__
-                    </productCode>
-                    <type>
-                        __ProductCodeType__
-                    </type>
-                </item>
-                <item>
-                    <productCode>
-                        __ProductCodeId__
-                    </productCode>
-                    <type>
-                        __ProductCodeType__
-                    </type>
-                </item>
-                <item>
-                    <productCode>
-                        __ProductCodeId__
-                    </productCode>
-                    <type>
-                        __ProductCodeType__
-                    </type>
-                </item>
-            </productCodes>
-            <architecture>
-                __Architecture__
-            </architecture>
-            <imageType>
-                __ImageType__
-            </imageType>
-            <kernelId>
-                __KernelId__
-            </kernelId>
-            <ramdiskId>
-                __RamdiskId__
-            </ramdiskId>
-            <platform>
-                __Platform__
-            </platform>
-        </item>
-        <item>
-            <platformDetails>
-                __PlatformDetails__
-            </platformDetails>
-            <usageOperation>
-                __UsageOperation__
-            </usageOperation>
-            <blockDeviceMapping>
-                <item>
-                    <ebs>
-                        <deleteOnTermination>
-                            false
-                        </deleteOnTermination>
-                        <iops>
-                            0
-                        </iops>
-                        <snapshotId>
-                            __SnapshotId__
-                        </snapshotId>
-                        <volumeSize>
-                            0
-                        </volumeSize>
-                        <volumeType>
-                            __VolumeType__
-                        </volumeType>
-                        <kmsKeyId>
-                            __KmsKeyId__
-                        </kmsKeyId>
-                        <throughput>
-                            0
-                        </throughput>
-                        <outpostArn>
-                            __OutpostArn__
-                        </outpostArn>
-                        <availabilityZone>
-                            __AvailabilityZone__
-                        </availabilityZone>
-                        <encrypted>
-                            false
-                        </encrypted>
-                        <VolumeInitializationRate>
-                            0
-                        </VolumeInitializationRate>
-                        <AvailabilityZoneId>
-                            __AvailabilityZoneId__
-                        </AvailabilityZoneId>
-                        <EbsCardIndex>
-                            0
-                        </EbsCardIndex>
-                    </ebs>
-                    <noDevice>
-                        __NoDevice__
-                    </noDevice>
-                    <deviceName>
-                        __DeviceName__
-                    </deviceName>
-                    <virtualName>
-                        __VirtualName__
-                    </virtualName>
-                </item>
-                <item>
-                    <ebs>
-                        <deleteOnTermination>
-                            false
-                        </deleteOnTermination>
-                        <iops>
-                            0
-                        </iops>
-                        <snapshotId>
-                            __SnapshotId__
-                        </snapshotId>
-                        <volumeSize>
-                            0
-                        </volumeSize>
-                        <volumeType>
-                            __VolumeType__
-                        </volumeType>
-                        <kmsKeyId>
-                            __KmsKeyId__
-                        </kmsKeyId>
-                        <throughput>
-                            0
-                        </throughput>
-                        <outpostArn>
-                            __OutpostArn__
-                        </outpostArn>
-                        <availabilityZone>
-                            __AvailabilityZone__
-                        </availabilityZone>
-                        <encrypted>
-                            false
-                        </encrypted>
-                        <VolumeInitializationRate>
-                            0
-                        </VolumeInitializationRate>
-                        <AvailabilityZoneId>
-                            __AvailabilityZoneId__
-                        </AvailabilityZoneId>
-                        <EbsCardIndex>
-                            0
-                        </EbsCardIndex>
-                    </ebs>
-                    <noDevice>
-                        __NoDevice__
-                    </noDevice>
-                    <deviceName>
-                        __DeviceName__
-                    </deviceName>
-                    <virtualName>
-                        __VirtualName__
-                    </virtualName>
-                </item>
-                <item>
-                    <ebs>
-                        <deleteOnTermination>
-                            false
-                        </deleteOnTermination>
-                        <iops>
-                            0
-                        </iops>
-                        <snapshotId>
-                            __SnapshotId__
-                        </snapshotId>
-                        <volumeSize>
-                            0
-                        </volumeSize>
-                        <volumeType>
-                            __VolumeType__
-                        </volumeType>
-                        <kmsKeyId>
-                            __KmsKeyId__
-                        </kmsKeyId>
-                        <throughput>
-                            0
-                        </throughput>
-                        <outpostArn>
-                            __OutpostArn__
-                        </outpostArn>
-                        <availabilityZone>
-                            __AvailabilityZone__
-                        </availabilityZone>
+                        <multiAvailabilityZoneConfiguration>
+                            <configurationType>
+                                __ConfigurationType__
+                            </configurationType>
+                            <standbyAvailabilityZoneSet>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                            </standbyAvailabilityZoneSet>
+                        </multiAvailabilityZoneConfiguration>
                         <encrypted>
                             false
                         </encrypted>
@@ -937,6 +596,37 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <availabilityZone>
                             __AvailabilityZone__
                         </availabilityZone>
+                        <multiAvailabilityZoneConfiguration>
+                            <configurationType>
+                                __ConfigurationType__
+                            </configurationType>
+                            <standbyAvailabilityZoneSet>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                            </standbyAvailabilityZoneSet>
+                        </multiAvailabilityZoneConfiguration>
                         <encrypted>
                             false
                         </encrypted>
@@ -989,6 +679,37 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <availabilityZone>
                             __AvailabilityZone__
                         </availabilityZone>
+                        <multiAvailabilityZoneConfiguration>
+                            <configurationType>
+                                __ConfigurationType__
+                            </configurationType>
+                            <standbyAvailabilityZoneSet>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                            </standbyAvailabilityZoneSet>
+                        </multiAvailabilityZoneConfiguration>
                         <encrypted>
                             false
                         </encrypted>
@@ -1041,6 +762,564 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                         <availabilityZone>
                             __AvailabilityZone__
                         </availabilityZone>
+                        <multiAvailabilityZoneConfiguration>
+                            <configurationType>
+                                __ConfigurationType__
+                            </configurationType>
+                            <standbyAvailabilityZoneSet>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                            </standbyAvailabilityZoneSet>
+                        </multiAvailabilityZoneConfiguration>
+                        <encrypted>
+                            false
+                        </encrypted>
+                        <VolumeInitializationRate>
+                            0
+                        </VolumeInitializationRate>
+                        <AvailabilityZoneId>
+                            __AvailabilityZoneId__
+                        </AvailabilityZoneId>
+                        <EbsCardIndex>
+                            0
+                        </EbsCardIndex>
+                    </ebs>
+                    <noDevice>
+                        __NoDevice__
+                    </noDevice>
+                    <deviceName>
+                        __DeviceName__
+                    </deviceName>
+                    <virtualName>
+                        __VirtualName__
+                    </virtualName>
+                </item>
+            </blockDeviceMapping>
+            <description>
+                __Description__
+            </description>
+            <enaSupport>
+                false
+            </enaSupport>
+            <hypervisor>
+                __Hypervisor__
+            </hypervisor>
+            <imageOwnerAlias>
+                __ImageOwnerAlias__
+            </imageOwnerAlias>
+            <name>
+                __Name__
+            </name>
+            <rootDeviceName>
+                __RootDeviceName__
+            </rootDeviceName>
+            <rootDeviceType>
+                __RootDeviceType__
+            </rootDeviceType>
+            <sriovNetSupport>
+                __SriovNetSupport__
+            </sriovNetSupport>
+            <stateReason>
+                <code>
+                    __Code__
+                </code>
+                <message>
+                    __Message__
+                </message>
+            </stateReason>
+            <tagSet>
+                <item>
+                    <key>
+                        __Key__
+                    </key>
+                    <value>
+                        __Value__
+                    </value>
+                </item>
+                <item>
+                    <key>
+                        __Key__
+                    </key>
+                    <value>
+                        __Value__
+                    </value>
+                </item>
+                <item>
+                    <key>
+                        __Key__
+                    </key>
+                    <value>
+                        __Value__
+                    </value>
+                </item>
+            </tagSet>
+            <virtualizationType>
+                __VirtualizationType__
+            </virtualizationType>
+            <bootMode>
+                __BootMode__
+            </bootMode>
+            <tpmSupport>
+                __TpmSupport__
+            </tpmSupport>
+            <deprecationTime>
+                __DeprecationTime__
+            </deprecationTime>
+            <imdsSupport>
+                __ImdsSupport__
+            </imdsSupport>
+            <sourceInstanceId>
+                __SourceInstanceId__
+            </sourceInstanceId>
+            <deregistrationProtection>
+                __DeregistrationProtection__
+            </deregistrationProtection>
+            <lastLaunchedTime>
+                __LastLaunchedTime__
+            </lastLaunchedTime>
+            <imageAllowed>
+                false
+            </imageAllowed>
+            <sourceImageId>
+                __SourceImageId__
+            </sourceImageId>
+            <sourceImageRegion>
+                __SourceImageRegion__
+            </sourceImageRegion>
+            <freeTierEligible>
+                false
+            </freeTierEligible>
+            <publicSsmParameterName>
+                __PublicSsmParameterName__
+            </publicSsmParameterName>
+            <imageWatermarkSet>
+                <item>
+                    <watermarkKey>
+                        __WatermarkKey__
+                    </watermarkKey>
+                    <sourceImageRegion>
+                        __SourceImageRegion__
+                    </sourceImageRegion>
+                    <sourceImageId>
+                        __SourceImageId__
+                    </sourceImageId>
+                    <sourceImageCreationTime>
+                        2000-01-01T04:59:59.999Z
+                    </sourceImageCreationTime>
+                    <watermarkCreationTime>
+                        2000-01-01T04:59:59.999Z
+                    </watermarkCreationTime>
+                </item>
+                <item>
+                    <watermarkKey>
+                        __WatermarkKey__
+                    </watermarkKey>
+                    <sourceImageRegion>
+                        __SourceImageRegion__
+                    </sourceImageRegion>
+                    <sourceImageId>
+                        __SourceImageId__
+                    </sourceImageId>
+                    <sourceImageCreationTime>
+                        2000-01-01T04:59:59.999Z
+                    </sourceImageCreationTime>
+                    <watermarkCreationTime>
+                        2000-01-01T04:59:59.999Z
+                    </watermarkCreationTime>
+                </item>
+                <item>
+                    <watermarkKey>
+                        __WatermarkKey__
+                    </watermarkKey>
+                    <sourceImageRegion>
+                        __SourceImageRegion__
+                    </sourceImageRegion>
+                    <sourceImageId>
+                        __SourceImageId__
+                    </sourceImageId>
+                    <sourceImageCreationTime>
+                        2000-01-01T04:59:59.999Z
+                    </sourceImageCreationTime>
+                    <watermarkCreationTime>
+                        2000-01-01T04:59:59.999Z
+                    </watermarkCreationTime>
+                </item>
+            </imageWatermarkSet>
+            <scanResults>
+                <highestFindingSeverityLabel>
+                    __HighestFindingSeverityLabel__
+                </highestFindingSeverityLabel>
+                <findingScanDate>
+                    2000-01-01T04:59:59.999Z
+                </findingScanDate>
+                <informationalFixAvailableSince>
+                    2000-01-01T04:59:59.999Z
+                </informationalFixAvailableSince>
+                <lowFixAvailableSince>
+                    2000-01-01T04:59:59.999Z
+                </lowFixAvailableSince>
+                <mediumFixAvailableSince>
+                    2000-01-01T04:59:59.999Z
+                </mediumFixAvailableSince>
+                <highFixAvailableSince>
+                    2000-01-01T04:59:59.999Z
+                </highFixAvailableSince>
+                <criticalFixAvailableSince>
+                    2000-01-01T04:59:59.999Z
+                </criticalFixAvailableSince>
+            </scanResults>
+            <instanceTypeSpecification>
+                <supportedInstanceTypeSet>
+                    <item>
+                        <instanceType>
+                            __InstanceType__
+                        </instanceType>
+                    </item>
+                    <item>
+                        <instanceType>
+                            __InstanceType__
+                        </instanceType>
+                    </item>
+                    <item>
+                        <instanceType>
+                            __InstanceType__
+                        </instanceType>
+                    </item>
+                </supportedInstanceTypeSet>
+                <unsupportedInstanceTypeSet>
+                    <item>
+                        <instanceType>
+                            __InstanceType__
+                        </instanceType>
+                    </item>
+                    <item>
+                        <instanceType>
+                            __InstanceType__
+                        </instanceType>
+                    </item>
+                    <item>
+                        <instanceType>
+                            __InstanceType__
+                        </instanceType>
+                    </item>
+                </unsupportedInstanceTypeSet>
+            </instanceTypeSpecification>
+            <imageId>
+                __ImageId__
+            </imageId>
+            <imageLocation>
+                __ImageLocation__
+            </imageLocation>
+            <imageState>
+                __State__
+            </imageState>
+            <imageOwnerId>
+                __OwnerId__
+            </imageOwnerId>
+            <creationDate>
+                __CreationDate__
+            </creationDate>
+            <isPublic>
+                false
+            </isPublic>
+            <productCodes>
+                <item>
+                    <productCode>
+                        __ProductCodeId__
+                    </productCode>
+                    <type>
+                        __ProductCodeType__
+                    </type>
+                </item>
+                <item>
+                    <productCode>
+                        __ProductCodeId__
+                    </productCode>
+                    <type>
+                        __ProductCodeType__
+                    </type>
+                </item>
+                <item>
+                    <productCode>
+                        __ProductCodeId__
+                    </productCode>
+                    <type>
+                        __ProductCodeType__
+                    </type>
+                </item>
+            </productCodes>
+            <architecture>
+                __Architecture__
+            </architecture>
+            <imageType>
+                __ImageType__
+            </imageType>
+            <kernelId>
+                __KernelId__
+            </kernelId>
+            <ramdiskId>
+                __RamdiskId__
+            </ramdiskId>
+            <platform>
+                __Platform__
+            </platform>
+        </item>
+        <item>
+            <platformDetails>
+                __PlatformDetails__
+            </platformDetails>
+            <usageOperation>
+                __UsageOperation__
+            </usageOperation>
+            <blockDeviceMapping>
+                <item>
+                    <ebs>
+                        <deleteOnTermination>
+                            false
+                        </deleteOnTermination>
+                        <iops>
+                            0
+                        </iops>
+                        <snapshotId>
+                            __SnapshotId__
+                        </snapshotId>
+                        <volumeSize>
+                            0
+                        </volumeSize>
+                        <volumeType>
+                            __VolumeType__
+                        </volumeType>
+                        <kmsKeyId>
+                            __KmsKeyId__
+                        </kmsKeyId>
+                        <throughput>
+                            0
+                        </throughput>
+                        <outpostArn>
+                            __OutpostArn__
+                        </outpostArn>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <multiAvailabilityZoneConfiguration>
+                            <configurationType>
+                                __ConfigurationType__
+                            </configurationType>
+                            <standbyAvailabilityZoneSet>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                            </standbyAvailabilityZoneSet>
+                        </multiAvailabilityZoneConfiguration>
+                        <encrypted>
+                            false
+                        </encrypted>
+                        <VolumeInitializationRate>
+                            0
+                        </VolumeInitializationRate>
+                        <AvailabilityZoneId>
+                            __AvailabilityZoneId__
+                        </AvailabilityZoneId>
+                        <EbsCardIndex>
+                            0
+                        </EbsCardIndex>
+                    </ebs>
+                    <noDevice>
+                        __NoDevice__
+                    </noDevice>
+                    <deviceName>
+                        __DeviceName__
+                    </deviceName>
+                    <virtualName>
+                        __VirtualName__
+                    </virtualName>
+                </item>
+                <item>
+                    <ebs>
+                        <deleteOnTermination>
+                            false
+                        </deleteOnTermination>
+                        <iops>
+                            0
+                        </iops>
+                        <snapshotId>
+                            __SnapshotId__
+                        </snapshotId>
+                        <volumeSize>
+                            0
+                        </volumeSize>
+                        <volumeType>
+                            __VolumeType__
+                        </volumeType>
+                        <kmsKeyId>
+                            __KmsKeyId__
+                        </kmsKeyId>
+                        <throughput>
+                            0
+                        </throughput>
+                        <outpostArn>
+                            __OutpostArn__
+                        </outpostArn>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <multiAvailabilityZoneConfiguration>
+                            <configurationType>
+                                __ConfigurationType__
+                            </configurationType>
+                            <standbyAvailabilityZoneSet>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                            </standbyAvailabilityZoneSet>
+                        </multiAvailabilityZoneConfiguration>
+                        <encrypted>
+                            false
+                        </encrypted>
+                        <VolumeInitializationRate>
+                            0
+                        </VolumeInitializationRate>
+                        <AvailabilityZoneId>
+                            __AvailabilityZoneId__
+                        </AvailabilityZoneId>
+                        <EbsCardIndex>
+                            0
+                        </EbsCardIndex>
+                    </ebs>
+                    <noDevice>
+                        __NoDevice__
+                    </noDevice>
+                    <deviceName>
+                        __DeviceName__
+                    </deviceName>
+                    <virtualName>
+                        __VirtualName__
+                    </virtualName>
+                </item>
+                <item>
+                    <ebs>
+                        <deleteOnTermination>
+                            false
+                        </deleteOnTermination>
+                        <iops>
+                            0
+                        </iops>
+                        <snapshotId>
+                            __SnapshotId__
+                        </snapshotId>
+                        <volumeSize>
+                            0
+                        </volumeSize>
+                        <volumeType>
+                            __VolumeType__
+                        </volumeType>
+                        <kmsKeyId>
+                            __KmsKeyId__
+                        </kmsKeyId>
+                        <throughput>
+                            0
+                        </throughput>
+                        <outpostArn>
+                            __OutpostArn__
+                        </outpostArn>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <multiAvailabilityZoneConfiguration>
+                            <configurationType>
+                                __ConfigurationType__
+                            </configurationType>
+                            <standbyAvailabilityZoneSet>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                                <item>
+                                    <availabilityZone>
+                                        __AvailabilityZone__
+                                    </availabilityZone>
+                                    <availabilityZoneId>
+                                        __AvailabilityZoneId__
+                                    </availabilityZoneId>
+                                </item>
+                            </standbyAvailabilityZoneSet>
+                        </multiAvailabilityZoneConfiguration>
                         <encrypted>
                             false
                         </encrypted>
@@ -1357,6 +1636,23 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             Throughput: (number) 0,
             OutpostArn: "__OutpostArn__",
             AvailabilityZone: "__AvailabilityZone__",
+            MultiAvailabilityZoneConfiguration: {
+              ConfigurationType: "__ConfigurationType__",
+              StandbyAvailabilityZones: [
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                }
+              ]
+            },
             Encrypted: (boolean) false,
             VolumeInitializationRate: (number) 0,
             AvailabilityZoneId: "__AvailabilityZoneId__",
@@ -1377,6 +1673,23 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             Throughput: (number) 0,
             OutpostArn: "__OutpostArn__",
             AvailabilityZone: "__AvailabilityZone__",
+            MultiAvailabilityZoneConfiguration: {
+              ConfigurationType: "__ConfigurationType__",
+              StandbyAvailabilityZones: [
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                }
+              ]
+            },
             Encrypted: (boolean) false,
             VolumeInitializationRate: (number) 0,
             AvailabilityZoneId: "__AvailabilityZoneId__",
@@ -1397,192 +1710,23 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             Throughput: (number) 0,
             OutpostArn: "__OutpostArn__",
             AvailabilityZone: "__AvailabilityZone__",
-            Encrypted: (boolean) false,
-            VolumeInitializationRate: (number) 0,
-            AvailabilityZoneId: "__AvailabilityZoneId__",
-            EbsCardIndex: (number) 0
-          },
-          NoDevice: "__NoDevice__",
-          DeviceName: "__DeviceName__",
-          VirtualName: "__VirtualName__"
-        }
-      ],
-      Description: "__Description__",
-      EnaSupport: (boolean) false,
-      Hypervisor: "__Hypervisor__",
-      ImageOwnerAlias: "__ImageOwnerAlias__",
-      Name: "__Name__",
-      RootDeviceName: "__RootDeviceName__",
-      RootDeviceType: "__RootDeviceType__",
-      SriovNetSupport: "__SriovNetSupport__",
-      StateReason: {
-        Code: "__Code__",
-        Message: "__Message__"
-      },
-      Tags: [
-        {
-          Key: "__Key__",
-          Value: "__Value__"
-        },
-        {
-          Key: "__Key__",
-          Value: "__Value__"
-        },
-        {
-          Key: "__Key__",
-          Value: "__Value__"
-        }
-      ],
-      VirtualizationType: "__VirtualizationType__",
-      BootMode: "__BootMode__",
-      TpmSupport: "__TpmSupport__",
-      DeprecationTime: "__DeprecationTime__",
-      ImdsSupport: "__ImdsSupport__",
-      SourceInstanceId: "__SourceInstanceId__",
-      DeregistrationProtection: "__DeregistrationProtection__",
-      LastLaunchedTime: "__LastLaunchedTime__",
-      ImageAllowed: (boolean) false,
-      SourceImageId: "__SourceImageId__",
-      SourceImageRegion: "__SourceImageRegion__",
-      FreeTierEligible: (boolean) false,
-      PublicSsmParameterName: "__PublicSsmParameterName__",
-      ImageWatermarks: [
-        {
-          WatermarkKey: "__WatermarkKey__",
-          SourceImageRegion: "__SourceImageRegion__",
-          SourceImageId: "__SourceImageId__",
-          SourceImageCreationTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-          WatermarkCreationTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
-        },
-        {
-          WatermarkKey: "__WatermarkKey__",
-          SourceImageRegion: "__SourceImageRegion__",
-          SourceImageId: "__SourceImageId__",
-          SourceImageCreationTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-          WatermarkCreationTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
-        },
-        {
-          WatermarkKey: "__WatermarkKey__",
-          SourceImageRegion: "__SourceImageRegion__",
-          SourceImageId: "__SourceImageId__",
-          SourceImageCreationTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-          WatermarkCreationTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
-        }
-      ],
-      ScanResults: {
-        HighestFindingSeverityLabel: "__HighestFindingSeverityLabel__",
-        FindingScanDate: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-        InformationalFixAvailableSince: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-        LowFixAvailableSince: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-        MediumFixAvailableSince: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-        HighFixAvailableSince: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-        CriticalFixAvailableSince: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
-      },
-      InstanceTypeSpecification: {
-        SupportedInstanceTypes: [
-          {
-            InstanceType: "__InstanceType__"
-          },
-          {
-            InstanceType: "__InstanceType__"
-          },
-          {
-            InstanceType: "__InstanceType__"
-          }
-        ],
-        UnsupportedInstanceTypes: [
-          {
-            InstanceType: "__InstanceType__"
-          },
-          {
-            InstanceType: "__InstanceType__"
-          },
-          {
-            InstanceType: "__InstanceType__"
-          }
-        ]
-      },
-      ImageId: "__ImageId__",
-      ImageLocation: "__ImageLocation__",
-      State: "__State__",
-      OwnerId: "__OwnerId__",
-      CreationDate: "__CreationDate__",
-      Public: (boolean) false,
-      ProductCodes: [
-        {
-          ProductCodeId: "__ProductCodeId__",
-          ProductCodeType: "__ProductCodeType__"
-        },
-        {
-          ProductCodeId: "__ProductCodeId__",
-          ProductCodeType: "__ProductCodeType__"
-        },
-        {
-          ProductCodeId: "__ProductCodeId__",
-          ProductCodeType: "__ProductCodeType__"
-        }
-      ],
-      Architecture: "__Architecture__",
-      ImageType: "__ImageType__",
-      KernelId: "__KernelId__",
-      RamdiskId: "__RamdiskId__",
-      Platform: "__Platform__"
-    },
-    {
-      PlatformDetails: "__PlatformDetails__",
-      UsageOperation: "__UsageOperation__",
-      BlockDeviceMappings: [
-        {
-          Ebs: {
-            DeleteOnTermination: (boolean) false,
-            Iops: (number) 0,
-            SnapshotId: "__SnapshotId__",
-            VolumeSize: (number) 0,
-            VolumeType: "__VolumeType__",
-            KmsKeyId: "__KmsKeyId__",
-            Throughput: (number) 0,
-            OutpostArn: "__OutpostArn__",
-            AvailabilityZone: "__AvailabilityZone__",
-            Encrypted: (boolean) false,
-            VolumeInitializationRate: (number) 0,
-            AvailabilityZoneId: "__AvailabilityZoneId__",
-            EbsCardIndex: (number) 0
-          },
-          NoDevice: "__NoDevice__",
-          DeviceName: "__DeviceName__",
-          VirtualName: "__VirtualName__"
-        },
-        {
-          Ebs: {
-            DeleteOnTermination: (boolean) false,
-            Iops: (number) 0,
-            SnapshotId: "__SnapshotId__",
-            VolumeSize: (number) 0,
-            VolumeType: "__VolumeType__",
-            KmsKeyId: "__KmsKeyId__",
-            Throughput: (number) 0,
-            OutpostArn: "__OutpostArn__",
-            AvailabilityZone: "__AvailabilityZone__",
-            Encrypted: (boolean) false,
-            VolumeInitializationRate: (number) 0,
-            AvailabilityZoneId: "__AvailabilityZoneId__",
-            EbsCardIndex: (number) 0
-          },
-          NoDevice: "__NoDevice__",
-          DeviceName: "__DeviceName__",
-          VirtualName: "__VirtualName__"
-        },
-        {
-          Ebs: {
-            DeleteOnTermination: (boolean) false,
-            Iops: (number) 0,
-            SnapshotId: "__SnapshotId__",
-            VolumeSize: (number) 0,
-            VolumeType: "__VolumeType__",
-            KmsKeyId: "__KmsKeyId__",
-            Throughput: (number) 0,
-            OutpostArn: "__OutpostArn__",
-            AvailabilityZone: "__AvailabilityZone__",
+            MultiAvailabilityZoneConfiguration: {
+              ConfigurationType: "__ConfigurationType__",
+              StandbyAvailabilityZones: [
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                }
+              ]
+            },
             Encrypted: (boolean) false,
             VolumeInitializationRate: (number) 0,
             AvailabilityZoneId: "__AvailabilityZoneId__",
@@ -1729,6 +1873,23 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             Throughput: (number) 0,
             OutpostArn: "__OutpostArn__",
             AvailabilityZone: "__AvailabilityZone__",
+            MultiAvailabilityZoneConfiguration: {
+              ConfigurationType: "__ConfigurationType__",
+              StandbyAvailabilityZones: [
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                }
+              ]
+            },
             Encrypted: (boolean) false,
             VolumeInitializationRate: (number) 0,
             AvailabilityZoneId: "__AvailabilityZoneId__",
@@ -1749,6 +1910,23 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             Throughput: (number) 0,
             OutpostArn: "__OutpostArn__",
             AvailabilityZone: "__AvailabilityZone__",
+            MultiAvailabilityZoneConfiguration: {
+              ConfigurationType: "__ConfigurationType__",
+              StandbyAvailabilityZones: [
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                }
+              ]
+            },
             Encrypted: (boolean) false,
             VolumeInitializationRate: (number) 0,
             AvailabilityZoneId: "__AvailabilityZoneId__",
@@ -1769,6 +1947,260 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             Throughput: (number) 0,
             OutpostArn: "__OutpostArn__",
             AvailabilityZone: "__AvailabilityZone__",
+            MultiAvailabilityZoneConfiguration: {
+              ConfigurationType: "__ConfigurationType__",
+              StandbyAvailabilityZones: [
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                }
+              ]
+            },
+            Encrypted: (boolean) false,
+            VolumeInitializationRate: (number) 0,
+            AvailabilityZoneId: "__AvailabilityZoneId__",
+            EbsCardIndex: (number) 0
+          },
+          NoDevice: "__NoDevice__",
+          DeviceName: "__DeviceName__",
+          VirtualName: "__VirtualName__"
+        }
+      ],
+      Description: "__Description__",
+      EnaSupport: (boolean) false,
+      Hypervisor: "__Hypervisor__",
+      ImageOwnerAlias: "__ImageOwnerAlias__",
+      Name: "__Name__",
+      RootDeviceName: "__RootDeviceName__",
+      RootDeviceType: "__RootDeviceType__",
+      SriovNetSupport: "__SriovNetSupport__",
+      StateReason: {
+        Code: "__Code__",
+        Message: "__Message__"
+      },
+      Tags: [
+        {
+          Key: "__Key__",
+          Value: "__Value__"
+        },
+        {
+          Key: "__Key__",
+          Value: "__Value__"
+        },
+        {
+          Key: "__Key__",
+          Value: "__Value__"
+        }
+      ],
+      VirtualizationType: "__VirtualizationType__",
+      BootMode: "__BootMode__",
+      TpmSupport: "__TpmSupport__",
+      DeprecationTime: "__DeprecationTime__",
+      ImdsSupport: "__ImdsSupport__",
+      SourceInstanceId: "__SourceInstanceId__",
+      DeregistrationProtection: "__DeregistrationProtection__",
+      LastLaunchedTime: "__LastLaunchedTime__",
+      ImageAllowed: (boolean) false,
+      SourceImageId: "__SourceImageId__",
+      SourceImageRegion: "__SourceImageRegion__",
+      FreeTierEligible: (boolean) false,
+      PublicSsmParameterName: "__PublicSsmParameterName__",
+      ImageWatermarks: [
+        {
+          WatermarkKey: "__WatermarkKey__",
+          SourceImageRegion: "__SourceImageRegion__",
+          SourceImageId: "__SourceImageId__",
+          SourceImageCreationTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+          WatermarkCreationTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
+        },
+        {
+          WatermarkKey: "__WatermarkKey__",
+          SourceImageRegion: "__SourceImageRegion__",
+          SourceImageId: "__SourceImageId__",
+          SourceImageCreationTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+          WatermarkCreationTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
+        },
+        {
+          WatermarkKey: "__WatermarkKey__",
+          SourceImageRegion: "__SourceImageRegion__",
+          SourceImageId: "__SourceImageId__",
+          SourceImageCreationTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+          WatermarkCreationTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
+        }
+      ],
+      ScanResults: {
+        HighestFindingSeverityLabel: "__HighestFindingSeverityLabel__",
+        FindingScanDate: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+        InformationalFixAvailableSince: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+        LowFixAvailableSince: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+        MediumFixAvailableSince: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+        HighFixAvailableSince: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+        CriticalFixAvailableSince: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
+      },
+      InstanceTypeSpecification: {
+        SupportedInstanceTypes: [
+          {
+            InstanceType: "__InstanceType__"
+          },
+          {
+            InstanceType: "__InstanceType__"
+          },
+          {
+            InstanceType: "__InstanceType__"
+          }
+        ],
+        UnsupportedInstanceTypes: [
+          {
+            InstanceType: "__InstanceType__"
+          },
+          {
+            InstanceType: "__InstanceType__"
+          },
+          {
+            InstanceType: "__InstanceType__"
+          }
+        ]
+      },
+      ImageId: "__ImageId__",
+      ImageLocation: "__ImageLocation__",
+      State: "__State__",
+      OwnerId: "__OwnerId__",
+      CreationDate: "__CreationDate__",
+      Public: (boolean) false,
+      ProductCodes: [
+        {
+          ProductCodeId: "__ProductCodeId__",
+          ProductCodeType: "__ProductCodeType__"
+        },
+        {
+          ProductCodeId: "__ProductCodeId__",
+          ProductCodeType: "__ProductCodeType__"
+        },
+        {
+          ProductCodeId: "__ProductCodeId__",
+          ProductCodeType: "__ProductCodeType__"
+        }
+      ],
+      Architecture: "__Architecture__",
+      ImageType: "__ImageType__",
+      KernelId: "__KernelId__",
+      RamdiskId: "__RamdiskId__",
+      Platform: "__Platform__"
+    },
+    {
+      PlatformDetails: "__PlatformDetails__",
+      UsageOperation: "__UsageOperation__",
+      BlockDeviceMappings: [
+        {
+          Ebs: {
+            DeleteOnTermination: (boolean) false,
+            Iops: (number) 0,
+            SnapshotId: "__SnapshotId__",
+            VolumeSize: (number) 0,
+            VolumeType: "__VolumeType__",
+            KmsKeyId: "__KmsKeyId__",
+            Throughput: (number) 0,
+            OutpostArn: "__OutpostArn__",
+            AvailabilityZone: "__AvailabilityZone__",
+            MultiAvailabilityZoneConfiguration: {
+              ConfigurationType: "__ConfigurationType__",
+              StandbyAvailabilityZones: [
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                }
+              ]
+            },
+            Encrypted: (boolean) false,
+            VolumeInitializationRate: (number) 0,
+            AvailabilityZoneId: "__AvailabilityZoneId__",
+            EbsCardIndex: (number) 0
+          },
+          NoDevice: "__NoDevice__",
+          DeviceName: "__DeviceName__",
+          VirtualName: "__VirtualName__"
+        },
+        {
+          Ebs: {
+            DeleteOnTermination: (boolean) false,
+            Iops: (number) 0,
+            SnapshotId: "__SnapshotId__",
+            VolumeSize: (number) 0,
+            VolumeType: "__VolumeType__",
+            KmsKeyId: "__KmsKeyId__",
+            Throughput: (number) 0,
+            OutpostArn: "__OutpostArn__",
+            AvailabilityZone: "__AvailabilityZone__",
+            MultiAvailabilityZoneConfiguration: {
+              ConfigurationType: "__ConfigurationType__",
+              StandbyAvailabilityZones: [
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                }
+              ]
+            },
+            Encrypted: (boolean) false,
+            VolumeInitializationRate: (number) 0,
+            AvailabilityZoneId: "__AvailabilityZoneId__",
+            EbsCardIndex: (number) 0
+          },
+          NoDevice: "__NoDevice__",
+          DeviceName: "__DeviceName__",
+          VirtualName: "__VirtualName__"
+        },
+        {
+          Ebs: {
+            DeleteOnTermination: (boolean) false,
+            Iops: (number) 0,
+            SnapshotId: "__SnapshotId__",
+            VolumeSize: (number) 0,
+            VolumeType: "__VolumeType__",
+            KmsKeyId: "__KmsKeyId__",
+            Throughput: (number) 0,
+            OutpostArn: "__OutpostArn__",
+            AvailabilityZone: "__AvailabilityZone__",
+            MultiAvailabilityZoneConfiguration: {
+              ConfigurationType: "__ConfigurationType__",
+              StandbyAvailabilityZones: [
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                },
+                {
+                  AvailabilityZone: "__AvailabilityZone__",
+                  AvailabilityZoneId: "__AvailabilityZoneId__"
+                }
+              ]
+            },
             Encrypted: (boolean) false,
             VolumeInitializationRate: (number) 0,
             AvailabilityZoneId: "__AvailabilityZoneId__",

@@ -4405,6 +4405,13 @@ ExportVerifiedAccessInstanceClientConfiguration
 </details>
 <details>
 <summary>
+FailoverVolumes
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/ec2/command/FailoverVolumesCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-ec2/Interface/FailoverVolumesCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-ec2/Interface/FailoverVolumesCommandOutput/)
+</details>
+<details>
+<summary>
 GetActiveVpnTunnelStatus
 </summary>
 

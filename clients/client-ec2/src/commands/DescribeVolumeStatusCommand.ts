@@ -2,8 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { DescribeVolumeStatusRequest } from "../models/models_5";
-import type { DescribeVolumeStatusResult } from "../models/models_6";
+import type { DescribeVolumeStatusRequest, DescribeVolumeStatusResult } from "../models/models_6";
 import { DescribeVolumeStatus$ } from "../schemas/schemas_0";
 
 /**
@@ -141,6 +140,12 @@ export interface DescribeVolumeStatusCommandOutput extends DescribeVolumeStatusR
  * //         Principal: "STRING_VALUE",
  * //         HiddenByDefault: true || false,
  * //       },
+ * //       MultiAvailabilityZoneStatusDetails: { // MultiAvailabilityZoneStatusDetails
+ * //         ReplicationDataState: "in-sync" || "out-of-sync" || "catching-up" || "insufficient-data",
+ * //         FailoverReadiness: "ready" || "not-ready" || "insufficient-data",
+ * //         CatchupProgress: Number("int"),
+ * //         CatchupTotalBytes: Number("long"),
+ * //       },
  * //     },
  * //   ],
  * // };
@@ -156,6 +161,92 @@ export interface DescribeVolumeStatusCommandOutput extends DescribeVolumeStatusR
  * @throws {@link EC2ServiceException}
  * <p>Base exception class for all service exceptions from EC2 service.</p>
  *
+ *
+ * @example To describe the status of a Multi-AZ volume
+ * ```javascript
+ * // This example describes the status of the Multi-AZ volume ``vol-1234567890abcdef0``. The Multi-AZ status details show that the data on the standby replica is in sync with the active replica and that the volume is ready to fail over.
+ * const input = {
+ *   VolumeIds: [
+ *     "vol-1234567890abcdef0"
+ *   ]
+ * };
+ * const command = new DescribeVolumeStatusCommand(input);
+ * const response = await client.send(command);
+ * /* response is
+ * {
+ *   VolumeStatuses: [
+ *     {
+ *       Actions:       [],
+ *       AvailabilityZone: "us-east-1a",
+ *       AvailabilityZoneId: "use1-az1",
+ *       Events:       [],
+ *       MultiAvailabilityZoneStatusDetails: {
+ *         FailoverReadiness: "ready",
+ *         ReplicationDataState: "in-sync"
+ *       },
+ *       VolumeId: "vol-1234567890abcdef0",
+ *       VolumeStatus: {
+ *         Details: [
+ *           {
+ *             Name: "io-enabled",
+ *             Status: "passed"
+ *           },
+ *           {
+ *             Name: "io-performance",
+ *             Status: "not-applicable"
+ *           }
+ *         ],
+ *         Status: "ok"
+ *       }
+ *     }
+ *   ]
+ * }
+ * *\/
+ * ```
+ *
+ * @example To describe the status of a Multi-AZ volume that is catching up
+ * ```javascript
+ * // This example describes the status of the Multi-AZ volume ``vol-1234567890abcdef0`` while data written to the active replica during an out-of-sync period is being replicated to the standby replica. The volume is not ready to fail over until the catch-up completes.
+ * const input = {
+ *   VolumeIds: [
+ *     "vol-1234567890abcdef0"
+ *   ]
+ * };
+ * const command = new DescribeVolumeStatusCommand(input);
+ * const response = await client.send(command);
+ * /* response is
+ * {
+ *   VolumeStatuses: [
+ *     {
+ *       Actions:       [],
+ *       AvailabilityZone: "us-east-1a",
+ *       AvailabilityZoneId: "use1-az1",
+ *       Events:       [],
+ *       MultiAvailabilityZoneStatusDetails: {
+ *         CatchupProgress: 40,
+ *         CatchupTotalBytes: 10737418240,
+ *         FailoverReadiness: "not-ready",
+ *         ReplicationDataState: "catching-up"
+ *       },
+ *       VolumeId: "vol-1234567890abcdef0",
+ *       VolumeStatus: {
+ *         Details: [
+ *           {
+ *             Name: "io-enabled",
+ *             Status: "passed"
+ *           },
+ *           {
+ *             Name: "io-performance",
+ *             Status: "not-applicable"
+ *           }
+ *         ],
+ *         Status: "ok"
+ *       }
+ *     }
+ *   ]
+ * }
+ * *\/
+ * ```
  *
  * @example To describe the status of a single volume
  * ```javascript

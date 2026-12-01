@@ -56,6 +56,7 @@ import type {
   ListingState,
   ListingStatus,
   ManagedBy,
+  MultiAzConfigurationType,
   MultipathResilienceMode,
   MultipathResilienceStatus,
   NatGatewayAddressStatus,
@@ -81,6 +82,8 @@ import type {
   TransitGatewayMulitcastDomainAssociationState,
   TransitGatewayPeeringAttachmentMultipathResilienceMode,
   TransitGatewayPeeringAttachmentMultipathResilienceStatus,
+  TrimOnAttach,
+  TrimState,
   TrustProviderType,
   UserTrustProviderType,
   VolumeAttachmentState,
@@ -6937,6 +6940,41 @@ export interface VolumeAttachment {
   EbsCardIndex?: number | undefined;
 
   /**
+   * <p>The name of the Availability Zone of the attachment. For a Multi-Availability Zone volume, compare
+   *       this value with the volume's <code>AvailabilityZone</code> (the active Availability Zone) and the
+   *       standby Availability Zone in its <code>MultiAvailabilityZoneConfiguration</code> to determine whether
+   *       the instance is in the active or the standby Availability Zone.</p>
+   * @public
+   */
+  AvailabilityZone?: string | undefined;
+
+  /**
+   * <p>The ID of the Availability Zone of the attachment. For a Multi-Availability Zone volume, compare
+   *       this value with the volume's <code>AvailabilityZoneId</code> (the active Availability Zone) and the
+   *       standby Availability Zone ID in its <code>MultiAvailabilityZoneConfiguration</code> to determine
+   *       whether the instance is in the active or the standby Availability Zone.</p>
+   * @public
+   */
+  AvailabilityZoneId?: string | undefined;
+
+  /**
+   * <p>A read-only value that indicates whether the volume is reporting TRIM support to the operating system for this attachment. Amazon EBS sets this value from the volume's <code>TrimOnAttach</code> setting when the volume attaches, and the value doesn't change for the life of the attachment. You can't set <code>TrimState</code> directly. To change it, modify <code>TrimOnAttach</code>, then detach and reattach the volume. For volumes with Multi-Attach enabled, each attachment has its own <code>TrimState</code>. This value isn't returned for unattached volumes.</p>
+   *          <p>Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>enabled</code>: The volume reports TRIM support to the operating system.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>disabled</code>: The volume does not report TRIM support to the operating system.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  TrimState?: TrimState | undefined;
+
+  /**
    * <p>The ID of the volume.</p>
    * @public
    */
@@ -8934,8 +8972,8 @@ export interface CopyVolumesRequest {
 
   /**
    * <p>The number of I/O operations per second (IOPS) to provision for the volume copy.
-   *       Required for <code>io1</code> and <code>io2</code> volumes. Optional for <code>gp3</code>
-   *       volumes. Omit for all other volume types. Full provisioned IOPS performance can be
+   *       Required for <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes. Optional for
+   *       <code>gp3</code> and <code>gp3a</code> volumes. Omit for all other volume types. Full provisioned IOPS performance can be
    *       achieved only once the volume copy is fully initialized. </p>
    *          <p>Valid ranges:</p>
    *          <ul>
@@ -8943,10 +8981,17 @@ export interface CopyVolumesRequest {
    *                <p>gp3: <code>3,000 </code>(<i>default</i>)<code> - 80,000</code> IOPS</p>
    *             </li>
    *             <li>
+   *                <p>gp3a: <code>1,000 - 80,000</code> IOPS. Default: <code>3,000</code>
+   *                </p>
+   *             </li>
+   *             <li>
    *                <p>io1: <code>100 - 64,000</code> IOPS</p>
    *             </li>
    *             <li>
    *                <p>io2: <code>100 - 256,000</code> IOPS</p>
+   *             </li>
+   *             <li>
+   *                <p>io2a: <code>100 - 256,000</code> IOPS</p>
    *             </li>
    *          </ul>
    *          <note>
@@ -8972,10 +9017,16 @@ export interface CopyVolumesRequest {
    *                <p>gp3: <code>65,536</code> GiB</p>
    *             </li>
    *             <li>
+   *                <p>gp3a: <code>65,536</code> GiB</p>
+   *             </li>
+   *             <li>
    *                <p>io1: <code>16,384</code> GiB</p>
    *             </li>
    *             <li>
    *                <p>io2: <code>65,536</code> GiB</p>
+   *             </li>
+   *             <li>
+   *                <p>io2a: <code>65,536</code> GiB</p>
    *             </li>
    *             <li>
    *                <p>st1 and sc1: <code>16,384</code> GiB</p>
@@ -9012,7 +9063,7 @@ export interface CopyVolumesRequest {
   /**
    * <p>Indicates whether to enable Amazon EBS Multi-Attach for the volume copy. If you enable
    *       Multi-Attach, you can attach the volume to up to 16 Nitro instances in the same
-   *       Availability Zone simultaneously. Supported with <code>io1</code> and <code>io2</code> volumes only. For more
+   *       Availability Zone simultaneously. Supported with <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes only. For more
    *       information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html">
    *         Amazon EBS Multi-Attach</a>.</p>
    * @public
@@ -9021,7 +9072,7 @@ export interface CopyVolumesRequest {
 
   /**
    * <p>The throughput to provision for the volume copy, in MiB/s. Supported for <code>gp3</code>
-   *       volumes only. Omit for all other volume types. Full provisioned throughput performance can be
+   *       and <code>gp3a</code> volumes only. Omit for all other volume types. Full provisioned throughput performance can be
    *       achieved only once the volume copy is fully initialized.</p>
    *          <p>Valid Range: <code>125 - 2000</code> MiB/s</p>
    *          <p></p>
@@ -9057,6 +9108,44 @@ export interface CopyVolumesRequest {
    * @public
    */
   KmsKeyId?: string | undefined;
+}
+
+/**
+ * <p>A standby Availability Zone of a Multi-Availability Zone volume.</p>
+ * @public
+ */
+export interface StandbyVolumeAvailabilityZone {
+  /**
+   * <p>The name of the standby Availability Zone.</p>
+   * @public
+   */
+  AvailabilityZone?: string | undefined;
+
+  /**
+   * <p>The ID of the standby Availability Zone.</p>
+   * @public
+   */
+  AvailabilityZoneId?: string | undefined;
+}
+
+/**
+ * <p>The Multi-Availability Zone configuration of a volume.</p>
+ * @public
+ */
+export interface MultiAvailabilityZoneVolumeConfiguration {
+  /**
+   * <p>The type of Multi-Availability Zone configuration for the volume.</p>
+   *          <p>Valid values: <code>multi-az-1</code>. For this configuration, the volume is synchronously
+   *       replicated to a standby replica in a second Availability Zone.</p>
+   * @public
+   */
+  ConfigurationType?: MultiAzConfigurationType | undefined;
+
+  /**
+   * <p>The standby Availability Zone of the Multi-Availability Zone volume.</p>
+   * @public
+   */
+  StandbyAvailabilityZones?: StandbyVolumeAvailabilityZone[] | undefined;
 }
 
 /**
@@ -9111,7 +9200,7 @@ export interface Volume {
   SourceVolumeId?: string | undefined;
 
   /**
-   * <p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>io1</code>, and <code>io2</code> volumes, this represents
+   * <p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes, this represents
    *       the number of IOPS that are provisioned for the volume. For <code>gp2</code> volumes, this represents the baseline
    *       performance of the volume and the rate at which the volume accumulates I/O credits for bursting.</p>
    * @public
@@ -9184,6 +9273,30 @@ export interface Volume {
    * @public
    */
   OwnerId?: string | undefined;
+
+  /**
+   * <p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone
+   *       volumes.</p>
+   * @public
+   */
+  MultiAvailabilityZoneConfiguration?: MultiAvailabilityZoneVolumeConfiguration | undefined;
+
+  /**
+   * <p>Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use <code>TrimState</code> in the attachments of the volume. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html">Amazon EBS TRIM</a> in the <i>Amazon EBS User Guide</i>.</p>
+   *          <p>Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>enabled</code>: The volume reports TRIM support to the operating system.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>disabled</code>: The volume does not report TRIM support to the operating system.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  TrimOnAttach?: TrimOnAttach | undefined;
 
   /**
    * <p>The ID of the volume.</p>
@@ -10594,57 +10707,4 @@ export interface CreateCapacityReservationBySplittingRequest {
    * @public
    */
   TagSpecifications?: TagSpecification[] | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateCapacityReservationBySplittingResult {
-  /**
-   * <p> Information about the source Capacity Reservation. </p>
-   * @public
-   */
-  SourceCapacityReservation?: CapacityReservation | undefined;
-
-  /**
-   * <p> Information about the destination Capacity Reservation. </p>
-   * @public
-   */
-  DestinationCapacityReservation?: CapacityReservation | undefined;
-
-  /**
-   * <p> The number of instances in the new Capacity Reservation. The number of instances in
-   * 			the source Capacity Reservation was reduced by this amount. </p>
-   * @public
-   */
-  InstanceCount?: number | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateCapacityReservationCancellationQuoteRequest {
-  /**
-   * <p>The ID of the Capacity Reservation.</p>
-   * @public
-   */
-  CapacityReservationId: string | undefined;
-
-  /**
-   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensure Idempotency</a>.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-
-  /**
-   * <p>The tags to apply to the cancellation quote.</p>
-   * @public
-   */
-  TagSpecifications?: TagSpecification[] | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
 }

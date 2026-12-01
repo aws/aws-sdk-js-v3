@@ -1246,6 +1246,19 @@ export type VolumeAttachmentState = (typeof VolumeAttachmentState)[keyof typeof 
  * @public
  * @enum
  */
+export const TrimState = {
+  disabled: "disabled",
+  enabled: "enabled",
+} as const;
+/**
+ * @public
+ */
+export type TrimState = (typeof TrimState)[keyof typeof TrimState];
+
+/**
+ * @public
+ * @enum
+ */
 export const AttachmentStatus = {
   attached: "attached",
   attaching: "attaching",
@@ -1438,8 +1451,10 @@ export type CancelSpotInstanceRequestState =
 export const VolumeType = {
   gp2: "gp2",
   gp3: "gp3",
+  gp3a: "gp3a",
   io1: "io1",
   io2: "io2",
+  io2a: "io2a",
   sc1: "sc1",
   st1: "st1",
   standard: "standard",
@@ -1448,6 +1463,18 @@ export const VolumeType = {
  * @public
  */
 export type VolumeType = (typeof VolumeType)[keyof typeof VolumeType];
+
+/**
+ * @public
+ * @enum
+ */
+export const MultiAzConfigurationType = {
+  MULTI_AZ_1: "multi-az-1",
+} as const;
+/**
+ * @public
+ */
+export type MultiAzConfigurationType = (typeof MultiAzConfigurationType)[keyof typeof MultiAzConfigurationType];
 
 /**
  * @public
@@ -1479,6 +1506,19 @@ export const VolumeState = {
  * @public
  */
 export type VolumeState = (typeof VolumeState)[keyof typeof VolumeState];
+
+/**
+ * @public
+ * @enum
+ */
+export const TrimOnAttach = {
+  disabled: "disabled",
+  enabled: "enabled",
+} as const;
+/**
+ * @public
+ */
+export type TrimOnAttach = (typeof TrimOnAttach)[keyof typeof TrimOnAttach];
 
 /**
  * @public
@@ -8373,6 +8413,35 @@ export const InitializationType = {
  * @public
  */
 export type InitializationType = (typeof InitializationType)[keyof typeof InitializationType];
+
+/**
+ * @public
+ * @enum
+ */
+export const FailoverReadiness = {
+  insufficient_data: "insufficient-data",
+  not_ready: "not-ready",
+  ready: "ready",
+} as const;
+/**
+ * @public
+ */
+export type FailoverReadiness = (typeof FailoverReadiness)[keyof typeof FailoverReadiness];
+
+/**
+ * @public
+ * @enum
+ */
+export const ReplicationDataState = {
+  catching_up: "catching-up",
+  in_sync: "in-sync",
+  insufficient_data: "insufficient-data",
+  out_of_sync: "out-of-sync",
+} as const;
+/**
+ * @public
+ */
+export type ReplicationDataState = (typeof ReplicationDataState)[keyof typeof ReplicationDataState];
 
 /**
  * @public

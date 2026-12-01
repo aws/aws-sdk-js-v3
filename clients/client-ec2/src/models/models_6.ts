@@ -12,10 +12,10 @@ import type {
   ClientVpnAuthorizationPolicyShadowMode,
   ClientVpnAuthorizationPolicyStatus,
   Comparison,
-  CurrencyCodeValues,
   DeviceTrustProviderType,
   DiskImageFormat,
   DnsNameState,
+  FailoverReadiness,
   FastLaunchResourceType,
   FastLaunchStateCode,
   FastSnapshotRestoreStateCode,
@@ -33,8 +33,8 @@ import type {
   MetricType,
   PartitionLoadFrequency,
   PayerResponsibility,
-  PaymentOption,
   PeriodType,
+  ReplicationDataState,
   ReservationEndDateType,
   ReservationState,
   ReservationType,
@@ -113,7 +113,191 @@ import type {
   FastLaunchSnapshotConfigurationResponse,
   RegisteredInstance,
 } from "./models_4";
-import type { VolumeStatusAction, VolumeStatusAttachmentStatus } from "./models_5";
+import type { VolumeModification } from "./models_5";
+
+/**
+ * @public
+ */
+export interface DescribeVolumesModificationsResult {
+  /**
+   * <p>The token to include in another request to get the next page of items.
+   *   This value is <code>null</code> when there are no more items to return.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>Information about the volume modifications.</p>
+   * @public
+   */
+  VolumesModifications?: VolumeModification[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeVolumeStatusRequest {
+  /**
+   * <p>The maximum number of items to return for this request.
+   * 	To get the next page of items, make another request with the token returned in the output.
+   * 	For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token returned from a previous paginated request.
+   *   Pagination continues from the end of the items returned by the previous request.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The IDs of the volumes.</p>
+   *          <p>Default: Describes all your volumes.</p>
+   * @public
+   */
+  VolumeIds?: string[] | undefined;
+
+  /**
+   * <p>Indicates whether to include managed resources in the output. If this parameter is set to <code>true</code>, the output includes resources that are managed by Amazon Web Services services, even if managed resource visibility is set to hidden.</p>
+   * @public
+   */
+  IncludeManagedResources?: boolean | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The filters.</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>action.code</code> - The action code for the event (for example,
+   *             <code>enable-volume-io</code>).</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>action.description</code> - A description of the action.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>action.event-id</code> - The event ID associated with the action.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>attachment-status.instance-id</code> - The ID of the instance that the
+   *           volume is attached to.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>attachment-status.io-performance</code> - The I/O performance status of the
+   *           volume's attachment to the instance.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>availability-zone</code> - The Availability Zone of the instance.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>event.description</code> - A description of the event.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>event.event-id</code> - The event ID.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>event.event-type</code> - The event type (for <code>io-enabled</code>:
+   *             <code>passed</code> | <code>failed</code>; for <code>io-performance</code>:
+   *             <code>io-performance:degraded</code> | <code>io-performance:severely-degraded</code> |
+   *             <code>io-performance:stalled</code>).</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>event.not-after</code> - The latest end time for the event.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>event.not-before</code> - The earliest start time for the event.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>volume-status.details-name</code> - The cause for
+   *             <code>volume-status.status</code> (<code>io-enabled</code> |
+   *           <code>io-performance</code>).</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>volume-status.details-status</code> - The status of
+   *             <code>volume-status.details-name</code> (for <code>io-enabled</code>:
+   *             <code>passed</code> | <code>failed</code>; for <code>io-performance</code>:
+   *             <code>normal</code> | <code>degraded</code> | <code>severely-degraded</code> |
+   *             <code>stalled</code>).</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>volume-status.status</code> - The status of the volume (<code>ok</code> |
+   *             <code>impaired</code> | <code>warning</code> | <code>insufficient-data</code>).</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+}
+
+/**
+ * <p>Describes a volume status operation code.</p>
+ * @public
+ */
+export interface VolumeStatusAction {
+  /**
+   * <p>The code identifying the operation, for example, <code>enable-volume-io</code>.</p>
+   * @public
+   */
+  Code?: string | undefined;
+
+  /**
+   * <p>A description of the operation.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The ID of the event associated with this operation.</p>
+   * @public
+   */
+  EventId?: string | undefined;
+
+  /**
+   * <p>The event type associated with this operation.</p>
+   * @public
+   */
+  EventType?: string | undefined;
+}
+
+/**
+ * <p>Information about the instances to which the volume is attached.</p>
+ * @public
+ */
+export interface VolumeStatusAttachmentStatus {
+  /**
+   * <p>The maximum IOPS supported by the attached instance.</p>
+   * @public
+   */
+  IoPerformance?: string | undefined;
+
+  /**
+   * <p>The ID of the attached instance.</p>
+   * @public
+   */
+  InstanceId?: string | undefined;
+}
 
 /**
  * <p>Describes a volume status event.</p>
@@ -198,6 +382,83 @@ export interface InitializationStatusDetails {
    * @public
    */
   EstimatedTimeToCompleteInSeconds?: number | undefined;
+}
+
+/**
+ * <p>The status information related to a Multi-Availability Zone volume.</p>
+ * @public
+ */
+export interface MultiAvailabilityZoneStatusDetails {
+  /**
+   * <p>The state of data replication between the active and standby replicas of the volume.</p>
+   *          <p>Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>in-sync</code>: The standby replica maintains the same data as the active
+   *           replica.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>catching-up</code>: Replication has resumed and is catching up on data that was written
+   *           to the active replica while the volume was out-of-sync.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>out-of-sync</code>: Replication has stopped and the volume was
+   *           out-of-sync.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>insufficient-data</code>: There is not enough data to determine the replication data state.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  ReplicationDataState?: ReplicationDataState | undefined;
+
+  /**
+   * <p>The readiness of the volume to fail over to its standby Availability Zone. Failover readiness
+   *       reflects both the health of the standby Availability Zone infrastructure and the data replication
+   *       state. This value is based on the most recent metric view and might not reflect the real-time state.
+   *       If you need to fail over, call <code>FailoverVolumes</code>, which performs a real-time readiness
+   *       check.</p>
+   *          <p>Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>ready</code>: The volume can fail over to its standby Availability Zone.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>not-ready</code>: The volume cannot fail over at this time.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>insufficient-data</code>: There is not enough data to determine failover readiness.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  FailoverReadiness?: FailoverReadiness | undefined;
+
+  /**
+   * <p>When <code>replicationDataState</code> is <code>catching-up</code>, the data that was written to
+   *       the active replica while the volume was out-of-sync is being replicated to the
+   *       standby replica. This value is the percentage of that data that has been replicated, from 0 to
+   *       100.</p>
+   * @public
+   */
+  CatchupProgress?: number | undefined;
+
+  /**
+   * <p>When <code>replicationDataState</code> is <code>catching-up</code>, the total number of bytes that
+   *       were written to the active replica while the volume was out-of-sync and must be
+   *       replicated to the standby replica. This value does not change during the catch-up. Use
+   *       <code>catchupProgress</code> to monitor how much has been replicated.</p>
+   * @public
+   */
+  CatchupTotalBytes?: number | undefined;
 }
 
 /**
@@ -325,6 +586,13 @@ export interface VolumeStatusItem {
    * @public
    */
   Operator?: OperatorResponse | undefined;
+
+  /**
+   * <p>The status information related to the Multi-Availability Zone volume. Returned only for
+   *       Multi-Availability Zone volumes.</p>
+   * @public
+   */
+  MultiAvailabilityZoneStatusDetails?: MultiAvailabilityZoneStatusDetails | undefined;
 }
 
 /**
@@ -5936,6 +6204,139 @@ export interface ExportVerifiedAccessInstanceClientConfigurationResult {
 /**
  * @public
  */
+export interface FailoverVolumesRequest {
+  /**
+   * <p>The ID of the Multi-AZ volume to fail over. The Multi-AZ volume's active replica must be in
+   *       the Availability Zone specified by <code>SourceActiveAvailabilityZone</code> or
+   *       <code>SourceActiveAvailabilityZoneId</code>.</p>
+   *          <p>Either <code>VolumeId</code> or <code>InstanceId</code> must be specified, but not
+   *       both.</p>
+   * @public
+   */
+  VolumeId?: string | undefined;
+
+  /**
+   * <p>The ID of the instance. The instance must be in the Availability Zone specified by
+   *       <code>SourceActiveAvailabilityZone</code> or <code>SourceActiveAvailabilityZoneId</code>.
+   *       EBS fails over all Multi-AZ volumes that are attached to the instance and have their active
+   *       replica in the specified Availability Zone.</p>
+   *          <p>Either <code>VolumeId</code> or <code>InstanceId</code> must be specified, but not
+   *       both.</p>
+   * @public
+   */
+  InstanceId?: string | undefined;
+
+  /**
+   * <p>The name of the Availability Zone that the volume's active replica is in, or that the
+   *       instance is in. For example, <code>us-east-1a</code>.</p>
+   *          <p>Either <code>SourceActiveAvailabilityZone</code> or
+   *       <code>SourceActiveAvailabilityZoneId</code> must be specified, but not both.</p>
+   * @public
+   */
+  SourceActiveAvailabilityZone?: string | undefined;
+
+  /**
+   * <p>The ID of the Availability Zone that the volume's active replica is in, or that the
+   *       instance is in. For example, <code>use1-az1</code>.</p>
+   *          <p>Either <code>SourceActiveAvailabilityZone</code> or
+   *       <code>SourceActiveAvailabilityZoneId</code> must be specified, but not both.</p>
+   * @public
+   */
+  SourceActiveAvailabilityZoneId?: string | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * <p>Describes an Availability Zone by both its name and ID.</p>
+ * @public
+ */
+export interface FailoverAvailabilityZone {
+  /**
+   * <p>The name of the Availability Zone.</p>
+   * @public
+   */
+  AvailabilityZone?: string | undefined;
+
+  /**
+   * <p>The ID of the Availability Zone.</p>
+   * @public
+   */
+  AvailabilityZoneId?: string | undefined;
+}
+
+/**
+ * <p>Describes a single volume that was failed over, including its active and standby
+ *       Availability Zones before and after the failover.</p>
+ * @public
+ */
+export interface VolumeFailoverInfo {
+  /**
+   * <p>The ID of the volume.</p>
+   * @public
+   */
+  VolumeId?: string | undefined;
+
+  /**
+   * <p>The name of the Availability Zone that was active before the failover.</p>
+   * @public
+   */
+  SourceActiveAvailabilityZone?: string | undefined;
+
+  /**
+   * <p>The ID of the Availability Zone that was active before the failover.</p>
+   * @public
+   */
+  SourceActiveAvailabilityZoneId?: string | undefined;
+
+  /**
+   * <p>The Availability Zone that was standby before the failover. Each entry includes the
+   *       Availability Zone name and ID.</p>
+   * @public
+   */
+  SourceStandbyAvailabilityZones?: FailoverAvailabilityZone[] | undefined;
+
+  /**
+   * <p>The name of the Availability Zone that will become active after the failover.</p>
+   * @public
+   */
+  TargetActiveAvailabilityZone?: string | undefined;
+
+  /**
+   * <p>The ID of the Availability Zone that will become active after the failover.</p>
+   * @public
+   */
+  TargetActiveAvailabilityZoneId?: string | undefined;
+
+  /**
+   * <p>The Availability Zone that will become standby after the failover. Each entry includes the
+   *       Availability Zone name and ID.</p>
+   * @public
+   */
+  TargetStandbyAvailabilityZones?: FailoverAvailabilityZone[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface FailoverVolumesResult {
+  /**
+   * <p>The failover details for each volume that was failed over, including its volume ID and the
+   *       Availability Zones that it failed over from and to.</p>
+   * @public
+   */
+  VolumeFailovers?: VolumeFailoverInfo[] | undefined;
+}
+
+/**
+ * @public
+ */
 export interface GetActiveVpnTunnelStatusRequest {
   /**
    * <p>The ID of the VPN connection for which to retrieve the active tunnel status.</p>
@@ -8342,268 +8743,4 @@ export interface GetGroupsForCapacityReservationResult {
    * @public
    */
   CapacityReservationGroups?: CapacityReservationGroup[] | undefined;
-}
-
-/**
- * @public
- */
-export interface GetHostReservationPurchasePreviewRequest {
-  /**
-   * <p>The IDs of the Dedicated Hosts with which the reservation is associated.</p>
-   * @public
-   */
-  HostIdSet: string[] | undefined;
-
-  /**
-   * <p>The offering ID of the reservation.</p>
-   * @public
-   */
-  OfferingId: string | undefined;
-}
-
-/**
- * <p>Describes the result of the purchase.</p>
- * @public
- */
-export interface Purchase {
-  /**
-   * <p>The currency in which the <code>UpfrontPrice</code> and <code>HourlyPrice</code>
-   *             amounts are specified. At this time, the only supported currency is
-   *             <code>USD</code>.</p>
-   * @public
-   */
-  CurrencyCode?: CurrencyCodeValues | undefined;
-
-  /**
-   * <p>The duration of the reservation's term in seconds.</p>
-   * @public
-   */
-  Duration?: number | undefined;
-
-  /**
-   * <p>The IDs of the Dedicated Hosts associated with the reservation.</p>
-   * @public
-   */
-  HostIdSet?: string[] | undefined;
-
-  /**
-   * <p>The ID of the reservation.</p>
-   * @public
-   */
-  HostReservationId?: string | undefined;
-
-  /**
-   * <p>The hourly price of the reservation per hour.</p>
-   * @public
-   */
-  HourlyPrice?: string | undefined;
-
-  /**
-   * <p>The instance family on the Dedicated Host that the reservation can be associated
-   *             with.</p>
-   * @public
-   */
-  InstanceFamily?: string | undefined;
-
-  /**
-   * <p>The payment option for the reservation.</p>
-   * @public
-   */
-  PaymentOption?: PaymentOption | undefined;
-
-  /**
-   * <p>The upfront price of the reservation.</p>
-   * @public
-   */
-  UpfrontPrice?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface GetHostReservationPurchasePreviewResult {
-  /**
-   * <p>The currency in which the <code>totalUpfrontPrice</code> and
-   *                 <code>totalHourlyPrice</code> amounts are specified. At this time, the only
-   *             supported currency is <code>USD</code>.</p>
-   * @public
-   */
-  CurrencyCode?: CurrencyCodeValues | undefined;
-
-  /**
-   * <p>The purchase information of the Dedicated Host reservation and the Dedicated Hosts
-   *             associated with it.</p>
-   * @public
-   */
-  Purchase?: Purchase[] | undefined;
-
-  /**
-   * <p>The potential total hourly price of the reservation per hour.</p>
-   * @public
-   */
-  TotalHourlyPrice?: string | undefined;
-
-  /**
-   * <p>The potential total upfront price. This is billed immediately.</p>
-   * @public
-   */
-  TotalUpfrontPrice?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface GetImageAncestryRequest {
-  /**
-   * <p>The ID of the AMI whose ancestry you want to trace.</p>
-   * @public
-   */
-  ImageId: string | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   * 			and provides an error response. If you have the required permissions, the error response is
-   * 			<code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * <p>Information about a single AMI in the ancestry chain and its source (parent) AMI.</p>
- * @public
- */
-export interface ImageAncestryEntry {
-  /**
-   * <p>The date and time when this AMI was created.</p>
-   * @public
-   */
-  CreationDate?: Date | undefined;
-
-  /**
-   * <p>The ID of this AMI.</p>
-   * @public
-   */
-  ImageId?: string | undefined;
-
-  /**
-   * <p>The owner alias (<code>amazon</code> | <code>aws-backup-vault</code> |
-   *       <code>aws-marketplace</code> ) of this AMI, if one is assigned. Otherwise, the value is
-   *       <code>null</code>.</p>
-   * @public
-   */
-  ImageOwnerAlias?: string | undefined;
-
-  /**
-   * <p>The ID of the parent AMI.</p>
-   * @public
-   */
-  SourceImageId?: string | undefined;
-
-  /**
-   * <p>The Amazon Web Services Region of the parent AMI.</p>
-   * @public
-   */
-  SourceImageRegion?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface GetImageAncestryResult {
-  /**
-   * <p>A list of entries in the AMI ancestry chain, from the specified AMI to the root
-   *       AMI.</p>
-   * @public
-   */
-  ImageAncestryEntries?: ImageAncestryEntry[] | undefined;
-}
-
-/**
- * @public
- */
-export interface GetImageBlockPublicAccessStateRequest {
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   * 			and provides an error response. If you have the required permissions, the error response is
-   * 			<code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface GetImageBlockPublicAccessStateResult {
-  /**
-   * <p>The current state of block public access for AMIs at the account level in the specified
-   *       Amazon Web Services Region.</p>
-   *          <p>Possible values:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>block-new-sharing</code> - Any attempt to publicly share your AMIs in the
-   *           specified Region is blocked.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>unblocked</code> - Your AMIs in the specified Region can be publicly
-   *           shared.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  ImageBlockPublicAccessState?: string | undefined;
-
-  /**
-   * <p>The entity that manages the state for block public access for AMIs. Possible values
-   *             include:</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>account</code> -  The state is managed by the account.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>declarative-policy</code> - The state is managed by a declarative policy and
-   *             can't be modified by the account.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  ManagedBy?: ManagedBy | undefined;
-}
-
-/**
- * @public
- */
-export interface GetImageFindingsRequest {
-  /**
-   * <p>The ID of the AMI.</p>
-   * @public
-   */
-  ImageId: string | undefined;
-
-  /**
-   * <p>The maximum number of items to return for this request.
-   *          To get the next page of items, make another request with the token returned in the output.
-   * 	        For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   * 			and provides an error response. If you have the required permissions, the error response is
-   * 			<code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
 }

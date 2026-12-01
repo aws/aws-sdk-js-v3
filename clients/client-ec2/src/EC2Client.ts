@@ -2204,6 +2204,7 @@ import type {
   ExportVerifiedAccessInstanceClientConfigurationCommandInput,
   ExportVerifiedAccessInstanceClientConfigurationCommandOutput,
 } from "./commands/ExportVerifiedAccessInstanceClientConfigurationCommand";
+import type { FailoverVolumesCommandInput, FailoverVolumesCommandOutput } from "./commands/FailoverVolumesCommand";
 import type {
   GetActiveVpnTunnelStatusCommandInput,
   GetActiveVpnTunnelStatusCommandOutput,
@@ -3776,6 +3777,7 @@ export type ServiceInputTypes =
   | ExportImageCommandInput
   | ExportTransitGatewayRoutesCommandInput
   | ExportVerifiedAccessInstanceClientConfigurationCommandInput
+  | FailoverVolumesCommandInput
   | GetActiveVpnTunnelStatusCommandInput
   | GetAllowedImagesSettingsCommandInput
   | GetAssociatedEnclaveCertificateIamRolesCommandInput
@@ -4642,6 +4644,7 @@ export type ServiceOutputTypes =
   | ExportImageCommandOutput
   | ExportTransitGatewayRoutesCommandOutput
   | ExportVerifiedAccessInstanceClientConfigurationCommandOutput
+  | FailoverVolumesCommandOutput
   | GetActiveVpnTunnelStatusCommandOutput
   | GetAllowedImagesSettingsCommandOutput
   | GetAssociatedEnclaveCertificateIamRolesCommandOutput
