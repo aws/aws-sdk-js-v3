@@ -1,5 +1,5 @@
 // smithy-typescript generated code
-import type { WebIdentityTokenSubjectModeType } from "./enums";
+import type { WebIdentityTokenSubjectModeType, WebIdentityTokenTypeType } from "./enums";
 
 /**
  * <p>The identifiers for the temporary security credentials that the operation
@@ -1195,6 +1195,83 @@ export interface GetCallerIdentityResponse {
 /**
  * @public
  */
+export interface GetCertificateRequest {
+  /**
+   * <p>A PEM-encoded PKCS #10 certificate signing request (CSR) that contains the public key for
+   *       the certificate. The CSR must be signed with the matching private key.</p>
+   *          <p>Amazon Web Services STS uses only the public key from the CSR. Amazon Web Services STS ignores the subject, subject
+   *       alternative names (SANs), and requested extensions in the CSR. The signing algorithm of the
+   *       certificate is set by the signer of the workload identity provider, not by the CSR.</p>
+   *          <p>The CSR can be up to 32,768 characters long. If the CSR is blank, can't be parsed, has a
+   *       signature that doesn't verify, or uses a key type or key size that the signer doesn't support,
+   *       the request fails with <code>MalformedCertificateSigningRequestException</code>.</p>
+   * @public
+   */
+  CertificateSigningRequest: string | undefined;
+
+  /**
+   * <p>The time, in seconds, that the certificate is valid. The value can range from 3,600 seconds
+   *       (1 hour) to 43,200 seconds (12 hours). If you don't specify a value, the certificate is valid
+   *       for 43,200 seconds (12 hours).</p>
+   *          <p>The expiration of the calling session doesn't limit this value. The certificate can remain
+   *       valid after the session that requested it expires. This differs from
+   *       <code>GetWebIdentityToken</code>, which rejects a token duration that ends after the calling
+   *       session expires.</p>
+   * @public
+   */
+  MaxDurationSeconds?: number | undefined;
+}
+
+/**
+ * <p>Contains the response to a successful <a>GetCertificate</a> request.</p>
+ * @public
+ */
+export interface GetCertificateResponse {
+  /**
+   * <p>The issued X.509 certificate (X509-SVID), PEM-encoded. The certificate has an empty
+   *          subject distinguished name (DN) and one URI subject alternative name (SAN) that contains the
+   *          SPIFFE ID of the workload. You can use the certificate for both client and server
+   *          authentication.</p>
+   * @public
+   */
+  Certificate?: string | undefined;
+
+  /**
+   * <p>The PEM-encoded certificate chain that links the certificate to the root certificate
+   *          authority (CA), in the same format that Amazon Web Services Private CA returns. The chain can include the
+   *          root CA certificate. Don't use the chain as a source of trust anchors. To get the trust
+   *          anchors for the provider, call <a>GetTrustBundles</a>.</p>
+   * @public
+   */
+  CertificateChain?: string | undefined;
+
+  /**
+   * <p>The date and time, in UTC, when the certificate becomes valid. To allow for differences
+   *          between clocks, Amazon Web Services STS sets this to five minutes before it issues the certificate.</p>
+   * @public
+   */
+  NotBefore?: Date | undefined;
+
+  /**
+   * <p>The date and time, in UTC, when the certificate expires. This is
+   *          <code>MaxDurationSeconds</code> after Amazon Web Services STS issued the certificate, or 12 hours if you
+   *          didn't specify <code>MaxDurationSeconds</code>.</p>
+   * @public
+   */
+  NotAfter?: Date | undefined;
+
+  /**
+   * <p>The SPIFFE ID of the workload, for example
+   *          <code>spiffe://example.org/payments/checkout</code>. This is the same value as the URI
+   *          subject alternative name (SAN) of the certificate, and comes from the calling session.</p>
+   * @public
+   */
+  Subject?: string | undefined;
+}
+
+/**
+ * @public
+ */
 export interface GetDelegatedAccessTokenRequest {
   /**
    * <p>The token to exchange for temporary Amazon Web Services credentials. This token must be valid and
@@ -1431,11 +1508,12 @@ export interface GetScopedCredentialsRequest {
    *       character list (\u0020 through \u00FF). It can also include the tab (\u0009), linefeed
    *       (\u000A), and carriage return (\u000D) characters.</p>
    *          <note>
-   *             <p>An internal conversion compresses the inline scope down policy into a packed binary
-   *         format that has a separate limit. If the packed policy exceeds this limit, the request fails
-   *         with <code>PackedPolicyTooLarge</code>.</p>
-   *             <p>If the document is not valid IAM policy JSON, the request fails with
-   *         <code>MalformedPolicyDocument</code>.</p>
+   *             <p>If the session token exceeds the maximum allowed size,
+   *         <code>GetScopedCredentials</code> returns a <code>PackedPolicyTooLarge</code> error. Reduce the
+   *         size of the scope down policy and try again.</p>
+   *             <p>If the document is not valid IAM policy JSON,
+   *         <code>GetScopedCredentials</code> returns a <code>MalformedPolicyDocument</code> error.
+   *         Correct the policy document and try again.</p>
    *          </note>
    * @public
    */
@@ -1637,11 +1715,92 @@ export interface GetSessionTokenResponse {
 /**
  * @public
  */
+export interface GetTrustBundlesRequest {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the workload identity provider. The ARN of a provider
+   *       that an account owns contains the account ID, and the ARN of a provider that an organization
+   *       owns contains the organization ID in place of the account ID. For example:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>arn:aws:iam::444455556666:workload-identity-provider/provider-id</code>
+   *                </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>arn:aws:iam::o-a1b2c3d4e5:workload-identity-provider/provider-id</code>
+   *                </p>
+   *             </li>
+   *          </ul>
+   *          <p>If the value isn't a valid workload identity provider ARN, the request fails with a
+   *       validation error.</p>
+   * @public
+   */
+  ProviderArn: string | undefined;
+}
+
+/**
+ * <p>A SPIFFE trust bundle and the trust domain that it belongs to.</p>
+ * @public
+ */
+export interface TrustBundleEntry {
+  /**
+   * <p>The SPIFFE trust domain that the trust bundle is for, for example
+   *          <code>example.org</code>. The SPIFFE IDs of workloads in this trust domain begin with
+   *          <code>spiffe://</code> followed by the trust domain.</p>
+   * @public
+   */
+  TrustDomain: string | undefined;
+
+  /**
+   * <p>The SPIFFE trust bundle for the trust domain, as a JSON document. The document is a JSON
+   *          Web Key (JWK) Set, as defined in <a href="https://tools.ietf.org/html/rfc7517">RFC 7517</a>, with the
+   *          following members:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>spiffe_refresh_hint</code> – How often, in seconds, to get the trust bundle
+   *                again.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>keys</code> – The public keys for the trust domain. A key with a
+   *                   <code>use</code> value of <code>x509-svid</code> verifies X509-SVIDs, and its
+   *                   <code>x5c</code> member contains the root certificate authority (CA) certificate. A
+   *                key with a <code>use</code> value of <code>jwt-svid</code> verifies JWT-SVIDs, and its
+   *                   <code>kid</code> member matches the <code>kid</code> header of the JWT-SVIDs that it
+   *                signs.</p>
+   *             </li>
+   *          </ul>
+   *          <p>For more information, see <a href="https://github.com/spiffe/spiffe/blob/main/standards/SPIFFE_Trust_Domain_and_Bundle.md">SPIFFE Trust Domain and Bundle</a>.</p>
+   * @public
+   */
+  Bundle: string | undefined;
+}
+
+/**
+ * <p>Contains the response to a successful <a>GetTrustBundles</a> request.</p>
+ * @public
+ */
+export interface GetTrustBundlesResponse {
+  /**
+   * <p>The trust bundles for the provider, one for each trust domain. Currently, this list
+   *          contains one trust bundle, for the trust domain of the provider.</p>
+   * @public
+   */
+  TrustBundles?: TrustBundleEntry[] | undefined;
+}
+
+/**
+ * @public
+ */
 export interface GetWebIdentityTokenRequest {
   /**
    * <p>The intended recipient of the web identity token. This value populates the
    *             <code>aud</code> claim in the JWT and should identify the service or application that
    *          will validate and use the token. The external service should verify this claim to ensure the token was intended for their use.</p>
+   *          <p>If you set <code>TokenType</code> to <code>JWT_SVID</code>, you must specify exactly one
+   *          audience.</p>
    * @public
    */
   Audience: string[] | undefined;
@@ -1651,13 +1810,19 @@ export interface GetWebIdentityTokenRequest {
    *          The value can range from 60 seconds (1 minute) to 3600 seconds (1 hour). If not specified,
    *          the default duration is 300 seconds (5 minutes). The token is designed to be short-lived and
    *          should be used for proof of identity, then exchanged for credentials or short-lived tokens in the external service.</p>
+   *          <p>The token can't remain valid after the calling session expires. If the requested duration ends after the
+   *          calling session expires, Amazon Web Services STS rejects the request with
+   *             <code>SessionDurationEscalationException</code>. This applies to both token types. A certificate from
+   *             <a>GetCertificate</a>, in contrast, can remain valid after the session that requested it
+   *          expires.</p>
    * @public
    */
   DurationSeconds?: number | undefined;
 
   /**
    * <p>The cryptographic algorithm to use for signing the JSON Web Token (JWT). Valid values are
-   *          RS256 (RSA with SHA-256) and ES384 (ECDSA using P-384 curve with SHA-384). </p>
+   *          RS256 (RSA with SHA-256) and ES384 (ECDSA using P-384 curve with SHA-384). You can use either algorithm
+   *          with both token types, <code>AWSIdentity</code> and <code>JWT_SVID</code>.</p>
    * @public
    */
   SigningAlgorithm: string | undefined;
@@ -1672,6 +1837,9 @@ export interface GetWebIdentityTokenRequest {
    *          backslashes (<code>\</code>).</p>
    *          <p>You can't repeat a scope value. Scope values are case sensitive. This means that
    *             <code>read</code> and <code>READ</code> are separate values.</p>
+   *          <p>
+   *             <code>Scope</code> and <code>TokenType</code> are mutually exclusive. If you specify both, Amazon Web Services STS
+   *          rejects the request with a validation error, whichever value of <code>TokenType</code> you specify.</p>
    *          <p>You can specify <code>Scope</code> only when <code>SubjectMode</code> is <code>OriginIdentity</code>
    *          and you request exactly one audience. To specify <code>Scope</code>, the calling principal must have
    *          permission for the <code>sts:SetWebIdentityTokenScope</code> action in addition to
@@ -1686,6 +1854,10 @@ export interface GetWebIdentityTokenRequest {
    * <p>Specifies which identity STS puts in the <code>sub</code> (subject) claim of the JSON Web Token
    *          (JWT). Valid values are <code>AWSIdentity</code> and <code>OriginIdentity</code>. If you don't specify a
    *          value, Amazon Web Services STS uses <code>AWSIdentity</code>.</p>
+   *          <p>
+   *             <code>SubjectMode</code> and <code>TokenType</code> are mutually exclusive. If you specify both,
+   *          Amazon Web Services STS rejects the request with a validation error, whichever value of <code>TokenType</code> you
+   *          specify.</p>
    *          <ul>
    *             <li>
    *                <p>
@@ -1718,9 +1890,45 @@ export interface GetWebIdentityTokenRequest {
   /**
    * <p>An optional list of tags to include in the JSON Web Token (JWT). These tags are added as custom
    *          claims to the JWT and can be used by the downstream service for authorization decisions. </p>
+   *          <p>You can't specify <code>Tags</code> if you set <code>TokenType</code> to <code>JWT_SVID</code>.</p>
    * @public
    */
   Tags?: Tag[] | undefined;
+
+  /**
+   * <p>The type of token to return. Valid values are <code>AWSIdentity</code> and
+   *             <code>JWT_SVID</code>. If you don't specify a value, Amazon Web Services STS uses
+   *             <code>AWSIdentity</code>. Each value returns the following type of token:</p>
+   *          <dl>
+   *             <dt>AWSIdentity</dt>
+   *             <dd>
+   *                <p>A JSON Web Token (JWT) that represents the calling Amazon Web Services
+   *                identity. You can verify it with the keys at the
+   *                issuer's JSON Web Key Set (JWKS) endpoint.</p>
+   *             </dd>
+   *             <dt>JWT_SVID</dt>
+   *             <dd>
+   *                <p>A JWT SPIFFE Verifiable Identity Document (JWT-SVID) for the
+   *                workload identity of the calling session. You can request a JWT-SVID only with temporary
+   *                credentials for a role session that has a workload identity, and the workload identity
+   *                provider must use the SPIFFE naming scheme. Amazon Web Services STS sets the
+   *                   <code>sub</code> claim to the SPIFFE ID of the workload and the <code>iss</code> claim
+   *                from the workload identity provider. You can't set either value in the request. You can
+   *                verify a JWT-SVID through OIDC discovery from its <code>iss</code> claim, or with the trust
+   *                bundle that <code>GetTrustBundles</code> returns.</p>
+   *                <p>With <code>JWT_SVID</code>, you must specify exactly one audience, and you can't specify
+   *                   <code>Tags</code>.</p>
+   *             </dd>
+   *          </dl>
+   *          <p>
+   *             <code>TokenType</code> is mutually exclusive with <code>SubjectMode</code> and <code>Scope</code>. If
+   *          you specify <code>TokenType</code>, with either value, and also specify <code>SubjectMode</code> or
+   *             <code>Scope</code>, Amazon Web Services STS rejects the request with a validation error.</p>
+   *          <p>You can use the <code>sts:TokenType</code> condition key in a policy to control which token
+   *          types a principal can request.</p>
+   * @public
+   */
+  TokenType?: WebIdentityTokenTypeType | undefined;
 }
 
 /**
@@ -1736,6 +1944,11 @@ export interface GetWebIdentityTokenResponse {
    *          the principal that requested the token, whichever subject mode you use. You can also add your own custom claims to the token by passing tags
    *          as request parameters to the <code>GetWebIdentityToken</code> API. The token is signed using the specified signing
    *          algorithm and can be verified using the verification keys available at the issuer's JWKS endpoint.</p>
+   *          <p>If you set <code>TokenType</code> to <code>JWT_SVID</code>, the token is a SPIFFE JWT-SVID instead. A
+   *          JWT-SVID contains only the <code>sub</code> (the SPIFFE ID of the workload), <code>aud</code>,
+   *             <code>iss</code>, <code>iat</code>, <code>exp</code>, and <code>jti</code> claims. You can verify it
+   *          through OIDC discovery from its <code>iss</code> claim, or with the trust bundle that
+   *             <code>GetTrustBundles</code> returns.</p>
    * @public
    */
   WebIdentityToken?: string | undefined;
@@ -1747,4 +1960,109 @@ export interface GetWebIdentityTokenResponse {
    * @public
    */
   Expiration?: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface IssueWorkloadIdentityContextRequest {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the workload identity template that Amazon Web Services STS uses to
+   *       build the identity of the workload from the attested values. The ARN of a template that an
+   *       organization owns contains the organization ID in place of the account ID.</p>
+   *          <p>If you don't specify a template, the request fails with a validation error.</p>
+   * @public
+   */
+  WorkloadIdentityTemplateArn?: string | undefined;
+
+  /**
+   * <p>The facts that the calling service attests about the workload, as a JSON object.
+   *       The keys and value types that the document can contain are set for each calling service. The
+   *       document must be a single JSON object of up to 2,048 characters, with at least one key. Each
+   *       value is a non-empty string of printable characters.</p>
+   *          <p>Amazon Web Services STS records the attestation document in the CloudTrail event for the request, so don't
+   *       put secrets in it. If the document isn't valid, the request fails with
+   *       <code>InvalidAttestationDocumentException</code>.</p>
+   * @public
+   */
+  AttestationDocument: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the role that the calling service assumes with the
+   *       context. The role must be in the account that owns the template. For a template that an
+   *       organization owns, the role must be in the source account. If the role doesn't exist or is in
+   *       another account, the request fails with <code>AccessDenied</code>.</p>
+   *          <p>If you don't specify a role, the response contains only the <code>Subject</code> and the
+   *       <code>ProviderArn</code>, with no context assertion to pass to <code>AssumeRole</code>.</p>
+   * @public
+   */
+  TargetRoleArn?: string | undefined;
+
+  /**
+   * <p>The time, in seconds, during which the calling service can pass the context to
+   *       <code>AssumeRole</code>. The value can range from 60 seconds (1 minute) to 300 seconds (5
+   *       minutes). If you don't specify a value, the value is 60 seconds.</p>
+   * @public
+   */
+  DurationSeconds?: number | undefined;
+
+  /**
+   * <p>The longest time, in seconds, that a role session from this context can last, counted from
+   *       when Amazon Web Services STS issues the context. The value can range from 900 seconds (15 minutes) to 43,200
+   *       seconds (12 hours). The role session that <code>AssumeRole</code> returns ends at the earlier
+   *       of this time and the session duration that the <code>AssumeRole</code> request sets.</p>
+   *          <p>If you don't specify a value, the context doesn't limit the session duration.</p>
+   * @public
+   */
+  SessionDurationSeconds?: number | undefined;
+}
+
+/**
+ * <p>Contains the response to a successful <a>IssueWorkloadIdentityContext</a>
+ *          request.</p>
+ * @public
+ */
+export interface IssueWorkloadIdentityContextResponse {
+  /**
+   * <p>The context to pass to <a>AssumeRole</a> in <code>ProvidedContexts</code>.
+   *             <code>ProviderArn</code> is the ARN of the workload identity provider that issued the
+   *          context. <code>ContextAssertion</code> is the signed and encrypted context. It is present only
+   *          if the request specified <code>TargetRoleArn</code>.</p>
+   *          <p>Pass the context as the only entry in <code>ProvidedContexts</code>. Treat the context
+   *          assertion like a credential until it expires.</p>
+   * @public
+   */
+  ProvidedContext: ProvidedContext | undefined;
+
+  /**
+   * <p>The identifier of the workload, up to 256 characters. For a workload identity provider
+   *          that uses the SPIFFE naming scheme, this is the SPIFFE ID of the workload, for example
+   *             <code>spiffe://example.org/payments/checkout</code>. A role session from this context
+   *          carries this value as the identity of the workload.</p>
+   * @public
+   */
+  Subject: string | undefined;
+
+  /**
+   * <p>The Amazon Web Services service principal that can pass the context to <code>AssumeRole</code>. This is
+   *          the service principal of the caller. Present only if the request specified
+   *             <code>TargetRoleArn</code>.</p>
+   * @public
+   */
+  Audience?: string | undefined;
+
+  /**
+   * <p>The date and time, in UTC, after which <code>AssumeRole</code> no longer accepts the
+   *          context. Present only if the request specified <code>TargetRoleArn</code>.</p>
+   * @public
+   */
+  Expiration?: Date | undefined;
+
+  /**
+   * <p>The latest date and time, in UTC, at which a role session from this context can end.
+   *          Present only if the request specified both <code>TargetRoleArn</code> and
+   *             <code>SessionDurationSeconds</code>.</p>
+   * @public
+   */
+  SessionExpiration?: Date | undefined;
 }

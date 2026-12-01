@@ -38,6 +38,11 @@ import {
   GetCallerIdentityCommand,
 } from "./commands/GetCallerIdentityCommand";
 import {
+  type GetCertificateCommandInput,
+  type GetCertificateCommandOutput,
+  GetCertificateCommand,
+} from "./commands/GetCertificateCommand";
+import {
   type GetDelegatedAccessTokenCommandInput,
   type GetDelegatedAccessTokenCommandOutput,
   GetDelegatedAccessTokenCommand,
@@ -58,10 +63,20 @@ import {
   GetSessionTokenCommand,
 } from "./commands/GetSessionTokenCommand";
 import {
+  type GetTrustBundlesCommandInput,
+  type GetTrustBundlesCommandOutput,
+  GetTrustBundlesCommand,
+} from "./commands/GetTrustBundlesCommand";
+import {
   type GetWebIdentityTokenCommandInput,
   type GetWebIdentityTokenCommandOutput,
   GetWebIdentityTokenCommand,
 } from "./commands/GetWebIdentityTokenCommand";
+import {
+  type IssueWorkloadIdentityContextCommandInput,
+  type IssueWorkloadIdentityContextCommandOutput,
+  IssueWorkloadIdentityContextCommand,
+} from "./commands/IssueWorkloadIdentityContextCommand";
 import { STSClient } from "./STSClient";
 
 const commands = {
@@ -72,11 +87,14 @@ const commands = {
   DecodeAuthorizationMessageCommand,
   GetAccessKeyInfoCommand,
   GetCallerIdentityCommand,
+  GetCertificateCommand,
   GetDelegatedAccessTokenCommand,
   GetFederationTokenCommand,
   GetScopedCredentialsCommand,
   GetSessionTokenCommand,
+  GetTrustBundlesCommand,
   GetWebIdentityTokenCommand,
+  IssueWorkloadIdentityContextCommand,
 };
 
 /**
@@ -208,6 +226,23 @@ export interface STS {
   ): void;
 
   /**
+   * @see {@link GetCertificateCommand}
+   */
+  getCertificate(
+    args: GetCertificateCommandInput,
+    options?: STSRequestOptions
+  ): Promise<GetCertificateCommandOutput>;
+  getCertificate(
+    args: GetCertificateCommandInput,
+    cb: (err: any, data?: GetCertificateCommandOutput) => void
+  ): void;
+  getCertificate(
+    args: GetCertificateCommandInput,
+    options: STSRequestOptions,
+    cb: (err: any, data?: GetCertificateCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link GetDelegatedAccessTokenCommand}
    */
   getDelegatedAccessToken(
@@ -278,6 +313,23 @@ export interface STS {
   ): void;
 
   /**
+   * @see {@link GetTrustBundlesCommand}
+   */
+  getTrustBundles(
+    args: GetTrustBundlesCommandInput,
+    options?: STSRequestOptions
+  ): Promise<GetTrustBundlesCommandOutput>;
+  getTrustBundles(
+    args: GetTrustBundlesCommandInput,
+    cb: (err: any, data?: GetTrustBundlesCommandOutput) => void
+  ): void;
+  getTrustBundles(
+    args: GetTrustBundlesCommandInput,
+    options: STSRequestOptions,
+    cb: (err: any, data?: GetTrustBundlesCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link GetWebIdentityTokenCommand}
    */
   getWebIdentityToken(
@@ -292,6 +344,23 @@ export interface STS {
     args: GetWebIdentityTokenCommandInput,
     options: STSRequestOptions,
     cb: (err: any, data?: GetWebIdentityTokenCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link IssueWorkloadIdentityContextCommand}
+   */
+  issueWorkloadIdentityContext(
+    args: IssueWorkloadIdentityContextCommandInput,
+    options?: STSRequestOptions
+  ): Promise<IssueWorkloadIdentityContextCommandOutput>;
+  issueWorkloadIdentityContext(
+    args: IssueWorkloadIdentityContextCommandInput,
+    cb: (err: any, data?: IssueWorkloadIdentityContextCommandOutput) => void
+  ): void;
+  issueWorkloadIdentityContext(
+    args: IssueWorkloadIdentityContextCommandInput,
+    options: STSRequestOptions,
+    cb: (err: any, data?: IssueWorkloadIdentityContextCommandOutput) => void
   ): void;
 }
 
