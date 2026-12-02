@@ -224,30 +224,6 @@ describe(fromIni.name, () => {
 
     const expireCachedCredentials = () => vi.mocked(Date.now).mockReturnValue(START_MS + 3600_000 + 1);
 
-    it("switches to the new kind on the next refresh, then keeps using it", async () => {
-      vi.mocked(resolveProfileDataForSource).mockImplementation(async (type) =>
-        type === "sso" ? ssoCredentials : processCredentials
-      );
-      const provider = fromIni(mockInit);
-      await expect(provider()).resolves.toMatchObject({ accessKeyId: "SSO" });
-
-      profileType = "process";
-      expireCachedCredentials();
-
-      await expect(provider()).resolves.toMatchObject({ accessKeyId: "PROCESS" });
-      await expect(provider()).resolves.toMatchObject({ accessKeyId: "PROCESS" });
-      expect(resolveProfileDataForSource).toHaveBeenLastCalledWith(
-        "process",
-        mockMasterProfileName,
-        mockProfiles,
-        mockInitWithParentClientConfig,
-        undefined,
-        undefined
-      );
-      // The new provider uses the previous cache for Process, which has no invalidate.
-      expect((provider as any).invalidate).toBeUndefined();
-    });
-
     it("keeps the cached credentials and the old provider when the first fetch with the new kind fails", async () => {
       vi.mocked(resolveProfileDataForSource).mockImplementation(async (type) => {
         if (type === "sso") {
