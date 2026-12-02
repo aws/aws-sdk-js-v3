@@ -215,14 +215,20 @@ export class CredentialRefreshLifecycle<Identity extends AwsCredentialIdentity> 
     (useConsole ? console : logger).warn?.(message);
   }
 
-  // Adds rejectedAccessKeyId while the cached credentials are ones a service rejected.
-  // A caller's rejectedAccessKeyId is passed on, since the source checks it against its own credentials.
+  // Options for the credential source. Adds rejectedAccessKeyId if a service rejected the cached credentials,
+  // and cachedCredentialsValid if they haven't expired. Values passed in by an outer provider, such as fromIni,
+  // are kept, because the outer provider holds the real cache.
   private toSourceOptions(options: CredentialRefreshCallOptions | undefined): CredentialSourceOptions | undefined {
+    let sourceOptions: CredentialSourceOptions | undefined = options;
     const cachedAccessKeyId = this.cached?.accessKeyId;
     if (cachedAccessKeyId !== undefined && this.rejectedAccessKeyIds.has(cachedAccessKeyId)) {
-      return { ...options, rejectedAccessKeyId: cachedAccessKeyId };
+      sourceOptions = { ...sourceOptions, rejectedAccessKeyId: cachedAccessKeyId };
     }
-    return options;
+    const expiresAtMs = this.cached?.expiration?.getTime?.();
+    if (this.cached !== undefined && (expiresAtMs === undefined || expiresAtMs > Date.now())) {
+      sourceOptions = { ...sourceOptions, cachedCredentialsValid: true };
+    }
+    return sourceOptions;
   }
 
   // Sets the backoff after a failed refresh and logs the warning with the error and the wait in seconds.

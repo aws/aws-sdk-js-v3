@@ -190,4 +190,26 @@ describe(fromSSO.name, () => {
     expect(receivedCreds).toStrictEqual(mockCreds);
     expect(resolveSSOCredentials).toHaveBeenCalledWith(mockOptions);
   });
+
+  it("tells resolveSSOCredentials whether its cached credentials are still valid", async () => {
+    const mockOptions = {
+      ...mockSsoProfile,
+      ssoClient: mockSsoClient,
+      profile: mockProfileName,
+      ssoSession: "sso-session-name",
+    };
+    vi.mocked(resolveSSOCredentials).mockResolvedValue({
+      ...mockCreds,
+      expiration: new Date(Date.now() + 3600_000),
+    });
+    const provider = fromSSO(mockOptions);
+    await provider();
+    expect(resolveSSOCredentials).toHaveBeenLastCalledWith(
+      expect.objectContaining({ cachedCredentialsValid: undefined })
+    );
+
+    await provider({ forceRefresh: true } as Parameters<typeof provider>[0]);
+
+    expect(resolveSSOCredentials).toHaveBeenLastCalledWith(expect.objectContaining({ cachedCredentialsValid: true }));
+  });
 });

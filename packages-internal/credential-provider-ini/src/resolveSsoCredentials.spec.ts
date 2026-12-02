@@ -57,6 +57,15 @@ describe(resolveSsoCredentials.name, () => {
     });
   });
 
+  it("tells the fromSSO provider whether fromIni's cached credentials are still valid", async () => {
+    const provider = vi.fn().mockResolvedValue({ accessKeyId: "AKID", secretAccessKey: "SECRET" });
+    vi.mocked(fromSSO).mockReturnValue(provider);
+
+    await resolveSsoCredentials("mockProfileName", {}, {}, undefined, true);
+
+    expect(provider).toHaveBeenCalledWith({ callerClientConfig: undefined, cachedCredentialsValid: true });
+  });
+
   it("passes through clientConfig and parentClientConfig to the fromSSO provider", async () => {
     const mockProfileName = "mockProfileName";
     const mockCreds: AwsCredentialIdentity = {

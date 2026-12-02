@@ -63,6 +63,7 @@ describe(fromIni.name, () => {
       mockProfiles,
       mockInitWithParentClientConfig,
       undefined,
+      undefined,
       undefined
     );
   });
@@ -82,6 +83,7 @@ describe(fromIni.name, () => {
       mockMasterProfileName,
       mockProfiles,
       mockInitWithParentClientConfig,
+      undefined,
       undefined,
       undefined
     );
@@ -153,9 +155,34 @@ describe(fromIni.name, () => {
         mockProfiles,
         mockInitWithParentClientConfig,
         undefined,
+        undefined,
         undefined
       );
       expect(typeof (provider as any).invalidate).toBe("function");
+    });
+
+    it("tells the profile's source whether its cached credentials are still valid", async () => {
+      vi.spyOn(Date, "now").mockReturnValue(START_MS);
+      vi.mocked(getProfileCredentialSource).mockReturnValue("sso");
+      vi.mocked(resolveProfileDataForSource).mockResolvedValue({
+        accessKeyId: "AKID-1",
+        secretAccessKey: "SECRET",
+        expiration,
+      });
+      const provider = fromIni(mockInit);
+      await provider();
+
+      await provider({ forceRefresh: true } as Parameters<typeof provider>[0]);
+
+      expect(resolveProfileDataForSource).toHaveBeenLastCalledWith(
+        "sso",
+        mockMasterProfileName,
+        mockProfiles,
+        mockInitWithParentClientConfig,
+        undefined,
+        undefined,
+        true
+      );
     });
 
     it("passes the rejected access key ID to the profile's source after an invalidation", async () => {
@@ -176,7 +203,8 @@ describe(fromIni.name, () => {
         mockProfiles,
         mockInitWithParentClientConfig,
         undefined,
-        "AKID-1"
+        "AKID-1",
+        undefined
       );
     });
 
@@ -200,6 +228,7 @@ describe(fromIni.name, () => {
         mockMasterProfileName,
         mockProfiles,
         mockInitWithParentClientConfig,
+        undefined,
         undefined,
         undefined
       );
@@ -256,6 +285,7 @@ describe(fromIni.name, () => {
         mockMasterProfileName,
         mockProfiles,
         mockInitWithParentClientConfig,
+        undefined,
         undefined,
         undefined
       );

@@ -1,4 +1,4 @@
-import { createProfileKeyedRefreshProvider } from "@aws-sdk/core/client";
+import { type CredentialSourceOptions, createProfileKeyedRefreshProvider } from "@aws-sdk/core/client";
 import type {
   AwsIdentityProperties,
   CredentialProviderOptions,
@@ -89,7 +89,7 @@ export const fromSSO = (
   createProfileKeyedRefreshProvider(
     // One lifecycle per profile, so clients with different profiles never share credentials.
     ({ callerClientConfig } = {}) => getProfileName({ profile: init.profile ?? callerClientConfig?.profile }),
-    async ({ callerClientConfig } = {}) => {
+    async ({ callerClientConfig, cachedCredentialsValid }: CredentialSourceOptions = {}) => {
       init.logger?.debug("@aws-sdk/credential-provider-sso - fromSSO");
       const { ssoStartUrl, ssoAccountId, ssoRegion, ssoRoleName, ssoSession } = init;
       const { ssoClient } = init;
@@ -151,6 +151,7 @@ export const fromSSO = (
           configFilepath: init.configFilepath,
           ignoreCache: init.ignoreCache,
           logger: init.logger,
+          cachedCredentialsValid,
         });
       } else if (!ssoStartUrl || !ssoAccountId || !ssoRegion || !ssoRoleName) {
         throw new CredentialsProviderError(
@@ -174,6 +175,7 @@ export const fromSSO = (
           configFilepath: init.configFilepath,
           ignoreCache: init.ignoreCache,
           logger: init.logger,
+          cachedCredentialsValid,
         });
       }
     },

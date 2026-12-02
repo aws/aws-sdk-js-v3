@@ -33,12 +33,19 @@ export type CredentialRefreshCallOptions = { forceRefresh?: boolean } & NonNulla
 >;
 
 /**
- * Options the credential refresh lifecycle passes to a credential source. `rejectedAccessKeyId` is set after a
- * service rejected the cached credentials, so a token-backed source such as Login gets new ones.
+ * Options the credential refresh lifecycle passes to a credential source.
+ *
+ * - `rejectedAccessKeyId` is set after a service rejected the cached credentials, so a token-backed source such
+ *   as Login gets new ones.
+ * - `cachedCredentialsValid` is true while the lifecycle holds cached credentials that haven't expired, so a
+ *   source such as SSO can treat an expired token as recoverable until they do.
  *
  * @internal
  */
-export type CredentialSourceOptions = CredentialRefreshCallOptions & { rejectedAccessKeyId?: string };
+export type CredentialSourceOptions = CredentialRefreshCallOptions & {
+  rejectedAccessKeyId?: string;
+  cachedCredentialsValid?: boolean;
+};
 
 /**
  * A credential provider that owns the credential refresh lifecycle.
