@@ -8,7 +8,7 @@ import { promises as fsPromises } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import { PassThrough } from "node:stream";
-import { afterEach, beforeEach, describe, expect, test as it } from "vitest";
+import { afterEach, beforeEach, describe, expect, test as it, vi } from "vitest";
 
 import { fromIni } from "./fromIni";
 
@@ -425,4 +425,140 @@ describe("fromIni login profile after a service rejects its credentials", () => 
     await expect(provider()).rejects.toThrow("Your session has expired. Please reauthenticate.");
     expect(signIn.requests).toBe(1);
   });
+});
+
+describe("fromIni when STS rejects a credential refresh", () => {
+  const tokenFile = "/mock/web-identity-token";
+
+  /**
+   * Stands in for STS. The first AssumeRole or AssumeRoleWithWebIdentity call returns credentials that expire in
+   * 1 hour. Every later one returns `errorCode`.
+   */
+  class StsHandler extends MockNodeHttpHandler {
+    roleRequests = 0;
+
+    constructor(
+      private readonly errorCode: string,
+      private readonly statusCode: number
+    ) {
+      super();
+    }
+
+    async handle(request: HttpRequest) {
+      const body = new PassThrough({});
+      const action = /Action=(\w+)/.exec(String(request.body))?.[1];
+      if (action === "GetCallerIdentity") {
+        body.end(`
+<GetCallerIdentityResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
+<GetCallerIdentityResult><Account>123456789012</Account></GetCallerIdentityResult>
+</GetCallerIdentityResponse>`);
+        return { response: new HttpResponse({ statusCode: 200, body, headers: {} }) };
+      }
+      if (++this.roleRequests === 1) {
+        body.end(`
+<${action}Response xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
+<${action}Result>
+<Credentials>
+  <AccessKeyId>STS_ACCESS_KEY_ID</AccessKeyId>
+  <SecretAccessKey>STS_SECRET_ACCESS_KEY</SecretAccessKey>
+  <SessionToken>STS_SESSION_TOKEN</SessionToken>
+  <Expiration>${new Date(Date.now() + 3600_000).toISOString()}</Expiration>
+</Credentials>
+</${action}Result>
+</${action}Response>`);
+        return { response: new HttpResponse({ statusCode: 200, body, headers: {} }) };
+      }
+      body.end(`
+<ErrorResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
+<Error><Type>Sender</Type><Code>${this.errorCode}</Code><Message>rejected</Message></Error>
+<RequestId>01234567-89ab-cdef-0123-456789abcdef</RequestId>
+</ErrorResponse>`);
+      return {
+        response: new HttpResponse({ statusCode: this.statusCode, body, headers: { "content-type": "text/xml" } }),
+      };
+    }
+  }
+
+  const profiles = {
+    assumeRole: {
+      default: { region: "us-west-2", role_arn: "arn:aws:iam::123456789012:role/r", source_profile: "base" },
+      base: { aws_access_key_id: "BASE_ACCESS_KEY", aws_secret_access_key: "BASE_SECRET_KEY" },
+    },
+    webIdentity: {
+      default: {
+        region: "us-west-2",
+        role_arn: "arn:aws:iam::123456789012:role/r",
+        web_identity_token_file: tokenFile,
+      },
+    },
+  };
+
+  /**
+   * Sends two requests from an STS client that uses fromIni. The clock moves to 30 seconds before the credentials
+   * expire in between, so the second request refreshes them first.
+   */
+  const callTwice = async (kind: keyof typeof profiles, errorCode: string, statusCode: number) => {
+    setIniProfileData(profiles[kind]);
+    const handler = new StsHandler(errorCode, statusCode);
+    const sts = new STS({ region: "us-west-2", requestHandler: handler, credentials: fromIni() });
+    await sts.getCallerIdentity({});
+    vi.spyOn(Date, "now").mockReturnValue(Date.now() + 3600_000 - 30_000);
+    const second = await sts.getCallerIdentity({}).then(
+      () => undefined,
+      (error) => error
+    );
+    return { second, roleRequests: handler.roleRequests };
+  };
+
+  beforeEach(() => {
+    process.env.AWS_PROFILE = "default";
+    externalDataInterceptor.interceptFile(join(homedir(), ".aws", "credentials"), "");
+    externalDataInterceptor.interceptToken(tokenFile, "web-identity-token");
+  });
+
+  afterEach(() => {
+    delete process.env.AWS_PROFILE;
+    vi.restoreAllMocks();
+  });
+
+  // Errors AssumeRole can return that the spec lists as unrecoverable.
+  it.each([
+    ["AccessDenied", 403],
+    ["MalformedPolicyDocument", 400],
+    ["PackedPolicyTooLarge", 400],
+    ["RegionDisabledException", 403],
+  ])("assume-role profile: fails the request when the refresh gets %s", async (code, statusCode) => {
+    const { second, roleRequests } = await callTwice("assumeRole", code, statusCode);
+
+    expect(roleRequests).toBe(2);
+    expect(second?.Code).toBe(code);
+    expect(second?.[Symbol.for("unrecoverable")]).toBe(true);
+  });
+
+  // Errors only AssumeRoleWithWebIdentity can return, plus one it shares with AssumeRole.
+  it.each([
+    ["IDPRejectedClaim", 403],
+    ["InvalidIdentityToken", 400],
+    ["AccessDenied", 403],
+  ])("web-identity profile: fails the request when the refresh gets %s", async (code, statusCode) => {
+    const { second, roleRequests } = await callTwice("webIdentity", code, statusCode);
+
+    expect(roleRequests).toBe(2);
+    expect(second?.Code).toBe(code);
+    expect(second?.[Symbol.for("unrecoverable")]).toBe(true);
+  });
+
+  it.each(["assumeRole", "webIdentity"] as const)(
+    "%s profile: keeps signing with the cached credentials when the refresh is throttled",
+    async (kind) => {
+      const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+
+      const { second, roleRequests } = await callTwice(kind, "Throttling", 400);
+
+      // The STS client retries the throttled call before the refresh gives up.
+      expect(roleRequests).toBeGreaterThan(1);
+      expect(second).toBeUndefined();
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining("Credential refresh failed"));
+    }
+  );
 });
