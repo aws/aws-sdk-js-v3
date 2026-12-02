@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { DescribeIntegrationsMessage, DescribeIntegrationsResponse } from "../models/models_0";
+import type { DescribeIntegrationsMessage, DescribeIntegrationsResponse } from "../models/models_1";
 import { DescribeIntegrations$ } from "../schemas/schemas_0";
 
 /**
@@ -66,8 +66,11 @@ export interface DescribeIntegrationsCommandOutput extends DescribeIntegrationsR
  * //           Value: "STRING_VALUE",
  * //         },
  * //       ],
+ * //       ErrorMessage: "STRING_VALUE",
+ * //       IntegrationCreateTime: new Date("TIMESTAMP"),
  * //       DataFilter: "STRING_VALUE",
  * //       Description: "STRING_VALUE",
+ * //       DataRules: "STRING_VALUE",
  * //       CreateTime: new Date("TIMESTAMP"),
  * //       Errors: [ // IntegrationErrorList
  * //         { // IntegrationError
@@ -75,6 +78,12 @@ export interface DescribeIntegrationsCommandOutput extends DescribeIntegrationsR
  * //           ErrorMessage: "STRING_VALUE",
  * //         },
  * //       ],
+ * //       Statistics: { // IntegrationStatistics
+ * //         ReplicationLagMilliseconds: Number("long"),
+ * //         TablesReplicating: Number("long"),
+ * //         TablesErrored: Number("long"),
+ * //         TablesDropped: Number("long"),
+ * //       },
  * //     },
  * //   ],
  * // };

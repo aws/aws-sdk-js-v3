@@ -38,6 +38,7 @@ export interface ModifyIntegrationCommandOutput extends Integration, __MetadataB
  *   IntegrationName: "STRING_VALUE",
  *   DataFilter: "STRING_VALUE",
  *   Description: "STRING_VALUE",
+ *   DataRules: "STRING_VALUE",
  * };
  * const command = new ModifyIntegrationCommand(input);
  * const response = await client.send(command);
@@ -57,8 +58,11 @@ export interface ModifyIntegrationCommandOutput extends Integration, __MetadataB
  * //       Value: "STRING_VALUE",
  * //     },
  * //   ],
+ * //   ErrorMessage: "STRING_VALUE",
+ * //   IntegrationCreateTime: new Date("TIMESTAMP"),
  * //   DataFilter: "STRING_VALUE",
  * //   Description: "STRING_VALUE",
+ * //   DataRules: "STRING_VALUE",
  * //   CreateTime: new Date("TIMESTAMP"),
  * //   Errors: [ // IntegrationErrorList
  * //     { // IntegrationError
@@ -66,6 +70,12 @@ export interface ModifyIntegrationCommandOutput extends Integration, __MetadataB
  * //       ErrorMessage: "STRING_VALUE",
  * //     },
  * //   ],
+ * //   Statistics: { // IntegrationStatistics
+ * //     ReplicationLagMilliseconds: Number("long"),
+ * //     TablesReplicating: Number("long"),
+ * //     TablesErrored: Number("long"),
+ * //     TablesDropped: Number("long"),
+ * //   },
  * // };
  *
  * ```

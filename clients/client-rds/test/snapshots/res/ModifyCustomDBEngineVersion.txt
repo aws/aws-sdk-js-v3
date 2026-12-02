@@ -195,6 +195,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             <SupportsIntegrations>
                 false
             </SupportsIntegrations>
+            <SupportsDataGroups>
+                false
+            </SupportsDataGroups>
         </UpgradeTarget>
         <UpgradeTarget>
             <Engine>
@@ -241,6 +244,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             <SupportsIntegrations>
                 false
             </SupportsIntegrations>
+            <SupportsDataGroups>
+                false
+            </SupportsDataGroups>
         </UpgradeTarget>
         <UpgradeTarget>
             <Engine>
@@ -287,6 +293,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             <SupportsIntegrations>
                 false
             </SupportsIntegrations>
+            <SupportsDataGroups>
+                false
+            </SupportsDataGroups>
         </UpgradeTarget>
     </ValidUpgradeTarget>
     <SupportedTimezones>
@@ -406,6 +415,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
     <SupportsIntegrations>
         false
     </SupportsIntegrations>
+    <SupportsDataGroups>
+        false
+    </SupportsDataGroups>
     <ServerlessV2FeaturesSupport>
         <MinCapacity>
             0
@@ -414,6 +426,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             0
         </MaxCapacity>
     </ServerlessV2FeaturesSupport>
+    <SupportsDBClusterGroup>
+        false
+    </SupportsDBClusterGroup>
 </DBEngineVersion>
 
 

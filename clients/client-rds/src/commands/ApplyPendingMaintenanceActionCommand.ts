@@ -63,6 +63,9 @@ export interface ApplyPendingMaintenanceActionCommandOutput extends ApplyPending
  * @see {@link ApplyPendingMaintenanceActionCommandOutput} for command's `response` shape.
  * @see {@link RDSClientResolvedConfig | config} for RDSClient's `config` shape.
  *
+ * @throws {@link InvalidDBClusterGroupStateFault} (client fault)
+ *  <p>The DB cluster group isn't in a valid state.</p>
+ *
  * @throws {@link InvalidDBClusterStateFault} (client fault)
  *  <p>The requested operation can't be performed while the cluster is in this state.</p>
  *

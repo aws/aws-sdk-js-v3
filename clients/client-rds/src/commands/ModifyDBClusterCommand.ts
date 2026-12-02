@@ -104,6 +104,7 @@ export interface ModifyDBClusterCommandOutput extends ModifyDBClusterResult, __M
  *   EnableInternetAccessGateway: true || false,
  *   EnableVPCNetworking: true || false,
  *   DBSubnetGroupName: "STRING_VALUE",
+ *   DBClusterGroupUpgradeWave: Number("int"),
  * };
  * const command = new ModifyDBClusterCommand(input);
  * const response = await client.send(command);
@@ -305,6 +306,10 @@ export interface ModifyDBClusterCommandOutput extends ModifyDBClusterResult, __M
  * //     EngineLifecycleSupport: "STRING_VALUE",
  * //     VPCNetworkingEnabled: true || false,
  * //     InternetAccessGatewayEnabled: true || false,
+ * //     DBClusterGroupIdentifier: "STRING_VALUE",
+ * //     DBClusterGroupUpgradeWave: Number("int"),
+ * //     CustomDataGroupPresent: true || false,
+ * //     DataGroupDomainIdentifier: "STRING_VALUE",
  * //   },
  * // };
  *

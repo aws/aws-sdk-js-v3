@@ -723,6 +723,18 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         <InternetAccessGatewayEnabled>
             false
         </InternetAccessGatewayEnabled>
+        <DBClusterGroupIdentifier>
+            __DBClusterGroupIdentifier__
+        </DBClusterGroupIdentifier>
+        <DBClusterGroupUpgradeWave>
+            0
+        </DBClusterGroupUpgradeWave>
+        <CustomDataGroupPresent>
+            false
+        </CustomDataGroupPresent>
+        <DataGroupDomainIdentifier>
+            __DataGroupDomainIdentifier__
+        </DataGroupDomainIdentifier>
     </DBCluster>
 </CreateDBClusterResult>
 

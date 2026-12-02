@@ -10,6 +10,8 @@ const _ABRPA = "AwsBackupRecoveryPointArn";
 const _AC = "AvailableCapacity";
 const _ACPAZ = "AvailableCapacityPerAvailabilityZone";
 const _ACPAZL = "AvailableCapacityPerAvailabilityZoneList";
+const _ADBCTDBCG = "AddDBClusterToDBClusterGroup";
+const _ADBCTDBCGM = "AddDBClusterToDBClusterGroupMessage";
 const _ADBSGI = "AuthorizeDBSecurityGroupIngress";
 const _ADBSGIM = "AuthorizeDBSecurityGroupIngressMessage";
 const _ADBSGIR = "AuthorizeDBSecurityGroupIngressResult";
@@ -67,7 +69,9 @@ const _ASu = "AuthScheme";
 const _AT = "ApplyType";
 const _ATTR = "AddTagsToResource";
 const _ATTRM = "AddTagsToResourceMessage";
-const _AU = "AutoUpgrade";
+const _AU = "AdminUsername";
+const _AUP = "AdminUserPassword";
+const _AUu = "AutoUpgrade";
 const _AV = "AllowedValues";
 const _AVANVIM = "AllowsVpcAndNonVpcInstanceMemberships";
 const _AVL = "AttributeValueList";
@@ -82,9 +86,14 @@ const _Ac = "Action";
 const _Ad = "Address";
 const _An = "Analysis";
 const _Ar = "Arn";
+const _B = "Branch";
+const _BA = "BranchArn";
+const _BAEF = "BranchAlreadyExistsFault";
 const _BCCR = "BacktrackConsumedChangeRecords";
+const _BCT = "BranchCreateTime";
 const _BDBC = "BacktrackDBCluster";
 const _BDBCM = "BacktrackDBClusterMessage";
+const _BET = "BranchExpiryTime";
 const _BF = "BacktrackedFrom";
 const _BGD = "BlueGreenDeployment";
 const _BGDAEF = "BlueGreenDeploymentAlreadyExistsFault";
@@ -96,12 +105,19 @@ const _BGDT = "BlueGreenDeploymentTask";
 const _BGDTL = "BlueGreenDeploymentTaskList";
 const _BGDl = "BlueGreenDeployments";
 const _BI = "BacktrackIdentifier";
+const _BL = "BranchList";
+const _BN = "BranchName";
+const _BNFF = "BranchNotFoundFault";
 const _BPNFF = "BackupPolicyNotFoundFault";
+const _BQEF = "BranchQuotaExceededFault";
 const _BRCT = "BacktrackRequestCreationTime";
+const _BRI = "BranchResourceId";
 const _BRP = "BackupRetentionPeriod";
+const _BSC = "BranchScalingConfiguration";
 const _BT = "BacktrackTo";
 const _BTa = "BackupTarget";
 const _BW = "BacktrackWindow";
+const _Br = "Branches";
 const _C = "Certificate";
 const _CA = "CertificateArn";
 const _CAC = "CrossAccountClone";
@@ -113,9 +129,12 @@ const _CAL = "ContextAttributeList";
 const _CAZNFF = "CustomAvailabilityZoneNotFoundFault";
 const _CAo = "ContextAttribute";
 const _CAon = "ContextAttributes";
+const _CB = "CreateBranch";
 const _CBGD = "CreateBlueGreenDeployment";
 const _CBGDR = "CreateBlueGreenDeploymentRequest";
 const _CBGDRr = "CreateBlueGreenDeploymentResponse";
+const _CBM = "CreateBranchMessage";
+const _CBR = "CreateBranchResult";
 const _CBT = "ConnectionBorrowTimeout";
 const _CC = "CurrentCapacity";
 const _CCA = "CopyableCrossAccount";
@@ -130,6 +149,12 @@ const _CD = "CertificateDetails";
 const _CDBC = "CreateDBCluster";
 const _CDBCE = "CreateDBClusterEndpoint";
 const _CDBCEM = "CreateDBClusterEndpointMessage";
+const _CDBCG = "CreateDBClusterGroup";
+const _CDBCGM = "CreateDBClusterGroupMessage";
+const _CDBCGR = "CreateDBClusterGroupResult";
+const _CDBCGS = "CreateDBClusterGroupSnapshot";
+const _CDBCGSM = "CreateDBClusterGroupSnapshotMessage";
+const _CDBCGSR = "CreateDBClusterGroupSnapshotResult";
 const _CDBCM = "CreateDBClusterMessage";
 const _CDBCPG = "CopyDBClusterParameterGroup";
 const _CDBCPGM = "CopyDBClusterParameterGroupMessage";
@@ -187,6 +212,10 @@ const _CDBSMr = "CreateDBSnapshotMessage";
 const _CDBSR = "CopyDBSnapshotResult";
 const _CDBSRr = "CreateDBSnapshotResult";
 const _CDBSr = "CreateDBSnapshot";
+const _CDG = "CreateDataGroup";
+const _CDGM = "CreateDataGroupMessage";
+const _CDGP = "CustomDataGroupPresent";
+const _CDGR = "CreateDataGroupResult";
 const _CDo = "CommitmentDuration";
 const _CDr = "CreateDate";
 const _CDre = "CreatedDate";
@@ -252,6 +281,7 @@ const _DAAM = "DescribeAccountAttributesMessage";
 const _DAB = "DeleteAutomatedBackups";
 const _DAS = "DefaultAuthScheme";
 const _DASA = "DomainAuthSecretArn";
+const _DB = "DeleteBranch";
 const _DBC = "DBCluster";
 const _DBCA = "DBClusterArn";
 const _DBCAB = "DBClusterAutomatedBackup";
@@ -280,6 +310,41 @@ const _DBCENFF = "DBClusterEndpointNotFoundFault";
 const _DBCEQEF = "DBClusterEndpointQuotaExceededFault";
 const _DBCERI = "DBClusterEndpointResourceIdentifier";
 const _DBCEl = "DBClusterEndpoints";
+const _DBCG = "DBClusterGroup";
+const _DBCGA = "DBClusterGroupArn";
+const _DBCGAB = "DBClusterGroupAutomatedBackup";
+const _DBCGABA = "DBClusterGroupAutomatedBackupArn";
+const _DBCGABL = "DBClusterGroupAutomatedBackupList";
+const _DBCGABM = "DBClusterGroupAutomatedBackupMember";
+const _DBCGABML = "DBClusterGroupAutomatedBackupMemberList";
+const _DBCGABMl = "DBClusterGroupAutomatedBackupMembers";
+const _DBCGABNFF = "DBClusterGroupAutomatedBackupNotFoundFault";
+const _DBCGABl = "DBClusterGroupAutomatedBackups";
+const _DBCGAEF = "DBClusterGroupAlreadyExistsFault";
+const _DBCGCT = "DBClusterGroupCreateTime";
+const _DBCGI = "DBClusterGroupIdentifier";
+const _DBCGL = "DBClusterGroupList";
+const _DBCGM = "DBClusterGroupMembers";
+const _DBCGML = "DBClusterGroupMemberList";
+const _DBCGMQEF = "DBClusterGroupMemberQuotaExceededFault";
+const _DBCGMS = "DBClusterGroupMemberSnapshot";
+const _DBCGMSL = "DBClusterGroupMemberSnapshotList";
+const _DBCGMSl = "DBClusterGroupMemberSnapshots";
+const _DBCGMl = "DBClusterGroupMember";
+const _DBCGNFF = "DBClusterGroupNotFoundFault";
+const _DBCGPMV = "DBClusterGroupPendingModifiedValues";
+const _DBCGQEF = "DBClusterGroupQuotaExceededFault";
+const _DBCGRI = "DBClusterGroupResourceId";
+const _DBCGS = "DBClusterGroupSnapshot";
+const _DBCGSA = "DBClusterGroupSnapshotArn";
+const _DBCGSAEF = "DBClusterGroupSnapshotAlreadyExistsFault";
+const _DBCGSI = "DBClusterGroupSnapshotIdentifier";
+const _DBCGSL = "DBClusterGroupSnapshotList";
+const _DBCGSNFF = "DBClusterGroupSnapshotNotFoundFault";
+const _DBCGSQEF = "DBClusterGroupSnapshotQuotaExceededFault";
+const _DBCGSl = "DBClusterGroupSnapshots";
+const _DBCGUW = "DBClusterGroupUpgradeWave";
+const _DBCGl = "DBClusterGroups";
 const _DBCI = "DBClusterIdentifier";
 const _DBCIC = "DBClusterInstanceClass";
 const _DBCIl = "DBClusterIdentifiers";
@@ -310,6 +375,7 @@ const _DBCRAEF = "DBCapacityReservationAlreadyExistsFault";
 const _DBCRAEFl = "DBClusterRoleAlreadyExistsFault";
 const _DBCRCI = "DBCapacityReservationCommitmentInfo";
 const _DBCRI = "DBCapacityReservationIdentifier";
+const _DBCRIl = "DBClusterResourceId";
 const _DBCRL = "DBCapacityReservationList";
 const _DBCRN = "DBCapacityReservationName";
 const _DBCRNFF = "DBCapacityReservationNotFoundFault";
@@ -326,6 +392,11 @@ const _DBCSAL = "DBClusterSnapshotAttributeList";
 const _DBCSAR = "DBClusterSnapshotAttributesResult";
 const _DBCSAl = "DBClusterSnapshotAttribute";
 const _DBCSAlu = "DBClusterSnapshotAttributes";
+const _DBCSCT = "DBClusterSnapshotCreateTime";
+const _DBCSDG = "DBClusterSnapshotDataGroup";
+const _DBCSDGL = "DBClusterSnapshotDataGroupsList";
+const _DBCSDGNFF = "DBClusterSnapshotDataGroupNotFoundFault";
+const _DBCSDGl = "DBClusterSnapshotDataGroups";
 const _DBCSI = "DBClusterSnapshotIdentifier";
 const _DBCSIL = "DBClusterStatusInfoList";
 const _DBCSIl = "DBClusterStatusInfo";
@@ -380,9 +451,11 @@ const _DBISI = "DBInstanceStatusInfo";
 const _DBISIL = "DBInstanceStatusInfoList";
 const _DBIn = "DBInstances";
 const _DBLFNFF = "DBLogFileNotFoundFault";
+const _DBM = "DeleteBranchMessage";
 const _DBMEV = "DBMajorEngineVersion";
 const _DBMEVL = "DBMajorEngineVersionsList";
 const _DBMEVa = "DBMajorEngineVersions";
+const _DBMe = "DescribeBranchesMessage";
 const _DBN = "DBName";
 const _DBP = "DBProxy";
 const _DBPA = "DBProxyArn";
@@ -426,6 +499,8 @@ const _DBRL = "DBRecommendationList";
 const _DBRM = "DBRecommendationMessage";
 const _DBRMe = "DBRecommendationsMessage";
 const _DBRe = "DBRecommendations";
+const _DBRel = "DeleteBranchResult";
+const _DBRes = "DescribeBranchesResponse";
 const _DBS = "DBSnapshot";
 const _DBSA = "DBSnapshotArn";
 const _DBSAEF = "DBSnapshotAlreadyExistsFault";
@@ -480,6 +555,7 @@ const _DBSTDNFF = "DBSnapshotTenantDatabaseNotFoundFault";
 const _DBSTDn = "DBSnapshotTenantDatabases";
 const _DBSn = "DBSnapshots";
 const _DBUDFF = "DBUpgradeDependencyFailureFault";
+const _DBe = "DescribeBranches";
 const _DC = "DescribeCertificates";
 const _DCDBEV = "DeleteCustomDBEngineVersion";
 const _DCDBEVM = "DeleteCustomDBEngineVersionMessage";
@@ -501,6 +577,27 @@ const _DDBCE = "DeleteDBClusterEndpoint";
 const _DDBCEM = "DeleteDBClusterEndpointMessage";
 const _DDBCEMe = "DescribeDBClusterEndpointsMessage";
 const _DDBCEe = "DescribeDBClusterEndpoints";
+const _DDBCG = "DeleteDBClusterGroup";
+const _DDBCGAB = "DeleteDBClusterGroupAutomatedBackup";
+const _DDBCGABM = "DeleteDBClusterGroupAutomatedBackupMessage";
+const _DDBCGABMM = "DescribeDBClusterGroupAutomatedBackupMembersMessage";
+const _DDBCGABMR = "DescribeDBClusterGroupAutomatedBackupMembersResponse";
+const _DDBCGABMe = "DescribeDBClusterGroupAutomatedBackupsMessage";
+const _DDBCGABMes = "DescribeDBClusterGroupAutomatedBackupMembers";
+const _DDBCGABR = "DeleteDBClusterGroupAutomatedBackupResult";
+const _DDBCGABRe = "DescribeDBClusterGroupAutomatedBackupsResponse";
+const _DDBCGABe = "DescribeDBClusterGroupAutomatedBackups";
+const _DDBCGM = "DeleteDBClusterGroupMessage";
+const _DDBCGMe = "DescribeDBClusterGroupsMessage";
+const _DDBCGR = "DeleteDBClusterGroupResult";
+const _DDBCGRe = "DescribeDBClusterGroupsResponse";
+const _DDBCGS = "DeleteDBClusterGroupSnapshot";
+const _DDBCGSM = "DeleteDBClusterGroupSnapshotMessage";
+const _DDBCGSMe = "DescribeDBClusterGroupSnapshotsMessage";
+const _DDBCGSR = "DeleteDBClusterGroupSnapshotResult";
+const _DDBCGSRe = "DescribeDBClusterGroupSnapshotsResponse";
+const _DDBCGSe = "DescribeDBClusterGroupSnapshots";
+const _DDBCGe = "DescribeDBClusterGroups";
 const _DDBCM = "DeleteDBClusterMessage";
 const _DDBCMe = "DescribeDBClustersMessage";
 const _DDBCP = "DescribeDBClusterParameters";
@@ -517,6 +614,9 @@ const _DDBCS = "DeleteDBClusterSnapshot";
 const _DDBCSA = "DescribeDBClusterSnapshotAttributes";
 const _DDBCSAM = "DescribeDBClusterSnapshotAttributesMessage";
 const _DDBCSAR = "DescribeDBClusterSnapshotAttributesResult";
+const _DDBCSDG = "DescribeDBClusterSnapshotDataGroups";
+const _DDBCSDGM = "DescribeDBClusterSnapshotDataGroupsMessage";
+const _DDBCSDGR = "DescribeDBClusterSnapshotDataGroupsResponse";
 const _DDBCSM = "DeleteDBClusterSnapshotMessage";
 const _DDBCSMe = "DescribeDBClusterSnapshotsMessage";
 const _DDBCSR = "DeleteDBClusterSnapshotResult";
@@ -598,6 +698,15 @@ const _DDBSR = "DeleteDBSnapshotResult";
 const _DDBSTD = "DescribeDBSnapshotTenantDatabases";
 const _DDBSTDM = "DescribeDBSnapshotTenantDatabasesMessage";
 const _DDBSe = "DescribeDBSnapshots";
+const _DDG = "DeleteDataGroup";
+const _DDGM = "DeleteDataGroupMessage";
+const _DDGMe = "DescribeDataGroupsMessage";
+const _DDGR = "DeleteDataGroupResult";
+const _DDGRW = "DescribeDataGroupRestoreWindows";
+const _DDGRWM = "DescribeDataGroupRestoreWindowsMessage";
+const _DDGRWR = "DescribeDataGroupRestoreWindowsResponse";
+const _DDGRe = "DescribeDataGroupsResponse";
+const _DDGe = "DescribeDataGroups";
 const _DDI = "DomainDnsIps";
 const _DE = "DescribeEvents";
 const _DEC = "DescribeEventCategories";
@@ -619,11 +728,33 @@ const _DETM = "DescribeExportTasksMessage";
 const _DF = "DomainFqdn";
 const _DFDBCR = "DetachFromDBCapacityReservation";
 const _DFa = "DataFilter";
+const _DG = "DataGroup";
+const _DGA = "DataGroupArn";
 const _DGC = "DeleteGlobalCluster";
 const _DGCM = "DeleteGlobalClusterMessage";
 const _DGCMe = "DescribeGlobalClustersMessage";
 const _DGCR = "DeleteGlobalClusterResult";
+const _DGCT = "DataGroupCreateTime";
 const _DGCe = "DescribeGlobalClusters";
+const _DGDI = "DataGroupDomainIdentifier";
+const _DGEAEF = "DataGroupEndpointAlreadyExistsFault";
+const _DGEN = "DataGroupEndpointName";
+const _DGENRF = "DataGroupEndpointNameRequiredFault";
+const _DGEQEF = "DataGroupEndpointQuotaExceededFault";
+const _DGI = "DataGroupIdentifier";
+const _DGL = "DataGroupList";
+const _DGN = "DataGroupName";
+const _DGNFF = "DataGroupNotFoundFault";
+const _DGNIUF = "DataGroupNameInUseFault";
+const _DGQEF = "DataGroupQuotaExceededFault";
+const _DGRC = "DataGroupRestoreConfiguration";
+const _DGRCL = "DataGroupRestoreConfigurationList";
+const _DGRCa = "DataGroupRestoreConfigurations";
+const _DGRW = "DataGroupRestoreWindow";
+const _DGRWL = "DataGroupRestoreWindowList";
+const _DGRWNFF = "DataGroupRestoreWindowNotFoundFault";
+const _DGRWa = "DataGroupRestoreWindows";
+const _DGa = "DataGroups";
 const _DHE = "DisableHttpEndpoint";
 const _DHER = "DisableHttpEndpointRequest";
 const _DHERi = "DisableHttpEndpointResponse";
@@ -663,13 +794,14 @@ const _DP = "DeletionProtection";
 const _DPMA = "DescribePendingMaintenanceActions";
 const _DPMAM = "DescribePendingMaintenanceActionsMessage";
 const _DPe = "DefaultPort";
-const _DR = "DoubleRange";
+const _DR = "DataRules";
 const _DRDBI = "DescribeReservedDBInstances";
 const _DRDBIM = "DescribeReservedDBInstancesMessage";
 const _DRDBIO = "DescribeReservedDBInstancesOfferings";
 const _DRDBIOM = "DescribeReservedDBInstancesOfferingsMessage";
 const _DRI = "DbiResourceId";
 const _DRL = "DoubleRangeList";
+const _DRo = "DoubleRange";
 const _DSR = "DescribeSourceRegions";
 const _DSRM = "DescribeSourceRegionsMessage";
 const _DSVPV = "DescribeServerlessV2PlatformVersions";
@@ -691,7 +823,7 @@ const _De = "Detection";
 const _Di = "Dimensions";
 const _Do = "Domain";
 const _Du = "Duration";
-const _E = "Engine";
+const _E = "Endpoint";
 const _EBT = "EarliestBacktrackTime";
 const _EC = "EventCategories";
 const _ECL = "EventCategoriesList";
@@ -712,6 +844,7 @@ const _ECv = "EventCategory";
 const _ED = "EndDate";
 const _EDT = "EndDateType";
 const _EDn = "EngineDefaults";
+const _EE = "EnableEndpoint";
 const _EF = "EngineFamily";
 const _EGWF = "EnableGlobalWriteForwarding";
 const _EHE = "EnableHttpEndpoint";
@@ -736,6 +869,7 @@ const _ENAFI = "EngineNativeAuditFieldsIncluded";
 const _ENT = "EndpointNetworkType";
 const _EO = "ExportOnly";
 const _EPI = "EnablePerformanceInsights";
+const _ER = "EnableRouting";
 const _ERT = "EarliestRestorableTime";
 const _ES = "EventSubscription";
 const _ESA = "EventSubscriptionArn";
@@ -754,9 +888,10 @@ const _ETx = "ExportTask";
 const _ETxp = "ExportTasks";
 const _EV = "EngineVersion";
 const _EVPCN = "EnableVPCNetworking";
-const _En = "Enabled";
+const _En = "Engine";
+const _Ena = "Enabled";
 const _Enc = "Encrypted";
-const _End = "Endpoint";
+const _End = "End";
 const _Er = "Errors";
 const _Ev = "Event";
 const _Eve = "Events";
@@ -779,6 +914,7 @@ const _FN = "FeatureName";
 const _FP = "FixedPrice";
 const _FQDN = "FQDN";
 const _FR = "FailureReason";
+const _FRu = "FullResync";
 const _FS = "FileSize";
 const _FSSIB = "FullSnapshotSizeInBytes";
 const _FSa = "FailoverState";
@@ -815,17 +951,24 @@ const _IAMDAE = "IAMDatabaseAuthenticationEnabled";
 const _IAMRN = "IAMRoleName";
 const _IAn = "IntegrationArn";
 const _IBGDSF = "InvalidBlueGreenDeploymentStateFault";
+const _IBSF = "InvalidBranchSourceFault";
+const _IBSFn = "InvalidBranchStateFault";
 const _IC = "IsCollection";
 const _ICDBEVSF = "InvalidCustomDBEngineVersionStateFault";
+const _ICF = "InsufficientCapacityFault";
 const _ICOF = "IntegrationConflictOperationFault";
 const _ICT = "IdleClientTimeout";
 const _ICTn = "InstanceCreateTime";
+const _ICTnt = "IntegrationCreateTime";
 const _ICW = "IsClusterWriter";
 const _ID = "IsDefault";
 const _IDBCABSF = "InvalidDBClusterAutomatedBackupStateFault";
 const _IDBCCF = "InsufficientDBClusterCapacityFault";
 const _IDBCCFn = "InvalidDBClusterCapacityFault";
 const _IDBCESF = "InvalidDBClusterEndpointStateFault";
+const _IDBCGABSF = "InvalidDBClusterGroupAutomatedBackupStateFault";
+const _IDBCGSF = "InvalidDBClusterGroupStateFault";
+const _IDBCGSSF = "InvalidDBClusterGroupSnapshotStateFault";
 const _IDBCRSF = "InvalidDBCapacityReservationStateFault";
 const _IDBCSF = "InvalidDBClusterStateFault";
 const _IDBCSSF = "InvalidDBClusterSnapshotStateFault";
@@ -841,6 +984,7 @@ const _IDBSGSFn = "InvalidDBShardGroupStateFault";
 const _IDBSGSFnv = "InvalidDBSubnetGroupStateFault";
 const _IDBSSF = "InvalidDBSnapshotStateFault";
 const _IDBSSFn = "InvalidDBSubnetStateFault";
+const _IDGSF = "InvalidDataGroupStateFault";
 const _IDLA = "IsDataLossAllowed";
 const _IDs = "IssueDetails";
 const _IE = "IntegrationError";
@@ -880,6 +1024,7 @@ const _ISCCF = "InsufficientStorageClusterCapacityFault";
 const _ISCUA = "IsStorageConfigUpgradeAvailable";
 const _ISI = "InterconnectSubnetId";
 const _ISn = "IncludeShared";
+const _ISnt = "IntegrationStatistics";
 const _ITSR = "IopsToStorageRatio";
 const _IVPCNSF = "InvalidVPCNetworkStateFault";
 const _IW = "IsWriter";
@@ -927,19 +1072,26 @@ const _MASVL = "ModifyAdditionalStorageVolumesList";
 const _MASo = "ModifyActivityStream";
 const _MAZ = "MultiAZ";
 const _MAZC = "MultiAZCapable";
-const _MC = "MinCapacity";
+const _MC = "MaxCapacity";
 const _MCDBCC = "ModifyCurrentDBClusterCapacity";
 const _MCDBCCM = "ModifyCurrentDBClusterCapacityMessage";
 const _MCDBEV = "ModifyCustomDBEngineVersion";
 const _MCDBEVM = "ModifyCustomDBEngineVersionMessage";
 const _MCM = "ModifyCertificatesMessage";
+const _MCO = "MemberClusterOverride";
+const _MCOL = "MemberClusterOverrideList";
+const _MCOe = "MemberClusterOverrides";
 const _MCP = "MaxConnectionsPercent";
+const _MCPC = "MemberClusterProvisioningConfiguration";
 const _MCR = "ModifyCertificatesResult";
-const _MCa = "MaxCapacity";
+const _MCi = "MinCapacity";
 const _MCo = "ModifyCertificates";
 const _MDBC = "ModifyDBCluster";
 const _MDBCE = "ModifyDBClusterEndpoint";
 const _MDBCEM = "ModifyDBClusterEndpointMessage";
+const _MDBCG = "ModifyDBClusterGroup";
+const _MDBCGM = "ModifyDBClusterGroupMessage";
+const _MDBCGR = "ModifyDBClusterGroupResult";
 const _MDBCM = "ModifyDBClusterMessage";
 const _MDBCPG = "ModifyDBClusterParameterGroup";
 const _MDBCPGM = "ModifyDBClusterParameterGroupMessage";
@@ -978,13 +1130,21 @@ const _MDBSGR = "ModifyDBSubnetGroupResult";
 const _MDBSGo = "ModifyDBSubnetGroup";
 const _MDBSM = "ModifyDBSnapshotMessage";
 const _MDBSR = "ModifyDBSnapshotResult";
+const _MDG = "ModifyDataGroup";
+const _MDGM = "ModifyDataGroupMessage";
+const _MDGMo = "MoveDataGroupMessage";
+const _MDGR = "ModifyDataGroupResult";
+const _MDGRo = "MoveDataGroupResult";
+const _MDGo = "MoveDataGroup";
 const _MES = "ModifyEventSubscription";
 const _MESM = "ModifyEventSubscriptionMessage";
 const _MESR = "ModifyEventSubscriptionResult";
 const _MEV = "MajorEngineVersion";
 const _MEVPAV = "MinimumEngineVersionPerAllowedValue";
 const _MEVPAVL = "MinimumEngineVersionPerAllowedValueList";
-const _MEVi = "MinimumEngineVersion";
+const _MEVa = "MaxEngineVersion";
+const _MEVi = "MinEngineVersion";
+const _MEVin = "MinimumEngineVersion";
 const _MGC = "ModifyGlobalCluster";
 const _MGCM = "ModifyGlobalClusterMessage";
 const _MGCR = "ModifyGlobalClusterResult";
@@ -996,10 +1156,12 @@ const _MIPDIa = "MaxIopsPerDbInstance";
 const _MIPG = "MinIopsPerGib";
 const _MIPGa = "MaxIopsPerGib";
 const _MIa = "MaxIops";
+const _MIe = "MembershipInterval";
 const _MIo = "MonitoringInterval";
 const _MIod = "ModifyIntegration";
 const _ML = "MetricList";
 const _MMUP = "ManageMasterUserPassword";
+const _MO = "MoveOperation";
 const _MOG = "ModifyOptionGroup";
 const _MOGM = "ModifyOptionGroupMessage";
 const _MOGR = "ModifyOptionGroupResult";
@@ -1104,6 +1266,7 @@ const _PAS = "ParameterApplyStatus";
 const _PBW = "PreferredBackupWindow";
 const _PC = "PendingCapacity";
 const _PCLE = "PendingCloudwatchLogsExports";
+const _PCr = "ProvisioningConfiguration";
 const _PD = "ProductDescription";
 const _PE = "PrimaryEndpoint";
 const _PF = "ProcessorFeatures";
@@ -1160,6 +1323,7 @@ const _RAUe = "RecommendedActionUpdate";
 const _RAe = "ResourceArn";
 const _RAec = "RecommendedActions";
 const _RAeco = "RecommendedAction";
+const _RAo = "RootArn";
 const _RC = "RecurringCharge";
 const _RCA = "RecurringChargeAmount";
 const _RCCC = "RdsCustomClusterConfiguration";
@@ -1170,12 +1334,20 @@ const _RCPAZ = "ReservedCapacityPerAvailabilityZone";
 const _RCe = "RecurringCharges";
 const _RD = "ReferenceDetails";
 const _RDBC = "RebootDBCluster";
+const _RDBCFDBCG = "RemoveDBClusterFromDBClusterGroup";
+const _RDBCFDBCGM = "RemoveDBClusterFromDBClusterGroupMessage";
 const _RDBCFS = "RestoreDBClusterFromS3";
 const _RDBCFSM = "RestoreDBClusterFromS3Message";
 const _RDBCFSMe = "RestoreDBClusterFromSnapshotMessage";
 const _RDBCFSR = "RestoreDBClusterFromS3Result";
 const _RDBCFSRe = "RestoreDBClusterFromSnapshotResult";
 const _RDBCFSe = "RestoreDBClusterFromSnapshot";
+const _RDBCGFS = "RestoreDBClusterGroupFromSnapshot";
+const _RDBCGFSM = "RestoreDBClusterGroupFromSnapshotMessage";
+const _RDBCGFSR = "RestoreDBClusterGroupFromSnapshotResult";
+const _RDBCGTPIT = "RestoreDBClusterGroupToPointInTime";
+const _RDBCGTPITM = "RestoreDBClusterGroupToPointInTimeMessage";
+const _RDBCGTPITR = "RestoreDBClusterGroupToPointInTimeResult";
 const _RDBCM = "RebootDBClusterMessage";
 const _RDBCPG = "ResetDBClusterParameterGroup";
 const _RDBCPGM = "ResetDBClusterParameterGroupMessage";
@@ -1221,14 +1393,20 @@ const _RDBSGIM = "RevokeDBSecurityGroupIngressMessage";
 const _RDBSGIR = "RevokeDBSecurityGroupIngressResult";
 const _RDBSGM = "RebootDBShardGroupMessage";
 const _RE = "ReaderEndpoint";
+const _REC = "RoutingEndpointConfiguration";
+const _RECI = "RoutingEndpointConfigurationInfo";
+const _REo = "RoutingEnabled";
 const _RFAMM = "ResumeFullAutomationModeMinutes";
 const _RFAMT = "ResumeFullAutomationModeTime";
 const _RFGC = "RemoveFromGlobalCluster";
 const _RFGCM = "RemoveFromGlobalClusterMessage";
 const _RFGCR = "RemoveFromGlobalClusterResult";
 const _RI = "ResourceIdentifier";
+const _RIM = "ResyncIntegrationMessage";
 const _RIe = "RecommendationId";
+const _RIes = "ResyncIntegration";
 const _RL = "RangeList";
+const _RLM = "ReplicationLagMilliseconds";
 const _RM = "ReplicaMode";
 const _RMUP = "RotateMasterUserPassword";
 const _RN = "ResourceName";
@@ -1291,7 +1469,8 @@ const _SB = "SupportsBabelfish";
 const _SBGD = "SwitchoverBlueGreenDeployment";
 const _SBGDR = "SwitchoverBlueGreenDeploymentRequest";
 const _SBGDRw = "SwitchoverBlueGreenDeploymentResponse";
-const _SBN = "S3BucketName";
+const _SBN = "SourceBranchName";
+const _SBNu = "S3BucketName";
 const _SBT = "SecondsBeforeTimeout";
 const _SBu = "S3Bucket";
 const _SC = "ScalingConfiguration";
@@ -1308,11 +1487,15 @@ const _SCTu = "SubscriptionCreationTime";
 const _SCu = "SupportsClusters";
 const _SD = "SwitchoverDetails";
 const _SDBC = "StartDBCluster";
+const _SDBCG = "SupportsDBClusterGroup";
+const _SDBCGI = "SourceDBClusterGroupIdentifier";
+const _SDBCGRI = "SourceDBClusterGroupResourceId";
 const _SDBCI = "SourceDBClusterIdentifier";
 const _SDBCM = "StartDBClusterMessage";
 const _SDBCMt = "StopDBClusterMessage";
 const _SDBCPGI = "SourceDBClusterParameterGroupIdentifier";
 const _SDBCR = "StartDBClusterResult";
+const _SDBCRI = "SourceDBClusterResourceId";
 const _SDBCRt = "StopDBClusterResult";
 const _SDBCSA = "SourceDBClusterSnapshotArn";
 const _SDBCSI = "SourceDBClusterSnapshotIdentifier";
@@ -1336,6 +1519,7 @@ const _SDBIt = "StopDBInstance";
 const _SDBPGI = "SourceDBParameterGroupIdentifier";
 const _SDBSI = "SourceDBSnapshotIdentifier";
 const _SDCRI = "SourceDbClusterResourceId";
+const _SDG = "SupportsDataGroups";
 const _SDL = "SwitchoverDetailList";
 const _SDLV = "SupportsDedicatedLogVolume";
 const _SDNSF = "SourceDatabaseNotSupportedFault";
@@ -1456,6 +1640,8 @@ const _Se = "Severity";
 const _Si = "Size";
 const _St = "Status";
 const _Sta = "State";
+const _Star = "Start";
+const _Stat = "Statistics";
 const _Ste = "Step";
 const _Sto = "Storage";
 const _Su = "Subnets";
@@ -1473,6 +1659,7 @@ const _TCP = "TdeCredentialPassword";
 const _TD = "TenantDatabase";
 const _TDAEF = "TenantDatabaseAlreadyExistsFault";
 const _TDARN = "TenantDatabaseARN";
+const _TDBCI = "TargetDBClusterIdentifier";
 const _TDBCPGD = "TargetDBClusterParameterGroupDescription";
 const _TDBCPGI = "TargetDBClusterParameterGroupIdentifier";
 const _TDBCPGN = "TargetDBClusterParameterGroupName";
@@ -1493,8 +1680,10 @@ const _TDNFF = "TenantDatabaseNotFoundFault";
 const _TDPMV = "TenantDatabasePendingModifiedValues";
 const _TDQEF = "TenantDatabaseQuotaExceededFault";
 const _TDRI = "TenantDatabaseResourceId";
+const _TDa = "TablesDropped";
 const _TDe = "TenantDatabases";
 const _TDy = "TypeDetection";
+const _TE = "TablesErrored";
 const _TEDIGB = "TotalExtractedDataInGB";
 const _TET = "TaskEndTime";
 const _TEV = "TargetEngineVersion";
@@ -1519,14 +1708,17 @@ const _TR = "TargetRole";
 const _TRC = "TargetResourceConfigurations";
 const _TRCL = "TargetResourceConfigurationList";
 const _TRCa = "TargetResourceConfiguration";
+const _TRa = "TablesReplicating";
 const _TRy = "TypeRecommendation";
-const _TS = "TagSpecifications";
+const _TS = "TtlSeconds";
 const _TSL = "TagSpecificationList";
 const _TST = "TargetStorageType";
 const _TSTa = "TargetStorageThroughput";
 const _TSTas = "TaskStartTime";
-const _TSa = "TagSpecification";
+const _TSa = "TagSpecifications";
+const _TSag = "TagSpecification";
 const _Ta = "Target";
+const _Tab = "Tables";
 const _Tag = "Tag";
 const _Tar = "Targets";
 const _Tas = "Tasks";
@@ -1616,12 +1808,22 @@ import {
   BackupPolicyNotFoundFault,
   BlueGreenDeploymentAlreadyExistsFault,
   BlueGreenDeploymentNotFoundFault,
+  BranchAlreadyExistsFault,
+  BranchNotFoundFault,
+  BranchQuotaExceededFault,
   CertificateNotFoundFault,
   CreateCustomDBEngineVersionFault,
   CustomAvailabilityZoneNotFoundFault,
   CustomDBEngineVersionAlreadyExistsFault,
   CustomDBEngineVersionNotFoundFault,
   CustomDBEngineVersionQuotaExceededFault,
+  DataGroupEndpointAlreadyExistsFault,
+  DataGroupEndpointNameRequiredFault,
+  DataGroupEndpointQuotaExceededFault,
+  DataGroupNameInUseFault,
+  DataGroupNotFoundFault,
+  DataGroupQuotaExceededFault,
+  DataGroupRestoreWindowNotFoundFault,
   DBCapacityReservationAlreadyExistsFault,
   DBCapacityReservationNotFoundFault,
   DBCapacityReservationUnsupportedFault,
@@ -1632,6 +1834,14 @@ import {
   DBClusterEndpointAlreadyExistsFault,
   DBClusterEndpointNotFoundFault,
   DBClusterEndpointQuotaExceededFault,
+  DBClusterGroupAlreadyExistsFault,
+  DBClusterGroupAutomatedBackupNotFoundFault,
+  DBClusterGroupMemberQuotaExceededFault,
+  DBClusterGroupNotFoundFault,
+  DBClusterGroupQuotaExceededFault,
+  DBClusterGroupSnapshotAlreadyExistsFault,
+  DBClusterGroupSnapshotNotFoundFault,
+  DBClusterGroupSnapshotQuotaExceededFault,
   DBClusterNotFoundFault,
   DBClusterParameterGroupNotFoundFault,
   DBClusterQuotaExceededFault,
@@ -1639,6 +1849,7 @@ import {
   DBClusterRoleNotFoundFault,
   DBClusterRoleQuotaExceededFault,
   DBClusterSnapshotAlreadyExistsFault,
+  DBClusterSnapshotDataGroupNotFoundFault,
   DBClusterSnapshotNotFoundFault,
   DBInstanceAlreadyExistsFault,
   DBInstanceAutomatedBackupNotFoundFault,
@@ -1689,6 +1900,7 @@ import {
   IamRoleNotFoundFault,
   InstanceQuotaExceededFault,
   InsufficientAvailableIPsInSubnetFault,
+  InsufficientCapacityFault,
   InsufficientDBClusterCapacityFault,
   InsufficientDBInstanceCapacityFault,
   InsufficientStorageClusterCapacityFault,
@@ -1697,11 +1909,17 @@ import {
   IntegrationNotFoundFault,
   IntegrationQuotaExceededFault,
   InvalidBlueGreenDeploymentStateFault,
+  InvalidBranchSourceFault,
+  InvalidBranchStateFault,
   InvalidCustomDBEngineVersionStateFault,
+  InvalidDataGroupStateFault,
   InvalidDBCapacityReservationStateFault,
   InvalidDBClusterAutomatedBackupStateFault,
   InvalidDBClusterCapacityFault,
   InvalidDBClusterEndpointStateFault,
+  InvalidDBClusterGroupAutomatedBackupStateFault,
+  InvalidDBClusterGroupSnapshotStateFault,
+  InvalidDBClusterGroupStateFault,
   InvalidDBClusterSnapshotStateFault,
   InvalidDBClusterStateFault,
   InvalidDBInstanceAutomatedBackupStateFault,
@@ -1804,6 +2022,24 @@ export var BlueGreenDeploymentNotFoundFault$: StaticErrorSchema = [-3, n0, _BGDN
   [0]
 ];
 n0_registry.registerError(BlueGreenDeploymentNotFoundFault$, BlueGreenDeploymentNotFoundFault);
+export var BranchAlreadyExistsFault$: StaticErrorSchema = [-3, n0, _BAEF,
+  { [_aQE]: [`BranchAlreadyExists`, 400], [_e]: _c, [_hE]: 400 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(BranchAlreadyExistsFault$, BranchAlreadyExistsFault);
+export var BranchNotFoundFault$: StaticErrorSchema = [-3, n0, _BNFF,
+  { [_aQE]: [`BranchNotFound`, 404], [_e]: _c, [_hE]: 404 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(BranchNotFoundFault$, BranchNotFoundFault);
+export var BranchQuotaExceededFault$: StaticErrorSchema = [-3, n0, _BQEF,
+  { [_aQE]: [`BranchQuotaExceeded`, 400], [_e]: _c, [_hE]: 400 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(BranchQuotaExceededFault$, BranchQuotaExceededFault);
 export var CertificateNotFoundFault$: StaticErrorSchema = [-3, n0, _CNFF,
   { [_aQE]: [`CertificateNotFound`, 404], [_e]: _c, [_hE]: 404 },
   [_m],
@@ -1840,6 +2076,48 @@ export var CustomDBEngineVersionQuotaExceededFault$: StaticErrorSchema = [-3, n0
   [0]
 ];
 n0_registry.registerError(CustomDBEngineVersionQuotaExceededFault$, CustomDBEngineVersionQuotaExceededFault);
+export var DataGroupEndpointAlreadyExistsFault$: StaticErrorSchema = [-3, n0, _DGEAEF,
+  { [_aQE]: [`DataGroupEndpointAlreadyExistsFault`, 400], [_e]: _c, [_hE]: 400 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(DataGroupEndpointAlreadyExistsFault$, DataGroupEndpointAlreadyExistsFault);
+export var DataGroupEndpointNameRequiredFault$: StaticErrorSchema = [-3, n0, _DGENRF,
+  { [_aQE]: [`DataGroupEndpointNameRequiredFault`, 400], [_e]: _c, [_hE]: 400 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(DataGroupEndpointNameRequiredFault$, DataGroupEndpointNameRequiredFault);
+export var DataGroupEndpointQuotaExceededFault$: StaticErrorSchema = [-3, n0, _DGEQEF,
+  { [_aQE]: [`DataGroupEndpointQuotaExceededFault`, 400], [_e]: _c, [_hE]: 400 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(DataGroupEndpointQuotaExceededFault$, DataGroupEndpointQuotaExceededFault);
+export var DataGroupNameInUseFault$: StaticErrorSchema = [-3, n0, _DGNIUF,
+  { [_aQE]: [`DataGroupNameInUseFault`, 400], [_e]: _c, [_hE]: 400 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(DataGroupNameInUseFault$, DataGroupNameInUseFault);
+export var DataGroupNotFoundFault$: StaticErrorSchema = [-3, n0, _DGNFF,
+  { [_aQE]: [`DataGroupNotFoundFault`, 404], [_e]: _c, [_hE]: 404 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(DataGroupNotFoundFault$, DataGroupNotFoundFault);
+export var DataGroupQuotaExceededFault$: StaticErrorSchema = [-3, n0, _DGQEF,
+  { [_aQE]: [`DataGroupQuotaExceededFault`, 400], [_e]: _c, [_hE]: 400 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(DataGroupQuotaExceededFault$, DataGroupQuotaExceededFault);
+export var DataGroupRestoreWindowNotFoundFault$: StaticErrorSchema = [-3, n0, _DGRWNFF,
+  { [_aQE]: [`DataGroupRestoreWindowNotFoundFault`, 404], [_e]: _c, [_hE]: 404 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(DataGroupRestoreWindowNotFoundFault$, DataGroupRestoreWindowNotFoundFault);
 export var DBCapacityReservationAlreadyExistsFault$: StaticErrorSchema = [-3, n0, _DBCRAEF,
   { [_aQE]: [`DBCapacityReservationAlreadyExists`, 400], [_e]: _c, [_hE]: 400 },
   [_m],
@@ -1900,6 +2178,54 @@ export var DBClusterEndpointQuotaExceededFault$: StaticErrorSchema = [-3, n0, _D
   [0]
 ];
 n0_registry.registerError(DBClusterEndpointQuotaExceededFault$, DBClusterEndpointQuotaExceededFault);
+export var DBClusterGroupAlreadyExistsFault$: StaticErrorSchema = [-3, n0, _DBCGAEF,
+  { [_aQE]: [`DBClusterGroupAlreadyExists`, 400], [_e]: _c, [_hE]: 400 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(DBClusterGroupAlreadyExistsFault$, DBClusterGroupAlreadyExistsFault);
+export var DBClusterGroupAutomatedBackupNotFoundFault$: StaticErrorSchema = [-3, n0, _DBCGABNFF,
+  { [_aQE]: [`DBClusterGroupAutomatedBackupNotFound`, 404], [_e]: _c, [_hE]: 404 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(DBClusterGroupAutomatedBackupNotFoundFault$, DBClusterGroupAutomatedBackupNotFoundFault);
+export var DBClusterGroupMemberQuotaExceededFault$: StaticErrorSchema = [-3, n0, _DBCGMQEF,
+  { [_aQE]: [`DBClusterGroupMemberQuotaExceeded`, 400], [_e]: _c, [_hE]: 400 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(DBClusterGroupMemberQuotaExceededFault$, DBClusterGroupMemberQuotaExceededFault);
+export var DBClusterGroupNotFoundFault$: StaticErrorSchema = [-3, n0, _DBCGNFF,
+  { [_aQE]: [`DBClusterGroupNotFound`, 404], [_e]: _c, [_hE]: 404 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(DBClusterGroupNotFoundFault$, DBClusterGroupNotFoundFault);
+export var DBClusterGroupQuotaExceededFault$: StaticErrorSchema = [-3, n0, _DBCGQEF,
+  { [_aQE]: [`DBClusterGroupQuotaExceeded`, 400], [_e]: _c, [_hE]: 400 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(DBClusterGroupQuotaExceededFault$, DBClusterGroupQuotaExceededFault);
+export var DBClusterGroupSnapshotAlreadyExistsFault$: StaticErrorSchema = [-3, n0, _DBCGSAEF,
+  { [_aQE]: [`DBClusterGroupSnapshotAlreadyExists`, 400], [_e]: _c, [_hE]: 400 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(DBClusterGroupSnapshotAlreadyExistsFault$, DBClusterGroupSnapshotAlreadyExistsFault);
+export var DBClusterGroupSnapshotNotFoundFault$: StaticErrorSchema = [-3, n0, _DBCGSNFF,
+  { [_aQE]: [`DBClusterGroupSnapshotNotFound`, 404], [_e]: _c, [_hE]: 404 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(DBClusterGroupSnapshotNotFoundFault$, DBClusterGroupSnapshotNotFoundFault);
+export var DBClusterGroupSnapshotQuotaExceededFault$: StaticErrorSchema = [-3, n0, _DBCGSQEF,
+  { [_aQE]: [`DBClusterGroupSnapshotQuotaExceeded`, 400], [_e]: _c, [_hE]: 400 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(DBClusterGroupSnapshotQuotaExceededFault$, DBClusterGroupSnapshotQuotaExceededFault);
 export var DBClusterNotFoundFault$: StaticErrorSchema = [-3, n0, _DBCNFF,
   { [_aQE]: [`DBClusterNotFoundFault`, 404], [_e]: _c, [_hE]: 404 },
   [_m],
@@ -1942,6 +2268,12 @@ export var DBClusterSnapshotAlreadyExistsFault$: StaticErrorSchema = [-3, n0, _D
   [0]
 ];
 n0_registry.registerError(DBClusterSnapshotAlreadyExistsFault$, DBClusterSnapshotAlreadyExistsFault);
+export var DBClusterSnapshotDataGroupNotFoundFault$: StaticErrorSchema = [-3, n0, _DBCSDGNFF,
+  { [_aQE]: [`DBClusterSnapshotDataGroupNotFoundFault`, 404], [_e]: _c, [_hE]: 404 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(DBClusterSnapshotDataGroupNotFoundFault$, DBClusterSnapshotDataGroupNotFoundFault);
 export var DBClusterSnapshotNotFoundFault$: StaticErrorSchema = [-3, n0, _DBCSNFF,
   { [_aQE]: [`DBClusterSnapshotNotFoundFault`, 404], [_e]: _c, [_hE]: 404 },
   [_m],
@@ -2242,6 +2574,12 @@ export var InsufficientAvailableIPsInSubnetFault$: StaticErrorSchema = [-3, n0, 
   [0]
 ];
 n0_registry.registerError(InsufficientAvailableIPsInSubnetFault$, InsufficientAvailableIPsInSubnetFault);
+export var InsufficientCapacityFault$: StaticErrorSchema = [-3, n0, _ICF,
+  { [_aQE]: [`InsufficientCapacity`, 400], [_e]: _c, [_hE]: 400 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(InsufficientCapacityFault$, InsufficientCapacityFault);
 export var InsufficientDBClusterCapacityFault$: StaticErrorSchema = [-3, n0, _IDBCCF,
   { [_aQE]: [`InsufficientDBClusterCapacityFault`, 403], [_e]: _c, [_hE]: 403 },
   [_m],
@@ -2290,12 +2628,30 @@ export var InvalidBlueGreenDeploymentStateFault$: StaticErrorSchema = [-3, n0, _
   [0]
 ];
 n0_registry.registerError(InvalidBlueGreenDeploymentStateFault$, InvalidBlueGreenDeploymentStateFault);
+export var InvalidBranchSourceFault$: StaticErrorSchema = [-3, n0, _IBSF,
+  { [_aQE]: [`InvalidBranchSource`, 400], [_e]: _c, [_hE]: 400 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(InvalidBranchSourceFault$, InvalidBranchSourceFault);
+export var InvalidBranchStateFault$: StaticErrorSchema = [-3, n0, _IBSFn,
+  { [_aQE]: [`InvalidBranchState`, 400], [_e]: _c, [_hE]: 400 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(InvalidBranchStateFault$, InvalidBranchStateFault);
 export var InvalidCustomDBEngineVersionStateFault$: StaticErrorSchema = [-3, n0, _ICDBEVSF,
   { [_aQE]: [`InvalidCustomDBEngineVersionStateFault`, 400], [_e]: _c, [_hE]: 400 },
   [_m],
   [0]
 ];
 n0_registry.registerError(InvalidCustomDBEngineVersionStateFault$, InvalidCustomDBEngineVersionStateFault);
+export var InvalidDataGroupStateFault$: StaticErrorSchema = [-3, n0, _IDGSF,
+  { [_aQE]: [`InvalidDataGroupStateFault`, 400], [_e]: _c, [_hE]: 400 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(InvalidDataGroupStateFault$, InvalidDataGroupStateFault);
 export var InvalidDBCapacityReservationStateFault$: StaticErrorSchema = [-3, n0, _IDBCRSF,
   { [_aQE]: [`InvalidDBCapacityReservationState`, 400], [_e]: _c, [_hE]: 400 },
   [_m],
@@ -2320,6 +2676,24 @@ export var InvalidDBClusterEndpointStateFault$: StaticErrorSchema = [-3, n0, _ID
   [0]
 ];
 n0_registry.registerError(InvalidDBClusterEndpointStateFault$, InvalidDBClusterEndpointStateFault);
+export var InvalidDBClusterGroupAutomatedBackupStateFault$: StaticErrorSchema = [-3, n0, _IDBCGABSF,
+  { [_aQE]: [`InvalidDBClusterGroupAutomatedBackupState`, 400], [_e]: _c, [_hE]: 400 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(InvalidDBClusterGroupAutomatedBackupStateFault$, InvalidDBClusterGroupAutomatedBackupStateFault);
+export var InvalidDBClusterGroupSnapshotStateFault$: StaticErrorSchema = [-3, n0, _IDBCGSSF,
+  { [_aQE]: [`InvalidDBClusterGroupSnapshotState`, 400], [_e]: _c, [_hE]: 400 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(InvalidDBClusterGroupSnapshotStateFault$, InvalidDBClusterGroupSnapshotStateFault);
+export var InvalidDBClusterGroupStateFault$: StaticErrorSchema = [-3, n0, _IDBCGSF,
+  { [_aQE]: [`InvalidDBClusterGroupState`, 400], [_e]: _c, [_hE]: 400 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(InvalidDBClusterGroupStateFault$, InvalidDBClusterGroupStateFault);
 export var InvalidDBClusterSnapshotStateFault$: StaticErrorSchema = [-3, n0, _IDBCSSF,
   { [_aQE]: [`InvalidDBClusterSnapshotStateFault`, 400], [_e]: _c, [_hE]: 400 },
   [_m],
@@ -2690,6 +3064,11 @@ export var AccountQuota$: StaticStructureSchema = [3, n0, _AQc,
   [_AQN, _U, _M],
   [0, 1, 1]
 ];
+export var AddDBClusterToDBClusterGroupMessage$: StaticStructureSchema = [3, n0, _ADBCTDBCGM,
+  0,
+  [_DBCGI, _DBCI, _DBCGUW],
+  [0, 0, 1], 2
+];
 export var AdditionalStorageVolume$: StaticStructureSchema = [3, n0, _ASV,
   0,
   [_VN, _AS, _IOPS, _MAS, _ST, _STt],
@@ -2779,6 +3158,16 @@ export var BlueGreenDeploymentTask$: StaticStructureSchema = [3, n0, _BGDT,
   0,
   [_N, _St],
   [0, 0]
+];
+export var Branch$: StaticStructureSchema = [3, n0, _B,
+  0,
+  [_BA, _BCT, _BET, _BN, _BRI, _DBCPG, _DBSGu, _E, _En, _EV, _HEE, _IAMDAE, _IAGE, _P, _RAo, _SC, _SA, _St, _TL, _TS, _VSG],
+  [0, 4, 4, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 1, 0, () => BranchScalingConfiguration$, 0, 0, [() => TagList, 0], 1, [() => VpcSecurityGroupMembershipList, 0]]
+];
+export var BranchScalingConfiguration$: StaticStructureSchema = [3, n0, _BSC,
+  0,
+  [_MC, _SUAP],
+  [1, 1]
 ];
 export var CancelDBCapacityReservationRequest$: StaticStructureSchema = [3, n0, _CDBCRR,
   0,
@@ -2872,7 +3261,7 @@ export var CopyDBParameterGroupResult$: StaticStructureSchema = [3, n0, _CDBPGR,
 ];
 export var CopyDBSnapshotMessage$: StaticStructureSchema = [3, n0, _CDBSM,
   0,
-  [_SDBSI, _TDBSI, _KKI, _T, _CTo, _PSU, _OGN, _TCAZ, _STn, _COG, _SAZ, _TS],
+  [_SDBSI, _TDBSI, _KKI, _T, _CTo, _PSU, _OGN, _TCAZ, _STn, _COG, _SAZ, _TSa],
   [0, 0, 0, [() => TagList, 0], 2, [() => SensitiveString, 0], 0, 0, 0, 2, 0, [() => TagSpecificationList, 0]], 2
 ];
 export var CopyDBSnapshotResult$: StaticStructureSchema = [3, n0, _CDBSR,
@@ -2900,14 +3289,34 @@ export var CreateBlueGreenDeploymentResponse$: StaticStructureSchema = [3, n0, _
   [_BGD],
   [[() => BlueGreenDeployment$, 0]]
 ];
+export var CreateBranchMessage$: StaticStructureSchema = [3, n0, _CBM,
+  0,
+  [_BN, _SDBCI, _SC, _SBN, _T, _TS],
+  [0, 0, () => BranchScalingConfiguration$, 0, [() => TagList, 0], 1], 2
+];
+export var CreateBranchResult$: StaticStructureSchema = [3, n0, _CBR,
+  0,
+  [_B],
+  [[() => Branch$, 0]]
+];
 export var CreateCustomDBEngineVersionMessage$: StaticStructureSchema = [3, n0, _CCDBEVM,
   0,
-  [_E, _EV, _DIFSBN, _DIFSP, _DIF, _II, _KMSKI, _SCDEVI, _UAPLI, _D, _Man, _T],
+  [_En, _EV, _DIFSBN, _DIFSP, _DIF, _II, _KMSKI, _SCDEVI, _UAPLI, _D, _Man, _T],
   [0, 0, 0, 0, 64 | 0, 0, 0, 0, 2, 0, 0, [() => TagList, 0]], 2
+];
+export var CreateDataGroupMessage$: StaticStructureSchema = [3, n0, _CDGM,
+  0,
+  [_DBCI, _DGN, _KKI, _AEC, _EE, _DGEN, _T],
+  [0, 0, 0, 128 | 0, 2, 0, [() => TagList, 0]], 2
+];
+export var CreateDataGroupResult$: StaticStructureSchema = [3, n0, _CDGR,
+  0,
+  [_DG],
+  [[() => DataGroup$, 0]]
 ];
 export var CreateDBCapacityReservationRequest$: StaticStructureSchema = [3, n0, _CDBCRRr,
   0,
-  [_DBCRN, _DBIC, _E, _CPAZ, _AZv, _ED, _SDta, _CDo, _LM, _T],
+  [_DBCRN, _DBIC, _En, _CPAZ, _AZv, _ED, _SDta, _CDo, _LM, _T],
   [0, 0, 0, 1, [() => AvailabilityZones, 0], 4, 4, 1, 0, [() => TagList, 0]], 5
 ];
 export var CreateDBCapacityReservationResponse$: StaticStructureSchema = [3, n0, _CDBCRRre,
@@ -2920,9 +3329,29 @@ export var CreateDBClusterEndpointMessage$: StaticStructureSchema = [3, n0, _CDB
   [_DBCI, _DBCEI, _ET, _SM, _EM, _T],
   [0, 0, 0, 64 | 0, 64 | 0, [() => TagList, 0]], 3
 ];
+export var CreateDBClusterGroupMessage$: StaticStructureSchema = [3, n0, _CDBCGM,
+  0,
+  [_DBCGI, _En, _PMW, _CTTS, _PBW, _BRP, _DP, _ER, _REC, _T, _TSa, _AU, _AUP],
+  [0, 0, 0, 2, 0, 1, 2, 2, [() => RoutingEndpointConfiguration$, 0], [() => TagList, 0], [() => TagSpecificationList, 0], 0, [() => SensitiveString, 0]], 2
+];
+export var CreateDBClusterGroupResult$: StaticStructureSchema = [3, n0, _CDBCGR,
+  0,
+  [_DBCG],
+  [[() => DBClusterGroup$, 0]]
+];
+export var CreateDBClusterGroupSnapshotMessage$: StaticStructureSchema = [3, n0, _CDBCGSM,
+  0,
+  [_DBCGI, _DBCGSI, _T],
+  [0, 0, [() => TagList, 0]], 2
+];
+export var CreateDBClusterGroupSnapshotResult$: StaticStructureSchema = [3, n0, _CDBCGSR,
+  0,
+  [_DBCGS],
+  [[() => DBClusterGroupSnapshot$, 0]]
+];
 export var CreateDBClusterMessage$: StaticStructureSchema = [3, n0, _CDBCM,
   0,
-  [_DBCI, _E, _AZv, _BRP, _CSN, _DN, _DBCPGN, _VSGI, _DBSGNu, _EV, _P, _MU, _MUP, _OGN, _PBW, _PMW, _RSI, _T, _SE, _KKI, _PSU, _EIAMDA, _BW, _ECLE, _EMn, _SC, _RCCC, _DBCIC, _AS, _STt, _I, _PA, _AMVU, _DP, _GCI, _EHE, _CTTS, _Do, _DIAMRN, _EGWF, _NT, _SVSC, _MIo, _MRA, _DIM, _EPI, _PIKMSKI, _PIRP, _ELD, _CST, _DBSI, _MMUP, _ELWF, _MUSKKI, _CACI, _ELS, _TS, _MUAT, _EVPCN, _WEC, _EIAG, _AR],
+  [_DBCI, _En, _AZv, _BRP, _CSN, _DN, _DBCPGN, _VSGI, _DBSGNu, _EV, _P, _MU, _MUP, _OGN, _PBW, _PMW, _RSI, _T, _SE, _KKI, _PSU, _EIAMDA, _BW, _ECLE, _EMn, _SC, _RCCC, _DBCIC, _AS, _STt, _I, _PA, _AMVU, _DP, _GCI, _EHE, _CTTS, _Do, _DIAMRN, _EGWF, _NT, _SVSC, _MIo, _MRA, _DIM, _EPI, _PIKMSKI, _PIRP, _ELD, _CST, _DBSI, _MMUP, _ELWF, _MUSKKI, _CACI, _ELS, _TSa, _MUAT, _EVPCN, _WEC, _EIAG, _AR],
   [0, 0, [() => AvailabilityZones, 0], 1, 0, 0, 0, [() => VpcSecurityGroupIdList, 0], 0, 0, 1, 0, [() => SensitiveString, 0], 0, 0, 0, 0, [() => TagList, 0], 2, 0, [() => SensitiveString, 0], 2, 1, 64 | 0, 0, () => ScalingConfiguration$, () => RdsCustomClusterConfiguration$, 0, 1, 0, 1, 2, 2, 2, 0, 2, 2, 0, 0, 2, 0, () => ServerlessV2ScalingConfiguration$, 1, 0, 0, 2, 0, 1, 2, 0, 0, 2, 2, 0, 0, 0, [() => TagSpecificationList, 0], 0, 2, 2, 2, [() => DBClusterAssociatedRoles, 0]], 2
 ];
 export var CreateDBClusterParameterGroupMessage$: StaticStructureSchema = [3, n0, _CDBCPGMr,
@@ -2952,12 +3381,12 @@ export var CreateDBClusterSnapshotResult$: StaticStructureSchema = [3, n0, _CDBC
 ];
 export var CreateDBInstanceMessage$: StaticStructureSchema = [3, n0, _CDBIM,
   0,
-  [_DBII, _DBIC, _E, _DBN, _AS, _MU, _MUP, _DBSGe, _VSGI, _AZ, _DBSGNu, _PMW, _DBPGN, _BRP, _PBW, _P, _MAZ, _EV, _AMVU, _LM, _I, _ST, _OGN, _CSN, _NCSN, _PA, _T, _DBCI, _STt, _TCA, _TCP, _SE, _KKI, _Do, _DF, _DO, _DASA, _DDI, _CTTS, _MIo, _MRA, _DIAMRN, _PT, _Ti, _EIAMDA, _DIM, _EPI, _PIKMSKI, _PIRP, _ECLE, _PF, _DP, _MAS, _ECOI, _NT, _BTa, _CIIP, _DBSI, _CACI, _MMUP, _MUSKKI, _MT, _DLV, _ELS, _ASVd, _TS, _DBCRI, _MUAT],
+  [_DBII, _DBIC, _En, _DBN, _AS, _MU, _MUP, _DBSGe, _VSGI, _AZ, _DBSGNu, _PMW, _DBPGN, _BRP, _PBW, _P, _MAZ, _EV, _AMVU, _LM, _I, _ST, _OGN, _CSN, _NCSN, _PA, _T, _DBCI, _STt, _TCA, _TCP, _SE, _KKI, _Do, _DF, _DO, _DASA, _DDI, _CTTS, _MIo, _MRA, _DIAMRN, _PT, _Ti, _EIAMDA, _DIM, _EPI, _PIKMSKI, _PIRP, _ECLE, _PF, _DP, _MAS, _ECOI, _NT, _BTa, _CIIP, _DBSI, _CACI, _MMUP, _MUSKKI, _MT, _DLV, _ELS, _ASVd, _TSa, _DBCRI, _MUAT],
   [0, 0, 0, 0, 1, 0, [() => SensitiveString, 0], [() => DBSecurityGroupNameList, 0], [() => VpcSecurityGroupIdList, 0], 0, 0, 0, 0, 1, 0, 1, 2, 0, 2, 0, 1, 1, 0, 0, 0, 2, [() => TagList, 0], 0, 0, 0, [() => SensitiveString, 0], 2, 0, 0, 0, 0, 0, 64 | 0, 2, 1, 0, 0, 1, 0, 2, 0, 2, 0, 1, 64 | 0, [() => ProcessorFeatureList, 0], 2, 1, 2, 0, 0, 0, 0, 0, 2, 0, 2, 2, 0, () => AdditionalStorageVolumesList, [() => TagSpecificationList, 0], 0, 0], 3
 ];
 export var CreateDBInstanceReadReplicaMessage$: StaticStructureSchema = [3, n0, _CDBIRRM,
   0,
-  [_DBII, _SDBII, _DBIC, _AZ, _P, _MAZ, _AMVU, _I, _ST, _OGN, _DBPGN, _PA, _T, _DBSGNu, _VSGI, _STt, _CTTS, _MIo, _MRA, _KKI, _PSU, _EIAMDA, _DIM, _EPI, _PIKMSKI, _PIRP, _ECLE, _PF, _UDPF, _DP, _Do, _DIAMRN, _DF, _DO, _DASA, _DDI, _RM, _ECOI, _NT, _MAS, _BTa, _CIIP, _AS, _SDBCI, _DLV, _USC, _CACI, _ASVd, _TS, _DBCRI],
+  [_DBII, _SDBII, _DBIC, _AZ, _P, _MAZ, _AMVU, _I, _ST, _OGN, _DBPGN, _PA, _T, _DBSGNu, _VSGI, _STt, _CTTS, _MIo, _MRA, _KKI, _PSU, _EIAMDA, _DIM, _EPI, _PIKMSKI, _PIRP, _ECLE, _PF, _UDPF, _DP, _Do, _DIAMRN, _DF, _DO, _DASA, _DDI, _RM, _ECOI, _NT, _MAS, _BTa, _CIIP, _AS, _SDBCI, _DLV, _USC, _CACI, _ASVd, _TSa, _DBCRI],
   [0, 0, 0, 0, 1, 2, 2, 1, 1, 0, 0, 2, [() => TagList, 0], 0, [() => VpcSecurityGroupIdList, 0], 0, 2, 1, 0, 0, [() => SensitiveString, 0], 2, 0, 2, 0, 1, 64 | 0, [() => ProcessorFeatureList, 0], 2, 2, 0, 0, 0, 0, 0, 64 | 0, 0, 2, 0, 1, 0, 0, 1, 0, 2, 2, 0, () => AdditionalStorageVolumesList, [() => TagSpecificationList, 0], 0], 1
 ];
 export var CreateDBInstanceReadReplicaResult$: StaticStructureSchema = [3, n0, _CDBIRRR,
@@ -3037,7 +3466,7 @@ export var CreateDBSubnetGroupResult$: StaticStructureSchema = [3, n0, _CDBSGRr,
 ];
 export var CreateEventSubscriptionMessage$: StaticStructureSchema = [3, n0, _CESM,
   0,
-  [_SN, _STA, _STo, _EC, _SIo, _En, _T],
+  [_SN, _STA, _STo, _EC, _SIo, _Ena, _T],
   [0, 0, 0, [() => EventCategoriesList, 0], [() => SourceIdsList, 0], 2, [() => TagList, 0]], 2
 ];
 export var CreateEventSubscriptionResult$: StaticStructureSchema = [3, n0, _CESR,
@@ -3047,7 +3476,7 @@ export var CreateEventSubscriptionResult$: StaticStructureSchema = [3, n0, _CESR
 ];
 export var CreateGlobalClusterMessage$: StaticStructureSchema = [3, n0, _CGCM,
   0,
-  [_GCI, _SDBCI, _E, _EV, _ELS, _DP, _DN, _SE, _T],
+  [_GCI, _SDBCI, _En, _EV, _ELS, _DP, _DN, _SE, _T],
   [0, 0, 0, 0, 0, 2, 0, 2, [() => TagList, 0]], 1
 ];
 export var CreateGlobalClusterResult$: StaticStructureSchema = [3, n0, _CGCR,
@@ -3057,8 +3486,8 @@ export var CreateGlobalClusterResult$: StaticStructureSchema = [3, n0, _CGCR,
 ];
 export var CreateIntegrationMessage$: StaticStructureSchema = [3, n0, _CIM,
   0,
-  [_SA, _TA, _IN, _KMSKI, _AEC, _T, _DFa, _D],
-  [0, 0, 0, 0, 128 | 0, [() => TagList, 0], 0, 0], 3
+  [_SA, _TA, _IN, _KMSKI, _AEC, _T, _DFa, _D, _DR],
+  [0, 0, 0, 0, 128 | 0, [() => TagList, 0], 0, 0, 0], 3
 ];
 export var CreateOptionGroupMessage$: StaticStructureSchema = [3, n0, _COGMr,
   0,
@@ -3085,9 +3514,24 @@ export var CustomDBEngineVersionAMI$: StaticStructureSchema = [3, n0, _CDBEVAMI,
   [_II, _St],
   [0, 0]
 ];
+export var DataGroup$: StaticStructureSchema = [3, n0, _DG,
+  0,
+  [_DBCI, _TDBCI, _DGN, _DGI, _DGA, _KKI, _AEC, _St, _E, _RE, _HZI, _TL, _DGCT, _SET],
+  [0, 0, 0, 0, 0, 0, 128 | 0, 0, 0, 0, 0, [() => TagList, 0], 4, 0]
+];
+export var DataGroupRestoreConfiguration$: StaticStructureSchema = [3, n0, _DGRC,
+  0,
+  [_DGI, _AEC, _KKI],
+  [0, 128 | 0, 0], 1
+];
+export var DataGroupRestoreWindow$: StaticStructureSchema = [3, n0, _DGRW,
+  0,
+  [_DGI, _DBCABA, _KKI, _SET, _AEC, _RW],
+  [0, 0, 0, 0, 128 | 0, () => RestoreWindow$]
+];
 export var DBCapacityReservation$: StaticStructureSchema = [3, n0, _DBCR,
   0,
-  [_DBCRN, _DBIC, _E, _LM, _RCPAZ, _ACPAZL, _ED, _CDr, _SDta, _CIo, _Sta, _DBCRA, _DBCRI, _TL],
+  [_DBCRN, _DBIC, _En, _LM, _RCPAZ, _ACPAZL, _ED, _CDr, _SDta, _CIo, _Sta, _DBCRA, _DBCRI, _TL],
   [0, 0, 0, 0, 1, [() => AvailableCapacityPerAvailabilityZoneList, 0], 4, 4, 4, () => DBCapacityReservationCommitmentInfo$, 0, 0, 0, [() => TagList, 0]]
 ];
 export var DBCapacityReservationCommitmentInfo$: StaticStructureSchema = [3, n0, _DBCRCI,
@@ -3097,8 +3541,8 @@ export var DBCapacityReservationCommitmentInfo$: StaticStructureSchema = [3, n0,
 ];
 export var DBCluster$: StaticStructureSchema = [3, n0, _DBC,
   0,
-  [_AS, _AZv, _BRP, _CSN, _DN, _DBCI, _DBCPG, _DBSGu, _St, _PP, _ERT, _End, _RE, _CE, _MAZ, _E, _EV, _LRT, _P, _MU, _DBCOGM, _PBW, _PMW, _URO, _RSI, _RRI, _SIt, _DBCM, _VSG, _HZI, _SE, _SET, _KKI, _DCRI, _DBCA, _AR, _IAMDAE, _CGI, _CCT, _EBT, _BW, _BCCR, _ECLEn, _Ca, _PMV, _EMn, _SCI, _RCCC, _DBCIC, _STt, _I, _ST, _IOONAMT, _PA, _AMVU, _DP, _HEE, _ASM, _ASS, _ASKKI, _ASKSN, _CTTS, _CAC, _DM, _TL, _GCI, _GWFS, _GWFR, _NT, _ART, _SVSC, _SVPV, _MIo, _MRA, _DIM, _PIE, _PIKMSKI, _PIRP, _DBSI, _MUS, _LWFS, _ABRPA, _LD, _CST, _CD, _ELS, _VPCNE, _IAGE],
-  [1, [() => AvailabilityZones, 0], 1, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 64 | 0, 2, 0, 0, 4, 1, 0, [() => DBClusterOptionGroupMemberships, 0], 0, 0, 0, 0, [() => ReadReplicaIdentifierList, 0], [() => DBClusterStatusInfoList, 0], [() => DBClusterMemberList, 0], [() => VpcSecurityGroupMembershipList, 0], 0, 2, 0, 0, 0, 0, [() => DBClusterRoles, 0], 2, 0, 4, 4, 1, 1, 64 | 0, 1, [() => ClusterPendingModifiedValues$, 0], 0, () => ScalingConfigurationInfo$, () => RdsCustomClusterConfiguration$, 0, 0, 1, 1, 4, 2, 2, 2, 2, 0, 0, 0, 0, 2, 2, [() => DomainMembershipList, 0], [() => TagList, 0], 0, 0, 2, 0, 4, () => ServerlessV2ScalingConfigurationInfo$, 0, 1, 0, 0, 2, 0, 1, 0, () => MasterUserSecret$, 0, 0, () => LimitlessDatabase$, 0, () => CertificateDetails$, 0, 2, 2]
+  [_AS, _AZv, _BRP, _CSN, _DN, _DBCI, _DBCPG, _DBSGu, _St, _PP, _ERT, _E, _RE, _CE, _MAZ, _En, _EV, _LRT, _P, _MU, _DBCOGM, _PBW, _PMW, _URO, _RSI, _RRI, _SIt, _DBCM, _VSG, _HZI, _SE, _SET, _KKI, _DCRI, _DBCA, _AR, _IAMDAE, _CGI, _CCT, _EBT, _BW, _BCCR, _ECLEn, _Ca, _PMV, _EMn, _SCI, _RCCC, _DBCIC, _STt, _I, _ST, _IOONAMT, _PA, _AMVU, _DP, _HEE, _ASM, _ASS, _ASKKI, _ASKSN, _CTTS, _CAC, _DM, _TL, _GCI, _GWFS, _GWFR, _NT, _ART, _SVSC, _SVPV, _MIo, _MRA, _DIM, _PIE, _PIKMSKI, _PIRP, _DBSI, _MUS, _LWFS, _ABRPA, _LD, _CST, _CD, _ELS, _VPCNE, _IAGE, _DBCGI, _DBCGUW, _CDGP, _DGDI],
+  [1, [() => AvailabilityZones, 0], 1, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 64 | 0, 2, 0, 0, 4, 1, 0, [() => DBClusterOptionGroupMemberships, 0], 0, 0, 0, 0, [() => ReadReplicaIdentifierList, 0], [() => DBClusterStatusInfoList, 0], [() => DBClusterMemberList, 0], [() => VpcSecurityGroupMembershipList, 0], 0, 2, 0, 0, 0, 0, [() => DBClusterRoles, 0], 2, 0, 4, 4, 1, 1, 64 | 0, 1, [() => ClusterPendingModifiedValues$, 0], 0, () => ScalingConfigurationInfo$, () => RdsCustomClusterConfiguration$, 0, 0, 1, 1, 4, 2, 2, 2, 2, 0, 0, 0, 0, 2, 2, [() => DomainMembershipList, 0], [() => TagList, 0], 0, 0, 2, 0, 4, () => ServerlessV2ScalingConfigurationInfo$, 0, 1, 0, 0, 2, 0, 1, 0, () => MasterUserSecret$, 0, 0, () => LimitlessDatabase$, 0, () => CertificateDetails$, 0, 2, 2, 0, 1, 2, 0]
 ];
 export var DBClusterAssociatedRole$: StaticStructureSchema = [3, n0, _DBCAR,
   0,
@@ -3107,8 +3551,8 @@ export var DBClusterAssociatedRole$: StaticStructureSchema = [3, n0, _DBCAR,
 ];
 export var DBClusterAutomatedBackup$: StaticStructureSchema = [3, n0, _DBCAB,
   0,
-  [_E, _VI, _DBCABA, _DBCI, _RW, _MU, _DCRI, _R, _LM, _St, _IAMDAE, _CCT, _SE, _SET, _AS, _EV, _DBCA, _BRP, _PBW, _EMn, _AZv, _P, _KKI, _STt, _I, _ST, _ABRPA, _TL],
-  [0, 0, 0, 0, () => RestoreWindow$, 0, 0, 0, 0, 0, 2, 4, 2, 0, 1, 0, 0, 1, 0, 0, [() => AvailabilityZones, 0], 1, 0, 0, 1, 1, 0, [() => TagList, 0]]
+  [_En, _VI, _DBCABA, _DBCI, _RW, _MU, _DCRI, _R, _LM, _St, _IAMDAE, _CCT, _SE, _SET, _AS, _EV, _DBCA, _BRP, _PBW, _EMn, _AZv, _P, _KKI, _STt, _I, _ST, _ABRPA, _TL, _CDGP],
+  [0, 0, 0, 0, () => RestoreWindow$, 0, 0, 0, 0, 0, 2, 4, 2, 0, 1, 0, 0, 1, 0, 0, [() => AvailabilityZones, 0], 1, 0, 0, 1, 1, 0, [() => TagList, 0], 2]
 ];
 export var DBClusterAutomatedBackupMessage$: StaticStructureSchema = [3, n0, _DBCABM,
   0,
@@ -3132,13 +3576,48 @@ export var DBClusterCapacityInfo$: StaticStructureSchema = [3, n0, _DBCCI,
 ];
 export var DBClusterEndpoint$: StaticStructureSchema = [3, n0, _DBCE,
   0,
-  [_DBCEI, _DBCI, _DBCERI, _End, _St, _ET, _CET, _SM, _EM, _DBCEA],
+  [_DBCEI, _DBCI, _DBCERI, _E, _St, _ET, _CET, _SM, _EM, _DBCEA],
   [0, 0, 0, 0, 0, 0, 0, 64 | 0, 64 | 0, 0]
 ];
 export var DBClusterEndpointMessage$: StaticStructureSchema = [3, n0, _DBCEM,
   0,
   [_Ma, _DBCEl],
   [0, [() => DBClusterEndpointList, 0]]
+];
+export var DBClusterGroup$: StaticStructureSchema = [3, n0, _DBCG,
+  0,
+  [_DBCGI, _DBCGRI, _DBCGA, _St, _En, _MEVi, _MEVa, _PMV, _PMW, _CTTS, _PBW, _BRP, _ERT, _LRT, _DBCGCT, _DP, _REo, _RECI, _TL, _DBCGM, _AU],
+  [0, 0, 0, 0, 0, 0, 0, () => DBClusterGroupPendingModifiedValues$, 0, 2, 0, 1, 4, 4, 4, 2, 2, [() => RoutingEndpointConfigurationInfo$, 0], [() => TagList, 0], [() => DBClusterGroupMemberList, 0], 0]
+];
+export var DBClusterGroupAutomatedBackup$: StaticStructureSchema = [3, n0, _DBCGAB,
+  0,
+  [_En, _DBCGABA, _DBCGA, _DBCGI, _DBCGRI, _RW, _R, _St, _BRP, _PBW, _DBCGCT, _TL],
+  [0, 0, 0, 0, 0, () => RestoreWindow$, 0, 0, 1, 0, 4, [() => TagList, 0]]
+];
+export var DBClusterGroupAutomatedBackupMember$: StaticStructureSchema = [3, n0, _DBCGABM,
+  0,
+  [_DBCI, _DBCRIl, _KKI, _SET, _EIAMDA, _EV, _MIe],
+  [0, 0, 0, 0, 2, 0, () => MembershipInterval$]
+];
+export var DBClusterGroupMember$: StaticStructureSchema = [3, n0, _DBCGMl,
+  0,
+  [_DBCA],
+  [0]
+];
+export var DBClusterGroupMemberSnapshot$: StaticStructureSchema = [3, n0, _DBCGMS,
+  0,
+  [_DBCI, _DBCRIl, _KKI, _EV, _SET],
+  [0, 0, 0, 0, 0]
+];
+export var DBClusterGroupPendingModifiedValues$: StaticStructureSchema = [3, n0, _DBCGPMV,
+  0,
+  [_EV],
+  [0]
+];
+export var DBClusterGroupSnapshot$: StaticStructureSchema = [3, n0, _DBCGS,
+  0,
+  [_DBCGSI, _DBCGI, _DBCGRI, _DBCGSA, _STna, _SCT, _En, _St, _SDT, _DBCGMSl, _BRP, _PBW, _AU, _TL],
+  [0, 0, 0, 0, 0, 4, 0, 0, 4, [() => DBClusterGroupMemberSnapshotList, 0], 1, 0, 0, [() => TagList, 0]]
 ];
 export var DBClusterMember$: StaticStructureSchema = [3, n0, _DBCMl,
   0,
@@ -3182,8 +3661,8 @@ export var DBClusterRole$: StaticStructureSchema = [3, n0, _DBCRl,
 ];
 export var DBClusterSnapshot$: StaticStructureSchema = [3, n0, _DBCS,
   0,
-  [_AZv, _DBCSI, _DBCI, _SCT, _E, _EMn, _AS, _St, _P, _VI, _CCT, _MU, _EV, _LM, _STna, _PP, _SE, _SET, _BRP, _PBW, _KKI, _DBCSA, _SDBCSA, _IAMDAE, _TL, _STt, _ST, _DCRI, _DBSI],
-  [[() => AvailabilityZones, 0], 0, 0, 4, 0, 0, 1, 0, 1, 0, 4, 0, 0, 0, 0, 1, 2, 0, 1, 0, 0, 0, 0, 2, [() => TagList, 0], 0, 1, 0, 0]
+  [_AZv, _DBCSI, _DBCI, _SCT, _En, _EMn, _AS, _St, _P, _VI, _CCT, _MU, _EV, _LM, _STna, _PP, _SE, _SET, _BRP, _PBW, _KKI, _DBCSA, _SDBCSA, _IAMDAE, _TL, _STt, _ST, _DCRI, _DBSI, _CDGP],
+  [[() => AvailabilityZones, 0], 0, 0, 4, 0, 0, 1, 0, 1, 0, 4, 0, 0, 0, 0, 1, 2, 0, 1, 0, 0, 0, 0, 2, [() => TagList, 0], 0, 1, 0, 0, 2]
 ];
 export var DBClusterSnapshotAttribute$: StaticStructureSchema = [3, n0, _DBCSAl,
   0,
@@ -3194,6 +3673,11 @@ export var DBClusterSnapshotAttributesResult$: StaticStructureSchema = [3, n0, _
   0,
   [_DBCSI, _DBCSAlu],
   [0, [() => DBClusterSnapshotAttributeList, 0]]
+];
+export var DBClusterSnapshotDataGroup$: StaticStructureSchema = [3, n0, _DBCSDG,
+  0,
+  [_DBCSI, _DBCI, _DGN, _DGI, _DBCSCT, _KKI, _AEC, _SET],
+  [0, 0, 0, 0, 4, 0, 128 | 0, 0]
 ];
 export var DBClusterSnapshotMessage$: StaticStructureSchema = [3, n0, _DBCSM,
   0,
@@ -3207,8 +3691,8 @@ export var DBClusterStatusInfo$: StaticStructureSchema = [3, n0, _DBCSIl,
 ];
 export var DBEngineVersion$: StaticStructureSchema = [3, n0, _DBEV,
   0,
-  [_E, _MEV, _EV, _DIFSBN, _DIFSP, _DIF, _CDBEVM, _DBPGF, _DBED, _DBEVA, _DBEVD, _DCS, _FR, _Im, _DBEMT, _KMSKI, _CT, _SCS, _SNCS, _VUT, _STu, _ELTx, _SLETCL, _SRR, _SEM, _SFN, _St, _SPQ, _SGD, _TL, _SB, _SLD, _SCRWR, _SCACI, _SLWF, _SIup, _SVFS],
-  [0, 0, 0, 0, 0, 64 | 0, 0, 0, 0, 0, 0, () => CharacterSet$, 0, () => CustomDBEngineVersionAMI$, 0, 0, 4, [() => SupportedCharacterSetsList, 0], [() => SupportedCharacterSetsList, 0], [() => ValidUpgradeTargetList, 0], [() => SupportedTimezonesList, 0], 64 | 0, 2, 2, 64 | 0, 64 | 0, 0, 2, 2, [() => TagList, 0], 2, 2, 2, 64 | 0, 2, 2, () => ServerlessV2FeaturesSupport$]
+  [_En, _MEV, _EV, _DIFSBN, _DIFSP, _DIF, _CDBEVM, _DBPGF, _DBED, _DBEVA, _DBEVD, _DCS, _FR, _Im, _DBEMT, _KMSKI, _CT, _SCS, _SNCS, _VUT, _STu, _ELTx, _SLETCL, _SRR, _SEM, _SFN, _St, _SPQ, _SGD, _TL, _SB, _SLD, _SCRWR, _SCACI, _SLWF, _SIup, _SDG, _SVFS, _SDBCG],
+  [0, 0, 0, 0, 0, 64 | 0, 0, 0, 0, 0, 0, () => CharacterSet$, 0, () => CustomDBEngineVersionAMI$, 0, 0, 4, [() => SupportedCharacterSetsList, 0], [() => SupportedCharacterSetsList, 0], [() => ValidUpgradeTargetList, 0], [() => SupportedTimezonesList, 0], 64 | 0, 2, 2, 64 | 0, 64 | 0, 0, 2, 2, [() => TagList, 0], 2, 2, 2, 64 | 0, 2, 2, 2, () => ServerlessV2FeaturesSupport$, 2]
 ];
 export var DBEngineVersionMessage$: StaticStructureSchema = [3, n0, _DBEVM,
   0,
@@ -3217,12 +3701,12 @@ export var DBEngineVersionMessage$: StaticStructureSchema = [3, n0, _DBEVM,
 ];
 export var DBInstance$: StaticStructureSchema = [3, n0, _DBI,
   0,
-  [_DBII, _DBIC, _E, _DBIS, _MU, _DBN, _End, _PE, _AS, _ICTn, _PBW, _BRP, _DBSGe, _VSG, _DBPGa, _AZ, _DBSGu, _PMW, _URO, _PMV, _LRT, _MAZ, _EV, _AMVU, _RRSDBII, _RRDBII, _RRDBCI, _RM, _LM, _I, _ST, _OGM, _CSN, _NCSN, _SAZe, _PA, _SIt, _STt, _SET, _TCA, _DIP, _DBCI, _SE, _KKI, _DRI, _CACI, _DM, _CTTS, _MIo, _EMRA, _MRA, _PT, _DBIA, _Ti, _IAMDAE, _DIM, _PIE, _PIKMSKI, _PIRP, _ECLEn, _PF, _DP, _AR, _LE, _MAS, _TL, _AM, _RFAMT, _COIE, _NT, _ASS, _ASKKI, _ASKSN, _ASM, _ASENAFI, _ABRPA, _DBIABR, _BTa, _ART, _CIIP, _ASPS, _CD, _DBSI, _MUS, _RRSDBCI, _PP, _MT, _DLV, _ISCUA, _ELS, _ASVd, _SVS, _SOS, _SOPP, _DBCRI, _VPCNE],
+  [_DBII, _DBIC, _En, _DBIS, _MU, _DBN, _E, _PE, _AS, _ICTn, _PBW, _BRP, _DBSGe, _VSG, _DBPGa, _AZ, _DBSGu, _PMW, _URO, _PMV, _LRT, _MAZ, _EV, _AMVU, _RRSDBII, _RRDBII, _RRDBCI, _RM, _LM, _I, _ST, _OGM, _CSN, _NCSN, _SAZe, _PA, _SIt, _STt, _SET, _TCA, _DIP, _DBCI, _SE, _KKI, _DRI, _CACI, _DM, _CTTS, _MIo, _EMRA, _MRA, _PT, _DBIA, _Ti, _IAMDAE, _DIM, _PIE, _PIKMSKI, _PIRP, _ECLEn, _PF, _DP, _AR, _LE, _MAS, _TL, _AM, _RFAMT, _COIE, _NT, _ASS, _ASKKI, _ASKSN, _ASM, _ASENAFI, _ABRPA, _DBIABR, _BTa, _ART, _CIIP, _ASPS, _CD, _DBSI, _MUS, _RRSDBCI, _PP, _MT, _DLV, _ISCUA, _ELS, _ASVd, _SVS, _SOS, _SOPP, _DBCRI, _VPCNE],
   [0, 0, 0, 0, 0, 0, () => Endpoint$, () => PrimaryEndpoint$, 1, 4, 0, 1, [() => DBSecurityGroupMembershipList, 0], [() => VpcSecurityGroupMembershipList, 0], [() => DBParameterGroupStatusList, 0], 0, [() => DBSubnetGroup$, 0], 0, 0, [() => PendingModifiedValues$, 0], 4, 2, 0, 2, 0, [() => ReadReplicaDBInstanceIdentifierList, 0], [() => ReadReplicaDBClusterIdentifierList, 0], 0, 0, 1, 1, [() => OptionGroupMembershipList, 0], 0, 0, 0, 2, [() => DBInstanceStatusInfoList, 0], 0, 0, 0, 1, 0, 2, 0, 0, 0, [() => DomainMembershipList, 0], 2, 1, 0, 0, 1, 0, 0, 2, 0, 2, 0, 1, 64 | 0, [() => ProcessorFeatureList, 0], 2, [() => DBInstanceRoles, 0], () => Endpoint$, 1, [() => TagList, 0], 0, 4, 2, 0, 0, 0, 0, 0, 2, 0, [() => DBInstanceAutomatedBackupsReplicationList, 0], 0, 4, 0, 0, () => CertificateDetails$, 0, () => MasterUserSecret$, 0, 0, 2, 2, 2, 0, () => AdditionalStorageVolumesOutputList, 0, 0, 1, 0, 2]
 ];
 export var DBInstanceAutomatedBackup$: StaticStructureSchema = [3, n0, _DBIAB,
   0,
-  [_DBIA, _DRI, _R, _DBII, _RW, _AS, _St, _P, _AZ, _VI, _ICTn, _MU, _E, _EV, _LM, _I, _ST, _OGN, _TCA, _Enc, _SET, _STt, _KKI, _Ti, _IAMDAE, _BRP, _PBW, _DBIABA, _DBIABR, _BTa, _MT, _ABRPA, _TL, _DLV, _ASVd],
+  [_DBIA, _DRI, _R, _DBII, _RW, _AS, _St, _P, _AZ, _VI, _ICTn, _MU, _En, _EV, _LM, _I, _ST, _OGN, _TCA, _Enc, _SET, _STt, _KKI, _Ti, _IAMDAE, _BRP, _PBW, _DBIABA, _DBIABR, _BTa, _MT, _ABRPA, _TL, _DLV, _ASVd],
   [0, 0, 0, 0, () => RestoreWindow$, 1, 0, 1, 0, 0, 4, 0, 0, 0, 0, 1, 1, 0, 0, 2, 0, 0, 0, 0, 2, 1, 0, 0, [() => DBInstanceAutomatedBackupsReplicationList, 0], 0, 2, 0, [() => TagList, 0], 2, () => AdditionalStorageVolumesList]
 ];
 export var DBInstanceAutomatedBackupMessage$: StaticStructureSchema = [3, n0, _DBIABM,
@@ -3252,7 +3736,7 @@ export var DBInstanceStatusInfo$: StaticStructureSchema = [3, n0, _DBISI,
 ];
 export var DBMajorEngineVersion$: StaticStructureSchema = [3, n0, _DBMEV,
   0,
-  [_E, _MEV, _SEL],
+  [_En, _MEV, _SEL],
   [0, 0, [() => SupportedEngineLifecycleList, 0]]
 ];
 export var DBParameterGroup$: StaticStructureSchema = [3, n0, _DBPG,
@@ -3282,17 +3766,17 @@ export var DBParameterGroupStatus$: StaticStructureSchema = [3, n0, _DBPGS,
 ];
 export var DBProxy$: StaticStructureSchema = [3, n0, _DBP,
   0,
-  [_DBPN, _DBPA, _St, _EF, _VI, _VSGI, _VSI, _DAS, _A, _RA, _End, _RTLS, _ICT, _DL, _CDre, _UD, _ENT, _TCNT],
+  [_DBPN, _DBPA, _St, _EF, _VI, _VSGI, _VSI, _DAS, _A, _RA, _E, _RTLS, _ICT, _DL, _CDre, _UD, _ENT, _TCNT],
   [0, 0, 0, 0, 0, 64 | 0, 64 | 0, 0, () => UserAuthConfigInfoList, 0, 0, 2, 1, 2, 4, 4, 0, 0]
 ];
 export var DBProxyEndpoint$: StaticStructureSchema = [3, n0, _DBPE,
   0,
-  [_DBPEN, _DBPEA, _DBPN, _St, _VI, _VSGI, _VSI, _End, _CDre, _TR, _ID, _ENT],
+  [_DBPEN, _DBPEA, _DBPN, _St, _VI, _VSGI, _VSI, _E, _CDre, _TR, _ID, _ENT],
   [0, 0, 0, 0, 0, 64 | 0, 64 | 0, 0, 4, 0, 2, 0]
 ];
 export var DBProxyTarget$: StaticStructureSchema = [3, n0, _DBPT,
   0,
-  [_TA, _End, _TCI, _RRId, _P, _Ty, _Ro, _TH],
+  [_TA, _E, _TCI, _RRId, _P, _Ty, _Ro, _TH],
   [0, 0, 0, 0, 1, 0, 0, () => TargetHealth$]
 ];
 export var DBProxyTargetGroup$: StaticStructureSchema = [3, n0, _DBPTG,
@@ -3332,12 +3816,12 @@ export var DBSecurityGroupMessage$: StaticStructureSchema = [3, n0, _DBSGMe,
 ];
 export var DBShardGroup$: StaticStructureSchema = [3, n0, _DBSGh,
   0,
-  [_DBSGRI, _DBSGI, _DBCI, _MACU, _MACUi, _CR, _St, _PA, _End, _DBSGAh, _TL],
+  [_DBSGRI, _DBSGI, _DBCI, _MACU, _MACUi, _CR, _St, _PA, _E, _DBSGAh, _TL],
   [0, 0, 0, 1, 1, 1, 0, 2, 0, 0, [() => TagList, 0]]
 ];
 export var DBSnapshot$: StaticStructureSchema = [3, n0, _DBS,
   0,
-  [_DBSIn, _DBII, _SCT, _E, _AS, _St, _P, _AZ, _VI, _ICTn, _MU, _EV, _LM, _STna, _I, _ST, _OGN, _PP, _SR, _SDBSI, _STt, _TCA, _Enc, _SET, _BRP, _PBW, _KKI, _DBSA, _Ti, _IAMDAE, _PF, _DRI, _TL, _STn, _OSCT, _SDT, _DBSI, _MT, _DLV, _ASVd, _SAZ, _FSSIB],
+  [_DBSIn, _DBII, _SCT, _En, _AS, _St, _P, _AZ, _VI, _ICTn, _MU, _EV, _LM, _STna, _I, _ST, _OGN, _PP, _SR, _SDBSI, _STt, _TCA, _Enc, _SET, _BRP, _PBW, _KKI, _DBSA, _Ti, _IAMDAE, _PF, _DRI, _TL, _STn, _OSCT, _SDT, _DBSI, _MT, _DLV, _ASVd, _SAZ, _FSSIB],
   [0, 0, 4, 0, 1, 0, 1, 0, 0, 4, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 2, 0, 1, 0, 0, 0, 0, 2, [() => ProcessorFeatureList, 0], 0, [() => TagList, 0], 0, 4, 4, 0, 2, 2, () => AdditionalStorageVolumesList, 0, 1]
 ];
 export var DBSnapshotAttribute$: StaticStructureSchema = [3, n0, _DBSAn,
@@ -3385,10 +3869,30 @@ export var DeleteBlueGreenDeploymentResponse$: StaticStructureSchema = [3, n0, _
   [_BGD],
   [[() => BlueGreenDeployment$, 0]]
 ];
+export var DeleteBranchMessage$: StaticStructureSchema = [3, n0, _DBM,
+  0,
+  [_BN, _DBCI],
+  [0, 0], 2
+];
+export var DeleteBranchResult$: StaticStructureSchema = [3, n0, _DBRel,
+  0,
+  [_B],
+  [[() => Branch$, 0]]
+];
 export var DeleteCustomDBEngineVersionMessage$: StaticStructureSchema = [3, n0, _DCDBEVM,
   0,
-  [_E, _EV],
+  [_En, _EV],
   [0, 0], 2
+];
+export var DeleteDataGroupMessage$: StaticStructureSchema = [3, n0, _DDGM,
+  0,
+  [_DGI],
+  [0], 1
+];
+export var DeleteDataGroupResult$: StaticStructureSchema = [3, n0, _DDGR,
+  0,
+  [_DG],
+  [[() => DataGroup$, 0]]
 ];
 export var DeleteDBClusterAutomatedBackupMessage$: StaticStructureSchema = [3, n0, _DDBCABM,
   0,
@@ -3404,6 +3908,36 @@ export var DeleteDBClusterEndpointMessage$: StaticStructureSchema = [3, n0, _DDB
   0,
   [_DBCEI],
   [0], 1
+];
+export var DeleteDBClusterGroupAutomatedBackupMessage$: StaticStructureSchema = [3, n0, _DDBCGABM,
+  0,
+  [_DBCGRI],
+  [0], 1
+];
+export var DeleteDBClusterGroupAutomatedBackupResult$: StaticStructureSchema = [3, n0, _DDBCGABR,
+  0,
+  [_DBCGAB],
+  [[() => DBClusterGroupAutomatedBackup$, 0]]
+];
+export var DeleteDBClusterGroupMessage$: StaticStructureSchema = [3, n0, _DDBCGM,
+  0,
+  [_DBCGI, _DAB],
+  [0, 2], 1
+];
+export var DeleteDBClusterGroupResult$: StaticStructureSchema = [3, n0, _DDBCGR,
+  0,
+  [_DBCG],
+  [[() => DBClusterGroup$, 0]]
+];
+export var DeleteDBClusterGroupSnapshotMessage$: StaticStructureSchema = [3, n0, _DDBCGSM,
+  0,
+  [_DBCGSI],
+  [0], 1
+];
+export var DeleteDBClusterGroupSnapshotResult$: StaticStructureSchema = [3, n0, _DDBCGSR,
+  0,
+  [_DBCGS],
+  [[() => DBClusterGroupSnapshot$, 0]]
 ];
 export var DeleteDBClusterMessage$: StaticStructureSchema = [3, n0, _DDBCM,
   0,
@@ -3565,10 +4099,40 @@ export var DescribeBlueGreenDeploymentsResponse$: StaticStructureSchema = [3, n0
   [_BGDl, _Ma],
   [[() => BlueGreenDeploymentList, 0], 0]
 ];
+export var DescribeBranchesMessage$: StaticStructureSchema = [3, n0, _DBMe,
+  0,
+  [_BN, _DBCI, _Fi, _Ma, _MR],
+  [0, 0, [() => FilterList, 0], 0, 1]
+];
+export var DescribeBranchesResponse$: StaticStructureSchema = [3, n0, _DBRes,
+  0,
+  [_Br, _Ma],
+  [[() => BranchList, 0], 0]
+];
 export var DescribeCertificatesMessage$: StaticStructureSchema = [3, n0, _DCM,
   0,
   [_CI, _Fi, _MR, _Ma],
   [0, [() => FilterList, 0], 1, 0]
+];
+export var DescribeDataGroupRestoreWindowsMessage$: StaticStructureSchema = [3, n0, _DDGRWM,
+  0,
+  [_DGI, _DBCABA, _RTT, _MR, _Ma],
+  [0, 0, 4, 1, 0]
+];
+export var DescribeDataGroupRestoreWindowsResponse$: StaticStructureSchema = [3, n0, _DDGRWR,
+  0,
+  [_DGRWa, _Ma],
+  [[() => DataGroupRestoreWindowList, 0], 0]
+];
+export var DescribeDataGroupsMessage$: StaticStructureSchema = [3, n0, _DDGMe,
+  0,
+  [_DGI, _DBCI, _Fi, _MR, _Ma],
+  [0, 0, [() => FilterList, 0], 1, 0]
+];
+export var DescribeDataGroupsResponse$: StaticStructureSchema = [3, n0, _DDGRe,
+  0,
+  [_DGa, _Ma],
+  [[() => DataGroupList, 0], 0]
 ];
 export var DescribeDBCapacityReservationsRequest$: StaticStructureSchema = [3, n0, _DDBCRR,
   0,
@@ -3595,6 +4159,46 @@ export var DescribeDBClusterEndpointsMessage$: StaticStructureSchema = [3, n0, _
   [_DBCI, _DBCEI, _Fi, _MR, _Ma],
   [0, 0, [() => FilterList, 0], 1, 0]
 ];
+export var DescribeDBClusterGroupAutomatedBackupMembersMessage$: StaticStructureSchema = [3, n0, _DDBCGABMM,
+  0,
+  [_DBCGI, _DBCGRI, _DBCRIl, _RTT, _MR, _Ma],
+  [0, 0, 0, 4, 1, 0]
+];
+export var DescribeDBClusterGroupAutomatedBackupMembersResponse$: StaticStructureSchema = [3, n0, _DDBCGABMR,
+  0,
+  [_DBCGABMl, _Ma],
+  [[() => DBClusterGroupAutomatedBackupMemberList, 0], 0]
+];
+export var DescribeDBClusterGroupAutomatedBackupsMessage$: StaticStructureSchema = [3, n0, _DDBCGABMe,
+  0,
+  [_DBCGI, _DBCGRI, _Fi, _MR, _Ma],
+  [0, 0, [() => FilterList, 0], 1, 0]
+];
+export var DescribeDBClusterGroupAutomatedBackupsResponse$: StaticStructureSchema = [3, n0, _DDBCGABRe,
+  0,
+  [_DBCGABl, _Ma],
+  [[() => DBClusterGroupAutomatedBackupList, 0], 0]
+];
+export var DescribeDBClusterGroupsMessage$: StaticStructureSchema = [3, n0, _DDBCGMe,
+  0,
+  [_DBCGI, _Fi, _MR, _Ma],
+  [0, [() => FilterList, 0], 1, 0]
+];
+export var DescribeDBClusterGroupSnapshotsMessage$: StaticStructureSchema = [3, n0, _DDBCGSMe,
+  0,
+  [_DBCGI, _DBCGSI, _STna, _MR, _Ma, _Fi],
+  [0, 0, 0, 1, 0, [() => FilterList, 0]]
+];
+export var DescribeDBClusterGroupSnapshotsResponse$: StaticStructureSchema = [3, n0, _DDBCGSRe,
+  0,
+  [_DBCGSl, _Ma],
+  [[() => DBClusterGroupSnapshotList, 0], 0]
+];
+export var DescribeDBClusterGroupsResponse$: StaticStructureSchema = [3, n0, _DDBCGRe,
+  0,
+  [_DBCGl, _Ma],
+  [[() => DBClusterGroupList, 0], 0]
+];
 export var DescribeDBClusterParameterGroupsMessage$: StaticStructureSchema = [3, n0, _DDBCPGMe,
   0,
   [_DBCPGN, _Fi, _MR, _Ma],
@@ -3620,6 +4224,16 @@ export var DescribeDBClusterSnapshotAttributesResult$: StaticStructureSchema = [
   [_DBCSAR],
   [[() => DBClusterSnapshotAttributesResult$, 0]]
 ];
+export var DescribeDBClusterSnapshotDataGroupsMessage$: StaticStructureSchema = [3, n0, _DDBCSDGM,
+  0,
+  [_DBCSI, _DGI, _MR, _Ma],
+  [0, 0, 1, 0]
+];
+export var DescribeDBClusterSnapshotDataGroupsResponse$: StaticStructureSchema = [3, n0, _DDBCSDGR,
+  0,
+  [_DBCSDGl, _Ma],
+  [[() => DBClusterSnapshotDataGroupsList, 0], 0]
+];
 export var DescribeDBClusterSnapshotsMessage$: StaticStructureSchema = [3, n0, _DDBCSMe,
   0,
   [_DBCI, _DBCSI, _STna, _Fi, _MR, _Ma, _ISn, _IP, _DCRI],
@@ -3627,7 +4241,7 @@ export var DescribeDBClusterSnapshotsMessage$: StaticStructureSchema = [3, n0, _
 ];
 export var DescribeDBEngineVersionsMessage$: StaticStructureSchema = [3, n0, _DDBEVM,
   0,
-  [_E, _EV, _DBPGF, _Fi, _MR, _Ma, _DOe, _LSCS, _LST, _IA],
+  [_En, _EV, _DBPGF, _Fi, _MR, _Ma, _DOe, _LSCS, _LST, _IA],
   [0, 0, 0, [() => FilterList, 0], 1, 0, 2, 2, 2, 2]
 ];
 export var DescribeDBInstanceAutomatedBackupsMessage$: StaticStructureSchema = [3, n0, _DDBIABMe,
@@ -3657,7 +4271,7 @@ export var DescribeDBLogFilesResponse$: StaticStructureSchema = [3, n0, _DDBLFR,
 ];
 export var DescribeDBMajorEngineVersionsRequest$: StaticStructureSchema = [3, n0, _DDBMEVR,
   0,
-  [_E, _MEV, _Ma, _MR],
+  [_En, _MEV, _Ma, _MR],
   [0, 0, 0, 1]
 ];
 export var DescribeDBMajorEngineVersionsResponse$: StaticStructureSchema = [3, n0, _DDBMEVRe,
@@ -3827,7 +4441,7 @@ export var DescribeOptionGroupsMessage$: StaticStructureSchema = [3, n0, _DOGMe,
 ];
 export var DescribeOrderableDBInstanceOptionsMessage$: StaticStructureSchema = [3, n0, _DODBIOM,
   0,
-  [_E, _EV, _DBIC, _LM, _AZG, _Vp, _Fi, _MR, _Ma],
+  [_En, _EV, _DBIC, _LM, _AZG, _Vp, _Fi, _MR, _Ma],
   [0, 0, 0, 0, 0, 2, [() => FilterList, 0], 1, 0], 1
 ];
 export var DescribePendingMaintenanceActionsMessage$: StaticStructureSchema = [3, n0, _DPMAM,
@@ -3847,7 +4461,7 @@ export var DescribeReservedDBInstancesOfferingsMessage$: StaticStructureSchema =
 ];
 export var DescribeServerlessV2PlatformVersionsMessage$: StaticStructureSchema = [3, n0, _DSVPVM,
   0,
-  [_SVPV, _E, _Fi, _DOe, _IA, _MR, _Ma],
+  [_SVPV, _En, _Fi, _DOe, _IA, _MR, _Ma],
   [0, 0, [() => FilterList, 0], 2, 2, 1, 0]
 ];
 export var DescribeSourceRegionsMessage$: StaticStructureSchema = [3, n0, _DSRM,
@@ -3890,7 +4504,7 @@ export var DomainMembership$: StaticStructureSchema = [3, n0, _DMo,
   [_Do, _St, _FQDN, _IAMRN, _OU, _ASA, _DI],
   [0, 0, 0, 0, 0, 0, 64 | 0]
 ];
-export var DoubleRange$: StaticStructureSchema = [3, n0, _DR,
+export var DoubleRange$: StaticStructureSchema = [3, n0, _DRo,
   0,
   [_Fr, _To],
   [1, 1]
@@ -3920,7 +4534,7 @@ export var EnableHttpEndpointResponse$: StaticStructureSchema = [3, n0, _EHERn,
   [_RAe, _HEE],
   [0, 2]
 ];
-export var Endpoint$: StaticStructureSchema = [3, n0, _End,
+export var Endpoint$: StaticStructureSchema = [3, n0, _E,
   0,
   [_Ad, _P, _HZI],
   [0, 1, 0]
@@ -3952,7 +4566,7 @@ export var EventsMessage$: StaticStructureSchema = [3, n0, _EMv,
 ];
 export var EventSubscription$: StaticStructureSchema = [3, n0, _ES,
   0,
-  [_CAIu, _CSI, _STA, _St, _SCTu, _STo, _SIL, _ECL, _En, _ESA],
+  [_CAIu, _CSI, _STA, _St, _SCTu, _STo, _SIL, _ECL, _Ena, _ESA],
   [0, 0, 0, 0, 0, 0, [() => SourceIdsList, 0], [() => EventCategoriesList, 0], 2, 0]
 ];
 export var EventSubscriptionsMessage$: StaticStructureSchema = [3, n0, _ESM,
@@ -4002,7 +4616,7 @@ export var Filter$: StaticStructureSchema = [3, n0, _Fil,
 ];
 export var GlobalCluster$: StaticStructureSchema = [3, n0, _GC,
   0,
-  [_GCI, _GCRI, _GCA, _St, _E, _EV, _ELS, _DN, _SE, _SET, _DP, _GCM, _End, _FSa, _TL],
+  [_GCI, _GCRI, _GCA, _St, _En, _EV, _ELS, _DN, _SE, _SET, _DP, _GCM, _E, _FSa, _TL],
   [0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 2, [() => GlobalClusterMemberList, 0], 0, () => FailoverState$, [() => TagList, 0]]
 ];
 export var GlobalClusterMember$: StaticStructureSchema = [3, n0, _GCMl,
@@ -4017,13 +4631,18 @@ export var GlobalClustersMessage$: StaticStructureSchema = [3, n0, _GCMlo,
 ];
 export var Integration$: StaticStructureSchema = [3, n0, _Int,
   0,
-  [_SA, _TA, _IN, _IAn, _KMSKI, _AEC, _St, _T, _DFa, _D, _CT, _Er],
-  [0, 0, 0, 0, 0, 128 | 0, 0, [() => TagList, 0], 0, 0, 4, [() => IntegrationErrorList, 0]]
+  [_SA, _TA, _IN, _IAn, _KMSKI, _AEC, _St, _T, _EMr, _ICTnt, _DFa, _D, _DR, _CT, _Er, _Stat],
+  [0, 0, 0, 0, 0, 128 | 0, 0, [() => TagList, 0], 0, 4, 0, 0, 0, 4, [() => IntegrationErrorList, 0], () => IntegrationStatistics$]
 ];
 export var IntegrationError$: StaticStructureSchema = [3, n0, _IE,
   0,
   [_ECr, _EMr],
   [0, 0], 1
+];
+export var IntegrationStatistics$: StaticStructureSchema = [3, n0, _ISnt,
+  0,
+  [_RLM, _TRa, _TE, _TDa],
+  [1, 1, 1, 1]
 ];
 export var IPRange$: StaticStructureSchema = [3, n0, _IPRa,
   0,
@@ -4050,6 +4669,21 @@ export var MasterUserSecret$: StaticStructureSchema = [3, n0, _MUS,
   [_SAe, _SSe, _KKI],
   [0, 0, 0]
 ];
+export var MemberClusterOverride$: StaticStructureSchema = [3, n0, _MCO,
+  0,
+  [_SDBCRI, _DBCI, _PCr],
+  [0, 0, [() => MemberClusterProvisioningConfiguration$, 0]], 1
+];
+export var MemberClusterProvisioningConfiguration$: StaticStructureSchema = [3, n0, _MCPC,
+  0,
+  [_CTTS, _DBSGNu, _DP, _ELS, _KKI, _T, _TSa],
+  [2, 0, 2, 0, 0, [() => TagList, 0], [() => TagSpecificationList, 0]]
+];
+export var MembershipInterval$: StaticStructureSchema = [3, n0, _MIe,
+  0,
+  [_Star, _End],
+  [4, 4]
+];
 export var Metric$: StaticStructureSchema = [3, n0, _Met,
   0,
   [_N, _Ref, _SDtat, _MQ],
@@ -4067,7 +4701,7 @@ export var MetricReference$: StaticStructureSchema = [3, n0, _MRe,
 ];
 export var MinimumEngineVersionPerAllowedValue$: StaticStructureSchema = [3, n0, _MEVPAV,
   0,
-  [_AVl, _MEVi],
+  [_AVl, _MEVin],
   [0, 0]
 ];
 export var ModifyActivityStreamRequest$: StaticStructureSchema = [3, n0, _MASR,
@@ -4102,8 +4736,18 @@ export var ModifyCurrentDBClusterCapacityMessage$: StaticStructureSchema = [3, n
 ];
 export var ModifyCustomDBEngineVersionMessage$: StaticStructureSchema = [3, n0, _MCDBEVM,
   0,
-  [_E, _EV, _D, _St],
+  [_En, _EV, _D, _St],
   [0, 0, 0, 0], 2
+];
+export var ModifyDataGroupMessage$: StaticStructureSchema = [3, n0, _MDGM,
+  0,
+  [_DGI, _EE, _DGEN],
+  [0, 2, 0], 1
+];
+export var ModifyDataGroupResult$: StaticStructureSchema = [3, n0, _MDGR,
+  0,
+  [_DG],
+  [[() => DataGroup$, 0]]
 ];
 export var ModifyDBCapacityReservationRequest$: StaticStructureSchema = [3, n0, _MDBCRR,
   0,
@@ -4120,10 +4764,20 @@ export var ModifyDBClusterEndpointMessage$: StaticStructureSchema = [3, n0, _MDB
   [_DBCEI, _ET, _SM, _EM],
   [0, 0, 64 | 0, 64 | 0], 1
 ];
+export var ModifyDBClusterGroupMessage$: StaticStructureSchema = [3, n0, _MDBCGM,
+  0,
+  [_DBCGI, _PMW, _PBW, _BRP, _CTTS, _DP, _ER, _REC, _EV, _AIp, _AU, _AUP],
+  [0, 0, 0, 1, 2, 2, 2, [() => RoutingEndpointConfiguration$, 0], 0, 2, 0, [() => SensitiveString, 0]], 1
+];
+export var ModifyDBClusterGroupResult$: StaticStructureSchema = [3, n0, _MDBCGR,
+  0,
+  [_DBCG],
+  [[() => DBClusterGroup$, 0]]
+];
 export var ModifyDBClusterMessage$: StaticStructureSchema = [3, n0, _MDBCM,
   0,
-  [_DBCI, _NDBCI, _AIp, _BRP, _DBCPGN, _VSGI, _P, _MUP, _OGN, _PBW, _PMW, _EIAMDA, _BW, _CLEC, _EV, _AMVUl, _DBIPGN, _Do, _DIAMRN, _SC, _DP, _EHE, _CTTS, _EGWF, _DBCIC, _AS, _STt, _I, _AMVU, _NT, _SVSC, _MIo, _MRA, _DIM, _EPI, _PIKMSKI, _PIRP, _MMUP, _RMUP, _ELWF, _MUSKKI, _EMn, _AEMC, _ABRPA, _ELD, _CACI, _MUAT, _ELS, _EIAG, _EVPCN, _DBSGNu],
-  [0, 0, 2, 1, 0, [() => VpcSecurityGroupIdList, 0], 1, [() => SensitiveString, 0], 0, 0, 0, 2, 1, () => CloudwatchLogsExportConfiguration$, 0, 2, 0, 0, 0, () => ScalingConfiguration$, 2, 2, 2, 2, 0, 1, 0, 1, 2, 0, () => ServerlessV2ScalingConfiguration$, 1, 0, 0, 2, 0, 1, 2, 2, 2, 0, 0, 2, 0, 2, 0, 0, 0, 2, 2, 0], 1
+  [_DBCI, _NDBCI, _AIp, _BRP, _DBCPGN, _VSGI, _P, _MUP, _OGN, _PBW, _PMW, _EIAMDA, _BW, _CLEC, _EV, _AMVUl, _DBIPGN, _Do, _DIAMRN, _SC, _DP, _EHE, _CTTS, _EGWF, _DBCIC, _AS, _STt, _I, _AMVU, _NT, _SVSC, _MIo, _MRA, _DIM, _EPI, _PIKMSKI, _PIRP, _MMUP, _RMUP, _ELWF, _MUSKKI, _EMn, _AEMC, _ABRPA, _ELD, _CACI, _MUAT, _ELS, _EIAG, _EVPCN, _DBSGNu, _DBCGUW],
+  [0, 0, 2, 1, 0, [() => VpcSecurityGroupIdList, 0], 1, [() => SensitiveString, 0], 0, 0, 0, 2, 1, () => CloudwatchLogsExportConfiguration$, 0, 2, 0, 0, 0, () => ScalingConfiguration$, 2, 2, 2, 2, 0, 1, 0, 1, 2, 0, () => ServerlessV2ScalingConfiguration$, 1, 0, 0, 2, 0, 1, 2, 2, 2, 0, 0, 2, 0, 2, 0, 0, 0, 2, 2, 0, 1], 1
 ];
 export var ModifyDBClusterParameterGroupMessage$: StaticStructureSchema = [3, n0, _MDBCPGM,
   0,
@@ -4147,7 +4801,7 @@ export var ModifyDBClusterSnapshotAttributeResult$: StaticStructureSchema = [3, 
 ];
 export var ModifyDBInstanceMessage$: StaticStructureSchema = [3, n0, _MDBIM,
   0,
-  [_DBII, _AS, _DBIC, _DBSGNu, _DBSGe, _VSGI, _AIp, _MUP, _DBPGN, _BRP, _PBW, _PMW, _MAZ, _EV, _AMVUl, _AMVU, _LM, _I, _ST, _OGN, _NDBII, _STt, _TCA, _TCP, _CACI, _Do, _DF, _DO, _DASA, _DDI, _DD, _CTTS, _MIo, _DBPNo, _PA, _MRA, _DIAMRN, _PT, _EIAMDA, _DIM, _EPI, _PIKMSKI, _PIRP, _CLEC, _PF, _UDPF, _DP, _MAS, _CRR, _RM, _AM, _RFAMM, _ECOI, _NT, _ABRPA, _MMUP, _RMUP, _MUSKKI, _MT, _DLV, _E, _ASVd, _DBCRI, _TS, _MUAT, _ELS],
+  [_DBII, _AS, _DBIC, _DBSGNu, _DBSGe, _VSGI, _AIp, _MUP, _DBPGN, _BRP, _PBW, _PMW, _MAZ, _EV, _AMVUl, _AMVU, _LM, _I, _ST, _OGN, _NDBII, _STt, _TCA, _TCP, _CACI, _Do, _DF, _DO, _DASA, _DDI, _DD, _CTTS, _MIo, _DBPNo, _PA, _MRA, _DIAMRN, _PT, _EIAMDA, _DIM, _EPI, _PIKMSKI, _PIRP, _CLEC, _PF, _UDPF, _DP, _MAS, _CRR, _RM, _AM, _RFAMM, _ECOI, _NT, _ABRPA, _MMUP, _RMUP, _MUSKKI, _MT, _DLV, _En, _ASVd, _DBCRI, _TSa, _MUAT, _ELS],
   [0, 1, 0, 0, [() => DBSecurityGroupNameList, 0], [() => VpcSecurityGroupIdList, 0], 2, [() => SensitiveString, 0], 0, 1, 0, 0, 2, 0, 2, 2, 0, 1, 1, 0, 0, 0, 0, [() => SensitiveString, 0], 0, 0, 0, 0, 0, 64 | 0, 2, 2, 1, 1, 2, 0, 0, 1, 2, 0, 2, 0, 1, () => CloudwatchLogsExportConfiguration$, [() => ProcessorFeatureList, 0], 2, 2, 1, 2, 0, 0, 1, 2, 0, 0, 2, 2, 0, 2, 2, 0, () => ModifyAdditionalStorageVolumesList, 0, [() => TagSpecificationList, 0], 0, 0], 1
 ];
 export var ModifyDBInstanceResult$: StaticStructureSchema = [3, n0, _MDBIR,
@@ -4232,7 +4886,7 @@ export var ModifyDBSubnetGroupResult$: StaticStructureSchema = [3, n0, _MDBSGR,
 ];
 export var ModifyEventSubscriptionMessage$: StaticStructureSchema = [3, n0, _MESM,
   0,
-  [_SN, _STA, _STo, _EC, _En],
+  [_SN, _STA, _STo, _EC, _Ena],
   [0, 0, 0, [() => EventCategoriesList, 0], 2], 1
 ];
 export var ModifyEventSubscriptionResult$: StaticStructureSchema = [3, n0, _MESR,
@@ -4252,8 +4906,8 @@ export var ModifyGlobalClusterResult$: StaticStructureSchema = [3, n0, _MGCR,
 ];
 export var ModifyIntegrationMessage$: StaticStructureSchema = [3, n0, _MIM,
   0,
-  [_IIn, _IN, _DFa, _D],
-  [0, 0, 0, 0], 1
+  [_IIn, _IN, _DFa, _D, _DR],
+  [0, 0, 0, 0, 0], 1
 ];
 export var ModifyOptionGroupMessage$: StaticStructureSchema = [3, n0, _MOGM,
   0,
@@ -4274,6 +4928,16 @@ export var ModifyTenantDatabaseResult$: StaticStructureSchema = [3, n0, _MTDR,
   0,
   [_TD],
   [[() => TenantDatabase$, 0]]
+];
+export var MoveDataGroupMessage$: StaticStructureSchema = [3, n0, _MDGMo,
+  0,
+  [_DGI, _MO, _TDBCI],
+  [0, 0, 0], 2
+];
+export var MoveDataGroupResult$: StaticStructureSchema = [3, n0, _MDGRo,
+  0,
+  [_DG],
+  [[() => DataGroup$, 0]]
 ];
 export var Option$: StaticStructureSchema = [3, n0, _O,
   0,
@@ -4327,8 +4991,8 @@ export var OptionVersion$: StaticStructureSchema = [3, n0, _OV,
 ];
 export var OrderableDBInstanceOption$: StaticStructureSchema = [3, n0, _ODBIO,
   0,
-  [_E, _EV, _DBIC, _LM, _AZG, _AZv, _MAZC, _RRC, _Vp, _SSE, _STt, _SIu, _SST, _SEMu, _SIAMDA, _SPI, _MSS, _MSSa, _MIPDI, _MIPDIa, _MIPG, _MIPGa, _MSTPDI, _MSTPDIa, _MSTPI, _MSTPIa, _APFv, _SEM, _SSA, _SKA, _OCu, _SASM, _SGD, _SNT, _SCu, _SDLV, _SASV, _SHE, _AASVOv],
-  [0, 0, 0, 0, 0, [() => AvailabilityZoneList, 0], 2, 2, 2, 2, 0, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, [() => AvailableProcessorFeatureList, 0], 64 | 0, 2, 2, 2, 64 | 0, 2, 64 | 0, 2, 2, 2, 2, [() => AvailableAdditionalStorageVolumesOptionList, 0]]
+  [_En, _EV, _DBIC, _LM, _AZG, _AZv, _MAZC, _RRC, _Vp, _SSE, _STt, _SIu, _SST, _SEMu, _SIAMDA, _SPI, _MSS, _MSSa, _MIPDI, _MIPDIa, _MIPG, _MIPGa, _MSTPDI, _MSTPDIa, _MSTPI, _MSTPIa, _APFv, _SEM, _SSA, _SKA, _OCu, _SASM, _SGD, _SNT, _SCu, _SDLV, _SASV, _SHE, _AASVOv, _SDBCG],
+  [0, 0, 0, 0, 0, [() => AvailabilityZoneList, 0], 2, 2, 2, 2, 0, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, [() => AvailableProcessorFeatureList, 0], 64 | 0, 2, 2, 2, 64 | 0, 2, 64 | 0, 2, 2, 2, 2, [() => AvailableAdditionalStorageVolumesOptionList, 0], 2]
 ];
 export var OrderableDBInstanceOptionsMessage$: StaticStructureSchema = [3, n0, _ODBIOM,
   0,
@@ -4342,7 +5006,7 @@ export var Outpost$: StaticStructureSchema = [3, n0, _Ou,
 ];
 export var Parameter$: StaticStructureSchema = [3, n0, _Par,
   0,
-  [_PN, _PV, _D, _S, _AT, _DTa, _AV, _IM, _MEVi, _AMp, _SEM],
+  [_PN, _PV, _D, _S, _AT, _DTa, _AV, _IM, _MEVin, _AMp, _SEM],
   [0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 64 | 0]
 ];
 export var PendingCloudwatchLogsExports$: StaticStructureSchema = [3, n0, _PCLE,
@@ -4362,7 +5026,7 @@ export var PendingMaintenanceActionsMessage$: StaticStructureSchema = [3, n0, _P
 ];
 export var PendingModifiedValues$: StaticStructureSchema = [3, n0, _PMV,
   0,
-  [_DBIC, _AS, _MUP, _P, _BRP, _MAZ, _EV, _LM, _I, _ST, _DBII, _STt, _CACI, _DBSGNu, _PCLE, _PF, _AM, _RFAMT, _MT, _IAMDAE, _DLV, _E, _ASVd, _DBCRI],
+  [_DBIC, _AS, _MUP, _P, _BRP, _MAZ, _EV, _LM, _I, _ST, _DBII, _STt, _CACI, _DBSGNu, _PCLE, _PF, _AM, _RFAMT, _MT, _IAMDAE, _DLV, _En, _ASVd, _DBCRI],
   [0, 1, [() => SensitiveString, 0], 1, 1, 2, 0, 0, 1, 1, 0, 0, 0, 0, () => PendingCloudwatchLogsExports$, [() => ProcessorFeatureList, 0], 0, 4, 2, 2, 2, 0, () => AdditionalStorageVolumesList, 0]
 ];
 export var PerformanceInsightsMetricDimensionGroup$: StaticStructureSchema = [3, n0, _PIMDG,
@@ -4402,7 +5066,7 @@ export var PromoteReadReplicaDBClusterResult$: StaticStructureSchema = [3, n0, _
 ];
 export var PromoteReadReplicaMessage$: StaticStructureSchema = [3, n0, _PRRM,
   0,
-  [_DBII, _BRP, _PBW, _TS],
+  [_DBII, _BRP, _PBW, _TSa],
   [0, 1, 0, [() => TagSpecificationList, 0]], 1
 ];
 export var PromoteReadReplicaResult$: StaticStructureSchema = [3, n0, _PRRR,
@@ -4490,6 +5154,11 @@ export var RegisterDBProxyTargetsResponse$: StaticStructureSchema = [3, n0, _RDB
   [_DBPTr],
   [() => TargetList]
 ];
+export var RemoveDBClusterFromDBClusterGroupMessage$: StaticStructureSchema = [3, n0, _RDBCFDBCGM,
+  0,
+  [_DBCGI, _DBCI],
+  [0, 0], 2
+];
 export var RemoveFromGlobalClusterMessage$: StaticStructureSchema = [3, n0, _RFGCM,
   0,
   [_GCI, _DCI],
@@ -4562,7 +5231,7 @@ export var ResourcePendingMaintenanceActions$: StaticStructureSchema = [3, n0, _
 ];
 export var RestoreDBClusterFromS3Message$: StaticStructureSchema = [3, n0, _RDBCFSM,
   0,
-  [_DBCI, _E, _MU, _SEo, _SEV, _SBN, _SIRA, _AZv, _BRP, _CSN, _DN, _DBCPGN, _VSGI, _DBSGNu, _EV, _P, _MUP, _OGN, _PBW, _PMW, _T, _SE, _KKI, _EIAMDA, _SP, _BW, _ECLE, _DP, _CTTS, _Do, _DIAMRN, _STt, _NT, _SVSC, _MMUP, _MUSKKI, _ELS, _TS, _AR],
+  [_DBCI, _En, _MU, _SEo, _SEV, _SBNu, _SIRA, _AZv, _BRP, _CSN, _DN, _DBCPGN, _VSGI, _DBSGNu, _EV, _P, _MUP, _OGN, _PBW, _PMW, _T, _SE, _KKI, _EIAMDA, _SP, _BW, _ECLE, _DP, _CTTS, _Do, _DIAMRN, _STt, _NT, _SVSC, _MMUP, _MUSKKI, _ELS, _TSa, _AR],
   [0, 0, 0, 0, 0, 0, 0, [() => AvailabilityZones, 0], 1, 0, 0, 0, [() => VpcSecurityGroupIdList, 0], 0, 0, 1, [() => SensitiveString, 0], 0, 0, 0, [() => TagList, 0], 2, 0, 2, 0, 1, 64 | 0, 2, 2, 0, 0, 0, 0, () => ServerlessV2ScalingConfiguration$, 2, 0, 0, [() => TagSpecificationList, 0], [() => DBClusterAssociatedRoles, 0]], 7
 ];
 export var RestoreDBClusterFromS3Result$: StaticStructureSchema = [3, n0, _RDBCFSR,
@@ -4572,18 +5241,38 @@ export var RestoreDBClusterFromS3Result$: StaticStructureSchema = [3, n0, _RDBCF
 ];
 export var RestoreDBClusterFromSnapshotMessage$: StaticStructureSchema = [3, n0, _RDBCFSMe,
   0,
-  [_DBCI, _SIn, _E, _AZv, _EV, _P, _DBSGNu, _DN, _OGN, _VSGI, _T, _KKI, _EIAMDA, _BW, _ECLE, _EMn, _SC, _DBCPGN, _DP, _CTTS, _Do, _DIAMRN, _DBCIC, _STt, _I, _PA, _NT, _SVSC, _RCCC, _MIo, _MRA, _EPI, _PIKMSKI, _PIRP, _BRP, _PBW, _ELS, _TS, _EVPCN, _EIAG, _AR],
-  [0, 0, 0, [() => AvailabilityZones, 0], 0, 1, 0, 0, 0, [() => VpcSecurityGroupIdList, 0], [() => TagList, 0], 0, 2, 1, 64 | 0, 0, () => ScalingConfiguration$, 0, 2, 2, 0, 0, 0, 0, 1, 2, 0, () => ServerlessV2ScalingConfiguration$, () => RdsCustomClusterConfiguration$, 1, 0, 2, 0, 1, 1, 0, 0, [() => TagSpecificationList, 0], 2, 2, [() => DBClusterAssociatedRoles, 0]], 3
+  [_DBCI, _SIn, _En, _AZv, _EV, _P, _DBSGNu, _DN, _OGN, _VSGI, _T, _KKI, _EIAMDA, _BW, _ECLE, _EMn, _SC, _DBCPGN, _DP, _CTTS, _Do, _DIAMRN, _DBCIC, _STt, _I, _PA, _NT, _SVSC, _RCCC, _MIo, _MRA, _EPI, _PIKMSKI, _PIRP, _BRP, _PBW, _ELS, _TSa, _EVPCN, _EIAG, _AR, _DGRCa],
+  [0, 0, 0, [() => AvailabilityZones, 0], 0, 1, 0, 0, 0, [() => VpcSecurityGroupIdList, 0], [() => TagList, 0], 0, 2, 1, 64 | 0, 0, () => ScalingConfiguration$, 0, 2, 2, 0, 0, 0, 0, 1, 2, 0, () => ServerlessV2ScalingConfiguration$, () => RdsCustomClusterConfiguration$, 1, 0, 2, 0, 1, 1, 0, 0, [() => TagSpecificationList, 0], 2, 2, [() => DBClusterAssociatedRoles, 0], [() => DataGroupRestoreConfigurationList, 0]], 3
 ];
 export var RestoreDBClusterFromSnapshotResult$: StaticStructureSchema = [3, n0, _RDBCFSRe,
   0,
   [_DBC],
   [[() => DBCluster$, 0]]
 ];
+export var RestoreDBClusterGroupFromSnapshotMessage$: StaticStructureSchema = [3, n0, _RDBCGFSM,
+  0,
+  [_DBCGI, _DBCGSI, _MCPC, _MCOe, _PMW, _CTTS, _PBW, _BRP, _DP, _ER, _REC, _T, _TSa, _AU, _AUP],
+  [0, 0, [() => MemberClusterProvisioningConfiguration$, 0], [() => MemberClusterOverrideList, 0], 0, 2, 0, 1, 2, 2, [() => RoutingEndpointConfiguration$, 0], [() => TagList, 0], [() => TagSpecificationList, 0], 0, [() => SensitiveString, 0]], 2
+];
+export var RestoreDBClusterGroupFromSnapshotResult$: StaticStructureSchema = [3, n0, _RDBCGFSR,
+  0,
+  [_DBCG],
+  [[() => DBClusterGroup$, 0]]
+];
+export var RestoreDBClusterGroupToPointInTimeMessage$: StaticStructureSchema = [3, n0, _RDBCGTPITM,
+  0,
+  [_DBCGI, _MCPC, _MCOe, _PMW, _CTTS, _PBW, _BRP, _DP, _ER, _REC, _T, _TSa, _AU, _AUP, _SDBCGI, _SDBCGRI, _RTT, _ULRT],
+  [0, [() => MemberClusterProvisioningConfiguration$, 0], [() => MemberClusterOverrideList, 0], 0, 2, 0, 1, 2, 2, [() => RoutingEndpointConfiguration$, 0], [() => TagList, 0], [() => TagSpecificationList, 0], 0, [() => SensitiveString, 0], 0, 0, 4, 2], 1
+];
+export var RestoreDBClusterGroupToPointInTimeResult$: StaticStructureSchema = [3, n0, _RDBCGTPITR,
+  0,
+  [_DBCG],
+  [[() => DBClusterGroup$, 0]]
+];
 export var RestoreDBClusterToPointInTimeMessage$: StaticStructureSchema = [3, n0, _RDBCTPITM,
   0,
-  [_DBCI, _RT, _SDBCI, _RTT, _ULRT, _P, _DBSGNu, _OGN, _VSGI, _T, _KKI, _EIAMDA, _BW, _ECLE, _DBCPGN, _DP, _CTTS, _Do, _DIAMRN, _DBCIC, _STt, _PA, _I, _NT, _SDCRI, _SVSC, _SC, _EMn, _RCCC, _MIo, _MRA, _EPI, _PIKMSKI, _PIRP, _BRP, _PBW, _ELS, _TS, _EVPCN, _EIAG, _AR],
-  [0, 0, 0, 4, 2, 1, 0, 0, [() => VpcSecurityGroupIdList, 0], [() => TagList, 0], 0, 2, 1, 64 | 0, 0, 2, 2, 0, 0, 0, 0, 2, 1, 0, 0, () => ServerlessV2ScalingConfiguration$, () => ScalingConfiguration$, 0, () => RdsCustomClusterConfiguration$, 1, 0, 2, 0, 1, 1, 0, 0, [() => TagSpecificationList, 0], 2, 2, [() => DBClusterAssociatedRoles, 0]], 1
+  [_DBCI, _RT, _SDBCI, _RTT, _ULRT, _P, _DBSGNu, _OGN, _VSGI, _T, _KKI, _EIAMDA, _BW, _ECLE, _DBCPGN, _DP, _CTTS, _Do, _DIAMRN, _DBCIC, _STt, _PA, _I, _NT, _SDCRI, _SVSC, _SC, _EMn, _RCCC, _MIo, _MRA, _EPI, _PIKMSKI, _PIRP, _BRP, _PBW, _ELS, _TSa, _EVPCN, _EIAG, _AR, _DGRCa],
+  [0, 0, 0, 4, 2, 1, 0, 0, [() => VpcSecurityGroupIdList, 0], [() => TagList, 0], 0, 2, 1, 64 | 0, 0, 2, 2, 0, 0, 0, 0, 2, 1, 0, 0, () => ServerlessV2ScalingConfiguration$, () => ScalingConfiguration$, 0, () => RdsCustomClusterConfiguration$, 1, 0, 2, 0, 1, 1, 0, 0, [() => TagSpecificationList, 0], 2, 2, [() => DBClusterAssociatedRoles, 0], [() => DataGroupRestoreConfigurationList, 0]], 1
 ];
 export var RestoreDBClusterToPointInTimeResult$: StaticStructureSchema = [3, n0, _RDBCTPITR,
   0,
@@ -4592,7 +5281,7 @@ export var RestoreDBClusterToPointInTimeResult$: StaticStructureSchema = [3, n0,
 ];
 export var RestoreDBInstanceFromDBSnapshotMessage$: StaticStructureSchema = [3, n0, _RDBIFDBSM,
   0,
-  [_DBII, _DBSIn, _DBIC, _P, _AZ, _DBSGNu, _MAZ, _PA, _AMVU, _LM, _DBN, _E, _I, _ST, _OGN, _T, _STt, _TCA, _TCP, _VSGI, _Do, _DF, _DO, _DASA, _DDI, _CTTS, _DIAMRN, _EIAMDA, _ECLE, _PF, _UDPF, _DBPGN, _DP, _ECOI, _NT, _BTa, _CIIP, _AS, _DBCSI, _BRP, _PBW, _DBCRI, _DLV, _CACI, _ELS, _ASVd, _TS, _MMUP, _MUSKKI],
+  [_DBII, _DBSIn, _DBIC, _P, _AZ, _DBSGNu, _MAZ, _PA, _AMVU, _LM, _DBN, _En, _I, _ST, _OGN, _T, _STt, _TCA, _TCP, _VSGI, _Do, _DF, _DO, _DASA, _DDI, _CTTS, _DIAMRN, _EIAMDA, _ECLE, _PF, _UDPF, _DBPGN, _DP, _ECOI, _NT, _BTa, _CIIP, _AS, _DBCSI, _BRP, _PBW, _DBCRI, _DLV, _CACI, _ELS, _ASVd, _TSa, _MMUP, _MUSKKI],
   [0, 0, 0, 1, 0, 0, 2, 2, 2, 0, 0, 0, 1, 1, 0, [() => TagList, 0], 0, 0, [() => SensitiveString, 0], [() => VpcSecurityGroupIdList, 0], 0, 0, 0, 0, 64 | 0, 2, 0, 2, 64 | 0, [() => ProcessorFeatureList, 0], 2, 0, 2, 2, 0, 0, 0, 1, 0, 1, 0, 0, 2, 0, 0, () => AdditionalStorageVolumesList, [() => TagSpecificationList, 0], 2, 0], 1
 ];
 export var RestoreDBInstanceFromDBSnapshotResult$: StaticStructureSchema = [3, n0, _RDBIFDBSR,
@@ -4602,7 +5291,7 @@ export var RestoreDBInstanceFromDBSnapshotResult$: StaticStructureSchema = [3, n
 ];
 export var RestoreDBInstanceFromS3Message$: StaticStructureSchema = [3, n0, _RDBIFSM,
   0,
-  [_DBII, _DBIC, _E, _SEo, _SEV, _SBN, _SIRA, _DBN, _AS, _MU, _MUP, _DBSGe, _VSGI, _AZ, _DBSGNu, _PMW, _DBPGN, _BRP, _PBW, _P, _MAZ, _EV, _AMVU, _LM, _I, _ST, _OGN, _PA, _T, _STt, _SE, _KKI, _CTTS, _MIo, _MRA, _EIAMDA, _SP, _DIM, _EPI, _PIKMSKI, _PIRP, _ECLE, _PF, _UDPF, _DP, _MAS, _NT, _MMUP, _MUSKKI, _DBCRI, _DLV, _CACI, _ELS, _ASVd, _TS],
+  [_DBII, _DBIC, _En, _SEo, _SEV, _SBNu, _SIRA, _DBN, _AS, _MU, _MUP, _DBSGe, _VSGI, _AZ, _DBSGNu, _PMW, _DBPGN, _BRP, _PBW, _P, _MAZ, _EV, _AMVU, _LM, _I, _ST, _OGN, _PA, _T, _STt, _SE, _KKI, _CTTS, _MIo, _MRA, _EIAMDA, _SP, _DIM, _EPI, _PIKMSKI, _PIRP, _ECLE, _PF, _UDPF, _DP, _MAS, _NT, _MMUP, _MUSKKI, _DBCRI, _DLV, _CACI, _ELS, _ASVd, _TSa],
   [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, [() => SensitiveString, 0], [() => DBSecurityGroupNameList, 0], [() => VpcSecurityGroupIdList, 0], 0, 0, 0, 0, 1, 0, 1, 2, 0, 2, 0, 1, 1, 0, 2, [() => TagList, 0], 0, 2, 0, 2, 1, 0, 2, 0, 0, 2, 0, 1, 64 | 0, [() => ProcessorFeatureList, 0], 2, 2, 1, 0, 2, 0, 0, 2, 0, 0, () => AdditionalStorageVolumesList, [() => TagSpecificationList, 0]], 7
 ];
 export var RestoreDBInstanceFromS3Result$: StaticStructureSchema = [3, n0, _RDBIFSR,
@@ -4612,7 +5301,7 @@ export var RestoreDBInstanceFromS3Result$: StaticStructureSchema = [3, n0, _RDBI
 ];
 export var RestoreDBInstanceToPointInTimeMessage$: StaticStructureSchema = [3, n0, _RDBITPITM,
   0,
-  [_TDBII, _SDBII, _RTe, _ULRT, _DBIC, _P, _AZ, _DBSGNu, _MAZ, _PA, _AMVU, _LM, _DBN, _E, _I, _ST, _OGN, _CTTS, _T, _STt, _TCA, _TCP, _VSGI, _Do, _DIAMRN, _DF, _DO, _DASA, _DDI, _EIAMDA, _ECLE, _PF, _UDPF, _DBPGN, _DP, _SDRI, _MAS, _ECOI, _NT, _SDBIABA, _BTa, _CIIP, _AS, _BRP, _PBW, _DBCRI, _DLV, _CACI, _ELS, _ASVd, _TS, _MMUP, _MUSKKI],
+  [_TDBII, _SDBII, _RTe, _ULRT, _DBIC, _P, _AZ, _DBSGNu, _MAZ, _PA, _AMVU, _LM, _DBN, _En, _I, _ST, _OGN, _CTTS, _T, _STt, _TCA, _TCP, _VSGI, _Do, _DIAMRN, _DF, _DO, _DASA, _DDI, _EIAMDA, _ECLE, _PF, _UDPF, _DBPGN, _DP, _SDRI, _MAS, _ECOI, _NT, _SDBIABA, _BTa, _CIIP, _AS, _BRP, _PBW, _DBCRI, _DLV, _CACI, _ELS, _ASVd, _TSa, _MMUP, _MUSKKI],
   [0, 0, 4, 2, 0, 1, 0, 0, 2, 2, 2, 0, 0, 0, 1, 1, 0, 2, [() => TagList, 0], 0, 0, [() => SensitiveString, 0], [() => VpcSecurityGroupIdList, 0], 0, 0, 0, 0, 0, 64 | 0, 2, 64 | 0, [() => ProcessorFeatureList, 0], 2, 0, 2, 0, 1, 2, 0, 0, 0, 0, 1, 1, 0, 0, 2, 0, 0, () => AdditionalStorageVolumesList, [() => TagSpecificationList, 0], 2, 0], 1
 ];
 export var RestoreDBInstanceToPointInTimeResult$: StaticStructureSchema = [3, n0, _RDBITPITR,
@@ -4625,6 +5314,11 @@ export var RestoreWindow$: StaticStructureSchema = [3, n0, _RW,
   [_ETa, _LT],
   [4, 4]
 ];
+export var ResyncIntegrationMessage$: StaticStructureSchema = [3, n0, _RIM,
+  0,
+  [_IIn, _Tab, _FRu],
+  [0, 64 | 0, 2], 1
+];
 export var RevokeDBSecurityGroupIngressMessage$: StaticStructureSchema = [3, n0, _RDBSGIM,
   0,
   [_DBSGN, _CIDRIP, _ECSGN, _ECSGI, _ECSGOI],
@@ -4635,6 +5329,16 @@ export var RevokeDBSecurityGroupIngressResult$: StaticStructureSchema = [3, n0, 
   [_DBSG],
   [[() => DBSecurityGroup$, 0]]
 ];
+export var RoutingEndpointConfiguration$: StaticStructureSchema = [3, n0, _REC,
+  0,
+  [_VSI, _VSGI, _NT, _Pa],
+  [[() => SubnetIdentifierList, 0], [() => VpcSecurityGroupIdList, 0], 0, 128 | 0]
+];
+export var RoutingEndpointConfigurationInfo$: StaticStructureSchema = [3, n0, _RECI,
+  0,
+  [_VSI, _VSGI, _NT, _St, _E, _RE, _P, _VI, _Pa],
+  [[() => SubnetIdentifierList, 0], [() => VpcSecurityGroupIdList, 0], 0, 0, 0, 0, 1, 0, 128 | 0]
+];
 export var ScalarReferenceDetails$: StaticStructureSchema = [3, n0, _SRD,
   0,
   [_V],
@@ -4642,22 +5346,22 @@ export var ScalarReferenceDetails$: StaticStructureSchema = [3, n0, _SRD,
 ];
 export var ScalingConfiguration$: StaticStructureSchema = [3, n0, _SC,
   0,
-  [_MC, _MCa, _AP, _SUAP, _TAi, _SBT],
+  [_MCi, _MC, _AP, _SUAP, _TAi, _SBT],
   [1, 1, 2, 1, 0, 1]
 ];
 export var ScalingConfigurationInfo$: StaticStructureSchema = [3, n0, _SCI,
   0,
-  [_MC, _MCa, _AP, _SUAP, _TAi, _SBT],
+  [_MCi, _MC, _AP, _SUAP, _TAi, _SBT],
   [1, 1, 2, 1, 0, 1]
 ];
 export var ServerlessV2FeaturesSupport$: StaticStructureSchema = [3, n0, _SVFS,
   0,
-  [_MC, _MCa],
+  [_MCi, _MC],
   [1, 1]
 ];
 export var ServerlessV2PlatformVersionInfo$: StaticStructureSchema = [3, n0, _SVPVI,
   0,
-  [_SVPV, _SVPVD, _E, _SVFS, _St, _ID],
+  [_SVPV, _SVPVD, _En, _SVFS, _St, _ID],
   [0, 0, 0, () => ServerlessV2FeaturesSupport$, 0, 2]
 ];
 export var ServerlessV2PlatformVersionsMessage$: StaticStructureSchema = [3, n0, _SVPVM,
@@ -4667,17 +5371,17 @@ export var ServerlessV2PlatformVersionsMessage$: StaticStructureSchema = [3, n0,
 ];
 export var ServerlessV2ScalingConfiguration$: StaticStructureSchema = [3, n0, _SVSC,
   0,
-  [_MC, _MCa, _SUAP],
+  [_MCi, _MC, _SUAP],
   [1, 1, 1]
 ];
 export var ServerlessV2ScalingConfigurationInfo$: StaticStructureSchema = [3, n0, _SVSCI,
   0,
-  [_MC, _MCa, _SUAP],
+  [_MCi, _MC, _SUAP],
   [1, 1, 1]
 ];
 export var SourceRegion$: StaticStructureSchema = [3, n0, _SR,
   0,
-  [_RNe, _End, _St, _SDBIABR],
+  [_RNe, _E, _St, _SDBIABR],
   [0, 0, 0, 2]
 ];
 export var SourceRegionMessage$: StaticStructureSchema = [3, n0, _SRM,
@@ -4727,7 +5431,7 @@ export var StartDBInstanceResult$: StaticStructureSchema = [3, n0, _SDBIR,
 ];
 export var StartExportTaskMessage$: StaticStructureSchema = [3, n0, _SETM,
   0,
-  [_ETI, _SA, _SBN, _IRA, _KKI, _SP, _EO],
+  [_ETI, _SA, _SBNu, _IRA, _KKI, _SP, _EO],
   [0, 0, 0, 0, 0, 0, 64 | 0], 5
 ];
 export var StopActivityStreamRequest$: StaticStructureSchema = [3, n0, _SASRto,
@@ -4825,7 +5529,7 @@ export var TagListMessage$: StaticStructureSchema = [3, n0, _TLM,
   [_TL],
   [[() => TagList, 0]]
 ];
-export var TagSpecification$: StaticStructureSchema = [3, n0, _TSa,
+export var TagSpecification$: StaticStructureSchema = [3, n0, _TSag,
   0,
   [_RTes, _T],
   [0, [() => TagList, 0]]
@@ -4862,8 +5566,8 @@ export var Timezone$: StaticStructureSchema = [3, n0, _Ti,
 ];
 export var UpgradeTarget$: StaticStructureSchema = [3, n0, _UTp,
   0,
-  [_E, _EV, _D, _AU, _IMVU, _SEM, _SPQ, _SGD, _SB, _SLD, _SLWF, _SIup],
-  [0, 0, 0, 2, 2, 64 | 0, 2, 2, 2, 2, 2, 2]
+  [_En, _EV, _D, _AUu, _IMVU, _SEM, _SPQ, _SGD, _SB, _SLD, _SLWF, _SIup, _SDG],
+  [0, 0, 0, 2, 2, 64 | 0, 2, 2, 2, 2, 2, 2, 2]
 ];
 export var UserAuthConfig$: StaticStructureSchema = [3, n0, _UAC,
   0,
@@ -4943,6 +5647,10 @@ var BlueGreenDeploymentList: StaticListSchema = [1, n0, _BGDL,
 var BlueGreenDeploymentTaskList: StaticListSchema = [1, n0, _BGDTL,
   0, () => BlueGreenDeploymentTask$
 ];
+var BranchList: StaticListSchema = [1, n0, _BL,
+  0, [() => Branch$,
+    { [_xN]: _B }]
+];
 var CACertificateIdentifiersList = 64 | 0;
 var CertificateList: StaticListSchema = [1, n0, _CL,
   0, [() => Certificate$,
@@ -4950,6 +5658,18 @@ var CertificateList: StaticListSchema = [1, n0, _CL,
 ];
 var ContextAttributeList: StaticListSchema = [1, n0, _CAL,
   0, () => ContextAttribute$
+];
+var DataGroupList: StaticListSchema = [1, n0, _DGL,
+  0, [() => DataGroup$,
+    { [_xN]: _DG }]
+];
+var DataGroupRestoreConfigurationList: StaticListSchema = [1, n0, _DGRCL,
+  0, [() => DataGroupRestoreConfiguration$,
+    { [_xN]: _DGRC }]
+];
+var DataGroupRestoreWindowList: StaticListSchema = [1, n0, _DGRWL,
+  0, [() => DataGroupRestoreWindow$,
+    { [_xN]: _DGRW }]
 ];
 var DBCapacityReservationList: StaticListSchema = [1, n0, _DBCRL,
   0, [() => DBCapacityReservation$,
@@ -4970,6 +5690,30 @@ var DBClusterBacktrackList: StaticListSchema = [1, n0, _DBCBL,
 var DBClusterEndpointList: StaticListSchema = [1, n0, _DBCEL,
   0, [() => DBClusterEndpoint$,
     { [_xN]: _DBCEL }]
+];
+var DBClusterGroupAutomatedBackupList: StaticListSchema = [1, n0, _DBCGABL,
+  0, [() => DBClusterGroupAutomatedBackup$,
+    { [_xN]: _DBCGAB }]
+];
+var DBClusterGroupAutomatedBackupMemberList: StaticListSchema = [1, n0, _DBCGABML,
+  0, [() => DBClusterGroupAutomatedBackupMember$,
+    { [_xN]: _DBCGABM }]
+];
+var DBClusterGroupList: StaticListSchema = [1, n0, _DBCGL,
+  0, [() => DBClusterGroup$,
+    { [_xN]: _DBCG }]
+];
+var DBClusterGroupMemberList: StaticListSchema = [1, n0, _DBCGML,
+  0, [() => DBClusterGroupMember$,
+    { [_xN]: _DBCGMl }]
+];
+var DBClusterGroupMemberSnapshotList: StaticListSchema = [1, n0, _DBCGMSL,
+  0, [() => DBClusterGroupMemberSnapshot$,
+    { [_xN]: _DBCGMS }]
+];
+var DBClusterGroupSnapshotList: StaticListSchema = [1, n0, _DBCGSL,
+  0, [() => DBClusterGroupSnapshot$,
+    { [_xN]: _DBCGS }]
 ];
 var DBClusterList: StaticListSchema = [1, n0, _DBCL,
   0, [() => DBCluster$,
@@ -4994,6 +5738,10 @@ var DBClusterRoles: StaticListSchema = [1, n0, _DBCRlu,
 var DBClusterSnapshotAttributeList: StaticListSchema = [1, n0, _DBCSAL,
   0, [() => DBClusterSnapshotAttribute$,
     { [_xN]: _DBCSAl }]
+];
+var DBClusterSnapshotDataGroupsList: StaticListSchema = [1, n0, _DBCSDGL,
+  0, [() => DBClusterSnapshotDataGroup$,
+    { [_xN]: _DBCSDG }]
 ];
 var DBClusterSnapshotList: StaticListSchema = [1, n0, _DBCSL,
   0, [() => DBClusterSnapshot$,
@@ -5093,7 +5841,7 @@ var DomainMembershipList: StaticListSchema = [1, n0, _DML,
 ];
 var DoubleRangeList: StaticListSchema = [1, n0, _DRL,
   0, [() => DoubleRange$,
-    { [_xN]: _DR }]
+    { [_xN]: _DRo }]
 ];
 var EC2SecurityGroupList: StaticListSchema = [1, n0, _ECSGL,
   0, [() => EC2SecurityGroup$,
@@ -5151,6 +5899,10 @@ var IPRangeList: StaticListSchema = [1, n0, _IPRL,
 ];
 var KeyList = 64 | 0;
 var LogTypeList = 64 | 0;
+var MemberClusterOverrideList: StaticListSchema = [1, n0, _MCOL,
+  0, [() => MemberClusterOverride$,
+    { [_xN]: _MCO }]
+];
 var MetricList: StaticListSchema = [1, n0, _ML,
   0, () => Metric$
 ];
@@ -5302,6 +6054,7 @@ var SupportedTimezonesList: StaticListSchema = [1, n0, _STL,
 var SwitchoverDetailList: StaticListSchema = [1, n0, _SDL,
   0, () => SwitchoverDetail$
 ];
+var TableIdentifierList = 64 | 0;
 var TagList: StaticListSchema = [1, n0, _TL,
   0, [() => Tag$,
     { [_xN]: _Tag }]
@@ -5352,6 +6105,10 @@ var VpcSecurityGroupMembershipList: StaticListSchema = [1, n0, _VSGML,
     { [_xN]: _VSGMp }]
 ];
 var EncryptionContextMap = 128 | 0;
+var RoutingEndpointConfigurationParameterMap = 128 | 0;
+export var AddDBClusterToDBClusterGroup$: StaticOperationSchema = [9, n0, _ADBCTDBCG,
+  0, () => AddDBClusterToDBClusterGroupMessage$, () => __Unit
+];
 export var AddRoleToDBCluster$: StaticOperationSchema = [9, n0, _ARTDBC,
   0, () => AddRoleToDBClusterMessage$, () => __Unit
 ];
@@ -5397,8 +6154,14 @@ export var CopyOptionGroup$: StaticOperationSchema = [9, n0, _COG,
 export var CreateBlueGreenDeployment$: StaticOperationSchema = [9, n0, _CBGD,
   0, () => CreateBlueGreenDeploymentRequest$, () => CreateBlueGreenDeploymentResponse$
 ];
+export var CreateBranch$: StaticOperationSchema = [9, n0, _CB,
+  0, () => CreateBranchMessage$, () => CreateBranchResult$
+];
 export var CreateCustomDBEngineVersion$: StaticOperationSchema = [9, n0, _CCDBEV,
   0, () => CreateCustomDBEngineVersionMessage$, () => DBEngineVersion$
+];
+export var CreateDataGroup$: StaticOperationSchema = [9, n0, _CDG,
+  0, () => CreateDataGroupMessage$, () => CreateDataGroupResult$
 ];
 export var CreateDBCapacityReservation$: StaticOperationSchema = [9, n0, _CDBCRr,
   0, () => CreateDBCapacityReservationRequest$, () => CreateDBCapacityReservationResponse$
@@ -5408,6 +6171,12 @@ export var CreateDBCluster$: StaticOperationSchema = [9, n0, _CDBC,
 ];
 export var CreateDBClusterEndpoint$: StaticOperationSchema = [9, n0, _CDBCE,
   0, () => CreateDBClusterEndpointMessage$, () => DBClusterEndpoint$
+];
+export var CreateDBClusterGroup$: StaticOperationSchema = [9, n0, _CDBCG,
+  0, () => CreateDBClusterGroupMessage$, () => CreateDBClusterGroupResult$
+];
+export var CreateDBClusterGroupSnapshot$: StaticOperationSchema = [9, n0, _CDBCGS,
+  0, () => CreateDBClusterGroupSnapshotMessage$, () => CreateDBClusterGroupSnapshotResult$
 ];
 export var CreateDBClusterParameterGroup$: StaticOperationSchema = [9, n0, _CDBCPGr,
   0, () => CreateDBClusterParameterGroupMessage$, () => CreateDBClusterParameterGroupResult$
@@ -5460,8 +6229,14 @@ export var CreateTenantDatabase$: StaticOperationSchema = [9, n0, _CTD,
 export var DeleteBlueGreenDeployment$: StaticOperationSchema = [9, n0, _DBGD,
   0, () => DeleteBlueGreenDeploymentRequest$, () => DeleteBlueGreenDeploymentResponse$
 ];
+export var DeleteBranch$: StaticOperationSchema = [9, n0, _DB,
+  0, () => DeleteBranchMessage$, () => DeleteBranchResult$
+];
 export var DeleteCustomDBEngineVersion$: StaticOperationSchema = [9, n0, _DCDBEV,
   0, () => DeleteCustomDBEngineVersionMessage$, () => DBEngineVersion$
+];
+export var DeleteDataGroup$: StaticOperationSchema = [9, n0, _DDG,
+  0, () => DeleteDataGroupMessage$, () => DeleteDataGroupResult$
 ];
 export var DeleteDBCluster$: StaticOperationSchema = [9, n0, _DDBC,
   0, () => DeleteDBClusterMessage$, () => DeleteDBClusterResult$
@@ -5471,6 +6246,15 @@ export var DeleteDBClusterAutomatedBackup$: StaticOperationSchema = [9, n0, _DDB
 ];
 export var DeleteDBClusterEndpoint$: StaticOperationSchema = [9, n0, _DDBCE,
   0, () => DeleteDBClusterEndpointMessage$, () => DBClusterEndpoint$
+];
+export var DeleteDBClusterGroup$: StaticOperationSchema = [9, n0, _DDBCG,
+  0, () => DeleteDBClusterGroupMessage$, () => DeleteDBClusterGroupResult$
+];
+export var DeleteDBClusterGroupAutomatedBackup$: StaticOperationSchema = [9, n0, _DDBCGAB,
+  0, () => DeleteDBClusterGroupAutomatedBackupMessage$, () => DeleteDBClusterGroupAutomatedBackupResult$
+];
+export var DeleteDBClusterGroupSnapshot$: StaticOperationSchema = [9, n0, _DDBCGS,
+  0, () => DeleteDBClusterGroupSnapshotMessage$, () => DeleteDBClusterGroupSnapshotResult$
 ];
 export var DeleteDBClusterParameterGroup$: StaticOperationSchema = [9, n0, _DDBCPG,
   0, () => DeleteDBClusterParameterGroupMessage$, () => __Unit
@@ -5529,8 +6313,17 @@ export var DescribeAccountAttributes$: StaticOperationSchema = [9, n0, _DAA,
 export var DescribeBlueGreenDeployments$: StaticOperationSchema = [9, n0, _DBGDe,
   0, () => DescribeBlueGreenDeploymentsRequest$, () => DescribeBlueGreenDeploymentsResponse$
 ];
+export var DescribeBranches$: StaticOperationSchema = [9, n0, _DBe,
+  0, () => DescribeBranchesMessage$, () => DescribeBranchesResponse$
+];
 export var DescribeCertificates$: StaticOperationSchema = [9, n0, _DC,
   0, () => DescribeCertificatesMessage$, () => CertificateMessage$
+];
+export var DescribeDataGroupRestoreWindows$: StaticOperationSchema = [9, n0, _DDGRW,
+  0, () => DescribeDataGroupRestoreWindowsMessage$, () => DescribeDataGroupRestoreWindowsResponse$
+];
+export var DescribeDataGroups$: StaticOperationSchema = [9, n0, _DDGe,
+  0, () => DescribeDataGroupsMessage$, () => DescribeDataGroupsResponse$
 ];
 export var DescribeDBCapacityReservations$: StaticOperationSchema = [9, n0, _DDBCRe,
   0, () => DescribeDBCapacityReservationsRequest$, () => DescribeDBCapacityReservationsResponse$
@@ -5544,6 +6337,18 @@ export var DescribeDBClusterBacktracks$: StaticOperationSchema = [9, n0, _DDBCB,
 export var DescribeDBClusterEndpoints$: StaticOperationSchema = [9, n0, _DDBCEe,
   0, () => DescribeDBClusterEndpointsMessage$, () => DBClusterEndpointMessage$
 ];
+export var DescribeDBClusterGroupAutomatedBackupMembers$: StaticOperationSchema = [9, n0, _DDBCGABMes,
+  0, () => DescribeDBClusterGroupAutomatedBackupMembersMessage$, () => DescribeDBClusterGroupAutomatedBackupMembersResponse$
+];
+export var DescribeDBClusterGroupAutomatedBackups$: StaticOperationSchema = [9, n0, _DDBCGABe,
+  0, () => DescribeDBClusterGroupAutomatedBackupsMessage$, () => DescribeDBClusterGroupAutomatedBackupsResponse$
+];
+export var DescribeDBClusterGroups$: StaticOperationSchema = [9, n0, _DDBCGe,
+  0, () => DescribeDBClusterGroupsMessage$, () => DescribeDBClusterGroupsResponse$
+];
+export var DescribeDBClusterGroupSnapshots$: StaticOperationSchema = [9, n0, _DDBCGSe,
+  0, () => DescribeDBClusterGroupSnapshotsMessage$, () => DescribeDBClusterGroupSnapshotsResponse$
+];
 export var DescribeDBClusterParameterGroups$: StaticOperationSchema = [9, n0, _DDBCPGe,
   0, () => DescribeDBClusterParameterGroupsMessage$, () => DBClusterParameterGroupsMessage$
 ];
@@ -5555,6 +6360,9 @@ export var DescribeDBClusters$: StaticOperationSchema = [9, n0, _DDBCe,
 ];
 export var DescribeDBClusterSnapshotAttributes$: StaticOperationSchema = [9, n0, _DDBCSA,
   0, () => DescribeDBClusterSnapshotAttributesMessage$, () => DescribeDBClusterSnapshotAttributesResult$
+];
+export var DescribeDBClusterSnapshotDataGroups$: StaticOperationSchema = [9, n0, _DDBCSDG,
+  0, () => DescribeDBClusterSnapshotDataGroupsMessage$, () => DescribeDBClusterSnapshotDataGroupsResponse$
 ];
 export var DescribeDBClusterSnapshots$: StaticOperationSchema = [9, n0, _DDBCSe,
   0, () => DescribeDBClusterSnapshotsMessage$, () => DBClusterSnapshotMessage$
@@ -5697,6 +6505,9 @@ export var ModifyCurrentDBClusterCapacity$: StaticOperationSchema = [9, n0, _MCD
 export var ModifyCustomDBEngineVersion$: StaticOperationSchema = [9, n0, _MCDBEV,
   0, () => ModifyCustomDBEngineVersionMessage$, () => DBEngineVersion$
 ];
+export var ModifyDataGroup$: StaticOperationSchema = [9, n0, _MDG,
+  0, () => ModifyDataGroupMessage$, () => ModifyDataGroupResult$
+];
 export var ModifyDBCapacityReservation$: StaticOperationSchema = [9, n0, _MDBCRo,
   0, () => ModifyDBCapacityReservationRequest$, () => ModifyDBCapacityReservationResponse$
 ];
@@ -5705,6 +6516,9 @@ export var ModifyDBCluster$: StaticOperationSchema = [9, n0, _MDBC,
 ];
 export var ModifyDBClusterEndpoint$: StaticOperationSchema = [9, n0, _MDBCE,
   0, () => ModifyDBClusterEndpointMessage$, () => DBClusterEndpoint$
+];
+export var ModifyDBClusterGroup$: StaticOperationSchema = [9, n0, _MDBCG,
+  0, () => ModifyDBClusterGroupMessage$, () => ModifyDBClusterGroupResult$
 ];
 export var ModifyDBClusterParameterGroup$: StaticOperationSchema = [9, n0, _MDBCPG,
   0, () => ModifyDBClusterParameterGroupMessage$, () => DBClusterParameterGroupNameMessage$
@@ -5757,6 +6571,9 @@ export var ModifyOptionGroup$: StaticOperationSchema = [9, n0, _MOG,
 export var ModifyTenantDatabase$: StaticOperationSchema = [9, n0, _MTD,
   0, () => ModifyTenantDatabaseMessage$, () => ModifyTenantDatabaseResult$
 ];
+export var MoveDataGroup$: StaticOperationSchema = [9, n0, _MDGo,
+  0, () => MoveDataGroupMessage$, () => MoveDataGroupResult$
+];
 export var PromoteReadReplica$: StaticOperationSchema = [9, n0, _PRR,
   0, () => PromoteReadReplicaMessage$, () => PromoteReadReplicaResult$
 ];
@@ -5777,6 +6594,9 @@ export var RebootDBShardGroup$: StaticOperationSchema = [9, n0, _RDBSG,
 ];
 export var RegisterDBProxyTargets$: StaticOperationSchema = [9, n0, _RDBPT,
   0, () => RegisterDBProxyTargetsRequest$, () => RegisterDBProxyTargetsResponse$
+];
+export var RemoveDBClusterFromDBClusterGroup$: StaticOperationSchema = [9, n0, _RDBCFDBCG,
+  0, () => RemoveDBClusterFromDBClusterGroupMessage$, () => __Unit
 ];
 export var RemoveFromGlobalCluster$: StaticOperationSchema = [9, n0, _RFGC,
   0, () => RemoveFromGlobalClusterMessage$, () => RemoveFromGlobalClusterResult$
@@ -5805,6 +6625,12 @@ export var RestoreDBClusterFromS3$: StaticOperationSchema = [9, n0, _RDBCFS,
 export var RestoreDBClusterFromSnapshot$: StaticOperationSchema = [9, n0, _RDBCFSe,
   0, () => RestoreDBClusterFromSnapshotMessage$, () => RestoreDBClusterFromSnapshotResult$
 ];
+export var RestoreDBClusterGroupFromSnapshot$: StaticOperationSchema = [9, n0, _RDBCGFS,
+  0, () => RestoreDBClusterGroupFromSnapshotMessage$, () => RestoreDBClusterGroupFromSnapshotResult$
+];
+export var RestoreDBClusterGroupToPointInTime$: StaticOperationSchema = [9, n0, _RDBCGTPIT,
+  0, () => RestoreDBClusterGroupToPointInTimeMessage$, () => RestoreDBClusterGroupToPointInTimeResult$
+];
 export var RestoreDBClusterToPointInTime$: StaticOperationSchema = [9, n0, _RDBCTPIT,
   0, () => RestoreDBClusterToPointInTimeMessage$, () => RestoreDBClusterToPointInTimeResult$
 ];
@@ -5816,6 +6642,9 @@ export var RestoreDBInstanceFromS3$: StaticOperationSchema = [9, n0, _RDBIFS,
 ];
 export var RestoreDBInstanceToPointInTime$: StaticOperationSchema = [9, n0, _RDBITPIT,
   0, () => RestoreDBInstanceToPointInTimeMessage$, () => RestoreDBInstanceToPointInTimeResult$
+];
+export var ResyncIntegration$: StaticOperationSchema = [9, n0, _RIes,
+  0, () => ResyncIntegrationMessage$, () => Integration$
 ];
 export var RevokeDBSecurityGroupIngress$: StaticOperationSchema = [9, n0, _RDBSGI,
   0, () => RevokeDBSecurityGroupIngressMessage$, () => RevokeDBSecurityGroupIngressResult$

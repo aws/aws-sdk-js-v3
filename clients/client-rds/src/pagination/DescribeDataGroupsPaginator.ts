@@ -1,0 +1,24 @@
+// smithy-typescript generated code
+import { createPaginator } from "@smithy/core";
+import type { Paginator } from "@smithy/types";
+
+import {
+  DescribeDataGroupsCommand,
+  DescribeDataGroupsCommandInput,
+  DescribeDataGroupsCommandOutput,
+} from "../commands/DescribeDataGroupsCommand";
+import { RDSClient } from "../RDSClient";
+import type { RDSPaginationConfiguration } from "./Interfaces";
+
+/**
+ * @public
+ */
+export const paginateDescribeDataGroups: (
+  config: RDSPaginationConfiguration,
+  input: DescribeDataGroupsCommandInput,
+  ...rest: any[]
+) => Paginator<DescribeDataGroupsCommandOutput> = createPaginator<
+  RDSPaginationConfiguration,
+  DescribeDataGroupsCommandInput,
+  DescribeDataGroupsCommandOutput
+>(RDSClient, DescribeDataGroupsCommand, "Marker", "Marker", "MaxRecords");

@@ -4,6 +4,48 @@ import type { ExceptionOptionType as __ExceptionOptionType } from "@smithy/core/
 import { RDSServiceException as __BaseException } from "./RDSServiceException";
 
 /**
+ * <p>The DB cluster group already has the maximum number of member DB clusters.</p>
+ * @public
+ */
+export class DBClusterGroupMemberQuotaExceededFault extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.rds#DBClusterGroupMemberQuotaExceededFault";
+  readonly name = "DBClusterGroupMemberQuotaExceededFault" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<DBClusterGroupMemberQuotaExceededFault, __BaseException>) {
+    super({
+      name: "DBClusterGroupMemberQuotaExceededFault",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, DBClusterGroupMemberQuotaExceededFault.prototype);
+  }
+}
+
+/**
+ * <p>The specified DB cluster group wasn't found. Verify that the DB cluster group identifier is correct.</p>
+ * @public
+ */
+export class DBClusterGroupNotFoundFault extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.rds#DBClusterGroupNotFoundFault";
+  readonly name = "DBClusterGroupNotFoundFault" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<DBClusterGroupNotFoundFault, __BaseException>) {
+    super({
+      name: "DBClusterGroupNotFoundFault",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, DBClusterGroupNotFoundFault.prototype);
+  }
+}
+
+/**
  * <p> <code>DBClusterIdentifier</code> doesn't refer to an existing DB cluster.</p>
  * @public
  */
@@ -21,6 +63,48 @@ export class DBClusterNotFoundFault extends __BaseException {
       ...opts,
     });
     Object.setPrototypeOf(this, DBClusterNotFoundFault.prototype);
+  }
+}
+
+/**
+ * <p>The DB cluster group isn't in a valid state.</p>
+ * @public
+ */
+export class InvalidDBClusterGroupStateFault extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.rds#InvalidDBClusterGroupStateFault";
+  readonly name = "InvalidDBClusterGroupStateFault" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<InvalidDBClusterGroupStateFault, __BaseException>) {
+    super({
+      name: "InvalidDBClusterGroupStateFault",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, InvalidDBClusterGroupStateFault.prototype);
+  }
+}
+
+/**
+ * <p>The requested operation can't be performed while the cluster is in this state.</p>
+ * @public
+ */
+export class InvalidDBClusterStateFault extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.rds#InvalidDBClusterStateFault";
+  readonly name = "InvalidDBClusterStateFault" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<InvalidDBClusterStateFault, __BaseException>) {
+    super({
+      name: "InvalidDBClusterStateFault",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, InvalidDBClusterStateFault.prototype);
   }
 }
 
@@ -63,27 +147,6 @@ export class DBClusterRoleQuotaExceededFault extends __BaseException {
       ...opts,
     });
     Object.setPrototypeOf(this, DBClusterRoleQuotaExceededFault.prototype);
-  }
-}
-
-/**
- * <p>The requested operation can't be performed while the cluster is in this state.</p>
- * @public
- */
-export class InvalidDBClusterStateFault extends __BaseException {
-  public static readonly shapeId: string = "com.amazonaws.rds#InvalidDBClusterStateFault";
-  readonly name = "InvalidDBClusterStateFault" as const;
-  readonly $fault = "client" as const;
-  /**
-   * @internal
-   */
-  constructor(opts: __ExceptionOptionType<InvalidDBClusterStateFault, __BaseException>) {
-    super({
-      name: "InvalidDBClusterStateFault",
-      $fault: "client",
-      ...opts,
-    });
-    Object.setPrototypeOf(this, InvalidDBClusterStateFault.prototype);
   }
 }
 
@@ -235,6 +298,48 @@ export class BlueGreenDeploymentNotFoundFault extends __BaseException {
 }
 
 /**
+ * <p>The specified branch doesn't exist.</p>
+ * @public
+ */
+export class BranchNotFoundFault extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.rds#BranchNotFoundFault";
+  readonly name = "BranchNotFoundFault" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<BranchNotFoundFault, __BaseException>) {
+    super({
+      name: "BranchNotFoundFault",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, BranchNotFoundFault.prototype);
+  }
+}
+
+/**
+ * <p>Amazon RDS couldn't find the specified data group. Verify that the data group identifier is correct.</p>
+ * @public
+ */
+export class DataGroupNotFoundFault extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.rds#DataGroupNotFoundFault";
+  readonly name = "DataGroupNotFoundFault" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<DataGroupNotFoundFault, __BaseException>) {
+    super({
+      name: "DataGroupNotFoundFault",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, DataGroupNotFoundFault.prototype);
+  }
+}
+
+/**
  * <p> <code>DBCapacityReservationIdentifier</code> doesn't refer to an existing DB capacity reservation.</p>
  * @public
  */
@@ -252,6 +357,48 @@ export class DBCapacityReservationNotFoundFault extends __BaseException {
       ...opts,
     });
     Object.setPrototypeOf(this, DBCapacityReservationNotFoundFault.prototype);
+  }
+}
+
+/**
+ * <p>The specified automated backup of the DB cluster group wasn't found. Verify that the DB cluster group identifier or resource ID is correct.</p>
+ * @public
+ */
+export class DBClusterGroupAutomatedBackupNotFoundFault extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.rds#DBClusterGroupAutomatedBackupNotFoundFault";
+  readonly name = "DBClusterGroupAutomatedBackupNotFoundFault" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<DBClusterGroupAutomatedBackupNotFoundFault, __BaseException>) {
+    super({
+      name: "DBClusterGroupAutomatedBackupNotFoundFault",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, DBClusterGroupAutomatedBackupNotFoundFault.prototype);
+  }
+}
+
+/**
+ * <p>The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group snapshot identifier is correct.</p>
+ * @public
+ */
+export class DBClusterGroupSnapshotNotFoundFault extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.rds#DBClusterGroupSnapshotNotFoundFault";
+  readonly name = "DBClusterGroupSnapshotNotFoundFault" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<DBClusterGroupSnapshotNotFoundFault, __BaseException>) {
+    super({
+      name: "DBClusterGroupSnapshotNotFoundFault",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, DBClusterGroupSnapshotNotFoundFault.prototype);
   }
 }
 
@@ -1054,6 +1201,132 @@ export class StorageQuotaExceededFault extends __BaseException {
 }
 
 /**
+ * <p>The DB cluster already has a branch with the specified name.</p>
+ * @public
+ */
+export class BranchAlreadyExistsFault extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.rds#BranchAlreadyExistsFault";
+  readonly name = "BranchAlreadyExistsFault" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<BranchAlreadyExistsFault, __BaseException>) {
+    super({
+      name: "BranchAlreadyExistsFault",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, BranchAlreadyExistsFault.prototype);
+  }
+}
+
+/**
+ * <p>You can't create the branch because the quota for branches of the DB cluster, or for branches of the account, has been reached.</p>
+ * @public
+ */
+export class BranchQuotaExceededFault extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.rds#BranchQuotaExceededFault";
+  readonly name = "BranchQuotaExceededFault" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<BranchQuotaExceededFault, __BaseException>) {
+    super({
+      name: "BranchQuotaExceededFault",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, BranchQuotaExceededFault.prototype);
+  }
+}
+
+/**
+ * <p>There isn't enough capacity to create the branch. Try again later.</p>
+ * @public
+ */
+export class InsufficientCapacityFault extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.rds#InsufficientCapacityFault";
+  readonly name = "InsufficientCapacityFault" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<InsufficientCapacityFault, __BaseException>) {
+    super({
+      name: "InsufficientCapacityFault",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, InsufficientCapacityFault.prototype);
+  }
+}
+
+/**
+ * <p>You can't create a branch from the specified source because its configuration doesn't support branches.</p>
+ * @public
+ */
+export class InvalidBranchSourceFault extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.rds#InvalidBranchSourceFault";
+  readonly name = "InvalidBranchSourceFault" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<InvalidBranchSourceFault, __BaseException>) {
+    super({
+      name: "InvalidBranchSourceFault",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, InvalidBranchSourceFault.prototype);
+  }
+}
+
+/**
+ * <p>The branch isn't in a valid state for the operation.</p>
+ * @public
+ */
+export class InvalidBranchStateFault extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.rds#InvalidBranchStateFault";
+  readonly name = "InvalidBranchStateFault" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<InvalidBranchStateFault, __BaseException>) {
+    super({
+      name: "InvalidBranchStateFault",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, InvalidBranchStateFault.prototype);
+  }
+}
+
+/**
+ * <p>The DB subnet group doesn't cover all Availability Zones after it's created because of users' change.</p>
+ * @public
+ */
+export class InvalidVPCNetworkStateFault extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.rds#InvalidVPCNetworkStateFault";
+  readonly name = "InvalidVPCNetworkStateFault" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<InvalidVPCNetworkStateFault, __BaseException>) {
+    super({
+      name: "InvalidVPCNetworkStateFault",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, InvalidVPCNetworkStateFault.prototype);
+  }
+}
+
+/**
  * <p>An error occurred while trying to create the CEV.</p>
  * @public
  */
@@ -1176,6 +1449,111 @@ export class InvalidCustomDBEngineVersionStateFault extends __BaseException {
       ...opts,
     });
     Object.setPrototypeOf(this, InvalidCustomDBEngineVersionStateFault.prototype);
+  }
+}
+
+/**
+ * <p>The specified data group endpoint name is already in use in your Amazon Web Services account in the current Amazon Web Services Region. Specify a different name.</p>
+ * @public
+ */
+export class DataGroupEndpointAlreadyExistsFault extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.rds#DataGroupEndpointAlreadyExistsFault";
+  readonly name = "DataGroupEndpointAlreadyExistsFault" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<DataGroupEndpointAlreadyExistsFault, __BaseException>) {
+    super({
+      name: "DataGroupEndpointAlreadyExistsFault",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, DataGroupEndpointAlreadyExistsFault.prototype);
+  }
+}
+
+/**
+ * <p>You must specify <code>DataGroupEndpointName</code> when you enable the data group endpoint.</p>
+ * @public
+ */
+export class DataGroupEndpointNameRequiredFault extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.rds#DataGroupEndpointNameRequiredFault";
+  readonly name = "DataGroupEndpointNameRequiredFault" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<DataGroupEndpointNameRequiredFault, __BaseException>) {
+    super({
+      name: "DataGroupEndpointNameRequiredFault",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, DataGroupEndpointNameRequiredFault.prototype);
+  }
+}
+
+/**
+ * <p>The request would result in you exceeding the allowed number of data group endpoints.</p>
+ * @public
+ */
+export class DataGroupEndpointQuotaExceededFault extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.rds#DataGroupEndpointQuotaExceededFault";
+  readonly name = "DataGroupEndpointQuotaExceededFault" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<DataGroupEndpointQuotaExceededFault, __BaseException>) {
+    super({
+      name: "DataGroupEndpointQuotaExceededFault",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, DataGroupEndpointQuotaExceededFault.prototype);
+  }
+}
+
+/**
+ * <p>The specified data group name is already in use on the DB cluster. For a move, the name is in use on the target DB cluster.</p>
+ * @public
+ */
+export class DataGroupNameInUseFault extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.rds#DataGroupNameInUseFault";
+  readonly name = "DataGroupNameInUseFault" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<DataGroupNameInUseFault, __BaseException>) {
+    super({
+      name: "DataGroupNameInUseFault",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, DataGroupNameInUseFault.prototype);
+  }
+}
+
+/**
+ * <p>The DB cluster already has the maximum number of data groups. For a move, the target DB cluster already has the maximum number of data groups.</p>
+ * @public
+ */
+export class DataGroupQuotaExceededFault extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.rds#DataGroupQuotaExceededFault";
+  readonly name = "DataGroupQuotaExceededFault" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<DataGroupQuotaExceededFault, __BaseException>) {
+    super({
+      name: "DataGroupQuotaExceededFault",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, DataGroupQuotaExceededFault.prototype);
   }
 }
 
@@ -1453,27 +1831,6 @@ export class InvalidSubnet extends __BaseException {
 }
 
 /**
- * <p>The DB subnet group doesn't cover all Availability Zones after it's created because of users' change.</p>
- * @public
- */
-export class InvalidVPCNetworkStateFault extends __BaseException {
-  public static readonly shapeId: string = "com.amazonaws.rds#InvalidVPCNetworkStateFault";
-  readonly name = "InvalidVPCNetworkStateFault" as const;
-  readonly $fault = "client" as const;
-  /**
-   * @internal
-   */
-  constructor(opts: __ExceptionOptionType<InvalidVPCNetworkStateFault, __BaseException>) {
-    super({
-      name: "InvalidVPCNetworkStateFault",
-      $fault: "client",
-      ...opts,
-    });
-    Object.setPrototypeOf(this, InvalidVPCNetworkStateFault.prototype);
-  }
-}
-
-/**
  * <p>The network type is invalid for the DB instance. Valid nework type values are <code>IPV4</code> and <code>DUAL</code>.</p>
  * @public
  */
@@ -1575,6 +1932,111 @@ export class DBClusterEndpointQuotaExceededFault extends __BaseException {
       ...opts,
     });
     Object.setPrototypeOf(this, DBClusterEndpointQuotaExceededFault.prototype);
+  }
+}
+
+/**
+ * <p>The specified DB cluster group identifier is already in use in your Amazon Web Services account in the current Amazon Web Services Region. Specify a different identifier.</p>
+ * @public
+ */
+export class DBClusterGroupAlreadyExistsFault extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.rds#DBClusterGroupAlreadyExistsFault";
+  readonly name = "DBClusterGroupAlreadyExistsFault" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<DBClusterGroupAlreadyExistsFault, __BaseException>) {
+    super({
+      name: "DBClusterGroupAlreadyExistsFault",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, DBClusterGroupAlreadyExistsFault.prototype);
+  }
+}
+
+/**
+ * <p>The request would result in you exceeding the allowed number of DB cluster groups. Delete DB cluster groups that you no longer need, or request a quota increase.</p>
+ * @public
+ */
+export class DBClusterGroupQuotaExceededFault extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.rds#DBClusterGroupQuotaExceededFault";
+  readonly name = "DBClusterGroupQuotaExceededFault" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<DBClusterGroupQuotaExceededFault, __BaseException>) {
+    super({
+      name: "DBClusterGroupQuotaExceededFault",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, DBClusterGroupQuotaExceededFault.prototype);
+  }
+}
+
+/**
+ * <p>The requested operation can't be performed because there aren't enough available IP addresses in the proxy's subnets. Add more CIDR blocks to the VPC or remove IP address that aren't required from the subnets.</p>
+ * @public
+ */
+export class InsufficientAvailableIPsInSubnetFault extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.rds#InsufficientAvailableIPsInSubnetFault";
+  readonly name = "InsufficientAvailableIPsInSubnetFault" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<InsufficientAvailableIPsInSubnetFault, __BaseException>) {
+    super({
+      name: "InsufficientAvailableIPsInSubnetFault",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, InsufficientAvailableIPsInSubnetFault.prototype);
+  }
+}
+
+/**
+ * <p>A DB cluster group snapshot with the specified identifier already exists.</p>
+ * @public
+ */
+export class DBClusterGroupSnapshotAlreadyExistsFault extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.rds#DBClusterGroupSnapshotAlreadyExistsFault";
+  readonly name = "DBClusterGroupSnapshotAlreadyExistsFault" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<DBClusterGroupSnapshotAlreadyExistsFault, __BaseException>) {
+    super({
+      name: "DBClusterGroupSnapshotAlreadyExistsFault",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, DBClusterGroupSnapshotAlreadyExistsFault.prototype);
+  }
+}
+
+/**
+ * <p>The request would result in you exceeding the allowed number of DB cluster group snapshots. Delete DB cluster group snapshots that you no longer need, or request a quota increase.</p>
+ * @public
+ */
+export class DBClusterGroupSnapshotQuotaExceededFault extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.rds#DBClusterGroupSnapshotQuotaExceededFault";
+  readonly name = "DBClusterGroupSnapshotQuotaExceededFault" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<DBClusterGroupSnapshotQuotaExceededFault, __BaseException>) {
+    super({
+      name: "DBClusterGroupSnapshotQuotaExceededFault",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, DBClusterGroupSnapshotQuotaExceededFault.prototype);
   }
 }
 
@@ -2316,6 +2778,27 @@ export class InvalidBlueGreenDeploymentStateFault extends __BaseException {
 }
 
 /**
+ * <p>The data group isn't in a valid state for the requested operation. Wait until the data group is in a valid state and try again.</p>
+ * @public
+ */
+export class InvalidDataGroupStateFault extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.rds#InvalidDataGroupStateFault";
+  readonly name = "InvalidDataGroupStateFault" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<InvalidDataGroupStateFault, __BaseException>) {
+    super({
+      name: "InvalidDataGroupStateFault",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, InvalidDataGroupStateFault.prototype);
+  }
+}
+
+/**
  * <p>The quota for retained automated backups was exceeded. This prevents you from retaining any additional automated backups. The retained automated backups quota is the same as your DB cluster quota.</p>
  * @public
  */
@@ -2396,6 +2879,48 @@ export class DBClusterEndpointNotFoundFault extends __BaseException {
       ...opts,
     });
     Object.setPrototypeOf(this, DBClusterEndpointNotFoundFault.prototype);
+  }
+}
+
+/**
+ * <p>The automated backup of the DB cluster group isn't in a valid state.</p>
+ * @public
+ */
+export class InvalidDBClusterGroupAutomatedBackupStateFault extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.rds#InvalidDBClusterGroupAutomatedBackupStateFault";
+  readonly name = "InvalidDBClusterGroupAutomatedBackupStateFault" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<InvalidDBClusterGroupAutomatedBackupStateFault, __BaseException>) {
+    super({
+      name: "InvalidDBClusterGroupAutomatedBackupStateFault",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, InvalidDBClusterGroupAutomatedBackupStateFault.prototype);
+  }
+}
+
+/**
+ * <p>The DB cluster group snapshot isn't in a valid state.</p>
+ * @public
+ */
+export class InvalidDBClusterGroupSnapshotStateFault extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.rds#InvalidDBClusterGroupSnapshotStateFault";
+  readonly name = "InvalidDBClusterGroupSnapshotStateFault" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<InvalidDBClusterGroupSnapshotStateFault, __BaseException>) {
+    super({
+      name: "InvalidDBClusterGroupSnapshotStateFault",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, InvalidDBClusterGroupSnapshotStateFault.prototype);
   }
 }
 
@@ -2610,6 +3135,27 @@ export class DBProxyTargetNotFoundFault extends __BaseException {
 }
 
 /**
+ * <p>Amazon RDS didn't find a restore window for the specified data group or automated backup. If you specified <code>RestoreToTime</code>, no restore window contains that time.</p>
+ * @public
+ */
+export class DataGroupRestoreWindowNotFoundFault extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.rds#DataGroupRestoreWindowNotFoundFault";
+  readonly name = "DataGroupRestoreWindowNotFoundFault" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<DataGroupRestoreWindowNotFoundFault, __BaseException>) {
+    super({
+      name: "DataGroupRestoreWindowNotFoundFault",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, DataGroupRestoreWindowNotFoundFault.prototype);
+  }
+}
+
+/**
  * <p> <code>BacktrackIdentifier</code> doesn't refer to an existing backtrack.</p>
  * @public
  */
@@ -2627,6 +3173,27 @@ export class DBClusterBacktrackNotFoundFault extends __BaseException {
       ...opts,
     });
     Object.setPrototypeOf(this, DBClusterBacktrackNotFoundFault.prototype);
+  }
+}
+
+/**
+ * <p>Amazon RDS couldn't find the specified data group in the DB cluster snapshot.</p>
+ * @public
+ */
+export class DBClusterSnapshotDataGroupNotFoundFault extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.rds#DBClusterSnapshotDataGroupNotFoundFault";
+  readonly name = "DBClusterSnapshotDataGroupNotFoundFault" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<DBClusterSnapshotDataGroupNotFoundFault, __BaseException>) {
+    super({
+      name: "DBClusterSnapshotDataGroupNotFoundFault",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, DBClusterSnapshotDataGroupNotFoundFault.prototype);
   }
 }
 
@@ -2900,27 +3467,6 @@ export class DBProxyTargetAlreadyRegisteredFault extends __BaseException {
       ...opts,
     });
     Object.setPrototypeOf(this, DBProxyTargetAlreadyRegisteredFault.prototype);
-  }
-}
-
-/**
- * <p>The requested operation can't be performed because there aren't enough available IP addresses in the proxy's subnets. Add more CIDR blocks to the VPC or remove IP address that aren't required from the subnets.</p>
- * @public
- */
-export class InsufficientAvailableIPsInSubnetFault extends __BaseException {
-  public static readonly shapeId: string = "com.amazonaws.rds#InsufficientAvailableIPsInSubnetFault";
-  readonly name = "InsufficientAvailableIPsInSubnetFault" as const;
-  readonly $fault = "client" as const;
-  /**
-   * @internal
-   */
-  constructor(opts: __ExceptionOptionType<InsufficientAvailableIPsInSubnetFault, __BaseException>) {
-    super({
-      name: "InsufficientAvailableIPsInSubnetFault",
-      $fault: "client",
-      ...opts,
-    });
-    Object.setPrototypeOf(this, InsufficientAvailableIPsInSubnetFault.prototype);
   }
 }
 

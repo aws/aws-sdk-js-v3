@@ -85,6 +85,7 @@ export interface CopyDBClusterSnapshotCommandOutput extends CopyDBClusterSnapsho
  * //     StorageThroughput: Number("int"),
  * //     DbClusterResourceId: "STRING_VALUE",
  * //     DBSystemId: "STRING_VALUE",
+ * //     CustomDataGroupPresent: true || false,
  * //   },
  * // };
  *

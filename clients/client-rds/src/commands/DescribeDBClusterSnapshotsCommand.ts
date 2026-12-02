@@ -92,6 +92,7 @@ export interface DescribeDBClusterSnapshotsCommandOutput extends DBClusterSnapsh
  * //       StorageThroughput: Number("int"),
  * //       DbClusterResourceId: "STRING_VALUE",
  * //       DBSystemId: "STRING_VALUE",
+ * //       CustomDataGroupPresent: true || false,
  * //     },
  * //   ],
  * // };

@@ -6,10 +6,17 @@ import type {
   ApplyMethod,
   AuthScheme,
   AutomationMode,
+  BranchStatus,
   ClientPasswordAuthType,
   ClusterScalabilityType,
   DatabaseInsightsMode,
+  DataGroupStatus,
   DBCapacityReservationState,
+  DBClusterGroupAutomatedBackupStatus,
+  DBClusterGroupEngine,
+  DBClusterGroupSnapshotStatus,
+  DBClusterGroupSnapshotType,
+  DBClusterGroupStatus,
   DBProxyEndpointStatus,
   DBProxyEndpointTargetRole,
   DBProxyStatus,
@@ -26,7 +33,7 @@ import type {
   LocalWriteForwardingStatus,
   MasterUserAuthenticationType,
   ReplicaMode,
-  SourceType,
+  RoutingEndpointStatus,
   StorageEncryptionType,
   TargetConnectionNetworkType,
   TargetHealthReason,
@@ -71,6 +78,29 @@ export interface AccountAttributesMessage {
    * @public
    */
   AccountQuotas?: AccountQuota[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface AddDBClusterToDBClusterGroupMessage {
+  /**
+   * <p>The identifier of the DB cluster group to add the DB cluster to.</p>
+   * @public
+   */
+  DBClusterGroupIdentifier: string | undefined;
+
+  /**
+   * <p>The identifier of the DB cluster to add to the DB cluster group.</p>
+   * @public
+   */
+  DBClusterIdentifier: string | undefined;
+
+  /**
+   * <p>The upgrade wave to assign to the DB cluster in the DB cluster group. When the DB cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order of wave number. To change the wave later, use <code>ModifyDBCluster</code>.</p> <p>Default: <code>1</code> </p> <p>Constraints: Must be a value from 1 to 10.</p>
+   * @public
+   */
+  DBClusterGroupUpgradeWave?: number | undefined;
 }
 
 /**
@@ -1083,7 +1113,7 @@ export interface DBClusterSnapshot {
   AllocatedStorage?: number | undefined;
 
   /**
-   * <p>The status of this DB cluster snapshot. Valid statuses are the following:</p> <ul> <li> <p> <code>available</code> </p> </li> <li> <p> <code>copying</code> </p> </li> <li> <p> <code>creating</code> </p> </li> </ul>
+   * <p>The status of this DB cluster snapshot. Valid statuses are the following:</p> <ul> <li> <p> <code>available</code> </p> </li> <li> <p> <code>copying</code> </p> </li> <li> <p> <code>creating</code> </p> </li> <li> <p> <code>deleted</code> </p> </li> <li> <p> <code>failed</code> </p> </li> </ul>
    * @public
    */
   Status?: string | undefined;
@@ -1213,6 +1243,12 @@ export interface DBClusterSnapshot {
    * @public
    */
   DBSystemId?: string | undefined;
+
+  /**
+   * <p>Specifies whether the DB cluster snapshot contains data groups that you created.</p>
+   * @public
+   */
+  CustomDataGroupPresent?: boolean | undefined;
 }
 
 /**
@@ -1447,7 +1483,7 @@ export interface DBSnapshot {
   AllocatedStorage?: number | undefined;
 
   /**
-   * <p>Specifies the status of this DB snapshot.</p>
+   * <p>The status of this DB snapshot. Valid statuses are the following:</p> <ul> <li> <p> <code>available</code> - The DB snapshot is complete. You can restore from it, copy it, or share it.</p> </li> <li> <p> <code>creating</code> - Amazon RDS is creating the DB snapshot or copying data into it.</p> </li> <li> <p> <code>pending</code> - A cross-Region copy of the DB snapshot is scheduled but hasn't started yet.</p> </li> <li> <p> <code>upgrading</code> - Amazon RDS is upgrading the engine version of the DB snapshot.</p> </li> <li> <p> <code>sharing</code> - Amazon RDS is modifying the accounts that the RDS Custom DB snapshot is shared with.</p> </li> <li> <p> <code>deleted</code> - Amazon RDS is deleting the DB snapshot. The <code>DeleteDBSnapshot</code> operation returns this status.</p> </li> <li> <p> <code>failed</code> - The DB snapshot couldn't be created, copied, or upgraded. You can delete the DB snapshot.</p> </li> <li> <p> <code>unavailable</code> - The DB snapshot can't be used, for example because the snapshot is corrupted. You can't recover the DB snapshot from this state.</p> </li> </ul>
    * @public
    */
   Status?: string | undefined;
@@ -2182,6 +2218,208 @@ export interface CreateBlueGreenDeploymentResponse {
 }
 
 /**
+ * <p>Specifies the capacity settings of a branch: its maximum capacity in Aurora capacity units (ACUs), and how long it can be idle before it pauses. The minimum capacity of a branch is always 0 ACUs.</p>
+ * @public
+ */
+export interface BranchScalingConfiguration {
+  /**
+   * <p>The maximum capacity of the branch, in Aurora capacity units (ACUs).</p> <p>Default: 16</p> <p>The following constraints apply to this parameter:</p> <ul> <li> <p>Must be a value from 1 to 64, in steps of 0.5.</p> </li> <li> <p>For a free plan account, must be a value from 1 to 4. The default is 4.</p> </li> </ul>
+   * @public
+   */
+  MaxCapacity?: number | undefined;
+
+  /**
+   * <p>The number of seconds the branch can be idle before it pauses.</p> <p>Default: 300 (5 minutes)</p> <p>Constraints: Must be a value from 300 (5 minutes) to 86400 (24 hours).</p>
+   * @public
+   */
+  SecondsUntilAutoPause?: number | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateBranchMessage {
+  /**
+   * <p>The name of the branch. The name must be unique among the branches of the root DB cluster.</p> <p>Branch names aren't case-sensitive. Amazon RDS keeps the name in the case that you specify, but a DB cluster can't have two branches whose names differ only in case.</p> <p>The following constraints apply to this parameter:</p> <ul> <li> <p>Must contain from 1 to 63 alphanumeric characters or hyphens.</p> </li> <li> <p>First character must be a letter.</p> </li> </ul> <p>Example: <code>my-feature-branch</code> </p>
+   * @public
+   */
+  BranchName: string | undefined;
+
+  /**
+   * <p>The capacity settings of the branch.</p>
+   * @public
+   */
+  ScalingConfiguration?: BranchScalingConfiguration | undefined;
+
+  /**
+   * <p>The name or Amazon Resource Name (ARN) of the branch to create the branch from. The source branch must belong to the DB cluster that you specify in <code>SourceDBClusterIdentifier</code>.</p> <p>If you don't specify this parameter, Amazon RDS creates the branch from the DB cluster.</p> <p>The following constraints apply to this parameter:</p> <ul> <li> <p>A branch name must contain from 1 to 63 alphanumeric characters or hyphens, and start with a letter.</p> </li> <li> <p>A branch ARN must be the ARN of a branch in your Amazon Web Services account and Amazon Web Services Region.</p> </li> <li> <p>The source branch must be available.</p> </li> <li> <p>The source branch can't itself have been created from a branch.</p> </li> <li> <p>The source branch must expire in at least 3600 seconds (1 hour).</p> </li> <li> <p>Can't be specified with <code>TtlSeconds</code>.</p> </li> </ul>
+   * @public
+   */
+  SourceBranchName?: string | undefined;
+
+  /**
+   * <p>The identifier of the DB cluster to create the branch from. If you specify <code>SourceBranchName</code>, this is the root DB cluster of the source branch.</p> <p>You can specify either of the following:</p> <ul> <li> <p>The name of the DB cluster.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the DB cluster.</p> </li> </ul> <p>You can't specify the DB cluster of a branch.</p> <p>The following constraints apply to this parameter:</p> <ul> <li> <p>Must match the identifier of an existing DB cluster.</p> </li> <li> <p>The DB cluster and its writer DB instance must be available.</p> </li> <li> <p>A DB cluster ARN must be the ARN of a DB cluster in your Amazon Web Services account and Amazon Web Services Region.</p> </li> </ul>
+   * @public
+   */
+  SourceDBClusterIdentifier: string | undefined;
+
+  /**
+   * <p>Tags to assign to the branch.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+
+  /**
+   * <p>The number of seconds after the branch is created that Amazon RDS deletes it.</p> <p>Default: 86400 (24 hours)</p> <p>The following constraints apply to this parameter:</p> <ul> <li> <p>Must be a value from 3600 (1 hour) to 7776000 (90 days).</p> </li> <li> <p>Can't be specified with <code>SourceBranchName</code>. A branch created from a branch expires when its source branch expires.</p> </li> </ul>
+   * @public
+   */
+  TtlSeconds?: number | undefined;
+}
+
+/**
+ * <p>Contains the details of a branch of an Aurora PostgreSQL DB cluster.</p> <p>This data type is used as a response element in the <code>CreateBranch</code>, <code>DeleteBranch</code>, and <code>DescribeBranches</code> actions.</p>
+ * @public
+ */
+export interface Branch {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the branch.</p>
+   * @public
+   */
+  BranchArn?: string | undefined;
+
+  /**
+   * <p>The time when the branch was created, in Universal Coordinated Time (UTC).</p>
+   * @public
+   */
+  BranchCreateTime?: Date | undefined;
+
+  /**
+   * <p>The time when the branch expires, in Universal Coordinated Time (UTC). Amazon RDS deletes the branch at this time.</p>
+   * @public
+   */
+  BranchExpiryTime?: Date | undefined;
+
+  /**
+   * <p>The name of the branch.</p>
+   * @public
+   */
+  BranchName?: string | undefined;
+
+  /**
+   * <p>The Amazon Web Services Region-unique, immutable identifier of the branch.</p>
+   * @public
+   */
+  BranchResourceId?: string | undefined;
+
+  /**
+   * <p>The name of the DB cluster parameter group of the branch.</p>
+   * @public
+   */
+  DBClusterParameterGroup?: string | undefined;
+
+  /**
+   * <p>The name of the DB subnet group of the branch.</p>
+   * @public
+   */
+  DBSubnetGroup?: string | undefined;
+
+  /**
+   * <p>The DNS address of the branch. Connect to the branch at this address.</p>
+   * @public
+   */
+  Endpoint?: string | undefined;
+
+  /**
+   * <p>The database engine of the branch.</p>
+   * @public
+   */
+  Engine?: string | undefined;
+
+  /**
+   * <p>The version of the database engine of the branch.</p>
+   * @public
+   */
+  EngineVersion?: string | undefined;
+
+  /**
+   * <p>Indicates whether you can use the RDS Data API through the HTTP endpoint of the branch.</p>
+   * @public
+   */
+  HttpEndpointEnabled?: boolean | undefined;
+
+  /**
+   * <p>Indicates whether mapping of Amazon Web Services Identity and Access Management (IAM) accounts to database accounts is enabled for the branch.</p>
+   * @public
+   */
+  IAMDatabaseAuthenticationEnabled?: boolean | undefined;
+
+  /**
+   * <p>Indicates whether the branch has internet-based connectivity enabled through an internet access gateway. With an internet access gateway, you connect to the branch over the internet without a VPC.</p>
+   * @public
+   */
+  InternetAccessGatewayEnabled?: boolean | undefined;
+
+  /**
+   * <p>The port that the branch listens on.</p>
+   * @public
+   */
+  Port?: number | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the root DB cluster of the branch.</p>
+   * @public
+   */
+  RootArn?: string | undefined;
+
+  /**
+   * <p>The capacity settings of the branch.</p>
+   * @public
+   */
+  ScalingConfiguration?: BranchScalingConfiguration | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the source of the branch: the root DB cluster, or the branch that the branch was created from.</p>
+   * @public
+   */
+  SourceArn?: string | undefined;
+
+  /**
+   * <p>The status of the branch.</p> <p>The branch status can be one of the following values:</p> <dl> <dt>creating</dt> <dd> <p>The branch is being created.</p> </dd> <dt>available</dt> <dd> <p>The branch is ready for use.</p> </dd> <dt>deleting</dt> <dd> <p>The branch is being deleted.</p> </dd> <dt>failed</dt> <dd> <p>The branch couldn't be created.</p> </dd> <dt>insufficient-capacity</dt> <dd> <p>The branch couldn't be created because there wasn't enough capacity. Delete the branch and try again later.</p> </dd> <dt>incompatible-network</dt> <dd> <p>The branch couldn't be created because of the network configuration of the source DB cluster.</p> </dd> </dl>
+   * @public
+   */
+  Status?: BranchStatus | undefined;
+
+  /**
+   * <p>The tags assigned to the branch.</p>
+   * @public
+   */
+  TagList?: Tag[] | undefined;
+
+  /**
+   * <p>The time to live (TTL) of the branch, in seconds after the branch was created.</p>
+   * @public
+   */
+  TtlSeconds?: number | undefined;
+
+  /**
+   * <p>The VPC security groups of the branch.</p>
+   * @public
+   */
+  VpcSecurityGroups?: VpcSecurityGroupMembership[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateBranchResult {
+  /**
+   * <p>Contains the details of a branch of an Aurora PostgreSQL DB cluster.</p> <p>This data type is used as a response element in the <code>CreateBranch</code>, <code>DeleteBranch</code>, and <code>DescribeBranches</code> actions.</p>
+   * @public
+   */
+  Branch?: Branch | undefined;
+}
+
+/**
  * @public
  */
 export interface CreateCustomDBEngineVersionMessage {
@@ -2400,6 +2638,12 @@ export interface UpgradeTarget {
    * @public
    */
   SupportsIntegrations?: boolean | undefined;
+
+  /**
+   * <p>Specifies whether the target engine version supports data groups.</p>
+   * @public
+   */
+  SupportsDataGroups?: boolean | undefined;
 }
 
 /**
@@ -2624,10 +2868,170 @@ export interface DBEngineVersion {
   SupportsIntegrations?: boolean | undefined;
 
   /**
+   * <p>Specifies whether the DB engine version supports data groups.</p>
+   * @public
+   */
+  SupportsDataGroups?: boolean | undefined;
+
+  /**
    * <p>Specifies any Aurora Serverless v2 properties or limits that differ between Aurora engine versions. You can test the values of this attribute when deciding which Aurora version to use in a new or upgraded DB cluster. You can also retrieve the version of an existing DB cluster and check whether that version supports certain Aurora Serverless v2 features before you attempt to use those features. </p>
    * @public
    */
   ServerlessV2FeaturesSupport?: ServerlessV2FeaturesSupport | undefined;
+
+  /**
+   * <p>Indicates whether you can add DB clusters that run this DB engine version to a DB cluster group.</p>
+   * @public
+   */
+  SupportsDBClusterGroup?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateDataGroupMessage {
+  /**
+   * <p>The identifier of the DB cluster to create the data group in.</p>
+   * @public
+   */
+  DBClusterIdentifier: string | undefined;
+
+  /**
+   * <p>The name of the data group. The name must be unique within the DB cluster.</p> <p>Constraints:</p> <ul> <li> <p>For Aurora PostgreSQL, must contain from 1 to 36 letters or numbers.</p> </li> <li> <p>First character must be a letter.</p> </li> <li> <p>The name isn't case-sensitive. Amazon RDS stores it in lowercase.</p> </li> </ul>
+   * @public
+   */
+  DataGroupName: string | undefined;
+
+  /**
+   * <p>The Amazon Web Services KMS key identifier for the key to use to encrypt the data group. The Amazon Web Services KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key.</p> <p>If you don't specify a KMS key, the data group uses the same encryption as the DB cluster.</p>
+   * @public
+   */
+  KmsKeyId?: string | undefined;
+
+  /**
+   * <p>An optional set of non-secret key-value pairs that contains additional contextual information about the data. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context">Encryption context</a> in the <i>Amazon Web Services Key Management Service Developer Guide</i>.</p> <p>You can only include this parameter if you specify the <code>KmsKeyId</code> parameter.</p>
+   * @public
+   */
+  AdditionalEncryptionContext?: Record<string, string> | undefined;
+
+  /**
+   * <p>Specifies whether to create an endpoint for the data group. The data group endpoint stays the same when the data group moves to another DB cluster.</p> <p>If you enable the endpoint, you must also specify <code>DataGroupEndpointName</code>.</p>
+   * @public
+   */
+  EnableEndpoint?: boolean | undefined;
+
+  /**
+   * <p>The name of the data group endpoint. The name must be unique in your Amazon Web Services account in the current Amazon Web Services Region.</p> <p>Specify this parameter only when <code>EnableEndpoint</code> is <code>true</code>.</p>
+   * @public
+   */
+  DataGroupEndpointName?: string | undefined;
+
+  /**
+   * <p>Tags to assign to the data group.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * <p>Describes a data group. A data group is a container for one or more databases in an Aurora DB cluster that you manage as a single unit.</p> <p>This data type is used as a response element in the <code>CreateDataGroup</code>, <code>DeleteDataGroup</code>, <code>DescribeDataGroups</code>, <code>ModifyDataGroup</code>, and <code>MoveDataGroup</code> actions.</p>
+ * @public
+ */
+export interface DataGroup {
+  /**
+   * <p>The identifier of the DB cluster that contains the data group.</p>
+   * @public
+   */
+  DBClusterIdentifier?: string | undefined;
+
+  /**
+   * <p>The identifier of the DB cluster that the data group is moving to. This value is returned only while a move is pending.</p>
+   * @public
+   */
+  TargetDBClusterIdentifier?: string | undefined;
+
+  /**
+   * <p>The name of the data group.</p>
+   * @public
+   */
+  DataGroupName?: string | undefined;
+
+  /**
+   * <p>The identifier of the data group.</p>
+   * @public
+   */
+  DataGroupIdentifier?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) for the data group.</p>
+   * @public
+   */
+  DataGroupArn?: string | undefined;
+
+  /**
+   * <p>The Amazon Web Services KMS key identifier for the key used to encrypt the data group.</p>
+   * @public
+   */
+  KmsKeyId?: string | undefined;
+
+  /**
+   * <p>The encryption context for the data group. For more information, see <a href="https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#encrypt_context">Encryption context</a> in the <i>Amazon Web Services Key Management Service Developer Guide</i>.</p>
+   * @public
+   */
+  AdditionalEncryptionContext?: Record<string, string> | undefined;
+
+  /**
+   * <p>The status of the data group.</p> <p>Valid Values:</p> <ul> <li> <p> <code>creating</code> – Amazon RDS is creating the data group.</p> </li> <li> <p> <code>create-failed</code> – Amazon RDS couldn't create the data group. This status is final. Delete the data group and create it again.</p> </li> <li> <p> <code>active</code> – The data group is ready to use.</p> </li> <li> <p> <code>modifying</code> – Amazon RDS is modifying the data group.</p> </li> <li> <p> <code>preparing-for-move</code> – Amazon RDS is preparing to move the data group to the target DB cluster. Schema changes (DDL) are refused until the move ends or is canceled. You can run <code>cancel-move</code>.</p> </li> <li> <p> <code>ready-to-move</code> – The data group is ready to move. You can run <code>execute-move</code> or <code>cancel-move</code>.</p> </li> <li> <p> <code>move-in-progress</code> – Amazon RDS is moving the data group to the target DB cluster. Writes to the data group are refused. You can't cancel the move.</p> </li> <li> <p> <code>cancelling-move</code> – Amazon RDS is canceling the move.</p> </li> <li> <p> <code>restoring</code> – Amazon RDS is restoring the data group in a restored DB cluster. The data group becomes <code>active</code> after the DB cluster has an available writer DB instance.</p> </li> <li> <p> <code>inaccessible-encryption-credentials</code> – Amazon RDS can't access the KMS key for the data group. This status is final. Enabling the KMS key again doesn't recover the data group. You can delete the data group, or restore the DB cluster from a backup.</p> </li> <li> <p> <code>deleting</code> – Amazon RDS is deleting the data group.</p> </li> </ul>
+   * @public
+   */
+  Status?: DataGroupStatus | undefined;
+
+  /**
+   * <p>The writer endpoint of the data group. This value is returned only when the data group endpoint is enabled.</p>
+   * @public
+   */
+  Endpoint?: string | undefined;
+
+  /**
+   * <p>The reader endpoint of the data group. This value is returned only when the data group endpoint is enabled.</p>
+   * @public
+   */
+  ReaderEndpoint?: string | undefined;
+
+  /**
+   * <p>The ID of the Amazon Route 53 hosted zone of the data group endpoint.</p>
+   * @public
+   */
+  HostedZoneId?: string | undefined;
+
+  /**
+   * <p>The tags assigned to the data group.</p>
+   * @public
+   */
+  TagList?: Tag[] | undefined;
+
+  /**
+   * <p>The time when the data group was created, in Universal Coordinated Time (UTC).</p>
+   * @public
+   */
+  DataGroupCreateTime?: Date | undefined;
+
+  /**
+   * <p>The type of encryption used to protect data at rest in the data group. Possible values:</p> <ul> <li> <p> <code>none</code> – The data group isn't encrypted.</p> </li> <li> <p> <code>sse-rds</code> – The data group is encrypted using an Amazon Web Services owned KMS key.</p> </li> <li> <p> <code>sse-kms</code> – The data group is encrypted using a customer managed KMS key or Amazon Web Services managed KMS key.</p> </li> </ul>
+   * @public
+   */
+  StorageEncryptionType?: StorageEncryptionType | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateDataGroupResult {
+  /**
+   * <p>Describes a data group. A data group is a container for one or more databases in an Aurora DB cluster that you manage as a single unit.</p> <p>This data type is used as a response element in the <code>CreateDataGroup</code>, <code>DeleteDataGroup</code>, <code>DescribeDataGroups</code>, <code>ModifyDataGroup</code>, and <code>MoveDataGroup</code> actions.</p>
+   * @public
+   */
+  DataGroup?: DataGroup | undefined;
 }
 
 /**
@@ -4102,6 +4506,30 @@ export interface DBCluster {
    * @public
    */
   InternetAccessGatewayEnabled?: boolean | undefined;
+
+  /**
+   * <p>The identifier of the DB cluster group that the DB cluster belongs to.</p> <p>This value is returned only for a DB cluster that belongs to a DB cluster group.</p>
+   * @public
+   */
+  DBClusterGroupIdentifier?: string | undefined;
+
+  /**
+   * <p>The upgrade wave of the DB cluster in its DB cluster group. When the DB cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order of wave number.</p> <p>This value is returned only for a DB cluster that belongs to a DB cluster group.</p>
+   * @public
+   */
+  DBClusterGroupUpgradeWave?: number | undefined;
+
+  /**
+   * <p>Specifies whether the DB cluster contains data groups that you created.</p>
+   * @public
+   */
+  CustomDataGroupPresent?: boolean | undefined;
+
+  /**
+   * <p>The identifier of the data group domain of the DB cluster. You can move data groups only between DB clusters in the same data group domain.</p>
+   * @public
+   */
+  DataGroupDomainIdentifier?: string | undefined;
 }
 
 /**
@@ -4220,6 +4648,506 @@ export interface DBClusterEndpoint {
    * @public
    */
   DBClusterEndpointArn?: string | undefined;
+}
+
+/**
+ * <p>The settings of the routing endpoint of a DB cluster group.</p>
+ * @public
+ */
+export interface RoutingEndpointConfiguration {
+  /**
+   * <p>The IDs of the subnets in which to create the routing endpoint. Specify subnets in at least two Availability Zones of the same VPC.</p>
+   * @public
+   */
+  VpcSubnetIds?: string[] | undefined;
+
+  /**
+   * <p>The IDs of the VPC security groups to associate with the routing endpoint. The default is the default security group for the VPC.</p>
+   * @public
+   */
+  VpcSecurityGroupIds?: string[] | undefined;
+
+  /**
+   * <p>The network type of the routing endpoint.</p> <p>Default: <code>IPV4</code> </p>
+   * @public
+   */
+  NetworkType?: EndpointNetworkType | undefined;
+
+  /**
+   * <p>The routing parameters to set, as name-value pairs. The valid names depend on the database engine of the DB cluster group. For any parameter that you don't specify, Amazon RDS uses the default value for the engine.</p>
+   * @public
+   */
+  Parameters?: Record<string, string> | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateDBClusterGroupMessage {
+  /**
+   * <p>The identifier for the new DB cluster group. This parameter is stored as a lowercase string.</p> <p>Constraints:</p> <ul> <li> <p>Must contain from 1 to 63 letters, numbers, or hyphens.</p> </li> <li> <p>First character must be a letter.</p> </li> <li> <p>Can't end with a hyphen or contain two consecutive hyphens.</p> </li> <li> <p>Must be unique for all DB cluster groups owned by your Amazon Web Services account in the current Amazon Web Services Region.</p> </li> </ul>
+   * @public
+   */
+  DBClusterGroupIdentifier: string | undefined;
+
+  /**
+   * <p>The database engine to use for the DB cluster group. All member DB clusters must use this engine.</p> <p>Valid Values:</p> <ul> <li> <p> <code>aurora-mysql</code> - Aurora MySQL-Compatible Edition</p> </li> <li> <p> <code>aurora-postgresql</code> - Aurora PostgreSQL-Compatible Edition</p> </li> </ul>
+   * @public
+   */
+  Engine: string | undefined;
+
+  /**
+   * <p>The weekly time range during which system maintenance can occur for the DB cluster group, in Universal Coordinated Time (UTC).</p> <p>Format: <code>ddd:hh24:mi-ddd:hh24:mi</code> </p> <p>Valid Days: Mon, Tue, Wed, Thu, Fri, Sat, Sun.</p> <p>Default: A 30-minute window selected at random from an 8-hour block of time for each Amazon Web Services Region, occurring on a random day of the week, which doesn't overlap the preferred backup window.</p> <p>Constraints: Must be at least 30 minutes. Must not overlap the preferred backup window.</p> <p>The maintenance window of the DB cluster group can overlap the maintenance windows of its member DB clusters.</p>
+   * @public
+   */
+  PreferredMaintenanceWindow?: string | undefined;
+
+  /**
+   * <p>Specifies whether to copy all tags from the DB cluster group to snapshots of the DB cluster group. The default is not to copy them.</p>
+   * @public
+   */
+  CopyTagsToSnapshot?: boolean | undefined;
+
+  /**
+   * <p>The daily time range during which automated backups are created for the DB cluster group, in Universal Coordinated Time (UTC).</p> <p>Format: <code>hh24:mi-hh24:mi</code> </p> <p>Default: A 30-minute window selected at random from an 8-hour block of time for each Amazon Web Services Region, which doesn't overlap the preferred maintenance window.</p> <p>Constraints: Must be at least 30 minutes. Must not overlap the preferred maintenance window of the DB cluster group.</p>
+   * @public
+   */
+  PreferredBackupWindow?: string | undefined;
+
+  /**
+   * <p>The number of days for which automated backups of the DB cluster group are retained.</p> <p>Default: 1</p> <p>Constraints: Must be a value from 1 to 35.</p>
+   * @public
+   */
+  BackupRetentionPeriod?: number | undefined;
+
+  /**
+   * <p>Specifies whether the DB cluster group has deletion protection enabled. You can't delete the DB cluster group when deletion protection is enabled. By default, deletion protection isn't enabled.</p>
+   * @public
+   */
+  DeletionProtection?: boolean | undefined;
+
+  /**
+   * <p>Specifies whether to enable routing for the DB cluster group. When routing is enabled, Amazon RDS creates a routing endpoint that applications connect to instead of connecting to each member DB cluster.</p> <p>When you enable routing, you must specify <code>VpcSubnetIds</code> in <code>RoutingEndpointConfiguration</code>, and you must specify <code>AdminUsername</code> and <code>AdminUserPassword</code>.</p> <p>Default: <code>false</code> </p>
+   * @public
+   */
+  EnableRouting?: boolean | undefined;
+
+  /**
+   * <p>The settings of the routing endpoint. Specify this parameter only when <code>EnableRouting</code> is <code>true</code>, and include <code>VpcSubnetIds</code>.</p>
+   * @public
+   */
+  RoutingEndpointConfiguration?: RoutingEndpointConfiguration | undefined;
+
+  /**
+   * <p>Tags to assign to the DB cluster group.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+
+  /**
+   * <p>Tags to assign to resources associated with the DB cluster group.</p>
+   * @public
+   */
+  TagSpecifications?: TagSpecification[] | undefined;
+
+  /**
+   * <p>The name of the admin user that the routing endpoint uses to connect to the member DB clusters.</p> <p>If you specify <code>AdminUsername</code>, you must also specify <code>AdminUserPassword</code>.</p> <p>Default: None. An admin user is required when you enable routing.</p>
+   * @public
+   */
+  AdminUsername?: string | undefined;
+
+  /**
+   * <p>The password for the admin user that the routing endpoint uses to connect to the member DB clusters.</p> <p>If you specify <code>AdminUserPassword</code>, you must also specify <code>AdminUsername</code>.</p> <p>Default: None. An admin user is required when you enable routing.</p>
+   * @public
+   */
+  AdminUserPassword?: string | undefined;
+}
+
+/**
+ * <p>Contains the details of a DB cluster that is a member of a DB cluster group.</p>
+ * @public
+ */
+export interface DBClusterGroupMember {
+  /**
+   * <p>The Amazon Resource Name (ARN) for the DB cluster.</p>
+   * @public
+   */
+  DBClusterArn?: string | undefined;
+}
+
+/**
+ * <p>Contains changes to a DB cluster group that are pending.</p>
+ * @public
+ */
+export interface DBClusterGroupPendingModifiedValues {
+  /**
+   * <p>The engine version that the member DB clusters of the DB cluster group will be upgraded to.</p>
+   * @public
+   */
+  EngineVersion?: string | undefined;
+}
+
+/**
+ * <p>Contains the details of the routing endpoint of a DB cluster group.</p>
+ * @public
+ */
+export interface RoutingEndpointConfigurationInfo {
+  /**
+   * <p>The IDs of the subnets in which the routing endpoint is created.</p>
+   * @public
+   */
+  VpcSubnetIds?: string[] | undefined;
+
+  /**
+   * <p>The IDs of the VPC security groups that are associated with the routing endpoint.</p>
+   * @public
+   */
+  VpcSecurityGroupIds?: string[] | undefined;
+
+  /**
+   * <p>The network type of the routing endpoint.</p>
+   * @public
+   */
+  NetworkType?: EndpointNetworkType | undefined;
+
+  /**
+   * <p>The status of the routing endpoint.</p> <p>Valid Values:</p> <ul> <li> <p> <code>creating</code> - Amazon RDS is creating the routing endpoint.</p> </li> <li> <p> <code>available</code> - The routing endpoint is ready to use.</p> </li> <li> <p> <code>modifying</code> - Amazon RDS is applying a change to the routing endpoint.</p> </li> <li> <p> <code>deleting</code> - Amazon RDS is deleting the routing endpoint.</p> </li> <li> <p> <code>incompatible-network</code> - Amazon RDS can't use the network settings of the routing endpoint, for example because a subnet or security group no longer exists.</p> </li> <li> <p> <code>insufficient-resource-limits</code> - Amazon RDS can't create or update the routing endpoint because an Amazon Web Services account quota was reached.</p> </li> </ul>
+   * @public
+   */
+  Status?: RoutingEndpointStatus | undefined;
+
+  /**
+   * <p>The DNS address of the router endpoint.</p>
+   * @public
+   */
+  Endpoint?: string | undefined;
+
+  /**
+   * <p>The DNS address of the reader router endpoint.</p>
+   * @public
+   */
+  ReaderEndpoint?: string | undefined;
+
+  /**
+   * <p>The port on which the routing endpoint accepts connections.</p>
+   * @public
+   */
+  Port?: number | undefined;
+
+  /**
+   * <p>The ID of the VPC of the routing endpoint.</p>
+   * @public
+   */
+  VpcId?: string | undefined;
+
+  /**
+   * <p>The routing parameters of the routing endpoint, as name-value pairs. Includes parameters set to their default values.</p>
+   * @public
+   */
+  Parameters?: Record<string, string> | undefined;
+}
+
+/**
+ * <p>Describes a DB cluster group, including its settings, status, member DB clusters, and routing endpoint.</p> <p>This data type is used as a response element in the <code>CreateDBClusterGroup</code>, <code>DeleteDBClusterGroup</code>, <code>DescribeDBClusterGroups</code>, <code>ModifyDBClusterGroup</code>, <code>RestoreDBClusterGroupFromSnapshot</code>, and <code>RestoreDBClusterGroupToPointInTime</code> actions.</p>
+ * @public
+ */
+export interface DBClusterGroup {
+  /**
+   * <p>The identifier of the DB cluster group.</p>
+   * @public
+   */
+  DBClusterGroupIdentifier?: string | undefined;
+
+  /**
+   * <p>The Amazon Web Services Region-unique, immutable identifier for the DB cluster group.</p>
+   * @public
+   */
+  DBClusterGroupResourceId?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) for the DB cluster group.</p>
+   * @public
+   */
+  DBClusterGroupArn?: string | undefined;
+
+  /**
+   * <p>The status of the DB cluster group.</p> <p>Valid Values:</p> <ul> <li> <p> <code>creating</code> - Amazon RDS is creating the DB cluster group.</p> </li> <li> <p> <code>available</code> - The DB cluster group is ready to use.</p> </li> <li> <p> <code>modifying</code> - Amazon RDS is applying a change to the DB cluster group.</p> </li> <li> <p> <code>deleting</code> - Amazon RDS is deleting the DB cluster group.</p> </li> <li> <p> <code>incompatible-restore</code> - Amazon RDS couldn't restore the DB cluster group.</p> </li> </ul>
+   * @public
+   */
+  Status?: DBClusterGroupStatus | undefined;
+
+  /**
+   * <p>The database engine used by the DB cluster group.</p>
+   * @public
+   */
+  Engine?: string | undefined;
+
+  /**
+   * <p>The lowest engine version among the member DB clusters of the DB cluster group.</p>
+   * @public
+   */
+  MinEngineVersion?: string | undefined;
+
+  /**
+   * <p>The highest engine version among the member DB clusters of the DB cluster group.</p>
+   * @public
+   */
+  MaxEngineVersion?: string | undefined;
+
+  /**
+   * <p>Changes to the DB cluster group that are pending.</p>
+   * @public
+   */
+  PendingModifiedValues?: DBClusterGroupPendingModifiedValues | undefined;
+
+  /**
+   * <p>The weekly time range during which system maintenance can occur, in Universal Coordinated Time (UTC).</p>
+   * @public
+   */
+  PreferredMaintenanceWindow?: string | undefined;
+
+  /**
+   * <p>Specifies whether tags are copied from the DB cluster group to snapshots of the DB cluster group.</p>
+   * @public
+   */
+  CopyTagsToSnapshot?: boolean | undefined;
+
+  /**
+   * <p>The daily time range during which automated backups are created, in Universal Coordinated Time (UTC).</p>
+   * @public
+   */
+  PreferredBackupWindow?: string | undefined;
+
+  /**
+   * <p>The number of days for which automated backups of the DB cluster group are retained.</p>
+   * @public
+   */
+  BackupRetentionPeriod?: number | undefined;
+
+  /**
+   * <p>The earliest time to which the DB cluster group can be restored with point-in-time restore.</p>
+   * @public
+   */
+  EarliestRestorableTime?: Date | undefined;
+
+  /**
+   * <p>The latest time to which the DB cluster group can be restored with point-in-time restore.</p>
+   * @public
+   */
+  LatestRestorableTime?: Date | undefined;
+
+  /**
+   * <p>The time when the DB cluster group was created, in Universal Coordinated Time (UTC).</p>
+   * @public
+   */
+  DBClusterGroupCreateTime?: Date | undefined;
+
+  /**
+   * <p>Specifies whether the DB cluster group has deletion protection enabled. You can't delete the DB cluster group when deletion protection is enabled.</p>
+   * @public
+   */
+  DeletionProtection?: boolean | undefined;
+
+  /**
+   * <p>Specifies whether routing is enabled for the DB cluster group.</p>
+   * @public
+   */
+  RoutingEnabled?: boolean | undefined;
+
+  /**
+   * <p>The details of the routing endpoint of the DB cluster group. This element is returned only when routing is enabled.</p>
+   * @public
+   */
+  RoutingEndpointConfigurationInfo?: RoutingEndpointConfigurationInfo | undefined;
+
+  /**
+   * <p>The tags assigned to the DB cluster group.</p>
+   * @public
+   */
+  TagList?: Tag[] | undefined;
+
+  /**
+   * <p>The DB clusters that are members of the DB cluster group.</p>
+   * @public
+   */
+  DBClusterGroupMembers?: DBClusterGroupMember[] | undefined;
+
+  /**
+   * <p>The name of the admin user that the routing endpoint uses to connect to the member DB clusters.</p>
+   * @public
+   */
+  AdminUsername?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateDBClusterGroupResult {
+  /**
+   * <p>Describes a DB cluster group, including its settings, status, member DB clusters, and routing endpoint.</p> <p>This data type is used as a response element in the <code>CreateDBClusterGroup</code>, <code>DeleteDBClusterGroup</code>, <code>DescribeDBClusterGroups</code>, <code>ModifyDBClusterGroup</code>, <code>RestoreDBClusterGroupFromSnapshot</code>, and <code>RestoreDBClusterGroupToPointInTime</code> actions.</p>
+   * @public
+   */
+  DBClusterGroup?: DBClusterGroup | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateDBClusterGroupSnapshotMessage {
+  /**
+   * <p>The identifier of the DB cluster group to create a snapshot of.</p>
+   * @public
+   */
+  DBClusterGroupIdentifier: string | undefined;
+
+  /**
+   * <p>The identifier of the DB cluster group snapshot. This parameter is stored as a lowercase string.</p>
+   * @public
+   */
+  DBClusterGroupSnapshotIdentifier: string | undefined;
+
+  /**
+   * <p>Tags to assign to the DB cluster group snapshot.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * <p>Contains the details of the snapshot of a member DB cluster in a DB cluster group snapshot.</p>
+ * @public
+ */
+export interface DBClusterGroupMemberSnapshot {
+  /**
+   * <p>The identifier of the DB cluster.</p>
+   * @public
+   */
+  DBClusterIdentifier?: string | undefined;
+
+  /**
+   * <p>The resource ID of the DB cluster.</p>
+   * @public
+   */
+  DBClusterResourceId?: string | undefined;
+
+  /**
+   * <p>The Amazon Web Services KMS key identifier for the encrypted DB cluster snapshot.</p>
+   * @public
+   */
+  KmsKeyId?: string | undefined;
+
+  /**
+   * <p>The engine version of the DB cluster.</p>
+   * @public
+   */
+  EngineVersion?: string | undefined;
+
+  /**
+   * <p>The type of encryption used to protect the storage of the DB cluster snapshot.</p>
+   * @public
+   */
+  StorageEncryptionType?: StorageEncryptionType | undefined;
+}
+
+/**
+ * <p>Contains the details of a DB cluster group snapshot, including its type, status, and the snapshots of its member DB clusters.</p>
+ * @public
+ */
+export interface DBClusterGroupSnapshot {
+  /**
+   * <p>The identifier of the DB cluster group snapshot.</p>
+   * @public
+   */
+  DBClusterGroupSnapshotIdentifier?: string | undefined;
+
+  /**
+   * <p>The identifier of the DB cluster group that the snapshot was created from.</p>
+   * @public
+   */
+  DBClusterGroupIdentifier?: string | undefined;
+
+  /**
+   * <p>The resource ID of the DB cluster group that the snapshot was created from.</p>
+   * @public
+   */
+  DBClusterGroupResourceId?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) for the DB cluster group snapshot.</p>
+   * @public
+   */
+  DBClusterGroupSnapshotArn?: string | undefined;
+
+  /**
+   * <p>The type of the DB cluster group snapshot.</p> <p>Valid Values:</p> <ul> <li> <p> <code>manual</code> - You created the snapshot.</p> </li> <li> <p> <code>automated</code> - Amazon RDS created the snapshot as an automated backup.</p> </li> <li> <p> <code>awsbackup</code> - Amazon Web Services Backup created the snapshot.</p> </li> </ul>
+   * @public
+   */
+  SnapshotType?: DBClusterGroupSnapshotType | undefined;
+
+  /**
+   * <p>The time when the snapshot was taken, in Universal Coordinated Time (UTC).</p>
+   * @public
+   */
+  SnapshotCreateTime?: Date | undefined;
+
+  /**
+   * <p>The database engine of the DB cluster group that the snapshot was created from.</p>
+   * @public
+   */
+  Engine?: DBClusterGroupEngine | undefined;
+
+  /**
+   * <p>The status of the DB cluster group snapshot.</p> <p>Valid Values:</p> <ul> <li> <p> <code>creating</code> - Amazon RDS is creating the snapshot.</p> </li> <li> <p> <code>available</code> - The snapshot is ready to use.</p> </li> <li> <p> <code>deleting</code> - Amazon RDS is deleting the snapshot.</p> </li> <li> <p> <code>failed</code> - Amazon RDS couldn't create the snapshot.</p> </li> </ul>
+   * @public
+   */
+  Status?: DBClusterGroupSnapshotStatus | undefined;
+
+  /**
+   * <p>The point in time that the data in the snapshot reflects, in Universal Coordinated Time (UTC).</p>
+   * @public
+   */
+  SnapshotDatabaseTime?: Date | undefined;
+
+  /**
+   * <p>The snapshots of the member DB clusters.</p>
+   * @public
+   */
+  DBClusterGroupMemberSnapshots?: DBClusterGroupMemberSnapshot[] | undefined;
+
+  /**
+   * <p>The backup retention period of the DB cluster group when the snapshot was taken.</p>
+   * @public
+   */
+  BackupRetentionPeriod?: number | undefined;
+
+  /**
+   * <p>The preferred backup window of the DB cluster group when the snapshot was taken.</p>
+   * @public
+   */
+  PreferredBackupWindow?: string | undefined;
+
+  /**
+   * <p>The name of the admin user of the DB cluster group when the snapshot was taken.</p>
+   * @public
+   */
+  AdminUsername?: string | undefined;
+
+  /**
+   * <p>The tags assigned to the DB cluster group snapshot.</p>
+   * @public
+   */
+  TagList?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateDBClusterGroupSnapshotResult {
+  /**
+   * <p>The DB cluster group snapshot.</p>
+   * @public
+   */
+  DBClusterGroupSnapshot?: DBClusterGroupSnapshot | undefined;
 }
 
 /**
@@ -7059,6 +7987,12 @@ export interface CreateIntegrationMessage {
    * @public
    */
   Description?: string | undefined;
+
+  /**
+   * <p>Data rules for the integration, provided as a JSON string. Data rules define how data is processed for the integration.</p>
+   * @public
+   */
+  DataRules?: string | undefined;
 }
 
 /**
@@ -7077,6 +8011,36 @@ export interface IntegrationError {
    * @public
    */
   ErrorMessage?: string | undefined;
+}
+
+/**
+ * <p>Statistics for an integration with an Amazon S3 Tables target, such as replication lag and table counts. The service returns them only when you describe a single integration.</p>
+ * @public
+ */
+export interface IntegrationStatistics {
+  /**
+   * <p>The replication lag, in milliseconds, between the source and the Amazon S3 Tables target.</p>
+   * @public
+   */
+  ReplicationLagMilliseconds?: number | undefined;
+
+  /**
+   * <p>The number of tables that the integration is currently replicating.</p>
+   * @public
+   */
+  TablesReplicating?: number | undefined;
+
+  /**
+   * <p>The number of tables that are in an error state.</p>
+   * @public
+   */
+  TablesErrored?: number | undefined;
+
+  /**
+   * <p>The number of tables that the integration has dropped from replication.</p>
+   * @public
+   */
+  TablesDropped?: number | undefined;
 }
 
 /**
@@ -7133,6 +8097,18 @@ export interface Integration {
   Tags?: Tag[] | undefined;
 
   /**
+   * <p>A message describing any error that occurred for the integration.</p>
+   * @public
+   */
+  ErrorMessage?: string | undefined;
+
+  /**
+   * <p>The time when the integration was created, in Universal Coordinated Time (UTC).</p>
+   * @public
+   */
+  IntegrationCreateTime?: Date | undefined;
+
+  /**
    * <p>Data filters for the integration. These filters determine which tables from the source database are sent to the target Amazon Redshift data warehouse. </p>
    * @public
    */
@@ -7145,6 +8121,12 @@ export interface Integration {
   Description?: string | undefined;
 
   /**
+   * <p>Data rules for the integration, provided as a JSON string.</p>
+   * @public
+   */
+  DataRules?: string | undefined;
+
+  /**
    * <p>The time when the integration was created, in Universal Coordinated Time (UTC).</p>
    * @public
    */
@@ -7155,6 +8137,12 @@ export interface Integration {
    * @public
    */
   Errors?: IntegrationError[] | undefined;
+
+  /**
+   * <p>Replication statistics for the integration. The service returns this field only for integrations with an Amazon S3 Tables target, and only when you describe a single integration.</p>
+   * @public
+   */
+  Statistics?: IntegrationStatistics | undefined;
 }
 
 /**
@@ -7413,6 +8401,34 @@ export interface DeleteBlueGreenDeploymentResponse {
 /**
  * @public
  */
+export interface DeleteBranchMessage {
+  /**
+   * <p>The name or Amazon Resource Name (ARN) of the branch to delete. The branch must belong to the DB cluster that you specify in <code>DBClusterIdentifier</code>.</p> <p>The following constraints apply to this parameter:</p> <ul> <li> <p>A branch name must contain from 1 to 63 alphanumeric characters or hyphens, and start with a letter.</p> </li> <li> <p>A branch ARN must be the ARN of a branch in your Amazon Web Services account and Amazon Web Services Region.</p> </li> </ul>
+   * @public
+   */
+  BranchName: string | undefined;
+
+  /**
+   * <p>The name of the root DB cluster of the branch.</p> <p>Constraints: Must match the name of an existing DB cluster.</p>
+   * @public
+   */
+  DBClusterIdentifier: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteBranchResult {
+  /**
+   * <p>Contains the details of a branch of an Aurora PostgreSQL DB cluster.</p> <p>This data type is used as a response element in the <code>CreateBranch</code>, <code>DeleteBranch</code>, and <code>DescribeBranches</code> actions.</p>
+   * @public
+   */
+  Branch?: Branch | undefined;
+}
+
+/**
+ * @public
+ */
 export interface DeleteCustomDBEngineVersionMessage {
   /**
    * <p>The database engine.</p> <p>RDS Custom for Oracle supports the following values:</p> <ul> <li> <p> <code>custom-oracle-ee</code> </p> </li> <li> <p> <code>custom-oracle-ee-cdb</code> </p> </li> <li> <p> <code>custom-oracle-se2</code> </p> </li> <li> <p> <code>custom-oracle-se2-cdb</code> </p> </li> </ul> <p>RDS Custom for SQL Server supports the following values:</p> <ul> <li> <p> <code>custom-sqlserver-ee</code> </p> </li> <li> <p> <code>custom-sqlserver-se</code> </p> </li> <li> <p> <code>custom-sqlserver-web</code> </p> </li> <li> <p> <code>custom-sqlserver-dev</code> </p> </li> </ul> <p>RDS for SQL Server supports the following values:</p> <ul> <li> <p> <code>sqlserver-ee</code> (Bring Your Own Media)</p> </li> <li> <p> <code>sqlserver-se</code> (Bring Your Own Media)</p> </li> <li> <p> <code>sqlserver-dev-ee</code> </p> </li> </ul>
@@ -7425,6 +8441,28 @@ export interface DeleteCustomDBEngineVersionMessage {
    * @public
    */
   EngineVersion: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteDataGroupMessage {
+  /**
+   * <p>The data group to delete. You can specify:</p> <ul> <li> <p>The data group identifier.</p> </li> <li> <p>The data group ARN.</p> </li> </ul>
+   * @public
+   */
+  DataGroupIdentifier: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteDataGroupResult {
+  /**
+   * <p>Describes a data group. A data group is a container for one or more databases in an Aurora DB cluster that you manage as a single unit.</p> <p>This data type is used as a response element in the <code>CreateDataGroup</code>, <code>DeleteDataGroup</code>, <code>DescribeDataGroups</code>, <code>ModifyDataGroup</code>, and <code>MoveDataGroup</code> actions.</p>
+   * @public
+   */
+  DataGroup?: DataGroup | undefined;
 }
 
 /**
@@ -7675,6 +8713,12 @@ export interface DBClusterAutomatedBackup {
    * @public
    */
   TagList?: Tag[] | undefined;
+
+  /**
+   * <p>Specifies whether the automated backup contains data groups that you created.</p>
+   * @public
+   */
+  CustomDataGroupPresent?: boolean | undefined;
 }
 
 /**
@@ -7697,6 +8741,156 @@ export interface DeleteDBClusterEndpointMessage {
    * @public
    */
   DBClusterEndpointIdentifier: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteDBClusterGroupMessage {
+  /**
+   * <p>The identifier of the DB cluster group to delete.</p>
+   * @public
+   */
+  DBClusterGroupIdentifier: string | undefined;
+
+  /**
+   * <p>Specifies whether to remove the automated backups of the DB cluster group immediately after you delete the DB cluster group. If you keep them, Amazon RDS retains them and you can restore from them with <code>RestoreDBClusterGroupToPointInTime</code>.</p> <p>The default is to remove the automated backups immediately after the DB cluster group is deleted.</p>
+   * @public
+   */
+  DeleteAutomatedBackups?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteDBClusterGroupResult {
+  /**
+   * <p>Describes a DB cluster group, including its settings, status, member DB clusters, and routing endpoint.</p> <p>This data type is used as a response element in the <code>CreateDBClusterGroup</code>, <code>DeleteDBClusterGroup</code>, <code>DescribeDBClusterGroups</code>, <code>ModifyDBClusterGroup</code>, <code>RestoreDBClusterGroupFromSnapshot</code>, and <code>RestoreDBClusterGroupToPointInTime</code> actions.</p>
+   * @public
+   */
+  DBClusterGroup?: DBClusterGroup | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteDBClusterGroupAutomatedBackupMessage {
+  /**
+   * <p>The resource ID of the DB cluster group whose automated backups you want to delete. The resource ID identifies the backups even after the DB cluster group is deleted.</p>
+   * @public
+   */
+  DBClusterGroupResourceId: string | undefined;
+}
+
+/**
+ * <p>Contains the details of the automated backups of a DB cluster group, including the restore window, retention period, and status.</p>
+ * @public
+ */
+export interface DBClusterGroupAutomatedBackup {
+  /**
+   * <p>The database engine used by the DB cluster group.</p>
+   * @public
+   */
+  Engine?: DBClusterGroupEngine | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) for the automated backups of the DB cluster group.</p>
+   * @public
+   */
+  DBClusterGroupAutomatedBackupArn?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) for the DB cluster group.</p>
+   * @public
+   */
+  DBClusterGroupArn?: string | undefined;
+
+  /**
+   * <p>The identifier of the DB cluster group.</p>
+   * @public
+   */
+  DBClusterGroupIdentifier?: string | undefined;
+
+  /**
+   * <p>The resource ID of the DB cluster group.</p>
+   * @public
+   */
+  DBClusterGroupResourceId?: string | undefined;
+
+  /**
+   * <p>The earliest and latest times to which you can restore the DB cluster group from these automated backups.</p>
+   * @public
+   */
+  RestoreWindow?: RestoreWindow | undefined;
+
+  /**
+   * <p>The Amazon Web Services Region of the automated backups.</p>
+   * @public
+   */
+  Region?: string | undefined;
+
+  /**
+   * <p>The status of the automated backups.</p> <p>Valid Values:</p> <ul> <li> <p> <code>creating</code> - Amazon RDS is creating the automated backups.</p> </li> <li> <p> <code>active</code> - Amazon RDS is backing up the DB cluster group.</p> </li> <li> <p> <code>retained</code> - The DB cluster group was deleted and Amazon RDS kept its automated backups.</p> </li> <li> <p> <code>deleting</code> - Amazon RDS is deleting the automated backups.</p> </li> </ul> <p>The status is <code>retained</code> for the automated backups of a deleted DB cluster group.</p>
+   * @public
+   */
+  Status?: DBClusterGroupAutomatedBackupStatus | undefined;
+
+  /**
+   * <p>The number of days for which the automated backups are retained.</p>
+   * @public
+   */
+  BackupRetentionPeriod?: number | undefined;
+
+  /**
+   * <p>The daily time range during which automated backups are created, in Universal Coordinated Time (UTC).</p>
+   * @public
+   */
+  PreferredBackupWindow?: string | undefined;
+
+  /**
+   * <p>The time when the DB cluster group was created, in Universal Coordinated Time (UTC).</p>
+   * @public
+   */
+  DBClusterGroupCreateTime?: Date | undefined;
+
+  /**
+   * <p>The tags assigned to the automated backups of the DB cluster group.</p>
+   * @public
+   */
+  TagList?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteDBClusterGroupAutomatedBackupResult {
+  /**
+   * <p>The automated backup of the DB cluster group.</p>
+   * @public
+   */
+  DBClusterGroupAutomatedBackup?: DBClusterGroupAutomatedBackup | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteDBClusterGroupSnapshotMessage {
+  /**
+   * <p>The identifier of the DB cluster group snapshot to delete.</p>
+   * @public
+   */
+  DBClusterGroupSnapshotIdentifier: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteDBClusterGroupSnapshotResult {
+  /**
+   * <p>The DB cluster group snapshot.</p>
+   * @public
+   */
+  DBClusterGroupSnapshot?: DBClusterGroupSnapshot | undefined;
 }
 
 /**
@@ -8347,6 +9541,58 @@ export interface DescribeBlueGreenDeploymentsResponse {
 }
 
 /**
+ * @public
+ */
+export interface DescribeBranchesMessage {
+  /**
+   * <p>The branch to describe. If you specify it, the response includes only that branch.</p> <p>Specify either the Amazon Resource Name (ARN) of the branch, or the name of the branch together with <code>DBClusterIdentifier</code>.</p> <p>The following constraints apply to this parameter:</p> <ul> <li> <p>A branch name must contain from 1 to 63 alphanumeric characters or hyphens, and start with a letter.</p> </li> <li> <p>A branch ARN must be the ARN of a branch in your Amazon Web Services account and Amazon Web Services Region.</p> </li> </ul>
+   * @public
+   */
+  BranchName?: string | undefined;
+
+  /**
+   * <p>The name or Amazon Resource Name (ARN) of a root DB cluster. If you specify it, the response includes only branches of that DB cluster.</p> <p>Constraints: A DB cluster ARN must be the ARN of a DB cluster in your Amazon Web Services account and Amazon Web Services Region.</p>
+   * @public
+   */
+  DBClusterIdentifier?: string | undefined;
+
+  /**
+   * <p>A filter that specifies one or more branches to describe.</p> <p>Supported Filters:</p> <ul> <li> <p> <code>root-db-cluster-identifier</code> – Accepts DB cluster names and DB cluster Amazon Resource Names (ARNs). The results list only includes branches of these DB clusters.</p> </li> <li> <p> <code>source-branch</code> – Accepts branch names and branch ARNs. The results list only includes branches created from these branches.</p> </li> <li> <p> <code>status</code> – Accepts branch statuses. The results list only includes branches with these statuses. For the valid values, see <code>Status</code> in <code>Branch</code>.</p> </li> </ul> <p>Each filter accepts up to 100 values.</p>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+
+  /**
+   * <p>An optional pagination token from a previous <code>DescribeBranches</code> response. If you specify it, the response includes only records beyond the marker, up to the value that you specify in <code>MaxRecords</code>.</p>
+   * @public
+   */
+  Marker?: string | undefined;
+
+  /**
+   * <p>The maximum number of records to include in the response. If more records exist than the <code>MaxRecords</code> value that you specify, the response includes a pagination token called a marker that you can use to retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100</p>
+   * @public
+   */
+  MaxRecords?: number | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeBranchesResponse {
+  /**
+   * <p>A list of branches.</p>
+   * @public
+   */
+  Branches?: Branch[] | undefined;
+
+  /**
+   * <p>A pagination token. To get the next page of results, specify it as <code>Marker</code> in your next <code>DescribeBranches</code> request.</p>
+   * @public
+   */
+  Marker?: string | undefined;
+}
+
+/**
  * <p>A CA certificate for an Amazon Web Services account.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html">Using SSL/TLS to encrypt a connection to a DB instance</a> in the <i>Amazon RDS User Guide</i> and <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.SSL.html"> Using SSL/TLS to encrypt a connection to a DB cluster</a> in the <i>Amazon Aurora User Guide</i>.</p>
  * @public
  */
@@ -8449,6 +9695,152 @@ export interface DescribeCertificatesMessage {
 
   /**
    * <p>An optional pagination token provided by a previous <code>DescribeCertificates</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+   * @public
+   */
+  Marker?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeDataGroupRestoreWindowsMessage {
+  /**
+   * <p>The data group to return restore windows for. You can specify:</p> <ul> <li> <p>The data group identifier.</p> </li> <li> <p>The data group ARN.</p> </li> </ul>
+   * @public
+   */
+  DataGroupIdentifier?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the automated backup of the DB cluster to return data group restore windows for.</p> <p>If you specify this parameter, you must also specify <code>RestoreToTime</code>.</p>
+   * @public
+   */
+  DBClusterAutomatedBackupsArn?: string | undefined;
+
+  /**
+   * <p>The time to return restore windows for, in Universal Coordinated Time (UTC).</p> <p>If you specify <code>DataGroupIdentifier</code>, Amazon RDS returns the restore window of the data group that contains this time. If you specify <code>DBClusterAutomatedBackupsArn</code>, Amazon RDS returns the data groups that the automated backup contains at this time.</p> <p>Required if you specify <code>DBClusterAutomatedBackupsArn</code>.</p>
+   * @public
+   */
+  RestoreToTime?: Date | undefined;
+
+  /**
+   * <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, the response includes a pagination token called a marker that you can use to retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
+   * @public
+   */
+  MaxRecords?: number | undefined;
+
+  /**
+   * <p>An optional pagination token provided by a previous <code>DescribeDataGroupRestoreWindows</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+   * @public
+   */
+  Marker?: string | undefined;
+}
+
+/**
+ * <p>Describes a time range to which you can restore a data group from an automated backup of a DB cluster.</p> <p>This data type is used as a response element in the <code>DescribeDataGroupRestoreWindows</code> action.</p>
+ * @public
+ */
+export interface DataGroupRestoreWindow {
+  /**
+   * <p>The identifier of the data group.</p>
+   * @public
+   */
+  DataGroupIdentifier?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the automated backup that contains the data group.</p>
+   * @public
+   */
+  DBClusterAutomatedBackupsArn?: string | undefined;
+
+  /**
+   * <p>The Amazon Web Services KMS key ARN for the key used to encrypt the data group.</p>
+   * @public
+   */
+  KmsKeyId?: string | undefined;
+
+  /**
+   * <p>The type of encryption used to protect data at rest in the data group. Possible values:</p> <ul> <li> <p> <code>none</code> – The data group isn't encrypted.</p> </li> <li> <p> <code>sse-rds</code> – The data group is encrypted using an Amazon Web Services owned KMS key.</p> </li> <li> <p> <code>sse-kms</code> – The data group is encrypted using a customer managed KMS key or Amazon Web Services managed KMS key.</p> </li> </ul>
+   * @public
+   */
+  StorageEncryptionType?: StorageEncryptionType | undefined;
+
+  /**
+   * <p>The encryption context for the data group.</p>
+   * @public
+   */
+  AdditionalEncryptionContext?: Record<string, string> | undefined;
+
+  /**
+   * <p>The earliest and latest times to which you can restore the data group from the automated backup.</p>
+   * @public
+   */
+  RestoreWindow?: RestoreWindow | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeDataGroupRestoreWindowsResponse {
+  /**
+   * <p>A list of data group restore windows.</p>
+   * @public
+   */
+  DataGroupRestoreWindows?: DataGroupRestoreWindow[] | undefined;
+
+  /**
+   * <p>A pagination token that can be used in a later <code>DescribeDataGroupRestoreWindows</code> request.</p>
+   * @public
+   */
+  Marker?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeDataGroupsMessage {
+  /**
+   * <p>The data group to describe. If you specify this parameter, Amazon RDS returns only information about that data group. You can specify:</p> <ul> <li> <p>The data group identifier.</p> </li> <li> <p>The data group ARN.</p> </li> </ul>
+   * @public
+   */
+  DataGroupIdentifier?: string | undefined;
+
+  /**
+   * <p>The identifier of a DB cluster. If you specify this parameter, Amazon RDS returns only the data groups in that DB cluster.</p>
+   * @public
+   */
+  DBClusterIdentifier?: string | undefined;
+
+  /**
+   * <p>A filter that specifies one or more data groups to describe.</p> <p>Supported Filters:</p> <ul> <li> <p> <code>datagroup-id</code> – Accepts data group identifiers. The results list only includes information about the data groups identified by these identifiers.</p> </li> <li> <p> <code>datagroup-name</code> – Accepts data group names. The results list only includes information about the data groups with these names.</p> </li> <li> <p> <code>db-cluster-id</code> – Accepts DB cluster identifiers and DB cluster Amazon Resource Names (ARNs). The results list only includes information about the data groups in the DB clusters identified by these ARNs or identifiers.</p> </li> <li> <p> <code>target-db-cluster-id</code> – Accepts DB cluster identifiers and DB cluster ARNs. The results list only includes information about the data groups that are being moved to the DB clusters identified by these ARNs or identifiers.</p> </li> <li> <p> <code>datagroup-status</code> – Accepts data group statuses. The results list only includes information about the data groups with these statuses.</p> </li> </ul>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+
+  /**
+   * <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, the response includes a pagination token called a marker that you can use to retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
+   * @public
+   */
+  MaxRecords?: number | undefined;
+
+  /**
+   * <p>An optional pagination token provided by a previous <code>DescribeDataGroups</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+   * @public
+   */
+  Marker?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeDataGroupsResponse {
+  /**
+   * <p>A list of data groups.</p>
+   * @public
+   */
+  DataGroups?: DataGroup[] | undefined;
+
+  /**
+   * <p>A pagination token that can be used in a later <code>DescribeDataGroups</code> request.</p>
    * @public
    */
   Marker?: string | undefined;
@@ -8653,6 +10045,286 @@ export interface DescribeDBClusterEndpointsMessage {
 
   /**
    * <p>An optional pagination token provided by a previous <code>DescribeDBClusterEndpoints</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+   * @public
+   */
+  Marker?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeDBClusterGroupAutomatedBackupMembersMessage {
+  /**
+   * <p>The identifier of the DB cluster group.</p>
+   * @public
+   */
+  DBClusterGroupIdentifier?: string | undefined;
+
+  /**
+   * <p>The resource ID of the DB cluster group. Use the resource ID for a DB cluster group that was deleted.</p>
+   * @public
+   */
+  DBClusterGroupResourceId?: string | undefined;
+
+  /**
+   * <p>The resource ID of a DB cluster. If you specify it, Amazon RDS returns only the backup members for that DB cluster.</p>
+   * @public
+   */
+  DBClusterResourceId?: string | undefined;
+
+  /**
+   * <p>The point in time for which to list the member DB clusters, in Universal Coordinated Time (UTC). Amazon RDS returns the DB clusters that were members of the DB cluster group at that time.</p> <p>This parameter is required.</p> <p>Constraints: Must be within the restore window of the automated backups of the DB cluster group.</p>
+   * @public
+   */
+  RestoreToTime?: Date | undefined;
+
+  /**
+   * <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, the response includes a pagination token called a marker that you can use to retrieve the remaining results.</p> <p>Default: If you don't specify this parameter, the response includes up to 100 records.</p> <p>Constraints: Minimum 20, maximum 100.</p>
+   * @public
+   */
+  MaxRecords?: number | undefined;
+
+  /**
+   * <p>An optional pagination token provided by a previous <code>DescribeDBClusterGroupAutomatedBackupMembers</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+   * @public
+   */
+  Marker?: string | undefined;
+}
+
+/**
+ * <p>The time interval during which a DB cluster was a member of a DB cluster group.</p>
+ * @public
+ */
+export interface MembershipInterval {
+  /**
+   * <p>The time when the DB cluster joined the DB cluster group.</p>
+   * @public
+   */
+  Start?: Date | undefined;
+
+  /**
+   * <p>The time when the DB cluster left the DB cluster group. This element is absent if the DB cluster is still a member.</p>
+   * @public
+   */
+  End?: Date | undefined;
+}
+
+/**
+ * <p>Contains the details of a DB cluster that is covered by the automated backups of a DB cluster group.</p>
+ * @public
+ */
+export interface DBClusterGroupAutomatedBackupMember {
+  /**
+   * <p>The identifier of the DB cluster.</p>
+   * @public
+   */
+  DBClusterIdentifier?: string | undefined;
+
+  /**
+   * <p>The resource ID of the DB cluster.</p>
+   * @public
+   */
+  DBClusterResourceId?: string | undefined;
+
+  /**
+   * <p>The Amazon Web Services Key Management Service (Amazon Web Services KMS) key identifier for the encrypted DB cluster.</p>
+   * @public
+   */
+  KmsKeyId?: string | undefined;
+
+  /**
+   * <p>The type of encryption used to protect the storage of the DB cluster.</p>
+   * @public
+   */
+  StorageEncryptionType?: StorageEncryptionType | undefined;
+
+  /**
+   * <p>Specifies whether mapping of Identity and Access Management (IAM) accounts to database accounts is enabled for the DB cluster.</p>
+   * @public
+   */
+  EnableIAMDatabaseAuthentication?: boolean | undefined;
+
+  /**
+   * <p>The engine version of the DB cluster.</p>
+   * @public
+   */
+  EngineVersion?: string | undefined;
+
+  /**
+   * <p>The time interval during which the DB cluster was a member of the DB cluster group.</p>
+   * @public
+   */
+  MembershipInterval?: MembershipInterval | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeDBClusterGroupAutomatedBackupMembersResponse {
+  /**
+   * <p>A list of the DB clusters that are covered by the automated backups of the DB cluster group.</p>
+   * @public
+   */
+  DBClusterGroupAutomatedBackupMembers?: DBClusterGroupAutomatedBackupMember[] | undefined;
+
+  /**
+   * <p>A pagination token that can be used in a later <code>DescribeDBClusterGroupAutomatedBackupMembers</code> request.</p>
+   * @public
+   */
+  Marker?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeDBClusterGroupAutomatedBackupsMessage {
+  /**
+   * <p>The user-supplied identifier of the DB cluster group. If you specify it, Amazon RDS returns the automated backups of DB cluster groups with this identifier, including retained automated backups of deleted DB cluster groups.</p> <p>You can't specify both <code>DBClusterGroupIdentifier</code> and <code>DBClusterGroupResourceId</code>.</p>
+   * @public
+   */
+  DBClusterGroupIdentifier?: string | undefined;
+
+  /**
+   * <p>The resource ID of the DB cluster group. Use the resource ID for a DB cluster group that was deleted.</p>
+   * @public
+   */
+  DBClusterGroupResourceId?: string | undefined;
+
+  /**
+   * <p>A filter that specifies one or more automated backups to describe.</p>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+
+  /**
+   * <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, the response includes a pagination token called a marker that you can use to retrieve the remaining results.</p> <p>Default: If you don't specify this parameter, the response includes up to 100 records.</p> <p>Constraints: Minimum 20, maximum 100.</p>
+   * @public
+   */
+  MaxRecords?: number | undefined;
+
+  /**
+   * <p>An optional pagination token provided by a previous <code>DescribeDBClusterGroupAutomatedBackups</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+   * @public
+   */
+  Marker?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeDBClusterGroupAutomatedBackupsResponse {
+  /**
+   * <p>A list of automated backups of DB cluster groups.</p>
+   * @public
+   */
+  DBClusterGroupAutomatedBackups?: DBClusterGroupAutomatedBackup[] | undefined;
+
+  /**
+   * <p>A pagination token that can be used in a later <code>DescribeDBClusterGroupAutomatedBackups</code> request.</p>
+   * @public
+   */
+  Marker?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeDBClusterGroupsMessage {
+  /**
+   * <p>The identifier of a DB cluster group. If you specify it, Amazon RDS returns only information about that DB cluster group.</p>
+   * @public
+   */
+  DBClusterGroupIdentifier?: string | undefined;
+
+  /**
+   * <p>A filter that specifies one or more DB cluster groups to describe.</p>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+
+  /**
+   * <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, the response includes a pagination token called a marker that you can use to retrieve the remaining results.</p> <p>Default: If you don't specify this parameter, the response includes up to 100 records.</p> <p>Constraints: Minimum 20, maximum 100.</p>
+   * @public
+   */
+  MaxRecords?: number | undefined;
+
+  /**
+   * <p>An optional pagination token provided by a previous <code>DescribeDBClusterGroups</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+   * @public
+   */
+  Marker?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeDBClusterGroupsResponse {
+  /**
+   * <p>A list of DB cluster groups.</p>
+   * @public
+   */
+  DBClusterGroups?: DBClusterGroup[] | undefined;
+
+  /**
+   * <p>A pagination token that can be used in a later <code>DescribeDBClusterGroups</code> request.</p>
+   * @public
+   */
+  Marker?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeDBClusterGroupSnapshotsMessage {
+  /**
+   * <p>The identifier of a DB cluster group. If you specify it, Amazon RDS returns only snapshots of that DB cluster group.</p>
+   * @public
+   */
+  DBClusterGroupIdentifier?: string | undefined;
+
+  /**
+   * <p>The identifier of a DB cluster group snapshot. If you specify it, Amazon RDS returns only information about that snapshot.</p>
+   * @public
+   */
+  DBClusterGroupSnapshotIdentifier?: string | undefined;
+
+  /**
+   * <p>The type of DB cluster group snapshots to return.</p> <p>Valid Values:</p> <ul> <li> <p> <code>manual</code> - Snapshots that you created.</p> </li> <li> <p> <code>automated</code> - Snapshots that Amazon RDS created as automated backups.</p> </li> <li> <p> <code>awsbackup</code> - Snapshots that Amazon Web Services Backup created.</p> </li> </ul>
+   * @public
+   */
+  SnapshotType?: DBClusterGroupSnapshotType | undefined;
+
+  /**
+   * <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, the response includes a pagination token called a marker that you can use to retrieve the remaining results.</p> <p>Default: If you don't specify this parameter, the response includes up to 100 records.</p> <p>Constraints: Minimum 20, maximum 100.</p>
+   * @public
+   */
+  MaxRecords?: number | undefined;
+
+  /**
+   * <p>An optional pagination token provided by a previous <code>DescribeDBClusterGroupSnapshots</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+   * @public
+   */
+  Marker?: string | undefined;
+
+  /**
+   * <p>A filter that specifies one or more DB cluster group snapshots to describe.</p>
+   * @public
+   */
+  Filters?: Filter[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeDBClusterGroupSnapshotsResponse {
+  /**
+   * <p>A list of DB cluster group snapshots.</p>
+   * @public
+   */
+  DBClusterGroupSnapshots?: DBClusterGroupSnapshot[] | undefined;
+
+  /**
+   * <p>A pagination token that can be used in a later <code>DescribeDBClusterGroupSnapshots</code> request.</p>
    * @public
    */
   Marker?: string | undefined;
@@ -8943,6 +10615,106 @@ export interface DescribeDBClusterSnapshotAttributesResult {
    * @public
    */
   DBClusterSnapshotAttributesResult?: DBClusterSnapshotAttributesResult | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeDBClusterSnapshotDataGroupsMessage {
+  /**
+   * <p>The identifier of a DB cluster snapshot. If you specify this parameter, Amazon RDS returns only the data groups in that DB cluster snapshot.</p>
+   * @public
+   */
+  DBClusterSnapshotIdentifier?: string | undefined;
+
+  /**
+   * <p>The identifier of a data group. If you specify this parameter, Amazon RDS returns only the DB cluster snapshots that contain that data group.</p>
+   * @public
+   */
+  DataGroupIdentifier?: string | undefined;
+
+  /**
+   * <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, the response includes a pagination token called a marker that you can use to retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
+   * @public
+   */
+  MaxRecords?: number | undefined;
+
+  /**
+   * <p>An optional pagination token provided by a previous <code>DescribeDBClusterSnapshotDataGroups</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
+   * @public
+   */
+  Marker?: string | undefined;
+}
+
+/**
+ * <p>Describes a data group in a DB cluster snapshot.</p> <p>This data type is used as a response element in the <code>DescribeDBClusterSnapshotDataGroups</code> action.</p>
+ * @public
+ */
+export interface DBClusterSnapshotDataGroup {
+  /**
+   * <p>The identifier of the DB cluster snapshot.</p>
+   * @public
+   */
+  DBClusterSnapshotIdentifier?: string | undefined;
+
+  /**
+   * <p>The identifier of the DB cluster that the snapshot was created from.</p>
+   * @public
+   */
+  DBClusterIdentifier?: string | undefined;
+
+  /**
+   * <p>The name of the data group.</p>
+   * @public
+   */
+  DataGroupName?: string | undefined;
+
+  /**
+   * <p>The identifier of the data group.</p>
+   * @public
+   */
+  DataGroupIdentifier?: string | undefined;
+
+  /**
+   * <p>The time when the DB cluster snapshot was created, in Universal Coordinated Time (UTC).</p>
+   * @public
+   */
+  DBClusterSnapshotCreateTime?: Date | undefined;
+
+  /**
+   * <p>The Amazon Web Services KMS key ARN for the key used to encrypt the data group.</p>
+   * @public
+   */
+  KmsKeyId?: string | undefined;
+
+  /**
+   * <p>The encryption context for the data group.</p>
+   * @public
+   */
+  AdditionalEncryptionContext?: Record<string, string> | undefined;
+
+  /**
+   * <p>The type of encryption used to protect data at rest in the data group. Possible values:</p> <ul> <li> <p> <code>none</code> – The data group isn't encrypted.</p> </li> <li> <p> <code>sse-rds</code> – The data group is encrypted using an Amazon Web Services owned KMS key.</p> </li> <li> <p> <code>sse-kms</code> – The data group is encrypted using a customer managed KMS key or Amazon Web Services managed KMS key.</p> </li> </ul>
+   * @public
+   */
+  StorageEncryptionType?: StorageEncryptionType | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeDBClusterSnapshotDataGroupsResponse {
+  /**
+   * <p>A list of the data groups in DB cluster snapshots.</p>
+   * @public
+   */
+  DBClusterSnapshotDataGroups?: DBClusterSnapshotDataGroup[] | undefined;
+
+  /**
+   * <p>A pagination token that can be used in a later <code>DescribeDBClusterSnapshotDataGroups</code> request.</p>
+   * @public
+   */
+  Marker?: string | undefined;
 }
 
 /**
@@ -10151,1855 +11923,4 @@ export interface RecommendedAction {
    * @public
    */
   ContextAttributes?: ContextAttribute[] | undefined;
-}
-
-/**
- * <p>The recommendation for your DB instances, DB clusters, and DB parameter groups.</p>
- * @public
- */
-export interface DBRecommendation {
-  /**
-   * <p>The unique identifier of the recommendation.</p>
-   * @public
-   */
-  RecommendationId?: string | undefined;
-
-  /**
-   * <p>A value that indicates the type of recommendation. This value determines how the description is rendered.</p>
-   * @public
-   */
-  TypeId?: string | undefined;
-
-  /**
-   * <p>The severity level of the recommendation. The severity level can help you decide the urgency with which to address the recommendation.</p> <p>Valid values:</p> <ul> <li> <p> <code>high</code> </p> </li> <li> <p> <code>medium</code> </p> </li> <li> <p> <code>low</code> </p> </li> <li> <p> <code>informational</code> </p> </li> </ul>
-   * @public
-   */
-  Severity?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the RDS resource associated with the recommendation.</p>
-   * @public
-   */
-  ResourceArn?: string | undefined;
-
-  /**
-   * <p>The current status of the recommendation.</p> <p>Valid values:</p> <ul> <li> <p> <code>active</code> - The recommendations which are ready for you to apply.</p> </li> <li> <p> <code>pending</code> - The applied or scheduled recommendations which are in progress.</p> </li> <li> <p> <code>resolved</code> - The recommendations which are completed.</p> </li> <li> <p> <code>dismissed</code> - The recommendations that you dismissed.</p> </li> </ul>
-   * @public
-   */
-  Status?: string | undefined;
-
-  /**
-   * <p>The time when the recommendation was created. For example, <code>2023-09-28T01:13:53.931000+00:00</code>.</p>
-   * @public
-   */
-  CreatedTime?: Date | undefined;
-
-  /**
-   * <p>The time when the recommendation was last updated.</p>
-   * @public
-   */
-  UpdatedTime?: Date | undefined;
-
-  /**
-   * <p>A short description of the issue identified for this recommendation. The description might contain markdown.</p>
-   * @public
-   */
-  Detection?: string | undefined;
-
-  /**
-   * <p>A short description of the recommendation to resolve an issue. The description might contain markdown.</p>
-   * @public
-   */
-  Recommendation?: string | undefined;
-
-  /**
-   * <p>A detailed description of the recommendation. The description might contain markdown.</p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>The reason why this recommendation was created. The information might contain markdown.</p>
-   * @public
-   */
-  Reason?: string | undefined;
-
-  /**
-   * <p>A list of recommended actions.</p>
-   * @public
-   */
-  RecommendedActions?: RecommendedAction[] | undefined;
-
-  /**
-   * <p>The category of the recommendation.</p> <p>Valid values:</p> <ul> <li> <p> <code>performance efficiency</code> </p> </li> <li> <p> <code>security</code> </p> </li> <li> <p> <code>reliability</code> </p> </li> <li> <p> <code>cost optimization</code> </p> </li> <li> <p> <code>operational excellence</code> </p> </li> <li> <p> <code>sustainability</code> </p> </li> </ul>
-   * @public
-   */
-  Category?: string | undefined;
-
-  /**
-   * <p>The Amazon Web Services service that generated the recommendations.</p>
-   * @public
-   */
-  Source?: string | undefined;
-
-  /**
-   * <p>A short description of the recommendation type. The description might contain markdown.</p>
-   * @public
-   */
-  TypeDetection?: string | undefined;
-
-  /**
-   * <p>A short description that summarizes the recommendation to fix all the issues of the recommendation type. The description might contain markdown.</p>
-   * @public
-   */
-  TypeRecommendation?: string | undefined;
-
-  /**
-   * <p>A short description that explains the possible impact of an issue.</p>
-   * @public
-   */
-  Impact?: string | undefined;
-
-  /**
-   * <p>Additional information about the recommendation. The information might contain markdown.</p>
-   * @public
-   */
-  AdditionalInfo?: string | undefined;
-
-  /**
-   * <p>A link to documentation that provides additional information about the recommendation.</p>
-   * @public
-   */
-  Links?: DocLink[] | undefined;
-
-  /**
-   * <p>Details of the issue that caused the recommendation.</p>
-   * @public
-   */
-  IssueDetails?: IssueDetails | undefined;
-}
-
-/**
- * @public
- */
-export interface DBRecommendationsMessage {
-  /**
-   * <p>A list of recommendations which is returned from <code>DescribeDBRecommendations</code> API request.</p>
-   * @public
-   */
-  DBRecommendations?: DBRecommendation[] | undefined;
-
-  /**
-   * <p>An optional pagination token provided by a previous <code>DBRecommendationsMessage</code> request. This token can be used later in a <code>DescribeDBRecomendations</code> request. </p>
-   * @public
-   */
-  Marker?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeDBRecommendationsMessage {
-  /**
-   * <p>A filter to include only the recommendations that were updated after this specified time.</p>
-   * @public
-   */
-  LastUpdatedAfter?: Date | undefined;
-
-  /**
-   * <p>A filter to include only the recommendations that were updated before this specified time.</p>
-   * @public
-   */
-  LastUpdatedBefore?: Date | undefined;
-
-  /**
-   * <p>The language that you choose to return the list of recommendations.</p> <p>Valid values:</p> <ul> <li> <p> <code>en</code> </p> </li> <li> <p> <code>en_UK</code> </p> </li> <li> <p> <code>de</code> </p> </li> <li> <p> <code>es</code> </p> </li> <li> <p> <code>fr</code> </p> </li> <li> <p> <code>id</code> </p> </li> <li> <p> <code>it</code> </p> </li> <li> <p> <code>ja</code> </p> </li> <li> <p> <code>ko</code> </p> </li> <li> <p> <code>pt_BR</code> </p> </li> <li> <p> <code>zh_TW</code> </p> </li> <li> <p> <code>zh_CN</code> </p> </li> </ul>
-   * @public
-   */
-  Locale?: string | undefined;
-
-  /**
-   * <p>A filter that specifies one or more recommendations to describe.</p> <p>Supported Filters:</p> <ul> <li> <p> <code>recommendation-id</code> - Accepts a list of recommendation identifiers. The results list only includes the recommendations whose identifier is one of the specified filter values.</p> </li> <li> <p> <code>status</code> - Accepts a list of recommendation statuses.</p> <p>Valid values:</p> <ul> <li> <p> <code>active</code> - The recommendations which are ready for you to apply.</p> </li> <li> <p> <code>pending</code> - The applied or scheduled recommendations which are in progress.</p> </li> <li> <p> <code>resolved</code> - The recommendations which are completed.</p> </li> <li> <p> <code>dismissed</code> - The recommendations that you dismissed.</p> </li> </ul> <p>The results list only includes the recommendations whose status is one of the specified filter values.</p> </li> <li> <p> <code>severity</code> - Accepts a list of recommendation severities. The results list only includes the recommendations whose severity is one of the specified filter values.</p> <p>Valid values:</p> <ul> <li> <p> <code>high</code> </p> </li> <li> <p> <code>medium</code> </p> </li> <li> <p> <code>low</code> </p> </li> <li> <p> <code>informational</code> </p> </li> </ul> </li> <li> <p> <code>type-id</code> - Accepts a list of recommendation type identifiers. The results list only includes the recommendations whose type is one of the specified filter values.</p> </li> <li> <p> <code>dbi-resource-id</code> - Accepts a list of database resource identifiers. The results list only includes the recommendations that generated for the specified databases.</p> </li> <li> <p> <code>cluster-resource-id</code> - Accepts a list of cluster resource identifiers. The results list only includes the recommendations that generated for the specified clusters.</p> </li> <li> <p> <code>pg-arn</code> - Accepts a list of parameter group ARNs. The results list only includes the recommendations that generated for the specified parameter groups.</p> </li> <li> <p> <code>cluster-pg-arn</code> - Accepts a list of cluster parameter group ARNs. The results list only includes the recommendations that generated for the specified cluster parameter groups.</p> </li> </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of recommendations to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so that you can retrieve the remaining results.</p>
-   * @public
-   */
-  MaxRecords?: number | undefined;
-
-  /**
-   * <p>An optional pagination token provided by a previous <code>DescribeDBRecommendations</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>. </p>
-   * @public
-   */
-  Marker?: string | undefined;
-}
-
-/**
- * <p>Contains the result of a successful invocation of the <code>DescribeDBSecurityGroups</code> action.</p>
- * @public
- */
-export interface DBSecurityGroupMessage {
-  /**
-   * <p>An optional pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
-   * @public
-   */
-  Marker?: string | undefined;
-
-  /**
-   * <p>A list of <code>DBSecurityGroup</code> instances.</p>
-   * @public
-   */
-  DBSecurityGroups?: DBSecurityGroup[] | undefined;
-}
-
-/**
- * <p/>
- * @public
- */
-export interface DescribeDBSecurityGroupsMessage {
-  /**
-   * <p>The name of the DB security group to return details for.</p>
-   * @public
-   */
-  DBSecurityGroupName?: string | undefined;
-
-  /**
-   * <p>This parameter isn't currently supported.</p>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so that you can retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
-   * @public
-   */
-  MaxRecords?: number | undefined;
-
-  /**
-   * <p>An optional pagination token provided by a previous <code>DescribeDBSecurityGroups</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
-   * @public
-   */
-  Marker?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeDBShardGroupsMessage {
-  /**
-   * <p>The user-supplied DB shard group identifier. If this parameter is specified, information for only the specific DB shard group is returned. This parameter isn't case-sensitive.</p> <p>Constraints:</p> <ul> <li> <p>If supplied, must match an existing DB shard group identifier.</p> </li> </ul>
-   * @public
-   */
-  DBShardGroupIdentifier?: string | undefined;
-
-  /**
-   * <p>A filter that specifies one or more DB shard groups to describe.</p>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>An optional pagination token provided by a previous <code>DescribeDBShardGroups</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
-   * @public
-   */
-  Marker?: string | undefined;
-
-  /**
-   * <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so you can retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100</p>
-   * @public
-   */
-  MaxRecords?: number | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeDBShardGroupsResponse {
-  /**
-   * <p>Contains a list of DB shard groups for the user.</p>
-   * @public
-   */
-  DBShardGroups?: DBShardGroup[] | undefined;
-
-  /**
-   * <p>A pagination token that can be used in a later <code>DescribeDBClusters</code> request.</p>
-   * @public
-   */
-  Marker?: string | undefined;
-}
-
-/**
- * <p/>
- * @public
- */
-export interface DescribeDBSnapshotAttributesMessage {
-  /**
-   * <p>The identifier for the DB snapshot to describe the attributes for.</p>
-   * @public
-   */
-  DBSnapshotIdentifier: string | undefined;
-}
-
-/**
- * <p>Contains the name and values of a manual DB snapshot attribute</p> <p>Manual DB snapshot attributes are used to authorize other Amazon Web Services accounts to restore a manual DB snapshot. For more information, see the <code>ModifyDBSnapshotAttribute</code> API.</p>
- * @public
- */
-export interface DBSnapshotAttribute {
-  /**
-   * <p>The name of the manual DB snapshot attribute.</p> <p>The attribute named <code>restore</code> refers to the list of Amazon Web Services accounts that have permission to copy or restore the manual DB cluster snapshot. For more information, see the <code>ModifyDBSnapshotAttribute</code> API action.</p>
-   * @public
-   */
-  AttributeName?: string | undefined;
-
-  /**
-   * <p>The value or values for the manual DB snapshot attribute.</p> <p>If the <code>AttributeName</code> field is set to <code>restore</code>, then this element returns a list of IDs of the Amazon Web Services accounts that are authorized to copy or restore the manual DB snapshot. If a value of <code>all</code> is in the list, then the manual DB snapshot is public and available for any Amazon Web Services account to copy or restore.</p>
-   * @public
-   */
-  AttributeValues?: string[] | undefined;
-}
-
-/**
- * <p>Contains the results of a successful call to the <code>DescribeDBSnapshotAttributes</code> API action.</p> <p>Manual DB snapshot attributes are used to authorize other Amazon Web Services accounts to copy or restore a manual DB snapshot. For more information, see the <code>ModifyDBSnapshotAttribute</code> API action.</p>
- * @public
- */
-export interface DBSnapshotAttributesResult {
-  /**
-   * <p>The identifier of the manual DB snapshot that the attributes apply to.</p>
-   * @public
-   */
-  DBSnapshotIdentifier?: string | undefined;
-
-  /**
-   * <p>The list of attributes and values for the manual DB snapshot.</p>
-   * @public
-   */
-  DBSnapshotAttributes?: DBSnapshotAttribute[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeDBSnapshotAttributesResult {
-  /**
-   * <p>Contains the results of a successful call to the <code>DescribeDBSnapshotAttributes</code> API action.</p> <p>Manual DB snapshot attributes are used to authorize other Amazon Web Services accounts to copy or restore a manual DB snapshot. For more information, see the <code>ModifyDBSnapshotAttribute</code> API action.</p>
-   * @public
-   */
-  DBSnapshotAttributesResult?: DBSnapshotAttributesResult | undefined;
-}
-
-/**
- * <p>Contains the result of a successful invocation of the <code>DescribeDBSnapshots</code> action.</p>
- * @public
- */
-export interface DBSnapshotMessage {
-  /**
-   * <p>An optional pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
-   * @public
-   */
-  Marker?: string | undefined;
-
-  /**
-   * <p>A list of <code>DBSnapshot</code> instances.</p>
-   * @public
-   */
-  DBSnapshots?: DBSnapshot[] | undefined;
-}
-
-/**
- * <p/>
- * @public
- */
-export interface DescribeDBSnapshotsMessage {
-  /**
-   * <p>The ID of the DB instance to retrieve the list of DB snapshots for. This parameter isn't case-sensitive.</p> <p>Constraints:</p> <ul> <li> <p>If supplied, must match the identifier of an existing DBInstance.</p> </li> </ul>
-   * @public
-   */
-  DBInstanceIdentifier?: string | undefined;
-
-  /**
-   * <p>A specific DB snapshot identifier to describe. This value is stored as a lowercase string.</p> <p>Constraints:</p> <ul> <li> <p>If supplied, must match the identifier of an existing DBSnapshot.</p> </li> <li> <p>If this identifier is for an automated snapshot, the <code>SnapshotType</code> parameter must also be specified.</p> </li> </ul>
-   * @public
-   */
-  DBSnapshotIdentifier?: string | undefined;
-
-  /**
-   * <p>The type of snapshots to be returned. You can specify one of the following values:</p> <ul> <li> <p> <code>automated</code> - Return all DB snapshots that have been automatically taken by Amazon RDS for my Amazon Web Services account.</p> </li> <li> <p> <code>manual</code> - Return all DB snapshots that have been taken by my Amazon Web Services account.</p> </li> <li> <p> <code>shared</code> - Return all manual DB snapshots that have been shared to my Amazon Web Services account.</p> </li> <li> <p> <code>public</code> - Return all DB snapshots that have been marked as public.</p> </li> <li> <p> <code>awsbackup</code> - Return the DB snapshots managed by the Amazon Web Services Backup service.</p> <p>For information about Amazon Web Services Backup, see the <a href="https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"> <i>Amazon Web Services Backup Developer Guide.</i> </a> </p> <p>The <code>awsbackup</code> type does not apply to Aurora.</p> </li> </ul> <p>If you don't specify a <code>SnapshotType</code> value, then both automated and manual snapshots are returned. Shared and public DB snapshots are not included in the returned results by default. You can include shared snapshots with these results by enabling the <code>IncludeShared</code> parameter. You can include public snapshots with these results by enabling the <code>IncludePublic</code> parameter.</p> <p>The <code>IncludeShared</code> and <code>IncludePublic</code> parameters don't apply for <code>SnapshotType</code> values of <code>manual</code> or <code>automated</code>. The <code>IncludePublic</code> parameter doesn't apply when <code>SnapshotType</code> is set to <code>shared</code>. The <code>IncludeShared</code> parameter doesn't apply when <code>SnapshotType</code> is set to <code>public</code>.</p>
-   * @public
-   */
-  SnapshotType?: string | undefined;
-
-  /**
-   * <p>A filter that specifies one or more DB snapshots to describe.</p> <p>Supported filters:</p> <ul> <li> <p> <code>db-instance-id</code> - Accepts DB instance identifiers and DB instance Amazon Resource Names (ARNs).</p> </li> <li> <p> <code>db-snapshot-id</code> - Accepts DB snapshot identifiers.</p> </li> <li> <p> <code>dbi-resource-id</code> - Accepts identifiers of source DB instances.</p> </li> <li> <p> <code>snapshot-type</code> - Accepts types of DB snapshots.</p> </li> <li> <p> <code>engine</code> - Accepts names of database engines.</p> </li> </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so that you can retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
-   * @public
-   */
-  MaxRecords?: number | undefined;
-
-  /**
-   * <p>An optional pagination token provided by a previous <code>DescribeDBSnapshots</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
-   * @public
-   */
-  Marker?: string | undefined;
-
-  /**
-   * <p>Specifies whether to include shared manual DB cluster snapshots from other Amazon Web Services accounts that this Amazon Web Services account has been given permission to copy or restore. By default, these snapshots are not included.</p> <p>You can give an Amazon Web Services account permission to restore a manual DB snapshot from another Amazon Web Services account by using the <code>ModifyDBSnapshotAttribute</code> API action.</p> <p>This setting doesn't apply to RDS Custom.</p>
-   * @public
-   */
-  IncludeShared?: boolean | undefined;
-
-  /**
-   * <p>Specifies whether to include manual DB cluster snapshots that are public and can be copied or restored by any Amazon Web Services account. By default, the public snapshots are not included.</p> <p>You can share a manual DB snapshot as public by using the <a>ModifyDBSnapshotAttribute</a> API.</p> <p>This setting doesn't apply to RDS Custom.</p>
-   * @public
-   */
-  IncludePublic?: boolean | undefined;
-
-  /**
-   * <p>A specific DB resource ID to describe.</p>
-   * @public
-   */
-  DbiResourceId?: string | undefined;
-}
-
-/**
- * <p>Contains the details of a tenant database in a snapshot of a DB instance.</p>
- * @public
- */
-export interface DBSnapshotTenantDatabase {
-  /**
-   * <p>The identifier for the snapshot of the DB instance.</p>
-   * @public
-   */
-  DBSnapshotIdentifier?: string | undefined;
-
-  /**
-   * <p>The ID for the DB instance that contains the tenant databases.</p>
-   * @public
-   */
-  DBInstanceIdentifier?: string | undefined;
-
-  /**
-   * <p>The resource identifier of the source CDB instance. This identifier can't be changed and is unique to an Amazon Web Services Region.</p>
-   * @public
-   */
-  DbiResourceId?: string | undefined;
-
-  /**
-   * <p>The name of the database engine.</p>
-   * @public
-   */
-  EngineName?: string | undefined;
-
-  /**
-   * <p>The type of DB snapshot.</p>
-   * @public
-   */
-  SnapshotType?: string | undefined;
-
-  /**
-   * <p>The time the DB snapshot was taken, specified in Coordinated Universal Time (UTC). If you copy the snapshot, the creation time changes.</p>
-   * @public
-   */
-  TenantDatabaseCreateTime?: Date | undefined;
-
-  /**
-   * <p>The name of the tenant database.</p>
-   * @public
-   */
-  TenantDBName?: string | undefined;
-
-  /**
-   * <p>The master username of the tenant database.</p>
-   * @public
-   */
-  MasterUsername?: string | undefined;
-
-  /**
-   * <p>The resource ID of the tenant database.</p>
-   * @public
-   */
-  TenantDatabaseResourceId?: string | undefined;
-
-  /**
-   * <p>The name of the character set of a tenant database.</p>
-   * @public
-   */
-  CharacterSetName?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) for the snapshot tenant database.</p>
-   * @public
-   */
-  DBSnapshotTenantDatabaseARN?: string | undefined;
-
-  /**
-   * <p>The <code>NCHAR</code> character set name of the tenant database.</p>
-   * @public
-   */
-  NcharCharacterSetName?: string | undefined;
-
-  /**
-   * <p>A list of tags.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html">Tagging Amazon RDS resources</a> in the <i>Amazon RDS User Guide</i> or <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Tagging.html">Tagging Amazon Aurora and Amazon RDS resources</a> in the <i>Amazon Aurora User Guide</i>. </p>
-   * @public
-   */
-  TagList?: Tag[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DBSnapshotTenantDatabasesMessage {
-  /**
-   * <p>An optional pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
-   * @public
-   */
-  Marker?: string | undefined;
-
-  /**
-   * <p>A list of DB snapshot tenant databases.</p>
-   * @public
-   */
-  DBSnapshotTenantDatabases?: DBSnapshotTenantDatabase[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeDBSnapshotTenantDatabasesMessage {
-  /**
-   * <p>The ID of the DB instance used to create the DB snapshots. This parameter isn't case-sensitive.</p> <p>Constraints:</p> <ul> <li> <p>If supplied, must match the identifier of an existing <code>DBInstance</code>.</p> </li> </ul>
-   * @public
-   */
-  DBInstanceIdentifier?: string | undefined;
-
-  /**
-   * <p>The ID of a DB snapshot that contains the tenant databases to describe. This value is stored as a lowercase string.</p> <p>Constraints:</p> <ul> <li> <p>If you specify this parameter, the value must match the ID of an existing DB snapshot.</p> </li> <li> <p>If you specify an automatic snapshot, you must also specify <code>SnapshotType</code>.</p> </li> </ul>
-   * @public
-   */
-  DBSnapshotIdentifier?: string | undefined;
-
-  /**
-   * <p>The type of DB snapshots to be returned. You can specify one of the following values:</p> <ul> <li> <p> <code>automated</code> – All DB snapshots that have been automatically taken by Amazon RDS for my Amazon Web Services account.</p> </li> <li> <p> <code>manual</code> – All DB snapshots that have been taken by my Amazon Web Services account.</p> </li> <li> <p> <code>shared</code> – All manual DB snapshots that have been shared to my Amazon Web Services account.</p> </li> <li> <p> <code>public</code> – All DB snapshots that have been marked as public.</p> </li> <li> <p> <code>awsbackup</code> – All DB snapshots managed by the Amazon Web Services Backup service.</p> </li> </ul>
-   * @public
-   */
-  SnapshotType?: string | undefined;
-
-  /**
-   * <p>A filter that specifies one or more tenant databases to describe.</p> <p>Supported filters:</p> <ul> <li> <p> <code>tenant-db-name</code> - Tenant database names. The results list only includes information about the tenant databases that match these tenant DB names.</p> </li> <li> <p> <code>tenant-database-resource-id</code> - Tenant database resource identifiers. The results list only includes information about the tenant databases contained within the DB snapshots.</p> </li> <li> <p> <code>dbi-resource-id</code> - DB instance resource identifiers. The results list only includes information about snapshots containing tenant databases contained within the DB instances identified by these resource identifiers.</p> </li> <li> <p> <code>db-instance-id</code> - Accepts DB instance identifiers and DB instance Amazon Resource Names (ARNs).</p> </li> <li> <p> <code>db-snapshot-id</code> - Accepts DB snapshot identifiers.</p> </li> <li> <p> <code>snapshot-type</code> - Accepts types of DB snapshots.</p> </li> </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so that you can retrieve the remaining results.</p>
-   * @public
-   */
-  MaxRecords?: number | undefined;
-
-  /**
-   * <p>An optional pagination token provided by a previous <code>DescribeDBSnapshotTenantDatabases</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
-   * @public
-   */
-  Marker?: string | undefined;
-
-  /**
-   * <p>A specific DB resource identifier to describe.</p>
-   * @public
-   */
-  DbiResourceId?: string | undefined;
-}
-
-/**
- * <p>Contains the result of a successful invocation of the <code>DescribeDBSubnetGroups</code> action.</p>
- * @public
- */
-export interface DBSubnetGroupMessage {
-  /**
-   * <p>An optional pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
-   * @public
-   */
-  Marker?: string | undefined;
-
-  /**
-   * <p>A list of <code>DBSubnetGroup</code> instances.</p>
-   * @public
-   */
-  DBSubnetGroups?: DBSubnetGroup[] | undefined;
-}
-
-/**
- * <p/>
- * @public
- */
-export interface DescribeDBSubnetGroupsMessage {
-  /**
-   * <p>The name of the DB subnet group to return details for.</p>
-   * @public
-   */
-  DBSubnetGroupName?: string | undefined;
-
-  /**
-   * <p>This parameter isn't currently supported.</p>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so that you can retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
-   * @public
-   */
-  MaxRecords?: number | undefined;
-
-  /**
-   * <p>An optional pagination token provided by a previous DescribeDBSubnetGroups request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
-   * @public
-   */
-  Marker?: string | undefined;
-}
-
-/**
- * <p/>
- * @public
- */
-export interface DescribeEngineDefaultClusterParametersMessage {
-  /**
-   * <p>The name of the DB cluster parameter group family to return engine parameter information for.</p>
-   * @public
-   */
-  DBParameterGroupFamily: string | undefined;
-
-  /**
-   * <p>This parameter isn't currently supported.</p>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so you can retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
-   * @public
-   */
-  MaxRecords?: number | undefined;
-
-  /**
-   * <p>An optional pagination token provided by a previous <code>DescribeEngineDefaultClusterParameters</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
-   * @public
-   */
-  Marker?: string | undefined;
-}
-
-/**
- * <p>Contains the result of a successful invocation of the <code>DescribeEngineDefaultParameters</code> action.</p>
- * @public
- */
-export interface EngineDefaults {
-  /**
-   * <p>Specifies the name of the DB parameter group family that the engine default parameters apply to.</p>
-   * @public
-   */
-  DBParameterGroupFamily?: string | undefined;
-
-  /**
-   * <p>An optional pagination token provided by a previous EngineDefaults request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code> .</p>
-   * @public
-   */
-  Marker?: string | undefined;
-
-  /**
-   * <p>Contains a list of engine default parameters.</p>
-   * @public
-   */
-  Parameters?: Parameter[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeEngineDefaultClusterParametersResult {
-  /**
-   * <p>Contains the result of a successful invocation of the <code>DescribeEngineDefaultParameters</code> action.</p>
-   * @public
-   */
-  EngineDefaults?: EngineDefaults | undefined;
-}
-
-/**
- * <p/>
- * @public
- */
-export interface DescribeEngineDefaultParametersMessage {
-  /**
-   * <p>The name of the DB parameter group family.</p> <p>Valid Values:</p> <ul> <li> <p> <code>aurora-mysql5.7</code> </p> </li> <li> <p> <code>aurora-mysql8.0</code> </p> </li> <li> <p> <code>aurora-postgresql10</code> </p> </li> <li> <p> <code>aurora-postgresql11</code> </p> </li> <li> <p> <code>aurora-postgresql12</code> </p> </li> <li> <p> <code>aurora-postgresql13</code> </p> </li> <li> <p> <code>aurora-postgresql14</code> </p> </li> <li> <p> <code>custom-oracle-ee-19</code> </p> </li> <li> <p> <code>custom-oracle-ee-cdb-19</code> </p> </li> <li> <p> <code>db2-ae</code> </p> </li> <li> <p> <code>db2-ce</code> </p> </li> <li> <p> <code>db2-se</code> </p> </li> <li> <p> <code>mariadb10.2</code> </p> </li> <li> <p> <code>mariadb10.3</code> </p> </li> <li> <p> <code>mariadb10.4</code> </p> </li> <li> <p> <code>mariadb10.5</code> </p> </li> <li> <p> <code>mariadb10.6</code> </p> </li> <li> <p> <code>mysql5.7</code> </p> </li> <li> <p> <code>mysql8.0</code> </p> </li> <li> <p> <code>oracle-ee-19</code> </p> </li> <li> <p> <code>oracle-ee-cdb-19</code> </p> </li> <li> <p> <code>oracle-ee-cdb-21</code> </p> </li> <li> <p> <code>oracle-se2-19</code> </p> </li> <li> <p> <code>oracle-se2-cdb-19</code> </p> </li> <li> <p> <code>oracle-se2-cdb-21</code> </p> </li> <li> <p> <code>postgres10</code> </p> </li> <li> <p> <code>postgres11</code> </p> </li> <li> <p> <code>postgres12</code> </p> </li> <li> <p> <code>postgres13</code> </p> </li> <li> <p> <code>postgres14</code> </p> </li> <li> <p> <code>sqlserver-ee-11.0</code> </p> </li> <li> <p> <code>sqlserver-ee-12.0</code> </p> </li> <li> <p> <code>sqlserver-ee-13.0</code> </p> </li> <li> <p> <code>sqlserver-ee-14.0</code> </p> </li> <li> <p> <code>sqlserver-ee-15.0</code> </p> </li> <li> <p> <code>sqlserver-ex-11.0</code> </p> </li> <li> <p> <code>sqlserver-ex-12.0</code> </p> </li> <li> <p> <code>sqlserver-ex-13.0</code> </p> </li> <li> <p> <code>sqlserver-ex-14.0</code> </p> </li> <li> <p> <code>sqlserver-ex-15.0</code> </p> </li> <li> <p> <code>sqlserver-se-11.0</code> </p> </li> <li> <p> <code>sqlserver-se-12.0</code> </p> </li> <li> <p> <code>sqlserver-se-13.0</code> </p> </li> <li> <p> <code>sqlserver-se-14.0</code> </p> </li> <li> <p> <code>sqlserver-se-15.0</code> </p> </li> <li> <p> <code>sqlserver-web-11.0</code> </p> </li> <li> <p> <code>sqlserver-web-12.0</code> </p> </li> <li> <p> <code>sqlserver-web-13.0</code> </p> </li> <li> <p> <code>sqlserver-web-14.0</code> </p> </li> <li> <p> <code>sqlserver-web-15.0</code> </p> </li> </ul>
-   * @public
-   */
-  DBParameterGroupFamily: string | undefined;
-
-  /**
-   * <p>A filter that specifies one or more parameters to describe.</p> <p>The only supported filter is <code>parameter-name</code>. The results list only includes information about the parameters with these names.</p>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so you can retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
-   * @public
-   */
-  MaxRecords?: number | undefined;
-
-  /**
-   * <p>An optional pagination token provided by a previous <code>DescribeEngineDefaultParameters</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
-   * @public
-   */
-  Marker?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeEngineDefaultParametersResult {
-  /**
-   * <p>Contains the result of a successful invocation of the <code>DescribeEngineDefaultParameters</code> action.</p>
-   * @public
-   */
-  EngineDefaults?: EngineDefaults | undefined;
-}
-
-/**
- * <p/>
- * @public
- */
-export interface DescribeEventCategoriesMessage {
-  /**
-   * <p>The type of source that is generating the events. For RDS Proxy events, specify <code>db-proxy</code>.</p> <p>Valid Values: <code>db-instance</code> | <code>db-cluster</code> | <code>db-parameter-group</code> | <code>db-security-group</code> | <code>db-snapshot</code> | <code>db-cluster-snapshot</code> | <code>db-proxy</code> </p>
-   * @public
-   */
-  SourceType?: string | undefined;
-
-  /**
-   * <p>This parameter isn't currently supported.</p>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-}
-
-/**
- * <p>Contains the results of a successful invocation of the <a href="https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeEventCategories.html">DescribeEventCategories</a> operation.</p>
- * @public
- */
-export interface EventCategoriesMap {
-  /**
-   * <p>The source type that the returned categories belong to</p>
-   * @public
-   */
-  SourceType?: string | undefined;
-
-  /**
-   * <p>The event categories for the specified source type</p>
-   * @public
-   */
-  EventCategories?: string[] | undefined;
-}
-
-/**
- * <p>Data returned from the <code>DescribeEventCategories</code> operation.</p>
- * @public
- */
-export interface EventCategoriesMessage {
-  /**
-   * <p>A list of <code>EventCategoriesMap</code> data types.</p>
-   * @public
-   */
-  EventCategoriesMapList?: EventCategoriesMap[] | undefined;
-}
-
-/**
- * <p/>
- * @public
- */
-export interface DescribeEventsMessage {
-  /**
-   * <p>The identifier of the event source for which events are returned. If not specified, then all sources are included in the response.</p> <p>Constraints:</p> <ul> <li> <p>If <code>SourceIdentifier</code> is supplied, <code>SourceType</code> must also be provided.</p> </li> <li> <p>If the source type is a DB instance, a <code>DBInstanceIdentifier</code> value must be supplied.</p> </li> <li> <p>If the source type is a DB cluster, a <code>DBClusterIdentifier</code> value must be supplied.</p> </li> <li> <p>If the source type is a DB parameter group, a <code>DBParameterGroupName</code> value must be supplied.</p> </li> <li> <p>If the source type is a DB security group, a <code>DBSecurityGroupName</code> value must be supplied.</p> </li> <li> <p>If the source type is a DB snapshot, a <code>DBSnapshotIdentifier</code> value must be supplied.</p> </li> <li> <p>If the source type is a DB cluster snapshot, a <code>DBClusterSnapshotIdentifier</code> value must be supplied.</p> </li> <li> <p>If the source type is an RDS Proxy, a <code>DBProxyName</code> value must be supplied.</p> </li> <li> <p>Can't end with a hyphen or contain two consecutive hyphens.</p> </li> </ul>
-   * @public
-   */
-  SourceIdentifier?: string | undefined;
-
-  /**
-   * <p>The event source to retrieve events for. If no value is specified, all events are returned.</p>
-   * @public
-   */
-  SourceType?: SourceType | undefined;
-
-  /**
-   * <p>The beginning of the time interval to retrieve events for, specified in ISO 8601 format. For more information about ISO 8601, go to the <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO8601 Wikipedia page.</a> </p> <p>Example: 2009-07-08T18:00Z</p>
-   * @public
-   */
-  StartTime?: Date | undefined;
-
-  /**
-   * <p>The end of the time interval for which to retrieve events, specified in ISO 8601 format. For more information about ISO 8601, go to the <a href="http://en.wikipedia.org/wiki/ISO_8601">ISO8601 Wikipedia page.</a> </p> <p>Example: 2009-07-08T18:00Z</p>
-   * @public
-   */
-  EndTime?: Date | undefined;
-
-  /**
-   * <p>The number of minutes to retrieve events for.</p> <p>Default: 60</p>
-   * @public
-   */
-  Duration?: number | undefined;
-
-  /**
-   * <p>A list of event categories that trigger notifications for a event notification subscription.</p>
-   * @public
-   */
-  EventCategories?: string[] | undefined;
-
-  /**
-   * <p>This parameter isn't currently supported.</p>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so that you can retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
-   * @public
-   */
-  MaxRecords?: number | undefined;
-
-  /**
-   * <p>An optional pagination token provided by a previous DescribeEvents request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
-   * @public
-   */
-  Marker?: string | undefined;
-}
-
-/**
- * <p>This data type is used as a response element in the <a href="https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeEvents.html">DescribeEvents</a> action.</p>
- * @public
- */
-export interface Event {
-  /**
-   * <p>Provides the identifier for the source of the event.</p>
-   * @public
-   */
-  SourceIdentifier?: string | undefined;
-
-  /**
-   * <p>Specifies the source type for this event.</p>
-   * @public
-   */
-  SourceType?: SourceType | undefined;
-
-  /**
-   * <p>Provides the text of this event.</p>
-   * @public
-   */
-  Message?: string | undefined;
-
-  /**
-   * <p>Specifies the category for the event.</p>
-   * @public
-   */
-  EventCategories?: string[] | undefined;
-
-  /**
-   * <p>Specifies the date and time of the event.</p>
-   * @public
-   */
-  Date?: Date | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) for the event.</p>
-   * @public
-   */
-  SourceArn?: string | undefined;
-}
-
-/**
- * <p>Contains the result of a successful invocation of the <code>DescribeEvents</code> action.</p>
- * @public
- */
-export interface EventsMessage {
-  /**
-   * <p>An optional pagination token provided by a previous Events request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
-   * @public
-   */
-  Marker?: string | undefined;
-
-  /**
-   * <p>A list of <code>Event</code> instances.</p>
-   * @public
-   */
-  Events?: Event[] | undefined;
-}
-
-/**
- * <p/>
- * @public
- */
-export interface DescribeEventSubscriptionsMessage {
-  /**
-   * <p>The name of the RDS event notification subscription you want to describe.</p>
-   * @public
-   */
-  SubscriptionName?: string | undefined;
-
-  /**
-   * <p>This parameter isn't currently supported.</p>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so that you can retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
-   * @public
-   */
-  MaxRecords?: number | undefined;
-
-  /**
-   * <p>An optional pagination token provided by a previous DescribeOrderableDBInstanceOptions request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code> .</p>
-   * @public
-   */
-  Marker?: string | undefined;
-}
-
-/**
- * <p>Data returned by the <b>DescribeEventSubscriptions</b> action.</p>
- * @public
- */
-export interface EventSubscriptionsMessage {
-  /**
-   * <p>An optional pagination token provided by a previous DescribeOrderableDBInstanceOptions request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
-   * @public
-   */
-  Marker?: string | undefined;
-
-  /**
-   * <p>A list of EventSubscriptions data types.</p>
-   * @public
-   */
-  EventSubscriptionsList?: EventSubscription[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeExportTasksMessage {
-  /**
-   * <p>The identifier of the snapshot or cluster export task to be described.</p>
-   * @public
-   */
-  ExportTaskIdentifier?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the snapshot or cluster exported to Amazon S3.</p>
-   * @public
-   */
-  SourceArn?: string | undefined;
-
-  /**
-   * <p>Filters specify one or more snapshot or cluster exports to describe. The filters are specified as name-value pairs that define what to include in the output. Filter names and values are case-sensitive.</p> <p>Supported filters include the following:</p> <ul> <li> <p> <code>export-task-identifier</code> - An identifier for the snapshot or cluster export task.</p> </li> <li> <p> <code>s3-bucket</code> - The Amazon S3 bucket the data is exported to.</p> </li> <li> <p> <code>source-arn</code> - The Amazon Resource Name (ARN) of the snapshot or cluster exported to Amazon S3.</p> </li> <li> <p> <code>status</code> - The status of the export task. Must be lowercase. Valid statuses are the following:</p> <ul> <li> <p> <code>canceled</code> </p> </li> <li> <p> <code>canceling</code> </p> </li> <li> <p> <code>complete</code> </p> </li> <li> <p> <code>failed</code> </p> </li> <li> <p> <code>in_progress</code> </p> </li> <li> <p> <code>starting</code> </p> </li> </ul> </li> </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>An optional pagination token provided by a previous <code>DescribeExportTasks</code> request. If you specify this parameter, the response includes only records beyond the marker, up to the value specified by the <code>MaxRecords</code> parameter.</p>
-   * @public
-   */
-  Marker?: string | undefined;
-
-  /**
-   * <p>The maximum number of records to include in the response. If more records exist than the specified value, a pagination token called a marker is included in the response. You can use the marker in a later <code>DescribeExportTasks</code> request to retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
-   * @public
-   */
-  MaxRecords?: number | undefined;
-
-  /**
-   * <p>The type of source for the export.</p>
-   * @public
-   */
-  SourceType?: ExportSourceType | undefined;
-}
-
-/**
- * @public
- */
-export interface ExportTasksMessage {
-  /**
-   * <p>A pagination token that can be used in a later <code>DescribeExportTasks</code> request. A marker is used for pagination to identify the location to begin output for the next response of <code>DescribeExportTasks</code>.</p>
-   * @public
-   */
-  Marker?: string | undefined;
-
-  /**
-   * <p>Information about an export of a snapshot or cluster to Amazon S3.</p>
-   * @public
-   */
-  ExportTasks?: ExportTask[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeGlobalClustersMessage {
-  /**
-   * <p>The user-supplied DB cluster identifier. If this parameter is specified, information from only the specific DB cluster is returned. This parameter isn't case-sensitive.</p> <p>Constraints:</p> <ul> <li> <p>If supplied, must match an existing DBClusterIdentifier.</p> </li> </ul>
-   * @public
-   */
-  GlobalClusterIdentifier?: string | undefined;
-
-  /**
-   * <p>A filter that specifies one or more global database clusters to describe. This parameter is case-sensitive.</p> <p>Currently, the only supported filter is <code>region</code>.</p> <p>If used, the request returns information about any global cluster with at least one member (primary or secondary) in the specified Amazon Web Services Regions.</p>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so that you can retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
-   * @public
-   */
-  MaxRecords?: number | undefined;
-
-  /**
-   * <p>An optional pagination token provided by a previous <code>DescribeGlobalClusters</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
-   * @public
-   */
-  Marker?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface GlobalClustersMessage {
-  /**
-   * <p>An optional pagination token provided by a previous <code>DescribeGlobalClusters</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
-   * @public
-   */
-  Marker?: string | undefined;
-
-  /**
-   * <p>The list of global clusters returned by this request.</p>
-   * @public
-   */
-  GlobalClusters?: GlobalCluster[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeIntegrationsMessage {
-  /**
-   * <p>The unique identifier of the integration.</p>
-   * @public
-   */
-  IntegrationIdentifier?: string | undefined;
-
-  /**
-   * <p>A filter that specifies one or more resources to return.</p>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so that you can retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
-   * @public
-   */
-  MaxRecords?: number | undefined;
-
-  /**
-   * <p>An optional pagination token provided by a previous <code>DescribeIntegrations</code> request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
-   * @public
-   */
-  Marker?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeIntegrationsResponse {
-  /**
-   * <p>A pagination token that can be used in a later <code>DescribeIntegrations</code> request.</p>
-   * @public
-   */
-  Marker?: string | undefined;
-
-  /**
-   * <p>A list of integrations.</p>
-   * @public
-   */
-  Integrations?: Integration[] | undefined;
-}
-
-/**
- * <p/>
- * @public
- */
-export interface DescribeOptionGroupOptionsMessage {
-  /**
-   * <p>The name of the engine to describe options for.</p> <p>Valid Values:</p> <ul> <li> <p> <code>db2-ae</code> </p> </li> <li> <p> <code>db2-ce</code> </p> </li> <li> <p> <code>db2-se</code> </p> </li> <li> <p> <code>mariadb</code> </p> </li> <li> <p> <code>mysql</code> </p> </li> <li> <p> <code>oracle-ee</code> </p> </li> <li> <p> <code>oracle-ee-cdb</code> </p> </li> <li> <p> <code>oracle-se2</code> </p> </li> <li> <p> <code>oracle-se2-cdb</code> </p> </li> <li> <p> <code>postgres</code> </p> </li> <li> <p> <code>sqlserver-ee</code> </p> </li> <li> <p> <code>sqlserver-se</code> </p> </li> <li> <p> <code>sqlserver-ex</code> </p> </li> <li> <p> <code>sqlserver-web</code> </p> </li> </ul>
-   * @public
-   */
-  EngineName: string | undefined;
-
-  /**
-   * <p>If specified, filters the results to include only options for the specified major engine version.</p>
-   * @public
-   */
-  MajorEngineVersion?: string | undefined;
-
-  /**
-   * <p>This parameter isn't currently supported.</p>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so that you can retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
-   * @public
-   */
-  MaxRecords?: number | undefined;
-
-  /**
-   * <p>An optional pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
-   * @public
-   */
-  Marker?: string | undefined;
-}
-
-/**
- * <p>The minimum DB engine version required for each corresponding allowed value for an option setting.</p>
- * @public
- */
-export interface MinimumEngineVersionPerAllowedValue {
-  /**
-   * <p>The allowed value for an option setting.</p>
-   * @public
-   */
-  AllowedValue?: string | undefined;
-
-  /**
-   * <p>The minimum DB engine version required for the allowed value.</p>
-   * @public
-   */
-  MinimumEngineVersion?: string | undefined;
-}
-
-/**
- * <p>Option group option settings are used to display settings available for each option with their default values and other information. These values are used with the DescribeOptionGroupOptions action.</p>
- * @public
- */
-export interface OptionGroupOptionSetting {
-  /**
-   * <p>The name of the option group option.</p>
-   * @public
-   */
-  SettingName?: string | undefined;
-
-  /**
-   * <p>The description of the option group option.</p>
-   * @public
-   */
-  SettingDescription?: string | undefined;
-
-  /**
-   * <p>The default value for the option group option.</p>
-   * @public
-   */
-  DefaultValue?: string | undefined;
-
-  /**
-   * <p>The DB engine specific parameter type for the option group option.</p>
-   * @public
-   */
-  ApplyType?: string | undefined;
-
-  /**
-   * <p>Indicates the acceptable values for the option group option.</p>
-   * @public
-   */
-  AllowedValues?: string | undefined;
-
-  /**
-   * <p>Indicates whether this option group option can be changed from the default value.</p>
-   * @public
-   */
-  IsModifiable?: boolean | undefined;
-
-  /**
-   * <p>Indicates whether a value must be specified for this option setting of the option group option.</p>
-   * @public
-   */
-  IsRequired?: boolean | undefined;
-
-  /**
-   * <p>The minimum DB engine version required for the corresponding allowed value for this option setting.</p>
-   * @public
-   */
-  MinimumEngineVersionPerAllowedValue?: MinimumEngineVersionPerAllowedValue[] | undefined;
-}
-
-/**
- * <p>The version for an option. Option group option versions are returned by the <code>DescribeOptionGroupOptions</code> action.</p>
- * @public
- */
-export interface OptionVersion {
-  /**
-   * <p>The version of the option.</p>
-   * @public
-   */
-  Version?: string | undefined;
-
-  /**
-   * <p>Indicates whether the version is the default version of the option.</p>
-   * @public
-   */
-  IsDefault?: boolean | undefined;
-}
-
-/**
- * <p>Available option.</p>
- * @public
- */
-export interface OptionGroupOption {
-  /**
-   * <p>The name of the option.</p>
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * <p>The description of the option.</p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>The name of the engine that this option can be applied to.</p>
-   * @public
-   */
-  EngineName?: string | undefined;
-
-  /**
-   * <p>Indicates the major engine version that the option is available for.</p>
-   * @public
-   */
-  MajorEngineVersion?: string | undefined;
-
-  /**
-   * <p>The minimum required engine version for the option to be applied.</p>
-   * @public
-   */
-  MinimumRequiredMinorEngineVersion?: string | undefined;
-
-  /**
-   * <p>Indicates whether the option requires a port.</p>
-   * @public
-   */
-  PortRequired?: boolean | undefined;
-
-  /**
-   * <p>If the option requires a port, specifies the default port for the option.</p>
-   * @public
-   */
-  DefaultPort?: number | undefined;
-
-  /**
-   * <p>The options that are prerequisites for this option.</p>
-   * @public
-   */
-  OptionsDependedOn?: string[] | undefined;
-
-  /**
-   * <p>The options that conflict with this option.</p>
-   * @public
-   */
-  OptionsConflictsWith?: string[] | undefined;
-
-  /**
-   * <p>Persistent options can't be removed from an option group while DB instances are associated with the option group. If you disassociate all DB instances from the option group, your can remove the persistent option from the option group.</p>
-   * @public
-   */
-  Persistent?: boolean | undefined;
-
-  /**
-   * <p>Permanent options can never be removed from an option group. An option group containing a permanent option can't be removed from a DB instance.</p>
-   * @public
-   */
-  Permanent?: boolean | undefined;
-
-  /**
-   * <p>If true, you must enable the Auto Minor Version Upgrade setting for your DB instance before you can use this option. You can enable Auto Minor Version Upgrade when you first create your DB instance, or by modifying your DB instance later.</p>
-   * @public
-   */
-  RequiresAutoMinorEngineVersionUpgrade?: boolean | undefined;
-
-  /**
-   * <p>If true, you can only use this option with a DB instance that is in a VPC.</p>
-   * @public
-   */
-  VpcOnly?: boolean | undefined;
-
-  /**
-   * <p>If true, you can change the option to an earlier version of the option. This only applies to options that have different versions available.</p>
-   * @public
-   */
-  SupportsOptionVersionDowngrade?: boolean | undefined;
-
-  /**
-   * <p>The option settings that are available (and the default value) for each option in an option group.</p>
-   * @public
-   */
-  OptionGroupOptionSettings?: OptionGroupOptionSetting[] | undefined;
-
-  /**
-   * <p>The versions that are available for the option.</p>
-   * @public
-   */
-  OptionGroupOptionVersions?: OptionVersion[] | undefined;
-
-  /**
-   * <p>Indicates whether the option can be copied across Amazon Web Services accounts.</p>
-   * @public
-   */
-  CopyableCrossAccount?: boolean | undefined;
-
-  /**
-   * <p>Indicates whether the option can be copied across Amazon Web Services Regions.</p>
-   * @public
-   */
-  CopyableCrossRegion?: boolean | undefined;
-}
-
-/**
- * <p/>
- * @public
- */
-export interface OptionGroupOptionsMessage {
-  /**
-   * <p>List of available option group options.</p>
-   * @public
-   */
-  OptionGroupOptions?: OptionGroupOption[] | undefined;
-
-  /**
-   * <p>An optional pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
-   * @public
-   */
-  Marker?: string | undefined;
-}
-
-/**
- * <p/>
- * @public
- */
-export interface DescribeOptionGroupsMessage {
-  /**
-   * <p>The name of the option group to describe. Can't be supplied together with EngineName or MajorEngineVersion.</p>
-   * @public
-   */
-  OptionGroupName?: string | undefined;
-
-  /**
-   * <p>This parameter isn't currently supported.</p>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>An optional pagination token provided by a previous DescribeOptionGroups request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
-   * @public
-   */
-  Marker?: string | undefined;
-
-  /**
-   * <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so that you can retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
-   * @public
-   */
-  MaxRecords?: number | undefined;
-
-  /**
-   * <p>A filter to only include option groups associated with this database engine.</p> <p>Valid Values:</p> <ul> <li> <p> <code>db2-ae</code> </p> </li> <li> <p> <code>db2-ce</code> </p> </li> <li> <p> <code>db2-se</code> </p> </li> <li> <p> <code>mariadb</code> </p> </li> <li> <p> <code>mysql</code> </p> </li> <li> <p> <code>oracle-ee</code> </p> </li> <li> <p> <code>oracle-ee-cdb</code> </p> </li> <li> <p> <code>oracle-se2</code> </p> </li> <li> <p> <code>oracle-se2-cdb</code> </p> </li> <li> <p> <code>postgres</code> </p> </li> <li> <p> <code>sqlserver-ee</code> </p> </li> <li> <p> <code>sqlserver-se</code> </p> </li> <li> <p> <code>sqlserver-ex</code> </p> </li> <li> <p> <code>sqlserver-web</code> </p> </li> </ul>
-   * @public
-   */
-  EngineName?: string | undefined;
-
-  /**
-   * <p>Filters the list of option groups to only include groups associated with a specific database engine version. If specified, then EngineName must also be specified.</p>
-   * @public
-   */
-  MajorEngineVersion?: string | undefined;
-}
-
-/**
- * <p>List of option groups.</p>
- * @public
- */
-export interface OptionGroups {
-  /**
-   * <p>List of option groups.</p>
-   * @public
-   */
-  OptionGroupsList?: OptionGroup[] | undefined;
-
-  /**
-   * <p>An optional pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
-   * @public
-   */
-  Marker?: string | undefined;
-}
-
-/**
- * <p/>
- * @public
- */
-export interface DescribeOrderableDBInstanceOptionsMessage {
-  /**
-   * <p>The name of the database engine to describe DB instance options for.</p> <p>Valid Values:</p> <ul> <li> <p> <code>aurora-mysql</code> </p> </li> <li> <p> <code>aurora-postgresql</code> </p> </li> <li> <p> <code>custom-oracle-ee</code> </p> </li> <li> <p> <code>custom-oracle-ee-cdb</code> </p> </li> <li> <p> <code>custom-oracle-se2</code> </p> </li> <li> <p> <code>custom-oracle-se2-cdb</code> </p> </li> <li> <p> <code>db2-ae</code> </p> </li> <li> <p> <code>db2-ce</code> </p> </li> <li> <p> <code>db2-se</code> </p> </li> <li> <p> <code>mariadb</code> </p> </li> <li> <p> <code>mysql</code> </p> </li> <li> <p> <code>oracle-ee</code> </p> </li> <li> <p> <code>oracle-ee-cdb</code> </p> </li> <li> <p> <code>oracle-se2</code> </p> </li> <li> <p> <code>oracle-se2-cdb</code> </p> </li> <li> <p> <code>postgres</code> </p> </li> <li> <p> <code>sqlserver-ee</code> </p> </li> <li> <p> <code>sqlserver-se</code> </p> </li> <li> <p> <code>sqlserver-ex</code> </p> </li> <li> <p> <code>sqlserver-web</code> </p> </li> </ul>
-   * @public
-   */
-  Engine: string | undefined;
-
-  /**
-   * <p>A filter to include only the available options for the specified engine version.</p>
-   * @public
-   */
-  EngineVersion?: string | undefined;
-
-  /**
-   * <p>A filter to include only the available options for the specified DB instance class.</p>
-   * @public
-   */
-  DBInstanceClass?: string | undefined;
-
-  /**
-   * <p>A filter to include only the available options for the specified license model.</p> <p>RDS Custom supports only the BYOL licensing model.</p>
-   * @public
-   */
-  LicenseModel?: string | undefined;
-
-  /**
-   * <p>The Availability Zone group associated with a Local Zone. Specify this parameter to retrieve available options for the Local Zones in the group.</p> <p>Omit this parameter to show the available options in the specified Amazon Web Services Region.</p> <p>This setting doesn't apply to RDS Custom DB instances.</p>
-   * @public
-   */
-  AvailabilityZoneGroup?: string | undefined;
-
-  /**
-   * <p>Specifies whether to show only VPC or non-VPC offerings. RDS Custom supports only VPC offerings.</p> <p>RDS Custom supports only VPC offerings. If you describe non-VPC offerings for RDS Custom, the output shows VPC offerings.</p>
-   * @public
-   */
-  Vpc?: boolean | undefined;
-
-  /**
-   * <p>This parameter isn't currently supported.</p>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so that you can retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 1000.</p>
-   * @public
-   */
-  MaxRecords?: number | undefined;
-
-  /**
-   * <p>An optional pagination token provided by a previous DescribeOrderableDBInstanceOptions request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
-   * @public
-   */
-  Marker?: string | undefined;
-}
-
-/**
- * <p>Contains the available options for additional storage volumes for a DB instance class.</p>
- * @public
- */
-export interface AvailableAdditionalStorageVolumesOption {
-  /**
-   * <p>Indicates whether the additional storage volume supports storage autoscaling.</p>
-   * @public
-   */
-  SupportsStorageAutoscaling?: boolean | undefined;
-
-  /**
-   * <p>Indicates whether the additional storage volume supports configurable storage throughput.</p>
-   * @public
-   */
-  SupportsStorageThroughput?: boolean | undefined;
-
-  /**
-   * <p>Indicates whether the additional storage volume supports provisioned IOPS.</p>
-   * @public
-   */
-  SupportsIops?: boolean | undefined;
-
-  /**
-   * <p>The storage type for the additional storage volume.</p> <p>Valid Values: <code>GP3 | IO2</code> </p>
-   * @public
-   */
-  StorageType?: string | undefined;
-
-  /**
-   * <p>The minimum amount of storage that you can allocate for the additional storage volume, in gibibytes (GiB).</p>
-   * @public
-   */
-  MinStorageSize?: number | undefined;
-
-  /**
-   * <p>The maximum amount of storage that you can allocate for the additional storage volume, in gibibytes (GiB).</p>
-   * @public
-   */
-  MaxStorageSize?: number | undefined;
-
-  /**
-   * <p>The minimum number of I/O operations per second (IOPS) that the additional storage volume supports.</p>
-   * @public
-   */
-  MinIops?: number | undefined;
-
-  /**
-   * <p>The maximum number of I/O operations per second (IOPS) that the additional storage volume supports.</p>
-   * @public
-   */
-  MaxIops?: number | undefined;
-
-  /**
-   * <p>The minimum ratio of I/O operations per second (IOPS) to gibibytes (GiB) of storage for the additional storage volume.</p>
-   * @public
-   */
-  MinIopsPerGib?: number | undefined;
-
-  /**
-   * <p>The maximum ratio of I/O operations per second (IOPS) to gibibytes (GiB) of storage for the additional storage volume.</p>
-   * @public
-   */
-  MaxIopsPerGib?: number | undefined;
-
-  /**
-   * <p>The minimum storage throughput that the additional storage volume supports, in mebibytes per second (MiBps).</p>
-   * @public
-   */
-  MinStorageThroughput?: number | undefined;
-
-  /**
-   * <p>The maximum storage throughput that the additional storage volume supports, in mebibytes per second (MiBps).</p>
-   * @public
-   */
-  MaxStorageThroughput?: number | undefined;
-}
-
-/**
- * <p>Contains the available processor feature information for the DB instance class of a DB instance.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.DBInstanceClass.html#USER_ConfigureProcessor">Configuring the Processor of the DB Instance Class</a> in the <i>Amazon RDS User Guide. </i> </p>
- * @public
- */
-export interface AvailableProcessorFeature {
-  /**
-   * <p>The name of the processor feature. Valid names are <code>coreCount</code> and <code>threadsPerCore</code>.</p>
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * <p>The default value for the processor feature of the DB instance class.</p>
-   * @public
-   */
-  DefaultValue?: string | undefined;
-
-  /**
-   * <p>The allowed values for the processor feature of the DB instance class.</p>
-   * @public
-   */
-  AllowedValues?: string | undefined;
-}
-
-/**
- * <p>Contains a list of available options for a DB instance.</p> <p>This data type is used as a response element in the <code>DescribeOrderableDBInstanceOptions</code> action.</p>
- * @public
- */
-export interface OrderableDBInstanceOption {
-  /**
-   * <p>The engine type of a DB instance.</p>
-   * @public
-   */
-  Engine?: string | undefined;
-
-  /**
-   * <p>The engine version of a DB instance.</p>
-   * @public
-   */
-  EngineVersion?: string | undefined;
-
-  /**
-   * <p>The DB instance class for a DB instance.</p>
-   * @public
-   */
-  DBInstanceClass?: string | undefined;
-
-  /**
-   * <p>The license model for a DB instance.</p>
-   * @public
-   */
-  LicenseModel?: string | undefined;
-
-  /**
-   * <p>The Availability Zone group for a DB instance.</p>
-   * @public
-   */
-  AvailabilityZoneGroup?: string | undefined;
-
-  /**
-   * <p>A list of Availability Zones for a DB instance.</p>
-   * @public
-   */
-  AvailabilityZones?: AvailabilityZone[] | undefined;
-
-  /**
-   * <p>Indicates whether a DB instance is Multi-AZ capable.</p>
-   * @public
-   */
-  MultiAZCapable?: boolean | undefined;
-
-  /**
-   * <p>Indicates whether a DB instance can have a read replica.</p>
-   * @public
-   */
-  ReadReplicaCapable?: boolean | undefined;
-
-  /**
-   * <p>Indicates whether a DB instance is in a VPC.</p>
-   * @public
-   */
-  Vpc?: boolean | undefined;
-
-  /**
-   * <p>Indicates whether a DB instance supports encrypted storage.</p>
-   * @public
-   */
-  SupportsStorageEncryption?: boolean | undefined;
-
-  /**
-   * <p>The storage type for a DB instance.</p>
-   * @public
-   */
-  StorageType?: string | undefined;
-
-  /**
-   * <p>Indicates whether a DB instance supports provisioned IOPS.</p>
-   * @public
-   */
-  SupportsIops?: boolean | undefined;
-
-  /**
-   * <p>Indicates whether a DB instance supports storage throughput.</p>
-   * @public
-   */
-  SupportsStorageThroughput?: boolean | undefined;
-
-  /**
-   * <p>Indicates whether a DB instance supports Enhanced Monitoring at intervals from 1 to 60 seconds.</p>
-   * @public
-   */
-  SupportsEnhancedMonitoring?: boolean | undefined;
-
-  /**
-   * <p>Indicates whether a DB instance supports IAM database authentication.</p>
-   * @public
-   */
-  SupportsIAMDatabaseAuthentication?: boolean | undefined;
-
-  /**
-   * <p>Indicates whether a DB instance supports Performance Insights.</p>
-   * @public
-   */
-  SupportsPerformanceInsights?: boolean | undefined;
-
-  /**
-   * <p>Minimum storage size for a DB instance.</p>
-   * @public
-   */
-  MinStorageSize?: number | undefined;
-
-  /**
-   * <p>Maximum storage size for a DB instance.</p>
-   * @public
-   */
-  MaxStorageSize?: number | undefined;
-
-  /**
-   * <p>Minimum total provisioned IOPS for a DB instance.</p>
-   * @public
-   */
-  MinIopsPerDbInstance?: number | undefined;
-
-  /**
-   * <p>Maximum total provisioned IOPS for a DB instance.</p>
-   * @public
-   */
-  MaxIopsPerDbInstance?: number | undefined;
-
-  /**
-   * <p>Minimum provisioned IOPS per GiB for a DB instance.</p>
-   * @public
-   */
-  MinIopsPerGib?: number | undefined;
-
-  /**
-   * <p>Maximum provisioned IOPS per GiB for a DB instance.</p>
-   * @public
-   */
-  MaxIopsPerGib?: number | undefined;
-
-  /**
-   * <p>Minimum storage throughput for a DB instance.</p>
-   * @public
-   */
-  MinStorageThroughputPerDbInstance?: number | undefined;
-
-  /**
-   * <p>Maximum storage throughput for a DB instance.</p>
-   * @public
-   */
-  MaxStorageThroughputPerDbInstance?: number | undefined;
-
-  /**
-   * <p>Minimum storage throughput to provisioned IOPS ratio for a DB instance.</p>
-   * @public
-   */
-  MinStorageThroughputPerIops?: number | undefined;
-
-  /**
-   * <p>Maximum storage throughput to provisioned IOPS ratio for a DB instance.</p>
-   * @public
-   */
-  MaxStorageThroughputPerIops?: number | undefined;
-
-  /**
-   * <p>A list of the available processor features for the DB instance class of a DB instance.</p>
-   * @public
-   */
-  AvailableProcessorFeatures?: AvailableProcessorFeature[] | undefined;
-
-  /**
-   * <p>A list of the supported DB engine modes.</p>
-   * @public
-   */
-  SupportedEngineModes?: string[] | undefined;
-
-  /**
-   * <p>Indicates whether Amazon RDS can automatically scale storage for DB instances that use the specified DB instance class.</p>
-   * @public
-   */
-  SupportsStorageAutoscaling?: boolean | undefined;
-
-  /**
-   * <p>Indicates whether a DB instance supports Kerberos Authentication.</p>
-   * @public
-   */
-  SupportsKerberosAuthentication?: boolean | undefined;
-
-  /**
-   * <p>Indicates whether a DB instance supports RDS on Outposts.</p> <p>For more information about RDS on Outposts, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-on-outposts.html">Amazon RDS on Amazon Web Services Outposts</a> in the <i>Amazon RDS User Guide.</i> </p>
-   * @public
-   */
-  OutpostCapable?: boolean | undefined;
-
-  /**
-   * <p>The list of supported modes for Database Activity Streams. Aurora PostgreSQL returns the value <code>[sync, async]</code>. Aurora MySQL and RDS for Oracle return <code>[async]</code> only. If Database Activity Streams isn't supported, the return value is an empty list.</p>
-   * @public
-   */
-  SupportedActivityStreamModes?: string[] | undefined;
-
-  /**
-   * <p>Indicates whether you can use Aurora global databases with a specific combination of other DB engine attributes.</p>
-   * @public
-   */
-  SupportsGlobalDatabases?: boolean | undefined;
-
-  /**
-   * <p>The network types supported by the DB instance (<code>IPV4</code> or <code>DUAL</code>).</p> <p>A DB instance can support only the IPv4 protocol or the IPv4 and the IPv6 protocols (<code>DUAL</code>).</p> <p>For more information, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_VPC.WorkingWithRDSInstanceinaVPC.html"> Working with a DB instance in a VPC</a> in the <i>Amazon RDS User Guide.</i> </p>
-   * @public
-   */
-  SupportedNetworkTypes?: string[] | undefined;
-
-  /**
-   * <p>Indicates whether DB instances can be configured as a Multi-AZ DB cluster.</p> <p>For more information on Multi-AZ DB clusters, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html"> Multi-AZ deployments with two readable standby DB instances</a> in the <i>Amazon RDS User Guide.</i> </p>
-   * @public
-   */
-  SupportsClusters?: boolean | undefined;
-
-  /**
-   * <p>Indicates whether a DB instance supports using a dedicated log volume (DLV).</p>
-   * @public
-   */
-  SupportsDedicatedLogVolume?: boolean | undefined;
-
-  /**
-   * <p>Indicates whether the DB instance class supports additional storage volumes.</p>
-   * @public
-   */
-  SupportsAdditionalStorageVolumes?: boolean | undefined;
-
-  /**
-   * <p>Indicates whether a DB instance supports HTTP endpoints.</p>
-   * @public
-   */
-  SupportsHttpEndpoint?: boolean | undefined;
-
-  /**
-   * <p>The available options for additional storage volumes for the DB instance class.</p>
-   * @public
-   */
-  AvailableAdditionalStorageVolumesOptions?: AvailableAdditionalStorageVolumesOption[] | undefined;
-}
-
-/**
- * <p>Contains the result of a successful invocation of the <code>DescribeOrderableDBInstanceOptions</code> action.</p>
- * @public
- */
-export interface OrderableDBInstanceOptionsMessage {
-  /**
-   * <p>An <code>OrderableDBInstanceOption</code> structure containing information about orderable options for the DB instance.</p>
-   * @public
-   */
-  OrderableDBInstanceOptions?: OrderableDBInstanceOption[] | undefined;
-
-  /**
-   * <p>An optional pagination token provided by a previous OrderableDBInstanceOptions request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by <code>MaxRecords</code>.</p>
-   * @public
-   */
-  Marker?: string | undefined;
-}
-
-/**
- * <p/>
- * @public
- */
-export interface DescribePendingMaintenanceActionsMessage {
-  /**
-   * <p>The ARN of a resource to return pending maintenance actions for.</p>
-   * @public
-   */
-  ResourceIdentifier?: string | undefined;
-
-  /**
-   * <p>A filter that specifies one or more resources to return pending maintenance actions for.</p> <p>Supported filters:</p> <ul> <li> <p> <code>db-cluster-id</code> - Accepts DB cluster identifiers and DB cluster Amazon Resource Names (ARNs). The results list only includes pending maintenance actions for the DB clusters identified by these ARNs.</p> </li> <li> <p> <code>db-instance-id</code> - Accepts DB instance identifiers and DB instance ARNs. The results list only includes pending maintenance actions for the DB instances identified by these ARNs.</p> </li> </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>An optional pagination token provided by a previous <code>DescribePendingMaintenanceActions</code> request. If this parameter is specified, the response includes only records beyond the marker, up to a number of records specified by <code>MaxRecords</code>.</p>
-   * @public
-   */
-  Marker?: string | undefined;
-
-  /**
-   * <p>The maximum number of records to include in the response. If more records exist than the specified <code>MaxRecords</code> value, a pagination token called a marker is included in the response so that you can retrieve the remaining results.</p> <p>Default: 100</p> <p>Constraints: Minimum 20, maximum 100.</p>
-   * @public
-   */
-  MaxRecords?: number | undefined;
 }

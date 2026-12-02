@@ -103,12 +103,21 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     </Value>
                 </Tag>
             </Tags>
+            <ErrorMessage>
+                __ErrorMessage__
+            </ErrorMessage>
+            <IntegrationCreateTime>
+                2000-01-01T04:59:59.999Z
+            </IntegrationCreateTime>
             <DataFilter>
                 __DataFilter__
             </DataFilter>
             <Description>
                 __Description__
             </Description>
+            <DataRules>
+                __DataRules__
+            </DataRules>
             <CreateTime>
                 2000-01-01T04:59:59.999Z
             </CreateTime>
@@ -138,6 +147,20 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     </ErrorMessage>
                 </IntegrationError>
             </Errors>
+            <Statistics>
+                <ReplicationLagMilliseconds>
+                    0
+                </ReplicationLagMilliseconds>
+                <TablesReplicating>
+                    0
+                </TablesReplicating>
+                <TablesErrored>
+                    0
+                </TablesErrored>
+                <TablesDropped>
+                    0
+                </TablesDropped>
+            </Statistics>
         </Integration>
         <Integration>
             <SourceArn>
@@ -210,12 +233,21 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     </Value>
                 </Tag>
             </Tags>
+            <ErrorMessage>
+                __ErrorMessage__
+            </ErrorMessage>
+            <IntegrationCreateTime>
+                2000-01-01T04:59:59.999Z
+            </IntegrationCreateTime>
             <DataFilter>
                 __DataFilter__
             </DataFilter>
             <Description>
                 __Description__
             </Description>
+            <DataRules>
+                __DataRules__
+            </DataRules>
             <CreateTime>
                 2000-01-01T04:59:59.999Z
             </CreateTime>
@@ -245,6 +277,20 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     </ErrorMessage>
                 </IntegrationError>
             </Errors>
+            <Statistics>
+                <ReplicationLagMilliseconds>
+                    0
+                </ReplicationLagMilliseconds>
+                <TablesReplicating>
+                    0
+                </TablesReplicating>
+                <TablesErrored>
+                    0
+                </TablesErrored>
+                <TablesDropped>
+                    0
+                </TablesDropped>
+            </Statistics>
         </Integration>
         <Integration>
             <SourceArn>
@@ -317,12 +363,21 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     </Value>
                 </Tag>
             </Tags>
+            <ErrorMessage>
+                __ErrorMessage__
+            </ErrorMessage>
+            <IntegrationCreateTime>
+                2000-01-01T04:59:59.999Z
+            </IntegrationCreateTime>
             <DataFilter>
                 __DataFilter__
             </DataFilter>
             <Description>
                 __Description__
             </Description>
+            <DataRules>
+                __DataRules__
+            </DataRules>
             <CreateTime>
                 2000-01-01T04:59:59.999Z
             </CreateTime>
@@ -352,6 +407,20 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     </ErrorMessage>
                 </IntegrationError>
             </Errors>
+            <Statistics>
+                <ReplicationLagMilliseconds>
+                    0
+                </ReplicationLagMilliseconds>
+                <TablesReplicating>
+                    0
+                </TablesReplicating>
+                <TablesErrored>
+                    0
+                </TablesErrored>
+                <TablesDropped>
+                    0
+                </TablesDropped>
+            </Statistics>
         </Integration>
     </Integrations>
 </DescribeIntegrationsResponse>

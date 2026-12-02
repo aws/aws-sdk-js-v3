@@ -239,6 +239,10 @@ export interface DeleteDBClusterCommandOutput extends DeleteDBClusterResult, __M
  * //     EngineLifecycleSupport: "STRING_VALUE",
  * //     VPCNetworkingEnabled: true || false,
  * //     InternetAccessGatewayEnabled: true || false,
+ * //     DBClusterGroupIdentifier: "STRING_VALUE",
+ * //     DBClusterGroupUpgradeWave: Number("int"),
+ * //     CustomDataGroupPresent: true || false,
+ * //     DataGroupDomainIdentifier: "STRING_VALUE",
  * //   },
  * // };
  *

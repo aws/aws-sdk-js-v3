@@ -93,6 +93,45 @@ export type StorageEncryptionType = (typeof StorageEncryptionType)[keyof typeof 
  * @public
  * @enum
  */
+export const BranchStatus = {
+  AVAILABLE: "available",
+  CREATING: "creating",
+  DELETING: "deleting",
+  FAILED: "failed",
+  INCOMPATIBLE_NETWORK: "incompatible-network",
+  INSUFFICIENT_CAPACITY: "insufficient-capacity",
+} as const;
+/**
+ * @public
+ */
+export type BranchStatus = (typeof BranchStatus)[keyof typeof BranchStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const DataGroupStatus = {
+  ACTIVE: "active",
+  CANCELLING_MOVE: "cancelling-move",
+  CREATE_FAILED: "create-failed",
+  CREATING: "creating",
+  DELETING: "deleting",
+  INACCESSIBLE_ENCRYPTION_CREDENTIALS: "inaccessible-encryption-credentials",
+  MODIFYING: "modifying",
+  MOVE_IN_PROGRESS: "move-in-progress",
+  PREPARING_FOR_MOVE: "preparing-for-move",
+  READY_TO_MOVE: "ready-to-move",
+  RESTORING: "restoring",
+} as const;
+/**
+ * @public
+ */
+export type DataGroupStatus = (typeof DataGroupStatus)[keyof typeof DataGroupStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const ClusterScalabilityType = {
   LIMITLESS: "limitless",
   STANDARD: "standard",
@@ -211,6 +250,96 @@ export type UpgradeRolloutOrder = (typeof UpgradeRolloutOrder)[keyof typeof Upgr
  * @public
  * @enum
  */
+export const EndpointNetworkType = {
+  DUAL: "DUAL",
+  IPV4: "IPV4",
+  IPV6: "IPV6",
+} as const;
+/**
+ * @public
+ */
+export type EndpointNetworkType = (typeof EndpointNetworkType)[keyof typeof EndpointNetworkType];
+
+/**
+ * @public
+ * @enum
+ */
+export const RoutingEndpointStatus = {
+  AVAILABLE: "available",
+  CREATING: "creating",
+  DELETING: "deleting",
+  INCOMPATIBLE_NETWORK: "incompatible-network",
+  INSUFFICIENT_RESOURCE_LIMITS: "insufficient-resource-limits",
+  MODIFYING: "modifying",
+} as const;
+/**
+ * @public
+ */
+export type RoutingEndpointStatus = (typeof RoutingEndpointStatus)[keyof typeof RoutingEndpointStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const DBClusterGroupStatus = {
+  AVAILABLE: "available",
+  CREATING: "creating",
+  DELETING: "deleting",
+  INCOMPATIBLE_RESTORE: "incompatible-restore",
+  MODIFYING: "modifying",
+} as const;
+/**
+ * @public
+ */
+export type DBClusterGroupStatus = (typeof DBClusterGroupStatus)[keyof typeof DBClusterGroupStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const DBClusterGroupEngine = {
+  AURORA_MYSQL: "aurora-mysql",
+  AURORA_POSTGRESQL: "aurora-postgresql",
+} as const;
+/**
+ * @public
+ */
+export type DBClusterGroupEngine = (typeof DBClusterGroupEngine)[keyof typeof DBClusterGroupEngine];
+
+/**
+ * @public
+ * @enum
+ */
+export const DBClusterGroupSnapshotType = {
+  AUTOMATED: "automated",
+  AWS_BACKUP: "awsbackup",
+  MANUAL: "manual",
+} as const;
+/**
+ * @public
+ */
+export type DBClusterGroupSnapshotType = (typeof DBClusterGroupSnapshotType)[keyof typeof DBClusterGroupSnapshotType];
+
+/**
+ * @public
+ * @enum
+ */
+export const DBClusterGroupSnapshotStatus = {
+  AVAILABLE: "available",
+  CREATING: "creating",
+  DELETING: "deleting",
+  FAILED: "failed",
+} as const;
+/**
+ * @public
+ */
+export type DBClusterGroupSnapshotStatus =
+  (typeof DBClusterGroupSnapshotStatus)[keyof typeof DBClusterGroupSnapshotStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const AutomationMode = {
   ALL_PAUSED: "all-paused",
   FULL: "full",
@@ -274,20 +403,6 @@ export const DefaultAuthScheme = {
  * @public
  */
 export type DefaultAuthScheme = (typeof DefaultAuthScheme)[keyof typeof DefaultAuthScheme];
-
-/**
- * @public
- * @enum
- */
-export const EndpointNetworkType = {
-  DUAL: "DUAL",
-  IPV4: "IPV4",
-  IPV6: "IPV6",
-} as const;
-/**
- * @public
- */
-export type EndpointNetworkType = (typeof EndpointNetworkType)[keyof typeof EndpointNetworkType];
 
 /**
  * @public
@@ -417,6 +532,22 @@ export type IntegrationStatus = (typeof IntegrationStatus)[keyof typeof Integrat
  * @public
  * @enum
  */
+export const DBClusterGroupAutomatedBackupStatus = {
+  ACTIVE: "active",
+  CREATING: "creating",
+  DELETING: "deleting",
+  RETAINED: "retained",
+} as const;
+/**
+ * @public
+ */
+export type DBClusterGroupAutomatedBackupStatus =
+  (typeof DBClusterGroupAutomatedBackupStatus)[keyof typeof DBClusterGroupAutomatedBackupStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const ApplyMethod = {
   immediate: "immediate",
   pending_reboot: "pending-reboot",
@@ -506,7 +637,10 @@ export type TargetType = (typeof TargetType)[keyof typeof TargetType];
 export const SourceType = {
   blue_green_deployment: "blue-green-deployment",
   custom_engine_version: "custom-engine-version",
+  data_group: "data-group",
   db_cluster: "db-cluster",
+  db_cluster_group: "db-cluster-group",
+  db_cluster_group_snapshot: "db-cluster-group-snapshot",
   db_cluster_snapshot: "db-cluster-snapshot",
   db_instance: "db-instance",
   db_parameter_group: "db-parameter-group",
@@ -514,6 +648,7 @@ export const SourceType = {
   db_security_group: "db-security-group",
   db_shard_group: "db-shard-group",
   db_snapshot: "db-snapshot",
+  integration_s3tables: "integration-s3tables",
   zero_etl: "zero-etl",
 } as const;
 /**
@@ -560,3 +695,17 @@ export const EndDateType = {
  * @public
  */
 export type EndDateType = (typeof EndDateType)[keyof typeof EndDateType];
+
+/**
+ * @public
+ * @enum
+ */
+export const MoveDataGroupOperation = {
+  CANCEL_MOVE: "cancel-move",
+  EXECUTE_MOVE: "execute-move",
+  PREPARE_MOVE: "prepare-move",
+} as const;
+/**
+ * @public
+ */
+export type MoveDataGroupOperation = (typeof MoveDataGroupOperation)[keyof typeof MoveDataGroupOperation];

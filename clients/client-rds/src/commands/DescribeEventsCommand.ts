@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { DescribeEventsMessage, EventsMessage } from "../models/models_0";
+import type { DescribeEventsMessage, EventsMessage } from "../models/models_1";
 import { DescribeEvents$ } from "../schemas/schemas_0";
 
 /**
@@ -34,7 +34,7 @@ export interface DescribeEventsCommandOutput extends EventsMessage, __MetadataBe
  * const client = new RDSClient(config);
  * const input = { // DescribeEventsMessage
  *   SourceIdentifier: "STRING_VALUE",
- *   SourceType: "db-instance" || "db-parameter-group" || "db-security-group" || "db-snapshot" || "db-cluster" || "db-cluster-snapshot" || "custom-engine-version" || "db-proxy" || "blue-green-deployment" || "db-shard-group" || "zero-etl",
+ *   SourceType: "db-instance" || "db-parameter-group" || "db-security-group" || "db-snapshot" || "db-cluster" || "db-cluster-snapshot" || "custom-engine-version" || "db-proxy" || "blue-green-deployment" || "db-shard-group" || "zero-etl" || "db-cluster-group" || "integration-s3tables" || "db-cluster-group-snapshot" || "data-group",
  *   StartTime: new Date("TIMESTAMP"),
  *   EndTime: new Date("TIMESTAMP"),
  *   Duration: Number("int"),
@@ -59,7 +59,7 @@ export interface DescribeEventsCommandOutput extends EventsMessage, __MetadataBe
  * //   Events: [ // EventList
  * //     { // Event
  * //       SourceIdentifier: "STRING_VALUE",
- * //       SourceType: "db-instance" || "db-parameter-group" || "db-security-group" || "db-snapshot" || "db-cluster" || "db-cluster-snapshot" || "custom-engine-version" || "db-proxy" || "blue-green-deployment" || "db-shard-group" || "zero-etl",
+ * //       SourceType: "db-instance" || "db-parameter-group" || "db-security-group" || "db-snapshot" || "db-cluster" || "db-cluster-snapshot" || "custom-engine-version" || "db-proxy" || "blue-green-deployment" || "db-shard-group" || "zero-etl" || "db-cluster-group" || "integration-s3tables" || "db-cluster-group-snapshot" || "data-group",
  * //       Message: "STRING_VALUE",
  * //       EventCategories: [ // EventCategoriesList
  * //         "STRING_VALUE",

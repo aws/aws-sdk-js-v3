@@ -115,6 +115,15 @@ export interface RestoreDBClusterFromSnapshotCommandOutput extends RestoreDBClus
  *       FeatureName: "STRING_VALUE",
  *     },
  *   ],
+ *   DataGroupRestoreConfigurations: [ // DataGroupRestoreConfigurationList
+ *     { // DataGroupRestoreConfiguration
+ *       DataGroupIdentifier: "STRING_VALUE", // required
+ *       AdditionalEncryptionContext: { // EncryptionContextMap
+ *         "<keys>": "STRING_VALUE",
+ *       },
+ *       KmsKeyId: "STRING_VALUE",
+ *     },
+ *   ],
  * };
  * const command = new RestoreDBClusterFromSnapshotCommand(input);
  * const response = await client.send(command);
@@ -316,6 +325,10 @@ export interface RestoreDBClusterFromSnapshotCommandOutput extends RestoreDBClus
  * //     EngineLifecycleSupport: "STRING_VALUE",
  * //     VPCNetworkingEnabled: true || false,
  * //     InternetAccessGatewayEnabled: true || false,
+ * //     DBClusterGroupIdentifier: "STRING_VALUE",
+ * //     DBClusterGroupUpgradeWave: Number("int"),
+ * //     CustomDataGroupPresent: true || false,
+ * //     DataGroupDomainIdentifier: "STRING_VALUE",
  * //   },
  * // };
  *

@@ -4,6 +4,9 @@ import {
   ActivityStreamMode,
   ActivityStreamPolicyStatus,
   ActivityStreamStatus,
+  AddDBClusterToDBClusterGroup$,
+  AddDBClusterToDBClusterGroupCommand,
+  AddDBClusterToDBClusterGroupMessage$,
   AdditionalStorageVolume$,
   AdditionalStorageVolumeOutput$,
   AddRoleToDBCluster$,
@@ -52,6 +55,15 @@ import {
   BlueGreenDeploymentNotFoundFault,
   BlueGreenDeploymentNotFoundFault$,
   BlueGreenDeploymentTask$,
+  Branch$,
+  BranchAlreadyExistsFault,
+  BranchAlreadyExistsFault$,
+  BranchNotFoundFault,
+  BranchNotFoundFault$,
+  BranchQuotaExceededFault,
+  BranchQuotaExceededFault$,
+  BranchScalingConfiguration$,
+  BranchStatus,
   CancelDBCapacityReservation$,
   CancelDBCapacityReservationCommand,
   CancelDBCapacityReservationRequest$,
@@ -96,11 +108,19 @@ import {
   CreateBlueGreenDeploymentCommand,
   CreateBlueGreenDeploymentRequest$,
   CreateBlueGreenDeploymentResponse$,
+  CreateBranch$,
+  CreateBranchCommand,
+  CreateBranchMessage$,
+  CreateBranchResult$,
   CreateCustomDBEngineVersion$,
   CreateCustomDBEngineVersionCommand,
   CreateCustomDBEngineVersionFault,
   CreateCustomDBEngineVersionFault$,
   CreateCustomDBEngineVersionMessage$,
+  CreateDataGroup$,
+  CreateDataGroupCommand,
+  CreateDataGroupMessage$,
+  CreateDataGroupResult$,
   CreateDBCapacityReservation$,
   CreateDBCapacityReservationCommand,
   CreateDBCapacityReservationRequest$,
@@ -110,6 +130,14 @@ import {
   CreateDBClusterEndpoint$,
   CreateDBClusterEndpointCommand,
   CreateDBClusterEndpointMessage$,
+  CreateDBClusterGroup$,
+  CreateDBClusterGroupCommand,
+  CreateDBClusterGroupMessage$,
+  CreateDBClusterGroupResult$,
+  CreateDBClusterGroupSnapshot$,
+  CreateDBClusterGroupSnapshotCommand,
+  CreateDBClusterGroupSnapshotMessage$,
+  CreateDBClusterGroupSnapshotResult$,
   CreateDBClusterMessage$,
   CreateDBClusterParameterGroup$,
   CreateDBClusterParameterGroupCommand,
@@ -185,6 +213,24 @@ import {
   CustomDBEngineVersionQuotaExceededFault$,
   CustomEngineVersionStatus,
   DatabaseInsightsMode,
+  DataGroup$,
+  DataGroupEndpointAlreadyExistsFault,
+  DataGroupEndpointAlreadyExistsFault$,
+  DataGroupEndpointNameRequiredFault,
+  DataGroupEndpointNameRequiredFault$,
+  DataGroupEndpointQuotaExceededFault,
+  DataGroupEndpointQuotaExceededFault$,
+  DataGroupNameInUseFault,
+  DataGroupNameInUseFault$,
+  DataGroupNotFoundFault,
+  DataGroupNotFoundFault$,
+  DataGroupQuotaExceededFault,
+  DataGroupQuotaExceededFault$,
+  DataGroupRestoreConfiguration$,
+  DataGroupRestoreWindow$,
+  DataGroupRestoreWindowNotFoundFault,
+  DataGroupRestoreWindowNotFoundFault$,
+  DataGroupStatus,
   DBCapacityReservation$,
   DBCapacityReservationAlreadyExistsFault,
   DBCapacityReservationAlreadyExistsFault$,
@@ -217,6 +263,34 @@ import {
   DBClusterEndpointNotFoundFault$,
   DBClusterEndpointQuotaExceededFault,
   DBClusterEndpointQuotaExceededFault$,
+  DBClusterGroup$,
+  DBClusterGroupAlreadyExistsFault,
+  DBClusterGroupAlreadyExistsFault$,
+  DBClusterGroupAutomatedBackup$,
+  DBClusterGroupAutomatedBackupMember$,
+  DBClusterGroupAutomatedBackupNotFoundFault,
+  DBClusterGroupAutomatedBackupNotFoundFault$,
+  DBClusterGroupAutomatedBackupStatus,
+  DBClusterGroupEngine,
+  DBClusterGroupMember$,
+  DBClusterGroupMemberQuotaExceededFault,
+  DBClusterGroupMemberQuotaExceededFault$,
+  DBClusterGroupMemberSnapshot$,
+  DBClusterGroupNotFoundFault,
+  DBClusterGroupNotFoundFault$,
+  DBClusterGroupPendingModifiedValues$,
+  DBClusterGroupQuotaExceededFault,
+  DBClusterGroupQuotaExceededFault$,
+  DBClusterGroupSnapshot$,
+  DBClusterGroupSnapshotAlreadyExistsFault,
+  DBClusterGroupSnapshotAlreadyExistsFault$,
+  DBClusterGroupSnapshotNotFoundFault,
+  DBClusterGroupSnapshotNotFoundFault$,
+  DBClusterGroupSnapshotQuotaExceededFault,
+  DBClusterGroupSnapshotQuotaExceededFault$,
+  DBClusterGroupSnapshotStatus,
+  DBClusterGroupSnapshotType,
+  DBClusterGroupStatus,
   DBClusterMember$,
   DBClusterMessage$,
   DBClusterNotFoundFault,
@@ -242,6 +316,9 @@ import {
   DBClusterSnapshotAlreadyExistsFault$,
   DBClusterSnapshotAttribute$,
   DBClusterSnapshotAttributesResult$,
+  DBClusterSnapshotDataGroup$,
+  DBClusterSnapshotDataGroupNotFoundFault,
+  DBClusterSnapshotDataGroupNotFoundFault$,
   DBClusterSnapshotMessage$,
   DBClusterSnapshotNotFoundFault,
   DBClusterSnapshotNotFoundFault$,
@@ -362,9 +439,17 @@ import {
   DeleteBlueGreenDeploymentCommand,
   DeleteBlueGreenDeploymentRequest$,
   DeleteBlueGreenDeploymentResponse$,
+  DeleteBranch$,
+  DeleteBranchCommand,
+  DeleteBranchMessage$,
+  DeleteBranchResult$,
   DeleteCustomDBEngineVersion$,
   DeleteCustomDBEngineVersionCommand,
   DeleteCustomDBEngineVersionMessage$,
+  DeleteDataGroup$,
+  DeleteDataGroupCommand,
+  DeleteDataGroupMessage$,
+  DeleteDataGroupResult$,
   DeleteDBCluster$,
   DeleteDBClusterAutomatedBackup$,
   DeleteDBClusterAutomatedBackupCommand,
@@ -374,6 +459,18 @@ import {
   DeleteDBClusterEndpoint$,
   DeleteDBClusterEndpointCommand,
   DeleteDBClusterEndpointMessage$,
+  DeleteDBClusterGroup$,
+  DeleteDBClusterGroupAutomatedBackup$,
+  DeleteDBClusterGroupAutomatedBackupCommand,
+  DeleteDBClusterGroupAutomatedBackupMessage$,
+  DeleteDBClusterGroupAutomatedBackupResult$,
+  DeleteDBClusterGroupCommand,
+  DeleteDBClusterGroupMessage$,
+  DeleteDBClusterGroupResult$,
+  DeleteDBClusterGroupSnapshot$,
+  DeleteDBClusterGroupSnapshotCommand,
+  DeleteDBClusterGroupSnapshotMessage$,
+  DeleteDBClusterGroupSnapshotResult$,
   DeleteDBClusterMessage$,
   DeleteDBClusterParameterGroup$,
   DeleteDBClusterParameterGroupCommand,
@@ -444,9 +541,21 @@ import {
   DescribeBlueGreenDeploymentsCommand,
   DescribeBlueGreenDeploymentsRequest$,
   DescribeBlueGreenDeploymentsResponse$,
+  DescribeBranches$,
+  DescribeBranchesCommand,
+  DescribeBranchesMessage$,
+  DescribeBranchesResponse$,
   DescribeCertificates$,
   DescribeCertificatesCommand,
   DescribeCertificatesMessage$,
+  DescribeDataGroupRestoreWindows$,
+  DescribeDataGroupRestoreWindowsCommand,
+  DescribeDataGroupRestoreWindowsMessage$,
+  DescribeDataGroupRestoreWindowsResponse$,
+  DescribeDataGroups$,
+  DescribeDataGroupsCommand,
+  DescribeDataGroupsMessage$,
+  DescribeDataGroupsResponse$,
   DescribeDBCapacityReservations$,
   DescribeDBCapacityReservationsCommand,
   DescribeDBCapacityReservationsRequest$,
@@ -460,6 +569,22 @@ import {
   DescribeDBClusterEndpoints$,
   DescribeDBClusterEndpointsCommand,
   DescribeDBClusterEndpointsMessage$,
+  DescribeDBClusterGroupAutomatedBackupMembers$,
+  DescribeDBClusterGroupAutomatedBackupMembersCommand,
+  DescribeDBClusterGroupAutomatedBackupMembersMessage$,
+  DescribeDBClusterGroupAutomatedBackupMembersResponse$,
+  DescribeDBClusterGroupAutomatedBackups$,
+  DescribeDBClusterGroupAutomatedBackupsCommand,
+  DescribeDBClusterGroupAutomatedBackupsMessage$,
+  DescribeDBClusterGroupAutomatedBackupsResponse$,
+  DescribeDBClusterGroups$,
+  DescribeDBClusterGroupsCommand,
+  DescribeDBClusterGroupsMessage$,
+  DescribeDBClusterGroupSnapshots$,
+  DescribeDBClusterGroupSnapshotsCommand,
+  DescribeDBClusterGroupSnapshotsMessage$,
+  DescribeDBClusterGroupSnapshotsResponse$,
+  DescribeDBClusterGroupsResponse$,
   DescribeDBClusterParameterGroups$,
   DescribeDBClusterParameterGroupsCommand,
   DescribeDBClusterParameterGroupsMessage$,
@@ -473,6 +598,10 @@ import {
   DescribeDBClusterSnapshotAttributesCommand,
   DescribeDBClusterSnapshotAttributesMessage$,
   DescribeDBClusterSnapshotAttributesResult$,
+  DescribeDBClusterSnapshotDataGroups$,
+  DescribeDBClusterSnapshotDataGroupsCommand,
+  DescribeDBClusterSnapshotDataGroupsMessage$,
+  DescribeDBClusterSnapshotDataGroupsResponse$,
   DescribeDBClusterSnapshots$,
   DescribeDBClusterSnapshotsCommand,
   DescribeDBClusterSnapshotsMessage$,
@@ -667,6 +796,8 @@ import {
   InstanceQuotaExceededFault$,
   InsufficientAvailableIPsInSubnetFault,
   InsufficientAvailableIPsInSubnetFault$,
+  InsufficientCapacityFault,
+  InsufficientCapacityFault$,
   InsufficientDBClusterCapacityFault,
   InsufficientDBClusterCapacityFault$,
   InsufficientDBInstanceCapacityFault,
@@ -683,11 +814,18 @@ import {
   IntegrationNotFoundFault$,
   IntegrationQuotaExceededFault,
   IntegrationQuotaExceededFault$,
+  IntegrationStatistics$,
   IntegrationStatus,
   InvalidBlueGreenDeploymentStateFault,
   InvalidBlueGreenDeploymentStateFault$,
+  InvalidBranchSourceFault,
+  InvalidBranchSourceFault$,
+  InvalidBranchStateFault,
+  InvalidBranchStateFault$,
   InvalidCustomDBEngineVersionStateFault,
   InvalidCustomDBEngineVersionStateFault$,
+  InvalidDataGroupStateFault,
+  InvalidDataGroupStateFault$,
   InvalidDBCapacityReservationStateFault,
   InvalidDBCapacityReservationStateFault$,
   InvalidDBClusterAutomatedBackupStateFault,
@@ -696,6 +834,12 @@ import {
   InvalidDBClusterCapacityFault$,
   InvalidDBClusterEndpointStateFault,
   InvalidDBClusterEndpointStateFault$,
+  InvalidDBClusterGroupAutomatedBackupStateFault,
+  InvalidDBClusterGroupAutomatedBackupStateFault$,
+  InvalidDBClusterGroupSnapshotStateFault,
+  InvalidDBClusterGroupSnapshotStateFault$,
+  InvalidDBClusterGroupStateFault,
+  InvalidDBClusterGroupStateFault$,
   InvalidDBClusterSnapshotStateFault,
   InvalidDBClusterSnapshotStateFault$,
   InvalidDBClusterStateFault,
@@ -761,6 +905,9 @@ import {
   MasterUserSecret$,
   MaxDBShardGroupLimitReached,
   MaxDBShardGroupLimitReached$,
+  MemberClusterOverride$,
+  MemberClusterProvisioningConfiguration$,
+  MembershipInterval$,
   Metric$,
   MetricQuery$,
   MetricReference$,
@@ -780,6 +927,10 @@ import {
   ModifyCustomDBEngineVersion$,
   ModifyCustomDBEngineVersionCommand,
   ModifyCustomDBEngineVersionMessage$,
+  ModifyDataGroup$,
+  ModifyDataGroupCommand,
+  ModifyDataGroupMessage$,
+  ModifyDataGroupResult$,
   ModifyDBCapacityReservation$,
   ModifyDBCapacityReservationCommand,
   ModifyDBCapacityReservationRequest$,
@@ -789,6 +940,10 @@ import {
   ModifyDBClusterEndpoint$,
   ModifyDBClusterEndpointCommand,
   ModifyDBClusterEndpointMessage$,
+  ModifyDBClusterGroup$,
+  ModifyDBClusterGroupCommand,
+  ModifyDBClusterGroupMessage$,
+  ModifyDBClusterGroupResult$,
   ModifyDBClusterMessage$,
   ModifyDBClusterParameterGroup$,
   ModifyDBClusterParameterGroupCommand,
@@ -854,6 +1009,11 @@ import {
   ModifyTenantDatabaseCommand,
   ModifyTenantDatabaseMessage$,
   ModifyTenantDatabaseResult$,
+  MoveDataGroup$,
+  MoveDataGroupCommand,
+  MoveDataGroupMessage$,
+  MoveDataGroupOperation,
+  MoveDataGroupResult$,
   NetworkTypeNotSupported,
   NetworkTypeNotSupported$,
   Option$,
@@ -876,14 +1036,22 @@ import {
   OrderableDBInstanceOptionsMessage$,
   Outpost$,
   paginateDescribeBlueGreenDeployments,
+  paginateDescribeBranches,
   paginateDescribeCertificates,
+  paginateDescribeDataGroupRestoreWindows,
+  paginateDescribeDataGroups,
   paginateDescribeDBCapacityReservations,
   paginateDescribeDBClusterAutomatedBackups,
   paginateDescribeDBClusterBacktracks,
   paginateDescribeDBClusterEndpoints,
+  paginateDescribeDBClusterGroupAutomatedBackupMembers,
+  paginateDescribeDBClusterGroupAutomatedBackups,
+  paginateDescribeDBClusterGroups,
+  paginateDescribeDBClusterGroupSnapshots,
   paginateDescribeDBClusterParameterGroups,
   paginateDescribeDBClusterParameters,
   paginateDescribeDBClusters,
+  paginateDescribeDBClusterSnapshotDataGroups,
   paginateDescribeDBClusterSnapshots,
   paginateDescribeDBEngineVersions,
   paginateDescribeDBInstanceAutomatedBackups,
@@ -969,6 +1137,9 @@ import {
   RegisterDBProxyTargetsCommand,
   RegisterDBProxyTargetsRequest$,
   RegisterDBProxyTargetsResponse$,
+  RemoveDBClusterFromDBClusterGroup$,
+  RemoveDBClusterFromDBClusterGroupCommand,
+  RemoveDBClusterFromDBClusterGroupMessage$,
   RemoveFromGlobalCluster$,
   RemoveFromGlobalClusterCommand,
   RemoveFromGlobalClusterMessage$,
@@ -1016,6 +1187,14 @@ import {
   RestoreDBClusterFromSnapshotCommand,
   RestoreDBClusterFromSnapshotMessage$,
   RestoreDBClusterFromSnapshotResult$,
+  RestoreDBClusterGroupFromSnapshot$,
+  RestoreDBClusterGroupFromSnapshotCommand,
+  RestoreDBClusterGroupFromSnapshotMessage$,
+  RestoreDBClusterGroupFromSnapshotResult$,
+  RestoreDBClusterGroupToPointInTime$,
+  RestoreDBClusterGroupToPointInTimeCommand,
+  RestoreDBClusterGroupToPointInTimeMessage$,
+  RestoreDBClusterGroupToPointInTimeResult$,
   RestoreDBClusterToPointInTime$,
   RestoreDBClusterToPointInTimeCommand,
   RestoreDBClusterToPointInTimeMessage$,
@@ -1033,10 +1212,16 @@ import {
   RestoreDBInstanceToPointInTimeMessage$,
   RestoreDBInstanceToPointInTimeResult$,
   RestoreWindow$,
+  ResyncIntegration$,
+  ResyncIntegrationCommand,
+  ResyncIntegrationMessage$,
   RevokeDBSecurityGroupIngress$,
   RevokeDBSecurityGroupIngressCommand,
   RevokeDBSecurityGroupIngressMessage$,
   RevokeDBSecurityGroupIngressResult$,
+  RoutingEndpointConfiguration$,
+  RoutingEndpointConfigurationInfo$,
+  RoutingEndpointStatus,
   ScalarReferenceDetails$,
   ScalingConfiguration$,
   ScalingConfigurationInfo$,
@@ -1189,6 +1374,8 @@ import assert from "node:assert";
 assert(typeof RDSClient === "function");
 assert(typeof RDS === "function");
 // commands
+assert(typeof AddDBClusterToDBClusterGroupCommand === "function");
+assert(typeof AddDBClusterToDBClusterGroup$ === "object");
 assert(typeof AddRoleToDBClusterCommand === "function");
 assert(typeof AddRoleToDBCluster$ === "object");
 assert(typeof AddRoleToDBInstanceCommand === "function");
@@ -1219,14 +1406,22 @@ assert(typeof CopyOptionGroupCommand === "function");
 assert(typeof CopyOptionGroup$ === "object");
 assert(typeof CreateBlueGreenDeploymentCommand === "function");
 assert(typeof CreateBlueGreenDeployment$ === "object");
+assert(typeof CreateBranchCommand === "function");
+assert(typeof CreateBranch$ === "object");
 assert(typeof CreateCustomDBEngineVersionCommand === "function");
 assert(typeof CreateCustomDBEngineVersion$ === "object");
+assert(typeof CreateDataGroupCommand === "function");
+assert(typeof CreateDataGroup$ === "object");
 assert(typeof CreateDBCapacityReservationCommand === "function");
 assert(typeof CreateDBCapacityReservation$ === "object");
 assert(typeof CreateDBClusterCommand === "function");
 assert(typeof CreateDBCluster$ === "object");
 assert(typeof CreateDBClusterEndpointCommand === "function");
 assert(typeof CreateDBClusterEndpoint$ === "object");
+assert(typeof CreateDBClusterGroupCommand === "function");
+assert(typeof CreateDBClusterGroup$ === "object");
+assert(typeof CreateDBClusterGroupSnapshotCommand === "function");
+assert(typeof CreateDBClusterGroupSnapshot$ === "object");
 assert(typeof CreateDBClusterParameterGroupCommand === "function");
 assert(typeof CreateDBClusterParameterGroup$ === "object");
 assert(typeof CreateDBClusterSnapshotCommand === "function");
@@ -1261,14 +1456,24 @@ assert(typeof CreateTenantDatabaseCommand === "function");
 assert(typeof CreateTenantDatabase$ === "object");
 assert(typeof DeleteBlueGreenDeploymentCommand === "function");
 assert(typeof DeleteBlueGreenDeployment$ === "object");
+assert(typeof DeleteBranchCommand === "function");
+assert(typeof DeleteBranch$ === "object");
 assert(typeof DeleteCustomDBEngineVersionCommand === "function");
 assert(typeof DeleteCustomDBEngineVersion$ === "object");
+assert(typeof DeleteDataGroupCommand === "function");
+assert(typeof DeleteDataGroup$ === "object");
 assert(typeof DeleteDBClusterCommand === "function");
 assert(typeof DeleteDBCluster$ === "object");
 assert(typeof DeleteDBClusterAutomatedBackupCommand === "function");
 assert(typeof DeleteDBClusterAutomatedBackup$ === "object");
 assert(typeof DeleteDBClusterEndpointCommand === "function");
 assert(typeof DeleteDBClusterEndpoint$ === "object");
+assert(typeof DeleteDBClusterGroupCommand === "function");
+assert(typeof DeleteDBClusterGroup$ === "object");
+assert(typeof DeleteDBClusterGroupAutomatedBackupCommand === "function");
+assert(typeof DeleteDBClusterGroupAutomatedBackup$ === "object");
+assert(typeof DeleteDBClusterGroupSnapshotCommand === "function");
+assert(typeof DeleteDBClusterGroupSnapshot$ === "object");
 assert(typeof DeleteDBClusterParameterGroupCommand === "function");
 assert(typeof DeleteDBClusterParameterGroup$ === "object");
 assert(typeof DeleteDBClusterSnapshotCommand === "function");
@@ -1307,8 +1512,14 @@ assert(typeof DescribeAccountAttributesCommand === "function");
 assert(typeof DescribeAccountAttributes$ === "object");
 assert(typeof DescribeBlueGreenDeploymentsCommand === "function");
 assert(typeof DescribeBlueGreenDeployments$ === "object");
+assert(typeof DescribeBranchesCommand === "function");
+assert(typeof DescribeBranches$ === "object");
 assert(typeof DescribeCertificatesCommand === "function");
 assert(typeof DescribeCertificates$ === "object");
+assert(typeof DescribeDataGroupRestoreWindowsCommand === "function");
+assert(typeof DescribeDataGroupRestoreWindows$ === "object");
+assert(typeof DescribeDataGroupsCommand === "function");
+assert(typeof DescribeDataGroups$ === "object");
 assert(typeof DescribeDBCapacityReservationsCommand === "function");
 assert(typeof DescribeDBCapacityReservations$ === "object");
 assert(typeof DescribeDBClusterAutomatedBackupsCommand === "function");
@@ -1317,6 +1528,14 @@ assert(typeof DescribeDBClusterBacktracksCommand === "function");
 assert(typeof DescribeDBClusterBacktracks$ === "object");
 assert(typeof DescribeDBClusterEndpointsCommand === "function");
 assert(typeof DescribeDBClusterEndpoints$ === "object");
+assert(typeof DescribeDBClusterGroupAutomatedBackupMembersCommand === "function");
+assert(typeof DescribeDBClusterGroupAutomatedBackupMembers$ === "object");
+assert(typeof DescribeDBClusterGroupAutomatedBackupsCommand === "function");
+assert(typeof DescribeDBClusterGroupAutomatedBackups$ === "object");
+assert(typeof DescribeDBClusterGroupsCommand === "function");
+assert(typeof DescribeDBClusterGroups$ === "object");
+assert(typeof DescribeDBClusterGroupSnapshotsCommand === "function");
+assert(typeof DescribeDBClusterGroupSnapshots$ === "object");
 assert(typeof DescribeDBClusterParameterGroupsCommand === "function");
 assert(typeof DescribeDBClusterParameterGroups$ === "object");
 assert(typeof DescribeDBClusterParametersCommand === "function");
@@ -1325,6 +1544,8 @@ assert(typeof DescribeDBClustersCommand === "function");
 assert(typeof DescribeDBClusters$ === "object");
 assert(typeof DescribeDBClusterSnapshotAttributesCommand === "function");
 assert(typeof DescribeDBClusterSnapshotAttributes$ === "object");
+assert(typeof DescribeDBClusterSnapshotDataGroupsCommand === "function");
+assert(typeof DescribeDBClusterSnapshotDataGroups$ === "object");
 assert(typeof DescribeDBClusterSnapshotsCommand === "function");
 assert(typeof DescribeDBClusterSnapshots$ === "object");
 assert(typeof DescribeDBEngineVersionsCommand === "function");
@@ -1419,12 +1640,16 @@ assert(typeof ModifyCurrentDBClusterCapacityCommand === "function");
 assert(typeof ModifyCurrentDBClusterCapacity$ === "object");
 assert(typeof ModifyCustomDBEngineVersionCommand === "function");
 assert(typeof ModifyCustomDBEngineVersion$ === "object");
+assert(typeof ModifyDataGroupCommand === "function");
+assert(typeof ModifyDataGroup$ === "object");
 assert(typeof ModifyDBCapacityReservationCommand === "function");
 assert(typeof ModifyDBCapacityReservation$ === "object");
 assert(typeof ModifyDBClusterCommand === "function");
 assert(typeof ModifyDBCluster$ === "object");
 assert(typeof ModifyDBClusterEndpointCommand === "function");
 assert(typeof ModifyDBClusterEndpoint$ === "object");
+assert(typeof ModifyDBClusterGroupCommand === "function");
+assert(typeof ModifyDBClusterGroup$ === "object");
 assert(typeof ModifyDBClusterParameterGroupCommand === "function");
 assert(typeof ModifyDBClusterParameterGroup$ === "object");
 assert(typeof ModifyDBClusterSnapshotAttributeCommand === "function");
@@ -1459,6 +1684,8 @@ assert(typeof ModifyOptionGroupCommand === "function");
 assert(typeof ModifyOptionGroup$ === "object");
 assert(typeof ModifyTenantDatabaseCommand === "function");
 assert(typeof ModifyTenantDatabase$ === "object");
+assert(typeof MoveDataGroupCommand === "function");
+assert(typeof MoveDataGroup$ === "object");
 assert(typeof PromoteReadReplicaCommand === "function");
 assert(typeof PromoteReadReplica$ === "object");
 assert(typeof PromoteReadReplicaDBClusterCommand === "function");
@@ -1473,6 +1700,8 @@ assert(typeof RebootDBShardGroupCommand === "function");
 assert(typeof RebootDBShardGroup$ === "object");
 assert(typeof RegisterDBProxyTargetsCommand === "function");
 assert(typeof RegisterDBProxyTargets$ === "object");
+assert(typeof RemoveDBClusterFromDBClusterGroupCommand === "function");
+assert(typeof RemoveDBClusterFromDBClusterGroup$ === "object");
 assert(typeof RemoveFromGlobalClusterCommand === "function");
 assert(typeof RemoveFromGlobalCluster$ === "object");
 assert(typeof RemoveRoleFromDBClusterCommand === "function");
@@ -1491,6 +1720,10 @@ assert(typeof RestoreDBClusterFromS3Command === "function");
 assert(typeof RestoreDBClusterFromS3$ === "object");
 assert(typeof RestoreDBClusterFromSnapshotCommand === "function");
 assert(typeof RestoreDBClusterFromSnapshot$ === "object");
+assert(typeof RestoreDBClusterGroupFromSnapshotCommand === "function");
+assert(typeof RestoreDBClusterGroupFromSnapshot$ === "object");
+assert(typeof RestoreDBClusterGroupToPointInTimeCommand === "function");
+assert(typeof RestoreDBClusterGroupToPointInTime$ === "object");
 assert(typeof RestoreDBClusterToPointInTimeCommand === "function");
 assert(typeof RestoreDBClusterToPointInTime$ === "object");
 assert(typeof RestoreDBInstanceFromDBSnapshotCommand === "function");
@@ -1499,6 +1732,8 @@ assert(typeof RestoreDBInstanceFromS3Command === "function");
 assert(typeof RestoreDBInstanceFromS3$ === "object");
 assert(typeof RestoreDBInstanceToPointInTimeCommand === "function");
 assert(typeof RestoreDBInstanceToPointInTime$ === "object");
+assert(typeof ResyncIntegrationCommand === "function");
+assert(typeof ResyncIntegration$ === "object");
 assert(typeof RevokeDBSecurityGroupIngressCommand === "function");
 assert(typeof RevokeDBSecurityGroupIngress$ === "object");
 assert(typeof StartActivityStreamCommand === "function");
@@ -1528,6 +1763,7 @@ assert(typeof SwitchoverReadReplica$ === "object");
 // structural schemas
 assert(typeof AccountAttributesMessage$ === "object");
 assert(typeof AccountQuota$ === "object");
+assert(typeof AddDBClusterToDBClusterGroupMessage$ === "object");
 assert(typeof AdditionalStorageVolume$ === "object");
 assert(typeof AdditionalStorageVolumeOutput$ === "object");
 assert(typeof AddRoleToDBClusterMessage$ === "object");
@@ -1546,6 +1782,8 @@ assert(typeof AvailableProcessorFeature$ === "object");
 assert(typeof BacktrackDBClusterMessage$ === "object");
 assert(typeof BlueGreenDeployment$ === "object");
 assert(typeof BlueGreenDeploymentTask$ === "object");
+assert(typeof Branch$ === "object");
+assert(typeof BranchScalingConfiguration$ === "object");
 assert(typeof CancelDBCapacityReservationRequest$ === "object");
 assert(typeof CancelDBCapacityReservationResponse$ === "object");
 assert(typeof CancelExportTaskMessage$ === "object");
@@ -1570,10 +1808,18 @@ assert(typeof CopyOptionGroupMessage$ === "object");
 assert(typeof CopyOptionGroupResult$ === "object");
 assert(typeof CreateBlueGreenDeploymentRequest$ === "object");
 assert(typeof CreateBlueGreenDeploymentResponse$ === "object");
+assert(typeof CreateBranchMessage$ === "object");
+assert(typeof CreateBranchResult$ === "object");
 assert(typeof CreateCustomDBEngineVersionMessage$ === "object");
+assert(typeof CreateDataGroupMessage$ === "object");
+assert(typeof CreateDataGroupResult$ === "object");
 assert(typeof CreateDBCapacityReservationRequest$ === "object");
 assert(typeof CreateDBCapacityReservationResponse$ === "object");
 assert(typeof CreateDBClusterEndpointMessage$ === "object");
+assert(typeof CreateDBClusterGroupMessage$ === "object");
+assert(typeof CreateDBClusterGroupResult$ === "object");
+assert(typeof CreateDBClusterGroupSnapshotMessage$ === "object");
+assert(typeof CreateDBClusterGroupSnapshotResult$ === "object");
 assert(typeof CreateDBClusterMessage$ === "object");
 assert(typeof CreateDBClusterParameterGroupMessage$ === "object");
 assert(typeof CreateDBClusterParameterGroupResult$ === "object");
@@ -1607,6 +1853,9 @@ assert(typeof CreateOptionGroupResult$ === "object");
 assert(typeof CreateTenantDatabaseMessage$ === "object");
 assert(typeof CreateTenantDatabaseResult$ === "object");
 assert(typeof CustomDBEngineVersionAMI$ === "object");
+assert(typeof DataGroup$ === "object");
+assert(typeof DataGroupRestoreConfiguration$ === "object");
+assert(typeof DataGroupRestoreWindow$ === "object");
 assert(typeof DBCapacityReservation$ === "object");
 assert(typeof DBCapacityReservationCommitmentInfo$ === "object");
 assert(typeof DBCluster$ === "object");
@@ -1618,6 +1867,13 @@ assert(typeof DBClusterBacktrackMessage$ === "object");
 assert(typeof DBClusterCapacityInfo$ === "object");
 assert(typeof DBClusterEndpoint$ === "object");
 assert(typeof DBClusterEndpointMessage$ === "object");
+assert(typeof DBClusterGroup$ === "object");
+assert(typeof DBClusterGroupAutomatedBackup$ === "object");
+assert(typeof DBClusterGroupAutomatedBackupMember$ === "object");
+assert(typeof DBClusterGroupMember$ === "object");
+assert(typeof DBClusterGroupMemberSnapshot$ === "object");
+assert(typeof DBClusterGroupPendingModifiedValues$ === "object");
+assert(typeof DBClusterGroupSnapshot$ === "object");
 assert(typeof DBClusterMember$ === "object");
 assert(typeof DBClusterMessage$ === "object");
 assert(typeof DBClusterOptionGroupStatus$ === "object");
@@ -1629,6 +1885,7 @@ assert(typeof DBClusterRole$ === "object");
 assert(typeof DBClusterSnapshot$ === "object");
 assert(typeof DBClusterSnapshotAttribute$ === "object");
 assert(typeof DBClusterSnapshotAttributesResult$ === "object");
+assert(typeof DBClusterSnapshotDataGroup$ === "object");
 assert(typeof DBClusterSnapshotMessage$ === "object");
 assert(typeof DBClusterStatusInfo$ === "object");
 assert(typeof DBEngineVersion$ === "object");
@@ -1667,10 +1924,20 @@ assert(typeof DBSubnetGroup$ === "object");
 assert(typeof DBSubnetGroupMessage$ === "object");
 assert(typeof DeleteBlueGreenDeploymentRequest$ === "object");
 assert(typeof DeleteBlueGreenDeploymentResponse$ === "object");
+assert(typeof DeleteBranchMessage$ === "object");
+assert(typeof DeleteBranchResult$ === "object");
 assert(typeof DeleteCustomDBEngineVersionMessage$ === "object");
+assert(typeof DeleteDataGroupMessage$ === "object");
+assert(typeof DeleteDataGroupResult$ === "object");
 assert(typeof DeleteDBClusterAutomatedBackupMessage$ === "object");
 assert(typeof DeleteDBClusterAutomatedBackupResult$ === "object");
 assert(typeof DeleteDBClusterEndpointMessage$ === "object");
+assert(typeof DeleteDBClusterGroupAutomatedBackupMessage$ === "object");
+assert(typeof DeleteDBClusterGroupAutomatedBackupResult$ === "object");
+assert(typeof DeleteDBClusterGroupMessage$ === "object");
+assert(typeof DeleteDBClusterGroupResult$ === "object");
+assert(typeof DeleteDBClusterGroupSnapshotMessage$ === "object");
+assert(typeof DeleteDBClusterGroupSnapshotResult$ === "object");
 assert(typeof DeleteDBClusterMessage$ === "object");
 assert(typeof DeleteDBClusterParameterGroupMessage$ === "object");
 assert(typeof DeleteDBClusterResult$ === "object");
@@ -1703,17 +1970,33 @@ assert(typeof DeregisterDBProxyTargetsResponse$ === "object");
 assert(typeof DescribeAccountAttributesMessage$ === "object");
 assert(typeof DescribeBlueGreenDeploymentsRequest$ === "object");
 assert(typeof DescribeBlueGreenDeploymentsResponse$ === "object");
+assert(typeof DescribeBranchesMessage$ === "object");
+assert(typeof DescribeBranchesResponse$ === "object");
 assert(typeof DescribeCertificatesMessage$ === "object");
+assert(typeof DescribeDataGroupRestoreWindowsMessage$ === "object");
+assert(typeof DescribeDataGroupRestoreWindowsResponse$ === "object");
+assert(typeof DescribeDataGroupsMessage$ === "object");
+assert(typeof DescribeDataGroupsResponse$ === "object");
 assert(typeof DescribeDBCapacityReservationsRequest$ === "object");
 assert(typeof DescribeDBCapacityReservationsResponse$ === "object");
 assert(typeof DescribeDBClusterAutomatedBackupsMessage$ === "object");
 assert(typeof DescribeDBClusterBacktracksMessage$ === "object");
 assert(typeof DescribeDBClusterEndpointsMessage$ === "object");
+assert(typeof DescribeDBClusterGroupAutomatedBackupMembersMessage$ === "object");
+assert(typeof DescribeDBClusterGroupAutomatedBackupMembersResponse$ === "object");
+assert(typeof DescribeDBClusterGroupAutomatedBackupsMessage$ === "object");
+assert(typeof DescribeDBClusterGroupAutomatedBackupsResponse$ === "object");
+assert(typeof DescribeDBClusterGroupsMessage$ === "object");
+assert(typeof DescribeDBClusterGroupSnapshotsMessage$ === "object");
+assert(typeof DescribeDBClusterGroupSnapshotsResponse$ === "object");
+assert(typeof DescribeDBClusterGroupsResponse$ === "object");
 assert(typeof DescribeDBClusterParameterGroupsMessage$ === "object");
 assert(typeof DescribeDBClusterParametersMessage$ === "object");
 assert(typeof DescribeDBClustersMessage$ === "object");
 assert(typeof DescribeDBClusterSnapshotAttributesMessage$ === "object");
 assert(typeof DescribeDBClusterSnapshotAttributesResult$ === "object");
+assert(typeof DescribeDBClusterSnapshotDataGroupsMessage$ === "object");
+assert(typeof DescribeDBClusterSnapshotDataGroupsResponse$ === "object");
 assert(typeof DescribeDBClusterSnapshotsMessage$ === "object");
 assert(typeof DescribeDBEngineVersionsMessage$ === "object");
 assert(typeof DescribeDBInstanceAutomatedBackupsMessage$ === "object");
@@ -1795,11 +2078,15 @@ assert(typeof GlobalClusterMember$ === "object");
 assert(typeof GlobalClustersMessage$ === "object");
 assert(typeof Integration$ === "object");
 assert(typeof IntegrationError$ === "object");
+assert(typeof IntegrationStatistics$ === "object");
 assert(typeof IPRange$ === "object");
 assert(typeof IssueDetails$ === "object");
 assert(typeof LimitlessDatabase$ === "object");
 assert(typeof ListTagsForResourceMessage$ === "object");
 assert(typeof MasterUserSecret$ === "object");
+assert(typeof MemberClusterOverride$ === "object");
+assert(typeof MemberClusterProvisioningConfiguration$ === "object");
+assert(typeof MembershipInterval$ === "object");
 assert(typeof Metric$ === "object");
 assert(typeof MetricQuery$ === "object");
 assert(typeof MetricReference$ === "object");
@@ -1811,9 +2098,13 @@ assert(typeof ModifyCertificatesMessage$ === "object");
 assert(typeof ModifyCertificatesResult$ === "object");
 assert(typeof ModifyCurrentDBClusterCapacityMessage$ === "object");
 assert(typeof ModifyCustomDBEngineVersionMessage$ === "object");
+assert(typeof ModifyDataGroupMessage$ === "object");
+assert(typeof ModifyDataGroupResult$ === "object");
 assert(typeof ModifyDBCapacityReservationRequest$ === "object");
 assert(typeof ModifyDBCapacityReservationResponse$ === "object");
 assert(typeof ModifyDBClusterEndpointMessage$ === "object");
+assert(typeof ModifyDBClusterGroupMessage$ === "object");
+assert(typeof ModifyDBClusterGroupResult$ === "object");
 assert(typeof ModifyDBClusterMessage$ === "object");
 assert(typeof ModifyDBClusterParameterGroupMessage$ === "object");
 assert(typeof ModifyDBClusterResult$ === "object");
@@ -1845,6 +2136,8 @@ assert(typeof ModifyOptionGroupMessage$ === "object");
 assert(typeof ModifyOptionGroupResult$ === "object");
 assert(typeof ModifyTenantDatabaseMessage$ === "object");
 assert(typeof ModifyTenantDatabaseResult$ === "object");
+assert(typeof MoveDataGroupMessage$ === "object");
+assert(typeof MoveDataGroupResult$ === "object");
 assert(typeof Option$ === "object");
 assert(typeof OptionConfiguration$ === "object");
 assert(typeof OptionGroup$ === "object");
@@ -1888,6 +2181,7 @@ assert(typeof RecurringCharge$ === "object");
 assert(typeof ReferenceDetails$ === "object");
 assert(typeof RegisterDBProxyTargetsRequest$ === "object");
 assert(typeof RegisterDBProxyTargetsResponse$ === "object");
+assert(typeof RemoveDBClusterFromDBClusterGroupMessage$ === "object");
 assert(typeof RemoveFromGlobalClusterMessage$ === "object");
 assert(typeof RemoveFromGlobalClusterResult$ === "object");
 assert(typeof RemoveRoleFromDBClusterMessage$ === "object");
@@ -1906,6 +2200,10 @@ assert(typeof RestoreDBClusterFromS3Message$ === "object");
 assert(typeof RestoreDBClusterFromS3Result$ === "object");
 assert(typeof RestoreDBClusterFromSnapshotMessage$ === "object");
 assert(typeof RestoreDBClusterFromSnapshotResult$ === "object");
+assert(typeof RestoreDBClusterGroupFromSnapshotMessage$ === "object");
+assert(typeof RestoreDBClusterGroupFromSnapshotResult$ === "object");
+assert(typeof RestoreDBClusterGroupToPointInTimeMessage$ === "object");
+assert(typeof RestoreDBClusterGroupToPointInTimeResult$ === "object");
 assert(typeof RestoreDBClusterToPointInTimeMessage$ === "object");
 assert(typeof RestoreDBClusterToPointInTimeResult$ === "object");
 assert(typeof RestoreDBInstanceFromDBSnapshotMessage$ === "object");
@@ -1915,8 +2213,11 @@ assert(typeof RestoreDBInstanceFromS3Result$ === "object");
 assert(typeof RestoreDBInstanceToPointInTimeMessage$ === "object");
 assert(typeof RestoreDBInstanceToPointInTimeResult$ === "object");
 assert(typeof RestoreWindow$ === "object");
+assert(typeof ResyncIntegrationMessage$ === "object");
 assert(typeof RevokeDBSecurityGroupIngressMessage$ === "object");
 assert(typeof RevokeDBSecurityGroupIngressResult$ === "object");
+assert(typeof RoutingEndpointConfiguration$ === "object");
+assert(typeof RoutingEndpointConfigurationInfo$ === "object");
 assert(typeof ScalarReferenceDetails$ === "object");
 assert(typeof ScalingConfiguration$ === "object");
 assert(typeof ScalingConfigurationInfo$ === "object");
@@ -1978,11 +2279,18 @@ assert(typeof ApplyMethod === "object");
 assert(typeof AuditPolicyState === "object");
 assert(typeof AuthScheme === "object");
 assert(typeof AutomationMode === "object");
+assert(typeof BranchStatus === "object");
 assert(typeof ClientPasswordAuthType === "object");
 assert(typeof ClusterScalabilityType === "object");
 assert(typeof CustomEngineVersionStatus === "object");
 assert(typeof DatabaseInsightsMode === "object");
+assert(typeof DataGroupStatus === "object");
 assert(typeof DBCapacityReservationState === "object");
+assert(typeof DBClusterGroupAutomatedBackupStatus === "object");
+assert(typeof DBClusterGroupEngine === "object");
+assert(typeof DBClusterGroupSnapshotStatus === "object");
+assert(typeof DBClusterGroupSnapshotType === "object");
+assert(typeof DBClusterGroupStatus === "object");
 assert(typeof DBProxyEndpointStatus === "object");
 assert(typeof DBProxyEndpointTargetRole === "object");
 assert(typeof DBProxyStatus === "object");
@@ -1999,7 +2307,9 @@ assert(typeof LifecycleSupportName === "object");
 assert(typeof LimitlessDatabaseStatus === "object");
 assert(typeof LocalWriteForwardingStatus === "object");
 assert(typeof MasterUserAuthenticationType === "object");
+assert(typeof MoveDataGroupOperation === "object");
 assert(typeof ReplicaMode === "object");
+assert(typeof RoutingEndpointStatus === "object");
 assert(typeof SourceType === "object");
 assert(typeof StorageEncryptionType === "object");
 assert(typeof TargetConnectionNetworkType === "object");
@@ -2022,6 +2332,12 @@ assert(BlueGreenDeploymentAlreadyExistsFault.prototype instanceof RDSServiceExce
 assert(typeof BlueGreenDeploymentAlreadyExistsFault$ === "object");
 assert(BlueGreenDeploymentNotFoundFault.prototype instanceof RDSServiceException);
 assert(typeof BlueGreenDeploymentNotFoundFault$ === "object");
+assert(BranchAlreadyExistsFault.prototype instanceof RDSServiceException);
+assert(typeof BranchAlreadyExistsFault$ === "object");
+assert(BranchNotFoundFault.prototype instanceof RDSServiceException);
+assert(typeof BranchNotFoundFault$ === "object");
+assert(BranchQuotaExceededFault.prototype instanceof RDSServiceException);
+assert(typeof BranchQuotaExceededFault$ === "object");
 assert(CertificateNotFoundFault.prototype instanceof RDSServiceException);
 assert(typeof CertificateNotFoundFault$ === "object");
 assert(CreateCustomDBEngineVersionFault.prototype instanceof RDSServiceException);
@@ -2034,6 +2350,20 @@ assert(CustomDBEngineVersionNotFoundFault.prototype instanceof RDSServiceExcepti
 assert(typeof CustomDBEngineVersionNotFoundFault$ === "object");
 assert(CustomDBEngineVersionQuotaExceededFault.prototype instanceof RDSServiceException);
 assert(typeof CustomDBEngineVersionQuotaExceededFault$ === "object");
+assert(DataGroupEndpointAlreadyExistsFault.prototype instanceof RDSServiceException);
+assert(typeof DataGroupEndpointAlreadyExistsFault$ === "object");
+assert(DataGroupEndpointNameRequiredFault.prototype instanceof RDSServiceException);
+assert(typeof DataGroupEndpointNameRequiredFault$ === "object");
+assert(DataGroupEndpointQuotaExceededFault.prototype instanceof RDSServiceException);
+assert(typeof DataGroupEndpointQuotaExceededFault$ === "object");
+assert(DataGroupNameInUseFault.prototype instanceof RDSServiceException);
+assert(typeof DataGroupNameInUseFault$ === "object");
+assert(DataGroupNotFoundFault.prototype instanceof RDSServiceException);
+assert(typeof DataGroupNotFoundFault$ === "object");
+assert(DataGroupQuotaExceededFault.prototype instanceof RDSServiceException);
+assert(typeof DataGroupQuotaExceededFault$ === "object");
+assert(DataGroupRestoreWindowNotFoundFault.prototype instanceof RDSServiceException);
+assert(typeof DataGroupRestoreWindowNotFoundFault$ === "object");
 assert(DBCapacityReservationAlreadyExistsFault.prototype instanceof RDSServiceException);
 assert(typeof DBCapacityReservationAlreadyExistsFault$ === "object");
 assert(DBCapacityReservationNotFoundFault.prototype instanceof RDSServiceException);
@@ -2054,6 +2384,22 @@ assert(DBClusterEndpointNotFoundFault.prototype instanceof RDSServiceException);
 assert(typeof DBClusterEndpointNotFoundFault$ === "object");
 assert(DBClusterEndpointQuotaExceededFault.prototype instanceof RDSServiceException);
 assert(typeof DBClusterEndpointQuotaExceededFault$ === "object");
+assert(DBClusterGroupAlreadyExistsFault.prototype instanceof RDSServiceException);
+assert(typeof DBClusterGroupAlreadyExistsFault$ === "object");
+assert(DBClusterGroupAutomatedBackupNotFoundFault.prototype instanceof RDSServiceException);
+assert(typeof DBClusterGroupAutomatedBackupNotFoundFault$ === "object");
+assert(DBClusterGroupMemberQuotaExceededFault.prototype instanceof RDSServiceException);
+assert(typeof DBClusterGroupMemberQuotaExceededFault$ === "object");
+assert(DBClusterGroupNotFoundFault.prototype instanceof RDSServiceException);
+assert(typeof DBClusterGroupNotFoundFault$ === "object");
+assert(DBClusterGroupQuotaExceededFault.prototype instanceof RDSServiceException);
+assert(typeof DBClusterGroupQuotaExceededFault$ === "object");
+assert(DBClusterGroupSnapshotAlreadyExistsFault.prototype instanceof RDSServiceException);
+assert(typeof DBClusterGroupSnapshotAlreadyExistsFault$ === "object");
+assert(DBClusterGroupSnapshotNotFoundFault.prototype instanceof RDSServiceException);
+assert(typeof DBClusterGroupSnapshotNotFoundFault$ === "object");
+assert(DBClusterGroupSnapshotQuotaExceededFault.prototype instanceof RDSServiceException);
+assert(typeof DBClusterGroupSnapshotQuotaExceededFault$ === "object");
 assert(DBClusterNotFoundFault.prototype instanceof RDSServiceException);
 assert(typeof DBClusterNotFoundFault$ === "object");
 assert(DBClusterParameterGroupNotFoundFault.prototype instanceof RDSServiceException);
@@ -2068,6 +2414,8 @@ assert(DBClusterRoleQuotaExceededFault.prototype instanceof RDSServiceException)
 assert(typeof DBClusterRoleQuotaExceededFault$ === "object");
 assert(DBClusterSnapshotAlreadyExistsFault.prototype instanceof RDSServiceException);
 assert(typeof DBClusterSnapshotAlreadyExistsFault$ === "object");
+assert(DBClusterSnapshotDataGroupNotFoundFault.prototype instanceof RDSServiceException);
+assert(typeof DBClusterSnapshotDataGroupNotFoundFault$ === "object");
 assert(DBClusterSnapshotNotFoundFault.prototype instanceof RDSServiceException);
 assert(typeof DBClusterSnapshotNotFoundFault$ === "object");
 assert(DBInstanceAlreadyExistsFault.prototype instanceof RDSServiceException);
@@ -2168,6 +2516,8 @@ assert(InstanceQuotaExceededFault.prototype instanceof RDSServiceException);
 assert(typeof InstanceQuotaExceededFault$ === "object");
 assert(InsufficientAvailableIPsInSubnetFault.prototype instanceof RDSServiceException);
 assert(typeof InsufficientAvailableIPsInSubnetFault$ === "object");
+assert(InsufficientCapacityFault.prototype instanceof RDSServiceException);
+assert(typeof InsufficientCapacityFault$ === "object");
 assert(InsufficientDBClusterCapacityFault.prototype instanceof RDSServiceException);
 assert(typeof InsufficientDBClusterCapacityFault$ === "object");
 assert(InsufficientDBInstanceCapacityFault.prototype instanceof RDSServiceException);
@@ -2184,8 +2534,14 @@ assert(IntegrationQuotaExceededFault.prototype instanceof RDSServiceException);
 assert(typeof IntegrationQuotaExceededFault$ === "object");
 assert(InvalidBlueGreenDeploymentStateFault.prototype instanceof RDSServiceException);
 assert(typeof InvalidBlueGreenDeploymentStateFault$ === "object");
+assert(InvalidBranchSourceFault.prototype instanceof RDSServiceException);
+assert(typeof InvalidBranchSourceFault$ === "object");
+assert(InvalidBranchStateFault.prototype instanceof RDSServiceException);
+assert(typeof InvalidBranchStateFault$ === "object");
 assert(InvalidCustomDBEngineVersionStateFault.prototype instanceof RDSServiceException);
 assert(typeof InvalidCustomDBEngineVersionStateFault$ === "object");
+assert(InvalidDataGroupStateFault.prototype instanceof RDSServiceException);
+assert(typeof InvalidDataGroupStateFault$ === "object");
 assert(InvalidDBCapacityReservationStateFault.prototype instanceof RDSServiceException);
 assert(typeof InvalidDBCapacityReservationStateFault$ === "object");
 assert(InvalidDBClusterAutomatedBackupStateFault.prototype instanceof RDSServiceException);
@@ -2194,6 +2550,12 @@ assert(InvalidDBClusterCapacityFault.prototype instanceof RDSServiceException);
 assert(typeof InvalidDBClusterCapacityFault$ === "object");
 assert(InvalidDBClusterEndpointStateFault.prototype instanceof RDSServiceException);
 assert(typeof InvalidDBClusterEndpointStateFault$ === "object");
+assert(InvalidDBClusterGroupAutomatedBackupStateFault.prototype instanceof RDSServiceException);
+assert(typeof InvalidDBClusterGroupAutomatedBackupStateFault$ === "object");
+assert(InvalidDBClusterGroupSnapshotStateFault.prototype instanceof RDSServiceException);
+assert(typeof InvalidDBClusterGroupSnapshotStateFault$ === "object");
+assert(InvalidDBClusterGroupStateFault.prototype instanceof RDSServiceException);
+assert(typeof InvalidDBClusterGroupStateFault$ === "object");
 assert(InvalidDBClusterSnapshotStateFault.prototype instanceof RDSServiceException);
 assert(typeof InvalidDBClusterSnapshotStateFault$ === "object");
 assert(InvalidDBClusterStateFault.prototype instanceof RDSServiceException);
@@ -2334,13 +2696,19 @@ assert(typeof waitUntilTenantDatabaseAvailable === "function");
 assert(typeof waitUntilTenantDatabaseDeleted === "function");
 // paginators
 assert(typeof paginateDescribeBlueGreenDeployments === "function");
+assert(typeof paginateDescribeBranches === "function");
 assert(typeof paginateDescribeCertificates === "function");
 assert(typeof paginateDescribeDBCapacityReservations === "function");
 assert(typeof paginateDescribeDBClusterAutomatedBackups === "function");
 assert(typeof paginateDescribeDBClusterBacktracks === "function");
 assert(typeof paginateDescribeDBClusterEndpoints === "function");
+assert(typeof paginateDescribeDBClusterGroupAutomatedBackupMembers === "function");
+assert(typeof paginateDescribeDBClusterGroupAutomatedBackups === "function");
+assert(typeof paginateDescribeDBClusterGroupSnapshots === "function");
+assert(typeof paginateDescribeDBClusterGroups === "function");
 assert(typeof paginateDescribeDBClusterParameterGroups === "function");
 assert(typeof paginateDescribeDBClusterParameters === "function");
+assert(typeof paginateDescribeDBClusterSnapshotDataGroups === "function");
 assert(typeof paginateDescribeDBClusterSnapshots === "function");
 assert(typeof paginateDescribeDBClusters === "function");
 assert(typeof paginateDescribeDBEngineVersions === "function");
@@ -2359,6 +2727,8 @@ assert(typeof paginateDescribeDBSecurityGroups === "function");
 assert(typeof paginateDescribeDBSnapshotTenantDatabases === "function");
 assert(typeof paginateDescribeDBSnapshots === "function");
 assert(typeof paginateDescribeDBSubnetGroups === "function");
+assert(typeof paginateDescribeDataGroupRestoreWindows === "function");
+assert(typeof paginateDescribeDataGroups === "function");
 assert(typeof paginateDescribeEngineDefaultClusterParameters === "function");
 assert(typeof paginateDescribeEngineDefaultParameters === "function");
 assert(typeof paginateDescribeEventSubscriptions === "function");
