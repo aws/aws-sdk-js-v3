@@ -69,6 +69,10 @@ import type {
 } from "./commands/AssociateCustomerGatewayCommand";
 import type { AssociateLinkCommandInput, AssociateLinkCommandOutput } from "./commands/AssociateLinkCommand";
 import type {
+  AssociateNetworkScopePrincipalCommandInput,
+  AssociateNetworkScopePrincipalCommandOutput,
+} from "./commands/AssociateNetworkScopePrincipalCommand";
+import type {
   AssociateTransitGatewayConnectPeerCommandInput,
   AssociateTransitGatewayConnectPeerCommandOutput,
 } from "./commands/AssociateTransitGatewayConnectPeerCommand";
@@ -103,6 +107,10 @@ import type {
   CreateGlobalNetworkCommandOutput,
 } from "./commands/CreateGlobalNetworkCommand";
 import type { CreateLinkCommandInput, CreateLinkCommandOutput } from "./commands/CreateLinkCommand";
+import type {
+  CreateNetworkScopeCommandInput,
+  CreateNetworkScopeCommandOutput,
+} from "./commands/CreateNetworkScopeCommand";
 import type { CreateSiteCommandInput, CreateSiteCommandOutput } from "./commands/CreateSiteCommand";
 import type {
   CreateSiteToSiteVpnAttachmentCommandInput,
@@ -157,6 +165,10 @@ import type {
   DeleteGlobalNetworkCommandOutput,
 } from "./commands/DeleteGlobalNetworkCommand";
 import type { DeleteLinkCommandInput, DeleteLinkCommandOutput } from "./commands/DeleteLinkCommand";
+import type {
+  DeleteNetworkScopeCommandInput,
+  DeleteNetworkScopeCommandOutput,
+} from "./commands/DeleteNetworkScopeCommand";
 import type { DeletePeeringCommandInput, DeletePeeringCommandOutput } from "./commands/DeletePeeringCommand";
 import type {
   DeleteResourcePolicyCommandInput,
@@ -189,6 +201,10 @@ import type {
   DisassociateCustomerGatewayCommandOutput,
 } from "./commands/DisassociateCustomerGatewayCommand";
 import type { DisassociateLinkCommandInput, DisassociateLinkCommandOutput } from "./commands/DisassociateLinkCommand";
+import type {
+  DisassociateNetworkScopePrincipalCommandInput,
+  DisassociateNetworkScopePrincipalCommandOutput,
+} from "./commands/DisassociateNetworkScopePrincipalCommand";
 import type {
   DisassociateTransitGatewayConnectPeerCommandInput,
   DisassociateTransitGatewayConnectPeerCommandOutput,
@@ -256,6 +272,7 @@ import type {
   GetNetworkResourcesCommandOutput,
 } from "./commands/GetNetworkResourcesCommand";
 import type { GetNetworkRoutesCommandInput, GetNetworkRoutesCommandOutput } from "./commands/GetNetworkRoutesCommand";
+import type { GetNetworkScopeCommandInput, GetNetworkScopeCommandOutput } from "./commands/GetNetworkScopeCommand";
 import type {
   GetNetworkTelemetryCommandInput,
   GetNetworkTelemetryCommandOutput,
@@ -324,6 +341,10 @@ import type {
   ListContextStoresCommandOutput,
 } from "./commands/ListContextStoresCommand";
 import type {
+  ListCoreNetworkDryRunRoutesCommandInput,
+  ListCoreNetworkDryRunRoutesCommandOutput,
+} from "./commands/ListCoreNetworkDryRunRoutesCommand";
+import type {
   ListCoreNetworkPolicyVersionsCommandInput,
   ListCoreNetworkPolicyVersionsCommandOutput,
 } from "./commands/ListCoreNetworkPolicyVersionsCommand";
@@ -336,6 +357,14 @@ import type {
   ListCoreNetworkRoutingInformationCommandOutput,
 } from "./commands/ListCoreNetworkRoutingInformationCommand";
 import type { ListCoreNetworksCommandInput, ListCoreNetworksCommandOutput } from "./commands/ListCoreNetworksCommand";
+import type {
+  ListNetworkScopePrincipalsCommandInput,
+  ListNetworkScopePrincipalsCommandOutput,
+} from "./commands/ListNetworkScopePrincipalsCommand";
+import type {
+  ListNetworkScopesCommandInput,
+  ListNetworkScopesCommandOutput,
+} from "./commands/ListNetworkScopesCommand";
 import type {
   ListOrganizationServiceAccessStatusCommandInput,
   ListOrganizationServiceAccessStatusCommandOutput,
@@ -377,6 +406,10 @@ import type {
   RestoreCoreNetworkPolicyVersionCommandOutput,
 } from "./commands/RestoreCoreNetworkPolicyVersionCommand";
 import type {
+  StartCoreNetworkPolicyDryRunCommandInput,
+  StartCoreNetworkPolicyDryRunCommandOutput,
+} from "./commands/StartCoreNetworkPolicyDryRunCommand";
+import type {
   StartOrganizationServiceAccessUpdateCommandInput,
   StartOrganizationServiceAccessUpdateCommandOutput,
 } from "./commands/StartOrganizationServiceAccessUpdateCommand";
@@ -413,6 +446,10 @@ import type {
   UpdateNetworkResourceMetadataCommandInput,
   UpdateNetworkResourceMetadataCommandOutput,
 } from "./commands/UpdateNetworkResourceMetadataCommand";
+import type {
+  UpdateNetworkScopeCommandInput,
+  UpdateNetworkScopeCommandOutput,
+} from "./commands/UpdateNetworkScopeCommand";
 import type { UpdateSiteCommandInput, UpdateSiteCommandOutput } from "./commands/UpdateSiteCommand";
 import type { UpdateSseConnectCommandInput, UpdateSseConnectCommandOutput } from "./commands/UpdateSseConnectCommand";
 import type {
@@ -439,6 +476,7 @@ export type ServiceInputTypes =
   | AssociateContextStoreCommandInput
   | AssociateCustomerGatewayCommandInput
   | AssociateLinkCommandInput
+  | AssociateNetworkScopePrincipalCommandInput
   | AssociateTransitGatewayConnectPeerCommandInput
   | CreateConnectAttachmentCommandInput
   | CreateConnectPeerCommandInput
@@ -450,6 +488,7 @@ export type ServiceInputTypes =
   | CreateDirectConnectGatewayAttachmentCommandInput
   | CreateGlobalNetworkCommandInput
   | CreateLinkCommandInput
+  | CreateNetworkScopeCommandInput
   | CreateSiteCommandInput
   | CreateSiteToSiteVpnAttachmentCommandInput
   | CreateSseConnectAttachmentCommandInput
@@ -468,6 +507,7 @@ export type ServiceInputTypes =
   | DeleteDeviceCommandInput
   | DeleteGlobalNetworkCommandInput
   | DeleteLinkCommandInput
+  | DeleteNetworkScopeCommandInput
   | DeletePeeringCommandInput
   | DeleteResourcePolicyCommandInput
   | DeleteSiteCommandInput
@@ -479,6 +519,7 @@ export type ServiceInputTypes =
   | DisassociateContextStoreCommandInput
   | DisassociateCustomerGatewayCommandInput
   | DisassociateLinkCommandInput
+  | DisassociateNetworkScopePrincipalCommandInput
   | DisassociateTransitGatewayConnectPeerCommandInput
   | ExecuteCoreNetworkChangeSetCommandInput
   | GetConnectAttachmentCommandInput
@@ -501,6 +542,7 @@ export type ServiceInputTypes =
   | GetNetworkResourceRelationshipsCommandInput
   | GetNetworkResourcesCommandInput
   | GetNetworkRoutesCommandInput
+  | GetNetworkScopeCommandInput
   | GetNetworkTelemetryCommandInput
   | GetResourcePolicyCommandInput
   | GetRouteAnalysisCommandInput
@@ -523,10 +565,13 @@ export type ServiceInputTypes =
   | ListContextStoreAssociationsCommandInput
   | ListContextStoresCommandInput
   | ListContextsCommandInput
+  | ListCoreNetworkDryRunRoutesCommandInput
   | ListCoreNetworkPolicyVersionsCommandInput
   | ListCoreNetworkPrefixListAssociationsCommandInput
   | ListCoreNetworkRoutingInformationCommandInput
   | ListCoreNetworksCommandInput
+  | ListNetworkScopePrincipalsCommandInput
+  | ListNetworkScopesCommandInput
   | ListOrganizationServiceAccessStatusCommandInput
   | ListPeeringsCommandInput
   | ListSSERegionsCommandInput
@@ -540,6 +585,7 @@ export type ServiceInputTypes =
   | RejectAttachmentCommandInput
   | RemoveAttachmentRoutingPolicyLabelCommandInput
   | RestoreCoreNetworkPolicyVersionCommandInput
+  | StartCoreNetworkPolicyDryRunCommandInput
   | StartOrganizationServiceAccessUpdateCommandInput
   | StartRouteAnalysisCommandInput
   | TagResourceCommandInput
@@ -553,6 +599,7 @@ export type ServiceInputTypes =
   | UpdateGlobalNetworkCommandInput
   | UpdateLinkCommandInput
   | UpdateNetworkResourceMetadataCommandInput
+  | UpdateNetworkScopeCommandInput
   | UpdateSiteCommandInput
   | UpdateSseConnectCommandInput
   | UpdateVpcAttachmentCommandInput;
@@ -566,6 +613,7 @@ export type ServiceOutputTypes =
   | AssociateContextStoreCommandOutput
   | AssociateCustomerGatewayCommandOutput
   | AssociateLinkCommandOutput
+  | AssociateNetworkScopePrincipalCommandOutput
   | AssociateTransitGatewayConnectPeerCommandOutput
   | CreateConnectAttachmentCommandOutput
   | CreateConnectPeerCommandOutput
@@ -577,6 +625,7 @@ export type ServiceOutputTypes =
   | CreateDirectConnectGatewayAttachmentCommandOutput
   | CreateGlobalNetworkCommandOutput
   | CreateLinkCommandOutput
+  | CreateNetworkScopeCommandOutput
   | CreateSiteCommandOutput
   | CreateSiteToSiteVpnAttachmentCommandOutput
   | CreateSseConnectAttachmentCommandOutput
@@ -595,6 +644,7 @@ export type ServiceOutputTypes =
   | DeleteDeviceCommandOutput
   | DeleteGlobalNetworkCommandOutput
   | DeleteLinkCommandOutput
+  | DeleteNetworkScopeCommandOutput
   | DeletePeeringCommandOutput
   | DeleteResourcePolicyCommandOutput
   | DeleteSiteCommandOutput
@@ -606,6 +656,7 @@ export type ServiceOutputTypes =
   | DisassociateContextStoreCommandOutput
   | DisassociateCustomerGatewayCommandOutput
   | DisassociateLinkCommandOutput
+  | DisassociateNetworkScopePrincipalCommandOutput
   | DisassociateTransitGatewayConnectPeerCommandOutput
   | ExecuteCoreNetworkChangeSetCommandOutput
   | GetConnectAttachmentCommandOutput
@@ -628,6 +679,7 @@ export type ServiceOutputTypes =
   | GetNetworkResourceRelationshipsCommandOutput
   | GetNetworkResourcesCommandOutput
   | GetNetworkRoutesCommandOutput
+  | GetNetworkScopeCommandOutput
   | GetNetworkTelemetryCommandOutput
   | GetResourcePolicyCommandOutput
   | GetRouteAnalysisCommandOutput
@@ -650,10 +702,13 @@ export type ServiceOutputTypes =
   | ListContextStoreAssociationsCommandOutput
   | ListContextStoresCommandOutput
   | ListContextsCommandOutput
+  | ListCoreNetworkDryRunRoutesCommandOutput
   | ListCoreNetworkPolicyVersionsCommandOutput
   | ListCoreNetworkPrefixListAssociationsCommandOutput
   | ListCoreNetworkRoutingInformationCommandOutput
   | ListCoreNetworksCommandOutput
+  | ListNetworkScopePrincipalsCommandOutput
+  | ListNetworkScopesCommandOutput
   | ListOrganizationServiceAccessStatusCommandOutput
   | ListPeeringsCommandOutput
   | ListSSERegionsCommandOutput
@@ -667,6 +722,7 @@ export type ServiceOutputTypes =
   | RejectAttachmentCommandOutput
   | RemoveAttachmentRoutingPolicyLabelCommandOutput
   | RestoreCoreNetworkPolicyVersionCommandOutput
+  | StartCoreNetworkPolicyDryRunCommandOutput
   | StartOrganizationServiceAccessUpdateCommandOutput
   | StartRouteAnalysisCommandOutput
   | TagResourceCommandOutput
@@ -680,6 +736,7 @@ export type ServiceOutputTypes =
   | UpdateGlobalNetworkCommandOutput
   | UpdateLinkCommandOutput
   | UpdateNetworkResourceMetadataCommandOutput
+  | UpdateNetworkScopeCommandOutput
   | UpdateSiteCommandOutput
   | UpdateSseConnectCommandOutput
   | UpdateVpcAttachmentCommandOutput;

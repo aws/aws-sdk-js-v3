@@ -22,6 +22,8 @@ import type {
   CoreNetworkState,
   CustomerGatewayAssociationState,
   DeviceState,
+  DryRunChangeState,
+  DryRunState,
   GlobalNetworkState,
   LinkAssociationState,
   LinkState,
@@ -29,6 +31,11 @@ import type {
   NatGatewaySupportState,
   NatGatewaySupportValue,
   NatRuleState,
+  NetworkScopeAccessMode,
+  NetworkScopePrincipalState,
+  NetworkScopePrincipalStateReasonCode,
+  NetworkScopeState,
+  NetworkScopeStateReasonCode,
   PeeringErrorCode,
   PeeringState,
   PeeringType,
@@ -627,6 +634,76 @@ export interface AssociateLinkResponse {
    * @public
    */
   LinkAssociation?: LinkAssociation | undefined;
+}
+
+/**
+ * @public
+ */
+export interface AssociateNetworkScopePrincipalRequest {
+  /**
+   * <p>The ID of the network scope to associate the principal with.</p>
+   * @public
+   */
+  NetworkScopeId: string | undefined;
+
+  /**
+   * <p>The 12-digit ID of the AWS account to associate with the network scope.</p>
+   * @public
+   */
+  Principal: string | undefined;
+}
+
+/**
+ * <p>Contains a code and a message that describe why a network scope principal is in its current state, for example why the account isn't covered in a Region of the network scope.</p>
+ * @public
+ */
+export interface NetworkScopePrincipalStateReason {
+  /**
+   * <p>A stable code that identifies why the resource is in its current state. Branch on this value rather than on <code>Message</code>.</p>
+   * @public
+   */
+  Code?: NetworkScopePrincipalStateReasonCode | undefined;
+
+  /**
+   * <p>A human-readable description of the reason, including details such as the action that was denied, the account, or the Region. Don't parse this value to determine state.</p>
+   * @public
+   */
+  Message?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface AssociateNetworkScopePrincipalResponse {
+  /**
+   * <p>The ID of the network scope.</p>
+   * @public
+   */
+  NetworkScopeId: string | undefined;
+
+  /**
+   * <p>The principal.</p>
+   * @public
+   */
+  Principal: string | undefined;
+
+  /**
+   * <p>The AWS Regions of the network scope. A principal always has all of the Regions of the network scope. To see whether the account is covered in each Region, call <code>ListNetworkScopePrincipals</code>.</p>
+   * @public
+   */
+  PrincipalRegions: string[] | undefined;
+
+  /**
+   * <p>The state of the principal, which is <code>ASSOCIATING</code> while the association is being applied.</p>
+   * @public
+   */
+  State: NetworkScopePrincipalState | undefined;
+
+  /**
+   * <p>The reason for the current state of the principal, if a reason applies.</p>
+   * @public
+   */
+  StateReason?: NetworkScopePrincipalStateReason | undefined;
 }
 
 /**
@@ -2018,6 +2095,33 @@ export interface CoreNetworkPolicy {
    * @public
    */
   PolicyDocument?: __AutomaticJsonStringConversion | string | undefined;
+
+  /**
+   * <p>The state of the dry run for the policy version.</p>
+   *          <p>Possible values:</p>
+   *          <p>
+   *             <code>PENDING</code> - The dry run is in progress.</p>
+   *          <p>
+   *             <code>AVAILABLE</code> - The dry run results are ready.</p>
+   *          <p>
+   *             <code>STALE</code> - The dry run no longer reflects the current state of the core network. To get current results, start a new dry run.</p>
+   *          <p>
+   *             <code>FAILED</code> - The dry run failed. For the reason, see <code>DryRunFailureReason</code>.</p>
+   * @public
+   */
+  DryRunState?: DryRunState | undefined;
+
+  /**
+   * <p>The timestamp when the dry run state of the policy version was last updated.</p>
+   * @public
+   */
+  DryRunUpdatedAt?: Date | undefined;
+
+  /**
+   * <p>The reason that the dry run failed. The service returns this value only when <code>DryRunState</code> is <code>FAILED</code>.</p>
+   * @public
+   */
+  DryRunFailureReason?: string | undefined;
 }
 
 /**
@@ -3058,6 +3162,150 @@ export interface CreateLinkResponse {
    * @public
    */
   Link?: Link | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateNetworkScopeRequest {
+  /**
+   * <p>The name of the network scope. The name can be up to 128 characters long and can contain letters, numbers, and spaces, as well as the following characters: . _ : / + = @ -</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>How the network scope admits principals. Each principal must be the ID of an AWS account that has the AWS Network Manager service-linked role. With <code>ACCOUNTS</code>, the account can be any AWS account. With <code>ORGANIZATIONS</code>, the account that owns the network scope must be the management account or a delegated administrator for AWS Network Manager in its organization, and each principal must be an active member account of that organization. A delegated administrator can't add the management account. You choose the access mode when you create the network scope, and you can't change it.</p>
+   * @public
+   */
+  AccessMode: NetworkScopeAccessMode | undefined;
+
+  /**
+   * <p>The AWS Regions that the network scope covers. Each Region must be one where AWS Ops Agent for networking is available and can appear only once.</p>
+   * @public
+   */
+  NetworkScopeRegions: string[] | undefined;
+
+  /**
+   * <p>The tags to apply to the resource during creation.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry within 8 hours with the same client token and the same parameters, the operation returns the network scope that the first request created. If that network scope no longer exists, the operation returns <code>ConflictException</code>, and you need a new client token. If you reuse a client token with different parameters, the operation returns <code>ValidationException</code>. If you don't specify a client token, the AWS SDK generates one.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * <p>Contains a code and a message that describe why a network scope is in its current state.</p>
+ * @public
+ */
+export interface NetworkScopeStateReason {
+  /**
+   * <p>A stable code that identifies why the resource is in its current state. Branch on this value rather than on <code>Message</code>.</p>
+   * @public
+   */
+  Code?: NetworkScopeStateReasonCode | undefined;
+
+  /**
+   * <p>A human-readable description of the reason, including details such as the action that was denied, the account, or the Region. Don't parse this value to determine state.</p>
+   * @public
+   */
+  Message?: string | undefined;
+}
+
+/**
+ * <p>Describes a network scope.</p>
+ * @public
+ */
+export interface NetworkScope {
+  /**
+   * <p>The ID of the network scope.</p>
+   * @public
+   */
+  NetworkScopeId: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the network scope.</p>
+   * @public
+   */
+  NetworkScopeArn: string | undefined;
+
+  /**
+   * <p>The name of the network scope.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>How the network scope admits principals. Each principal must be the ID of an AWS account that has the AWS Network Manager service-linked role. With <code>ACCOUNTS</code>, the account can be any AWS account. With <code>ORGANIZATIONS</code>, the account that owns the network scope must be the management account or a delegated administrator for AWS Network Manager in its organization, and each principal must be an active member account of that organization. A delegated administrator can't add the management account. You choose the access mode when you create the network scope, and you can't change it.</p>
+   * @public
+   */
+  AccessMode: NetworkScopeAccessMode | undefined;
+
+  /**
+   * <p>The AWS Regions that the network scope covers.</p>
+   * @public
+   */
+  NetworkScopeRegions: string[] | undefined;
+
+  /**
+   * <p>The state of the network scope. The possible values are the following:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>PENDING</code>: The network scope is being created.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>AVAILABLE</code>: The network scope is ready to use.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>UPDATING</code>: A change to the Regions of the network scope is being applied.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DELETING</code>: The network scope is being deleted.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DELETED</code>: The network scope is deleted. <code>GetNetworkScope</code> and <code>ListNetworkScopes</code> return it for 2 hours.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FAILED</code>: A prerequisite that you must complete blocked the creation or the deletion of the network scope. The network scope isn't in use, <code>StateReason</code> describes what to complete, and deleting the network scope is the only way to leave this state. A change that's blocked by a prerequisite that you must complete leaves the network scope <code>AVAILABLE</code> with a <code>StateReason</code>. If a change fails for another reason, the network scope stays <code>UPDATING</code> while the change is retried.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  State: NetworkScopeState | undefined;
+
+  /**
+   * <p>The reason for the current state of the network scope. A <code>FAILED</code> network scope always has a reason. An <code>AVAILABLE</code> network scope has a reason when there's a prerequisite that you must complete. For an <code>AVAILABLE</code> network scope, the reason clears after you resolve the cause and the network scope is next checked. A <code>FAILED</code> network scope keeps its reason until you delete it.</p>
+   * @public
+   */
+  StateReason?: NetworkScopeStateReason | undefined;
+
+  /**
+   * <p>The date and time that the network scope was created.</p>
+   * @public
+   */
+  CreatedAt: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateNetworkScopeResponse {
+  /**
+   * <p>Information about the network scope.</p>
+   * @public
+   */
+  NetworkScope: NetworkScope | undefined;
 }
 
 /**
@@ -4327,6 +4575,28 @@ export interface DeleteLinkResponse {
 /**
  * @public
  */
+export interface DeleteNetworkScopeRequest {
+  /**
+   * <p>The ID of the network scope to delete.</p>
+   * @public
+   */
+  NetworkScopeId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteNetworkScopeResponse {
+  /**
+   * <p>Information about the network scope.</p>
+   * @public
+   */
+  NetworkScope: NetworkScope | undefined;
+}
+
+/**
+ * @public
+ */
 export interface DeletePeeringRequest {
   /**
    * <p>The ID of the peering connection to delete.</p>
@@ -4672,6 +4942,52 @@ export interface DisassociateLinkResponse {
    * @public
    */
   LinkAssociation?: LinkAssociation | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisassociateNetworkScopePrincipalRequest {
+  /**
+   * <p>The ID of the network scope to disassociate the principal from.</p>
+   * @public
+   */
+  NetworkScopeId: string | undefined;
+
+  /**
+   * <p>The principal to disassociate.</p>
+   * @public
+   */
+  Principal: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisassociateNetworkScopePrincipalResponse {
+  /**
+   * <p>The ID of the network scope.</p>
+   * @public
+   */
+  NetworkScopeId: string | undefined;
+
+  /**
+   * <p>The principal.</p>
+   * @public
+   */
+  Principal: string | undefined;
+
+  /**
+   * <p>The state of the principal, which is <code>DISASSOCIATING</code> while the principal is being removed.</p>
+   * @public
+   */
+  State: NetworkScopePrincipalState | undefined;
+
+  /**
+   * <p>The reason for the current state of the principal, if a reason applies. A reason is included only when the removal has already started and is blocked by a prerequisite that you must complete.</p>
+   * @public
+   */
+  StateReason?: NetworkScopePrincipalStateReason | undefined;
 }
 
 /**
@@ -6177,7 +6493,9 @@ export interface NetworkRoute {
   PrefixListId?: string | undefined;
 
   /**
-   * <p>The route state. The possible values are <code>active</code> and <code>blackhole</code>.</p>
+   * <p>The route state. The possible values are <code>ACTIVE</code>, <code>BLACKHOLE</code>, and <code>PENDING_DEPLOYMENT</code>.</p>
+   *          <p>
+   *             <code>PENDING_DEPLOYMENT</code> - The route might not be installed, because routing policies or service insertion act on an overlapping CIDR block. The route is resolved only after the policy version is deployed. Only <code>ListCoreNetworkDryRunRoutes</code> returns this value.</p>
    * @public
    */
   State?: RouteState | undefined;
@@ -6187,6 +6505,27 @@ export interface NetworkRoute {
    * @public
    */
   Type?: RouteType | undefined;
+
+  /**
+   * <p>Indicates whether the route overlaps with another route, so that the route used to forward traffic can't be determined. Only <code>ListCoreNetworkDryRunRoutes</code> returns this value.</p>
+   * @public
+   */
+  IsOverlappingRoute?: boolean | undefined;
+
+  /**
+   * <p>How the route changes when the policy version is applied, compared to the current routes of the core network. Only <code>ListCoreNetworkDryRunRoutes</code> returns this value.</p>
+   *          <p>Possible values:</p>
+   *          <p>
+   *             <code>ADDED</code> - The policy version adds the route.</p>
+   *          <p>
+   *             <code>REMOVED</code> - The policy version removes the route.</p>
+   *          <p>
+   *             <code>UPDATED</code> - The policy version changes the route.</p>
+   *          <p>
+   *             <code>NO_CHANGES</code> - The policy version doesn't change the route.</p>
+   * @public
+   */
+  DryRunChangeState?: DryRunChangeState | undefined;
 }
 
 /**
@@ -6218,7 +6557,7 @@ export interface GetNetworkRoutesResponse {
   RouteTableType?: RouteTableType | undefined;
 
   /**
-   * <p>The route table creation time.</p>
+   * <p>The time when Network Manager last collected the routes in the route table.</p>
    * @public
    */
   RouteTableTimestamp?: Date | undefined;
@@ -6234,6 +6573,28 @@ export interface GetNetworkRoutesResponse {
    * @public
    */
   NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetNetworkScopeRequest {
+  /**
+   * <p>The ID of the network scope to describe.</p>
+   * @public
+   */
+  NetworkScopeId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetNetworkScopeResponse {
+  /**
+   * <p>Information about the network scope.</p>
+   * @public
+   */
+  NetworkScope: NetworkScope | undefined;
 }
 
 /**
@@ -7587,6 +7948,130 @@ export interface ListContextStoresResponse {
 /**
  * @public
  */
+export interface ListCoreNetworkDryRunRoutesRequest {
+  /**
+   * <p>The ID of the core network.</p>
+   * @public
+   */
+  CoreNetworkId: string | undefined;
+
+  /**
+   * <p>The edge location to return routes for.</p>
+   * @public
+   */
+  EdgeLocation: string | undefined;
+
+  /**
+   * <p>The name of the segment to return routes for. You must specify either <code>SegmentName</code> or <code>NetworkFunctionGroupName</code>, but not both.</p>
+   * @public
+   */
+  SegmentName?: string | undefined;
+
+  /**
+   * <p>The name of the network function group to return routes for. You must specify either <code>SegmentName</code> or <code>NetworkFunctionGroupName</code>, but not both.</p>
+   * @public
+   */
+  NetworkFunctionGroupName?: string | undefined;
+
+  /**
+   * <p>The ID of the policy version that the dry run was started for.</p>
+   * @public
+   */
+  PolicyVersionId: number | undefined;
+
+  /**
+   * <p>The Classless Inter-Domain Routing (CIDR) blocks that the routes must exactly match. You can specify up to 10 values.</p>
+   * @public
+   */
+  ExactCidrMatches?: string[] | undefined;
+
+  /**
+   * <p>The CIDR blocks for which to return the most specific route (longest prefix match). You can specify up to 10 values.</p>
+   * @public
+   */
+  LongestPrefixMatches?: string[] | undefined;
+
+  /**
+   * <p>The CIDR blocks that the CIDR blocks of the routes must be subnets of. You can specify up to 10 values.</p>
+   * @public
+   */
+  SubnetOfMatches?: string[] | undefined;
+
+  /**
+   * <p>The CIDR blocks that the CIDR blocks of the routes must encompass. For example, if you specify 10.24.34.0/23, the results include 10.24.34.0/22. You can specify up to 10 values.</p>
+   * @public
+   */
+  SupernetOfMatches?: string[] | undefined;
+
+  /**
+   * <p>The IDs of the prefix lists that the routes must belong to. You can specify up to 10 values.</p>
+   * @public
+   */
+  PrefixListIds?: string[] | undefined;
+
+  /**
+   * <p>The states of the routes to return. You can specify up to 10 values.</p>
+   * @public
+   */
+  States?: RouteState[] | undefined;
+
+  /**
+   * <p>The types of the routes to return. You can specify up to 10 values.</p>
+   * @public
+   */
+  Types?: RouteType[] | undefined;
+
+  /**
+   * <p>Filters the routes by destination. Possible values: <code>TRANSIT_GATEWAY_ATTACHMENT_ID</code>, <code>RESOURCE_ID</code>, or <code>RESOURCE_TYPE</code>. You can specify up to 20 filters, with up to 20 values for each filter.</p>
+   * @public
+   */
+  DestinationFilters?: Record<string, string[]> | undefined;
+
+  /**
+   * <p>The change states that the routes must have. For a description of each change state, see <code>NetworkRoute$DryRunChangeState</code>.</p>
+   * @public
+   */
+  DryRunChangeStates?: DryRunChangeState[] | undefined;
+
+  /**
+   * <p>Specifies whether to return only overlapping routes.</p>
+   * @public
+   */
+  IsOverlappingRoute?: boolean | undefined;
+
+  /**
+   * <p>The maximum number of results to return.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token for the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListCoreNetworkDryRunRoutesResponse {
+  /**
+   * <p>The routes that the policy version produces.</p>
+   * @public
+   */
+  NetworkRoutes?: NetworkRoute[] | undefined;
+
+  /**
+   * <p>The token for the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
 export interface ListCoreNetworkPolicyVersionsRequest {
   /**
    * <p>The ID of a core network.</p>
@@ -7864,9 +8349,21 @@ export interface ListCoreNetworksResponse {
 /**
  * @public
  */
-export interface ListOrganizationServiceAccessStatusRequest {
+export interface ListNetworkScopePrincipalsRequest {
   /**
-   * <p>The maximum number of results to return.</p>
+   * <p>The ID of the network scope.</p>
+   * @public
+   */
+  NetworkScopeId: string | undefined;
+
+  /**
+   * <p>The principals to return. Only principals that are associated with the network scope are returned, so a page can contain fewer than <code>MaxResults</code> principals and still include a <code>NextToken</code>. You can specify from 1 to 100 principals.</p>
+   * @public
+   */
+  Principals?: string[] | undefined;
+
+  /**
+   * <p>The maximum number of results to return. Valid values are from 1 to 500.</p>
    * @public
    */
   MaxResults?: number | undefined;
@@ -7879,357 +8376,80 @@ export interface ListOrganizationServiceAccessStatusRequest {
 }
 
 /**
- * <p>The status of an Amazon Web Services Organization and the accounts within that organization.</p>
+ * <p>Describes a principal associated with a network scope.</p>
  * @public
  */
-export interface OrganizationStatus {
+export interface NetworkScopePrincipal {
   /**
-   * <p>The ID of an Amazon Web Services Organization.</p>
+   * <p>The ID of the network scope.</p>
    * @public
    */
-  OrganizationId?: string | undefined;
+  NetworkScopeId: string | undefined;
 
   /**
-   * <p>The status  of the organization's AWS service access. This will be <code>ENABLED</code> or <code>DISABLED</code>.</p>
+   * <p>The principal.</p>
    * @public
    */
-  OrganizationAwsServiceAccessStatus?: string | undefined;
+  Principal: string | undefined;
 
   /**
-   * <p>The status of the SLR deployment for the account. This will be either <code>SUCCEEDED</code> or <code>IN_PROGRESS</code>.</p>
+   * <p>The AWS Regions of the network scope. A principal always has all of the Regions of the network scope. If the account isn't covered in a Region for a reason that you must fix, <code>StateReason</code> says so.</p>
    * @public
    */
-  SLRDeploymentStatus?: string | undefined;
+  PrincipalRegions: string[] | undefined;
 
   /**
-   * <p>The current service-linked role (SLR) deployment status for an Amazon Web Services Organization's accounts. This will be either <code>SUCCEEDED</code> or <code>IN_PROGRESS</code>.</p>
+   * <p>The state of the principal. The possible values are the following:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>ASSOCIATING</code>: The principal is being associated with the network scope.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ASSOCIATED</code>: The principal is associated with the network scope.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FAILED</code>: The principal isn't covered in any Region of the network scope. If you must fix the cause, <code>StateReason</code> describes it. The association is retried, and the principal becomes <code>ASSOCIATED</code> when it's covered in at least one Region.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DISASSOCIATING</code>: The principal is being disassociated from the network scope.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DISASSOCIATED</code>: The principal is disassociated from the network scope. The network scope then removes the principal, so <code>ListNetworkScopePrincipals</code> no longer returns it.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>INACTIVE</code>: The principal no longer qualifies for the network scope, because the account left the organization or the network scope's owner lost its standing in the organization. The network scope keeps the principal but doesn't cover it, and <code>StateReason</code> describes the cause. The principal returns to <code>ASSOCIATING</code> when the cause is resolved. This state applies only to network scopes with the <code>ORGANIZATIONS</code> access mode.</p>
+   *             </li>
+   *          </ul>
    * @public
    */
-  AccountStatusList?: AccountStatus[] | undefined;
+  State: NetworkScopePrincipalState | undefined;
+
+  /**
+   * <p>The reason for the current state of the principal. A reason is always returned for a principal in the <code>INACTIVE</code> state. For a principal in the <code>FAILED</code> state, or in the <code>ASSOCIATED</code> state when it covers only some of the Regions of the network scope, a reason is returned when the cause is one that you must fix. A reason is also returned for a principal in the <code>DISASSOCIATING</code> state when you must complete a prerequisite to finish removing it.</p>
+   * @public
+   */
+  StateReason?: NetworkScopePrincipalStateReason | undefined;
 }
 
 /**
  * @public
  */
-export interface ListOrganizationServiceAccessStatusResponse {
+export interface ListNetworkScopePrincipalsResponse {
   /**
-   * <p>Displays the status of an Amazon Web Services Organization.</p>
+   * <p>Information about the principals.</p>
    * @public
    */
-  OrganizationStatus?: OrganizationStatus | undefined;
+  NetworkScopePrincipals: NetworkScopePrincipal[] | undefined;
 
   /**
    * <p>The token for the next page of results.</p>
    * @public
    */
   NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListPeeringsRequest {
-  /**
-   * <p>The ID of a core network.</p>
-   * @public
-   */
-  CoreNetworkId?: string | undefined;
-
-  /**
-   * <p>Returns a list of a peering requests.</p>
-   * @public
-   */
-  PeeringType?: PeeringType | undefined;
-
-  /**
-   * <p>Returns a list edge locations for the </p>
-   * @public
-   */
-  EdgeLocation?: string | undefined;
-
-  /**
-   * <p>Returns a list of the peering request states.</p>
-   * @public
-   */
-  State?: PeeringState | undefined;
-
-  /**
-   * <p>The maximum number of results to return.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListPeeringsResponse {
-  /**
-   * <p>Lists the transit gateway peerings for the <code>ListPeerings</code> request.</p>
-   * @public
-   */
-  Peerings?: Peering[] | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListSseConnectsRequest {
-  /**
-   * <p>The maximum number of results to return.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListSseConnectsResponse {
-  /**
-   * <p>The SSE connects.</p>
-   * @public
-   */
-  SseConnects: SseConnect[] | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListSseConnectTransitGatewayAttachmentsRequest {
-  /**
-   * <p>The ID of an SSE connect. If you specify this parameter, only the attachments of this SSE connect are returned.</p>
-   * @public
-   */
-  SseConnectId?: string | undefined;
-
-  /**
-   * <p>The maximum number of results to return.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListSseConnectTransitGatewayAttachmentsResponse {
-  /**
-   * <p>The SSE connect transit gateway attachments.</p>
-   * @public
-   */
-  SseConnectTransitGatewayAttachments: SseConnectTransitGatewayAttachment[] | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListSSERegionsRequest {
-  /**
-   * <p>The SSE provider.</p>
-   * @public
-   */
-  SseVendor: string | undefined;
-
-  /**
-   * <p>The maximum number of results to return.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListSSERegionsResponse {
-  /**
-   * <p>The Regions where the SSE provider is available.</p>
-   * @public
-   */
-  Regions: string[] | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListTagsForResourceRequest {
-  /**
-   * <p>The Amazon Resource Name (ARN) of the resource.</p>
-   * @public
-   */
-  ResourceArn: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListTagsForResourceResponse {
-  /**
-   * <p>The list of tags.</p>
-   * @public
-   */
-  TagList?: Tag[] | undefined;
-}
-
-/**
- * @public
- */
-export interface PutAttachmentRoutingPolicyLabelRequest {
-  /**
-   * <p>The ID of the core network containing the attachment.</p>
-   * @public
-   */
-  CoreNetworkId: string | undefined;
-
-  /**
-   * <p>The ID of the attachment to apply the routing policy label to.</p>
-   * @public
-   */
-  AttachmentId: string | undefined;
-
-  /**
-   * <p>The routing policy label to apply to the attachment.</p>
-   * @public
-   */
-  RoutingPolicyLabel: string | undefined;
-
-  /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface PutAttachmentRoutingPolicyLabelResponse {
-  /**
-   * <p>The ID of the core network containing the attachment.</p>
-   * @public
-   */
-  CoreNetworkId?: string | undefined;
-
-  /**
-   * <p>The ID of the attachment that received the routing policy label.</p>
-   * @public
-   */
-  AttachmentId?: string | undefined;
-
-  /**
-   * <p>The routing policy label that was applied to the attachment.</p>
-   * @public
-   */
-  RoutingPolicyLabel?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface PutCoreNetworkPolicyRequest {
-  /**
-   * <p>The ID of a core network.</p>
-   * @public
-   */
-  CoreNetworkId: string | undefined;
-
-  /**
-   * <p>The policy document.</p>
-   * @public
-   */
-  PolicyDocument: __AutomaticJsonStringConversion | string | undefined;
-
-  /**
-   * <p>a core network policy description.</p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>The ID of a core network policy. </p>
-   * @public
-   */
-  LatestVersionId?: number | undefined;
-
-  /**
-   * <p>The client token associated with the request.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface PutCoreNetworkPolicyResponse {
-  /**
-   * <p>Describes the changed core network policy.</p>
-   * @public
-   */
-  CoreNetworkPolicy?: CoreNetworkPolicy | undefined;
-}
-
-/**
- * @public
- */
-export interface PutResourcePolicyRequest {
-  /**
-   * <p>The JSON resource policy document.</p>
-   * @public
-   */
-  PolicyDocument: __AutomaticJsonStringConversion | string | undefined;
-
-  /**
-   * <p>The ARN of the resource policy. </p>
-   * @public
-   */
-  ResourceArn: string | undefined;
 }

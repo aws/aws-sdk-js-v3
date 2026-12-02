@@ -57,6 +57,9 @@ export interface RestoreCoreNetworkPolicyVersionCommandOutput extends RestoreCor
  * //       },
  * //     ],
  * //     PolicyDocument: "STRING_VALUE",
+ * //     DryRunState: "PENDING" || "AVAILABLE" || "STALE" || "FAILED",
+ * //     DryRunUpdatedAt: new Date("TIMESTAMP"),
+ * //     DryRunFailureReason: "STRING_VALUE",
  * //   },
  * // };
  *

@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { PutCoreNetworkPolicyRequest, PutCoreNetworkPolicyResponse } from "../models/models_0";
+import type { PutCoreNetworkPolicyRequest, PutCoreNetworkPolicyResponse } from "../models/models_1";
 import { PutCoreNetworkPolicy$ } from "../schemas/schemas_0";
 
 /**
@@ -57,6 +57,9 @@ export interface PutCoreNetworkPolicyCommandOutput extends PutCoreNetworkPolicyR
  * //       },
  * //     ],
  * //     PolicyDocument: "STRING_VALUE",
+ * //     DryRunState: "PENDING" || "AVAILABLE" || "STALE" || "FAILED",
+ * //     DryRunUpdatedAt: new Date("TIMESTAMP"),
+ * //     DryRunFailureReason: "STRING_VALUE",
  * //   },
  * // };
  *

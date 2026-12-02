@@ -1,7 +1,7 @@
 // smithy-typescript generated code
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
-import { _ep0, _mw0, command } from "../commandBuilder";
+import { _ep2, _mw0, command } from "../commandBuilder";
 import type { UntagResourceRequest, UntagResourceResponse } from "../models/models_1";
 import { UntagResource$ } from "../schemas/schemas_0";
 
@@ -76,7 +76,7 @@ export interface UntagResourceCommandOutput extends UntagResourceResponse, __Met
  * @public
  */
 export class UntagResourceCommand extends command<UntagResourceCommandInput, UntagResourceCommandOutput>(
-  _ep0,
+  _ep2,
   _mw0,
   "UntagResource",
   UntagResource$

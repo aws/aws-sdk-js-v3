@@ -1,7 +1,7 @@
 // smithy-typescript generated code
 import type { ExceptionOptionType as __ExceptionOptionType } from "@smithy/core/client";
 
-import type { ValidationExceptionReason } from "./enums";
+import type { ErrorReasonCode, ValidationExceptionReason } from "./enums";
 import type { CoreNetworkPolicyError, ValidationExceptionField } from "./models_0";
 import { NetworkManagerServiceException as __BaseException } from "./NetworkManagerServiceException";
 
@@ -15,6 +15,11 @@ export class AccessDeniedException extends __BaseException {
   readonly $fault = "client" as const;
   Message: string | undefined;
   /**
+   * <p>A prerequisite that you must complete before you retry the request. Only the network scope operations return this value. Branch on this value rather than on <code>Message</code>. These are the same codes that a network scope and a network scope principal carry in <code>StateReason</code>, so a prerequisite that is missing when you make the request and one that is found to be missing later are reported the same way.</p>
+   * @public
+   */
+  ReasonCode?: ErrorReasonCode | undefined;
+  /**
    * @internal
    */
   constructor(opts: __ExceptionOptionType<AccessDeniedException, __BaseException>) {
@@ -25,6 +30,7 @@ export class AccessDeniedException extends __BaseException {
     });
     Object.setPrototypeOf(this, AccessDeniedException.prototype);
     this.Message = opts.Message;
+    this.ReasonCode = opts.ReasonCode;
   }
 }
 
@@ -186,6 +192,12 @@ export class ValidationException extends __BaseException {
    * @public
    */
   Fields?: ValidationExceptionField[] | undefined;
+
+  /**
+   * <p>A prerequisite that you must complete before you retry the request. Only the network scope operations return this value. Branch on this value rather than on <code>Message</code>. These are the same codes that a network scope and a network scope principal carry in <code>StateReason</code>, so a prerequisite that is missing when you make the request and one that is found to be missing later are reported the same way.</p>
+   * @public
+   */
+  ReasonCode?: ErrorReasonCode | undefined;
   /**
    * @internal
    */
@@ -199,6 +211,7 @@ export class ValidationException extends __BaseException {
     this.Message = opts.Message;
     this.Reason = opts.Reason;
     this.Fields = opts.Fields;
+    this.ReasonCode = opts.ReasonCode;
   }
 }
 

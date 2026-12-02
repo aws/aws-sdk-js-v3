@@ -1,7 +1,7 @@
 // smithy-typescript generated code
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
-import { _ep0, _mw0, command } from "../commandBuilder";
+import { _ep2, _mw0, command } from "../commandBuilder";
 import type { TagResourceRequest, TagResourceResponse } from "../models/models_1";
 import { TagResource$ } from "../schemas/schemas_0";
 
@@ -82,7 +82,7 @@ export interface TagResourceCommandOutput extends TagResourceResponse, __Metadat
  * @public
  */
 export class TagResourceCommand extends command<TagResourceCommandInput, TagResourceCommandOutput>(
-  _ep0,
+  _ep2,
   _mw0,
   "TagResource",
   TagResource$

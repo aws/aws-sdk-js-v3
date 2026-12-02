@@ -33,6 +33,11 @@ import {
   AssociateLinkCommand,
 } from "./commands/AssociateLinkCommand";
 import {
+  type AssociateNetworkScopePrincipalCommandInput,
+  type AssociateNetworkScopePrincipalCommandOutput,
+  AssociateNetworkScopePrincipalCommand,
+} from "./commands/AssociateNetworkScopePrincipalCommand";
+import {
   type AssociateTransitGatewayConnectPeerCommandInput,
   type AssociateTransitGatewayConnectPeerCommandOutput,
   AssociateTransitGatewayConnectPeerCommand,
@@ -87,6 +92,11 @@ import {
   type CreateLinkCommandOutput,
   CreateLinkCommand,
 } from "./commands/CreateLinkCommand";
+import {
+  type CreateNetworkScopeCommandInput,
+  type CreateNetworkScopeCommandOutput,
+  CreateNetworkScopeCommand,
+} from "./commands/CreateNetworkScopeCommand";
 import {
   type CreateSiteCommandInput,
   type CreateSiteCommandOutput,
@@ -178,6 +188,11 @@ import {
   DeleteLinkCommand,
 } from "./commands/DeleteLinkCommand";
 import {
+  type DeleteNetworkScopeCommandInput,
+  type DeleteNetworkScopeCommandOutput,
+  DeleteNetworkScopeCommand,
+} from "./commands/DeleteNetworkScopeCommand";
+import {
   type DeletePeeringCommandInput,
   type DeletePeeringCommandOutput,
   DeletePeeringCommand,
@@ -232,6 +247,11 @@ import {
   type DisassociateLinkCommandOutput,
   DisassociateLinkCommand,
 } from "./commands/DisassociateLinkCommand";
+import {
+  type DisassociateNetworkScopePrincipalCommandInput,
+  type DisassociateNetworkScopePrincipalCommandOutput,
+  DisassociateNetworkScopePrincipalCommand,
+} from "./commands/DisassociateNetworkScopePrincipalCommand";
 import {
   type DisassociateTransitGatewayConnectPeerCommandInput,
   type DisassociateTransitGatewayConnectPeerCommandOutput,
@@ -339,6 +359,11 @@ import {
   GetNetworkRoutesCommand,
 } from "./commands/GetNetworkRoutesCommand";
 import {
+  type GetNetworkScopeCommandInput,
+  type GetNetworkScopeCommandOutput,
+  GetNetworkScopeCommand,
+} from "./commands/GetNetworkScopeCommand";
+import {
   type GetNetworkTelemetryCommandInput,
   type GetNetworkTelemetryCommandOutput,
   GetNetworkTelemetryCommand,
@@ -445,6 +470,11 @@ import {
   ListContextStoresCommand,
 } from "./commands/ListContextStoresCommand";
 import {
+  type ListCoreNetworkDryRunRoutesCommandInput,
+  type ListCoreNetworkDryRunRoutesCommandOutput,
+  ListCoreNetworkDryRunRoutesCommand,
+} from "./commands/ListCoreNetworkDryRunRoutesCommand";
+import {
   type ListCoreNetworkPolicyVersionsCommandInput,
   type ListCoreNetworkPolicyVersionsCommandOutput,
   ListCoreNetworkPolicyVersionsCommand,
@@ -464,6 +494,16 @@ import {
   type ListCoreNetworksCommandOutput,
   ListCoreNetworksCommand,
 } from "./commands/ListCoreNetworksCommand";
+import {
+  type ListNetworkScopePrincipalsCommandInput,
+  type ListNetworkScopePrincipalsCommandOutput,
+  ListNetworkScopePrincipalsCommand,
+} from "./commands/ListNetworkScopePrincipalsCommand";
+import {
+  type ListNetworkScopesCommandInput,
+  type ListNetworkScopesCommandOutput,
+  ListNetworkScopesCommand,
+} from "./commands/ListNetworkScopesCommand";
 import {
   type ListOrganizationServiceAccessStatusCommandInput,
   type ListOrganizationServiceAccessStatusCommandOutput,
@@ -530,6 +570,11 @@ import {
   RestoreCoreNetworkPolicyVersionCommand,
 } from "./commands/RestoreCoreNetworkPolicyVersionCommand";
 import {
+  type StartCoreNetworkPolicyDryRunCommandInput,
+  type StartCoreNetworkPolicyDryRunCommandOutput,
+  StartCoreNetworkPolicyDryRunCommand,
+} from "./commands/StartCoreNetworkPolicyDryRunCommand";
+import {
   type StartOrganizationServiceAccessUpdateCommandInput,
   type StartOrganizationServiceAccessUpdateCommandOutput,
   StartOrganizationServiceAccessUpdateCommand,
@@ -595,6 +640,11 @@ import {
   UpdateNetworkResourceMetadataCommand,
 } from "./commands/UpdateNetworkResourceMetadataCommand";
 import {
+  type UpdateNetworkScopeCommandInput,
+  type UpdateNetworkScopeCommandOutput,
+  UpdateNetworkScopeCommand,
+} from "./commands/UpdateNetworkScopeCommand";
+import {
   type UpdateSiteCommandInput,
   type UpdateSiteCommandOutput,
   UpdateSiteCommand,
@@ -640,12 +690,15 @@ import { paginateListContextChanges } from "./pagination/ListContextChangesPagin
 import { paginateListContexts } from "./pagination/ListContextsPaginator";
 import { paginateListContextStoreAssociations } from "./pagination/ListContextStoreAssociationsPaginator";
 import { paginateListContextStores } from "./pagination/ListContextStoresPaginator";
+import { paginateListCoreNetworkDryRunRoutes } from "./pagination/ListCoreNetworkDryRunRoutesPaginator";
 import { paginateListCoreNetworkPolicyVersions } from "./pagination/ListCoreNetworkPolicyVersionsPaginator";
 import {
   paginateListCoreNetworkPrefixListAssociations,
 } from "./pagination/ListCoreNetworkPrefixListAssociationsPaginator";
 import { paginateListCoreNetworkRoutingInformation } from "./pagination/ListCoreNetworkRoutingInformationPaginator";
 import { paginateListCoreNetworks } from "./pagination/ListCoreNetworksPaginator";
+import { paginateListNetworkScopePrincipals } from "./pagination/ListNetworkScopePrincipalsPaginator";
+import { paginateListNetworkScopes } from "./pagination/ListNetworkScopesPaginator";
 import { paginateListPeerings } from "./pagination/ListPeeringsPaginator";
 import { paginateListSseConnects } from "./pagination/ListSseConnectsPaginator";
 import {
@@ -659,6 +712,7 @@ const commands = {
   AssociateContextStoreCommand,
   AssociateCustomerGatewayCommand,
   AssociateLinkCommand,
+  AssociateNetworkScopePrincipalCommand,
   AssociateTransitGatewayConnectPeerCommand,
   CreateConnectAttachmentCommand,
   CreateConnectionCommand,
@@ -670,6 +724,7 @@ const commands = {
   CreateDirectConnectGatewayAttachmentCommand,
   CreateGlobalNetworkCommand,
   CreateLinkCommand,
+  CreateNetworkScopeCommand,
   CreateSiteCommand,
   CreateSiteToSiteVpnAttachmentCommand,
   CreateSseConnectCommand,
@@ -688,6 +743,7 @@ const commands = {
   DeleteDeviceCommand,
   DeleteGlobalNetworkCommand,
   DeleteLinkCommand,
+  DeleteNetworkScopeCommand,
   DeletePeeringCommand,
   DeleteResourcePolicyCommand,
   DeleteSiteCommand,
@@ -699,6 +755,7 @@ const commands = {
   DisassociateContextStoreCommand,
   DisassociateCustomerGatewayCommand,
   DisassociateLinkCommand,
+  DisassociateNetworkScopePrincipalCommand,
   DisassociateTransitGatewayConnectPeerCommand,
   ExecuteCoreNetworkChangeSetCommand,
   GetConnectAttachmentCommand,
@@ -721,6 +778,7 @@ const commands = {
   GetNetworkResourceRelationshipsCommand,
   GetNetworkResourcesCommand,
   GetNetworkRoutesCommand,
+  GetNetworkScopeCommand,
   GetNetworkTelemetryCommand,
   GetResourcePolicyCommand,
   GetRouteAnalysisCommand,
@@ -743,10 +801,13 @@ const commands = {
   ListContextsCommand,
   ListContextStoreAssociationsCommand,
   ListContextStoresCommand,
+  ListCoreNetworkDryRunRoutesCommand,
   ListCoreNetworkPolicyVersionsCommand,
   ListCoreNetworkPrefixListAssociationsCommand,
   ListCoreNetworkRoutingInformationCommand,
   ListCoreNetworksCommand,
+  ListNetworkScopePrincipalsCommand,
+  ListNetworkScopesCommand,
   ListOrganizationServiceAccessStatusCommand,
   ListPeeringsCommand,
   ListSseConnectsCommand,
@@ -760,6 +821,7 @@ const commands = {
   RejectAttachmentCommand,
   RemoveAttachmentRoutingPolicyLabelCommand,
   RestoreCoreNetworkPolicyVersionCommand,
+  StartCoreNetworkPolicyDryRunCommand,
   StartOrganizationServiceAccessUpdateCommand,
   StartRouteAnalysisCommand,
   TagResourceCommand,
@@ -773,6 +835,7 @@ const commands = {
   UpdateGlobalNetworkCommand,
   UpdateLinkCommand,
   UpdateNetworkResourceMetadataCommand,
+  UpdateNetworkScopeCommand,
   UpdateSiteCommand,
   UpdateSseConnectCommand,
   UpdateVpcAttachmentCommand,
@@ -804,10 +867,13 @@ const paginators = {
   paginateListContexts,
   paginateListContextStoreAssociations,
   paginateListContextStores,
+  paginateListCoreNetworkDryRunRoutes,
   paginateListCoreNetworkPolicyVersions,
   paginateListCoreNetworkPrefixListAssociations,
   paginateListCoreNetworkRoutingInformation,
   paginateListCoreNetworks,
+  paginateListNetworkScopePrincipals,
+  paginateListNetworkScopes,
   paginateListPeerings,
   paginateListSseConnects,
   paginateListSseConnectTransitGatewayAttachments,
@@ -905,6 +971,23 @@ export interface NetworkManager {
     args: AssociateLinkCommandInput,
     options: NetworkManagerRequestOptions,
     cb: (err: any, data?: AssociateLinkCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link AssociateNetworkScopePrincipalCommand}
+   */
+  associateNetworkScopePrincipal(
+    args: AssociateNetworkScopePrincipalCommandInput,
+    options?: NetworkManagerRequestOptions
+  ): Promise<AssociateNetworkScopePrincipalCommandOutput>;
+  associateNetworkScopePrincipal(
+    args: AssociateNetworkScopePrincipalCommandInput,
+    cb: (err: any, data?: AssociateNetworkScopePrincipalCommandOutput) => void
+  ): void;
+  associateNetworkScopePrincipal(
+    args: AssociateNetworkScopePrincipalCommandInput,
+    options: NetworkManagerRequestOptions,
+    cb: (err: any, data?: AssociateNetworkScopePrincipalCommandOutput) => void
   ): void;
 
   /**
@@ -1093,6 +1176,23 @@ export interface NetworkManager {
     args: CreateLinkCommandInput,
     options: NetworkManagerRequestOptions,
     cb: (err: any, data?: CreateLinkCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateNetworkScopeCommand}
+   */
+  createNetworkScope(
+    args: CreateNetworkScopeCommandInput,
+    options?: NetworkManagerRequestOptions
+  ): Promise<CreateNetworkScopeCommandOutput>;
+  createNetworkScope(
+    args: CreateNetworkScopeCommandInput,
+    cb: (err: any, data?: CreateNetworkScopeCommandOutput) => void
+  ): void;
+  createNetworkScope(
+    args: CreateNetworkScopeCommandInput,
+    options: NetworkManagerRequestOptions,
+    cb: (err: any, data?: CreateNetworkScopeCommandOutput) => void
   ): void;
 
   /**
@@ -1402,6 +1502,23 @@ export interface NetworkManager {
   ): void;
 
   /**
+   * @see {@link DeleteNetworkScopeCommand}
+   */
+  deleteNetworkScope(
+    args: DeleteNetworkScopeCommandInput,
+    options?: NetworkManagerRequestOptions
+  ): Promise<DeleteNetworkScopeCommandOutput>;
+  deleteNetworkScope(
+    args: DeleteNetworkScopeCommandInput,
+    cb: (err: any, data?: DeleteNetworkScopeCommandOutput) => void
+  ): void;
+  deleteNetworkScope(
+    args: DeleteNetworkScopeCommandInput,
+    options: NetworkManagerRequestOptions,
+    cb: (err: any, data?: DeleteNetworkScopeCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DeletePeeringCommand}
    */
   deletePeering(
@@ -1587,6 +1704,23 @@ export interface NetworkManager {
     args: DisassociateLinkCommandInput,
     options: NetworkManagerRequestOptions,
     cb: (err: any, data?: DisassociateLinkCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DisassociateNetworkScopePrincipalCommand}
+   */
+  disassociateNetworkScopePrincipal(
+    args: DisassociateNetworkScopePrincipalCommandInput,
+    options?: NetworkManagerRequestOptions
+  ): Promise<DisassociateNetworkScopePrincipalCommandOutput>;
+  disassociateNetworkScopePrincipal(
+    args: DisassociateNetworkScopePrincipalCommandInput,
+    cb: (err: any, data?: DisassociateNetworkScopePrincipalCommandOutput) => void
+  ): void;
+  disassociateNetworkScopePrincipal(
+    args: DisassociateNetworkScopePrincipalCommandInput,
+    options: NetworkManagerRequestOptions,
+    cb: (err: any, data?: DisassociateNetworkScopePrincipalCommandOutput) => void
   ): void;
 
   /**
@@ -1961,6 +2095,23 @@ export interface NetworkManager {
     args: GetNetworkRoutesCommandInput,
     options: NetworkManagerRequestOptions,
     cb: (err: any, data?: GetNetworkRoutesCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetNetworkScopeCommand}
+   */
+  getNetworkScope(
+    args: GetNetworkScopeCommandInput,
+    options?: NetworkManagerRequestOptions
+  ): Promise<GetNetworkScopeCommandOutput>;
+  getNetworkScope(
+    args: GetNetworkScopeCommandInput,
+    cb: (err: any, data?: GetNetworkScopeCommandOutput) => void
+  ): void;
+  getNetworkScope(
+    args: GetNetworkScopeCommandInput,
+    options: NetworkManagerRequestOptions,
+    cb: (err: any, data?: GetNetworkScopeCommandOutput) => void
   ): void;
 
   /**
@@ -2342,6 +2493,23 @@ export interface NetworkManager {
   ): void;
 
   /**
+   * @see {@link ListCoreNetworkDryRunRoutesCommand}
+   */
+  listCoreNetworkDryRunRoutes(
+    args: ListCoreNetworkDryRunRoutesCommandInput,
+    options?: NetworkManagerRequestOptions
+  ): Promise<ListCoreNetworkDryRunRoutesCommandOutput>;
+  listCoreNetworkDryRunRoutes(
+    args: ListCoreNetworkDryRunRoutesCommandInput,
+    cb: (err: any, data?: ListCoreNetworkDryRunRoutesCommandOutput) => void
+  ): void;
+  listCoreNetworkDryRunRoutes(
+    args: ListCoreNetworkDryRunRoutesCommandInput,
+    options: NetworkManagerRequestOptions,
+    cb: (err: any, data?: ListCoreNetworkDryRunRoutesCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListCoreNetworkPolicyVersionsCommand}
    */
   listCoreNetworkPolicyVersions(
@@ -2408,6 +2576,41 @@ export interface NetworkManager {
     args: ListCoreNetworksCommandInput,
     options: NetworkManagerRequestOptions,
     cb: (err: any, data?: ListCoreNetworksCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListNetworkScopePrincipalsCommand}
+   */
+  listNetworkScopePrincipals(
+    args: ListNetworkScopePrincipalsCommandInput,
+    options?: NetworkManagerRequestOptions
+  ): Promise<ListNetworkScopePrincipalsCommandOutput>;
+  listNetworkScopePrincipals(
+    args: ListNetworkScopePrincipalsCommandInput,
+    cb: (err: any, data?: ListNetworkScopePrincipalsCommandOutput) => void
+  ): void;
+  listNetworkScopePrincipals(
+    args: ListNetworkScopePrincipalsCommandInput,
+    options: NetworkManagerRequestOptions,
+    cb: (err: any, data?: ListNetworkScopePrincipalsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListNetworkScopesCommand}
+   */
+  listNetworkScopes(): Promise<ListNetworkScopesCommandOutput>;
+  listNetworkScopes(
+    args: ListNetworkScopesCommandInput,
+    options?: NetworkManagerRequestOptions
+  ): Promise<ListNetworkScopesCommandOutput>;
+  listNetworkScopes(
+    args: ListNetworkScopesCommandInput,
+    cb: (err: any, data?: ListNetworkScopesCommandOutput) => void
+  ): void;
+  listNetworkScopes(
+    args: ListNetworkScopesCommandInput,
+    options: NetworkManagerRequestOptions,
+    cb: (err: any, data?: ListNetworkScopesCommandOutput) => void
   ): void;
 
   /**
@@ -2636,6 +2839,23 @@ export interface NetworkManager {
   ): void;
 
   /**
+   * @see {@link StartCoreNetworkPolicyDryRunCommand}
+   */
+  startCoreNetworkPolicyDryRun(
+    args: StartCoreNetworkPolicyDryRunCommandInput,
+    options?: NetworkManagerRequestOptions
+  ): Promise<StartCoreNetworkPolicyDryRunCommandOutput>;
+  startCoreNetworkPolicyDryRun(
+    args: StartCoreNetworkPolicyDryRunCommandInput,
+    cb: (err: any, data?: StartCoreNetworkPolicyDryRunCommandOutput) => void
+  ): void;
+  startCoreNetworkPolicyDryRun(
+    args: StartCoreNetworkPolicyDryRunCommandInput,
+    options: NetworkManagerRequestOptions,
+    cb: (err: any, data?: StartCoreNetworkPolicyDryRunCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link StartOrganizationServiceAccessUpdateCommand}
    */
   startOrganizationServiceAccessUpdate(
@@ -2854,6 +3074,23 @@ export interface NetworkManager {
     args: UpdateNetworkResourceMetadataCommandInput,
     options: NetworkManagerRequestOptions,
     cb: (err: any, data?: UpdateNetworkResourceMetadataCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UpdateNetworkScopeCommand}
+   */
+  updateNetworkScope(
+    args: UpdateNetworkScopeCommandInput,
+    options?: NetworkManagerRequestOptions
+  ): Promise<UpdateNetworkScopeCommandOutput>;
+  updateNetworkScope(
+    args: UpdateNetworkScopeCommandInput,
+    cb: (err: any, data?: UpdateNetworkScopeCommandOutput) => void
+  ): void;
+  updateNetworkScope(
+    args: UpdateNetworkScopeCommandInput,
+    options: NetworkManagerRequestOptions,
+    cb: (err: any, data?: UpdateNetworkScopeCommandOutput) => void
   ): void;
 
   /**
@@ -3194,6 +3431,17 @@ export interface NetworkManager {
   ): Paginator<ListContextStoresCommandOutput>;
 
   /**
+   * @see {@link ListCoreNetworkDryRunRoutesCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListCoreNetworkDryRunRoutesCommandOutput}.
+   */
+  paginateListCoreNetworkDryRunRoutes(
+    args: ListCoreNetworkDryRunRoutesCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListCoreNetworkDryRunRoutesCommandOutput>;
+
+  /**
    * @see {@link ListCoreNetworkPolicyVersionsCommand}
    * @param args - command input.
    * @param paginationConfig - optional pagination config.
@@ -3236,6 +3484,28 @@ export interface NetworkManager {
     args?: ListCoreNetworksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<ListCoreNetworksCommandOutput>;
+
+  /**
+   * @see {@link ListNetworkScopePrincipalsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListNetworkScopePrincipalsCommandOutput}.
+   */
+  paginateListNetworkScopePrincipals(
+    args: ListNetworkScopePrincipalsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListNetworkScopePrincipalsCommandOutput>;
+
+  /**
+   * @see {@link ListNetworkScopesCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListNetworkScopesCommandOutput}.
+   */
+  paginateListNetworkScopes(
+    args?: ListNetworkScopesCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListNetworkScopesCommandOutput>;
 
   /**
    * @see {@link ListPeeringsCommand}

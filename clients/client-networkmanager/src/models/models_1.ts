@@ -1,6 +1,17 @@
 // smithy-typescript generated code
-import type { NatGatewaySupportState, NatGatewaySupportValue } from "./enums";
+import { AutomaticJsonStringConversion as __AutomaticJsonStringConversion } from "@smithy/core/serde";
+
 import type {
+  DryRunState,
+  NatGatewaySupportState,
+  NatGatewaySupportValue,
+  NetworkScopeAccessMode,
+  NetworkScopeState,
+  PeeringState,
+  PeeringType,
+} from "./enums";
+import type {
+  AccountStatus,
   Attachment,
   AWSLocation,
   Bandwidth,
@@ -15,15 +26,473 @@ import type {
   Location,
   NatRule,
   NatRuleRequest,
-  OrganizationStatus,
+  NetworkScope,
+  NetworkScopeStateReason,
+  Peering,
   RouteAnalysis,
   Site,
   SseConnect,
+  SseConnectTransitGatewayAttachment,
   Tag,
   TransitGatewayRegistration,
   VpcAttachment,
   VpcOptions,
 } from "./models_0";
+
+/**
+ * @public
+ */
+export interface ListNetworkScopesRequest {
+  /**
+   * <p>The maximum number of results to return. Valid values are from 1 to 500.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token for the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * <p>Describes a network scope returned by <code>ListNetworkScopes</code>.</p>
+ * @public
+ */
+export interface NetworkScopeSummary {
+  /**
+   * <p>The ID of the network scope.</p>
+   * @public
+   */
+  NetworkScopeId: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the network scope.</p>
+   * @public
+   */
+  NetworkScopeArn: string | undefined;
+
+  /**
+   * <p>The name of the network scope.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>How the network scope admits principals. Each principal must be the ID of an AWS account that has the AWS Network Manager service-linked role. With <code>ACCOUNTS</code>, the account can be any AWS account. With <code>ORGANIZATIONS</code>, the account that owns the network scope must be the management account or a delegated administrator for AWS Network Manager in its organization, and each principal must be an active member account of that organization. A delegated administrator can't add the management account. You choose the access mode when you create the network scope, and you can't change it.</p>
+   * @public
+   */
+  AccessMode: NetworkScopeAccessMode | undefined;
+
+  /**
+   * <p>The state of the network scope. To see the Regions of the network scope, call <code>GetNetworkScope</code>.</p>
+   * @public
+   */
+  State: NetworkScopeState | undefined;
+
+  /**
+   * <p>The reason for the current state of the network scope, if a reason applies.</p>
+   * @public
+   */
+  StateReason?: NetworkScopeStateReason | undefined;
+
+  /**
+   * <p>The date and time that the network scope was created.</p>
+   * @public
+   */
+  CreatedAt: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListNetworkScopesResponse {
+  /**
+   * <p>Information about the network scopes.</p>
+   * @public
+   */
+  NetworkScopes: NetworkScopeSummary[] | undefined;
+
+  /**
+   * <p>The token for the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListOrganizationServiceAccessStatusRequest {
+  /**
+   * <p>The maximum number of results to return.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token for the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * <p>The status of an Amazon Web Services Organization and the accounts within that organization.</p>
+ * @public
+ */
+export interface OrganizationStatus {
+  /**
+   * <p>The ID of an Amazon Web Services Organization.</p>
+   * @public
+   */
+  OrganizationId?: string | undefined;
+
+  /**
+   * <p>The status  of the organization's AWS service access. This will be <code>ENABLED</code> or <code>DISABLED</code>.</p>
+   * @public
+   */
+  OrganizationAwsServiceAccessStatus?: string | undefined;
+
+  /**
+   * <p>The status of the SLR deployment for the account. This will be either <code>SUCCEEDED</code> or <code>IN_PROGRESS</code>.</p>
+   * @public
+   */
+  SLRDeploymentStatus?: string | undefined;
+
+  /**
+   * <p>The current service-linked role (SLR) deployment status for an Amazon Web Services Organization's accounts. This will be either <code>SUCCEEDED</code> or <code>IN_PROGRESS</code>.</p>
+   * @public
+   */
+  AccountStatusList?: AccountStatus[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListOrganizationServiceAccessStatusResponse {
+  /**
+   * <p>Displays the status of an Amazon Web Services Organization.</p>
+   * @public
+   */
+  OrganizationStatus?: OrganizationStatus | undefined;
+
+  /**
+   * <p>The token for the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListPeeringsRequest {
+  /**
+   * <p>The ID of a core network.</p>
+   * @public
+   */
+  CoreNetworkId?: string | undefined;
+
+  /**
+   * <p>Returns a list of a peering requests.</p>
+   * @public
+   */
+  PeeringType?: PeeringType | undefined;
+
+  /**
+   * <p>Returns a list edge locations for the </p>
+   * @public
+   */
+  EdgeLocation?: string | undefined;
+
+  /**
+   * <p>Returns a list of the peering request states.</p>
+   * @public
+   */
+  State?: PeeringState | undefined;
+
+  /**
+   * <p>The maximum number of results to return.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token for the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListPeeringsResponse {
+  /**
+   * <p>Lists the transit gateway peerings for the <code>ListPeerings</code> request.</p>
+   * @public
+   */
+  Peerings?: Peering[] | undefined;
+
+  /**
+   * <p>The token for the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListSseConnectsRequest {
+  /**
+   * <p>The maximum number of results to return.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token for the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListSseConnectsResponse {
+  /**
+   * <p>The SSE connects.</p>
+   * @public
+   */
+  SseConnects: SseConnect[] | undefined;
+
+  /**
+   * <p>The token for the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListSseConnectTransitGatewayAttachmentsRequest {
+  /**
+   * <p>The ID of an SSE connect. If you specify this parameter, only the attachments of this SSE connect are returned.</p>
+   * @public
+   */
+  SseConnectId?: string | undefined;
+
+  /**
+   * <p>The maximum number of results to return.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token for the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListSseConnectTransitGatewayAttachmentsResponse {
+  /**
+   * <p>The SSE connect transit gateway attachments.</p>
+   * @public
+   */
+  SseConnectTransitGatewayAttachments: SseConnectTransitGatewayAttachment[] | undefined;
+
+  /**
+   * <p>The token for the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListSSERegionsRequest {
+  /**
+   * <p>The SSE provider.</p>
+   * @public
+   */
+  SseVendor: string | undefined;
+
+  /**
+   * <p>The maximum number of results to return.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token for the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListSSERegionsResponse {
+  /**
+   * <p>The Regions where the SSE provider is available.</p>
+   * @public
+   */
+  Regions: string[] | undefined;
+
+  /**
+   * <p>The token for the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListTagsForResourceRequest {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the resource.</p>
+   * @public
+   */
+  ResourceArn: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListTagsForResourceResponse {
+  /**
+   * <p>The list of tags.</p>
+   * @public
+   */
+  TagList?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PutAttachmentRoutingPolicyLabelRequest {
+  /**
+   * <p>The ID of the core network containing the attachment.</p>
+   * @public
+   */
+  CoreNetworkId: string | undefined;
+
+  /**
+   * <p>The ID of the attachment to apply the routing policy label to.</p>
+   * @public
+   */
+  AttachmentId: string | undefined;
+
+  /**
+   * <p>The routing policy label to apply to the attachment.</p>
+   * @public
+   */
+  RoutingPolicyLabel: string | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PutAttachmentRoutingPolicyLabelResponse {
+  /**
+   * <p>The ID of the core network containing the attachment.</p>
+   * @public
+   */
+  CoreNetworkId?: string | undefined;
+
+  /**
+   * <p>The ID of the attachment that received the routing policy label.</p>
+   * @public
+   */
+  AttachmentId?: string | undefined;
+
+  /**
+   * <p>The routing policy label that was applied to the attachment.</p>
+   * @public
+   */
+  RoutingPolicyLabel?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PutCoreNetworkPolicyRequest {
+  /**
+   * <p>The ID of a core network.</p>
+   * @public
+   */
+  CoreNetworkId: string | undefined;
+
+  /**
+   * <p>The policy document.</p>
+   * @public
+   */
+  PolicyDocument: __AutomaticJsonStringConversion | string | undefined;
+
+  /**
+   * <p>a core network policy description.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The ID of a core network policy. </p>
+   * @public
+   */
+  LatestVersionId?: number | undefined;
+
+  /**
+   * <p>The client token associated with the request.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PutCoreNetworkPolicyResponse {
+  /**
+   * <p>Describes the changed core network policy.</p>
+   * @public
+   */
+  CoreNetworkPolicy?: CoreNetworkPolicy | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PutResourcePolicyRequest {
+  /**
+   * <p>The JSON resource policy document.</p>
+   * @public
+   */
+  PolicyDocument: __AutomaticJsonStringConversion | string | undefined;
+
+  /**
+   * <p>The ARN of the resource policy. </p>
+   * @public
+   */
+  ResourceArn: string | undefined;
+}
 
 /**
  * @public
@@ -146,6 +615,52 @@ export interface RestoreCoreNetworkPolicyVersionResponse {
    * @public
    */
   CoreNetworkPolicy?: CoreNetworkPolicy | undefined;
+}
+
+/**
+ * @public
+ */
+export interface StartCoreNetworkPolicyDryRunRequest {
+  /**
+   * <p>The ID of the core network.</p>
+   * @public
+   */
+  CoreNetworkId: string | undefined;
+
+  /**
+   * <p>The ID of the policy version for which to start the dry run.</p>
+   * @public
+   */
+  PolicyVersionId: number | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If a dry run is already in the <code>PENDING</code> state for the policy version, the service returns the current <code>DryRunState</code> of that dry run and doesn't start another dry run.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface StartCoreNetworkPolicyDryRunResponse {
+  /**
+   * <p>The ID of the core network.</p>
+   * @public
+   */
+  CoreNetworkId?: string | undefined;
+
+  /**
+   * <p>The ID of the policy version.</p>
+   * @public
+   */
+  PolicyVersionId?: number | undefined;
+
+  /**
+   * <p>The state of the dry run.</p>
+   * @public
+   */
+  DryRunState?: DryRunState | undefined;
 }
 
 /**
@@ -677,6 +1192,40 @@ export interface UpdateNetworkResourceMetadataResponse {
    * @public
    */
   Metadata?: Record<string, string> | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateNetworkScopeRequest {
+  /**
+   * <p>The ID of the network scope to update.</p>
+   * @public
+   */
+  NetworkScopeId: string | undefined;
+
+  /**
+   * <p>The new name of the network scope. The name can be up to 128 characters long and can contain letters, numbers, and spaces, as well as the following characters: . _ : / + = @ -. If you omit this parameter, the name is unchanged.</p>
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * <p>The complete set of AWS Regions for the network scope. The Regions that you specify replace the existing Regions of the network scope. Each Region must be one where AWS Ops Agent for networking is available. If you omit this parameter, the Regions are unchanged.</p>
+   * @public
+   */
+  NetworkScopeRegions?: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateNetworkScopeResponse {
+  /**
+   * <p>Information about the network scope.</p>
+   * @public
+   */
+  NetworkScope: NetworkScope | undefined;
 }
 
 /**

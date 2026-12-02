@@ -5,7 +5,7 @@ import { _ep0, _mw0, command } from "../commandBuilder";
 import type {
   ListOrganizationServiceAccessStatusRequest,
   ListOrganizationServiceAccessStatusResponse,
-} from "../models/models_0";
+} from "../models/models_1";
 import { ListOrganizationServiceAccessStatus$ } from "../schemas/schemas_0";
 
 /**
