@@ -102,7 +102,7 @@ export function createDynamicClient(ast: SmithyAst, options: DynamicClientOption
   // (e.g. `client.listTables({})` instead of `client.send(new ListTablesCommand({}))`).
   // It mirrors the non-modular interface (e.g. `DynamoDB` vs `DynamoDBClient`).
   const AggregatedClass = class extends (ClientClass as any) {
-    public call(
+    public async call(
       operation: string,
       input?: Record<string, any>,
       options?: Record<string, any>

@@ -532,7 +532,7 @@
     "CompactSmithyAst": "type(interface)",
     "CompactString": "type(union)",
     "compressSmithyAst": "function",
-    "CompressSmithyAstOptions": "type(interface)",
+    "CompressSmithyAstOptions": "type(object)",
     "createDynamicClient": "function",
     "decompressSmithyAst": "function",
     "DEFAULT_DROPPED_TRAITS": "object",

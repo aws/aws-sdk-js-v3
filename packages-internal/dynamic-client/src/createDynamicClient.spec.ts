@@ -99,7 +99,7 @@ describe("createDynamicClient", () => {
     (client as any).emptyInputOutput = (...args: unknown[]) => (calls.push(args), Promise.resolve("output"));
     await expect(client.call("EmptyInputOutput", { a: 1 }, { b: 2 })).resolves.toBe("output");
     expect(calls).toEqual([[{ a: 1 }, { b: 2 }]]);
-    expect(() => client.call("NoSuchOperation")).toThrow(/has no operation NoSuchOperation/);
+    await expect(client.call("NoSuchOperation")).rejects.toThrow(/has no operation NoSuchOperation/);
   });
 
   it("does not attach aggregated methods to the bare-bones client", () => {
@@ -122,6 +122,33 @@ describe("createDynamicClient", () => {
     expect(client.config.protocol.constructor.name).toMatch(/SmithyRpcV2CborProtocol$/);
     expect(command.schema[2]).toBe("EmptyInputOutput");
   });
+
+  for (const awsService of [false, true]) {
+    it(`resolves a configured endpoint for a model without an endpoint trait (aws.api#service: ${awsService})`, async () => {
+      const ast = structuredClone(rpcv2CborAst) as any;
+      const service = ast.shapes["smithy.protocoltests.rpcv2Cbor#RpcV2Protocol"];
+      delete service.traits["smithy.rules#endpointRuleSet"];
+      if (awsService) {
+        service.traits["aws.api#service"] = { sdkId: "RpcV2Protocol", endpointPrefix: "rpcv2" };
+      }
+      const hostnames: string[] = [];
+      const { RpcV2ProtocolClient, EmptyInputOutputCommand } = createDynamicClient(ast);
+      const client = new RpcV2ProtocolClient({
+        region: "us-east-1",
+        endpoint: "https://example.com",
+        credentials: { accessKeyId: "a", secretAccessKey: "b" },
+        requestHandler: {
+          handle: async (request: any) => {
+            hostnames.push(request.hostname);
+            throw new Error("request sent");
+          },
+          destroy() {},
+        },
+      });
+      await expect(client.send(new EmptyInputOutputCommand({}))).rejects.toThrow("request sent");
+      expect(hostnames).toEqual(["example.com"]);
+    });
+  }
 
   it("throws for an unsupported protocol", () => {
     class OtherProtocol {

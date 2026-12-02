@@ -1,6 +1,7 @@
 import type { ModelIndex } from "../ast/ModelIndex";
 import { parseShapeId } from "../ast/ModelIndex";
 import type { AstMember, AstShape, AstTraits } from "../ast/types";
+import { defaultEndpointParameters } from "../endpoint/defaultEndpointParameters";
 
 /**
  * An operation as seen by customization predicates.
@@ -92,14 +93,19 @@ export class ModelQueries {
   }
 
   /**
-   * @returns the rule set or BDD endpoint parameters of the service.
+   * @returns the BDD or rule set endpoint parameters of the service, or those
+   *   of the default rule set when the service has neither.
    */
   public endpointParameters(): Record<string, EndpointParameterDefinition> {
     const trait = (this.serviceTraits["smithy.rules#endpointBdd"] ??
       this.serviceTraits["smithy.rules#endpointRuleSet"]) as
       | { parameters?: Record<string, EndpointParameterDefinition> }
       | undefined;
-    return trait?.parameters ?? {};
+    // CAUTION: a command with no endpoint parameter instructions resolves the
+    // whole client config as endpoint parameters.
+    return (
+      trait?.parameters ?? (defaultEndpointParameters(this.service) as Record<string, EndpointParameterDefinition>)
+    );
   }
 
   private hasEventStreamMember(shape: AstShape | undefined): boolean {

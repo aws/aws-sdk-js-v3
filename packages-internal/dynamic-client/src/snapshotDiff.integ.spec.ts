@@ -102,9 +102,16 @@ describe("HTTP message snapshot diff against generated clients", () => {
   for (const name of clients) {
     describe(name, () => {
       const dir = (folder: string) => join(outputPath, folder, name);
-      const state: { static?: Exports; dynamic?: Exports; operations: string[]; errors: string[] } = {
+      const state: {
+        static?: Exports;
+        dynamic?: Exports;
+        operations: string[];
+        errors: string[];
+        committedDiffs: Record<string, string>;
+      } = {
         operations: [],
         errors: [],
+        committedDiffs: {},
       };
 
       beforeAll(async () => {
@@ -124,6 +131,7 @@ describe("HTTP message snapshot diff against generated clients", () => {
         // Later clients of this class resolve their config in the constructor,
         // which the runner reads before sending.
         await new state.dynamic![clientName]({ region: "us-east-1" }).loadDependencies();
+        state.committedDiffs = readFiles(dir("diff"));
         for (const folder of ["static", "dynamic", "diff", "diff-static-error"]) {
           rmSync(dir(folder), { recursive: true, force: true });
         }
@@ -153,7 +161,10 @@ describe("HTTP message snapshot diff against generated clients", () => {
           mkdirSync(join(target, ".."), { recursive: true });
           writeFileSync(target, diff, "utf-8");
         }
-        expect(existsSync(dir("static"))).toBe(true);
+        expect(listFiles(dir("static")).length).toBeGreaterThan(0);
+        // Fails when a run produces diffs that differ from the committed ones,
+        // such as a new gap between the clients. Commit the rewritten diffs to accept them.
+        expect(readFiles(dir("diff"))).toEqual(state.committedDiffs);
       });
     });
   }
@@ -192,6 +203,13 @@ function readSnapshot(path: string): string {
     .split("\n")
     .filter((line) => !/^\s+at /.test(line))
     .join("\n");
+}
+
+/**
+ * @returns the contents of the files under a directory, by relative path.
+ */
+function readFiles(dir: string): Record<string, string> {
+  return Object.fromEntries(listFiles(dir).map((file) => [file, readFileSync(join(dir, file), "utf-8")]));
 }
 
 function listFiles(dir: string, prefix = ""): string[] {
