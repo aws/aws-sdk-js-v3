@@ -23,6 +23,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 0.2.11 (2026-12-01)
+### Bug Fixes
+* **lib-transfer-manager:** limit memory held by streamed downloads ([#8447](https://github.com/aws/aws-sdk-js-v3/issues/8447)) ([0a307ab](https://github.com/aws/aws-sdk-js-v3/commit/0a307ab26e92d582e737c1c35949bfae4710df94))
+
+
+
 # 0.2.10 (2026-11-23)
 ### Chores
 * **codegen:** smithy-aws-typescript-codegen 0.56.0 ([#8437](https://github.com/aws/aws-sdk-js-v3/issues/8437)) ([31e0007](https://github.com/aws/aws-sdk-js-v3/commit/31e0007f8f2ab1d64ee41229a383f6916a02b6b2))

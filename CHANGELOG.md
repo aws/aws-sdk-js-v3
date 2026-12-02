@@ -3,6 +3,24 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1184.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1183.0...v3.1184.0) (2026-12-02)
+
+
+### Bug Fixes
+
+* **lib-transfer-manager:** limit memory held by streamed downloads ([#8447](https://github.com/aws/aws-sdk-js-v3/issues/8447)) ([0a307ab](https://github.com/aws/aws-sdk-js-v3/commit/0a307ab26e92d582e737c1c35949bfae4710df94))
+
+
+### Features
+
+* **client-devops-agent:** AWS DevOps Agent adds Agent Space constellations, letting you link Agent Spaces as lead, member, dependency, or consumer so their agents can coordinate investigations across teams. ([c9fc70c](https://github.com/aws/aws-sdk-js-v3/commit/c9fc70c4631c41154fb34797de743f6cfd634177))
+* **client-networkmanager:** Add new API operations for AWS Ops Agent for Networking, a networking specialist that runs inside AWS DevOps Agent to help you investigate and troubleshoot AWS networking issues. The new operations surface network security findings, look into network resources, manage network scope, and more. ([4b4d2c8](https://github.com/aws/aws-sdk-js-v3/commit/4b4d2c811eabf88ed2b24597b3b059f97970c768))
+* **client-rds:** Adding support for AuroraPostgreSQL Integrations with S3Tables, Aurora Branching, Aurora DB Cluster Groups, and Aurora Data groups. ([bde3fcb](https://github.com/aws/aws-sdk-js-v3/commit/bde3fcbb24b96f9fdbe71275019512396ae98cba))
+
+
+
+
+
 # [3.1183.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1182.0...v3.1183.0) (2026-12-01)
 
 

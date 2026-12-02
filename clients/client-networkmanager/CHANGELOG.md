@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1184.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1183.0...v3.1184.0) (2026-12-02)
+
+
+### Features
+
+* **client-networkmanager:** Add new API operations for AWS Ops Agent for Networking, a networking specialist that runs inside AWS DevOps Agent to help you investigate and troubleshoot AWS networking issues. The new operations surface network security findings, look into network resources, manage network scope, and more. ([4b4d2c8](https://github.com/aws/aws-sdk-js-v3/commit/4b4d2c811eabf88ed2b24597b3b059f97970c768))
+
+
+
+
+
 # [3.1183.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1182.0...v3.1183.0) (2026-12-01)
 
 **Note:** Version bump only for package @aws-sdk/client-networkmanager
