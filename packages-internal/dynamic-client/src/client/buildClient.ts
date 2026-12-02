@@ -96,7 +96,14 @@ export function buildClient(inputs: ClientBuildInputs): DynamicClientConstructor
   const importCustomizations = () =>
     (importing ??= Promise.all(
       selected.load.map(({ definition, args }) => definition.load({ args, model, commands, schemas }))
-    ).then((loaded) => (imported = loaded)));
+    ).then(
+      (loaded) => (imported = loaded),
+      (error) => {
+        // A failed load, such as a failed chunk load, is not cached, so the next call imports again.
+        importing = undefined;
+        throw error;
+      }
+    ));
 
   return class DynamicClient extends Client<any, any, any, any> implements DynamicClientInstance {
     declare public config: Record<string, any>;
@@ -113,11 +120,16 @@ export function buildClient(inputs: ClientBuildInputs): DynamicClientConstructor
     public loadDependencies(): Promise<void> {
       this.loading ??= this.loaded
         ? Promise.resolve()
-        : importCustomizations().then((loaded) => {
-            if (!this.loaded) {
-              this.applyCustomizations(loaded);
-            }
-          });
+        : importCustomizations()
+            .then((loaded) => {
+              if (!this.loaded) {
+                this.applyCustomizations(loaded);
+              }
+            })
+            .catch((error) => {
+              this.loading = undefined;
+              throw error;
+            });
       return this.loading;
     }
 

@@ -144,12 +144,34 @@ describe("buildClient", () => {
       expect(resolveConfig).toHaveBeenCalledTimes(3);
     });
 
-    it("shares one rejected promise after a failed load", async () => {
-      const load = vi.fn().mockRejectedValue(new Error("chunk failed"));
+    it("rejects concurrent calls together after a failed load, then imports again on the next call", async () => {
+      const { resolveConfig, getPlugin } = fake();
+      const load = vi
+        .fn()
+        .mockRejectedValueOnce(new Error("chunk failed"))
+        .mockResolvedValue({ resolveConfig, getPlugin });
       const client = new (build(load))({});
-      await expect(client.loadDependencies()).rejects.toThrow(/chunk failed/);
-      await expect(client.loadDependencies()).rejects.toThrow(/chunk failed/);
+      await expect(Promise.all([client.loadDependencies(), client.loadDependencies()])).rejects.toThrow(/chunk failed/);
       expect(load).toHaveBeenCalledTimes(1);
+      await client.loadDependencies();
+      expect(load).toHaveBeenCalledTimes(2);
+      expect(client.config.resolved).toBe(true);
+    });
+
+    it("rejects send after a failed load, then sends on the next call", async () => {
+      const { resolveConfig, getPlugin } = fake();
+      const load = vi
+        .fn()
+        .mockRejectedValueOnce(new Error("chunk failed"))
+        .mockResolvedValue({ resolveConfig, getPlugin });
+      const client = new (build(load))({});
+      const command = {
+        resolveMiddleware: () => async () => ({ output: { ok: true } }),
+      };
+      await expect(client.send(command as any)).rejects.toThrow(/chunk failed/);
+      const error = await new Promise((resolve) => client.send(command as any, (err: any) => resolve(err)));
+      expect(error).toBeNull();
+      await expect(client.send(command as any)).resolves.toEqual({ ok: true });
     });
 
     it("supports callback-style send before load", async () => {
