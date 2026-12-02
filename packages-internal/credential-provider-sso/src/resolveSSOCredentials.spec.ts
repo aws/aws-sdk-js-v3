@@ -167,6 +167,7 @@ describe(resolveSSOCredentials.name, () => {
 
         const error = await resolve();
 
+        expect(error.message).toBe("Token is expired.");
         expect(error[Symbol.for("unrecoverable")]).toBe(true);
         expect(getSSOTokenFromFile).toHaveBeenCalledWith("mock_sso_session");
       });
@@ -178,6 +179,7 @@ describe(resolveSSOCredentials.name, () => {
         const error = await resolve(true);
 
         expect(error).toBeInstanceOf(CredentialsProviderError);
+        expect(error.message).toBe("The SSO token has expired and could not be refreshed. Token is expired.");
         expect(error[Symbol.for("unrecoverable")]).toBeUndefined();
       });
 
@@ -186,6 +188,7 @@ describe(resolveSSOCredentials.name, () => {
 
         const error = await resolve();
 
+        expect(error.message).toBe("Token is expired.");
         expect(error[Symbol.for("unrecoverable")]).toBeUndefined();
       });
 
@@ -256,7 +259,7 @@ describe(resolveSSOCredentials.name, () => {
 
     const error = await resolveSSOCredentials({ ...mockOptions, cachedCredentialsValid: true }).catch((e) => e);
 
-    expect(error.message).toBe(`The SSO session associated with this profile has expired. ${refreshMessage}`);
+    expect(error.message).toBe(`The SSO token has expired and could not be refreshed. ${refreshMessage}`);
     expect(error[Symbol.for("unrecoverable")]).toBeUndefined();
   });
 

@@ -50,16 +50,16 @@ export const resolveSSOCredentials = async ({
         expiresAt: new Date(_token.expiration!).toISOString(),
       };
     } catch (e) {
-      const error = new CredentialsProviderError(e.message, {
-        tryNextLink: SHOULD_FAIL_CREDENTIAL_CHAIN,
-        logger,
-      });
       // A `TokenProviderError` means the token provider couldn't return a usable token, which
-      // `isUnrecoverableTokenFailure` classifies. Anything else here, such as a filesystem error
-      // reading the config files, may be transient, so it stays recoverable and the lifecycle backs off.
-      throw e?.name === "TokenProviderError" && (await isUnrecoverableTokenFailure(ssoSession, cachedCredentialsValid))
-        ? markUnrecoverable(error)
-        : error;
+      // `classifyTokenFailure` sorts out. Anything else here, such as a filesystem error reading the
+      // config files, may be transient, so it stays recoverable and the lifecycle backs off.
+      const failure =
+        e?.name === "TokenProviderError"
+          ? await classifyTokenFailure(ssoSession, cachedCredentialsValid)
+          : "recoverable";
+      const message = failure === "expired" ? `${TOKEN_NOT_REFRESHED} ${e.message}` : e.message;
+      const error = new CredentialsProviderError(message, { tryNextLink: SHOULD_FAIL_CREDENTIAL_CHAIN, logger });
+      throw failure === "unrecoverable" ? markUnrecoverable(error) : error;
     }
   } else {
     try {
@@ -77,14 +77,21 @@ export const resolveSSOCredentials = async ({
   }
 
   if (new Date(token.expiresAt).getTime() - Date.now() <= 0) {
-    const error = new CredentialsProviderError(
-      `The SSO session associated with this profile has expired. ${refreshMessage}`,
-      { tryNextLink: SHOULD_FAIL_CREDENTIAL_CHAIN, logger }
-    );
     // Unrecoverable once no cached credentials are valid: the token is past its own expiry, so SSO
     // would reject it, and only `aws sso login` issues a replacement. While cached credentials are
     // still valid they authorize requests, so it stays recoverable and the lifecycle keeps them.
-    throw cachedCredentialsValid ? error : markUnrecoverable(error);
+    if (cachedCredentialsValid) {
+      throw new CredentialsProviderError(`${TOKEN_NOT_REFRESHED} ${refreshMessage}`, {
+        tryNextLink: SHOULD_FAIL_CREDENTIAL_CHAIN,
+        logger,
+      });
+    }
+    throw markUnrecoverable(
+      new CredentialsProviderError(`The SSO session associated with this profile has expired. ${refreshMessage}`, {
+        tryNextLink: SHOULD_FAIL_CREDENTIAL_CHAIN,
+        logger,
+      })
+    );
   }
 
   const { accessToken } = token;
@@ -164,22 +171,30 @@ export const resolveSSOCredentials = async ({
 /**
  * Reads the cached SSO token again to tell why the token provider failed.
  *
- * - Missing, unparseable, or missing `accessToken` or `expiresAt`: unrecoverable, since only
- *   `aws sso login` writes a usable token.
- * - Expired, so it couldn't be refreshed: unrecoverable once no cached credentials are valid. Until
- *   then they still authorize requests, so the lifecycle keeps them and backs off.
- * - Not yet expired: a failed refresh of a token that still works, so recoverable.
+ * - `unrecoverable`: the token is missing, unparseable, or missing `accessToken` or `expiresAt`, since
+ *   only `aws sso login` writes a usable one. Also an expired token once no cached credentials are valid.
+ * - `expired`: the token expired and couldn't be refreshed, but the cached credentials still authorize
+ *   requests, so the lifecycle keeps them and backs off.
+ * - `recoverable`: the token hasn't expired, so only its refresh failed.
  */
-const isUnrecoverableTokenFailure = async (ssoSession: string, cachedCredentialsValid?: boolean): Promise<boolean> => {
+const classifyTokenFailure = async (
+  ssoSession: string,
+  cachedCredentialsValid?: boolean
+): Promise<"unrecoverable" | "expired" | "recoverable"> => {
   let token: SSOToken;
   try {
     token = await getSSOTokenFromFile(ssoSession);
   } catch {
-    return true;
+    return "unrecoverable";
   }
   const expiresAtMs = new Date(token?.expiresAt).getTime();
   if (!token?.accessToken || Number.isNaN(expiresAtMs)) {
-    return true;
+    return "unrecoverable";
   }
-  return expiresAtMs <= Date.now() && !cachedCredentialsValid;
+  if (expiresAtMs > Date.now()) {
+    return "recoverable";
+  }
+  return cachedCredentialsValid ? "expired" : "unrecoverable";
 };
+
+const TOKEN_NOT_REFRESHED = "The SSO token has expired and could not be refreshed.";
