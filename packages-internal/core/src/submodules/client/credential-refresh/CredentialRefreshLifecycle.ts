@@ -5,6 +5,7 @@ import type { AwsCredentialIdentity, Logger } from "@smithy/types";
 import { classifyCredentialCacheState } from "./classifyCredentialCacheState";
 import {
   MANDATORY_REFRESH_WINDOW,
+  REFRESH_BACKOFF_MIN_UPPER_BOUND,
   unrecoverableErrorCacheMs,
   refreshBackoffMs,
   selectAdvisoryWindowMs,
@@ -43,8 +44,8 @@ export class CredentialRefreshLifecycle<Identity extends AwsCredentialIdentity> 
   // it saw on arrival to tell whether a refresh succeeded while it waited.
   private generation = 0;
 
-  // Access key ID of cached credentials a service rejected, until a refresh replaces them.
-  private rejectedAccessKeyId: string | undefined;
+  // Access key IDs a service rejected. Kept across failed refreshes and cleared when new credentials are stored.
+  private readonly rejectedAccessKeyIds = new Set<string>();
 
   // True after a refresh fails with an unrecoverable error. While true, the next advisory call
   // refreshes and waits instead of refreshing in the background, so it gets the error. A successful
@@ -123,12 +124,9 @@ export class CredentialRefreshLifecycle<Identity extends AwsCredentialIdentity> 
 
   /**
    * Called when a service rejects credentials. If they're still the cached ones, marks them expired so the next
-   * call refreshes.
+   * call refreshes, or, while a refresh is running, records the key so that refresh checks it.
    */
   public invalidate(rejectedIdentity: Pick<AwsCredentialIdentity, "accessKeyId">): void {
-    if (this.refreshLock.isLocked) {
-      return;
-    }
     if (this.cached === undefined || this.isStaticCredentials()) {
       return;
     }
@@ -136,8 +134,21 @@ export class CredentialRefreshLifecycle<Identity extends AwsCredentialIdentity> 
     if (this.cached.accessKeyId !== rejectedIdentity.accessKeyId) {
       return;
     }
-    this.cached = { ...this.cached, expiration: new Date(Date.now()) };
-    this.rejectedAccessKeyId = this.cached.accessKeyId;
+    this.rejectedAccessKeyIds.add(this.cached.accessKeyId);
+
+    // A running refresh checks its result against the recorded key, and expires the cached credentials if it fails.
+    if (this.refreshLock.isLocked) {
+      return;
+    }
+
+    const now = Date.now();
+    this.cached = { ...this.cached, expiration: new Date(now) };
+
+    // A backoff set while the credentials had lifetime left can last up to 10 minutes. Shorten it to the
+    // 60 to 90 seconds used for expired credentials, so rejected credentials aren't used that long.
+    if (this.nextRefreshAllowedAt !== undefined && this.nextRefreshAllowedAt > now + REFRESH_BACKOFF_MIN_UPPER_BOUND) {
+      this.nextRefreshAllowedAt = now + refreshBackoffMs(0);
+    }
   }
 
   // Static credentials have no usable expiration, so they're only refreshed when forceRefresh is set.
@@ -186,7 +197,7 @@ export class CredentialRefreshLifecycle<Identity extends AwsCredentialIdentity> 
 
   private storeCredentials(credentials: Identity): void {
     this.cached = credentials;
-    this.rejectedAccessKeyId = undefined;
+    this.rejectedAccessKeyIds.clear();
     this.generation++;
     const expiresAtMs = credentials.expiration?.getTime?.();
     this.effectiveAdvisoryWindowMs =
@@ -204,11 +215,12 @@ export class CredentialRefreshLifecycle<Identity extends AwsCredentialIdentity> 
     (useConsole ? console : logger).warn?.(message);
   }
 
-  // Adds rejectedAccessKeyId after an invalidation. A caller's rejectedAccessKeyId is passed on,
-  // since the source checks it against its own credentials.
+  // Adds rejectedAccessKeyId while the cached credentials are ones a service rejected.
+  // A caller's rejectedAccessKeyId is passed on, since the source checks it against its own credentials.
   private toSourceOptions(options: CredentialRefreshCallOptions | undefined): CredentialSourceOptions | undefined {
-    if (this.rejectedAccessKeyId !== undefined && this.cached?.accessKeyId === this.rejectedAccessKeyId) {
-      return { ...options, rejectedAccessKeyId: this.rejectedAccessKeyId };
+    const cachedAccessKeyId = this.cached?.accessKeyId;
+    if (cachedAccessKeyId !== undefined && this.rejectedAccessKeyIds.has(cachedAccessKeyId)) {
+      return { ...options, rejectedAccessKeyId: cachedAccessKeyId };
     }
     return options;
   }
@@ -236,8 +248,9 @@ export class CredentialRefreshLifecycle<Identity extends AwsCredentialIdentity> 
 
   /**
    * Calls the credential source once and updates the cache from the result. Must hold the refresh lock.
-   * New credentials are stored. An unrecoverable error is cached and thrown. Any other failure starts
-   * the backoff and returns the cached credentials, or throws if nothing is cached yet.
+   * New credentials are stored. An unrecoverable error is cached and thrown. Any other failure, including
+   * credentials that are already expired or that a service rejected, starts the backoff and returns the
+   * cached credentials, or throws if nothing is cached yet.
    *
    * @param options - caller options forwarded to the source.
    * @param hasCachedFallback - whether cached credentials exist to fall back on (false only on the initial fetch).
@@ -265,6 +278,13 @@ export class CredentialRefreshLifecycle<Identity extends AwsCredentialIdentity> 
       fresh = undefined;
     }
 
+    // Sources such as IMDS and container endpoints return the same credentials until they rotate.
+    // Counting that as a failure keeps the backoff, so each rejected request doesn't call the source again.
+    if (hasCachedFallback && fresh !== undefined && this.rejectedAccessKeyIds.has(fresh.accessKeyId)) {
+      reason = "the credential source returned the credentials the service rejected";
+      fresh = undefined;
+    }
+
     if (fresh !== undefined) {
       this.storeCredentials(fresh);
       return fresh;
@@ -285,6 +305,17 @@ export class CredentialRefreshLifecycle<Identity extends AwsCredentialIdentity> 
           logger: this.logger,
         })
       );
+    }
+
+    // A rejection recorded while this refresh ran couldn't expire the cached credentials. Expire them now,
+    // so the backoff is the 60 to 90 seconds used for expired credentials.
+    const cachedExpiresAtMs = this.cached!.expiration?.getTime?.();
+    if (
+      this.rejectedAccessKeyIds.has(this.cached!.accessKeyId) &&
+      cachedExpiresAtMs !== undefined &&
+      cachedExpiresAtMs > Date.now()
+    ) {
+      this.cached = { ...this.cached!, expiration: new Date(Date.now()) };
     }
 
     this.enterRefreshBackoff(reason);
