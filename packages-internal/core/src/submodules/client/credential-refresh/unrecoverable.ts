@@ -49,10 +49,10 @@ export const isUnrecoverable = (error: unknown): error is RefreshUnrecoverableEr
   (error as RefreshUnrecoverableError | null)?.[UNRECOVERABLE] === true;
 
 /**
- * Marks `error` when it carries one of {@link UNRECOVERABLE_STS_ERROR_CODES}.
+ * Marks `error` when its STS error `Code` is in `UNRECOVERABLE_STS_ERROR_CODES`.
  * @internal
  */
 export const markUnrecoverableStsError = <E>(error: E): E => {
-  const code = (error as { name?: string } | null)?.name;
-  return code !== undefined && UNRECOVERABLE_STS_ERROR_CODES.includes(code) ? markUnrecoverable(error) : error;
+  const code = (error as { Code?: unknown } | null)?.Code;
+  return typeof code === "string" && UNRECOVERABLE_STS_ERROR_CODES.includes(code) ? markUnrecoverable(error) : error;
 };

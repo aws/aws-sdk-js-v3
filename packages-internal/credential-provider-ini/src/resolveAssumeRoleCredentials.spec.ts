@@ -339,8 +339,8 @@ describe(resolveAssumeRoleCredentials.name, () => {
 
     it.each(["AccessDenied", "MalformedPolicyDocument", "PackedPolicyTooLarge", "RegionDisabledException"])(
       "marks %s, which cannot succeed without external action",
-      async (name) => {
-        const failure = Object.assign(new Error("sts rejected the request"), { name });
+      async (code) => {
+        const failure = Object.assign(new Error("sts rejected the request"), { name: code, Code: code });
 
         const error = await assumeRoleFails(failure);
 
@@ -349,10 +349,10 @@ describe(resolveAssumeRoleCredentials.name, () => {
       }
     );
 
-    it.each(["ThrottlingException", "TimeoutError"])(
+    it.each(["Throttling", "ServiceUnavailable"])(
       "leaves %s recoverable, so the lifecycle keeps using cached credentials",
-      async (name) => {
-        const failure = Object.assign(new Error("sts is unwell"), { name });
+      async (code) => {
+        const failure = Object.assign(new Error("sts is unwell"), { name: code, Code: code });
 
         const error = await assumeRoleFails(failure);
 

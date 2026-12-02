@@ -90,7 +90,7 @@ describe("fromTemporaryCredentials", () => {
   });
 
   it("marks unrecoverable STS failures", async () => {
-    const failure = Object.assign(new Error("denied"), { name: "AccessDenied" });
+    const failure = Object.assign(new Error("denied"), { name: "AccessDenied", Code: "AccessDenied" });
     mockSend.mockRejectedValueOnce(failure);
     const provider = fromTemporaryCredentials({ params: { RoleArn }, masterCredentials });
 

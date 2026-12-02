@@ -57,22 +57,35 @@ describe("markUnrecoverableStsError", () => {
     ]);
   });
 
-  it.each(UNRECOVERABLE_STS_ERROR_CODES)("marks %s", (code) => {
-    const error = Object.assign(new Error("sts said no"), { name: code });
+  it.each([
+    ["AccessDenied", "AccessDenied"],
+    ["IDPRejectedClaimException", "IDPRejectedClaim"],
+    ["InvalidIdentityTokenException", "InvalidIdentityToken"],
+    ["MalformedPolicyDocumentException", "MalformedPolicyDocument"],
+    ["PackedPolicyTooLargeException", "PackedPolicyTooLarge"],
+    ["RegionDisabledException", "RegionDisabledException"],
+  ])("marks %s by its Code, %s", (name, code) => {
+    const error = Object.assign(new Error("sts said no"), { name, Code: code });
 
     expect(markUnrecoverableStsError(error)).toBe(error);
     expect(isUnrecoverable(error)).toBe(true);
   });
 
   it.each([
-    ["a throttling error", "ThrottlingException"],
-    ["a transient error", "TimeoutError"],
+    ["a throttling error", "Throttling"],
     ["an expired-credentials rejection, which routes through invalidate instead", "ExpiredToken"],
   ])("leaves %s recoverable", (_label, code) => {
-    const error = Object.assign(new Error("sts is unwell"), { name: code });
+    const error = Object.assign(new Error("sts is unwell"), { name: code, Code: code });
 
     expect(markUnrecoverableStsError(error)).toBe(error);
     expect(isUnrecoverable(error)).toBe(false);
+  });
+
+  it("leaves an error without a Code recoverable, even if its name matches", () => {
+    // Not an STS service error, e.g. a network failure or an error from a custom role assumer.
+    const error = Object.assign(new Error("denied"), { name: "AccessDenied" });
+
+    expect(isUnrecoverable(markUnrecoverableStsError(error))).toBe(false);
   });
 
   it("returns a thrown non-object unchanged", () => {
