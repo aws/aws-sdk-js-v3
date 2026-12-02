@@ -249,8 +249,8 @@ export class CredentialRefreshLifecycle<Identity extends AwsCredentialIdentity> 
   /**
    * Calls the credential source once and updates the cache from the result. Must hold the refresh lock.
    * New credentials are stored. An unrecoverable error is cached and thrown. Any other failure, including
-   * credentials that are already expired or that a service rejected, starts the backoff and returns the
-   * cached credentials, or throws if nothing is cached yet.
+   * credentials that are already expired, have no expiration, or that a service rejected, starts the backoff
+   * and returns the cached credentials, or throws if nothing is cached yet.
    *
    * @param options - caller options forwarded to the source.
    * @param hasCachedFallback - whether cached credentials exist to fall back on (false only on the initial fetch).
@@ -275,6 +275,13 @@ export class CredentialRefreshLifecycle<Identity extends AwsCredentialIdentity> 
     const freshExpiresAtMs = fresh?.expiration?.getTime?.();
     if (hasCachedFallback && freshExpiresAtMs !== undefined && freshExpiresAtMs <= Date.now()) {
       reason = "the credential source returned credentials that have already expired";
+      fresh = undefined;
+    }
+
+    // Credentials without an expiration would never be refreshed again, so they only replace cached credentials
+    // that have none either.
+    if (hasCachedFallback && fresh !== undefined && freshExpiresAtMs === undefined && !this.isStaticCredentials()) {
+      reason = "the credential source returned credentials without an expiration";
       fresh = undefined;
     }
 

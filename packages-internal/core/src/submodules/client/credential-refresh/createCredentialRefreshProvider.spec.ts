@@ -639,6 +639,38 @@ describe("createCredentialRefreshProvider", () => {
       await expect(ctx.cache()).resolves.toBe(staticCredentials);
       expect(ctx.source).not.toHaveBeenCalled();
     });
+
+    it("treats a refresh without an expiration as failed when the cached credentials have one", async () => {
+      const ctx = setup();
+      const seeded = await ctx.seed("mandatory", "AKID-1");
+      ctx.source.mockResolvedValueOnce({ accessKeyId: "AKID-2", secretAccessKey: "SECRET" });
+
+      await expect(ctx.cache()).resolves.toBe(seeded);
+      expect(ctx.logger.warn).toHaveBeenCalledWith(
+        expect.stringContaining("the credential source returned credentials without an expiration")
+      );
+
+      ctx.source.mockClear();
+      await ctx.cache();
+      expect(ctx.source).not.toHaveBeenCalled();
+
+      advance(backoffFor(MANDATORY_REMAINING));
+      const fresh = ctx.credentials(SIX_HOURS_MS, "AKID-3");
+      ctx.source.mockResolvedValueOnce(fresh);
+      await expect(ctx.cache()).resolves.toBe(fresh);
+    });
+
+    it("treats an expiration that isn't a Date as missing on a refresh", async () => {
+      const ctx = setup();
+      const seeded = await ctx.seed("mandatory", "AKID-1");
+      ctx.source.mockResolvedValueOnce({
+        accessKeyId: "AKID-2",
+        secretAccessKey: "SECRET",
+        expiration: "2030-01-01T00:00:00Z" as unknown as Date,
+      });
+
+      await expect(ctx.cache()).resolves.toBe(seeded);
+    });
   });
 
   describe("unrecoverable errors", () => {
