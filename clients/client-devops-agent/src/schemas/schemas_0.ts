@@ -17,11 +17,13 @@ const _AM = "AssistantMessage";
 const _AMB = "AssistantMessageBlock";
 const _AP = "ApprovalPattern";
 const _AS = "AgentSpace";
+const _ASC = "AgentSpaceConfiguration";
 const _ASD = "AdditionalServiceDetails";
 const _ASI = "AssociateServiceInput";
 const _ASL = "AgentSpaceList";
 const _ASO = "AssociateServiceOutput";
 const _ASRS = "AdditionalServiceRegistrationStep";
+const _ASSD = "AgentSpaceServiceDetails";
 const _ASUC = "AssetSourceUrlContent";
 const _ASs = "AssociateService";
 const _ATL = "AssetTypeList";
@@ -270,6 +272,7 @@ const _RADOSD = "RegisteredAzureDevOpsServiceDetails";
 const _RAID = "RegisteredAzureIdentityDetails";
 const _RAOACCC = "RemoteAgentOAuthClientCredentialsConfig";
 const _RASD = "RemoteAgentServiceDetails";
+const _RASSD = "RegisteredAgentSpaceServiceDetails";
 const _RASVAC = "RemoteAgentSigV4AuthorizationConfig";
 const _RASVC = "RemoteAgentSigV4Configuration";
 const _RASVSD = "RemoteAgentSigV4ServiceDetails";
@@ -442,6 +445,7 @@ const _aTg = "agentType";
 const _aU = "accountUrn";
 const _aUu = "authorizationUrl";
 const _aV = "assetVersion";
+const _ag = "agentspace";
 const _as = "association";
 const _ass = "asset";
 const _asso = "associations";
@@ -638,8 +642,9 @@ const _rMAI = "releaseManagementAssociationId";
 const _rN = "repoName";
 const _rP = "rankPosition";
 const _rRA = "runtimeRoleArn";
-const _rT = "recordType";
+const _rT = "relationshipType";
 const _rTE = "returnToEndpoint";
+const _rTe = "recordType";
 const _rU = "referenceUrl";
 const _rV = "recommendationVersion";
 const _re = "reference";
@@ -686,6 +691,9 @@ const _str = "streaming";
 const _su = "summary";
 const _sy = "system";
 const _t = "tool";
+const _tASA = "targetAgentSpaceArn";
+const _tASD = "targetAgentSpaceDescription";
+const _tASN = "targetAgentSpaceName";
 const _tB = "targetBranches";
 const _tC = "toolClassification";
 const _tD = "toolDetails";
@@ -868,6 +876,16 @@ export var AgentSpace$: StaticStructureSchema = [3, n0, _AS,
   0,
   [_n, _cA, _uA, _aSI, _d, _l, _kKA, _p, _aSM],
   [0, 5, 5, 0, [() => Description, 0], 0, 0, 128 | 2, 0], 4
+];
+export var AgentSpaceConfiguration$: StaticStructureSchema = [3, n0, _ASC,
+  0,
+  [_tASA, _rT, _tASN, _tASD],
+  [0, 0, 0, [() => Description, 0]], 2
+];
+export var AgentSpaceServiceDetails$: StaticStructureSchema = [3, n0, _ASSD,
+  0,
+  [_aRA],
+  [0], 1
 ];
 export var ApprovalAction$: StaticStructureSchema = [3, n0, _AA,
   0,
@@ -1351,7 +1369,7 @@ export var IdpAuthConfiguration$: StaticStructureSchema = [3, n0, _IACdp,
 ];
 export var JournalRecord$: StaticStructureSchema = [3, n0, _JR,
   0,
-  [_aSI, _eI, _rIec, _co, _cA, _rT, _uR],
+  [_aSI, _eI, _rIec, _co, _cA, _rTe, _uR],
   [0, 0, 0, 15, 4, 0, () => UserReference$], 6
 ];
 export var ListAgentSpacesInput$: StaticStructureSchema = [3, n0, _LASI,
@@ -1456,7 +1474,7 @@ export var ListGoalsResponse$: StaticStructureSchema = [3, n0, _LGRi,
 ];
 export var ListJournalRecordsRequest$: StaticStructureSchema = [3, n0, _LJRR,
   0,
-  [_aSI, _eI, _li, _nT, _rT, _or],
+  [_aSI, _eI, _li, _nT, _rTe, _or],
   [[0, 1], 0, 1, 0, 0, 0], 2
 ];
 export var ListJournalRecordsResponse$: StaticStructureSchema = [3, n0, _LJRRi,
@@ -1718,6 +1736,11 @@ export var ReferenceOutput$: StaticStructureSchema = [3, n0, _RO,
   0,
   [_sy, _rIef, _rU, _aIss, _ti],
   [0, 0, 0, 0, 0], 4
+];
+export var RegisteredAgentSpaceServiceDetails$: StaticStructureSchema = [3, n0, _RASSD,
+  0,
+  [_aRA],
+  [0], 1
 ];
 export var RegisteredAzureDevOpsServiceDetails$: StaticStructureSchema = [3, n0, _RADOSD,
   0,
@@ -2302,8 +2325,8 @@ var ExchangeParameters: StaticMapSchema = [2, n0, _EP,
 var Tags = 128 | 0;
 export var AdditionalServiceDetails$: StaticUnionSchema = [4, n0, _ASD,
   0,
-  [_gi, _sl, _mc, _mcp, _servi, _git, _mcps, _mcpse, _az, _azu, _mcpser, _pag, _mcpserv, _rem, _remo],
-  [() => RegisteredGithubServiceDetails$, () => RegisteredSlackServiceDetails$, [() => RegisteredMCPServerDetails$, 0], [() => RegisteredMCPServerDetails$, 0], () => RegisteredServiceNowDetails$, () => RegisteredGitLabServiceDetails$, [() => RegisteredMCPServerDetails$, 0], [() => RegisteredNewRelicDetails$, 0], () => RegisteredAzureDevOpsServiceDetails$, () => RegisteredAzureIdentityDetails$, () => RegisteredGrafanaServerDetails$, () => RegisteredPagerDutyDetails$, [() => RegisteredMCPServerSigV4Details$, 0], [() => RegisteredRemoteAgentDetails$, 0], [() => RegisteredRemoteAgentSigV4Details$, 0]]
+  [_gi, _sl, _mc, _mcp, _servi, _git, _mcps, _mcpse, _az, _azu, _mcpser, _pag, _mcpserv, _rem, _remo, _ag],
+  [() => RegisteredGithubServiceDetails$, () => RegisteredSlackServiceDetails$, [() => RegisteredMCPServerDetails$, 0], [() => RegisteredMCPServerDetails$, 0], () => RegisteredServiceNowDetails$, () => RegisteredGitLabServiceDetails$, [() => RegisteredMCPServerDetails$, 0], [() => RegisteredNewRelicDetails$, 0], () => RegisteredAzureDevOpsServiceDetails$, () => RegisteredAzureIdentityDetails$, () => RegisteredGrafanaServerDetails$, () => RegisteredPagerDutyDetails$, [() => RegisteredMCPServerSigV4Details$, 0], [() => RegisteredRemoteAgentDetails$, 0], [() => RegisteredRemoteAgentSigV4Details$, 0], () => RegisteredAgentSpaceServiceDetails$]
 ];
 export var AdditionalServiceRegistrationStep$: StaticUnionSchema = [4, n0, _ASRS,
   0,
@@ -2392,13 +2415,13 @@ export var SendMessageEvents$: StaticUnionSchema = [4, n0, _SME,
 ];
 export var ServiceConfiguration$: StaticUnionSchema = [4, n0, _SCe,
   0,
-  [_sAo, _sAO, _aw, _gi, _sl, _dy, _servi, _mcpse, _mc, _mcp, _git, _mcps, _eCv, _azur, _az, _mcpser, _pag, _mcpserv, _rem, _remo, _ms, _rM],
-  [() => SourceAwsConfiguration$, [() => SourceAwsOrgConfiguration$, 0], () => AWSConfiguration$, () => GitHubConfiguration$, () => SlackConfiguration$, () => DynatraceConfiguration$, () => ServiceNowConfiguration$, () => MCPServerNewRelicConfiguration$, () => MCPServerDatadogConfiguration$, () => MCPServerConfiguration$, () => GitLabConfiguration$, () => MCPServerSplunkConfiguration$, () => EventChannelConfiguration$, () => AzureConfiguration$, () => AzureDevOpsConfiguration$, () => MCPServerGrafanaConfiguration$, [() => PagerDutyConfiguration$, 0], () => MCPServerSigV4Configuration$, () => RemoteAgentConfiguration$, () => RemoteAgentSigV4Configuration$, () => MSTeamsConfiguration$, () => ReleaseManagementConfiguration$]
+  [_sAo, _sAO, _aw, _gi, _sl, _dy, _servi, _mcpse, _mc, _mcp, _git, _mcps, _eCv, _azur, _az, _mcpser, _pag, _mcpserv, _rem, _remo, _ms, _ag, _rM],
+  [() => SourceAwsConfiguration$, [() => SourceAwsOrgConfiguration$, 0], () => AWSConfiguration$, () => GitHubConfiguration$, () => SlackConfiguration$, () => DynatraceConfiguration$, () => ServiceNowConfiguration$, () => MCPServerNewRelicConfiguration$, () => MCPServerDatadogConfiguration$, () => MCPServerConfiguration$, () => GitLabConfiguration$, () => MCPServerSplunkConfiguration$, () => EventChannelConfiguration$, () => AzureConfiguration$, () => AzureDevOpsConfiguration$, () => MCPServerGrafanaConfiguration$, [() => PagerDutyConfiguration$, 0], () => MCPServerSigV4Configuration$, () => RemoteAgentConfiguration$, () => RemoteAgentSigV4Configuration$, () => MSTeamsConfiguration$, [() => AgentSpaceConfiguration$, 0], () => ReleaseManagementConfiguration$]
 ];
 export var ServiceDetails$: StaticUnionSchema = [4, n0, _SD,
   0,
-  [_dy, _servi, _mc, _mcp, _git, _mcps, _mcpse, _eCv, _mcpser, _pag, _azu, _mcpserv, _rem, _remo],
-  [[() => DynatraceServiceDetails$, 0], [() => ServiceNowServiceDetails$, 0], [() => DatadogServiceDetails$, 0], [() => MCPServerDetails$, 0], [() => GitLabDetails$, 0], [() => MCPServerDetails$, 0], [() => NewRelicServiceDetails$, 0], () => EventChannelDetails$, [() => GrafanaServiceDetails$, 0], [() => PagerDutyDetails$, 0], () => RegisteredAzureIdentityDetails$, [() => MCPServerSigV4ServiceDetails$, 0], [() => RemoteAgentServiceDetails$, 0], [() => RemoteAgentSigV4ServiceDetails$, 0]]
+  [_dy, _servi, _mc, _mcp, _git, _mcps, _mcpse, _eCv, _mcpser, _pag, _azu, _mcpserv, _rem, _remo, _ag],
+  [[() => DynatraceServiceDetails$, 0], [() => ServiceNowServiceDetails$, 0], [() => DatadogServiceDetails$, 0], [() => MCPServerDetails$, 0], [() => GitLabDetails$, 0], [() => MCPServerDetails$, 0], [() => NewRelicServiceDetails$, 0], () => EventChannelDetails$, [() => GrafanaServiceDetails$, 0], [() => PagerDutyDetails$, 0], () => RegisteredAzureIdentityDetails$, [() => MCPServerSigV4ServiceDetails$, 0], [() => RemoteAgentServiceDetails$, 0], [() => RemoteAgentSigV4ServiceDetails$, 0], () => AgentSpaceServiceDetails$]
 ];
 export var ServiceNowServiceAuthorizationConfig$: StaticUnionSchema = [4, n0, _SNSAC,
   0,

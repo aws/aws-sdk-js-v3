@@ -4,7 +4,10 @@ import {
   AdditionalServiceDetails$,
   AdditionalServiceRegistrationStep$,
   AgentSpace$,
+  AgentSpaceConfiguration$,
   AgentSpacePreferenceKey,
+  AgentSpaceRelationshipType,
+  AgentSpaceServiceDetails$,
   ApprovalAction$,
   ApprovalActionType,
   ApprovalPattern$,
@@ -335,6 +338,7 @@ import {
   Recurrence$,
   ReferenceInput$,
   ReferenceOutput$,
+  RegisteredAgentSpaceServiceDetails$,
   RegisteredAzureDevOpsServiceDetails$,
   RegisteredAzureIdentityDetails$,
   RegisteredGithubServiceDetails$,
@@ -633,6 +637,8 @@ assert(typeof ValidateAwsAssociations$ === "object");
 assert(typeof AdditionalServiceDetails$ === "object");
 assert(typeof AdditionalServiceRegistrationStep$ === "object");
 assert(typeof AgentSpace$ === "object");
+assert(typeof AgentSpaceConfiguration$ === "object");
+assert(typeof AgentSpaceServiceDetails$ === "object");
 assert(typeof ApprovalAction$ === "object");
 assert(typeof ApprovalPattern$ === "object");
 assert(typeof Asset$ === "object");
@@ -815,6 +821,7 @@ assert(typeof RecommendationContent$ === "object");
 assert(typeof Recurrence$ === "object");
 assert(typeof ReferenceInput$ === "object");
 assert(typeof ReferenceOutput$ === "object");
+assert(typeof RegisteredAgentSpaceServiceDetails$ === "object");
 assert(typeof RegisteredAzureDevOpsServiceDetails$ === "object");
 assert(typeof RegisteredAzureIdentityDetails$ === "object");
 assert(typeof RegisteredGithubServiceDetails$ === "object");
@@ -919,6 +926,7 @@ assert(typeof Webhook$ === "object");
 assert(typeof WeeklyRecurrence$ === "object");
 // enums
 assert(typeof AgentSpacePreferenceKey === "object");
+assert(typeof AgentSpaceRelationshipType === "object");
 assert(typeof ApprovalActionType === "object");
 assert(typeof ApprovalStatus === "object");
 assert(typeof AuthFlow === "object");

@@ -204,6 +204,12 @@ export interface AssociateServiceCommandOutput extends AssociateServiceOutput, _
  *         enabled: true || false,
  *       },
  *     },
+ *     agentspace: { // AgentSpaceConfiguration
+ *       targetAgentSpaceArn: "STRING_VALUE", // required
+ *       relationshipType: "lead" || "member" || "dependency" || "consumer", // required
+ *       targetAgentSpaceName: "STRING_VALUE",
+ *       targetAgentSpaceDescription: "STRING_VALUE",
+ *     },
  *     releaseManagement: { // ReleaseManagementConfiguration
  *       name: "STRING_VALUE", // required
  *       networkAccess: { // NetworkAccessConfiguration Union: only one key present
@@ -410,6 +416,12 @@ export interface AssociateServiceCommandOutput extends AssociateServiceOutput, _
  * //           roleArn: "STRING_VALUE", // required
  * //           enabled: true || false,
  * //         },
+ * //       },
+ * //       agentspace: { // AgentSpaceConfiguration
+ * //         targetAgentSpaceArn: "STRING_VALUE", // required
+ * //         relationshipType: "lead" || "member" || "dependency" || "consumer", // required
+ * //         targetAgentSpaceName: "STRING_VALUE",
+ * //         targetAgentSpaceDescription: "STRING_VALUE",
  * //       },
  * //       releaseManagement: { // ReleaseManagementConfiguration
  * //         name: "STRING_VALUE", // required

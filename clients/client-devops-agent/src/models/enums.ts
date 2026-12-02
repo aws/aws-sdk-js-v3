@@ -139,6 +139,21 @@ export type AgentSpacePreferenceKey = (typeof AgentSpacePreferenceKey)[keyof typ
  * @public
  * @enum
  */
+export const AgentSpaceRelationshipType = {
+  CONSUMER: "consumer",
+  DEPENDENCY: "dependency",
+  LEAD: "lead",
+  MEMBER: "member",
+} as const;
+/**
+ * @public
+ */
+export type AgentSpaceRelationshipType = (typeof AgentSpaceRelationshipType)[keyof typeof AgentSpaceRelationshipType];
+
+/**
+ * @public
+ * @enum
+ */
 export const CapabilityType = {
   CODE_CHANGE_RISK_ANALYSIS: "CODE_CHANGE_RISK_ANALYSIS",
   CODE_CHANGE_RISK_ANALYSIS_AUTOMATED_TESTING: "CODE_CHANGE_RISK_ANALYSIS_AUTOMATED_TESTING",
@@ -820,6 +835,7 @@ export type OrderType = (typeof OrderType)[keyof typeof OrderType];
  * @enum
  */
 export const Service = {
+  AGENTSPACE: "agentspace",
   AZURE: "azure",
   AZURE_DEVOPS: "azuredevops",
   /**
@@ -877,6 +893,7 @@ export type Service = (typeof Service)[keyof typeof Service];
  * @enum
  */
 export const PostRegisterServiceSupportedService = {
+  AGENTSPACE: "agentspace",
   /**
    * <p>Azure Service with AWS Outbound Identity Federation.</p>
    */
