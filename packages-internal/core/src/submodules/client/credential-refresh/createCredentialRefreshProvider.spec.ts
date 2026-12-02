@@ -183,7 +183,61 @@ describe("createCredentialRefreshProvider", () => {
       const options = { callerClientConfig: { region: async () => "us-west-2" } };
       await ctx.cache(options);
 
-      expect(ctx.source).toHaveBeenCalledWith(options);
+      expect(ctx.source).toHaveBeenCalledWith({ ...options, cachedCredentialsValid: true });
+    });
+
+    describe("telling the source whether the cached credentials are still valid", () => {
+      const validFlagPassed = (source: ReturnType<typeof setup>["source"]) =>
+        (source.mock.calls.at(-1)?.[0] as CredentialSourceOptions | undefined)?.cachedCredentialsValid;
+
+      it("passes true while the cached credentials haven't expired", async () => {
+        const ctx = setup();
+        await ctx.seed("mandatory");
+        ctx.source.mockResolvedValueOnce(ctx.credentials());
+
+        await ctx.cache();
+
+        expect(validFlagPassed(ctx.source)).toBe(true);
+      });
+
+      it("does not pass it once the cached credentials have expired", async () => {
+        const ctx = setup();
+        await ctx.seed("expired");
+        ctx.source.mockResolvedValueOnce(ctx.credentials());
+
+        await ctx.cache();
+
+        expect(validFlagPassed(ctx.source)).toBeUndefined();
+      });
+
+      it("does not pass it after invalidate, since the service rejected the cached credentials", async () => {
+        const ctx = setup();
+        await ctx.seed("valid", "AKID-1");
+        ctx.source.mockResolvedValueOnce(ctx.credentials(SIX_HOURS_MS, "AKID-2"));
+
+        ctx.cache.invalidate({ accessKeyId: "AKID-1" });
+        await ctx.cache();
+
+        expect(validFlagPassed(ctx.source)).toBeUndefined();
+      });
+
+      it("does not pass it on the initial fetch", async () => {
+        const ctx = setup();
+        ctx.source.mockResolvedValueOnce(ctx.credentials());
+
+        await ctx.cache();
+
+        expect(validFlagPassed(ctx.source)).toBeUndefined();
+      });
+
+      it("passes on a caller's value on the initial fetch (nested providers such as fromIni over SSO)", async () => {
+        const ctx = setup();
+        ctx.source.mockResolvedValueOnce(ctx.credentials());
+
+        await ctx.cache({ cachedCredentialsValid: true } as CredentialRefreshCallOptions);
+
+        expect(validFlagPassed(ctx.source)).toBe(true);
+      });
     });
   });
 
