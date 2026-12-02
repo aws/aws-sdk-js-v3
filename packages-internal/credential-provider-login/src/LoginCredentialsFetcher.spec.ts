@@ -150,6 +150,32 @@ describe("LoginCredentialsFetcher", () => {
     await expect(fetcher.loadCredentials()).rejects.toThrow(CredentialsProviderError);
   });
 
+  it.each(["accessKeyId", "secretAccessKey", "sessionToken", "accountId", "expiresAt"])(
+    "throws an unrecoverable error before calling Sign-In when accessToken is missing %s",
+    async (field) => {
+      const { [field as keyof typeof mockValidCreds.accessToken]: _, ...accessToken } = mockValidCreds.accessToken;
+      mockReadFile.mockResolvedValue(JSON.stringify({ ...mockValidCreds, accessToken }));
+
+      const error = await new LoginCredentialsFetcher(mockProfile).loadCredentials().catch((e) => e);
+
+      expect(error).toBeInstanceOf(CredentialsProviderError);
+      expect(error.message).toContain(field);
+      expect(error[Symbol.for("unrecoverable")]).toBe(true);
+      expect(mockClient.send).not.toHaveBeenCalled();
+    }
+  );
+
+  it("throws an unrecoverable error when accessToken.expiresAt isn't a date", async () => {
+    mockReadFile.mockResolvedValue(
+      JSON.stringify({ ...mockValidCreds, accessToken: { ...mockValidCreds.accessToken, expiresAt: "soon" } })
+    );
+
+    const error = await new LoginCredentialsFetcher(mockProfile).loadCredentials().catch((e) => e);
+
+    expect(error.message).toContain("expiresAt");
+    expect(error[Symbol.for("unrecoverable")]).toBe(true);
+  });
+
   it("should refresh expired credentials successfully", async () => {
     mockReadFile.mockResolvedValue(JSON.stringify(mockExpiredCreds));
 
