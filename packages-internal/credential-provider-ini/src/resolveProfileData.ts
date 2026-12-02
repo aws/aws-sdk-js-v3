@@ -92,7 +92,8 @@ export const resolveProfileDataForSource = (
   profiles: ParsedIniData,
   options: FromIniInit,
   callerClientConfig?: AwsIdentityProperties["callerClientConfig"],
-  rejectedAccessKeyId?: string
+  rejectedAccessKeyId?: string,
+  cachedCredentialsValid?: boolean
 ): Promise<AwsCredentialIdentity> =>
   resolveCredentialsForSource({
     // A profile removed since it was first used can no longer be resolved.
@@ -102,6 +103,7 @@ export const resolveProfileDataForSource = (
     options,
     callerClientConfig,
     rejectedAccessKeyId,
+    cachedCredentialsValid,
   });
 
 /**
@@ -152,6 +154,7 @@ const resolveCredentialsForSource = async ({
   callerClientConfig,
   visitedProfiles = {},
   rejectedAccessKeyId,
+  cachedCredentialsValid,
 }: {
   source: ProfileCredentialSource;
   profileName: string;
@@ -160,6 +163,7 @@ const resolveCredentialsForSource = async ({
   callerClientConfig?: AwsIdentityProperties["callerClientConfig"];
   visitedProfiles?: Record<string, true>;
   rejectedAccessKeyId?: string;
+  cachedCredentialsValid?: boolean;
 }): Promise<AwsCredentialIdentity> => {
   const data = profiles[profileName];
   switch (source) {
@@ -183,7 +187,7 @@ const resolveCredentialsForSource = async ({
     case "process":
       return resolveProcessCredentials(options, profileName);
     case "sso":
-      return resolveSsoCredentials(profileName, data, options, callerClientConfig);
+      return resolveSsoCredentials(profileName, data, options, callerClientConfig, cachedCredentialsValid);
     case "login":
       return resolveLoginCredentials(profileName, options, callerClientConfig, rejectedAccessKeyId);
     default:

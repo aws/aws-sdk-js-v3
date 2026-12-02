@@ -1,4 +1,4 @@
-import { markUnrecoverable, setCredentialFeature } from "@aws-sdk/core/client";
+import { type CredentialSourceOptions, markUnrecoverable, setCredentialFeature } from "@aws-sdk/core/client";
 import { fromSso as getSsoTokenProvider } from "@aws-sdk/token-providers";
 import type { SSOToken } from "@smithy/core/config";
 import { CredentialsProviderError, getSSOTokenFromFile } from "@smithy/core/config";
@@ -27,7 +27,10 @@ export const resolveSSOCredentials = async ({
   configFilepath,
   ignoreCache,
   logger,
-}: FromSSOInit & SsoCredentialsParameters): Promise<AwsCredentialIdentity> => {
+  cachedCredentialsValid,
+}: FromSSOInit &
+  SsoCredentialsParameters &
+  Pick<CredentialSourceOptions, "cachedCredentialsValid">): Promise<AwsCredentialIdentity> => {
   let token: SSOToken;
   const refreshMessage = `To refresh this SSO session run aws sso login with the corresponding profile.`;
 
@@ -51,11 +54,12 @@ export const resolveSSOCredentials = async ({
         tryNextLink: SHOULD_FAIL_CREDENTIAL_CHAIN,
         logger,
       });
-      // Unrecoverable: a `TokenProviderError` means the cached SSO token is expired, missing or
-      // malformed, and the token provider has already tried to refresh it. Only `aws sso login` can
-      // produce a usable one. Anything else here, such as a filesystem error reading the config
-      // files, may be transient, so it stays recoverable and the lifecycle backs off instead.
-      throw e?.name === "TokenProviderError" ? markUnrecoverable(error) : error;
+      // A `TokenProviderError` means the token provider couldn't return a usable token, which
+      // `isUnrecoverableTokenFailure` classifies. Anything else here, such as a filesystem error
+      // reading the config files, may be transient, so it stays recoverable and the lifecycle backs off.
+      throw e?.name === "TokenProviderError" && (await isUnrecoverableTokenFailure(ssoSession, cachedCredentialsValid))
+        ? markUnrecoverable(error)
+        : error;
     }
   } else {
     try {
@@ -73,14 +77,14 @@ export const resolveSSOCredentials = async ({
   }
 
   if (new Date(token.expiresAt).getTime() - Date.now() <= 0) {
-    // Unrecoverable: the token is past its own expiry, so SSO would reject it. Detected locally,
-    // before `GetRoleCredentials` is called, and only `aws sso login` issues a replacement.
-    throw markUnrecoverable(
-      new CredentialsProviderError(`The SSO session associated with this profile has expired. ${refreshMessage}`, {
-        tryNextLink: SHOULD_FAIL_CREDENTIAL_CHAIN,
-        logger,
-      })
+    const error = new CredentialsProviderError(
+      `The SSO session associated with this profile has expired. ${refreshMessage}`,
+      { tryNextLink: SHOULD_FAIL_CREDENTIAL_CHAIN, logger }
     );
+    // Unrecoverable once no cached credentials are valid: the token is past its own expiry, so SSO
+    // would reject it, and only `aws sso login` issues a replacement. While cached credentials are
+    // still valid they authorize requests, so it stays recoverable and the lifecycle keeps them.
+    throw cachedCredentialsValid ? error : markUnrecoverable(error);
   }
 
   const { accessToken } = token;
@@ -155,4 +159,27 @@ export const resolveSSOCredentials = async ({
   }
 
   return credentials;
+};
+
+/**
+ * Reads the cached SSO token again to tell why the token provider failed.
+ *
+ * - Missing, unparseable, or missing `accessToken` or `expiresAt`: unrecoverable, since only
+ *   `aws sso login` writes a usable token.
+ * - Expired, so it couldn't be refreshed: unrecoverable once no cached credentials are valid. Until
+ *   then they still authorize requests, so the lifecycle keeps them and backs off.
+ * - Not yet expired: a failed refresh of a token that still works, so recoverable.
+ */
+const isUnrecoverableTokenFailure = async (ssoSession: string, cachedCredentialsValid?: boolean): Promise<boolean> => {
+  let token: SSOToken;
+  try {
+    token = await getSSOTokenFromFile(ssoSession);
+  } catch {
+    return true;
+  }
+  const expiresAtMs = new Date(token?.expiresAt).getTime();
+  if (!token?.accessToken || Number.isNaN(expiresAtMs)) {
+    return true;
+  }
+  return expiresAtMs <= Date.now() && !cachedCredentialsValid;
 };

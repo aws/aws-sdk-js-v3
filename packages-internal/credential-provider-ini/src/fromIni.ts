@@ -94,6 +94,7 @@ export const fromIni = (init: FromIniInit = {}): RuntimeConfigAwsCredentialIdent
     const source = async ({
       callerClientConfig,
       rejectedAccessKeyId,
+      cachedCredentialsValid,
     }: CredentialSourceOptions = {}): Promise<AwsCredentialIdentity> => {
       init.logger?.debug("@aws-sdk/credential-provider-ini - fromIni");
       const profiles = firstProfiles ?? (await parseKnownFiles(init));
@@ -124,7 +125,8 @@ export const fromIni = (init: FromIniInit = {}): RuntimeConfigAwsCredentialIdent
         profiles,
         init,
         callerClientConfig,
-        rejectedAccessKeyId
+        rejectedAccessKeyId,
+        cachedCredentialsValid
       );
     };
 
