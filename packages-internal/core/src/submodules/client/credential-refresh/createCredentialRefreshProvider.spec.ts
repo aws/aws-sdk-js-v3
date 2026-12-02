@@ -839,7 +839,8 @@ describe("createCredentialRefreshProvider", () => {
 
   describe("invalidate", () => {
     describe("while a refresh is in flight", () => {
-      it("is skipped, so a failed refresh keeps its full backoff", async () => {
+      // spec concurrency test 3
+      it("expires the cached credentials when that refresh fails, so the backoff is 60 to 90 seconds", async () => {
         const ctx = setup();
         await ctx.seed("advisory", "AKID-1");
         let rejectRefresh!: (error: Error) => void;
@@ -848,16 +849,42 @@ describe("createCredentialRefreshProvider", () => {
         const refreshing = ctx.cache();
         ctx.cache.invalidate({ accessKeyId: "AKID-1" });
         rejectRefresh(new Error("STS unreachable"));
-        const result = await refreshing;
+        await refreshing;
+        await settle();
 
-        // The cached credentials keep their real expiration, so the backoff is based on it.
-        expect(result.expiration!.getTime()).toBe(now + ADVISORY_REMAINING);
-        advance(REFRESH_BACKOFF_MIN_UPPER_BOUND);
+        expect((await ctx.cache()).expiration!.getTime()).toBe(now);
+        advance(backoffFor(EXPIRED_REMAINING) - 1);
         await ctx.cache();
         expect(ctx.source).toHaveBeenCalledTimes(1);
+
+        advance(1);
+        ctx.source.mockResolvedValueOnce(ctx.credentials(SIX_HOURS_MS, "AKID-2"));
+        await ctx.cache();
+        expect(ctx.source).toHaveBeenCalledTimes(2);
       });
 
-      it("is skipped when the refresh succeeds, so the new credentials stay valid", async () => {
+      // spec concurrency test 3
+      it("fails that refresh when it returns the rejected access key ID", async () => {
+        const ctx = setup();
+        const seeded = await ctx.seed("advisory", "AKID-1");
+        let resolveRefresh!: (credentials: AwsCredentialIdentity) => void;
+        ctx.source.mockReturnValueOnce(new Promise((resolve) => (resolveRefresh = resolve)));
+
+        const refreshing = ctx.cache();
+        ctx.cache.invalidate({ accessKeyId: "AKID-1" });
+        resolveRefresh(ctx.credentials(SIX_HOURS_MS, "AKID-1"));
+        await refreshing;
+        await settle();
+
+        await expect(ctx.cache()).resolves.toEqual({ ...seeded, expiration: new Date(now) });
+        expect(ctx.source).toHaveBeenCalledTimes(1);
+        expect(ctx.logger.warn).toHaveBeenCalledWith(
+          expect.stringContaining("the credential source returned the credentials the service rejected")
+        );
+      });
+
+      // spec concurrency test 3
+      it("is ignored when that refresh returns a different access key ID", async () => {
         const ctx = setup();
         await ctx.seed("advisory", "AKID-1");
         const fresh = ctx.credentials(SIX_HOURS_MS, "AKID-2");
@@ -973,19 +1000,19 @@ describe("createCredentialRefreshProvider", () => {
         expect(rejectedKeyPassed(ctx.source)).toBeUndefined();
       });
 
-      it("stops passing it when the source returns the same credentials again", async () => {
+      it("keeps passing it when the source returns the rejected credentials again", async () => {
         const ctx = setup();
         await ctx.seed("valid", "AKID-1");
         ctx.source.mockResolvedValueOnce(ctx.credentials(SIX_HOURS_MS, "AKID-1"));
         ctx.cache.invalidate({ accessKeyId: "AKID-1" });
         await ctx.cache();
 
-        advance(SIX_HOURS_MS - 30_000);
+        advance(REFRESH_BACKOFF_MIN_UPPER_BOUND);
         ctx.source.mockResolvedValueOnce(ctx.credentials());
         await ctx.cache();
 
-        // A routine refresh, so the source is not told the credentials were rejected.
-        expect(rejectedKeyPassed(ctx.source)).toBeUndefined();
+        expect(ctx.source).toHaveBeenCalledTimes(2);
+        expect(rejectedKeyPassed(ctx.source)).toBe("AKID-1");
       });
 
       it("keeps passing it after a failed refresh, so the attempt after the backoff still asks for new credentials", async () => {
@@ -1008,7 +1035,7 @@ describe("createCredentialRefreshProvider", () => {
     it("routes the next resolution through a refresh when the access key matches", async () => {
       const ctx = setup();
       await ctx.seed("valid", "AKID-1");
-      const fresh = ctx.credentials();
+      const fresh = ctx.credentials(SIX_HOURS_MS, "AKID-2");
       ctx.source.mockResolvedValueOnce(fresh);
 
       ctx.cache.invalidate({ accessKeyId: "AKID-1" });
@@ -1026,6 +1053,70 @@ describe("createCredentialRefreshProvider", () => {
       ctx.cache.invalidate({ accessKeyId: "AKID-1" });
 
       await expect(ctx.cache()).resolves.toEqual({ ...seeded, expiration: new Date(now) });
+    });
+
+    // spec: invalidate-refresh-returns-rejected-akid-fails
+    it("treats a refresh that returns the rejected access key ID as a failed refresh", async () => {
+      const ctx = setup();
+      const seeded = await ctx.seed("valid", "AKID-1");
+      ctx.source.mockResolvedValueOnce(ctx.credentials(SIX_HOURS_MS, "AKID-1"));
+
+      ctx.cache.invalidate({ accessKeyId: "AKID-1" });
+
+      await expect(ctx.cache()).resolves.toEqual({ ...seeded, expiration: new Date(now) });
+      expect(ctx.source).toHaveBeenCalledTimes(1);
+      expect(ctx.logger.warn).toHaveBeenCalledWith(
+        expect.stringContaining("the credential source returned the credentials the service rejected")
+      );
+
+      ctx.source.mockClear();
+      await ctx.cache();
+      expect(ctx.source).not.toHaveBeenCalled();
+
+      advance(backoffFor(EXPIRED_REMAINING));
+      const fresh = ctx.credentials(SIX_HOURS_MS, "AKID-2");
+      ctx.source.mockResolvedValueOnce(fresh);
+      await expect(ctx.cache()).resolves.toBe(fresh);
+    });
+
+    it("still rejects that access key ID on the refresh after the backoff", async () => {
+      const ctx = setup();
+      const seeded = await ctx.seed("valid", "AKID-1");
+      ctx.source.mockRejectedValueOnce(new Error("STS unreachable"));
+      ctx.cache.invalidate({ accessKeyId: "AKID-1" });
+      await ctx.cache();
+
+      advance(backoffFor(EXPIRED_REMAINING));
+      ctx.source.mockResolvedValueOnce(ctx.credentials(SIX_HOURS_MS, "AKID-1"));
+
+      await expect(ctx.cache()).resolves.toEqual({ ...seeded, expiration: expect.any(Date) });
+      expect(ctx.source).toHaveBeenCalledTimes(2);
+      expect(ctx.logger.warn).toHaveBeenLastCalledWith(
+        expect.stringContaining("the credential source returned the credentials the service rejected")
+      );
+    });
+
+    it("forgets rejected access key IDs once a refresh stores new credentials", async () => {
+      const ctx = setup();
+      await ctx.seed("valid", "AKID-1");
+      ctx.source.mockResolvedValueOnce(ctx.credentials(SIX_HOURS_MS, "AKID-2"));
+      ctx.cache.invalidate({ accessKeyId: "AKID-1" });
+      await ctx.cache();
+
+      advance(SIX_HOURS_MS - 30_000);
+      const reissued = ctx.credentials(SIX_HOURS_MS, "AKID-1");
+      ctx.source.mockResolvedValueOnce(reissued);
+
+      await expect(ctx.cache()).resolves.toBe(reissued);
+    });
+
+    it("stores the same access key ID again on a refresh that no invalidate triggered", async () => {
+      const ctx = setup();
+      await ctx.seed("mandatory", "AKID-1");
+      const sameKey = ctx.credentials(SIX_HOURS_MS, "AKID-1");
+      ctx.source.mockResolvedValueOnce(sameKey);
+
+      await expect(ctx.cache()).resolves.toBe(sameKey);
     });
 
     it("sets the cached expiration to now, without changing the object callers hold", async () => {
@@ -1091,9 +1182,52 @@ describe("createCredentialRefreshProvider", () => {
       expect(ctx.source).not.toHaveBeenCalled();
 
       advance(backoffFor(EXPIRED_REMAINING));
-      const fresh = ctx.credentials();
+      const fresh = ctx.credentials(SIX_HOURS_MS, "AKID-2");
       ctx.source.mockResolvedValueOnce(fresh);
       await expect(ctx.cache()).resolves.toBe(fresh);
+    });
+
+    describe("during a backoff set while the credentials had lifetime left", () => {
+      /** Fails a forced refresh with 2 hours left, which sets a 276 second backoff. */
+      const failWithLifetimeLeft = async (ctx: ReturnType<typeof setup>) => {
+        await ctx.seed("valid", "AKID-1");
+        ctx.source.mockRejectedValueOnce(new Error("STS unreachable"));
+        await ctx.cache({ forceRefresh: true });
+        ctx.source.mockClear();
+      };
+
+      it("shortens it to 60 to 90 seconds when more than 90 seconds remain", async () => {
+        const ctx = setup();
+        await failWithLifetimeLeft(ctx);
+        advance(10_000);
+
+        ctx.cache.invalidate({ accessKeyId: "AKID-1" });
+        advance(backoffFor(EXPIRED_REMAINING) - 1);
+        await ctx.cache();
+        expect(ctx.source).not.toHaveBeenCalled();
+
+        advance(1);
+        ctx.source.mockResolvedValueOnce(ctx.credentials(SIX_HOURS_MS, "AKID-2"));
+        await ctx.cache();
+        expect(ctx.source).toHaveBeenCalledTimes(1);
+      });
+
+      it("keeps it when 90 seconds or less remain", async () => {
+        const ctx = setup();
+        await failWithLifetimeLeft(ctx);
+        const remaining = 80_000;
+        advance(backoffFor(VALID_REMAINING) - remaining);
+
+        ctx.cache.invalidate({ accessKeyId: "AKID-1" });
+        advance(remaining - 1);
+        await ctx.cache();
+        expect(ctx.source).not.toHaveBeenCalled();
+
+        advance(1);
+        ctx.source.mockResolvedValueOnce(ctx.credentials(SIX_HOURS_MS, "AKID-2"));
+        await ctx.cache();
+        expect(ctx.source).toHaveBeenCalledTimes(1);
+      });
     });
 
     it("stops requiring a refresh once the invalidate-triggered refresh succeeds", async () => {
@@ -1101,7 +1235,7 @@ describe("createCredentialRefreshProvider", () => {
       // mandatory state, and every later call contacts the credential source.
       const ctx = setup();
       await ctx.seed("valid", "AKID-1");
-      const fresh = ctx.credentials(SIX_HOURS_MS);
+      const fresh = ctx.credentials(SIX_HOURS_MS, "AKID-2");
       ctx.source.mockResolvedValueOnce(fresh);
 
       ctx.cache.invalidate({ accessKeyId: "AKID-1" });
@@ -1149,7 +1283,7 @@ describe("createCredentialRefreshProvider", () => {
 
       ctx.cache.invalidate({ accessKeyId: "AKID-1" });
 
-      const fresh = ctx.credentials(SIX_HOURS_MS);
+      const fresh = ctx.credentials(SIX_HOURS_MS, "AKID-2");
       release(fresh);
       await expect(refreshing).resolves.toBe(fresh);
 
