@@ -244,19 +244,28 @@ export class LoginCredentialsFetcher {
       const token = JSON.parse(tokenData);
 
       const missingFields = ["accessToken", "clientId", "refreshToken", "dpopKey"].filter((k) => !token[k]);
-      if (!token.accessToken?.accountId) {
-        missingFields.push("accountId");
+      const accessToken = token.accessToken ?? {};
+      missingFields.push(
+        ...["accessKeyId", "secretAccessKey", "sessionToken", "accountId"].filter((k) => !accessToken[k])
+      );
+      // An unparseable expiresAt would make the credentials look valid forever, so they'd never be refreshed.
+      if (Number.isNaN(new Date(accessToken.expiresAt).getTime())) {
+        missingFields.push("expiresAt");
       }
 
       if (missingFields.length > 0) {
-        throw new CredentialsProviderError(`Token validation failed, missing fields: ${missingFields.join(", ")}`, {
-          logger: this.logger,
-          tryNextLink: false,
-        });
+        throw new CredentialsProviderError(
+          `Token validation failed, missing or invalid fields: ${missingFields.join(", ")}`,
+          {
+            logger: this.logger,
+            tryNextLink: false,
+          }
+        );
       }
 
       return token;
     } catch (error) {
+      // Unrecoverable: the token file is missing, unparseable or missing fields. Only `aws login` writes a usable one.
       throw markUnrecoverable(
         new CredentialsProviderError(`Failed to load token from ${tokenFilePath}: ${String(error)}`, {
           logger: this.logger,
