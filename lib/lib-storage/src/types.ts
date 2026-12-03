@@ -3,6 +3,7 @@ import type {
   CreateMultipartUploadCommandInput,
   PutObjectCommandInput,
   S3Client,
+  S3ClientConfig,
   Tag,
   UploadPartCommandInput,
 } from "@aws-sdk/client-s3";
@@ -65,6 +66,14 @@ export interface Options extends Partial<Configuration> {
   /**
    * A service client.
    * This the target where we upload data.
+   * Provide either this or `clientConfig`.
    */
-  client: S3Client;
+  client?: S3Client;
+
+  /**
+   * Config used to create an S3 client from this package's own copy of
+   * `@aws-sdk/client-s3`. The client is destroyed when `done()` settles.
+   * Ignored if `client` is provided.
+   */
+  clientConfig?: S3ClientConfig;
 }

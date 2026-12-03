@@ -5,7 +5,6 @@ import type {
   CreateMultipartUploadCommandInput,
   CreateMultipartUploadCommandOutput,
   PutObjectCommandInput,
-  S3Client,
   Tag,
   UploadPartCommandInput,
 } from "@aws-sdk/client-s3";
@@ -16,6 +15,7 @@ import {
   CreateMultipartUploadCommand,
   PutObjectCommand,
   PutObjectTaggingCommand,
+  S3Client,
   UploadPartCommand,
 } from "@aws-sdk/client-s3";
 import type { EndpointParameterInstructionsSupplier } from "@smithy/core/endpoints";
@@ -60,6 +60,7 @@ export class Upload extends EventEmitter {
   private readonly tags: Tag[] = [];
 
   private readonly client: S3Client;
+  private readonly ownsClient: boolean;
   private readonly params: PutObjectCommandInput &
     Partial<CreateMultipartUploadCommandInput & UploadPartCommandInput & CompleteMultipartUploadCommandInput>;
 
@@ -95,7 +96,8 @@ export class Upload extends EventEmitter {
     this.leavePartsOnError = options.leavePartsOnError || this.leavePartsOnError;
     this.tags = options.tags || this.tags;
 
-    this.client = options.client;
+    this.ownsClient = !options.client && !!options.clientConfig;
+    this.client = options.client ?? (options.clientConfig ? new S3Client(options.clientConfig) : (undefined as any));
     this.params = options.params;
 
     if (!this.params) {
@@ -133,7 +135,13 @@ export class Upload extends EventEmitter {
       );
     }
     this.sent = true;
-    return await Promise.race([this.__doMultipartUpload(), this.__abortTimeout(this.abortController.signal)]);
+    try {
+      return await Promise.race([this.__doMultipartUpload(), this.__abortTimeout(this.abortController.signal)]);
+    } finally {
+      if (this.ownsClient) {
+        this.client.destroy();
+      }
+    }
   }
 
   public on(event: "httpUploadProgress", listener: (progress: Progress) => void): this {

@@ -183,8 +183,9 @@ export * from "./dist-types/submodules/${submodule}/index";
      * Relative imports bypass conditional exports (browser/react-native resolution).
      */
     const rootIndex = path.join(root, "src", "index.ts");
-    // lib-dynamodb's root index is generated and its submodule only re-exports the client.
-    if (fs.existsSync(rootIndex) && submodulePackage !== "lib-dynamodb") {
+    // These packages keep their implementation at the root. Their submodule only re-exports a client.
+    const clientReexportPackages = ["lib-dynamodb", "lib-storage", "lib-sqs"];
+    if (fs.existsSync(rootIndex) && !clientReexportPackages.includes(submodulePackage)) {
       const rootSource = fs.readFileSync(rootIndex, "utf-8");
       const relImports = (rootSource.match(/from "(\.\.?\/[^"]+)"/g) || []).map((m) => m.match(/"([^"]+)"/)[1]);
       for (const rel of relImports) {
