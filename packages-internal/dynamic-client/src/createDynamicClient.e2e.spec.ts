@@ -98,15 +98,10 @@ describe("dynamic-client e2e", () => {
     expect(Array.isArray(result.HostedZones)).toBe(true);
   });
 
-  it("loads the Lambda model and can ListFunctions", async () => {
-    const exports = createDynamicClient(loadModel("lambda"));
-    const { LambdaClient, ListFunctionsCommand } = exports;
-
-    expect(LambdaClient).toBeDefined();
-    expect(ListFunctionsCommand).toBeDefined();
-
-    const client = new LambdaClient({ region: "us-west-2" });
-    const result = await client.send(new ListFunctionsCommand({ MaxItems: 1 }));
+  it("loads the Lambda model and can ListFunctions using the string-based operation dispatch", async () => {
+    const Lambda = createDynamicClient(loadModel("lambda")).getClientClass();
+    const client = new Lambda({ region: "us-west-2" });
+    const result = await client.call("ListFunctions", { MaxItems: 1 });
 
     expect(result.$metadata.httpStatusCode).toBe(200);
     expect(Array.isArray(result.Functions)).toBe(true);

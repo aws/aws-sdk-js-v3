@@ -1,0 +1,2816 @@
+{
+  "smithy": "2.0",
+  "metadata": {
+    "suppressions": [
+      {
+        "id": "HttpMethodSemantics",
+        "namespace": "*"
+      },
+      {
+        "id": "HttpResponseCodeSemantics",
+        "namespace": "*"
+      },
+      {
+        "id": "PaginatedTrait",
+        "namespace": "*"
+      },
+      {
+        "id": "HttpHeaderTrait",
+        "namespace": "*"
+      },
+      {
+        "id": "HttpUriConflict",
+        "namespace": "*"
+      },
+      {
+        "id": "Service",
+        "namespace": "*"
+      }
+    ]
+  },
+  "shapes": {
+    "com.amazonaws.sts#AWSSecurityTokenServiceV20110615": {
+      "type": "service",
+      "version": "2011-06-15",
+      "operations": [
+        {
+          "target": "com.amazonaws.sts#AssumeRole"
+        },
+        {
+          "target": "com.amazonaws.sts#AssumeRoleWithSAML"
+        },
+        {
+          "target": "com.amazonaws.sts#AssumeRoleWithWebIdentity"
+        },
+        {
+          "target": "com.amazonaws.sts#AssumeRoot"
+        },
+        {
+          "target": "com.amazonaws.sts#DecodeAuthorizationMessage"
+        },
+        {
+          "target": "com.amazonaws.sts#GetAccessKeyInfo"
+        },
+        {
+          "target": "com.amazonaws.sts#GetCallerIdentity"
+        },
+        {
+          "target": "com.amazonaws.sts#GetCertificate"
+        },
+        {
+          "target": "com.amazonaws.sts#GetDelegatedAccessToken"
+        },
+        {
+          "target": "com.amazonaws.sts#GetFederationToken"
+        },
+        {
+          "target": "com.amazonaws.sts#GetScopedCredentials"
+        },
+        {
+          "target": "com.amazonaws.sts#GetSessionToken"
+        },
+        {
+          "target": "com.amazonaws.sts#GetTrustBundles"
+        },
+        {
+          "target": "com.amazonaws.sts#GetWebIdentityToken"
+        },
+        {
+          "target": "com.amazonaws.sts#IssueWorkloadIdentityContext"
+        }
+      ],
+      "traits": {
+        "aws.api#service": {
+          "sdkId": "STS",
+          "arnNamespace": "sts",
+          "cloudFormationName": "STS",
+          "cloudTrailEventSource": "sts.amazonaws.com",
+          "endpointPrefix": "sts"
+        },
+        "aws.auth#sigv4": {
+          "name": "sts"
+        },
+        "aws.auth#sigv4a": {
+          "name": "sts"
+        },
+        "aws.protocols#awsQuery": {},
+        "smithy.api#auth": ["aws.auth#sigv4", "aws.auth#sigv4a"],
+        "smithy.api#title": "AWS Security Token Service",
+        "smithy.api#xmlNamespace": {
+          "uri": "https://sts.amazonaws.com/doc/2011-06-15/"
+        },
+        "smithy.rules#endpointBdd": {
+          "version": "1.1",
+          "parameters": {
+            "Region": {
+              "builtIn": "AWS::Region",
+              "required": false,
+              "documentation": "The AWS region used to dispatch the request.",
+              "type": "string"
+            },
+            "UseDualStack": {
+              "builtIn": "AWS::UseDualStack",
+              "required": true,
+              "default": false,
+              "documentation": "When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.",
+              "type": "boolean"
+            },
+            "UseFIPS": {
+              "builtIn": "AWS::UseFIPS",
+              "required": true,
+              "default": false,
+              "documentation": "When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.",
+              "type": "boolean"
+            },
+            "Endpoint": {
+              "builtIn": "SDK::Endpoint",
+              "required": false,
+              "documentation": "Override the endpoint used to send this request",
+              "type": "string"
+            },
+            "UseGlobalEndpoint": {
+              "builtIn": "AWS::STS::UseGlobalEndpoint",
+              "required": true,
+              "default": false,
+              "documentation": "Whether the global endpoint should be used, rather then the regional endpoint for us-east-1.",
+              "type": "boolean"
+            }
+          },
+          "conditions": [
+            {
+              "fn": "isSet",
+              "argv": [
+                {
+                  "ref": "Endpoint"
+                }
+              ]
+            },
+            {
+              "fn": "isSet",
+              "argv": [
+                {
+                  "ref": "Region"
+                }
+              ]
+            },
+            {
+              "fn": "aws.partition",
+              "argv": [
+                {
+                  "ref": "Region"
+                }
+              ],
+              "assign": "PartitionResult"
+            },
+            {
+              "fn": "booleanEquals",
+              "argv": [
+                {
+                  "ref": "UseFIPS"
+                },
+                true
+              ]
+            },
+            {
+              "fn": "booleanEquals",
+              "argv": [
+                {
+                  "ref": "UseDualStack"
+                },
+                true
+              ]
+            },
+            {
+              "fn": "stringEquals",
+              "argv": [
+                {
+                  "ref": "Region"
+                },
+                "aws-global"
+              ]
+            },
+            {
+              "fn": "booleanEquals",
+              "argv": [
+                {
+                  "ref": "UseGlobalEndpoint"
+                },
+                true
+              ]
+            },
+            {
+              "fn": "stringEquals",
+              "argv": [
+                {
+                  "ref": "Region"
+                },
+                "eu-central-1"
+              ]
+            },
+            {
+              "fn": "booleanEquals",
+              "argv": [
+                {
+                  "fn": "getAttr",
+                  "argv": [
+                    {
+                      "ref": "PartitionResult"
+                    },
+                    "supportsDualStack"
+                  ]
+                },
+                true
+              ]
+            },
+            {
+              "fn": "booleanEquals",
+              "argv": [
+                {
+                  "fn": "getAttr",
+                  "argv": [
+                    {
+                      "ref": "PartitionResult"
+                    },
+                    "supportsFIPS"
+                  ]
+                },
+                true
+              ]
+            },
+            {
+              "fn": "stringEquals",
+              "argv": [
+                {
+                  "ref": "Region"
+                },
+                "ap-south-1"
+              ]
+            },
+            {
+              "fn": "stringEquals",
+              "argv": [
+                {
+                  "ref": "Region"
+                },
+                "eu-north-1"
+              ]
+            },
+            {
+              "fn": "stringEquals",
+              "argv": [
+                {
+                  "ref": "Region"
+                },
+                "eu-west-1"
+              ]
+            },
+            {
+              "fn": "stringEquals",
+              "argv": [
+                {
+                  "ref": "Region"
+                },
+                "eu-west-2"
+              ]
+            },
+            {
+              "fn": "stringEquals",
+              "argv": [
+                {
+                  "ref": "Region"
+                },
+                "eu-west-3"
+              ]
+            },
+            {
+              "fn": "stringEquals",
+              "argv": [
+                {
+                  "ref": "Region"
+                },
+                "sa-east-1"
+              ]
+            },
+            {
+              "fn": "stringEquals",
+              "argv": [
+                {
+                  "ref": "Region"
+                },
+                "us-east-1"
+              ]
+            },
+            {
+              "fn": "stringEquals",
+              "argv": [
+                {
+                  "ref": "Region"
+                },
+                "us-east-2"
+              ]
+            },
+            {
+              "fn": "stringEquals",
+              "argv": [
+                {
+                  "ref": "Region"
+                },
+                "us-west-2"
+              ]
+            },
+            {
+              "fn": "stringEquals",
+              "argv": [
+                {
+                  "ref": "Region"
+                },
+                "us-west-1"
+              ]
+            },
+            {
+              "fn": "stringEquals",
+              "argv": [
+                {
+                  "ref": "Region"
+                },
+                "ca-central-1"
+              ]
+            },
+            {
+              "fn": "stringEquals",
+              "argv": [
+                {
+                  "ref": "Region"
+                },
+                "ap-southeast-1"
+              ]
+            },
+            {
+              "fn": "stringEquals",
+              "argv": [
+                {
+                  "ref": "Region"
+                },
+                "ap-northeast-1"
+              ]
+            },
+            {
+              "fn": "stringEquals",
+              "argv": [
+                {
+                  "ref": "Region"
+                },
+                "ap-southeast-2"
+              ]
+            },
+            {
+              "fn": "stringEquals",
+              "argv": [
+                {
+                  "fn": "getAttr",
+                  "argv": [
+                    {
+                      "ref": "PartitionResult"
+                    },
+                    "name"
+                  ]
+                },
+                "aws-us-gov"
+              ]
+            }
+          ],
+          "results": [
+            {
+              "conditions": [],
+              "endpoint": {
+                "url": "https://sts.amazonaws.com",
+                "properties": {
+                  "authSchemes": [
+                    {
+                      "name": "sigv4",
+                      "signingName": "sts",
+                      "signingRegion": "us-east-1"
+                    }
+                  ]
+                },
+                "headers": {}
+              },
+              "type": "endpoint"
+            },
+            {
+              "conditions": [],
+              "endpoint": {
+                "url": "https://sts.{Region}.{PartitionResult#dnsSuffix}",
+                "properties": {
+                  "authSchemes": [
+                    {
+                      "name": "sigv4",
+                      "signingName": "sts",
+                      "signingRegion": "{Region}"
+                    }
+                  ]
+                },
+                "headers": {}
+              },
+              "type": "endpoint"
+            },
+            {
+              "conditions": [],
+              "error": "Invalid Configuration: FIPS and custom endpoint are not supported",
+              "type": "error"
+            },
+            {
+              "conditions": [],
+              "error": "Invalid Configuration: Dualstack and custom endpoint are not supported",
+              "type": "error"
+            },
+            {
+              "conditions": [],
+              "endpoint": {
+                "url": {
+                  "ref": "Endpoint"
+                },
+                "properties": {},
+                "headers": {}
+              },
+              "type": "endpoint"
+            },
+            {
+              "conditions": [],
+              "endpoint": {
+                "url": "https://sts-fips.{Region}.{PartitionResult#dualStackDnsSuffix}",
+                "properties": {},
+                "headers": {}
+              },
+              "type": "endpoint"
+            },
+            {
+              "conditions": [],
+              "error": "FIPS and DualStack are enabled, but this partition does not support one or both",
+              "type": "error"
+            },
+            {
+              "conditions": [],
+              "endpoint": {
+                "url": "https://sts.{Region}.amazonaws.com",
+                "properties": {},
+                "headers": {}
+              },
+              "type": "endpoint"
+            },
+            {
+              "conditions": [],
+              "endpoint": {
+                "url": "https://sts-fips.{Region}.{PartitionResult#dnsSuffix}",
+                "properties": {},
+                "headers": {}
+              },
+              "type": "endpoint"
+            },
+            {
+              "conditions": [],
+              "error": "FIPS is enabled but this partition does not support FIPS",
+              "type": "error"
+            },
+            {
+              "conditions": [],
+              "endpoint": {
+                "url": "https://sts.{Region}.{PartitionResult#dualStackDnsSuffix}",
+                "properties": {},
+                "headers": {}
+              },
+              "type": "endpoint"
+            },
+            {
+              "conditions": [],
+              "error": "DualStack is enabled but this partition does not support DualStack",
+              "type": "error"
+            },
+            {
+              "conditions": [],
+              "endpoint": {
+                "url": "https://sts.{Region}.{PartitionResult#dnsSuffix}",
+                "properties": {},
+                "headers": {}
+              },
+              "type": "endpoint"
+            },
+            {
+              "conditions": [],
+              "error": "Invalid Configuration: Missing Region",
+              "type": "error"
+            }
+          ],
+          "root": 2,
+          "nodeCount": 31,
+          "nodes": "/////wAAAAH/////AAAAAAAAAB4AAAADAAAAAQAAAAQF9eEOAAAAAgAAAAUF9eEOAAAAAwAAABkAAAAGAAAABAAAABgAAAAHAAAABQX14QEAAAAIAAAABgAAAAkF9eENAAAABwX14QEAAAAKAAAACgX14QEAAAALAAAACwX14QEAAAAMAAAADAX14QEAAAANAAAADQX14QEAAAAOAAAADgX14QEAAAAPAAAADwX14QEAAAAQAAAAEAX14QEAAAARAAAAEQX14QEAAAASAAAAEgX14QEAAAATAAAAEwX14QEAAAAUAAAAFAX14QEAAAAVAAAAFQX14QEAAAAWAAAAFgX14QEAAAAXAAAAFwX14QEF9eECAAAACAX14QsF9eEMAAAABAAAABwAAAAaAAAACQAAABsF9eEKAAAAGAX14QgF9eEJAAAACAAAAB0F9eEHAAAACQX14QYF9eEHAAAAAwX14QMAAAAfAAAABAX14QQF9eEF"
+        }
+      }
+    },
+    "com.amazonaws.sts#AssumeRole": {
+      "type": "operation",
+      "input": {
+        "target": "com.amazonaws.sts#AssumeRoleRequest"
+      },
+      "output": {
+        "target": "com.amazonaws.sts#AssumeRoleResponse"
+      },
+      "errors": [
+        {
+          "target": "com.amazonaws.sts#ExpiredTokenException"
+        },
+        {
+          "target": "com.amazonaws.sts#InvalidContextAssertionException"
+        },
+        {
+          "target": "com.amazonaws.sts#MalformedPolicyDocumentException"
+        },
+        {
+          "target": "com.amazonaws.sts#PackedPolicyTooLargeException"
+        },
+        {
+          "target": "com.amazonaws.sts#RegionDisabledException"
+        }
+      ]
+    },
+    "com.amazonaws.sts#AssumeRoleRequest": {
+      "type": "structure",
+      "members": {
+        "RoleArn": {
+          "target": "com.amazonaws.sts#arnType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "RoleSessionName": {
+          "target": "com.amazonaws.sts#roleSessionNameType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "PolicyArns": {
+          "target": "com.amazonaws.sts#policyDescriptorListType"
+        },
+        "Policy": {
+          "target": "com.amazonaws.sts#unrestrictedSessionPolicyDocumentType"
+        },
+        "DurationSeconds": {
+          "target": "com.amazonaws.sts#roleDurationSecondsType"
+        },
+        "Tags": {
+          "target": "com.amazonaws.sts#tagListType"
+        },
+        "TransitiveTagKeys": {
+          "target": "com.amazonaws.sts#tagKeyListType"
+        },
+        "ExternalId": {
+          "target": "com.amazonaws.sts#externalIdType"
+        },
+        "SerialNumber": {
+          "target": "com.amazonaws.sts#serialNumberType"
+        },
+        "TokenCode": {
+          "target": "com.amazonaws.sts#tokenCodeType"
+        },
+        "SourceIdentity": {
+          "target": "com.amazonaws.sts#sourceIdentityType"
+        },
+        "ProvidedContexts": {
+          "target": "com.amazonaws.sts#ProvidedContextsListType"
+        },
+        "MinimumSessionTokenSize": {
+          "target": "com.amazonaws.sts#minimumSessionTokenSizeType"
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "com.amazonaws.sts#AssumeRoleResponse": {
+      "type": "structure",
+      "members": {
+        "Credentials": {
+          "target": "com.amazonaws.sts#Credentials"
+        },
+        "AssumedRoleUser": {
+          "target": "com.amazonaws.sts#AssumedRoleUser"
+        },
+        "PackedPolicySize": {
+          "target": "com.amazonaws.sts#nonNegativeIntegerType",
+          "traits": {
+            "smithy.api#deprecated": {
+              "since": "2026-06-17",
+              "message": "Deprecated. Replaced by SessionTokenUtilization."
+            }
+          }
+        },
+        "SourceIdentity": {
+          "target": "com.amazonaws.sts#sourceIdentityType"
+        },
+        "SessionTokenUtilization": {
+          "target": "com.amazonaws.sts#sessionTokenUtilizationType"
+        },
+        "SessionTokenSize": {
+          "target": "com.amazonaws.sts#sessionTokenSizeType"
+        }
+      },
+      "traits": {
+        "smithy.api#output": {}
+      }
+    },
+    "com.amazonaws.sts#AssumeRoleWithSAML": {
+      "type": "operation",
+      "input": {
+        "target": "com.amazonaws.sts#AssumeRoleWithSAMLRequest"
+      },
+      "output": {
+        "target": "com.amazonaws.sts#AssumeRoleWithSAMLResponse"
+      },
+      "errors": [
+        {
+          "target": "com.amazonaws.sts#ExpiredTokenException"
+        },
+        {
+          "target": "com.amazonaws.sts#IDPRejectedClaimException"
+        },
+        {
+          "target": "com.amazonaws.sts#InvalidIdentityTokenException"
+        },
+        {
+          "target": "com.amazonaws.sts#MalformedPolicyDocumentException"
+        },
+        {
+          "target": "com.amazonaws.sts#PackedPolicyTooLargeException"
+        },
+        {
+          "target": "com.amazonaws.sts#RegionDisabledException"
+        }
+      ],
+      "traits": {
+        "smithy.api#auth": [],
+        "smithy.api#optionalAuth": {}
+      }
+    },
+    "com.amazonaws.sts#AssumeRoleWithSAMLRequest": {
+      "type": "structure",
+      "members": {
+        "RoleArn": {
+          "target": "com.amazonaws.sts#arnType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "PrincipalArn": {
+          "target": "com.amazonaws.sts#arnType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "SAMLAssertion": {
+          "target": "com.amazonaws.sts#SAMLAssertionType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "PolicyArns": {
+          "target": "com.amazonaws.sts#policyDescriptorListType"
+        },
+        "Policy": {
+          "target": "com.amazonaws.sts#sessionPolicyDocumentType"
+        },
+        "DurationSeconds": {
+          "target": "com.amazonaws.sts#roleDurationSecondsType"
+        },
+        "MinimumSessionTokenSize": {
+          "target": "com.amazonaws.sts#minimumSessionTokenSizeType"
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "com.amazonaws.sts#AssumeRoleWithSAMLResponse": {
+      "type": "structure",
+      "members": {
+        "Credentials": {
+          "target": "com.amazonaws.sts#Credentials"
+        },
+        "AssumedRoleUser": {
+          "target": "com.amazonaws.sts#AssumedRoleUser"
+        },
+        "PackedPolicySize": {
+          "target": "com.amazonaws.sts#nonNegativeIntegerType",
+          "traits": {
+            "smithy.api#deprecated": {
+              "since": "2026-06-17",
+              "message": "Deprecated. Replaced by SessionTokenUtilization."
+            }
+          }
+        },
+        "Subject": {
+          "target": "com.amazonaws.sts#Subject"
+        },
+        "SubjectType": {
+          "target": "com.amazonaws.sts#SubjectType"
+        },
+        "Issuer": {
+          "target": "com.amazonaws.sts#Issuer"
+        },
+        "Audience": {
+          "target": "com.amazonaws.sts#Audience"
+        },
+        "NameQualifier": {
+          "target": "com.amazonaws.sts#NameQualifier"
+        },
+        "SourceIdentity": {
+          "target": "com.amazonaws.sts#sourceIdentityType"
+        },
+        "SessionTokenUtilization": {
+          "target": "com.amazonaws.sts#sessionTokenUtilizationType"
+        },
+        "SessionTokenSize": {
+          "target": "com.amazonaws.sts#sessionTokenSizeType"
+        },
+        "TrustedIdentityPropagationContext": {
+          "target": "com.amazonaws.sts#TrustedIdentityPropagationContext"
+        }
+      },
+      "traits": {
+        "smithy.api#output": {}
+      }
+    },
+    "com.amazonaws.sts#AssumeRoleWithWebIdentity": {
+      "type": "operation",
+      "input": {
+        "target": "com.amazonaws.sts#AssumeRoleWithWebIdentityRequest"
+      },
+      "output": {
+        "target": "com.amazonaws.sts#AssumeRoleWithWebIdentityResponse"
+      },
+      "errors": [
+        {
+          "target": "com.amazonaws.sts#ExpiredTokenException"
+        },
+        {
+          "target": "com.amazonaws.sts#IDPCommunicationErrorException"
+        },
+        {
+          "target": "com.amazonaws.sts#IDPRejectedClaimException"
+        },
+        {
+          "target": "com.amazonaws.sts#InvalidIdentityTokenException"
+        },
+        {
+          "target": "com.amazonaws.sts#MalformedPolicyDocumentException"
+        },
+        {
+          "target": "com.amazonaws.sts#PackedPolicyTooLargeException"
+        },
+        {
+          "target": "com.amazonaws.sts#RegionDisabledException"
+        }
+      ],
+      "traits": {
+        "smithy.api#auth": [],
+        "smithy.api#optionalAuth": {}
+      }
+    },
+    "com.amazonaws.sts#AssumeRoleWithWebIdentityRequest": {
+      "type": "structure",
+      "members": {
+        "RoleArn": {
+          "target": "com.amazonaws.sts#arnType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "RoleSessionName": {
+          "target": "com.amazonaws.sts#roleSessionNameType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "WebIdentityToken": {
+          "target": "com.amazonaws.sts#clientTokenType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "ProviderId": {
+          "target": "com.amazonaws.sts#urlType"
+        },
+        "PolicyArns": {
+          "target": "com.amazonaws.sts#policyDescriptorListType"
+        },
+        "Policy": {
+          "target": "com.amazonaws.sts#sessionPolicyDocumentType"
+        },
+        "DurationSeconds": {
+          "target": "com.amazonaws.sts#roleDurationSecondsType"
+        },
+        "MinimumSessionTokenSize": {
+          "target": "com.amazonaws.sts#minimumSessionTokenSizeType"
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "com.amazonaws.sts#AssumeRoleWithWebIdentityResponse": {
+      "type": "structure",
+      "members": {
+        "Credentials": {
+          "target": "com.amazonaws.sts#Credentials"
+        },
+        "SubjectFromWebIdentityToken": {
+          "target": "com.amazonaws.sts#webIdentitySubjectType"
+        },
+        "AssumedRoleUser": {
+          "target": "com.amazonaws.sts#AssumedRoleUser"
+        },
+        "PackedPolicySize": {
+          "target": "com.amazonaws.sts#nonNegativeIntegerType",
+          "traits": {
+            "smithy.api#deprecated": {
+              "since": "2026-06-17",
+              "message": "Deprecated. Replaced by SessionTokenUtilization."
+            }
+          }
+        },
+        "Provider": {
+          "target": "com.amazonaws.sts#Issuer"
+        },
+        "Audience": {
+          "target": "com.amazonaws.sts#Audience"
+        },
+        "SourceIdentity": {
+          "target": "com.amazonaws.sts#sourceIdentityType"
+        },
+        "SessionTokenUtilization": {
+          "target": "com.amazonaws.sts#sessionTokenUtilizationType"
+        },
+        "SessionTokenSize": {
+          "target": "com.amazonaws.sts#sessionTokenSizeType"
+        },
+        "TrustedIdentityPropagationContext": {
+          "target": "com.amazonaws.sts#TrustedIdentityPropagationContext"
+        }
+      },
+      "traits": {
+        "smithy.api#output": {}
+      }
+    },
+    "com.amazonaws.sts#AssumeRoot": {
+      "type": "operation",
+      "input": {
+        "target": "com.amazonaws.sts#AssumeRootRequest"
+      },
+      "output": {
+        "target": "com.amazonaws.sts#AssumeRootResponse"
+      },
+      "errors": [
+        {
+          "target": "com.amazonaws.sts#ExpiredTokenException"
+        },
+        {
+          "target": "com.amazonaws.sts#RegionDisabledException"
+        }
+      ]
+    },
+    "com.amazonaws.sts#AssumeRootRequest": {
+      "type": "structure",
+      "members": {
+        "TargetPrincipal": {
+          "target": "com.amazonaws.sts#TargetPrincipalType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "TaskPolicyArn": {
+          "target": "com.amazonaws.sts#PolicyDescriptorType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "DurationSeconds": {
+          "target": "com.amazonaws.sts#RootDurationSecondsType"
+        },
+        "MinimumSessionTokenSize": {
+          "target": "com.amazonaws.sts#minimumSessionTokenSizeType"
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "com.amazonaws.sts#AssumeRootResponse": {
+      "type": "structure",
+      "members": {
+        "Credentials": {
+          "target": "com.amazonaws.sts#Credentials"
+        },
+        "SourceIdentity": {
+          "target": "com.amazonaws.sts#sourceIdentityType"
+        },
+        "SessionTokenUtilization": {
+          "target": "com.amazonaws.sts#sessionTokenUtilizationType"
+        },
+        "SessionTokenSize": {
+          "target": "com.amazonaws.sts#sessionTokenSizeType"
+        }
+      },
+      "traits": {
+        "smithy.api#output": {}
+      }
+    },
+    "com.amazonaws.sts#AssumedRoleUser": {
+      "type": "structure",
+      "members": {
+        "AssumedRoleId": {
+          "target": "com.amazonaws.sts#assumedRoleIdType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "Arn": {
+          "target": "com.amazonaws.sts#arnType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "com.amazonaws.sts#Audience": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#Credentials": {
+      "type": "structure",
+      "members": {
+        "AccessKeyId": {
+          "target": "com.amazonaws.sts#accessKeyIdType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "SecretAccessKey": {
+          "target": "com.amazonaws.sts#accessKeySecretType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "SessionToken": {
+          "target": "com.amazonaws.sts#tokenType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "Expiration": {
+          "target": "com.amazonaws.sts#dateType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "com.amazonaws.sts#DecodeAuthorizationMessage": {
+      "type": "operation",
+      "input": {
+        "target": "com.amazonaws.sts#DecodeAuthorizationMessageRequest"
+      },
+      "output": {
+        "target": "com.amazonaws.sts#DecodeAuthorizationMessageResponse"
+      },
+      "errors": [
+        {
+          "target": "com.amazonaws.sts#InvalidAuthorizationMessageException"
+        }
+      ]
+    },
+    "com.amazonaws.sts#DecodeAuthorizationMessageRequest": {
+      "type": "structure",
+      "members": {
+        "EncodedMessage": {
+          "target": "com.amazonaws.sts#encodedMessageType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "com.amazonaws.sts#DecodeAuthorizationMessageResponse": {
+      "type": "structure",
+      "members": {
+        "DecodedMessage": {
+          "target": "com.amazonaws.sts#decodedMessageType"
+        }
+      },
+      "traits": {
+        "smithy.api#output": {}
+      }
+    },
+    "com.amazonaws.sts#ExpiredTokenException": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "com.amazonaws.sts#expiredIdentityTokenMessage"
+        }
+      },
+      "traits": {
+        "aws.protocols#awsQueryError": {
+          "code": "ExpiredTokenException",
+          "httpResponseCode": 400
+        },
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 400
+      }
+    },
+    "com.amazonaws.sts#ExpiredTradeInTokenException": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "com.amazonaws.sts#expiredTradeInTokenExceptionMessage"
+        }
+      },
+      "traits": {
+        "aws.protocols#awsQueryError": {
+          "code": "ExpiredTradeInTokenException",
+          "httpResponseCode": 400
+        },
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 400
+      }
+    },
+    "com.amazonaws.sts#FederatedUser": {
+      "type": "structure",
+      "members": {
+        "FederatedUserId": {
+          "target": "com.amazonaws.sts#federatedIdType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "Arn": {
+          "target": "com.amazonaws.sts#arnType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "com.amazonaws.sts#GetAccessKeyInfo": {
+      "type": "operation",
+      "input": {
+        "target": "com.amazonaws.sts#GetAccessKeyInfoRequest"
+      },
+      "output": {
+        "target": "com.amazonaws.sts#GetAccessKeyInfoResponse"
+      }
+    },
+    "com.amazonaws.sts#GetAccessKeyInfoRequest": {
+      "type": "structure",
+      "members": {
+        "AccessKeyId": {
+          "target": "com.amazonaws.sts#accessKeyIdType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "com.amazonaws.sts#GetAccessKeyInfoResponse": {
+      "type": "structure",
+      "members": {
+        "Account": {
+          "target": "com.amazonaws.sts#accountType"
+        }
+      },
+      "traits": {
+        "smithy.api#output": {}
+      }
+    },
+    "com.amazonaws.sts#GetCallerIdentity": {
+      "type": "operation",
+      "input": {
+        "target": "com.amazonaws.sts#GetCallerIdentityRequest"
+      },
+      "output": {
+        "target": "com.amazonaws.sts#GetCallerIdentityResponse"
+      }
+    },
+    "com.amazonaws.sts#GetCallerIdentityRequest": {
+      "type": "structure",
+      "members": {},
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "com.amazonaws.sts#GetCallerIdentityResponse": {
+      "type": "structure",
+      "members": {
+        "UserId": {
+          "target": "com.amazonaws.sts#userIdType"
+        },
+        "Account": {
+          "target": "com.amazonaws.sts#accountType"
+        },
+        "Arn": {
+          "target": "com.amazonaws.sts#arnType"
+        }
+      },
+      "traits": {
+        "smithy.api#output": {}
+      }
+    },
+    "com.amazonaws.sts#GetCertificate": {
+      "type": "operation",
+      "input": {
+        "target": "com.amazonaws.sts#GetCertificateRequest"
+      },
+      "output": {
+        "target": "com.amazonaws.sts#GetCertificateResponse"
+      },
+      "errors": [
+        {
+          "target": "com.amazonaws.sts#MalformedCertificateSigningRequestException"
+        },
+        {
+          "target": "com.amazonaws.sts#RegionalSignerUnavailableException"
+        },
+        {
+          "target": "com.amazonaws.sts#SignerNotConfiguredException"
+        }
+      ]
+    },
+    "com.amazonaws.sts#GetCertificateRequest": {
+      "type": "structure",
+      "members": {
+        "CertificateSigningRequest": {
+          "target": "com.amazonaws.sts#certificateSigningRequestType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "MaxDurationSeconds": {
+          "target": "com.amazonaws.sts#workloadIdentityCertificateMaxDurationSecondsType"
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "com.amazonaws.sts#GetCertificateResponse": {
+      "type": "structure",
+      "members": {
+        "Certificate": {
+          "target": "com.amazonaws.sts#certificateBodyType"
+        },
+        "CertificateChain": {
+          "target": "com.amazonaws.sts#certificateBodyType"
+        },
+        "NotBefore": {
+          "target": "com.amazonaws.sts#dateType"
+        },
+        "NotAfter": {
+          "target": "com.amazonaws.sts#dateType"
+        },
+        "Subject": {
+          "target": "com.amazonaws.sts#workloadIdentitySubjectType"
+        }
+      },
+      "traits": {
+        "smithy.api#output": {}
+      }
+    },
+    "com.amazonaws.sts#GetDelegatedAccessToken": {
+      "type": "operation",
+      "input": {
+        "target": "com.amazonaws.sts#GetDelegatedAccessTokenRequest"
+      },
+      "output": {
+        "target": "com.amazonaws.sts#GetDelegatedAccessTokenResponse"
+      },
+      "errors": [
+        {
+          "target": "com.amazonaws.sts#ExpiredTradeInTokenException"
+        },
+        {
+          "target": "com.amazonaws.sts#PackedPolicyTooLargeException"
+        },
+        {
+          "target": "com.amazonaws.sts#RegionDisabledException"
+        }
+      ]
+    },
+    "com.amazonaws.sts#GetDelegatedAccessTokenRequest": {
+      "type": "structure",
+      "members": {
+        "TradeInToken": {
+          "target": "com.amazonaws.sts#tradeInTokenType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "com.amazonaws.sts#GetDelegatedAccessTokenResponse": {
+      "type": "structure",
+      "members": {
+        "Credentials": {
+          "target": "com.amazonaws.sts#Credentials"
+        },
+        "PackedPolicySize": {
+          "target": "com.amazonaws.sts#nonNegativeIntegerType",
+          "traits": {
+            "smithy.api#deprecated": {
+              "since": "2026-06-17",
+              "message": "Deprecated. This field is not populated for GetDelegatedAccessToken."
+            }
+          }
+        },
+        "AssumedPrincipal": {
+          "target": "com.amazonaws.sts#arnType"
+        }
+      },
+      "traits": {
+        "smithy.api#output": {}
+      }
+    },
+    "com.amazonaws.sts#GetFederationToken": {
+      "type": "operation",
+      "input": {
+        "target": "com.amazonaws.sts#GetFederationTokenRequest"
+      },
+      "output": {
+        "target": "com.amazonaws.sts#GetFederationTokenResponse"
+      },
+      "errors": [
+        {
+          "target": "com.amazonaws.sts#MalformedPolicyDocumentException"
+        },
+        {
+          "target": "com.amazonaws.sts#PackedPolicyTooLargeException"
+        },
+        {
+          "target": "com.amazonaws.sts#RegionDisabledException"
+        }
+      ]
+    },
+    "com.amazonaws.sts#GetFederationTokenRequest": {
+      "type": "structure",
+      "members": {
+        "Name": {
+          "target": "com.amazonaws.sts#userNameType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "Policy": {
+          "target": "com.amazonaws.sts#sessionPolicyDocumentType"
+        },
+        "PolicyArns": {
+          "target": "com.amazonaws.sts#policyDescriptorListType"
+        },
+        "DurationSeconds": {
+          "target": "com.amazonaws.sts#durationSecondsType"
+        },
+        "Tags": {
+          "target": "com.amazonaws.sts#tagListType"
+        },
+        "MinimumSessionTokenSize": {
+          "target": "com.amazonaws.sts#minimumSessionTokenSizeType"
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "com.amazonaws.sts#GetFederationTokenResponse": {
+      "type": "structure",
+      "members": {
+        "Credentials": {
+          "target": "com.amazonaws.sts#Credentials"
+        },
+        "FederatedUser": {
+          "target": "com.amazonaws.sts#FederatedUser"
+        },
+        "PackedPolicySize": {
+          "target": "com.amazonaws.sts#nonNegativeIntegerType",
+          "traits": {
+            "smithy.api#deprecated": {
+              "since": "2026-06-17",
+              "message": "Deprecated. Replaced by SessionTokenUtilization."
+            }
+          }
+        },
+        "SessionTokenUtilization": {
+          "target": "com.amazonaws.sts#sessionTokenUtilizationType"
+        },
+        "SessionTokenSize": {
+          "target": "com.amazonaws.sts#sessionTokenSizeType"
+        }
+      },
+      "traits": {
+        "smithy.api#output": {}
+      }
+    },
+    "com.amazonaws.sts#GetScopedCredentials": {
+      "type": "operation",
+      "input": {
+        "target": "com.amazonaws.sts#GetScopedCredentialsRequest"
+      },
+      "output": {
+        "target": "com.amazonaws.sts#GetScopedCredentialsResponse"
+      },
+      "errors": [
+        {
+          "target": "com.amazonaws.sts#InsufficientSessionLifetimeException"
+        },
+        {
+          "target": "com.amazonaws.sts#InvalidSubjectCredentialsException"
+        },
+        {
+          "target": "com.amazonaws.sts#MalformedPolicyDocumentException"
+        },
+        {
+          "target": "com.amazonaws.sts#PackedPolicyTooLargeException"
+        }
+      ]
+    },
+    "com.amazonaws.sts#GetScopedCredentialsRequest": {
+      "type": "structure",
+      "members": {
+        "Policy": {
+          "target": "com.amazonaws.sts#sessionPolicyDocumentType"
+        },
+        "DurationSeconds": {
+          "target": "com.amazonaws.sts#scopedCredentialDurationSecondsType"
+        },
+        "MinimumSessionTokenSize": {
+          "target": "com.amazonaws.sts#minimumSessionTokenSizeType"
+        },
+        "ScopedSessionDescription": {
+          "target": "com.amazonaws.sts#scopedSessionDescriptionType"
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "com.amazonaws.sts#GetScopedCredentialsResponse": {
+      "type": "structure",
+      "members": {
+        "Credentials": {
+          "target": "com.amazonaws.sts#Credentials"
+        },
+        "SessionInfo": {
+          "target": "com.amazonaws.sts#ScopedSession"
+        },
+        "SessionTokenUtilization": {
+          "target": "com.amazonaws.sts#sessionTokenUtilizationType"
+        },
+        "SessionTokenSize": {
+          "target": "com.amazonaws.sts#sessionTokenSizeType"
+        },
+        "ScopedPoliciesCount": {
+          "target": "com.amazonaws.sts#scopedPoliciesCountType"
+        },
+        "SourceIdentity": {
+          "target": "com.amazonaws.sts#sourceIdentityType"
+        }
+      },
+      "traits": {
+        "smithy.api#output": {}
+      }
+    },
+    "com.amazonaws.sts#GetSessionToken": {
+      "type": "operation",
+      "input": {
+        "target": "com.amazonaws.sts#GetSessionTokenRequest"
+      },
+      "output": {
+        "target": "com.amazonaws.sts#GetSessionTokenResponse"
+      },
+      "errors": [
+        {
+          "target": "com.amazonaws.sts#RegionDisabledException"
+        }
+      ]
+    },
+    "com.amazonaws.sts#GetSessionTokenRequest": {
+      "type": "structure",
+      "members": {
+        "DurationSeconds": {
+          "target": "com.amazonaws.sts#durationSecondsType"
+        },
+        "SerialNumber": {
+          "target": "com.amazonaws.sts#serialNumberType"
+        },
+        "TokenCode": {
+          "target": "com.amazonaws.sts#tokenCodeType"
+        },
+        "MinimumSessionTokenSize": {
+          "target": "com.amazonaws.sts#minimumSessionTokenSizeType"
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "com.amazonaws.sts#GetSessionTokenResponse": {
+      "type": "structure",
+      "members": {
+        "Credentials": {
+          "target": "com.amazonaws.sts#Credentials"
+        },
+        "SessionTokenUtilization": {
+          "target": "com.amazonaws.sts#sessionTokenUtilizationType"
+        },
+        "SessionTokenSize": {
+          "target": "com.amazonaws.sts#sessionTokenSizeType"
+        }
+      },
+      "traits": {
+        "smithy.api#output": {}
+      }
+    },
+    "com.amazonaws.sts#GetTrustBundles": {
+      "type": "operation",
+      "input": {
+        "target": "com.amazonaws.sts#GetTrustBundlesRequest"
+      },
+      "output": {
+        "target": "com.amazonaws.sts#GetTrustBundlesResponse"
+      },
+      "errors": [
+        {
+          "target": "com.amazonaws.sts#ResourceNotFoundException"
+        }
+      ]
+    },
+    "com.amazonaws.sts#GetTrustBundlesRequest": {
+      "type": "structure",
+      "members": {
+        "ProviderArn": {
+          "target": "com.amazonaws.sts#arnType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "com.amazonaws.sts#GetTrustBundlesResponse": {
+      "type": "structure",
+      "members": {
+        "TrustBundles": {
+          "target": "com.amazonaws.sts#trustBundleListType"
+        }
+      },
+      "traits": {
+        "smithy.api#output": {}
+      }
+    },
+    "com.amazonaws.sts#GetWebIdentityToken": {
+      "type": "operation",
+      "input": {
+        "target": "com.amazonaws.sts#GetWebIdentityTokenRequest"
+      },
+      "output": {
+        "target": "com.amazonaws.sts#GetWebIdentityTokenResponse"
+      },
+      "errors": [
+        {
+          "target": "com.amazonaws.sts#JWTPayloadSizeExceededException"
+        },
+        {
+          "target": "com.amazonaws.sts#OutboundWebIdentityFederationDisabledException"
+        },
+        {
+          "target": "com.amazonaws.sts#RegionalSignerUnavailableException"
+        },
+        {
+          "target": "com.amazonaws.sts#SessionDurationEscalationException"
+        },
+        {
+          "target": "com.amazonaws.sts#SignerNotConfiguredException"
+        }
+      ]
+    },
+    "com.amazonaws.sts#GetWebIdentityTokenRequest": {
+      "type": "structure",
+      "members": {
+        "Audience": {
+          "target": "com.amazonaws.sts#webIdentityTokenAudienceListType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "DurationSeconds": {
+          "target": "com.amazonaws.sts#webIdentityTokenDurationSecondsType"
+        },
+        "SigningAlgorithm": {
+          "target": "com.amazonaws.sts#jwtAlgorithmType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "Scope": {
+          "target": "com.amazonaws.sts#webIdentityTokenScopeType"
+        },
+        "SubjectMode": {
+          "target": "com.amazonaws.sts#webIdentityTokenSubjectModeType"
+        },
+        "Tags": {
+          "target": "com.amazonaws.sts#tagListType"
+        },
+        "TokenType": {
+          "target": "com.amazonaws.sts#webIdentityTokenTypeType"
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "com.amazonaws.sts#GetWebIdentityTokenResponse": {
+      "type": "structure",
+      "members": {
+        "WebIdentityToken": {
+          "target": "com.amazonaws.sts#webIdentityTokenType"
+        },
+        "Expiration": {
+          "target": "com.amazonaws.sts#dateType"
+        }
+      },
+      "traits": {
+        "smithy.api#output": {}
+      }
+    },
+    "com.amazonaws.sts#IDPCommunicationErrorException": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "com.amazonaws.sts#idpCommunicationErrorMessage"
+        }
+      },
+      "traits": {
+        "aws.protocols#awsQueryError": {
+          "code": "IDPCommunicationError",
+          "httpResponseCode": 400
+        },
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 400
+      }
+    },
+    "com.amazonaws.sts#IDPRejectedClaimException": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "com.amazonaws.sts#idpRejectedClaimMessage"
+        }
+      },
+      "traits": {
+        "aws.protocols#awsQueryError": {
+          "code": "IDPRejectedClaim",
+          "httpResponseCode": 403
+        },
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 403
+      }
+    },
+    "com.amazonaws.sts#InsufficientSessionLifetimeException": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "com.amazonaws.sts#insufficientSessionLifetimeMessage"
+        }
+      },
+      "traits": {
+        "aws.protocols#awsQueryError": {
+          "code": "InsufficientSessionLifetime",
+          "httpResponseCode": 400
+        },
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 400
+      }
+    },
+    "com.amazonaws.sts#InvalidAttestationDocumentException": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "com.amazonaws.sts#invalidAttestationDocumentMessage",
+          "traits": {
+            "smithy.api#required": {},
+            "smithy.api#xmlName": "Message"
+          }
+        },
+        "reason": {
+          "target": "com.amazonaws.sts#invalidAttestationDocumentReason",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      },
+      "traits": {
+        "aws.protocols#awsQueryError": {
+          "code": "InvalidAttestationDocument",
+          "httpResponseCode": 400
+        },
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 400
+      }
+    },
+    "com.amazonaws.sts#InvalidAuthorizationMessageException": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "com.amazonaws.sts#invalidAuthorizationMessage"
+        }
+      },
+      "traits": {
+        "aws.protocols#awsQueryError": {
+          "code": "InvalidAuthorizationMessageException",
+          "httpResponseCode": 400
+        },
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 400
+      }
+    },
+    "com.amazonaws.sts#InvalidContextAssertionException": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "com.amazonaws.sts#InvalidContextAssertionMessage"
+        }
+      },
+      "traits": {
+        "aws.protocols#awsQueryError": {
+          "code": "InvalidContextAssertion",
+          "httpResponseCode": 400
+        },
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 400
+      }
+    },
+    "com.amazonaws.sts#InvalidContextAssertionMessage": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#InvalidIdentityTokenException": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "com.amazonaws.sts#invalidIdentityTokenMessage"
+        }
+      },
+      "traits": {
+        "aws.protocols#awsQueryError": {
+          "code": "InvalidIdentityToken",
+          "httpResponseCode": 400
+        },
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 400
+      }
+    },
+    "com.amazonaws.sts#InvalidSubjectCredentialsException": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "com.amazonaws.sts#InvalidSubjectCredentialsMessage"
+        }
+      },
+      "traits": {
+        "aws.protocols#awsQueryError": {
+          "code": "InvalidSubjectCredentials",
+          "httpResponseCode": 400
+        },
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 400
+      }
+    },
+    "com.amazonaws.sts#InvalidSubjectCredentialsMessage": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#InvalidWorkloadIdentityConfigurationException": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "com.amazonaws.sts#invalidWorkloadIdentityConfigurationMessage",
+          "traits": {
+            "smithy.api#required": {},
+            "smithy.api#xmlName": "Message"
+          }
+        },
+        "reason": {
+          "target": "com.amazonaws.sts#invalidWorkloadIdentityConfigurationReason",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      },
+      "traits": {
+        "aws.protocols#awsQueryError": {
+          "code": "InvalidWorkloadIdentityConfiguration",
+          "httpResponseCode": 400
+        },
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 400
+      }
+    },
+    "com.amazonaws.sts#IssueWorkloadIdentityContext": {
+      "type": "operation",
+      "input": {
+        "target": "com.amazonaws.sts#IssueWorkloadIdentityContextRequest"
+      },
+      "output": {
+        "target": "com.amazonaws.sts#IssueWorkloadIdentityContextResponse"
+      },
+      "errors": [
+        {
+          "target": "com.amazonaws.sts#InvalidAttestationDocumentException"
+        },
+        {
+          "target": "com.amazonaws.sts#InvalidWorkloadIdentityConfigurationException"
+        }
+      ]
+    },
+    "com.amazonaws.sts#IssueWorkloadIdentityContextRequest": {
+      "type": "structure",
+      "members": {
+        "WorkloadIdentityTemplateArn": {
+          "target": "com.amazonaws.sts#workloadIdentityTemplateArnType"
+        },
+        "AttestationDocument": {
+          "target": "com.amazonaws.sts#attestationDocumentType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "TargetRoleArn": {
+          "target": "com.amazonaws.sts#arnType"
+        },
+        "DurationSeconds": {
+          "target": "com.amazonaws.sts#workloadIdentityContextDurationSecondsType"
+        },
+        "SessionDurationSeconds": {
+          "target": "com.amazonaws.sts#workloadIdentitySessionDurationSecondsType"
+        }
+      },
+      "traits": {
+        "smithy.api#input": {}
+      }
+    },
+    "com.amazonaws.sts#IssueWorkloadIdentityContextResponse": {
+      "type": "structure",
+      "members": {
+        "ProvidedContext": {
+          "target": "com.amazonaws.sts#ProvidedContext",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "Subject": {
+          "target": "com.amazonaws.sts#Subject",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "Audience": {
+          "target": "com.amazonaws.sts#assertionAudienceType"
+        },
+        "Expiration": {
+          "target": "com.amazonaws.sts#dateType"
+        },
+        "SessionExpiration": {
+          "target": "com.amazonaws.sts#dateType"
+        }
+      },
+      "traits": {
+        "smithy.api#output": {}
+      }
+    },
+    "com.amazonaws.sts#Issuer": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#JWTPayloadSizeExceededException": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "com.amazonaws.sts#JWTPayloadSizeExceededException2"
+        }
+      },
+      "traits": {
+        "aws.protocols#awsQueryError": {
+          "code": "JWTPayloadSizeExceededException",
+          "httpResponseCode": 400
+        },
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 400
+      }
+    },
+    "com.amazonaws.sts#JWTPayloadSizeExceededException2": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#MalformedCertificateSigningRequestException": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "com.amazonaws.sts#malformedCertificateSigningRequestMessage"
+        }
+      },
+      "traits": {
+        "aws.protocols#awsQueryError": {
+          "code": "MalformedCertificateSigningRequestException",
+          "httpResponseCode": 400
+        },
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 400
+      }
+    },
+    "com.amazonaws.sts#MalformedPolicyDocumentException": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "com.amazonaws.sts#malformedPolicyDocumentMessage"
+        }
+      },
+      "traits": {
+        "aws.protocols#awsQueryError": {
+          "code": "MalformedPolicyDocument",
+          "httpResponseCode": 400
+        },
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 400
+      }
+    },
+    "com.amazonaws.sts#NameQualifier": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#OriginIdentity": {
+      "type": "structure",
+      "members": {
+        "Subject": {
+          "target": "com.amazonaws.sts#originIdentitySubjectType"
+        },
+        "SubjectType": {
+          "target": "com.amazonaws.sts#originIdentitySubjectTypeType"
+        },
+        "Issuer": {
+          "target": "com.amazonaws.sts#originIdentityIssuerType"
+        },
+        "FederatedProviderArn": {
+          "target": "com.amazonaws.sts#arnType"
+        }
+      }
+    },
+    "com.amazonaws.sts#OutboundWebIdentityFederationDisabledException": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "com.amazonaws.sts#OutboundWebIdentityFederationDisabledException2"
+        }
+      },
+      "traits": {
+        "aws.protocols#awsQueryError": {
+          "code": "OutboundWebIdentityFederationDisabledException",
+          "httpResponseCode": 403
+        },
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 403
+      }
+    },
+    "com.amazonaws.sts#OutboundWebIdentityFederationDisabledException2": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#PackedPolicyTooLargeException": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "com.amazonaws.sts#packedPolicyTooLargeMessage"
+        }
+      },
+      "traits": {
+        "aws.protocols#awsQueryError": {
+          "code": "PackedPolicyTooLarge",
+          "httpResponseCode": 400
+        },
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 400
+      }
+    },
+    "com.amazonaws.sts#PolicyDescriptorType": {
+      "type": "structure",
+      "members": {
+        "arn": {
+          "target": "com.amazonaws.sts#arnType"
+        }
+      }
+    },
+    "com.amazonaws.sts#ProvidedContext": {
+      "type": "structure",
+      "members": {
+        "ProviderArn": {
+          "target": "com.amazonaws.sts#arnType"
+        },
+        "ContextAssertion": {
+          "target": "com.amazonaws.sts#contextAssertionType"
+        }
+      }
+    },
+    "com.amazonaws.sts#ProvidedContextsListType": {
+      "type": "list",
+      "member": {
+        "target": "com.amazonaws.sts#ProvidedContext"
+      },
+      "traits": {
+        "smithy.api#length": {
+          "min": 1,
+          "max": 5
+        }
+      }
+    },
+    "com.amazonaws.sts#RegionDisabledException": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "com.amazonaws.sts#regionDisabledMessage"
+        }
+      },
+      "traits": {
+        "aws.protocols#awsQueryError": {
+          "code": "RegionDisabledException",
+          "httpResponseCode": 403
+        },
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 403
+      }
+    },
+    "com.amazonaws.sts#RegionalSignerUnavailableException": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "com.amazonaws.sts#regionalSignerUnavailableMessage"
+        }
+      },
+      "traits": {
+        "aws.protocols#awsQueryError": {
+          "code": "RegionalSignerUnavailableException",
+          "httpResponseCode": 404
+        },
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 404
+      }
+    },
+    "com.amazonaws.sts#ResourceNotFoundException": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "com.amazonaws.sts#resourceNotFoundMessage"
+        },
+        "ResourceId": {
+          "target": "com.amazonaws.sts#resourceIdType"
+        },
+        "ResourceType": {
+          "target": "com.amazonaws.sts#resourceTypeType"
+        }
+      },
+      "traits": {
+        "aws.protocols#awsQueryError": {
+          "code": "ResourceNotFoundException",
+          "httpResponseCode": 404
+        },
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 404
+      }
+    },
+    "com.amazonaws.sts#RootDurationSecondsType": {
+      "type": "integer",
+      "traits": {
+        "smithy.api#range": {
+          "min": 0,
+          "max": 900
+        }
+      }
+    },
+    "com.amazonaws.sts#SAMLAssertionType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 4,
+          "max": 100000
+        },
+        "smithy.api#sensitive": {}
+      }
+    },
+    "com.amazonaws.sts#ScopedSession": {
+      "type": "structure",
+      "members": {
+        "ScopedSessionId": {
+          "target": "com.amazonaws.sts#scopedSessionIdType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "Arn": {
+          "target": "com.amazonaws.sts#arnType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "com.amazonaws.sts#SessionDurationEscalationException": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "com.amazonaws.sts#SessionDurationEscalationException2"
+        }
+      },
+      "traits": {
+        "aws.protocols#awsQueryError": {
+          "code": "SessionDurationEscalationException",
+          "httpResponseCode": 403
+        },
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 403
+      }
+    },
+    "com.amazonaws.sts#SessionDurationEscalationException2": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#SignerNotConfiguredException": {
+      "type": "structure",
+      "members": {
+        "message": {
+          "target": "com.amazonaws.sts#signerNotConfiguredMessage"
+        }
+      },
+      "traits": {
+        "aws.protocols#awsQueryError": {
+          "code": "SignerNotConfiguredException",
+          "httpResponseCode": 404
+        },
+        "smithy.api#error": "client",
+        "smithy.api#httpError": 404
+      }
+    },
+    "com.amazonaws.sts#Subject": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#SubjectType": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#Tag": {
+      "type": "structure",
+      "members": {
+        "Key": {
+          "target": "com.amazonaws.sts#tagKeyType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "Value": {
+          "target": "com.amazonaws.sts#tagValueType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "com.amazonaws.sts#TargetPrincipalType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 12,
+          "max": 2048
+        }
+      }
+    },
+    "com.amazonaws.sts#TransactionContext": {
+      "type": "structure",
+      "members": {
+        "IdentityProvider": {
+          "target": "com.amazonaws.sts#transactionContextIdentityProviderMapType"
+        }
+      }
+    },
+    "com.amazonaws.sts#TrustBundleEntry": {
+      "type": "structure",
+      "members": {
+        "TrustDomain": {
+          "target": "com.amazonaws.sts#trustDomainType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        },
+        "Bundle": {
+          "target": "com.amazonaws.sts#trustBundleDocumentType",
+          "traits": {
+            "smithy.api#required": {}
+          }
+        }
+      }
+    },
+    "com.amazonaws.sts#TrustedIdentityPropagationContext": {
+      "type": "structure",
+      "members": {
+        "OriginIdentity": {
+          "target": "com.amazonaws.sts#OriginIdentity"
+        },
+        "TransactionContext": {
+          "target": "com.amazonaws.sts#TransactionContext"
+        }
+      },
+      "traits": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    "com.amazonaws.sts#accessKeyIdType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 16,
+          "max": 128
+        },
+        "smithy.api#pattern": "^[\\w]*$"
+      }
+    },
+    "com.amazonaws.sts#accessKeySecretType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    "com.amazonaws.sts#accountType": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#arnType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 20,
+          "max": 2048
+        },
+        "smithy.api#pattern": "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u0085\\u00A0-\\uD7FF\\uE000-\\uFFFD\\u10000-\\u10FFFF]+$"
+      }
+    },
+    "com.amazonaws.sts#assertionAudienceType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 1,
+          "max": 255
+        }
+      }
+    },
+    "com.amazonaws.sts#assumedRoleIdType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 2,
+          "max": 193
+        },
+        "smithy.api#pattern": "^[\\w+=,.@:-]*$"
+      }
+    },
+    "com.amazonaws.sts#attestationDocumentType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 1,
+          "max": 2048
+        }
+      }
+    },
+    "com.amazonaws.sts#certificateBodyType": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#certificateSigningRequestType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 1,
+          "max": 32768
+        },
+        "smithy.api#pattern": "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$"
+      }
+    },
+    "com.amazonaws.sts#clientTokenType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 4,
+          "max": 20000
+        },
+        "smithy.api#sensitive": {}
+      }
+    },
+    "com.amazonaws.sts#contextAssertionType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 4,
+          "max": 3072
+        }
+      }
+    },
+    "com.amazonaws.sts#dateType": {
+      "type": "timestamp"
+    },
+    "com.amazonaws.sts#decodedMessageType": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#durationSecondsType": {
+      "type": "integer",
+      "traits": {
+        "smithy.api#range": {
+          "min": 900,
+          "max": 129600
+        }
+      }
+    },
+    "com.amazonaws.sts#encodedMessageType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 1,
+          "max": 10240
+        }
+      }
+    },
+    "com.amazonaws.sts#expiredIdentityTokenMessage": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#expiredTradeInTokenExceptionMessage": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#externalIdType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 2,
+          "max": 1224
+        },
+        "smithy.api#pattern": "^[\\w+=,.@:\\/-]*$"
+      }
+    },
+    "com.amazonaws.sts#federatedIdType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 2,
+          "max": 193
+        },
+        "smithy.api#pattern": "^[\\w+=,.@\\:-]*$"
+      }
+    },
+    "com.amazonaws.sts#idpCommunicationErrorMessage": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#idpRejectedClaimMessage": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#insufficientSessionLifetimeMessage": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#invalidAttestationDocumentMessage": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#invalidAttestationDocumentReason": {
+      "type": "enum",
+      "members": {
+        "PROVIDER_NOT_FOUND": {
+          "target": "smithy.api#Unit",
+          "traits": {
+            "smithy.api#enumValue": "providerNotFound"
+          }
+        },
+        "CANNOT_PARSE": {
+          "target": "smithy.api#Unit",
+          "traits": {
+            "smithy.api#enumValue": "cannotParse"
+          }
+        },
+        "DUPLICATE_KEY": {
+          "target": "smithy.api#Unit",
+          "traits": {
+            "smithy.api#enumValue": "duplicateKey"
+          }
+        },
+        "INVALID_KEY": {
+          "target": "smithy.api#Unit",
+          "traits": {
+            "smithy.api#enumValue": "invalidKey"
+          }
+        },
+        "INVALID_VALUE": {
+          "target": "smithy.api#Unit",
+          "traits": {
+            "smithy.api#enumValue": "invalidValue"
+          }
+        },
+        "TOO_LARGE": {
+          "target": "smithy.api#Unit",
+          "traits": {
+            "smithy.api#enumValue": "tooLarge"
+          }
+        },
+        "UNEXPECTED_ATTESTATION": {
+          "target": "smithy.api#Unit",
+          "traits": {
+            "smithy.api#enumValue": "unexpectedAttestation"
+          }
+        },
+        "UNRESOLVED_TEMPLATE_VARIABLE": {
+          "target": "smithy.api#Unit",
+          "traits": {
+            "smithy.api#enumValue": "unresolvedTemplateVariable"
+          }
+        }
+      }
+    },
+    "com.amazonaws.sts#invalidAuthorizationMessage": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#invalidIdentityTokenMessage": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#invalidWorkloadIdentityConfigurationMessage": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#invalidWorkloadIdentityConfigurationReason": {
+      "type": "enum",
+      "members": {
+        "UNRENDERABLE_TEMPLATE": {
+          "target": "smithy.api#Unit",
+          "traits": {
+            "smithy.api#enumValue": "unrenderableTemplate"
+          }
+        },
+        "IDENTIFIER_TOO_LARGE": {
+          "target": "smithy.api#Unit",
+          "traits": {
+            "smithy.api#enumValue": "identifierTooLarge"
+          }
+        },
+        "CASE_ONLY_DUPLICATE_TAG_KEYS": {
+          "target": "smithy.api#Unit",
+          "traits": {
+            "smithy.api#enumValue": "caseOnlyDuplicateTagKeys"
+          }
+        },
+        "UNSUPPORTED_TAG_KEY_CHARACTERS": {
+          "target": "smithy.api#Unit",
+          "traits": {
+            "smithy.api#enumValue": "unsupportedTagKeyCharacters"
+          }
+        }
+      }
+    },
+    "com.amazonaws.sts#jwtAlgorithmType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 5,
+          "max": 5
+        }
+      }
+    },
+    "com.amazonaws.sts#malformedCertificateSigningRequestMessage": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#malformedPolicyDocumentMessage": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#minimumSessionTokenSizeType": {
+      "type": "integer",
+      "traits": {
+        "smithy.api#range": {
+          "min": 0,
+          "max": 4096
+        }
+      }
+    },
+    "com.amazonaws.sts#nonNegativeIntegerType": {
+      "type": "integer",
+      "traits": {
+        "smithy.api#range": {
+          "min": 0
+        }
+      }
+    },
+    "com.amazonaws.sts#originIdentityIssuerType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    "com.amazonaws.sts#originIdentitySubjectType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    "com.amazonaws.sts#originIdentitySubjectTypeType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    "com.amazonaws.sts#packedPolicyTooLargeMessage": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#policyDescriptorListType": {
+      "type": "list",
+      "member": {
+        "target": "com.amazonaws.sts#PolicyDescriptorType"
+      }
+    },
+    "com.amazonaws.sts#regionDisabledMessage": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#regionalSignerUnavailableMessage": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#resourceIdType": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#resourceNotFoundMessage": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#resourceTypeType": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#roleDurationSecondsType": {
+      "type": "integer",
+      "traits": {
+        "smithy.api#range": {
+          "min": 900,
+          "max": 43200
+        }
+      }
+    },
+    "com.amazonaws.sts#roleSessionNameType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 2,
+          "max": 64
+        },
+        "smithy.api#pattern": "^[\\w+=,.@-]*$"
+      }
+    },
+    "com.amazonaws.sts#scopedCredentialDurationSecondsType": {
+      "type": "integer",
+      "traits": {
+        "smithy.api#range": {
+          "min": 1,
+          "max": 129600
+        }
+      }
+    },
+    "com.amazonaws.sts#scopedPoliciesCountType": {
+      "type": "integer",
+      "traits": {
+        "smithy.api#range": {
+          "min": 0
+        }
+      }
+    },
+    "com.amazonaws.sts#scopedSessionDescriptionType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 2,
+          "max": 256
+        },
+        "smithy.api#pattern": "^[\\u0009\\u000A\\u000D\\u0020-\\u007E\\u00A1-\\u00FF]*$"
+      }
+    },
+    "com.amazonaws.sts#scopedSessionIdType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 2,
+          "max": 193
+        },
+        "smithy.api#pattern": "^[\\w+=,.@:-]*$"
+      }
+    },
+    "com.amazonaws.sts#serialNumberType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 9,
+          "max": 256
+        },
+        "smithy.api#pattern": "^[\\w+=/:,.@-]*$"
+      }
+    },
+    "com.amazonaws.sts#sessionPolicyDocumentType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 1,
+          "max": 2048
+        },
+        "smithy.api#pattern": "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$"
+      }
+    },
+    "com.amazonaws.sts#sessionTokenSizeType": {
+      "type": "integer",
+      "traits": {
+        "smithy.api#range": {
+          "min": 0
+        }
+      }
+    },
+    "com.amazonaws.sts#sessionTokenUtilizationType": {
+      "type": "integer",
+      "traits": {
+        "smithy.api#range": {
+          "min": 0
+        }
+      }
+    },
+    "com.amazonaws.sts#signerNotConfiguredMessage": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#sourceIdentityType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 2,
+          "max": 256
+        },
+        "smithy.api#pattern": "^[\\w+=,.@-]*$"
+      }
+    },
+    "com.amazonaws.sts#tagKeyListType": {
+      "type": "list",
+      "member": {
+        "target": "com.amazonaws.sts#tagKeyType"
+      },
+      "traits": {
+        "smithy.api#length": {
+          "min": 0,
+          "max": 50
+        }
+      }
+    },
+    "com.amazonaws.sts#tagKeyType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 1,
+          "max": 128
+        },
+        "smithy.api#pattern": "^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+$"
+      }
+    },
+    "com.amazonaws.sts#tagListType": {
+      "type": "list",
+      "member": {
+        "target": "com.amazonaws.sts#Tag"
+      },
+      "traits": {
+        "smithy.api#length": {
+          "min": 0,
+          "max": 50
+        }
+      }
+    },
+    "com.amazonaws.sts#tagValueType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 0,
+          "max": 256
+        },
+        "smithy.api#pattern": "^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*$"
+      }
+    },
+    "com.amazonaws.sts#tokenCodeType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 6,
+          "max": 6
+        },
+        "smithy.api#pattern": "^[\\d]*$"
+      }
+    },
+    "com.amazonaws.sts#tokenType": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#tradeInTokenType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    "com.amazonaws.sts#transactionContextIdentityProviderMapType": {
+      "type": "map",
+      "key": {
+        "target": "com.amazonaws.sts#transactionContextKeyType"
+      },
+      "value": {
+        "target": "com.amazonaws.sts#transactionContextValueType"
+      }
+    },
+    "com.amazonaws.sts#transactionContextKeyType": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#transactionContextValueType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 0,
+          "max": 128
+        },
+        "smithy.api#sensitive": {}
+      }
+    },
+    "com.amazonaws.sts#trustBundleDocumentType": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#trustBundleListType": {
+      "type": "list",
+      "member": {
+        "target": "com.amazonaws.sts#TrustBundleEntry"
+      }
+    },
+    "com.amazonaws.sts#trustDomainType": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#unrestrictedSessionPolicyDocumentType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 1
+        },
+        "smithy.api#pattern": "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$"
+      }
+    },
+    "com.amazonaws.sts#urlType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 4,
+          "max": 2048
+        }
+      }
+    },
+    "com.amazonaws.sts#userIdType": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#userNameType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 2,
+          "max": 32
+        },
+        "smithy.api#pattern": "^[\\w+=,.@-]*$"
+      }
+    },
+    "com.amazonaws.sts#webIdentitySubjectType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 6,
+          "max": 255
+        }
+      }
+    },
+    "com.amazonaws.sts#webIdentityTokenAudienceListType": {
+      "type": "list",
+      "member": {
+        "target": "com.amazonaws.sts#webIdentityTokenAudienceStringType"
+      },
+      "traits": {
+        "smithy.api#length": {
+          "min": 1,
+          "max": 10
+        }
+      }
+    },
+    "com.amazonaws.sts#webIdentityTokenAudienceStringType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 1,
+          "max": 1000
+        }
+      }
+    },
+    "com.amazonaws.sts#webIdentityTokenDurationSecondsType": {
+      "type": "integer",
+      "traits": {
+        "smithy.api#range": {
+          "min": 60,
+          "max": 3600
+        }
+      }
+    },
+    "com.amazonaws.sts#webIdentityTokenScopeType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 1,
+          "max": 256
+        },
+        "smithy.api#pattern": "^[\\x21\\x23-\\x2B\\x2D-\\x5B\\x5D-\\x7E]+( [\\x21\\x23-\\x2B\\x2D-\\x5B\\x5D-\\x7E]+)*$"
+      }
+    },
+    "com.amazonaws.sts#webIdentityTokenSubjectModeType": {
+      "type": "enum",
+      "members": {
+        "AWS_IDENTITY": {
+          "target": "smithy.api#Unit",
+          "traits": {
+            "smithy.api#enumValue": "AWSIdentity"
+          }
+        },
+        "ORIGIN_IDENTITY": {
+          "target": "smithy.api#Unit",
+          "traits": {
+            "smithy.api#enumValue": "OriginIdentity"
+          }
+        }
+      }
+    },
+    "com.amazonaws.sts#webIdentityTokenType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#sensitive": {}
+      }
+    },
+    "com.amazonaws.sts#webIdentityTokenTypeType": {
+      "type": "enum",
+      "members": {
+        "AWS_IDENTITY": {
+          "target": "smithy.api#Unit",
+          "traits": {
+            "smithy.api#enumValue": "AWSIdentity"
+          }
+        },
+        "JWT_SVID": {
+          "target": "smithy.api#Unit",
+          "traits": {
+            "smithy.api#enumValue": "JWT_SVID"
+          }
+        }
+      }
+    },
+    "com.amazonaws.sts#workloadIdentityCertificateMaxDurationSecondsType": {
+      "type": "integer",
+      "traits": {
+        "smithy.api#range": {
+          "min": 3600,
+          "max": 43200
+        }
+      }
+    },
+    "com.amazonaws.sts#workloadIdentityContextDurationSecondsType": {
+      "type": "integer",
+      "traits": {
+        "smithy.api#range": {
+          "min": 60,
+          "max": 300
+        }
+      }
+    },
+    "com.amazonaws.sts#workloadIdentitySessionDurationSecondsType": {
+      "type": "integer",
+      "traits": {
+        "smithy.api#range": {
+          "min": 900,
+          "max": 43200
+        }
+      }
+    },
+    "com.amazonaws.sts#workloadIdentitySubjectType": {
+      "type": "string"
+    },
+    "com.amazonaws.sts#workloadIdentityTemplateArnType": {
+      "type": "string",
+      "traits": {
+        "smithy.api#length": {
+          "min": 20,
+          "max": 2048
+        },
+        "smithy.api#pattern": "^arn:[^:]+:iam::(\\d{12}|o-[a-z0-9]{10,32}):workload-identity-template/[\\w+=,.@/-]+$"
+      }
+    }
+  }
+}

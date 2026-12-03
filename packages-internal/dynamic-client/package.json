@@ -1,7 +1,6 @@
 {
   "name": "@aws-sdk/dynamic-client",
   "version": "0.1.17",
-  "private": true,
   "description": "Runtime factory that converts a Smithy JSON AST into a schema-based client with AWS auth support",
   "homepage": "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/dynamic-client",
   "license": "Apache-2.0",
@@ -20,6 +19,9 @@
   "sideEffects": false,
   "main": "./dist-cjs/index.js",
   "module": "./dist-es/index.js",
+  "browser": {
+    "./dist-es/customizations/platform": "./dist-es/customizations/platform.browser"
+  },
   "types": "./dist-types/index.d.ts",
   "typesVersions": {
     "<4.5": {
@@ -27,6 +29,9 @@
         "dist-types/ts3.4/*"
       ]
     }
+  },
+  "react-native": {
+    "./dist-es/customizations/platform": "./dist-es/customizations/platform.browser"
   },
   "scripts": {
     "build": "concurrently 'yarn:build:types' 'yarn:build:es' && yarn build:cjs",
@@ -36,6 +41,7 @@
     "build:types": "premove dist-types && tsc -p tsconfig.types.json",
     "build:types:downlevel": "downlevel-dts dist-types dist-types/ts3.4",
     "clean": "premove dist-cjs dist-es dist-types",
+    "extract:docs": "api-extractor run --local",
     "repl": "node scripts/repl.js",
     "test": "yarn g:vitest run",
     "test:watch": "yarn g:vitest watch",
@@ -45,15 +51,37 @@
     "test:e2e:watch": "yarn g:vitest watch -c vitest.config.e2e.mts"
   },
   "dependencies": {
+    "@aws-sdk/body-checksum-browser": "workspace:^3.972.39",
+    "@aws-sdk/body-checksum-node": "workspace:^3.972.40",
+    "@aws-sdk/checksums": "workspace:^3.1002.7",
     "@aws-sdk/core": "workspace:^3.981.2",
     "@aws-sdk/credential-provider-node": "workspace:^3.972.100",
+    "@aws-sdk/eventstream-handler-node": "workspace:^3.972.43",
+    "@aws-sdk/middleware-endpoint-discovery": "workspace:^3.972.40",
+    "@aws-sdk/middleware-eventstream": "workspace:^3.972.39",
+    "@aws-sdk/middleware-sdk-api-gateway": "workspace:^3.972.38",
+    "@aws-sdk/middleware-sdk-ec2": "workspace:^3.972.74",
+    "@aws-sdk/middleware-sdk-glacier": "workspace:^3.972.38",
+    "@aws-sdk/middleware-sdk-machinelearning": "workspace:^3.972.38",
+    "@aws-sdk/middleware-sdk-rds": "workspace:^3.972.74",
+    "@aws-sdk/middleware-sdk-route53": "workspace:^3.972.29",
+    "@aws-sdk/middleware-sdk-s3": "workspace:^3.972.92",
+    "@aws-sdk/middleware-sdk-sqs": "workspace:^3.972.51",
+    "@aws-sdk/middleware-sdk-transcribe-streaming": "workspace:^3.972.41",
+    "@aws-sdk/middleware-websocket": "workspace:^3.972.68",
+    "@aws-sdk/signature-v4-multi-region": "workspace:^3.996.52",
     "@smithy/core": "^3.41.1",
+    "@smithy/fetch-http-handler": "^5.8.1",
+    "@smithy/middleware-apply-body-checksum": "^4.6.3",
+    "@smithy/middleware-compression": "^4.6.2",
     "@smithy/node-http-handler": "^4.14.2",
     "@smithy/typecheck": "^1.3.2",
     "@smithy/types": "^4.20.0",
     "tslib": "^2.6.2"
   },
   "devDependencies": {
+    "@aws-sdk/snapshot-testing": "workspace:^3.0.73",
+    "@smithy/snapshot-testing": "^2.4.0",
     "@tsconfig/recommended": "1.0.1",
     "@types/node": "^20.14.8",
     "concurrently": "7.0.0",

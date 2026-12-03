@@ -1,7 +1,7 @@
 import type { TypeRegistry } from "@smithy/core/schema";
 
 import type { ModelIndex } from "../ast/ModelIndex";
-import type { ClientProtocolCtor } from "./types";
+import type { ClientProtocolCtor, ProtocolCandidate } from "./types";
 
 /**
  * Settings passed to a selected protocol constructor by the base client.
@@ -24,16 +24,16 @@ export interface ProtocolSettings {
  * @internal
  */
 export interface SelectedProtocol {
-  protocol: ClientProtocolCtor;
+  candidate: ProtocolCandidate;
   protocolSettings: ProtocolSettings;
 }
 
 /**
  * Selects the protocol for a service by matching the service's protocol trait
- * shape IDs against the shape ID reported by each candidate protocol.
+ * shape IDs against the shape ID of each candidate protocol.
  *
  * @param index - the AST model index.
- * @param protocols - candidate protocol constructors in caller preference order.
+ * @param protocols - candidate protocols in caller preference order.
  * @param errorTypeRegistries - registries of modeled errors for the protocol.
  *
  * @returns the selected protocol and its settings.
@@ -44,7 +44,7 @@ export interface SelectedProtocol {
  */
 export function selectProtocol(
   index: ModelIndex,
-  protocols: ClientProtocolCtor[],
+  protocols: ProtocolCandidate[],
   errorTypeRegistries: TypeRegistry[]
 ): SelectedProtocol {
   if (protocols.length === 0) {
@@ -54,9 +54,9 @@ export function selectProtocol(
   }
 
   const serviceTraitIds = index.getProtocolTraits();
-  const byShapeId = new Map<string, ClientProtocolCtor>();
-  for (const ctor of protocols) {
-    byShapeId.set(shapeIdOf(ctor), ctor);
+  const byShapeId = new Map<string, ProtocolCandidate>();
+  for (const candidate of protocols) {
+    byShapeId.set(candidate.shapeId, candidate);
   }
 
   const { namespace } = splitService(index.getServiceId());
@@ -79,9 +79,9 @@ export function selectProtocol(
 
   // Prefer the model's declared protocol order.
   for (const traitId of serviceTraitIds) {
-    const ctor = byShapeId.get(traitId);
-    if (ctor) {
-      return { protocol: ctor, protocolSettings };
+    const candidate = byShapeId.get(traitId);
+    if (candidate) {
+      return { candidate, protocolSettings };
     }
   }
 
@@ -93,20 +93,22 @@ export function selectProtocol(
 }
 
 /**
- * Reads a protocol constructor's shape ID by instantiating it with inert
- * settings.
+ * Wraps already-loaded constructors as candidates. Reads each shape ID by
+ * instantiating the constructor with inert settings.
  *
  * @internal
  */
-function shapeIdOf(ctor: ClientProtocolCtor): string {
-  const instance = new ctor({
-    defaultNamespace: "",
-    errorTypeRegistries: [],
-    xmlNamespace: "",
-    version: "",
-    serviceTarget: "",
-  });
-  return instance.getShapeId();
+export function candidatesFromConstructors(ctors: ClientProtocolCtor[]): ProtocolCandidate[] {
+  return ctors.map((ctor) => ({
+    shapeId: new ctor({
+      defaultNamespace: "",
+      errorTypeRegistries: [],
+      xmlNamespace: "",
+      version: "",
+      serviceTarget: "",
+    }).getShapeId(),
+    load: async () => ctor,
+  }));
 }
 
 /**

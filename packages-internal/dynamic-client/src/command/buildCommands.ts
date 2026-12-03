@@ -1,35 +1,11 @@
 import { makeBuilder } from "@smithy/core/client";
-import { getEndpointPlugin } from "@smithy/core/endpoints";
-import type { EndpointParameterInstructions, Pluggable, StaticOperationSchema } from "@smithy/types";
+import type { Pluggable, StaticOperationSchema } from "@smithy/types";
 
-import { parseShapeId } from "../ast/ModelIndex";
-
-/**
- * Endpoint built-in parameter instructions shared by every command.
- *
- * @internal
- */
-const commonParams: EndpointParameterInstructions = {
-  Region: { type: "builtInParams", name: "region" },
-  UseFIPS: { type: "builtInParams", name: "useFipsEndpoint" },
-  UseDualStack: { type: "builtInParams", name: "useDualstackEndpoint" },
-  Endpoint: { type: "builtInParams", name: "endpoint" },
-  AccountId: { type: "builtInParams", name: "accountId" },
-  AccountIdEndpointMode: { type: "builtInParams", name: "accountIdEndpointMode" },
-};
-
-/**
- * No per-operation endpoint parameters or middleware are derived from the model
- * at this checkpoint.
- *
- * @internal
- */
-const emptyEndpointParams: EndpointParameterInstructions = {};
-
-/**
- * @internal
- */
-const emptyMiddleware = (): Pluggable<any, any>[] => [];
+import type { LoadedCustomizationTable } from "../client/buildClient";
+import type { ModelQueries } from "../customizations/ModelQueries";
+import type { SelectedCustomizations } from "../customizations/types";
+import { commonEndpointParams, operationEndpointParams } from "../endpoint/endpointParameters";
+import { getEndpointPlugin } from "../endpoint/lazyEndpointPlugin";
 
 /**
  * Builds a `<OperationName>Command` constructor for every operation, using the
@@ -39,7 +15,9 @@ const emptyMiddleware = (): Pluggable<any, any>[] => [];
  * @param serviceName - the service shape name (e.g. `RpcV2Protocol`).
  * @param clientName - the SDK client name (e.g. `RpcV2ProtocolClient`).
  * @param operationSchemas - operation static schemas keyed by `<OpName>$`.
- * @param operationIds - absolute operation shape IDs, used to derive names.
+ * @param model - model queries, for endpoint parameter instructions.
+ * @param operationCustomizations - operation plugins selected from the model.
+ * @param loadedTable - loaded customizations by resolved client config.
  *
  * @returns a map of `<OperationName>Command` to command constructor.
  *
@@ -49,19 +27,37 @@ export function buildCommands(
   serviceName: string,
   clientName: string,
   operationSchemas: Record<string, StaticOperationSchema>,
-  operationIds: string[]
+  model: ModelQueries,
+  operationCustomizations: SelectedCustomizations["operations"],
+  loadedTable: LoadedCustomizationTable
 ): Record<string, new (input: any) => any> {
-  const command = makeBuilder<any, any, any>(commonParams, serviceName, clientName, getEndpointPlugin);
+  const command = makeBuilder<any, any, any>(commonEndpointParams(model), serviceName, clientName, getEndpointPlugin);
   const commands: Record<string, new (input: any) => any> = {};
 
-  for (const operationId of operationIds) {
-    const { name } = parseShapeId(operationId);
-    const schema = operationSchemas[name + "$"];
+  for (const operation of model.operations) {
+    const schema = operationSchemas[operation.name + "$"];
     if (!schema) {
       continue;
     }
-    const CommandCtor = command(emptyEndpointParams, emptyMiddleware, name, schema);
-    commands[name + "Command"] = CommandCtor as new (input: any) => any;
+    const entries = operationCustomizations[operation.name] ?? [];
+    const plugins = (Command: any, clientStack: any, config: any, options: any): Pluggable<any, any>[] => {
+      if (entries.length === 0) {
+        return [];
+      }
+      const loaded = loadedTable.get(config);
+      if (!loaded) {
+        throw new Error("@aws-sdk/dynamic-client - dependencies are not loaded; await client.loadDependencies().");
+      }
+      return entries.flatMap(({ id, args }) =>
+        loaded.get(id)!.getOperationPlugins!(config, args, { Command, clientStack, options })
+      );
+    };
+    commands[operation.name + "Command"] = command(
+      operationEndpointParams(model, operation),
+      plugins,
+      operation.name,
+      schema
+    ) as new (input: any) => any;
   }
 
   return commands;
