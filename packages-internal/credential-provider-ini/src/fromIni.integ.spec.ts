@@ -35,7 +35,7 @@ function setIniProfileData(data: ParsedIniData) {
 /** Controls the mock Sign-In service: counts token refresh requests and sets the response. */
 const signIn = {
   requests: 0,
-  respondWith: "success" as "success" | "TOKEN_EXPIRED",
+  respondWith: "success" as "success" | "TOKEN_EXPIRED" | "unavailable",
 };
 
 class MockNodeHttpHandler {
@@ -53,6 +53,10 @@ class MockNodeHttpHandler {
 
     if (request.path?.includes("/v1/token") && request.headers["DPoP"]) {
       signIn.requests++;
+      if (signIn.respondWith === "unavailable") {
+        body.end("");
+        return { response: new HttpResponse({ statusCode: 503, body, headers: {} }) };
+      }
       if (signIn.respondWith === "TOKEN_EXPIRED") {
         body.end(JSON.stringify({ error: "TOKEN_EXPIRED", message: "The refresh token has expired." }));
         return {
@@ -346,6 +350,7 @@ describe("fromIni login profile after a service rejects its credentials", () => 
   const isolatedEnv = ["AWS_CONFIG_FILE", "AWS_SHARED_CREDENTIALS_FILE", "AWS_PROFILE"] as const;
   let savedEnv: Partial<Record<(typeof isolatedEnv)[number], string>>;
   let cacheDirectory: string;
+  let writeToken: (expiresAt: string) => Promise<void>;
 
   beforeEach(async () => {
     savedEnv = {};
@@ -360,26 +365,30 @@ describe("fromIni login profile after a service rejects its credentials", () => 
     process.env.AWS_LOGIN_CACHE_DIRECTORY = cacheDirectory;
 
     const { privateKey } = generateKeyPairSync("ec", { namedCurve: "prime256v1" });
-    const token = {
-      accessToken: {
-        accessKeyId: "LOGIN_REJECTED_ACCESS_KEY_ID",
-        secretAccessKey: "LOGIN_REJECTED_SECRET_ACCESS_KEY",
-        sessionToken: "LOGIN_REJECTED_SESSION_TOKEN",
-        accountId: "123456789012",
-        // Far from its own refresh window, so only the invalidation can trigger a refresh.
-        expiresAt: "3000-01-01T00:00:00.000Z",
-      },
-      clientId: "test-client-id",
-      refreshToken: "test-refresh-token",
-      dpopKey: privateKey.export({ type: "sec1", format: "pem" }),
-    };
     const tokenFile = `${createHash("sha256").update(Buffer.from(loginSession, "utf8")).digest("hex")}.json`;
-    await fsPromises.writeFile(join(cacheDirectory, tokenFile), JSON.stringify(token), "utf8");
+    writeToken = async (expiresAt) => {
+      const token = {
+        accessToken: {
+          accessKeyId: "LOGIN_REJECTED_ACCESS_KEY_ID",
+          secretAccessKey: "LOGIN_REJECTED_SECRET_ACCESS_KEY",
+          sessionToken: "LOGIN_REJECTED_SESSION_TOKEN",
+          accountId: "123456789012",
+          expiresAt,
+        },
+        clientId: "test-client-id",
+        refreshToken: "test-refresh-token",
+        dpopKey: privateKey.export({ type: "sec1", format: "pem" }),
+      };
+      await fsPromises.writeFile(join(cacheDirectory, tokenFile), JSON.stringify(token), "utf8");
+    };
+    // Far from its own refresh window, so only the invalidation can trigger a refresh.
+    await writeToken("3000-01-01T00:00:00.000Z");
 
     setIniProfileData({ default: { region: "us-west-2", login_session: loginSession } });
   });
 
   afterEach(async () => {
+    vi.restoreAllMocks();
     for (const name of isolatedEnv) {
       if (savedEnv[name] === undefined) {
         delete process.env[name];
@@ -424,6 +433,36 @@ describe("fromIni login profile after a service rejects its credentials", () => 
 
     await expect(provider()).rejects.toThrow("Your session has expired. Please reauthenticate.");
     expect(signIn.requests).toBe(1);
+  });
+
+  it("keeps the token's credentials and backs off when Sign-In is down in the token's last minutes", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const start = Date.now();
+    const now = vi.spyOn(Date, "now").mockReturnValue(start);
+    await writeToken(new Date(start + 10 * 60_000).toISOString());
+    const provider = fromIni({ clientConfig: { requestHandler: new MockNodeHttpHandler(), maxAttempts: 1 } });
+    const first = await provider();
+    expect(signIn.requests).toBe(0);
+
+    // 30 seconds left: the token is due for refresh, and each call waits for the refresh to finish.
+    now.mockReturnValue(start + 10 * 60_000 - 30_000);
+    signIn.respondWith = "unavailable";
+    for (let call = 0; call < 5; call++) {
+      await expect(provider()).resolves.toMatchObject({ accessKeyId: first.accessKeyId });
+    }
+
+    // One refresh tried Sign-In. The rest waited for the backoff.
+    expect(signIn.requests).toBe(1);
+
+    // Sign-In is back. The backoff here is 60 to 90 seconds. Once it has passed, the next call gets new credentials.
+    signIn.respondWith = "success";
+    now.mockReturnValue(start + 10 * 60_000 - 30_000 + 59_000);
+    await expect(provider()).resolves.toMatchObject({ accessKeyId: first.accessKeyId });
+    expect(signIn.requests).toBe(1);
+
+    now.mockReturnValue(start + 10 * 60_000 - 30_000 + 91_000);
+    await expect(provider()).resolves.toMatchObject({ accessKeyId: "LOGIN_REFRESHED_ACCESS_KEY_ID" });
+    expect(signIn.requests).toBe(2);
   });
 });
 
