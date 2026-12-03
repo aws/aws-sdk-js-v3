@@ -74,6 +74,16 @@ export const resolveSSOCredentials = async ({
         })
       );
     }
+    // Unrecoverable: without an accessToken or a valid expiresAt the token can't authorize GetRoleCredentials,
+    // and only `aws sso login` writes a usable one.
+    if (!token?.accessToken || Number.isNaN(new Date(token.expiresAt).getTime())) {
+      throw markUnrecoverable(
+        new CredentialsProviderError(`The SSO session associated with this profile is invalid. ${refreshMessage}`, {
+          tryNextLink: SHOULD_FAIL_CREDENTIAL_CHAIN,
+          logger,
+        })
+      );
+    }
   }
 
   if (new Date(token.expiresAt).getTime() - Date.now() <= 0) {

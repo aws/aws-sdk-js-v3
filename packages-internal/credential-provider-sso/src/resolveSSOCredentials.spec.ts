@@ -251,6 +251,21 @@ describe(resolveSSOCredentials.name, () => {
     });
   });
 
+  it.each([
+    ["no accessToken", { expiresAt: new Date(Date.now() + 3600_000).toISOString() }],
+    ["no expiresAt", { accessToken: "mockAccessToken" }],
+    ["an expiresAt that isn't a date", { accessToken: "mockAccessToken", expiresAt: "soon" }],
+  ])("rejects a legacy token with %s as unrecoverable, without calling GetRoleCredentials", async (_, legacyToken) => {
+    vi.mocked(getSSOTokenFromFile).mockResolvedValue(legacyToken as any);
+
+    const error = await resolveSSOCredentials(mockOptions).catch((e) => e);
+
+    expect(error).toBeInstanceOf(CredentialsProviderError);
+    expect(error.message).toBe(`The SSO session associated with this profile is invalid. ${refreshMessage}`);
+    expect(error[Symbol.for("unrecoverable")]).toBe(true);
+    expect(mockSsoSend).not.toHaveBeenCalled();
+  });
+
   it("leaves an expired legacy token recoverable while cached credentials are still valid", async () => {
     vi.mocked(getSSOTokenFromFile).mockResolvedValue({
       ...mockToken,
