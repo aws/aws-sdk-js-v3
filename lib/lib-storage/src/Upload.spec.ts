@@ -1,5 +1,6 @@
 import type { CompleteMultipartUploadCommandOutput } from "@aws-sdk/client-s3";
 import {
+  AbortMultipartUploadCommand,
   CompleteMultipartUploadCommand,
   CreateMultipartUploadCommand,
   PutObjectCommand,
@@ -9,7 +10,7 @@ import {
   UploadPartCommand,
 } from "@aws-sdk/client-s3";
 import { AbortController as AbortControllerPolyfill } from "@smithy/abort-controller";
-import { EventEmitter, Readable } from "node:stream";
+import { EventEmitter, PassThrough, Readable } from "node:stream";
 import { afterAll, afterEach, beforeEach, describe, expect, test as it, vi } from "vitest";
 
 import type { Progress } from "./index";
@@ -1205,6 +1206,57 @@ describe(Upload.name, () => {
       await expect(createUpload(client, { leavePartsOnError: true }).done()).rejects.toBe(completeError);
 
       expect(client.send).not.toHaveBeenCalledWith(abortCommand);
+    });
+  });
+
+  describe("UploadPart failure while the Body stream is still open", () => {
+    const abortCommand = { input: { UploadId: "mockuploadId" }, abort: true };
+
+    it("rejects with the part error and aborts without waiting for the stream to end", async () => {
+      const partError = new Error("UploadPart 2 failed");
+      const partCommand = (partNumber: number) => ({ partNumber });
+      vi.mocked(UploadPartCommand).mockReset();
+      vi.mocked(UploadPartCommand).mockImplementation(function (input: any) {
+        return partCommand(input.PartNumber);
+      } as any);
+      vi.mocked(AbortMultipartUploadCommand).mockImplementation(function () {
+        return abortCommand;
+      } as any);
+
+      const client = new S3({});
+      client.send = vi.fn().mockImplementation(async (command) => {
+        if (command === abortCommand) {
+          return {};
+        }
+        if (command.partNumber === 2) {
+          throw partError;
+        }
+        if (command.partNumber) {
+          return { ETag: `etag-${command.partNumber}` };
+        }
+        return command;
+      });
+
+      // A bit more than two parts, and the stream never ends.
+      const body = new PassThrough();
+      body.write(Buffer.alloc(2 * DEFAULT_PART_SIZE + 1));
+
+      try {
+        await expect(new Upload({ client, params: { ...params, Body: body } }).done()).rejects.toBe(partError);
+
+        expect(client.send).toHaveBeenLastCalledWith(abortCommand);
+
+        // no further parts are uploaded after the failure.
+        body.write(Buffer.alloc(DEFAULT_PART_SIZE));
+        await new Promise((resolve) => setTimeout(resolve, 10));
+        const partNumbers = vi
+          .mocked(client.send)
+          .mock.calls.map(([command]: any[]) => command.partNumber)
+          .filter(Boolean);
+        expect(partNumbers).toEqual([1, 2]);
+      } finally {
+        body.destroy();
+      }
     });
   });
 });
