@@ -55,7 +55,7 @@ import {
 import { type UpdateCommandInput, type UpdateCommandOutput, UpdateCommand } from "./commands/UpdateCommand";
 import { DynamoDBDocumentClient, TranslateConfig } from "./DynamoDBDocumentClient";
 import { paginatedBatchGet } from "./pagination/PaginatedBatchGet";
-import type { DynamoDBClient } from "@aws-sdk/client-dynamodb";
+import { DynamoDBClient, type DynamoDBClientConfig } from "@aws-sdk/client-dynamodb";
 
 /**
  * The document client simplifies working with items in Amazon DynamoDB by
@@ -106,6 +106,13 @@ import type { DynamoDBClient } from "@aws-sdk/client-dynamodb";
 export class DynamoDBDocument extends DynamoDBDocumentClient {
   static from(client: DynamoDBClient, translateConfig?: TranslateConfig) {
     return new DynamoDBDocument(client, translateConfig);
+  }
+
+  static fromConfig(config: DynamoDBClientConfig = {}, translateConfig?: TranslateConfig) {
+    const client = new DynamoDBClient(config);
+    const doc = new DynamoDBDocument(client, translateConfig);
+    doc.ownedClient = client;
+    return doc;
   }
 
   /**

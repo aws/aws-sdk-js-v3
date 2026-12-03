@@ -55,7 +55,7 @@ final class DocumentAggregatedClientGenerator implements Runnable {
     public void run() {
         // Note: using addImport would register this dependency on the dynamodb client, which must be avoided.
         writer.write("""
-                     import type { DynamoDBClient } from "@aws-sdk/client-dynamodb";
+                     import { DynamoDBClient, type DynamoDBClientConfig } from "@aws-sdk/client-dynamodb";
                      """);
         writer.addRelativeImport(
             DocumentClientUtils.CLIENT_NAME,
@@ -87,6 +87,19 @@ final class DocumentAggregatedClientGenerator implements Runnable {
             translateConfig,
             () -> {
                 writer.write("return new $L(client, translateConfig);", DocumentClientUtils.CLIENT_FULL_NAME);
+            }
+        );
+        writer.write("");
+        writer.openBlock(
+            "static fromConfig(config: $LConfig = {}, translateConfig?: $L) {",
+            "}",
+            serviceName,
+            translateConfig,
+            () -> {
+                writer.write("const client = new $L(config);", serviceName);
+                writer.write("const doc = new $L(client, translateConfig);", DocumentClientUtils.CLIENT_FULL_NAME);
+                writer.write("doc.ownedClient = client;");
+                writer.write("return doc;");
             }
         );
     }

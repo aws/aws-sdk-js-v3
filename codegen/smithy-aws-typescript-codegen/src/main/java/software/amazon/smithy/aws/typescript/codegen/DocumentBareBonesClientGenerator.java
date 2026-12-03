@@ -164,7 +164,7 @@ final class DocumentBareBonesClientGenerator implements Runnable {
     private void generateDestroy() {
         writer.pushState(CLIENT_DESTROY_SECTION);
         writer.openBlock("destroy(): void {", "}", () -> {
-            writer.write("// A no-op, since client is passed in constructor");
+            writer.write("this.ownedClient?.destroy();");
         });
         writer.popState();
     }
@@ -179,11 +179,25 @@ final class DocumentBareBonesClientGenerator implements Runnable {
                 writer.write("return new $L(client, translateConfig);", DocumentClientUtils.CLIENT_NAME);
             }
         );
+        writer.write("");
+        writer.openBlock(
+            "static fromConfig(config: $LConfig = {}, translateConfig?: $L) {",
+            "}",
+            serviceName,
+            DocumentClientUtils.CLIENT_TRANSLATE_CONFIG_TYPE,
+            () -> {
+                writer.write("const client = new $L(config);", serviceName);
+                writer.write("const doc = new $L(client, translateConfig);", DocumentClientUtils.CLIENT_NAME);
+                writer.write("doc.ownedClient = client;");
+                writer.write("return doc;");
+            }
+        );
     }
 
     private void generateClientProperties() {
         writer.pushState(CLIENT_PROPERTIES_SECTION);
-        writer.write("readonly config: $L;\n", DocumentClientUtils.CLIENT_CONFIG_NAME);
+        writer.write("readonly config: $L;", DocumentClientUtils.CLIENT_CONFIG_NAME);
+        writer.write("protected ownedClient?: $L;\n", symbol.getName());
         writer.popState();
     }
 
