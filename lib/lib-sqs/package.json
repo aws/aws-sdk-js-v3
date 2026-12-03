@@ -14,6 +14,8 @@
     "directory": "lib/lib-sqs"
   },
   "files": [
+    "./client-sqs.d.ts",
+    "./client-sqs.js",
     "dist-*/**"
   ],
   "main": "./dist-cjs/index.js",
@@ -23,7 +25,26 @@
     "<4.5": {
       "dist-types/*": [
         "dist-types/ts3.4/*"
+      ],
+      "*": [
+        "dist-types/ts3.4/submodules/*/index.d.ts"
       ]
+    }
+  },
+  "exports": {
+    ".": {
+      "types": "./dist-types/index.d.ts",
+      "module": "./dist-es/index.js",
+      "node": "./dist-cjs/index.js",
+      "import": "./dist-es/index.js",
+      "require": "./dist-cjs/index.js"
+    },
+    "./client-sqs": {
+      "types": "./dist-types/submodules/client-sqs/index.d.ts",
+      "module": "./dist-es/submodules/client-sqs/index.js",
+      "node": "./dist-cjs/submodules/client-sqs/index.js",
+      "import": "./dist-es/submodules/client-sqs/index.js",
+      "require": "./dist-cjs/submodules/client-sqs/index.js"
     }
   },
   "scripts": {
@@ -35,6 +56,8 @@
     "build:types:downlevel": "downlevel-dts dist-types dist-types/ts3.4",
     "clean": "premove dist-cjs dist-es dist-types",
     "extract:docs": "api-extractor run --local",
+    "lint": "node ../../scripts/validation/submodules-linter",
+    "prebuild": "yarn lint",
     "test": "yarn g:vitest run",
     "test:watch": "yarn g:vitest watch",
     "test:e2e": "yarn g:vitest run -c vitest.config.e2e.mts --mode development",
