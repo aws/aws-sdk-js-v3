@@ -32,8 +32,14 @@ export class LoginCredentialsFetcher {
 
   /**
    * Loads credentials and refreshes if necessary
+   *
+   * @param rejectedAccessKeyId - access key ID a service rejected, so the token's credentials must be replaced.
+   * @param cachedCredentialsValid - whether the caller holds valid cached credentials to keep using if a refresh fails.
    */
-  public async loadCredentials(rejectedAccessKeyId?: string): Promise<AwsCredentialIdentity> {
+  public async loadCredentials(
+    rejectedAccessKeyId?: string,
+    cachedCredentialsValid?: boolean
+  ): Promise<AwsCredentialIdentity> {
     const token = await this.loadToken();
 
     if (!token) {
@@ -58,7 +64,7 @@ export class LoginCredentialsFetcher {
     const timeUntilExpiry = expiryTime - now; // milliseconds
 
     if (timeUntilExpiry <= LoginCredentialsFetcher.REFRESH_THRESHOLD) {
-      return this.refresh(token);
+      return this.refresh(token, undefined, cachedCredentialsValid);
     }
 
     return this.toCredentials(token.accessToken);
@@ -82,7 +88,11 @@ export class LoginCredentialsFetcher {
     };
   }
 
-  private async refresh(token: LoginToken, rejectedAccessKeyId?: string): Promise<AwsCredentialIdentity> {
+  private async refresh(
+    token: LoginToken,
+    rejectedAccessKeyId?: string,
+    cachedCredentialsValid?: boolean
+  ): Promise<AwsCredentialIdentity> {
     // first reload the token from disk in case the token has been refreshed externally.
     // Use disk token unless it's expired and the in-memory token is unexpired.
     const diskToken = await this.loadToken().catch(() => token);
@@ -226,6 +236,14 @@ export class LoginCredentialsFetcher {
       // If the token hasn't fully expired.
       const tokenExpiry = new Date(freshToken.accessToken.expiresAt).getTime();
       if (tokenExpiry > Date.now()) {
+        // The caller keeps its cached credentials and backs off. Returning the token's credentials would count
+        // as a successful refresh, so every call until the token expires would call Sign-In again.
+        if (cachedCredentialsValid) {
+          throw new CredentialsProviderError(`Failed to refresh token: ${String(error)}`, {
+            logger: this.logger,
+            tryNextLink: false,
+          });
+        }
         this.logger?.warn?.(`Failed to refresh token: ${String(error)}. Using existing token until expiry.`);
         return this.toCredentials(freshToken.accessToken);
       }

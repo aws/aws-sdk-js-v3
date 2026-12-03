@@ -574,6 +574,41 @@ describe("LoginCredentialsFetcher", () => {
     });
   });
 
+  describe("when Sign-In fails before the token expires", () => {
+    // Two minutes left, so inside the 5 minute refresh threshold but not expired.
+    const now = new Date("2025-12-31T23:58:00.000Z").getTime();
+    const expiringToken = {
+      ...mockValidCreds,
+      accessToken: { ...mockValidCreds.accessToken, expiresAt: "2026-01-01T00:00:00.000Z" },
+    };
+    const loadWithSignInDown = (cachedCredentialsValid?: boolean) => {
+      vi.spyOn(Date, "now").mockReturnValue(now);
+      mockReadFile.mockResolvedValue(JSON.stringify(expiringToken));
+      mockClient.send.mockRejectedValue(Object.assign(new Error("Sign-In unreachable"), { name: "TimeoutError" }));
+      const fetcher = new LoginCredentialsFetcher(mockProfile);
+      vi.spyOn(fetcher as any, "generateDpop").mockResolvedValue("mock-dpop-proof");
+      return fetcher.loadCredentials(undefined, cachedCredentialsValid);
+    };
+
+    afterEach(() => {
+      vi.mocked(Date.now).mockRestore?.();
+    });
+
+    it("throws a recoverable error while the caller holds valid cached credentials, so the caller backs off", async () => {
+      const error = await loadWithSignInDown(true).catch((e) => e);
+
+      expect(error).toBeInstanceOf(CredentialsProviderError);
+      expect(error.message).toContain("Sign-In unreachable");
+      expect(error.tryNextLink).toBe(false);
+      expect(error[Symbol.for("unrecoverable")]).toBeUndefined();
+      expect(mockClient.send).toHaveBeenCalledTimes(1);
+    });
+
+    it("returns the token's credentials when the caller has none to fall back on", async () => {
+      await expect(loadWithSignInDown()).resolves.toMatchObject({ accessKeyId: expiringToken.accessToken.accessKeyId });
+    });
+  });
+
   describe("DER to Raw Signature Conversion", () => {
     it("should convert valid DER signature to raw format", () => {
       const fetcher = new LoginCredentialsFetcher(mockProfile);
