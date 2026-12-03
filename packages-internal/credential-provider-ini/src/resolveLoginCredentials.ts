@@ -18,13 +18,15 @@ export const resolveLoginCredentials = async (
   profileName: string,
   options: FromIniInit,
   callerClientConfig?: AwsIdentityProperties["callerClientConfig"],
-  rejectedAccessKeyId?: string
+  rejectedAccessKeyId?: string,
+  cachedCredentialsValid?: boolean
 ): Promise<AwsCredentialIdentity> => {
   const { fromLoginCredentials } = await import("@aws-sdk/credential-provider-login");
-  // Forwarded so Login refreshes when a service rejected the profile's credentials.
+  // Forwarded from fromIni's refresh lifecycle, which holds the profile's cached credentials.
   const properties: CredentialSourceOptions = {
     callerClientConfig,
     rejectedAccessKeyId,
+    cachedCredentialsValid,
   };
   const credentials = await fromLoginCredentials({
     ...options,

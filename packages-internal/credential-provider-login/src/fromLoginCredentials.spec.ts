@@ -53,8 +53,25 @@ describe("fromLoginCredentials", () => {
     provider.invalidate({ accessKeyId: "AKID-1" });
 
     await expect(provider()).resolves.toMatchObject({ accessKeyId: "AKID-2" });
-    expect(loadCredentials).toHaveBeenNthCalledWith(1, undefined);
-    expect(loadCredentials).toHaveBeenNthCalledWith(2, "AKID-1");
+    // After invalidate the cached credentials count as expired, so the lifecycle doesn't report them as valid.
+    expect(loadCredentials).toHaveBeenNthCalledWith(1, undefined, undefined);
+    expect(loadCredentials).toHaveBeenNthCalledWith(2, "AKID-1", undefined);
+  });
+
+  it("tells the fetcher whether the lifecycle still holds valid cached credentials", async () => {
+    mockParseKnownFiles.mockResolvedValue({
+      signin: { login_session: "arn:aws:sts::012345678910:assumed-role/Admin/admin" },
+    });
+    mockGetProfileName.mockReturnValue("signin");
+    const expiration = new Date(Date.now() + 6 * 3600_000);
+    const loadCredentials = vi.fn().mockResolvedValue({ ...mockCreds, accessKeyId: "AKID-1", expiration });
+    vi.mocked(LoginCredentialsFetcher).prototype.loadCredentials = loadCredentials;
+    const provider = fromLoginCredentials({ profile: "signin" });
+    await provider();
+
+    await provider({ forceRefresh: true } as Parameters<typeof provider>[0]);
+
+    expect(loadCredentials).toHaveBeenLastCalledWith(undefined, true);
   });
 
   it("keeps separate credentials per caller profile when one provider is shared", async () => {

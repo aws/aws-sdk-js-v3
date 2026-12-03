@@ -189,7 +189,13 @@ const resolveCredentialsForSource = async ({
     case "sso":
       return resolveSsoCredentials(profileName, data, options, callerClientConfig, cachedCredentialsValid);
     case "login":
-      return resolveLoginCredentials(profileName, options, callerClientConfig, rejectedAccessKeyId);
+      return resolveLoginCredentials(
+        profileName,
+        options,
+        callerClientConfig,
+        rejectedAccessKeyId,
+        cachedCredentialsValid
+      );
     default:
       // If the profile cannot be parsed or contains neither static credentials
       // nor role assumption metadata, throw an error. This should be considered a

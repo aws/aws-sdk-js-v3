@@ -18,7 +18,7 @@ export const fromLoginCredentials = (init?: FromLoginCredentialsInit): RuntimeCo
     // One lifecycle per profile, so clients with different profiles never share credentials.
     ({ callerClientConfig }: AwsIdentityProperties = {}) =>
       getProfileName({ profile: init?.profile ?? callerClientConfig?.profile }),
-    async ({ callerClientConfig, rejectedAccessKeyId }: CredentialSourceOptions = {}) => {
+    async ({ callerClientConfig, rejectedAccessKeyId, cachedCredentialsValid }: CredentialSourceOptions = {}) => {
       init?.logger?.debug?.("@aws-sdk/credential-providers - fromLoginCredentials");
 
       // Load profiles and check for login_session
@@ -39,8 +39,8 @@ export const fromLoginCredentials = (init?: FromLoginCredentialsInit): RuntimeCo
 
       const fetcher = new LoginCredentialsFetcher(profile, init, callerClientConfig);
 
-      // Set by the refresh lifecycle after a service rejected these credentials.
-      const credentials = await fetcher.loadCredentials(rejectedAccessKeyId);
+      // Set by the refresh lifecycle.
+      const credentials = await fetcher.loadCredentials(rejectedAccessKeyId, cachedCredentialsValid);
 
       return setCredentialFeature(credentials, "CREDENTIALS_LOGIN", "AD");
     },
