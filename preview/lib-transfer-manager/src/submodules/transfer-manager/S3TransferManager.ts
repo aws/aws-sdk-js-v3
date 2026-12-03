@@ -171,6 +171,7 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
     this.s3 =
       config.s3 ??
       new S3Client({
+        ...config.clientConfig,
         requestChecksumCalculation: this.requestChecksumCalculation,
         responseChecksumValidation: this.responseChecksumValidation,
       });

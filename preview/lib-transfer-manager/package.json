@@ -14,6 +14,8 @@
     "directory": "preview/lib-transfer-manager"
   },
   "files": [
+    "./client-s3.d.ts",
+    "./client-s3.js",
     "./transfer-manager.d.ts",
     "./transfer-manager.js",
     "./worker.d.ts",
@@ -62,6 +64,13 @@
       "node": "./dist-cjs/submodules/transfer-manager/index.js",
       "import": "./dist-es/submodules/transfer-manager/index.js",
       "require": "./dist-cjs/submodules/transfer-manager/index.js"
+    },
+    "./client-s3": {
+      "types": "./dist-types/submodules/client-s3/index.d.ts",
+      "module": "./dist-es/submodules/client-s3/index.js",
+      "node": "./dist-cjs/submodules/client-s3/index.js",
+      "import": "./dist-es/submodules/client-s3/index.js",
+      "require": "./dist-cjs/submodules/client-s3/index.js"
     }
   },
   "publishConfig": {

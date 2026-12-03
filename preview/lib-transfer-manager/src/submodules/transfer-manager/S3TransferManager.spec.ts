@@ -69,6 +69,24 @@ describe("S3TransferManager Unit Tests", () => {
       expect(tm.eventListeners).toEqual(eventListeners);
     });
 
+    it("Should create the S3 client from clientConfig", async () => {
+      const tm = new S3TransferManager({ clientConfig: { region: "eu-west-1" } }) as any;
+      expect(await tm.s3.config.region()).toBe("eu-west-1");
+    });
+
+    it("Should apply the checksum options over clientConfig", async () => {
+      const tm = new S3TransferManager({
+        clientConfig: { region: "eu-west-1", requestChecksumCalculation: "WHEN_REQUIRED" },
+        requestChecksumCalculation: "WHEN_SUPPORTED",
+      }) as any;
+      expect(await tm.s3.config.requestChecksumCalculation()).toBe("WHEN_SUPPORTED");
+    });
+
+    it("Should ignore clientConfig when s3 is provided", () => {
+      const tm = new S3TransferManager({ s3: client, clientConfig: { region: "eu-west-1" } }) as any;
+      expect(tm.s3).toBe(client);
+    });
+
     it("Should throw an error given targetPartSizeBytes smaller than minimum", () => {
       expect(() => {
         new S3TransferManager({

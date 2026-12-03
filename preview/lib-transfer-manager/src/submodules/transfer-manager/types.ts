@@ -7,6 +7,7 @@ import type {
   PutObjectCommandInput,
   PutObjectCommandOutput,
   S3Client,
+  S3ClientConfig,
 } from "@aws-sdk/client-s3";
 import type { HttpHandlerOptions, Logger } from "@smithy/types";
 
@@ -22,6 +23,13 @@ export interface S3TransferManagerConfig {
    * The low level S3 client that will be used to send requests to S3.
    */
   s3?: S3Client;
+  /**
+   * Config used to create the S3 client from this package's own copy of
+   * `@aws-sdk/client-s3`. Ignored if `s3` is provided.
+   * `requestChecksumCalculation` and `responseChecksumValidation` are taken from this
+   * configuration's own options of the same name.
+   */
+  clientConfig?: S3ClientConfig;
   /**
    * The desired part size to use in a multipart transfer. Defaults to 8 MB.
    * Does not apply to the last part. The actual part size may be larger than
