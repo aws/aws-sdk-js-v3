@@ -2,7 +2,10 @@
   "compilerOptions": {
     "outDir": "dist-cjs",
     "rootDir": "src",
-    "noCheck": true
+    "noCheck": true,
+    "paths": {
+      "@aws-sdk/lib-dynamodb/client-dynamodb": ["./src/submodules/client-dynamodb/index.ts"]
+    }
   },
   "extends": "../../tsconfig.cjs.json",
   "include": ["src/"]
