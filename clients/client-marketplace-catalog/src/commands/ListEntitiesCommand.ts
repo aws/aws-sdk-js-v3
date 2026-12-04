@@ -193,7 +193,7 @@ export interface ListEntitiesCommandOutput extends ListEntitiesResponse, __Metad
  *       },
  *       TargetAgreementIntent: { // OfferTargetAgreementIntentFilter
  *         ValueList: [ // OfferTargetAgreementIntentFilterValueList
- *           "Renew",
+ *           "Renew" || "Amend",
  *         ],
  *       },
  *       CreatedBySource: { // OfferCreatedBySourceFilter
@@ -537,7 +537,7 @@ export interface ListEntitiesCommandOutput extends ListEntitiesResponse, __Metad
  * //         ],
  * //         OfferSetId: "STRING_VALUE",
  * //         TargetAgreementId: "STRING_VALUE",
- * //         TargetAgreementIntent: "Renew",
+ * //         TargetAgreementIntent: "Renew" || "Amend",
  * //         CreatedBySource: "Seller" || "AwsMarketplace",
  * //       },
  * //       ResaleAuthorizationSummary: { // ResaleAuthorizationSummary

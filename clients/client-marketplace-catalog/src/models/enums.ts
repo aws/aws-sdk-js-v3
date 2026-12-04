@@ -318,6 +318,7 @@ export type OfferStateString = (typeof OfferStateString)[keyof typeof OfferState
  * @enum
  */
 export const OfferTargetAgreementIntentString = {
+  Amend: "Amend",
   Renew: "Renew",
 } as const;
 /**
