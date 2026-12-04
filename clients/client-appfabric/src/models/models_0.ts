@@ -236,12 +236,12 @@ export interface AppBundleSummary {
 }
 
 /**
- * <p>Contains information about an Amazon Kinesis Data Firehose delivery stream.</p>
+ * <p>Contains information about an Amazon Data Firehose delivery stream.</p>
  * @public
  */
 export interface FirehoseStream {
   /**
-   * <p>The name of the Amazon Kinesis Data Firehose delivery stream.</p>
+   * <p>The name of the Amazon Data Firehose delivery stream.</p>
    * @public
    */
   streamName: string | undefined;
@@ -289,7 +289,7 @@ export namespace Destination {
   }
 
   /**
-   * <p>Contains information about an Amazon Kinesis Data Firehose delivery stream.</p>
+   * <p>Contains information about an Amazon Data Firehose delivery stream.</p>
    * @public
    */
   export interface FirehoseStreamMember {
