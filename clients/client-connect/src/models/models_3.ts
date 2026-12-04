@@ -4351,7 +4351,9 @@ export interface WorkspaceSearchSummary {
   Name?: string | undefined;
 
   /**
-   * <p>The visibility setting of the workspace.</p>
+   * <p>The visibility setting of the workspace. Valid values are: <code>ALL</code> (all users), <code>ASSIGNED</code>
+   *    (only assigned users and routing profiles), <code>PUBLIC</code> (end customers who sign in with a customer
+   *    profile), and <code>NONE</code> (not visible).</p>
    * @public
    */
   Visibility?: Visibility | undefined;
