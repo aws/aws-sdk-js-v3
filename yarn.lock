@@ -10516,6 +10516,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@aws-sdk/credential-provider-cognito-identity@workspace:packages-internal/credential-provider-cognito-identity"
   dependencies:
+    "@aws-sdk/core": "workspace:^3.981.3"
     "@aws-sdk/nested-clients": "workspace:^3.998.6"
     "@aws-sdk/types": "workspace:^3.975.2"
     "@smithy/core": "npm:^3.42.0"
@@ -10616,6 +10617,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@aws-sdk/credential-provider-node@workspace:packages-internal/credential-provider-node"
   dependencies:
+    "@aws-sdk/core": "workspace:^3.981.3"
     "@aws-sdk/credential-provider-env": "workspace:^3.972.87"
     "@aws-sdk/credential-provider-http": "workspace:^3.972.90"
     "@aws-sdk/credential-provider-ini": "workspace:^3.973.34"

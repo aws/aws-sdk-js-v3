@@ -1,4 +1,4 @@
-import type { AwsIdentityProperties } from "@aws-sdk/types";
+import { createCredentialRefreshProvider, memoizeFactory, setCredentialFeature } from "@aws-sdk/core/client";
 import type { AwsCredentialIdentityProvider } from "@smithy/types";
 
 import type { RemoteProviderInit } from "./fromContainerMetadata";
@@ -25,10 +25,12 @@ import type { RemoteProviderInit } from "./fromContainerMetadata";
  * @public
  */
 export const fromInstanceMetadata = (init?: RemoteProviderInit): AwsCredentialIdentityProvider => {
-  return async (props?: AwsIdentityProperties) => {
+  return memoizeFactory(async () => {
     init?.logger?.debug("@smithy/credential-provider-imds", "fromInstanceMetadata");
-    const { setCredentialFeature } = await import("@aws-sdk/core/client");
-    const { fromInstanceMetadata: _fromInstanceMetadata } = await import("@smithy/credential-provider-imds");
-    return _fromInstanceMetadata(init)().then((creds) => setCredentialFeature(creds, "CREDENTIALS_IMDS", "0"));
-  };
+    const { fromInstanceMetadataSource } = await import("@smithy/credential-provider-imds");
+    const source = fromInstanceMetadataSource(init);
+    return createCredentialRefreshProvider(async () => setCredentialFeature(await source(), "CREDENTIALS_IMDS", "0"), {
+      logger: init?.logger,
+    });
+  });
 };
