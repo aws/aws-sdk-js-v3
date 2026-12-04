@@ -4,7 +4,7 @@ import {
   ENV_CMDS_FULL_URI,
   ENV_CMDS_RELATIVE_URI,
   fromContainerMetadata,
-  fromInstanceMetadata,
+  fromInstanceMetadataSource,
 } from "@smithy/credential-provider-imds";
 import { afterEach, beforeEach, describe, expect, test as it, vi } from "vitest";
 
@@ -45,7 +45,7 @@ describe(remoteProvider.name, () => {
     };
 
     vi.mocked(fromContainerMetadata).mockReturnValue(async () => mockCredsFromContainer);
-    vi.mocked(fromInstanceMetadata).mockReturnValue(async () => mockSourceCredsFromInstanceMetadata);
+    vi.mocked(fromInstanceMetadataSource).mockReturnValue(async () => mockSourceCredsFromInstanceMetadata);
   });
 
   afterEach(() => {
@@ -60,7 +60,7 @@ describe(remoteProvider.name, () => {
     expect(receivedCreds).toStrictEqual(mockCredsFromContainer);
     expect(mockFromHttp).toHaveBeenCalledWith(mockInit);
     expect(fromContainerMetadata).toHaveBeenCalledWith(mockInit);
-    expect(fromInstanceMetadata).not.toHaveBeenCalled();
+    expect(fromInstanceMetadataSource).not.toHaveBeenCalled();
   });
 
   it(`returns fromContainerMetadata if env[${ENV_CMDS_FULL_URI}] is set`, async () => {
@@ -69,7 +69,7 @@ describe(remoteProvider.name, () => {
     expect(receivedCreds).toStrictEqual(mockCredsFromContainer);
     expect(mockFromHttp).toHaveBeenCalledWith(mockInit);
     expect(fromContainerMetadata).toHaveBeenCalledWith(mockInit);
-    expect(fromInstanceMetadata).not.toHaveBeenCalled();
+    expect(fromInstanceMetadataSource).not.toHaveBeenCalled();
   });
 
   it("uses one refresh owner for HTTP credentials, so invalidation contacts the source", async () => {
@@ -107,14 +107,85 @@ describe(remoteProvider.name, () => {
     }
     expect(mockFromHttp).not.toHaveBeenCalled();
     expect(fromContainerMetadata).not.toHaveBeenCalled();
-    expect(fromInstanceMetadata).not.toHaveBeenCalled();
+    expect(fromInstanceMetadataSource).not.toHaveBeenCalled();
   });
 
-  it("returns fromInstanceMetadata if environment variables are not set", async () => {
+  it("returns instance metadata credentials if environment variables are not set", async () => {
     const receivedCreds = await (await remoteProvider(mockInit))();
     expect(receivedCreds).toStrictEqual(mockSourceCredsFromInstanceMetadata);
-    expect(fromInstanceMetadata).toHaveBeenCalledWith(mockInit);
+    expect(fromInstanceMetadataSource).toHaveBeenCalledWith(mockInit);
     expect(fromContainerMetadata).not.toHaveBeenCalled();
     expect(mockFromHttp).not.toHaveBeenCalled();
+  });
+
+  describe("instance metadata credentials", () => {
+    type RefreshingProvider = Awaited<ReturnType<typeof remoteProvider>> & {
+      invalidate(identity: { accessKeyId: string }): void;
+      memoized?: true;
+    };
+    let now: number;
+    let sequence: number;
+    const imds = vi.fn();
+    const imdsCredentials = (accessKeyId = `AKID-${++sequence}`) => ({
+      accessKeyId,
+      secretAccessKey: "SECRET",
+      expiration: new Date(now + 6 * 3600_000),
+    });
+    const createProvider = async () => (await remoteProvider(mockInit)) as RefreshingProvider;
+
+    beforeEach(() => {
+      now = START_MS;
+      sequence = 0;
+      vi.spyOn(Date, "now").mockImplementation(() => now);
+      vi.spyOn(Math, "random").mockReturnValue(0.5);
+      vi.spyOn(console, "warn").mockImplementation(() => {});
+      imds.mockReset();
+      imds.mockImplementation(async () => imdsCredentials());
+      vi.mocked(fromInstanceMetadataSource).mockReturnValue(imds);
+    });
+
+    it("caches the credentials and supports invalidation", async () => {
+      const provider = await createProvider();
+
+      await provider();
+      await provider();
+
+      expect(imds).toHaveBeenCalledTimes(1);
+      expect(provider.memoized).toBe(true);
+      expect(typeof provider.invalidate).toBe("function");
+    });
+
+    it("refreshes after a service rejects the credentials", async () => {
+      const provider = await createProvider();
+      await expect(provider()).resolves.toMatchObject({ accessKeyId: "AKID-1" });
+
+      provider.invalidate({ accessKeyId: "AKID-1" });
+
+      await expect(provider()).resolves.toMatchObject({ accessKeyId: "AKID-2" });
+      expect(imds).toHaveBeenCalledTimes(2);
+    });
+
+    it("keeps the cached credentials, with their real expiration, when IMDS fails", async () => {
+      const provider = await createProvider();
+      const first = await provider();
+      now += 6 * 3600_000 - 30_000;
+      imds.mockRejectedValueOnce(new Error("IMDS unavailable"));
+
+      await expect(provider()).resolves.toBe(first);
+      expect(first.expiration).toEqual(new Date(START_MS + 6 * 3600_000));
+    });
+
+    it("backs off after IMDS returns the rejected credentials again", async () => {
+      const provider = await createProvider();
+      await provider();
+      imds.mockImplementation(async () => imdsCredentials("AKID-1"));
+      provider.invalidate({ accessKeyId: "AKID-1" });
+
+      await provider();
+      await provider();
+
+      // One call for the refresh that got the same key. The second call is inside the backoff.
+      expect(imds).toHaveBeenCalledTimes(2);
+    });
   });
 });

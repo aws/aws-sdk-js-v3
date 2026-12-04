@@ -7,7 +7,7 @@ vi.mock("@smithy/credential-provider-imds");
 import { fromEnv } from "@aws-sdk/credential-provider-env";
 import { fromHttp } from "@aws-sdk/credential-provider-http";
 import { CredentialsProviderError } from "@smithy/core/config";
-import { fromContainerMetadata, fromInstanceMetadata } from "@smithy/credential-provider-imds";
+import { fromContainerMetadata, fromInstanceMetadataSource } from "@smithy/credential-provider-imds";
 
 import { resolveCredentialSource } from "./resolveCredentialSource";
 
@@ -30,7 +30,7 @@ describe(resolveCredentialSource.name, () => {
     vi.mocked(fromHttp).mockReturnValue(() => {
       throw new CredentialsProviderError("try next", {});
     });
-    vi.mocked(fromInstanceMetadata).mockReturnValue(() => Promise.resolve(mockFakeCreds));
+    vi.mocked(fromInstanceMetadataSource).mockReturnValue(() => Promise.resolve(mockFakeCreds));
   });
 
   afterEach(() => {
@@ -39,7 +39,7 @@ describe(resolveCredentialSource.name, () => {
 
   it.each([
     ["EcsContainer", fromContainerMetadata],
-    ["Ec2InstanceMetadata", fromInstanceMetadata],
+    ["Ec2InstanceMetadata", fromInstanceMetadataSource],
     ["Environment", fromEnv],
   ])("when credentialSource=%s, calls %p", async (credentialSource, fromFn) => {
     vi.mocked(fromFn).mockReturnValue(() => Promise.resolve(mockCreds));
@@ -53,7 +53,7 @@ describe(resolveCredentialSource.name, () => {
     expect(receivedCreds).toStrictEqual(mockCreds);
 
     expect(fromFn).toHaveBeenCalled();
-    [fromContainerMetadata, fromInstanceMetadata, fromEnv]
+    [fromContainerMetadata, fromInstanceMetadataSource, fromEnv]
       .filter((fn) => fn !== fromFn)
       .forEach((fnNotCalled) => {
         expect(fnNotCalled).not.toHaveBeenCalled();
@@ -74,7 +74,7 @@ describe(resolveCredentialSource.name, () => {
     } catch (error) {
       expect(error).toStrictEqual(expectedError);
     }
-    [fromContainerMetadata, fromInstanceMetadata, fromEnv].forEach((fnNotCalled) => {
+    [fromContainerMetadata, fromInstanceMetadataSource, fromEnv].forEach((fnNotCalled) => {
       expect(fnNotCalled).not.toHaveBeenCalled();
     });
   });
