@@ -127,7 +127,7 @@
     "@aws-sdk/xml-builder": "workspace:^3.972.43",
     "@aws/lambda-invoke-store": "^0.3.0",
     "@smithy/core": "^3.42.0",
-    "@smithy/signature-v4": "^5.7.5",
+    "@smithy/signature-v4": "^5.7.6",
     "@smithy/types": "^4.21.0",
     "bowser": "^2.11.0",
     "tslib": "^2.6.2"

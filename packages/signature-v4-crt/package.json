@@ -37,7 +37,7 @@
     "@aws-sdk/signature-v4-multi-region": "workspace:^3.996.52",
     "@aws-sdk/types": "workspace:^3.975.1",
     "@smithy/core": "^3.42.0",
-    "@smithy/signature-v4": "^5.7.5",
+    "@smithy/signature-v4": "^5.7.6",
     "@smithy/types": "^4.21.0",
     "tslib": "^2.6.2"
   },

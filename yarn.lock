@@ -10450,7 +10450,7 @@ __metadata:
     "@aws-sdk/xml-builder": "workspace:^3.972.43"
     "@aws/lambda-invoke-store": "npm:^0.3.0"
     "@smithy/core": "npm:^3.42.0"
-    "@smithy/signature-v4": "npm:^5.7.5"
+    "@smithy/signature-v4": "npm:^5.7.6"
     "@smithy/types": "npm:^4.21.0"
     "@tsconfig/recommended": "npm:1.0.1"
     bowser: "npm:^2.11.0"
@@ -10560,7 +10560,7 @@ __metadata:
     "@aws-sdk/nested-clients": "workspace:^3.998.5"
     "@aws-sdk/types": "workspace:^3.975.1"
     "@smithy/core": "npm:^3.42.0"
-    "@smithy/credential-provider-imds": "npm:^4.5.2"
+    "@smithy/credential-provider-imds": "npm:^4.6.0"
     "@smithy/types": "npm:^4.21.0"
     "@tsconfig/recommended": "npm:1.0.1"
     "@types/node": "npm:^20.14.8"
@@ -10603,7 +10603,7 @@ __metadata:
     "@aws-sdk/credential-provider-web-identity": "workspace:^3.972.92"
     "@aws-sdk/types": "workspace:^3.975.1"
     "@smithy/core": "npm:^3.42.0"
-    "@smithy/credential-provider-imds": "npm:^4.5.2"
+    "@smithy/credential-provider-imds": "npm:^4.6.0"
     "@smithy/types": "npm:^4.21.0"
     "@tsconfig/recommended": "npm:1.0.1"
     "@types/node": "npm:^20.14.8"
@@ -10689,7 +10689,7 @@ __metadata:
     "@aws-sdk/nested-clients": "workspace:^3.998.5"
     "@aws-sdk/types": "workspace:^3.975.1"
     "@smithy/core": "npm:^3.42.0"
-    "@smithy/credential-provider-imds": "npm:^4.5.2"
+    "@smithy/credential-provider-imds": "npm:^4.6.0"
     "@smithy/types": "npm:^4.21.0"
     "@tsconfig/recommended": "npm:1.0.1"
     "@types/node": "npm:^20.14.8"
@@ -10723,7 +10723,7 @@ __metadata:
     "@aws-sdk/core": "workspace:^3.981.2"
     "@aws-sdk/credential-provider-node": "workspace:^3.972.100"
     "@smithy/core": "npm:^3.42.0"
-    "@smithy/signature-v4": "npm:^5.7.5"
+    "@smithy/signature-v4": "npm:^5.7.6"
     "@smithy/types": "npm:^4.21.0"
     "@types/node": "npm:^20.14.8"
     concurrently: "npm:7.0.0"
@@ -11132,7 +11132,7 @@ __metadata:
     "@aws-sdk/core": "workspace:^3.981.2"
     "@aws-sdk/types": "workspace:^3.975.1"
     "@smithy/core": "npm:^3.42.0"
-    "@smithy/signature-v4": "npm:^5.7.5"
+    "@smithy/signature-v4": "npm:^5.7.6"
     "@smithy/types": "npm:^4.21.0"
     "@tsconfig/recommended": "npm:1.0.1"
     concurrently: "npm:7.0.0"
@@ -11182,7 +11182,7 @@ __metadata:
     "@aws-sdk/core": "workspace:^3.981.2"
     "@aws-sdk/types": "workspace:^3.975.1"
     "@smithy/core": "npm:^3.42.0"
-    "@smithy/signature-v4": "npm:^5.7.5"
+    "@smithy/signature-v4": "npm:^5.7.6"
     "@smithy/types": "npm:^4.21.0"
     "@tsconfig/recommended": "npm:1.0.1"
     concurrently: "npm:7.0.0"
@@ -11293,7 +11293,7 @@ __metadata:
   dependencies:
     "@aws-sdk/types": "workspace:^3.975.1"
     "@smithy/core": "npm:^3.42.0"
-    "@smithy/signature-v4": "npm:^5.7.5"
+    "@smithy/signature-v4": "npm:^5.7.6"
     "@smithy/types": "npm:^4.21.0"
     "@tsconfig/recommended": "npm:1.0.1"
     concurrently: "npm:7.0.0"
@@ -11355,7 +11355,7 @@ __metadata:
     "@aws-sdk/types": "workspace:^3.975.1"
     "@smithy/core": "npm:^3.42.0"
     "@smithy/fetch-http-handler": "npm:^5.8.1"
-    "@smithy/signature-v4": "npm:^5.7.5"
+    "@smithy/signature-v4": "npm:^5.7.6"
     "@smithy/types": "npm:^4.21.0"
     "@tsconfig/recommended": "npm:1.0.1"
     concurrently: "npm:7.0.0"
@@ -11395,7 +11395,7 @@ __metadata:
     "@aws-sdk/core": "workspace:^3.981.2"
     "@aws-sdk/types": "workspace:^3.975.1"
     "@smithy/core": "npm:^3.42.0"
-    "@smithy/signature-v4": "npm:^5.7.5"
+    "@smithy/signature-v4": "npm:^5.7.6"
     "@smithy/types": "npm:^4.21.0"
     "@tsconfig/recommended": "npm:1.0.1"
     "@types/node": "npm:^20.14.8"
@@ -11415,7 +11415,7 @@ __metadata:
     "@aws-sdk/credential-providers": "workspace:3.1184.0"
     "@aws-sdk/types": "workspace:^3.975.1"
     "@smithy/core": "npm:^3.42.0"
-    "@smithy/signature-v4": "npm:^5.7.5"
+    "@smithy/signature-v4": "npm:^5.7.6"
     "@smithy/types": "npm:^4.21.0"
     "@types/node": "npm:^20.14.8"
     concurrently: "npm:7.0.0"
@@ -11447,7 +11447,7 @@ __metadata:
     "@aws-sdk/core": "workspace:^3.981.2"
     "@aws-sdk/types": "workspace:^3.975.1"
     "@smithy/core": "npm:^3.42.0"
-    "@smithy/signature-v4": "npm:^5.7.5"
+    "@smithy/signature-v4": "npm:^5.7.6"
     "@smithy/types": "npm:^4.21.0"
     "@tsconfig/recommended": "npm:1.0.1"
     "@types/node": "npm:^20.14.8"
@@ -11503,7 +11503,7 @@ __metadata:
     "@aws-sdk/signature-v4-multi-region": "workspace:^3.996.52"
     "@aws-sdk/types": "workspace:^3.975.1"
     "@smithy/core": "npm:^3.42.0"
-    "@smithy/signature-v4": "npm:^5.7.5"
+    "@smithy/signature-v4": "npm:^5.7.6"
     "@smithy/types": "npm:^4.21.0"
     "@tsconfig/recommended": "npm:1.0.1"
     concurrently: "npm:7.0.0"
@@ -11519,7 +11519,7 @@ __metadata:
   resolution: "@aws-sdk/signature-v4-multi-region@workspace:packages-internal/signature-v4-multi-region"
   dependencies:
     "@aws-sdk/types": "workspace:^3.975.1"
-    "@smithy/signature-v4": "npm:^5.7.5"
+    "@smithy/signature-v4": "npm:^5.7.6"
     "@smithy/types": "npm:^4.21.0"
     "@tsconfig/recommended": "npm:1.0.1"
     concurrently: "npm:7.0.0"
@@ -15441,14 +15441,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@smithy/credential-provider-imds@npm:^4.5.2":
-  version: 4.5.2
-  resolution: "@smithy/credential-provider-imds@npm:4.5.2"
+"@smithy/credential-provider-imds@npm:^4.6.0":
+  version: 4.6.0
+  resolution: "@smithy/credential-provider-imds@npm:4.6.0"
   dependencies:
-    "@smithy/core": "npm:^3.33.2"
-    "@smithy/types": "npm:^4.17.2"
+    "@smithy/core": "npm:^3.42.0"
+    "@smithy/types": "npm:^4.21.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/d5481a7797a1f485849d92f6c188cfb9411736ae2469e27394b863e107dd1024266baa8e3a62cfc3f75b3abfd84b3c389955a0e96b64c4ad90462c70bbe66ab0
+  checksum: 10c0/f61438e1caeaabffde366ed869654b9733acf72e13a29309b798bdcd782575d094108dc49c470225df5b12ae17e081d0a6330a6f5e5b269750e7f9a5ee61723d
   languageName: node
   linkType: hard
 
@@ -15538,14 +15538,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@smithy/signature-v4@npm:^5.7.2, @smithy/signature-v4@npm:^5.7.5":
-  version: 5.7.5
-  resolution: "@smithy/signature-v4@npm:5.7.5"
+"@smithy/signature-v4@npm:^5.7.2, @smithy/signature-v4@npm:^5.7.6":
+  version: 5.7.6
+  resolution: "@smithy/signature-v4@npm:5.7.6"
   dependencies:
-    "@smithy/core": "npm:^3.38.0"
-    "@smithy/types": "npm:^4.19.0"
+    "@smithy/core": "npm:^3.42.0"
+    "@smithy/types": "npm:^4.21.0"
     tslib: "npm:^2.6.2"
-  checksum: 10c0/f75e2e64c98f8ccfd723293b67fcdcc43fbac095ba7575e7897313bc8347180e1b37a1eb9e5afb25a680837b240e6af640ea59c1883097f6052d5b69b6d40ad8
+  checksum: 10c0/9ac536589c2593d4e0fc4084921945a40c98e67af29a13cbf968ea34bc9d97d06cdb6b5821b36e166d002f463064761bf340cf19b9018043cfe07fd6def24222
   languageName: node
   linkType: hard
 
