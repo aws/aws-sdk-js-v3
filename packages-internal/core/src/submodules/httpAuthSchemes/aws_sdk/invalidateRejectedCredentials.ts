@@ -46,15 +46,15 @@ export const isModeledError = (error: unknown): boolean => {
 };
 
 /**
- * On an unmodeled expired-token error, marks the signing credentials for refresh and makes the
- * request retryable, so the retry signs with new credentials.
+ * On an unmodeled expired-token error, marks the signing credentials for refresh and sets
+ * `$metadata.credentialsInvalidated`, so the retry strategy retries and the retry signs with new credentials.
  *
  * Skipped if the provider has no `invalidate` or the signing access key is unknown.
  *
  * @internal
  */
 export const invalidateRejectedCredentials = (
-  error: { name?: string; $retryable?: unknown },
+  error: { name?: string; $metadata?: { credentialsInvalidated?: true } },
   credentials: unknown,
   signingAccessKeyId: string | undefined
 ): void => {
@@ -68,5 +68,7 @@ export const invalidateRejectedCredentials = (
   invalidate({ accessKeyId: signingAccessKeyId });
   // Retry only when credentials were invalidated. Without that the retry signs with the same
   // rejected credentials.
-  error.$retryable ??= {};
+  if (error.$metadata) {
+    error.$metadata.credentialsInvalidated = true;
+  }
 };

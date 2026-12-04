@@ -63,6 +63,7 @@ interface AwsSdkSigV4Exception extends ServiceException {
   ServerTime?: string;
   $metadata: ServiceException["$metadata"] & {
     clockSkewCorrected?: boolean;
+    credentialsInvalidated?: true;
   };
 }
 
