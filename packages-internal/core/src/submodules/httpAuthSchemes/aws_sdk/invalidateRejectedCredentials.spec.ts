@@ -10,9 +10,11 @@ class ModeledExpiredTokenException extends ExampleServiceException {
   public static readonly shapeId: string = "com.amazonaws.example#ExpiredTokenException";
 }
 
-const meta = { $fault: "client" as const, $metadata: {} };
-const unmodeled = (name: string) => new ExampleServiceException({ name, ...meta });
-const modeled = () => new ModeledExpiredTokenException({ name: "ExpiredTokenException", ...meta });
+const meta = () => ({ $fault: "client" as const, $metadata: {} });
+const unmodeled = (name: string) => new ExampleServiceException({ name, ...meta() });
+const invalidated = (error: ServiceException) =>
+  (error.$metadata as { credentialsInvalidated?: true }).credentialsInvalidated;
+const modeled = () => new ModeledExpiredTokenException({ name: "ExpiredTokenException", ...meta() });
 
 describe("getSigningAccessKeyId", () => {
   it.each([
@@ -37,7 +39,7 @@ describe("isModeledError", () => {
 
   it.each([
     ["the service base exception", unmodeled("ExpiredToken")],
-    ["ServiceException", new ServiceException({ name: "ExpiredToken", ...meta })],
+    ["ServiceException", new ServiceException({ name: "ExpiredToken", ...meta() })],
     ["a plain Error", Object.assign(new Error("expired"), { name: "ExpiredToken" })],
     ["undefined", undefined],
   ])("treats %s as unmodeled", (_label, error) => {
@@ -49,7 +51,7 @@ describe("invalidateRejectedCredentials", () => {
   const provider = () => Object.assign(vi.fn(), { invalidate: vi.fn() });
 
   it.each(["ExpiredToken", "ExpiredTokenException"])(
-    "invalidates the signing credentials and makes an unmodeled %s retryable",
+    "invalidates the signing credentials and marks an unmodeled %s as invalidated",
     (name) => {
       const credentials = provider();
       const error = unmodeled(name);
@@ -57,7 +59,8 @@ describe("invalidateRejectedCredentials", () => {
       invalidateRejectedCredentials(error, credentials, "AKID1");
 
       expect(credentials.invalidate).toHaveBeenCalledWith({ accessKeyId: "AKID1" });
-      expect(error.$retryable).toEqual({});
+      expect(invalidated(error)).toBe(true);
+      expect(error.$retryable).toBeUndefined();
     }
   );
 
@@ -68,7 +71,7 @@ describe("invalidateRejectedCredentials", () => {
     invalidateRejectedCredentials(error, credentials, "AKID1");
 
     expect(credentials.invalidate).not.toHaveBeenCalled();
-    expect(error.$retryable).toBeUndefined();
+    expect(invalidated(error)).toBeUndefined();
   });
 
   it.each(["AccessDenied", "AccessDeniedException", "InvalidClientTokenId"])("does nothing for %s", (name) => {
@@ -78,7 +81,7 @@ describe("invalidateRejectedCredentials", () => {
     invalidateRejectedCredentials(error, credentials, "AKID1");
 
     expect(credentials.invalidate).not.toHaveBeenCalled();
-    expect(error.$retryable).toBeUndefined();
+    expect(invalidated(error)).toBeUndefined();
   });
 
   it("does not retry when the provider cannot invalidate, so it never resends the rejected credentials", () => {
@@ -86,7 +89,7 @@ describe("invalidateRejectedCredentials", () => {
 
     invalidateRejectedCredentials(error, vi.fn(), "AKID1");
 
-    expect(error.$retryable).toBeUndefined();
+    expect(invalidated(error)).toBeUndefined();
   });
 
   it("does nothing when the signing access key is unknown", () => {
@@ -96,15 +99,16 @@ describe("invalidateRejectedCredentials", () => {
     invalidateRejectedCredentials(error, credentials, undefined);
 
     expect(credentials.invalidate).not.toHaveBeenCalled();
-    expect(error.$retryable).toBeUndefined();
+    expect(invalidated(error)).toBeUndefined();
   });
 
-  it("keeps a retryable trait the error already has", () => {
+  it("does not change a retryable trait the error already has", () => {
     const error = unmodeled("ExpiredToken");
     error.$retryable = { throttling: true };
 
     invalidateRejectedCredentials(error, provider(), "AKID1");
 
     expect(error.$retryable).toEqual({ throttling: true });
+    expect(invalidated(error)).toBe(true);
   });
 });
