@@ -49,10 +49,10 @@
     "@aws-sdk/middleware-signing": "workspace:^3.973.14",
     "@aws-sdk/middleware-token": "workspace:^3.972.40",
     "@aws-sdk/types": "workspace:^3.975.1",
-    "@smithy/core": "^3.41.1",
+    "@smithy/core": "^3.42.0",
     "@smithy/fetch-http-handler": "^5.8.1",
     "@smithy/node-http-handler": "^4.14.2",
-    "@smithy/types": "^4.20.0",
+    "@smithy/types": "^4.21.0",
     "tslib": "^2.6.2"
   },
   "devDependencies": {

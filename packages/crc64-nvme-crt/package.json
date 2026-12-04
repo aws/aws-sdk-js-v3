@@ -35,8 +35,8 @@
   "dependencies": {
     "@aws-sdk/checksums": "workspace:^3.1002.7",
     "@aws-sdk/crt-loader": "workspace:^3.972.90",
-    "@smithy/core": "^3.41.1",
-    "@smithy/types": "^4.20.0",
+    "@smithy/core": "^3.42.0",
+    "@smithy/types": "^4.21.0",
     "tslib": "^2.6.2"
   },
   "devDependencies": {
