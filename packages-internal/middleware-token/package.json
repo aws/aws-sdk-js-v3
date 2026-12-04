@@ -1,6 +1,6 @@
 {
   "name": "@aws-sdk/middleware-token",
-  "version": "3.972.40",
+  "version": "3.972.41",
   "description": "Middleware and Plugin for setting token authentication",
   "keywords": [
     "aws",
@@ -53,8 +53,8 @@
     "test:browser:watch": "yarn g:vitest watch -c vitest.config.browser.mts"
   },
   "dependencies": {
-    "@aws-sdk/token-providers": "workspace:3.1184.0",
-    "@aws-sdk/types": "workspace:^3.975.1",
+    "@aws-sdk/token-providers": "workspace:3.1185.0",
+    "@aws-sdk/types": "workspace:^3.975.2",
     "@smithy/core": "^3.42.0",
     "@smithy/types": "^4.21.0",
     "tslib": "^2.6.2"

@@ -92,6 +92,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.972.90 (2026-12-04)
+### Chores
+* **codegen:** sync for credential invalidation retry and imds ([#8459](https://github.com/aws/aws-sdk-js-v3/issues/8459)) ([4230a51](https://github.com/aws/aws-sdk-js-v3/commit/4230a51b8e438c0d04fae83a17853311031d2843))
+
+
+
 # 3.972.89 (2026-11-30)
 ### Bug Fixes
 * **credential-provider-http:** throw when the request timeout is exceeded ([#8431](https://github.com/aws/aws-sdk-js-v3/issues/8431)) ([794703e](https://github.com/aws/aws-sdk-js-v3/commit/794703ea66987e735376ead253fed4c2cb10775a))

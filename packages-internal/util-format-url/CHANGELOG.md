@@ -65,6 +65,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.972.63 (2026-12-04)
+### Chores
+* **util-format-url:** update dependencies.
+
+
+
 # 3.972.62 (2026-11-24)
 ### Chores
 * **util-format-url:** update dependencies.

@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1185.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1184.0...v3.1185.0) (2026-12-04)
+
+
+### Features
+
+* **client-efs:** We are changing the encryption controls for new file systems to always create encrypted file systems. Starting in December 2026, all new file systems created will be encrypted. ([28b50ce](https://github.com/aws/aws-sdk-js-v3/commit/28b50ce75739b6e7e931f039e005f13f0c7c4756))
+
+
+
+
+
 # [3.1184.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1183.0...v3.1184.0) (2026-12-02)
 
 **Note:** Version bump only for package @aws-sdk/client-efs

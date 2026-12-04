@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1185.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1184.0...v3.1185.0) (2026-12-04)
+
+
+### Features
+
+* **client-marketplace-catalog:** This release enhances the ListEntities API to support new filter value of Amend for TargetAgreementIntent for the Offer entity type. ([4d40d67](https://github.com/aws/aws-sdk-js-v3/commit/4d40d6740a639b15904314b7e48380f490d6e4fc))
+
+
+
+
+
 # [3.1184.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1183.0...v3.1184.0) (2026-12-02)
 
 **Note:** Version bump only for package @aws-sdk/client-marketplace-catalog

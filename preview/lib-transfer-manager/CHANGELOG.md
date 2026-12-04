@@ -24,6 +24,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 0.2.12 (2026-12-04)
+### Chores
+* **codegen:** sync for credential invalidation retry and imds ([#8459](https://github.com/aws/aws-sdk-js-v3/issues/8459)) ([4230a51](https://github.com/aws/aws-sdk-js-v3/commit/4230a51b8e438c0d04fae83a17853311031d2843))
+
+
+
 # 0.2.11 (2026-12-01)
 ### Bug Fixes
 * **lib-transfer-manager:** limit memory held by streamed downloads ([#8447](https://github.com/aws/aws-sdk-js-v3/issues/8447)) ([0a307ab](https://github.com/aws/aws-sdk-js-v3/commit/0a307ab26e92d582e737c1c35949bfae4710df94))

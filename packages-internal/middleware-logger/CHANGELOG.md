@@ -63,6 +63,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.972.61 (2026-12-04)
+### Chores
+* **middleware-logger:** update dependencies.
+
+
+
 # 3.972.60 (2026-11-24)
 ### Chores
 * **middleware-logger:** update dependencies.

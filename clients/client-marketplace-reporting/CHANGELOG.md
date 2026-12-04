@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1185.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1184.0...v3.1185.0) (2026-12-04)
+
+
+### Features
+
+* **client-marketplace-reporting:** This release adds data subscription APIs to Marketplace Reporting. Sellers can create and manage subscriptions that deliver their marketplace reporting datasets to an Amazon S3 bucket they own. ([be44cf5](https://github.com/aws/aws-sdk-js-v3/commit/be44cf5c2fe84339d70c42bbc5213f5035ca6e8e))
+
+
+
+
+
 # [3.1184.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1183.0...v3.1184.0) (2026-12-02)
 
 **Note:** Version bump only for package @aws-sdk/client-marketplace-reporting

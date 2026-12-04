@@ -93,6 +93,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.973.62 (2026-12-04)
+### Chores
+* **codegen:** sync for credential invalidation retry and imds ([#8459](https://github.com/aws/aws-sdk-js-v3/issues/8459)) ([4230a51](https://github.com/aws/aws-sdk-js-v3/commit/4230a51b8e438c0d04fae83a17853311031d2843))
+
+
+
 # 3.973.61 (2026-11-26)
 ### Bug Fixes
 * **dynamodb-codec:** escape AttributeValue member names ([#8452](https://github.com/aws/aws-sdk-js-v3/issues/8452)) ([52cc2b5](https://github.com/aws/aws-sdk-js-v3/commit/52cc2b5879170fc8478f603804df5608a25e40c0))

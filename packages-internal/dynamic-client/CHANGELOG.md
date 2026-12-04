@@ -19,6 +19,15 @@
 
 
 
+
+# 0.1.18 (2026-12-04)
+### Chores
+* **codegen:** sync for credential invalidation retry and imds ([#8459](https://github.com/aws/aws-sdk-js-v3/issues/8459)) ([4230a51](https://github.com/aws/aws-sdk-js-v3/commit/4230a51b8e438c0d04fae83a17853311031d2843))
+### Tests
+* **dynamic-client:** HTTP snapshot diffs and deferred import testing ([#8455](https://github.com/aws/aws-sdk-js-v3/issues/8455)) ([55d9cbd](https://github.com/aws/aws-sdk-js-v3/commit/55d9cbd66f6197228d010ede984477aa5bff57b5))
+
+
+
 # 0.1.17 (2026-12-01)
 ### Chores
 * **dynamic-client:** update dependencies.

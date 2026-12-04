@@ -3,6 +3,30 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1185.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1184.0...v3.1185.0) (2026-12-04)
+
+
+### Features
+
+* **client-appfabric:** Documentation update release for AWS service ([2567e2b](https://github.com/aws/aws-sdk-js-v3/commit/2567e2b2b473712ce20edbf79f6bb698d7b32cbc))
+* **client-controlcatalog:** Documentation update release for AWS service ([0b04a55](https://github.com/aws/aws-sdk-js-v3/commit/0b04a550a018f19f61f4a2c3fea77b9d70a4e328))
+* **client-customer-profiles:** Amazon Connect Customer Profiles now supports domain replication for Amazon Connect Global Resiliency. Use CreateDomainReplicaDefinition, GetDomainReplicaDefinition, UpdateDomainReplicaDefinition, and ListDomainReplicaDefinitions to replicate a domain's configuration to the paired Region. ([8509afb](https://github.com/aws/aws-sdk-js-v3/commit/8509afbee65d935a1c00e38ebf2021453586c606))
+* **client-efs:** We are changing the encryption controls for new file systems to always create encrypted file systems. Starting in December 2026, all new file systems created will be encrypted. ([28b50ce](https://github.com/aws/aws-sdk-js-v3/commit/28b50ce75739b6e7e931f039e005f13f0c7c4756))
+* **client-groundstation:** Documentation update release for AWS service ([950b23a](https://github.com/aws/aws-sdk-js-v3/commit/950b23a40e21052b76d6b181e677352264e79ba6))
+* **client-invoicing:** Add Zip as an AWS-supported 3rd party procurement portal. ([9eb010e](https://github.com/aws/aws-sdk-js-v3/commit/9eb010ef8901603ca02c7f1356fdd09179374ffe))
+* **client-marketplace-catalog:** This release enhances the ListEntities API to support new filter value of Amend for TargetAgreementIntent for the Offer entity type. ([4d40d67](https://github.com/aws/aws-sdk-js-v3/commit/4d40d6740a639b15904314b7e48380f490d6e4fc))
+* **client-marketplace-reporting:** This release adds data subscription APIs to Marketplace Reporting. Sellers can create and manage subscriptions that deliver their marketplace reporting datasets to an Amazon S3 bucket they own. ([be44cf5](https://github.com/aws/aws-sdk-js-v3/commit/be44cf5c2fe84339d70c42bbc5213f5035ca6e8e))
+* **client-medialive:** AWS Elemental MediaLive adds a visibility mask (Vmask) profile with presets for Irdeto AB watermarking on CMAF Ingest and MediaPackage v2 outputs, adds frequency mode and initial offset controls to the Custom profile, and adds support for Dolby Vision profile 8.4 (HLG) in H.265 outputs. ([e2cd793](https://github.com/aws/aws-sdk-js-v3/commit/e2cd7933c20b79a33cc435bde7437d1ee0c50ff1))
+* **client-medical-imaging:** Documentation update release for AWS service ([932a85a](https://github.com/aws/aws-sdk-js-v3/commit/932a85a00393dcc119d1c38c5505dbc118b86b67))
+* **client-partnercentral-analytics:** This release adds the Partner Central Analytics API. AWS Partners can create and manage data subscriptions that deliver Partner Central analytics datasets to an Amazon S3 bucket they own. ([1dec12d](https://github.com/aws/aws-sdk-js-v3/commit/1dec12d71dd1b3c0ee84d33d3325cf05564445cf))
+* **client-quicksight:** Adds support for new capability configurations. ([67bf3cb](https://github.com/aws/aws-sdk-js-v3/commit/67bf3cb261fc07aeaaec6447c55c23ce01f8eb4f))
+* **client-wickr:** Adds support for tagging AWS Wickr networks through the Wickr Admin SDK, including tag-on-create and operations to add, remove, and list resource tags. ([dedf311](https://github.com/aws/aws-sdk-js-v3/commit/dedf311fa1f620f63e9b7a37ceef2ce6c4fc7610))
+* **clients:** update client endpoints as of 2026-12-04 ([fefa6e8](https://github.com/aws/aws-sdk-js-v3/commit/fefa6e8e1b0318690d9eb00a1312898ee44eed19))
+
+
+
+
+
 # [3.1184.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1183.0...v3.1184.0) (2026-12-02)
 
 
