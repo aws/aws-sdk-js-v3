@@ -86,3 +86,150 @@ export class UnauthorizedException extends __BaseException {
     Object.setPrototypeOf(this, UnauthorizedException.prototype);
   }
 }
+
+/**
+ * An active data subscription with the same dataset, delivery method, and destination already exists for the caller.
+ * @public
+ */
+export class ConflictException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.marketplacereporting#ConflictException";
+  readonly name = "ConflictException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<ConflictException, __BaseException>) {
+    super({
+      name: "ConflictException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, ConflictException.prototype);
+  }
+}
+
+/**
+ * The supplied clientToken was used on a prior successful request with different parameters.
+ * @public
+ */
+export class IdempotentParameterMismatchException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.marketplacereporting#IdempotentParameterMismatchException";
+  readonly name = "IdempotentParameterMismatchException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<IdempotentParameterMismatchException, __BaseException>) {
+    super({
+      name: "IdempotentParameterMismatchException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, IdempotentParameterMismatchException.prototype);
+  }
+}
+
+/**
+ * The KMS key is not usable by the delivery principal for the destination bucket. Check the key policy.
+ * @public
+ */
+export class KmsKeyAccessException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.marketplacereporting#KmsKeyAccessException";
+  readonly name = "KmsKeyAccessException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<KmsKeyAccessException, __BaseException>) {
+    super({
+      name: "KmsKeyAccessException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, KmsKeyAccessException.prototype);
+  }
+}
+
+/**
+ * The destination S3 bucket is not accessible to the delivery principal. Check the bucket policy and ownership.
+ * @public
+ */
+export class S3AccessException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.marketplacereporting#S3AccessException";
+  readonly name = "S3AccessException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<S3AccessException, __BaseException>) {
+    super({
+      name: "S3AccessException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, S3AccessException.prototype);
+  }
+}
+
+/**
+ * Creating the data subscription would exceed the per-dataset subscription quota for the caller.
+ * @public
+ */
+export class ServiceQuotaExceededException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.marketplacereporting#ServiceQuotaExceededException";
+  readonly name = "ServiceQuotaExceededException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<ServiceQuotaExceededException, __BaseException>) {
+    super({
+      name: "ServiceQuotaExceededException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, ServiceQuotaExceededException.prototype);
+  }
+}
+
+/**
+ * The request was throttled. Retry with exponential backoff.
+ * @public
+ */
+export class ThrottlingException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.marketplacereporting#ThrottlingException";
+  readonly name = "ThrottlingException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<ThrottlingException, __BaseException>) {
+    super({
+      name: "ThrottlingException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, ThrottlingException.prototype);
+  }
+}
+
+/**
+ * The requested data subscription does not exist or is not owned by the calling account.
+ * @public
+ */
+export class ResourceNotFoundException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.marketplacereporting#ResourceNotFoundException";
+  readonly name = "ResourceNotFoundException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<ResourceNotFoundException, __BaseException>) {
+    super({
+      name: "ResourceNotFoundException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, ResourceNotFoundException.prototype);
+  }
+}
