@@ -95,7 +95,11 @@ const _CDL = "CreateDomainLayout";
 const _CDLR = "CreateDomainLayoutRequest";
 const _CDLRr = "CreateDomainLayoutResponse";
 const _CDR = "CreateDomainRequest";
+const _CDRD = "CreateDomainReplicaDefinition";
+const _CDRDR = "CreateDomainReplicaDefinitionRequest";
+const _CDRDRr = "CreateDomainReplicaDefinitionResponse";
 const _CDRr = "CreateDomainResponse";
+const _CE = "ConflictException";
 const _CES = "CreateEventStream";
 const _CESR = "CreateEventStreamRequest";
 const _CESRr = "CreateEventStreamResponse";
@@ -224,6 +228,9 @@ const _DPR = "DeleteProfileRequest";
 const _DPRe = "DeleteProfileResponse";
 const _DR = "DeleteRecommender";
 const _DRA = "DestinationRoleArn";
+const _DRD = "DomainReplicaDefinition";
+const _DRDL = "DomainReplicaDefinitionList";
+const _DRDo = "DomainReplicaDefinitions";
 const _DRF = "DeleteRecommenderFilter";
 const _DRFR = "DeleteRecommenderFilterRequest";
 const _DRFRe = "DeleteRecommenderFilterResponse";
@@ -339,6 +346,9 @@ const _GDOT = "GetDomainObjectType";
 const _GDOTR = "GetDomainObjectTypeRequest";
 const _GDOTRe = "GetDomainObjectTypeResponse";
 const _GDR = "GetDomainRequest";
+const _GDRD = "GetDomainReplicaDefinition";
+const _GDRDR = "GetDomainReplicaDefinitionRequest";
+const _GDRDRe = "GetDomainReplicaDefinitionResponse";
 const _GDRe = "GetDomainResponse";
 const _GES = "GetEventStream";
 const _GESR = "GetEventStreamRequest";
@@ -468,6 +478,7 @@ const _JST = "JobStartTime";
 const _JSo = "JobSchedule";
 const _K = "Keys";
 const _KA = "KmsArn";
+const _KK = "KmsKey";
 const _KM = "KeyMap";
 const _KN = "KeyName";
 const _KV = "KeyValues";
@@ -496,6 +507,9 @@ const _LDOT = "ListDomainObjectTypes";
 const _LDOTR = "ListDomainObjectTypesRequest";
 const _LDOTRi = "ListDomainObjectTypesResponse";
 const _LDR = "ListDomainsRequest";
+const _LDRD = "ListDomainReplicaDefinitions";
+const _LDRDR = "ListDomainReplicaDefinitionsRequest";
+const _LDRDRi = "ListDomainReplicaDefinitionsResponse";
 const _LDRi = "ListDomainsResponse";
 const _LEA = "LastExecutedAt";
 const _LES = "ListEventStreams";
@@ -727,6 +741,7 @@ const _RFS = "RecommenderFilterSummary";
 const _RFSL = "RecommenderFilterSummaryList";
 const _RFV = "RecommenderFilterValues";
 const _RFe = "RecommenderFilter";
+const _RI = "ResourceId";
 const _RL = "RuleLevel";
 const _RM = "RecommendationMetadata";
 const _RN = "RecommenderName";
@@ -751,6 +766,7 @@ const _RSS = "RecommenderSchemaSummary";
 const _RSSL = "RecommenderSchemaSummaryList";
 const _RSe = "RecommenderSchemas";
 const _RSec = "RecommenderSummary";
+const _RT = "ResourceType";
 const _RU = "RecommenderUpdate";
 const _RVN = "RecommenderVersionName";
 const _Re = "Readiness";
@@ -758,6 +774,7 @@ const _Rec = "Recommendations";
 const _Reco = "Recommenders";
 const _Recom = "Recommendation";
 const _Recomm = "Recommender";
+const _Reg = "Region";
 const _Ru = "Rule";
 const _S = "Statistic";
 const _SA = "ShippingAddress";
@@ -893,6 +910,9 @@ const _UDL = "UpdateDomainLayout";
 const _UDLR = "UpdateDomainLayoutRequest";
 const _UDLRp = "UpdateDomainLayoutResponse";
 const _UDR = "UpdateDomainRequest";
+const _UDRD = "UpdateDomainReplicaDefinition";
+const _UDRDR = "UpdateDomainReplicaDefinitionRequest";
+const _UDRDRp = "UpdateDomainReplicaDefinitionResponse";
 const _UDRp = "UpdateDomainResponse";
 const _UET = "UpdateEventTrigger";
 const _UETR = "UpdateEventTriggerRequest";
@@ -979,6 +999,7 @@ import { CustomerProfilesServiceException } from "../models/CustomerProfilesServ
 import {
   AccessDeniedException,
   BadRequestException,
+  ConflictException,
   InternalServerException,
   ResourceNotFoundException,
   ThrottlingException,
@@ -1001,6 +1022,12 @@ export var BadRequestException$: StaticErrorSchema = [-3, n0, _BRE,
   [0]
 ];
 n0_registry.registerError(BadRequestException$, BadRequestException);
+export var ConflictException$: StaticErrorSchema = [-3, n0, _CE,
+  { [_e]: _c, [_hE]: 409 },
+  [_M, _RI, _RT],
+  [0, 0, 0], 1
+];
+n0_registry.registerError(ConflictException$, ConflictException);
 export var InternalServerException$: StaticErrorSchema = [-3, n0, _ISE,
   { [_e]: _se, [_hE]: 500 },
   [_M],
@@ -1268,6 +1295,16 @@ export var CreateDomainLayoutResponse$: StaticStructureSchema = [3, n0, _CDLRr,
   0,
   [_LDN, _D, _DNi, _LT, _La, _Ve, _CA, _IDs, _Ta, _LUA],
   [0, [() => sensitiveText, 0], 0, 0, [() => sensitiveString1To2000000, 0], 0, 4, 2, 128 | 0, 4], 7
+];
+export var CreateDomainReplicaDefinitionRequest$: StaticStructureSchema = [3, n0, _CDRDR,
+  0,
+  [_DN, _Reg, _KK, _DLQU],
+  [[0, 1], 0, 0, 0], 3
+];
+export var CreateDomainReplicaDefinitionResponse$: StaticStructureSchema = [3, n0, _CDRDRr,
+  0,
+  [_DRD],
+  [() => DomainReplicaDefinition$], 1
 ];
 export var CreateDomainRequest$: StaticStructureSchema = [3, n0, _CDR,
   0,
@@ -1634,6 +1671,11 @@ export var DomainObjectTypesListItem$: StaticStructureSchema = [3, n0, _DOTLI,
   [_OTN, _D, _CA, _LUA, _Ta],
   [0, [() => sensitiveString1To10000, 0], 4, 4, 128 | 0], 1
 ];
+export var DomainReplicaDefinition$: StaticStructureSchema = [3, n0, _DRD,
+  0,
+  [_Reg, _KK, _CA, _LUA, _DLQU],
+  [0, 0, 4, 4, 0], 4
+];
 export var DomainStats$: StaticStructureSchema = [3, n0, _DSo,
   0,
   [_PCr, _MPC, _OC, _TSo],
@@ -1783,6 +1825,16 @@ export var GetDomainObjectTypeResponse$: StaticStructureSchema = [3, n0, _GDOTRe
   0,
   [_OTN, _D, _EK, _Fie, _CA, _LUA, _Ta],
   [0, [() => sensitiveString1To10000, 0], 0, () => DomainObjectTypeFields, 4, 4, 128 | 0], 1
+];
+export var GetDomainReplicaDefinitionRequest$: StaticStructureSchema = [3, n0, _GDRDR,
+  0,
+  [_DN, _Reg],
+  [[0, 1], [0, 1]], 2
+];
+export var GetDomainReplicaDefinitionResponse$: StaticStructureSchema = [3, n0, _GDRDRe,
+  0,
+  [_DRD],
+  [() => DomainReplicaDefinition$], 1
 ];
 export var GetDomainRequest$: StaticStructureSchema = [3, n0, _GDR,
   0,
@@ -2203,6 +2255,16 @@ export var ListDomainObjectTypesResponse$: StaticStructureSchema = [3, n0, _LDOT
   0,
   [_It, _NT],
   [[() => DomainObjectTypesList, 0], 0]
+];
+export var ListDomainReplicaDefinitionsRequest$: StaticStructureSchema = [3, n0, _LDRDR,
+  0,
+  [_DN, _MR, _NT],
+  [[0, 1], [1, { [_hQ]: _mr }], [0, { [_hQ]: _nt }]], 1
+];
+export var ListDomainReplicaDefinitionsResponse$: StaticStructureSchema = [3, n0, _LDRDRi,
+  0,
+  [_DRDo, _NT],
+  [() => DomainReplicaDefinitionList, 0], 1
 ];
 export var ListDomainsRequest$: StaticStructureSchema = [3, n0, _LDR,
   0,
@@ -2944,6 +3006,16 @@ export var UpdateDomainLayoutResponse$: StaticStructureSchema = [3, n0, _UDLRp,
   [_LDN, _D, _DNi, _IDs, _LT, _La, _Ve, _CA, _LUA, _Ta],
   [0, [() => sensitiveText, 0], 0, 2, 0, [() => sensitiveString1To2000000, 0], 0, 4, 4, 128 | 0]
 ];
+export var UpdateDomainReplicaDefinitionRequest$: StaticStructureSchema = [3, n0, _UDRDR,
+  0,
+  [_DN, _Reg, _DLQU],
+  [[0, 1], [0, 1], 0], 3
+];
+export var UpdateDomainReplicaDefinitionResponse$: StaticStructureSchema = [3, n0, _UDRDRp,
+  0,
+  [_DRD],
+  [() => DomainReplicaDefinition$], 1
+];
 export var UpdateDomainRequest$: StaticStructureSchema = [3, n0, _UDR,
   0,
   [_DN, _DED, _DEK, _DLQU, _Mat, _RBM, _DS, _Ta],
@@ -3089,6 +3161,9 @@ var DomainList: StaticListSchema = [1, n0, _DLo,
 var DomainObjectTypesList: StaticListSchema = [1, n0, _DOTL,
   8, [() => DomainObjectTypesListItem$,
     0]
+];
+var DomainReplicaDefinitionList: StaticListSchema = [1, n0, _DRDL,
+  0, () => DomainReplicaDefinition$
 ];
 var EmailList = 64 | 0;
 var EmailPreferenceList: StaticListSchema = [1, n0, _EPLm,
@@ -3390,6 +3465,9 @@ export var CreateDomain$: StaticOperationSchema = [9, n0, _CD,
 export var CreateDomainLayout$: StaticOperationSchema = [9, n0, _CDL,
   { [_h]: ["POST", "/domains/{DomainName}/layouts/{LayoutDefinitionName}", 200] }, () => CreateDomainLayoutRequest$, () => CreateDomainLayoutResponse$
 ];
+export var CreateDomainReplicaDefinition$: StaticOperationSchema = [9, n0, _CDRD,
+  { [_h]: ["POST", "/domains/{DomainName}/replica-definitions", 200] }, () => CreateDomainReplicaDefinitionRequest$, () => CreateDomainReplicaDefinitionResponse$
+];
 export var CreateEventStream$: StaticOperationSchema = [9, n0, _CES,
   { [_h]: ["POST", "/domains/{DomainName}/event-streams/{EventStreamName}", 200] }, () => CreateEventStreamRequest$, () => CreateEventStreamResponse$
 ];
@@ -3501,6 +3579,9 @@ export var GetDomainLayout$: StaticOperationSchema = [9, n0, _GDL,
 export var GetDomainObjectType$: StaticOperationSchema = [9, n0, _GDOT,
   { [_h]: ["GET", "/domains/{DomainName}/domain-object-types/{ObjectTypeName}", 200] }, () => GetDomainObjectTypeRequest$, () => GetDomainObjectTypeResponse$
 ];
+export var GetDomainReplicaDefinition$: StaticOperationSchema = [9, n0, _GDRD,
+  { [_h]: ["GET", "/domains/{DomainName}/replica-definitions/{Region}", 200] }, () => GetDomainReplicaDefinitionRequest$, () => GetDomainReplicaDefinitionResponse$
+];
 export var GetEventStream$: StaticOperationSchema = [9, n0, _GES,
   { [_h]: ["GET", "/domains/{DomainName}/event-streams/{EventStreamName}", 200] }, () => GetEventStreamRequest$, () => GetEventStreamResponse$
 ];
@@ -3590,6 +3671,9 @@ export var ListDomainLayouts$: StaticOperationSchema = [9, n0, _LDL,
 ];
 export var ListDomainObjectTypes$: StaticOperationSchema = [9, n0, _LDOT,
   { [_h]: ["GET", "/domains/{DomainName}/domain-object-types", 200] }, () => ListDomainObjectTypesRequest$, () => ListDomainObjectTypesResponse$
+];
+export var ListDomainReplicaDefinitions$: StaticOperationSchema = [9, n0, _LDRD,
+  { [_h]: ["GET", "/domains/{DomainName}/replica-definitions", 200] }, () => ListDomainReplicaDefinitionsRequest$, () => ListDomainReplicaDefinitionsResponse$
 ];
 export var ListDomains$: StaticOperationSchema = [9, n0, _LD,
   { [_h]: ["GET", "/domains", 200] }, () => ListDomainsRequest$, () => ListDomainsResponse$
@@ -3713,6 +3797,9 @@ export var UpdateDomain$: StaticOperationSchema = [9, n0, _UD,
 ];
 export var UpdateDomainLayout$: StaticOperationSchema = [9, n0, _UDL,
   { [_h]: ["PUT", "/domains/{DomainName}/layouts/{LayoutDefinitionName}", 200] }, () => UpdateDomainLayoutRequest$, () => UpdateDomainLayoutResponse$
+];
+export var UpdateDomainReplicaDefinition$: StaticOperationSchema = [9, n0, _UDRD,
+  { [_h]: ["POST", "/domains/{DomainName}/replica-definitions/{Region}", 200] }, () => UpdateDomainReplicaDefinitionRequest$, () => UpdateDomainReplicaDefinitionResponse$
 ];
 export var UpdateEventTrigger$: StaticOperationSchema = [9, n0, _UET,
   { [_h]: ["PUT", "/domains/{DomainName}/event-triggers/{EventTriggerName}", 200] }, () => UpdateEventTriggerRequest$, () => UpdateEventTriggerResponse$

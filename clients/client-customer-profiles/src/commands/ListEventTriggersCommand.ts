@@ -2,7 +2,8 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { ListEventTriggersRequest, ListEventTriggersResponse } from "../models/models_0";
+import type { ListEventTriggersRequest } from "../models/models_0";
+import type { ListEventTriggersResponse } from "../models/models_1";
 import { ListEventTriggers$ } from "../schemas/schemas_0";
 
 /**

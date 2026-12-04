@@ -82,6 +82,10 @@ import type {
   CreateDomainLayoutCommandOutput,
 } from "./commands/CreateDomainLayoutCommand";
 import type {
+  CreateDomainReplicaDefinitionCommandInput,
+  CreateDomainReplicaDefinitionCommandOutput,
+} from "./commands/CreateDomainReplicaDefinitionCommand";
+import type {
   CreateEventStreamCommandInput,
   CreateEventStreamCommandOutput,
 } from "./commands/CreateEventStreamCommand";
@@ -205,6 +209,10 @@ import type {
   GetDomainObjectTypeCommandInput,
   GetDomainObjectTypeCommandOutput,
 } from "./commands/GetDomainObjectTypeCommand";
+import type {
+  GetDomainReplicaDefinitionCommandInput,
+  GetDomainReplicaDefinitionCommandOutput,
+} from "./commands/GetDomainReplicaDefinitionCommand";
 import type { GetEventStreamCommandInput, GetEventStreamCommandOutput } from "./commands/GetEventStreamCommand";
 import type { GetEventTriggerCommandInput, GetEventTriggerCommandOutput } from "./commands/GetEventTriggerCommand";
 import type {
@@ -298,6 +306,10 @@ import type {
   ListDomainObjectTypesCommandInput,
   ListDomainObjectTypesCommandOutput,
 } from "./commands/ListDomainObjectTypesCommand";
+import type {
+  ListDomainReplicaDefinitionsCommandInput,
+  ListDomainReplicaDefinitionsCommandOutput,
+} from "./commands/ListDomainReplicaDefinitionsCommand";
 import type { ListDomainsCommandInput, ListDomainsCommandOutput } from "./commands/ListDomainsCommand";
 import type { ListEventStreamsCommandInput, ListEventStreamsCommandOutput } from "./commands/ListEventStreamsCommand";
 import type {
@@ -409,6 +421,10 @@ import type {
   UpdateDomainLayoutCommandOutput,
 } from "./commands/UpdateDomainLayoutCommand";
 import type {
+  UpdateDomainReplicaDefinitionCommandInput,
+  UpdateDomainReplicaDefinitionCommandOutput,
+} from "./commands/UpdateDomainReplicaDefinitionCommand";
+import type {
   UpdateEventTriggerCommandInput,
   UpdateEventTriggerCommandOutput,
 } from "./commands/UpdateEventTriggerCommand";
@@ -441,6 +457,7 @@ export type ServiceInputTypes =
   | CreateCalculatedAttributeDefinitionCommandInput
   | CreateDomainCommandInput
   | CreateDomainLayoutCommandInput
+  | CreateDomainReplicaDefinitionCommandInput
   | CreateEventStreamCommandInput
   | CreateEventTriggerCommandInput
   | CreateIntegrationWorkflowCommandInput
@@ -478,6 +495,7 @@ export type ServiceInputTypes =
   | GetDomainCommandInput
   | GetDomainLayoutCommandInput
   | GetDomainObjectTypeCommandInput
+  | GetDomainReplicaDefinitionCommandInput
   | GetEventStreamCommandInput
   | GetEventTriggerCommandInput
   | GetIdentityResolutionJobCommandInput
@@ -508,6 +526,7 @@ export type ServiceInputTypes =
   | ListCalculatedAttributesForProfileCommandInput
   | ListDomainLayoutsCommandInput
   | ListDomainObjectTypesCommandInput
+  | ListDomainReplicaDefinitionsCommandInput
   | ListDomainsCommandInput
   | ListEventStreamsCommandInput
   | ListEventTriggersCommandInput
@@ -549,6 +568,7 @@ export type ServiceInputTypes =
   | UpdateCalculatedAttributeDefinitionCommandInput
   | UpdateDomainCommandInput
   | UpdateDomainLayoutCommandInput
+  | UpdateDomainReplicaDefinitionCommandInput
   | UpdateEventTriggerCommandInput
   | UpdateProfileCommandInput
   | UpdateRecommenderCommandInput;
@@ -566,6 +586,7 @@ export type ServiceOutputTypes =
   | CreateCalculatedAttributeDefinitionCommandOutput
   | CreateDomainCommandOutput
   | CreateDomainLayoutCommandOutput
+  | CreateDomainReplicaDefinitionCommandOutput
   | CreateEventStreamCommandOutput
   | CreateEventTriggerCommandOutput
   | CreateIntegrationWorkflowCommandOutput
@@ -603,6 +624,7 @@ export type ServiceOutputTypes =
   | GetDomainCommandOutput
   | GetDomainLayoutCommandOutput
   | GetDomainObjectTypeCommandOutput
+  | GetDomainReplicaDefinitionCommandOutput
   | GetEventStreamCommandOutput
   | GetEventTriggerCommandOutput
   | GetIdentityResolutionJobCommandOutput
@@ -633,6 +655,7 @@ export type ServiceOutputTypes =
   | ListCalculatedAttributesForProfileCommandOutput
   | ListDomainLayoutsCommandOutput
   | ListDomainObjectTypesCommandOutput
+  | ListDomainReplicaDefinitionsCommandOutput
   | ListDomainsCommandOutput
   | ListEventStreamsCommandOutput
   | ListEventTriggersCommandOutput
@@ -674,6 +697,7 @@ export type ServiceOutputTypes =
   | UpdateCalculatedAttributeDefinitionCommandOutput
   | UpdateDomainCommandOutput
   | UpdateDomainLayoutCommandOutput
+  | UpdateDomainReplicaDefinitionCommandOutput
   | UpdateEventTriggerCommandOutput
   | UpdateProfileCommandOutput
   | UpdateRecommenderCommandOutput;

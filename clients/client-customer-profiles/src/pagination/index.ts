@@ -3,6 +3,7 @@ export * from "./Interfaces";
 export * from "./GetSimilarProfilesPaginator";
 export * from "./ListDomainLayoutsPaginator";
 export * from "./ListDomainObjectTypesPaginator";
+export * from "./ListDomainReplicaDefinitionsPaginator";
 export * from "./ListEventStreamsPaginator";
 export * from "./ListEventTriggersPaginator";
 export * from "./ListIntentTypesPaginator";

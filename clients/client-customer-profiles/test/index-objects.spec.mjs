@@ -56,6 +56,8 @@ import {
   ComparisonOperator,
   ConditionOverrides$,
   Conditions$,
+  ConflictException,
+  ConflictException$,
   ConflictResolution$,
   ConflictResolvingModel,
   ConnectorOperator$,
@@ -73,6 +75,10 @@ import {
   CreateDomainLayoutCommand,
   CreateDomainLayoutRequest$,
   CreateDomainLayoutResponse$,
+  CreateDomainReplicaDefinition$,
+  CreateDomainReplicaDefinitionCommand,
+  CreateDomainReplicaDefinitionRequest$,
+  CreateDomainReplicaDefinitionResponse$,
   CreateDomainRequest$,
   CreateDomainResponse$,
   CreateEventStream$,
@@ -216,6 +222,7 @@ import {
   DiversityConfig$,
   DomainObjectTypeField$,
   DomainObjectTypesListItem$,
+  DomainReplicaDefinition$,
   DomainStats$,
   EngagementPreferences$,
   EstimateStatus,
@@ -268,6 +275,10 @@ import {
   GetDomainObjectTypeCommand,
   GetDomainObjectTypeRequest$,
   GetDomainObjectTypeResponse$,
+  GetDomainReplicaDefinition$,
+  GetDomainReplicaDefinitionCommand,
+  GetDomainReplicaDefinitionRequest$,
+  GetDomainReplicaDefinitionResponse$,
   GetDomainRequest$,
   GetDomainResponse$,
   GetEventStream$,
@@ -424,6 +435,10 @@ import {
   ListDomainObjectTypesCommand,
   ListDomainObjectTypesRequest$,
   ListDomainObjectTypesResponse$,
+  ListDomainReplicaDefinitions$,
+  ListDomainReplicaDefinitionsCommand,
+  ListDomainReplicaDefinitionsRequest$,
+  ListDomainReplicaDefinitionsResponse$,
   ListDomains$,
   ListDomainsCommand,
   ListDomainsRequest$,
@@ -543,6 +558,7 @@ import {
   paginateGetSimilarProfiles,
   paginateListDomainLayouts,
   paginateListDomainObjectTypes,
+  paginateListDomainReplicaDefinitions,
   paginateListEventStreams,
   paginateListEventTriggers,
   paginateListIntentTypes,
@@ -714,6 +730,10 @@ import {
   UpdateDomainLayoutCommand,
   UpdateDomainLayoutRequest$,
   UpdateDomainLayoutResponse$,
+  UpdateDomainReplicaDefinition$,
+  UpdateDomainReplicaDefinitionCommand,
+  UpdateDomainReplicaDefinitionRequest$,
+  UpdateDomainReplicaDefinitionResponse$,
   UpdateDomainRequest$,
   UpdateDomainResponse$,
   UpdateEventTrigger$,
@@ -763,6 +783,8 @@ assert(typeof CreateDomainCommand === "function");
 assert(typeof CreateDomain$ === "object");
 assert(typeof CreateDomainLayoutCommand === "function");
 assert(typeof CreateDomainLayout$ === "object");
+assert(typeof CreateDomainReplicaDefinitionCommand === "function");
+assert(typeof CreateDomainReplicaDefinition$ === "object");
 assert(typeof CreateEventStreamCommand === "function");
 assert(typeof CreateEventStream$ === "object");
 assert(typeof CreateEventTriggerCommand === "function");
@@ -837,6 +859,8 @@ assert(typeof GetDomainLayoutCommand === "function");
 assert(typeof GetDomainLayout$ === "object");
 assert(typeof GetDomainObjectTypeCommand === "function");
 assert(typeof GetDomainObjectType$ === "object");
+assert(typeof GetDomainReplicaDefinitionCommand === "function");
+assert(typeof GetDomainReplicaDefinition$ === "object");
 assert(typeof GetEventStreamCommand === "function");
 assert(typeof GetEventStream$ === "object");
 assert(typeof GetEventTriggerCommand === "function");
@@ -897,6 +921,8 @@ assert(typeof ListDomainLayoutsCommand === "function");
 assert(typeof ListDomainLayouts$ === "object");
 assert(typeof ListDomainObjectTypesCommand === "function");
 assert(typeof ListDomainObjectTypes$ === "object");
+assert(typeof ListDomainReplicaDefinitionsCommand === "function");
+assert(typeof ListDomainReplicaDefinitions$ === "object");
 assert(typeof ListDomainsCommand === "function");
 assert(typeof ListDomains$ === "object");
 assert(typeof ListEventStreamsCommand === "function");
@@ -979,6 +1005,8 @@ assert(typeof UpdateDomainCommand === "function");
 assert(typeof UpdateDomain$ === "object");
 assert(typeof UpdateDomainLayoutCommand === "function");
 assert(typeof UpdateDomainLayout$ === "object");
+assert(typeof UpdateDomainReplicaDefinitionCommand === "function");
+assert(typeof UpdateDomainReplicaDefinition$ === "object");
 assert(typeof UpdateEventTriggerCommand === "function");
 assert(typeof UpdateEventTrigger$ === "object");
 assert(typeof UpdateProfileCommand === "function");
@@ -1031,6 +1059,8 @@ assert(typeof CreateCalculatedAttributeDefinitionRequest$ === "object");
 assert(typeof CreateCalculatedAttributeDefinitionResponse$ === "object");
 assert(typeof CreateDomainLayoutRequest$ === "object");
 assert(typeof CreateDomainLayoutResponse$ === "object");
+assert(typeof CreateDomainReplicaDefinitionRequest$ === "object");
+assert(typeof CreateDomainReplicaDefinitionResponse$ === "object");
 assert(typeof CreateDomainRequest$ === "object");
 assert(typeof CreateDomainResponse$ === "object");
 assert(typeof CreateEventStreamRequest$ === "object");
@@ -1105,6 +1135,7 @@ assert(typeof DiversityColumn$ === "object");
 assert(typeof DiversityConfig$ === "object");
 assert(typeof DomainObjectTypeField$ === "object");
 assert(typeof DomainObjectTypesListItem$ === "object");
+assert(typeof DomainReplicaDefinition$ === "object");
 assert(typeof DomainStats$ === "object");
 assert(typeof EngagementPreferences$ === "object");
 assert(typeof EventParameters$ === "object");
@@ -1135,6 +1166,8 @@ assert(typeof GetDomainLayoutRequest$ === "object");
 assert(typeof GetDomainLayoutResponse$ === "object");
 assert(typeof GetDomainObjectTypeRequest$ === "object");
 assert(typeof GetDomainObjectTypeResponse$ === "object");
+assert(typeof GetDomainReplicaDefinitionRequest$ === "object");
+assert(typeof GetDomainReplicaDefinitionResponse$ === "object");
 assert(typeof GetDomainRequest$ === "object");
 assert(typeof GetDomainResponse$ === "object");
 assert(typeof GetEventStreamRequest$ === "object");
@@ -1220,6 +1253,8 @@ assert(typeof ListDomainLayoutsRequest$ === "object");
 assert(typeof ListDomainLayoutsResponse$ === "object");
 assert(typeof ListDomainObjectTypesRequest$ === "object");
 assert(typeof ListDomainObjectTypesResponse$ === "object");
+assert(typeof ListDomainReplicaDefinitionsRequest$ === "object");
+assert(typeof ListDomainReplicaDefinitionsResponse$ === "object");
 assert(typeof ListDomainsRequest$ === "object");
 assert(typeof ListDomainsResponse$ === "object");
 assert(typeof ListEventStreamsRequest$ === "object");
@@ -1368,6 +1403,8 @@ assert(typeof UpdateCalculatedAttributeDefinitionRequest$ === "object");
 assert(typeof UpdateCalculatedAttributeDefinitionResponse$ === "object");
 assert(typeof UpdateDomainLayoutRequest$ === "object");
 assert(typeof UpdateDomainLayoutResponse$ === "object");
+assert(typeof UpdateDomainReplicaDefinitionRequest$ === "object");
+assert(typeof UpdateDomainReplicaDefinitionResponse$ === "object");
 assert(typeof UpdateDomainRequest$ === "object");
 assert(typeof UpdateDomainResponse$ === "object");
 assert(typeof UpdateEventTriggerRequest$ === "object");
@@ -1464,6 +1501,8 @@ assert(AccessDeniedException.prototype instanceof CustomerProfilesServiceExcepti
 assert(typeof AccessDeniedException$ === "object");
 assert(BadRequestException.prototype instanceof CustomerProfilesServiceException);
 assert(typeof BadRequestException$ === "object");
+assert(ConflictException.prototype instanceof CustomerProfilesServiceException);
+assert(typeof ConflictException$ === "object");
 assert(InternalServerException.prototype instanceof CustomerProfilesServiceException);
 assert(typeof InternalServerException$ === "object");
 assert(ResourceNotFoundException.prototype instanceof CustomerProfilesServiceException);
@@ -1475,6 +1514,7 @@ assert(CustomerProfilesServiceException.prototype instanceof Error);
 assert(typeof paginateGetSimilarProfiles === "function");
 assert(typeof paginateListDomainLayouts === "function");
 assert(typeof paginateListDomainObjectTypes === "function");
+assert(typeof paginateListDomainReplicaDefinitions === "function");
 assert(typeof paginateListEventStreams === "function");
 assert(typeof paginateListEventTriggers === "function");
 assert(typeof paginateListIntentTypes === "function");

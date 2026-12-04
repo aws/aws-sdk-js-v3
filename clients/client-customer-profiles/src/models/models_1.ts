@@ -2,6 +2,7 @@
 import type {
   ActionType,
   Gender,
+  IdentityResolutionJobStatus,
   IntentDomain,
   IntentType,
   LayoutType,
@@ -32,12 +33,17 @@ import type {
   DataStoreRequest,
   DataStoreResponse,
   DomainObjectTypeField,
+  DomainReplicaDefinition,
   EngagementPreferences,
   EventTriggerCondition,
   EventTriggerLimits,
+  EventTriggerSummaryItem,
+  ExportingLocation,
   FlowDefinition,
   IntentConfig,
   IntentFilterDefinition,
+  JobStats,
+  ListIntegrationItem,
   MatchingRequest,
   MatchingResponse,
   ObjectTypeField,
@@ -55,6 +61,223 @@ import type {
   RuleBasedMatchingResponse,
   ScheduleConfiguration,
 } from "./models_0";
+
+/**
+ * @public
+ */
+export interface ListEventTriggersResponse {
+  /**
+   * <p>The list of Event Triggers.</p>
+   * @public
+   */
+  Items?: EventTriggerSummaryItem[] | undefined;
+
+  /**
+   * <p>The pagination token from the previous call to ListEventTriggers.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListIdentityResolutionJobsRequest {
+  /**
+   * <p>The unique name of the domain.</p>
+   * @public
+   */
+  DomainName: string | undefined;
+
+  /**
+   * <p>The token for the next set of results. Use the value returned in the previous
+   * response in the next request to retrieve the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of results to return per page.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+}
+
+/**
+ * <p>Information about the Identity Resolution Job.</p>
+ * @public
+ */
+export interface IdentityResolutionJob {
+  /**
+   * <p>The unique name of the domain.</p>
+   * @public
+   */
+  DomainName?: string | undefined;
+
+  /**
+   * <p>The unique identifier of the Identity Resolution Job.</p>
+   * @public
+   */
+  JobId?: string | undefined;
+
+  /**
+   * <p>The status of the Identity Resolution Job.</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>PENDING</code>: The Identity Resolution Job is scheduled but has not started yet. If you turn
+   *                off the Identity Resolution feature in your domain, jobs in the <code>PENDING</code> state are
+   *                deleted.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>PREPROCESSING</code>: The Identity Resolution Job is loading your data.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FIND_MATCHING</code>: The Identity Resolution Job is using the machine learning model to
+   *                identify profiles that belong to the same matching group.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>MERGING</code>: The Identity Resolution Job is merging duplicate profiles.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>COMPLETED</code>: The Identity Resolution Job completed successfully.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>PARTIAL_SUCCESS</code>: There's a system error and not all of the data is
+   *                merged. The Identity Resolution Job writes a message indicating the source of the problem.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FAILED</code>: The Identity Resolution Job did not merge any data. It writes a message
+   *                indicating the source of the problem.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Status?: IdentityResolutionJobStatus | undefined;
+
+  /**
+   * <p>The timestamp of when the job was started or will be started.</p>
+   * @public
+   */
+  JobStartTime?: Date | undefined;
+
+  /**
+   * <p>The timestamp of when the job was completed.</p>
+   * @public
+   */
+  JobEndTime?: Date | undefined;
+
+  /**
+   * <p>Statistics about an Identity Resolution Job.</p>
+   * @public
+   */
+  JobStats?: JobStats | undefined;
+
+  /**
+   * <p>The S3 location where the Identity Resolution Job writes result files.</p>
+   * @public
+   */
+  ExportingLocation?: ExportingLocation | undefined;
+
+  /**
+   * <p>The error messages that are generated when the Identity Resolution Job runs.</p>
+   * @public
+   */
+  Message?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListIdentityResolutionJobsResponse {
+  /**
+   * <p>A list of Identity Resolution Jobs.</p>
+   * @public
+   */
+  IdentityResolutionJobsList?: IdentityResolutionJob[] | undefined;
+
+  /**
+   * <p>If there are additional results, this is the token for the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListIntegrationsRequest {
+  /**
+   * <p>The unique name of the domain.</p>
+   * @public
+   */
+  DomainName: string | undefined;
+
+  /**
+   * <p>The pagination token from the previous ListIntegrations API call.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of objects returned per page.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>Boolean to indicate if hidden integration should be returned. Defaults to <code>False</code>.</p>
+   * @public
+   */
+  IncludeHidden?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListIntegrationsResponse {
+  /**
+   * <p>The list of ListIntegrations instances.</p>
+   * @public
+   */
+  Items?: ListIntegrationItem[] | undefined;
+
+  /**
+   * <p>The pagination token from the previous ListIntegrations API call.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListIntentTypesRequest {
+  /**
+   * <p>The intent domain to return intent types for. If you don't specify a value, intent types for all intent domains are returned.</p>
+   * @public
+   */
+  IntentDomain?: IntentDomain | undefined;
+
+  /**
+   * <p>The maximum number of results to return per page. The value must be between 10 and 100. The default value is 10.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token for the next set of results. Use the value returned in the previous
+   * response in the next request to retrieve the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
 
 /**
  * <p>Information about an intent type.</p>
@@ -2956,6 +3179,42 @@ export interface UpdateDomainLayoutResponse {
    * @public
    */
   Tags?: Record<string, string> | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateDomainReplicaDefinitionRequest {
+  /**
+   * <p>The unique name of the domain.</p>
+   * @public
+   */
+  DomainName: string | undefined;
+
+  /**
+   * <p>The replica Region of the definition to update.</p>
+   * @public
+   */
+  Region: string | undefined;
+
+  /**
+   * <p>The URL of the SQS dead letter queue in the replica Region, which is used for reporting
+   *          errors associated with ingesting data from third party applications. To remove the dead
+   *          letter queue, specify an empty string.</p>
+   * @public
+   */
+  DeadLetterQueueUrl: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateDomainReplicaDefinitionResponse {
+  /**
+   * <p>The updated replica definition.</p>
+   * @public
+   */
+  DomainReplicaDefinition: DomainReplicaDefinition | undefined;
 }
 
 /**
