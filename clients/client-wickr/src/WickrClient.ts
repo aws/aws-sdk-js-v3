@@ -114,6 +114,10 @@ import type {
 import type { GetOidcInfoCommandInput, GetOidcInfoCommandOutput } from "./commands/GetOidcInfoCommand";
 import type { GetOpentdfConfigCommandInput, GetOpentdfConfigCommandOutput } from "./commands/GetOpentdfConfigCommand";
 import type { GetSecurityGroupCommandInput, GetSecurityGroupCommandOutput } from "./commands/GetSecurityGroupCommand";
+import type {
+  GetServerlessDataRetentionResourcesCommandInput,
+  GetServerlessDataRetentionResourcesCommandOutput,
+} from "./commands/GetServerlessDataRetentionResourcesCommand";
 import type { GetUserCommandInput, GetUserCommandOutput } from "./commands/GetUserCommand";
 import type { GetUsersCountCommandInput, GetUsersCountCommandOutput } from "./commands/GetUsersCountCommand";
 import type {
@@ -135,7 +139,15 @@ import type {
   ListSecurityGroupUsersCommandInput,
   ListSecurityGroupUsersCommandOutput,
 } from "./commands/ListSecurityGroupUsersCommand";
+import type {
+  ListTagsForResourceCommandInput,
+  ListTagsForResourceCommandOutput,
+} from "./commands/ListTagsForResourceCommand";
 import type { ListUsersCommandInput, ListUsersCommandOutput } from "./commands/ListUsersCommand";
+import type {
+  PutServerlessDataRetentionResourcesCommandInput,
+  PutServerlessDataRetentionResourcesCommandOutput,
+} from "./commands/PutServerlessDataRetentionResourcesCommand";
 import type {
   RegisterOidcConfigCommandInput,
   RegisterOidcConfigCommandOutput,
@@ -148,6 +160,20 @@ import type {
   RegisterOpentdfConfigCommandInput,
   RegisterOpentdfConfigCommandOutput,
 } from "./commands/RegisterOpentdfConfigCommand";
+import type {
+  RegisterServerlessDataRetentionPortfolioCommandInput,
+  RegisterServerlessDataRetentionPortfolioCommandOutput,
+} from "./commands/RegisterServerlessDataRetentionPortfolioCommand";
+import type {
+  StartServerlessDataRetentionBotDeviceCommandInput,
+  StartServerlessDataRetentionBotDeviceCommandOutput,
+} from "./commands/StartServerlessDataRetentionBotDeviceCommand";
+import type {
+  StopDataRetentionBotDeviceCommandInput,
+  StopDataRetentionBotDeviceCommandOutput,
+} from "./commands/StopDataRetentionBotDeviceCommand";
+import type { TagResourceCommandInput, TagResourceCommandOutput } from "./commands/TagResourceCommand";
+import type { UntagResourceCommandInput, UntagResourceCommandOutput } from "./commands/UntagResourceCommand";
 import type { UpdateBotCommandInput, UpdateBotCommandOutput } from "./commands/UpdateBotCommand";
 import type {
   UpdateDataRetentionCommandInput,
@@ -203,6 +229,7 @@ export type ServiceInputTypes =
   | GetOidcInfoCommandInput
   | GetOpentdfConfigCommandInput
   | GetSecurityGroupCommandInput
+  | GetServerlessDataRetentionResourcesCommandInput
   | GetUserCommandInput
   | GetUsersCountCommandInput
   | ListBlockedGuestUsersCommandInput
@@ -212,10 +239,17 @@ export type ServiceInputTypes =
   | ListNetworksCommandInput
   | ListSecurityGroupUsersCommandInput
   | ListSecurityGroupsCommandInput
+  | ListTagsForResourceCommandInput
   | ListUsersCommandInput
+  | PutServerlessDataRetentionResourcesCommandInput
   | RegisterOidcConfigCommandInput
   | RegisterOidcConfigTestCommandInput
   | RegisterOpentdfConfigCommandInput
+  | RegisterServerlessDataRetentionPortfolioCommandInput
+  | StartServerlessDataRetentionBotDeviceCommandInput
+  | StopDataRetentionBotDeviceCommandInput
+  | TagResourceCommandInput
+  | UntagResourceCommandInput
   | UpdateBotCommandInput
   | UpdateDataRetentionCommandInput
   | UpdateGuestUserCommandInput
@@ -252,6 +286,7 @@ export type ServiceOutputTypes =
   | GetOidcInfoCommandOutput
   | GetOpentdfConfigCommandOutput
   | GetSecurityGroupCommandOutput
+  | GetServerlessDataRetentionResourcesCommandOutput
   | GetUserCommandOutput
   | GetUsersCountCommandOutput
   | ListBlockedGuestUsersCommandOutput
@@ -261,10 +296,17 @@ export type ServiceOutputTypes =
   | ListNetworksCommandOutput
   | ListSecurityGroupUsersCommandOutput
   | ListSecurityGroupsCommandOutput
+  | ListTagsForResourceCommandOutput
   | ListUsersCommandOutput
+  | PutServerlessDataRetentionResourcesCommandOutput
   | RegisterOidcConfigCommandOutput
   | RegisterOidcConfigTestCommandOutput
   | RegisterOpentdfConfigCommandOutput
+  | RegisterServerlessDataRetentionPortfolioCommandOutput
+  | StartServerlessDataRetentionBotDeviceCommandOutput
+  | StopDataRetentionBotDeviceCommandOutput
+  | TagResourceCommandOutput
+  | UntagResourceCommandOutput
   | UpdateBotCommandOutput
   | UpdateDataRetentionCommandOutput
   | UpdateGuestUserCommandOutput

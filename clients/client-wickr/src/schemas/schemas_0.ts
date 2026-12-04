@@ -53,6 +53,7 @@ const _CS = "CallingSettings";
 const _CSG = "CreateSecurityGroup";
 const _CSGR = "CreateSecurityGroupRequest";
 const _CSGRr = "CreateSecurityGroupResponse";
+const _CT = "ClientToken";
 const _D = "Devices";
 const _DB = "DeleteBot";
 const _DBR = "DeleteBotRequest";
@@ -93,6 +94,9 @@ const _GOCRe = "GetOpentdfConfigResponse";
 const _GOI = "GetOidcInfo";
 const _GOIR = "GetOidcInfoRequest";
 const _GOIRe = "GetOidcInfoResponse";
+const _GSDRR = "GetServerlessDataRetentionResources";
+const _GSDRRR = "GetServerlessDataRetentionResourcesRequest";
+const _GSDRRRe = "GetServerlessDataRetentionResourcesResponse";
 const _GSG = "GetSecurityGroup";
 const _GSGR = "GetSecurityGroupRequest";
 const _GSGRe = "GetSecurityGroupResponse";
@@ -128,6 +132,9 @@ const _LSGRi = "ListSecurityGroupsResponse";
 const _LSGU = "ListSecurityGroupUsers";
 const _LSGUR = "ListSecurityGroupUsersRequest";
 const _LSGURi = "ListSecurityGroupUsersResponse";
+const _LTFR = "ListTagsForResource";
+const _LTFRR = "ListTagsForResourceRequest";
+const _LTFRRi = "ListTagsForResourceResponse";
 const _LU = "ListUsers";
 const _LUR = "ListUsersRequest";
 const _LURi = "ListUsersResponse";
@@ -137,6 +144,9 @@ const _NS = "NetworkSettings";
 const _OCI = "OidcConfigInfo";
 const _OTI = "OidcTokenInfo";
 const _PR = "PasswordRequirements";
+const _PSDRR = "PutServerlessDataRetentionResources";
+const _PSDRRR = "PutServerlessDataRetentionResourcesRequest";
+const _PSDRRRu = "PutServerlessDataRetentionResourcesResponse";
 const _PWEN = "PermittedWickrEnterpriseNetwork";
 const _PWENL = "PermittedWickrEnterpriseNetworksList";
 const _RLE = "RateLimitError";
@@ -151,14 +161,25 @@ const _ROCTR = "RegisterOidcConfigTestRequest";
 const _ROCTRe = "RegisterOidcConfigTestResponse";
 const _ROCe = "RegisterOpentdfConfig";
 const _RRC = "ReadReceiptConfig";
+const _RSDRP = "RegisterServerlessDataRetentionPortfolio";
+const _RSDRPR = "RegisterServerlessDataRetentionPortfolioRequest";
+const _RSDRPRe = "RegisterServerlessDataRetentionPortfolioResponse";
 const _S = "Setting";
+const _SDRBD = "StopDataRetentionBotDevice";
+const _SDRBDR = "StopDataRetentionBotDeviceRequest";
+const _SDRBDRt = "StopDataRetentionBotDeviceResponse";
 const _SG = "SecurityGroup";
 const _SGL = "SecurityGroupList";
 const _SGS = "SecurityGroupSettings";
 const _SGSR = "SecurityGroupSettingsRequest";
 const _SL = "SettingsList";
 const _SS = "SensitiveString";
+const _SSDRBD = "StartServerlessDataRetentionBotDevice";
+const _SSDRBDR = "StartServerlessDataRetentionBotDeviceRequest";
+const _SSDRBDRt = "StartServerlessDataRetentionBotDeviceResponse";
 const _SSh = "ShredderSettings";
+const _TR = "TagResource";
+const _TRR = "TagResourceRequest";
 const _U = "User";
 const _UB = "UpdateBot";
 const _UBR = "UpdateBotRequest";
@@ -176,6 +197,8 @@ const _UNRp = "UpdateNetworkResponse";
 const _UNS = "UpdateNetworkSettings";
 const _UNSR = "UpdateNetworkSettingsRequest";
 const _UNSRp = "UpdateNetworkSettingsResponse";
+const _UR = "UntagResource";
+const _URR = "UntagResourceRequest";
 const _USG = "UpdateSecurityGroup";
 const _USGR = "UpdateSecurityGroupRequest";
 const _USGRp = "UpdateSecurityGroupResponse";
@@ -203,6 +226,7 @@ const _aR = "alwaysReauthenticate";
 const _aT = "accessToken";
 const _aTc = "actionType";
 const _ac = "active";
+const _ar = "arn";
 const _b = "blocklist";
 const _bE = "botExists";
 const _bI = "botId";
@@ -240,6 +264,7 @@ const _cr = "created";
 const _d = "domain";
 const _dN = "displayName";
 const _dR = "dataRetention";
+const _dRT = "dataRetentionType";
 const _dRr = "dryRun";
 const _de = "devices";
 const _e = "error";
@@ -299,6 +324,7 @@ const _iTd = "idToken";
 const _iU = "isUser";
 const _id = "id";
 const _in = "intensity";
+const _kKA = "kmsKeyArn";
 const _l = "lowercase";
 const _lA = "lastActivity";
 const _lAM = "locationAllowMaps";
@@ -332,8 +358,10 @@ const _oE = "otpEnabled";
 const _oN = "optionName";
 const _p = "pubkey";
 const _pE = "presenceEnabled";
+const _pI = "portfolioId";
 const _pN = "permittedNetworks";
 const _pR = "passwordRequirements";
+const _pRKKA = "passwordRecoveryKmsKeyArn";
 const _pWAN = "permittedWickrAwsNetworks";
 const _pWEN = "permittedWickrEnterpriseNetworks";
 const _pe = "pending";
@@ -351,6 +379,7 @@ const _reg = "region";
 const _rej = "rejected";
 const _rem = "remaining";
 const _s = "smithy.ts.sdk.synthetic.com.amazonaws.wickr";
+const _sBN = "s3BucketName";
 const _sD = "sortDirection";
 const _sF = "sortFields";
 const _sG = "securityGroup";
@@ -379,7 +408,9 @@ const _t = "type";
 const _tE = "tokenEndpoint";
 const _tEAMS = "tokenEndpointAuthMethodsSupported";
 const _tI = "tokenInfo";
+const _tK = "tagKeys";
 const _tT = "tokenType";
+const _ta = "tags";
 const _to = "total";
 const _u = "users";
 const _uD = "userDetails";
@@ -400,6 +431,7 @@ import { TypeRegistry } from "@smithy/core/schema";
 import type {
   StaticErrorSchema,
   StaticListSchema,
+  StaticMapSchema,
   StaticOperationSchema,
   StaticSimpleSchema,
   StaticStructureSchema,
@@ -472,6 +504,7 @@ export const errorTypeRegistries = [
   _s_registry,
   n0_registry,
 ]
+var ClientToken: StaticSimpleSchema = [0, n0, _CT, 8, 0];
 var SensitiveString: StaticSimpleSchema = [0, n0, _SS, 8, 0];
 export var BasicDeviceObject$: StaticStructureSchema = [3, n0, _BDO,
   0,
@@ -481,7 +514,7 @@ export var BasicDeviceObject$: StaticStructureSchema = [3, n0, _BDO,
 export var BatchCreateUserRequest$: StaticStructureSchema = [3, n0, _BCUR,
   0,
   [_nI, _u, _cT],
-  [[0, 1], [() => BatchCreateUserRequestItems, 0], [0, { [_hH]: _XCT, [_iT]: 1 }]], 2
+  [[0, 1], [() => BatchCreateUserRequestItems, 0], [() => ClientToken, { [_hH]: _XCT, [_iT]: 1 }]], 2
 ];
 export var BatchCreateUserRequestItem$: StaticStructureSchema = [3, n0, _BCURI,
   0,
@@ -496,7 +529,7 @@ export var BatchCreateUserResponse$: StaticStructureSchema = [3, n0, _BCURa,
 export var BatchDeleteUserRequest$: StaticStructureSchema = [3, n0, _BDUR,
   0,
   [_nI, _uI, _cT],
-  [[0, 1], 64 | 0, [0, { [_hH]: _XCT, [_iT]: 1 }]], 2
+  [[0, 1], 64 | 0, [() => ClientToken, { [_hH]: _XCT, [_iT]: 1 }]], 2
 ];
 export var BatchDeleteUserResponse$: StaticStructureSchema = [3, n0, _BDURa,
   0,
@@ -516,7 +549,7 @@ export var BatchDeviceSuccessResponseItem$: StaticStructureSchema = [3, n0, _BDS
 export var BatchLookupUserUnameRequest$: StaticStructureSchema = [3, n0, _BLUUR,
   0,
   [_nI, _un, _cT],
-  [[0, 1], 64 | 0, [0, { [_hH]: _XCT, [_iT]: 1 }]], 2
+  [[0, 1], 64 | 0, [() => ClientToken, { [_hH]: _XCT, [_iT]: 1 }]], 2
 ];
 export var BatchLookupUserUnameResponse$: StaticStructureSchema = [3, n0, _BLUURa,
   0,
@@ -526,7 +559,7 @@ export var BatchLookupUserUnameResponse$: StaticStructureSchema = [3, n0, _BLUUR
 export var BatchReinviteUserRequest$: StaticStructureSchema = [3, n0, _BRUR,
   0,
   [_nI, _uI, _cT],
-  [[0, 1], 64 | 0, [0, { [_hH]: _XCT, [_iT]: 1 }]], 2
+  [[0, 1], 64 | 0, [() => ClientToken, { [_hH]: _XCT, [_iT]: 1 }]], 2
 ];
 export var BatchReinviteUserResponse$: StaticStructureSchema = [3, n0, _BRURa,
   0,
@@ -536,7 +569,7 @@ export var BatchReinviteUserResponse$: StaticStructureSchema = [3, n0, _BRURa,
 export var BatchResetDevicesForUserRequest$: StaticStructureSchema = [3, n0, _BRDFUR,
   0,
   [_nI, _uIs, _aIp, _cT],
-  [[0, 1], [0, 1], 64 | 0, [0, { [_hH]: _XCT, [_iT]: 1 }]], 3
+  [[0, 1], [0, 1], 64 | 0, [() => ClientToken, { [_hH]: _XCT, [_iT]: 1 }]], 3
 ];
 export var BatchResetDevicesForUserResponse$: StaticStructureSchema = [3, n0, _BRDFURa,
   0,
@@ -546,7 +579,7 @@ export var BatchResetDevicesForUserResponse$: StaticStructureSchema = [3, n0, _B
 export var BatchToggleUserSuspendStatusRequest$: StaticStructureSchema = [3, n0, _BTUSSR,
   0,
   [_nI, _su, _uI, _cT],
-  [[0, 1], [2, { [_hQ]: _su }], 64 | 0, [0, { [_hH]: _XCT, [_iT]: 1 }]], 3
+  [[0, 1], [2, { [_hQ]: _su }], 64 | 0, [() => ClientToken, { [_hH]: _XCT, [_iT]: 1 }]], 3
 ];
 export var BatchToggleUserSuspendStatusResponse$: StaticStructureSchema = [3, n0, _BTUSSRa,
   0,
@@ -625,8 +658,8 @@ export var CreateDataRetentionBotResponse$: StaticStructureSchema = [3, n0, _CDR
 ];
 export var CreateNetworkRequest$: StaticStructureSchema = [3, n0, _CNR,
   0,
-  [_nN, _aL, _ePFT, _eKA],
-  [0, 0, 2, 0], 2
+  [_nN, _aL, _ePFT, _cT, _eKA, _ta],
+  [0, 0, 2, [() => ClientToken, { [_hH]: _XCT, [_iT]: 1 }], 0, 128 | 0], 2
 ];
 export var CreateNetworkResponse$: StaticStructureSchema = [3, n0, _CNRr,
   0,
@@ -636,7 +669,7 @@ export var CreateNetworkResponse$: StaticStructureSchema = [3, n0, _CNRr,
 export var CreateSecurityGroupRequest$: StaticStructureSchema = [3, n0, _CSGR,
   0,
   [_nI, _n, _sGS, _cT],
-  [[0, 1], 0, () => SecurityGroupSettingsRequest$, [0, { [_hH]: _XCT, [_iT]: 1 }]], 3
+  [[0, 1], 0, () => SecurityGroupSettingsRequest$, [() => ClientToken, { [_hH]: _XCT, [_iT]: 1 }]], 3
 ];
 export var CreateSecurityGroupResponse$: StaticStructureSchema = [3, n0, _CSGRr,
   0,
@@ -666,7 +699,7 @@ export var DeleteDataRetentionBotResponse$: StaticStructureSchema = [3, n0, _DDR
 export var DeleteNetworkRequest$: StaticStructureSchema = [3, n0, _DNR,
   0,
   [_nI, _cT],
-  [[0, 1], [0, { [_hH]: _XCT, [_iT]: 1 }]], 1
+  [[0, 1], [() => ClientToken, { [_hH]: _XCT, [_iT]: 1 }]], 1
 ];
 export var DeleteNetworkResponse$: StaticStructureSchema = [3, n0, _DNRe,
   0,
@@ -735,8 +768,8 @@ export var GetNetworkRequest$: StaticStructureSchema = [3, n0, _GNR,
 ];
 export var GetNetworkResponse$: StaticStructureSchema = [3, n0, _GNRe,
   0,
-  [_nI, _nN, _aL, _aAI, _nA, _sta, _fTE, _mS, _eKA],
-  [0, 0, 0, 0, 0, 1, 0, 1, 0], 5
+  [_nI, _nN, _aL, _aAI, _nA, _sta, _fTE, _mS, _eKA, _ta],
+  [0, 0, 0, 0, 0, 1, 0, 1, 0, 128 | 0], 5
 ];
 export var GetNetworkSettingsRequest$: StaticStructureSchema = [3, n0, _GNSR,
   0,
@@ -777,6 +810,16 @@ export var GetSecurityGroupResponse$: StaticStructureSchema = [3, n0, _GSGRe,
   0,
   [_sG],
   [() => SecurityGroup$], 1
+];
+export var GetServerlessDataRetentionResourcesRequest$: StaticStructureSchema = [3, n0, _GSDRRR,
+  0,
+  [_nI],
+  [[0, 1]], 1
+];
+export var GetServerlessDataRetentionResourcesResponse$: StaticStructureSchema = [3, n0, _GSDRRRe,
+  0,
+  [_sBN, _kKA, _pRKKA],
+  [0, 0, 0]
 ];
 export var GetUserRequest$: StaticStructureSchema = [3, n0, _GUR,
   0,
@@ -878,6 +921,16 @@ export var ListSecurityGroupUsersResponse$: StaticStructureSchema = [3, n0, _LSG
   [_u, _nT],
   [[() => Users, 0], 0], 1
 ];
+export var ListTagsForResourceRequest$: StaticStructureSchema = [3, n0, _LTFRR,
+  0,
+  [_ar],
+  [[0, 1]], 1
+];
+export var ListTagsForResourceResponse$: StaticStructureSchema = [3, n0, _LTFRRi,
+  0,
+  [_ta],
+  [128 | 0]
+];
 export var ListUsersRequest$: StaticStructureSchema = [3, n0, _LUR,
   0,
   [_nI, _nT, _mR, _sF, _sD, _fN, _lN, _us, _st, _gI],
@@ -890,8 +943,8 @@ export var ListUsersResponse$: StaticStructureSchema = [3, n0, _LURi,
 ];
 export var Network$: StaticStructureSchema = [3, n0, _N,
   0,
-  [_nI, _nN, _aL, _aAI, _nA, _sta, _fTE, _mS, _eKA],
-  [0, 0, 0, 0, 0, 1, 0, 1, 0], 5
+  [_nI, _nN, _aL, _aAI, _nA, _sta, _fTE, _mS, _eKA, _ta],
+  [0, 0, 0, 0, 0, 1, 0, 1, 0, 128 | 0], 5
 ];
 export var NetworkSettings$: StaticStructureSchema = [3, n0, _NS,
   0,
@@ -917,6 +970,16 @@ export var PermittedWickrEnterpriseNetwork$: StaticStructureSchema = [3, n0, _PW
   0,
   [_d, _nI],
   [0, 0], 2
+];
+export var PutServerlessDataRetentionResourcesRequest$: StaticStructureSchema = [3, n0, _PSDRRR,
+  0,
+  [_nI, _sBN, _kKA, _pRKKA],
+  [[0, 1], 0, 0, 0], 3
+];
+export var PutServerlessDataRetentionResourcesResponse$: StaticStructureSchema = [3, n0, _PSDRRRu,
+  0,
+  [_m],
+  [0]
 ];
 export var ReadReceiptConfig$: StaticStructureSchema = [3, n0, _RRC,
   0,
@@ -953,6 +1016,16 @@ export var RegisterOpentdfConfigResponse$: StaticStructureSchema = [3, n0, _ROCR
   [_cI, _d, _cS, _pr],
   [0, 0, [() => SensitiveString, 0], 0], 4
 ];
+export var RegisterServerlessDataRetentionPortfolioRequest$: StaticStructureSchema = [3, n0, _RSDRPR,
+  0,
+  [_nI],
+  [[0, 1]], 1
+];
+export var RegisterServerlessDataRetentionPortfolioResponse$: StaticStructureSchema = [3, n0, _RSDRPRe,
+  0,
+  [_pI],
+  [0], 1
+];
 export var SecurityGroup$: StaticStructureSchema = [3, n0, _SG,
   0,
   [_aM, _bM, _id, _iD, _n, _mo, _sGS, _aDG],
@@ -977,6 +1050,36 @@ export var ShredderSettings$: StaticStructureSchema = [3, n0, _SSh,
   0,
   [_cPM, _in],
   [2, 1]
+];
+export var StartServerlessDataRetentionBotDeviceRequest$: StaticStructureSchema = [3, n0, _SSDRBDR,
+  0,
+  [_nI],
+  [[0, 1]], 1
+];
+export var StartServerlessDataRetentionBotDeviceResponse$: StaticStructureSchema = [3, n0, _SSDRBDRt,
+  0,
+  [_m],
+  [0]
+];
+export var StopDataRetentionBotDeviceRequest$: StaticStructureSchema = [3, n0, _SDRBDR,
+  0,
+  [_nI, _dRT],
+  [[0, 1], 0], 2
+];
+export var StopDataRetentionBotDeviceResponse$: StaticStructureSchema = [3, n0, _SDRBDRt,
+  0,
+  [_m],
+  [0]
+];
+export var TagResourceRequest$: StaticStructureSchema = [3, n0, _TRR,
+  0,
+  [_ar, _ta],
+  [[0, 1], 128 | 0], 2
+];
+export var UntagResourceRequest$: StaticStructureSchema = [3, n0, _URR,
+  0,
+  [_ar, _tK],
+  [[0, 1], [64 | 0, { [_hQ]: _tK }]], 2
 ];
 export var UpdateBotRequest$: StaticStructureSchema = [3, n0, _UBR,
   0,
@@ -1011,7 +1114,7 @@ export var UpdateGuestUserResponse$: StaticStructureSchema = [3, n0, _UGURp,
 export var UpdateNetworkRequest$: StaticStructureSchema = [3, n0, _UNR,
   0,
   [_nI, _nN, _cT, _eKA],
-  [[0, 1], 0, [0, { [_hH]: _XCT, [_iT]: 1 }], 0], 2
+  [[0, 1], 0, [() => ClientToken, { [_hH]: _XCT, [_iT]: 1 }], 0], 2
 ];
 export var UpdateNetworkResponse$: StaticStructureSchema = [3, n0, _UNRp,
   0,
@@ -1063,6 +1166,7 @@ export var WickrAwsNetworks$: StaticStructureSchema = [3, n0, _WAN,
   [_reg, _nI],
   [0, 0], 2
 ];
+var __Unit = "unit" as const;
 var AppIds = 64 | 0;
 var BatchCreateUserRequestItems: StaticListSchema = [1, n0, _BCURIa,
   0, [() => BatchCreateUserRequestItem$,
@@ -1120,6 +1224,7 @@ var SettingsList: StaticListSchema = [1, n0, _SL,
   0, () => Setting$
 ];
 var StringList = 64 | 0;
+var TagKeyList = 64 | 0;
 var Unames = 64 | 0;
 var UserIds = 64 | 0;
 var Users: StaticListSchema = [1, n0, _Us,
@@ -1129,6 +1234,7 @@ var Users: StaticListSchema = [1, n0, _Us,
 var WickrAwsNetworksList: StaticListSchema = [1, n0, _WANL,
   0, () => WickrAwsNetworks$
 ];
+var NetworkTags = 128 | 0;
 export var BatchCreateUser$: StaticOperationSchema = [9, n0, _BCU,
   { [_ht]: ["POST", "/networks/{networkId}/users", 200] }, () => BatchCreateUserRequest$, () => BatchCreateUserResponse$
 ];
@@ -1201,6 +1307,9 @@ export var GetOpentdfConfig$: StaticOperationSchema = [9, n0, _GOC,
 export var GetSecurityGroup$: StaticOperationSchema = [9, n0, _GSG,
   { [_ht]: ["GET", "/networks/{networkId}/security-groups/{groupId}", 200] }, () => GetSecurityGroupRequest$, () => GetSecurityGroupResponse$
 ];
+export var GetServerlessDataRetentionResources$: StaticOperationSchema = [9, n0, _GSDRR,
+  { [_ht]: ["GET", "/networks/{networkId}/data-retention-bots/serverless/resources", 200] }, () => GetServerlessDataRetentionResourcesRequest$, () => GetServerlessDataRetentionResourcesResponse$
+];
 export var GetUser$: StaticOperationSchema = [9, n0, _GUe,
   { [_ht]: ["GET", "/networks/{networkId}/users/{userId}", 200] }, () => GetUserRequest$, () => GetUserResponse$
 ];
@@ -1228,8 +1337,14 @@ export var ListSecurityGroups$: StaticOperationSchema = [9, n0, _LSG,
 export var ListSecurityGroupUsers$: StaticOperationSchema = [9, n0, _LSGU,
   { [_ht]: ["GET", "/networks/{networkId}/security-groups/{groupId}/users", 200] }, () => ListSecurityGroupUsersRequest$, () => ListSecurityGroupUsersResponse$
 ];
+export var ListTagsForResource$: StaticOperationSchema = [9, n0, _LTFR,
+  { [_ht]: ["GET", "/tags/{arn}", 200] }, () => ListTagsForResourceRequest$, () => ListTagsForResourceResponse$
+];
 export var ListUsers$: StaticOperationSchema = [9, n0, _LU,
   { [_ht]: ["GET", "/networks/{networkId}/users", 200] }, () => ListUsersRequest$, () => ListUsersResponse$
+];
+export var PutServerlessDataRetentionResources$: StaticOperationSchema = [9, n0, _PSDRR,
+  { [_ht]: ["PUT", "/networks/{networkId}/data-retention-bots/serverless/resources", 200] }, () => PutServerlessDataRetentionResourcesRequest$, () => PutServerlessDataRetentionResourcesResponse$
 ];
 export var RegisterOidcConfig$: StaticOperationSchema = [9, n0, _ROC,
   { [_ht]: ["POST", "/networks/{networkId}/oidc/save", 200] }, () => RegisterOidcConfigRequest$, () => RegisterOidcConfigResponse$
@@ -1239,6 +1354,21 @@ export var RegisterOidcConfigTest$: StaticOperationSchema = [9, n0, _ROCT,
 ];
 export var RegisterOpentdfConfig$: StaticOperationSchema = [9, n0, _ROCe,
   { [_ht]: ["POST", "/networks/{networkId}/tdf", 200] }, () => RegisterOpentdfConfigRequest$, () => RegisterOpentdfConfigResponse$
+];
+export var RegisterServerlessDataRetentionPortfolio$: StaticOperationSchema = [9, n0, _RSDRP,
+  { [_ht]: ["POST", "/networks/{networkId}/data-retention-bots/serverless/portfolio", 200] }, () => RegisterServerlessDataRetentionPortfolioRequest$, () => RegisterServerlessDataRetentionPortfolioResponse$
+];
+export var StartServerlessDataRetentionBotDevice$: StaticOperationSchema = [9, n0, _SSDRBD,
+  { [_ht]: ["POST", "/networks/{networkId}/data-retention-bots/device/start", 200] }, () => StartServerlessDataRetentionBotDeviceRequest$, () => StartServerlessDataRetentionBotDeviceResponse$
+];
+export var StopDataRetentionBotDevice$: StaticOperationSchema = [9, n0, _SDRBD,
+  { [_ht]: ["POST", "/networks/{networkId}/data-retention-bots/device/stop", 200] }, () => StopDataRetentionBotDeviceRequest$, () => StopDataRetentionBotDeviceResponse$
+];
+export var TagResource$: StaticOperationSchema = [9, n0, _TR,
+  { [_ht]: ["POST", "/tags/{arn}", 200] }, () => TagResourceRequest$, () => __Unit
+];
+export var UntagResource$: StaticOperationSchema = [9, n0, _UR,
+  { [_ht]: ["DELETE", "/tags/{arn}", 200] }, () => UntagResourceRequest$, () => __Unit
 ];
 export var UpdateBot$: StaticOperationSchema = [9, n0, _UB,
   { [_ht]: ["PATCH", "/networks/{networkId}/bots/{botId}", 200] }, () => UpdateBotRequest$, () => UpdateBotResponse$

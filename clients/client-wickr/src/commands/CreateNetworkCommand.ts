@@ -36,7 +36,11 @@ export interface CreateNetworkCommandOutput extends CreateNetworkResponse, __Met
  *   networkName: "STRING_VALUE", // required
  *   accessLevel: "STANDARD" || "PREMIUM", // required
  *   enablePremiumFreeTrial: true || false,
+ *   clientToken: "STRING_VALUE",
  *   encryptionKeyArn: "STRING_VALUE",
+ *   tags: { // NetworkTags
+ *     "<keys>": "STRING_VALUE",
+ *   },
  * };
  * const command = new CreateNetworkCommand(input);
  * const response = await client.send(command);

@@ -924,10 +924,22 @@ export interface CreateNetworkRequest {
   enablePremiumFreeTrial?: boolean | undefined;
 
   /**
+   * A unique token used to make CreateNetwork idempotent. Requests using the same token and identical parameters return the original result for eight hours; reusing the token with different parameters returns a validation error.
+   * @public
+   */
+  clientToken?: string | undefined;
+
+  /**
    * <p>The ARN of the Amazon Web Services KMS customer managed key to use for encrypting sensitive data in the network.</p>
    * @public
    */
   encryptionKeyArn?: string | undefined;
+
+  /**
+   * <p>The tag key-value pairs to apply to the network when it is created. If you don't specify tags, the network is created without any.</p>
+   * @public
+   */
+  tags?: Record<string, string> | undefined;
 }
 
 /**
@@ -1807,6 +1819,12 @@ export interface GetNetworkResponse {
    * @public
    */
   encryptionKeyArn?: string | undefined;
+
+  /**
+   * <p>The tag key-value pairs associated with the network.</p>
+   * @public
+   */
+  tags?: Record<string, string> | undefined;
 }
 
 /**
@@ -1866,49 +1884,65 @@ export interface GetOidcInfoRequest {
   networkId: string | undefined;
 
   /**
-   * <p>The OAuth client ID for retrieving access tokens (optional).</p>
+   * <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth client ID for retrieving access tokens (optional).</p>
+   *
+   * @deprecated (since 2026-10-05) Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.
    * @public
    */
   clientId?: string | undefined;
 
   /**
-   * <p>The authorization code for retrieving access tokens (optional).</p>
+   * <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The authorization code for retrieving access tokens (optional).</p>
+   *
+   * @deprecated (since 2026-10-05) Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.
    * @public
    */
   code?: string | undefined;
 
   /**
-   * <p>The OAuth grant type for retrieving access tokens (optional).</p>
+   * <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth grant type for retrieving access tokens (optional).</p>
+   *
+   * @deprecated (since 2026-10-05) Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.
    * @public
    */
   grantType?: string | undefined;
 
   /**
-   * <p>The redirect URI for the OAuth flow (optional).</p>
+   * <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The redirect URI for the OAuth flow (optional).</p>
+   *
+   * @deprecated (since 2026-10-05) Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.
    * @public
    */
   redirectUri?: string | undefined;
 
   /**
-   * <p>The URL for the OIDC provider (optional).</p>
+   * <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The URL for the OIDC provider (optional).</p>
+   *
+   * @deprecated (since 2026-10-05) Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.
    * @public
    */
   url?: string | undefined;
 
   /**
-   * <p>The OAuth client secret for retrieving access tokens (optional).</p>
+   * <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth client secret for retrieving access tokens (optional).</p>
+   *
+   * @deprecated (since 2026-10-05) Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.
    * @public
    */
   clientSecret?: string | undefined;
 
   /**
-   * <p>The PKCE code verifier for enhanced security in the OAuth flow (optional).</p>
+   * <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The PKCE code verifier for enhanced security in the OAuth flow (optional).</p>
+   *
+   * @deprecated (since 2026-10-05) Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.
    * @public
    */
   codeVerifier?: string | undefined;
 
   /**
-   * <p>The CA certificate for secure communication with the OIDC provider (optional).</p>
+   * <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The CA certificate for secure communication with the OIDC provider (optional).</p>
+   *
+   * @deprecated (since 2026-10-05) Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.
    * @public
    */
   certificate?: string | undefined;
@@ -2005,48 +2039,50 @@ export interface OidcConfigInfo {
 }
 
 /**
- * <p>Contains OAuth token information returned from the identity provider, including access tokens, ID tokens, and PKCE parameters used for secure authentication.</p>
+ * <p>Deprecated. This shape is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. Contains OAuth token information returned from the identity provider, including access tokens, ID tokens, and PKCE parameters used for secure authentication.</p>
+ *
+ * @deprecated (since 2026-10-05) Do not use GetOidcInfo for OIDC token exchange. This shape is retained only for backward compatibility.
  * @public
  */
 export interface OidcTokenInfo {
   /**
-   * <p>The PKCE (Proof Key for Code Exchange) code verifier, a cryptographically random string used to enhance security in the OAuth flow.</p>
+   * <p>Deprecated as part of <code>OidcTokenInfo</code>, which is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. The PKCE (Proof Key for Code Exchange) code verifier, a cryptographically random string used to enhance security in the OAuth flow.</p>
    * @public
    */
   codeVerifier?: string | undefined;
 
   /**
-   * <p>The PKCE code challenge, a transformed version of the code verifier sent during the authorization request for verification.</p>
+   * <p>Deprecated as part of <code>OidcTokenInfo</code>, which is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. The PKCE code challenge, a transformed version of the code verifier sent during the authorization request for verification.</p>
    * @public
    */
   codeChallenge?: string | undefined;
 
   /**
-   * <p>The OAuth access token that can be used to access protected resources on behalf of the authenticated user.</p>
+   * <p>Deprecated as part of <code>OidcTokenInfo</code>, which is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. The OAuth access token that can be used to access protected resources on behalf of the authenticated user.</p>
    * @public
    */
   accessToken?: string | undefined;
 
   /**
-   * <p>The OpenID Connect ID token containing user identity information and authentication context as a signed JWT.</p>
+   * <p>Deprecated as part of <code>OidcTokenInfo</code>, which is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. The OpenID Connect ID token containing user identity information and authentication context as a signed JWT.</p>
    * @public
    */
   idToken?: string | undefined;
 
   /**
-   * <p>The OAuth refresh token that can be used to obtain new access tokens without requiring the user to re-authenticate.</p>
+   * <p>Deprecated as part of <code>OidcTokenInfo</code>, which is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. The OAuth refresh token that can be used to obtain new access tokens without requiring the user to re-authenticate.</p>
    * @public
    */
   refreshToken?: string | undefined;
 
   /**
-   * <p>The type of access token issued, typically 'Bearer', which indicates how the token should be used in API requests.</p>
+   * <p>Deprecated as part of <code>OidcTokenInfo</code>, which is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. The type of access token issued, typically 'Bearer', which indicates how the token should be used in API requests.</p>
    * @public
    */
   tokenType?: string | undefined;
 
   /**
-   * <p>The lifetime of the access token in seconds, indicating when the token will expire and need to be refreshed.</p>
+   * <p>Deprecated as part of <code>OidcTokenInfo</code>, which is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. The lifetime of the access token in seconds, indicating when the token will expire and need to be refreshed.</p>
    * @public
    */
   expiresIn?: number | undefined;
@@ -2063,7 +2099,9 @@ export interface GetOidcInfoResponse {
   openidConnectInfo?: OidcConfigInfo | undefined;
 
   /**
-   * <p>OAuth token information including access token, refresh token, and expiration details (only present if token parameters were provided in the request).</p>
+   * <p>Deprecated. This member is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. OAuth token information including access token, refresh token, and expiration details (only present if token parameters were provided in the request).</p>
+   *
+   * @deprecated (since 2026-10-05) Do not use GetOidcInfo for OIDC token exchange. This member is retained only for backward compatibility.
    * @public
    */
   tokenInfo?: OidcTokenInfo | undefined;
@@ -2135,6 +2173,40 @@ export interface GetSecurityGroupResponse {
    * @public
    */
   securityGroup: SecurityGroup | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetServerlessDataRetentionResourcesRequest {
+  /**
+   * <p>The ID of the Wickr network for which to retrieve serverless data retention resources.</p>
+   * @public
+   */
+  networkId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetServerlessDataRetentionResourcesResponse {
+  /**
+   * <p>The name of the Amazon S3 bucket where retained data is stored.</p>
+   * @public
+   */
+  s3BucketName?: string | undefined;
+
+  /**
+   * <p>The ARN of the Amazon Web Services KMS key used to encrypt retained data.</p>
+   * @public
+   */
+  kmsKeyArn?: string | undefined;
+
+  /**
+   * <p>The ARN of the Amazon Web Services KMS key used for password recovery.</p>
+   * @public
+   */
+  passwordRecoveryKmsKeyArn?: string | undefined;
 }
 
 /**
@@ -2650,6 +2722,12 @@ export interface Network {
    * @public
    */
   encryptionKeyArn?: string | undefined;
+
+  /**
+   * <p>The tag key-value pairs associated with the network.</p>
+   * @public
+   */
+  tags?: Record<string, string> | undefined;
 }
 
 /**
@@ -2782,6 +2860,28 @@ export interface ListSecurityGroupUsersResponse {
 /**
  * @public
  */
+export interface ListTagsForResourceRequest {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the network whose tags you want to list. For example, <code>arn:aws:wickr:us-east-1:123456789012:network/12345678</code>.</p>
+   * @public
+   */
+  arn: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListTagsForResourceResponse {
+  /**
+   * <p>The tag key-value pairs associated with the network.</p>
+   * @public
+   */
+  tags?: Record<string, string> | undefined;
+}
+
+/**
+ * @public
+ */
 export interface ListUsersRequest {
   /**
    * <p>The ID of the Wickr network from which to list users.</p>
@@ -2862,6 +2962,46 @@ export interface ListUsersResponse {
 }
 
 /**
+ * @public
+ */
+export interface UpdateNetworkRequest {
+  /**
+   * <p>The ID of the Wickr network to update.</p>
+   * @public
+   */
+  networkId: string | undefined;
+
+  /**
+   * <p>The new name for the network. Must be between 1 and 20 characters.</p>
+   * @public
+   */
+  networkName: string | undefined;
+
+  /**
+   * <p>A unique identifier for this request to ensure idempotency.</p>
+   * @public
+   */
+  clientToken?: string | undefined;
+
+  /**
+   * <p>The ARN of the Amazon Web Services KMS customer managed key to use for encrypting sensitive data in the network.</p>
+   * @public
+   */
+  encryptionKeyArn?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateNetworkResponse {
+  /**
+   * <p>A message indicating that the network was updated successfully.</p>
+   * @public
+   */
+  message?: string | undefined;
+}
+
+/**
  * <p>Configuration for read receipts at the network level, controlling whether senders can see when their messages have been read.</p>
  * @public
  */
@@ -2907,6 +3047,46 @@ export interface NetworkSettings {
    * @public
    */
   consentPopup?: ConsentPopupConfig | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PutServerlessDataRetentionResourcesRequest {
+  /**
+   * <p>The ID of the Wickr network for which to configure serverless data retention resources.</p>
+   * @public
+   */
+  networkId: string | undefined;
+
+  /**
+   * <p>The name of the Amazon S3 bucket where retained data is stored.</p>
+   * @public
+   */
+  s3BucketName: string | undefined;
+
+  /**
+   * <p>The ARN of the Amazon Web Services KMS key used to encrypt retained data.</p>
+   * @public
+   */
+  kmsKeyArn: string | undefined;
+
+  /**
+   * <p>The optional ARN of the Amazon Web Services KMS key used for password recovery of serverless data retention resources.</p>
+   * @public
+   */
+  passwordRecoveryKmsKeyArn?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PutServerlessDataRetentionResourcesResponse {
+  /**
+   * <p>A message indicating the result of the operation.</p>
+   * @public
+   */
+  message?: string | undefined;
 }
 
 /**
@@ -3242,6 +3422,112 @@ export interface RegisterOpentdfConfigResponse {
 /**
  * @public
  */
+export interface RegisterServerlessDataRetentionPortfolioRequest {
+  /**
+   * <p>The ID of the Wickr network to register for serverless data retention.</p>
+   * @public
+   */
+  networkId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface RegisterServerlessDataRetentionPortfolioResponse {
+  /**
+   * <p>The ID of the Service Catalog portfolio associated with the network.</p>
+   * @public
+   */
+  portfolioId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface StartServerlessDataRetentionBotDeviceRequest {
+  /**
+   * <p>The ID of the Wickr network for which to start the serverless data retention bot device.</p>
+   * @public
+   */
+  networkId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface StartServerlessDataRetentionBotDeviceResponse {
+  /**
+   * <p>A message indicating the result of the start operation.</p>
+   * @public
+   */
+  message?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface StopDataRetentionBotDeviceRequest {
+  /**
+   * <p>The ID of the Wickr network for which to stop the data retention bot device.</p>
+   * @public
+   */
+  networkId: string | undefined;
+
+  /**
+   * <p>The type of data retention bot device to stop. Valid values are serverless or dockerimage.</p>
+   * @public
+   */
+  dataRetentionType: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface StopDataRetentionBotDeviceResponse {
+  /**
+   * <p>A message indicating the result of the stop operation.</p>
+   * @public
+   */
+  message?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface TagResourceRequest {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the network to tag. For example, <code>arn:aws:wickr:us-east-1:123456789012:network/12345678</code>.</p>
+   * @public
+   */
+  arn: string | undefined;
+
+  /**
+   * <p>The tag key-value pairs to add or update.</p>
+   * @public
+   */
+  tags: Record<string, string> | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UntagResourceRequest {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the network from which to remove tags. For example, <code>arn:aws:wickr:us-east-1:123456789012:network/12345678</code>.</p>
+   * @public
+   */
+  arn: string | undefined;
+
+  /**
+   * <p>The tag keys to remove from the network.</p>
+   * @public
+   */
+  tagKeys: string[] | undefined;
+}
+
+/**
+ * @public
+ */
 export interface UpdateBotRequest {
   /**
    * <p>The ID of the Wickr network containing the bot to update.</p>
@@ -3348,46 +3634,6 @@ export interface UpdateGuestUserRequest {
 export interface UpdateGuestUserResponse {
   /**
    * <p>A message indicating the result of the update operation.</p>
-   * @public
-   */
-  message?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateNetworkRequest {
-  /**
-   * <p>The ID of the Wickr network to update.</p>
-   * @public
-   */
-  networkId: string | undefined;
-
-  /**
-   * <p>The new name for the network. Must be between 1 and 20 characters.</p>
-   * @public
-   */
-  networkName: string | undefined;
-
-  /**
-   * <p>A unique identifier for this request to ensure idempotency.</p>
-   * @public
-   */
-  clientToken?: string | undefined;
-
-  /**
-   * <p>The ARN of the Amazon Web Services KMS customer managed key to use for encrypting sensitive data in the network.</p>
-   * @public
-   */
-  encryptionKeyArn?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateNetworkResponse {
-  /**
-   * <p>A message indicating that the network was updated successfully.</p>
    * @public
    */
   message?: string | undefined;
@@ -3592,18 +3838,24 @@ export interface UpdateUserResponse {
 
   /**
    * <p>The updated invite code for the user, if applicable.</p>
+   *
+   * @deprecated (since 2026-07-30) Invite code fields are no longer returned in UpdateUser responses. Use BatchCreateUser for invite code functionality.
    * @public
    */
   inviteCode?: string | undefined;
 
   /**
    * <p>The expiration time of the user's invite code, specified in epoch seconds.</p>
+   *
+   * @deprecated (since 2026-07-30) Invite code fields are no longer returned in UpdateUser responses.
    * @public
    */
   inviteExpiration?: number | undefined;
 
   /**
    * <p>Indicates whether the user can be verified through a custom invite code.</p>
+   *
+   * @deprecated (since 2026-07-30) Invite code fields are no longer returned in UpdateUser responses.
    * @public
    */
   codeValidation?: boolean | undefined;

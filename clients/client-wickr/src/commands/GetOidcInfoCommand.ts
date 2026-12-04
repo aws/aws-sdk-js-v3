@@ -23,7 +23,7 @@ export interface GetOidcInfoCommandInput extends GetOidcInfoRequest {}
 export interface GetOidcInfoCommandOutput extends GetOidcInfoResponse, __MetadataBearer {}
 
 /**
- * <p>Retrieves the OpenID Connect (OIDC) configuration for a Wickr network, including SSO settings and optional token information if access token parameters are provided.</p>
+ * <p>Retrieves the OpenID Connect (OIDC) configuration for a Wickr network, including SSO settings.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
