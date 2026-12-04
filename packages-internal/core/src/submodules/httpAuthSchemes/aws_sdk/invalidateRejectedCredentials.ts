@@ -1,4 +1,4 @@
-import type { AwsCredentialIdentity, HttpRequest as IHttpRequest } from "@smithy/types";
+import type { AwsCredentialIdentity, HttpRequest as IHttpRequest, ResponseMetadata } from "@smithy/types";
 
 /**
  * Error codes a service returns when the credentials that signed the request are no longer valid.
@@ -54,7 +54,7 @@ export const isModeledError = (error: unknown): boolean => {
  * @internal
  */
 export const invalidateRejectedCredentials = (
-  error: { name?: string; $metadata?: { credentialsInvalidated?: true } },
+  error: { name?: string; $metadata?: ResponseMetadata & { credentialsInvalidated?: true } },
   credentials: unknown,
   signingAccessKeyId: string | undefined
 ): void => {
