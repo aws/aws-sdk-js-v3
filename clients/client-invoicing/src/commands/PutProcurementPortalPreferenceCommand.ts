@@ -51,6 +51,7 @@ export interface PutProcurementPortalPreferenceCommandOutput extends PutProcurem
  *     SupplierIdentifier: "STRING_VALUE", // required
  *     ProcurementPortalSharedSecret: "STRING_VALUE",
  *     ProcurementPortalInstanceEndpoint: "STRING_VALUE",
+ *     EinvoiceDeliveryEmail: "STRING_VALUE",
  *   },
  *   EinvoiceDeliveryEnabled: true || false, // required
  *   EinvoiceDeliveryPreference: { // EinvoiceDeliveryPreference
@@ -60,7 +61,7 @@ export interface PutProcurementPortalPreferenceCommandOutput extends PutProcurem
  *     EinvoiceDeliveryAttachmentTypes: [ // EinvoiceDeliveryAttachmentTypes
  *       "INVOICE_PDF" || "RFP_PDF",
  *     ],
- *     Protocol: "CXML", // required
+ *     Protocol: "CXML" || "UBL", // required
  *     PurchaseOrderDataSources: [ // PurchaseOrderDataSources // required
  *       { // PurchaseOrderDataSource
  *         EinvoiceDeliveryDocumentType: "AWS_CLOUD_INVOICE" || "AWS_CLOUD_CREDIT_MEMO" || "AWS_MARKETPLACE_INVOICE" || "AWS_MARKETPLACE_CREDIT_MEMO" || "AWS_REQUEST_FOR_PAYMENT",

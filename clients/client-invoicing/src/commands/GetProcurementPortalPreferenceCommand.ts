@@ -41,9 +41,10 @@ export interface GetProcurementPortalPreferenceCommandOutput extends GetProcurem
  * //   ProcurementPortalPreference: { // ProcurementPortalPreference
  * //     AwsAccountId: "STRING_VALUE", // required
  * //     ProcurementPortalPreferenceArn: "STRING_VALUE", // required
- * //     ProcurementPortalName: "SAP_BUSINESS_NETWORK" || "COUPA", // required
+ * //     ProcurementPortalName: "SAP_BUSINESS_NETWORK" || "COUPA" || "ZIP", // required
  * //     BuyerDomain: "NetworkID", // required
  * //     BuyerIdentifier: "STRING_VALUE", // required
+ * //     EinvoiceDeliveryEmail: "STRING_VALUE",
  * //     SupplierDomain: "NetworkID", // required
  * //     SupplierIdentifier: "STRING_VALUE", // required
  * //     Selector: { // ProcurementPortalPreferenceSelector
@@ -65,6 +66,7 @@ export interface GetProcurementPortalPreferenceCommandOutput extends GetProcurem
  * //       ProcurementPortalSharedSecret: "STRING_VALUE",
  * //       ProcurementPortalInstanceEndpoint: "STRING_VALUE",
  * //       PurchaseOrderRetrievalEndpoint: "STRING_VALUE",
+ * //       EinvoiceDeliveryEmail: "STRING_VALUE",
  * //     },
  * //     EinvoiceDeliveryEnabled: true || false, // required
  * //     EinvoiceDeliveryPreference: { // EinvoiceDeliveryPreference
@@ -74,7 +76,7 @@ export interface GetProcurementPortalPreferenceCommandOutput extends GetProcurem
  * //       EinvoiceDeliveryAttachmentTypes: [ // EinvoiceDeliveryAttachmentTypes
  * //         "INVOICE_PDF" || "RFP_PDF",
  * //       ],
- * //       Protocol: "CXML", // required
+ * //       Protocol: "CXML" || "UBL", // required
  * //       PurchaseOrderDataSources: [ // PurchaseOrderDataSources // required
  * //         { // PurchaseOrderDataSource
  * //           EinvoiceDeliveryDocumentType: "AWS_CLOUD_INVOICE" || "AWS_CLOUD_CREDIT_MEMO" || "AWS_MARKETPLACE_INVOICE" || "AWS_MARKETPLACE_CREDIT_MEMO" || "AWS_REQUEST_FOR_PAYMENT",

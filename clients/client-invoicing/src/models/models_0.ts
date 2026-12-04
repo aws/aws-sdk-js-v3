@@ -485,7 +485,7 @@ export interface EinvoiceDeliveryPreference {
   EinvoiceDeliveryAttachmentTypes?: EinvoiceDeliveryAttachmentType[] | undefined;
 
   /**
-   * <p>The communication protocol to use for e-invoice delivery.</p>
+   * <p>The communication protocol to use for e-invoice delivery. The value depends on the portal:</p> <ul> <li> <p>For Zip, use Universal Business Language (<code>UBL</code>).</p> </li> <li> <p>For all other procurement portals, use commerce eXtensible Markup Language (cXML).</p> </li> </ul>
    * @public
    */
   Protocol: Protocol | undefined;
@@ -510,7 +510,7 @@ export interface EinvoiceDeliveryPreference {
 }
 
 /**
- * <p>Represents the Marketplace PunchOut configuration for a procurement portal preference.</p>
+ * <p>Represents the Amazon Web Services Marketplace PunchOut configuration for a procurement portal preference.</p>
  * @public
  */
 export interface MarketplacePunchOutPreference {
@@ -563,7 +563,7 @@ export interface TestEnvPreferenceInput {
   SupplierDomain: SupplierDomain | undefined;
 
   /**
-   * <p>The unique identifier to use for the supplier in the test environment.</p>
+   * <p>Specifies the supplier identifier in the test environment. The value depends on the portal:</p> <ul> <li> <p>For Coupa, specify a free-form value.</p> </li> <li> <p>For all other portals, use the exact <code>SupplierIdentifier</code> that <code>ListProcurementPortalSuppliers</code> returns for the test environment.</p> </li> </ul>
    * @public
    */
   SupplierIdentifier: string | undefined;
@@ -579,6 +579,12 @@ export interface TestEnvPreferenceInput {
    * @public
    */
   ProcurementPortalInstanceEndpoint?: string | undefined;
+
+  /**
+   * <p>The test environment email address that receives customer invoices for Zip.</p>
+   * @public
+   */
+  EinvoiceDeliveryEmail?: string | undefined;
 }
 
 /**
@@ -604,13 +610,19 @@ export interface CreateProcurementPortalPreferenceRequest {
   BuyerIdentifier: string | undefined;
 
   /**
+   * <p>The production email address that receives customer invoices for Zip.</p>
+   * @public
+   */
+  EinvoiceDeliveryEmail?: string | undefined;
+
+  /**
    * <p>The domain identifier for the supplier in the procurement portal.</p>
    * @public
    */
   SupplierDomain: SupplierDomain | undefined;
 
   /**
-   * <p>The unique identifier for the supplier in the procurement portal.</p>
+   * <p>Specifies the supplier identifier in the procurement portal. The value depends on the portal:</p> <ul> <li> <p>For Coupa, specify a free-form value.</p> </li> <li> <p>For all other portals, call <code>ListProcurementPortals</code> to get the portal identifier, and then call <code>ListProcurementPortalSuppliers</code>. Use the exact <code>SupplierIdentifier</code> that the operation returns for the appropriate environment.</p> </li> </ul>
    * @public
    */
   SupplierIdentifier: string | undefined;
@@ -658,13 +670,13 @@ export interface CreateProcurementPortalPreferenceRequest {
   PurchaseOrderRetrievalEnabled: boolean | undefined;
 
   /**
-   * Defaults to false if not provided.
+   * <p>Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal connection. The default value is false.</p>
    * @public
    */
   MarketplacePunchOutEnabled?: boolean | undefined;
 
   /**
-   * Required for Coupa when MarketplacePunchOutEnabled is true.
+   * <p>The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
    * @public
    */
   MarketplacePunchOutPreference?: MarketplacePunchOutPreference | undefined;
@@ -1056,7 +1068,7 @@ export interface TestEnvPreference {
   SupplierDomain: SupplierDomain | undefined;
 
   /**
-   * <p>The unique identifier for the supplier in the test environment of the procurement portal.</p>
+   * <p>Specifies the supplier identifier in the test environment of the procurement portal.</p>
    * @public
    */
   SupplierIdentifier: string | undefined;
@@ -1078,6 +1090,12 @@ export interface TestEnvPreference {
    * @public
    */
   PurchaseOrderRetrievalEndpoint?: string | undefined;
+
+  /**
+   * <p>The test environment email address that receives customer invoices for Zip.</p>
+   * @public
+   */
+  EinvoiceDeliveryEmail?: string | undefined;
 }
 
 /**
@@ -1116,13 +1134,19 @@ export interface ProcurementPortalPreference {
   BuyerIdentifier: string | undefined;
 
   /**
+   * <p>The production email address that receives customer invoices for Zip.</p>
+   * @public
+   */
+  EinvoiceDeliveryEmail?: string | undefined;
+
+  /**
    * <p>The domain identifier for the supplier in the procurement portal.</p>
    * @public
    */
   SupplierDomain: SupplierDomain | undefined;
 
   /**
-   * <p>The unique identifier for the supplier in the procurement portal.</p>
+   * <p>The supplier identifier in the procurement portal.</p>
    * @public
    */
   SupplierIdentifier: string | undefined;
@@ -1176,13 +1200,13 @@ export interface ProcurementPortalPreference {
   PurchaseOrderRetrievalEnabled: boolean | undefined;
 
   /**
-   * <p>Indicates whether Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>
+   * <p>Indicates whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>
    * @public
    */
   MarketplacePunchOutEnabled?: boolean | undefined;
 
   /**
-   * <p>The Marketplace PunchOut configuration for this procurement portal preference. This is present when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
+   * <p>The Amazon Web Services Marketplace PunchOut configuration for this procurement portal preference. This is present when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
    * @public
    */
   MarketplacePunchOutPreference?: MarketplacePunchOutPreference | undefined;
@@ -1656,7 +1680,7 @@ export interface ProcurementPortalPreferenceSummary {
   SupplierDomain: SupplierDomain | undefined;
 
   /**
-   * <p>The unique identifier for the supplier in the procurement portal.</p>
+   * <p>The supplier identifier in the procurement portal.</p>
    * @public
    */
   SupplierIdentifier: string | undefined;
@@ -1680,7 +1704,7 @@ export interface ProcurementPortalPreferenceSummary {
   PurchaseOrderRetrievalEnabled: boolean | undefined;
 
   /**
-   * <p>Indicates whether Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>
+   * <p>Indicates whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>
    * @public
    */
   MarketplacePunchOutEnabled?: boolean | undefined;
@@ -1838,7 +1862,7 @@ export interface ListProcurementPortalSuppliersRequest {
  */
 export interface ProcurementPortalSupplier {
   /**
-   * <p>The unique identifier of the supplier within the procurement portal.</p>
+   * <p>The allowlisted supplier identifier in the procurement portal. Use this exact value as the <code>SupplierIdentifier</code> when you create the procurement portal preference.</p>
    * @public
    */
   SupplierIdentifier: string | undefined;
@@ -1954,13 +1978,13 @@ export interface PutProcurementPortalPreferenceRequest {
   PurchaseOrderRetrievalEnabled: boolean | undefined;
 
   /**
-   * Whether Marketplace PunchOut is enabled for this connection. Defaults to false if not provided.
+   * <p>Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this connection. The default value is false.</p>
    * @public
    */
   MarketplacePunchOutEnabled?: boolean | undefined;
 
   /**
-   * Configuration for Marketplace PunchOut. Required when MarketplacePunchOutEnabled is true.
+   * <p>The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
    * @public
    */
   MarketplacePunchOutPreference?: MarketplacePunchOutPreference | undefined;

@@ -36,9 +36,10 @@ export interface CreateProcurementPortalPreferenceCommandOutput extends CreatePr
  * const config = {}; // type is InvoicingClientConfig
  * const client = new InvoicingClient(config);
  * const input = { // CreateProcurementPortalPreferenceRequest
- *   ProcurementPortalName: "SAP_BUSINESS_NETWORK" || "COUPA", // required
+ *   ProcurementPortalName: "SAP_BUSINESS_NETWORK" || "COUPA" || "ZIP", // required
  *   BuyerDomain: "NetworkID", // required
  *   BuyerIdentifier: "STRING_VALUE", // required
+ *   EinvoiceDeliveryEmail: "STRING_VALUE",
  *   SupplierDomain: "NetworkID", // required
  *   SupplierIdentifier: "STRING_VALUE", // required
  *   Selector: { // ProcurementPortalPreferenceSelector
@@ -58,6 +59,7 @@ export interface CreateProcurementPortalPreferenceCommandOutput extends CreatePr
  *     SupplierIdentifier: "STRING_VALUE", // required
  *     ProcurementPortalSharedSecret: "STRING_VALUE",
  *     ProcurementPortalInstanceEndpoint: "STRING_VALUE",
+ *     EinvoiceDeliveryEmail: "STRING_VALUE",
  *   },
  *   EinvoiceDeliveryEnabled: true || false, // required
  *   EinvoiceDeliveryPreference: { // EinvoiceDeliveryPreference
@@ -67,7 +69,7 @@ export interface CreateProcurementPortalPreferenceCommandOutput extends CreatePr
  *     EinvoiceDeliveryAttachmentTypes: [ // EinvoiceDeliveryAttachmentTypes
  *       "INVOICE_PDF" || "RFP_PDF",
  *     ],
- *     Protocol: "CXML", // required
+ *     Protocol: "CXML" || "UBL", // required
  *     PurchaseOrderDataSources: [ // PurchaseOrderDataSources // required
  *       { // PurchaseOrderDataSource
  *         EinvoiceDeliveryDocumentType: "AWS_CLOUD_INVOICE" || "AWS_CLOUD_CREDIT_MEMO" || "AWS_MARKETPLACE_INVOICE" || "AWS_MARKETPLACE_CREDIT_MEMO" || "AWS_REQUEST_FOR_PAYMENT",

@@ -69,10 +69,12 @@ const _EDAT = "EinvoiceDeliveryAttachmentTypes";
 const _EDDT = "EinvoiceDeliveryDocumentTypes";
 const _EDDTi = "EinvoiceDeliveryDocumentType";
 const _EDE = "EinvoiceDeliveryEnabled";
+const _EDEi = "EinvoiceDeliveryEmail";
 const _EDP = "EinvoiceDeliveryPreference";
 const _EDPS = "EinvoiceDeliveryPreferenceStatus";
 const _EDPSR = "EinvoiceDeliveryPreferenceStatusReason";
 const _EDS = "EinvoiceDeliveryStatus";
+const _ES = "EmailString";
 const _En = "Entity";
 const _Env = "Environment";
 const _F = "Fees";
@@ -335,6 +337,7 @@ export const errorTypeRegistries = [
   _s_registry,
   n0_registry,
 ]
+var EmailString: StaticSimpleSchema = [0, n0, _ES, 8, 0];
 var SensitiveBasicStringWithoutSpace: StaticSimpleSchema = [0, n0, _SBSWS, 8, 0];
 export var AmountBreakdown$: StaticStructureSchema = [3, n0, _AB,
   0,
@@ -359,7 +362,7 @@ export var BillingPeriod$: StaticStructureSchema = [3, n0, _BP,
 export var Contact$: StaticStructureSchema = [3, n0, _C,
   8,
   [_N, _E],
-  [0, 0]
+  [0, [() => EmailString, 0]]
 ];
 export var CreateInvoiceUnitRequest$: StaticStructureSchema = [3, n0, _CIUR,
   0,
@@ -373,8 +376,8 @@ export var CreateInvoiceUnitResponse$: StaticStructureSchema = [3, n0, _CIURr,
 ];
 export var CreateProcurementPortalPreferenceRequest$: StaticStructureSchema = [3, n0, _CPPPR,
   0,
-  [_PPN, _BD, _BI, _SD, _SI, _EDE, _PORE, _Co, _S, _PPSS, _PPIE, _TEP, _EDP, _MPOE, _MPOP, _RT, _CT],
-  [0, 0, 0, 0, 0, 2, 2, [() => Contacts, 0], () => ProcurementPortalPreferenceSelector$, [() => SensitiveBasicStringWithoutSpace, 0], 0, () => TestEnvPreferenceInput$, () => EinvoiceDeliveryPreference$, 2, () => MarketplacePunchOutPreference$, () => ResourceTagList, [0, 4]], 8
+  [_PPN, _BD, _BI, _SD, _SI, _EDE, _PORE, _Co, _EDEi, _S, _PPSS, _PPIE, _TEP, _EDP, _MPOE, _MPOP, _RT, _CT],
+  [0, 0, 0, 0, 0, 2, 2, [() => Contacts, 0], [() => EmailString, 0], () => ProcurementPortalPreferenceSelector$, [() => SensitiveBasicStringWithoutSpace, 0], 0, [() => TestEnvPreferenceInput$, 0], () => EinvoiceDeliveryPreference$, 2, () => MarketplacePunchOutPreference$, () => ResourceTagList, [0, 4]], 8
 ];
 export var CreateProcurementPortalPreferenceResponse$: StaticStructureSchema = [3, n0, _CPPPRr,
   0,
@@ -598,8 +601,8 @@ export var ProcurementPortal$: StaticStructureSchema = [3, n0, _PPr,
 ];
 export var ProcurementPortalPreference$: StaticStructureSchema = [3, n0, _PPP,
   0,
-  [_AAI, _PPPA, _PPN, _BD, _BI, _SD, _SI, _EDE, _PORE, _Ve, _CD, _LUD, _S, _PPSS, _PPIE, _POREu, _TEP, _EDP, _MPOE, _MPOP, _Co, _EDPS, _EDPSR, _PORPS, _PORPSR],
-  [0, 0, 0, 0, 0, 0, 0, 2, 2, 1, 4, 4, () => ProcurementPortalPreferenceSelector$, 0, 0, 0, () => TestEnvPreference$, () => EinvoiceDeliveryPreference$, 2, () => MarketplacePunchOutPreference$, [() => Contacts, 0], 0, 0, 0, 0], 12
+  [_AAI, _PPPA, _PPN, _BD, _BI, _SD, _SI, _EDE, _PORE, _Ve, _CD, _LUD, _EDEi, _S, _PPSS, _PPIE, _POREu, _TEP, _EDP, _MPOE, _MPOP, _Co, _EDPS, _EDPSR, _PORPS, _PORPSR],
+  [0, 0, 0, 0, 0, 0, 0, 2, 2, 1, 4, 4, [() => EmailString, 0], () => ProcurementPortalPreferenceSelector$, 0, 0, 0, [() => TestEnvPreference$, 0], () => EinvoiceDeliveryPreference$, 2, () => MarketplacePunchOutPreference$, [() => Contacts, 0], 0, 0, 0, 0], 12
 ];
 export var ProcurementPortalPreferenceSelector$: StaticStructureSchema = [3, n0, _PPPS,
   0,
@@ -624,7 +627,7 @@ export var PurchaseOrderDataSource$: StaticStructureSchema = [3, n0, _PODSu,
 export var PutProcurementPortalPreferenceRequest$: StaticStructureSchema = [3, n0, _PPPPR,
   0,
   [_PPPA, _EDE, _PORE, _Co, _S, _PPSS, _PPIE, _TEP, _EDP, _MPOE, _MPOP, _CT],
-  [0, 2, 2, [() => Contacts, 0], () => ProcurementPortalPreferenceSelector$, [() => SensitiveBasicStringWithoutSpace, 0], 0, () => TestEnvPreferenceInput$, () => EinvoiceDeliveryPreference$, 2, () => MarketplacePunchOutPreference$, [0, 4]], 4
+  [0, 2, 2, [() => Contacts, 0], () => ProcurementPortalPreferenceSelector$, [() => SensitiveBasicStringWithoutSpace, 0], 0, [() => TestEnvPreferenceInput$, 0], () => EinvoiceDeliveryPreference$, 2, () => MarketplacePunchOutPreference$, [0, 4]], 4
 ];
 export var PutProcurementPortalPreferenceResponse$: StaticStructureSchema = [3, n0, _PPPPRu,
   0,
@@ -678,13 +681,13 @@ export var TaxesBreakdownAmount$: StaticStructureSchema = [3, n0, _TBA,
 ];
 export var TestEnvPreference$: StaticStructureSchema = [3, n0, _TEP,
   0,
-  [_BD, _BI, _SD, _SI, _PPSS, _PPIE, _POREu],
-  [0, 0, 0, 0, 0, 0, 0], 4
+  [_BD, _BI, _SD, _SI, _PPSS, _PPIE, _POREu, _EDEi],
+  [0, 0, 0, 0, 0, 0, 0, [() => EmailString, 0]], 4
 ];
 export var TestEnvPreferenceInput$: StaticStructureSchema = [3, n0, _TEPI,
   0,
-  [_BD, _BI, _SD, _SI, _PPSS, _PPIE],
-  [0, 0, 0, 0, 0, 0], 4
+  [_BD, _BI, _SD, _SI, _PPSS, _PPIE, _EDEi],
+  [0, 0, 0, 0, 0, 0, [() => EmailString, 0]], 4
 ];
 export var UntagResourceRequest$: StaticStructureSchema = [3, n0, _URR,
   0,

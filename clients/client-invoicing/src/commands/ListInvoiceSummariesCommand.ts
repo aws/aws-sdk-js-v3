@@ -76,7 +76,7 @@ export interface ListInvoiceSummariesCommandOutput extends ListInvoiceSummariesR
  * //       },
  * //       InvoiceFrequency: "ONE_TIME" || "RECURRING",
  * //       BillType: "ANNIVERSARY" || "PURCHASE" || "REFUND",
- * //       InvoiceType: "INVOICE" || "CREDIT_MEMO" || "PAYMENT_RECEIPT",
+ * //       InvoiceType: "INVOICE" || "CREDIT_MEMO" || "PAYMENT_RECEIPT" || "SETTLEMENT_STATEMENT" || "SETTLEMENT_STATEMENT_CREDIT",
  * //       CommercialInvoiceId: "STRING_VALUE",
  * //       OriginalInvoiceId: "STRING_VALUE",
  * //       PurchaseOrderNumber: "STRING_VALUE",
