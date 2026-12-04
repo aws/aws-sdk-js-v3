@@ -11735,6 +11735,342 @@ export interface Capabilities {
   UseGongAction?: CapabilityState | undefined;
 
   /**
+   * <p>The ability to perform actions using Amplitude connectors.</p>
+   * @public
+   */
+  AmplitudeAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to create and update Amplitude actions.</p>
+   * @public
+   */
+  CreateAndUpdateAmplitudeAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to share Amplitude actions.</p>
+   * @public
+   */
+  ShareAmplitudeAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to use Amplitude actions.</p>
+   * @public
+   */
+  UseAmplitudeAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to perform actions using Amazon Selling Partner connectors.</p>
+   * @public
+   */
+  AmazonSellingPartnerAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to create and update Amazon Selling Partner actions.</p>
+   * @public
+   */
+  CreateAndUpdateAmazonSellingPartnerAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to share Amazon Selling Partner actions.</p>
+   * @public
+   */
+  ShareAmazonSellingPartnerAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to use Amazon Selling Partner actions.</p>
+   * @public
+   */
+  UseAmazonSellingPartnerAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to perform actions using Docusign connectors.</p>
+   * @public
+   */
+  DocusignAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to create and update Docusign actions.</p>
+   * @public
+   */
+  CreateAndUpdateDocusignAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to share Docusign actions.</p>
+   * @public
+   */
+  ShareDocusignAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to use Docusign actions.</p>
+   * @public
+   */
+  UseDocusignAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to perform actions using Epiq AI connectors.</p>
+   * @public
+   */
+  EpiqAIAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to create and update Epiq AI actions.</p>
+   * @public
+   */
+  CreateAndUpdateEpiqAIAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to share Epiq AI actions.</p>
+   * @public
+   */
+  ShareEpiqAIAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to use Epiq AI actions.</p>
+   * @public
+   */
+  UseEpiqAIAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to perform actions using Informatica Catalog Discovery connectors.</p>
+   * @public
+   */
+  InformaticaCatalogDiscoveryAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to create and update Informatica Catalog Discovery actions.</p>
+   * @public
+   */
+  CreateAndUpdateInformaticaCatalogDiscoveryAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to share Informatica Catalog Discovery actions.</p>
+   * @public
+   */
+  ShareInformaticaCatalogDiscoveryAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to use Informatica Catalog Discovery actions.</p>
+   * @public
+   */
+  UseInformaticaCatalogDiscoveryAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to perform actions using Informatica Data Exploration Agent connectors.</p>
+   * @public
+   */
+  InformaticaDataExplorerAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to create and update Informatica Data Exploration Agent actions.</p>
+   * @public
+   */
+  CreateAndUpdateInformaticaDataExplorerAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to share Informatica Data Exploration Agent actions.</p>
+   * @public
+   */
+  ShareInformaticaDataExplorerAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to use Informatica Data Exploration Agent actions.</p>
+   * @public
+   */
+  UseInformaticaDataExplorerAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to perform actions using NetDocuments connectors.</p>
+   * @public
+   */
+  NetDocumentsAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to create and update NetDocuments actions.</p>
+   * @public
+   */
+  CreateAndUpdateNetDocumentsAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to share NetDocuments actions.</p>
+   * @public
+   */
+  ShareNetDocumentsAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to use NetDocuments actions.</p>
+   * @public
+   */
+  UseNetDocumentsAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to perform actions using Verisk Underwriting Intelligence connectors.</p>
+   * @public
+   */
+  VeriskAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to create and update Verisk Underwriting Intelligence actions.</p>
+   * @public
+   */
+  CreateAndUpdateVeriskAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to share Verisk Underwriting Intelligence actions.</p>
+   * @public
+   */
+  ShareVeriskAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to use Verisk Underwriting Intelligence actions.</p>
+   * @public
+   */
+  UseVeriskAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to perform actions using Harvey Legal AI connectors.</p>
+   * @public
+   */
+  HarveyLegalAIAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to create and update Harvey Legal AI actions.</p>
+   * @public
+   */
+  CreateAndUpdateHarveyLegalAIAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to share Harvey Legal AI actions.</p>
+   * @public
+   */
+  ShareHarveyLegalAIAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to use Harvey Legal AI actions.</p>
+   * @public
+   */
+  UseHarveyLegalAIAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to perform actions using AWS Events Central connectors.</p>
+   * @public
+   */
+  AWSEventsCentralAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to create and update AWS Events Central actions.</p>
+   * @public
+   */
+  CreateAndUpdateAWSEventsCentralAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to share AWS Events Central actions.</p>
+   * @public
+   */
+  ShareAWSEventsCentralAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to use AWS Events Central actions.</p>
+   * @public
+   */
+  UseAWSEventsCentralAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to perform actions using Tableau connectors.</p>
+   * @public
+   */
+  TableauAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to create and update Tableau actions.</p>
+   * @public
+   */
+  CreateAndUpdateTableauAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to share Tableau actions.</p>
+   * @public
+   */
+  ShareTableauAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to use Tableau actions.</p>
+   * @public
+   */
+  UseTableauAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to perform actions using Clio connectors.</p>
+   * @public
+   */
+  ClioAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to create and update Clio actions.</p>
+   * @public
+   */
+  CreateAndUpdateClioAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to share Clio actions.</p>
+   * @public
+   */
+  ShareClioAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to use Clio actions.</p>
+   * @public
+   */
+  UseClioAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to perform actions using Legora connectors.</p>
+   * @public
+   */
+  LegoraAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to create and update Legora actions.</p>
+   * @public
+   */
+  CreateAndUpdateLegoraAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to share Legora actions.</p>
+   * @public
+   */
+  ShareLegoraAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to use Legora actions.</p>
+   * @public
+   */
+  UseLegoraAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to perform actions using Meta Ads connectors.</p>
+   * @public
+   */
+  MetaAdsAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to create and update Meta Ads actions.</p>
+   * @public
+   */
+  CreateAndUpdateMetaAdsAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to share Meta Ads actions.</p>
+   * @public
+   */
+  ShareMetaAdsAction?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to use Meta Ads actions.</p>
+   * @public
+   */
+  UseMetaAdsAction?: CapabilityState | undefined;
+
+  /**
    * <p>The ability to perform Topic-related actions.</p>
    * @public
    */
@@ -12971,6 +13307,156 @@ export interface Capabilities {
    * @public
    */
   ShareDynamoDbDataSource?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to automate remote managed browser actions.</p>
+   * @public
+   */
+  RemoteManagedBrowserAutomation?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to automate browser actions.</p>
+   * @public
+   */
+  BrowserAutomation?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to build and manage engrams.</p>
+   * @public
+   */
+  EngramBuilder?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to create and access knowledge memory.</p>
+   * @public
+   */
+  KnowledgeMemory?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to create and update brand kits.</p>
+   * @public
+   */
+  CreateAndUpdateBrandKit?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to execute code locally.</p>
+   * @public
+   */
+  CodeExecution?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to share flows.</p>
+   * @public
+   */
+  ShareFlows?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to share flows with all users in the namespace.</p>
+   * @public
+   */
+  ShareFlowsWithNamespace?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to generate images.</p>
+   * @public
+   */
+  ImageGeneration?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to manage tasks.</p>
+   * @public
+   */
+  TaskManagement?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to use desktop features.</p>
+   * @public
+   */
+  QuickDesktop?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to receive chat notifications.</p>
+   * @public
+   */
+  ChatNotifications?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to use skills.</p>
+   * @public
+   */
+  Skill?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to share skills.</p>
+   * @public
+   */
+  ShareSkill?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to share skills with all users in the namespace.</p>
+   * @public
+   */
+  ShareSkillWithNamespace?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to use plugins.</p>
+   * @public
+   */
+  Plugin?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to share plugins.</p>
+   * @public
+   */
+  SharePlugin?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to use smart approvals.</p>
+   * @public
+   */
+  UseSmartApprovals?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to use voice mode.</p>
+   * @public
+   */
+  UseVoiceMode?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to manage triggers.</p>
+   * @public
+   */
+  ManageTriggers?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to use briefings.</p>
+   * @public
+   */
+  Briefing?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to use coding agents.</p>
+   * @public
+   */
+  ACPAgents?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to publish skills that are installed by default for other users.</p>
+   * @public
+   */
+  SetSkillDefaultInstall?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to publish skills that are installed by default for all users in the namespace.</p>
+   * @public
+   */
+  SetSkillDefaultInstallForNamespace?: CapabilityState | undefined;
+
+  /**
+   * <p>The ability to publish chat agents that are installed by default for other users.</p>
+   * @public
+   */
+  SetChatAgentDefaultInstall?: CapabilityState | undefined;
 }
 
 /**

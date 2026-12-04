@@ -12,6 +12,7 @@ const _AAc = "ActiveAssignments";
 const _AAd = "AdobeAction";
 const _AAi = "AirtableAction";
 const _AAl = "AllowedAggregations";
+const _AAm = "AmplitudeAction";
 const _AAn = "AnalysisArn";
 const _AAp = "ApplicationAssociations";
 const _AApp = "ApplicationArn";
@@ -137,6 +138,7 @@ const _ACGM = "AuthorizationCodeGrantMetadata";
 const _ACI = "ActionConnectorId";
 const _ACL = "AppendedColumnList";
 const _ACN = "ActionConnectorName";
+const _ACPA = "ACPAgents";
 const _ACS = "ActionConnectorSummary";
 const _ACSF = "ActionConnectorSearchFilter";
 const _ACSFL = "ActionConnectorSearchFilterList";
@@ -261,6 +263,7 @@ const _ASFn = "AnalysisSearchFilter";
 const _ASL = "AnalysisSummaryList";
 const _ASLg = "AgentSummaryList";
 const _ASLp = "AppSummaryList";
+const _ASPA = "AmazonSellingPartnerAction";
 const _ASS = "AccountSubscriptionStatus";
 const _ASSr = "AreaStyleSettings";
 const _AST = "AnalysisSourceTemplate";
@@ -305,6 +308,7 @@ const _AUSJR = "AnonymousUserSnapshotJobResult";
 const _AUSJRL = "AnonymousUserSnapshotJobResultList";
 const _AV = "AggregationVisibility";
 const _AVc = "ActualValue";
+const _AWSECA = "AWSEventsCentralAction";
 const _AZ = "AvailabilityZone";
 const _Ab = "Absolute";
 const _Ac = "Actions";
@@ -332,7 +336,8 @@ const _BA = "BarsArrangement";
 const _BAA = "BoxAgentAction";
 const _BACM = "BasicAuthConnectionMetadata";
 const _BAe = "BeeAction";
-const _BAr = "BrandArn";
+const _BAr = "BrowserAutomation";
+const _BAra = "BrandArn";
 const _BC = "BookmarksConfigurations";
 const _BCAFW = "BarChartAggregatedFieldWells";
 const _BCC = "BarChartConfiguration";
@@ -448,7 +453,8 @@ const _Bo = "Bounds";
 const _Boo = "Bookmarks";
 const _Bor = "Border";
 const _Bot = "Bottom";
-const _Br = "Brands";
+const _Br = "Briefing";
+const _Bra = "Brands";
 const _Bre = "Breakdowns";
 const _Bu = "Bucket";
 const _C = "Creator";
@@ -502,18 +508,23 @@ const _CAUA = "CreateAndUpdateApps";
 const _CAUAA = "CreateAndUpdateAsanaAction";
 const _CAUAAr = "CreateAndUpdateAirtableAction";
 const _CAUAAre = "CreateAndUpdateAdobeAction";
+const _CAUAArea = "CreateAndUpdateAmplitudeAction";
 const _CAUABARSA = "CreateAndUpdateAmazonBedrockARSAction";
 const _CAUABFSA = "CreateAndUpdateAmazonBedrockFSAction";
 const _CAUABKRSA = "CreateAndUpdateAmazonBedrockKRSAction";
+const _CAUASPA = "CreateAndUpdateAmazonSellingPartnerAction";
 const _CAUASTA = "CreateAndUpdateAmazonSThreeAction";
+const _CAUAWSECA = "CreateAndUpdateAWSEventsCentralAction";
 const _CAUBA = "CreateAndUpdateBeeAction";
 const _CAUBAA = "CreateAndUpdateBoxAgentAction";
 const _CAUBHRA = "CreateAndUpdateBambooHRAction";
+const _CAUBK = "CreateAndUpdateBrandKit";
 const _CAUBKB = "CreateAndUpdateBoxKnowledgeBase";
 const _CAUBMKB = "CreateAndUpdateBedrockManagedKnowledgeBase";
 const _CAUCA = "CreateAndUpdateConfluenceAction";
 const _CAUCAA = "CreateAndUpdateCanvaAgentAction";
 const _CAUCAr = "CreateAndUpdateComprehendAction";
+const _CAUCAre = "CreateAndUpdateClioAction";
 const _CAUCKB = "CreateAndUpdateConfluenceKnowledgeBase";
 const _CAUCMA = "CreateAndUpdateComprehendMedicalAction";
 const _CAUCWMA = "CreateAndUpdateCiscoWebexMeetingsAction";
@@ -521,8 +532,10 @@ const _CAUCWVA = "CreateAndUpdateCiscoWebexVidcastAction";
 const _CAUD = "CreateAndUpdateDatasets";
 const _CAUDA = "CreateAndUpdateDropboxAction";
 const _CAUDABA = "CreateAndUpdateDunAndBradstreetAction";
+const _CAUDAr = "CreateAndUpdateDocusignAction";
 const _CAUDER = "CreateAndUpdateDashboardEmailReports";
 const _CAUDS = "CreateAndUpdateDataSources";
+const _CAUEAIA = "CreateAndUpdateEpiqAIAction";
 const _CAUFA = "CreateAndUpdateFigmaAction";
 const _CAUFSA = "CreateAndUpdateFactSetAction";
 const _CAUGA = "CreateAndUpdateGithubAction";
@@ -541,18 +554,24 @@ const _CAUGSAr = "CreateAndUpdateGoogleSlidesAction";
 const _CAUHA = "CreateAndUpdateHubspotAction";
 const _CAUHFA = "CreateAndUpdateHuggingFaceAction";
 const _CAUHGIA = "CreateAndUpdateHGInsightsAction";
+const _CAUHLAIA = "CreateAndUpdateHarveyLegalAIAction";
 const _CAUIA = "CreateAndUpdateIntercomAction";
+const _CAUICDA = "CreateAndUpdateInformaticaCatalogDiscoveryAction";
 const _CAUIDCKB = "CreateAndUpdateIDCKnowledgeBase";
+const _CAUIDEA = "CreateAndUpdateInformaticaDataExplorerAction";
 const _CAUJA = "CreateAndUpdateJiraAction";
 const _CAUKB = "CreateAndUpdateKnowledgeBases";
 const _CAULA = "CreateAndUpdateLinearAction";
+const _CAULAr = "CreateAndUpdateLegoraAction";
 const _CAULMCPA = "CreateAndUpdateLocalMCPAction";
 const _CAUMA = "CreateAndUpdateMondayAction";
+const _CAUMAA = "CreateAndUpdateMetaAdsAction";
 const _CAUMAr = "CreateAndUpdateMoodysAction";
 const _CAUMCPA = "CreateAndUpdateMCPAction";
 const _CAUMSEA = "CreateAndUpdateMSExchangeAction";
 const _CAUMSTA = "CreateAndUpdateMSTeamsAction";
 const _CAUNA = "CreateAndUpdateNotionAction";
+const _CAUNDA = "CreateAndUpdateNetDocumentsAction";
 const _CAUNRA = "CreateAndUpdateNewRelicAction";
 const _CAUOAPIA = "CreateAndUpdateOpenAPIAction";
 const _CAUODA = "CreateAndUpdateOneDriveAction";
@@ -582,6 +601,8 @@ const _CAUSPKB = "CreateAndUpdateSharePointKnowledgeBase";
 const _CAUT = "CreateAndUpdateThemes";
 const _CAUTA = "CreateAndUpdateThresholdAlerts";
 const _CAUTAr = "CreateAndUpdateTextractAction";
+const _CAUTAre = "CreateAndUpdateTableauAction";
+const _CAUVA = "CreateAndUpdateVeriskAction";
 const _CAUVAA = "CreateAndUpdateVisierAgentAction";
 const _CAUWAA = "CreateAndUpdateWhatsAppAction";
 const _CAUWCKB = "CreateAndUpdateWebCrawlerKnowledgeBase";
@@ -591,6 +612,7 @@ const _CAUZAre = "CreateAndUpdateZapierAction";
 const _CAUZIA = "CreateAndUpdateZoomInfoAction";
 const _CAa = "CategoryAxis";
 const _CAh = "ChatAgent";
+const _CAl = "ClioAction";
 const _CAo = "ConfluenceAction";
 const _CAol = "ColorAxis";
 const _CAom = "ComprehendAction";
@@ -684,7 +706,8 @@ const _CDre = "CreateDashboard";
 const _CE = "ConflictException";
 const _CEDS = "CreateExasolDataSource";
 const _CEl = "ClientEmail";
-const _CEo = "ConditionExpression";
+const _CEo = "CodeExecution";
+const _CEon = "ConditionExpression";
 const _CF = "CalculatedFields";
 const _CFC = "CategoryFilterConfiguration";
 const _CFCIC = "ConditionalFormattingCustomIconCondition";
@@ -825,6 +848,7 @@ const _CNO = "CustomNarrativeOptions";
 const _CNR = "CreateNamespaceRequest";
 const _CNRr = "CreateNamespaceResponse";
 const _CNV = "ColumnNamesVisibility";
+const _CNh = "ChatNotifications";
 const _CNo = "ColumnNames";
 const _CNon = "ContactNumber";
 const _CNont = "ContextualNavbar";
@@ -1106,6 +1130,7 @@ const _DAele = "DeleteApp";
 const _DAes = "DescribeAgent";
 const _DAesc = "DescribeAnalysis";
 const _DAescr = "DescribeApp";
+const _DAo = "DocusignAction";
 const _DB = "DataBars";
 const _DBA = "DeleteBrandAssignment";
 const _DBAR = "DeleteBrandAssignmentRequest";
@@ -1696,9 +1721,11 @@ const _Do = "Domain";
 const _Dr = "Dropdown";
 const _E = "Email";
 const _EA = "EnabledActions";
+const _EAIA = "EpiqAIAction";
 const _EAm = "EmailAddress";
 const _EAma = "EmailAlert";
 const _EAn = "EndedAt";
+const _EB = "EngramBuilder";
 const _EC = "ErrorCode";
 const _ECx = "ExperienceConfiguration";
 const _ED = "EntityDescription";
@@ -2125,6 +2152,7 @@ const _HFW = "HistogramFieldWells";
 const _HGIA = "HGInsightsAction";
 const _HI = "HierarchyId";
 const _HL = "HierarchyList";
+const _HLAIA = "HarveyLegalAIAction";
 const _HLi = "HierarchyLevels";
 const _HMAFW = "HeatMapAggregatedFieldWells";
 const _HMC = "HeatMapConfiguration";
@@ -2187,6 +2215,7 @@ const _ICAT = "ImageContentAltText";
 const _ICC = "IdentityCenterConfiguration";
 const _ICCn = "InboundConnectorConfiguration";
 const _ICCnb = "InboundConnectorConfig";
+const _ICDA = "InformaticaCatalogDiscoveryAction";
 const _ICI = "InboundConnectorId";
 const _ICISRE = "IncludeContentInScheduledReportsEmail";
 const _ICIT = "InlineCustomInstructionText";
@@ -2205,6 +2234,7 @@ const _ICn = "InputColumns";
 const _ICnp = "InputColumn";
 const _ICns = "InsightConfiguration";
 const _IDCKB = "IDCKnowledgeBase";
+const _IDEA = "InformaticaDataExplorerAction";
 const _IDI = "InitialDashboardId";
 const _IDO = "IconDisplayOption";
 const _IDP = "IntegerDatasetParameter";
@@ -2222,6 +2252,7 @@ const _IF = "InnerFilter";
 const _IFE = "InternalFailureException";
 const _IFM = "IncludeFolderMemberships";
 const _IFMn = "IncludeFolderMembers";
+const _IG = "ImageGeneration";
 const _IGA = "IncludeGeneratedAnswer";
 const _IH = "IsHidden";
 const _IHn = "InnerHorizontal";
@@ -2344,6 +2375,7 @@ const _KBSFn = "KnowledgeBaseSearchFilters";
 const _KBSROE = "KnowledgeBaseScheduleRefreshOnEntity";
 const _KBSn = "KnowledgeBaseSummaries";
 const _KKA = "KmsKeyArn";
+const _KM = "KnowledgeMemory";
 const _KPC = "KeyPairCredentials";
 const _KPIAVCF = "KPIActualValueConditionalFormatting";
 const _KPIC = "KPIConfiguration";
@@ -2389,6 +2421,7 @@ const _LARis = "ListAnalysesRequest";
 const _LARist = "ListAnalysesResponse";
 const _LARistp = "ListAppsRequest";
 const _LARistpp = "ListAppsResponse";
+const _LAe = "LegoraAction";
 const _LAi = "ListAggregation";
 const _LAis = "ListAgents";
 const _LAist = "ListAnalyses";
@@ -2625,6 +2658,7 @@ const _Log = "Logo";
 const _Lon = "Longitude";
 const _M = "Message";
 const _MA = "MondayAction";
+const _MAA = "MetaAdsAction";
 const _MADS = "MongoAtlasDataSource";
 const _MAF = "MeasureAggregationFunction";
 const _MAV = "MatchAllValue";
@@ -2691,8 +2725,9 @@ const _MSar = "MarkerShape";
 const _MSarg = "MarginStyle";
 const _MSark = "MarkerSize";
 const _MSo = "MoverSize";
-const _MT = "MemberType";
+const _MT = "ManageTriggers";
 const _MTTC = "MaxTopicsToConsider";
+const _MTe = "MemberType";
 const _MV = "MaximumValue";
 const _MVC = "MaxVisibleColumns";
 const _MVM = "MaxValueMarker";
@@ -2726,6 +2761,7 @@ const _NCI = "NewColumnId";
 const _NCM = "NoneConnectionMetadata";
 const _NCN = "NewColumnName";
 const _NCT = "NewColumnType";
+const _NDA = "NetDocumentsAction";
 const _NDF = "NumericalDimensionField";
 const _NDFC = "NumberDisplayFormatConfiguration";
 const _NDM = "NoDataMessage";
@@ -3036,8 +3072,9 @@ const _Patt = "Pattern";
 const _Pe = "Period";
 const _Per = "Permissions";
 const _Perm = "Permission";
-const _Pl = "Placeholder";
-const _Pla = "Placement";
+const _Pl = "Plugin";
+const _Pla = "Placeholder";
+const _Plac = "Placement";
 const _Po = "Port";
 const _Pol = "Policy";
 const _Poli = "Policies";
@@ -3066,6 +3103,7 @@ const _QBIS = "QBusinessInsightsStatus";
 const _QBKB = "QBusinessKnowledgeBase";
 const _QBP = "QBusinessParameters";
 const _QC = "QuickChat";
+const _QD = "QuickDesktop";
 const _QDK = "QDataKey";
 const _QDKA = "QDataKeyArn";
 const _QDKT = "QDataKeyType";
@@ -3194,6 +3232,7 @@ const _RLe = "ResponseLength";
 const _RLef = "ReferenceLine";
 const _RLo = "RowsLayout";
 const _RM = "RangeMinimum";
+const _RMBA = "RemoteManagedBrowserAutomation";
 const _RMDS = "RedshiftManualDataSource";
 const _RMV = "RangeMinimumValue";
 const _RMVa = "RangeMaximumValue";
@@ -3283,6 +3322,7 @@ const _SAADS = "ShareAdobeAnalyticsDataSource";
 const _SAAh = "ShareAsanaAction";
 const _SAAha = "ShareAirtableAction";
 const _SAAhar = "ShareAdobeAction";
+const _SAAhare = "ShareAmplitudeAction";
 const _SABARSA = "ShareAmazonBedrockARSAction";
 const _SABEJ = "StartAssetBundleExportJob";
 const _SABEJR = "StartAssetBundleExportJobRequest";
@@ -3322,12 +3362,14 @@ const _SARea = "SearchAnalysesRequest";
 const _SARear = "SearchAnalysesResponse";
 const _SARearc = "SearchAppsRequest";
 const _SARearch = "SearchAppsResponse";
+const _SASPA = "ShareAmazonSellingPartnerAction";
 const _SASTA = "ShareAmazonSThreeAction";
 const _SAU = "SnapshotAnonymousUser";
 const _SAUL = "SnapshotAnonymousUserList";
 const _SAUR = "SnapshotAnonymousUserRedacted";
 const _SAURL = "SnapshotAnonymousUserRedactedList";
 const _SAVO = "SelectAllValueOptions";
+const _SAWSECA = "ShareAWSEventsCentralAction";
 const _SAa = "SalesforceAction";
 const _SAe = "SearchAgents";
 const _SAea = "SearchAnalyses";
@@ -3368,8 +3410,10 @@ const _SBec = "SecondaryBackground";
 const _SC = "StepCount";
 const _SCA = "ShareConfluenceAction";
 const _SCAA = "ShareCanvaAgentAction";
+const _SCADI = "SetChatAgentDefaultInstall";
 const _SCAh = "ShareComprehendAction";
-const _SCAha = "ShareChatAgents";
+const _SCAha = "ShareClioAction";
+const _SCAhar = "ShareChatAgents";
 const _SCDO = "SliderControlDisplayOptions";
 const _SCF = "ShapeConditionalFormat";
 const _SCI = "SourceColumnId";
@@ -3409,6 +3453,7 @@ const _SD = "SensitiveDocument";
 const _SDA = "ShareDropboxAction";
 const _SDABA = "ShareDunAndBradstreetAction";
 const _SDAFW = "SankeyDiagramAggregatedFieldWells";
+const _SDAh = "ShareDocusignAction";
 const _SDC = "SnapshotDestinationConfiguration";
 const _SDCC = "SankeyDiagramChartConfiguration";
 const _SDCe = "S3DestinationConfiguration";
@@ -3463,6 +3508,7 @@ const _SDt = "StyleDescription";
 const _SDta = "StartDate";
 const _SE = "SourceEntity";
 const _SEA = "SourceEntityArn";
+const _SEAIA = "ShareEpiqAIAction";
 const _SEAe = "SessionExpiresAt";
 const _SECO = "SheetElementConfigurationOverrides";
 const _SEDS = "ShareExasolDataSource";
@@ -3499,12 +3545,14 @@ const _SFSSL = "SnapshotFileSheetSelectionList";
 const _SFSSO = "StaticFileS3SourceOptions";
 const _SFT = "ShortFormatText";
 const _SFUSO = "StaticFileUrlSourceOptions";
+const _SFWN = "ShareFlowsWithNamespace";
 const _SFc = "ScheduleFrequency";
 const _SFe = "SenderFault";
 const _SFea = "SearchFlows";
 const _SFear = "SearchFolders";
 const _SFec = "SecondaryForeground";
 const _SFel = "SelectedFields";
+const _SFh = "ShareFlows";
 const _SFn = "SnapshotFile";
 const _SFo = "SourceField";
 const _SFt = "StaticFile";
@@ -3534,9 +3582,12 @@ const _SHA = "ShareHubspotAction";
 const _SHDS = "SapHanaDataSource";
 const _SHFA = "ShareHuggingFaceAction";
 const _SHGIA = "ShareHGInsightsAction";
+const _SHLAIA = "ShareHarveyLegalAIAction";
 const _SI = "ScheduleId";
 const _SIA = "ShareIntercomAction";
+const _SICDA = "ShareInformaticaCatalogDiscoveryAction";
 const _SIDCKB = "ShareIDCKnowledgeBase";
+const _SIDEA = "ShareInformaticaDataExplorerAction";
 const _SIDS = "ShareImpalaDataSource";
 const _SII = "SheetImageId";
 const _SIL = "SourceItemsLimit";
@@ -3583,6 +3634,7 @@ const _SKRE = "SuccessfulKeyRegistrationEntry";
 const _SKREu = "SuccessfulKeyRegistrationEntries";
 const _SL = "SensitiveLong";
 const _SLA = "ShareLinearAction";
+const _SLAh = "ShareLegoraAction";
 const _SLC = "SectionLayoutConfiguration";
 const _SLEMO = "SheetLayoutElementMaximizationOption";
 const _SLG = "SheetLayoutGroup";
@@ -3598,6 +3650,7 @@ const _SLh = "SheetList";
 const _SLt = "StandardLayout";
 const _SM = "SmallMultiples";
 const _SMA = "ShareMondayAction";
+const _SMAA = "ShareMetaAdsAction";
 const _SMADS = "ShareMongoAtlasDataSource";
 const _SMAP = "SmallMultiplesAxisProperties";
 const _SMAh = "ShareMoodysAction";
@@ -3620,6 +3673,7 @@ const _SN = "SheetName";
 const _SNA = "ServiceNowAction";
 const _SNAh = "ShareNotionAction";
 const _SNAi = "SimpleNumericalAggregation";
+const _SNDA = "ShareNetDocumentsAction";
 const _SNDS = "ServiceNowDataSource";
 const _SNP = "ServiceNowParameters";
 const _SNRA = "ShareNewRelicAction";
@@ -3671,6 +3725,7 @@ const _SPV = "ScatterPlotVisual";
 const _SPVC = "SetParameterValueConfiguration";
 const _SPVCL = "SetParameterValueConfigurationList";
 const _SPa = "S3Parameters";
+const _SPh = "SharePlugin";
 const _SPn = "SnowflakeParameters";
 const _SPo = "SortPaths";
 const _SPp = "SparkParameters";
@@ -3715,6 +3770,8 @@ const _SSB = "SideSpecificBorder";
 const _SSCI = "SourceSheetControlId";
 const _SSDC = "SnapshotS3DestinationConfiguration";
 const _SSDCL = "SnapshotS3DestinationConfigurationList";
+const _SSDI = "SetSkillDefaultInstall";
+const _SSDIFN = "SetSkillDefaultInstallForNamespace";
 const _SSDS = "ShareS3DataSource";
 const _SSDSh = "ShareSnowflakeDataSource";
 const _SSDSha = "ShareStarburstDataSource";
@@ -3744,6 +3801,7 @@ const _SSTDS = "ShareS3TablesDataSource";
 const _SSTVC = "SameSheetTargetVisualConfiguration";
 const _SSU = "SensitiveS3Uri";
 const _SSV = "StringStaticValues";
+const _SSWN = "ShareSkillWithNamespace";
 const _SSc = "ScheduleSummaries";
 const _SScr = "ScrollStatus";
 const _SSe = "SecondSource";
@@ -3752,6 +3810,7 @@ const _SSec = "SectionStyle";
 const _SSel = "SelectedSheets";
 const _SSele = "SelectionScope";
 const _SSh = "ShareSpaces";
+const _SSha = "ShareSkill";
 const _SShe = "SheetStyle";
 const _SShee = "SheetSelections";
 const _SSo = "S3Source";
@@ -3763,6 +3822,7 @@ const _SSym = "SymbolStyle";
 const _ST = "SensitiveText";
 const _STA = "ShareTextractAction";
 const _STAF = "SimpleTotalAggregationFunction";
+const _STAh = "ShareTableauAction";
 const _STAp = "SpacesToAdd";
 const _STB = "SheetTextBox";
 const _STBI = "SheetTextBoxId";
@@ -3816,6 +3876,7 @@ const _SUS = "SelfUpgradeStatus";
 const _SUUR = "SelfUpgradeUserRole";
 const _SUi = "SizeUnit";
 const _SV = "SharedView";
+const _SVA = "ShareVeriskAction";
 const _SVAA = "ShareVisierAgentAction";
 const _SVC = "SharedViewConfigurations";
 const _SVFC = "SecondaryValueFontConfiguration";
@@ -3862,6 +3923,7 @@ const _She = "Sheet";
 const _Sho = "Show";
 const _Si = "Size";
 const _Siz = "Sizes";
+const _Sk = "Skill";
 const _Sl = "Slider";
 const _Slo = "Slot";
 const _Slot = "Slots";
@@ -3896,6 +3958,7 @@ const _TAO = "TotalAggregationOptions";
 const _TAOL = "TotalAggregationOptionList";
 const _TAOo = "TotalAggregationOption";
 const _TAOr = "TrendArrowOptions";
+const _TAa = "TableauAction";
 const _TAe = "TextractAction";
 const _TAem = "TemplateAlias";
 const _TAemp = "TemplateArn";
@@ -4014,7 +4077,7 @@ const _TL = "TileLayout";
 const _TLO = "TickLabelOptions";
 const _TLS = "TileLayoutStyle";
 const _TLa = "TagList";
-const _TM = "TableMap";
+const _TM = "TaskManagement";
 const _TMAFW = "TreeMapAggregatedFieldWells";
 const _TMC = "TreeMapConfiguration";
 const _TMDFL = "TreeMapDimensionFieldList";
@@ -4025,6 +4088,7 @@ const _TMS = "TreeMapSort";
 const _TMSC = "TreeMapSortConfiguration";
 const _TMV = "TreeMapVisual";
 const _TMVD = "TagMultiValueDelimiter";
+const _TMa = "TableMap";
 const _TN = "TopicName";
 const _TNE = "TopicNamedEntity";
 const _TNEF = "TopicNumericEqualityFilter";
@@ -4179,6 +4243,7 @@ const _UAA = "UseAsanaAction";
 const _UAADS = "UpdateAdobeAnalyticsDataSource";
 const _UAAs = "UseAirtableAction";
 const _UAAse = "UseAdobeAction";
+const _UAAsem = "UseAmplitudeAction";
 const _UABARSA = "UseAmazonBedrockARSAction";
 const _UABFSA = "UseAmazonBedrockFSAction";
 const _UABKRSA = "UseAmazonBedrockKRSAction";
@@ -4221,10 +4286,12 @@ const _UARp = "UpdateAgentResponse";
 const _UARpd = "UpdateAnalysisRequest";
 const _UARpda = "UpdateAnalysisResponse";
 const _UAS = "UpdateAccountSettings";
+const _UASPA = "UseAmazonSellingPartnerAction";
 const _UASR = "UpdateAccountSettingsRequest";
 const _UASRp = "UpdateAccountSettingsResponse";
 const _UASTA = "UseAmazonSThreeAction";
 const _UAWS = "UseAgentWebSearch";
+const _UAWSECA = "UseAWSEventsCentralAction";
 const _UAWTEG = "UpdateApplicationWithTokenExchangeGrant";
 const _UAWTEGR = "UpdateApplicationWithTokenExchangeGrantRequest";
 const _UAWTEGRp = "UpdateApplicationWithTokenExchangeGrantResponse";
@@ -4257,6 +4324,7 @@ const _UC = "UserConfiguration";
 const _UCA = "UseConfluenceAction";
 const _UCAA = "UseCanvaAgentAction";
 const _UCAs = "UseComprehendAction";
+const _UCAse = "UseClioAction";
 const _UCC = "UnmaterializedCalculatedColumns";
 const _UCCL = "UnmaterializedCalculatedColumnList";
 const _UCCn = "UnmaterializedCalculatedColumn";
@@ -4273,6 +4341,7 @@ const _UCs = "UserCount";
 const _UD = "UpdateDashboard";
 const _UDA = "UseDropboxAction";
 const _UDABA = "UseDunAndBradstreetAction";
+const _UDAs = "UseDocusignAction";
 const _UDDDS = "UpdateDocumentDbDataSource";
 const _UDDDSp = "UpdateDynamoDbDataSource";
 const _UDDS = "UpdateDatabricksDataSource";
@@ -4312,6 +4381,7 @@ const _UDSRpdat = "UpdateDlpSettingRequest";
 const _UDSRpdate = "UpdateDlpSettingResponse";
 const _UDSp = "UpdateDataSource";
 const _UDSpd = "UpdateDlpSetting";
+const _UEAIA = "UseEpiqAIAction";
 const _UEAIE = "UseExcelAddInExtension";
 const _UEDS = "UpdateExasolDataSource";
 const _UEV = "UserExperienceVersion";
@@ -4359,6 +4429,7 @@ const _UGp = "UpdateGroup";
 const _UHA = "UseHubspotAction";
 const _UHFA = "UseHuggingFaceAction";
 const _UHGIA = "UseHGInsightsAction";
+const _UHLAIA = "UseHarveyLegalAIAction";
 const _UI = "UnicodeIcon";
 const _UIA = "UseIntercomAction";
 const _UIAMPA = "UpdateIAMPolicyAssignment";
@@ -4368,6 +4439,7 @@ const _UIC = "UserIndexCapacity";
 const _UICAA = "UpdateInboundConnectorApplicationAssociations";
 const _UICAAR = "UpdateInboundConnectorApplicationAssociationsRequest";
 const _UICAARp = "UpdateInboundConnectorApplicationAssociationsResponse";
+const _UICDA = "UseInformaticaCatalogDiscoveryAction";
 const _UICF = "UserIndexCapacityFilters";
 const _UICFs = "UserIndexCapacityFilter";
 const _UICL = "UserIndexCapacityList";
@@ -4376,6 +4448,7 @@ const _UICR = "UpdateInboundConnectorRequest";
 const _UICRp = "UpdateInboundConnectorResponse";
 const _UICp = "UpdateInboundConnector";
 const _UIDCKB = "UseIDCKnowledgeBase";
+const _UIDEA = "UseInformaticaDataExplorerAction";
 const _UIDS = "UpdateImpalaDataSource";
 const _UIPC = "UpdateIdentityPropagationConfig";
 const _UIPCR = "UpdateIdentityPropagationConfigRequest";
@@ -4404,6 +4477,7 @@ const _UKRRp = "UpdateKeyRegistrationResponse";
 const _UKn = "UniqueKeys";
 const _UL = "UserList";
 const _ULA = "UseLinearAction";
+const _ULAs = "UseLegoraAction";
 const _ULCI = "UnpivotedLabelColumnId";
 const _ULCN = "UnpivotedLabelColumnName";
 const _ULE = "UserLimitsEntry";
@@ -4415,6 +4489,7 @@ const _ULPR = "UpdateLimitsProfileRequest";
 const _ULPRp = "UpdateLimitsProfileResponse";
 const _ULs = "UserLimits";
 const _UMA = "UseMondayAction";
+const _UMAA = "UseMetaAdsAction";
 const _UMADS = "UpdateMongoAtlasDataSource";
 const _UMAs = "UseMoodysAction";
 const _UMCPA = "UseMCPAction";
@@ -4426,6 +4501,7 @@ const _UMSTA = "UseMSTeamsAction";
 const _UN = "UserName";
 const _UNA = "UseNotionAction";
 const _UNC = "UserNameColumn";
+const _UNDA = "UseNetDocumentsAction";
 const _UNOEF = "UserNameOrEmailFilter";
 const _UNRA = "UseNewRelicAction";
 const _UO = "UseOrdering";
@@ -4496,6 +4572,7 @@ const _USAPPMDA = "UseSAPProductMasterDataAction";
 const _USAs = "UseSalesforceAction";
 const _USAse = "UseSmartsheetAction";
 const _USAseh = "UseShopifyAction";
+const _USAsem = "UseSmartApprovals";
 const _USDS = "UpdateS3DataSource";
 const _USDSp = "UpdateSnowflakeDataSource";
 const _USDSpd = "UpdateStarburstDataSource";
@@ -4543,6 +4620,7 @@ const _UTARpd = "UpdateThemeAliasRequest";
 const _UTARpda = "UpdateThemeAliasResponse";
 const _UTAp = "UpdateTemplateAlias";
 const _UTApd = "UpdateThemeAlias";
+const _UTAs = "UseTableauAction";
 const _UTDS = "UpdateTimestreamDataSource";
 const _UTDSp = "UpdateTrinoDataSource";
 const _UTDSpd = "UpdateTeradataDataSource";
@@ -4581,10 +4659,12 @@ const _UUEE = "UnsupportedUserEditionException";
 const _UUR = "UpdateUserRequest";
 const _UURp = "UpdateUserResponse";
 const _UV = "UniqueValues";
+const _UVA = "UseVeriskAction";
 const _UVAA = "UseVisierAgentAction";
 const _UVC = "UniqueValuesComputation";
 const _UVCI = "UnpivotedValueColumnId";
 const _UVCN = "UnpivotedValueColumnName";
+const _UVM = "UseVoiceMode";
 const _UVPCC = "UpdateVPCConnection";
 const _UVPCCR = "UpdateVPCConnectionRequest";
 const _UVPCCRp = "UpdateVPCConnectionResponse";
@@ -4603,7 +4683,8 @@ const _VA = "ValueAxis";
 const _VAA = "VisierAgentAction";
 const _VASO = "VisualAxisSortOption";
 const _VASPICEC = "ViewAccountSPICECapacity";
-const _VAe = "VersionArn";
+const _VAe = "VeriskAction";
+const _VAer = "VersionArn";
 const _VCA = "VpcConnectionArn";
 const _VCAD = "VisualCustomActionDefaults";
 const _VCAFL = "VisualCustomizationAdditionalFieldsList";
@@ -6044,8 +6125,8 @@ export var CancelIngestionResponse$: StaticStructureSchema = [3, n0, _CIRa,
 ];
 export var Capabilities$: StaticStructureSchema = [3, n0, _Cap,
   0,
-  [_ETC, _ETE, _ETP, _PR, _CAUT, _AORADFA, _SAh, _CAUD, _SDh, _SDER, _CAUDER, _SDha, _CAUTA, _RSF, _CSF, _CAUDS, _SDS, _VASPICEC, _CSPICED, _ETPISR, _ETCISR, _ETEISR, _ICISRE, _Da, _An, _Au, _Fl, _Ap, _CAUA, _SAha, _IAAII, _AANDS, _PWA, _UBM, _PFUT, _AFSR, _UAWS, _KB, _CAUKB, _SKB, _SPKB, _CAUSPKB, _SSPKB, _USPKB, _GDKB, _CAUGDKB, _SGDKB, _UGDKB, _WCKB, _CAUWCKB, _SWCKB, _UWCKB, _SKBn, _CAUSKB, _SSKB, _USKB, _CKB, _CAUCKB, _SCKB, _UCKB, _ODKB, _CAUODKB, _SODKB, _UODKB, _QBKB, _CAUQBKB, _SQBKB, _UQBKB, _BMKB, _CAUBMKB, _SBMKB, _UBMKB, _BKB, _CAUBKB, _SBKB, _UBKB, _IDCKB, _CAUIDCKB, _SIDCKB, _UIDCKB, _Act, _GHTTPA, _CAUGHTTPA, _SGHTTPA, _UGHTTPA, _AAs, _CAUAA, _SAAh, _UAA, _SAl, _CAUSA, _SSA, _USA, _SNA, _CAUSNA, _SSNA, _USNA, _SAa, _CAUSAr, _SSAh, _USAs, _MSEA, _CAUMSEA, _SMSEA, _UMSEA, _PDA, _CAUPDA, _SPDA, _UPDA, _JA, _CAUJA, _SJA, _UJA, _CAo, _CAUCA, _SCA, _UCA, _ODA, _CAUODA, _SODA, _UODA, _SPA, _CAUSPA, _SSPA, _USPA, _MSTA, _CAUMSTA, _SMSTA, _UMSTA, _GCA, _CAUGCA, _SGCA, _UGCA, _ZA, _CAUZA, _SZA, _UZA, _SAm, _CAUSAre, _SSAha, _USAse, _SAPBPA, _CAUSAPBPA, _SSAPBPA, _USAPBPA, _SAPPMDA, _CAUSAPPMDA, _SSAPPMDA, _USAPPMDA, _SAPPIA, _CAUSAPPIA, _SSAPPIA, _USAPPIA, _SAPBOMA, _CAUSAPBOMA, _SSAPBOMA, _USAPBOMA, _SAPMSA, _CAUSAPMSA, _SSAPMSA, _USAPMSA, _FSA, _CAUFSA, _SFSA, _UFSA, _ASTA, _CAUASTA, _SASTA, _UASTA, _TAe, _CAUTAr, _STA, _UTA, _CAom, _CAUCAr, _SCAh, _UCAs, _CMA, _CAUCMA, _SCMA, _UCMA, _ABARSA, _CAUABARSA, _SABARSA, _UABARSA, _ABFSA, _CAUABFSA, _SABFSA, _UABFSA, _ABKRSA, _CAUABKRSA, _SABKRSA, _UABKRSA, _MCPA, _CAUMCPA, _SMCPA, _UMCPA, _LMCPA, _CAULMCPA, _ULMCPA, _OAPIA, _CAUOAPIA, _SOAPIA, _UOAPIA, _SPGMIA, _CAUSPGMIA, _SSPGMIA, _USPGMIA, _SPGEA, _CAUSPGEA, _SSPGEA, _USPGEA, _BHRA, _CAUBHRA, _SBHRA, _UBHRA, _BAA, _CAUBAA, _SBAA, _UBAA, _CAA, _CAUCAA, _SCAA, _UCAA, _GAi, _CAUGA, _SGA, _UGA, _NA, _CAUNA, _SNAh, _UNA, _LA, _CAULA, _SLA, _ULA, _HFA, _CAUHFA, _SHFA, _UHFA, _MA, _CAUMA, _SMA, _UMA, _HA, _CAUHA, _SHA, _UHA, _IAn, _CAUIA, _SIA, _UIA, _NRA, _CAUNRA, _SNRA, _UNRA, _PDAA, _CAUPDAA, _SPDAA, _UPDAA, _VAA, _CAUVAA, _SVAA, _UVAA, _ZAo, _CAUZAr, _SZAh, _UZAs, _SFA, _CAUSFA, _SSFA, _USFA, _ZAa, _CAUZAre, _SZAha, _UZAse, _AAi, _CAUAAr, _SAAha, _UAAs, _DA, _CAUDA, _SDA, _UDA, _GAm, _CAUGAr, _SGAh, _UGAs, _GAA, _CAUGAA, _SGAA, _UGAA, _GDA, _CAUGDA, _SGDA, _UGDA, _GDAo, _CAUGDAr, _SGDAh, _UGDAs, _GMA, _CAUGMA, _SGMA, _UGMA, _GSA, _CAUGSA, _SGSA, _UGSA, _GSAo, _CAUGSAr, _SGSAh, _UGSAs, _QBA, _CAUQBA, _SQBA, _UQBA, _FAi, _CAUFA, _SFAh, _UFA, _WAA, _CAUWAA, _SWAA, _UWAA, _GCAo, _CAUGCAr, _SGCAh, _UGCAs, _ONA, _CAUONA, _SONA, _UONA, _SAho, _CAUSArea, _SSAhar, _USAseh, _AAd, _CAUAAre, _SAAhar, _UAAse, _CWVA, _CAUCWVA, _SCWVA, _UCWVA, _CWMA, _CAUCWMA, _SCWMA, _UCWMA, _DABA, _CAUDABA, _SDABA, _UDABA, _HGIA, _CAUHGIA, _SHGIA, _UHGIA, _ZIA, _CAUZIA, _SZIA, _UZIA, _MAo, _CAUMAr, _SMAh, _UMAs, _BAe, _CAUBA, _SBA, _UBA, _GAo, _CAUGAre, _SGAha, _UGAse, _Top, _EVWQ, _BCFWQ, _CDESWQ, _Spa, _CSr, _SSh, _CAh, _CCA, _SCAha, _Res, _SUUR, _Ext, _UBE, _UWAIE, _UOAIE, _UEAIE, _UPAIE, _MSF, _GAe, _Sto, _Sc, _Tr, _STc, _IET, _QET, _FDS, _CFDS, _UFDS, _SFDS, _SDSa, _CSDS, _USDS, _SSDS, _SADS, _CSADS, _USADS, _SSADS, _STDS, _CSTDS, _USTDS, _SSTDS, _ADS, _CADS, _UADS, _SADSh, _RDS, _CRDS, _URDS, _SRDS, _RADDS, _CRADDS, _URADDS, _SRADDS, _RMDS, _CRMDS, _URMDS, _SRMDS, _OSDS, _COSDS, _UOSDS, _SOSDS, _TDS, _CTDS, _UTDS, _STDSh, _ADSu, _CADSr, _UADSp, _SADSha, _MSDS, _CMSDS, _UMSDS, _SMSDS, _PSDS, _CPSDS, _UPSDS, _SPSDS, _ODS, _CODS, _UODS, _SODS, _SSDSq, _CSSDS, _USSDS, _SSSDS, _MDDS, _CMDDS, _UMDDS, _SMDDS, _SDSn, _CSDSr, _USDSp, _SSDSh, _GBQDS, _CGBQDS, _UGBQDS, _SGBQDS, _DDS, _CDDS, _UDDS, _SDDS, _SDSt, _CSDSre, _USDSpd, _SSDSha, _TDSr, _CTDSr, _UTDSp, _STDSha, _IDS, _CIDS, _UIDS, _SIDS, _TDSe, _CTDSre, _UTDSpd, _STDShar, _PDS, _CPDS, _UPDS, _SPDS, _SDSp, _CSDSrea, _USDSpda, _SSDShar, _EDS, _CEDS, _UEDS, _SEDS, _DDSb, _CDDSr, _UDDSp, _SDDSh, _SHDS, _CSHDS, _USHDS, _SSHDS, _DDSe, _CDDSre, _UDDSpd, _SDDSha, _DDSr, _CDDSrea, _UDDSpda, _SDDShar, _SDSal, _CSDSreat, _USDSpdat, _SSDShare, _RDSa, _CRDSr, _URDSp, _SRDSh, _PPDS, _CPPDS, _UPPDS, _SPPDS, _SDSq, _CSDSreate, _USDSpdate, _SSDShareq, _GHDS, _CGHDS, _UGHDS, _SGHDS, _TDSw, _CTDSrea, _UTDSpda, _STDShare, _JDS, _CJDS, _UJDS, _SJDS, _SNDS, _CSNDS, _USNDS, _SSNDS, _AADS, _CAADS, _UAADS, _SAADS, _GADS, _CGADS, _UGADS, _SGADS, _GSDS, _CGSDS, _UGSDS, _SGSDS, _DDDS, _CDDDS, _UDDDS, _SDDDS, _MDDSo, _CMDDSr, _UMDDSp, _SMDDSh, _MADS, _CMADS, _UMADS, _SMADS, _DDDSy, _CDDDSr, _UDDDSp, _SDDDSh],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  [_ETC, _ETE, _ETP, _PR, _CAUT, _AORADFA, _SAh, _CAUD, _SDh, _SDER, _CAUDER, _SDha, _CAUTA, _RSF, _CSF, _CAUDS, _SDS, _VASPICEC, _CSPICED, _ETPISR, _ETCISR, _ETEISR, _ICISRE, _Da, _An, _Au, _Fl, _Ap, _CAUA, _SAha, _IAAII, _AANDS, _PWA, _UBM, _PFUT, _AFSR, _UAWS, _KB, _CAUKB, _SKB, _SPKB, _CAUSPKB, _SSPKB, _USPKB, _GDKB, _CAUGDKB, _SGDKB, _UGDKB, _WCKB, _CAUWCKB, _SWCKB, _UWCKB, _SKBn, _CAUSKB, _SSKB, _USKB, _CKB, _CAUCKB, _SCKB, _UCKB, _ODKB, _CAUODKB, _SODKB, _UODKB, _QBKB, _CAUQBKB, _SQBKB, _UQBKB, _BMKB, _CAUBMKB, _SBMKB, _UBMKB, _BKB, _CAUBKB, _SBKB, _UBKB, _IDCKB, _CAUIDCKB, _SIDCKB, _UIDCKB, _Act, _GHTTPA, _CAUGHTTPA, _SGHTTPA, _UGHTTPA, _AAs, _CAUAA, _SAAh, _UAA, _SAl, _CAUSA, _SSA, _USA, _SNA, _CAUSNA, _SSNA, _USNA, _SAa, _CAUSAr, _SSAh, _USAs, _MSEA, _CAUMSEA, _SMSEA, _UMSEA, _PDA, _CAUPDA, _SPDA, _UPDA, _JA, _CAUJA, _SJA, _UJA, _CAo, _CAUCA, _SCA, _UCA, _ODA, _CAUODA, _SODA, _UODA, _SPA, _CAUSPA, _SSPA, _USPA, _MSTA, _CAUMSTA, _SMSTA, _UMSTA, _GCA, _CAUGCA, _SGCA, _UGCA, _ZA, _CAUZA, _SZA, _UZA, _SAm, _CAUSAre, _SSAha, _USAse, _SAPBPA, _CAUSAPBPA, _SSAPBPA, _USAPBPA, _SAPPMDA, _CAUSAPPMDA, _SSAPPMDA, _USAPPMDA, _SAPPIA, _CAUSAPPIA, _SSAPPIA, _USAPPIA, _SAPBOMA, _CAUSAPBOMA, _SSAPBOMA, _USAPBOMA, _SAPMSA, _CAUSAPMSA, _SSAPMSA, _USAPMSA, _FSA, _CAUFSA, _SFSA, _UFSA, _ASTA, _CAUASTA, _SASTA, _UASTA, _TAe, _CAUTAr, _STA, _UTA, _CAom, _CAUCAr, _SCAh, _UCAs, _CMA, _CAUCMA, _SCMA, _UCMA, _ABARSA, _CAUABARSA, _SABARSA, _UABARSA, _ABFSA, _CAUABFSA, _SABFSA, _UABFSA, _ABKRSA, _CAUABKRSA, _SABKRSA, _UABKRSA, _MCPA, _CAUMCPA, _SMCPA, _UMCPA, _LMCPA, _CAULMCPA, _ULMCPA, _OAPIA, _CAUOAPIA, _SOAPIA, _UOAPIA, _SPGMIA, _CAUSPGMIA, _SSPGMIA, _USPGMIA, _SPGEA, _CAUSPGEA, _SSPGEA, _USPGEA, _BHRA, _CAUBHRA, _SBHRA, _UBHRA, _BAA, _CAUBAA, _SBAA, _UBAA, _CAA, _CAUCAA, _SCAA, _UCAA, _GAi, _CAUGA, _SGA, _UGA, _NA, _CAUNA, _SNAh, _UNA, _LA, _CAULA, _SLA, _ULA, _HFA, _CAUHFA, _SHFA, _UHFA, _MA, _CAUMA, _SMA, _UMA, _HA, _CAUHA, _SHA, _UHA, _IAn, _CAUIA, _SIA, _UIA, _NRA, _CAUNRA, _SNRA, _UNRA, _PDAA, _CAUPDAA, _SPDAA, _UPDAA, _VAA, _CAUVAA, _SVAA, _UVAA, _ZAo, _CAUZAr, _SZAh, _UZAs, _SFA, _CAUSFA, _SSFA, _USFA, _ZAa, _CAUZAre, _SZAha, _UZAse, _AAi, _CAUAAr, _SAAha, _UAAs, _DA, _CAUDA, _SDA, _UDA, _GAm, _CAUGAr, _SGAh, _UGAs, _GAA, _CAUGAA, _SGAA, _UGAA, _GDA, _CAUGDA, _SGDA, _UGDA, _GDAo, _CAUGDAr, _SGDAh, _UGDAs, _GMA, _CAUGMA, _SGMA, _UGMA, _GSA, _CAUGSA, _SGSA, _UGSA, _GSAo, _CAUGSAr, _SGSAh, _UGSAs, _QBA, _CAUQBA, _SQBA, _UQBA, _FAi, _CAUFA, _SFAh, _UFA, _WAA, _CAUWAA, _SWAA, _UWAA, _GCAo, _CAUGCAr, _SGCAh, _UGCAs, _ONA, _CAUONA, _SONA, _UONA, _SAho, _CAUSArea, _SSAhar, _USAseh, _AAd, _CAUAAre, _SAAhar, _UAAse, _CWVA, _CAUCWVA, _SCWVA, _UCWVA, _CWMA, _CAUCWMA, _SCWMA, _UCWMA, _DABA, _CAUDABA, _SDABA, _UDABA, _HGIA, _CAUHGIA, _SHGIA, _UHGIA, _ZIA, _CAUZIA, _SZIA, _UZIA, _MAo, _CAUMAr, _SMAh, _UMAs, _BAe, _CAUBA, _SBA, _UBA, _GAo, _CAUGAre, _SGAha, _UGAse, _AAm, _CAUAArea, _SAAhare, _UAAsem, _ASPA, _CAUASPA, _SASPA, _UASPA, _DAo, _CAUDAr, _SDAh, _UDAs, _EAIA, _CAUEAIA, _SEAIA, _UEAIA, _ICDA, _CAUICDA, _SICDA, _UICDA, _IDEA, _CAUIDEA, _SIDEA, _UIDEA, _NDA, _CAUNDA, _SNDA, _UNDA, _VAe, _CAUVA, _SVA, _UVA, _HLAIA, _CAUHLAIA, _SHLAIA, _UHLAIA, _AWSECA, _CAUAWSECA, _SAWSECA, _UAWSECA, _TAa, _CAUTAre, _STAh, _UTAs, _CAl, _CAUCAre, _SCAha, _UCAse, _LAe, _CAULAr, _SLAh, _ULAs, _MAA, _CAUMAA, _SMAA, _UMAA, _Top, _EVWQ, _BCFWQ, _CDESWQ, _Spa, _CSr, _SSh, _CAh, _CCA, _SCAhar, _Res, _SUUR, _Ext, _UBE, _UWAIE, _UOAIE, _UEAIE, _UPAIE, _MSF, _GAe, _Sto, _Sc, _Tr, _STc, _IET, _QET, _FDS, _CFDS, _UFDS, _SFDS, _SDSa, _CSDS, _USDS, _SSDS, _SADS, _CSADS, _USADS, _SSADS, _STDS, _CSTDS, _USTDS, _SSTDS, _ADS, _CADS, _UADS, _SADSh, _RDS, _CRDS, _URDS, _SRDS, _RADDS, _CRADDS, _URADDS, _SRADDS, _RMDS, _CRMDS, _URMDS, _SRMDS, _OSDS, _COSDS, _UOSDS, _SOSDS, _TDS, _CTDS, _UTDS, _STDSh, _ADSu, _CADSr, _UADSp, _SADSha, _MSDS, _CMSDS, _UMSDS, _SMSDS, _PSDS, _CPSDS, _UPSDS, _SPSDS, _ODS, _CODS, _UODS, _SODS, _SSDSq, _CSSDS, _USSDS, _SSSDS, _MDDS, _CMDDS, _UMDDS, _SMDDS, _SDSn, _CSDSr, _USDSp, _SSDSh, _GBQDS, _CGBQDS, _UGBQDS, _SGBQDS, _DDS, _CDDS, _UDDS, _SDDS, _SDSt, _CSDSre, _USDSpd, _SSDSha, _TDSr, _CTDSr, _UTDSp, _STDSha, _IDS, _CIDS, _UIDS, _SIDS, _TDSe, _CTDSre, _UTDSpd, _STDShar, _PDS, _CPDS, _UPDS, _SPDS, _SDSp, _CSDSrea, _USDSpda, _SSDShar, _EDS, _CEDS, _UEDS, _SEDS, _DDSb, _CDDSr, _UDDSp, _SDDSh, _SHDS, _CSHDS, _USHDS, _SSHDS, _DDSe, _CDDSre, _UDDSpd, _SDDSha, _DDSr, _CDDSrea, _UDDSpda, _SDDShar, _SDSal, _CSDSreat, _USDSpdat, _SSDShare, _RDSa, _CRDSr, _URDSp, _SRDSh, _PPDS, _CPPDS, _UPPDS, _SPPDS, _SDSq, _CSDSreate, _USDSpdate, _SSDShareq, _GHDS, _CGHDS, _UGHDS, _SGHDS, _TDSw, _CTDSrea, _UTDSpda, _STDShare, _JDS, _CJDS, _UJDS, _SJDS, _SNDS, _CSNDS, _USNDS, _SSNDS, _AADS, _CAADS, _UAADS, _SAADS, _GADS, _CGADS, _UGADS, _SGADS, _GSDS, _CGSDS, _UGSDS, _SGSDS, _DDDS, _CDDDS, _UDDDS, _SDDDS, _MDDSo, _CMDDSr, _UMDDSp, _SMDDSh, _MADS, _CMADS, _UMADS, _SMADS, _DDDSy, _CDDDSr, _UDDDSp, _SDDDSh, _RMBA, _BAr, _EB, _KM, _CAUBK, _CEo, _SFh, _SFWN, _IG, _TM, _QD, _CNh, _Sk, _SSha, _SSWN, _Pl, _SPh, _USAsem, _UVM, _MT, _Br, _ACPA, _SSDI, _SSDIFN, _SCADI],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 ];
 export var CapacityBytesRangeFilter$: StaticStructureSchema = [3, n0, _CBRF,
   0,
@@ -6494,7 +6575,7 @@ export var CreateDashboardRequest$: StaticStructureSchema = [3, n0, _CDR,
 ];
 export var CreateDashboardResponse$: StaticStructureSchema = [3, n0, _CDRr,
   0,
-  [_A, _VAe, _DI, _CSre, _St, _RI],
+  [_A, _VAer, _DI, _CSre, _St, _RI],
   [0, 0, 0, 0, [1, 32], 0]
 ];
 export var CreateDataSetRequest$: StaticStructureSchema = [3, n0, _CDSR,
@@ -6539,7 +6620,7 @@ export var CreateFlowResponse$: StaticStructureSchema = [3, n0, _CFRr,
 ];
 export var CreateFolderMembershipRequest$: StaticStructureSchema = [3, n0, _CFMR,
   0,
-  [_AAI, _FI, _MI, _MT],
+  [_AAI, _FI, _MI, _MTe],
   [[0, 1], [0, 1], [0, 1], [0, 1]], 4
 ];
 export var CreateFolderMembershipResponse$: StaticStructureSchema = [3, n0, _CFMRr,
@@ -6704,7 +6785,7 @@ export var CreateTemplateRequest$: StaticStructureSchema = [3, n0, _CTR,
 ];
 export var CreateTemplateResponse$: StaticStructureSchema = [3, n0, _CTRr,
   0,
-  [_A, _VAe, _TIe, _CSre, _St, _RI],
+  [_A, _VAer, _TIe, _CSre, _St, _RI],
   [0, 0, 0, 0, [1, 32], 0]
 ];
 export var CreateThemeAliasRequest$: StaticStructureSchema = [3, n0, _CTARre,
@@ -6724,7 +6805,7 @@ export var CreateThemeRequest$: StaticStructureSchema = [3, n0, _CTRre,
 ];
 export var CreateThemeResponse$: StaticStructureSchema = [3, n0, _CTRrea,
   0,
-  [_A, _VAe, _TI, _CSre, _St, _RI],
+  [_A, _VAer, _TI, _CSre, _St, _RI],
   [0, 0, 0, 0, [1, 32], 0]
 ];
 export var CreateTopicRefreshScheduleRequest$: StaticStructureSchema = [3, n0, _CTRSR,
@@ -7089,7 +7170,7 @@ export var DataSetColumnIdMapping$: StaticStructureSchema = [3, n0, _DSCIM,
 ];
 export var DataSetConfiguration$: StaticStructureSchema = [3, n0, _DSCa,
   0,
-  [_Pl, _DSSa, _CGSL],
+  [_Pla, _DSSa, _CGSL],
   [0, () => DataSetSchema$, () => ColumnGroupSchemaList]
 ];
 export var DataSetDateComparisonFilterCondition$: StaticStructureSchema = [3, n0, _DSDCFC,
@@ -7644,7 +7725,7 @@ export var DeleteFlowResponse$: StaticStructureSchema = [3, n0, _DFRe,
 ];
 export var DeleteFolderMembershipRequest$: StaticStructureSchema = [3, n0, _DFMR,
   0,
-  [_AAI, _FI, _MI, _MT],
+  [_AAI, _FI, _MI, _MTe],
   [[0, 1], [0, 1], [0, 1], [0, 1]], 4
 ];
 export var DeleteFolderMembershipResponse$: StaticStructureSchema = [3, n0, _DFMRe,
@@ -8109,7 +8190,7 @@ export var DescribeBrandAssignmentRequest$: StaticStructureSchema = [3, n0, _DBA
 ];
 export var DescribeBrandAssignmentResponse$: StaticStructureSchema = [3, n0, _DBAResc,
   0,
-  [_RI, _BAr],
+  [_RI, _BAra],
   [0, 0]
 ];
 export var DescribeBrandPublishedVersionRequest$: StaticStructureSchema = [3, n0, _DBPVR,
@@ -8974,7 +9055,7 @@ export var FilterListControl$: StaticStructureSchema = [3, n0, _FLCi,
 ];
 export var FilterOperation$: StaticStructureSchema = [3, n0, _FO,
   0,
-  [_CEo, _SFCt, _NFCu, _DFC],
+  [_CEon, _SFCt, _NFCu, _DFC],
   [[() => Expression, 0], [() => DataSetStringFilterCondition$, 0], [() => DataSetNumericFilterCondition$, 0], [() => DataSetDateFilterCondition$, 0]]
 ];
 export var FilterOperationSelectedFieldsConfiguration$: StaticStructureSchema = [3, n0, _FOSFC,
@@ -9044,7 +9125,7 @@ export var Folder$: StaticStructureSchema = [3, n0, _Fol,
 ];
 export var FolderMember$: StaticStructureSchema = [3, n0, _FM,
   0,
-  [_MI, _MT],
+  [_MI, _MTe],
   [0, 0]
 ];
 export var FolderSearchFilter$: StaticStructureSchema = [3, n0, _FSF,
@@ -10244,7 +10325,7 @@ export var ListBrandsRequest$: StaticStructureSchema = [3, n0, _LBR,
 ];
 export var ListBrandsResponse$: StaticStructureSchema = [3, n0, _LBRi,
   0,
-  [_NT, _Br],
+  [_NT, _Bra],
   [0, () => BrandSummaryList]
 ];
 export var ListControlDisplayOptions$: StaticStructureSchema = [3, n0, _LCDO,
@@ -11264,7 +11345,7 @@ export var PivotTableVisual$: StaticStructureSchema = [3, n0, _PTV,
 ];
 export var PivotTotalOptions$: StaticStructureSchema = [3, n0, _PTOiv,
   0,
-  [_TVo, _Pla, _SScr, _CL, _TCS, _VCS, _MHCS, _TAO],
+  [_TVo, _Plac, _SScr, _CL, _TCS, _VCS, _MHCS, _TAO],
   [0, 0, 0, 0, () => TableCellStyle$, () => TableCellStyle$, () => TableCellStyle$, () => TotalAggregationOptionList]
 ];
 export var PluginVisual$: StaticStructureSchema = [3, n0, _PVl,
@@ -12069,7 +12150,7 @@ export var SemanticEntityType$: StaticStructureSchema = [3, n0, _SET,
 ];
 export var SemanticModelConfiguration$: StaticStructureSchema = [3, n0, _SMC,
   0,
-  [_TM, _SMe],
+  [_TMa, _SMe],
   [[() => SemanticTableMap, 0], [() => DataSetSemanticMetadataList, 0]]
 ];
 export var SemanticTable$: StaticStructureSchema = [3, n0, _STema,
@@ -12274,7 +12355,7 @@ export var Slot$: StaticStructureSchema = [3, n0, _Slo,
 ];
 export var SmallMultiplesAxisProperties$: StaticStructureSchema = [3, n0, _SMAP,
   0,
-  [_Sca, _Pla],
+  [_Sca, _Plac],
   [0, 0]
 ];
 export var SmallMultiplesOptions$: StaticStructureSchema = [3, n0, _SMO,
@@ -12954,7 +13035,7 @@ export var TopicConfigOptions$: StaticStructureSchema = [3, n0, _TCOo,
 ];
 export var TopicConfiguration$: StaticStructureSchema = [3, n0, _TCopi,
   0,
-  [_Pl, _DSSa, _CGSL],
+  [_Pla, _DSSa, _CGSL],
   [0, () => DataSetSchema$, () => ColumnGroupSchemaList]
 ];
 export var TopicConstantValue$: StaticStructureSchema = [3, n0, _TCVo,
@@ -13139,7 +13220,7 @@ export var TotalAggregationOption$: StaticStructureSchema = [3, n0, _TAOo,
 ];
 export var TotalOptions$: StaticStructureSchema = [3, n0, _TOot,
   0,
-  [_TVo, _Pla, _SScr, _CL, _TCS, _TAO],
+  [_TVo, _Plac, _SScr, _CL, _TCS, _TAO],
   [0, 0, 0, 0, () => TableCellStyle$, () => TotalAggregationOptionList]
 ];
 export var TransformOperationSource$: StaticStructureSchema = [3, n0, _TOS,
@@ -13389,12 +13470,12 @@ export var UpdateApprovalPolicyResponse$: StaticStructureSchema = [3, n0, _UAPRp
 ];
 export var UpdateBrandAssignmentRequest$: StaticStructureSchema = [3, n0, _UBAR,
   0,
-  [_AAI, _BAr],
+  [_AAI, _BAra],
   [[0, 1], 0], 2
 ];
 export var UpdateBrandAssignmentResponse$: StaticStructureSchema = [3, n0, _UBARp,
   0,
-  [_RI, _BAr],
+  [_RI, _BAra],
   [0, 0]
 ];
 export var UpdateBrandPublishedVersionRequest$: StaticStructureSchema = [3, n0, _UBPVR,
@@ -13464,7 +13545,7 @@ export var UpdateDashboardRequest$: StaticStructureSchema = [3, n0, _UDR,
 ];
 export var UpdateDashboardResponse$: StaticStructureSchema = [3, n0, _UDRp,
   0,
-  [_A, _VAe, _DI, _CSre, _St, _RI],
+  [_A, _VAer, _DI, _CSre, _St, _RI],
   [0, 0, 0, 0, 1, 0]
 ];
 export var UpdateDashboardsQAConfigurationRequest$: StaticStructureSchema = [3, n0, _UDQACR,
@@ -13844,7 +13925,7 @@ export var UpdateTemplateRequest$: StaticStructureSchema = [3, n0, _UTR,
 ];
 export var UpdateTemplateResponse$: StaticStructureSchema = [3, n0, _UTRp,
   0,
-  [_TIe, _A, _VAe, _CSre, _St, _RI],
+  [_TIe, _A, _VAer, _CSre, _St, _RI],
   [0, 0, 0, 0, [1, 32], 0]
 ];
 export var UpdateThemeAliasRequest$: StaticStructureSchema = [3, n0, _UTARpd,
@@ -13874,7 +13955,7 @@ export var UpdateThemeRequest$: StaticStructureSchema = [3, n0, _UTRpd,
 ];
 export var UpdateThemeResponse$: StaticStructureSchema = [3, n0, _UTRpda,
   0,
-  [_TI, _A, _VAe, _CSre, _St, _RI],
+  [_TI, _A, _VAer, _CSre, _St, _RI],
   [0, 0, 0, 0, [1, 32], 0]
 ];
 export var UpdateTopicPermissionsRequest$: StaticStructureSchema = [3, n0, _UTPRpdat,
