@@ -326,7 +326,7 @@ export interface CreateFileSystemRequest {
   PerformanceMode?: PerformanceMode | undefined;
 
   /**
-   * <p>Specifies whether the file system is encrypted. As of September 4, 2026, Amazon EFS encrypts all new
+   * <p>Specifies whether the file system is encrypted. Starting in December 2026, Amazon EFS encrypts all new
    *       file systems. The file system is encrypted even if you set this value to <code>false</code>. When creating a file system, you can specify an existing Key Management Service key (KMS key).
    *       If you don't specify a KMS key, then the default KMS key for
    *       Amazon EFS, <code>/aws/elasticfilesystem</code>, protects the file system.
@@ -591,7 +591,7 @@ export interface FileSystemDescription {
   PerformanceMode: PerformanceMode | undefined;
 
   /**
-   * <p>Specifies whether the file system is encrypted. As of September 4, 2026, Amazon EFS encrypts all new
+   * <p>Specifies whether the file system is encrypted. Starting in December 2026, Amazon EFS encrypts all new
    *       file systems.</p>
    * @public
    */
