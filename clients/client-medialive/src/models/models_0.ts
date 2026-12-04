@@ -8,7 +8,9 @@ import type {
   AacSpec,
   AacVbrQuality,
   AbWatermarkerIdLength,
+  AbWatermarkingFrequencyMode,
   AbWatermarkingProfile,
+  AbWatermarkingVmaskPreset,
   Ac3AttenuationControl,
   Ac3BitstreamMode,
   Ac3CodingMode,
@@ -2973,24 +2975,24 @@ export interface InputSpecification {
 }
 
 /**
- * Specification of the JPEG XS input for this channel. Use instead of inputSpecification when the input codec is JPEG XS.
+ * Specification of the JPEG XS (TR-07) input for a channel. Use this specification instead of InputSpecification for a channel that ingests JPEG XS video in an MPEG-2 transport stream from MEDIACONNECT or MEDIACONNECT_ROUTER inputs. All three fields are required, and each field has one valid value.
  * @public
  */
 export interface JpegXsInputSpecification {
   /**
-   * Input codec. Must be JPEGXS.
+   * The input codec. The only valid value is JPEGXS.
    * @public
    */
   Codec?: InputCodec | undefined;
 
   /**
-   * Maximum JPEG XS input bitrate
+   * The maximum input bitrate. The only valid value is MAX_500_MBPS.
    * @public
    */
   MaximumBitrate?: JpegXsInputMaximumBitrate | undefined;
 
   /**
-   * Maximum JPEG XS input resolution
+   * The maximum input resolution. The only valid value is HD.
    * @public
    */
   Resolution?: JpegXsInputResolution | undefined;
@@ -3253,7 +3255,7 @@ export interface ChannelSummary {
   InferenceSettings?: DescribeInferenceSettings | undefined;
 
   /**
-   * Specification of JPEG XS inputs for this channel
+   * Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video. Such a channel uses this specification instead of inputSpecification.
    * @public
    */
   JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
@@ -6774,18 +6776,24 @@ export interface ArchiveGroupSettings {
 }
 
 /**
- * The vendor-specified custom profile options
+ * Choose this profile when watermark robustness and detectability are your top priority. Provides direct control over embedding strength (PSNR) and frequency.
  * @public
  */
 export interface AbWatermarkingCustomProfile {
   /**
-   * The frequency with which watermarks will be embedded, in milliseconds.
+   * The frequency at which watermarks will be embedded
+   * When frequencyMode is milliseconds, this field represents milliseconds
+   * When frequencyMode is frames or periodical, this field represents a frame count
+   * When frequencyMode is none, watermarking is disabled and this field will have no effect
+   * See the documentation for frequencyMode for more detail about how these values are used.
+   * It is recommended that this setting results in at least one watermarked frame per GOP.
    * @public
    */
   EmbeddingFrequency: number | undefined;
 
   /**
    * The number of frames after scene-cut to embed the watermark.
+   * Set to -1 to disable watermarking by scene-cut detection.
    * @public
    */
   SceneCut: number | undefined;
@@ -6795,6 +6803,99 @@ export interface AbWatermarkingCustomProfile {
    * @public
    */
   TargetPsnr: number | undefined;
+
+  /**
+   * The frequency mode to use with the embeddingFrequency and initialOffset parameters. Default is milliseconds.
+   * 'none' - Periodic watermarking is disabled
+   * 'periodical' - The embeddingFrequency parameter specifies a regular distance (in frames) between embedded watermarks. It guarantees that each Nth frame is watermarked
+   * 'frames' - The embeddingFrequency parameter specifies the maximum interval between embedded watermarks in frames. At least one frame will be watermarked during the specified period.
+   * 'milliseconds' - The embeddingFrequency parameter specifies the maximum interval between embedded watermarks in milliseconds. At least one frame will be watermarked during the specified period.
+   * @public
+   */
+  FrequencyMode?: AbWatermarkingFrequencyMode | undefined;
+
+  /**
+   * The initial offset for the first embedded watermark (in frames).
+   * This parameter is used for periodic watermarking only when frequencyMode is either "periodical" or "frames".
+   * The offset value cannot exceed the value of the embeddingFrequency parameter.
+   * Set this paramter to -1 if there are no particular preferences.
+   * @public
+   */
+  InitialOffset?: number | undefined;
+}
+
+/**
+ * Choose this profile when preserving video fidelity is your top priority. Offers content-aware watermark placement with fine-grained control over visibility.
+ * @public
+ */
+export interface AbWatermarkingVmaskProfile {
+  /**
+   * The frequency at which watermarks will be embedded
+   * When frequencyMode is milliseconds, this field represents milliseconds
+   * When frequencyMode is frames or periodical, this field represents a frame count
+   * When frequencyMode is none, watermarking is disabled and this field will have no effect
+   * See the documentation for frequencyMode for more detail about how these values are used.
+   * It is recommended that this setting results in at least one watermarked frame per GOP.
+   * @public
+   */
+  EmbeddingFrequency: number | undefined;
+
+  /**
+   * The frequency mode to use with the embeddingFrequency and initialOffset parameters. Default is milliseconds.
+   * 'none' - Periodic watermarking is disabled
+   * 'periodical' - The embeddingFrequency parameter specifies a regular distance (in frames) between embedded watermarks. It guarantees that each Nth frame is watermarked
+   * 'frames' - The embeddingFrequency parameter specifies the maximum interval between embedded watermarks in frames. At least one frame will be watermarked during the specified period.
+   * 'milliseconds' - The embeddingFrequency parameter specifies the maximum interval between embedded watermarks in milliseconds. At least one frame will be watermarked during the specified period.
+   * @public
+   */
+  FrequencyMode?: AbWatermarkingFrequencyMode | undefined;
+
+  /**
+   * The initial offset for the first embedded watermark (in frames).
+   * This parameter is used for periodic watermarking only when frequencyMode is either "periodical" or "frames".
+   * The offset value cannot exceed the value of the embeddingFrequency parameter.
+   * Set this paramter to -1 if there are no particular preferences.
+   * @public
+   */
+  InitialOffset?: number | undefined;
+
+  /**
+   * The visibility mask preset. When set to "custom", the psnrLf, psnrHf, and strength
+   * values are used directly. Other presets use predefined PSNR and strength values.
+   * @public
+   */
+  Preset: AbWatermarkingVmaskPreset | undefined;
+
+  /**
+   * The base PSNR value for high-frequency embedding.
+   * Controls watermark strength in textured/detailed areas of the frame.
+   * This value is required when preset is set to "custom"
+   * @public
+   */
+  PsnrHf?: number | undefined;
+
+  /**
+   * The base PSNR value for low-frequency embedding.
+   * Controls watermark strength in smooth/flat areas of the frame.
+   * This value is required when preset is set to "custom"
+   * @public
+   */
+  PsnrLf?: number | undefined;
+
+  /**
+   * The number of frames after scene-cut to embed the watermark.
+   * Set to -1 to disable watermarking by scene-cut detection.
+   * @public
+   */
+  SceneCut: number | undefined;
+
+  /**
+   * The visibility mask strength.
+   * Higher values provide stronger masking of the watermark in visually sensitive regions.
+   * This value is required when preset is set to "custom"
+   * @public
+   */
+  Strength?: number | undefined;
 }
 
 /**
@@ -6850,6 +6951,14 @@ export interface CmafIngestAbWatermarkerIrdetoSettings {
    * @public
    */
   WatermarkIdLength?: AbWatermarkerIdLength | undefined;
+
+  /**
+   * The vendor-provided visibility mask profile values. Used when profile is set to "vmask".
+   * Vmask provides content-adaptive embedding that masks out frame areas where the watermark
+   * may become visible.
+   * @public
+   */
+  VmaskProfile?: AbWatermarkingVmaskProfile | undefined;
 }
 
 /**
@@ -7612,6 +7721,14 @@ export interface MediaPackageV2AbWatermarkerIrdetoSettings {
    * @public
    */
   WatermarkIdLength?: AbWatermarkerIdLength | undefined;
+
+  /**
+   * The vendor-provided visibility mask profile values. Used when profile is set to "vmask".
+   * Vmask provides content-adaptive embedding that masks out frame areas where the watermark
+   * may become visible.
+   * @public
+   */
+  VmaskProfile?: AbWatermarkingVmaskProfile | undefined;
 }
 
 /**
@@ -10133,45 +10250,3 @@ export interface H264Settings {
  * @public
  */
 export interface DolbyVision81Settings {}
-
-/**
- * H265 Color Space Settings
- * @public
- */
-export interface H265ColorSpaceSettings {
-  /**
-   * Passthrough applies no color space conversion to the output
-   * @public
-   */
-  ColorSpacePassthroughSettings?: ColorSpacePassthroughSettings | undefined;
-
-  /**
-   * Dolby Vision81 Settings
-   * @public
-   */
-  DolbyVision81Settings?: DolbyVision81Settings | undefined;
-
-  /**
-   * Hdr10 Settings
-   * @public
-   */
-  Hdr10Settings?: Hdr10Settings | undefined;
-
-  /**
-   * Rec601 Settings
-   * @public
-   */
-  Rec601Settings?: Rec601Settings | undefined;
-
-  /**
-   * Rec709 Settings
-   * @public
-   */
-  Rec709Settings?: Rec709Settings | undefined;
-
-  /**
-   * Hlg2020 Settings
-   * @public
-   */
-  Hlg2020Settings?: Hlg2020Settings | undefined;
-}

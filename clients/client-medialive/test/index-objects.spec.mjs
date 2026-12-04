@@ -9,7 +9,10 @@ import {
   AacVbrQuality,
   AbWatermarkerIdLength,
   AbWatermarkingCustomProfile$,
+  AbWatermarkingFrequencyMode,
   AbWatermarkingProfile,
+  AbWatermarkingVmaskPreset,
+  AbWatermarkingVmaskProfile$,
   Ac3AttenuationControl,
   Ac3BitstreamMode,
   Ac3CodingMode,
@@ -403,6 +406,7 @@ import {
   DisabledLockingSettings$,
   DolbyEProgramSelection,
   DolbyVision81Settings$,
+  DolbyVision84Settings$,
   DvbDashAccessibility,
   DvbNitSettings$,
   DvbSdtOutputSdt,
@@ -1549,6 +1553,7 @@ assert(typeof UpdateSdiSource$ === "object");
 // structural schemas
 assert(typeof AacSettings$ === "object");
 assert(typeof AbWatermarkingCustomProfile$ === "object");
+assert(typeof AbWatermarkingVmaskProfile$ === "object");
 assert(typeof Ac3Settings$ === "object");
 assert(typeof AcceptInputDeviceTransferRequest$ === "object");
 assert(typeof AcceptInputDeviceTransferResponse$ === "object");
@@ -1747,6 +1752,7 @@ assert(typeof DescribeThumbnailsRequest$ === "object");
 assert(typeof DescribeThumbnailsResponse$ === "object");
 assert(typeof DisabledLockingSettings$ === "object");
 assert(typeof DolbyVision81Settings$ === "object");
+assert(typeof DolbyVision84Settings$ === "object");
 assert(typeof DvbNitSettings$ === "object");
 assert(typeof DvbSdtSettings$ === "object");
 assert(typeof DvbSubDestinationSettings$ === "object");
@@ -2164,7 +2170,9 @@ assert(typeof AacRawFormat === "object");
 assert(typeof AacSpec === "object");
 assert(typeof AacVbrQuality === "object");
 assert(typeof AbWatermarkerIdLength === "object");
+assert(typeof AbWatermarkingFrequencyMode === "object");
 assert(typeof AbWatermarkingProfile === "object");
+assert(typeof AbWatermarkingVmaskPreset === "object");
 assert(typeof Ac3AttenuationControl === "object");
 assert(typeof Ac3BitstreamMode === "object");
 assert(typeof Ac3CodingMode === "object");

@@ -1,5 +1,6 @@
 // smithy-typescript generated code
 import type {
+  NetworkState,
   NodeConnectionState,
   NodeRole,
   NodeState,
@@ -7,8 +8,80 @@ import type {
   SdiSourceType,
   UpdateNodeStateShape,
 } from "./enums";
-import type { NodeInterfaceMapping, RenewalSettings, Reservation, SdiSourceMapping } from "./models_0";
-import type { SdiSource, SdiSourceMappingUpdateRequest } from "./models_1";
+import type { IpPool, NodeInterfaceMapping, RenewalSettings, Reservation, Route, SdiSourceMapping } from "./models_0";
+import type { SdiSource } from "./models_1";
+
+/**
+ * Placeholder documentation for UpdateNetworkResponse
+ * @public
+ */
+export interface UpdateNetworkResponse {
+  /**
+   * The ARN of this Network. It is automatically assigned when the Network is created.
+   * @public
+   */
+  Arn?: string | undefined;
+
+  /**
+   * Placeholder documentation for __listOf__string
+   * @public
+   */
+  AssociatedClusterIds?: string[] | undefined;
+
+  /**
+   * The ID of the Network. Unique in the AWS account. The ID is the resource-id portion of the ARN.
+   * @public
+   */
+  Id?: string | undefined;
+
+  /**
+   * An array of IpPools in your organization's network that identify a collection of IP addresses in this network that are reserved for use in MediaLive Anywhere. MediaLive Anywhere uses these IP addresses for Push inputs (in both Bridge and NAT networks) and for output destinations (only in Bridge networks). Each IpPool specifies one CIDR block.
+   * @public
+   */
+  IpPools?: IpPool[] | undefined;
+
+  /**
+   * The name that you specified for the Network.
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * An array of Routes that MediaLive Anywhere needs to know about in order to route encoding traffic.
+   * @public
+   */
+  Routes?: Route[] | undefined;
+
+  /**
+   * The current state of the Network. Only MediaLive Anywhere can change the state.
+   * @public
+   */
+  State?: NetworkState | undefined;
+}
+
+/**
+ * Used in SdiSourceMappingsUpdateRequest. One SDI source mapping. It connects one logical SdiSource to the physical SDI card and port that the physical SDI source uses. You must specify all three parameters in this object.
+ * @public
+ */
+export interface SdiSourceMappingUpdateRequest {
+  /**
+   * A number that uniquely identifies the SDI card on the node hardware. For information about how physical cards are identified on your node hardware, see the documentation for your node hardware. The numbering always starts at 1.
+   * @public
+   */
+  CardNumber?: number | undefined;
+
+  /**
+   * A number that uniquely identifies a port on the card. This must be an SDI port (not a timecode port, for example). For information about how ports are identified on physical cards, see the documentation for your node hardware.
+   * @public
+   */
+  ChannelNumber?: number | undefined;
+
+  /**
+   * The ID of a SDI source streaming on the given SDI capture card port.
+   * @public
+   */
+  SdiSource?: string | undefined;
+}
 
 /**
  * A request to update the node.

@@ -121,6 +121,7 @@ import type {
   ClusterAlert,
   ClusterNetworkSettings,
   ColorCorrection,
+  ColorSpacePassthroughSettings,
   DescribeAnywhereSettings,
   DescribeChannelPlacementGroupSummary,
   DescribeClusterSummary,
@@ -128,12 +129,14 @@ import type {
   DescribeLinkedChannelSettings,
   DescribeNetworkSummary,
   DescribeNodeSummary,
+  DolbyVision81Settings,
   EventBridgeRuleTemplateGroupSummary,
   EventBridgeRuleTemplateSummary,
   EventBridgeRuleTemplateTarget,
   FrameCaptureSettings,
   H264Settings,
-  H265ColorSpaceSettings,
+  Hdr10Settings,
+  Hlg2020Settings,
   Input,
   InputAttachment,
   InputDestination,
@@ -178,6 +181,8 @@ import type {
   OutputGroup,
   PerceptualFilterSettings,
   PipelineDetail,
+  Rec601Settings,
+  Rec709Settings,
   RenewalSettings,
   Reservation,
   ReservationResourceSpecification,
@@ -199,6 +204,62 @@ import type {
   TransferringInputDeviceSummary,
   VpcOutputSettingsDescription,
 } from "./models_0";
+
+/**
+ * Dolby Vision Profile 8.4 is the HLG-based variant of Dolby Vision Profile 8.
+ * Two signaling forms exist, depending on whether or not to support SDR backward compatibility, selected by the `alternative_transfer_function` field in H265Settings.
+ * @public
+ */
+export interface DolbyVision84Settings {}
+
+/**
+ * H265 Color Space Settings
+ * @public
+ */
+export interface H265ColorSpaceSettings {
+  /**
+   * Passthrough applies no color space conversion to the output
+   * @public
+   */
+  ColorSpacePassthroughSettings?: ColorSpacePassthroughSettings | undefined;
+
+  /**
+   * Dolby Vision81 Settings
+   * @public
+   */
+  DolbyVision81Settings?: DolbyVision81Settings | undefined;
+
+  /**
+   * Hdr10 Settings
+   * @public
+   */
+  Hdr10Settings?: Hdr10Settings | undefined;
+
+  /**
+   * Rec601 Settings
+   * @public
+   */
+  Rec601Settings?: Rec601Settings | undefined;
+
+  /**
+   * Rec709 Settings
+   * @public
+   */
+  Rec709Settings?: Rec709Settings | undefined;
+
+  /**
+   * Hlg2020 Settings
+   * @public
+   */
+  Hlg2020Settings?: Hlg2020Settings | undefined;
+
+  /**
+   * Dolby Vision Profile 8.4 is the HLG-based variant of Dolby Vision Profile 8.
+   * Two signaling forms exist, depending on whether or not to support SDR backward compatibility, selected by the `alternative_transfer_function` field in H265Settings.
+   * @public
+   */
+  DolbyVision84Settings?: DolbyVision84Settings | undefined;
+}
 
 /**
  * H265 Filter Settings
@@ -263,7 +324,10 @@ export interface H265Settings {
   AfdSignaling?: AfdSignaling | undefined;
 
   /**
-   * Whether or not EML should insert an Alternative Transfer Function SEI message to support backwards compatibility with non-HDR decoders and displays.
+   * When video uses HLG color space, whether to support backward compatibility with SDR decoders and displays.
+   * - 'insert': support SDR backward compatibility. Writes the VUI transferCharacteristics to 14 (BT.2020 10-bit) and emits an Alternative Transfer Characteristics SEI carrying preferredTransferCharacteristics=18.
+   * - 'omit' (the default): do not support SDR backward compatibility. Write the VUI transferCharacteristics to 18 (HLG) and do not insert such SEI.
+   * For Dolby Vision 8.4 this field also sets Chroma Location following H.265 (2018-02)
    * @public
    */
   AlternativeTransferFunction?: H265AlternativeTransferFunction | undefined;
@@ -1812,7 +1876,7 @@ export interface Channel {
   InferenceSettings?: DescribeInferenceSettings | undefined;
 
   /**
-   * Specification of JPEG XS inputs for this channel
+   * Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
    * @public
    */
   JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
@@ -2131,7 +2195,7 @@ export interface CreateChannelRequest {
   InferenceSettings?: InferenceSettings | undefined;
 
   /**
-   * Specification of JPEG XS inputs for this channel
+   * Specification of the JPEG XS (TR-07) input for this channel. Set this field instead of inputSpecification when the channel ingests JPEG XS video in an MPEG-2 transport stream. Every input attached to the channel must be a MEDIACONNECT or MEDIACONNECT_ROUTER input. You can't set this field together with inputSpecification or cdiInputSpecification, on a MediaLive Anywhere channel, or on a channel that has a multiplex output destination.
    * @public
    */
   JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
@@ -4288,7 +4352,7 @@ export interface DeleteChannelResponse {
   InferenceSettings?: DescribeInferenceSettings | undefined;
 
   /**
-   * Specification of JPEG XS inputs for this channel
+   * Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
    * @public
    */
   JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
@@ -5172,7 +5236,7 @@ export interface DescribeChannelResponse {
   InferenceSettings?: DescribeInferenceSettings | undefined;
 
   /**
-   * Specification of JPEG XS inputs for this channel
+   * Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
    * @public
    */
   JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
@@ -8171,7 +8235,7 @@ export interface RestartChannelPipelinesResponse {
   InferenceSettings?: DescribeInferenceSettings | undefined;
 
   /**
-   * Specification of JPEG XS inputs for this channel
+   * Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
    * @public
    */
   JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
@@ -8335,7 +8399,7 @@ export interface StartChannelResponse {
   InferenceSettings?: DescribeInferenceSettings | undefined;
 
   /**
-   * Specification of JPEG XS inputs for this channel
+   * Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
    * @public
    */
   JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
@@ -9033,7 +9097,7 @@ export interface StopChannelResponse {
   InferenceSettings?: DescribeInferenceSettings | undefined;
 
   /**
-   * Specification of JPEG XS inputs for this channel
+   * Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
    * @public
    */
   JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
@@ -9319,7 +9383,7 @@ export interface UpdateChannelRequest {
   SpecialRouterSettings?: SpecialRouterSettings | undefined;
 
   /**
-   * Specification of JPEG XS inputs for this channel
+   * Specification of the JPEG XS (TR-07) input for this channel. Set this field instead of inputSpecification when the channel ingests JPEG XS video in an MPEG-2 transport stream. Every input attached to the channel must be a MEDIACONNECT or MEDIACONNECT_ROUTER input. You can't set this field together with inputSpecification or cdiInputSpecification, on a MediaLive Anywhere channel, or on a channel that has a multiplex output destination. To switch an existing channel between inputSpecification and jpegXsInputSpecification, stop the channel first.
    * @public
    */
   JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
@@ -10351,76 +10415,4 @@ export interface UpdateNetworkRequest {
    * @public
    */
   Routes?: RouteUpdateRequest[] | undefined;
-}
-
-/**
- * Placeholder documentation for UpdateNetworkResponse
- * @public
- */
-export interface UpdateNetworkResponse {
-  /**
-   * The ARN of this Network. It is automatically assigned when the Network is created.
-   * @public
-   */
-  Arn?: string | undefined;
-
-  /**
-   * Placeholder documentation for __listOf__string
-   * @public
-   */
-  AssociatedClusterIds?: string[] | undefined;
-
-  /**
-   * The ID of the Network. Unique in the AWS account. The ID is the resource-id portion of the ARN.
-   * @public
-   */
-  Id?: string | undefined;
-
-  /**
-   * An array of IpPools in your organization's network that identify a collection of IP addresses in this network that are reserved for use in MediaLive Anywhere. MediaLive Anywhere uses these IP addresses for Push inputs (in both Bridge and NAT networks) and for output destinations (only in Bridge networks). Each IpPool specifies one CIDR block.
-   * @public
-   */
-  IpPools?: IpPool[] | undefined;
-
-  /**
-   * The name that you specified for the Network.
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * An array of Routes that MediaLive Anywhere needs to know about in order to route encoding traffic.
-   * @public
-   */
-  Routes?: Route[] | undefined;
-
-  /**
-   * The current state of the Network. Only MediaLive Anywhere can change the state.
-   * @public
-   */
-  State?: NetworkState | undefined;
-}
-
-/**
- * Used in SdiSourceMappingsUpdateRequest. One SDI source mapping. It connects one logical SdiSource to the physical SDI card and port that the physical SDI source uses. You must specify all three parameters in this object.
- * @public
- */
-export interface SdiSourceMappingUpdateRequest {
-  /**
-   * A number that uniquely identifies the SDI card on the node hardware. For information about how physical cards are identified on your node hardware, see the documentation for your node hardware. The numbering always starts at 1.
-   * @public
-   */
-  CardNumber?: number | undefined;
-
-  /**
-   * A number that uniquely identifies a port on the card. This must be an SDI port (not a timecode port, for example). For information about how ports are identified on physical cards, see the documentation for your node hardware.
-   * @public
-   */
-  ChannelNumber?: number | undefined;
-
-  /**
-   * The ID of a SDI source streaming on the given SDI capture card port.
-   * @public
-   */
-  SdiSource?: string | undefined;
 }

@@ -560,12 +560,24 @@ export interface RestartChannelPipelinesCommandOutput extends RestartChannelPipe
  * //                     EmbeddingFrequency: Number("double"), // required
  * //                     SceneCut: Number("double"), // required
  * //                     TargetPsnr: Number("double"), // required
+ * //                     FrequencyMode: "FRAMES" || "MILLISECONDS" || "NONE" || "PERIODICAL",
+ * //                     InitialOffset: Number("int"),
  * //                   },
  * //                   License: "STRING_VALUE",
  * //                   OperatorId: Number("int"), // required
  * //                   PolyPeriod: Number("int"),
- * //                   Profile: "CAMCORDING" || "CUSTOM" || "DEFAULT" || "HQ" || "MEZZANINE" || "ROBUST", // required
+ * //                   Profile: "CAMCORDING" || "CUSTOM" || "DEFAULT" || "HQ" || "MEZZANINE" || "ROBUST" || "VMASK", // required
  * //                   WatermarkIdLength: "ID_2048" || "ID_512",
+ * //                   VmaskProfile: { // AbWatermarkingVmaskProfile
+ * //                     EmbeddingFrequency: Number("double"), // required
+ * //                     FrequencyMode: "FRAMES" || "MILLISECONDS" || "NONE" || "PERIODICAL",
+ * //                     InitialOffset: Number("int"),
+ * //                     Preset: "CUSTOM" || "LIGHT" || "MEDIUM" || "STRONG", // required
+ * //                     PsnrHf: Number("double"),
+ * //                     PsnrLf: Number("double"),
+ * //                     SceneCut: Number("double"), // required
+ * //                     Strength: Number("double"),
+ * //                   },
  * //                 },
  * //               },
  * //               CaptionLanguageSetting: "AUTO" || "NONE",
@@ -647,12 +659,24 @@ export interface RestartChannelPipelinesCommandOutput extends RestartChannelPipe
  * //                   EmbeddingFrequency: Number("double"), // required
  * //                   SceneCut: Number("double"), // required
  * //                   TargetPsnr: Number("double"), // required
+ * //                   FrequencyMode: "FRAMES" || "MILLISECONDS" || "NONE" || "PERIODICAL",
+ * //                   InitialOffset: Number("int"),
  * //                 },
  * //                 License: "STRING_VALUE",
  * //                 OperatorId: Number("int"), // required
  * //                 PolyPeriod: Number("int"),
- * //                 Profile: "CAMCORDING" || "CUSTOM" || "DEFAULT" || "HQ" || "MEZZANINE" || "ROBUST", // required
+ * //                 Profile: "CAMCORDING" || "CUSTOM" || "DEFAULT" || "HQ" || "MEZZANINE" || "ROBUST" || "VMASK", // required
  * //                 WatermarkIdLength: "ID_2048" || "ID_512",
+ * //                 VmaskProfile: {
+ * //                   EmbeddingFrequency: Number("double"), // required
+ * //                   FrequencyMode: "FRAMES" || "MILLISECONDS" || "NONE" || "PERIODICAL",
+ * //                   InitialOffset: Number("int"),
+ * //                   Preset: "CUSTOM" || "LIGHT" || "MEDIUM" || "STRONG", // required
+ * //                   PsnrHf: Number("double"),
+ * //                   PsnrLf: Number("double"),
+ * //                   SceneCut: Number("double"), // required
+ * //                   Strength: Number("double"),
+ * //                 },
  * //               },
  * //             },
  * //           },
@@ -1153,6 +1177,7 @@ export interface RestartChannelPipelinesCommandOutput extends RestartChannelPipe
  * //               Rec601Settings: {},
  * //               Rec709Settings: {},
  * //               Hlg2020Settings: {},
+ * //               DolbyVision84Settings: {},
  * //             },
  * //             FilterSettings: { // H265FilterSettings
  * //               TemporalFilterSettings: {

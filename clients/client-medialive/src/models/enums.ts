@@ -2797,6 +2797,22 @@ export type CmafTimedMetadataPassthrough =
  * @public
  * @enum
  */
+export const AbWatermarkingFrequencyMode = {
+  FRAMES: "FRAMES",
+  MILLISECONDS: "MILLISECONDS",
+  NONE: "NONE",
+  PERIODICAL: "PERIODICAL",
+} as const;
+/**
+ * @public
+ */
+export type AbWatermarkingFrequencyMode =
+  (typeof AbWatermarkingFrequencyMode)[keyof typeof AbWatermarkingFrequencyMode];
+
+/**
+ * @public
+ * @enum
+ */
 export const AbWatermarkingProfile = {
   CAMCORDING: "CAMCORDING",
   CUSTOM: "CUSTOM",
@@ -2804,11 +2820,27 @@ export const AbWatermarkingProfile = {
   HQ: "HQ",
   MEZZANINE: "MEZZANINE",
   ROBUST: "ROBUST",
+  VMASK: "VMASK",
 } as const;
 /**
  * @public
  */
 export type AbWatermarkingProfile = (typeof AbWatermarkingProfile)[keyof typeof AbWatermarkingProfile];
+
+/**
+ * @public
+ * @enum
+ */
+export const AbWatermarkingVmaskPreset = {
+  CUSTOM: "CUSTOM",
+  LIGHT: "LIGHT",
+  MEDIUM: "MEDIUM",
+  STRONG: "STRONG",
+} as const;
+/**
+ * @public
+ */
+export type AbWatermarkingVmaskPreset = (typeof AbWatermarkingVmaskPreset)[keyof typeof AbWatermarkingVmaskPreset];
 
 /**
  * @public
