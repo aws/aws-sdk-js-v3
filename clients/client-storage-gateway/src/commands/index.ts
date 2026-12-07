@@ -91,6 +91,7 @@ export * from "./UpdateMaintenanceStartTimeCommand";
 export * from "./UpdateNFSFileShareCommand";
 export * from "./UpdateSMBFileShareCommand";
 export * from "./UpdateSMBFileShareVisibilityCommand";
+export * from "./UpdateSMBLdapsSettingsCommand";
 export * from "./UpdateSMBLocalGroupsCommand";
 export * from "./UpdateSMBSecurityStrategyCommand";
 export * from "./UpdateSnapshotScheduleCommand";

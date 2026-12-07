@@ -40,6 +40,7 @@ const _BR = "BucketRegion";
 const _BRLI = "BandwidthRateLimitInterval";
 const _BRLIa = "BandwidthRateLimitIntervals";
 const _BT = "BandwidthType";
+const _C = "Certificates";
 const _CA = "CacheAttributes";
 const _CAI = "CancelArchivalInput";
 const _CAIB = "CacheAllocatedInBytes";
@@ -59,6 +60,7 @@ const _CHP = "CacheHitPercentage";
 const _CI = "ChapInfo";
 const _CL = "ClientList";
 const _CMP = "CacheMissPercentage";
+const _CN = "CommonName";
 const _CNFSFS = "CreateNFSFileShare";
 const _CNFSFSI = "CreateNFSFileShareInput";
 const _CNFSFSO = "CreateNFSFileShareOutput";
@@ -229,6 +231,7 @@ const _DWSI = "DescribeWorkingStorageInput";
 const _DWSO = "DescribeWorkingStorageOutput";
 const _Di = "Disk";
 const _Dis = "Disks";
+const _EA = "ExpiresAt";
 const _EC = "ErrorCode";
 const _EF = "ExclusionFilters";
 const _EFFU = "EvictFilesFailingUpload";
@@ -286,6 +289,7 @@ const _HEI = "HostEnvironmentId";
 const _HOD = "HourOfDay";
 const _I = "Initiators";
 const _IA = "IpAddresses";
+const _IAm = "ImportedAt";
 const _IAp = "Ipv4Address";
 const _IApv = "Ipv6Address";
 const _IF = "InclusionFilters";
@@ -293,6 +297,7 @@ const _IGRE = "InvalidGatewayRequestException";
 const _IN = "InitiatorName";
 const _ISE = "InternalServerError";
 const _IUL = "InvalidUserList";
+const _Is = "Issuer";
 const _JD = "JoinDomain";
 const _JDI = "JoinDomainInput";
 const _JDO = "JoinDomainOutput";
@@ -304,6 +309,7 @@ const _LARN = "LocationARN";
 const _LATCP = "ListAutomaticTapeCreationPolicies";
 const _LATCPI = "ListAutomaticTapeCreationPoliciesInput";
 const _LATCPO = "ListAutomaticTapeCreationPoliciesOutput";
+const _LCCB = "LdapsCaCertificateBundle";
 const _LCP = "LocalConsolePassword";
 const _LCR = "ListCacheReports";
 const _LCRI = "ListCacheReportsInput";
@@ -432,7 +438,10 @@ const _SMBFSI = "SMBFileShareInfo";
 const _SMBFSIL = "SMBFileShareInfoList";
 const _SMBGP = "SMBGuestPassword";
 const _SMBGPS = "SMBGuestPasswordSet";
+const _SMBLCI = "SMBLdapsCertificateInfo";
+const _SMBLCIL = "SMBLdapsCertificateInfoList";
 const _SMBLG = "SMBLocalGroups";
+const _SMBLS = "SMBLdapsSettings";
 const _SMBSS = "SMBSecurityStrategy";
 const _SMOH = "StartMinuteOfHour";
 const _SSCSIV = "StorediSCSIVolumes";
@@ -470,11 +479,13 @@ const _TRPIa = "TapeRecoveryPointInfo";
 const _TRPT = "TapeRecoveryPointTime";
 const _TS = "TapeStatus";
 const _TSIB = "TapeSizeInBytes";
+const _TSV = "TargetSoftwareVersion";
 const _TUIB = "TapeUsedInBytes";
 const _Ta = "Tapes";
 const _Tag = "Tag";
 const _Tap = "Tape";
 const _Ti = "Timezone";
+const _Tr = "Transport";
 const _UATCP = "UpdateAutomaticTapeCreationPolicy";
 const _UATCPI = "UpdateAutomaticTapeCreationPolicyInput";
 const _UATCPO = "UpdateAutomaticTapeCreationPolicyOutput";
@@ -514,6 +525,9 @@ const _USMBFSVO = "UpdateSMBFileShareVisibilityOutput";
 const _USMBLG = "UpdateSMBLocalGroups";
 const _USMBLGI = "UpdateSMBLocalGroupsInput";
 const _USMBLGO = "UpdateSMBLocalGroupsOutput";
+const _USMBLS = "UpdateSMBLdapsSettings";
+const _USMBLSI = "UpdateSMBLdapsSettingsInput";
+const _USMBLSO = "UpdateSMBLdapsSettingsOutput";
 const _USMBSS = "UpdateSMBSecurityStrategy";
 const _USMBSSI = "UpdateSMBSecurityStrategyInput";
 const _USMBSSO = "UpdateSMBSecurityStrategyOutput";
@@ -613,6 +627,7 @@ export const errorTypeRegistries = [
 ]
 var ChapSecret: StaticSimpleSchema = [0, n0, _CS, 8, 0];
 var DomainUserPassword: StaticSimpleSchema = [0, n0, _DUP, 8, 0];
+var LdapsCaCertificateBundle: StaticSimpleSchema = [0, n0, _LCCB, 8, 0];
 var LocalConsolePassword: StaticSimpleSchema = [0, n0, _LCP, 8, 0];
 var SMBGuestPassword: StaticSimpleSchema = [0, n0, _SMBGP, 8, 0];
 export var ActivateGatewayInput$: StaticStructureSchema = [3, n0, _AGI,
@@ -1092,8 +1107,8 @@ export var DescribeSMBSettingsInput$: StaticStructureSchema = [3, n0, _DSMBSI,
 ];
 export var DescribeSMBSettingsOutput$: StaticStructureSchema = [3, n0, _DSMBSO,
   0,
-  [_GARN, _DN, _ADS, _SMBGPS, _SMBSS, _FSV, _SMBLG],
-  [0, 0, 0, 2, 0, 2, () => SMBLocalGroups$]
+  [_GARN, _DN, _ADS, _SMBGPS, _SMBSS, _FSV, _SMBLG, _SMBLS],
+  [0, 0, 0, 2, 0, 2, () => SMBLocalGroups$, () => SMBLdapsSettings$]
 ];
 export var DescribeSnapshotScheduleInput$: StaticStructureSchema = [3, n0, _DSSIe,
   0,
@@ -1500,6 +1515,16 @@ export var SMBFileShareInfo$: StaticStructureSchema = [3, n0, _SMBFSI,
   [_FSARN, _FSIi, _FSS, _GARN, _ETn, _KMSE, _KMSK, _Pa, _R, _LARN, _DSC, _OACL, _RO, _GMIMETE, _RP, _SMBACLE, _ABE, _AUL, _VUL, _IUL, _ADARN, _A, _CSa, _T, _FSN, _CA, _NP, _VPCEDNSN, _BR, _OE],
   [0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 64 | 0, 64 | 0, 64 | 0, 0, 0, 0, () => Tags, 0, () => CacheAttributes$, 0, 0, 0, 2]
 ];
+export var SMBLdapsCertificateInfo$: StaticStructureSchema = [3, n0, _SMBLCI,
+  0,
+  [_CN, _Is, _EA, _IAm],
+  [0, 0, 4, 4]
+];
+export var SMBLdapsSettings$: StaticStructureSchema = [3, n0, _SMBLS,
+  0,
+  [_Tr, _C],
+  [0, () => SMBLdapsCertificateInfoList]
+];
 export var SMBLocalGroups$: StaticStructureSchema = [3, n0, _SMBLG,
   0,
   [_GA],
@@ -1637,13 +1662,13 @@ export var UpdateGatewayInformationOutput$: StaticStructureSchema = [3, n0, _UGI
 ];
 export var UpdateGatewaySoftwareNowInput$: StaticStructureSchema = [3, n0, _UGSNI,
   0,
-  [_GARN],
-  [0], 1
+  [_GARN, _TSV],
+  [0, 0], 1
 ];
 export var UpdateGatewaySoftwareNowOutput$: StaticStructureSchema = [3, n0, _UGSNO,
   0,
-  [_GARN],
-  [0]
+  [_GARN, _TSV],
+  [0, 0]
 ];
 export var UpdateMaintenanceStartTimeInput$: StaticStructureSchema = [3, n0, _UMSTI,
   0,
@@ -1681,6 +1706,16 @@ export var UpdateSMBFileShareVisibilityInput$: StaticStructureSchema = [3, n0, _
   [0, 2], 2
 ];
 export var UpdateSMBFileShareVisibilityOutput$: StaticStructureSchema = [3, n0, _USMBFSVO,
+  0,
+  [_GARN],
+  [0]
+];
+export var UpdateSMBLdapsSettingsInput$: StaticStructureSchema = [3, n0, _USMBLSI,
+  0,
+  [_GARN, _Tr, _LCCB],
+  [0, 0, [() => LdapsCaCertificateBundle, 0]], 2
+];
+export var UpdateSMBLdapsSettingsOutput$: StaticStructureSchema = [3, n0, _USMBLSO,
   0,
   [_GARN],
   [0]
@@ -1809,6 +1844,9 @@ var PoolInfos: StaticListSchema = [1, n0, _PIo,
 ];
 var SMBFileShareInfoList: StaticListSchema = [1, n0, _SMBFSIL,
   0, () => SMBFileShareInfo$
+];
+var SMBLdapsCertificateInfoList: StaticListSchema = [1, n0, _SMBLCIL,
+  0, () => SMBLdapsCertificateInfo$
 ];
 var StorediSCSIVolumes: StaticListSchema = [1, n0, _SSCSIV,
   0, () => StorediSCSIVolume$
@@ -2119,6 +2157,9 @@ export var UpdateSMBFileShare$: StaticOperationSchema = [9, n0, _USMBFS,
 ];
 export var UpdateSMBFileShareVisibility$: StaticOperationSchema = [9, n0, _USMBFSV,
   0, () => UpdateSMBFileShareVisibilityInput$, () => UpdateSMBFileShareVisibilityOutput$
+];
+export var UpdateSMBLdapsSettings$: StaticOperationSchema = [9, n0, _USMBLS,
+  0, () => UpdateSMBLdapsSettingsInput$, () => UpdateSMBLdapsSettingsOutput$
 ];
 export var UpdateSMBLocalGroups$: StaticOperationSchema = [9, n0, _USMBLG,
   0, () => UpdateSMBLocalGroupsInput$, () => UpdateSMBLocalGroupsOutput$

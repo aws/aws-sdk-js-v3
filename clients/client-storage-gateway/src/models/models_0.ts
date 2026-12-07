@@ -11,6 +11,7 @@ import type {
   FileShareType,
   GatewayCapacity,
   HostEnvironment,
+  LdapTransport,
   ObjectACL,
   PoolStatus,
   RetentionLockType,
@@ -860,9 +861,9 @@ export interface CachediSCSIVolume {
   VolumeUsedInBytes?: number | undefined;
 
   /**
-   * <p>Optional. The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used
+   * <p>Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used
    *          for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric
-   *          CMKs. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if
+   *          KMS keys. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if
    *             <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>.</p>
    * @public
    */
@@ -1200,7 +1201,7 @@ export interface CreateCachediSCSIVolumeInput {
   KMSEncrypted?: boolean | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This
+   * <p>The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This
    *          value can only be set when <code>KMSEncrypted</code> is <code>true</code>. Optional.</p>
    * @public
    */
@@ -1343,9 +1344,9 @@ export interface CreateNFSFileShareInput {
   KMSEncrypted?: boolean | undefined;
 
   /**
-   * <p>Optional. The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used
+   * <p>Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used
    *          for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric
-   *          CMKs. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if
+   *          KMS keys. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if
    *             <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>.</p>
    * @public
    */
@@ -1627,9 +1628,9 @@ export interface CreateSMBFileShareInput {
   KMSEncrypted?: boolean | undefined;
 
   /**
-   * <p>Optional. The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used
+   * <p>Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used
    *          for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric
-   *          CMKs. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if
+   *          KMS keys. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if
    *             <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>.</p>
    * @public
    */
@@ -2128,7 +2129,7 @@ export interface CreateStorediSCSIVolumeInput {
   KMSEncrypted?: boolean | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This
+   * <p>The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This
    *          value can only be set when <code>KMSEncrypted</code> is <code>true</code>. Optional.</p>
    * @public
    */
@@ -2295,7 +2296,7 @@ export interface CreateTapesInput {
   KMSEncrypted?: boolean | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This
+   * <p>The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This
    *          value can only be set when <code>KMSEncrypted</code> is <code>true</code>. Optional.</p>
    * @public
    */
@@ -2387,7 +2388,7 @@ export interface CreateTapeWithBarcodeInput {
   KMSEncrypted?: boolean | undefined;
 
   /**
-   * <p>The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This
+   * <p>The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This
    *          value can only be set when <code>KMSEncrypted</code> is <code>true</code>. Optional.</p>
    * @public
    */
@@ -3608,9 +3609,9 @@ export interface NFSFileShareInfo {
   KMSEncrypted?: boolean | undefined;
 
   /**
-   * <p>Optional. The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used
+   * <p>Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used
    *          for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric
-   *          CMKs. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if
+   *          KMS keys. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if
    *             <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>.</p>
    * @public
    */
@@ -3919,9 +3920,9 @@ export interface SMBFileShareInfo {
   KMSEncrypted?: boolean | undefined;
 
   /**
-   * <p>Optional. The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used
+   * <p>Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used
    *          for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric
-   *          CMKs. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if
+   *          KMS keys. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if
    *             <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>.</p>
    * @public
    */
@@ -4204,6 +4205,63 @@ export interface DescribeSMBSettingsInput {
 }
 
 /**
+ * <p>Contains the common name, issuer, and expiry of one certificate in the bundle that the
+ *          gateway stores for LDAPS, and when the gateway accepted that bundle.</p>
+ * @public
+ */
+export interface SMBLdapsCertificateInfo {
+  /**
+   * <p>The common name (CN) of the certificate subject, or the full subject distinguished name
+   *          if the subject has no CN.</p>
+   * @public
+   */
+  CommonName?: string | undefined;
+
+  /**
+   * <p>The common name (CN) of the certificate issuer, or the full issuer distinguished name if
+   *          the issuer has no CN.</p>
+   * @public
+   */
+  Issuer?: string | undefined;
+
+  /**
+   * <p>The date and time when the certificate expires.</p>
+   * @public
+   */
+  ExpiresAt?: Date | undefined;
+
+  /**
+   * <p>The date and time when the gateway accepted the bundle that contains this certificate.
+   *          All certificates in one bundle have the same value.</p>
+   * @public
+   */
+  ImportedAt?: Date | undefined;
+}
+
+/**
+ * <p>Describes how an Amazon S3 file gateway communicates with your Active Directory
+ *          domain controllers, as configured by <code>UpdateSMBLdapsSettings</code>.</p>
+ * @public
+ */
+export interface SMBLdapsSettings {
+  /**
+   * <p>The transport set by your last successful <code>UpdateSMBLdapsSettings</code> call:
+   *             <code>LDAP</code> or <code>LDAPS</code>. It's <code>LDAP</code> if you have never
+   *          set the transport.</p>
+   * @public
+   */
+  Transport?: LdapTransport | undefined;
+
+  /**
+   * <p>One entry for each certificate in the bundle that the gateway stores. This field is
+   *          absent if the gateway has no stored bundle, or if <code>DescribeSMBSettings</code>
+   *          can't reach the gateway. The certificate contents are never returned.</p>
+   * @public
+   */
+  Certificates?: SMBLdapsCertificateInfo[] | undefined;
+}
+
+/**
  * <p>A list of Active Directory users and groups that have special permissions for SMB file
  *          shares on the gateway.</p>
  * @public
@@ -4345,6 +4403,15 @@ export interface DescribeSMBSettingsOutput {
    * @public
    */
   SMBLocalGroups?: SMBLocalGroups | undefined;
+
+  /**
+   * <p>The transport that is set for the gateway's communication with your Active
+   *          Directory domain controllers, and details of the certificates in the certificate
+   *          authority (CA) certificate bundle that the gateway stores for LDAPS. Only supported for
+   *             Amazon S3 File Gateways.</p>
+   * @public
+   */
+  SMBLdapsSettings?: SMBLdapsSettings | undefined;
 }
 
 /**
@@ -4521,9 +4588,9 @@ export interface StorediSCSIVolume {
   VolumeUsedInBytes?: number | undefined;
 
   /**
-   * <p>Optional. The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used
+   * <p>Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used
    *          for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric
-   *          CMKs. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if
+   *          KMS keys. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if
    *             <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>.</p>
    * @public
    */
@@ -4723,9 +4790,9 @@ export interface TapeArchive {
   TapeUsedInBytes?: number | undefined;
 
   /**
-   * <p>Optional. The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used
+   * <p>Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used
    *          for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric
-   *          CMKs. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if
+   *          KMS keys. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if
    *             <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>.</p>
    * @public
    */
@@ -4972,9 +5039,9 @@ export interface Tape {
   TapeUsedInBytes?: number | undefined;
 
   /**
-   * <p>Optional. The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used
+   * <p>Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used
    *          for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric
-   *          CMKs. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if
+   *          KMS keys. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if
    *             <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>.</p>
    * @public
    */
@@ -6853,6 +6920,24 @@ export interface StartCacheReportInput {
 
   /**
    * <p>The ARN of the IAM role used when saving the cache report to Amazon S3.</p>
+   *          <note>
+   *             <p>The IAM role you specify must have the following permissions to write
+   *             objects and stop multipart uploads to the report bucket:</p>
+   *             <ul>
+   *                <li>
+   *                   <p>
+   *                      <code>s3:PutObject</code>
+   *                   </p>
+   *                </li>
+   *                <li>
+   *                   <p>
+   *                      <code>s3:AbortMultipartUpload</code>
+   *                   </p>
+   *                </li>
+   *             </ul>
+   *             <p>The role must also allow the <code>storagegateway.amazonaws.com</code> service to
+   *             assume the role using the <code>sts:AssumeRole</code> action.</p>
+   *          </note>
    * @public
    */
   Role: string | undefined;
@@ -6876,8 +6961,13 @@ export interface StartCacheReportInput {
   BucketRegion: string | undefined;
 
   /**
-   * <p>The DNS name of the VPC endpoint associated with the Amazon S3 where you want to
-   *          save the cache report. Optional.</p>
+   * <p>The DNS name of the VPC endpoint associated with the Amazon S3 bucket where you
+   *          want to save the cache report. Optional.</p>
+   *          <note>
+   *             <p>If your file share uses a VPC endpoint to connect to Amazon S3 for normal
+   *             operations, we recommend using the same VPC in your <code>StartCacheReport</code>
+   *             request. Cache report creation will fail if the gateway can't connect to the Amazon S3 bucket for any reason, including invalid VPC configuration.</p>
+   *          </note>
    * @public
    */
   VPCEndpointDNSName?: string | undefined;
@@ -7270,6 +7360,12 @@ export interface UpdateGatewaySoftwareNowInput {
    * @public
    */
   GatewayARN: string | undefined;
+
+  /**
+   * <p>The available software version that you want to update the gateway to.</p>
+   * @public
+   */
+  TargetSoftwareVersion?: string | undefined;
 }
 
 /**
@@ -7284,6 +7380,12 @@ export interface UpdateGatewaySoftwareNowOutput {
    * @public
    */
   GatewayARN?: string | undefined;
+
+  /**
+   * <p>The available software version that you want to update the gateway to.</p>
+   * @public
+   */
+  TargetSoftwareVersion?: string | undefined;
 }
 
 /**
@@ -7438,9 +7540,9 @@ export interface UpdateNFSFileShareInput {
   KMSEncrypted?: boolean | undefined;
 
   /**
-   * <p>Optional. The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used
+   * <p>Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used
    *          for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric
-   *          CMKs. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if
+   *          KMS keys. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if
    *             <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>.</p>
    * @public
    */
@@ -7652,9 +7754,9 @@ export interface UpdateSMBFileShareInput {
   KMSEncrypted?: boolean | undefined;
 
   /**
-   * <p>Optional. The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used
+   * <p>Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used
    *          for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric
-   *          CMKs. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if
+   *          KMS keys. This value must be set if <code>KMSEncrypted</code> is <code>true</code>, or if
    *             <code>EncryptionType</code> is <code>SseKms</code> or <code>DsseKms</code>.</p>
    * @public
    */
@@ -7875,6 +7977,68 @@ export interface UpdateSMBFileShareVisibilityOutput {
   /**
    * <p>The Amazon Resource Name (ARN) of the gateway. Use the <a>ListGateways</a>
    *          operation to return a list of gateways for your account and Amazon Web Services Region.</p>
+   * @public
+   */
+  GatewayARN?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateSMBLdapsSettingsInput {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the gateway. Use the <a>ListGateways</a>
+   *          operation to return a list of gateways for your account and Amazon Web Services Region.</p>
+   * @public
+   */
+  GatewayARN: string | undefined;
+
+  /**
+   * <p>The transport that the gateway uses to communicate with your Active Directory domain
+   *          controllers. This parameter has no default, so specify it in every call, including a call
+   *          that only replaces the bundle.</p>
+   *          <p>Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>LDAP</code>: The gateway uses LDAP on TCP and UDP port 389.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>LDAPS</code>: The gateway uses LDAP over TLS on TCP port 636 and validates
+   *                the domain controller certificate against the CA certificates in the stored bundle
+   *                and the domain controller's FQDN. A bundle must be included in the request or
+   *                already stored on the gateway.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Transport: LdapTransport | undefined;
+
+  /**
+   * <p>The CA certificates that the gateway trusts when it connects to your domain controllers
+   *          over LDAPS. If you omit this parameter, the gateway keeps the bundle that it stores.
+   *          Specify 1 to 10 X.509 certificates in one string of up to 32,768 characters, each as
+   *          its own PEM certificate block starting on a new line. If the certificate bundle has more
+   *          than 10 certificates, the request fails with
+   *             <code>LdapsCertificateInvalid</code>.</p>
+   *          <p>If you specify this parameter, it replaces the stored bundle. If you specify it with
+   *             <code>LDAP</code>, the gateway validates and stores it for a later switch to
+   *             <code>LDAPS</code>. You can't delete a stored bundle. The gateway ignores it while
+   *          the transport is <code>LDAP</code>.</p>
+   *          <p>Specify CA certificates, not a domain controller's own certificate, unless the
+   *          domain controller uses a self-signed certificate. Don't include a private key.</p>
+   * @public
+   */
+  LdapsCaCertificateBundle?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateSMBLdapsSettingsOutput {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the gateway that you updated.</p>
    * @public
    */
   GatewayARN?: string | undefined;

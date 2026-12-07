@@ -460,6 +460,11 @@ import {
   UpdateSMBFileShareVisibilityCommand,
 } from "./commands/UpdateSMBFileShareVisibilityCommand";
 import {
+  type UpdateSMBLdapsSettingsCommandInput,
+  type UpdateSMBLdapsSettingsCommandOutput,
+  UpdateSMBLdapsSettingsCommand,
+} from "./commands/UpdateSMBLdapsSettingsCommand";
+import {
   type UpdateSMBLocalGroupsCommandInput,
   type UpdateSMBLocalGroupsCommandOutput,
   UpdateSMBLocalGroupsCommand,
@@ -586,6 +591,7 @@ const commands = {
   UpdateNFSFileShareCommand,
   UpdateSMBFileShareCommand,
   UpdateSMBFileShareVisibilityCommand,
+  UpdateSMBLdapsSettingsCommand,
   UpdateSMBLocalGroupsCommand,
   UpdateSMBSecurityStrategyCommand,
   UpdateSnapshotScheduleCommand,
@@ -2185,6 +2191,23 @@ export interface StorageGateway {
     args: UpdateSMBFileShareVisibilityCommandInput,
     options: StorageGatewayRequestOptions,
     cb: (err: any, data?: UpdateSMBFileShareVisibilityCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UpdateSMBLdapsSettingsCommand}
+   */
+  updateSMBLdapsSettings(
+    args: UpdateSMBLdapsSettingsCommandInput,
+    options?: StorageGatewayRequestOptions
+  ): Promise<UpdateSMBLdapsSettingsCommandOutput>;
+  updateSMBLdapsSettings(
+    args: UpdateSMBLdapsSettingsCommandInput,
+    cb: (err: any, data?: UpdateSMBLdapsSettingsCommandOutput) => void
+  ): void;
+  updateSMBLdapsSettings(
+    args: UpdateSMBLdapsSettingsCommandInput,
+    options: StorageGatewayRequestOptions,
+    cb: (err: any, data?: UpdateSMBLdapsSettingsCommandOutput) => void
   ): void;
 
   /**

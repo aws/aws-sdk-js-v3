@@ -888,6 +888,13 @@ UpdateSMBFileShareVisibility
 </details>
 <details>
 <summary>
+UpdateSMBLdapsSettings
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/storage-gateway/command/UpdateSMBLdapsSettingsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-storage-gateway/Interface/UpdateSMBLdapsSettingsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-storage-gateway/Interface/UpdateSMBLdapsSettingsCommandOutput/)
+</details>
+<details>
+<summary>
 UpdateSMBLocalGroups
 </summary>
 

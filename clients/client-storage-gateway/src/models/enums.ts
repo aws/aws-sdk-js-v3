@@ -33,6 +33,9 @@ export const ErrorCode = {
   InvalidParameters: "InvalidParameters",
   InvalidSchedule: "InvalidSchedule",
   JoinDomainInProgress: "JoinDomainInProgress",
+  LdapsCertificateExpired: "LdapsCertificateExpired",
+  LdapsCertificateInvalid: "LdapsCertificateInvalid",
+  LdapsCertificateNotFound: "LdapsCertificateNotFound",
   LocalStorageLimitExceeded: "LocalStorageLimitExceeded",
   LunAlreadyAllocated_: "LunAlreadyAllocated ",
   LunInvalid: "LunInvalid",
@@ -250,6 +253,19 @@ export const HostEnvironment = {
  * @public
  */
 export type HostEnvironment = (typeof HostEnvironment)[keyof typeof HostEnvironment];
+
+/**
+ * @public
+ * @enum
+ */
+export const LdapTransport = {
+  LDAP: "LDAP",
+  LDAPS: "LDAPS",
+} as const;
+/**
+ * @public
+ */
+export type LdapTransport = (typeof LdapTransport)[keyof typeof LdapTransport];
 
 /**
  * @public
