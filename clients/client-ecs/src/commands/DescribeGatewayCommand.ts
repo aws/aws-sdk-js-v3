@@ -119,17 +119,20 @@ export interface DescribeGatewayCommandOutput extends DescribeGatewayResponse, _
  *
  * @throws {@link ClientException} (client fault)
  *
- * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
+ * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that
+ * doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
  *
  * @throws {@link GatewayNotFoundException} (client fault)
  *
- * The specified gateway wasn't found. Check that the gateway name or ARN is correct and that the gateway exists in your account and Region.
+ * The specified gateway wasn't found. Check that the gateway name or ARN is correct and that the gateway exists in your account and
+ * Region.
  *
  * @throws {@link InvalidParameterException} (client fault)
  *
  * The specified parameter isn't valid. Review the available parameters for the API request.
  *
- * For more information about service event errors, see [Amazon ECS service event messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
+ * For more information about service event errors, see [Amazon ECS service event
+ * messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
  *
  * @throws {@link ServerException} (server fault)
  *

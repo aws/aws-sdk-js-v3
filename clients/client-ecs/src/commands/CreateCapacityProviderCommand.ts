@@ -23,7 +23,9 @@ export interface CreateCapacityProviderCommandInput extends CreateCapacityProvid
 export interface CreateCapacityProviderCommandOutput extends CreateCapacityProviderResponse, __MetadataBearer {}
 
 /**
- * Creates a capacity provider. Capacity providers are associated with a cluster and are used in capacity provider strategies to facilitate cluster auto scaling. You can create capacity providers for Amazon ECS Managed Instances and EC2 instances. Fargate has the predefined `FARGATE` and `FARGATE_SPOT` capacity providers.
+ * Creates a capacity provider. Capacity providers are associated with a cluster and are used in capacity provider strategies to
+ * facilitate cluster auto scaling. You can create capacity providers for Amazon ECS Managed Instances and EC2 instances. Fargate has the
+ * predefined `FARGATE` and `FARGATE_SPOT` capacity providers.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
@@ -309,17 +311,21 @@ export interface CreateCapacityProviderCommandOutput extends CreateCapacityProvi
  *
  * @throws {@link ClientException} (client fault)
  *
- * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
+ * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that
+ * doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
  *
  * @throws {@link ClusterNotFoundException} (client fault)
  *
- * The specified cluster wasn't found. You can view your available clusters with [ListClusters](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListClusters.html). Amazon ECS clusters are Region specific.
+ * The specified cluster wasn't found. You can view your available clusters with
+ * [ListClusters](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListClusters.html). Amazon ECS clusters are Region
+ * specific.
  *
  * @throws {@link InvalidParameterException} (client fault)
  *
  * The specified parameter isn't valid. Review the available parameters for the API request.
  *
- * For more information about service event errors, see [Amazon ECS service event messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
+ * For more information about service event errors, see [Amazon ECS service event
+ * messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
  *
  * @throws {@link LimitExceededException} (client fault)
  *
@@ -335,7 +341,9 @@ export interface CreateCapacityProviderCommandOutput extends CreateCapacityProvi
  *
  * @throws {@link UpdateInProgressException} (client fault)
  *
- * There's already a current Amazon ECS container agent update in progress on the container instance that's specified. If the container agent becomes disconnected while it's in a transitional stage, such as `PENDING` or `STAGING`, the update process can get stuck in that state. However, when the agent reconnects, it resumes where it stopped previously.
+ * There's already a current Amazon ECS container agent update in progress on the container instance that's specified. If the container
+ * agent becomes disconnected while it's in a transitional stage, such as `PENDING` or `STAGING`, the update process can get stuck in that
+ * state. However, when the agent reconnects, it resumes where it stopped previously.
  *
  * @throws {@link ECSServiceException}
  *

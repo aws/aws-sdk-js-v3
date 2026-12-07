@@ -69,17 +69,21 @@ export interface ListDaemonsCommandOutput extends ListDaemonsResponse, __Metadat
  *
  * @throws {@link ClientException} (client fault)
  *
- * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
+ * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that
+ * doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
  *
  * @throws {@link ClusterNotFoundException} (client fault)
  *
- * The specified cluster wasn't found. You can view your available clusters with [ListClusters](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListClusters.html). Amazon ECS clusters are Region specific.
+ * The specified cluster wasn't found. You can view your available clusters with
+ * [ListClusters](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListClusters.html). Amazon ECS clusters are Region
+ * specific.
  *
  * @throws {@link InvalidParameterException} (client fault)
  *
  * The specified parameter isn't valid. Review the available parameters for the API request.
  *
- * For more information about service event errors, see [Amazon ECS service event messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
+ * For more information about service event errors, see [Amazon ECS service event
+ * messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
  *
  * @throws {@link ServerException} (server fault)
  *

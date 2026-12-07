@@ -23,17 +23,28 @@ export interface UpdateTaskProtectionCommandInput extends UpdateTaskProtectionRe
 export interface UpdateTaskProtectionCommandOutput extends UpdateTaskProtectionResponse, __MetadataBearer {}
 
 /**
- * Updates the protection status of a task. You can set `protectionEnabled` to `true` to protect your task from termination during scale-in events from [Service Autoscaling](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-auto-scaling.html) or [deployments](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-types.html).
+ * Updates the protection status of a task. You can set `protectionEnabled` to `true` to protect your task from termination during
+ * scale-in events from [Service Autoscaling](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-auto-scaling.html) or
+ * [deployments](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-types.html).
  *
- * Task-protection, by default, expires after 2 hours at which point Amazon ECS clears the `protectionEnabled` property making the task eligible for termination by a subsequent scale-in event.
+ * Task-protection, by default, expires after 2 hours at which point Amazon ECS clears the `protectionEnabled` property making the task
+ * eligible for termination by a subsequent scale-in event.
  *
- * You can specify a custom expiration period for task protection from 1 minute to up to 2,880 minutes (48 hours). To specify the custom expiration period, set the `expiresInMinutes` property. The `expiresInMinutes` property is always reset when you invoke this operation for a task that already has `protectionEnabled` set to `true`. You can keep extending the protection expiration period of a task by invoking this operation repeatedly.
+ * You can specify a custom expiration period for task protection from 1 minute to up to 2,880 minutes (48 hours). To specify the custom
+ * expiration period, set the `expiresInMinutes` property. The `expiresInMinutes` property is always reset when you invoke this operation
+ * for a task that already has `protectionEnabled` set to `true`. You can keep extending the protection expiration period of a task by
+ * invoking this operation repeatedly.
  *
- * To learn more about Amazon ECS task protection, see [Task scale-in protection](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-scale-in-protection.html) in the **Amazon Elastic Container Service Developer Guide** .
+ * To learn more about Amazon ECS task protection, see [Task scale-in
+ * protection](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-scale-in-protection.html) in the **Amazon Elastic
+ * Container Service Developer Guide** .
  *
- * > **Note:** This operation is only supported for tasks belonging to an Amazon ECS service. Invoking this operation for a standalone task will result in an `TASK_NOT_VALID` failure. For more information, see [API failure reasons](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/api_failures_messages.html).
+ * > **Note:** This operation is only supported for tasks belonging to an Amazon ECS service. Invoking this operation for a standalone
+ * > task will result in an `TASK_NOT_VALID` failure. For more information, see [API failure
+ * > reasons](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/api_failures_messages.html).
  *
- * > **Important:** If you prefer to set task protection from within the container, we recommend using the [Task scale-in protection endpoint](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-scale-in-protection-endpoint.html).
+ * > **Important:** If you prefer to set task protection from within the container, we recommend using the [Task scale-in protection
+ * > endpoint](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-scale-in-protection-endpoint.html).
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
@@ -84,17 +95,21 @@ export interface UpdateTaskProtectionCommandOutput extends UpdateTaskProtectionR
  *
  * @throws {@link ClientException} (client fault)
  *
- * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
+ * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that
+ * doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
  *
  * @throws {@link ClusterNotFoundException} (client fault)
  *
- * The specified cluster wasn't found. You can view your available clusters with [ListClusters](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListClusters.html). Amazon ECS clusters are Region specific.
+ * The specified cluster wasn't found. You can view your available clusters with
+ * [ListClusters](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListClusters.html). Amazon ECS clusters are Region
+ * specific.
  *
  * @throws {@link InvalidParameterException} (client fault)
  *
  * The specified parameter isn't valid. Review the available parameters for the API request.
  *
- * For more information about service event errors, see [Amazon ECS service event messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
+ * For more information about service event errors, see [Amazon ECS service event
+ * messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
  *
  * @throws {@link ResourceNotFoundException} (client fault)
  *

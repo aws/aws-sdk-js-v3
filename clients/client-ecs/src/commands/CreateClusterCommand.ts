@@ -23,9 +23,15 @@ export interface CreateClusterCommandInput extends CreateClusterRequest {}
 export interface CreateClusterCommandOutput extends CreateClusterResponse, __MetadataBearer {}
 
 /**
- * Creates a new Amazon ECS cluster. By default, your account receives a `default` cluster when you launch your first container instance. However, you can create your own cluster with a unique name.
+ * Creates a new Amazon ECS cluster. By default, your account receives a `default` cluster when you launch your first container instance.
+ * However, you can create your own cluster with a unique name.
  *
- * > **Note:** When you call the [CreateCluster](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_CreateCluster.html) API operation, Amazon ECS attempts to create the Amazon ECS service-linked role for your account. This is so that it can manage required resources in other Amazon Web Services services on your behalf. However, if the user that makes the call doesn't have permissions to create the service-linked role, it isn't created. For more information, see [Using service-linked roles for Amazon ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using-service-linked-roles.html) in the *Amazon Elastic Container Service Developer Guide*.
+ * > **Note:** When you call the [CreateCluster](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_CreateCluster.html) API
+ * > operation, Amazon ECS attempts to create the Amazon ECS service-linked role for your account. This is so that it can manage required
+ * > resources in other Amazon Web Services services on your behalf. However, if the user that makes the call doesn't have permissions to
+ * > create the service-linked role, it isn't created. For more information, see [Using service-linked roles for Amazon
+ * > ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using-service-linked-roles.html) in the *Amazon Elastic Container
+ * > Service Developer Guide*.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
@@ -170,13 +176,15 @@ export interface CreateClusterCommandOutput extends CreateClusterResponse, __Met
  *
  * @throws {@link ClientException} (client fault)
  *
- * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
+ * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that
+ * doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
  *
  * @throws {@link InvalidParameterException} (client fault)
  *
  * The specified parameter isn't valid. Review the available parameters for the API request.
  *
- * For more information about service event errors, see [Amazon ECS service event messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
+ * For more information about service event errors, see [Amazon ECS service event
+ * messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
  *
  * @throws {@link NamespaceNotFoundException} (client fault)
  *

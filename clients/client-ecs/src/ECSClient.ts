@@ -645,7 +645,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   extensions?: RuntimeExtension[];
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
 }
@@ -685,18 +686,25 @@ export type ECSClientResolvedConfigType = __SmithyResolvedConfiguration<__HttpHa
 /**
  * @public
  *
- *  The resolved configuration interface of ECSClient class. This is resolved and normalized from the {@link ECSClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of ECSClient class. This is resolved and normalized from the
+ *  {@link ECSClientConfig | constructor configuration interface}.
  */
 export interface ECSClientResolvedConfig extends ECSClientResolvedConfigType {}
 
 /**
  * Amazon Elastic Container Service
  *
- * Amazon Elastic Container Service (Amazon ECS) is a highly scalable, fast, container management service. It makes it easy to run, stop, and manage Docker containers. You can host your cluster on a serverless infrastructure that's managed by Amazon ECS by launching your services or tasks on Fargate. For more control, you can host your tasks on a cluster of Amazon Elastic Compute Cloud (Amazon EC2) or External (on-premises) instances that you manage.
+ * Amazon Elastic Container Service (Amazon ECS) is a highly scalable, fast, container management service. It makes it easy to run, stop,
+ * and manage Docker containers. You can host your cluster on a serverless infrastructure that's managed by Amazon ECS by launching your
+ * services or tasks on Fargate. For more control, you can host your tasks on a cluster of Amazon Elastic Compute Cloud (Amazon EC2) or
+ * External (on-premises) instances that you manage.
  *
- * Amazon ECS makes it easy to launch and stop container-based applications with simple API calls. This makes it easy to get the state of your cluster from a centralized service, and gives you access to many familiar Amazon EC2 features.
+ * Amazon ECS makes it easy to launch and stop container-based applications with simple API calls. This makes it easy to get the state of
+ * your cluster from a centralized service, and gives you access to many familiar Amazon EC2 features.
  *
- * You can use Amazon ECS to schedule the placement of containers across your cluster based on your resource needs, isolation policies, and availability requirements. With Amazon ECS, you don't need to operate your own cluster management and configuration management systems. You also don't need to worry about scaling your management infrastructure.
+ * You can use Amazon ECS to schedule the placement of containers across your cluster based on your resource needs, isolation policies,
+ * and availability requirements. With Amazon ECS, you don't need to operate your own cluster management and configuration management
+ * systems. You also don't need to worry about scaling your management infrastructure.
  *
  * @public
  */
@@ -707,7 +715,8 @@ export class ECSClient extends __Client<
   ECSClientResolvedConfig
 > {
   /**
-   * The resolved configuration of ECSClient class. This is resolved and normalized from the {@link ECSClientConfig | constructor configuration interface}.
+   * The resolved configuration of ECSClient class. This is resolved and normalized from the
+   * {@link ECSClientConfig | constructor configuration interface}.
    */
   readonly config: ECSClientResolvedConfig;
 

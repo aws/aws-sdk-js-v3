@@ -25,7 +25,9 @@ export interface DescribeServiceRevisionsCommandOutput extends DescribeServiceRe
 /**
  * Describes one or more service revisions.
  *
- * A service revision is a version of the service that includes the values for the Amazon ECS resources (for example, task definition) and the environment resources (for example, load balancers, subnets, and security groups). For more information, see [Amazon ECS service revisions](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-revision.html).
+ * A service revision is a version of the service that includes the values for the Amazon ECS resources (for example, task definition) and
+ * the environment resources (for example, load balancers, subnets, and security groups). For more information, see [Amazon ECS service
+ * revisions](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-revision.html).
  *
  * You can't describe a service revision that was created before October 25, 2024.
  *
@@ -410,17 +412,21 @@ export interface DescribeServiceRevisionsCommandOutput extends DescribeServiceRe
  *
  * @throws {@link ClientException} (client fault)
  *
- * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
+ * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that
+ * doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
  *
  * @throws {@link ClusterNotFoundException} (client fault)
  *
- * The specified cluster wasn't found. You can view your available clusters with [ListClusters](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListClusters.html). Amazon ECS clusters are Region specific.
+ * The specified cluster wasn't found. You can view your available clusters with
+ * [ListClusters](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListClusters.html). Amazon ECS clusters are Region
+ * specific.
  *
  * @throws {@link InvalidParameterException} (client fault)
  *
  * The specified parameter isn't valid. Review the available parameters for the API request.
  *
- * For more information about service event errors, see [Amazon ECS service event messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
+ * For more information about service event errors, see [Amazon ECS service event
+ * messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
  *
  * @throws {@link ServerException} (server fault)
  *
@@ -428,7 +434,9 @@ export interface DescribeServiceRevisionsCommandOutput extends DescribeServiceRe
  *
  * @throws {@link ServiceNotFoundException} (client fault)
  *
- * The specified service wasn't found. You can view your available services with [ListServices](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListServices.html). Amazon ECS services are cluster specific and Region specific.
+ * The specified service wasn't found. You can view your available services with
+ * [ListServices](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListServices.html). Amazon ECS services are cluster
+ * specific and Region specific.
  *
  * @throws {@link UnsupportedFeatureException} (client fault)
  *

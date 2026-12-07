@@ -25,11 +25,19 @@ export interface PutClusterCapacityProvidersCommandOutput extends PutClusterCapa
 /**
  * Modifies the available capacity providers and the default capacity provider strategy for a cluster.
  *
- * You must specify both the available capacity providers and a default capacity provider strategy for the cluster. If the specified cluster has existing capacity providers associated with it, you must specify all existing capacity providers in addition to any new ones you want to add. Any existing capacity providers that are associated with a cluster that are omitted from a [PutClusterCapacityProviders](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_PutClusterCapacityProviders.html) API call will be disassociated with the cluster. You can only disassociate an existing capacity provider from a cluster if it's not being used by any existing tasks.
+ * You must specify both the available capacity providers and a default capacity provider strategy for the cluster. If the specified
+ * cluster has existing capacity providers associated with it, you must specify all existing capacity providers in addition to any new
+ * ones you want to add. Any existing capacity providers that are associated with a cluster that are omitted from a
+ * [PutClusterCapacityProviders](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_PutClusterCapacityProviders.html) API call
+ * will be disassociated with the cluster. You can only disassociate an existing capacity provider from a cluster if it's not being used
+ * by any existing tasks.
  *
- * When creating a service or running a task on a cluster, if no capacity provider or launch type is specified, then the cluster's default capacity provider strategy is used. We recommend that you define a default capacity provider strategy for your cluster. However, you must specify an empty array (`[]`) to bypass defining a default strategy.
+ * When creating a service or running a task on a cluster, if no capacity provider or launch type is specified, then the cluster's default
+ * capacity provider strategy is used. We recommend that you define a default capacity provider strategy for your cluster. However, you
+ * must specify an empty array (`[]`) to bypass defining a default strategy.
  *
- * Amazon ECS Managed Instances doesn't support this, because when you create a capacity provider with Amazon ECS Managed Instances, it becomes available only within the specified cluster.
+ * Amazon ECS Managed Instances doesn't support this, because when you create a capacity provider with Amazon ECS Managed Instances, it
+ * becomes available only within the specified cluster.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
@@ -142,17 +150,21 @@ export interface PutClusterCapacityProvidersCommandOutput extends PutClusterCapa
  *
  * @throws {@link ClientException} (client fault)
  *
- * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
+ * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that
+ * doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
  *
  * @throws {@link ClusterNotFoundException} (client fault)
  *
- * The specified cluster wasn't found. You can view your available clusters with [ListClusters](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListClusters.html). Amazon ECS clusters are Region specific.
+ * The specified cluster wasn't found. You can view your available clusters with
+ * [ListClusters](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListClusters.html). Amazon ECS clusters are Region
+ * specific.
  *
  * @throws {@link InvalidParameterException} (client fault)
  *
  * The specified parameter isn't valid. Review the available parameters for the API request.
  *
- * For more information about service event errors, see [Amazon ECS service event messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
+ * For more information about service event errors, see [Amazon ECS service event
+ * messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
  *
  * @throws {@link ResourceInUseException} (client fault)
  *
@@ -164,7 +176,9 @@ export interface PutClusterCapacityProvidersCommandOutput extends PutClusterCapa
  *
  * @throws {@link UpdateInProgressException} (client fault)
  *
- * There's already a current Amazon ECS container agent update in progress on the container instance that's specified. If the container agent becomes disconnected while it's in a transitional stage, such as `PENDING` or `STAGING`, the update process can get stuck in that state. However, when the agent reconnects, it resumes where it stopped previously.
+ * There's already a current Amazon ECS container agent update in progress on the container instance that's specified. If the container
+ * agent becomes disconnected while it's in a transitional stage, such as `PENDING` or `STAGING`, the update process can get stuck in that
+ * state. However, when the agent reconnects, it resumes where it stopped previously.
  *
  * @throws {@link ECSServiceException}
  *

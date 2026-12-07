@@ -23,7 +23,12 @@ export interface UpdateGatewayCommandInput extends UpdateGatewayRequest {}
 export interface UpdateGatewayCommandOutput extends UpdateGatewayResponse, __MetadataBearer {}
 
 /**
- * Modifies the configuration of a gateway. You can change only the properties that can be applied without interrupting traffic, and the configuration variant that you provide must match the gateway's type. `UpdateGateway` is an asynchronous operation: the changes are applied to each load balancer the gateway manages, and the gateway reports a status of `UPDATE_IN_PROGRESS` until the update completes. If Amazon ECS can't update one or more resources, it makes a best effort to update the rest and the gateway status changes to `UPDATE_FAILED`. Use `DescribeGateway` to inspect the gateway's `statusReason` and failures list, which gives the ARN of each load balancer that was not updated and the operation, error code, and message for each failure.
+ * Modifies the configuration of a gateway. You can change only the properties that can be applied without interrupting traffic, and the
+ * configuration variant that you provide must match the gateway's type. `UpdateGateway` is an asynchronous operation: the changes are
+ * applied to each load balancer the gateway manages, and the gateway reports a status of `UPDATE_IN_PROGRESS` until the update completes.
+ * If Amazon ECS can't update one or more resources, it makes a best effort to update the rest and the gateway status changes to
+ * `UPDATE_FAILED`. Use `DescribeGateway` to inspect the gateway's `statusReason` and failures list, which gives the ARN of each load
+ * balancer that was not updated and the operation, error code, and message for each failure.
  *
  * If you specify `infrastructureRoleArn`, you must have the `iam:PassRole` permission for that role.
  *
@@ -89,17 +94,20 @@ export interface UpdateGatewayCommandOutput extends UpdateGatewayResponse, __Met
  *
  * @throws {@link ClientException} (client fault)
  *
- * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
+ * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that
+ * doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
  *
  * @throws {@link GatewayNotFoundException} (client fault)
  *
- * The specified gateway wasn't found. Check that the gateway name or ARN is correct and that the gateway exists in your account and Region.
+ * The specified gateway wasn't found. Check that the gateway name or ARN is correct and that the gateway exists in your account and
+ * Region.
  *
  * @throws {@link InvalidParameterException} (client fault)
  *
  * The specified parameter isn't valid. Review the available parameters for the API request.
  *
- * For more information about service event errors, see [Amazon ECS service event messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
+ * For more information about service event errors, see [Amazon ECS service event
+ * messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
  *
  * @throws {@link ServerException} (server fault)
  *

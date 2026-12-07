@@ -23,7 +23,10 @@ export interface DisassociateGatewayFromClusterCommandInput extends Disassociate
 export interface DisassociateGatewayFromClusterCommandOutput extends DisassociateGatewayFromClusterResponse, __MetadataBearer {}
 
 /**
- * Removes the association between a gateway and an Amazon ECS cluster. The association remains in the `DISASSOCIATING` state until you remove all of the gateway routes for the cluster by updating the associated services. You can use `ListGatewayRoutes` with a cluster filter to determine which routes are preventing disassociation. No infrastructure changes are made until the affected services are updated.
+ * Removes the association between a gateway and an Amazon ECS cluster. The association remains in the `DISASSOCIATING` state until you
+ * remove all of the gateway routes for the cluster by updating the associated services. You can use `ListGatewayRoutes` with a cluster
+ * filter to determine which routes are preventing disassociation. No infrastructure changes are made until the affected services are
+ * updated.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
@@ -59,21 +62,26 @@ export interface DisassociateGatewayFromClusterCommandOutput extends Disassociat
  *
  * @throws {@link ClientException} (client fault)
  *
- * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
+ * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that
+ * doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
  *
  * @throws {@link ClusterNotFoundException} (client fault)
  *
- * The specified cluster wasn't found. You can view your available clusters with [ListClusters](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListClusters.html). Amazon ECS clusters are Region specific.
+ * The specified cluster wasn't found. You can view your available clusters with
+ * [ListClusters](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListClusters.html). Amazon ECS clusters are Region
+ * specific.
  *
  * @throws {@link GatewayNotFoundException} (client fault)
  *
- * The specified gateway wasn't found. Check that the gateway name or ARN is correct and that the gateway exists in your account and Region.
+ * The specified gateway wasn't found. Check that the gateway name or ARN is correct and that the gateway exists in your account and
+ * Region.
  *
  * @throws {@link InvalidParameterException} (client fault)
  *
  * The specified parameter isn't valid. Review the available parameters for the API request.
  *
- * For more information about service event errors, see [Amazon ECS service event messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
+ * For more information about service event errors, see [Amazon ECS service event
+ * messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
  *
  * @throws {@link ResourceNotFoundException} (client fault)
  *

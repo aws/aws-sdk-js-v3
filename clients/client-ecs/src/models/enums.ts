@@ -386,7 +386,8 @@ export type TargetType = (typeof TargetType)[keyof typeof TargetType];
  */
 export const GpuSharingMode = {
   /**
-   * One container has exclusive use of the GPU. Amazon ECS assigns GPUs this way to containers that specify `value` instead of `sharingStrategy` for the `GPU` resource type.
+   * One container has exclusive use of the GPU. Amazon ECS assigns GPUs this way to containers that specify `value` instead of
+   * `sharingStrategy` for the `GPU` resource type.
    */
   DEDICATED: "DEDICATED",
   /**
@@ -394,7 +395,8 @@ export const GpuSharingMode = {
    */
   IDLE: "IDLE",
   /**
-   * One or more containers share the GPU by using NVIDIA Multi-Process Service (MPS). While the GPU is in this mode, Amazon ECS assigns it only to containers that use the `nvidiaMps` sharing strategy.
+   * One or more containers share the GPU by using NVIDIA Multi-Process Service (MPS). While the GPU is in this mode, Amazon ECS assigns it
+   * only to containers that use the `nvidiaMps` sharing strategy.
    */
   NVIDIA_MPS: "NVIDIA_MPS",
 } as const;
@@ -1300,7 +1302,8 @@ export type ServiceDeploymentRollbackMonitorsStatus =
  */
 export const ThresholdType = {
   /**
-   * Amazon ECS calculates the failure threshold by multiplying `value` by the latest service desired count, then clamping the result to a minimum of `3` and a maximum of `200`. This is the default threshold type, with a default `value` of `50`.
+   * Amazon ECS calculates the failure threshold by multiplying `value` by the latest service desired count, then clamping the result to a
+   * minimum of `3` and a maximum of `200`. This is the default threshold type, with a default `value` of `50`.
    */
   BOUNDED_PERCENT: "BOUNDED_PERCENT",
   /**
@@ -1308,7 +1311,8 @@ export const ThresholdType = {
    */
   COUNT: "COUNT",
   /**
-   * Amazon ECS calculates the failure threshold by multiplying `value` by the latest service desired count, without applying the `3`-to-`200` bounds. Use this when the desired count is large enough that the calculated threshold should be allowed to exceed `200`.
+   * Amazon ECS calculates the failure threshold by multiplying `value` by the latest service desired count, without applying the
+   * `3`-to-`200` bounds. Use this when the desired count is large enough that the calculated threshold should be allowed to exceed `200`.
    */
   UNBOUNDED_PERCENT: "UNBOUNDED_PERCENT",
 } as const;

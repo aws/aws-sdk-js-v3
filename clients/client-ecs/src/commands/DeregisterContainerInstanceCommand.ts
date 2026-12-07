@@ -25,11 +25,14 @@ export interface DeregisterContainerInstanceCommandOutput extends DeregisterCont
 /**
  * Deregisters an Amazon ECS container instance from the specified cluster. This instance is no longer available to run tasks.
  *
- * If you intend to use the container instance for some other purpose after deregistration, we recommend that you stop all of the tasks running on the container instance before deregistration. That prevents any orphaned tasks from consuming resources.
+ * If you intend to use the container instance for some other purpose after deregistration, we recommend that you stop all of the tasks
+ * running on the container instance before deregistration. That prevents any orphaned tasks from consuming resources.
  *
- * Deregistering a container instance removes the instance from a cluster, but it doesn't terminate the EC2 instance. If you are finished using the instance, be sure to terminate it in the Amazon EC2 console to stop billing.
+ * Deregistering a container instance removes the instance from a cluster, but it doesn't terminate the EC2 instance. If you are finished
+ * using the instance, be sure to terminate it in the Amazon EC2 console to stop billing.
  *
- * > **Note:** If you terminate a running container instance, Amazon ECS automatically deregisters the instance from your cluster (stopped container instances or instances with disconnected agents aren't automatically deregistered when terminated).
+ * > **Note:** If you terminate a running container instance, Amazon ECS automatically deregisters the instance from your cluster (stopped
+ * > container instances or instances with disconnected agents aren't automatically deregistered when terminated).
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
@@ -153,17 +156,21 @@ export interface DeregisterContainerInstanceCommandOutput extends DeregisterCont
  *
  * @throws {@link ClientException} (client fault)
  *
- * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
+ * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that
+ * doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
  *
  * @throws {@link ClusterNotFoundException} (client fault)
  *
- * The specified cluster wasn't found. You can view your available clusters with [ListClusters](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListClusters.html). Amazon ECS clusters are Region specific.
+ * The specified cluster wasn't found. You can view your available clusters with
+ * [ListClusters](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListClusters.html). Amazon ECS clusters are Region
+ * specific.
  *
  * @throws {@link InvalidParameterException} (client fault)
  *
  * The specified parameter isn't valid. Review the available parameters for the API request.
  *
- * For more information about service event errors, see [Amazon ECS service event messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
+ * For more information about service event errors, see [Amazon ECS service event
+ * messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
  *
  * @throws {@link ServerException} (server fault)
  *

@@ -23,13 +23,21 @@ export interface DeregisterTaskDefinitionCommandInput extends DeregisterTaskDefi
 export interface DeregisterTaskDefinitionCommandOutput extends DeregisterTaskDefinitionResponse, __MetadataBearer {}
 
 /**
- * Deregisters the specified task definition by family and revision. Upon deregistration, the task definition is marked as `INACTIVE`. Existing tasks and services that reference an `INACTIVE` task definition continue to run without disruption. Existing services that reference an `INACTIVE` task definition can still scale up or down by modifying the service's desired count. If you want to delete a task definition revision, you must first deregister the task definition revision.
+ * Deregisters the specified task definition by family and revision. Upon deregistration, the task definition is marked as `INACTIVE`.
+ * Existing tasks and services that reference an `INACTIVE` task definition continue to run without disruption. Existing services that
+ * reference an `INACTIVE` task definition can still scale up or down by modifying the service's desired count. If you want to delete a
+ * task definition revision, you must first deregister the task definition revision.
  *
- * You can't use an `INACTIVE` task definition to run new tasks or create new services, and you can't update an existing service to reference an `INACTIVE` task definition. However, there may be up to a 10-minute window following deregistration where these restrictions have not yet taken effect.
+ * You can't use an `INACTIVE` task definition to run new tasks or create new services, and you can't update an existing service to
+ * reference an `INACTIVE` task definition. However, there may be up to a 10-minute window following deregistration where these
+ * restrictions have not yet taken effect.
  *
- * > **Note:** At this time, `INACTIVE` task definitions remain discoverable in your account indefinitely. However, this behavior is subject to change in the future. We don't recommend that you rely on `INACTIVE` task definitions persisting beyond the lifecycle of any associated tasks and services.
+ * > **Note:** At this time, `INACTIVE` task definitions remain discoverable in your account indefinitely. However, this behavior is
+ * > subject to change in the future. We don't recommend that you rely on `INACTIVE` task definitions persisting beyond the lifecycle of
+ * > any associated tasks and services.
  *
- * You must deregister a task definition revision before you delete it. For more information, see [DeleteTaskDefinitions](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_DeleteTaskDefinitions.html).
+ * You must deregister a task definition revision before you delete it. For more information, see
+ * [DeleteTaskDefinitions](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_DeleteTaskDefinitions.html).
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
@@ -346,13 +354,15 @@ export interface DeregisterTaskDefinitionCommandOutput extends DeregisterTaskDef
  *
  * @throws {@link ClientException} (client fault)
  *
- * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
+ * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that
+ * doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
  *
  * @throws {@link InvalidParameterException} (client fault)
  *
  * The specified parameter isn't valid. Review the available parameters for the API request.
  *
- * For more information about service event errors, see [Amazon ECS service event messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
+ * For more information about service event errors, see [Amazon ECS service event
+ * messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
  *
  * @throws {@link ServerException} (server fault)
  *

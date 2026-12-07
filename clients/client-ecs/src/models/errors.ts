@@ -26,7 +26,8 @@ export class AccessDeniedException extends __BaseException {
 }
 
 /**
- * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
+ * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that
+ * doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
  *
  * @public
  */
@@ -48,7 +49,9 @@ export class ClientException extends __BaseException {
 }
 
 /**
- * The specified cluster wasn't found. You can view your available clusters with [ListClusters](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListClusters.html). Amazon ECS clusters are Region specific.
+ * The specified cluster wasn't found. You can view your available clusters with
+ * [ListClusters](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListClusters.html). Amazon ECS clusters are Region
+ * specific.
  *
  * @public
  */
@@ -72,7 +75,8 @@ export class ClusterNotFoundException extends __BaseException {
 /**
  * The specified parameter isn't valid. Review the available parameters for the API request.
  *
- * For more information about service event errors, see [Amazon ECS service event messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
+ * For more information about service event errors, see [Amazon ECS service event
+ * messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
  *
  * @public
  */
@@ -160,7 +164,9 @@ export class UnsupportedFeatureException extends __BaseException {
 }
 
 /**
- * There's already a current Amazon ECS container agent update in progress on the container instance that's specified. If the container agent becomes disconnected while it's in a transitional stage, such as `PENDING` or `STAGING`, the update process can get stuck in that state. However, when the agent reconnects, it resumes where it stopped previously.
+ * There's already a current Amazon ECS container agent update in progress on the container instance that's specified. If the container
+ * agent becomes disconnected while it's in a transitional stage, such as `PENDING` or `STAGING`, the update process can get stuck in that
+ * state. However, when the agent reconnects, it resumes where it stopped previously.
  *
  * @public
  */
@@ -204,7 +210,9 @@ export class NamespaceNotFoundException extends __BaseException {
 }
 
 /**
- * The cluster contains one or more capacity providers that prevent the requested operation. This exception occurs when you try to delete a cluster that still has active capacity providers, including Amazon ECS Managed Instances capacity providers. You must first delete all capacity providers from the cluster before you can delete the cluster itself.
+ * The cluster contains one or more capacity providers that prevent the requested operation. This exception occurs when you try to delete
+ * a cluster that still has active capacity providers, including Amazon ECS Managed Instances capacity providers. You must first delete
+ * all capacity providers from the cluster before you can delete the cluster itself.
  *
  * @public
  */
@@ -226,7 +234,9 @@ export class ClusterContainsCapacityProviderException extends __BaseException {
 }
 
 /**
- * You can't delete a cluster that has registered container instances. First, deregister the container instances before you can delete the cluster. For more information, see [DeregisterContainerInstance](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_DeregisterContainerInstance.html).
+ * You can't delete a cluster that has registered container instances. First, deregister the container instances before you can delete the
+ * cluster. For more information, see
+ * [DeregisterContainerInstance](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_DeregisterContainerInstance.html).
  *
  * @public
  */
@@ -248,7 +258,9 @@ export class ClusterContainsContainerInstancesException extends __BaseException 
 }
 
 /**
- * You can't delete a cluster that contains services. First, update the service to reduce its desired task count to 0, and then delete the service. For more information, see [UpdateService](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_UpdateService.html) and [DeleteService](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_DeleteService.html).
+ * You can't delete a cluster that contains services. First, update the service to reduce its desired task count to 0, and then delete the
+ * service. For more information, see [UpdateService](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_UpdateService.html)
+ * and [DeleteService](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_DeleteService.html).
  *
  * @public
  */
@@ -298,7 +310,9 @@ export class ClusterContainsTasksException extends __BaseException {
  * - The SSM agent is not installed or is not running
  * - There is an interface Amazon VPC endpoint for Amazon ECS, but there is not one for Systems Manager Session Manager
  *
- * For information about how to troubleshoot the issues, see [Troubleshooting issues with ECS Exec](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-exec.html) in the *Amazon Elastic Container Service Developer Guide*.
+ * For information about how to troubleshoot the issues, see [Troubleshooting issues with ECS
+ * Exec](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-exec.html) in the *Amazon Elastic Container Service Developer
+ * Guide*.
  *
  * @public
  */
@@ -342,7 +356,9 @@ export class ResourceInUseException extends __BaseException {
 }
 
 /**
- * The specified target wasn't found. You can view your available container instances with [ListContainerInstances](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListContainerInstances.html). Amazon ECS container instances are cluster-specific and Region-specific.
+ * The specified target wasn't found. You can view your available container instances with
+ * [ListContainerInstances](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListContainerInstances.html). Amazon ECS
+ * container instances are cluster-specific and Region-specific.
  *
  * @public
  */
@@ -364,7 +380,9 @@ export class TargetNotFoundException extends __BaseException {
 }
 
 /**
- * The specified service wasn't found. You can view your available services with [ListServices](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListServices.html). Amazon ECS services are cluster specific and Region specific.
+ * The specified service wasn't found. You can view your available services with
+ * [ListServices](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListServices.html). Amazon ECS services are cluster
+ * specific and Region specific.
  *
  * @public
  */
@@ -386,7 +404,9 @@ export class ServiceNotFoundException extends __BaseException {
 }
 
 /**
- * You can apply up to 10 custom attributes for each resource. You can view the attributes of a resource with [ListAttributes](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListAttributes.html). You can remove existing attributes on a resource with [DeleteAttributes](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_DeleteAttributes.html).
+ * You can apply up to 10 custom attributes for each resource. You can view the attributes of a resource with
+ * [ListAttributes](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListAttributes.html). You can remove existing attributes
+ * on a resource with [DeleteAttributes](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_DeleteAttributes.html).
  *
  * @public
  */
@@ -408,7 +428,9 @@ export class AttributeLimitExceededException extends __BaseException {
 }
 
 /**
- * Amazon ECS can't determine the current version of the Amazon ECS container agent on the container instance and doesn't have enough information to proceed with an update. This could be because the agent running on the container instance is a previous or custom version that doesn't use our version information.
+ * Amazon ECS can't determine the current version of the Amazon ECS container agent on the container instance and doesn't have enough
+ * information to proceed with an update. This could be because the agent running on the container instance is a previous or custom
+ * version that doesn't use our version information.
  *
  * @public
  */
@@ -430,7 +452,8 @@ export class MissingVersionException extends __BaseException {
 }
 
 /**
- * There's no update available for this Amazon ECS container agent. This might be because the agent is already running the latest version or because it's so old that there's no update path to the current version.
+ * There's no update available for this Amazon ECS container agent. This might be because the agent is already running the latest version
+ * or because it's so old that there's no update path to the current version.
  *
  * @public
  */
@@ -452,7 +475,8 @@ export class NoUpdateAvailableException extends __BaseException {
 }
 
 /**
- * The service deploy ARN that you specified in the `ContinueServiceDeployment` doesn't exist. You can use `ListServiceDeployments` to retrieve the service deployment ARNs.
+ * The service deploy ARN that you specified in the `ContinueServiceDeployment` doesn't exist. You can use `ListServiceDeployments` to
+ * retrieve the service deployment ARNs.
  *
  * @public
  */
@@ -496,7 +520,8 @@ export class PlatformUnknownException extends __BaseException {
 }
 
 /**
- * The specified daemon isn't active. You can't update a daemon that's inactive. If you have previously deleted a daemon, you can re-create it with [CreateDaemon](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_CreateDaemon.html).
+ * The specified daemon isn't active. You can't update a daemon that's inactive. If you have previously deleted a daemon, you can
+ * re-create it with [CreateDaemon](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_CreateDaemon.html).
  *
  * @public
  */
@@ -518,7 +543,9 @@ export class DaemonNotActiveException extends __BaseException {
 }
 
 /**
- * The specified daemon wasn't found. You can view your available daemons with [ListDaemons](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListDaemons.html). Amazon ECS daemons are cluster specific and Region specific.
+ * The specified daemon wasn't found. You can view your available daemons with
+ * [ListDaemons](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListDaemons.html). Amazon ECS daemons are cluster specific
+ * and Region specific.
  *
  * @public
  */
@@ -540,7 +567,8 @@ export class DaemonNotFoundException extends __BaseException {
 }
 
 /**
- * The specified gateway wasn't found. Check that the gateway name or ARN is correct and that the gateway exists in your account and Region.
+ * The specified gateway wasn't found. Check that the gateway name or ARN is correct and that the gateway exists in your account and
+ * Region.
  *
  * @public
  */
@@ -606,7 +634,8 @@ export class PlatformTaskDefinitionIncompatibilityException extends __BaseExcept
 }
 
 /**
- * The specified service isn't active. You can't update a service that's inactive. If you have previously deleted a service, you can re-create it with [CreateService](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_CreateService.html).
+ * The specified service isn't active. You can't update a service that's inactive. If you have previously deleted a service, you can
+ * re-create it with [CreateService](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_CreateService.html).
  *
  * @public
  */
@@ -658,7 +687,9 @@ export class ConflictException extends __BaseException {
 }
 
 /**
- * The specified task set wasn't found. You can view your available task sets with [DescribeTaskSets](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_DescribeTaskSets.html). Task sets are specific to each cluster, service and Region.
+ * The specified task set wasn't found. You can view your available task sets with
+ * [DescribeTaskSets](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_DescribeTaskSets.html). Task sets are specific to each
+ * cluster, service and Region.
  *
  * @public
  */
@@ -680,7 +711,8 @@ export class TaskSetNotFoundException extends __BaseException {
 }
 
 /**
- * Your Amazon Web Services account was blocked. For more information, contact [Amazon Web Services Support](http://aws.amazon.com/contact-us/).
+ * Your Amazon Web Services account was blocked. For more information, contact [Amazon Web Services
+ * Support](http://aws.amazon.com/contact-us/).
  *
  * @public
  */

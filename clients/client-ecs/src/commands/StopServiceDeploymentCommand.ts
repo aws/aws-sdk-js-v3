@@ -31,7 +31,9 @@ export interface StopServiceDeploymentCommandOutput extends StopServiceDeploymen
  *
  *   You can use this option even if you didn't configure the service deployment for the rollback option.
  *
- * For more information, see [Stopping Amazon ECS service deployments](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/stop-service-deployment.html) in the *Amazon Elastic Container Service Developer Guide*.
+ * For more information, see [Stopping Amazon ECS service
+ * deployments](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/stop-service-deployment.html) in the *Amazon Elastic Container
+ * Service Developer Guide*.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
@@ -65,7 +67,8 @@ export interface StopServiceDeploymentCommandOutput extends StopServiceDeploymen
  *
  * @throws {@link ClientException} (client fault)
  *
- * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
+ * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that
+ * doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
  *
  * @throws {@link ConflictException} (client fault)
  *
@@ -75,7 +78,8 @@ export interface StopServiceDeploymentCommandOutput extends StopServiceDeploymen
  *
  * The specified parameter isn't valid. Review the available parameters for the API request.
  *
- * For more information about service event errors, see [Amazon ECS service event messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
+ * For more information about service event errors, see [Amazon ECS service event
+ * messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
  *
  * @throws {@link ServerException} (server fault)
  *
@@ -83,7 +87,8 @@ export interface StopServiceDeploymentCommandOutput extends StopServiceDeploymen
  *
  * @throws {@link ServiceDeploymentNotFoundException} (client fault)
  *
- * The service deploy ARN that you specified in the `ContinueServiceDeployment` doesn't exist. You can use `ListServiceDeployments` to retrieve the service deployment ARNs.
+ * The service deploy ARN that you specified in the `ContinueServiceDeployment` doesn't exist. You can use `ListServiceDeployments` to
+ * retrieve the service deployment ARNs.
  *
  * @throws {@link UnsupportedFeatureException} (client fault)
  *

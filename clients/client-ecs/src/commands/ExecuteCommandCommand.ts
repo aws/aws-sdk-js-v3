@@ -25,9 +25,12 @@ export interface ExecuteCommandCommandOutput extends ExecuteCommandResponse, __M
 /**
  * Runs a command remotely on a container within a task.
  *
- * If you use a condition key in your IAM policy to refine the conditions for the policy statement, for example limit the actions to a specific cluster, you receive an `AccessDeniedException` when there is a mismatch between the condition key value and the corresponding parameter value.
+ * If you use a condition key in your IAM policy to refine the conditions for the policy statement, for example limit the actions to a
+ * specific cluster, you receive an `AccessDeniedException` when there is a mismatch between the condition key value and the corresponding
+ * parameter value.
  *
- * For information about required permissions and considerations, see [Using Amazon ECS Exec for debugging](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-exec.html) in the *Amazon ECS Developer Guide*.
+ * For information about required permissions and considerations, see [Using Amazon ECS Exec for
+ * debugging](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-exec.html) in the *Amazon ECS Developer Guide*.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
@@ -73,17 +76,21 @@ export interface ExecuteCommandCommandOutput extends ExecuteCommandResponse, __M
  *
  * @throws {@link ClientException} (client fault)
  *
- * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
+ * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that
+ * doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
  *
  * @throws {@link ClusterNotFoundException} (client fault)
  *
- * The specified cluster wasn't found. You can view your available clusters with [ListClusters](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListClusters.html). Amazon ECS clusters are Region specific.
+ * The specified cluster wasn't found. You can view your available clusters with
+ * [ListClusters](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListClusters.html). Amazon ECS clusters are Region
+ * specific.
  *
  * @throws {@link InvalidParameterException} (client fault)
  *
  * The specified parameter isn't valid. Review the available parameters for the API request.
  *
- * For more information about service event errors, see [Amazon ECS service event messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
+ * For more information about service event errors, see [Amazon ECS service event
+ * messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
  *
  * @throws {@link ServerException} (server fault)
  *
@@ -97,7 +104,9 @@ export interface ExecuteCommandCommandOutput extends ExecuteCommandResponse, __M
  * - The SSM agent is not installed or is not running
  * - There is an interface Amazon VPC endpoint for Amazon ECS, but there is not one for Systems Manager Session Manager
  *
- * For information about how to troubleshoot the issues, see [Troubleshooting issues with ECS Exec](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-exec.html) in the *Amazon Elastic Container Service Developer Guide*.
+ * For information about how to troubleshoot the issues, see [Troubleshooting issues with ECS
+ * Exec](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-exec.html) in the *Amazon Elastic Container Service Developer
+ * Guide*.
  *
  * @throws {@link ECSServiceException}
  *

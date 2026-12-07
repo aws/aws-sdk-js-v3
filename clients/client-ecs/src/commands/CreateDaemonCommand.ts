@@ -23,11 +23,15 @@ export interface CreateDaemonCommandInput extends CreateDaemonRequest {}
 export interface CreateDaemonCommandOutput extends CreateDaemonResponse, __MetadataBearer {}
 
 /**
- * Creates a new daemon in the specified cluster and capacity providers. A daemon deploys cross-cutting software agents such as security monitoring, telemetry, and logging independently across your Amazon ECS infrastructure.
+ * Creates a new daemon in the specified cluster and capacity providers. A daemon deploys cross-cutting software agents such as security
+ * monitoring, telemetry, and logging independently across your Amazon ECS infrastructure.
  *
- * Amazon ECS deploys exactly one daemon task on each container instance of the specified capacity providers. When a container instance registers with the cluster, Amazon ECS automatically starts daemon tasks. Amazon ECS starts a daemon task before scheduling other tasks.
+ * Amazon ECS deploys exactly one daemon task on each container instance of the specified capacity providers. When a container instance
+ * registers with the cluster, Amazon ECS automatically starts daemon tasks. Amazon ECS starts a daemon task before scheduling other
+ * tasks.
  *
- * Daemons are essential for instance health - if a daemon task stops, Amazon ECS automatically drains and replaces that container instance.
+ * Daemons are essential for instance health - if a daemon task stops, Amazon ECS automatically drains and replaces that container
+ * instance.
  *
  * > **Note:** ECS Managed Daemons is only supported for Amazon ECS Managed Instances Capacity Providers.
  *
@@ -91,17 +95,21 @@ export interface CreateDaemonCommandOutput extends CreateDaemonResponse, __Metad
  *
  * @throws {@link ClientException} (client fault)
  *
- * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
+ * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that
+ * doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
  *
  * @throws {@link ClusterNotFoundException} (client fault)
  *
- * The specified cluster wasn't found. You can view your available clusters with [ListClusters](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListClusters.html). Amazon ECS clusters are Region specific.
+ * The specified cluster wasn't found. You can view your available clusters with
+ * [ListClusters](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListClusters.html). Amazon ECS clusters are Region
+ * specific.
  *
  * @throws {@link InvalidParameterException} (client fault)
  *
  * The specified parameter isn't valid. Review the available parameters for the API request.
  *
- * For more information about service event errors, see [Amazon ECS service event messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
+ * For more information about service event errors, see [Amazon ECS service event
+ * messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
  *
  * @throws {@link PlatformUnknownException} (client fault)
  *

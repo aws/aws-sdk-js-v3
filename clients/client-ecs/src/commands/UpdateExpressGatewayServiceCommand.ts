@@ -23,9 +23,11 @@ export interface UpdateExpressGatewayServiceCommandInput extends UpdateExpressGa
 export interface UpdateExpressGatewayServiceCommandOutput extends UpdateExpressGatewayServiceResponse, __MetadataBearer {}
 
 /**
- * Updates an existing Express service configuration. Modifies container settings, resource allocation, auto-scaling configuration, and other service parameters without recreating the service.
+ * Updates an existing Express service configuration. Modifies container settings, resource allocation, auto-scaling configuration, and
+ * other service parameters without recreating the service.
  *
- * Amazon ECS creates a new service revision with updated configuration and performs a rolling deployment to replace existing tasks. The service remains available during updates, ensuring zero-downtime deployments.
+ * Amazon ECS creates a new service revision with updated configuration and performs a rolling deployment to replace existing tasks. The
+ * service remains available during updates, ensuring zero-downtime deployments.
  *
  * Some parameters like the infrastructure role cannot be modified after service creation and require creating a new service.
  *
@@ -174,17 +176,21 @@ export interface UpdateExpressGatewayServiceCommandOutput extends UpdateExpressG
  *
  * @throws {@link ClientException} (client fault)
  *
- * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
+ * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that
+ * doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
  *
  * @throws {@link ClusterNotFoundException} (client fault)
  *
- * The specified cluster wasn't found. You can view your available clusters with [ListClusters](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListClusters.html). Amazon ECS clusters are Region specific.
+ * The specified cluster wasn't found. You can view your available clusters with
+ * [ListClusters](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListClusters.html). Amazon ECS clusters are Region
+ * specific.
  *
  * @throws {@link InvalidParameterException} (client fault)
  *
  * The specified parameter isn't valid. Review the available parameters for the API request.
  *
- * For more information about service event errors, see [Amazon ECS service event messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
+ * For more information about service event errors, see [Amazon ECS service event
+ * messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
  *
  * @throws {@link ServerException} (server fault)
  *
@@ -192,11 +198,14 @@ export interface UpdateExpressGatewayServiceCommandOutput extends UpdateExpressG
  *
  * @throws {@link ServiceNotActiveException} (client fault)
  *
- * The specified service isn't active. You can't update a service that's inactive. If you have previously deleted a service, you can re-create it with [CreateService](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_CreateService.html).
+ * The specified service isn't active. You can't update a service that's inactive. If you have previously deleted a service, you can
+ * re-create it with [CreateService](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_CreateService.html).
  *
  * @throws {@link ServiceNotFoundException} (client fault)
  *
- * The specified service wasn't found. You can view your available services with [ListServices](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListServices.html). Amazon ECS services are cluster specific and Region specific.
+ * The specified service wasn't found. You can view your available services with
+ * [ListServices](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ListServices.html). Amazon ECS services are cluster
+ * specific and Region specific.
  *
  * @throws {@link UnsupportedFeatureException} (client fault)
  *

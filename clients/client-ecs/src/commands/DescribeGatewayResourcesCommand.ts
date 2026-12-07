@@ -23,7 +23,10 @@ export interface DescribeGatewayResourcesCommandInput extends DescribeGatewayRes
 export interface DescribeGatewayResourcesCommandOutput extends DescribeGatewayResourcesResponse, __MetadataBearer {}
 
 /**
- * Returns the infrastructure that a gateway has created and manages, so that you can follow the traffic path from top-level shared resources, such as load balancers, to the service-specific resources represented as gateway routes. Responses include only the Amazon Resource Names (ARNs) of gateway-managed infrastructure. For the current state of a resource, describe it with the corresponding Amazon Web Services service (Elastic Load Balancing, Amazon EC2, or Amazon Web Services Certificate Manager). The results are paginated.
+ * Returns the infrastructure that a gateway has created and manages, so that you can follow the traffic path from top-level shared
+ * resources, such as load balancers, to the service-specific resources represented as gateway routes. Responses include only the Amazon
+ * Resource Names (ARNs) of gateway-managed infrastructure. For the current state of a resource, describe it with the corresponding Amazon
+ * Web Services service (Elastic Load Balancing, Amazon EC2, or Amazon Web Services Certificate Manager). The results are paginated.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
@@ -73,17 +76,20 @@ export interface DescribeGatewayResourcesCommandOutput extends DescribeGatewayRe
  *
  * @throws {@link ClientException} (client fault)
  *
- * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
+ * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that
+ * doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
  *
  * @throws {@link GatewayNotFoundException} (client fault)
  *
- * The specified gateway wasn't found. Check that the gateway name or ARN is correct and that the gateway exists in your account and Region.
+ * The specified gateway wasn't found. Check that the gateway name or ARN is correct and that the gateway exists in your account and
+ * Region.
  *
  * @throws {@link InvalidParameterException} (client fault)
  *
  * The specified parameter isn't valid. Review the available parameters for the API request.
  *
- * For more information about service event errors, see [Amazon ECS service event messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
+ * For more information about service event errors, see [Amazon ECS service event
+ * messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
  *
  * @throws {@link ServerException} (server fault)
  *

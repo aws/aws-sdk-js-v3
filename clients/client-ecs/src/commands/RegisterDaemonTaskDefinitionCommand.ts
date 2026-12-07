@@ -23,11 +23,16 @@ export interface RegisterDaemonTaskDefinitionCommandInput extends RegisterDaemon
 export interface RegisterDaemonTaskDefinitionCommandOutput extends RegisterDaemonTaskDefinitionResponse, __MetadataBearer {}
 
 /**
- * Registers a new daemon task definition from the supplied `family` and `containerDefinitions`. Optionally, you can add data volumes to your containers with the `volumes` parameter. For more information, see [Daemon task definitions](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/daemon-task-definitions.html) in the *Amazon Elastic Container Service Developer Guide*.
+ * Registers a new daemon task definition from the supplied `family` and `containerDefinitions`. Optionally, you can add data volumes to
+ * your containers with the `volumes` parameter. For more information, see [Daemon task
+ * definitions](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/daemon-task-definitions.html) in the *Amazon Elastic Container
+ * Service Developer Guide*.
  *
- * A daemon task definition is a template that describes the containers that form a daemon. Daemons deploy cross-cutting software agents such as security monitoring, telemetry, and logging across your Amazon ECS infrastructure.
+ * A daemon task definition is a template that describes the containers that form a daemon. Daemons deploy cross-cutting software agents
+ * such as security monitoring, telemetry, and logging across your Amazon ECS infrastructure.
  *
- * Each time you call `RegisterDaemonTaskDefinition`, a new revision of the daemon task definition is created. You can't modify a revision after you register it.
+ * Each time you call `RegisterDaemonTaskDefinition`, a new revision of the daemon task definition is created. You can't modify a revision
+ * after you register it.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
@@ -208,13 +213,15 @@ export interface RegisterDaemonTaskDefinitionCommandOutput extends RegisterDaemo
  *
  * @throws {@link ClientException} (client fault)
  *
- * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
+ * These errors are usually caused by a client action. This client action might be using an action or resource on behalf of a user that
+ * doesn't have permissions to use the action or resource. Or, it might be specifying an identifier that isn't valid.
  *
  * @throws {@link InvalidParameterException} (client fault)
  *
  * The specified parameter isn't valid. Review the available parameters for the API request.
  *
- * For more information about service event errors, see [Amazon ECS service event messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
+ * For more information about service event errors, see [Amazon ECS service event
+ * messages](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/service-event-messages-list.html).
  *
  * @throws {@link LimitExceededException} (client fault)
  *
