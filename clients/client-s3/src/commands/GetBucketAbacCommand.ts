@@ -23,7 +23,9 @@ export interface GetBucketAbacCommandInput extends GetBucketAbacRequest {}
 export interface GetBucketAbacCommandOutput extends GetBucketAbacOutput, __MetadataBearer {}
 
 /**
- * Returns the attribute-based access control (ABAC) property of the general purpose bucket. If ABAC is enabled on your bucket, you can use tags on the bucket for access control. For more information, see [Enabling ABAC in general purpose buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/buckets-tagging-enable-abac.html).
+ * Returns the attribute-based access control (ABAC) property of the general purpose bucket. If ABAC is enabled on your bucket, you can
+ * use tags on the bucket for access control. For more information, see [Enabling ABAC in general purpose
+ * buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/buckets-tagging-enable-abac.html).
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.

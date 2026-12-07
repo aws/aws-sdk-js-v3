@@ -27,9 +27,11 @@ export interface GetObjectAnnotationCommandOutput extends Omit<GetObjectAnnotati
 /**
  * Retrieves an annotation from an Amazon S3 object. To use this operation, you must have the `s3:GetObjectAnnotation` permission.
  *
- * If checksum mode is enabled via the `x-amz-checksum-mode` header, Amazon S3 returns the stored checksum in the response headers for client-side validation.
+ * If checksum mode is enabled via the `x-amz-checksum-mode` header, Amazon S3 returns the stored checksum in the response headers for
+ * client-side validation.
  *
- * > **Note:** Annotations are not supported by the following features: S3 Inventory Reports, API Gateway, S3 Storage Lens, Amazon S3 File Gateway, Amazon FSx, S3 on Outposts, and S3 Express One Zone (directory buckets).
+ * > **Note:** Annotations are not supported by the following features: S3 Inventory Reports, API Gateway, S3 Storage Lens, Amazon S3 File
+ * > Gateway, Amazon FSx, S3 on Outposts, and S3 Express One Zone (directory buckets).
  *
  * The following operations are related to `GetObjectAnnotation`:
  *

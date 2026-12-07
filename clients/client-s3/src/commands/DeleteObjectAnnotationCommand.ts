@@ -23,13 +23,17 @@ export interface DeleteObjectAnnotationCommandInput extends DeleteObjectAnnotati
 export interface DeleteObjectAnnotationCommandOutput extends DeleteObjectAnnotationOutput, __MetadataBearer {}
 
 /**
- * Deletes a specific annotation from an Amazon S3 object. Use the `x-amz-object-if-match` header to perform a conditional delete that only succeeds if the object's ETag matches the provided value, preventing race conditions during concurrent updates.
+ * Deletes a specific annotation from an Amazon S3 object. Use the `x-amz-object-if-match` header to perform a conditional delete that
+ * only succeeds if the object's ETag matches the provided value, preventing race conditions during concurrent updates.
  *
- * Deleting an annotation is permanent. Annotations are not independently versioned, so there is no delete marker or way to recover a deleted annotation.
+ * Deleting an annotation is permanent. Annotations are not independently versioned, so there is no delete marker or way to recover a
+ * deleted annotation.
  *
- * To use this operation, you must have the `s3:DeleteObjectAnnotation` permission. If the object is protected by Object Lock in governance mode, you must also include the `x-amz-bypass-governance-retention` header.
+ * To use this operation, you must have the `s3:DeleteObjectAnnotation` permission. If the object is protected by Object Lock in
+ * governance mode, you must also include the `x-amz-bypass-governance-retention` header.
  *
- * > **Note:** Annotations are not supported by the following features: S3 Inventory Reports, API Gateway, S3 Storage Lens, Amazon S3 File Gateway, Amazon FSx, S3 on Outposts, and S3 Express One Zone (directory buckets).
+ * > **Note:** Annotations are not supported by the following features: S3 Inventory Reports, API Gateway, S3 Storage Lens, Amazon S3 File
+ * > Gateway, Amazon FSx, S3 on Outposts, and S3 Express One Zone (directory buckets).
  *
  * The following operations are related to `DeleteObjectAnnotation`:
  *

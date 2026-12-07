@@ -25,13 +25,18 @@ export interface PutBucketAclCommandOutput extends __MetadataBearer {}
 /**
  * > **Important:**
  * >
- * > End of support notice: As of October 1, 2025, Amazon S3 has discontinued support for Email Grantee Access Control Lists (ACLs). If you attempt to use an Email Grantee ACL in a request after October 1, 2025, the request will receive an `HTTP 405` (Method Not Allowed) error.
+ * > End of support notice: As of October 1, 2025, Amazon S3 has discontinued support for Email Grantee Access Control Lists (ACLs). If
+ * > you attempt to use an Email Grantee ACL in a request after October 1, 2025, the request will receive an `HTTP 405` (Method Not
+ * > Allowed) error.
  * >
- * > This change affects the following Amazon Web Services Regions: US East (N. Virginia), US West (N. California), US West (Oregon), Asia Pacific (Singapore), Asia Pacific (Sydney), Asia Pacific (Tokyo), Europe (Ireland), and South America (São Paulo).
+ * > This change affects the following Amazon Web Services Regions: US East (N. Virginia), US West (N. California), US West (Oregon), Asia
+ * > Pacific (Singapore), Asia Pacific (Sydney), Asia Pacific (Tokyo), Europe (Ireland), and South America (São Paulo).
  *
  * > **Note:** This operation is not supported for directory buckets.
  *
- * Sets the permissions on an existing bucket using access control lists (ACL). For more information, see [Using ACLs](https://docs.aws.amazon.com/AmazonS3/latest/dev/S3_ACLs_UsingACLs.html). To set the ACL of a bucket, you must have the `WRITE_ACP` permission.
+ * Sets the permissions on an existing bucket using access control lists (ACL). For more information, see [Using
+ * ACLs](https://docs.aws.amazon.com/AmazonS3/latest/dev/S3_ACLs_UsingACLs.html). To set the ACL of a bucket, you must have the
+ * `WRITE_ACP` permission.
  *
  * You can use one of the following two ways to set a bucket's permissions:
  *
@@ -40,16 +45,29 @@ export interface PutBucketAclCommandOutput extends __MetadataBearer {}
  *
  * > **Note:** You cannot specify access permission using both the body and the request headers.
  *
- * Depending on your application needs, you may choose to set the ACL on a bucket using either the request body or the headers. For example, if you have an existing application that updates a bucket ACL using the request body, then you can continue to use that approach.
+ * Depending on your application needs, you may choose to set the ACL on a bucket using either the request body or the headers. For
+ * example, if you have an existing application that updates a bucket ACL using the request body, then you can continue to use that
+ * approach.
  *
- * > **Important:** If your bucket uses the bucket owner enforced setting for S3 Object Ownership, ACLs are disabled and no longer affect permissions. You must use policies to grant access to your bucket and the objects in it. Requests to set ACLs or update ACLs fail and return the `AccessControlListNotSupported` error code. Requests to read ACLs are still supported. For more information, see [Controlling object ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html) in the *Amazon S3 User Guide*.
+ * > **Important:** If your bucket uses the bucket owner enforced setting for S3 Object Ownership, ACLs are disabled and no longer affect
+ * > permissions. You must use policies to grant access to your bucket and the objects in it. Requests to set ACLs or update ACLs fail and
+ * > return the `AccessControlListNotSupported` error code. Requests to read ACLs are still supported. For more information, see
+ * > [Controlling object ownership](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html) in the *Amazon S3
+ * > User Guide*.
  *
  * - **Permissions**
  *
  *   You can set access permissions by using one of the following methods:
  *
- *   - Specify a canned ACL with the `x-amz-acl` request header. Amazon S3 supports a set of predefined ACLs, known as *canned ACLs*. Each canned ACL has a predefined set of grantees and permissions. Specify the canned ACL name as the value of `x-amz-acl`. If you use this header, you cannot use other access control-specific headers in your request. For more information, see [Canned ACL](https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html#CannedACL).
- *   - Specify access permissions explicitly with the `x-amz-grant-read`, `x-amz-grant-read-acp`, `x-amz-grant-write-acp`, and `x-amz-grant-full-control` headers. When using these headers, you specify explicit access permissions and grantees (Amazon Web Services accounts or Amazon S3 groups) who will receive the permission. If you use these ACL-specific headers, you cannot use the `x-amz-acl` header to set a canned ACL. These parameters map to the set of permissions that Amazon S3 supports in an ACL. For more information, see [Access Control List (ACL) Overview](https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html).
+ *   - Specify a canned ACL with the `x-amz-acl` request header. Amazon S3 supports a set of predefined ACLs, known as *canned ACLs*. Each
+ *     canned ACL has a predefined set of grantees and permissions. Specify the canned ACL name as the value of `x-amz-acl`. If you use
+ *     this header, you cannot use other access control-specific headers in your request. For more information, see [Canned
+ *     ACL](https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html#CannedACL).
+ *   - Specify access permissions explicitly with the `x-amz-grant-read`, `x-amz-grant-read-acp`, `x-amz-grant-write-acp`, and
+ *     `x-amz-grant-full-control` headers. When using these headers, you specify explicit access permissions and grantees (Amazon Web
+ *     Services accounts or Amazon S3 groups) who will receive the permission. If you use these ACL-specific headers, you cannot use the
+ *     `x-amz-acl` header to set a canned ACL. These parameters map to the set of permissions that Amazon S3 supports in an ACL. For more
+ *     information, see [Access Control List (ACL) Overview](https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html).
  *
  *     You specify each grantee as a type=value pair, where the type is one of the following:
  *
@@ -80,7 +98,10 @@ export interface PutBucketAclCommandOutput extends __MetadataBearer {}
  *
  * - **Grantee Values**
  *
- *   You can specify the person (grantee) to whom you're assigning access rights (using request elements) in the following ways. For examples of how to specify these grantee values in JSON format, see the Amazon Web Services CLI example in [Enabling Amazon S3 server access logging](https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-server-access-logging.html) in the *Amazon S3 User Guide*.
+ *   You can specify the person (grantee) to whom you're assigning access rights (using request elements) in the following ways. For
+ *   examples of how to specify these grantee values in JSON format, see the Amazon Web Services CLI example in [Enabling Amazon S3 server
+ *   access logging](https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-server-access-logging.html) in the *Amazon S3 User
+ *   Guide*.
  *
  *   - By the person's ID:
  *
@@ -117,7 +138,8 @@ export interface PutBucketAclCommandOutput extends __MetadataBearer {}
  * - [DeleteBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucket.html)
  * - [GetObjectAcl](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObjectAcl.html)
  *
- * > **Important:** You must URL encode any signed header values that contain spaces. For example, if your header value is `my file.txt`, containing two spaces after `my`, you must URL encode this value to `my%20%20file.txt`.
+ * > **Important:** You must URL encode any signed header values that contain spaces. For example, if your header value is `my file.txt`,
+ * > containing two spaces after `my`, you must URL encode this value to `my%20%20file.txt`.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.

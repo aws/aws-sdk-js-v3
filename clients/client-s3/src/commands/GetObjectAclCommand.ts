@@ -25,13 +25,20 @@ export interface GetObjectAclCommandOutput extends GetObjectAclOutput, __Metadat
 /**
  * > **Note:** This operation is not supported for directory buckets.
  *
- * Returns the access control list (ACL) of an object. To use this operation, you must have `s3:GetObjectAcl` permissions or `READ_ACP` access to the object. For more information, see [Mapping of ACL permissions and access policy permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html#acl-access-policy-permission-mapping) in the *Amazon S3 User Guide*
+ * Returns the access control list (ACL) of an object. To use this operation, you must have `s3:GetObjectAcl` permissions or `READ_ACP`
+ * access to the object. For more information, see [Mapping of ACL permissions and access policy
+ * permissions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/acl-overview.html#acl-access-policy-permission-mapping) in
+ * the *Amazon S3 User Guide*
  *
  * This functionality is not supported for Amazon S3 on Outposts.
  *
- * By default, GET returns ACL information about the current version of an object. To return ACL information about a different version, use the versionId subresource.
+ * By default, GET returns ACL information about the current version of an object. To return ACL information about a different version,
+ * use the versionId subresource.
  *
- * > **Note:** If your bucket uses the bucket owner enforced setting for S3 Object Ownership, requests to read ACLs are still supported and return the `bucket-owner-full-control` ACL with the owner being the account that created the bucket. For more information, see [Controlling object ownership and disabling ACLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html) in the *Amazon S3 User Guide*.
+ * > **Note:** If your bucket uses the bucket owner enforced setting for S3 Object Ownership, requests to read ACLs are still supported
+ * > and return the `bucket-owner-full-control` ACL with the owner being the account that created the bucket. For more information, see
+ * > [Controlling object ownership and disabling ACLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html)
+ * > in the *Amazon S3 User Guide*.
  *
  * The following operations are related to `GetObjectAcl`:
  *
@@ -40,7 +47,8 @@ export interface GetObjectAclCommandOutput extends GetObjectAclOutput, __Metadat
  * - [DeleteObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObject.html)
  * - [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
  *
- * > **Important:** You must URL encode any signed header values that contain spaces. For example, if your header value is `my file.txt`, containing two spaces after `my`, you must URL encode this value to `my%20%20file.txt`.
+ * > **Important:** You must URL encode any signed header values that contain spaces. For example, if your header value is `my file.txt`,
+ * > containing two spaces after `my`, you must URL encode this value to `my%20%20file.txt`.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.

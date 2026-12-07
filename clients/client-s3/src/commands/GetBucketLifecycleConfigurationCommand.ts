@@ -23,19 +23,31 @@ export interface GetBucketLifecycleConfigurationCommandInput extends GetBucketLi
 export interface GetBucketLifecycleConfigurationCommandOutput extends GetBucketLifecycleConfigurationOutput, __MetadataBearer {}
 
 /**
- * Returns the lifecycle configuration information set on the bucket. For information about lifecycle configuration, see [Object Lifecycle Management](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lifecycle-mgmt.html).
+ * Returns the lifecycle configuration information set on the bucket. For information about lifecycle configuration, see [Object Lifecycle
+ * Management](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lifecycle-mgmt.html).
  *
- * Bucket lifecycle configuration now supports specifying a lifecycle rule using an object key name prefix, one or more object tags, object size, or any combination of these. Accordingly, this section describes the latest API, which is compatible with the new functionality. The previous version of the API supported filtering based only on an object key name prefix, which is supported for general purpose buckets for backward compatibility. For the related API description, see [GetBucketLifecycle](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLifecycle.html).
+ * Bucket lifecycle configuration now supports specifying a lifecycle rule using an object key name prefix, one or more object tags,
+ * object size, or any combination of these. Accordingly, this section describes the latest API, which is compatible with the new
+ * functionality. The previous version of the API supported filtering based only on an object key name prefix, which is supported for
+ * general purpose buckets for backward compatibility. For the related API description, see
+ * [GetBucketLifecycle](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLifecycle.html).
  *
- * > **Note:** Lifecyle configurations for directory buckets only support expiring objects and cancelling multipart uploads. Expiring of versioned objects, transitions and tag filters are not supported.
+ * > **Note:** Lifecyle configurations for directory buckets only support expiring objects and cancelling multipart uploads. Expiring of
+ * > versioned objects, transitions and tag filters are not supported.
  *
  * - **Permissions**
  *
- *   - **General purpose bucket permissions** - By default, all Amazon S3 resources are private, including buckets, objects, and related subresources (for example, lifecycle configuration and website configuration). Only the resource owner (that is, the Amazon Web Services account that created it) can access the resource. The resource owner can optionally grant access permissions to others by writing an access policy. For this operation, a user must have the `s3:GetLifecycleConfiguration` permission.
+ *   - **General purpose bucket permissions** - By default, all Amazon S3 resources are private, including buckets, objects, and related
+ *     subresources (for example, lifecycle configuration and website configuration). Only the resource owner (that is, the Amazon Web
+ *     Services account that created it) can access the resource. The resource owner can optionally grant access permissions to others by
+ *     writing an access policy. For this operation, a user must have the `s3:GetLifecycleConfiguration` permission.
  *
  *     For more information about permissions, see [Managing Access Permissions to Your Amazon S3 Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
  *
- *   - **Directory bucket permissions** - You must have the `s3express:GetLifecycleConfiguration` permission in an IAM identity-based policy to use this operation. Cross-account access to this API operation isn't supported. The resource owner can optionally grant access permissions to others by creating a role or user for them as long as they are within the same account as the owner and resource.
+ *   - **Directory bucket permissions** - You must have the `s3express:GetLifecycleConfiguration` permission in an IAM identity-based
+ *     policy to use this operation. Cross-account access to this API operation isn't supported. The resource owner can optionally grant
+ *     access permissions to others by creating a role or user for them as long as they are within the same account as the owner and
+ *     resource.
  *
  *     For more information about directory bucket policies and permissions, see [Authorizing Regional endpoint APIs with IAM](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html) in the *Amazon S3 User Guide*.
  *
@@ -59,7 +71,8 @@ export interface GetBucketLifecycleConfigurationCommandOutput extends GetBucketL
  * - [PutBucketLifecycle](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycle.html)
  * - [DeleteBucketLifecycle](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketLifecycle.html)
  *
- * > **Important:** You must URL encode any signed header values that contain spaces. For example, if your header value is `my file.txt`, containing two spaces after `my`, you must URL encode this value to `my%20%20file.txt`.
+ * > **Important:** You must URL encode any signed header values that contain spaces. For example, if your header value is `my file.txt`,
+ * > containing two spaces after `my`, you must URL encode this value to `my%20%20file.txt`.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.

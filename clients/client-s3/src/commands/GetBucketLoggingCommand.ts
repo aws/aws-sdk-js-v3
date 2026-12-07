@@ -32,7 +32,8 @@ export interface GetBucketLoggingCommandOutput extends GetBucketLoggingOutput, _
  * - [CreateBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateBucket.html)
  * - [PutBucketLogging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLogging.html)
  *
- * > **Important:** You must URL encode any signed header values that contain spaces. For example, if your header value is `my file.txt`, containing two spaces after `my`, you must URL encode this value to `my%20%20file.txt`.
+ * > **Important:** You must URL encode any signed header values that contain spaces. For example, if your header value is `my file.txt`,
+ * > containing two spaces after `my`, you must URL encode this value to `my%20%20file.txt`.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.

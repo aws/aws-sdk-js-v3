@@ -23,11 +23,13 @@ export interface ListObjectAnnotationsCommandInput extends ListObjectAnnotations
 export interface ListObjectAnnotationsCommandOutput extends ListObjectAnnotationsOutput, __MetadataBearer {}
 
 /**
- * Lists the annotations attached to an Amazon S3 object. Results are paginated, with a maximum of 1,000 annotations per object. Use the `AnnotationPrefix` parameter to filter the results by name prefix.
+ * Lists the annotations attached to an Amazon S3 object. Results are paginated, with a maximum of 1,000 annotations per object. Use the
+ * `AnnotationPrefix` parameter to filter the results by name prefix.
  *
  * To use this operation, you must have the `s3:ListObjectAnnotations` permission.
  *
- * > **Note:** Annotations are not supported by the following features: S3 Inventory Reports, API Gateway, S3 Storage Lens, Amazon S3 File Gateway, Amazon FSx, S3 on Outposts, and S3 Express One Zone (directory buckets).
+ * > **Note:** Annotations are not supported by the following features: S3 Inventory Reports, API Gateway, S3 Storage Lens, Amazon S3 File
+ * > Gateway, Amazon FSx, S3 on Outposts, and S3 Express One Zone (directory buckets).
  *
  * The following operations are related to `ListObjectAnnotations`:
  *

@@ -26,15 +26,20 @@ export interface PutObjectAnnotationCommandInput extends Omit<PutObjectAnnotatio
 export interface PutObjectAnnotationCommandOutput extends PutObjectAnnotationOutput, __MetadataBearer {}
 
 /**
- * Attaches an annotation to an Amazon S3 object. An annotation is a named payload of 1 byte to 1 MiB that you can associate with a specific object or object version. Each object can have up to 1,000 annotations.
+ * Attaches an annotation to an Amazon S3 object. An annotation is a named payload of 1 byte to 1 MiB that you can associate with a
+ * specific object or object version. Each object can have up to 1,000 annotations.
  *
- * For annotation naming rules and restrictions, see [Annotation naming guidelines](https://docs.aws.amazon.com/AmazonS3/latest/userguide/annotations-overview.html) in the *Amazon S3 User Guide*.
+ * For annotation naming rules and restrictions, see [Annotation naming
+ * guidelines](https://docs.aws.amazon.com/AmazonS3/latest/userguide/annotations-overview.html) in the *Amazon S3 User Guide*.
  *
- * Annotations inherit the encryption of their parent object. For objects without server-side encryption, annotations are encrypted with SSE-S3 (the default for new objects). Objects encrypted with SSE-C cannot have annotations.
+ * Annotations inherit the encryption of their parent object. For objects without server-side encryption, annotations are encrypted with
+ * SSE-S3 (the default for new objects). Objects encrypted with SSE-C cannot have annotations.
  *
- * To use this operation, you must have the `s3:PutObjectAnnotation` permission. If the bucket has Requester Pays enabled, you must include the `x-amz-request-payer` header.
+ * To use this operation, you must have the `s3:PutObjectAnnotation` permission. If the bucket has Requester Pays enabled, you must
+ * include the `x-amz-request-payer` header.
  *
- * > **Note:** Annotations are not supported by the following features: S3 Inventory Reports, API Gateway, S3 Storage Lens, Amazon S3 File Gateway, Amazon FSx, S3 on Outposts, and S3 Express One Zone (directory buckets).
+ * > **Note:** Annotations are not supported by the following features: S3 Inventory Reports, API Gateway, S3 Storage Lens, Amazon S3 File
+ * > Gateway, Amazon FSx, S3 on Outposts, and S3 Express One Zone (directory buckets).
  *
  * The following operations are related to `PutObjectAnnotation`:
  *

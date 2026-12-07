@@ -23,29 +23,48 @@ export interface PutBucketLifecycleConfigurationCommandInput extends PutBucketLi
 export interface PutBucketLifecycleConfigurationCommandOutput extends PutBucketLifecycleConfigurationOutput, __MetadataBearer {}
 
 /**
- * Creates a new lifecycle configuration for the bucket or replaces an existing lifecycle configuration. Keep in mind that this will overwrite an existing lifecycle configuration, so if you want to retain any configuration details, they must be included in the new lifecycle configuration. For information about lifecycle configuration, see [Managing your storage lifecycle](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html).
+ * Creates a new lifecycle configuration for the bucket or replaces an existing lifecycle configuration. Keep in mind that this will
+ * overwrite an existing lifecycle configuration, so if you want to retain any configuration details, they must be included in the new
+ * lifecycle configuration. For information about lifecycle configuration, see [Managing your storage
+ * lifecycle](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html).
  *
- * > **Note:** Bucket lifecycle configuration now supports specifying a lifecycle rule using an object key name prefix, one or more object tags, object size, or any combination of these. Accordingly, this section describes the latest API. The previous version of the API supported filtering based only on an object key name prefix, which is supported for backward compatibility. For the related API description, see [PutBucketLifecycle](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycle.html).
+ * > **Note:** Bucket lifecycle configuration now supports specifying a lifecycle rule using an object key name prefix, one or more object
+ * > tags, object size, or any combination of these. Accordingly, this section describes the latest API. The previous version of the API
+ * > supported filtering based only on an object key name prefix, which is supported for backward compatibility. For the related API
+ * > description, see [PutBucketLifecycle](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycle.html).
  *
  * - **Rules**
  *
- *   You specify the lifecycle configuration in your request body. The lifecycle configuration is specified as XML consisting of one or more rules. An Amazon S3 Lifecycle configuration can have up to 1,000 rules. This limit is not adjustable.
+ *   You specify the lifecycle configuration in your request body. The lifecycle configuration is specified as XML consisting of one or
+ *   more rules. An Amazon S3 Lifecycle configuration can have up to 1,000 rules. This limit is not adjustable.
  *
- *   Bucket lifecycle configuration supports specifying a lifecycle rule using an object key name prefix, one or more object tags, object size, or any combination of these. Accordingly, this section describes the latest API. The previous version of the API supported filtering based only on an object key name prefix, which is supported for backward compatibility for general purpose buckets. For the related API description, see [PutBucketLifecycle](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycle.html).
+ *   Bucket lifecycle configuration supports specifying a lifecycle rule using an object key name prefix, one or more object tags, object
+ *   size, or any combination of these. Accordingly, this section describes the latest API. The previous version of the API supported
+ *   filtering based only on an object key name prefix, which is supported for backward compatibility for general purpose buckets. For the
+ *   related API description, see [PutBucketLifecycle](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycle.html).
  *
- *   > **Note:** Lifecyle configurations for directory buckets only support expiring objects and cancelling multipart uploads. Expiring of versioned objects,transitions and tag filters are not supported.
+ *   > **Note:** Lifecyle configurations for directory buckets only support expiring objects and cancelling multipart uploads. Expiring of
+ *   versioned objects,transitions and tag filters are not supported.
  *
  *   A lifecycle rule consists of the following:
  *
- *   - A filter identifying a subset of objects to which the rule applies. The filter can be based on a key name prefix, object tags, object size, or any combination of these.
+ *   - A filter identifying a subset of objects to which the rule applies. The filter can be based on a key name prefix, object tags,
+ *     object size, or any combination of these.
  *   - A status indicating whether the rule is in effect.
- *   - One or more lifecycle transition and expiration actions that you want Amazon S3 to perform on the objects identified by the filter. If the state of your bucket is versioning-enabled or versioning-suspended, you can have many versions of the same object (one current version and zero or more noncurrent versions). Amazon S3 provides predefined actions that you can specify for current and noncurrent object versions.
+ *   - One or more lifecycle transition and expiration actions that you want Amazon S3 to perform on the objects identified by the filter.
+ *     If the state of your bucket is versioning-enabled or versioning-suspended, you can have many versions of the same object (one
+ *     current version and zero or more noncurrent versions). Amazon S3 provides predefined actions that you can specify for current and
+ *     noncurrent object versions.
  *
- *   For more information, see [Object Lifecycle Management](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lifecycle-mgmt.html) and [Lifecycle Configuration Elements](https://docs.aws.amazon.com/AmazonS3/latest/dev/intro-lifecycle-rules.html).
+ *   For more information, see [Object Lifecycle Management](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lifecycle-mgmt.html)
+ *   and [Lifecycle Configuration Elements](https://docs.aws.amazon.com/AmazonS3/latest/dev/intro-lifecycle-rules.html).
  *
  * - **Permissions**
  *
- *   - **General purpose bucket permissions** - By default, all Amazon S3 resources are private, including buckets, objects, and related subresources (for example, lifecycle configuration and website configuration). Only the resource owner (that is, the Amazon Web Services account that created it) can access the resource. The resource owner can optionally grant access permissions to others by writing an access policy. For this operation, a user must have the `s3:PutLifecycleConfiguration` permission.
+ *   - **General purpose bucket permissions** - By default, all Amazon S3 resources are private, including buckets, objects, and related
+ *     subresources (for example, lifecycle configuration and website configuration). Only the resource owner (that is, the Amazon Web
+ *     Services account that created it) can access the resource. The resource owner can optionally grant access permissions to others by
+ *     writing an access policy. For this operation, a user must have the `s3:PutLifecycleConfiguration` permission.
  *
  *     You can also explicitly deny permissions. An explicit deny also supersedes any other permissions. If you want to block users or accounts from removing or deleting objects from your bucket, you must deny them permissions for the following actions:
  *
@@ -55,7 +74,10 @@ export interface PutBucketLifecycleConfigurationCommandOutput extends PutBucketL
  *
  *       For more information about permissions, see [Managing Access Permissions to Your Amazon S3 Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
  *
- *   - **Directory bucket permissions** - You must have the `s3express:PutLifecycleConfiguration` permission in an IAM identity-based policy to use this operation. Cross-account access to this API operation isn't supported. The resource owner can optionally grant access permissions to others by creating a role or user for them as long as they are within the same account as the owner and resource.
+ *   - **Directory bucket permissions** - You must have the `s3express:PutLifecycleConfiguration` permission in an IAM identity-based
+ *     policy to use this operation. Cross-account access to this API operation isn't supported. The resource owner can optionally grant
+ *     access permissions to others by creating a role or user for them as long as they are within the same account as the owner and
+ *     resource.
  *
  *     For more information about directory bucket policies and permissions, see [Authorizing Regional endpoint APIs with IAM](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html) in the *Amazon S3 User Guide*.
  *
@@ -70,7 +92,8 @@ export interface PutBucketLifecycleConfigurationCommandOutput extends PutBucketL
  *   - [GetBucketLifecycleConfiguration](https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketLifecycleConfiguration.html)
  *   - [DeleteBucketLifecycle](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketLifecycle.html)
  *
- * > **Important:** You must URL encode any signed header values that contain spaces. For example, if your header value is `my file.txt`, containing two spaces after `my`, you must URL encode this value to `my%20%20file.txt`.
+ * > **Important:** You must URL encode any signed header values that contain spaces. For example, if your header value is `my file.txt`,
+ * > containing two spaces after `my`, you must URL encode this value to `my%20%20file.txt`.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.

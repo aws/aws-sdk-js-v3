@@ -29,7 +29,8 @@ export interface GetBucketVersioningCommandOutput extends GetBucketVersioningOut
  *
  * To retrieve the versioning state of a bucket, you must be the bucket owner.
  *
- * This implementation also returns the MFA Delete status of the versioning state. If the MFA Delete status is `enabled`, the bucket owner must use an authentication device to change the versioning state of the bucket.
+ * This implementation also returns the MFA Delete status of the versioning state. If the MFA Delete status is `enabled`, the bucket owner
+ * must use an authentication device to change the versioning state of the bucket.
  *
  * The following operations are related to `GetBucketVersioning`:
  *
@@ -37,7 +38,8 @@ export interface GetBucketVersioningCommandOutput extends GetBucketVersioningOut
  * - [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
  * - [DeleteObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteObject.html)
  *
- * > **Important:** You must URL encode any signed header values that contain spaces. For example, if your header value is `my file.txt`, containing two spaces after `my`, you must URL encode this value to `my%20%20file.txt`.
+ * > **Important:** You must URL encode any signed header values that contain spaces. For example, if your header value is `my file.txt`,
+ * > containing two spaces after `my`, you must URL encode this value to `my%20%20file.txt`.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.

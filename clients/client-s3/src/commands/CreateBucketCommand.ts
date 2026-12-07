@@ -23,34 +23,70 @@ export interface CreateBucketCommandInput extends CreateBucketRequest {}
 export interface CreateBucketCommandOutput extends CreateBucketOutput, __MetadataBearer {}
 
 /**
- * > **Note:** This action creates an Amazon S3 bucket. To create an Amazon S3 on Outposts bucket, see [`CreateBucket`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateBucket.html).
+ * > **Note:** This action creates an Amazon S3 bucket. To create an Amazon S3 on Outposts bucket, see
+ * > [`CreateBucket`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateBucket.html).
  *
- * Creates a new S3 bucket. To create a bucket, you must set up Amazon S3 and have a valid Amazon Web Services Access Key ID to authenticate requests. Anonymous requests are never allowed to create buckets. By creating the bucket, you become the bucket owner.
+ * Creates a new S3 bucket. To create a bucket, you must set up Amazon S3 and have a valid Amazon Web Services Access Key ID to
+ * authenticate requests. Anonymous requests are never allowed to create buckets. By creating the bucket, you become the bucket owner.
  *
- * There are two types of buckets: general purpose buckets and directory buckets. For more information about these bucket types, see [Creating, configuring, and working with Amazon S3 buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-buckets-s3.html) in the *Amazon S3 User Guide*.
+ * There are two types of buckets: general purpose buckets and directory buckets. For more information about these bucket types, see
+ * [Creating, configuring, and working with Amazon S3
+ * buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/creating-buckets-s3.html) in the *Amazon S3 User Guide*.
  *
- * General purpose buckets exist in a global namespace, which means that each bucket name must be unique across all Amazon Web Services accounts in all the Amazon Web Services Regions within a partition. A partition is a grouping of Regions. Amazon Web Services currently has four partitions: `aws` (Standard Regions), `aws-cn` (China Regions), `aws-us-gov` (Amazon Web Services GovCloud (US)), and `aws-eusc` (European Sovereign Cloud). When you create a general purpose bucket, you can choose to create a bucket in the shared global namespace or you can choose to create a bucket in your account regional namespace. Your account regional namespace is a subdivision of the global namespace that only your account can create buckets in. For more information on account regional namespaces, see [Namespaces for general purpose buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html).
+ * General purpose buckets exist in a global namespace, which means that each bucket name must be unique across all Amazon Web Services
+ * accounts in all the Amazon Web Services Regions within a partition. A partition is a grouping of Regions. Amazon Web Services currently
+ * has four partitions: `aws` (Standard Regions), `aws-cn` (China Regions), `aws-us-gov` (Amazon Web Services GovCloud (US)), and
+ * `aws-eusc` (European Sovereign Cloud). When you create a general purpose bucket, you can choose to create a bucket in the shared global
+ * namespace or you can choose to create a bucket in your account regional namespace. Your account regional namespace is a subdivision of
+ * the global namespace that only your account can create buckets in. For more information on account regional namespaces, see [Namespaces
+ * for general purpose buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/gpbucketnamespaces.html).
  *
  * > **Note:**
  * >
- * > - **General purpose buckets** - If you send your `CreateBucket` request to the `s3.amazonaws.com` global endpoint, the request goes to the `us-east-1` Region. So the signature calculations in Signature Version 4 must use `us-east-1` as the Region, even if the location constraint in the request specifies another Region where the bucket is to be created. If you create a bucket in a Region other than US East (N. Virginia), your application must be able to handle 307 redirect. For more information, see [Virtual hosting of buckets](https://docs.aws.amazon.com/AmazonS3/latest/dev/VirtualHosting.html) in the *Amazon S3 User Guide*.
- * > - **Directory buckets** - For directory buckets, you must make requests for this API operation to the Regional endpoint. These endpoints support path-style requests in the format `https://s3express-control.region-code.amazonaws.com/bucket-name`. Virtual-hosted-style requests aren't supported. For more information about endpoints in Availability Zones, see [Regional and Zonal endpoints for directory buckets in Availability Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html) in the *Amazon S3 User Guide*. For more information about endpoints in Local Zones, see [Concepts for directory buckets in Local Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html) in the *Amazon S3 User Guide*.
+ * > - **General purpose buckets** - If you send your `CreateBucket` request to the `s3.amazonaws.com` global endpoint, the request goes
+ * >   to the `us-east-1` Region. So the signature calculations in Signature Version 4 must use `us-east-1` as the Region, even if the
+ * >   location constraint in the request specifies another Region where the bucket is to be created. If you create a bucket in a Region
+ * >   other than US East (N. Virginia), your application must be able to handle 307 redirect. For more information, see [Virtual hosting
+ * >   of buckets](https://docs.aws.amazon.com/AmazonS3/latest/dev/VirtualHosting.html) in the *Amazon S3 User Guide*.
+ * > - **Directory buckets** - For directory buckets, you must make requests for this API operation to the Regional endpoint. These
+ * >   endpoints support path-style requests in the format `https://s3express-control.region-code.amazonaws.com/bucket-name`.
+ * >   Virtual-hosted-style requests aren't supported. For more information about endpoints in Availability Zones, see [Regional and Zonal
+ * >   endpoints for directory buckets in Availability
+ * >   Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html) in the *Amazon S3 User Guide*. For
+ * >   more information about endpoints in Local Zones, see [Concepts for directory buckets in Local
+ * >   Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html) in the *Amazon S3 User Guide*.
  *
  * - **Permissions**
  *
- *   - **General purpose bucket permissions** - In addition to the `s3:CreateBucket` permission, the following permissions are required in a policy when your `CreateBucket` request includes specific headers:
+ *   - **General purpose bucket permissions** - In addition to the `s3:CreateBucket` permission, the following permissions are required in
+ *     a policy when your `CreateBucket` request includes specific headers:
  *
- *     - **Access control lists (ACLs)** - In your `CreateBucket` request, if you specify an access control list (ACL) and set it to `public-read`, `public-read-write`, `authenticated-read`, or if you explicitly specify any other custom ACLs, both `s3:CreateBucket` and `s3:PutBucketAcl` permissions are required. In your `CreateBucket` request, if you set the ACL to `private`, or if you don't specify any ACLs, only the `s3:CreateBucket` permission is required.
- *     - **Object Lock** - In your `CreateBucket` request, if you set `x-amz-bucket-object-lock-enabled` to true, the `s3:PutBucketObjectLockConfiguration` and `s3:PutBucketVersioning` permissions are required.
- *     - **S3 Object Ownership** - If your `CreateBucket` request includes the `x-amz-object-ownership` header, then the `s3:PutBucketOwnershipControls` permission is required.
+ *     - **Access control lists (ACLs)** - In your `CreateBucket` request, if you specify an access control list (ACL) and set it to
+ *       `public-read`, `public-read-write`, `authenticated-read`, or if you explicitly specify any other custom ACLs, both
+ *       `s3:CreateBucket` and `s3:PutBucketAcl` permissions are required. In your `CreateBucket` request, if you set the ACL to
+ *       `private`, or if you don't specify any ACLs, only the `s3:CreateBucket` permission is required.
+ *     - **Object Lock** - In your `CreateBucket` request, if you set `x-amz-bucket-object-lock-enabled` to true, the
+ *       `s3:PutBucketObjectLockConfiguration` and `s3:PutBucketVersioning` permissions are required.
+ *     - **S3 Object Ownership** - If your `CreateBucket` request includes the `x-amz-object-ownership` header, then the
+ *       `s3:PutBucketOwnershipControls` permission is required.
  *
  *       > **Important:**
  *       >
  *       > To set an ACL on a bucket as part of a `CreateBucket` request, you must explicitly set S3 Object Ownership for the bucket to a different value than the default, `BucketOwnerEnforced`. Additionally, if your desired bucket ACL grants public access, you must first create the bucket (without the bucket ACL) and then explicitly disable Block Public Access on the bucket before using `PutBucketAcl` to set the ACL. If you try to create a bucket with a public ACL, the request will fail.
  *       >
  *       > For the majority of modern use cases in S3, we recommend that you keep all Block Public Access settings enabled and keep ACLs disabled. If you would like to share data with users outside of your account, you can use bucket policies as needed. For more information, see [Controlling ownership of objects and disabling ACLs for your bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/about-object-ownership.html) and [Blocking public access to your Amazon S3 storage](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html) in the *Amazon S3 User Guide*.
- *     - **S3 Block Public Access** - If your specific use case requires granting public access to your S3 resources, you can disable Block Public Access. Specifically, you can create a new bucket with Block Public Access enabled, then separately call the [`DeletePublicAccessBlock`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeletePublicAccessBlock.html) API. To use this operation, you must have the `s3:PutBucketPublicAccessBlock` permission. For more information about S3 Block Public Access, see [Blocking public access to your Amazon S3 storage](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html) in the *Amazon S3 User Guide*.
- *   - **Directory bucket permissions** - You must have the `s3express:CreateBucket` permission in an IAM identity-based policy instead of a bucket policy. Cross-account access to this API operation isn't supported. This operation can only be performed by the Amazon Web Services account that owns the resource. For more information about directory bucket policies and permissions, see [Amazon Web Services Identity and Access Management (IAM) for S3 Express One Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html) in the *Amazon S3 User Guide*.
+ *     - **S3 Block Public Access** - If your specific use case requires granting public access to your S3 resources, you can disable
+ *       Block Public Access. Specifically, you can create a new bucket with Block Public Access enabled, then separately call the
+ *       [`DeletePublicAccessBlock`](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeletePublicAccessBlock.html) API. To use this
+ *       operation, you must have the `s3:PutBucketPublicAccessBlock` permission. For more information about S3 Block Public Access, see
+ *       [Blocking public access to your Amazon S3
+ *       storage](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html) in the *Amazon S3 User
+ *       Guide*.
+ *   - **Directory bucket permissions** - You must have the `s3express:CreateBucket` permission in an IAM identity-based policy instead of
+ *     a bucket policy. Cross-account access to this API operation isn't supported. This operation can only be performed by the Amazon Web
+ *     Services account that owns the resource. For more information about directory bucket policies and permissions, see [Amazon Web
+ *     Services Identity and Access Management (IAM) for S3 Express One
+ *     Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html) in the *Amazon S3 User Guide*.
  *
  *     > **Important:**
  *     >
@@ -67,7 +103,8 @@ export interface CreateBucketCommandOutput extends CreateBucketOutput, __Metadat
  * - [PutObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html)
  * - [DeleteBucket](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucket.html)
  *
- * > **Important:** You must URL encode any signed header values that contain spaces. For example, if your header value is `my file.txt`, containing two spaces after `my`, you must URL encode this value to `my%20%20file.txt`.
+ * > **Important:** You must URL encode any signed header values that contain spaces. For example, if your header value is `my file.txt`,
+ * > containing two spaces after `my`, you must URL encode this value to `my%20%20file.txt`.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
@@ -123,11 +160,14 @@ export interface CreateBucketCommandOutput extends CreateBucketOutput, __Metadat
  *
  * @throws {@link BucketAlreadyExists} (client fault)
  *
- * The requested bucket name is not available. The bucket namespace is shared by all users of the system. Select a different name and try again.
+ * The requested bucket name is not available. The bucket namespace is shared by all users of the system. Select a different name and try
+ * again.
  *
  * @throws {@link BucketAlreadyOwnedByYou} (client fault)
  *
- * The bucket you tried to create already exists, and you own it. Amazon S3 returns this error in all Amazon Web Services Regions except in the North Virginia Region. For legacy compatibility, if you re-create an existing bucket that you already own in the North Virginia Region, Amazon S3 returns 200 OK and resets the bucket access control lists (ACLs).
+ * The bucket you tried to create already exists, and you own it. Amazon S3 returns this error in all Amazon Web Services Regions except
+ * in the North Virginia Region. For legacy compatibility, if you re-create an existing bucket that you already own in the North Virginia
+ * Region, Amazon S3 returns 200 OK and resets the bucket access control lists (ACLs).
  *
  * @throws {@link S3ServiceException}
  *

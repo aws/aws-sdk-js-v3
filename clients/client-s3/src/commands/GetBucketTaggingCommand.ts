@@ -27,7 +27,8 @@ export interface GetBucketTaggingCommandOutput extends GetBucketTaggingOutput, _
  *
  * Returns the tag set associated with the general purpose bucket.
  *
- * To use this operation, you must have permission to perform the `s3:GetBucketTagging` action. By default, the bucket owner has this permission and can grant this permission to others.
+ * To use this operation, you must have permission to perform the `s3:GetBucketTagging` action. By default, the bucket owner has this
+ * permission and can grant this permission to others.
  *
  * `GetBucketTagging` has the following special error:
  *
@@ -40,7 +41,8 @@ export interface GetBucketTaggingCommandOutput extends GetBucketTaggingOutput, _
  * - [PutBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketTagging.html)
  * - [DeleteBucketTagging](https://docs.aws.amazon.com/AmazonS3/latest/API/API_DeleteBucketTagging.html)
  *
- * > **Important:** You must URL encode any signed header values that contain spaces. For example, if your header value is `my file.txt`, containing two spaces after `my`, you must URL encode this value to `my%20%20file.txt`.
+ * > **Important:** You must URL encode any signed header values that contain spaces. For example, if your header value is `my file.txt`,
+ * > containing two spaces after `my`, you must URL encode this value to `my%20%20file.txt`.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.

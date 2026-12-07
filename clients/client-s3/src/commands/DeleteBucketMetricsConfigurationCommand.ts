@@ -23,22 +23,41 @@ export interface DeleteBucketMetricsConfigurationCommandInput extends DeleteBuck
 export interface DeleteBucketMetricsConfigurationCommandOutput extends __MetadataBearer {}
 
 /**
- * Deletes a metrics configuration for the Amazon CloudWatch request metrics (specified by the metrics configuration ID) from the bucket. Note that this doesn't include the daily storage metrics.
+ * Deletes a metrics configuration for the Amazon CloudWatch request metrics (specified by the metrics configuration ID) from the bucket.
+ * Note that this doesn't include the daily storage metrics.
  *
- * > **Note:** **Directory buckets** - For directory buckets, you must make requests for this API operation to the Regional endpoint. These endpoints support path-style requests in the format `https://s3express-control.region-code.amazonaws.com/bucket-name`. Virtual-hosted-style requests aren't supported. For more information about endpoints in Availability Zones, see [Regional and Zonal endpoints for directory buckets in Availability Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html) in the *Amazon S3 User Guide*. For more information about endpoints in Local Zones, see [Concepts for directory buckets in Local Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html) in the *Amazon S3 User Guide*.
+ * > **Note:** **Directory buckets** - For directory buckets, you must make requests for this API operation to the Regional endpoint.
+ * > These endpoints support path-style requests in the format `https://s3express-control.region-code.amazonaws.com/bucket-name`.
+ * > Virtual-hosted-style requests aren't supported. For more information about endpoints in Availability Zones, see [Regional and Zonal
+ * > endpoints for directory buckets in Availability
+ * > Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/endpoint-directory-buckets-AZ.html) in the *Amazon S3 User Guide*. For
+ * > more information about endpoints in Local Zones, see [Concepts for directory buckets in Local
+ * > Zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-lzs-for-directory-buckets.html) in the *Amazon S3 User Guide*.
  *
  * - **Permissions**
  *
- *   To use this operation, you must have permissions to perform the `s3:PutMetricsConfiguration` action. The bucket owner has this permission by default. The bucket owner can grant this permission to others. For more information about permissions, see [Permissions Related to Bucket Subresource Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html#using-with-s3-actions-related-to-bucket-subresources) and [Managing Access Permissions to Your Amazon S3 Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
+ *   To use this operation, you must have permissions to perform the `s3:PutMetricsConfiguration` action. The bucket owner has this
+ *   permission by default. The bucket owner can grant this permission to others. For more information about permissions, see [Permissions
+ *   Related to Bucket Subresource
+ *   Operations](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-actions.html#using-with-s3-actions-related-to-bucket-subresources)
+ *   and [Managing Access Permissions to Your Amazon S3
+ *   Resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html).
  *
- *   - **General purpose bucket permissions** - The `s3:PutMetricsConfiguration` permission is required in a policy. For more information about general purpose buckets permissions, see [Using Bucket Policies and User Policies](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-iam-policies.html) in the *Amazon S3 User Guide*.
- *   - **Directory bucket permissions** - To grant access to this API operation, you must have the `s3express:PutMetricsConfiguration` permission in an IAM identity-based policy instead of a bucket policy. Cross-account access to this API operation isn't supported. This operation can only be performed by the Amazon Web Services account that owns the resource. For more information about directory bucket policies and permissions, see [Amazon Web Services Identity and Access Management (IAM) for S3 Express One Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html) in the *Amazon S3 User Guide*.
+ *   - **General purpose bucket permissions** - The `s3:PutMetricsConfiguration` permission is required in a policy. For more information
+ *     about general purpose buckets permissions, see [Using Bucket Policies and User
+ *     Policies](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-iam-policies.html) in the *Amazon S3 User Guide*.
+ *   - **Directory bucket permissions** - To grant access to this API operation, you must have the `s3express:PutMetricsConfiguration`
+ *     permission in an IAM identity-based policy instead of a bucket policy. Cross-account access to this API operation isn't supported.
+ *     This operation can only be performed by the Amazon Web Services account that owns the resource. For more information about
+ *     directory bucket policies and permissions, see [Amazon Web Services Identity and Access Management (IAM) for S3 Express One
+ *     Zone](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-security-iam.html) in the *Amazon S3 User Guide*.
  *
  * - **HTTP Host header syntax**
  *
  *   **Directory buckets** - The HTTP Host header syntax is `s3express-control.region-code.amazonaws.com`.
  *
- * For information about CloudWatch request metrics for Amazon S3, see [Monitoring Metrics with Amazon CloudWatch](https://docs.aws.amazon.com/AmazonS3/latest/dev/cloudwatch-monitoring.html).
+ * For information about CloudWatch request metrics for Amazon S3, see [Monitoring Metrics with Amazon
+ * CloudWatch](https://docs.aws.amazon.com/AmazonS3/latest/dev/cloudwatch-monitoring.html).
  *
  * The following operations are related to `DeleteBucketMetricsConfiguration`:
  *
@@ -47,7 +66,8 @@ export interface DeleteBucketMetricsConfigurationCommandOutput extends __Metadat
  * - [ListBucketMetricsConfigurations](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBucketMetricsConfigurations.html)
  * - [Monitoring Metrics with Amazon CloudWatch](https://docs.aws.amazon.com/AmazonS3/latest/dev/cloudwatch-monitoring.html)
  *
- * > **Important:** You must URL encode any signed header values that contain spaces. For example, if your header value is `my file.txt`, containing two spaces after `my`, you must URL encode this value to `my%20%20file.txt`.
+ * > **Important:** You must URL encode any signed header values that contain spaces. For example, if your header value is `my file.txt`,
+ * > containing two spaces after `my`, you must URL encode this value to `my%20%20file.txt`.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.

@@ -842,7 +842,8 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
   eventStreamSerdeProvider?: __EventStreamSerdeProvider;
 
   /**
-   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
+   * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in
+   * the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
   /**
@@ -903,26 +904,34 @@ export type S3ClientResolvedConfigType = __SmithyResolvedConfiguration<__HttpHan
 /**
  * @public
  *
- *  The resolved configuration interface of S3Client class. This is resolved and normalized from the {@link S3ClientConfig | constructor configuration interface}.
+ *  The resolved configuration interface of S3Client class. This is resolved and normalized from the
+ *  {@link S3ClientConfig | constructor configuration interface}.
  */
 export interface S3ClientResolvedConfig extends S3ClientResolvedConfigType {}
 
 /**
- * > **Note:** For information about using the Amazon S3 API—including authentication, signing requests, code examples, and error handling—see the [Amazon S3 Developer Guide](https://docs.aws.amazon.com/AmazonS3/latest/developerguide/Welcome.html).
+ * > **Note:** For information about using the Amazon S3 API—including authentication, signing requests, code examples, and error
+ * > handling—see the [Amazon S3 Developer Guide](https://docs.aws.amazon.com/AmazonS3/latest/developerguide/Welcome.html).
  *
- * Welcome to the *Amazon S3 API Reference*. This guide explains the Amazon Simple Storage Service (Amazon S3) application programming interface (API).
+ * Welcome to the *Amazon S3 API Reference*. This guide explains the Amazon Simple Storage Service (Amazon S3) application programming
+ * interface (API).
  *
- * Welcome to the *Amazon S3 API Reference*. This guide explains the Amazon Simple Storage Service (Amazon S3) application programming interface (API).
+ * Welcome to the *Amazon S3 API Reference*. This guide explains the Amazon Simple Storage Service (Amazon S3) application programming
+ * interface (API).
  *
- * You can use any toolkit that supports HTTP to use the REST API. You can even use a browser to fetch objects, as long as they are anonymously readable.
+ * You can use any toolkit that supports HTTP to use the REST API. You can even use a browser to fetch objects, as long as they are
+ * anonymously readable.
  *
- * The REST API uses the standard HTTP headers and status codes, so that standard browsers and toolkits work as expected. In some areas, we have added functionality to HTTP (for example, we added headers to support access control). In these cases, we have done our best to add the new functionality in a way that matched the style of standard HTTP usage.
+ * The REST API uses the standard HTTP headers and status codes, so that standard browsers and toolkits work as expected. In some areas,
+ * we have added functionality to HTTP (for example, we added headers to support access control). In these cases, we have done our best to
+ * add the new functionality in a way that matched the style of standard HTTP usage.
  *
  * The current version of the Amazon S3 API is `2006-03-01`.
  *
  * Amazon S3 supports the REST API.
  *
- * > **Note:** Support for SOAP over HTTP is deprecated, but it is still available over HTTPS. However, new Amazon S3 features will not be supported for SOAP. We recommend that you use either this REST API or the Amazon Web Services SDKs.
+ * > **Note:** Support for SOAP over HTTP is deprecated, but it is still available over HTTPS. However, new Amazon S3 features will not be
+ * > supported for SOAP. We recommend that you use either this REST API or the Amazon Web Services SDKs.
  *
  * @public
  */
@@ -933,7 +942,8 @@ export class S3Client extends __Client<
   S3ClientResolvedConfig
 > {
   /**
-   * The resolved configuration of S3Client class. This is resolved and normalized from the {@link S3ClientConfig | constructor configuration interface}.
+   * The resolved configuration of S3Client class. This is resolved and normalized from the
+   * {@link S3ClientConfig | constructor configuration interface}.
    */
   readonly config: S3ClientResolvedConfig;
 

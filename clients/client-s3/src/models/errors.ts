@@ -71,7 +71,8 @@ export class ObjectNotInActiveTierError extends __BaseException {
 }
 
 /**
- * The requested bucket name is not available. The bucket namespace is shared by all users of the system. Select a different name and try again.
+ * The requested bucket name is not available. The bucket namespace is shared by all users of the system. Select a different name and try
+ * again.
  *
  * @public
  */
@@ -93,7 +94,9 @@ export class BucketAlreadyExists extends __BaseException {
 }
 
 /**
- * The bucket you tried to create already exists, and you own it. Amazon S3 returns this error in all Amazon Web Services Regions except in the North Virginia Region. For legacy compatibility, if you re-create an existing bucket that you already own in the North Virginia Region, Amazon S3 returns 200 OK and resets the bucket access control lists (ACLs).
+ * The bucket you tried to create already exists, and you own it. Amazon S3 returns this error in all Amazon Web Services Regions except
+ * in the North Virginia Region. For legacy compatibility, if you re-create an existing bucket that you already own in the North Virginia
+ * Region, Amazon S3 returns 200 OK and resets the bucket access control lists (ACLs).
  *
  * @public
  */
@@ -161,7 +164,11 @@ export class NoSuchKey extends __BaseException {
 /**
  * Object is archived and inaccessible until restored.
  *
- * If the object you are retrieving is stored in the S3 Glacier Flexible Retrieval storage class, the S3 Glacier Deep Archive storage class, the S3 Intelligent-Tiering Archive Access tier, or the S3 Intelligent-Tiering Deep Archive Access tier, before you can retrieve the object you must first restore a copy using [RestoreObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html). Otherwise, this operation returns an `InvalidObjectState` error. For information about restoring archived objects, see [Restoring Archived Objects](https://docs.aws.amazon.com/AmazonS3/latest/dev/restoring-objects.html) in the *Amazon S3 User Guide*.
+ * If the object you are retrieving is stored in the S3 Glacier Flexible Retrieval storage class, the S3 Glacier Deep Archive storage
+ * class, the S3 Intelligent-Tiering Archive Access tier, or the S3 Intelligent-Tiering Deep Archive Access tier, before you can retrieve
+ * the object you must first restore a copy using [RestoreObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html).
+ * Otherwise, this operation returns an `InvalidObjectState` error. For information about restoring archived objects, see [Restoring
+ * Archived Objects](https://docs.aws.amazon.com/AmazonS3/latest/dev/restoring-objects.html) in the *Amazon S3 User Guide*.
  *
  * @public
  */
@@ -253,7 +260,8 @@ export class InvalidPrefix extends __BaseException {
 }
 
 /**
- * The existing object was created with a different encryption type. Subsequent write requests must include the appropriate encryption parameters in the request or while creating the session.
+ * The existing object was created with a different encryption type. Subsequent write requests must include the appropriate encryption
+ * parameters in the request or while creating the session.
  *
  * @public
  */
@@ -319,7 +327,8 @@ export class InvalidWriteOffset extends __BaseException {
 }
 
 /**
- * You have attempted to add more parts than the maximum of 10000 that are allowed for this object. You can use the CopyObject operation to copy this object to another and then add more data to the newly copied object.
+ * You have attempted to add more parts than the maximum of 10000 that are allowed for this object. You can use the CopyObject operation
+ * to copy this object to another and then add more data to the newly copied object.
  *
  * @public
  */
@@ -431,9 +440,11 @@ export class UnsupportedMediaType extends __BaseException {
 /**
  * Parameters on this idempotent request are inconsistent with parameters used in previous request(s).
  *
- * For a list of error codes and more information on Amazon S3 errors, see [Error codes](https://docs.aws.amazon.com/AmazonS3/latest/API/ErrorResponses.html#ErrorCodeList).
+ * For a list of error codes and more information on Amazon S3 errors, see [Error
+ * codes](https://docs.aws.amazon.com/AmazonS3/latest/API/ErrorResponses.html#ErrorCodeList).
  *
- * > **Note:** Idempotency ensures that an API request completes no more than one time. With an idempotent request, if the original request completes successfully, any subsequent retries complete successfully without performing any further actions.
+ * > **Note:** Idempotency ensures that an API request completes no more than one time. With an idempotent request, if the original
+ * > request completes successfully, any subsequent retries complete successfully without performing any further actions.
  *
  * @public
  */
