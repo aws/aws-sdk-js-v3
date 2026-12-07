@@ -253,6 +253,7 @@ export interface DescribeContactCommandOutput extends DescribeContactResponse, _
  * //         dataflowDestinationRegion: "STRING_VALUE",
  * //       },
  * //       errorMessage: "STRING_VALUE",
+ * //       dataflowId: "STRING_VALUE",
  * //     },
  * //   ],
  * //   visibilityStartTime: new Date("TIMESTAMP"),

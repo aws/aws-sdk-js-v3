@@ -91,6 +91,10 @@ export interface GetConfigCommandOutput extends GetConfigResponse, __MetadataBea
  * //           units: "GHz" || "MHz" || "kHz", // required
  * //         },
  * //         polarization: "RIGHT_HAND" || "LEFT_HAND" || "NONE",
+ * //         bandwidth: {
+ * //           value: Number("double"), // required
+ * //           units: "GHz" || "MHz" || "kHz", // required
+ * //         },
  * //       },
  * //       targetEirp: { // Eirp
  * //         value: Number("double"), // required
