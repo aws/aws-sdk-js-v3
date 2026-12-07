@@ -386,8 +386,8 @@ export var AssumeRoleWithSAMLResponse$: StaticStructureSchema = [3, n0, _ARWSAML
 ];
 export var AssumeRoleWithWebIdentityRequest$: StaticStructureSchema = [3, n0, _ARWWIR,
   0,
-  [_RA, _RSN, _WIT, _PI, _PA, _P, _DS, _MSTS],
-  [0, 0, [() => clientTokenType, 0], 0, () => policyDescriptorListType, 0, 1, 1], 3
+  [_RA, _WIT, _RSN, _PI, _PA, _P, _DS, _MSTS],
+  [0, [() => clientTokenType, 0], 0, 0, () => policyDescriptorListType, 0, 1, 1], 2
 ];
 export var AssumeRoleWithWebIdentityResponse$: StaticStructureSchema = [3, n0, _ARWWIRs,
   0,

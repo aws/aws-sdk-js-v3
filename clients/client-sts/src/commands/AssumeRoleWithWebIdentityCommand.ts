@@ -144,7 +144,7 @@ export interface AssumeRoleWithWebIdentityCommandOutput extends AssumeRoleWithWe
  * const client = new STSClient(config);
  * const input = { // AssumeRoleWithWebIdentityRequest
  *   RoleArn: "STRING_VALUE", // required
- *   RoleSessionName: "STRING_VALUE", // required
+ *   RoleSessionName: "STRING_VALUE",
  *   WebIdentityToken: "STRING_VALUE", // required
  *   ProviderId: "STRING_VALUE",
  *   PolicyArns: [ // policyDescriptorListType

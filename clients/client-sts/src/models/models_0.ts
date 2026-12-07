@@ -755,6 +755,17 @@ export interface AssumeRoleWithSAMLResponse {
 export interface AssumeRoleWithWebIdentityRequest {
   /**
    * <p>The Amazon Resource Name (ARN) of the role that the caller is assuming.</p>
+   *          <p>Your identity provider can limit which roles you can assume, by including the
+   *             <code>https://aws.amazon.com/roles</code> claim in the identity token. When the token
+   *          carries that claim, the claim's list of role ARNs must include the value of this parameter.
+   *          Otherwise, STS returns <code>InvalidIdentityToken</code>. When the token does not carry
+   *          the claim, only the role's trust policy limits which roles you can assume.</p>
+   *          <p>When the claim authorizes the role, STS sets the <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#condition-keys-sts">
+   *                <code>sts:RoleAuthorizedByIdp</code>
+   *             </a> condition key to <code>true</code> for
+   *          the request. A role trust policy or a resource control policy can require that value.
+   *          Requiring it means you can assume the role only when your provider named the role in the
+   *          token.</p>
    *          <note>
    *             <p>Additional considerations apply to Amazon Cognito identity pools that assume <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies-cross-account-resource-access.html">cross-account IAM roles</a>. The trust policies of these roles must accept the
    *                <code>cognito-identity.amazonaws.com</code> service principal and must contain the
@@ -775,6 +786,17 @@ export interface AssumeRoleWithWebIdentityRequest {
    *          security credentials that your application will use are associated with that user. This
    *          session name is included as part of the ARN and assumed role ID in the
    *             <code>AssumedRoleUser</code> response element.</p>
+   *          <p>Your identity provider can name the session instead, by including the
+   *             <code>https://aws.amazon.com/role_session_name</code> claim in the identity token. When
+   *          the token carries that claim, its value names the session; otherwise the
+   *             <code>RoleSessionName</code> parameter names it. You must supply one or the other, and
+   *          if you supply both they must match exactly, including letter case. STS returns
+   *             <code>ValidationError</code> when the request omits the <code>RoleSessionName</code>
+   *          parameter and the token carries no <code>role_session_name</code> claim, or when the two
+   *          disagree.</p>
+   *          <p>The <code>role_session_name</code> claim must meet the same length and character
+   *          constraints as the <code>RoleSessionName</code> parameter. STS returns
+   *             <code>InvalidIdentityToken</code> when the claim falls outside them.</p>
    *          <p>For security purposes, administrators can view this field in <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/cloudtrail-integration.html#cloudtrail-integration_signin-tempcreds">CloudTrail logs</a> to help identify who performed an action in Amazon Web Services. Your
    *          administrator might require that you specify your user name as the session name when you
    *          assume the role. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_rolesessionname">
@@ -785,7 +807,7 @@ export interface AssumeRoleWithWebIdentityRequest {
    *     also include underscores or any of the following characters: =,.@-</p>
    * @public
    */
-  RoleSessionName: string | undefined;
+  RoleSessionName?: string | undefined;
 
   /**
    * <p>The OAuth 2.0 access token or OpenID Connect ID token that is provided by the identity
@@ -859,6 +881,17 @@ export interface AssumeRoleWithWebIdentityRequest {
    *             Maximum Session Duration Setting for a Role</a> in the
    *             <i>IAM User Guide</i>.</p>
    *          <p>By default, the value is set to <code>3600</code> seconds. </p>
+   *          <p>Your identity provider can limit the session instead, by including the
+   *             <code>https://aws.amazon.com/session_duration</code> claim in the identity token. When
+   *          the token carries that claim, STS uses the lower of the claim and the duration the
+   *          request asks for, so the <code>session_duration</code> claim can shorten a session but
+   *          never lengthen one. Because this operation defaults to one hour, a claim above
+   *             <code>3600</code> has no effect on a request that omits the
+   *             <code>DurationSeconds</code> parameter.</p>
+   *          <p>The <code>session_duration</code> claim must be a whole number of seconds from 900
+   *          seconds (15 minutes) to 43200 seconds (12 hours), supplied either as a JSON number or as a
+   *          numeric string. STS returns <code>InvalidIdentityToken</code> when the claim falls
+   *          outside that range or is not a whole number.</p>
    *          <note>
    *             <p>The <code>DurationSeconds</code> parameter is separate from the duration of a console
    *             session that you might request using the returned credentials. The request to the
