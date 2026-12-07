@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1186.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1185.0...v3.1186.0) (2026-12-07)
+
+
+### Features
+
+* **client-organizations:** This release adds one-time passcode verification for organization invitations. It introduces the ResendOneTimePasscode API and an optional OneTimePasscode parameter for AcceptHandshake. ([aeb9219](https://github.com/aws/aws-sdk-js-v3/commit/aeb9219bcd3978dfdd203422852a386b018add3c))
+
+
+
+
+
 # [3.1185.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1184.0...v3.1185.0) (2026-12-04)
 
 **Note:** Version bump only for package @aws-sdk/client-organizations

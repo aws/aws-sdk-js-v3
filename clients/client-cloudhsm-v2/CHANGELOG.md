@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1186.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1185.0...v3.1186.0) (2026-12-07)
+
+
+### Features
+
+* **client-cloudhsm-v2:** Add PENDING ROLLBACK as a possible CloudHSM Cluster state ([0d52607](https://github.com/aws/aws-sdk-js-v3/commit/0d526075cfcea49fdaa93ee5a3130e2d82a96d1e))
+
+
+
+
+
 # [3.1185.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1184.0...v3.1185.0) (2026-12-04)
 
 **Note:** Version bump only for package @aws-sdk/client-cloudhsm-v2

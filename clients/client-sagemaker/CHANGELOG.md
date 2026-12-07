@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1186.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1185.0...v3.1186.0) (2026-12-07)
+
+
+### Features
+
+* **client-sagemaker:** SageMaker Training Plans can now be used with multiple SageMaker resource types ([0ac1bec](https://github.com/aws/aws-sdk-js-v3/commit/0ac1bec3cc83749e20a914f969e3233813f26cc5))
+
+
+
+
+
 # [3.1185.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1184.0...v3.1185.0) (2026-12-04)
 
 **Note:** Version bump only for package @aws-sdk/client-sagemaker

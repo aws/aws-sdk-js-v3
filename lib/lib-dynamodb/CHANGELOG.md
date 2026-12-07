@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1186.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1185.0...v3.1186.0) (2026-12-07)
+
+
+### Bug Fixes
+
+* **util-dynamodb:** preserve __proto__ attributes during conversion ([#8395](https://github.com/aws/aws-sdk-js-v3/issues/8395)) ([976fd2a](https://github.com/aws/aws-sdk-js-v3/commit/976fd2ac5366f1b7eb0ebffce7da5f1f767f703b))
+
+
+
+
+
 # [3.1185.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1184.0...v3.1185.0) (2026-12-04)
 
 **Note:** Version bump only for package @aws-sdk/lib-dynamodb

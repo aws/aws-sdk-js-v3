@@ -3,6 +3,35 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1186.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1185.0...v3.1186.0) (2026-12-07)
+
+
+### Bug Fixes
+
+* **util-dynamodb:** preserve __proto__ attributes during conversion ([#8395](https://github.com/aws/aws-sdk-js-v3/issues/8395)) ([976fd2a](https://github.com/aws/aws-sdk-js-v3/commit/976fd2ac5366f1b7eb0ebffce7da5f1f767f703b))
+
+
+### Features
+
+* **client-assurance:** Minor formatting updates - no functional change ([036d016](https://github.com/aws/aws-sdk-js-v3/commit/036d016c4c5994eae1c6b4844e5ab73d52b40c15))
+* **client-chime-sdk-voice:** Amazon Chime SDK Voice Connector write operations now list ConflictException as a possible error when concurrent updates to the same Voice Connector conflict. ([32435de](https://github.com/aws/aws-sdk-js-v3/commit/32435deafa8cac546e1eeeb49d7874ebf177ab34))
+* **client-cloudhsm-v2:** Add PENDING ROLLBACK as a possible CloudHSM Cluster state ([0d52607](https://github.com/aws/aws-sdk-js-v3/commit/0d526075cfcea49fdaa93ee5a3130e2d82a96d1e))
+* **client-connect:** Adds RegionalAccessUrl to DescribeInstance replication status summaries for Amazon Connect Global Resiliency instances. ([2bc77d1](https://github.com/aws/aws-sdk-js-v3/commit/2bc77d125ee58de6907a37acd7c3d9102e75e584))
+* **client-groundstation:** Provides ability for customers to specify signal bandwidth in their UplinkSpectrumConfig for their AntennaUplinkConfig. Added dataflowId to DescribeContact, and DescribeContactVersion API calls. ([28f1adf](https://github.com/aws/aws-sdk-js-v3/commit/28f1adfe6430866d99ad74eead0ec05be361349f))
+* **client-iam:** Updates length limits for IdentityCenterInstanceArn and IdentityStoreArn, and AWS service reference information for identity provider deletion, delegation requests, and agent and workload identity. ([9e7691e](https://github.com/aws/aws-sdk-js-v3/commit/9e7691e38e87a3a24860eefe4aed1e463db2a90a))
+* **client-organizations:** This release adds one-time passcode verification for organization invitations. It introduces the ResendOneTimePasscode API and an optional OneTimePasscode parameter for AcceptHandshake. ([aeb9219](https://github.com/aws/aws-sdk-js-v3/commit/aeb9219bcd3978dfdd203422852a386b018add3c))
+* **client-partnercentral-account:** Adds business plan APIs to AWS Partner Central. Partners can create and manage business plans with plan items and attachments, link plan items to opportunities and Demand Generator campaigns, submit plans for AWS review, and choose whether AWS can make changes to their plans. ([7557d85](https://github.com/aws/aws-sdk-js-v3/commit/7557d8526d9f2cf326a321c8430f6e75dd25a9dc))
+* **client-pcs:** Change API Reference Documentation for JobSubmitPlugin name ([784b803](https://github.com/aws/aws-sdk-js-v3/commit/784b803bb1a7306aac069c9f3a20bd2b64866863))
+* **client-sagemaker:** SageMaker Training Plans can now be used with multiple SageMaker resource types ([0ac1bec](https://github.com/aws/aws-sdk-js-v3/commit/0ac1bec3cc83749e20a914f969e3233813f26cc5))
+* **client-storage-gateway:** Adds LDAPS support for S3 File Gateway connections to Active Directory. Use the new UpdateSMBLdapsSettings API to switch directory traffic to LDAPS and upload your CA certificate bundle. DescribeSMBSettings now returns the LDAP transport and each stored certificate's common name, issuer and expiry. ([994d8e9](https://github.com/aws/aws-sdk-js-v3/commit/994d8e98b816f97d380e1d161d6e7c2304b1f964))
+* **client-sts:** AssumeRoleWithWebIdentity no longer requires the RoleSessionName parameter, and now reads optional RoleSessionName and SessionDuration claims from the OpenID Connect identity token, letting an identity provider name and time-limit the session it issues. ([017e966](https://github.com/aws/aws-sdk-js-v3/commit/017e96600af3feaea2e4f38c7054a9ad6f68e635))
+* **client-workspaces:** Adds an optional AgenticManagementMode to agentic persona configurations, so customers can choose whether Amazon or the customer manages the agent on WorkSpaces created from them. If omitted, the persona configuration is Amazon managed. ([5415999](https://github.com/aws/aws-sdk-js-v3/commit/541599927416610bd72eb44379c616b3002bd435))
+* **clients:** update client endpoints as of 2026-12-07 ([48f8f2d](https://github.com/aws/aws-sdk-js-v3/commit/48f8f2d64d6959c2d98be643de5b1ab85a0dce32))
+
+
+
+
+
 # [3.1185.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1184.0...v3.1185.0) (2026-12-04)
 
 
