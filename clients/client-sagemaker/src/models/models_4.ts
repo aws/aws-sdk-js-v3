@@ -151,7 +151,6 @@ import type {
   StudioLifecycleConfigAppType,
   StudioLifecycleConfigSortKey,
   TrackingServerStatus,
-  TrainingJobSortByOptions,
   TrainingJobStatus,
   WarmPoolResourceStatus,
 } from "./enums";
@@ -256,6 +255,23 @@ import type {
   TrainingJobStatusCounters,
   WarmPoolStatus,
 } from "./models_3";
+
+/**
+ * @public
+ */
+export interface GetCandidateRequest {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the leaderboard that the candidate belongs to.</p>
+   * @public
+   */
+  LeaderboardArn: string | undefined;
+
+  /**
+   * <p>The ID of the candidate.</p>
+   * @public
+   */
+  CandidateId: string | undefined;
+}
 
 /**
  * @public
@@ -10762,45 +10778,4 @@ export interface ListTrainingJobsResponse {
    * @public
    */
   NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListTrainingJobsForHyperParameterTuningJobRequest {
-  /**
-   * <p>The name of the tuning job whose training jobs you want to list.</p>
-   * @public
-   */
-  HyperParameterTuningJobName: string | undefined;
-
-  /**
-   * <p>If the result of the previous <code>ListTrainingJobsForHyperParameterTuningJob</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of training jobs, use the token in the next request.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of training jobs to return. The default value is 10.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>A filter that returns only training jobs with the specified status.</p>
-   * @public
-   */
-  StatusEquals?: TrainingJobStatus | undefined;
-
-  /**
-   * <p>The field to sort results by. The default is <code>Name</code>.</p> <p>If the value of this field is <code>FinalObjectiveMetricValue</code>, any training jobs that did not return an objective metric are not listed.</p>
-   * @public
-   */
-  SortBy?: TrainingJobSortByOptions | undefined;
-
-  /**
-   * <p>The sort order for results. The default is <code>Ascending</code>.</p>
-   * @public
-   */
-  SortOrder?: SortOrder | undefined;
 }

@@ -1438,6 +1438,10 @@ import type {
   UpdateTrainingJobCommandInput,
   UpdateTrainingJobCommandOutput,
 } from "./commands/UpdateTrainingJobCommand";
+import type {
+  UpdateTrainingPlanCommandInput,
+  UpdateTrainingPlanCommandOutput,
+} from "./commands/UpdateTrainingPlanCommand";
 import type { UpdateTrialCommandInput, UpdateTrialCommandOutput } from "./commands/UpdateTrialCommand";
 import type {
   UpdateTrialComponentCommandInput,
@@ -1912,6 +1916,7 @@ export type ServiceInputTypes =
   | UpdateProjectCommandInput
   | UpdateSpaceCommandInput
   | UpdateTrainingJobCommandInput
+  | UpdateTrainingPlanCommandInput
   | UpdateTrialCommandInput
   | UpdateTrialComponentCommandInput
   | UpdateUserProfileCommandInput
@@ -2370,6 +2375,7 @@ export type ServiceOutputTypes =
   | UpdateProjectCommandOutput
   | UpdateSpaceCommandOutput
   | UpdateTrainingJobCommandOutput
+  | UpdateTrainingPlanCommandOutput
   | UpdateTrialCommandOutput
   | UpdateTrialComponentCommandOutput
   | UpdateUserProfileCommandOutput

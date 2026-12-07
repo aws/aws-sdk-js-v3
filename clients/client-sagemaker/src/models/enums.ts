@@ -6174,17 +6174,16 @@ export type WarmPoolResourceStatus = (typeof WarmPoolResourceStatus)[keyof typeo
  * @public
  * @enum
  */
-export const TrainingPlanStatus = {
+export const ResourceAssociationStatus = {
   ACTIVE: "Active",
-  EXPIRED: "Expired",
+  DELETING: "Deleting",
   FAILED: "Failed",
   PENDING: "Pending",
-  SCHEDULED: "Scheduled",
 } as const;
 /**
  * @public
  */
-export type TrainingPlanStatus = (typeof TrainingPlanStatus)[keyof typeof TrainingPlanStatus];
+export type ResourceAssociationStatus = (typeof ResourceAssociationStatus)[keyof typeof ResourceAssociationStatus];
 
 /**
  * @public
@@ -6200,6 +6199,22 @@ export const SageMakerResourceName = {
  * @public
  */
 export type SageMakerResourceName = (typeof SageMakerResourceName)[keyof typeof SageMakerResourceName];
+
+/**
+ * @public
+ * @enum
+ */
+export const TrainingPlanStatus = {
+  ACTIVE: "Active",
+  EXPIRED: "Expired",
+  FAILED: "Failed",
+  PENDING: "Pending",
+  SCHEDULED: "Scheduled",
+} as const;
+/**
+ * @public
+ */
+export type TrainingPlanStatus = (typeof TrainingPlanStatus)[keyof typeof TrainingPlanStatus];
 
 /**
  * @public

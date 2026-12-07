@@ -2193,6 +2193,11 @@ import {
   UpdateTrainingJobCommand,
 } from "./commands/UpdateTrainingJobCommand";
 import {
+  type UpdateTrainingPlanCommandInput,
+  type UpdateTrainingPlanCommandOutput,
+  UpdateTrainingPlanCommand,
+} from "./commands/UpdateTrainingPlanCommand";
+import {
   type UpdateTrialCommandInput,
   type UpdateTrialCommandOutput,
   UpdateTrialCommand,
@@ -2798,6 +2803,7 @@ const commands = {
   UpdateProjectCommand,
   UpdateSpaceCommand,
   UpdateTrainingJobCommand,
+  UpdateTrainingPlanCommand,
   UpdateTrialCommand,
   UpdateTrialComponentCommand,
   UpdateUserProfileCommand,
@@ -10630,6 +10636,23 @@ export interface SageMaker {
     args: UpdateTrainingJobCommandInput,
     options: SageMakerRequestOptions,
     cb: (err: any, data?: UpdateTrainingJobCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UpdateTrainingPlanCommand}
+   */
+  updateTrainingPlan(
+    args: UpdateTrainingPlanCommandInput,
+    options?: SageMakerRequestOptions
+  ): Promise<UpdateTrainingPlanCommandOutput>;
+  updateTrainingPlan(
+    args: UpdateTrainingPlanCommandInput,
+    cb: (err: any, data?: UpdateTrainingPlanCommandOutput) => void
+  ): void;
+  updateTrainingPlan(
+    args: UpdateTrainingPlanCommandInput,
+    options: SageMakerRequestOptions,
+    cb: (err: any, data?: UpdateTrainingPlanCommandOutput) => void
   ): void;
 
   /**

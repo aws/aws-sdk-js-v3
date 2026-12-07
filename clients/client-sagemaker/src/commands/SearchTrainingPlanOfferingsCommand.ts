@@ -54,6 +54,9 @@ export interface SearchTrainingPlanOfferingsCommandOutput extends SearchTraining
  * //       TargetResources: [ // SageMakerResourceNames // required
  * //         "training-job" || "hyperpod-cluster" || "endpoint" || "studio-apps",
  * //       ],
+ * //       EligibleResources: [
+ * //         "training-job" || "hyperpod-cluster" || "endpoint" || "studio-apps",
+ * //       ],
  * //       RequestedStartTimeAfter: new Date("TIMESTAMP"),
  * //       RequestedEndTimeBefore: new Date("TIMESTAMP"),
  * //       DurationHours: Number("long"),
@@ -68,6 +71,7 @@ export interface SearchTrainingPlanOfferingsCommandOutput extends SearchTraining
  * //           InstanceType: "ml.p4d.24xlarge" || "ml.p5.48xlarge" || "ml.p5e.48xlarge" || "ml.p5en.48xlarge" || "ml.trn1.32xlarge" || "ml.trn2.48xlarge" || "ml.p6-b200.48xlarge" || "ml.p4de.24xlarge" || "ml.p6e-gb200.36xlarge" || "ml.p5.4xlarge" || "ml.p6-b300.48xlarge", // required
  * //           InstanceCount: Number("int"), // required
  * //           AvailabilityZone: "STRING_VALUE",
+ * //           AvailabilityZoneId: "STRING_VALUE",
  * //           DurationHours: Number("long"),
  * //           DurationMinutes: Number("long"),
  * //           StartTime: new Date("TIMESTAMP"),

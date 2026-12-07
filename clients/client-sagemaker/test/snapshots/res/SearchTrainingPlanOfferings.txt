@@ -14,60 +14,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         "__member__",
         "__member__"
       ],
-      "RequestedStartTimeAfter": 946702799.999,
-      "RequestedEndTimeBefore": 946702799.999,
-      "DurationHours": 0,
-      "DurationMinutes": 0,
-      "UpfrontFee": "__UpfrontFee__",
-      "CurrencyCode": "__CurrencyCode__",
-      "ReservedCapacityOfferings": [
-        {
-          "InstanceType": "__InstanceType__",
-          "InstanceCount": 0,
-          "ReservedCapacityType": "__ReservedCapacityType__",
-          "UltraServerType": "__UltraServerType__",
-          "UltraServerCount": 0,
-          "AvailabilityZone": "__AvailabilityZone__",
-          "DurationHours": 0,
-          "DurationMinutes": 0,
-          "StartTime": 946702799.999,
-          "EndTime": 946702799.999,
-          "ExtensionStartTime": 946702799.999,
-          "ExtensionEndTime": 946702799.999
-        },
-        {
-          "InstanceType": "__InstanceType__",
-          "InstanceCount": 0,
-          "ReservedCapacityType": "__ReservedCapacityType__",
-          "UltraServerType": "__UltraServerType__",
-          "UltraServerCount": 0,
-          "AvailabilityZone": "__AvailabilityZone__",
-          "DurationHours": 0,
-          "DurationMinutes": 0,
-          "StartTime": 946702799.999,
-          "EndTime": 946702799.999,
-          "ExtensionStartTime": 946702799.999,
-          "ExtensionEndTime": 946702799.999
-        },
-        {
-          "InstanceType": "__InstanceType__",
-          "InstanceCount": 0,
-          "ReservedCapacityType": "__ReservedCapacityType__",
-          "UltraServerType": "__UltraServerType__",
-          "UltraServerCount": 0,
-          "AvailabilityZone": "__AvailabilityZone__",
-          "DurationHours": 0,
-          "DurationMinutes": 0,
-          "StartTime": 946702799.999,
-          "EndTime": 946702799.999,
-          "ExtensionStartTime": 946702799.999,
-          "ExtensionEndTime": 946702799.999
-        }
-      ]
-    },
-    {
-      "TrainingPlanOfferingId": "__TrainingPlanOfferingId__",
-      "TargetResources": [
+      "EligibleResources": [
         "__member__",
         "__member__",
         "__member__"
@@ -86,6 +33,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           "UltraServerType": "__UltraServerType__",
           "UltraServerCount": 0,
           "AvailabilityZone": "__AvailabilityZone__",
+          "AvailabilityZoneId": "__AvailabilityZoneId__",
           "DurationHours": 0,
           "DurationMinutes": 0,
           "StartTime": 946702799.999,
@@ -100,6 +48,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           "UltraServerType": "__UltraServerType__",
           "UltraServerCount": 0,
           "AvailabilityZone": "__AvailabilityZone__",
+          "AvailabilityZoneId": "__AvailabilityZoneId__",
           "DurationHours": 0,
           "DurationMinutes": 0,
           "StartTime": 946702799.999,
@@ -114,6 +63,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           "UltraServerType": "__UltraServerType__",
           "UltraServerCount": 0,
           "AvailabilityZone": "__AvailabilityZone__",
+          "AvailabilityZoneId": "__AvailabilityZoneId__",
           "DurationHours": 0,
           "DurationMinutes": 0,
           "StartTime": 946702799.999,
@@ -126,6 +76,11 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
     {
       "TrainingPlanOfferingId": "__TrainingPlanOfferingId__",
       "TargetResources": [
+        "__member__",
+        "__member__",
+        "__member__"
+      ],
+      "EligibleResources": [
         "__member__",
         "__member__",
         "__member__"
@@ -144,6 +99,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           "UltraServerType": "__UltraServerType__",
           "UltraServerCount": 0,
           "AvailabilityZone": "__AvailabilityZone__",
+          "AvailabilityZoneId": "__AvailabilityZoneId__",
           "DurationHours": 0,
           "DurationMinutes": 0,
           "StartTime": 946702799.999,
@@ -158,6 +114,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           "UltraServerType": "__UltraServerType__",
           "UltraServerCount": 0,
           "AvailabilityZone": "__AvailabilityZone__",
+          "AvailabilityZoneId": "__AvailabilityZoneId__",
           "DurationHours": 0,
           "DurationMinutes": 0,
           "StartTime": 946702799.999,
@@ -172,6 +129,73 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           "UltraServerType": "__UltraServerType__",
           "UltraServerCount": 0,
           "AvailabilityZone": "__AvailabilityZone__",
+          "AvailabilityZoneId": "__AvailabilityZoneId__",
+          "DurationHours": 0,
+          "DurationMinutes": 0,
+          "StartTime": 946702799.999,
+          "EndTime": 946702799.999,
+          "ExtensionStartTime": 946702799.999,
+          "ExtensionEndTime": 946702799.999
+        }
+      ]
+    },
+    {
+      "TrainingPlanOfferingId": "__TrainingPlanOfferingId__",
+      "TargetResources": [
+        "__member__",
+        "__member__",
+        "__member__"
+      ],
+      "EligibleResources": [
+        "__member__",
+        "__member__",
+        "__member__"
+      ],
+      "RequestedStartTimeAfter": 946702799.999,
+      "RequestedEndTimeBefore": 946702799.999,
+      "DurationHours": 0,
+      "DurationMinutes": 0,
+      "UpfrontFee": "__UpfrontFee__",
+      "CurrencyCode": "__CurrencyCode__",
+      "ReservedCapacityOfferings": [
+        {
+          "InstanceType": "__InstanceType__",
+          "InstanceCount": 0,
+          "ReservedCapacityType": "__ReservedCapacityType__",
+          "UltraServerType": "__UltraServerType__",
+          "UltraServerCount": 0,
+          "AvailabilityZone": "__AvailabilityZone__",
+          "AvailabilityZoneId": "__AvailabilityZoneId__",
+          "DurationHours": 0,
+          "DurationMinutes": 0,
+          "StartTime": 946702799.999,
+          "EndTime": 946702799.999,
+          "ExtensionStartTime": 946702799.999,
+          "ExtensionEndTime": 946702799.999
+        },
+        {
+          "InstanceType": "__InstanceType__",
+          "InstanceCount": 0,
+          "ReservedCapacityType": "__ReservedCapacityType__",
+          "UltraServerType": "__UltraServerType__",
+          "UltraServerCount": 0,
+          "AvailabilityZone": "__AvailabilityZone__",
+          "AvailabilityZoneId": "__AvailabilityZoneId__",
+          "DurationHours": 0,
+          "DurationMinutes": 0,
+          "StartTime": 946702799.999,
+          "EndTime": 946702799.999,
+          "ExtensionStartTime": 946702799.999,
+          "ExtensionEndTime": 946702799.999
+        },
+        {
+          "InstanceType": "__InstanceType__",
+          "InstanceCount": 0,
+          "ReservedCapacityType": "__ReservedCapacityType__",
+          "UltraServerType": "__UltraServerType__",
+          "UltraServerCount": 0,
+          "AvailabilityZone": "__AvailabilityZone__",
+          "AvailabilityZoneId": "__AvailabilityZoneId__",
           "DurationHours": 0,
           "DurationMinutes": 0,
           "StartTime": 946702799.999,
@@ -224,60 +248,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         "__member__",
         "__member__"
       ],
-      RequestedStartTimeAfter: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-      RequestedEndTimeBefore: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-      DurationHours: (number) 0,
-      DurationMinutes: (number) 0,
-      UpfrontFee: "__UpfrontFee__",
-      CurrencyCode: "__CurrencyCode__",
-      ReservedCapacityOfferings: [
-        {
-          InstanceType: "__InstanceType__",
-          InstanceCount: (number) 0,
-          ReservedCapacityType: "__ReservedCapacityType__",
-          UltraServerType: "__UltraServerType__",
-          UltraServerCount: (number) 0,
-          AvailabilityZone: "__AvailabilityZone__",
-          DurationHours: (number) 0,
-          DurationMinutes: (number) 0,
-          StartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-          EndTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-          ExtensionStartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-          ExtensionEndTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
-        },
-        {
-          InstanceType: "__InstanceType__",
-          InstanceCount: (number) 0,
-          ReservedCapacityType: "__ReservedCapacityType__",
-          UltraServerType: "__UltraServerType__",
-          UltraServerCount: (number) 0,
-          AvailabilityZone: "__AvailabilityZone__",
-          DurationHours: (number) 0,
-          DurationMinutes: (number) 0,
-          StartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-          EndTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-          ExtensionStartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-          ExtensionEndTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
-        },
-        {
-          InstanceType: "__InstanceType__",
-          InstanceCount: (number) 0,
-          ReservedCapacityType: "__ReservedCapacityType__",
-          UltraServerType: "__UltraServerType__",
-          UltraServerCount: (number) 0,
-          AvailabilityZone: "__AvailabilityZone__",
-          DurationHours: (number) 0,
-          DurationMinutes: (number) 0,
-          StartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-          EndTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-          ExtensionStartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-          ExtensionEndTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
-        }
-      ]
-    },
-    {
-      TrainingPlanOfferingId: "__TrainingPlanOfferingId__",
-      TargetResources: [
+      EligibleResources: [
         "__member__",
         "__member__",
         "__member__"
@@ -296,6 +267,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           UltraServerType: "__UltraServerType__",
           UltraServerCount: (number) 0,
           AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__",
           DurationHours: (number) 0,
           DurationMinutes: (number) 0,
           StartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
@@ -310,6 +282,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           UltraServerType: "__UltraServerType__",
           UltraServerCount: (number) 0,
           AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__",
           DurationHours: (number) 0,
           DurationMinutes: (number) 0,
           StartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
@@ -324,6 +297,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           UltraServerType: "__UltraServerType__",
           UltraServerCount: (number) 0,
           AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__",
           DurationHours: (number) 0,
           DurationMinutes: (number) 0,
           StartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
@@ -336,6 +310,11 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
     {
       TrainingPlanOfferingId: "__TrainingPlanOfferingId__",
       TargetResources: [
+        "__member__",
+        "__member__",
+        "__member__"
+      ],
+      EligibleResources: [
         "__member__",
         "__member__",
         "__member__"
@@ -354,6 +333,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           UltraServerType: "__UltraServerType__",
           UltraServerCount: (number) 0,
           AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__",
           DurationHours: (number) 0,
           DurationMinutes: (number) 0,
           StartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
@@ -368,6 +348,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           UltraServerType: "__UltraServerType__",
           UltraServerCount: (number) 0,
           AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__",
           DurationHours: (number) 0,
           DurationMinutes: (number) 0,
           StartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
@@ -382,6 +363,73 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           UltraServerType: "__UltraServerType__",
           UltraServerCount: (number) 0,
           AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__",
+          DurationHours: (number) 0,
+          DurationMinutes: (number) 0,
+          StartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+          EndTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+          ExtensionStartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+          ExtensionEndTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
+        }
+      ]
+    },
+    {
+      TrainingPlanOfferingId: "__TrainingPlanOfferingId__",
+      TargetResources: [
+        "__member__",
+        "__member__",
+        "__member__"
+      ],
+      EligibleResources: [
+        "__member__",
+        "__member__",
+        "__member__"
+      ],
+      RequestedStartTimeAfter: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+      RequestedEndTimeBefore: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+      DurationHours: (number) 0,
+      DurationMinutes: (number) 0,
+      UpfrontFee: "__UpfrontFee__",
+      CurrencyCode: "__CurrencyCode__",
+      ReservedCapacityOfferings: [
+        {
+          InstanceType: "__InstanceType__",
+          InstanceCount: (number) 0,
+          ReservedCapacityType: "__ReservedCapacityType__",
+          UltraServerType: "__UltraServerType__",
+          UltraServerCount: (number) 0,
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__",
+          DurationHours: (number) 0,
+          DurationMinutes: (number) 0,
+          StartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+          EndTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+          ExtensionStartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+          ExtensionEndTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
+        },
+        {
+          InstanceType: "__InstanceType__",
+          InstanceCount: (number) 0,
+          ReservedCapacityType: "__ReservedCapacityType__",
+          UltraServerType: "__UltraServerType__",
+          UltraServerCount: (number) 0,
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__",
+          DurationHours: (number) 0,
+          DurationMinutes: (number) 0,
+          StartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+          EndTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+          ExtensionStartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+          ExtensionEndTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
+        },
+        {
+          InstanceType: "__InstanceType__",
+          InstanceCount: (number) 0,
+          ReservedCapacityType: "__ReservedCapacityType__",
+          UltraServerType: "__UltraServerType__",
+          UltraServerCount: (number) 0,
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__",
           DurationHours: (number) 0,
           DurationMinutes: (number) 0,
           StartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
@@ -447,60 +495,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         "__member__",
         "__member__"
       ],
-      "RequestedStartTimeAfter": 946702799.999,
-      "RequestedEndTimeBefore": 946702799.999,
-      "DurationHours": 0,
-      "DurationMinutes": 0,
-      "UpfrontFee": "__UpfrontFee__",
-      "CurrencyCode": "__CurrencyCode__",
-      "ReservedCapacityOfferings": [
-        {
-          "InstanceType": "__InstanceType__",
-          "InstanceCount": 0,
-          "ReservedCapacityType": "__ReservedCapacityType__",
-          "UltraServerType": "__UltraServerType__",
-          "UltraServerCount": 0,
-          "AvailabilityZone": "__AvailabilityZone__",
-          "DurationHours": 0,
-          "DurationMinutes": 0,
-          "StartTime": 946702799.999,
-          "EndTime": 946702799.999,
-          "ExtensionStartTime": 946702799.999,
-          "ExtensionEndTime": 946702799.999
-        },
-        {
-          "InstanceType": "__InstanceType__",
-          "InstanceCount": 0,
-          "ReservedCapacityType": "__ReservedCapacityType__",
-          "UltraServerType": "__UltraServerType__",
-          "UltraServerCount": 0,
-          "AvailabilityZone": "__AvailabilityZone__",
-          "DurationHours": 0,
-          "DurationMinutes": 0,
-          "StartTime": 946702799.999,
-          "EndTime": 946702799.999,
-          "ExtensionStartTime": 946702799.999,
-          "ExtensionEndTime": 946702799.999
-        },
-        {
-          "InstanceType": "__InstanceType__",
-          "InstanceCount": 0,
-          "ReservedCapacityType": "__ReservedCapacityType__",
-          "UltraServerType": "__UltraServerType__",
-          "UltraServerCount": 0,
-          "AvailabilityZone": "__AvailabilityZone__",
-          "DurationHours": 0,
-          "DurationMinutes": 0,
-          "StartTime": 946702799.999,
-          "EndTime": 946702799.999,
-          "ExtensionStartTime": 946702799.999,
-          "ExtensionEndTime": 946702799.999
-        }
-      ]
-    },
-    {
-      "TrainingPlanOfferingId": "__TrainingPlanOfferingId__",
-      "TargetResources": [
+      "EligibleResources": [
         "__member__",
         "__member__",
         "__member__"
@@ -519,6 +514,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           "UltraServerType": "__UltraServerType__",
           "UltraServerCount": 0,
           "AvailabilityZone": "__AvailabilityZone__",
+          "AvailabilityZoneId": "__AvailabilityZoneId__",
           "DurationHours": 0,
           "DurationMinutes": 0,
           "StartTime": 946702799.999,
@@ -533,6 +529,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           "UltraServerType": "__UltraServerType__",
           "UltraServerCount": 0,
           "AvailabilityZone": "__AvailabilityZone__",
+          "AvailabilityZoneId": "__AvailabilityZoneId__",
           "DurationHours": 0,
           "DurationMinutes": 0,
           "StartTime": 946702799.999,
@@ -547,6 +544,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           "UltraServerType": "__UltraServerType__",
           "UltraServerCount": 0,
           "AvailabilityZone": "__AvailabilityZone__",
+          "AvailabilityZoneId": "__AvailabilityZoneId__",
           "DurationHours": 0,
           "DurationMinutes": 0,
           "StartTime": 946702799.999,
@@ -559,6 +557,11 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
     {
       "TrainingPlanOfferingId": "__TrainingPlanOfferingId__",
       "TargetResources": [
+        "__member__",
+        "__member__",
+        "__member__"
+      ],
+      "EligibleResources": [
         "__member__",
         "__member__",
         "__member__"
@@ -577,6 +580,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           "UltraServerType": "__UltraServerType__",
           "UltraServerCount": 0,
           "AvailabilityZone": "__AvailabilityZone__",
+          "AvailabilityZoneId": "__AvailabilityZoneId__",
           "DurationHours": 0,
           "DurationMinutes": 0,
           "StartTime": 946702799.999,
@@ -591,6 +595,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           "UltraServerType": "__UltraServerType__",
           "UltraServerCount": 0,
           "AvailabilityZone": "__AvailabilityZone__",
+          "AvailabilityZoneId": "__AvailabilityZoneId__",
           "DurationHours": 0,
           "DurationMinutes": 0,
           "StartTime": 946702799.999,
@@ -605,6 +610,73 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           "UltraServerType": "__UltraServerType__",
           "UltraServerCount": 0,
           "AvailabilityZone": "__AvailabilityZone__",
+          "AvailabilityZoneId": "__AvailabilityZoneId__",
+          "DurationHours": 0,
+          "DurationMinutes": 0,
+          "StartTime": 946702799.999,
+          "EndTime": 946702799.999,
+          "ExtensionStartTime": 946702799.999,
+          "ExtensionEndTime": 946702799.999
+        }
+      ]
+    },
+    {
+      "TrainingPlanOfferingId": "__TrainingPlanOfferingId__",
+      "TargetResources": [
+        "__member__",
+        "__member__",
+        "__member__"
+      ],
+      "EligibleResources": [
+        "__member__",
+        "__member__",
+        "__member__"
+      ],
+      "RequestedStartTimeAfter": 946702799.999,
+      "RequestedEndTimeBefore": 946702799.999,
+      "DurationHours": 0,
+      "DurationMinutes": 0,
+      "UpfrontFee": "__UpfrontFee__",
+      "CurrencyCode": "__CurrencyCode__",
+      "ReservedCapacityOfferings": [
+        {
+          "InstanceType": "__InstanceType__",
+          "InstanceCount": 0,
+          "ReservedCapacityType": "__ReservedCapacityType__",
+          "UltraServerType": "__UltraServerType__",
+          "UltraServerCount": 0,
+          "AvailabilityZone": "__AvailabilityZone__",
+          "AvailabilityZoneId": "__AvailabilityZoneId__",
+          "DurationHours": 0,
+          "DurationMinutes": 0,
+          "StartTime": 946702799.999,
+          "EndTime": 946702799.999,
+          "ExtensionStartTime": 946702799.999,
+          "ExtensionEndTime": 946702799.999
+        },
+        {
+          "InstanceType": "__InstanceType__",
+          "InstanceCount": 0,
+          "ReservedCapacityType": "__ReservedCapacityType__",
+          "UltraServerType": "__UltraServerType__",
+          "UltraServerCount": 0,
+          "AvailabilityZone": "__AvailabilityZone__",
+          "AvailabilityZoneId": "__AvailabilityZoneId__",
+          "DurationHours": 0,
+          "DurationMinutes": 0,
+          "StartTime": 946702799.999,
+          "EndTime": 946702799.999,
+          "ExtensionStartTime": 946702799.999,
+          "ExtensionEndTime": 946702799.999
+        },
+        {
+          "InstanceType": "__InstanceType__",
+          "InstanceCount": 0,
+          "ReservedCapacityType": "__ReservedCapacityType__",
+          "UltraServerType": "__UltraServerType__",
+          "UltraServerCount": 0,
+          "AvailabilityZone": "__AvailabilityZone__",
+          "AvailabilityZoneId": "__AvailabilityZoneId__",
           "DurationHours": 0,
           "DurationMinutes": 0,
           "StartTime": 946702799.999,
@@ -657,60 +729,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         "__member__",
         "__member__"
       ],
-      RequestedStartTimeAfter: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-      RequestedEndTimeBefore: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-      DurationHours: (number) 0,
-      DurationMinutes: (number) 0,
-      UpfrontFee: "__UpfrontFee__",
-      CurrencyCode: "__CurrencyCode__",
-      ReservedCapacityOfferings: [
-        {
-          InstanceType: "__InstanceType__",
-          InstanceCount: (number) 0,
-          ReservedCapacityType: "__ReservedCapacityType__",
-          UltraServerType: "__UltraServerType__",
-          UltraServerCount: (number) 0,
-          AvailabilityZone: "__AvailabilityZone__",
-          DurationHours: (number) 0,
-          DurationMinutes: (number) 0,
-          StartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-          EndTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-          ExtensionStartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-          ExtensionEndTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
-        },
-        {
-          InstanceType: "__InstanceType__",
-          InstanceCount: (number) 0,
-          ReservedCapacityType: "__ReservedCapacityType__",
-          UltraServerType: "__UltraServerType__",
-          UltraServerCount: (number) 0,
-          AvailabilityZone: "__AvailabilityZone__",
-          DurationHours: (number) 0,
-          DurationMinutes: (number) 0,
-          StartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-          EndTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-          ExtensionStartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-          ExtensionEndTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
-        },
-        {
-          InstanceType: "__InstanceType__",
-          InstanceCount: (number) 0,
-          ReservedCapacityType: "__ReservedCapacityType__",
-          UltraServerType: "__UltraServerType__",
-          UltraServerCount: (number) 0,
-          AvailabilityZone: "__AvailabilityZone__",
-          DurationHours: (number) 0,
-          DurationMinutes: (number) 0,
-          StartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-          EndTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-          ExtensionStartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
-          ExtensionEndTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
-        }
-      ]
-    },
-    {
-      TrainingPlanOfferingId: "__TrainingPlanOfferingId__",
-      TargetResources: [
+      EligibleResources: [
         "__member__",
         "__member__",
         "__member__"
@@ -729,6 +748,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           UltraServerType: "__UltraServerType__",
           UltraServerCount: (number) 0,
           AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__",
           DurationHours: (number) 0,
           DurationMinutes: (number) 0,
           StartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
@@ -743,6 +763,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           UltraServerType: "__UltraServerType__",
           UltraServerCount: (number) 0,
           AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__",
           DurationHours: (number) 0,
           DurationMinutes: (number) 0,
           StartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
@@ -757,6 +778,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           UltraServerType: "__UltraServerType__",
           UltraServerCount: (number) 0,
           AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__",
           DurationHours: (number) 0,
           DurationMinutes: (number) 0,
           StartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
@@ -769,6 +791,11 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
     {
       TrainingPlanOfferingId: "__TrainingPlanOfferingId__",
       TargetResources: [
+        "__member__",
+        "__member__",
+        "__member__"
+      ],
+      EligibleResources: [
         "__member__",
         "__member__",
         "__member__"
@@ -787,6 +814,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           UltraServerType: "__UltraServerType__",
           UltraServerCount: (number) 0,
           AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__",
           DurationHours: (number) 0,
           DurationMinutes: (number) 0,
           StartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
@@ -801,6 +829,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           UltraServerType: "__UltraServerType__",
           UltraServerCount: (number) 0,
           AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__",
           DurationHours: (number) 0,
           DurationMinutes: (number) 0,
           StartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
@@ -815,6 +844,73 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           UltraServerType: "__UltraServerType__",
           UltraServerCount: (number) 0,
           AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__",
+          DurationHours: (number) 0,
+          DurationMinutes: (number) 0,
+          StartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+          EndTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+          ExtensionStartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+          ExtensionEndTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
+        }
+      ]
+    },
+    {
+      TrainingPlanOfferingId: "__TrainingPlanOfferingId__",
+      TargetResources: [
+        "__member__",
+        "__member__",
+        "__member__"
+      ],
+      EligibleResources: [
+        "__member__",
+        "__member__",
+        "__member__"
+      ],
+      RequestedStartTimeAfter: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+      RequestedEndTimeBefore: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+      DurationHours: (number) 0,
+      DurationMinutes: (number) 0,
+      UpfrontFee: "__UpfrontFee__",
+      CurrencyCode: "__CurrencyCode__",
+      ReservedCapacityOfferings: [
+        {
+          InstanceType: "__InstanceType__",
+          InstanceCount: (number) 0,
+          ReservedCapacityType: "__ReservedCapacityType__",
+          UltraServerType: "__UltraServerType__",
+          UltraServerCount: (number) 0,
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__",
+          DurationHours: (number) 0,
+          DurationMinutes: (number) 0,
+          StartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+          EndTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+          ExtensionStartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+          ExtensionEndTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
+        },
+        {
+          InstanceType: "__InstanceType__",
+          InstanceCount: (number) 0,
+          ReservedCapacityType: "__ReservedCapacityType__",
+          UltraServerType: "__UltraServerType__",
+          UltraServerCount: (number) 0,
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__",
+          DurationHours: (number) 0,
+          DurationMinutes: (number) 0,
+          StartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+          EndTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+          ExtensionStartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+          ExtensionEndTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time
+        },
+        {
+          InstanceType: "__InstanceType__",
+          InstanceCount: (number) 0,
+          ReservedCapacityType: "__ReservedCapacityType__",
+          UltraServerType: "__UltraServerType__",
+          UltraServerCount: (number) 0,
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__",
           DurationHours: (number) 0,
           DurationMinutes: (number) 0,
           StartTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,

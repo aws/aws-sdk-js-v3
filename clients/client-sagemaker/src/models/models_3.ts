@@ -104,6 +104,7 @@ import type {
   ReservedCapacityInstanceType,
   ReservedCapacityStatus,
   ReservedCapacityType,
+  ResourceAssociationStatus,
   RootAccess,
   RuleEvaluationStatus,
   SageMakerResourceName,
@@ -8585,6 +8586,12 @@ export interface DescribeReservedCapacityResponse {
   AvailabilityZone?: string | undefined;
 
   /**
+   * <p>The ID of the Availability Zone where the reserved capacity is provisioned, for example <code>usw2-az1</code>.</p>
+   * @public
+   */
+  AvailabilityZoneId?: string | undefined;
+
+  /**
    * <p>The total duration of the reserved capacity in hours.</p>
    * @public
    */
@@ -9475,6 +9482,24 @@ export interface ReservedCapacitySummary {
 }
 
 /**
+ * <p>The association of a training plan with a target resource.</p>
+ * @public
+ */
+export interface ResourceAssociation {
+  /**
+   * <p>The target resource that the training plan is associated with.</p>
+   * @public
+   */
+  TargetResource: SageMakerResourceName | undefined;
+
+  /**
+   * <p>The status of the association:</p> <ul> <li> <p> <code>Pending</code>: SageMaker is associating the plan with the target resource. This can take several minutes.</p> </li> <li> <p> <code>Active</code>: The target resource can use the plan's capacity.</p> </li> <li> <p> <code>Failed</code>: The association didn't complete. You can try again.</p> </li> <li> <p> <code>Deleting</code>: SageMaker is removing the target resource from the plan.</p> </li> </ul>
+   * @public
+   */
+  Status: ResourceAssociationStatus | undefined;
+}
+
+/**
  * @public
  */
 export interface DescribeTrainingPlanResponse {
@@ -9575,10 +9600,16 @@ export interface DescribeTrainingPlanResponse {
   TotalUltraServerCount?: number | undefined;
 
   /**
-   * <p>The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) that can use this training plan.</p> <p>Training plans are specific to their target resource.</p> <ul> <li> <p>A training plan designed for SageMaker training jobs can only be used to schedule and run training jobs.</p> </li> <li> <p>A training plan for HyperPod clusters can be used exclusively to provide compute resources to a cluster's instance group.</p> </li> <li> <p>A training plan for SageMaker endpoints can be used exclusively to provide compute resources to SageMaker endpoints for model deployment.</p> </li> <li> <p>A training plan for Studio apps can be used to launch JupyterLab and Code Editor apps on reserved training plan capacity.</p> </li> </ul>
+   * <p>The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) that can use this training plan.</p> <p>You buy a training plan for one target resource. After you buy it, you can associate the plan with other target resources by using <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>.</p> <ul> <li> <p>SageMaker training jobs use the capacity to schedule and run training jobs.</p> </li> <li> <p>HyperPod clusters use the capacity to provide compute resources to a cluster's instance group.</p> </li> <li> <p>SageMaker endpoints use the capacity to provide compute resources for model deployment.</p> </li> <li> <p>Studio apps use the capacity to launch JupyterLab and Code Editor apps.</p> </li> </ul> <p>The first value is the target resource that the plan was bought for. The other values are the other target resources that can use the plan's capacity.</p>
    * @public
    */
   TargetResources?: SageMakerResourceName[] | undefined;
+
+  /**
+   * <p>The target resources that the training plan is associated with by using <code> <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a> </code>, and the status of each association. The target resource that the plan was bought for isn't included. A target resource that can use the plan's capacity without an association appears only in <code>TargetResources</code>.</p>
+   * @public
+   */
+  ResourceAssociations?: ResourceAssociation[] | undefined;
 
   /**
    * <p>The list of Reserved Capacity providing the underlying compute resources of the plan. </p>
@@ -12285,21 +12316,4 @@ export interface ForEachStepMetadata {
    * @public
    */
   Selector?: ForEachSelectorResult | undefined;
-}
-
-/**
- * @public
- */
-export interface GetCandidateRequest {
-  /**
-   * <p>The Amazon Resource Name (ARN) of the leaderboard that the candidate belongs to.</p>
-   * @public
-   */
-  LeaderboardArn: string | undefined;
-
-  /**
-   * <p>The ID of the candidate.</p>
-   * @public
-   */
-  CandidateId: string | undefined;
 }

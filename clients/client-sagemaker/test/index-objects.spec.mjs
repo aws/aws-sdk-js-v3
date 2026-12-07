@@ -2584,6 +2584,8 @@ import {
   ResolvedAttributes$,
   ResourceAlreadyExists,
   ResourceAlreadyExists$,
+  ResourceAssociation$,
+  ResourceAssociationStatus,
   ResourceCatalog$,
   ResourceCatalogSortBy,
   ResourceCatalogSortOrder,
@@ -3110,6 +3112,10 @@ import {
   UpdateTrainingJobCommand,
   UpdateTrainingJobRequest$,
   UpdateTrainingJobResponse$,
+  UpdateTrainingPlan$,
+  UpdateTrainingPlanCommand,
+  UpdateTrainingPlanRequest$,
+  UpdateTrainingPlanResponse$,
   UpdateTrial$,
   UpdateTrialCommand,
   UpdateTrialComponent$,
@@ -4085,6 +4091,8 @@ assert(typeof UpdateSpaceCommand === "function");
 assert(typeof UpdateSpace$ === "object");
 assert(typeof UpdateTrainingJobCommand === "function");
 assert(typeof UpdateTrainingJob$ === "object");
+assert(typeof UpdateTrainingPlanCommand === "function");
+assert(typeof UpdateTrainingPlan$ === "object");
 assert(typeof UpdateTrialCommand === "function");
 assert(typeof UpdateTrial$ === "object");
 assert(typeof UpdateTrialComponentCommand === "function");
@@ -5518,6 +5526,7 @@ assert(typeof RepositoryConfig$ === "object");
 assert(typeof ReservedCapacityOffering$ === "object");
 assert(typeof ReservedCapacitySummary$ === "object");
 assert(typeof ResolvedAttributes$ === "object");
+assert(typeof ResourceAssociation$ === "object");
 assert(typeof ResourceCatalog$ === "object");
 assert(typeof ResourceConfig$ === "object");
 assert(typeof ResourceConfigForUpdate$ === "object");
@@ -5797,6 +5806,8 @@ assert(typeof UpdateSpaceResponse$ === "object");
 assert(typeof UpdateTemplateProvider$ === "object");
 assert(typeof UpdateTrainingJobRequest$ === "object");
 assert(typeof UpdateTrainingJobResponse$ === "object");
+assert(typeof UpdateTrainingPlanRequest$ === "object");
+assert(typeof UpdateTrainingPlanResponse$ === "object");
 assert(typeof UpdateTrialComponentRequest$ === "object");
 assert(typeof UpdateTrialComponentResponse$ === "object");
 assert(typeof UpdateTrialRequest$ === "object");
@@ -6138,6 +6149,7 @@ assert(typeof RepositoryAccessMode === "object");
 assert(typeof ReservedCapacityInstanceType === "object");
 assert(typeof ReservedCapacityStatus === "object");
 assert(typeof ReservedCapacityType === "object");
+assert(typeof ResourceAssociationStatus === "object");
 assert(typeof ResourceCatalogSortBy === "object");
 assert(typeof ResourceCatalogSortOrder === "object");
 assert(typeof ResourceSharingStrategy === "object");

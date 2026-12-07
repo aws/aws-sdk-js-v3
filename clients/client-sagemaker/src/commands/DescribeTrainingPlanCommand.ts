@@ -57,6 +57,12 @@ export interface DescribeTrainingPlanCommandOutput extends DescribeTrainingPlanR
  * //   TargetResources: [ // SageMakerResourceNames
  * //     "training-job" || "hyperpod-cluster" || "endpoint" || "studio-apps",
  * //   ],
+ * //   ResourceAssociations: [ // ResourceAssociations
+ * //     { // ResourceAssociation
+ * //       TargetResource: "training-job" || "hyperpod-cluster" || "endpoint" || "studio-apps", // required
+ * //       Status: "Pending" || "Active" || "Failed" || "Deleting", // required
+ * //     },
+ * //   ],
  * //   ReservedCapacitySummaries: [ // ReservedCapacitySummaries
  * //     { // ReservedCapacitySummary
  * //       ReservedCapacityArn: "STRING_VALUE", // required

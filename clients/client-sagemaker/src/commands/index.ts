@@ -447,6 +447,7 @@ export * from "./UpdatePipelineVersionCommand";
 export * from "./UpdateProjectCommand";
 export * from "./UpdateSpaceCommand";
 export * from "./UpdateTrainingJobCommand";
+export * from "./UpdateTrainingPlanCommand";
 export * from "./UpdateTrialCommand";
 export * from "./UpdateTrialComponentCommand";
 export * from "./UpdateUserProfileCommand";

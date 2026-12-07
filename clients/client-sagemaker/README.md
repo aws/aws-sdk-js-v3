@@ -3317,6 +3317,13 @@ UpdateTrainingJob
 </details>
 <details>
 <summary>
+UpdateTrainingPlan
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/sagemaker/command/UpdateTrainingPlanCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-sagemaker/Interface/UpdateTrainingPlanCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-sagemaker/Interface/UpdateTrainingPlanCommandOutput/)
+</details>
+<details>
+<summary>
 UpdateTrial
 </summary>
 

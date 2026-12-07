@@ -1639,6 +1639,7 @@ const _ERD = "EnableRemoteDebug";
 const _ERIC = "ExecutionRoleIdentityConfig";
 const _ERSNM = "ExecutionRoleSessionNameMode";
 const _ERVP = "ExcludeRetainedVariantProperties";
+const _ERl = "EligibleResources";
 const _ERr = "ErrorResponse";
 const _ERrr = "ErrorRate";
 const _ERx = "ExecutionRole";
@@ -3230,6 +3231,7 @@ const _RAe = "ResolvedAttributes";
 const _RAec = "RecordedAt";
 const _RAem = "RemoteAccess";
 const _RAes = "ResourceAssociations";
+const _RAeso = "ResourceAssociation";
 const _RAo = "RoleArn";
 const _RAoo = "RootAccess";
 const _RBJ = "ReusedByJob";
@@ -3861,6 +3863,7 @@ const _TRC = "TrafficRoutingConfiguration";
 const _TRCPA = "TrainingRepositoryCredentialsProviderArn";
 const _TRCr = "TrafficRoutingConfig";
 const _TRa = "TargetResources";
+const _TRar = "TargetResource";
 const _TRr = "TracesRead";
 const _TS = "TrainingSpecification";
 const _TSA = "TrackingServerArn";
@@ -4090,6 +4093,9 @@ const _UTJR = "UpdateTrainingJobRequest";
 const _UTJRp = "UpdateTrainingJobResponse";
 const _UTP = "UpdateTemplateProvider";
 const _UTPL = "UpdateTemplateProviderList";
+const _UTPR = "UpdateTrainingPlanRequest";
+const _UTPRp = "UpdateTrainingPlanResponse";
+const _UTPp = "UpdateTrainingPlan";
 const _UTR = "UpdateTrialRequest";
 const _UTRp = "UpdateTrialResponse";
 const _UTSU = "UiTemplateS3Uri";
@@ -7606,8 +7612,8 @@ export var DescribeReservedCapacityRequest$: StaticStructureSchema = [3, n0, _DR
 ];
 export var DescribeReservedCapacityResponse$: StaticStructureSchema = [3, n0, _DRCRe,
   0,
-  [_RCA, _ITn, _TICo, _RCT, _S, _AZv, _DH, _DM, _STt, _ETn, _AICv, _IUIC, _USS],
-  [0, 0, 1, 0, 0, 0, 1, 1, 4, 4, 1, 1, () => UltraServerSummary$], 3
+  [_RCA, _ITn, _TICo, _RCT, _S, _AZv, _AZI, _DH, _DM, _STt, _ETn, _AICv, _IUIC, _USS],
+  [0, 0, 1, 0, 0, 0, 0, 1, 1, 4, 4, 1, 1, () => UltraServerSummary$], 3
 ];
 export var DescribeResourceAssociationsRequest$: StaticStructureSchema = [3, n0, _DRAR,
   0,
@@ -7676,8 +7682,8 @@ export var DescribeTrainingPlanRequest$: StaticStructureSchema = [3, n0, _DTPR,
 ];
 export var DescribeTrainingPlanResponse$: StaticStructureSchema = [3, n0, _DTPRe,
   0,
-  [_TPA, _TPN, _S, _SM, _DH, _DM, _STt, _ETn, _UF, _CCur, _TICo, _AICv, _IUIC, _UIC, _ASIC, _TUSC, _TRa, _RCS],
-  [0, 0, 0, 0, 1, 1, 4, 4, 0, 0, 1, 1, 1, 1, 1, 1, 64 | 0, () => ReservedCapacitySummaries], 3
+  [_TPA, _TPN, _S, _SM, _DH, _DM, _STt, _ETn, _UF, _CCur, _TICo, _AICv, _IUIC, _UIC, _ASIC, _TUSC, _TRa, _RAes, _RCS],
+  [0, 0, 0, 0, 1, 1, 4, 4, 0, 0, 1, 1, 1, 1, 1, 1, 64 | 0, () => ResourceAssociations, () => ReservedCapacitySummaries], 3
 ];
 export var DescribeTrainingSessionRequest$: StaticStructureSchema = [3, n0, _DTSRes,
   0,
@@ -11261,8 +11267,8 @@ export var RepositoryConfig$: StaticStructureSchema = [3, n0, _RCep,
 ];
 export var ReservedCapacityOffering$: StaticStructureSchema = [3, n0, _RCO,
   0,
-  [_ITn, _ICn, _RCT, _UST, _USC, _AZv, _DH, _DM, _STt, _ETn, _EST, _EET],
-  [0, 1, 0, 0, 1, 0, 1, 1, 4, 4, 4, 4], 2
+  [_ITn, _ICn, _RCT, _UST, _USC, _AZv, _AZI, _DH, _DM, _STt, _ETn, _EST, _EET],
+  [0, 1, 0, 0, 1, 0, 0, 1, 1, 4, 4, 4, 4], 2
 ];
 export var ReservedCapacitySummary$: StaticStructureSchema = [3, n0, _RCSe,
   0,
@@ -11273,6 +11279,11 @@ export var ResolvedAttributes$: StaticStructureSchema = [3, n0, _RAe,
   0,
   [_AMLJO, _PTr, _CCo],
   [() => AutoMLJobObjective$, 0, () => AutoMLJobCompletionCriteria$]
+];
+export var ResourceAssociation$: StaticStructureSchema = [3, n0, _RAeso,
+  0,
+  [_TRar, _S],
+  [0, 0], 2
 ];
 export var ResourceCatalog$: StaticStructureSchema = [3, n0, _RCeso,
   0,
@@ -12021,8 +12032,8 @@ export var TrainingPlanFilter$: StaticStructureSchema = [3, n0, _TPF,
 ];
 export var TrainingPlanOffering$: StaticStructureSchema = [3, n0, _TPOr,
   0,
-  [_TPOI, _TRa, _RSTA, _RETB, _DH, _DM, _UF, _CCur, _RCOe],
-  [0, 64 | 0, 4, 4, 1, 1, 0, 0, () => ReservedCapacityOfferings], 2
+  [_TPOI, _TRa, _ERl, _RSTA, _RETB, _DH, _DM, _UF, _CCur, _RCOe],
+  [0, 64 | 0, 64 | 0, 4, 4, 1, 1, 0, 0, () => ReservedCapacityOfferings], 2
 ];
 export var TrainingPlanSummary$: StaticStructureSchema = [3, n0, _TPSra,
   0,
@@ -12658,6 +12669,16 @@ export var UpdateTrainingJobResponse$: StaticStructureSchema = [3, n0, _UTJRp,
   0,
   [_TJA],
   [0], 1
+];
+export var UpdateTrainingPlanRequest$: StaticStructureSchema = [3, n0, _UTPR,
+  0,
+  [_TPA, _TRa],
+  [0, 64 | 0], 2
+];
+export var UpdateTrainingPlanResponse$: StaticStructureSchema = [3, n0, _UTPRp,
+  0,
+  [_TPA, _S, _TRa, _RAes],
+  [0, 0, 64 | 0, () => ResourceAssociations], 2
 ];
 export var UpdateTrialComponentRequest$: StaticStructureSchema = [3, n0, _UTCR,
   0,
@@ -13619,6 +13640,9 @@ var ReservedCapacityOfferings: StaticListSchema = [1, n0, _RCOe,
 ];
 var ReservedCapacitySummaries: StaticListSchema = [1, n0, _RCS,
   0, () => ReservedCapacitySummary$
+];
+var ResourceAssociations: StaticListSchema = [1, n0, _RAes,
+  0, () => ResourceAssociation$
 ];
 var ResourceCatalogList: StaticListSchema = [1, n0, _RCL,
   0, () => ResourceCatalog$
@@ -15241,6 +15265,9 @@ export var UpdateSpace$: StaticOperationSchema = [9, n0, _USp,
 ];
 export var UpdateTrainingJob$: StaticOperationSchema = [9, n0, _UTJ,
   0, () => UpdateTrainingJobRequest$, () => UpdateTrainingJobResponse$
+];
+export var UpdateTrainingPlan$: StaticOperationSchema = [9, n0, _UTPp,
+  0, () => UpdateTrainingPlanRequest$, () => UpdateTrainingPlanResponse$
 ];
 export var UpdateTrial$: StaticOperationSchema = [9, n0, _UTp,
   0, () => UpdateTrialRequest$, () => UpdateTrialResponse$

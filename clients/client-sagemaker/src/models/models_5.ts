@@ -61,6 +61,7 @@ import type {
   TagPropagation,
   ThroughputMode,
   TrackingServerSize,
+  TrainingJobSortByOptions,
   TrainingJobStatus,
   TrainingPlanFilterName,
   TrainingPlanSortBy,
@@ -202,6 +203,7 @@ import type {
   PipelineExperimentConfig,
   ProjectConfigDetails,
   ReservedCapacitySummary,
+  ResourceAssociation,
   SecondaryStatusTransition,
   SelectiveExecutionConfig,
   ServiceCatalogProvisionedProductDetails,
@@ -221,6 +223,47 @@ import type {
   MonitoringAlertSummary,
   Parameter,
 } from "./models_4";
+
+/**
+ * @public
+ */
+export interface ListTrainingJobsForHyperParameterTuningJobRequest {
+  /**
+   * <p>The name of the tuning job whose training jobs you want to list.</p>
+   * @public
+   */
+  HyperParameterTuningJobName: string | undefined;
+
+  /**
+   * <p>If the result of the previous <code>ListTrainingJobsForHyperParameterTuningJob</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of training jobs, use the token in the next request.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of training jobs to return. The default value is 10.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>A filter that returns only training jobs with the specified status.</p>
+   * @public
+   */
+  StatusEquals?: TrainingJobStatus | undefined;
+
+  /**
+   * <p>The field to sort results by. The default is <code>Name</code>.</p> <p>If the value of this field is <code>FinalObjectiveMetricValue</code>, any training jobs that did not return an objective metric are not listed.</p>
+   * @public
+   */
+  SortBy?: TrainingJobSortByOptions | undefined;
+
+  /**
+   * <p>The sort order for results. The default is <code>Ascending</code>.</p>
+   * @public
+   */
+  SortOrder?: SortOrder | undefined;
+}
 
 /**
  * @public
@@ -394,7 +437,7 @@ export interface TrainingPlanSummary {
   TotalUltraServerCount?: number | undefined;
 
   /**
-   * <p>The target resources (e.g., training jobs, HyperPod clusters, Endpoints, Studio apps) that can use this training plan.</p> <p>Training plans are specific to their target resource.</p> <ul> <li> <p>A training plan designed for SageMaker training jobs can only be used to schedule and run training jobs.</p> </li> <li> <p>A training plan for HyperPod clusters can be used exclusively to provide compute resources to a cluster's instance group.</p> </li> <li> <p>A training plan for SageMaker endpoints can be used exclusively to provide compute resources to SageMaker endpoints for model deployment.</p> </li> <li> <p>A training plan for Studio apps can be used to launch JupyterLab and Code Editor apps on reserved training plan capacity.</p> </li> </ul>
+   * <p>The target resources (e.g., training jobs, HyperPod clusters, Endpoints, Studio apps) that can use this training plan.</p> <p>You buy a training plan for one target resource. After you buy it, you can associate the plan with other target resources by using <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>.</p> <ul> <li> <p>SageMaker training jobs use the capacity to schedule and run training jobs.</p> </li> <li> <p>HyperPod clusters use the capacity to provide compute resources to a cluster's instance group.</p> </li> <li> <p>SageMaker endpoints use the capacity to provide compute resources for model deployment.</p> </li> <li> <p>Studio apps use the capacity to launch JupyterLab and Code Editor apps.</p> </li> </ul> <p>The first value is the target resource that the plan was bought for. The other values are the other target resources that can use the plan's capacity.</p>
    * @public
    */
   TargetResources?: SageMakerResourceName[] | undefined;
@@ -3137,6 +3180,12 @@ export interface ReservedCapacityOffering {
   AvailabilityZone?: string | undefined;
 
   /**
+   * <p>The ID of the Availability Zone for the reserved capacity offering, for example <code>usw2-az1</code>.</p>
+   * @public
+   */
+  AvailabilityZoneId?: string | undefined;
+
+  /**
    * <p>The number of whole hours in the total duration for this reserved capacity offering.</p>
    * @public
    */
@@ -3967,7 +4016,7 @@ export interface SearchTrainingPlanOfferingsRequest {
   DurationHours?: number | undefined;
 
   /**
-   * <p>The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) to search for in the offerings.</p> <p>Training plans are specific to their target resource.</p> <ul> <li> <p>A training plan designed for SageMaker training jobs can only be used to schedule and run training jobs.</p> </li> <li> <p>A training plan for HyperPod clusters can be used exclusively to provide compute resources to a cluster's instance group.</p> </li> <li> <p>A training plan for SageMaker endpoints can be used exclusively to provide compute resources to SageMaker endpoints for model deployment.</p> </li> <li> <p>A training plan for Studio apps can be used to launch JupyterLab and Code Editor apps on reserved training plan capacity.</p> </li> </ul>
+   * <p>The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) to search for in the offerings.</p> <p>You buy a training plan for one target resource. After you buy it, you can associate the plan with other target resources by using <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>.</p> <ul> <li> <p>SageMaker training jobs use the capacity to schedule and run training jobs.</p> </li> <li> <p>HyperPod clusters use the capacity to provide compute resources to a cluster's instance group.</p> </li> <li> <p>SageMaker endpoints use the capacity to provide compute resources for model deployment.</p> </li> <li> <p>Studio apps use the capacity to launch JupyterLab and Code Editor apps.</p> </li> </ul> <p>SageMaker searches for offerings for the first target resource in the list. Each offering's <code>EligibleResources</code> lists the target resources that you can associate with a plan bought from that offering.</p>
    * @public
    */
   TargetResources?: SageMakerResourceName[] | undefined;
@@ -4039,10 +4088,16 @@ export interface TrainingPlanOffering {
   TrainingPlanOfferingId: string | undefined;
 
   /**
-   * <p>The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) for this training plan offering.</p> <p>Training plans are specific to their target resource.</p> <ul> <li> <p>A training plan designed for SageMaker training jobs can only be used to schedule and run training jobs.</p> </li> <li> <p>A training plan for HyperPod clusters can be used exclusively to provide compute resources to a cluster's instance group.</p> </li> <li> <p>A training plan for SageMaker endpoints can be used exclusively to provide compute resources to SageMaker endpoints for model deployment.</p> </li> <li> <p>A training plan for Studio apps can be used to launch JupyterLab and Code Editor apps on reserved training plan capacity.</p> </li> </ul>
+   * <p>The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) for this training plan offering.</p> <p>You buy a training plan for one target resource. After you buy it, you can associate the plan with other target resources by using <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>.</p> <ul> <li> <p>SageMaker training jobs use the capacity to schedule and run training jobs.</p> </li> <li> <p>HyperPod clusters use the capacity to provide compute resources to a cluster's instance group.</p> </li> <li> <p>SageMaker endpoints use the capacity to provide compute resources for model deployment.</p> </li> <li> <p>Studio apps use the capacity to launch JupyterLab and Code Editor apps.</p> </li> </ul>
    * @public
    */
   TargetResources: SageMakerResourceName[] | undefined;
+
+  /**
+   * <p>The target resources that a training plan bought from this offering can be associated with by using <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>, in addition to the offering's target resource.</p>
+   * @public
+   */
+  EligibleResources?: SageMakerResourceName[] | undefined;
 
   /**
    * <p>The requested start time that the user specified when searching for the training plan offering.</p>
@@ -6985,6 +7040,52 @@ export interface UpdateTrainingJobResponse {
    * @public
    */
   TrainingJobArn: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateTrainingPlanRequest {
+  /**
+   * <p>The Amazon Resource Name (ARN); of the training plan to update.</p>
+   * @public
+   */
+  TrainingPlanArn: string | undefined;
+
+  /**
+   * <p>The complete list of target resources that you want the training plan to have. Include the plan's current target resources and add or remove exactly one target resource.</p>
+   * @public
+   */
+  TargetResources: SageMakerResourceName[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateTrainingPlanResponse {
+  /**
+   * <p>The Amazon Resource Name (ARN); of the updated training plan.</p>
+   * @public
+   */
+  TrainingPlanArn: string | undefined;
+
+  /**
+   * <p>The current status of the training plan.</p>
+   * @public
+   */
+  Status: TrainingPlanStatus | undefined;
+
+  /**
+   * <p>The target resources that can use the training plan now. The first value is the target resource that the plan was bought for. A target resource that you just added appears here once it can use the plan's capacity.</p>
+   * @public
+   */
+  TargetResources?: SageMakerResourceName[] | undefined;
+
+  /**
+   * <p>The target resources associated with the training plan and the status of each association.</p>
+   * @public
+   */
+  ResourceAssociations?: ResourceAssociation[] | undefined;
 }
 
 /**

@@ -2,8 +2,10 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { ListTrainingJobsForHyperParameterTuningJobRequest } from "../models/models_4";
-import type { ListTrainingJobsForHyperParameterTuningJobResponse } from "../models/models_5";
+import type {
+  ListTrainingJobsForHyperParameterTuningJobRequest,
+  ListTrainingJobsForHyperParameterTuningJobResponse,
+} from "../models/models_5";
 import { ListTrainingJobsForHyperParameterTuningJob$ } from "../schemas/schemas_0";
 
 /**
