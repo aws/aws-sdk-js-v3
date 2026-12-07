@@ -1,0 +1,25 @@
+storage: /verdaccio/storage
+listen: 0.0.0.0:4873
+max_body_size: 500mb
+
+auth:
+  htpasswd:
+    file: /verdaccio/storage/htpasswd
+    max_users: 10
+
+# Reads fall through to NPM so that the plan matches a real run. Publishes stay in the container.
+uplinks:
+  npmjs:
+    url: https://registry.npmjs.org/
+    timeout: 60s
+
+packages:
+  "**":
+    access: $all
+    publish: $authenticated
+    proxy: npmjs
+
+log:
+  type: stdout
+  format: pretty
+  level: warn
