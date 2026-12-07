@@ -701,6 +701,13 @@ RemoveAccountFromOrganization
 </details>
 <details>
 <summary>
+ResendOneTimePasscode
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/organizations/command/ResendOneTimePasscodeCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-organizations/Interface/ResendOneTimePasscodeCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-organizations/Interface/ResendOneTimePasscodeCommandOutput/)
+</details>
+<details>
+<summary>
 TagResource
 </summary>
 

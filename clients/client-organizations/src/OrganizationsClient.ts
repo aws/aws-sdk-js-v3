@@ -228,6 +228,10 @@ import type {
   RemoveAccountFromOrganizationCommandInput,
   RemoveAccountFromOrganizationCommandOutput,
 } from "./commands/RemoveAccountFromOrganizationCommand";
+import type {
+  ResendOneTimePasscodeCommandInput,
+  ResendOneTimePasscodeCommandOutput,
+} from "./commands/ResendOneTimePasscodeCommand";
 import type { TagResourceCommandInput, TagResourceCommandOutput } from "./commands/TagResourceCommand";
 import type {
   TerminateResponsibilityTransferCommandInput,
@@ -315,6 +319,7 @@ export type ServiceInputTypes =
   | PutResourcePolicyCommandInput
   | RegisterDelegatedAdministratorCommandInput
   | RemoveAccountFromOrganizationCommandInput
+  | ResendOneTimePasscodeCommandInput
   | TagResourceCommandInput
   | TerminateResponsibilityTransferCommandInput
   | UntagResourceCommandInput
@@ -383,6 +388,7 @@ export type ServiceOutputTypes =
   | PutResourcePolicyCommandOutput
   | RegisterDelegatedAdministratorCommandOutput
   | RemoveAccountFromOrganizationCommandOutput
+  | ResendOneTimePasscodeCommandOutput
   | TagResourceCommandOutput
   | TerminateResponsibilityTransferCommandOutput
   | UntagResourceCommandOutput

@@ -204,6 +204,11 @@ export interface EnablePolicyTypeCommandOutput extends EnablePolicyTypeResponse,
  *                         Amazon Web Services payments</a>.</p>
  *             </li>
  *             <li>
+ *                <p>INVALID_RESOURCE_STATE: The resource isn't in a valid state for this request.
+ *                     For example, you can't request a one-time passcode for a handshake that isn't in
+ *                     the OPEN state.</p>
+ *             </li>
+ *             <li>
  *                <p>MASTER_ACCOUNT_ADDRESS_DOES_NOT_MATCH_MARKETPLACE: To create an account in
  *                     this organization, you first must migrate the organization's management account
  *                     to the marketplace that corresponds to the management account's address. All
@@ -256,6 +261,34 @@ export interface EnablePolicyTypeCommandOutput extends EnablePolicyTypeResponse,
  *                <p>MIN_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED: You attempted to detach a policy
  *                     from an entity that would cause the entity to have fewer than the minimum number
  *                     of policies of a certain type required.</p>
+ *             </li>
+ *             <li>
+ *                <p>ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED: Too many incorrect one-time passcode
+ *                     attempts. Request a new passcode with
+ *                         <code>ResendOneTimePasscode</code>, and then try again.</p>
+ *             </li>
+ *             <li>
+ *                <p>ONE_TIME_PASSCODE_EXPIRED: The one-time passcode expired. A passcode is valid
+ *                     for 15 minutes. Request a new passcode with
+ *                         <code>ResendOneTimePasscode</code>, and then try again.</p>
+ *             </li>
+ *             <li>
+ *                <p>ONE_TIME_PASSCODE_INVALID: The one-time passcode doesn't match. Check the
+ *                     passcode in the most recent email, and then try again.</p>
+ *             </li>
+ *             <li>
+ *                <p>ONE_TIME_PASSCODE_NOT_APPLICABLE: One-time passcodes don't apply to this
+ *                     resource.</p>
+ *             </li>
+ *             <li>
+ *                <p>ONE_TIME_PASSCODE_REQUIRED: This operation requires a one-time passcode. In
+ *                     the <code>OneTimePasscode</code> parameter, specify the passcode that we sent
+ *                     to the primary email address of the account.</p>
+ *             </li>
+ *             <li>
+ *                <p>ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED: You requested the maximum number of
+ *                     new one-time passcodes for this resource. For next steps, see the
+ *                         <i>Organizations User Guide</i>.</p>
  *             </li>
  *             <li>
  *                <p>ORGANIZATION_NOT_IN_ALL_FEATURES_MODE: You attempted to perform an operation

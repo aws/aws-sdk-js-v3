@@ -231,6 +231,11 @@ export class ConcurrentModificationException extends __BaseException {
  *                         Amazon Web Services payments</a>.</p>
  *             </li>
  *             <li>
+ *                <p>INVALID_RESOURCE_STATE: The resource isn't in a valid state for this request.
+ *                     For example, you can't request a one-time passcode for a handshake that isn't in
+ *                     the OPEN state.</p>
+ *             </li>
+ *             <li>
  *                <p>MASTER_ACCOUNT_ADDRESS_DOES_NOT_MATCH_MARKETPLACE: To create an account in
  *                     this organization, you first must migrate the organization's management account
  *                     to the marketplace that corresponds to the management account's address. All
@@ -283,6 +288,34 @@ export class ConcurrentModificationException extends __BaseException {
  *                <p>MIN_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED: You attempted to detach a policy
  *                     from an entity that would cause the entity to have fewer than the minimum number
  *                     of policies of a certain type required.</p>
+ *             </li>
+ *             <li>
+ *                <p>ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED: Too many incorrect one-time passcode
+ *                     attempts. Request a new passcode with
+ *                         <code>ResendOneTimePasscode</code>, and then try again.</p>
+ *             </li>
+ *             <li>
+ *                <p>ONE_TIME_PASSCODE_EXPIRED: The one-time passcode expired. A passcode is valid
+ *                     for 15 minutes. Request a new passcode with
+ *                         <code>ResendOneTimePasscode</code>, and then try again.</p>
+ *             </li>
+ *             <li>
+ *                <p>ONE_TIME_PASSCODE_INVALID: The one-time passcode doesn't match. Check the
+ *                     passcode in the most recent email, and then try again.</p>
+ *             </li>
+ *             <li>
+ *                <p>ONE_TIME_PASSCODE_NOT_APPLICABLE: One-time passcodes don't apply to this
+ *                     resource.</p>
+ *             </li>
+ *             <li>
+ *                <p>ONE_TIME_PASSCODE_REQUIRED: This operation requires a one-time passcode. In
+ *                     the <code>OneTimePasscode</code> parameter, specify the passcode that we sent
+ *                     to the primary email address of the account.</p>
+ *             </li>
+ *             <li>
+ *                <p>ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED: You requested the maximum number of
+ *                     new one-time passcodes for this resource. For next steps, see the
+ *                         <i>Organizations User Guide</i>.</p>
  *             </li>
  *             <li>
  *                <p>ORGANIZATION_NOT_IN_ALL_FEATURES_MODE: You attempted to perform an operation
@@ -1658,6 +1691,36 @@ export class SourceParentNotFoundException extends __BaseException {
     });
     Object.setPrototypeOf(this, SourceParentNotFoundException.prototype);
     this.Message = opts.Message;
+  }
+}
+
+/**
+ * <p>You just requested a one-time passcode. You can request a new one after the time shown
+ *             in <code>NextPasscodeAvailableAt</code>.</p>
+ * @public
+ */
+export class OneTimePasscodeResendCooldownException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.organizations#OneTimePasscodeResendCooldownException";
+  readonly name = "OneTimePasscodeResendCooldownException" as const;
+  readonly $fault = "client" as const;
+  Message?: string | undefined;
+  /**
+   * <p>The date and time when you can request the next one-time passcode.</p>
+   * @public
+   */
+  NextPasscodeAvailableAt?: Date | undefined;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<OneTimePasscodeResendCooldownException, __BaseException>) {
+    super({
+      name: "OneTimePasscodeResendCooldownException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, OneTimePasscodeResendCooldownException.prototype);
+    this.Message = opts.Message;
+    this.NextPasscodeAvailableAt = opts.NextPasscodeAvailableAt;
   }
 }
 

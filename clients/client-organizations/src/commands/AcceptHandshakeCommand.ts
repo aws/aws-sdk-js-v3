@@ -52,6 +52,12 @@ export interface AcceptHandshakeCommandOutput extends AcceptHandshakeResponse, _
  *             </li>
  *          </ul>
  *          <p>For more information, see <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_accept-decline-invite.html">Responding to invitations</a> and <a href="https://docs.aws.amazon.com/organizations/latest/userguide/manage-begin-all-features-standard-migration.html#manage-approve-all-features-invite">Enabling all features</a> in the <i>Organizations User Guide</i>.</p>
+ *          <p>Some invitation handshakes require a one-time passcode to join an organization. For
+ *             these invitations, the handshake's <code>Resources</code> includes a
+ *                 <code>VERIFICATION_METHOD</code> entry with the value <code>ONE_TIME_PASSCODE</code>,
+ *             and we send a one-time passcode to the primary email address of the invited account.
+ *             To accept the invitation, specify the passcode in the <code>OneTimePasscode</code>
+ *             parameter. A passcode is valid for 15 minutes. To get a new passcode, call <a>ResendOneTimePasscode</a>.</p>
  *          <p>When a handshake is accepted, Organizations logs membership events in CloudTrail, available
  *             only in the management account's event history. If the account was standalone and joined
  *             a new organization, an <code>AccountJoinedOrganization</code> event is logged with
@@ -76,6 +82,7 @@ export interface AcceptHandshakeCommandOutput extends AcceptHandshakeResponse, _
  * const client = new OrganizationsClient(config);
  * const input = { // AcceptHandshakeRequest
  *   HandshakeId: "STRING_VALUE", // required
+ *   OneTimePasscode: "STRING_VALUE",
  * };
  * const command = new AcceptHandshakeCommand(input);
  * const response = await client.send(command);
@@ -96,11 +103,11 @@ export interface AcceptHandshakeCommandOutput extends AcceptHandshakeResponse, _
  * //     Resources: [ // HandshakeResources
  * //       { // HandshakeResource
  * //         Value: "STRING_VALUE",
- * //         Type: "ACCOUNT" || "ORGANIZATION" || "ORGANIZATION_FEATURE_SET" || "EMAIL" || "MASTER_EMAIL" || "MASTER_NAME" || "NOTES" || "PARENT_HANDSHAKE" || "RESPONSIBILITY_TRANSFER" || "TRANSFER_START_TIMESTAMP" || "TRANSFER_TYPE" || "MANAGEMENT_ACCOUNT" || "MANAGEMENT_EMAIL" || "MANAGEMENT_NAME",
+ * //         Type: "ACCOUNT" || "ORGANIZATION" || "ORGANIZATION_FEATURE_SET" || "EMAIL" || "MASTER_EMAIL" || "MASTER_NAME" || "NOTES" || "PARENT_HANDSHAKE" || "RESPONSIBILITY_TRANSFER" || "TRANSFER_START_TIMESTAMP" || "TRANSFER_TYPE" || "MANAGEMENT_ACCOUNT" || "MANAGEMENT_EMAIL" || "MANAGEMENT_NAME" || "VERIFICATION_METHOD",
  * //         Resources: [
  * //           {
  * //             Value: "STRING_VALUE",
- * //             Type: "ACCOUNT" || "ORGANIZATION" || "ORGANIZATION_FEATURE_SET" || "EMAIL" || "MASTER_EMAIL" || "MASTER_NAME" || "NOTES" || "PARENT_HANDSHAKE" || "RESPONSIBILITY_TRANSFER" || "TRANSFER_START_TIMESTAMP" || "TRANSFER_TYPE" || "MANAGEMENT_ACCOUNT" || "MANAGEMENT_EMAIL" || "MANAGEMENT_NAME",
+ * //             Type: "ACCOUNT" || "ORGANIZATION" || "ORGANIZATION_FEATURE_SET" || "EMAIL" || "MASTER_EMAIL" || "MASTER_NAME" || "NOTES" || "PARENT_HANDSHAKE" || "RESPONSIBILITY_TRANSFER" || "TRANSFER_START_TIMESTAMP" || "TRANSFER_TYPE" || "MANAGEMENT_ACCOUNT" || "MANAGEMENT_EMAIL" || "MANAGEMENT_NAME" || "VERIFICATION_METHOD",
  * //             Resources: "<HandshakeResources>",
  * //           },
  * //         ],
@@ -257,6 +264,11 @@ export interface AcceptHandshakeCommandOutput extends AcceptHandshakeResponse, _
  *                         Amazon Web Services payments</a>.</p>
  *             </li>
  *             <li>
+ *                <p>INVALID_RESOURCE_STATE: The resource isn't in a valid state for this request.
+ *                     For example, you can't request a one-time passcode for a handshake that isn't in
+ *                     the OPEN state.</p>
+ *             </li>
+ *             <li>
  *                <p>MASTER_ACCOUNT_ADDRESS_DOES_NOT_MATCH_MARKETPLACE: To create an account in
  *                     this organization, you first must migrate the organization's management account
  *                     to the marketplace that corresponds to the management account's address. All
@@ -309,6 +321,34 @@ export interface AcceptHandshakeCommandOutput extends AcceptHandshakeResponse, _
  *                <p>MIN_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED: You attempted to detach a policy
  *                     from an entity that would cause the entity to have fewer than the minimum number
  *                     of policies of a certain type required.</p>
+ *             </li>
+ *             <li>
+ *                <p>ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED: Too many incorrect one-time passcode
+ *                     attempts. Request a new passcode with
+ *                         <code>ResendOneTimePasscode</code>, and then try again.</p>
+ *             </li>
+ *             <li>
+ *                <p>ONE_TIME_PASSCODE_EXPIRED: The one-time passcode expired. A passcode is valid
+ *                     for 15 minutes. Request a new passcode with
+ *                         <code>ResendOneTimePasscode</code>, and then try again.</p>
+ *             </li>
+ *             <li>
+ *                <p>ONE_TIME_PASSCODE_INVALID: The one-time passcode doesn't match. Check the
+ *                     passcode in the most recent email, and then try again.</p>
+ *             </li>
+ *             <li>
+ *                <p>ONE_TIME_PASSCODE_NOT_APPLICABLE: One-time passcodes don't apply to this
+ *                     resource.</p>
+ *             </li>
+ *             <li>
+ *                <p>ONE_TIME_PASSCODE_REQUIRED: This operation requires a one-time passcode. In
+ *                     the <code>OneTimePasscode</code> parameter, specify the passcode that we sent
+ *                     to the primary email address of the account.</p>
+ *             </li>
+ *             <li>
+ *                <p>ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED: You requested the maximum number of
+ *                     new one-time passcodes for this resource. For next steps, see the
+ *                         <i>Organizations User Guide</i>.</p>
  *             </li>
  *             <li>
  *                <p>ORGANIZATION_NOT_IN_ALL_FEATURES_MODE: You attempted to perform an operation

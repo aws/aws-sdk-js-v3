@@ -56,6 +56,7 @@ export * from "./MoveAccountCommand";
 export * from "./PutResourcePolicyCommand";
 export * from "./RegisterDelegatedAdministratorCommand";
 export * from "./RemoveAccountFromOrganizationCommand";
+export * from "./ResendOneTimePasscodeCommand";
 export * from "./TagResourceCommand";
 export * from "./TerminateResponsibilityTransferCommand";
 export * from "./UntagResourceCommand";

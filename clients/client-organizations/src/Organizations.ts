@@ -289,6 +289,11 @@ import {
   RemoveAccountFromOrganizationCommand,
 } from "./commands/RemoveAccountFromOrganizationCommand";
 import {
+  type ResendOneTimePasscodeCommandInput,
+  type ResendOneTimePasscodeCommandOutput,
+  ResendOneTimePasscodeCommand,
+} from "./commands/ResendOneTimePasscodeCommand";
+import {
   type TagResourceCommandInput,
   type TagResourceCommandOutput,
   TagResourceCommand,
@@ -398,6 +403,7 @@ const commands = {
   PutResourcePolicyCommand,
   RegisterDelegatedAdministratorCommand,
   RemoveAccountFromOrganizationCommand,
+  ResendOneTimePasscodeCommand,
   TagResourceCommand,
   TerminateResponsibilityTransferCommand,
   UntagResourceCommand,
@@ -1415,6 +1421,23 @@ export interface Organizations {
     args: RemoveAccountFromOrganizationCommandInput,
     options: OrganizationsRequestOptions,
     cb: (err: any, data?: RemoveAccountFromOrganizationCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ResendOneTimePasscodeCommand}
+   */
+  resendOneTimePasscode(
+    args: ResendOneTimePasscodeCommandInput,
+    options?: OrganizationsRequestOptions
+  ): Promise<ResendOneTimePasscodeCommandOutput>;
+  resendOneTimePasscode(
+    args: ResendOneTimePasscodeCommandInput,
+    cb: (err: any, data?: ResendOneTimePasscodeCommandOutput) => void
+  ): void;
+  resendOneTimePasscode(
+    args: ResendOneTimePasscodeCommandInput,
+    options: OrganizationsRequestOptions,
+    cb: (err: any, data?: ResendOneTimePasscodeCommandOutput) => void
   ): void;
 
   /**
