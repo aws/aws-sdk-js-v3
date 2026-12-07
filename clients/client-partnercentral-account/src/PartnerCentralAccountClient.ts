@@ -62,6 +62,18 @@ import type {
   AssociateAwsTrainingCertificationEmailDomainCommandInput,
   AssociateAwsTrainingCertificationEmailDomainCommandOutput,
 } from "./commands/AssociateAwsTrainingCertificationEmailDomainCommand";
+import type {
+  AssociateBusinessPlanCommandInput,
+  AssociateBusinessPlanCommandOutput,
+} from "./commands/AssociateBusinessPlanCommand";
+import type {
+  CancelBusinessPlanCommandInput,
+  CancelBusinessPlanCommandOutput,
+} from "./commands/CancelBusinessPlanCommand";
+import type {
+  CancelBusinessPlanSubmissionTaskCommandInput,
+  CancelBusinessPlanSubmissionTaskCommandOutput,
+} from "./commands/CancelBusinessPlanSubmissionTaskCommand";
 import type { CancelConnectionCommandInput, CancelConnectionCommandOutput } from "./commands/CancelConnectionCommand";
 import type {
   CancelConnectionInvitationCommandInput,
@@ -72,18 +84,63 @@ import type {
   CancelProfileUpdateTaskCommandOutput,
 } from "./commands/CancelProfileUpdateTaskCommand";
 import type {
+  CreateBusinessPlanCommandInput,
+  CreateBusinessPlanCommandOutput,
+} from "./commands/CreateBusinessPlanCommand";
+import type {
+  CreateBusinessPlanItemCommandInput,
+  CreateBusinessPlanItemCommandOutput,
+} from "./commands/CreateBusinessPlanItemCommand";
+import type {
   CreateConnectionInvitationCommandInput,
   CreateConnectionInvitationCommandOutput,
 } from "./commands/CreateConnectionInvitationCommand";
 import type { CreatePartnerCommandInput, CreatePartnerCommandOutput } from "./commands/CreatePartnerCommand";
 import type {
+  DeleteBusinessPlanAttachmentCommandInput,
+  DeleteBusinessPlanAttachmentCommandOutput,
+} from "./commands/DeleteBusinessPlanAttachmentCommand";
+import type {
+  DeleteBusinessPlanItemCommandInput,
+  DeleteBusinessPlanItemCommandOutput,
+} from "./commands/DeleteBusinessPlanItemCommand";
+import type {
   DisassociateAwsTrainingCertificationEmailDomainCommandInput,
   DisassociateAwsTrainingCertificationEmailDomainCommandOutput,
 } from "./commands/DisassociateAwsTrainingCertificationEmailDomainCommand";
 import type {
+  DisassociateBusinessPlanCommandInput,
+  DisassociateBusinessPlanCommandOutput,
+} from "./commands/DisassociateBusinessPlanCommand";
+import type {
   GetAllianceLeadContactCommandInput,
   GetAllianceLeadContactCommandOutput,
 } from "./commands/GetAllianceLeadContactCommand";
+import type {
+  GetBusinessPlanAttachmentCommandInput,
+  GetBusinessPlanAttachmentCommandOutput,
+} from "./commands/GetBusinessPlanAttachmentCommand";
+import type {
+  GetBusinessPlanAttachmentImportTaskCommandInput,
+  GetBusinessPlanAttachmentImportTaskCommandOutput,
+} from "./commands/GetBusinessPlanAttachmentImportTaskCommand";
+import type { GetBusinessPlanCommandInput, GetBusinessPlanCommandOutput } from "./commands/GetBusinessPlanCommand";
+import type {
+  GetBusinessPlanItemCommandInput,
+  GetBusinessPlanItemCommandOutput,
+} from "./commands/GetBusinessPlanItemCommand";
+import type {
+  GetBusinessPlanItemSchemaCommandInput,
+  GetBusinessPlanItemSchemaCommandOutput,
+} from "./commands/GetBusinessPlanItemSchemaCommand";
+import type {
+  GetBusinessPlanSettingsCommandInput,
+  GetBusinessPlanSettingsCommandOutput,
+} from "./commands/GetBusinessPlanSettingsCommand";
+import type {
+  GetBusinessPlanSubmissionTaskCommandInput,
+  GetBusinessPlanSubmissionTaskCommandOutput,
+} from "./commands/GetBusinessPlanSubmissionTaskCommand";
 import type { GetConnectionCommandInput, GetConnectionCommandOutput } from "./commands/GetConnectionCommand";
 import type {
   GetConnectionInvitationCommandInput,
@@ -116,6 +173,34 @@ import type {
 } from "./commands/GetQualificationsDisassociationTaskCommand";
 import type { GetVerificationCommandInput, GetVerificationCommandOutput } from "./commands/GetVerificationCommand";
 import type {
+  ListBusinessPlanAssociationsCommandInput,
+  ListBusinessPlanAssociationsCommandOutput,
+} from "./commands/ListBusinessPlanAssociationsCommand";
+import type {
+  ListBusinessPlanAttachmentImportTasksCommandInput,
+  ListBusinessPlanAttachmentImportTasksCommandOutput,
+} from "./commands/ListBusinessPlanAttachmentImportTasksCommand";
+import type {
+  ListBusinessPlanAttachmentsCommandInput,
+  ListBusinessPlanAttachmentsCommandOutput,
+} from "./commands/ListBusinessPlanAttachmentsCommand";
+import type {
+  ListBusinessPlanHistoryCommandInput,
+  ListBusinessPlanHistoryCommandOutput,
+} from "./commands/ListBusinessPlanHistoryCommand";
+import type {
+  ListBusinessPlanItemsCommandInput,
+  ListBusinessPlanItemsCommandOutput,
+} from "./commands/ListBusinessPlanItemsCommand";
+import type {
+  ListBusinessPlansCommandInput,
+  ListBusinessPlansCommandOutput,
+} from "./commands/ListBusinessPlansCommand";
+import type {
+  ListBusinessPlanSubmissionTasksCommandInput,
+  ListBusinessPlanSubmissionTasksCommandOutput,
+} from "./commands/ListBusinessPlanSubmissionTasksCommand";
+import type {
   ListConnectionInvitationsCommandInput,
   ListConnectionInvitationsCommandOutput,
 } from "./commands/ListConnectionInvitationsCommand";
@@ -130,6 +215,10 @@ import type {
   PutAllianceLeadContactCommandOutput,
 } from "./commands/PutAllianceLeadContactCommand";
 import type {
+  PutBusinessPlanSettingsCommandInput,
+  PutBusinessPlanSettingsCommandOutput,
+} from "./commands/PutBusinessPlanSettingsCommand";
+import type {
   PutProfileVisibilityCommandInput,
   PutProfileVisibilityCommandOutput,
 } from "./commands/PutProfileVisibilityCommand";
@@ -141,6 +230,14 @@ import type {
   SendEmailVerificationCodeCommandInput,
   SendEmailVerificationCodeCommandOutput,
 } from "./commands/SendEmailVerificationCodeCommand";
+import type {
+  StartBusinessPlanAttachmentImportTaskCommandInput,
+  StartBusinessPlanAttachmentImportTaskCommandOutput,
+} from "./commands/StartBusinessPlanAttachmentImportTaskCommand";
+import type {
+  StartBusinessPlanSubmissionTaskCommandInput,
+  StartBusinessPlanSubmissionTaskCommandOutput,
+} from "./commands/StartBusinessPlanSubmissionTaskCommand";
 import type {
   StartProfileUpdateTaskCommandInput,
   StartProfileUpdateTaskCommandOutput,
@@ -159,6 +256,14 @@ import type {
 } from "./commands/StartVerificationCommand";
 import type { TagResourceCommandInput, TagResourceCommandOutput } from "./commands/TagResourceCommand";
 import type { UntagResourceCommandInput, UntagResourceCommandOutput } from "./commands/UntagResourceCommand";
+import type {
+  UpdateBusinessPlanCommandInput,
+  UpdateBusinessPlanCommandOutput,
+} from "./commands/UpdateBusinessPlanCommand";
+import type {
+  UpdateBusinessPlanItemCommandInput,
+  UpdateBusinessPlanItemCommandOutput,
+} from "./commands/UpdateBusinessPlanItemCommand";
 import type {
   UpdateConnectionPreferencesCommandInput,
   UpdateConnectionPreferencesCommandOutput,
@@ -180,13 +285,28 @@ export { __Client };
 export type ServiceInputTypes =
   | AcceptConnectionInvitationCommandInput
   | AssociateAwsTrainingCertificationEmailDomainCommandInput
+  | AssociateBusinessPlanCommandInput
+  | CancelBusinessPlanCommandInput
+  | CancelBusinessPlanSubmissionTaskCommandInput
   | CancelConnectionCommandInput
   | CancelConnectionInvitationCommandInput
   | CancelProfileUpdateTaskCommandInput
+  | CreateBusinessPlanCommandInput
+  | CreateBusinessPlanItemCommandInput
   | CreateConnectionInvitationCommandInput
   | CreatePartnerCommandInput
+  | DeleteBusinessPlanAttachmentCommandInput
+  | DeleteBusinessPlanItemCommandInput
   | DisassociateAwsTrainingCertificationEmailDomainCommandInput
+  | DisassociateBusinessPlanCommandInput
   | GetAllianceLeadContactCommandInput
+  | GetBusinessPlanAttachmentCommandInput
+  | GetBusinessPlanAttachmentImportTaskCommandInput
+  | GetBusinessPlanCommandInput
+  | GetBusinessPlanItemCommandInput
+  | GetBusinessPlanItemSchemaCommandInput
+  | GetBusinessPlanSettingsCommandInput
+  | GetBusinessPlanSubmissionTaskCommandInput
   | GetConnectionCommandInput
   | GetConnectionInvitationCommandInput
   | GetConnectionPreferencesCommandInput
@@ -197,20 +317,32 @@ export type ServiceInputTypes =
   | GetQualificationsAssociationTaskCommandInput
   | GetQualificationsDisassociationTaskCommandInput
   | GetVerificationCommandInput
+  | ListBusinessPlanAssociationsCommandInput
+  | ListBusinessPlanAttachmentImportTasksCommandInput
+  | ListBusinessPlanAttachmentsCommandInput
+  | ListBusinessPlanHistoryCommandInput
+  | ListBusinessPlanItemsCommandInput
+  | ListBusinessPlanSubmissionTasksCommandInput
+  | ListBusinessPlansCommandInput
   | ListConnectionInvitationsCommandInput
   | ListConnectionsCommandInput
   | ListPartnersCommandInput
   | ListTagsForResourceCommandInput
   | PutAllianceLeadContactCommandInput
+  | PutBusinessPlanSettingsCommandInput
   | PutProfileVisibilityCommandInput
   | RejectConnectionInvitationCommandInput
   | SendEmailVerificationCodeCommandInput
+  | StartBusinessPlanAttachmentImportTaskCommandInput
+  | StartBusinessPlanSubmissionTaskCommandInput
   | StartProfileUpdateTaskCommandInput
   | StartQualificationsAssociationTaskCommandInput
   | StartQualificationsDisassociationTaskCommandInput
   | StartVerificationCommandInput
   | TagResourceCommandInput
   | UntagResourceCommandInput
+  | UpdateBusinessPlanCommandInput
+  | UpdateBusinessPlanItemCommandInput
   | UpdateConnectionPreferencesCommandInput;
 
 /**
@@ -219,13 +351,28 @@ export type ServiceInputTypes =
 export type ServiceOutputTypes =
   | AcceptConnectionInvitationCommandOutput
   | AssociateAwsTrainingCertificationEmailDomainCommandOutput
+  | AssociateBusinessPlanCommandOutput
+  | CancelBusinessPlanCommandOutput
+  | CancelBusinessPlanSubmissionTaskCommandOutput
   | CancelConnectionCommandOutput
   | CancelConnectionInvitationCommandOutput
   | CancelProfileUpdateTaskCommandOutput
+  | CreateBusinessPlanCommandOutput
+  | CreateBusinessPlanItemCommandOutput
   | CreateConnectionInvitationCommandOutput
   | CreatePartnerCommandOutput
+  | DeleteBusinessPlanAttachmentCommandOutput
+  | DeleteBusinessPlanItemCommandOutput
   | DisassociateAwsTrainingCertificationEmailDomainCommandOutput
+  | DisassociateBusinessPlanCommandOutput
   | GetAllianceLeadContactCommandOutput
+  | GetBusinessPlanAttachmentCommandOutput
+  | GetBusinessPlanAttachmentImportTaskCommandOutput
+  | GetBusinessPlanCommandOutput
+  | GetBusinessPlanItemCommandOutput
+  | GetBusinessPlanItemSchemaCommandOutput
+  | GetBusinessPlanSettingsCommandOutput
+  | GetBusinessPlanSubmissionTaskCommandOutput
   | GetConnectionCommandOutput
   | GetConnectionInvitationCommandOutput
   | GetConnectionPreferencesCommandOutput
@@ -236,20 +383,32 @@ export type ServiceOutputTypes =
   | GetQualificationsAssociationTaskCommandOutput
   | GetQualificationsDisassociationTaskCommandOutput
   | GetVerificationCommandOutput
+  | ListBusinessPlanAssociationsCommandOutput
+  | ListBusinessPlanAttachmentImportTasksCommandOutput
+  | ListBusinessPlanAttachmentsCommandOutput
+  | ListBusinessPlanHistoryCommandOutput
+  | ListBusinessPlanItemsCommandOutput
+  | ListBusinessPlanSubmissionTasksCommandOutput
+  | ListBusinessPlansCommandOutput
   | ListConnectionInvitationsCommandOutput
   | ListConnectionsCommandOutput
   | ListPartnersCommandOutput
   | ListTagsForResourceCommandOutput
   | PutAllianceLeadContactCommandOutput
+  | PutBusinessPlanSettingsCommandOutput
   | PutProfileVisibilityCommandOutput
   | RejectConnectionInvitationCommandOutput
   | SendEmailVerificationCodeCommandOutput
+  | StartBusinessPlanAttachmentImportTaskCommandOutput
+  | StartBusinessPlanSubmissionTaskCommandOutput
   | StartProfileUpdateTaskCommandOutput
   | StartQualificationsAssociationTaskCommandOutput
   | StartQualificationsDisassociationTaskCommandOutput
   | StartVerificationCommandOutput
   | TagResourceCommandOutput
   | UntagResourceCommandOutput
+  | UpdateBusinessPlanCommandOutput
+  | UpdateBusinessPlanItemCommandOutput
   | UpdateConnectionPreferencesCommandOutput;
 
 /**
