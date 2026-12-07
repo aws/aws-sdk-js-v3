@@ -2158,6 +2158,7 @@ const _RA = "ResourceArns";
 const _RAAC = "RuleAttributeAndCondition";
 const _RAF = "RuleAttributeFilter";
 const _RAOCL = "RuleAttributeOrConditionList";
+const _RAU = "RegionalAccessUrl";
 const _RAe = "ResourceArn";
 const _RAep = "ReplicaAlias";
 const _RAu = "RuleArn";
@@ -8185,8 +8186,8 @@ export var ReplicationFinding$: StaticStructureSchema = [3, n0, _RF,
 ];
 export var ReplicationStatusSummary$: StaticStructureSchema = [3, n0, _RSSe,
   0,
-  [_Re, _RS, _RSR],
-  [0, 0, 0]
+  [_Re, _RS, _RSR, _RAU],
+  [0, 0, 0, 0]
 ];
 export var RequiredFieldInfo$: StaticStructureSchema = [3, n0, _RFI,
   0,

@@ -5935,6 +5935,13 @@ export interface ReplicationStatusSummary {
    * @public
    */
   ReplicationStatusReason?: string | undefined;
+
+  /**
+   * <p>The URL that you use to access your Connect Customer instance in this Region. This value is returned only
+   *    when <code>ReplicationStatus</code> is <code>INSTANCE_REPLICATION_COMPLETE</code>.</p>
+   * @public
+   */
+  RegionalAccessUrl?: string | undefined;
 }
 
 /**
