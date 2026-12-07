@@ -404,6 +404,7 @@ export type {
   AgenticConnectorTargetActivationStatus,
   AgenticContextErrorCode,
   AgenticContextType,
+  AgenticManagementMode,
   AgenticPersonaConfigurationErrorCode,
   AgenticRuntimeErrorCode,
   AgenticRuntimeStatus,

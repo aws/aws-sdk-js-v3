@@ -61,6 +61,7 @@ export interface BatchGetAgenticPersonaConfigurationCommandOutput extends BatchG
  * //       CreatedAt: new Date("TIMESTAMP"), // required
  * //       WorkspaceEnforcedPolicyId: "STRING_VALUE",
  * //       AgentEnforcedPolicyId: "STRING_VALUE",
+ * //       AgenticManagementMode: "SELF_MANAGED" || "AMAZON_MANAGED",
  * //     },
  * //   ],
  * //   Errors: [ // AgenticPersonaConfigurationErrorList // required

@@ -51,6 +51,7 @@ export interface CreateAgenticPersonaConfigurationCommandOutput extends CreateAg
  *   ],
  *   WorkspaceEnforcedPolicyId: "STRING_VALUE",
  *   AgentEnforcedPolicyId: "STRING_VALUE",
+ *   AgenticManagementMode: "SELF_MANAGED" || "AMAZON_MANAGED",
  *   Tags: [ // TagList
  *     { // Tag
  *       Key: "STRING_VALUE", // required

@@ -43,6 +43,7 @@ import {
   AgenticContextMetadata$,
   AgenticContextSummary$,
   AgenticContextType,
+  AgenticManagementMode,
   AgenticPersonaConfiguration$,
   AgenticPersonaConfigurationError$,
   AgenticPersonaConfigurationErrorCode,
@@ -1442,6 +1443,7 @@ assert(typeof AgenticConnectorServerType === "object");
 assert(typeof AgenticConnectorTargetActivationStatus === "object");
 assert(typeof AgenticContextErrorCode === "object");
 assert(typeof AgenticContextType === "object");
+assert(typeof AgenticManagementMode === "object");
 assert(typeof AgenticPersonaConfigurationErrorCode === "object");
 assert(typeof AgenticRuntimeErrorCode === "object");
 assert(typeof AgenticRuntimeStatus === "object");

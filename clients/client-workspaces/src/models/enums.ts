@@ -338,6 +338,19 @@ export type AgenticContextErrorCode = (typeof AgenticContextErrorCode)[keyof typ
  * @public
  * @enum
  */
+export const AgenticManagementMode = {
+  AMAZON_MANAGED: "AMAZON_MANAGED",
+  SELF_MANAGED: "SELF_MANAGED",
+} as const;
+/**
+ * @public
+ */
+export type AgenticManagementMode = (typeof AgenticManagementMode)[keyof typeof AgenticManagementMode];
+
+/**
+ * @public
+ * @enum
+ */
 export const AgenticPersonaConfigurationErrorCode = {
   NOT_FOUND: "NOT_FOUND",
 } as const;

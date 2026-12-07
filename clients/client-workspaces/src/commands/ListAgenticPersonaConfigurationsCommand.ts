@@ -47,6 +47,7 @@ export interface ListAgenticPersonaConfigurationsCommandOutput extends ListAgent
  * //       Id: "STRING_VALUE", // required
  * //       Name: "STRING_VALUE", // required
  * //       Description: "STRING_VALUE",
+ * //       AgenticManagementMode: "SELF_MANAGED" || "AMAZON_MANAGED",
  * //     },
  * //   ],
  * //   NextToken: "STRING_VALUE",

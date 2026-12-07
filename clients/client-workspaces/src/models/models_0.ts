@@ -17,6 +17,7 @@ import type {
   AgenticConnectorServerType,
   AgenticContextErrorCode,
   AgenticContextType,
+  AgenticManagementMode,
   AgenticPersonaConfigurationErrorCode,
   AgenticRuntimeErrorCode,
   AgenticRuntimeStatus,
@@ -1060,6 +1061,12 @@ export interface AgenticPersonaConfiguration {
    * @public
    */
   AgentEnforcedPolicyId?: string | undefined;
+
+  /**
+   * <p>The management mode of the persona configuration: <code>AMAZON_MANAGED</code> or <code>SELF_MANAGED</code>. For what each value means, see <code>CreateAgenticPersonaConfiguration</code>.</p>
+   * @public
+   */
+  AgenticManagementMode?: AgenticManagementMode | undefined;
 }
 
 /**
@@ -1108,6 +1115,12 @@ export interface AgenticPersonaConfigurationSummary {
    * @public
    */
   Description?: string | undefined;
+
+  /**
+   * <p>The management mode of the persona configuration.</p>
+   * @public
+   */
+  AgenticManagementMode?: AgenticManagementMode | undefined;
 }
 
 /**
@@ -1323,6 +1336,12 @@ export interface AgenticWorkspaceConfiguration {
    * @public
    */
   AgenticRuntimeState?: AgenticRuntimeState | undefined;
+
+  /**
+   * <p>The management mode of the persona configuration that the WorkSpace was created from.</p>
+   * @public
+   */
+  AgenticManagementMode?: AgenticManagementMode | undefined;
 }
 
 /**
@@ -2744,6 +2763,24 @@ export interface CreateAgenticPersonaConfigurationRequest {
    * @public
    */
   AgentEnforcedPolicyId?: string | undefined;
+
+  /**
+   * <p>The management mode of WorkSpaces that you create with this persona configuration. The management mode specifies who manages the agent. Valid values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>AMAZON_MANAGED</code> – WorkSpaces applies the configuration's models, connectors, contexts, and policies to the WorkSpace, and routes the agent's model requests through the WorkSpaces gateway.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SELF_MANAGED</code> – You manage how the agent is configured and used, and users sign in with the methods that you allow. WorkSpaces stores the configuration but doesn't apply any of it or use the WorkSpaces gateway. WorkSpaces that you create with this configuration don't enforce its WorkSpace-enforced or agent-enforced policies.</p>
+   *             </li>
+   *          </ul>
+   *          <p>If you don't specify a management mode, the persona configuration is <code>AMAZON_MANAGED</code>.</p>
+   *          <p>You can't change the management mode after you create the configuration.</p>
+   * @public
+   */
+  AgenticManagementMode?: AgenticManagementMode | undefined;
 
   /**
    * <p>The tags to add to the persona configuration.</p>

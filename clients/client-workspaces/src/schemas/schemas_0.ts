@@ -75,6 +75,7 @@ const _ALc = "AccountLinks";
 const _AM = "AccountModel";
 const _AML = "AccountModelList";
 const _AMLc = "AccountModificationList";
+const _AMM = "AgenticManagementMode";
 const _AMc = "AccountModification";
 const _AMcc = "AccountModifications";
 const _ANSE = "ApplicationNotSupportedException";
@@ -1247,8 +1248,8 @@ export var AgenticContextSummary$: StaticStructureSchema = [3, n0, _ACSg,
 ];
 export var AgenticPersonaConfiguration$: StaticStructureSchema = [3, n0, _APC,
   0,
-  [_I, _N, _ARI, _MIo, _CA, _D, _ACIge, _ACIgen, _WEPI, _AEPI],
-  [0, 0, 0, 64 | 0, 4, 0, 64 | 0, 64 | 0, 0, 0], 5
+  [_I, _N, _ARI, _MIo, _CA, _D, _ACIge, _ACIgen, _WEPI, _AEPI, _AMM],
+  [0, 0, 0, 64 | 0, 4, 0, 64 | 0, 64 | 0, 0, 0, 0], 5
 ];
 export var AgenticPersonaConfigurationError$: StaticStructureSchema = [3, n0, _APCE,
   0,
@@ -1257,8 +1258,8 @@ export var AgenticPersonaConfigurationError$: StaticStructureSchema = [3, n0, _A
 ];
 export var AgenticPersonaConfigurationSummary$: StaticStructureSchema = [3, n0, _APCS,
   0,
-  [_I, _N, _D],
-  [0, 0, 0], 2
+  [_I, _N, _D, _AMM],
+  [0, 0, 0, 0], 2
 ];
 export var AgenticRuntimeState$: StaticStructureSchema = [3, n0, _ARS,
   0,
@@ -1267,8 +1268,8 @@ export var AgenticRuntimeState$: StaticStructureSchema = [3, n0, _ARS,
 ];
 export var AgenticWorkspaceConfiguration$: StaticStructureSchema = [3, n0, _AWC,
   0,
-  [_Mo, _AR, _Co, _Con, _WEP, _AEP, _ARS],
-  [() => WorkspaceModelList, () => WorkspaceAgentRuntime$, () => WorkspaceAgenticConnectorList, () => WorkspaceAgenticContextList, () => WorkspaceEnforcedPolicyAssociation$, () => AgentEnforcedPolicyAssociation$, () => AgenticRuntimeState$], 2
+  [_Mo, _AR, _Co, _Con, _WEP, _AEP, _ARS, _AMM],
+  [() => WorkspaceModelList, () => WorkspaceAgentRuntime$, () => WorkspaceAgenticConnectorList, () => WorkspaceAgenticContextList, () => WorkspaceEnforcedPolicyAssociation$, () => AgentEnforcedPolicyAssociation$, () => AgenticRuntimeState$, 0], 2
 ];
 export var AgentRuntime$: StaticStructureSchema = [3, n0, _AR,
   0,
@@ -1567,8 +1568,8 @@ export var CreateAgenticContextResult$: StaticStructureSchema = [3, n0, _CACRr,
 ];
 export var CreateAgenticPersonaConfigurationRequest$: StaticStructureSchema = [3, n0, _CAPCR,
   0,
-  [_N, _MIo, _CT, _D, _ACIge, _ACIgen, _WEPI, _AEPI, _T],
-  [0, 64 | 0, [0, 4], 0, 64 | 0, 64 | 0, 0, 0, () => TagList], 2
+  [_N, _MIo, _CT, _D, _ACIge, _ACIgen, _WEPI, _AEPI, _AMM, _T],
+  [0, 64 | 0, [0, 4], 0, 64 | 0, 64 | 0, 0, 0, 0, () => TagList], 2
 ];
 export var CreateAgenticPersonaConfigurationResult$: StaticStructureSchema = [3, n0, _CAPCRr,
   0,
