@@ -61,7 +61,7 @@ for (const packageRoot of packageDirs) {
         if (fs.existsSync(subCjsPath) && fs.existsSync(subDtsPath)) {
           const subName = `${name}/${exportPath.replace("./", "")}`;
           // Mirrors the client package, which is snapshotted on its own.
-          if (subName === "@aws-sdk/lib-dynamodb/client-dynamodb") {
+          if (/^@aws-sdk\/lib-[a-z-]+\/client-[a-z0-9-]+$/.test(subName)) {
             continue;
           }
           dtsEntries.push({ dtsPath: subDtsPath, name: subName, version, cjsPath: subCjsPath });
