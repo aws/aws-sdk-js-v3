@@ -1104,7 +1104,7 @@ export interface JobSubmitScriptSource {
  */
 export interface JobSubmitPlugin {
   /**
-   * <p>A unique name for the plugin. The name can be up to 64 characters long. Valid characters are letters, numbers, spaces, underscores (<code>_</code>), and hyphens (<code>-</code>). The first character must be a letter or a number.</p>
+   * <p>A unique name for the plugin. The name can be up to 64 characters long. Valid characters are letters, numbers, underscores (<code>_</code>), and hyphens (<code>-</code>). The first character must be a letter or a number.</p>
    * @public
    */
   name: string | undefined;
