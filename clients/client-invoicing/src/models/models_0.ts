@@ -4,6 +4,7 @@ import type {
   BillType,
   BuyerDomain,
   ConnectionTestingMethod,
+  DocumentFormat,
   EinvoiceDeliveryAttachmentType,
   EinvoiceDeliveryDocumentType,
   EinvoiceDeliveryStatus,
@@ -473,31 +474,31 @@ export interface PurchaseOrderDataSource {
  */
 export interface EinvoiceDeliveryPreference {
   /**
-   * <p>The types of e-invoice documents to be delivered.</p>
+   * <p>The types of e-invoice documents to be delivered. A <code>CUSTOM</code> preference doesn't support <code>AWS_REQUEST_FOR_PAYMENT</code>.</p>
    * @public
    */
   EinvoiceDeliveryDocumentTypes: EinvoiceDeliveryDocumentType[] | undefined;
 
   /**
-   * <p>The types of attachments to include with the e-invoice delivery.</p>
+   * <p>The types of attachments to include with the e-invoice delivery. Not supported for a <code>CUSTOM</code> preference.</p>
    * @public
    */
   EinvoiceDeliveryAttachmentTypes?: EinvoiceDeliveryAttachmentType[] | undefined;
 
   /**
-   * <p>The communication protocol to use for e-invoice delivery. The value depends on the portal:</p> <ul> <li> <p>For Zip, use Universal Business Language (<code>UBL</code>).</p> </li> <li> <p>For all other procurement portals, use commerce eXtensible Markup Language (cXML).</p> </li> </ul>
+   * <p>The communication protocol to use for e-invoice delivery. The value depends on the portal:</p> <ul> <li> <p>For Zip, use Universal Business Language (<code>UBL</code>).</p> </li> <li> <p>For <code>CUSTOM</code>, this is a placeholder. Set it to <code>CXML</code>.</p> </li> <li> <p>For all other procurement portals, use commerce eXtensible Markup Language (cXML).</p> </li> </ul>
    * @public
    */
   Protocol: Protocol | undefined;
 
   /**
-   * <p>The sources of purchase order data to use for e-invoice generation and delivery.</p>
+   * <p>The sources of purchase order data to use for e-invoice generation and delivery. A <code>CUSTOM</code> preference doesn't support an entry for <code>AWS_REQUEST_FOR_PAYMENT</code>.</p>
    * @public
    */
   PurchaseOrderDataSources: PurchaseOrderDataSource[] | undefined;
 
   /**
-   * <p>The method to use for testing the connection to the procurement portal.</p>
+   * <p>The method to use for testing the connection to the procurement portal. For a <code>CUSTOM</code> preference, this is a placeholder. Set it to <code>PROD_ENV_DOLLAR_TEST</code>; <code>TEST_ENV_REPLAY_TEST</code> isn't supported. Amazon Web Services sends one test event with the e-invoice ID <code>TEST-EINVOICE</code> instead.</p>
    * @public
    */
   ConnectionTestingMethod: ConnectionTestingMethod | undefined;
@@ -592,19 +593,19 @@ export interface TestEnvPreferenceInput {
  */
 export interface CreateProcurementPortalPreferenceRequest {
   /**
-   * <p>The name of the procurement portal.</p>
+   * <p>The name of the procurement portal. Valid values:</p> <ul> <li> <p> <code>SAP_BUSINESS_NETWORK</code>: Deliver e-invoices to SAP Business Network.</p> </li> <li> <p> <code>COUPA</code>: Deliver e-invoices to Coupa.</p> </li> <li> <p> <code>CUSTOM</code>: Receive an Amazon EventBridge event for each matching e-invoice instead of delivering e-invoices to a procurement portal. After you create the preference, Amazon Web Services sends one test event with the e-invoice ID <code>TEST-EINVOICE</code>.</p> </li> </ul>
    * @public
    */
   ProcurementPortalName: ProcurementPortalName | undefined;
 
   /**
-   * <p>The domain identifier for the buyer in the procurement portal.</p>
+   * <p>The domain identifier for the buyer in the procurement portal. For a <code>CUSTOM</code> preference, this is a placeholder. Set it to <code>NetworkID</code>.</p>
    * @public
    */
   BuyerDomain: BuyerDomain | undefined;
 
   /**
-   * <p>The unique identifier for the buyer in the procurement portal. </p>
+   * <p>The unique identifier for the buyer in the procurement portal. For a <code>CUSTOM</code> preference, specify a label of your choice, without spaces.</p>
    * @public
    */
   BuyerIdentifier: string | undefined;
@@ -616,13 +617,13 @@ export interface CreateProcurementPortalPreferenceRequest {
   EinvoiceDeliveryEmail?: string | undefined;
 
   /**
-   * <p>The domain identifier for the supplier in the procurement portal.</p>
+   * <p>The domain identifier for the supplier in the procurement portal. For a <code>CUSTOM</code> preference, this is a placeholder. Set it to <code>NetworkID</code>.</p>
    * @public
    */
   SupplierDomain: SupplierDomain | undefined;
 
   /**
-   * <p>Specifies the supplier identifier in the procurement portal. The value depends on the portal:</p> <ul> <li> <p>For Coupa, specify a free-form value.</p> </li> <li> <p>For all other portals, call <code>ListProcurementPortals</code> to get the portal identifier, and then call <code>ListProcurementPortalSuppliers</code>. Use the exact <code>SupplierIdentifier</code> that the operation returns for the appropriate environment.</p> </li> </ul>
+   * <p>Specifies the supplier identifier in the procurement portal. The value depends on the portal:</p> <ul> <li> <p>For Coupa, specify a free-form value.</p> </li> <li> <p>For <code>CUSTOM</code>, this is a placeholder. Set it to <code>AWS</code>.</p> </li> <li> <p>For all other portals, call <code>ListProcurementPortals</code> to get the portal identifier, and then call <code>ListProcurementPortalSuppliers</code>. Use the exact <code>SupplierIdentifier</code> that the operation returns for the appropriate environment.</p> </li> </ul>
    * @public
    */
   SupplierIdentifier: string | undefined;
@@ -634,25 +635,25 @@ export interface CreateProcurementPortalPreferenceRequest {
   Selector?: ProcurementPortalPreferenceSelector | undefined;
 
   /**
-   * <p>The shared secret or authentication credential used to establish secure communication with the procurement portal. This value must be encrypted at rest.</p>
+   * <p>The shared secret or authentication credential used to establish secure communication with the procurement portal. This value must be encrypted at rest. Not supported for a <code>CUSTOM</code> preference.</p>
    * @public
    */
   ProcurementPortalSharedSecret?: string | undefined;
 
   /**
-   * <p>The endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL.</p>
+   * <p>The endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL. Not supported for a <code>CUSTOM</code> preference.</p>
    * @public
    */
   ProcurementPortalInstanceEndpoint?: string | undefined;
 
   /**
-   * <p>Configuration settings for the test environment of the procurement portal. Includes test credentials and endpoints that are used for validation before production deployment.</p>
+   * <p>Configuration settings for the test environment of the procurement portal. Includes test credentials and endpoints that are used for validation before production deployment. Not supported for a <code>CUSTOM</code> preference.</p>
    * @public
    */
   TestEnvPreference?: TestEnvPreferenceInput | undefined;
 
   /**
-   * <p>Indicates whether e-invoice delivery is enabled for this procurement portal preference. Set to true to enable e-invoice delivery, false to disable.</p>
+   * <p>Indicates whether e-invoice delivery is enabled for this procurement portal preference. Set to true to enable e-invoice delivery, false to disable. A <code>CUSTOM</code> preference sends events only when this is <code>true</code>.</p>
    * @public
    */
   EinvoiceDeliveryEnabled: boolean | undefined;
@@ -664,7 +665,7 @@ export interface CreateProcurementPortalPreferenceRequest {
   EinvoiceDeliveryPreference?: EinvoiceDeliveryPreference | undefined;
 
   /**
-   * <p>Indicates whether purchase order retrieval is enabled for this procurement portal preference. Set to true to enable PO retrieval, false to disable.</p>
+   * <p>Indicates whether purchase order retrieval is enabled for this procurement portal preference. Set to true to enable PO retrieval, false to disable. Must be <code>false</code> for a <code>CUSTOM</code> preference.</p>
    * @public
    */
   PurchaseOrderRetrievalEnabled: boolean | undefined;
@@ -682,10 +683,10 @@ export interface CreateProcurementPortalPreferenceRequest {
   MarketplacePunchOutPreference?: MarketplacePunchOutPreference | undefined;
 
   /**
-   * <p>List of contact information for portal administrators and technical contacts responsible for the e-invoice integration.</p>
+   * <p>List of contact information for portal administrators and technical contacts responsible for the e-invoice integration. Specify exactly one contact when <code>EinvoiceDeliveryEnabled</code> or <code>PurchaseOrderRetrievalEnabled</code> is <code>true</code>, for every procurement portal except <code>CUSTOM</code>. For a <code>CUSTOM</code> preference, omit this member.</p>
    * @public
    */
-  Contacts: Contact[] | undefined;
+  Contacts?: Contact[] | undefined;
 
   /**
    * <p>The tags to apply to this procurement portal preference resource. Each tag consists of a key and an optional value.</p>
@@ -885,6 +886,46 @@ export interface Filters {
    * @public
    */
   BillSourceAccounts?: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetEinvoiceDocumentRequest {
+  /**
+   * <p>The ID of the e-invoice to get the document for.</p>
+   * @public
+   */
+  EinvoiceId: string | undefined;
+
+  /**
+   * <p>The standard format to return the e-invoice document in.</p>
+   * @public
+   */
+  DocumentFormat: DocumentFormat | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetEinvoiceDocumentResponse {
+  /**
+   * <p>The ID of the e-invoice that the document was generated for.</p>
+   * @public
+   */
+  EinvoiceId: string | undefined;
+
+  /**
+   * <p>The standard format that the document was generated in.</p>
+   * @public
+   */
+  DocumentFormat: DocumentFormat | undefined;
+
+  /**
+   * <p>The e-invoice document, as an XML string in the requested format.</p>
+   * @public
+   */
+  Document: string | undefined;
 }
 
 /**
@@ -1212,7 +1253,7 @@ export interface ProcurementPortalPreference {
   MarketplacePunchOutPreference?: MarketplacePunchOutPreference | undefined;
 
   /**
-   * <p>List of contact information for portal administrators and technical contacts.</p>
+   * <p>List of contact information for portal administrators and technical contacts. This list is empty for a <code>CUSTOM</code> preference.</p>
    * @public
    */
   Contacts?: Contact[] | undefined;
@@ -1942,19 +1983,19 @@ export interface PutProcurementPortalPreferenceRequest {
   Selector?: ProcurementPortalPreferenceSelector | undefined;
 
   /**
-   * <p>The updated shared secret or authentication credential for the procurement portal. This value must be encrypted at rest.</p>
+   * <p>The updated shared secret or authentication credential for the procurement portal. This value must be encrypted at rest. Not supported for a <code>CUSTOM</code> preference.</p>
    * @public
    */
   ProcurementPortalSharedSecret?: string | undefined;
 
   /**
-   * <p>The updated endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL.</p>
+   * <p>The updated endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL. Not supported for a <code>CUSTOM</code> preference.</p>
    * @public
    */
   ProcurementPortalInstanceEndpoint?: string | undefined;
 
   /**
-   * <p>Updated configuration settings for the test environment of the procurement portal.</p>
+   * <p>Updated configuration settings for the test environment of the procurement portal. Not supported for a <code>CUSTOM</code> preference.</p>
    * @public
    */
   TestEnvPreference?: TestEnvPreferenceInput | undefined;
@@ -1972,7 +2013,7 @@ export interface PutProcurementPortalPreferenceRequest {
   EinvoiceDeliveryPreference?: EinvoiceDeliveryPreference | undefined;
 
   /**
-   * <p>Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference.</p>
+   * <p>Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference. Must be <code>false</code> for a <code>CUSTOM</code> preference.</p>
    * @public
    */
   PurchaseOrderRetrievalEnabled: boolean | undefined;
@@ -1990,10 +2031,10 @@ export interface PutProcurementPortalPreferenceRequest {
   MarketplacePunchOutPreference?: MarketplacePunchOutPreference | undefined;
 
   /**
-   * <p>Updated list of contact information for portal administrators and technical contacts.</p>
+   * <p>Updated list of contact information for portal administrators and technical contacts. Specify exactly one contact when <code>EinvoiceDeliveryEnabled</code> or <code>PurchaseOrderRetrievalEnabled</code> is <code>true</code>, for every procurement portal except <code>CUSTOM</code>. For a <code>CUSTOM</code> preference, omit this member.</p>
    * @public
    */
-  Contacts: Contact[] | undefined;
+  Contacts?: Contact[] | undefined;
 
   /**
    * <p>A unique, case-sensitive identifier that you provide to ensure idempotency of the request.</p>

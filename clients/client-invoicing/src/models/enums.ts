@@ -146,6 +146,7 @@ export type PurchaseOrderDataSourceType =
  */
 export const ProcurementPortalName = {
   COUPA: "COUPA",
+  CUSTOM: "CUSTOM",
   SAP_BUSINESS_NETWORK: "SAP_BUSINESS_NETWORK",
   ZIP: "ZIP",
 } as const;
@@ -165,6 +166,25 @@ export const SupplierDomain = {
  * @public
  */
 export type SupplierDomain = (typeof SupplierDomain)[keyof typeof SupplierDomain];
+
+/**
+ * @public
+ * @enum
+ */
+export const DocumentFormat = {
+  /**
+   * <p>Commerce eXtensible Markup Language (cXML) 1.2.</p>
+   */
+  CXML_1_2: "CXML_1_2",
+  /**
+   * <p>OASIS Universal Business Language (UBL) 2.1.</p>
+   */
+  UBL_2_1: "UBL_2_1",
+} as const;
+/**
+ * @public
+ */
+export type DocumentFormat = (typeof DocumentFormat)[keyof typeof DocumentFormat];
 
 /**
  * @public

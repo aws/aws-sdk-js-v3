@@ -4,6 +4,7 @@ export * from "./CreateInvoiceUnitCommand";
 export * from "./CreateProcurementPortalPreferenceCommand";
 export * from "./DeleteInvoiceUnitCommand";
 export * from "./DeleteProcurementPortalPreferenceCommand";
+export * from "./GetEinvoiceDocumentCommand";
 export * from "./GetInvoicePDFCommand";
 export * from "./GetInvoiceUnitCommand";
 export * from "./GetProcurementPortalPreferenceCommand";

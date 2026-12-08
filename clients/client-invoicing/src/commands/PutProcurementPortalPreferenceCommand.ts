@@ -76,7 +76,7 @@ export interface PutProcurementPortalPreferenceCommandOutput extends PutProcurem
  *   MarketplacePunchOutPreference: { // MarketplacePunchOutPreference
  *     ApprovalRequestRedirectUrl: "STRING_VALUE",
  *   },
- *   Contacts: [ // Contacts // required
+ *   Contacts: [ // Contacts
  *     { // Contact
  *       Name: "STRING_VALUE",
  *       Email: "STRING_VALUE",

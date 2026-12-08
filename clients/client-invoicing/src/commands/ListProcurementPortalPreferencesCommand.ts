@@ -46,7 +46,7 @@ export interface ListProcurementPortalPreferencesCommandOutput extends ListProcu
  * //     { // ProcurementPortalPreferenceSummary
  * //       AwsAccountId: "STRING_VALUE", // required
  * //       ProcurementPortalPreferenceArn: "STRING_VALUE", // required
- * //       ProcurementPortalName: "SAP_BUSINESS_NETWORK" || "COUPA" || "ZIP", // required
+ * //       ProcurementPortalName: "SAP_BUSINESS_NETWORK" || "COUPA" || "ZIP" || "CUSTOM", // required
  * //       BuyerDomain: "NetworkID", // required
  * //       BuyerIdentifier: "STRING_VALUE", // required
  * //       SupplierDomain: "NetworkID", // required

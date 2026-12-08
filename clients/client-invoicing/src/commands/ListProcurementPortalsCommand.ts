@@ -42,7 +42,7 @@ export interface ListProcurementPortalsCommandOutput extends ListProcurementPort
  * //   ProcurementPortals: [ // ProcurementPortals // required
  * //     { // ProcurementPortal
  * //       PortalIdentifier: "STRING_VALUE", // required
- * //       PortalName: "SAP_BUSINESS_NETWORK" || "COUPA" || "ZIP", // required
+ * //       PortalName: "SAP_BUSINESS_NETWORK" || "COUPA" || "ZIP" || "CUSTOM", // required
  * //       PortalDisplayName: "STRING_VALUE",
  * //       DefaultFeatureConfigurations: { // FeatureConfigurations
  * //         InvoiceConfiguration: { // InvoiceConfiguration
