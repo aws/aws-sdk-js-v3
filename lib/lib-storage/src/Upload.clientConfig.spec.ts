@@ -66,4 +66,49 @@ describe("Upload clientConfig", () => {
         })
     ).toThrow(/EntityTooSmall/);
   });
+
+  it("destroys its client only after abort cleanup has finished", async () => {
+    const events: string[] = [];
+    let upload: Upload;
+    const handler = {
+      handle: vi.fn(async (request: any) => {
+        const query = request.query ?? {};
+        if (request.method === "POST" && "uploads" in query) {
+          return {
+            response: {
+              statusCode: 200,
+              headers: {},
+              body: Buffer.from(
+                "<InitiateMultipartUploadResult><Bucket>b</Bucket><Key>k</Key><UploadId>u</UploadId></InitiateMultipartUploadResult>"
+              ),
+            },
+          };
+        }
+        if (request.method === "PUT") {
+          await upload.abort();
+          return { response: { statusCode: 200, headers: { etag: '"p"' }, body: Buffer.from("") } };
+        }
+        if (request.method === "DELETE") {
+          await new Promise((resolve) => setTimeout(resolve, 20));
+          events.push("abort-request");
+          return { response: { statusCode: 204, headers: {}, body: Buffer.from("") } };
+        }
+        throw new Error(`unexpected ${request.method}`);
+      }),
+    } as any;
+
+    const destroy = vi.spyOn(S3Client.prototype, "destroy").mockImplementation(() => {
+      events.push("destroy");
+    });
+    upload = new Upload({
+      clientConfig: { region: "us-west-2", credentials, requestHandler: handler },
+      partSize: 5 * 1024 * 1024,
+      params: { Bucket: "b", Key: "k", Body: Buffer.alloc(6 * 1024 * 1024) },
+    });
+
+    await expect(upload.done()).rejects.toMatchObject({ name: "AbortError" });
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(events).toEqual(["abort-request", "destroy"]);
+    destroy.mockRestore();
+  });
 });

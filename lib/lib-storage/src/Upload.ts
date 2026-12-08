@@ -140,11 +140,14 @@ export class Upload extends EventEmitter {
       );
     }
     this.sent = true;
+    const upload = this.__doMultipartUpload();
     try {
-      return await Promise.race([this.__doMultipartUpload(), this.__abortTimeout(this.abortController.signal)]);
+      return await Promise.race([upload, this.__abortTimeout(this.abortController.signal)]);
     } finally {
       if (this.ownsClient) {
-        this.client.destroy();
+        // After an abort, cleanup requests can still be in flight.
+        const destroy = () => this.client.destroy();
+        upload.then(destroy, destroy);
       }
     }
   }
