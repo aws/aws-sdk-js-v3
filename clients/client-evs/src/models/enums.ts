@@ -65,6 +65,7 @@ export type EntitlementStatus = (typeof EntitlementStatus)[keyof typeof Entitlem
  */
 export const _InstanceType = {
   I4I_METAL: "i4i.metal",
+  I7IE_METAL_24XL: "i7ie.metal-24xl",
   I7I_METAL_24XL: "i7i.metal-24xl",
   I7I_METAL_48XL: "i7i.metal-48xl",
   R7I_METAL_24XL: "r7i.metal-24xl",
