@@ -42,6 +42,9 @@ export interface PutTableReplicationCommandOutput extends PutTableReplicationRes
  *         destinations: [ // ReplicationDestinations // required
  *           { // ReplicationDestination
  *             destinationTableBucketARN: "STRING_VALUE", // required
+ *             metrics: { // ReplicationMetrics
+ *               status: "enabled" || "disabled", // required
+ *             },
  *           },
  *         ],
  *       },

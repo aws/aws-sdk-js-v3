@@ -22,6 +22,7 @@ import type {
   OpenTableFormat,
   PartitionDateSource,
   PayloadFormat,
+  ReplicationMetricsStatus,
   ReplicationStatus,
   SchemaV2FieldType,
   SSEAlgorithm,
@@ -1662,6 +1663,18 @@ export interface GetTableBucketReplicationRequest {
 }
 
 /**
+ * <p>Specifies the replication metrics configuration for a destination. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-metrics.html">Using S3 Tables replication metrics</a> in the <i>Amazon Simple Storage Service User Guide</i>.</p>
+ * @public
+ */
+export interface ReplicationMetrics {
+  /**
+   * <p>The status of the replication metrics configuration. Valid values:</p> <ul> <li> <p> <code>enabled</code> – S3 Tables publishes replication metrics for the destination.</p> </li> <li> <p> <code>disabled</code> – S3 Tables doesn't publish replication metrics for the destination.</p> </li> </ul>
+   * @public
+   */
+  status: ReplicationMetricsStatus | undefined;
+}
+
+/**
  * <p>Specifies a destination table bucket for replication.</p>
  * @public
  */
@@ -1671,6 +1684,12 @@ export interface ReplicationDestination {
    * @public
    */
   destinationTableBucketARN: string | undefined;
+
+  /**
+   * <p>The replication metrics configuration for a destination. If you don't specify <code>metrics</code>, Amazon S3 Tables doesn't publish replication metrics for the destination.</p>
+   * @public
+   */
+  metrics?: ReplicationMetrics | undefined;
 }
 
 /**
@@ -3245,7 +3264,7 @@ export interface PutRowsRequest {
   channelId?: string | undefined;
 
   /**
-   * <p>The rows to write, encoded in the format that you specify in <code>payloadFormat</code>. The maximum payload size is 50 MiB (52,428,800 bytes), and the maximum number of rows is 500,000.</p>
+   * <p>The rows to write, encoded in the format that you specify in <code>payloadFormat</code>. The maximum payload size is 50 MiB (52,428,800 bytes), and the maximum number of rows is 100,000.</p>
    * @public
    */
   payload: Uint8Array | undefined;

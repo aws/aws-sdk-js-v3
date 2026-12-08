@@ -311,6 +311,19 @@ export type MaintenanceStatus = (typeof MaintenanceStatus)[keyof typeof Maintena
  * @public
  * @enum
  */
+export const ReplicationMetricsStatus = {
+  DISABLED: "disabled",
+  ENABLED: "enabled",
+} as const;
+/**
+ * @public
+ */
+export type ReplicationMetricsStatus = (typeof ReplicationMetricsStatus)[keyof typeof ReplicationMetricsStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const TableMaintenanceType = {
   ICEBERG_COMPACTION: "icebergCompaction",
   ICEBERG_SNAPSHOT_MANAGEMENT: "icebergSnapshotManagement",

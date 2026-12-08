@@ -284,6 +284,8 @@ import {
   ReplicationDestination$,
   ReplicationDestinationStatusModel$,
   ReplicationInformation$,
+  ReplicationMetrics$,
+  ReplicationMetricsStatus,
   ReplicationStatus,
   ReportOverview$,
   S3BucketDestination$,
@@ -625,6 +627,7 @@ assert(typeof RenameTableRequest$ === "object");
 assert(typeof ReplicationDestination$ === "object");
 assert(typeof ReplicationDestinationStatusModel$ === "object");
 assert(typeof ReplicationInformation$ === "object");
+assert(typeof ReplicationMetrics$ === "object");
 assert(typeof ReportOverview$ === "object");
 assert(typeof S3BucketDestination$ === "object");
 assert(typeof SchemaField$ === "object");
@@ -688,6 +691,7 @@ assert(typeof MigrationType === "object");
 assert(typeof OpenTableFormat === "object");
 assert(typeof PartitionDateSource === "object");
 assert(typeof PayloadFormat === "object");
+assert(typeof ReplicationMetricsStatus === "object");
 assert(typeof ReplicationStatus === "object");
 assert(typeof SchemaV2FieldType === "object");
 assert(typeof SSEAlgorithm === "object");

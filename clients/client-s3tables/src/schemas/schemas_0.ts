@@ -197,6 +197,7 @@ const _RDS = "ReplicationDestinationStatuses";
 const _RDSM = "ReplicationDestinationStatusModel";
 const _RDe = "ReplicationDestinations";
 const _RI = "ReplicationInformation";
+const _RM = "ReplicationMetrics";
 const _RO = "ReportOverview";
 const _RT = "RenameTable";
 const _RTR = "RenameTableRequest";
@@ -1182,8 +1183,8 @@ export var RenameTableRequest$: StaticStructureSchema = [3, n0, _RTR,
 ];
 export var ReplicationDestination$: StaticStructureSchema = [3, n0, _RD,
   0,
-  [_dTBARN],
-  [0], 1
+  [_dTBARN, _met],
+  [0, () => ReplicationMetrics$], 1
 ];
 export var ReplicationDestinationStatusModel$: StaticStructureSchema = [3, n0, _RDSM,
   0,
@@ -1193,6 +1194,11 @@ export var ReplicationDestinationStatusModel$: StaticStructureSchema = [3, n0, _
 export var ReplicationInformation$: StaticStructureSchema = [3, n0, _RI,
   0,
   [_sTARN],
+  [0], 1
+];
+export var ReplicationMetrics$: StaticStructureSchema = [3, n0, _RM,
+  0,
+  [_sta],
   [0], 1
 ];
 export var ReportOverview$: StaticStructureSchema = [3, n0, _RO,
