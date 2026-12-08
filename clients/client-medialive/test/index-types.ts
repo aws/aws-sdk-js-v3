@@ -1113,6 +1113,8 @@ export type {
   MotionGraphicsActivateScheduleActionSettings,
   MotionGraphicsConfiguration,
   MotionGraphicsDeactivateScheduleActionSettings,
+  MotionGraphicsOverlay,
+  MotionGraphicsOverlayActivateSettings,
   MotionGraphicsSettings,
   Mp2Settings,
   Mpeg2FilterSettings,

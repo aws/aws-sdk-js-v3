@@ -8,8 +8,59 @@ import type {
   SdiSourceType,
   UpdateNodeStateShape,
 } from "./enums";
-import type { IpPool, NodeInterfaceMapping, RenewalSettings, Reservation, Route, SdiSourceMapping } from "./models_0";
-import type { SdiSource } from "./models_1";
+import type {
+  IpPool,
+  IpPoolUpdateRequest,
+  NodeInterfaceMapping,
+  RenewalSettings,
+  Reservation,
+  Route,
+  RouteUpdateRequest,
+  SdiSourceMapping,
+} from "./models_0";
+import type { MultiplexProgram, SdiSource } from "./models_1";
+
+/**
+ * Placeholder documentation for UpdateMultiplexProgramResponse
+ * @public
+ */
+export interface UpdateMultiplexProgramResponse {
+  /**
+   * The updated multiplex program.
+   * @public
+   */
+  MultiplexProgram?: MultiplexProgram | undefined;
+}
+
+/**
+ * A request to update the network.
+ * @public
+ */
+export interface UpdateNetworkRequest {
+  /**
+   * Include this parameter only if you want to change the pool of IP addresses in the network. An array of IpPoolCreateRequests that identify a collection of IP addresses in this network that you want to reserve for use in MediaLive Anywhere. MediaLive Anywhere uses these IP addresses for Push inputs (in both Bridge and NAT networks) and for output destinations (only in Bridge networks). Each IpPoolUpdateRequest specifies one CIDR block.
+   * @public
+   */
+  IpPools?: IpPoolUpdateRequest[] | undefined;
+
+  /**
+   * Include this parameter only if you want to change the name of the Network. Specify a name that is unique in the AWS account. Names are case-sensitive.
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * The ID of the network
+   * @public
+   */
+  NetworkId: string | undefined;
+
+  /**
+   * Include this parameter only if you want to change or add routes in the Network. An array of Routes that MediaLive Anywhere needs to know about in order to route encoding traffic.
+   * @public
+   */
+  Routes?: RouteUpdateRequest[] | undefined;
+}
 
 /**
  * Placeholder documentation for UpdateNetworkResponse

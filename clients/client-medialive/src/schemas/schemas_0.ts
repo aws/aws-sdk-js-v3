@@ -883,6 +883,9 @@ const _MGDSAS = "MotionGraphicsDeactivateScheduleActionSettings";
 const _MGI = "MotionGraphicsInsertion";
 const _MGIAS = "MotionGraphicsImageActivateSettings";
 const _MGIDS = "MotionGraphicsImageDeactivateSettings";
+const _MGO = "MotionGraphicsOverlays";
+const _MGOAS = "MotionGraphicsOverlayActivateSettings";
+const _MGOo = "MotionGraphicsOverlay";
 const _MGS = "MotionGraphicsSettings";
 const _MGSu = "MultiplexGroupSettings";
 const _MI = "MultiplexIds";
@@ -1026,6 +1029,7 @@ const _Of = "Offering";
 const _Op = "Opacity";
 const _Ou = "Output";
 const _Out = "Outputs";
+const _Ov = "Overlays";
 const _P = "Profile";
 const _PAAI = "PublicAddressAllocationIds";
 const _PC = "PeakCalculation";
@@ -1492,7 +1496,8 @@ const _VBS = "VideoBlackSettings";
 const _VBTM = "VideoBlackThresholdMsec";
 const _VCS = "VideoCodecSettings";
 const _VD = "VideoDescriptions";
-const _VDN = "VideoDescriptionName";
+const _VDN = "VideoDescriptionNames";
+const _VDNi = "VideoDescriptionName";
 const _VDi = "VideoDescription";
 const _VE = "ValidationErrors";
 const _VEa = "ValidationError";
@@ -2054,6 +2059,8 @@ const _lOMA = "__listOfMultiplexAlert";
 const _lOMCF = "__listOfMediaConnectFlow";
 const _lOMCFR = "__listOfMediaConnectFlowRequest";
 const _lOMCRODS = "__listOfMediaConnectRouterOutputDestinationSettings";
+const _lOMGO = "__listOfMotionGraphicsOverlay";
+const _lOMGOAS = "__listOfMotionGraphicsOverlayActivateSettings";
 const _lOMOD = "__listOfMultiplexOutputDestination";
 const _lOMPAD = "__listOfMediaPackageAdditionalDestinations";
 const _lOMPODS = "__listOfMediaPackageOutputDestinationSettings";
@@ -2131,6 +2138,7 @@ const _mGC = "motionGraphicsConfiguration";
 const _mGI = "motionGraphicsInsertion";
 const _mGIAS = "motionGraphicsImageActivateSettings";
 const _mGIDS = "motionGraphicsImageDeactivateSettings";
+const _mGO = "motionGraphicsOverlays";
 const _mGS = "motionGraphicsSettings";
 const _mGSu = "multiplexGroupSettings";
 const _mI = "multiplexIds";
@@ -2238,6 +2246,7 @@ const _oTu = "outputType";
 const _oU = "outputUsage";
 const _op = "opacity";
 const _ou = "outputs";
+const _ov = "overlays";
 const _p = "profile";
 const _pAAI = "publicAddressAllocationIds";
 const _pC = "peakCalculation";
@@ -2554,7 +2563,8 @@ const _v = "vpc";
 const _vBS = "videoBlackSettings";
 const _vBTM = "videoBlackThresholdMsec";
 const _vD = "videoDescriptions";
-const _vDN = "videoDescriptionName";
+const _vDN = "videoDescriptionNames";
+const _vDNi = "videoDescriptionName";
 const _vE = "validationErrors";
 const _vP = "vmaskProfile";
 const _vPi = "videoPid";
@@ -4600,18 +4610,28 @@ export var MonitorDeployment$: StaticStructureSchema = [3, n0, _MD,
 ];
 export var MotionGraphicsActivateScheduleActionSettings$: StaticStructureSchema = [3, n0, _MGASAS,
   0,
-  [_Du, _PPa, _Ur, _Us],
-  [[1, { [_jN]: _du }], [0, { [_jN]: _pPa }], [0, { [_jN]: _ur }], [0, { [_jN]: _us }]]
+  [_Du, _PPa, _Ur, _Us, _Ov],
+  [[1, { [_jN]: _du }], [0, { [_jN]: _pPa }], [0, { [_jN]: _ur }], [0, { [_jN]: _us }], [() => __listOfMotionGraphicsOverlayActivateSettings, { [_jN]: _ov }]]
 ];
 export var MotionGraphicsConfiguration$: StaticStructureSchema = [3, n0, _MGC,
   0,
-  [_MGS, _MGI],
-  [[() => MotionGraphicsSettings$, { [_jN]: _mGS }], [0, { [_jN]: _mGI }]], 1
+  [_MGS, _MGI, _MGO],
+  [[() => MotionGraphicsSettings$, { [_jN]: _mGS }], [0, { [_jN]: _mGI }], [() => __listOfMotionGraphicsOverlay, { [_jN]: _mGO }]], 1
 ];
 export var MotionGraphicsDeactivateScheduleActionSettings$: StaticStructureSchema = [3, n0, _MGDSAS,
   0,
   [],
   []
+];
+export var MotionGraphicsOverlay$: StaticStructureSchema = [3, n0, _MGOo,
+  0,
+  [_N, _VDN],
+  [[0, { [_jN]: _n }], [64 | 0, { [_jN]: _vDN }]], 2
+];
+export var MotionGraphicsOverlayActivateSettings$: StaticStructureSchema = [3, n0, _MGOAS,
+  0,
+  [_N, _Ur, _PPa, _Us],
+  [[0, { [_jN]: _n }], [0, { [_jN]: _ur }], [0, { [_jN]: _pPa }], [0, { [_jN]: _us }]], 2
 ];
 export var MotionGraphicsSettings$: StaticStructureSchema = [3, n0, _MGS,
   0,
@@ -4830,8 +4850,8 @@ export var Offering$: StaticStructureSchema = [3, n0, _Of,
 ];
 export var Output$: StaticStructureSchema = [3, n0, _Ou,
   0,
-  [_OSutp, _ADN, _CDN, _ON, _VDN],
-  [[() => OutputSettings$, { [_jN]: _oSutp }], [64 | 0, { [_jN]: _aDN }], [64 | 0, { [_jN]: _cDN }], [0, { [_jN]: _oN }], [0, { [_jN]: _vDN }]], 1
+  [_OSutp, _ADN, _CDN, _ON, _VDNi],
+  [[() => OutputSettings$, { [_jN]: _oSutp }], [64 | 0, { [_jN]: _aDN }], [64 | 0, { [_jN]: _cDN }], [0, { [_jN]: _oN }], [0, { [_jN]: _vDNi }]], 1
 ];
 export var OutputDestination$: StaticStructureSchema = [3, n0, _ODu,
   0,
@@ -5972,6 +5992,14 @@ var __listOfMediaPackageOutputDestinationSettings: StaticListSchema = [1, n0, _l
 ];
 var __listOfMediaResourceNeighbor: StaticListSchema = [1, n0, _lOMRN,
   0, [() => MediaResourceNeighbor$,
+    0]
+];
+var __listOfMotionGraphicsOverlay: StaticListSchema = [1, n0, _lOMGO,
+  0, [() => MotionGraphicsOverlay$,
+    0]
+];
+var __listOfMotionGraphicsOverlayActivateSettings: StaticListSchema = [1, n0, _lOMGOAS,
+  0, [() => MotionGraphicsOverlayActivateSettings$,
     0]
 ];
 var __listOfMulticastSource: StaticListSchema = [1, n0, _lOMS,

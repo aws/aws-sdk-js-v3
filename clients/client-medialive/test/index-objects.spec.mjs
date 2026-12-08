@@ -844,6 +844,8 @@ import {
   MotionGraphicsConfiguration$,
   MotionGraphicsDeactivateScheduleActionSettings$,
   MotionGraphicsInsertion,
+  MotionGraphicsOverlay$,
+  MotionGraphicsOverlayActivateSettings$,
   MotionGraphicsSettings$,
   Mp2CodingMode,
   Mp2Settings$,
@@ -1938,6 +1940,8 @@ assert(typeof MonitorDeployment$ === "object");
 assert(typeof MotionGraphicsActivateScheduleActionSettings$ === "object");
 assert(typeof MotionGraphicsConfiguration$ === "object");
 assert(typeof MotionGraphicsDeactivateScheduleActionSettings$ === "object");
+assert(typeof MotionGraphicsOverlay$ === "object");
+assert(typeof MotionGraphicsOverlayActivateSettings$ === "object");
 assert(typeof MotionGraphicsSettings$ === "object");
 assert(typeof Mp2Settings$ === "object");
 assert(typeof Mpeg2FilterSettings$ === "object");

@@ -443,6 +443,14 @@ export interface UpdateChannelClassCommandOutput extends UpdateChannelClassRespo
  * //         MotionGraphicsSettings: { // MotionGraphicsSettings
  * //           HtmlMotionGraphicsSettings: {},
  * //         },
+ * //         MotionGraphicsOverlays: [ // __listOfMotionGraphicsOverlay
+ * //           { // MotionGraphicsOverlay
+ * //             Name: "STRING_VALUE", // required
+ * //             VideoDescriptionNames: [ // required
+ * //               "STRING_VALUE",
+ * //             ],
+ * //           },
+ * //         ],
  * //       },
  * //       NielsenConfiguration: { // NielsenConfiguration
  * //         DistributorId: "STRING_VALUE",
@@ -728,19 +736,13 @@ export interface UpdateChannelClassCommandOutput extends UpdateChannelClassRespo
  * //               InputLossAction: "DROP_PROGRAM" || "DROP_TS" || "EMIT_PROGRAM",
  * //             },
  * //             MediaConnectRouterGroupSettings: { // MediaConnectRouterGroupSettings
- * //               AvailabilityZones: [
- * //                 "STRING_VALUE",
- * //               ],
+ * //               AvailabilityZones: "<__listOf__string>",
  * //             },
  * //           },
  * //           Outputs: [ // __listOfOutput // required
  * //             { // Output
- * //               AudioDescriptionNames: [
- * //                 "STRING_VALUE",
- * //               ],
- * //               CaptionDescriptionNames: [
- * //                 "STRING_VALUE",
- * //               ],
+ * //               AudioDescriptionNames: "<__listOf__string>",
+ * //               CaptionDescriptionNames: "<__listOf__string>",
  * //               OutputName: "STRING_VALUE",
  * //               OutputSettings: { // OutputSettings
  * //                 ArchiveOutputSettings: { // ArchiveOutputSettings
@@ -1588,9 +1590,7 @@ export interface UpdateChannelClassCommandOutput extends UpdateChannelClassRespo
  * //             },
  * //           },
  * //         },
- * //         LogicalInterfaceNames: [
- * //           "STRING_VALUE",
- * //         ],
+ * //         LogicalInterfaceNames: "<__listOf__string>",
  * //       },
  * //     ],
  * //     InputSpecification: { // InputSpecification
