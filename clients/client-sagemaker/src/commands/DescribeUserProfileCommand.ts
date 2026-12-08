@@ -273,6 +273,9 @@ export interface DescribeUserProfileCommandOutput extends DescribeUserProfileRes
  * //         },
  * //       ],
  * //       ExecutionRoleSessionNameMode: "STATIC" || "USER_IDENTITY",
+ * //       HiddenSpaceFeatures: [ // HiddenSpaceFeaturesList
+ * //         "RemoteAccess" || "QuickStartTemplates" || "SharedSpaceCreation",
+ * //       ],
  * //     },
  * //     AutoMountHomeEFS: "Enabled" || "Disabled" || "DefaultAsDomain",
  * //   },

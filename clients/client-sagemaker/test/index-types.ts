@@ -1723,6 +1723,7 @@ export type {
   SortTrackingServerBy,
   SortTrialComponentsBy,
   SortTrialsBy,
+  SpaceFeature,
   SpaceSortKey,
   SpaceStatus,
   SplitType,

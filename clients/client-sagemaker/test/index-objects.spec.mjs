@@ -2716,6 +2716,7 @@ import {
   SpaceAppLifecycleManagement$,
   SpaceCodeEditorAppSettings$,
   SpaceDetails$,
+  SpaceFeature,
   SpaceIdleSettings$,
   SpaceJupyterLabAppSettings$,
   SpaceSettings$,
@@ -6196,6 +6197,7 @@ assert(typeof SortQuotaBy === "object");
 assert(typeof SortTrackingServerBy === "object");
 assert(typeof SortTrialComponentsBy === "object");
 assert(typeof SortTrialsBy === "object");
+assert(typeof SpaceFeature === "object");
 assert(typeof SpaceSortKey === "object");
 assert(typeof SpaceStatus === "object");
 assert(typeof SplitType === "object");

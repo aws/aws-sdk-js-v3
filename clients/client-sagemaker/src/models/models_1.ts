@@ -94,6 +94,7 @@ import type {
   SageMakerImageName,
   SchedulerResourceStatus,
   SoftwareUpdateStatus,
+  SpaceFeature,
   StorageType,
   StudioWebPortal,
   TableFormat,
@@ -4467,6 +4468,12 @@ export interface StudioWebPortalSettings {
    * @public
    */
   ExecutionRoleSessionNameMode?: ExecutionRoleSessionNameMode | undefined;
+
+  /**
+   * <p>The space features that are hidden from the Studio user interface. Valid values:</p> <ul> <li> <p> <code>RemoteAccess</code> - Hides the remote access option for a space.</p> </li> <li> <p> <code>QuickStartTemplates</code> - Hides the space templates.</p> </li> <li> <p> <code>SharedSpaceCreation</code> - Hides the option to create shared spaces.</p> </li> </ul> <p>Hiding a feature changes only what Studio displays. It does not restrict the corresponding API operations.</p>
+   * @public
+   */
+  HiddenSpaceFeatures?: SpaceFeature[] | undefined;
 }
 
 /**

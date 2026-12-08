@@ -362,7 +362,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           "VersionAliases": []
         }
       ],
-      "ExecutionRoleSessionNameMode": "__ExecutionRoleSessionNameMode__"
+      "ExecutionRoleSessionNameMode": "__ExecutionRoleSessionNameMode__",
+      "HiddenSpaceFeatures": [
+        "__member__",
+        "__member__",
+        "__member__"
+      ]
     },
     "AutoMountHomeEFS": "__AutoMountHomeEFS__"
   },
@@ -926,7 +931,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           VersionAliases: []
         }
       ],
-      ExecutionRoleSessionNameMode: "__ExecutionRoleSessionNameMode__"
+      ExecutionRoleSessionNameMode: "__ExecutionRoleSessionNameMode__",
+      HiddenSpaceFeatures: [
+        "__member__",
+        "__member__",
+        "__member__"
+      ]
     },
     AutoMountHomeEFS: "__AutoMountHomeEFS__"
   },

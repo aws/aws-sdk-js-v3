@@ -274,6 +274,9 @@ export interface DescribeDomainCommandOutput extends DescribeDomainResponse, __M
  * //         },
  * //       ],
  * //       ExecutionRoleSessionNameMode: "STATIC" || "USER_IDENTITY",
+ * //       HiddenSpaceFeatures: [ // HiddenSpaceFeaturesList
+ * //         "RemoteAccess" || "QuickStartTemplates" || "SharedSpaceCreation",
+ * //       ],
  * //     },
  * //     AutoMountHomeEFS: "Enabled" || "Disabled" || "DefaultAsDomain",
  * //   },

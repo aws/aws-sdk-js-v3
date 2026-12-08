@@ -3860,6 +3860,20 @@ export type SageMakerImageName = (typeof SageMakerImageName)[keyof typeof SageMa
  * @public
  * @enum
  */
+export const SpaceFeature = {
+  QUICK_START_TEMPLATES: "QuickStartTemplates",
+  REMOTE_ACCESS: "RemoteAccess",
+  SHARED_SPACE_CREATION: "SharedSpaceCreation",
+} as const;
+/**
+ * @public
+ */
+export type SpaceFeature = (typeof SpaceFeature)[keyof typeof SpaceFeature];
+
+/**
+ * @public
+ * @enum
+ */
 export const ExecutionRoleIdentityConfig = {
   DISABLED: "DISABLED",
   USER_PROFILE_NAME: "USER_PROFILE_NAME",

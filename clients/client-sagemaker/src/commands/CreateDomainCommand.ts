@@ -259,6 +259,9 @@ export interface CreateDomainCommandOutput extends CreateDomainResponse, __Metad
  *         },
  *       ],
  *       ExecutionRoleSessionNameMode: "STATIC" || "USER_IDENTITY",
+ *       HiddenSpaceFeatures: [ // HiddenSpaceFeaturesList
+ *         "RemoteAccess" || "QuickStartTemplates" || "SharedSpaceCreation",
+ *       ],
  *     },
  *     AutoMountHomeEFS: "Enabled" || "Disabled" || "DefaultAsDomain",
  *   },

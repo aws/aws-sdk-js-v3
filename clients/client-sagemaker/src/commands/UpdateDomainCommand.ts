@@ -258,6 +258,9 @@ export interface UpdateDomainCommandOutput extends UpdateDomainResponse, __Metad
  *         },
  *       ],
  *       ExecutionRoleSessionNameMode: "STATIC" || "USER_IDENTITY",
+ *       HiddenSpaceFeatures: [ // HiddenSpaceFeaturesList
+ *         "RemoteAccess" || "QuickStartTemplates" || "SharedSpaceCreation",
+ *       ],
  *     },
  *     AutoMountHomeEFS: "Enabled" || "Disabled" || "DefaultAsDomain",
  *   },

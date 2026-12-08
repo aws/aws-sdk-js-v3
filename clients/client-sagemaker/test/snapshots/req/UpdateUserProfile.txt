@@ -3,14 +3,14 @@ POST https://api.sagemaker.us-east-1.amazonaws.com
 
 content-type: application/x-amz-json-1.1
 x-amz-target: SageMaker.UpdateUserProfile
-content-length: 6795
+content-length: 6858
 x-amz-user-agent: aws-sdk-js/3.___._
 user-agent: aws-sdk-js/3.___._ ua/2.1 lang/js md/nodejs#_.__ api/sagemaker#_.__ m/E,e
 host: api.sagemaker.us-east-1.amazonaws.com
 amz-sdk-invocation-id: 1111abcd-uuid-uuid-uuid-000000001111
 amz-sdk-request: attempt=1; max=3
 x-amz-date: 19991231T235959Z
-x-amz-content-sha256: 2a3936157311d48f171565eaa9579db95c82e95da87d5fdd5c8dca5be9db5d71
+x-amz-content-sha256: 239e11e46df03ba317d32d0672ea69971c4d463ac053ecca487c402367859993
 authorization: AWS4-HMAC-SHA256 Credential=***/19991231/us-east-1/sagemaker/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=***
 
 [Uint8Array (json)]
@@ -339,7 +339,12 @@ authorization: AWS4-HMAC-SHA256 Credential=***/19991231/us-east-1/sagemaker/aws4
           "VersionAliases": []
         }
       ],
-      "ExecutionRoleSessionNameMode": "__ExecutionRoleSessionNameMode__"
+      "ExecutionRoleSessionNameMode": "__ExecutionRoleSessionNameMode__",
+      "HiddenSpaceFeatures": [
+        "__member__",
+        "__member__",
+        "__member__"
+      ]
     },
     "AutoMountHomeEFS": "__AutoMountHomeEFS__"
   }

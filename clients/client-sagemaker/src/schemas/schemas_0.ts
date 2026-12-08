@@ -1908,6 +1908,7 @@ const _HPTRC = "HyperParameterTuningResourceConfig";
 const _HPo = "HookParameters";
 const _HS = "HubStatus";
 const _HSC = "HyperbandStrategyConfig";
+const _HSF = "HiddenSpaceFeatures";
 const _HSK = "HubSearchKeywords";
 const _HSMI = "HiddenSageMakerImage";
 const _HSMIVA = "HiddenSageMakerImageVersionAliases";
@@ -11857,8 +11858,8 @@ export var StudioLifecycleConfigDetails$: StaticStructureSchema = [3, n0, _SLCD,
 ];
 export var StudioWebPortalSettings$: StaticStructureSchema = [3, n0, _SWPS,
   0,
-  [_HMT, _HAT, _HIT, _HSMIVA, _ERSNM],
-  [64 | 0, 64 | 0, 64 | 0, () => HiddenSageMakerImageVersionAliasesList, 0]
+  [_HMT, _HAT, _HIT, _HSMIVA, _ERSNM, _HSF],
+  [64 | 0, 64 | 0, 64 | 0, () => HiddenSageMakerImageVersionAliasesList, 0, 64 | 0]
 ];
 export var SubscribedWorkteam$: StaticStructureSchema = [3, n0, _SW,
   0,
@@ -13265,6 +13266,7 @@ var HiddenMlToolsList = 64 | 0;
 var HiddenSageMakerImageVersionAliasesList: StaticListSchema = [1, n0, _HSMIVAL,
   0, () => HiddenSageMakerImage$
 ];
+var HiddenSpaceFeaturesList = 64 | 0;
 var HolidayConfig: StaticListSchema = [1, n0, _HCo,
   0, () => HolidayConfigAttributes$
 ];
