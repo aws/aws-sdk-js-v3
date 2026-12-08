@@ -48,6 +48,7 @@ export class Upload extends EventEmitter {
    * modified in testing only.
    */
   private static MIN_PART_SIZE = 1024 * 1024 * 5;
+  private static DESTROY_GRACE_MS = 30_000;
   /**
    * S3 multipart upload does not allow more than 10,000 parts.
    */
@@ -145,8 +146,17 @@ export class Upload extends EventEmitter {
       return await Promise.race([upload, this.__abortTimeout(this.abortController.signal)]);
     } finally {
       if (this.ownsClient) {
-        // After an abort, cleanup requests can still be in flight.
-        const destroy = () => this.client.destroy();
+        // After an abort, cleanup requests can still be in flight. Don't wait on a hung request forever.
+        let destroyed = false;
+        const destroy = () => {
+          if (!destroyed) {
+            destroyed = true;
+            clearTimeout(timer);
+            this.client.destroy();
+          }
+        };
+        const timer = setTimeout(destroy, Upload.DESTROY_GRACE_MS);
+        (timer as { unref?: () => void }).unref?.();
         upload.then(destroy, destroy);
       }
     }

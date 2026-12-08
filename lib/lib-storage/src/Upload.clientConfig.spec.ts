@@ -111,4 +111,41 @@ describe("Upload clientConfig", () => {
     expect(events).toEqual(["abort-request", "destroy"]);
     destroy.mockRestore();
   });
+
+  it("destroys its client after a grace period if the upload never settles", async () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    try {
+      let upload: Upload;
+      const handler = {
+        handle: async (request: any) => {
+          if (request.method === "POST") {
+            return {
+              response: {
+                statusCode: 200,
+                headers: {},
+                body: Buffer.from(
+                  "<InitiateMultipartUploadResult><Bucket>b</Bucket><Key>k</Key><UploadId>u</UploadId></InitiateMultipartUploadResult>"
+                ),
+              },
+            };
+          }
+          await upload.abort();
+          return new Promise(() => {});
+        },
+      } as any;
+      const destroy = vi.spyOn(S3Client.prototype, "destroy").mockImplementation(() => {});
+      upload = new Upload({
+        clientConfig: { region: "us-west-2", credentials, requestHandler: handler },
+        params: { Bucket: "b", Key: "k", Body: Buffer.alloc(6 * 1024 * 1024) },
+      });
+
+      await expect(upload.done()).rejects.toMatchObject({ name: "AbortError" });
+      expect(destroy).not.toHaveBeenCalled();
+      await vi.advanceTimersByTimeAsync(30_000);
+      expect(destroy).toHaveBeenCalledOnce();
+      destroy.mockRestore();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });
