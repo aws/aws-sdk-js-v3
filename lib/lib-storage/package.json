@@ -42,8 +42,6 @@
   "exports": {
     ".": {
       "types": "./dist-types/index.d.ts",
-      "react-native": "./dist-es/index.js",
-      "browser": "./dist-es/index.js",
       "module": "./dist-es/index.js",
       "node": "./dist-cjs/index.js",
       "import": "./dist-es/index.js",
