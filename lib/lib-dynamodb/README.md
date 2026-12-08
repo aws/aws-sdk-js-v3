@@ -109,6 +109,8 @@ The client, commands and exceptions are also exported from the same copy:
 import { DynamoDB, ConditionalCheckFailedException } from "@aws-sdk/lib-dynamodb/client-dynamodb";
 ```
 
+Tests that mock your own `DynamoDBClient` do not intercept a client created by `fromConfig()`. Mock the class from the subpath instead.
+
 ### Configuration
 
 The configuration for marshalling and unmarshalling can be sent as an optional

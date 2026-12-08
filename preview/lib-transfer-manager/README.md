@@ -51,6 +51,17 @@ const tm = new S3TransferManager({
 });
 ```
 
+To let the transfer manager create the S3 client from its own copy of `@aws-sdk/client-s3`,
+pass `clientConfig`. Import commands and exceptions from the `client-s3` subpath to stay on the same copy.
+Tests that mock your own `S3Client` do not intercept a client created this way, so mock the class from the subpath instead.
+
+```js
+import { S3TransferManager } from "@aws-sdk/lib-transfer-manager";
+import { NoSuchKey } from "@aws-sdk/lib-transfer-manager/client-s3";
+
+const tm = new S3TransferManager({ clientConfig: { region: "us-west-2" } });
+```
+
 For the full list of configuration options, see the documentation comments on
 [`S3TransferManagerConfig`](./src/submodules/transfer-manager/types.ts).
 
