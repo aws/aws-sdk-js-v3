@@ -28,8 +28,12 @@ export interface S3TransferManagerConfig {
    * `@aws-sdk/client-s3`. Ignored if `s3` is provided.
    * `requestChecksumCalculation` and `responseChecksumValidation` default to the values
    * set here, and are overridden by this configuration's own options of the same name.
+   * Only the string form of these two options is accepted.
    */
-  clientConfig?: S3ClientConfig;
+  clientConfig?: Omit<S3ClientConfig, "requestChecksumCalculation" | "responseChecksumValidation"> & {
+    requestChecksumCalculation?: "WHEN_SUPPORTED" | "WHEN_REQUIRED";
+    responseChecksumValidation?: "WHEN_SUPPORTED" | "WHEN_REQUIRED";
+  };
   /**
    * The desired part size to use in a multipart transfer. Defaults to 8 MB.
    * Does not apply to the last part. The actual part size may be larger than
