@@ -13,6 +13,7 @@ export * from "./ListResourcesPaginator";
 export * from "./ListServiceEventsPaginator";
 export * from "./ListServiceFunctionsPaginator";
 export * from "./ListServicesPaginator";
+export * from "./ListServiceScoreEventsPaginator";
 export * from "./ListServiceTopologyEdgesPaginator";
 export * from "./ListSystemEventsPaginator";
 export * from "./ListSystemsPaginator";

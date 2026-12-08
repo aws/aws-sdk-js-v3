@@ -120,6 +120,16 @@ import {
 } from "./commands/GetFailureModeFindingCommand";
 import { type GetPolicyCommandInput, type GetPolicyCommandOutput, GetPolicyCommand } from "./commands/GetPolicyCommand";
 import {
+  type GetResilienceScoreCommandInput,
+  type GetResilienceScoreCommandOutput,
+  GetResilienceScoreCommand,
+} from "./commands/GetResilienceScoreCommand";
+import {
+  type GetScoringConfigurationCommandInput,
+  type GetScoringConfigurationCommandOutput,
+  GetScoringConfigurationCommand,
+} from "./commands/GetScoringConfigurationCommand";
+import {
   type GetServiceCommandInput,
   type GetServiceCommandOutput,
   GetServiceCommand,
@@ -213,6 +223,11 @@ import {
   ListServicesCommand,
 } from "./commands/ListServicesCommand";
 import {
+  type ListServiceScoreEventsCommandInput,
+  type ListServiceScoreEventsCommandOutput,
+  ListServiceScoreEventsCommand,
+} from "./commands/ListServiceScoreEventsCommand";
+import {
   type ListServiceTopologyEdgesCommandInput,
   type ListServiceTopologyEdgesCommandOutput,
   ListServiceTopologyEdgesCommand,
@@ -273,6 +288,11 @@ import {
   type ListUserJourneysCommandOutput,
   ListUserJourneysCommand,
 } from "./commands/ListUserJourneysCommand";
+import {
+  type PutScoringConfigurationCommandInput,
+  type PutScoringConfigurationCommandOutput,
+  PutScoringConfigurationCommand,
+} from "./commands/PutScoringConfigurationCommand";
 import {
   type PutTestSourcesCommandInput,
   type PutTestSourcesCommandOutput,
@@ -366,6 +386,7 @@ import { paginateListResolvedTestRunTargetResources } from "./pagination/ListRes
 import { paginateListResources } from "./pagination/ListResourcesPaginator";
 import { paginateListServiceEvents } from "./pagination/ListServiceEventsPaginator";
 import { paginateListServiceFunctions } from "./pagination/ListServiceFunctionsPaginator";
+import { paginateListServiceScoreEvents } from "./pagination/ListServiceScoreEventsPaginator";
 import { paginateListServices } from "./pagination/ListServicesPaginator";
 import { paginateListServiceTopologyEdges } from "./pagination/ListServiceTopologyEdgesPaginator";
 import { paginateListSystemEvents } from "./pagination/ListSystemEventsPaginator";
@@ -409,6 +430,8 @@ const commands = {
   GetDependencyInsightsCommand,
   GetFailureModeFindingCommand,
   GetPolicyCommand,
+  GetResilienceScoreCommand,
+  GetScoringConfigurationCommand,
   GetServiceCommand,
   GetSystemCommand,
   GetTestCommand,
@@ -430,6 +453,7 @@ const commands = {
   ListServiceEventsCommand,
   ListServiceFunctionsCommand,
   ListServicesCommand,
+  ListServiceScoreEventsCommand,
   ListServiceTopologyEdgesCommand,
   ListSystemEventsCommand,
   ListSystemsCommand,
@@ -443,6 +467,7 @@ const commands = {
   ListTestSourcesCommand,
   ListTestTemplatesCommand,
   ListUserJourneysCommand,
+  PutScoringConfigurationCommand,
   PutTestSourcesCommand,
   StartDependencyInsightsCommand,
   StartFailureModeAssessmentCommand,
@@ -474,6 +499,7 @@ const paginators = {
   paginateListServiceEvents,
   paginateListServiceFunctions,
   paginateListServices,
+  paginateListServiceScoreEvents,
   paginateListServiceTopologyEdges,
   paginateListSystemEvents,
   paginateListSystems,
@@ -894,6 +920,41 @@ export interface Resiliencehubv2 {
   ): void;
 
   /**
+   * @see {@link GetResilienceScoreCommand}
+   */
+  getResilienceScore(
+    args: GetResilienceScoreCommandInput,
+    options?: Resiliencehubv2RequestOptions
+  ): Promise<GetResilienceScoreCommandOutput>;
+  getResilienceScore(
+    args: GetResilienceScoreCommandInput,
+    cb: (err: any, data?: GetResilienceScoreCommandOutput) => void
+  ): void;
+  getResilienceScore(
+    args: GetResilienceScoreCommandInput,
+    options: Resiliencehubv2RequestOptions,
+    cb: (err: any, data?: GetResilienceScoreCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetScoringConfigurationCommand}
+   */
+  getScoringConfiguration(): Promise<GetScoringConfigurationCommandOutput>;
+  getScoringConfiguration(
+    args: GetScoringConfigurationCommandInput,
+    options?: Resiliencehubv2RequestOptions
+  ): Promise<GetScoringConfigurationCommandOutput>;
+  getScoringConfiguration(
+    args: GetScoringConfigurationCommandInput,
+    cb: (err: any, data?: GetScoringConfigurationCommandOutput) => void
+  ): void;
+  getScoringConfiguration(
+    args: GetScoringConfigurationCommandInput,
+    options: Resiliencehubv2RequestOptions,
+    cb: (err: any, data?: GetScoringConfigurationCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link GetServiceCommand}
    */
   getService(
@@ -1255,6 +1316,23 @@ export interface Resiliencehubv2 {
   ): void;
 
   /**
+   * @see {@link ListServiceScoreEventsCommand}
+   */
+  listServiceScoreEvents(
+    args: ListServiceScoreEventsCommandInput,
+    options?: Resiliencehubv2RequestOptions
+  ): Promise<ListServiceScoreEventsCommandOutput>;
+  listServiceScoreEvents(
+    args: ListServiceScoreEventsCommandInput,
+    cb: (err: any, data?: ListServiceScoreEventsCommandOutput) => void
+  ): void;
+  listServiceScoreEvents(
+    args: ListServiceScoreEventsCommandInput,
+    options: Resiliencehubv2RequestOptions,
+    cb: (err: any, data?: ListServiceScoreEventsCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListServiceTopologyEdgesCommand}
    */
   listServiceTopologyEdges(
@@ -1475,6 +1553,23 @@ export interface Resiliencehubv2 {
     args: ListUserJourneysCommandInput,
     options: Resiliencehubv2RequestOptions,
     cb: (err: any, data?: ListUserJourneysCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link PutScoringConfigurationCommand}
+   */
+  putScoringConfiguration(
+    args: PutScoringConfigurationCommandInput,
+    options?: Resiliencehubv2RequestOptions
+  ): Promise<PutScoringConfigurationCommandOutput>;
+  putScoringConfiguration(
+    args: PutScoringConfigurationCommandInput,
+    cb: (err: any, data?: PutScoringConfigurationCommandOutput) => void
+  ): void;
+  putScoringConfiguration(
+    args: PutScoringConfigurationCommandInput,
+    options: Resiliencehubv2RequestOptions,
+    cb: (err: any, data?: PutScoringConfigurationCommandOutput) => void
   ): void;
 
   /**
@@ -1891,6 +1986,17 @@ export interface Resiliencehubv2 {
     args?: ListServicesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<ListServicesCommandOutput>;
+
+  /**
+   * @see {@link ListServiceScoreEventsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListServiceScoreEventsCommandOutput}.
+   */
+  paginateListServiceScoreEvents(
+    args: ListServiceScoreEventsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListServiceScoreEventsCommandOutput>;
 
   /**
    * @see {@link ListServiceTopologyEdgesCommand}

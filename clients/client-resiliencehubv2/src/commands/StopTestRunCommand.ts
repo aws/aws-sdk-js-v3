@@ -40,7 +40,7 @@ export interface StopTestRunCommandOutput extends StopTestRunResponse, __Metadat
  * const response = await client.send(command);
  * // { // StopTestRunResponse
  * //   testRunId: "STRING_VALUE", // required
- * //   status: "INITIALIZING" || "RUNNING" || "STOPPING" || "PASSED" || "FAILED" || "STOPPED" || "ERROR", // required
+ * //   status: "INITIALIZING" || "RUNNING" || "STOPPING" || "PASSED" || "FAILED" || "STOPPED" || "ERROR" || "FAILED_TO_COMPLETE", // required
  * // };
  *
  * ```

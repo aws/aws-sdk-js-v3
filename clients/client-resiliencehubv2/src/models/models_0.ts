@@ -20,6 +20,7 @@ import type {
   DevOpsAgentInvestigationStatus,
   DevOpsAgentVerdict,
   EksLabelSelectorOperator,
+  EnablementStatus,
   FailureCategory,
   FindingSeverity,
   FindingStatus,
@@ -38,13 +39,20 @@ import type {
   ReportType,
   ResourceDiscoveryErrorCode,
   ResourceDiscoveryRunStatus,
+  ScoreBand,
+  ScoreSignalName,
+  ScoreSignalStatus,
+  ScoringConfigurationScope,
+  ScoringConfigurationSource,
   ServiceEventType,
   ServiceFunctionCriticality,
   ServiceFunctionSource,
+  ServiceScoreEventType,
   SortOrder,
   StopConditionSource,
   SystemEventType,
   TestRunDependencySource,
+  TestRunReasonCode,
   TestRunSourceEventErrorCode,
   TestRunSourceEventType,
   TestRunSourceType,
@@ -1415,6 +1423,207 @@ export interface EffectivePolicyValues {
 }
 
 /**
+ * <p>Contains the data behind the failure mode finding resolution rate signal.</p>
+ * @public
+ */
+export interface FailureModeFindingResolutionRateDetails {
+  /**
+   * <p>The number of resolved findings that the signal counted.</p>
+   * @public
+   */
+  resolvedFindingCount?: number | undefined;
+
+  /**
+   * <p>The total number of days that your team took to resolve those findings.</p>
+   * @public
+   */
+  totalResolutionDays?: number | undefined;
+
+  /**
+   * <p>The number of open findings that the signal counted.</p>
+   * @public
+   */
+  openFindingCount?: number | undefined;
+
+  /**
+   * <p>The total number of days that those findings have been open, counted when the score was calculated.</p>
+   * @public
+   */
+  totalOpenDays?: number | undefined;
+}
+
+/**
+ * <p>Contains the data behind the failure mode finding severity signal.</p>
+ * @public
+ */
+export interface FailureModeFindingSeverityDetails {
+  /**
+   * <p>The number of open high severity findings.</p>
+   * @public
+   */
+  openHighFindingCount?: number | undefined;
+
+  /**
+   * <p>The number of open medium severity findings.</p>
+   * @public
+   */
+  openMediumFindingCount?: number | undefined;
+
+  /**
+   * <p>The number of open low severity findings.</p>
+   * @public
+   */
+  openLowFindingCount?: number | undefined;
+}
+
+/**
+ * <p>Contains the data behind the test run success rate signal.</p>
+ * @public
+ */
+export interface TestRunSuccessRateDetails {
+  /**
+   * <p>The number of recommended test templates whose latest run passed or failed.</p>
+   * @public
+   */
+  totalTestRunCount?: number | undefined;
+
+  /**
+   * <p>The number of recommended test templates whose latest run passed.</p>
+   * @public
+   */
+  passedTestRunCount?: number | undefined;
+}
+
+/**
+ * <p>Contains the data behind the sub-score of a signal.</p>
+ * @public
+ */
+export type ScoreSignalDetails =
+  | ScoreSignalDetails.FailureModeFindingResolutionRateMember
+  | ScoreSignalDetails.FailureModeFindingSeverityMember
+  | ScoreSignalDetails.TestRunSuccessRateMember
+  | ScoreSignalDetails.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace ScoreSignalDetails {
+  /**
+   * <p>The data behind the failure mode finding severity signal.</p>
+   * @public
+   */
+  export interface FailureModeFindingSeverityMember {
+    failureModeFindingSeverity: FailureModeFindingSeverityDetails;
+    failureModeFindingResolutionRate?: never;
+    testRunSuccessRate?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The data behind the failure mode finding resolution rate signal.</p>
+   * @public
+   */
+  export interface FailureModeFindingResolutionRateMember {
+    failureModeFindingSeverity?: never;
+    failureModeFindingResolutionRate: FailureModeFindingResolutionRateDetails;
+    testRunSuccessRate?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The data behind the test run success rate signal.</p>
+   * @public
+   */
+  export interface TestRunSuccessRateMember {
+    failureModeFindingSeverity?: never;
+    failureModeFindingResolutionRate?: never;
+    testRunSuccessRate: TestRunSuccessRateDetails;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    failureModeFindingSeverity?: never;
+    failureModeFindingResolutionRate?: never;
+    testRunSuccessRate?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    failureModeFindingSeverity: (value: FailureModeFindingSeverityDetails) => T;
+    failureModeFindingResolutionRate: (value: FailureModeFindingResolutionRateDetails) => T;
+    testRunSuccessRate: (value: TestRunSuccessRateDetails) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>Contains one signal that contributes to the resilience score.</p>
+ * @public
+ */
+export interface ScoreSignal {
+  /**
+   * <p>The name of the signal.</p>
+   * @public
+   */
+  name: ScoreSignalName | undefined;
+
+  /**
+   * <p>The weight of the signal in the resilience score.</p>
+   * @public
+   */
+  weight: number | undefined;
+
+  /**
+   * <p>The status of the signal.</p>
+   * @public
+   */
+  status: ScoreSignalStatus | undefined;
+
+  /**
+   * <p>The sub-score of the signal, from 0 to 100.</p>
+   * @public
+   */
+  subScore?: number | undefined;
+
+  /**
+   * <p>The data behind the sub-score of the signal.</p>
+   * @public
+   */
+  details?: ScoreSignalDetails | undefined;
+}
+
+/**
+ * <p>Contains the resilience score of a service and the signals behind it.</p>
+ * @public
+ */
+export interface ResilienceScore {
+  /**
+   * <p>The resilience score of the service, from 0 to 100.</p>
+   * @public
+   */
+  score?: number | undefined;
+
+  /**
+   * <p>The band that the resilience score falls into.</p>
+   * @public
+   */
+  band?: ScoreBand | undefined;
+
+  /**
+   * <p>The signals that make up the resilience score.</p>
+   * @public
+   */
+  signals?: ScoreSignal[] | undefined;
+}
+
+/**
  * <p>Contains the status of resource discovery for a service.</p>
  * @public
  */
@@ -1586,6 +1795,12 @@ export interface Service {
    * @public
    */
   devOpsAgentConfiguration?: DevOpsAgentConfigurationView | undefined;
+
+  /**
+   * <p>The resilience score of the service.</p>
+   * @public
+   */
+  resilienceScore?: ResilienceScore | undefined;
 
   /**
    * <p>The timestamp when the service was created.</p>
@@ -2775,6 +2990,120 @@ export interface ExperimentDetails {
 }
 
 /**
+ * <p>Defines the settings of the failure mode assessment recency signal.</p>
+ * @public
+ */
+export interface FailureModeAssessmentRecencySignal {
+  /**
+   * <p>The enablement status of the signal.</p>
+   * @public
+   */
+  status?: EnablementStatus | undefined;
+
+  /**
+   * <p>The weight of the signal in the resilience score.</p>
+   * @public
+   */
+  weight?: number | undefined;
+
+  /**
+   * <p>The number of days after which the latest assessment counts as stale, from 1 to 90.</p>
+   * @public
+   */
+  stalenessThresholdDays?: number | undefined;
+}
+
+/**
+ * <p>Defines the settings of the failure mode finding resolution rate signal.</p>
+ * @public
+ */
+export interface FailureModeFindingResolutionRateSignal {
+  /**
+   * <p>The enablement status of the signal.</p>
+   * @public
+   */
+  status?: EnablementStatus | undefined;
+
+  /**
+   * <p>The weight of the signal in the resilience score.</p>
+   * @public
+   */
+  weight?: number | undefined;
+
+  /**
+   * <p>The target average number of days to resolve a finding, from 1 to 90.</p>
+   * @public
+   */
+  resolutionTargetDays?: number | undefined;
+}
+
+/**
+ * <p>Defines the settings of the failure mode finding severity signal.</p>
+ * @public
+ */
+export interface FailureModeFindingSeveritySignal {
+  /**
+   * <p>The enablement status of the signal.</p>
+   * @public
+   */
+  status?: EnablementStatus | undefined;
+
+  /**
+   * <p>The weight of the signal in the resilience score.</p>
+   * @public
+   */
+  weight?: number | undefined;
+}
+
+/**
+ * <p>Defines the settings of the policy achievability signal.</p>
+ * @public
+ */
+export interface PolicyAchievabilitySignal {
+  /**
+   * <p>The enablement status of the signal.</p>
+   * @public
+   */
+  status?: EnablementStatus | undefined;
+
+  /**
+   * <p>The weight of the signal in the resilience score.</p>
+   * @public
+   */
+  weight?: number | undefined;
+}
+
+/**
+ * <p>Contains the settings of the signals that use failure mode assessment results.</p>
+ * @public
+ */
+export interface FailureModeAssessmentSignals {
+  /**
+   * <p>The settings of the failure mode finding severity signal.</p>
+   * @public
+   */
+  failureModeFindingSeverity?: FailureModeFindingSeveritySignal | undefined;
+
+  /**
+   * <p>The settings of the failure mode finding resolution rate signal.</p>
+   * @public
+   */
+  failureModeFindingResolutionRate?: FailureModeFindingResolutionRateSignal | undefined;
+
+  /**
+   * <p>The settings of the policy achievability signal.</p>
+   * @public
+   */
+  policyAchievability?: PolicyAchievabilitySignal | undefined;
+
+  /**
+   * <p>The settings of the failure mode assessment recency signal.</p>
+   * @public
+   */
+  failureModeAssessmentRecency?: FailureModeAssessmentRecencySignal | undefined;
+}
+
+/**
  * <p>An infrastructure and code recommendation to address a finding.</p>
  * @public
  */
@@ -3075,6 +3404,170 @@ export interface GetPolicyResponse {
 }
 
 /**
+ * <p>Contains the score thresholds that map a resilience score to a band.</p>
+ * @public
+ */
+export interface ScoreThresholds {
+  /**
+   * <p>The lowest score, from 0 to 100, in the GOOD band.</p>
+   * @public
+   */
+  good?: number | undefined;
+
+  /**
+   * <p>The lowest score, from 0 to 100, in the FAIR band.</p>
+   * @public
+   */
+  fair?: number | undefined;
+}
+
+/**
+ * <p>Defines the settings of the test run success rate signal.</p>
+ * @public
+ */
+export interface TestRunSuccessRateSignal {
+  /**
+   * <p>The enablement status of the signal.</p>
+   * @public
+   */
+  status?: EnablementStatus | undefined;
+
+  /**
+   * <p>The weight of the signal in the resilience score.</p>
+   * @public
+   */
+  weight?: number | undefined;
+}
+
+/**
+ * <p>Contains the settings of the signals that use resilience test results.</p>
+ * @public
+ */
+export interface ResilienceTestingSignals {
+  /**
+   * <p>The settings of the test run success rate signal.</p>
+   * @public
+   */
+  testRunSuccessRate?: TestRunSuccessRateSignal | undefined;
+}
+
+/**
+ * <p>Contains the settings of the signals that contribute to the resilience score.</p>
+ * @public
+ */
+export interface ScoringSignals {
+  /**
+   * <p>The settings of the signals that use failure mode assessment results.</p>
+   * @public
+   */
+  failureModeAssessment?: FailureModeAssessmentSignals | undefined;
+
+  /**
+   * <p>The settings of the signals that use resilience test results.</p>
+   * @public
+   */
+  resilienceTesting?: ResilienceTestingSignals | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetResilienceScoreRequest {
+  /**
+   * <p>The ARN of the service to retrieve the score for.</p>
+   * @public
+   */
+  serviceArn: string | undefined;
+
+  /**
+   * <p>The signal settings of a proposed scoring configuration to preview.</p>
+   * @public
+   */
+  signals?: ScoringSignals | undefined;
+
+  /**
+   * <p>The score thresholds of a proposed scoring configuration to preview.</p>
+   * @public
+   */
+  scoreThresholds?: ScoreThresholds | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetResilienceScoreResponse {
+  /**
+   * <p>The ARN of the service.</p>
+   * @public
+   */
+  serviceArn: string | undefined;
+
+  /**
+   * <p>The resilience score of the service.</p>
+   * @public
+   */
+  resilienceScore?: ResilienceScore | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetScoringConfigurationRequest {}
+
+/**
+ * <p>Contains the resilience scoring configuration of an account.</p>
+ * @public
+ */
+export interface ScoringConfiguration {
+  /**
+   * <p>The enablement status of scoring for the account.</p>
+   * @public
+   */
+  status: EnablementStatus | undefined;
+
+  /**
+   * <p>The scope of the scoring configuration.</p>
+   * @public
+   */
+  scope?: ScoringConfigurationScope | undefined;
+
+  /**
+   * <p>The source of the active scoring configuration.</p>
+   * @public
+   */
+  source?: ScoringConfigurationSource | undefined;
+
+  /**
+   * <p>The settings of the signals that contribute to the resilience score.</p>
+   * @public
+   */
+  signals?: ScoringSignals | undefined;
+
+  /**
+   * <p>The score thresholds that define the score bands.</p>
+   * @public
+   */
+  scoreThresholds?: ScoreThresholds | undefined;
+
+  /**
+   * <p>The timestamp when the configuration was last updated.</p>
+   * @public
+   */
+  updatedAt?: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetScoringConfigurationResponse {
+  /**
+   * <p>The active scoring configuration for your account.</p>
+   * @public
+   */
+  scoringConfiguration: ScoringConfiguration | undefined;
+}
+
+/**
  * @public
  */
 export interface GetServiceRequest {
@@ -3335,6 +3828,12 @@ export interface TestRun {
    * @public
    */
   errorMessage?: string | undefined;
+
+  /**
+   * <p>Reason code for a FAILED, FAILED_TO_COMPLETE, or ERROR run.</p>
+   * @public
+   */
+  reasonCode?: TestRunReasonCode | undefined;
 
   /**
    * <p>The stop conditions snapshotted from the test when the run was started.</p>
@@ -4748,6 +5247,12 @@ export interface ServiceAchievabilityUpdatedMetadata {
    * @public
    */
   multiRegionRtoRpo?: string | undefined;
+
+  /**
+   * <p>Specifies the updated achievability status of the data recovery time between backups.</p>
+   * @public
+   */
+  dataRecoveryTimeBetweenBackups?: string | undefined;
 }
 
 /**
@@ -5818,6 +6323,24 @@ export interface ListServicesRequest {
 }
 
 /**
+ * <p>Contains the resilience score of a service, without its signals.</p>
+ * @public
+ */
+export interface ResilienceScoreSummary {
+  /**
+   * <p>The resilience score of the service, from 0 to 100.</p>
+   * @public
+   */
+  score?: number | undefined;
+
+  /**
+   * <p>The band that the resilience score falls into.</p>
+   * @public
+   */
+  band?: ScoreBand | undefined;
+}
+
+/**
  * <p>Contains summary information about a service.</p>
  * @public
  */
@@ -5913,6 +6436,12 @@ export interface ServiceSummary {
   accountId?: string | undefined;
 
   /**
+   * <p>The resilience score of the service, without its signals.</p>
+   * @public
+   */
+  resilienceScore?: ResilienceScoreSummary | undefined;
+
+  /**
    * <p>The timestamp when the service was created.</p>
    * @public
    */
@@ -5937,6 +6466,130 @@ export interface ListServicesResponse {
 
   /**
    * <p>Pagination token.</p>
+   * @public
+   */
+  nextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListServiceScoreEventsRequest {
+  /**
+   * <p>The ARN of the service to list score events for.</p>
+   * @public
+   */
+  serviceArn: string | undefined;
+
+  /**
+   * <p>The start time for filtering events.</p>
+   * @public
+   */
+  startTime?: Date | undefined;
+
+  /**
+   * <p>The end time for filtering events.</p>
+   * @public
+   */
+  endTime?: Date | undefined;
+
+  /**
+   * <p>The maximum number of events to return, from 1 to 100. The default is 100.</p>
+   * @public
+   */
+  maxResults?: number | undefined;
+
+  /**
+   * <p>The token for the next page of results.</p>
+   * @public
+   */
+  nextToken?: string | undefined;
+}
+
+/**
+ * <p>Contains the title and description of a score event.</p>
+ * @public
+ */
+export interface ServiceScoreEventDetails {
+  /**
+   * <p>The title of the event.</p>
+   * @public
+   */
+  title: string | undefined;
+
+  /**
+   * <p>The description of the event.</p>
+   * @public
+   */
+  description?: string | undefined;
+}
+
+/**
+ * <p>Contains a change in the resilience score of a service and its cause.</p>
+ * @public
+ */
+export interface ServiceScoreEvent {
+  /**
+   * <p>The unique identifier of the event.</p>
+   * @public
+   */
+  eventId: string | undefined;
+
+  /**
+   * <p>The timestamp of the event.</p>
+   * @public
+   */
+  timestamp: Date | undefined;
+
+  /**
+   * <p>The ARN of the service the event belongs to.</p>
+   * @public
+   */
+  serviceArn: string | undefined;
+
+  /**
+   * <p>The type of the event.</p>
+   * @public
+   */
+  eventType: ServiceScoreEventType | undefined;
+
+  /**
+   * <p>The score of the service before the change.</p>
+   * @public
+   */
+  oldScore?: number | undefined;
+
+  /**
+   * <p>The score of the service after the change.</p>
+   * @public
+   */
+  newScore?: number | undefined;
+
+  /**
+   * <p>The band of the score after the change.</p>
+   * @public
+   */
+  band?: ScoreBand | undefined;
+
+  /**
+   * <p>The title and description of the event.</p>
+   * @public
+   */
+  eventDetails?: ServiceScoreEventDetails | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListServiceScoreEventsResponse {
+  /**
+   * <p>The list of score events.</p>
+   * @public
+   */
+  events: ServiceScoreEvent[] | undefined;
+
+  /**
+   * <p>The token for the next page of results.</p>
    * @public
    */
   nextToken?: string | undefined;
@@ -6982,6 +7635,12 @@ export interface TestRunSummary {
   errorMessage?: string | undefined;
 
   /**
+   * <p>Reason code for a FAILED, FAILED_TO_COMPLETE, or ERROR run.</p>
+   * @public
+   */
+  reasonCode?: TestRunReasonCode | undefined;
+
+  /**
    * <p>Indicates whether the test run targets resources in a single AWS account or across multiple accounts.</p>
    * @public
    */
@@ -7725,6 +8384,46 @@ export interface ListUserJourneysResponse {
 /**
  * @public
  */
+export interface PutScoringConfigurationRequest {
+  /**
+   * <p>The enablement status of scoring for your account.</p>
+   * @public
+   */
+  status: EnablementStatus | undefined;
+
+  /**
+   * <p>The scope of the scoring configuration.</p>
+   * @public
+   */
+  scope: ScoringConfigurationScope | undefined;
+
+  /**
+   * <p>The settings of the signals that contribute to the resilience score.</p>
+   * @public
+   */
+  signals?: ScoringSignals | undefined;
+
+  /**
+   * <p>The score thresholds that define the score bands.</p>
+   * @public
+   */
+  scoreThresholds?: ScoreThresholds | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PutScoringConfigurationResponse {
+  /**
+   * <p>The saved scoring configuration.</p>
+   * @public
+   */
+  scoringConfiguration: ScoringConfiguration | undefined;
+}
+
+/**
+ * @public
+ */
 export interface PutTestSourcesRequest {
   /**
    * <p>The identifier of the test to add sources to.</p>
@@ -8264,136 +8963,4 @@ export interface UpdateServiceFunctionResponse {
    * @public
    */
   serviceFunction: ServiceFunction | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateSystemRequest {
-  /**
-   * <p>ARN identifier.</p>
-   * @public
-   */
-  systemArn: string | undefined;
-
-  /**
-   * <p>Resource description.</p>
-   * @public
-   */
-  description?: string | undefined;
-
-  /**
-   * <p>Whether cross-account sharing is enabled for the system.</p>
-   * @public
-   */
-  sharingEnabled?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateSystemResponse {
-  /**
-   * <p>The updated system.</p>
-   * @public
-   */
-  system: System | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateTestRequest {
-  /**
-   * <p>The identifier of the test to update.</p>
-   * @public
-   */
-  testId: string | undefined;
-
-  /**
-   * <p>The ARN of the service the test belongs to.</p>
-   * @public
-   */
-  serviceArn: string | undefined;
-
-  /**
-   * <p>The updated logging configuration for the test.</p>
-   * @public
-   */
-  loggingConfiguration?: LoggingConfiguration | undefined;
-
-  /**
-   * <p>The updated stop conditions for the test.</p>
-   * @public
-   */
-  stopConditions?: StopCondition[] | undefined;
-
-  /**
-   * <p>The updated IAM execution role name.</p>
-   * @public
-   */
-  roleName?: string | undefined;
-
-  /**
-   * <p>The updated parameter values for the test.</p>
-   * @public
-   */
-  parameters?: Record<string, string[]> | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateTestResponse {
-  /**
-   * <p>The updated test.</p>
-   * @public
-   */
-  test: Test | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateUserJourneyRequest {
-  /**
-   * <p>ARN identifier.</p>
-   * @public
-   */
-  systemArn: string | undefined;
-
-  /**
-   * <p>The identifier of the user journey to update.</p>
-   * @public
-   */
-  userJourneyId: string | undefined;
-
-  /**
-   * <p>Entity label (not part of ARN — spaces allowed).</p>
-   * @public
-   */
-  name?: string | undefined;
-
-  /**
-   * <p>Resource description.</p>
-   * @public
-   */
-  description?: string | undefined;
-
-  /**
-   * <p>ARN identifier.</p>
-   * @public
-   */
-  policyArn?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateUserJourneyResponse {
-  /**
-   * <p>The updated user journey.</p>
-   * @public
-   */
-  userJourney: UserJourney | undefined;
 }

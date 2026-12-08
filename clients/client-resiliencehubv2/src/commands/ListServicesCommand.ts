@@ -82,6 +82,10 @@ export interface ListServicesCommandOutput extends ListServicesResponse, __Metad
  * //       organizationId: "STRING_VALUE",
  * //       ouId: "STRING_VALUE",
  * //       accountId: "STRING_VALUE",
+ * //       resilienceScore: { // ResilienceScoreSummary
+ * //         score: Number("double"),
+ * //         band: "GOOD" || "FAIR" || "NEEDS_ATTENTION",
+ * //       },
  * //       createdAt: new Date("TIMESTAMP"),
  * //       updatedAt: new Date("TIMESTAMP"),
  * //     },
