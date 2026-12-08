@@ -108,6 +108,13 @@ export class DynamoDBDocument extends DynamoDBDocumentClient {
     return new DynamoDBDocument(client, translateConfig);
   }
 
+  /**
+   * Creates the client from config, using this package's own copy of
+   * `@aws-sdk/client-dynamodb`. `destroy()` closes the client created here.
+   *
+   * @public
+   *
+   */
   static fromConfig(config: DynamoDBClientConfig = {}, translateConfig?: TranslateConfig) {
     const client = new DynamoDBClient(config);
     const doc = new DynamoDBDocument(client, translateConfig);

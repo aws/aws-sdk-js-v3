@@ -180,6 +180,12 @@ final class DocumentBareBonesClientGenerator implements Runnable {
             }
         );
         writer.write("");
+        writer.writeDocs("""
+            Creates the client from config, using this package's own copy of
+            `@aws-sdk/client-dynamodb`. `destroy()` closes the client created here.
+
+            @public
+            """);
         writer.openBlock(
             "static fromConfig(config: $LConfig = {}, translateConfig?: $L) {",
             "}",
