@@ -96,12 +96,13 @@ export class Upload extends EventEmitter {
     this.leavePartsOnError = options.leavePartsOnError || this.leavePartsOnError;
     this.tags = options.tags || this.tags;
 
-    this.ownsClient = !options.client && !!options.clientConfig;
-    this.client = options.client ?? (options.clientConfig ? new S3Client(options.clientConfig) : (undefined as any));
     this.params = options.params;
 
     if (!this.params) {
       throw new Error(`InputError: Upload requires params to be passed to upload.`);
+    }
+    if (!options.client && !options.clientConfig) {
+      throw new Error(`InputError: Upload requires a AWS client to do uploads with.`);
     }
 
     // set progress defaults
@@ -118,6 +119,10 @@ export class Upload extends EventEmitter {
     }
 
     this.__validateInput();
+
+    // Created last so a failed validation does not leave an open client behind.
+    this.ownsClient = !options.client;
+    this.client = options.client ?? new S3Client(options.clientConfig!);
   }
 
   async abort(): Promise<void> {
@@ -505,10 +510,6 @@ to input.params.ContentLength in bytes.
   }
 
   private __validateInput(): void {
-    if (!this.client) {
-      throw new Error(`InputError: Upload requires a AWS client to do uploads with.`);
-    }
-
     if (this.partSize < Upload.MIN_PART_SIZE) {
       throw new Error(
         `EntityTooSmall: Your proposed upload part size [${this.partSize}] is smaller than the minimum allowed size [${Upload.MIN_PART_SIZE}] (5MB)`

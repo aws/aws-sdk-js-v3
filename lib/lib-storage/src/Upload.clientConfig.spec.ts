@@ -55,4 +55,15 @@ describe("Upload clientConfig", () => {
   it("throws without client or clientConfig", () => {
     expect(() => new Upload({ params: { Bucket: "b", Key: "k", Body: "hello" } })).toThrow(/requires a AWS client/);
   });
+
+  it("still validates input when given clientConfig", () => {
+    expect(
+      () =>
+        new Upload({
+          clientConfig: { region: "us-west-2", credentials },
+          partSize: 1,
+          params: { Bucket: "b", Key: "k", Body: "hello" },
+        })
+    ).toThrow(/EntityTooSmall/);
+  });
 });
