@@ -160,8 +160,14 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
 
   protected constructor(config: S3TransferManagerConfig, deps: S3TransferManagerRuntimeDependencies) {
     this.deps = deps;
-    this.requestChecksumCalculation = config.requestChecksumCalculation ?? "WHEN_SUPPORTED";
-    this.responseChecksumValidation = config.responseChecksumValidation ?? "WHEN_SUPPORTED";
+    const requestChecksumCalculation =
+      config.requestChecksumCalculation ?? config.clientConfig?.requestChecksumCalculation ?? "WHEN_SUPPORTED";
+    const responseChecksumValidation =
+      config.responseChecksumValidation ?? config.clientConfig?.responseChecksumValidation ?? "WHEN_SUPPORTED";
+    this.requestChecksumCalculation =
+      typeof requestChecksumCalculation === "string" ? requestChecksumCalculation : "WHEN_SUPPORTED";
+    this.responseChecksumValidation =
+      typeof responseChecksumValidation === "string" ? responseChecksumValidation : "WHEN_SUPPORTED";
     this.maxConcurrentUploads = config.maxConcurrentUploads ?? 32;
     this.maxConcurrentDownloads = config.maxConcurrentDownloads ?? 32;
     this.maxInMemoryBytes = config.maxInMemoryBytes ?? 8 * 1024 * 1024 * 1024; // 8 GB
@@ -172,8 +178,8 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
       config.s3 ??
       new S3Client({
         ...config.clientConfig,
-        requestChecksumCalculation: this.requestChecksumCalculation,
-        responseChecksumValidation: this.responseChecksumValidation,
+        requestChecksumCalculation,
+        responseChecksumValidation,
       });
 
     if (this.workerThreadCount > 1) {

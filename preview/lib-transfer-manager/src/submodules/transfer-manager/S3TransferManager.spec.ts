@@ -82,6 +82,20 @@ describe("S3TransferManager Unit Tests", () => {
       expect(await tm.s3.config.requestChecksumCalculation()).toBe("WHEN_SUPPORTED");
     });
 
+    it("Should default the checksum options from clientConfig", async () => {
+      const tm = new S3TransferManager({
+        clientConfig: {
+          region: "eu-west-1",
+          requestChecksumCalculation: "WHEN_REQUIRED",
+          responseChecksumValidation: "WHEN_REQUIRED",
+        },
+      }) as any;
+      expect(tm.requestChecksumCalculation).toBe("WHEN_REQUIRED");
+      expect(tm.responseChecksumValidation).toBe("WHEN_REQUIRED");
+      expect(await tm.s3.config.requestChecksumCalculation()).toBe("WHEN_REQUIRED");
+      expect(await tm.s3.config.responseChecksumValidation()).toBe("WHEN_REQUIRED");
+    });
+
     it("Should ignore clientConfig when s3 is provided", () => {
       const tm = new S3TransferManager({ s3: client, clientConfig: { region: "eu-west-1" } }) as any;
       expect(tm.s3).toBe(client);

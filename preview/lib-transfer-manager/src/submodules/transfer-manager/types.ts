@@ -26,8 +26,8 @@ export interface S3TransferManagerConfig {
   /**
    * Config used to create the S3 client from this package's own copy of
    * `@aws-sdk/client-s3`. Ignored if `s3` is provided.
-   * `requestChecksumCalculation` and `responseChecksumValidation` are taken from this
-   * configuration's own options of the same name.
+   * `requestChecksumCalculation` and `responseChecksumValidation` default to the values
+   * set here, and are overridden by this configuration's own options of the same name.
    */
   clientConfig?: S3ClientConfig;
   /**
