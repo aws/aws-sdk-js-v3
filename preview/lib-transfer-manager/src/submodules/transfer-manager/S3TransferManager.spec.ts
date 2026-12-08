@@ -1,3 +1,4 @@
+import type { S3ClientConfig } from "@aws-sdk/client-s3";
 import { S3, S3Client } from "@aws-sdk/client-s3";
 import { createReadStream, existsSync, readFileSync } from "node:fs";
 import { mkdir, mkdtemp, readdir, readFile, rm, stat, symlink, writeFile } from "node:fs/promises";
@@ -94,6 +95,21 @@ describe("S3TransferManager Unit Tests", () => {
       expect(tm.responseChecksumValidation).toBe("WHEN_REQUIRED");
       expect(await tm.s3.config.requestChecksumCalculation()).toBe("WHEN_REQUIRED");
       expect(await tm.s3.config.responseChecksumValidation()).toBe("WHEN_REQUIRED");
+    });
+
+    it("Should throw if a checksum option in clientConfig is not a string", () => {
+      expect(
+        () =>
+          new S3TransferManager({ clientConfig: { requestChecksumCalculation: (async () => "WHEN_REQUIRED") as any } })
+      ).toThrow(/requestChecksumCalculation must be/);
+      expect(() => new S3TransferManager({ clientConfig: { responseChecksumValidation: "NEVER" as any } })).toThrow(
+        /responseChecksumValidation must be/
+      );
+    });
+
+    it("Should accept a prebuilt S3ClientConfig", () => {
+      const shared: S3ClientConfig = { region: "eu-west-1" };
+      expect(() => new S3TransferManager({ clientConfig: shared })).not.toThrow();
     });
 
     it("Should ignore clientConfig when s3 is provided", () => {

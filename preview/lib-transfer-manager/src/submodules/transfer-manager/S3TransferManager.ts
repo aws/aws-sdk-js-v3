@@ -132,6 +132,16 @@ export interface S3TransferManagerConstructor {
   new (config?: S3TransferManagerConfig): IS3TransferManager;
 }
 
+const checksumOption = (name: string, value: unknown): "WHEN_SUPPORTED" | "WHEN_REQUIRED" => {
+  if (value === undefined) {
+    return "WHEN_SUPPORTED";
+  }
+  if (value === "WHEN_SUPPORTED" || value === "WHEN_REQUIRED") {
+    return value;
+  }
+  throw new Error(`S3TransferManager: ${name} must be "WHEN_SUPPORTED" or "WHEN_REQUIRED".`);
+};
+
 /**
  * @internal
  */
@@ -160,10 +170,14 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
 
   protected constructor(config: S3TransferManagerConfig, deps: S3TransferManagerRuntimeDependencies) {
     this.deps = deps;
-    this.requestChecksumCalculation =
-      config.requestChecksumCalculation ?? config.clientConfig?.requestChecksumCalculation ?? "WHEN_SUPPORTED";
-    this.responseChecksumValidation =
-      config.responseChecksumValidation ?? config.clientConfig?.responseChecksumValidation ?? "WHEN_SUPPORTED";
+    this.requestChecksumCalculation = checksumOption(
+      "requestChecksumCalculation",
+      config.requestChecksumCalculation ?? config.clientConfig?.requestChecksumCalculation
+    );
+    this.responseChecksumValidation = checksumOption(
+      "responseChecksumValidation",
+      config.responseChecksumValidation ?? config.clientConfig?.responseChecksumValidation
+    );
     this.maxConcurrentUploads = config.maxConcurrentUploads ?? 32;
     this.maxConcurrentDownloads = config.maxConcurrentDownloads ?? 32;
     this.maxInMemoryBytes = config.maxInMemoryBytes ?? 8 * 1024 * 1024 * 1024; // 8 GB
