@@ -593,6 +593,28 @@ The `AdaptiveRetryStrategy` is similar to the `StandardRetryStrategy`, but
 contains an additional `RateLimiter`. For details, inspect the source code at
 https://github.com/smithy-lang/smithy-typescript/blob/main/packages/util-retry/src/AdaptiveRetryStrategy.ts.
 
+#### Clock skew correction
+
+The SDK corrects for a skewed local clock by reading the server's `Date` header
+from successful responses and from unsuccessful ones, such as SigV4 validation errors.
+If the SDK can discern that a request failed because of clock skew, it initiates a retry
+that signs with the corrected timestamp.
+
+Setting `maxAttempts` to 1 (no retries) prevents an initially skewed request from
+retrying with a corrected signing timestamp.
+
+Clock skew correction is scoped to a client instance. If your runtime environment's clock is skewed,
+each new client retries its first request. To avoid this, pass an explicit
+`systemClockOffset` in milliseconds when constructing the client.
+
+```ts
+// Example: setting systemClockOffset
+new S3Client({
+  // the local clock is 10 minutes behind the server
+  systemClockOffset: 10 * 60 * 1000,
+});
+```
+
 ### Logger `logger`
 
 ```ts
