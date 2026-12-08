@@ -1,6 +1,10 @@
 // smithy-typescript generated code
 import type {
+  AutomatedInteractionSummaryFailureCode,
+  AutomatedInteractionSummaryStatus,
   ExtractedInformationFailureCode,
+  InputType,
+  InteractionStage,
   PostContactSummaryFailureCode,
   PostContactSummaryStatus,
   SentimentValue,
@@ -133,6 +137,65 @@ export interface ListRealtimeContactAnalysisSegmentsRequest {
 }
 
 /**
+ * <p>Information about the automated interaction summary. This summary describes the
+ *             self-service part of the contact, such as the customer's interaction with an
+ *             interactive voice response (IVR) system, before the contact reaches an agent.</p>
+ * @public
+ */
+export interface AutomatedInteractionSummary {
+  /**
+   * <p>The content of the summary.</p>
+   * @public
+   */
+  Content?: string | undefined;
+
+  /**
+   * <p>Whether the summary was successfully COMPLETED or FAILED to be generated.</p>
+   * @public
+   */
+  Status: AutomatedInteractionSummaryStatus | undefined;
+
+  /**
+   * <p>If the summary failed to be generated, one of the following failure codes
+   *             occurs:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>QUOTA_EXCEEDED</code>: The number of concurrent analytics jobs reached
+   *                     your service quota.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>INSUFFICIENT_CONVERSATION_CONTENT</code>: The automated interaction did
+   *                     not have enough content to generate a summary.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FAILED_SAFETY_GUIDELINES</code>: The generated summary cannot be
+   *                     provided because it failed to meet system safety guidelines.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>INVALID_ANALYSIS_CONFIGURATION</code>: This code occurs when, for
+   *                     example, you're using a <a href="https://docs.aws.amazon.com/connect/latest/adminguide/supported-languages.html#supported-languages-contact-lens">language</a> that isn't supported by generative AI-powered
+   *                     summaries. </p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>INTERNAL_ERROR</code>: Internal system error.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>CRIS_ONLY_FEATURE</code>: The summary requires cross-Region
+   *                     inference, which is not enabled for your instance.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  FailureCode?: AutomatedInteractionSummaryFailureCode | undefined;
+}
+
+/**
  * <p>The section of the contact audio where a match was detected.</p>
  * @public
  */
@@ -185,6 +248,26 @@ export interface Categories {
    * @public
    */
   MatchedDetails: Record<string, CategoryDetails> | undefined;
+
+  /**
+   * <p>The stage of the contact in which the categories matched. The value is one of
+   *             the following:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>AGENT_INTERACTION</code>: The part of the contact after an agent
+   *                     joins and before the contact disconnects or the agent starts after
+   *                     contact work (ACW).</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>AFTER_CONTACT_WORK</code>: After contact work (ACW), after the
+   *                     conversation with the agent ends.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  InteractionStage?: InteractionStage | undefined;
 }
 
 /**
@@ -270,6 +353,15 @@ export interface ExtractedInformation {
    * @public
    */
   FailureCode?: ExtractedInformationFailureCode | undefined;
+
+  /**
+   * <p>The stage of the contact from which the information was extracted. For
+   *             extracted information, the value is <code>AGENT_INTERACTION</code>: the part of
+   *             the contact after an agent joins and before the contact disconnects or the agent
+   *             starts after contact work (ACW).</p>
+   * @public
+   */
+  InteractionStage?: InteractionStage | undefined;
 }
 
 /**
@@ -318,6 +410,11 @@ export interface PostContactSummary {
    *             <li>
    *                <p>
    *                   <code>INTERNAL_ERROR</code>: Internal system error.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>CRIS_ONLY_FEATURE</code>: The summary requires cross-Region
+   *                     inference, which is not enabled for your instance.</p>
    *             </li>
    *          </ul>
    * @public
@@ -415,6 +512,34 @@ export interface Transcript {
    * @public
    */
   LanguageCode?: string | undefined;
+
+  /**
+   * <p>The stage of the contact in which this piece of transcript occurred. For
+   *             transcripts, the value is one of the following:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>AUTOMATED_INTERACTION</code>: The self-service part of the contact,
+   *                     such as an interactive voice response (IVR) system, before an agent
+   *                     joins.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>AGENT_INTERACTION</code>: The part of the contact after an agent
+   *                     joins and before the contact disconnects or the agent starts after
+   *                     contact work (ACW).</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  InteractionStage?: InteractionStage | undefined;
+
+  /**
+   * <p>How the customer provided this input. Valid values are <code>VOICE</code> and
+   *             <code>DTMF</code> (keypad entry).</p>
+   * @public
+   */
+  InputType?: InputType | undefined;
 }
 
 /**
@@ -445,6 +570,13 @@ export interface RealtimeContactAnalysisSegment {
    * @public
    */
   ExtractedInformation?: ExtractedInformation | undefined;
+
+  /**
+   * <p>Information about the automated interaction summary. This summary describes the
+   *             self-service part of the contact, before the contact reaches an agent.</p>
+   * @public
+   */
+  AutomatedInteractionSummary?: AutomatedInteractionSummary | undefined;
 }
 
 /**
