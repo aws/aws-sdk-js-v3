@@ -71,6 +71,12 @@
       "node": "./dist-cjs/submodules/client-s3/index.js",
       "import": "./dist-es/submodules/client-s3/index.js",
       "require": "./dist-cjs/submodules/client-s3/index.js"
+    },
+    "./package.json": {
+      "module": "./package.json",
+      "node": "./package.json",
+      "import": "./package.json",
+      "require": "./package.json"
     }
   },
   "publishConfig": {

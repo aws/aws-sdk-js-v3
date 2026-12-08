@@ -45,6 +45,12 @@
       "node": "./dist-cjs/submodules/client-dynamodb/index.js",
       "import": "./dist-es/submodules/client-dynamodb/index.js",
       "require": "./dist-cjs/submodules/client-dynamodb/index.js"
+    },
+    "./package.json": {
+      "module": "./package.json",
+      "node": "./package.json",
+      "import": "./package.json",
+      "require": "./package.json"
     }
   },
   "scripts": {
