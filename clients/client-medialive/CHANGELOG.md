@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1187.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1186.0...v3.1187.0) (2026-12-08)
+
+
+### Features
+
+* **client-medialive:** AWS Elemental MediaLive adds motion graphics overlays for Smart crop outputs, letting you render separate HTML graphics on smart-cropped video descriptions. ([16fa6a2](https://github.com/aws/aws-sdk-js-v3/commit/16fa6a2696a39483529b514027abd98263bb46a5))
+
+
+
+
+
 # [3.1186.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1185.0...v3.1186.0) (2026-12-07)
 
 **Note:** Version bump only for package @aws-sdk/client-medialive

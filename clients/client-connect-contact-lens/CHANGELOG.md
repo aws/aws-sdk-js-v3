@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1187.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1186.0...v3.1187.0) (2026-12-08)
+
+
+### Features
+
+* **client-connect-contact-lens:** Amazon Connect Contact Lens real-time analysis now returns automated interaction summaries, interaction stage, and DTMF or voice input type for self-service IVR segments. ([fac75c9](https://github.com/aws/aws-sdk-js-v3/commit/fac75c95e38483bdcd345c2bbf30a183198fda06))
+
+
+
+
+
 # [3.1186.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1185.0...v3.1186.0) (2026-12-07)
 
 **Note:** Version bump only for package @aws-sdk/client-connect-contact-lens

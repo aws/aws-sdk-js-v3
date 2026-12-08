@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1187.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1186.0...v3.1187.0) (2026-12-08)
+
+
+### Features
+
+* **client-resiliencehubv2:** AWS Resilience Hub adds resilience scores for services, with configurable weights and thresholds, score history, and the score on each service. It also adds the "Failed to complete" test run status and a reasonCode field explaining why a test run did not pass. ([b11df86](https://github.com/aws/aws-sdk-js-v3/commit/b11df86bb2b1770e419ad35b1711036842ecfe83))
+
+
+
+
+
 # [3.1186.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1185.0...v3.1186.0) (2026-12-07)
 
 **Note:** Version bump only for package @aws-sdk/client-resiliencehubv2

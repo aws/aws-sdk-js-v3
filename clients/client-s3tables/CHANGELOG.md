@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1187.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1186.0...v3.1187.0) (2026-12-08)
+
+
+### Features
+
+* **client-s3tables:** Adds support for Amazon CloudWatch metrics for S3 Tables replication. PutTableBucketReplication and PutTableReplication now support a metrics configuration for each replication destination, and GetTableBucketReplication and GetTableReplication return it. ([c9f7cb7](https://github.com/aws/aws-sdk-js-v3/commit/c9f7cb74fc67040021d8bd1b0b75ecdc9c330b3d))
+
+
+
+
+
 # [3.1186.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1185.0...v3.1186.0) (2026-12-07)
 
 **Note:** Version bump only for package @aws-sdk/client-s3tables

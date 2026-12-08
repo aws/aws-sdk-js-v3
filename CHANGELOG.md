@@ -3,6 +3,26 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1187.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1186.0...v3.1187.0) (2026-12-08)
+
+
+### Features
+
+* **client-connect-contact-lens:** Amazon Connect Contact Lens real-time analysis now returns automated interaction summaries, interaction stage, and DTMF or voice input type for self-service IVR segments. ([fac75c9](https://github.com/aws/aws-sdk-js-v3/commit/fac75c95e38483bdcd345c2bbf30a183198fda06))
+* **client-evs:** Amazon EVS adds support for the i7ie.metal-24xl EC2 bare metal instance type for self-deployed VMware Cloud Foundation environments. This instance type uses local NVMe instance storage with vSAN, like i7i.metal-24xl. ([5d8ea71](https://github.com/aws/aws-sdk-js-v3/commit/5d8ea71bed5dcd68a2e3c4703d531548ec881ac0))
+* **client-invoicing:** Adds the GetEinvoiceDocument operation, which returns one of your e-invoices as a document in a standard e-invoicing format, and adds the CUSTOM procurement portal option with optional contacts for procurement portal preferences. ([69856ac](https://github.com/aws/aws-sdk-js-v3/commit/69856acb26a96272772a7afab9aa21178d03d5e7))
+* **client-lambda:** Added ResourceConflictException to the RemovePermission API error list, returned when concurrent policy updates conflict. Added InvalidParameterValueException to the GetAccountSettings API error list, returned when a request is malformed. ([ed920f0](https://github.com/aws/aws-sdk-js-v3/commit/ed920f0c5b6adbcee43a55489daeedfc81b00ff0))
+* **client-medialive:** AWS Elemental MediaLive adds motion graphics overlays for Smart crop outputs, letting you render separate HTML graphics on smart-cropped video descriptions. ([16fa6a2](https://github.com/aws/aws-sdk-js-v3/commit/16fa6a2696a39483529b514027abd98263bb46a5))
+* **client-resiliencehubv2:** AWS Resilience Hub adds resilience scores for services, with configurable weights and thresholds, score history, and the score on each service. It also adds the "Failed to complete" test run status and a reasonCode field explaining why a test run did not pass. ([b11df86](https://github.com/aws/aws-sdk-js-v3/commit/b11df86bb2b1770e419ad35b1711036842ecfe83))
+* **client-s3tables:** Adds support for Amazon CloudWatch metrics for S3 Tables replication. PutTableBucketReplication and PutTableReplication now support a metrics configuration for each replication destination, and GetTableBucketReplication and GetTableReplication return it. ([c9f7cb7](https://github.com/aws/aws-sdk-js-v3/commit/c9f7cb74fc67040021d8bd1b0b75ecdc9c330b3d))
+* **client-sagemaker:** Adds HiddenSpaceFeatures to StudioWebPortalSettings, letting administrators hide the remote access, space templates, and share-with-domain options in SageMaker Studio. ([7a73bb0](https://github.com/aws/aws-sdk-js-v3/commit/7a73bb0c514e693a020fdcedfd529bf42ca0d268))
+* **client-startups:** Initial release of the AWS Startups service ([97ba3a0](https://github.com/aws/aws-sdk-js-v3/commit/97ba3a03f1cc163fd3326be63689127cefcd7b94))
+* **clients:** update client endpoints as of 2026-12-08 ([76f6fcb](https://github.com/aws/aws-sdk-js-v3/commit/76f6fcb1cac7624a88208eaa6a35200fdacdcb11))
+
+
+
+
+
 # [3.1186.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1185.0...v3.1186.0) (2026-12-07)
 
 
