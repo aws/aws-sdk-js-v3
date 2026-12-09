@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1188.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1187.0...v3.1188.0) (2026-12-09)
+
+
+### Features
+
+* **client-sesv2:** Amazon SES now supports message threading for conversational email. Use the new MessageThreading option in TrackingOptions of CreateConfigurationSet and UpdateConfigurationSet to add a unique Reply-To address to your emails and route replies to a Mail Manager rule set. ([d1aa04e](https://github.com/aws/aws-sdk-js-v3/commit/d1aa04e87740d7ee09dbc0e8f2791176eeba410f))
+
+
+
+
+
 # [3.1187.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1186.0...v3.1187.0) (2026-12-08)
 
 **Note:** Version bump only for package @aws-sdk/client-sesv2

@@ -47,6 +47,13 @@
 
 
 
+
+# 3.1002.9 (2026-12-09)
+### Chores
+* **checksums:** update dependencies.
+
+
+
 # 3.1002.8 (2026-12-04)
 ### Chores
 * **codegen:** sync for credential invalidation retry and imds ([#8459](https://github.com/aws/aws-sdk-js-v3/issues/8459)) ([4230a51](https://github.com/aws/aws-sdk-js-v3/commit/4230a51b8e438c0d04fae83a17853311031d2843))

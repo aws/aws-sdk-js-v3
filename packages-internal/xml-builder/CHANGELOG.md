@@ -28,6 +28,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.972.45 (2026-12-09)
+### Docs
+* on DOMParser polyfill ([#8463](https://github.com/aws/aws-sdk-js-v3/issues/8463)) ([e33f24e](https://github.com/aws/aws-sdk-js-v3/commit/e33f24e4548aa90388777c933d796b2e9579269c))
+
+
+
 # 3.972.44 (2026-12-04)
 ### Chores
 * **codegen:** sync for credential invalidation retry and imds ([#8459](https://github.com/aws/aws-sdk-js-v3/issues/8459)) ([4230a51](https://github.com/aws/aws-sdk-js-v3/commit/4230a51b8e438c0d04fae83a17853311031d2843))

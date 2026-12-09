@@ -95,6 +95,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.973.64 (2026-12-09)
+### Chores
+* **dynamodb-codec:** update dependencies.
+
+
+
 # 3.973.63 (2026-12-07)
 ### Bug Fixes
 * **util-dynamodb:** preserve __proto__ attributes during conversion ([#8395](https://github.com/aws/aws-sdk-js-v3/issues/8395)) ([976fd2a](https://github.com/aws/aws-sdk-js-v3/commit/976fd2ac5366f1b7eb0ebffce7da5f1f767f703b))

@@ -3,6 +3,32 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1188.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1187.0...v3.1188.0) (2026-12-09)
+
+
+### Features
+
+* **client-agent-registry-control:** Minor formatting changes, no functional difference ([fbb8a59](https://github.com/aws/aws-sdk-js-v3/commit/fbb8a59cb6757298504006912c5e9d507f7788c7))
+* **client-agent-registry:** Minor formatting changes, no functional change ([3f64363](https://github.com/aws/aws-sdk-js-v3/commit/3f64363d58e8a6d247ee7cda87dd94cfc9972759))
+* **client-cloudformation:** Adds the PutTypePolicy, GetTypePolicy, and DeleteTypePolicy APIs. An AWS Organizations management account can use them to share a private CloudFormation resource type with accounts and organizational units in its organization. ([cb6035d](https://github.com/aws/aws-sdk-js-v3/commit/cb6035d5770ec7617185a51e07796017457daa57))
+* **client-connect:** This release updates the UpdateInstanceAttribute, DescribeInstanceAttribute, and ListInstanceAttributes APIs. You can use them to programmatically enable or disable recording of live screen monitoring sessions on the specified Amazon Connect Customer instance. ([5cee182](https://github.com/aws/aws-sdk-js-v3/commit/5cee182af858b49d203ff5f6fbe011fd6bdcd139))
+* **client-datazone:** Adds subscribedLocation (account ID and Region) support for identity-based subscriptions. Adds defaultSubscribedLocation to CreateSubscriptionRequest and subscribedLocation to CreateSubscriptionGrant, and returns them in the subscription, subscription request, and subscription grant APIs. ([77ddea8](https://github.com/aws/aws-sdk-js-v3/commit/77ddea8d9f23c621ad6e6d244493c8f2adc957c3))
+* **client-ec2:** Adds support for applying your organization path as a stamp on your EC2 images (AMIs) and configuring organization paths as ImageProviders in Allowed AMIs ([23f45ec](https://github.com/aws/aws-sdk-js-v3/commit/23f45ecf212bde920672a62cb92dc0f977d8fe71))
+* **client-eks:** Adds support for worker node Certificate Authorities (CA) cluster insights. ([528cad9](https://github.com/aws/aws-sdk-js-v3/commit/528cad99047fecd66f9fbbcedebfaea346c2f1ea))
+* **client-elementalinference:** Adds soccer and ice hockey as supported sports for play-by-play event clipping and fixture search. DeleteFeedPolicy can now return ConflictException. ([c391289](https://github.com/aws/aws-sdk-js-v3/commit/c3912894cb6a88427c605132d3149fe6fc6815fe))
+* **client-healthlake:** Updates documentation for AWS HealthLake backup and restore operations, adds a length constraint to the ProfileName parameter, and adds warnings to the TransformData documentation ([5b5f5bc](https://github.com/aws/aws-sdk-js-v3/commit/5b5f5bc227ad74fbfffb227c902ea900e67bfe39))
+* **client-iotsitewise:** Adds RedrivePipelineExecution to resume a failed Scenario Discovery pipeline execution by re-running only failed compute nodes, DeletePipelineExecutionArtifacts to delete retained artifacts, and artifact retention configuration on pipelines and executions. ([ede5891](https://github.com/aws/aws-sdk-js-v3/commit/ede5891d7059cf5921325a95e87e287e0eee093c))
+* **client-lambda:** Adds the CreateLayer, GetLayer, UpdateLayer, and DeleteLayer APIs to manage Lambda layers as resources. You can tag layers and use tags for attribute-based access control (ABAC) on layers and layer versions. ListLayers now supports filtering by layer state. ([93f4ddc](https://github.com/aws/aws-sdk-js-v3/commit/93f4ddc77d92c61d3c82addfaec3f7c8ca81c22f))
+* **client-mailmanager:** Amazon SES Mail Manager now supports the Reply rule action. Use it in a rule set to send replies that an AWS Lambda function or an Amazon Bedrock AgentCore Harness generates. GetArchiveMessage now also returns the conversation thread of an archived message. ([6abb3da](https://github.com/aws/aws-sdk-js-v3/commit/6abb3daa3d89a33585c3459e2c1630541cb42f5e))
+* **client-mediatailor:** AWS Elemental MediaTailor - Channel assembly programs can now optionally emit SCTE-35 program start (0x10) and program end (0x11) markers in HLS and DASH output. Set Scte35Markers with ProgramStartEndMarkers on CreateProgram, UpdateProgram, or an AlternateMedia item to turn the markers on. ([ba8ac31](https://github.com/aws/aws-sdk-js-v3/commit/ba8ac312e7a5d9aa4eff2fbb433bfe3ba249a3b1))
+* **client-security-ir:** Adds additional response fields to GetFindingMetrics API to support more accurate lifecycle metrics. ([aa81ddd](https://github.com/aws/aws-sdk-js-v3/commit/aa81ddd9d7b15ff9f79961cec41129285e95b6c3))
+* **client-sesv2:** Amazon SES now supports message threading for conversational email. Use the new MessageThreading option in TrackingOptions of CreateConfigurationSet and UpdateConfigurationSet to add a unique Reply-To address to your emails and route replies to a Mail Manager rule set. ([d1aa04e](https://github.com/aws/aws-sdk-js-v3/commit/d1aa04e87740d7ee09dbc0e8f2791176eeba410f))
+* **clients:** update client endpoints as of 2026-12-09 ([0be74d7](https://github.com/aws/aws-sdk-js-v3/commit/0be74d716c3fda1d8ca143ad62e05653c0960746))
+
+
+
+
+
 # [3.1187.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1186.0...v3.1187.0) (2026-12-08)
 
 

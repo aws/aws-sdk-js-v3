@@ -1,6 +1,6 @@
 {
   "name": "@aws-sdk/credential-provider-sso",
-  "version": "3.973.31",
+  "version": "3.973.32",
   "description": "AWS credential provider that exchanges a resolved SSO login token file for temporary AWS credentials",
   "keywords": [
     "aws",
@@ -45,9 +45,9 @@
     "test:integration:watch": "yarn g:vitest watch -c vitest.config.integ.mts"
   },
   "dependencies": {
-    "@aws-sdk/core": "workspace:^3.981.3",
-    "@aws-sdk/nested-clients": "workspace:^3.998.6",
-    "@aws-sdk/token-providers": "workspace:3.1187.0",
+    "@aws-sdk/core": "workspace:^3.981.4",
+    "@aws-sdk/nested-clients": "workspace:^3.998.7",
+    "@aws-sdk/token-providers": "workspace:3.1188.0",
     "@aws-sdk/types": "workspace:^3.975.2",
     "@smithy/core": "^3.42.0",
     "@smithy/types": "^4.21.0",

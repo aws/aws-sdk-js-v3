@@ -66,6 +66,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.972.64 (2026-12-09)
+### Chores
+* **middleware-recursion-detection:** update dependencies.
+
+
+
 # 3.972.63 (2026-12-04)
 ### Chores
 * **middleware-recursion-detection:** update dependencies.

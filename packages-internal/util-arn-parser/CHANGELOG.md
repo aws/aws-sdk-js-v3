@@ -59,6 +59,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.972.57 (2026-12-09)
+### Chores
+* **util-arn-parser:** update dependencies.
+
+
+
 # 3.972.56 (2026-12-04)
 ### Chores
 * **util-arn-parser:** update dependencies.

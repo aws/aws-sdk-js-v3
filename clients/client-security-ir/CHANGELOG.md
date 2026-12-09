@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1188.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1187.0...v3.1188.0) (2026-12-09)
+
+
+### Features
+
+* **client-security-ir:** Adds additional response fields to GetFindingMetrics API to support more accurate lifecycle metrics. ([aa81ddd](https://github.com/aws/aws-sdk-js-v3/commit/aa81ddd9d7b15ff9f79961cec41129285e95b6c3))
+
+
+
+
+
 # [3.1187.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1186.0...v3.1187.0) (2026-12-08)
 
 **Note:** Version bump only for package @aws-sdk/client-security-ir

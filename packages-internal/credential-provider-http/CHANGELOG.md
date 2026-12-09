@@ -93,6 +93,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.972.91 (2026-12-09)
+### Chores
+* **credential-provider-http:** update dependencies.
+
+
+
 # 3.972.90 (2026-12-04)
 ### Chores
 * **codegen:** sync for credential invalidation retry and imds ([#8459](https://github.com/aws/aws-sdk-js-v3/issues/8459)) ([4230a51](https://github.com/aws/aws-sdk-js-v3/commit/4230a51b8e438c0d04fae83a17853311031d2843))
