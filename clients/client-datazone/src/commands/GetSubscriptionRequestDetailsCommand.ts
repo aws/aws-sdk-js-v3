@@ -146,6 +146,10 @@ export interface GetSubscriptionRequestDetailsCommandOutput extends GetSubscript
  * //       content: "STRING_VALUE",
  * //     },
  * //   ],
+ * //   defaultSubscribedLocation: { // SubscribedLocation
+ * //     accountId: "STRING_VALUE", // required
+ * //     region: "STRING_VALUE", // required
+ * //   },
  * // };
  *
  * ```

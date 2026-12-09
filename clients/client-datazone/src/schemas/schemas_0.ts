@@ -942,7 +942,8 @@ const _SLIubs = "SubscribedListingItem";
 const _SLO = "SearchListingsOutput";
 const _SLe = "SearchListings";
 const _SLo = "SourceLocation";
-const _SLu = "SubscribedListings";
+const _SLu = "SubscribedLocation";
+const _SLub = "SubscribedListings";
 const _SMGR = "StartMetadataGenerationRun";
 const _SMGRI = "StartMetadataGenerationRunInput";
 const _SMGRO = "StartMetadataGenerationRunOutput";
@@ -1275,6 +1276,7 @@ const _dS = "deploymentStatus";
 const _dSCS = "dataSourceConfigurationSnapshot";
 const _dSI = "dataSourceId";
 const _dSIa = "dataSourceIdentifier";
+const _dSL = "defaultSubscribedLocation";
 const _dSRI = "dataSourceRunId";
 const _dT = "designationType";
 const _dTe = "deploymentType";
@@ -1641,6 +1643,7 @@ const _rFC = "relationalFilterConfigurations";
 const _rGTI = "requiredGlossaryTermIds";
 const _rI = "reviewerId";
 const _rIe = "repositoryId";
+const _rIeq = "requesterId";
 const _rIu = "runId";
 const _rM = "runMode";
 const _rMF = "requiredMetadataForms";
@@ -1714,6 +1717,7 @@ const _sL = "subscribedListings";
 const _sLI = "subscribedListingId";
 const _sLo = "sourceLocation";
 const _sLu = "subscribedListing";
+const _sLub = "subscribedLocation";
 const _sM = "selectionMode";
 const _sMA = "secretManagerArn";
 const _sMRC = "sageMakerRunConfiguration";
@@ -2006,8 +2010,8 @@ export var AcceptSubscriptionRequestInput$: StaticStructureSchema = [3, n0, _ASR
 ];
 export var AcceptSubscriptionRequestOutput$: StaticStructureSchema = [3, n0, _ASRO,
   0,
-  [_id, _cB, _dIo, _st, _cA, _uA, _rR, _sP, _sL, _uB, _rI, _dC, _eSI, _mF],
-  [0, 0, 0, 0, 4, 4, [() => RequestReason, 0], [() => SubscribedPrincipals, 0], [() => SubscribedListings, 0], 0, 0, [() => DecisionComment, 0], 0, [() => MetadataForms, 0]], 9
+  [_id, _cB, _dIo, _st, _cA, _uA, _rR, _sP, _sL, _uB, _rI, _dC, _eSI, _mF, _dSL],
+  [0, 0, 0, 0, 4, 4, [() => RequestReason, 0], [() => SubscribedPrincipals, 0], [() => SubscribedListings, 0], 0, 0, [() => DecisionComment, 0], 0, [() => MetadataForms, 0], () => SubscribedLocation$], 9
 ];
 export var AccountInfo$: StaticStructureSchema = [3, n0, _AI,
   0,
@@ -2296,8 +2300,8 @@ export var CancelSubscriptionInput$: StaticStructureSchema = [3, n0, _CSI,
 ];
 export var CancelSubscriptionOutput$: StaticStructureSchema = [3, n0, _CSO,
   0,
-  [_id, _cB, _dIo, _st, _cA, _uA, _sPu, _sLu, _uB, _sRI, _rP],
-  [0, 0, 0, 0, 4, 4, [() => SubscribedPrincipal$, 0], [() => SubscribedListing$, 0], 0, 0, 2], 8
+  [_id, _cB, _dIo, _st, _cA, _uA, _sPu, _sLu, _uB, _sRI, _rP, _dSL],
+  [0, 0, 0, 0, 4, 4, [() => SubscribedPrincipal$, 0], [() => SubscribedListing$, 0], 0, 0, 2, () => SubscribedLocation$], 8
 ];
 export var CellInformation$: StaticStructureSchema = [3, n0, _CI,
   0,
@@ -2651,23 +2655,23 @@ export var CreateRuleOutput$: StaticStructureSchema = [3, n0, _CRO,
 ];
 export var CreateSubscriptionGrantInput$: StaticStructureSchema = [3, n0, _CSGI,
   0,
-  [_dI, _eInv, _gE, _sTI, _aTN, _cT],
-  [[0, 1], 0, () => GrantedEntityInput$, 0, () => AssetTargetNames, [0, 4]], 3
+  [_dI, _eInv, _gE, _sTI, _aTN, _cT, _sPu, _sLub],
+  [[0, 1], 0, () => GrantedEntityInput$, 0, () => AssetTargetNames, [0, 4], () => SubscribedPrincipalInput$, () => SubscribedLocation$], 3
 ];
 export var CreateSubscriptionGrantOutput$: StaticStructureSchema = [3, n0, _CSGO,
   0,
-  [_id, _cB, _dIo, _cA, _uA, _sTIu, _gE, _st, _uB, _eInvi, _as, _sI],
-  [0, 0, 0, 4, 4, 0, () => GrantedEntity$, 0, 0, 0, () => SubscribedAssets, 0], 8
+  [_id, _cB, _dIo, _cA, _uA, _sTIu, _gE, _st, _uB, _eInvi, _as, _sPu, _sLub, _sI],
+  [0, 0, 0, 4, 4, 0, () => GrantedEntity$, 0, 0, 0, () => SubscribedAssets, [() => SubscribedPrincipal$, 0], () => SubscribedLocation$, 0], 8
 ];
 export var CreateSubscriptionRequestInput$: StaticStructureSchema = [3, n0, _CSRI,
   0,
-  [_dI, _sP, _sL, _rR, _cT, _mF, _aP, _aS],
-  [[0, 1], () => SubscribedPrincipalInputs, () => SubscribedListingInputs, [() => RequestReason, 0], [0, 4], [() => MetadataFormInputs, 0], () => AssetPermissions, () => AcceptedAssetScopes], 4
+  [_dI, _sP, _sL, _rR, _cT, _mF, _aP, _aS, _dSL],
+  [[0, 1], () => SubscribedPrincipalInputs, () => SubscribedListingInputs, [() => RequestReason, 0], [0, 4], [() => MetadataFormInputs, 0], () => AssetPermissions, () => AcceptedAssetScopes, () => SubscribedLocation$], 4
 ];
 export var CreateSubscriptionRequestOutput$: StaticStructureSchema = [3, n0, _CSRO,
   0,
-  [_id, _cB, _dIo, _st, _cA, _uA, _rR, _sP, _sL, _uB, _rI, _dC, _eSI, _mF],
-  [0, 0, 0, 0, 4, 4, [() => RequestReason, 0], [() => SubscribedPrincipals, 0], [() => SubscribedListings, 0], 0, 0, [() => DecisionComment, 0], 0, [() => MetadataForms, 0]], 9
+  [_id, _cB, _dIo, _st, _cA, _uA, _rR, _sP, _sL, _uB, _rI, _dC, _eSI, _mF, _dSL],
+  [0, 0, 0, 0, 4, 4, [() => RequestReason, 0], [() => SubscribedPrincipals, 0], [() => SubscribedListings, 0], 0, 0, [() => DecisionComment, 0], 0, [() => MetadataForms, 0], () => SubscribedLocation$], 9
 ];
 export var CreateSubscriptionTargetInput$: StaticStructureSchema = [3, n0, _CSTI,
   0,
@@ -3006,8 +3010,8 @@ export var DeleteSubscriptionGrantInput$: StaticStructureSchema = [3, n0, _DSGI,
 ];
 export var DeleteSubscriptionGrantOutput$: StaticStructureSchema = [3, n0, _DSGO,
   0,
-  [_id, _cB, _dIo, _cA, _uA, _sTIu, _gE, _st, _uB, _eInvi, _as, _sI],
-  [0, 0, 0, 4, 4, 0, () => GrantedEntity$, 0, 0, 0, () => SubscribedAssets, 0], 8
+  [_id, _cB, _dIo, _cA, _uA, _sTIu, _gE, _st, _uB, _eInvi, _as, _sPu, _sLub, _sI],
+  [0, 0, 0, 4, 4, 0, () => GrantedEntity$, 0, 0, 0, () => SubscribedAssets, [() => SubscribedPrincipal$, 0], () => SubscribedLocation$, 0], 8
 ];
 export var DeleteSubscriptionRequestInput$: StaticStructureSchema = [3, n0, _DSRI,
   0,
@@ -3581,8 +3585,8 @@ export var GetSubscriptionGrantInput$: StaticStructureSchema = [3, n0, _GSGI,
 ];
 export var GetSubscriptionGrantOutput$: StaticStructureSchema = [3, n0, _GSGO,
   0,
-  [_id, _cB, _dIo, _cA, _uA, _sTIu, _gE, _st, _uB, _eInvi, _as, _sI],
-  [0, 0, 0, 4, 4, 0, () => GrantedEntity$, 0, 0, 0, () => SubscribedAssets, 0], 8
+  [_id, _cB, _dIo, _cA, _uA, _sTIu, _gE, _st, _uB, _eInvi, _as, _sPu, _sLub, _sI],
+  [0, 0, 0, 4, 4, 0, () => GrantedEntity$, 0, 0, 0, () => SubscribedAssets, [() => SubscribedPrincipal$, 0], () => SubscribedLocation$, 0], 8
 ];
 export var GetSubscriptionInput$: StaticStructureSchema = [3, n0, _GSI,
   0,
@@ -3591,8 +3595,8 @@ export var GetSubscriptionInput$: StaticStructureSchema = [3, n0, _GSI,
 ];
 export var GetSubscriptionOutput$: StaticStructureSchema = [3, n0, _GSO,
   0,
-  [_id, _cB, _dIo, _st, _cA, _uA, _sPu, _sLu, _uB, _sRI, _rP],
-  [0, 0, 0, 0, 4, 4, [() => SubscribedPrincipal$, 0], [() => SubscribedListing$, 0], 0, 0, 2], 8
+  [_id, _cB, _dIo, _st, _cA, _uA, _sPu, _sLu, _uB, _sRI, _rP, _dSL],
+  [0, 0, 0, 0, 4, 4, [() => SubscribedPrincipal$, 0], [() => SubscribedListing$, 0], 0, 0, 2, () => SubscribedLocation$], 8
 ];
 export var GetSubscriptionRequestDetailsInput$: StaticStructureSchema = [3, n0, _GSRDI,
   0,
@@ -3601,8 +3605,8 @@ export var GetSubscriptionRequestDetailsInput$: StaticStructureSchema = [3, n0, 
 ];
 export var GetSubscriptionRequestDetailsOutput$: StaticStructureSchema = [3, n0, _GSRDO,
   0,
-  [_id, _cB, _dIo, _st, _cA, _uA, _rR, _sP, _sL, _uB, _rI, _dC, _eSI, _mF],
-  [0, 0, 0, 0, 4, 4, [() => RequestReason, 0], [() => SubscribedPrincipals, 0], [() => SubscribedListings, 0], 0, 0, [() => DecisionComment, 0], 0, [() => MetadataForms, 0]], 9
+  [_id, _cB, _dIo, _st, _cA, _uA, _rR, _sP, _sL, _uB, _rI, _dC, _eSI, _mF, _dSL],
+  [0, 0, 0, 0, 4, 4, [() => RequestReason, 0], [() => SubscribedPrincipals, 0], [() => SubscribedListings, 0], 0, 0, [() => DecisionComment, 0], 0, [() => MetadataForms, 0], () => SubscribedLocation$], 9
 ];
 export var GetSubscriptionTargetInput$: StaticStructureSchema = [3, n0, _GSTI,
   0,
@@ -4226,18 +4230,18 @@ export var ListRulesOutput$: StaticStructureSchema = [3, n0, _LRO,
 ];
 export var ListSubscriptionGrantsInput$: StaticStructureSchema = [3, n0, _LSGI,
   0,
-  [_dI, _eInvi, _sTIu, _sLI, _sI, _oPI, _oIPA, _oUI, _oGI, _sB, _sO, _mRa, _nT],
-  [[0, 1], [0, { [_hQ]: _eInvi }], [0, { [_hQ]: _sTIu }], [0, { [_hQ]: _sLI }], [0, { [_hQ]: _sI }], [0, { [_hQ]: _oPI }], [0, { [_hQ]: _oIPA }], [0, { [_hQ]: _oUI }], [0, { [_hQ]: _oGI }], [0, { [_hQ]: _sB }], [0, { [_hQ]: _sO }], [1, { [_hQ]: _mRa }], [0, { [_hQ]: _nT }]], 1
+  [_dI, _eInvi, _sTIu, _sLI, _sI, _oPI, _oIPA, _oUI, _oGI, _rIeq, _sB, _sO, _mRa, _nT],
+  [[0, 1], [0, { [_hQ]: _eInvi }], [0, { [_hQ]: _sTIu }], [0, { [_hQ]: _sLI }], [0, { [_hQ]: _sI }], [0, { [_hQ]: _oPI }], [0, { [_hQ]: _oIPA }], [0, { [_hQ]: _oUI }], [0, { [_hQ]: _oGI }], [0, { [_hQ]: _rIeq }], [0, { [_hQ]: _sB }], [0, { [_hQ]: _sO }], [1, { [_hQ]: _mRa }], [0, { [_hQ]: _nT }]], 1
 ];
 export var ListSubscriptionGrantsOutput$: StaticStructureSchema = [3, n0, _LSGO,
   0,
   [_it, _nT],
-  [() => SubscriptionGrants, 0], 1
+  [[() => SubscriptionGrants, 0], 0], 1
 ];
 export var ListSubscriptionRequestsInput$: StaticStructureSchema = [3, n0, _LSRI,
   0,
-  [_dI, _st, _sLI, _oPI, _oIPA, _aPI, _oUI, _oGI, _sB, _sO, _mRa, _nT],
-  [[0, 1], [0, { [_hQ]: _st }], [0, { [_hQ]: _sLI }], [0, { [_hQ]: _oPI }], [0, { [_hQ]: _oIPA }], [0, { [_hQ]: _aPI }], [0, { [_hQ]: _oUI }], [0, { [_hQ]: _oGI }], [0, { [_hQ]: _sB }], [0, { [_hQ]: _sO }], [1, { [_hQ]: _mRa }], [0, { [_hQ]: _nT }]], 1
+  [_dI, _st, _sLI, _oPI, _oIPA, _aPI, _oUI, _oGI, _rIeq, _sB, _sO, _mRa, _nT],
+  [[0, 1], [0, { [_hQ]: _st }], [0, { [_hQ]: _sLI }], [0, { [_hQ]: _oPI }], [0, { [_hQ]: _oIPA }], [0, { [_hQ]: _aPI }], [0, { [_hQ]: _oUI }], [0, { [_hQ]: _oGI }], [0, { [_hQ]: _rIeq }], [0, { [_hQ]: _sB }], [0, { [_hQ]: _sO }], [1, { [_hQ]: _mRa }], [0, { [_hQ]: _nT }]], 1
 ];
 export var ListSubscriptionRequestsOutput$: StaticStructureSchema = [3, n0, _LSRO,
   0,
@@ -4246,8 +4250,8 @@ export var ListSubscriptionRequestsOutput$: StaticStructureSchema = [3, n0, _LSR
 ];
 export var ListSubscriptionsInput$: StaticStructureSchema = [3, n0, _LSIis,
   0,
-  [_dI, _sRIu, _st, _sLI, _oPI, _oIPA, _oUI, _oGI, _aPI, _sB, _sO, _mRa, _nT],
-  [[0, 1], [0, { [_hQ]: _sRIu }], [0, { [_hQ]: _st }], [0, { [_hQ]: _sLI }], [0, { [_hQ]: _oPI }], [0, { [_hQ]: _oIPA }], [0, { [_hQ]: _oUI }], [0, { [_hQ]: _oGI }], [0, { [_hQ]: _aPI }], [0, { [_hQ]: _sB }], [0, { [_hQ]: _sO }], [1, { [_hQ]: _mRa }], [0, { [_hQ]: _nT }]], 1
+  [_dI, _sRIu, _st, _sLI, _oPI, _oIPA, _oUI, _oGI, _aPI, _rIeq, _sB, _sO, _mRa, _nT],
+  [[0, 1], [0, { [_hQ]: _sRIu }], [0, { [_hQ]: _st }], [0, { [_hQ]: _sLI }], [0, { [_hQ]: _oPI }], [0, { [_hQ]: _oIPA }], [0, { [_hQ]: _oUI }], [0, { [_hQ]: _oGI }], [0, { [_hQ]: _aPI }], [0, { [_hQ]: _rIeq }], [0, { [_hQ]: _sB }], [0, { [_hQ]: _sO }], [1, { [_hQ]: _mRa }], [0, { [_hQ]: _nT }]], 1
 ];
 export var ListSubscriptionsOutput$: StaticStructureSchema = [3, n0, _LSOi,
   0,
@@ -4656,8 +4660,8 @@ export var RejectSubscriptionRequestInput$: StaticStructureSchema = [3, n0, _RSR
 ];
 export var RejectSubscriptionRequestOutput$: StaticStructureSchema = [3, n0, _RSRO,
   0,
-  [_id, _cB, _dIo, _st, _cA, _uA, _rR, _sP, _sL, _uB, _rI, _dC, _eSI, _mF],
-  [0, 0, 0, 0, 4, 4, [() => RequestReason, 0], [() => SubscribedPrincipals, 0], [() => SubscribedListings, 0], 0, 0, [() => DecisionComment, 0], 0, [() => MetadataForms, 0]], 9
+  [_id, _cB, _dIo, _st, _cA, _uA, _rR, _sP, _sL, _uB, _rI, _dC, _eSI, _mF, _dSL],
+  [0, 0, 0, 0, 4, 4, [() => RequestReason, 0], [() => SubscribedPrincipals, 0], [() => SubscribedListings, 0], 0, 0, [() => DecisionComment, 0], 0, [() => MetadataForms, 0], () => SubscribedLocation$], 9
 ];
 export var RelationalFilterConfiguration$: StaticStructureSchema = [3, n0, _RFC,
   0,
@@ -4716,8 +4720,8 @@ export var RevokeSubscriptionInput$: StaticStructureSchema = [3, n0, _RSI,
 ];
 export var RevokeSubscriptionOutput$: StaticStructureSchema = [3, n0, _RSO,
   0,
-  [_id, _cB, _dIo, _st, _cA, _uA, _sPu, _sLu, _uB, _sRI, _rP],
-  [0, 0, 0, 0, 4, 4, [() => SubscribedPrincipal$, 0], [() => SubscribedListing$, 0], 0, 0, 2], 8
+  [_id, _cB, _dIo, _st, _cA, _uA, _sPu, _sLu, _uB, _sRI, _rP, _dSL],
+  [0, 0, 0, 0, 4, 4, [() => SubscribedPrincipal$, 0], [() => SubscribedListing$, 0], 0, 0, 2, () => SubscribedLocation$], 8
 ];
 export var RowFilterConfiguration$: StaticStructureSchema = [3, n0, _RFCo,
   0,
@@ -5019,6 +5023,11 @@ export var SubscribedListingInput$: StaticStructureSchema = [3, n0, _SLIu,
   [_i],
   [0], 1
 ];
+export var SubscribedLocation$: StaticStructureSchema = [3, n0, _SLu,
+  0,
+  [_aIc, _reg],
+  [0, 0], 2
+];
 export var SubscribedProductListing$: StaticStructureSchema = [3, n0, _SPL,
   0,
   [_eIn, _eR, _gT, _n, _de, _aLs],
@@ -5046,18 +5055,18 @@ export var SubscribedUserInput$: StaticStructureSchema = [3, n0, _SUI,
 ];
 export var SubscriptionGrantSummary$: StaticStructureSchema = [3, n0, _SGS,
   0,
-  [_id, _cB, _dIo, _cA, _uA, _sTIu, _gE, _st, _uB, _eInvi, _as, _sI],
-  [0, 0, 0, 4, 4, 0, () => GrantedEntity$, 0, 0, 0, () => SubscribedAssets, 0], 8
+  [_id, _cB, _dIo, _cA, _uA, _sTIu, _gE, _st, _uB, _eInvi, _as, _sPu, _sLub, _sI],
+  [0, 0, 0, 4, 4, 0, () => GrantedEntity$, 0, 0, 0, () => SubscribedAssets, [() => SubscribedPrincipal$, 0], () => SubscribedLocation$, 0], 8
 ];
 export var SubscriptionRequestSummary$: StaticStructureSchema = [3, n0, _SRS,
   0,
-  [_id, _cB, _dIo, _st, _cA, _uA, _rR, _sP, _sL, _uB, _rI, _dC, _eSI, _mFS],
-  [0, 0, 0, 0, 4, 4, [() => RequestReason, 0], [() => SubscribedPrincipals, 0], [() => SubscribedListings, 0], 0, 0, [() => DecisionComment, 0], 0, [() => MetadataFormsSummary, 0]], 9
+  [_id, _cB, _dIo, _st, _cA, _uA, _rR, _sP, _sL, _uB, _rI, _dC, _eSI, _mFS, _dSL],
+  [0, 0, 0, 0, 4, 4, [() => RequestReason, 0], [() => SubscribedPrincipals, 0], [() => SubscribedListings, 0], 0, 0, [() => DecisionComment, 0], 0, [() => MetadataFormsSummary, 0], () => SubscribedLocation$], 9
 ];
 export var SubscriptionSummary$: StaticStructureSchema = [3, n0, _SSu,
   0,
-  [_id, _cB, _dIo, _st, _cA, _uA, _sPu, _sLu, _uB, _sRI, _rP],
-  [0, 0, 0, 0, 4, 4, [() => SubscribedPrincipal$, 0], [() => SubscribedListing$, 0], 0, 0, 2], 8
+  [_id, _cB, _dIo, _st, _cA, _uA, _sPu, _sLu, _uB, _sRI, _rP, _dSL],
+  [0, 0, 0, 0, 4, 4, [() => SubscribedPrincipal$, 0], [() => SubscribedListing$, 0], 0, 0, 2, () => SubscribedLocation$], 8
 ];
 export var SubscriptionTargetForm$: StaticStructureSchema = [3, n0, _STF,
   0,
@@ -5341,8 +5350,8 @@ export var UpdateSubscriptionGrantStatusInput$: StaticStructureSchema = [3, n0, 
 ];
 export var UpdateSubscriptionGrantStatusOutput$: StaticStructureSchema = [3, n0, _USGSO,
   0,
-  [_id, _cB, _dIo, _cA, _uA, _sTIu, _gE, _st, _uB, _eInvi, _as, _sI],
-  [0, 0, 0, 4, 4, 0, () => GrantedEntity$, 0, 0, 0, () => SubscribedAssets, 0], 8
+  [_id, _cB, _dIo, _cA, _uA, _sTIu, _gE, _st, _uB, _eInvi, _as, _sPu, _sLub, _sI],
+  [0, 0, 0, 4, 4, 0, () => GrantedEntity$, 0, 0, 0, () => SubscribedAssets, [() => SubscribedPrincipal$, 0], () => SubscribedLocation$, 0], 8
 ];
 export var UpdateSubscriptionRequestInput$: StaticStructureSchema = [3, n0, _USRI,
   0,
@@ -5351,8 +5360,8 @@ export var UpdateSubscriptionRequestInput$: StaticStructureSchema = [3, n0, _USR
 ];
 export var UpdateSubscriptionRequestOutput$: StaticStructureSchema = [3, n0, _USRO,
   0,
-  [_id, _cB, _dIo, _st, _cA, _uA, _rR, _sP, _sL, _uB, _rI, _dC, _eSI, _mF],
-  [0, 0, 0, 0, 4, 4, [() => RequestReason, 0], [() => SubscribedPrincipals, 0], [() => SubscribedListings, 0], 0, 0, [() => DecisionComment, 0], 0, [() => MetadataForms, 0]], 9
+  [_id, _cB, _dIo, _st, _cA, _uA, _rR, _sP, _sL, _uB, _rI, _dC, _eSI, _mF, _dSL],
+  [0, 0, 0, 0, 4, 4, [() => RequestReason, 0], [() => SubscribedPrincipals, 0], [() => SubscribedListings, 0], 0, 0, [() => DecisionComment, 0], 0, [() => MetadataForms, 0], () => SubscribedLocation$], 9
 ];
 export var UpdateSubscriptionTargetInput$: StaticStructureSchema = [3, n0, _USTI,
   0,
@@ -5791,7 +5800,7 @@ var SubscribedAssets: StaticListSchema = [1, n0, _SAu,
 var SubscribedListingInputs: StaticListSchema = [1, n0, _SLIub,
   0, () => SubscribedListingInput$
 ];
-var SubscribedListings: StaticListSchema = [1, n0, _SLu,
+var SubscribedListings: StaticListSchema = [1, n0, _SLub,
   0, [() => SubscribedListing$,
     0]
 ];
@@ -5803,7 +5812,8 @@ var SubscribedPrincipals: StaticListSchema = [1, n0, _SPu,
     0]
 ];
 var SubscriptionGrants: StaticListSchema = [1, n0, _SGu,
-  0, () => SubscriptionGrantSummary$
+  0, [() => SubscriptionGrantSummary$,
+    0]
 ];
 var SubscriptionRequests: StaticListSchema = [1, n0, _SR,
   0, [() => SubscriptionRequestSummary$,

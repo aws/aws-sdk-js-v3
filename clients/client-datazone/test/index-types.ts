@@ -1356,6 +1356,7 @@ export type {
   SubscribedListing,
   SubscribedListingInput,
   SubscribedListingItem,
+  SubscribedLocation,
   SubscribedPrincipal,
   SubscribedPrincipalInput,
   SubscribedProductListing,

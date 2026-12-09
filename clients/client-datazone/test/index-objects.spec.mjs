@@ -1142,6 +1142,7 @@ import {
   SubscribedListing$,
   SubscribedListingInput$,
   SubscribedListingItem$,
+  SubscribedLocation$,
   SubscribedPrincipal$,
   SubscribedPrincipalInput$,
   SubscribedProductListing$,
@@ -2358,6 +2359,7 @@ assert(typeof SubscribedIamPrincipalInput$ === "object");
 assert(typeof SubscribedListing$ === "object");
 assert(typeof SubscribedListingInput$ === "object");
 assert(typeof SubscribedListingItem$ === "object");
+assert(typeof SubscribedLocation$ === "object");
 assert(typeof SubscribedPrincipal$ === "object");
 assert(typeof SubscribedPrincipalInput$ === "object");
 assert(typeof SubscribedProductListing$ === "object");

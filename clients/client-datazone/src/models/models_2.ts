@@ -91,6 +91,7 @@ import type {
   ResourceTag,
   RowFilterExpression,
   SubscribedListing,
+  SubscribedLocation,
   SubscribedPrincipal,
   TermRelations,
   UserProfileDetails,
@@ -103,6 +104,7 @@ import type {
   FailureCause,
   GrantedEntity,
   Import,
+  MetadataGenerationRunItem,
   MetadataGenerationRunTarget,
   ResourceTagParameter,
   RuleDetail,
@@ -112,6 +114,23 @@ import type {
   SubscriptionTargetForm,
   TimeSeriesDataPointFormOutput,
 } from "./models_1";
+
+/**
+ * @public
+ */
+export interface ListMetadataGenerationRunsOutput {
+  /**
+   * <p>The results of the ListMetadataGenerationRuns action.</p>
+   * @public
+   */
+  items?: MetadataGenerationRunItem[] | undefined;
+
+  /**
+   * <p>When the number of metadata generation runs is greater than the default value for the MaxResults parameter, or if you explicitly specify a value for MaxResults that is less than the number of metadata generation runs, the response includes a pagination token named NextToken. You can specify this NextToken value in a subsequent call to ListMetadataGenerationRuns to list the next set of revisions.</p>
+   * @public
+   */
+  nextToken?: string | undefined;
+}
 
 /**
  * @public
@@ -2242,6 +2261,12 @@ export interface RejectSubscriptionRequestOutput {
    * @public
    */
   metadataForms?: FormOutput[] | undefined;
+
+  /**
+   * <p>The default location in which subscription grants for this subscription request are fulfilled.</p>
+   * @public
+   */
+  defaultSubscribedLocation?: SubscribedLocation | undefined;
 }
 
 /**
@@ -2428,6 +2453,12 @@ export interface RevokeSubscriptionOutput {
    * @public
    */
   retainPermissions?: boolean | undefined;
+
+  /**
+   * <p>The default location in which grants for this subscription are fulfilled.</p>
+   * @public
+   */
+  defaultSubscribedLocation?: SubscribedLocation | undefined;
 }
 
 /**
@@ -5413,6 +5444,18 @@ export interface UpdateSubscriptionGrantStatusOutput {
   assets?: SubscribedAsset[] | undefined;
 
   /**
+   * <p>The principal that has the subscription grant.</p>
+   * @public
+   */
+  subscribedPrincipal?: SubscribedPrincipal | undefined;
+
+  /**
+   * <p>The location in which the subscription grant is fulfilled.</p>
+   * @public
+   */
+  subscribedLocation?: SubscribedLocation | undefined;
+
+  /**
    * <p>The identifier of the subscription.</p>
    *
    * @deprecated Multiple subscriptions can exist for a single grant.
@@ -5531,6 +5574,12 @@ export interface UpdateSubscriptionRequestOutput {
    * @public
    */
   metadataForms?: FormOutput[] | undefined;
+
+  /**
+   * <p>The default location in which subscription grants for this subscription request are fulfilled.</p>
+   * @public
+   */
+  defaultSubscribedLocation?: SubscribedLocation | undefined;
 }
 
 /**

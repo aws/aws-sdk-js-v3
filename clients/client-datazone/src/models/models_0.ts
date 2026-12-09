@@ -277,6 +277,24 @@ export interface AcceptSubscriptionRequestInput {
 }
 
 /**
+ * <p>The Amazon Web Services account and Region in which a subscription grant is fulfilled. If you don't specify a location, the grant is fulfilled in place, in the same account and Region as the published resource.</p>
+ * @public
+ */
+export interface SubscribedLocation {
+  /**
+   * <p>The ID of the Amazon Web Services account in which the subscription grant is fulfilled.</p>
+   * @public
+   */
+  accountId: string | undefined;
+
+  /**
+   * <p>The Amazon Web Services Region in which the subscription grant is fulfilled.</p>
+   * @public
+   */
+  region: string | undefined;
+}
+
+/**
  * <p>The details of a metadata form.</p>
  * @public
  */
@@ -922,6 +940,12 @@ export interface AcceptSubscriptionRequestOutput {
    * @public
    */
   metadataForms?: FormOutput[] | undefined;
+
+  /**
+   * <p>The default location in which subscription grants for this subscription request are fulfilled.</p>
+   * @public
+   */
+  defaultSubscribedLocation?: SubscribedLocation | undefined;
 }
 
 /**
@@ -5166,6 +5190,12 @@ export interface CancelSubscriptionOutput {
    * @public
    */
   retainPermissions?: boolean | undefined;
+
+  /**
+   * <p>The default location in which grants for this subscription are fulfilled.</p>
+   * @public
+   */
+  defaultSubscribedLocation?: SubscribedLocation | undefined;
 }
 
 /**
@@ -11995,28 +12025,4 @@ export namespace Region {
     regionNamePath: (value: string) => T;
     _: (name: string, value: any) => T;
   }
-}
-
-/**
- * <p>The environment configuration parameter.</p>
- * @public
- */
-export interface EnvironmentConfigurationParameter {
-  /**
-   * <p>The name of the environment configuration parameter.</p>
-   * @public
-   */
-  name?: string | undefined;
-
-  /**
-   * <p>The value of the environment configuration parameter.</p>
-   * @public
-   */
-  value?: string | undefined;
-
-  /**
-   * <p>Specifies whether the environment parameter is editable.</p>
-   * @public
-   */
-  isEditable?: boolean | undefined;
 }
