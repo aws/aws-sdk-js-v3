@@ -3168,7 +3168,7 @@ export interface SearchFilter {
  */
 export interface SearchFixturesRequest {
   /**
-   * <p>The sport to search for fixtures. Valid values: basketball (search for basketball fixtures), american-football (search for american-football fixtures). </p>
+   * <p>The sport to search for fixtures. Valid values: </p> <ul> <li> <p>basketball</p> </li> <li> <p>american-football</p> </li> <li> <p>ice-hockey</p> </li> <li> <p>soccer</p> </li> </ul>
    * @public
    */
   sport: DataSourceSport | undefined;

@@ -50,6 +50,9 @@ export interface DeleteFeedPolicyCommandOutput extends __MetadataBearer {}
  * @throws {@link AccessDeniedException} (client fault)
  *  <p>You do not have sufficient access to perform this action.</p>
  *
+ * @throws {@link ConflictException} (client fault)
+ *  <p>The request could not be completed due to a conflict.</p>
+ *
  * @throws {@link InternalServerErrorException} (server fault)
  *  <p>An internal server error occurred. This is a temporary condition and the request can be retried. If the problem persists, contact AWS Support. </p>
  *

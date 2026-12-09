@@ -229,6 +229,8 @@ export type ScheduleActionStatus = (typeof ScheduleActionStatus)[keyof typeof Sc
 export const DataSourceSport = {
   AMERICAN_FOOTBALL: "american-football",
   BASKETBALL: "basketball",
+  ICE_HOCKEY: "ice-hockey",
+  SOCCER: "soccer",
 } as const;
 /**
  * @public
