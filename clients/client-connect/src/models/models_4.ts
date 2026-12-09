@@ -311,6 +311,12 @@ export interface UpdateInstanceAttributeRequest {
    *     automatically mutes agents while they're on hold and unmutes them when they resume the contact. Agents can't
    *     change their mute state while on hold.</p>
    *          </note>
+   *          <note>
+   *             <p>If you set the attribute type <code>LIVE_SCREEN_MONITORING</code> to <code>true</code>, Amazon Connect
+   *     records live screen monitoring sessions. The instance must also have a storage configuration for the
+   *     <code>SCREEN_RECORDINGS</code> resource type.</p>
+   *             <p>For more information about storage configurations, see <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateInstanceStorageConfig.html">AssociateInstanceStorageConfig</a>.</p>
+   *          </note>
    * @public
    */
   AttributeType: InstanceAttributeType | undefined;
