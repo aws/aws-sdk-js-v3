@@ -170,13 +170,14 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
 
   protected constructor(config: S3TransferManagerConfig, deps: S3TransferManagerRuntimeDependencies) {
     this.deps = deps;
+    const fromClientConfig = config.s3 ? undefined : config.clientConfig;
     this.requestChecksumCalculation = checksumOption(
       "requestChecksumCalculation",
-      config.requestChecksumCalculation ?? config.clientConfig?.requestChecksumCalculation
+      config.requestChecksumCalculation ?? fromClientConfig?.requestChecksumCalculation
     );
     this.responseChecksumValidation = checksumOption(
       "responseChecksumValidation",
-      config.responseChecksumValidation ?? config.clientConfig?.responseChecksumValidation
+      config.responseChecksumValidation ?? fromClientConfig?.responseChecksumValidation
     );
     this.maxConcurrentUploads = config.maxConcurrentUploads ?? 32;
     this.maxConcurrentDownloads = config.maxConcurrentDownloads ?? 32;

@@ -28,6 +28,7 @@ export interface S3TransferManagerConfig {
    * `@aws-sdk/client-s3`. Ignored if `s3` is provided.
    * `requestChecksumCalculation` and `responseChecksumValidation` default to the values
    * set here, and are overridden by this configuration's own options of the same name.
+   * With `s3` provided, these two defaults are not read either.
    * Only the string form of these two options is accepted, anything else throws.
    */
   clientConfig?: S3ClientConfig;

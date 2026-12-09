@@ -107,6 +107,15 @@ describe("S3TransferManager Unit Tests", () => {
       );
     });
 
+    it("Should not read checksum options from clientConfig when s3 is provided", () => {
+      const tm = new S3TransferManager({
+        s3: client,
+        clientConfig: { requestChecksumCalculation: "WHEN_REQUIRED", responseChecksumValidation: "NEVER" as any },
+      }) as any;
+      expect(tm.requestChecksumCalculation).toBe("WHEN_SUPPORTED");
+      expect(tm.responseChecksumValidation).toBe("WHEN_SUPPORTED");
+    });
+
     it("Should accept a prebuilt S3ClientConfig", () => {
       const shared: S3ClientConfig = { region: "eu-west-1" };
       expect(() => new S3TransferManager({ clientConfig: shared })).not.toThrow();

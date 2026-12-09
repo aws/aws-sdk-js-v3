@@ -1,5 +1,5 @@
 import { S3Client } from "@aws-sdk/client-s3";
-import { describe, expect, test as it, vi } from "vitest";
+import { afterEach, describe, expect, test as it, vi } from "vitest";
 
 import { Upload } from "./index";
 
@@ -13,6 +13,10 @@ const requestHandler = () =>
   }) as any;
 
 describe("Upload clientConfig", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it("creates a client from clientConfig and uploads", async () => {
     const handler = requestHandler();
     const upload = new Upload({
@@ -31,7 +35,6 @@ describe("Upload clientConfig", () => {
       params: { Bucket: "b", Key: "k", Body: "hello" },
     }).done();
     expect(destroy).toHaveBeenCalledOnce();
-    destroy.mockRestore();
   });
 
   it("does not destroy a client passed in", async () => {
@@ -109,7 +112,6 @@ describe("Upload clientConfig", () => {
     await expect(upload.done()).rejects.toMatchObject({ name: "AbortError" });
     await new Promise((resolve) => setTimeout(resolve, 100));
     expect(events).toEqual(["abort-request", "destroy"]);
-    destroy.mockRestore();
   });
 
   it("destroys its client after a grace period if the upload never settles", async () => {
@@ -143,7 +145,6 @@ describe("Upload clientConfig", () => {
       expect(destroy).not.toHaveBeenCalled();
       await vi.advanceTimersByTimeAsync(30_000);
       expect(destroy).toHaveBeenCalledOnce();
-      destroy.mockRestore();
     } finally {
       vi.useRealTimers();
     }
