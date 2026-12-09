@@ -1,3 +1,5 @@
+import { isValidHostLabel } from "@smithy/core/endpoints";
+
 const REGEX_S3CONTROL_HOSTNAME = /^(.+\.)?s3-control(-fips)?[.-]([a-z0-9-]+)\./;
 
 export interface GetOutpostEndpointOptions {
@@ -22,6 +24,9 @@ export const getOutpostEndpoint = (
   }
 
   const [matched, prefix, fips, region] = hostname.match(REGEX_S3CONTROL_HOSTNAME)!;
+  if (regionOverride !== undefined && regionOverride !== "" && !isValidHostLabel(regionOverride)) {
+    throw new Error(`Invalid region in ARN: \`${regionOverride}\` (invalid DNS name)`);
+  }
   // hostname prefix will be ignored even if it is present
   return [
     `s3-outposts${useFipsEndpoint ? "-fips" : ""}`,

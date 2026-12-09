@@ -7,6 +7,7 @@ import {
   validateOutpostService,
   validatePartition,
 } from "@aws-sdk/middleware-sdk-s3/s3";
+import { isValidHostLabel } from "@smithy/core/endpoints";
 import type { RelativeMiddlewareOptions, SerializeMiddleware } from "@smithy/types";
 
 import type { S3ControlResolvedConfig } from "../configurations";
@@ -135,6 +136,9 @@ const validateOutpostsArn = (arn: ARN, { clientPartition }: ValidateOutpostsArnO
   validateOutpostService(service);
   validatePartition(partition, { clientPartition });
   validateAccountId(accountId);
+  if (!isValidHostLabel(region)) {
+    throw new Error(`Invalid region in ARN: \`${region}\` (invalid DNS name)`);
+  }
 };
 
 const parseOutpostsAccessPointArnResource = (
