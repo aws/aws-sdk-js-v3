@@ -23,7 +23,7 @@ export interface GetFindingMetricsCommandInput extends GetFindingMetricsRequest 
 export interface GetFindingMetricsCommandOutput extends GetFindingMetricsResponse, __MetadataBearer {}
 
 /**
- * Returns finding-lifecycle metrics for a membership over a date range.
+ * <p>Returns finding-lifecycle metrics for a membership over a specified date range. This read-only operation provides aggregate counts that describe how security findings progressed through the finding lifecycle, from ingestion through triage, investigation, and escalation, including false-positive, true-positive, and in-progress counts. The metrics are scoped to a single membership and to a day-aligned UTC date range.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -44,13 +44,16 @@ export interface GetFindingMetricsCommandOutput extends GetFindingMetricsRespons
  * //   findingsIngestedGuardDuty: Number("long"), // required
  * //   findingsTriaged: Number("long"), // required
  * //   findingsTriagedFalsePositive: Number("long"), // required
+ * //   totalFindingsInvestigated: Number("long"),
  * //   findingsInvestigated: Number("long"), // required
  * //   findingsInvestigatedFalsePositive: Number("long"), // required
  * //   findingsEscalated: Number("long"), // required
  * //   findingsEscalatedFalsePositive: Number("long"), // required
  * //   findingsTruePositive: Number("long"), // required
+ * //   findingsTriagedInProgress: Number("long"),
  * //   findingsInvestigatedInProgress: Number("long"), // required
  * //   findingsEscalatedInProgress: Number("long"), // required
+ * //   postureFindings: Number("long"),
  * // };
  *
  * ```
@@ -65,7 +68,7 @@ export interface GetFindingMetricsCommandOutput extends GetFindingMetricsRespons
  *  <p/>
  *
  * @throws {@link ConflictException} (client fault)
- *  <p/>
+ *  <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
  *
  * @throws {@link InternalServerException} (server fault)
  *  <p/>
@@ -86,7 +89,7 @@ export interface GetFindingMetricsCommandOutput extends GetFindingMetricsRespons
  *  <p/>
  *
  * @throws {@link ValidationException} (client fault)
- *  <p/>
+ *  <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
  *
  * @throws {@link SecurityIRServiceException}
  * <p>Base exception class for all service exceptions from SecurityIR service.</p>
@@ -114,7 +117,10 @@ export interface GetFindingMetricsCommandOutput extends GetFindingMetricsRespons
  *   findingsInvestigatedInProgress: 40,
  *   findingsTriaged: 165,
  *   findingsTriagedFalsePositive: 30,
- *   findingsTruePositive: 6
+ *   findingsTriagedInProgress: 10,
+ *   findingsTruePositive: 6,
+ *   postureFindings: 25,
+ *   totalFindingsInvestigated: 100
  * }
  * *\/
  * ```

@@ -23,7 +23,7 @@ export interface SendFeedbackCommandInput extends SendFeedbackRequest {}
 export interface SendFeedbackCommandOutput extends SendFeedbackResponse, __MetadataBearer {}
 
 /**
- * <p>Send feedback based on response investigation action</p>
+ * <p>Submits feedback about an investigation action or result. This operation allows users to provide usefulness ratings and comments to help improve the quality of investigation recommendations and actions.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -54,7 +54,7 @@ export interface SendFeedbackCommandOutput extends SendFeedbackResponse, __Metad
  *  <p/>
  *
  * @throws {@link ConflictException} (client fault)
- *  <p/>
+ *  <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
  *
  * @throws {@link InternalServerException} (server fault)
  *  <p/>
@@ -75,7 +75,7 @@ export interface SendFeedbackCommandOutput extends SendFeedbackResponse, __Metad
  *  <p/>
  *
  * @throws {@link ValidationException} (client fault)
- *  <p/>
+ *  <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
  *
  * @throws {@link SecurityIRServiceException}
  * <p>Base exception class for all service exceptions from SecurityIR service.</p>
