@@ -28,6 +28,10 @@ import type {
   KafkaSchemaValidationAttribute,
   LastUpdateStatus,
   LastUpdateStatusReasonCode,
+  LayerLastUpdateStatusReasonCode,
+  LayerState,
+  LayerStateFilter,
+  LayerStateReasonCode,
   LogFormat,
   LogType,
   OperationAction,
@@ -123,7 +127,7 @@ export interface AccountUsage {
  */
 export interface AddLayerVersionPermissionRequest {
   /**
-   * <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+   * <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
    * @public
    */
   LayerName: string | undefined;
@@ -6544,6 +6548,216 @@ export interface GetResourcePolicyResponse {
 /**
  * @public
  */
+export interface CreateLayerRequest {
+  /**
+   * <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
+   * @public
+   */
+  LayerName: string | undefined;
+
+  /**
+   * <p>A description of the layer.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>A list of tags to apply to the layer.</p>
+   * @public
+   */
+  Tags?: Record<string, string> | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateLayerResponse {
+  /**
+   * <p>The name of the layer.</p>
+   * @public
+   */
+  LayerName?: string | undefined;
+
+  /**
+   * <p>The ARN of the layer.</p>
+   * @public
+   */
+  LayerArn?: string | undefined;
+
+  /**
+   * <p>The description of the layer.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The current state of the layer. Possible values are <code>Pending</code>, <code>Active</code>, <code>Failed</code>, and <code>Deleting</code>.</p>
+   * @public
+   */
+  State?: LayerState | undefined;
+
+  /**
+   * <p>The date and time that the layer was last modified.</p>
+   * @public
+   */
+  LastModified?: string | undefined;
+
+  /**
+   * <p>The reason for the layer's current state. You get this value only when <code>State</code> is <code>Failed</code>.</p>
+   * @public
+   */
+  StateReason?: string | undefined;
+
+  /**
+   * <p>The reason code for the layer's current state. You get this value only when <code>State</code> is <code>Failed</code>.</p>
+   * @public
+   */
+  StateReasonCode?: LayerStateReasonCode | undefined;
+
+  /**
+   * <p>The status of the last update to the layer. CreateLayer doesn't return this value.</p>
+   * @public
+   */
+  LastUpdateStatus?: LastUpdateStatus | undefined;
+
+  /**
+   * <p>The reason for the last update to the layer. You get this value only when <code>LastUpdateStatus</code> is <code>Failed</code>.</p>
+   * @public
+   */
+  LastUpdateStatusReason?: string | undefined;
+
+  /**
+   * <p>The reason code for the last update to the layer. You get this value only when <code>LastUpdateStatus</code> is <code>Failed</code>.</p>
+   * @public
+   */
+  LastUpdateStatusReasonCode?: LayerLastUpdateStatusReasonCode | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteLayerRequest {
+  /**
+   * <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
+   * @public
+   */
+  LayerName: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteLayerResponse {
+  /**
+   * <p>The name of the layer.</p>
+   * @public
+   */
+  LayerName?: string | undefined;
+
+  /**
+   * <p>The ARN of the layer.</p>
+   * @public
+   */
+  LayerArn?: string | undefined;
+
+  /**
+   * <p>The description of the layer.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The current state of the layer. Possible values are <code>Pending</code>, <code>Active</code>, <code>Failed</code>, and <code>Deleting</code>.</p>
+   * @public
+   */
+  State?: LayerState | undefined;
+
+  /**
+   * <p>The date and time that the layer was last modified.</p>
+   * @public
+   */
+  LastModified?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetLayerRequest {
+  /**
+   * <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
+   * @public
+   */
+  LayerName: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetLayerResponse {
+  /**
+   * <p>The name of the layer.</p>
+   * @public
+   */
+  LayerName?: string | undefined;
+
+  /**
+   * <p>The ARN of the layer.</p>
+   * @public
+   */
+  LayerArn?: string | undefined;
+
+  /**
+   * <p>The description of the layer.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The current state of the layer. Possible values are <code>Pending</code>, <code>Active</code>, <code>Failed</code>, and <code>Deleting</code>.</p>
+   * @public
+   */
+  State?: LayerState | undefined;
+
+  /**
+   * <p>The date and time that the layer was last modified.</p>
+   * @public
+   */
+  LastModified?: string | undefined;
+
+  /**
+   * <p>The reason for the layer's current state. You get this value only when <code>State</code> is <code>Failed</code>.</p>
+   * @public
+   */
+  StateReason?: string | undefined;
+
+  /**
+   * <p>The reason code for the layer's current state. You get this value only when <code>State</code> is <code>Failed</code>.</p>
+   * @public
+   */
+  StateReasonCode?: LayerStateReasonCode | undefined;
+
+  /**
+   * <p>The status of the last update to the layer.</p>
+   * @public
+   */
+  LastUpdateStatus?: LastUpdateStatus | undefined;
+
+  /**
+   * <p>The reason for the last update to the layer. You get this value only when <code>LastUpdateStatus</code> is <code>Failed</code>.</p>
+   * @public
+   */
+  LastUpdateStatusReason?: string | undefined;
+
+  /**
+   * <p>The reason code for the last update to the layer. You get this value only when <code>LastUpdateStatus</code> is <code>Failed</code>.</p>
+   * @public
+   */
+  LastUpdateStatusReasonCode?: LayerLastUpdateStatusReasonCode | undefined;
+}
+
+/**
+ * @public
+ */
 export interface ListLayersRequest {
   /**
    * <p>The compatible <a href="https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html">instruction set architecture</a>.</p>
@@ -6568,6 +6782,12 @@ export interface ListLayersRequest {
    * @public
    */
   MaxItems?: number | undefined;
+
+  /**
+   * <p>Filters the list by layer state. Use <code>None</code> to list only layers that have versions but no layer resource. If you don't specify a state, the list includes every layer, including layers that have versions but no layer resource.</p>
+   * @public
+   */
+  States?: LayerStateFilter[] | undefined;
 }
 
 /**
@@ -6636,7 +6856,19 @@ export interface LayersListItem {
   LayerArn?: string | undefined;
 
   /**
-   * <p>The newest version of the layer.</p>
+   * <p>The description of the layer. Not returned for layer versions that have no parent layer.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The current state of the layer. Possible values are <code>Pending</code>, <code>Active</code>, <code>Failed</code>, and <code>Deleting</code>. Not returned for layer versions that have no parent layer.</p>
+   * @public
+   */
+  State?: LayerState | undefined;
+
+  /**
+   * <p>The newest version of the layer. Not returned when the layer has no versions or is in the <code>Deleting</code> state.</p>
    * @public
    */
   LatestMatchingVersion?: LayerVersionsListItem | undefined;
@@ -6662,9 +6894,91 @@ export interface ListLayersResponse {
 /**
  * @public
  */
+export interface UpdateLayerRequest {
+  /**
+   * <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
+   * @public
+   */
+  LayerName: string | undefined;
+
+  /**
+   * <p>A description of the layer. If you don't specify a description, Lambda keeps the current one. To remove the description, specify an empty string.</p>
+   * @public
+   */
+  Description?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateLayerResponse {
+  /**
+   * <p>The name of the layer.</p>
+   * @public
+   */
+  LayerName?: string | undefined;
+
+  /**
+   * <p>The ARN of the layer.</p>
+   * @public
+   */
+  LayerArn?: string | undefined;
+
+  /**
+   * <p>The description of the layer.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The current state of the layer. Possible values are <code>Pending</code>, <code>Active</code>, <code>Failed</code>, and <code>Deleting</code>.</p>
+   * @public
+   */
+  State?: LayerState | undefined;
+
+  /**
+   * <p>The date and time that the layer was last modified.</p>
+   * @public
+   */
+  LastModified?: string | undefined;
+
+  /**
+   * <p>The reason for the layer's current state. You get this value only when <code>State</code> is <code>Failed</code>.</p>
+   * @public
+   */
+  StateReason?: string | undefined;
+
+  /**
+   * <p>The reason code for the layer's current state. You get this value only when <code>State</code> is <code>Failed</code>.</p>
+   * @public
+   */
+  StateReasonCode?: LayerStateReasonCode | undefined;
+
+  /**
+   * <p>The status of the last update to the layer.</p>
+   * @public
+   */
+  LastUpdateStatus?: LastUpdateStatus | undefined;
+
+  /**
+   * <p>The reason for the last update to the layer. You get this value only when <code>LastUpdateStatus</code> is <code>Failed</code>.</p>
+   * @public
+   */
+  LastUpdateStatusReason?: string | undefined;
+
+  /**
+   * <p>The reason code for the last update to the layer. You get this value only when <code>LastUpdateStatus</code> is <code>Failed</code>.</p>
+   * @public
+   */
+  LastUpdateStatusReasonCode?: LayerLastUpdateStatusReasonCode | undefined;
+}
+
+/**
+ * @public
+ */
 export interface DeleteLayerVersionRequest {
   /**
-   * <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+   * <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
    * @public
    */
   LayerName: string | undefined;
@@ -6681,7 +6995,7 @@ export interface DeleteLayerVersionRequest {
  */
 export interface GetLayerVersionRequest {
   /**
-   * <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+   * <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
    * @public
    */
   LayerName: string | undefined;
@@ -6810,7 +7124,7 @@ export interface GetLayerVersionByArnRequest {
  */
 export interface GetLayerVersionPolicyRequest {
   /**
-   * <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+   * <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
    * @public
    */
   LayerName: string | undefined;
@@ -6856,7 +7170,7 @@ export interface ListLayerVersionsRequest {
   CompatibleRuntime?: Runtime | undefined;
 
   /**
-   * <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+   * <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
    * @public
    */
   LayerName: string | undefined;
@@ -6932,7 +7246,7 @@ export interface LayerVersionContentInput {
  */
 export interface PublishLayerVersionRequest {
   /**
-   * <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+   * <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
    * @public
    */
   LayerName: string | undefined;
@@ -7032,7 +7346,7 @@ export interface PublishLayerVersionResponse {
  */
 export interface RemoveLayerVersionPermissionRequest {
   /**
-   * <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+   * <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
    * @public
    */
   LayerName: string | undefined;
@@ -7101,7 +7415,7 @@ export interface ListFunctionEventInvokeConfigsResponse {
  */
 export interface ListTagsRequest {
   /**
-   * <p>The resource's Amazon Resource Name (ARN). Note: Lambda does not support adding tags to function aliases or versions.</p>
+   * <p>The resource's Amazon Resource Name (ARN). Note: Lambda does not support tags on versions or aliases, for example function versions or function aliases.</p>
    * @public
    */
   Resource: string | undefined;
@@ -7112,7 +7426,7 @@ export interface ListTagsRequest {
  */
 export interface ListTagsResponse {
   /**
-   * <p>The function's tags.</p>
+   * <p>The resource's tags.</p>
    * @public
    */
   Tags?: Record<string, string> | undefined;
@@ -7426,7 +7740,7 @@ export interface SendDurableExecutionCallbackSuccessResponse {}
  */
 export interface TagResourceRequest {
   /**
-   * <p>The resource's Amazon Resource Name (ARN).</p>
+   * <p>The resource's Amazon Resource Name (ARN). Note: Lambda does not support adding tags to versions or aliases, for example function versions or function aliases.</p>
    * @public
    */
   Resource: string | undefined;
@@ -7443,7 +7757,7 @@ export interface TagResourceRequest {
  */
 export interface UntagResourceRequest {
   /**
-   * <p>The resource's Amazon Resource Name (ARN).</p>
+   * <p>The resource's Amazon Resource Name (ARN). Note: Lambda does not support removing tags from versions or aliases, for example function versions or function aliases.</p>
    * @public
    */
   Resource: string | undefined;

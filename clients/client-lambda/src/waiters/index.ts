@@ -5,3 +5,5 @@ export * from "./waitForFunctionUpdatedV2";
 export * from "./waitForFunctionActive";
 export * from "./waitForFunctionUpdated";
 export * from "./waitForPublishedVersionActive";
+export * from "./waitForLayerActive";
+export * from "./waitForLayerUpdated";

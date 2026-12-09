@@ -856,3 +856,59 @@ export const ProvisionedConcurrencyStatusEnum = {
  */
 export type ProvisionedConcurrencyStatusEnum =
   (typeof ProvisionedConcurrencyStatusEnum)[keyof typeof ProvisionedConcurrencyStatusEnum];
+
+/**
+ * @public
+ * @enum
+ */
+export const LayerLastUpdateStatusReasonCode = {
+  InternalError: "InternalError",
+} as const;
+/**
+ * @public
+ */
+export type LayerLastUpdateStatusReasonCode =
+  (typeof LayerLastUpdateStatusReasonCode)[keyof typeof LayerLastUpdateStatusReasonCode];
+
+/**
+ * @public
+ * @enum
+ */
+export const LayerState = {
+  Active: "Active",
+  Deleting: "Deleting",
+  Failed: "Failed",
+  Pending: "Pending",
+} as const;
+/**
+ * @public
+ */
+export type LayerState = (typeof LayerState)[keyof typeof LayerState];
+
+/**
+ * @public
+ * @enum
+ */
+export const LayerStateReasonCode = {
+  InternalError: "InternalError",
+} as const;
+/**
+ * @public
+ */
+export type LayerStateReasonCode = (typeof LayerStateReasonCode)[keyof typeof LayerStateReasonCode];
+
+/**
+ * @public
+ * @enum
+ */
+export const LayerStateFilter = {
+  Active: "Active",
+  Deleting: "Deleting",
+  Failed: "Failed",
+  None: "None",
+  Pending: "Pending",
+} as const;
+/**
+ * @public
+ */
+export type LayerStateFilter = (typeof LayerStateFilter)[keyof typeof LayerStateFilter];

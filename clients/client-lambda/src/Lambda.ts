@@ -54,6 +54,11 @@ import {
   CreateFunctionUrlConfigCommand,
 } from "./commands/CreateFunctionUrlConfigCommand";
 import {
+  type CreateLayerCommandInput,
+  type CreateLayerCommandOutput,
+  CreateLayerCommand,
+} from "./commands/CreateLayerCommand";
+import {
   type DeleteAliasCommandInput,
   type DeleteAliasCommandOutput,
   DeleteAliasCommand,
@@ -103,6 +108,11 @@ import {
   type DeleteFunctionUrlConfigCommandOutput,
   DeleteFunctionUrlConfigCommand,
 } from "./commands/DeleteFunctionUrlConfigCommand";
+import {
+  type DeleteLayerCommandInput,
+  type DeleteLayerCommandOutput,
+  DeleteLayerCommand,
+} from "./commands/DeleteLayerCommand";
 import {
   type DeleteLayerVersionCommandInput,
   type DeleteLayerVersionCommandOutput,
@@ -194,6 +204,7 @@ import {
   type GetFunctionUrlConfigCommandOutput,
   GetFunctionUrlConfigCommand,
 } from "./commands/GetFunctionUrlConfigCommand";
+import { type GetLayerCommandInput, type GetLayerCommandOutput, GetLayerCommand } from "./commands/GetLayerCommand";
 import {
   type GetLayerVersionByArnCommandInput,
   type GetLayerVersionByArnCommandOutput,
@@ -447,6 +458,11 @@ import {
   type UpdateFunctionUrlConfigCommandOutput,
   UpdateFunctionUrlConfigCommand,
 } from "./commands/UpdateFunctionUrlConfigCommand";
+import {
+  type UpdateLayerCommandInput,
+  type UpdateLayerCommandOutput,
+  UpdateLayerCommand,
+} from "./commands/UpdateLayerCommand";
 import { LambdaClient } from "./LambdaClient";
 import type { LambdaServiceException } from "./models/LambdaServiceException";
 import { paginateGetDurableExecutionHistory } from "./pagination/GetDurableExecutionHistoryPaginator";
@@ -472,6 +488,8 @@ import { waitUntilFunctionActiveV2 } from "./waiters/waitForFunctionActiveV2";
 import { waitUntilFunctionExists } from "./waiters/waitForFunctionExists";
 import { waitUntilFunctionUpdated } from "./waiters/waitForFunctionUpdated";
 import { waitUntilFunctionUpdatedV2 } from "./waiters/waitForFunctionUpdatedV2";
+import { waitUntilLayerActive } from "./waiters/waitForLayerActive";
+import { waitUntilLayerUpdated } from "./waiters/waitForLayerUpdated";
 import { waitUntilPublishedVersionActive } from "./waiters/waitForPublishedVersionActive";
 
 const commands = {
@@ -484,6 +502,7 @@ const commands = {
   CreateEventSourceMappingCommand,
   CreateFunctionCommand,
   CreateFunctionUrlConfigCommand,
+  CreateLayerCommand,
   DeleteAliasCommand,
   DeleteCapacityProviderCommand,
   DeleteCodeSigningConfigCommand,
@@ -494,6 +513,7 @@ const commands = {
   DeleteFunctionConcurrencyCommand,
   DeleteFunctionEventInvokeConfigCommand,
   DeleteFunctionUrlConfigCommand,
+  DeleteLayerCommand,
   DeleteLayerVersionCommand,
   DeleteProvisionedConcurrencyConfigCommand,
   DeleteResourcePolicyCommand,
@@ -513,6 +533,7 @@ const commands = {
   GetFunctionRecursionConfigCommand,
   GetFunctionScalingConfigCommand,
   GetFunctionUrlConfigCommand,
+  GetLayerCommand,
   GetLayerVersionCommand,
   GetLayerVersionByArnCommand,
   GetLayerVersionPolicyCommand,
@@ -566,6 +587,7 @@ const commands = {
   UpdateFunctionConfigurationCommand,
   UpdateFunctionEventInvokeConfigCommand,
   UpdateFunctionUrlConfigCommand,
+  UpdateLayerCommand,
 };
 const paginators = {
   paginateGetDurableExecutionHistory,
@@ -592,6 +614,8 @@ const waiters = {
   waitUntilFunctionActive,
   waitUntilFunctionUpdated,
   waitUntilPublishedVersionActive,
+  waitUntilLayerActive,
+  waitUntilLayerUpdated,
 };
 
 /**
@@ -753,6 +777,23 @@ export interface Lambda {
     args: CreateFunctionUrlConfigCommandInput,
     options: LambdaRequestOptions,
     cb: (err: any, data?: CreateFunctionUrlConfigCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateLayerCommand}
+   */
+  createLayer(
+    args: CreateLayerCommandInput,
+    options?: LambdaRequestOptions
+  ): Promise<CreateLayerCommandOutput>;
+  createLayer(
+    args: CreateLayerCommandInput,
+    cb: (err: any, data?: CreateLayerCommandOutput) => void
+  ): void;
+  createLayer(
+    args: CreateLayerCommandInput,
+    options: LambdaRequestOptions,
+    cb: (err: any, data?: CreateLayerCommandOutput) => void
   ): void;
 
   /**
@@ -923,6 +964,23 @@ export interface Lambda {
     args: DeleteFunctionUrlConfigCommandInput,
     options: LambdaRequestOptions,
     cb: (err: any, data?: DeleteFunctionUrlConfigCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteLayerCommand}
+   */
+  deleteLayer(
+    args: DeleteLayerCommandInput,
+    options?: LambdaRequestOptions
+  ): Promise<DeleteLayerCommandOutput>;
+  deleteLayer(
+    args: DeleteLayerCommandInput,
+    cb: (err: any, data?: DeleteLayerCommandOutput) => void
+  ): void;
+  deleteLayer(
+    args: DeleteLayerCommandInput,
+    options: LambdaRequestOptions,
+    cb: (err: any, data?: DeleteLayerCommandOutput) => void
   ): void;
 
   /**
@@ -1247,6 +1305,23 @@ export interface Lambda {
     args: GetFunctionUrlConfigCommandInput,
     options: LambdaRequestOptions,
     cb: (err: any, data?: GetFunctionUrlConfigCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetLayerCommand}
+   */
+  getLayer(
+    args: GetLayerCommandInput,
+    options?: LambdaRequestOptions
+  ): Promise<GetLayerCommandOutput>;
+  getLayer(
+    args: GetLayerCommandInput,
+    cb: (err: any, data?: GetLayerCommandOutput) => void
+  ): void;
+  getLayer(
+    args: GetLayerCommandInput,
+    options: LambdaRequestOptions,
+    cb: (err: any, data?: GetLayerCommandOutput) => void
   ): void;
 
   /**
@@ -2156,6 +2231,23 @@ export interface Lambda {
   ): void;
 
   /**
+   * @see {@link UpdateLayerCommand}
+   */
+  updateLayer(
+    args: UpdateLayerCommandInput,
+    options?: LambdaRequestOptions
+  ): Promise<UpdateLayerCommandOutput>;
+  updateLayer(
+    args: UpdateLayerCommandInput,
+    cb: (err: any, data?: UpdateLayerCommandOutput) => void
+  ): void;
+  updateLayer(
+    args: UpdateLayerCommandInput,
+    options: LambdaRequestOptions,
+    cb: (err: any, data?: UpdateLayerCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link GetDurableExecutionHistoryCommand}
    * @param args - command input.
    * @param paginationConfig - optional pagination config.
@@ -2390,6 +2482,26 @@ export interface Lambda {
     args: GetFunctionConfigurationCommandInput,
     waiterConfig: number | Omit<WaiterConfiguration<Lambda>, "client">
   ): Promise<WaiterResult<GetFunctionConfigurationCommandOutput>>;
+
+  /**
+   * @see {@link GetLayerCommand}
+   * @param args - command input.
+   * @param waiterConfig - `maxWaitTime` in seconds or waiter config object.
+   */
+  waitUntilLayerActive(
+    args: GetLayerCommandInput,
+    waiterConfig: number | Omit<WaiterConfiguration<Lambda>, "client">
+  ): Promise<WaiterResult<GetLayerCommandOutput>>;
+
+  /**
+   * @see {@link GetLayerCommand}
+   * @param args - command input.
+   * @param waiterConfig - `maxWaitTime` in seconds or waiter config object.
+   */
+  waitUntilLayerUpdated(
+    args: GetLayerCommandInput,
+    waiterConfig: number | Omit<WaiterConfiguration<Lambda>, "client">
+  ): Promise<WaiterResult<GetLayerCommandOutput>>;
 }
 
 /**
