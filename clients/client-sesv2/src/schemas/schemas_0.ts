@@ -525,6 +525,7 @@ const _MSR = "MaxSendRate";
 const _MT = "MailType";
 const _MTL = "MessageTagList";
 const _MTe = "MessageTag";
+const _MTes = "MessageThreading";
 const _MV = "MailboxValidation";
 const _Me = "Message";
 const _Met = "Metrics";
@@ -658,9 +659,12 @@ const _RNe = "ReportName";
 const _RO = "ReputationOptions";
 const _RR = "ReadRate";
 const _RRP = "ReadRatePercent";
+const _RRSA = "ReplyRuleSetArn";
 const _RT = "ReplacementTags";
 const _RTA = "ReplyToAddresses";
 const _RTD = "ReplacementTemplateData";
+const _RTDN = "ReplyToDisplayName";
+const _RTLPP = "ReplyToLocalPartPrefix";
 const _RTM = "ResourceTenantMetadata";
 const _RTML = "ResourceTenantMetadataList";
 const _RTe = "ResourceTenants";
@@ -2101,6 +2105,11 @@ export var MessageTag$: StaticStructureSchema = [3, n0, _MTe,
   [_Na, _V],
   [0, 0], 2
 ];
+export var MessageThreading$: StaticStructureSchema = [3, n0, _MTes,
+  0,
+  [_S, _RTLPP, _RTDN, _RRSA],
+  [0, 0, 0, 0]
+];
 export var MetricDataError$: StaticStructureSchema = [3, n0, _MDE,
   0,
   [_I, _Cod, _Me],
@@ -2623,8 +2632,8 @@ export var TrackingConfigurationOverrides$: StaticStructureSchema = [3, n0, _TCO
 ];
 export var TrackingOptions$: StaticStructureSchema = [3, n0, _TO,
   0,
-  [_CRD, _HP],
-  [0, 0], 1
+  [_CRD, _HP, _MTes],
+  [0, 0, () => MessageThreading$]
 ];
 export var UntagResourceRequest$: StaticStructureSchema = [3, n0, _URR,
   0,
@@ -2648,8 +2657,8 @@ export var UpdateConfigurationSetEventDestinationResponse$: StaticStructureSchem
 ];
 export var UpdateConfigurationSetRequest$: StaticStructureSchema = [3, n0, _UCSR,
   0,
-  [_CSN, _MSO],
-  [0, () => MessageSecurityOptions$], 1
+  [_CSN, _MSO, _TO],
+  [0, () => MessageSecurityOptions$, () => TrackingOptions$], 1
 ];
 export var UpdateConfigurationSetResponse$: StaticStructureSchema = [3, n0, _UCSRp,
   0,

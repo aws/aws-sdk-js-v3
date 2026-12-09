@@ -432,6 +432,7 @@ import {
   MessageRejected$,
   MessageSecurityOptions$,
   MessageTag$,
+  MessageThreading$,
   Metric,
   MetricAggregation,
   MetricDataError$,
@@ -1165,6 +1166,7 @@ assert(typeof MessageInsightsDataSource$ === "object");
 assert(typeof MessageInsightsFilters$ === "object");
 assert(typeof MessageSecurityOptions$ === "object");
 assert(typeof MessageTag$ === "object");
+assert(typeof MessageThreading$ === "object");
 assert(typeof MetricDataError$ === "object");
 assert(typeof MetricDataResult$ === "object");
 assert(typeof MetricsDataSource$ === "object");

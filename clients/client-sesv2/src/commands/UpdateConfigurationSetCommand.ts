@@ -44,6 +44,16 @@ export interface UpdateConfigurationSetCommandOutput extends UpdateConfiguration
  *       },
  *     },
  *   },
+ *   TrackingOptions: { // TrackingOptions
+ *     CustomRedirectDomain: "STRING_VALUE",
+ *     HttpsPolicy: "REQUIRE" || "REQUIRE_OPEN_ONLY" || "OPTIONAL",
+ *     MessageThreading: { // MessageThreading
+ *       Status: "ENABLED" || "DISABLED",
+ *       ReplyToLocalPartPrefix: "STRING_VALUE",
+ *       ReplyToDisplayName: "STRING_VALUE",
+ *       ReplyRuleSetArn: "STRING_VALUE",
+ *     },
+ *   },
  * };
  * const command = new UpdateConfigurationSetCommand(input);
  * const response = await client.send(command);

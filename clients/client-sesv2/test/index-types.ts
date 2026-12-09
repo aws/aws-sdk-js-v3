@@ -639,6 +639,7 @@ export type {
   MessageInsightsFilters,
   MessageSecurityOptions,
   MessageTag,
+  MessageThreading,
   MetricDataError,
   MetricDataResult,
   MetricsDataSource,

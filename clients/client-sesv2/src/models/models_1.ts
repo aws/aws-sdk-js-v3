@@ -27,8 +27,16 @@ import type {
   Tag,
   Topic,
   TopicPreference,
+  TrackingOptions,
   VdmOptions,
 } from "./models_0";
+
+/**
+ * <p>An HTTP 200 response if the request succeeds, or an error message if the request
+ *             fails.</p>
+ * @public
+ */
+export interface PutConfigurationSetSuppressionOptionsResponse {}
 
 /**
  * <p>A request to add a custom domain for tracking open and click events to a configuration
@@ -970,6 +978,17 @@ export interface UpdateConfigurationSetRequest {
    * @public
    */
   MessageSecurityOptions?: MessageSecurityOptions | undefined;
+
+  /**
+   * <p>The tracking options to update for the configuration set. Use the
+   *             <code>MessageThreading</code> member to change the message threading options. You can
+   *             specify only the message threading members that you want to change. Amazon SES API v2 does not
+   *             change the members that you omit.</p>
+   *          <p>To change the custom tracking domain, use
+   *             <code>PutConfigurationSetTrackingOptions</code>.</p>
+   * @public
+   */
+  TrackingOptions?: TrackingOptions | undefined;
 }
 
 /**
