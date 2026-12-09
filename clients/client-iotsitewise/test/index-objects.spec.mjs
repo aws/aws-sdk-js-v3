@@ -12,6 +12,8 @@ import {
   Annotation$,
   ApplicationStatus,
   ApplicationSummary$,
+  ArtifactsPersistenceConfiguration$,
+  ArtifactsPersistenceStatus,
   AssetBindingValueFilter$,
   AssetCompositeModel$,
   AssetCompositeModelPathSegment$,
@@ -298,6 +300,10 @@ import {
   DeleteGatewayRequest$,
   DeletePipeline$,
   DeletePipelineCommand,
+  DeletePipelineExecutionArtifacts$,
+  DeletePipelineExecutionArtifactsCommand,
+  DeletePipelineExecutionArtifactsRequest$,
+  DeletePipelineExecutionArtifactsResponse$,
   DeletePipelineRequest$,
   DeletePipelineResponse$,
   DeletePortal$,
@@ -816,6 +822,10 @@ import {
   QueryTimeoutException,
   QueryTimeoutException$,
   RawValueType,
+  RedrivePipelineExecution$,
+  RedrivePipelineExecutionCommand,
+  RedrivePipelineExecutionRequest$,
+  RedrivePipelineExecutionResponse$,
   Reference$,
   ResolveTo$,
   ResolveToResourceType,
@@ -1063,6 +1073,8 @@ assert(typeof DeleteGatewayCommand === "function");
 assert(typeof DeleteGateway$ === "object");
 assert(typeof DeletePipelineCommand === "function");
 assert(typeof DeletePipeline$ === "object");
+assert(typeof DeletePipelineExecutionArtifactsCommand === "function");
+assert(typeof DeletePipelineExecutionArtifacts$ === "object");
 assert(typeof DeletePortalCommand === "function");
 assert(typeof DeletePortal$ === "object");
 assert(typeof DeleteProjectCommand === "function");
@@ -1237,6 +1249,8 @@ assert(typeof PutLoggingOptionsCommand === "function");
 assert(typeof PutLoggingOptions$ === "object");
 assert(typeof PutStorageConfigurationCommand === "function");
 assert(typeof PutStorageConfiguration$ === "object");
+assert(typeof RedrivePipelineExecutionCommand === "function");
+assert(typeof RedrivePipelineExecution$ === "object");
 assert(typeof StartPipelineExecutionCommand === "function");
 assert(typeof StartPipelineExecution$ === "object");
 assert(typeof StartQueryCommand === "function");
@@ -1287,6 +1301,7 @@ assert(typeof Aggregates$ === "object");
 assert(typeof Alarms$ === "object");
 assert(typeof Annotation$ === "object");
 assert(typeof ApplicationSummary$ === "object");
+assert(typeof ArtifactsPersistenceConfiguration$ === "object");
 assert(typeof AssetBindingValueFilter$ === "object");
 assert(typeof AssetCompositeModel$ === "object");
 assert(typeof AssetCompositeModelPathSegment$ === "object");
@@ -1458,6 +1473,8 @@ assert(typeof DeleteDataSegmentEntry$ === "object");
 assert(typeof DeleteDatasetRequest$ === "object");
 assert(typeof DeleteDatasetResponse$ === "object");
 assert(typeof DeleteGatewayRequest$ === "object");
+assert(typeof DeletePipelineExecutionArtifactsRequest$ === "object");
+assert(typeof DeletePipelineExecutionArtifactsResponse$ === "object");
 assert(typeof DeletePipelineRequest$ === "object");
 assert(typeof DeletePipelineResponse$ === "object");
 assert(typeof DeletePortalRequest$ === "object");
@@ -1711,6 +1728,8 @@ assert(typeof PutStorageConfigurationRequest$ === "object");
 assert(typeof PutStorageConfigurationResponse$ === "object");
 assert(typeof QueryStatistics$ === "object");
 assert(typeof QuerySummary$ === "object");
+assert(typeof RedrivePipelineExecutionRequest$ === "object");
+assert(typeof RedrivePipelineExecutionResponse$ === "object");
 assert(typeof Reference$ === "object");
 assert(typeof ResolveTo$ === "object");
 assert(typeof Resource$ === "object");
@@ -1789,6 +1808,7 @@ assert(typeof WorkspaceSummary$ === "object");
 // enums
 assert(typeof AggregateType === "object");
 assert(typeof ApplicationStatus === "object");
+assert(typeof ArtifactsPersistenceStatus === "object");
 assert(typeof AssetErrorCode === "object");
 assert(typeof AssetModelState === "object");
 assert(typeof AssetModelType === "object");

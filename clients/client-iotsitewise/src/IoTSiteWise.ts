@@ -219,6 +219,11 @@ import {
   DeletePipelineCommand,
 } from "./commands/DeletePipelineCommand";
 import {
+  type DeletePipelineExecutionArtifactsCommandInput,
+  type DeletePipelineExecutionArtifactsCommandOutput,
+  DeletePipelineExecutionArtifactsCommand,
+} from "./commands/DeletePipelineExecutionArtifactsCommand";
+import {
   type DeletePortalCommandInput,
   type DeletePortalCommandOutput,
   DeletePortalCommand,
@@ -650,6 +655,11 @@ import {
   PutStorageConfigurationCommand,
 } from "./commands/PutStorageConfigurationCommand";
 import {
+  type RedrivePipelineExecutionCommandInput,
+  type RedrivePipelineExecutionCommandOutput,
+  RedrivePipelineExecutionCommand,
+} from "./commands/RedrivePipelineExecutionCommand";
+import {
   type StartPipelineExecutionCommandInput,
   type StartPipelineExecutionCommandOutput,
   StartPipelineExecutionCommand,
@@ -850,6 +860,7 @@ const commands = {
   DeleteDatasetCommand,
   DeleteGatewayCommand,
   DeletePipelineCommand,
+  DeletePipelineExecutionArtifactsCommand,
   DeletePortalCommand,
   DeleteProjectCommand,
   DeleteTaskCommand,
@@ -937,6 +948,7 @@ const commands = {
   PutDefaultEncryptionConfigurationCommand,
   PutLoggingOptionsCommand,
   PutStorageConfigurationCommand,
+  RedrivePipelineExecutionCommand,
   StartPipelineExecutionCommand,
   StartQueryCommand,
   StartSearchCommand,
@@ -1733,6 +1745,23 @@ export interface IoTSiteWise {
     args: DeletePipelineCommandInput,
     options: IoTSiteWiseRequestOptions,
     cb: (err: any, data?: DeletePipelineCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeletePipelineExecutionArtifactsCommand}
+   */
+  deletePipelineExecutionArtifacts(
+    args: DeletePipelineExecutionArtifactsCommandInput,
+    options?: IoTSiteWiseRequestOptions
+  ): Promise<DeletePipelineExecutionArtifactsCommandOutput>;
+  deletePipelineExecutionArtifacts(
+    args: DeletePipelineExecutionArtifactsCommandInput,
+    cb: (err: any, data?: DeletePipelineExecutionArtifactsCommandOutput) => void
+  ): void;
+  deletePipelineExecutionArtifacts(
+    args: DeletePipelineExecutionArtifactsCommandInput,
+    options: IoTSiteWiseRequestOptions,
+    cb: (err: any, data?: DeletePipelineExecutionArtifactsCommandOutput) => void
   ): void;
 
   /**
@@ -3229,6 +3258,23 @@ export interface IoTSiteWise {
     args: PutStorageConfigurationCommandInput,
     options: IoTSiteWiseRequestOptions,
     cb: (err: any, data?: PutStorageConfigurationCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link RedrivePipelineExecutionCommand}
+   */
+  redrivePipelineExecution(
+    args: RedrivePipelineExecutionCommandInput,
+    options?: IoTSiteWiseRequestOptions
+  ): Promise<RedrivePipelineExecutionCommandOutput>;
+  redrivePipelineExecution(
+    args: RedrivePipelineExecutionCommandInput,
+    cb: (err: any, data?: RedrivePipelineExecutionCommandOutput) => void
+  ): void;
+  redrivePipelineExecution(
+    args: RedrivePipelineExecutionCommandInput,
+    options: IoTSiteWiseRequestOptions,
+    cb: (err: any, data?: RedrivePipelineExecutionCommandOutput) => void
   ): void;
 
   /**

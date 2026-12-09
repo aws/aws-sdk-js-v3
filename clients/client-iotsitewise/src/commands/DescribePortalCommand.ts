@@ -2,7 +2,8 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { DescribePortalRequest, DescribePortalResponse } from "../models/models_0";
+import type { DescribePortalRequest } from "../models/models_0";
+import type { DescribePortalResponse } from "../models/models_1";
 import { DescribePortal$ } from "../schemas/schemas_0";
 
 /**

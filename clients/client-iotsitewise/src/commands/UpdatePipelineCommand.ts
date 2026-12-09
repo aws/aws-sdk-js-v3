@@ -42,6 +42,9 @@ export interface UpdatePipelineCommandOutput extends UpdatePipelineResponse, __M
  *   environmentVariables: { // EnvironmentVariablesMap
  *     "<keys>": "STRING_VALUE",
  *   },
+ *   artifactsPersistenceConfiguration: { // ArtifactsPersistenceConfiguration
+ *     failedExecutionRetentionInHours: Number("int"), // required
+ *   },
  *   computations: [ // ComputeNodeList
  *     { // ComputeNode
  *       computeNodeName: "STRING_VALUE", // required

@@ -45,6 +45,9 @@ export interface CreatePipelineCommandOutput extends CreatePipelineResponse, __M
  *   environmentVariables: { // EnvironmentVariablesMap
  *     "<keys>": "STRING_VALUE",
  *   },
+ *   artifactsPersistenceConfiguration: { // ArtifactsPersistenceConfiguration
+ *     failedExecutionRetentionInHours: Number("int"), // required
+ *   },
  *   computations: [ // ComputeNodeList // required
  *     { // ComputeNode
  *       computeNodeName: "STRING_VALUE", // required
