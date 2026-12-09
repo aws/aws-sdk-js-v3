@@ -1998,6 +1998,190 @@ describe("S3TransferManager Unit Tests", () => {
         await rm(tmpDir, { recursive: true });
       }
     });
+
+    describe("symbolic link cycles", () => {
+      /**
+       * A mock client that aborts the transfer after maxSends calls, so a
+       * traversal that never ends fails fast instead of hanging the test.
+       */
+      function createGuardedClient(maxSends = 50) {
+        const controller = new AbortController();
+        const calls: any[] = [];
+        const client = {
+          send: vi.fn().mockImplementation((command: any) => {
+            calls.push(command);
+            if (calls.length >= maxSends) {
+              controller.abort();
+            }
+            return Promise.resolve({ ETag: '"mock-etag"', $metadata: {} });
+          }),
+          config: { maxAttempts: () => 3 },
+        } as any;
+        return { client, calls, signal: controller.signal };
+      }
+
+      it("should reject when a link points at the source root", async () => {
+        const tmpDir = await mkdtemp(join(tmpdir(), "tm-uploadDir-test-"));
+        await writeFile(join(tmpDir, "a.txt"), "a");
+        await mkdir(join(tmpDir, "sub"));
+        await symlink(tmpDir, join(tmpDir, "sub", "loop"));
+
+        try {
+          const { client, calls, signal } = createGuardedClient();
+          const tm = new S3TransferManager({ s3: client });
+
+          await expect(
+            tm.uploadDirectory(
+              { bucket: "test-bucket", source: tmpDir, recursive: true, followSymbolicLinks: true },
+              { abortSignal: signal }
+            )
+          ).rejects.toThrow(/Circular symbolic link detected/);
+          expect(calls.length).toBeLessThanOrEqual(1);
+        } finally {
+          await rm(tmpDir, { recursive: true });
+        }
+      });
+
+      it("should reject when a link points at an ancestor of the source", async () => {
+        const tmpDir = await mkdtemp(join(tmpdir(), "tm-uploadDir-test-"));
+        const src = join(tmpDir, "src");
+        await mkdir(join(src, "sub"), { recursive: true });
+        await writeFile(join(src, "a.txt"), "a");
+        await symlink(tmpDir, join(src, "sub", "up"));
+
+        try {
+          const { client, calls, signal } = createGuardedClient();
+          const tm = new S3TransferManager({ s3: client });
+
+          await expect(
+            tm.uploadDirectory(
+              { bucket: "test-bucket", source: src, recursive: true, followSymbolicLinks: true },
+              { abortSignal: signal }
+            )
+          ).rejects.toThrow(/Circular symbolic link detected/);
+          expect(calls.length).toBeLessThanOrEqual(1);
+        } finally {
+          await rm(tmpDir, { recursive: true });
+        }
+      });
+
+      it("should reject a cycle that runs through several followed links", async () => {
+        const tmpDir = await mkdtemp(join(tmpdir(), "tm-uploadDir-test-"));
+        const root = join(tmpDir, "root");
+        const o1 = join(tmpDir, "o1");
+        const o2 = join(tmpDir, "o2");
+        await mkdir(root);
+        await mkdir(o1);
+        await mkdir(o2);
+        await writeFile(join(o1, "f.txt"), "f");
+        await symlink(o1, join(root, "l"));
+        await symlink(o2, join(o1, "l"));
+        await symlink(o1, join(o2, "l"));
+
+        try {
+          const { client, calls, signal } = createGuardedClient();
+          const tm = new S3TransferManager({ s3: client });
+
+          await expect(
+            tm.uploadDirectory(
+              { bucket: "test-bucket", source: root, recursive: true, followSymbolicLinks: true },
+              { abortSignal: signal }
+            )
+          ).rejects.toThrow(/Circular symbolic link detected/);
+          expect(calls.length).toBeLessThanOrEqual(1);
+        } finally {
+          await rm(tmpDir, { recursive: true });
+        }
+      });
+
+      it("should follow a link to a directory outside the source once", async () => {
+        const tmpDir = await mkdtemp(join(tmpdir(), "tm-uploadDir-test-"));
+        const root = join(tmpDir, "root");
+        const outside = join(tmpDir, "outside");
+        await mkdir(root);
+        await mkdir(outside);
+        await writeFile(join(root, "c.txt"), "c");
+        await writeFile(join(outside, "o.txt"), "o");
+        await symlink(outside, join(root, "side"));
+
+        try {
+          const { client, calls, signal } = createGuardedClient();
+          const tm = new S3TransferManager({ s3: client });
+
+          const result = await tm.uploadDirectory(
+            { bucket: "test-bucket", source: root, recursive: true, followSymbolicLinks: true },
+            { abortSignal: signal }
+          );
+
+          expect(result.objectsUploaded).toBe(2);
+          const keys = calls.map((c: any) => c.input.Key).sort();
+          expect(keys).toEqual(["../outside/o.txt", "c.txt"]);
+        } finally {
+          await rm(tmpDir, { recursive: true });
+        }
+      });
+
+      it("should skip a looping link when followSymbolicLinks is false", async () => {
+        const tmpDir = await mkdtemp(join(tmpdir(), "tm-uploadDir-test-"));
+        await writeFile(join(tmpDir, "a.txt"), "a");
+        await mkdir(join(tmpDir, "sub"));
+        await writeFile(join(tmpDir, "sub", "b.txt"), "b");
+        await symlink(tmpDir, join(tmpDir, "sub", "loop"));
+
+        try {
+          const { client, calls, signal } = createGuardedClient();
+          const tm = new S3TransferManager({ s3: client });
+
+          const result = await tm.uploadDirectory(
+            { bucket: "test-bucket", source: tmpDir, recursive: true },
+            { abortSignal: signal }
+          );
+
+          expect(result.objectsUploaded).toBe(2);
+          const keys = calls.map((c: any) => c.input.Key).sort();
+          expect(keys).toEqual(["a.txt", "sub/b.txt"]);
+        } finally {
+          await rm(tmpDir, { recursive: true });
+        }
+      });
+
+      it("should keep keys relative to a source given through a symlink", async () => {
+        const tmpDir = await mkdtemp(join(tmpdir(), "tm-uploadDir-test-"));
+        const realRoot = join(tmpDir, "realRoot");
+        const alias = join(tmpDir, "alias");
+        await mkdir(join(realRoot, "sub"), { recursive: true });
+        await writeFile(join(realRoot, "a.txt"), "a");
+        await writeFile(join(realRoot, "sub", "b.txt"), "b");
+        await symlink(realRoot, alias);
+
+        try {
+          const { client, calls, signal } = createGuardedClient();
+          const tm = new S3TransferManager({ s3: client });
+
+          const result = await tm.uploadDirectory(
+            { bucket: "test-bucket", source: alias, recursive: true, followSymbolicLinks: true },
+            { abortSignal: signal }
+          );
+
+          expect(result.objectsUploaded).toBe(2);
+          const keys = calls.map((c: any) => c.input.Key).sort();
+          expect(keys).toEqual(["a.txt", "sub/b.txt"]);
+
+          await symlink(realRoot, join(realRoot, "sub", "loop"));
+          const guarded = createGuardedClient();
+          const tm2 = new S3TransferManager({ s3: guarded.client });
+          await expect(
+            tm2.uploadDirectory(
+              { bucket: "test-bucket", source: alias, recursive: true, followSymbolicLinks: true },
+              { abortSignal: guarded.signal }
+            )
+          ).rejects.toThrow(/Circular symbolic link detected/);
+          expect(guarded.calls.length).toBeLessThanOrEqual(2);
+        } finally {
+          await rm(tmpDir, { recursive: true });
+        }
+      });
+    });
   });
 
   /**

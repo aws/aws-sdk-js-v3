@@ -30,7 +30,7 @@ import type { SdkError } from "@smithy/types";
 import { isThrottlingError, isTransientError } from "@smithy/core/retry";
 import { createReadStream, existsSync } from "node:fs";
 import { open, opendir, realpath, stat } from "node:fs/promises";
-import { join, relative, resolve, sep } from "node:path";
+import { isAbsolute, join, relative, resolve, sep } from "node:path";
 import { Readable } from "node:stream";
 
 import { type RawDataPart, byteLength, getChunk } from "./chunker";
@@ -3411,16 +3411,26 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
   /**
    * Async generator that yields file paths from the source directory.
    * Handles symlink cycle detection when followSymbolicLinks is true.
+   * The set of visited real directory paths is shared across the whole walk
+   * and seeded with the source root, and a link whose target is the directory
+   * containing it or one of its ancestors is reported as circular.
    *
    */
   private async *traverseDirectory(
     source: string,
-    options: { recursive: boolean; followSymbolicLinks: boolean }
+    options: { recursive: boolean; followSymbolicLinks: boolean },
+    visited?: Set<string>
   ): AsyncGenerator<string> {
-    const visited = new Set<string>();
+    if (!visited) {
+      visited = new Set<string>();
+      if (options.followSymbolicLinks) {
+        visited.add(await realpath(source));
+      }
+    }
     const dir = await opendir(source, { recursive: options.recursive });
     for await (const entry of dir) {
-      const fullPath = join((entry as any).parentPath ?? (entry as any).path ?? source, entry.name);
+      const parentPath = (entry as any).parentPath ?? (entry as any).path ?? source;
+      const fullPath = join(parentPath, entry.name);
 
       if (entry.isSymbolicLink()) {
         if (!options.followSymbolicLinks) {
@@ -3429,11 +3439,12 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
         const realPath = await realpath(fullPath);
         const linkStat = await stat(realPath);
         if (linkStat.isDirectory()) {
-          if (visited.has(realPath)) {
+          const realParent = await realpath(parentPath);
+          if (isSameOrAncestor(realPath, realParent) || visited.has(realPath)) {
             throw new Error(`Circular symbolic link detected: ${fullPath} -> ${realPath}`);
           }
           visited.add(realPath);
-          yield* this.traverseDirectory(realPath, options);
+          yield* this.traverseDirectory(realPath, options, visited);
           continue;
         }
         if (!linkStat.isFile()) {
@@ -3511,6 +3522,16 @@ export const bindS3TransferManager = (deps: S3TransferManagerRuntimeDependencies
 function matchesFilterRegExp(filter: RegExp, value: string): boolean {
   filter.lastIndex = 0;
   return filter.test(value);
+}
+
+/**
+ * Returns true when `path` is `ancestor` itself or lies inside it.
+ *
+ * @internal
+ */
+function isSameOrAncestor(ancestor: string, path: string): boolean {
+  const rel = relative(ancestor, path);
+  return rel === "" || (!isAbsolute(rel) && rel.split(sep)[0] !== "..");
 }
 
 /**
