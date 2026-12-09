@@ -803,6 +803,7 @@ export type ConfigStatus = (typeof ConfigStatus)[keyof typeof ConfigStatus];
  * @enum
  */
 export const Category = {
+  CA_ROTATION: "CA_ROTATION",
   MISCONFIGURATION: "MISCONFIGURATION",
   ROLLBACK_READINESS: "ROLLBACK_READINESS",
   UPGRADE_READINESS: "UPGRADE_READINESS",

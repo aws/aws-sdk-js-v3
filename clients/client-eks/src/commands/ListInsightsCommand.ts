@@ -39,6 +39,12 @@ export interface ListInsightsCommandOutput extends ListInsightsResponse, __Metad
  *                     Hybrid Nodes setup that could impair functionality of your cluster or
  *                     workloads. These are called configuration insights.</p>
  *             </li>
+ *             <li>
+ *                <p>
+ *                   <code>CA_ROTATION</code>: Amazon EKS identifies issues that could impact your
+ *                     ability to complete a cluster certificate authority (CA) rotation. These are
+ *                     called CA rotation insights.</p>
+ *             </li>
  *          </ul>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
@@ -52,7 +58,7 @@ export interface ListInsightsCommandOutput extends ListInsightsResponse, __Metad
  *   clusterName: "STRING_VALUE", // required
  *   filter: { // InsightsFilter
  *     categories: [ // CategoryList
- *       "UPGRADE_READINESS" || "MISCONFIGURATION" || "ROLLBACK_READINESS",
+ *       "UPGRADE_READINESS" || "MISCONFIGURATION" || "ROLLBACK_READINESS" || "CA_ROTATION",
  *     ],
  *     kubernetesVersions: [ // StringList
  *       "STRING_VALUE",
@@ -71,7 +77,7 @@ export interface ListInsightsCommandOutput extends ListInsightsResponse, __Metad
  * //     { // InsightSummary
  * //       id: "STRING_VALUE",
  * //       name: "STRING_VALUE",
- * //       category: "UPGRADE_READINESS" || "MISCONFIGURATION" || "ROLLBACK_READINESS",
+ * //       category: "UPGRADE_READINESS" || "MISCONFIGURATION" || "ROLLBACK_READINESS" || "CA_ROTATION",
  * //       kubernetesVersion: "STRING_VALUE",
  * //       lastRefreshTime: new Date("TIMESTAMP"),
  * //       lastTransitionTime: new Date("TIMESTAMP"),
