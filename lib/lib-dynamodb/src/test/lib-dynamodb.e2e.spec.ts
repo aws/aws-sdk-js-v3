@@ -823,6 +823,32 @@ describe(
       });
     });
 
+    it("can paginate scan items", async () => {
+      const { paginateScanItems } = await import("@aws-sdk/lib-dynamodb");
+      const items = [];
+      for await (const item of paginateScanItems({ client: doc, pageSize: 1 }, { TableName, ConsistentRead: true })) {
+        items.push(item);
+      }
+      expect(items).toContainEqual({ id: "map", data: data.map });
+      expect(items).toContainEqual({ id: "list", data: data.list });
+    });
+
+    it("can paginate query items", async () => {
+      const { paginateQueryItems } = await import("@aws-sdk/lib-dynamodb");
+      const items = [];
+      for await (const item of paginateQueryItems(
+        { client: doc },
+        {
+          TableName,
+          KeyConditionExpression: `id = :id`,
+          ExpressionAttributeValues: { ":id": "map" },
+        }
+      )) {
+        items.push(item);
+      }
+      expect(items).toEqual([{ id: "map", data: data.map }]);
+    });
+
     for (const [key, value] of Object.entries(data)) {
       it(`can write data of type ${key}`, async () => {
         throwIfError(log.write[key]);
