@@ -109,7 +109,7 @@ bundles: build-s3-browser-bundle build-signature-v4-multi-region-browser-bundle 
 
 test-bundlers:
 	node ./tests/bundlers/bundler-canary.mjs
-	(cd ./tests/bundler-compat && npm install && node ./run.mjs)
+	(cd ./tests/bundler-compat && node ../yarn-install-local.cjs && node ./run.mjs)
 
 build:
 	yarn build;
