@@ -237,6 +237,7 @@ import {
   PreRollAdDecisionServerConfiguration$,
   PreRollAdSequencingMode,
   PreRollVastResponse$,
+  ProgramStartEndMarkers$,
   PutChannelPolicy$,
   PutChannelPolicyCommand,
   PutChannelPolicyRequest$,
@@ -260,6 +261,7 @@ import {
   ScheduleConfiguration$,
   ScheduleEntry$,
   ScheduleEntryType,
+  Scte35Markers$,
   SecretsManagerAccessTokenConfiguration$,
   SegmentationDescriptor$,
   SegmentDeliveryConfiguration$,
@@ -541,6 +543,7 @@ assert(typeof PrefetchRetrieval$ === "object");
 assert(typeof PrefetchSchedule$ === "object");
 assert(typeof PreRollAdDecisionServerConfiguration$ === "object");
 assert(typeof PreRollVastResponse$ === "object");
+assert(typeof ProgramStartEndMarkers$ === "object");
 assert(typeof PutChannelPolicyRequest$ === "object");
 assert(typeof PutChannelPolicyResponse$ === "object");
 assert(typeof PutFunctionRequest$ === "object");
@@ -555,6 +558,7 @@ assert(typeof ResponseOutputItem$ === "object");
 assert(typeof ScheduleAdBreak$ === "object");
 assert(typeof ScheduleConfiguration$ === "object");
 assert(typeof ScheduleEntry$ === "object");
+assert(typeof Scte35Markers$ === "object");
 assert(typeof SecretsManagerAccessTokenConfiguration$ === "object");
 assert(typeof SegmentationDescriptor$ === "object");
 assert(typeof SegmentDeliveryConfiguration$ === "object");
