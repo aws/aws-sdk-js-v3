@@ -5,7 +5,15 @@
     "@aws-sdk/lib-dynamodb": "file:../../lib/lib-dynamodb",
     "@aws-sdk/lib-storage": "file:../../lib/lib-storage"
   },
-  "overrides": {
+  "devDependencies": {
+    "esbuild": "latest",
+    "ts-loader": "latest",
+    "typescript": "~5",
+    "vite": "latest",
+    "webpack": "latest",
+    "webpack-cli": "latest"
+  },
+  "resolutions": {
     "@aws-sdk/core": "file:../../packages-internal/core",
     "@aws-sdk/crc64-nvme": "file:../../packages-internal/crc64-nvme",
     "@aws-sdk/credential-provider-env": "file:../../packages-internal/credential-provider-env",
