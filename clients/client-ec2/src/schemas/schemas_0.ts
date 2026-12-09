@@ -231,6 +231,7 @@ const _ANcc = "AcceleratorNames";
 const _ANcce = "AcceleratorName";
 const _ANt = "AttributeNames";
 const _AO = "AuthenticationOptions";
+const _AOFL = "AwsOrganizationsFeatureList";
 const _AOI = "AddressOwnerId";
 const _AOR = "AddOperatingRegions";
 const _AORd = "AddOperatingRegion";
@@ -1370,6 +1371,12 @@ const _DANPMSRe = "DescribeAwsNetworkPerformanceMetricSubscriptionsResult";
 const _DANPMSRi = "DisableAwsNetworkPerformanceMetricSubscriptionRequest";
 const _DANPMSRis = "DisableAwsNetworkPerformanceMetricSubscriptionResult";
 const _DANPMSi = "DisableAwsNetworkPerformanceMetricSubscription";
+const _DAOF = "DisableAwsOrganizationsFeature";
+const _DAOFR = "DisableAwsOrganizationsFeatureRequest";
+const _DAOFRi = "DisableAwsOrganizationsFeatureResult";
+const _DAOM = "DisableAwsOrganizationsManagement";
+const _DAOMR = "DisableAwsOrganizationsManagementRequest";
+const _DAOMRi = "DisableAwsOrganizationsManagementResult";
 const _DAR = "DescribeAddressesRequest";
 const _DART = "DefaultAssociationRouteTable";
 const _DARe = "DescribeAddressesResult";
@@ -2664,6 +2671,12 @@ const _EAISRn = "EnableAllowedImagesSettingsResult";
 const _EANPMS = "EnableAwsNetworkPerformanceMetricSubscription";
 const _EANPMSR = "EnableAwsNetworkPerformanceMetricSubscriptionRequest";
 const _EANPMSRn = "EnableAwsNetworkPerformanceMetricSubscriptionResult";
+const _EAOF = "EnableAwsOrganizationsFeature";
+const _EAOFR = "EnableAwsOrganizationsFeatureRequest";
+const _EAOFRn = "EnableAwsOrganizationsFeatureResult";
+const _EAOM = "EnableAwsOrganizationsManagement";
+const _EAOMR = "EnableAwsOrganizationsManagementRequest";
+const _EAOMRn = "EnableAwsOrganizationsManagementResult";
 const _EASCS = "EnableApplicationStatusCheckSuppression";
 const _EASCSR = "EnableApplicationStatusCheckSuppressionRequest";
 const _EASCSRn = "EnableApplicationStatusCheckSuppressionResult";
@@ -3077,6 +3090,8 @@ const _FVR = "FailoverVolumesRequest";
 const _FVRa = "FailoverVolumesResult";
 const _Fa = "Failed";
 const _Fau = "Fault";
+const _Fe = "Feature";
+const _Fea = "Features";
 const _Fi = "Filters";
 const _Fil = "Filter";
 const _Filt = "Filtered";
@@ -3100,6 +3115,9 @@ const _GAISRe = "GetAllowedImagesSettingsResult";
 const _GANPD = "GetAwsNetworkPerformanceData";
 const _GANPDR = "GetAwsNetworkPerformanceDataRequest";
 const _GANPDRe = "GetAwsNetworkPerformanceDataResult";
+const _GAOFS = "GetAwsOrganizationsFeatureState";
+const _GAOFSR = "GetAwsOrganizationsFeatureStateRequest";
+const _GAOFSRe = "GetAwsOrganizationsFeatureStateResult";
 const _GAS = "GatewayAssociationState";
 const _GAVTS = "GetActiveVpnTunnelStatus";
 const _GAVTSR = "GetActiveVpnTunnelStatusRequest";
@@ -4937,6 +4955,9 @@ const _OMAZC = "OriginalMultiAvailabilityZoneConfiguration";
 const _ON = "OptionName";
 const _ONA = "OdbNetworkArn";
 const _OO = "OidcOptions";
+const _OOP = "OwnerOrganizationPaths";
+const _OOPL = "OwnerOrganizationPathList";
+const _OOPw = "OwnerOrganizationPath";
 const _OR = "OperatingRegions";
 const _ORIWEA = "OutputReservedInstancesWillExpireAt";
 const _ORTE = "OccurrenceRelativeToEnd";
@@ -7678,6 +7699,7 @@ const _fSl = "fleetState";
 const _fT = "failureThreshold";
 const _fTE = "freeTierEligible";
 const _fa = "fault";
+const _fe = "feature";
 const _fi = "filter";
 const _fil = "filtered";
 const _fo = "force";
@@ -8359,6 +8381,7 @@ const _oMAZC = "originalMultiAvailabilityZoneConfiguration";
 const _oN = "optionName";
 const _oNA = "odbNetworkArn";
 const _oO = "oidcOptions";
+const _oOPS = "ownerOrganizationPathSet";
 const _oRIWEA = "outputReservedInstancesWillExpireAt";
 const _oRS = "operatingRegionSet";
 const _oRTE = "occurrenceRelativeToEnd";
@@ -17336,6 +17359,28 @@ export var DisableAwsNetworkPerformanceMetricSubscriptionResult$: StaticStructur
   [[2, { [_eQN]: `Output`
   , [_xN]: _ou }]]
 ];
+export var DisableAwsOrganizationsFeatureRequest$: StaticStructureSchema = [3, n0, _DAOFR,
+  0,
+  [_Fe, _DR],
+  [0, 2], 1
+];
+export var DisableAwsOrganizationsFeatureResult$: StaticStructureSchema = [3, n0, _DAOFRi,
+  0,
+  [_R],
+  [[2, { [_eQN]: `Return`
+  , [_xN]: _r }]]
+];
+export var DisableAwsOrganizationsManagementRequest$: StaticStructureSchema = [3, n0, _DAOMR,
+  0,
+  [_DR],
+  [2]
+];
+export var DisableAwsOrganizationsManagementResult$: StaticStructureSchema = [3, n0, _DAOMRi,
+  0,
+  [_R],
+  [[2, { [_eQN]: `Return`
+  , [_xN]: _r }]]
+];
 export var DisableCapacityManagerRequest$: StaticStructureSchema = [3, n0, _DCMR,
   0,
   [_DR, _CT],
@@ -18110,6 +18155,28 @@ export var EnableAwsNetworkPerformanceMetricSubscriptionResult$: StaticStructure
   [_Ou],
   [[2, { [_eQN]: `Output`
   , [_xN]: _ou }]]
+];
+export var EnableAwsOrganizationsFeatureRequest$: StaticStructureSchema = [3, n0, _EAOFR,
+  0,
+  [_Fe, _DR],
+  [0, 2], 1
+];
+export var EnableAwsOrganizationsFeatureResult$: StaticStructureSchema = [3, n0, _EAOFRn,
+  0,
+  [_R],
+  [[2, { [_eQN]: `Return`
+  , [_xN]: _r }]]
+];
+export var EnableAwsOrganizationsManagementRequest$: StaticStructureSchema = [3, n0, _EAOMR,
+  0,
+  [_DR, _Fea],
+  [2, [() => AwsOrganizationsFeatureList, { [_xN]: _Fe }]]
+];
+export var EnableAwsOrganizationsManagementResult$: StaticStructureSchema = [3, n0, _EAOMRn,
+  0,
+  [_R],
+  [[2, { [_eQN]: `Return`
+  , [_xN]: _r }]]
 ];
 export var EnableCapacityManagerRequest$: StaticStructureSchema = [3, n0, _ECMR,
   0,
@@ -19074,6 +19141,18 @@ export var GetAwsNetworkPerformanceDataResult$: StaticStructureSchema = [3, n0, 
   [[() => DataResponses, { [_eQN]: `DataResponseSet`
   , [_xN]: _dRSa }], [0, { [_eQN]: `NextToken`
   , [_xN]: _nTe }]]
+];
+export var GetAwsOrganizationsFeatureStateRequest$: StaticStructureSchema = [3, n0, _GAOFSR,
+  0,
+  [_Fe, _DR],
+  [0, 2], 1
+];
+export var GetAwsOrganizationsFeatureStateResult$: StaticStructureSchema = [3, n0, _GAOFSRe,
+  0,
+  [_Fe, _St],
+  [[0, { [_eQN]: `Feature`
+  , [_xN]: _fe }], [0, { [_eQN]: `State`
+  , [_xN]: _st }]]
 ];
 export var GetCapacityManagerAttributesRequest$: StaticStructureSchema = [3, n0, _GCMAR,
   0,
@@ -20280,7 +20359,7 @@ export var IKEVersionsRequestListValue$: StaticStructureSchema = [3, n0, _IKEVRL
 ];
 export var Image$: StaticStructureSchema = [3, n0, _Ima,
   0,
-  [_PDl, _UO, _BDMl, _De, _ESna, _Hy, _IOA, _N, _RDN, _RDT, _SNS, _SRt, _T, _VTir, _BM, _TSp, _DTe, _ISmd, _SIIo, _DPer, _LLT, _IAm, _SII, _SIRo, _FTE, _PSPN, _IW, _SRc, _ITSn, _IIm, _IL, _St, _OI, _CDr, _Pu, _PCro, _Arc, _ITm, _KI, _RIa, _Pl],
+  [_PDl, _UO, _BDMl, _De, _ESna, _Hy, _IOA, _N, _RDN, _RDT, _SNS, _SRt, _T, _VTir, _BM, _TSp, _DTe, _ISmd, _SIIo, _DPer, _LLT, _IAm, _SII, _SIRo, _FTE, _PSPN, _IW, _SRc, _ITSn, _OOP, _IIm, _IL, _St, _OI, _CDr, _Pu, _PCro, _Arc, _ITm, _KI, _RIa, _Pl],
   [[0, { [_eQN]: `PlatformDetails`
   , [_xN]: _pDl }], [0, { [_eQN]: `UsageOperation`
   , [_xN]: _uO }], [() => BlockDeviceMappingList, { [_eQN]: `BlockDeviceMapping`
@@ -20310,7 +20389,8 @@ export var Image$: StaticStructureSchema = [3, n0, _Ima,
   , [_xN]: _pSPN }], [() => ImageWatermarkList, { [_eQN]: `ImageWatermarkSet`
   , [_xN]: _iWS }], [() => ScanResults$, { [_eQN]: `ScanResults`
   , [_xN]: _sRc }], [() => InstanceTypeSpecification$, { [_eQN]: `InstanceTypeSpecification`
-  , [_xN]: _iTSn }], [0, { [_eQN]: `ImageId`
+  , [_xN]: _iTSn }], [() => OwnerOrganizationPathList, { [_eQN]: `OwnerOrganizationPathSet`
+  , [_xN]: _oOPS }], [0, { [_eQN]: `ImageId`
   , [_xN]: _iIma }], [0, { [_eQN]: `ImageLocation`
   , [_xN]: _iL }], [0, { [_eQN]: `ImageState`
   , [_xN]: _iSmag }], [0, { [_eQN]: `ImageOwnerId`
@@ -24459,6 +24539,12 @@ export var OutpostLag$: StaticStructureSchema = [3, n0, _OLu,
   , [_xN]: _lGVIIS }], [() => ServiceLinkVirtualInterfaceIdSet, { [_eQN]: `ServiceLinkVirtualInterfaceIdSet`
   , [_xN]: _sLVIIS }], [() => TagList, { [_eQN]: `TagSet`
   , [_xN]: _tS }]]
+];
+export var OwnerOrganizationPath$: StaticStructureSchema = [3, n0, _OOPw,
+  0,
+  [_Pa],
+  [[0, { [_eQN]: `Path`
+  , [_xN]: _pa }]]
 ];
 export var PacketHeaderStatement$: StaticStructureSchema = [3, n0, _PHS,
   0,
@@ -29474,6 +29560,10 @@ var AvailableInstanceCapacityList: StaticListSchema = [1, n0, _AICL,
   0, [() => InstanceCapacity$,
     { [_xN]: _it }]
 ];
+var AwsOrganizationsFeatureList: StaticListSchema = [1, n0, _AOFL,
+  0, [0,
+    { [_xN]: _it }]
+];
 var BandwidthWeightingTypeList: StaticListSchema = [1, n0, _BWTL,
   0, [0,
     { [_xN]: _it }]
@@ -31195,6 +31285,10 @@ var OutpostLagIdSet: StaticListSchema = [1, n0, _OLIS,
 ];
 var OutpostLagSet: StaticListSchema = [1, n0, _OLS,
   0, [() => OutpostLag$,
+    { [_xN]: _it }]
+];
+var OwnerOrganizationPathList: StaticListSchema = [1, n0, _OOPL,
+  0, [() => OwnerOrganizationPath$,
     { [_xN]: _it }]
 ];
 var OwnerStringList: StaticListSchema = [1, n0, _OSL,
@@ -34180,6 +34274,12 @@ export var DisableApplicationStatusCheckSuppression$: StaticOperationSchema = [9
 export var DisableAwsNetworkPerformanceMetricSubscription$: StaticOperationSchema = [9, n0, _DANPMSi,
   0, () => DisableAwsNetworkPerformanceMetricSubscriptionRequest$, () => DisableAwsNetworkPerformanceMetricSubscriptionResult$
 ];
+export var DisableAwsOrganizationsFeature$: StaticOperationSchema = [9, n0, _DAOF,
+  0, () => DisableAwsOrganizationsFeatureRequest$, () => DisableAwsOrganizationsFeatureResult$
+];
+export var DisableAwsOrganizationsManagement$: StaticOperationSchema = [9, n0, _DAOM,
+  0, () => DisableAwsOrganizationsManagementRequest$, () => DisableAwsOrganizationsManagementResult$
+];
 export var DisableCapacityManager$: StaticOperationSchema = [9, n0, _DCM,
   0, () => DisableCapacityManagerRequest$, () => DisableCapacityManagerResult$
 ];
@@ -34309,6 +34409,12 @@ export var EnableApplicationStatusCheckSuppression$: StaticOperationSchema = [9,
 export var EnableAwsNetworkPerformanceMetricSubscription$: StaticOperationSchema = [9, n0, _EANPMS,
   0, () => EnableAwsNetworkPerformanceMetricSubscriptionRequest$, () => EnableAwsNetworkPerformanceMetricSubscriptionResult$
 ];
+export var EnableAwsOrganizationsFeature$: StaticOperationSchema = [9, n0, _EAOF,
+  0, () => EnableAwsOrganizationsFeatureRequest$, () => EnableAwsOrganizationsFeatureResult$
+];
+export var EnableAwsOrganizationsManagement$: StaticOperationSchema = [9, n0, _EAOM,
+  0, () => EnableAwsOrganizationsManagementRequest$, () => EnableAwsOrganizationsManagementResult$
+];
 export var EnableCapacityManager$: StaticOperationSchema = [9, n0, _ECM,
   0, () => EnableCapacityManagerRequest$, () => EnableCapacityManagerResult$
 ];
@@ -34404,6 +34510,9 @@ export var GetAssociatedIpv6PoolCidrs$: StaticOperationSchema = [9, n0, _GAIPC,
 ];
 export var GetAwsNetworkPerformanceData$: StaticOperationSchema = [9, n0, _GANPD,
   0, () => GetAwsNetworkPerformanceDataRequest$, () => GetAwsNetworkPerformanceDataResult$
+];
+export var GetAwsOrganizationsFeatureState$: StaticOperationSchema = [9, n0, _GAOFS,
+  0, () => GetAwsOrganizationsFeatureStateRequest$, () => GetAwsOrganizationsFeatureStateResult$
 ];
 export var GetCapacityManagerAttributes$: StaticOperationSchema = [9, n0, _GCMA,
   0, () => GetCapacityManagerAttributesRequest$, () => GetCapacityManagerAttributesResult$

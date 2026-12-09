@@ -48,6 +48,7 @@ import type {
   IpamMeteredAccount,
   IpamNetworkInterfaceAttachmentStatus,
   IpamOverlapStatus,
+  IpamPolicyManagedBy,
   IpamPolicyResourceType,
   IpamPrefixListResolverRuleConditionOperation,
   IpamPrefixListResolverRuleType,
@@ -71,6 +72,7 @@ import type {
   NestedVirtualizationSpecification,
   NetworkProtocolEnum,
   OperationType,
+  PartitionLoadFrequency,
   PaymentOption,
   PermissionGroup,
   PlatformValues,
@@ -80,6 +82,7 @@ import type {
   SeverityLabel,
   ShutdownBehavior,
   SnapshotBlockPublicAccessState,
+  SSEType,
   TargetCapacityUnitType,
   TransitGatewayAssociationState,
   TransitGatewayAttachmentNatGatewaySupportState,
@@ -99,7 +102,6 @@ import type {
   AccountVpcEncryptionControl,
   AddIpamOperatingRegion,
   AddIpamOrganizationalUnitExclusion,
-  AddPrefixListEntry,
   AddressAttribute,
   ApplicationStatusCheckResponseObject,
   CapacityReservationAdjustmentDetails,
@@ -125,7 +127,6 @@ import type {
   ClientRouteEnforcementOptions,
   ConnectionLogOptions,
   DevicePostureOptions,
-  ExternalAuthorityConfiguration,
   FleetLaunchTemplateConfigRequest,
   InstanceEventWindowTimeRangeRequest,
   InstanceRequirementsRequest,
@@ -136,10 +137,6 @@ import type {
   IpamPrefixListResolverTarget,
   IpamResourceDiscovery,
   IpamResourceTag,
-  IpamScope,
-  LaunchTemplate,
-  LocalGatewayRoute,
-  ManagedPrefixList,
   Placement,
   RequestIpamResourceTag,
   ResponseLaunchTemplateData,
@@ -173,6 +170,224 @@ import type {
   InstanceRequirementsWithMetadataRequest,
   RouteServerPropagation,
 } from "./models_6";
+
+/**
+ * @public
+ */
+export interface GetEbsEncryptionByDefaultRequest {
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetEbsEncryptionByDefaultResult {
+  /**
+   * <p>Indicates whether encryption by default is enabled.</p>
+   * @public
+   */
+  EbsEncryptionByDefault?: boolean | undefined;
+
+  /**
+   * <p>Reserved for future use.</p>
+   * @public
+   */
+  SseType?: SSEType | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetEnabledIpamPolicyRequest {
+  /**
+   * <p>A check for whether you have the required permissions for the action without actually making the request
+   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetEnabledIpamPolicyResult {
+  /**
+   * <p>Indicates whether the IPAM policy is enabled.</p>
+   * @public
+   */
+  IpamPolicyEnabled?: boolean | undefined;
+
+  /**
+   * <p>The ID of the enabled IPAM policy.</p>
+   * @public
+   */
+  IpamPolicyId?: string | undefined;
+
+  /**
+   * <p>The entity that manages the IPAM policy.</p>
+   * @public
+   */
+  ManagedBy?: IpamPolicyManagedBy | undefined;
+}
+
+/**
+ * <p>Describes integration options for Amazon Athena.</p>
+ * @public
+ */
+export interface AthenaIntegration {
+  /**
+   * <p>The location in Amazon S3 to store the generated CloudFormation template.</p>
+   * @public
+   */
+  IntegrationResultS3DestinationArn: string | undefined;
+
+  /**
+   * <p>The schedule for adding new partitions to the table.</p>
+   * @public
+   */
+  PartitionLoadFrequency: PartitionLoadFrequency | undefined;
+
+  /**
+   * <p>The start date for the partition.</p>
+   * @public
+   */
+  PartitionStartDate?: Date | undefined;
+
+  /**
+   * <p>The end date for the partition.</p>
+   * @public
+   */
+  PartitionEndDate?: Date | undefined;
+}
+
+/**
+ * <p>Describes service integrations with VPC Flow logs.</p>
+ * @public
+ */
+export interface IntegrateServices {
+  /**
+   * <p>Information about the integration with Amazon Athena.</p>
+   * @public
+   */
+  AthenaIntegrations?: AthenaIntegration[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetFlowLogsIntegrationTemplateRequest {
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The ID of the flow log.</p>
+   * @public
+   */
+  FlowLogId: string | undefined;
+
+  /**
+   * <p>To store the CloudFormation template in Amazon S3, specify the location in Amazon S3.</p>
+   * @public
+   */
+  ConfigDeliveryS3DestinationArn: string | undefined;
+
+  /**
+   * <p>Information about the service integration.</p>
+   * @public
+   */
+  IntegrateServices: IntegrateServices | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetFlowLogsIntegrationTemplateResult {
+  /**
+   * <p>The generated CloudFormation template.</p>
+   * @public
+   */
+  Result?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetGroupsForCapacityReservationRequest {
+  /**
+   * <p>The ID of the Capacity Reservation. If you specify a Capacity Reservation that is
+   * 			shared with you, the operation returns only Capacity Reservation groups that you
+   * 			own.</p>
+   * @public
+   */
+  CapacityReservationId: string | undefined;
+
+  /**
+   * <p>The token to use to retrieve the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information,
+   *     see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * <p>Describes a resource group to which a Capacity Reservation has been added.</p>
+ * @public
+ */
+export interface CapacityReservationGroup {
+  /**
+   * <p>The ARN of the resource group.</p>
+   * @public
+   */
+  GroupArn?: string | undefined;
+
+  /**
+   * <p>The ID of the Amazon Web Services account that owns the resource group.</p>
+   * @public
+   */
+  OwnerId?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetGroupsForCapacityReservationResult {
+  /**
+   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>Information about the resource groups to which the Capacity Reservation has been
+   * 			added.</p>
+   * @public
+   */
+  CapacityReservationGroups?: CapacityReservationGroup[] | undefined;
+}
 
 /**
  * @public
@@ -10188,283 +10403,4 @@ export interface ModifyIpamRoutingPolicyRegistrationResult {
    * @public
    */
   IpamRoutingPolicyRegistrationDelta?: IpamRoutingPolicyRegistrationDelta | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyIpamScopeRequest {
-  /**
-   * <p>A check for whether you have the required permissions for the action without actually making the request
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The ID of the scope you want to modify.</p>
-   * @public
-   */
-  IpamScopeId: string | undefined;
-
-  /**
-   * <p>The description of the scope you want to modify.</p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>The configuration that links an Amazon VPC IPAM scope to an external authority system. It specifies the type of external system and the external resource identifier that identifies your account or instance in that system.</p>
-   *          <p>In IPAM, an external authority is a third-party IP address management system that provides CIDR blocks when you provision address space for top-level IPAM pools. This allows you to use your existing IP management system to control which address ranges are allocated to Amazon Web Services while using Amazon VPC IPAM to manage subnets within those ranges.</p>
-   * @public
-   */
-  ExternalAuthorityConfiguration?: ExternalAuthorityConfiguration | undefined;
-
-  /**
-   * <p>Remove the external authority configuration. <code>true</code> to remove.</p>
-   * @public
-   */
-  RemoveExternalAuthorityConfiguration?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyIpamScopeResult {
-  /**
-   * <p>The results of the modification.</p>
-   * @public
-   */
-  IpamScope?: IpamScope | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyLaunchTemplateRequest {
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually
-   *             making the request, and provides an error response. If you have the required
-   *             permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is
-   *                 <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>Unique, case-sensitive identifier you provide to ensure the idempotency of the
-   *             request. If a client token isn't specified, a randomly generated token is used in the
-   *             request to ensure idempotency.</p>
-   *          <p>For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring
-   *                 idempotency</a>.</p>
-   *          <p>Constraint: Maximum 128 ASCII characters.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-
-  /**
-   * <p>The ID of the launch template.</p>
-   *          <p>You must specify either the launch template ID or the launch template name, but not
-   *             both.</p>
-   * @public
-   */
-  LaunchTemplateId?: string | undefined;
-
-  /**
-   * <p>The name of the launch template.</p>
-   *          <p>You must specify either the launch template ID or the launch template name, but not
-   *             both.</p>
-   * @public
-   */
-  LaunchTemplateName?: string | undefined;
-
-  /**
-   * <p>The version number of the launch template to set as the default version.</p>
-   * @public
-   */
-  DefaultVersion?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyLaunchTemplateResult {
-  /**
-   * <p>Information about the launch template.</p>
-   * @public
-   */
-  LaunchTemplate?: LaunchTemplate | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyLocalGatewayRouteRequest {
-  /**
-   * <p>The CIDR block used for destination matches. The value that you provide must match the CIDR of an existing route in the table.</p>
-   * @public
-   */
-  DestinationCidrBlock?: string | undefined;
-
-  /**
-   * <p>The ID of the local gateway route table.</p>
-   * @public
-   */
-  LocalGatewayRouteTableId: string | undefined;
-
-  /**
-   * <p>
-   *          The ID of the virtual interface group.
-   *       </p>
-   * @public
-   */
-  LocalGatewayVirtualInterfaceGroupId?: string | undefined;
-
-  /**
-   * <p>The ID of the network interface.</p>
-   * @public
-   */
-  NetworkInterfaceId?: string | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>
-   *          The ID of the prefix list. Use a prefix list in place of <code>DestinationCidrBlock</code>. You
-   *          cannot use <code>DestinationPrefixListId</code> and <code>DestinationCidrBlock</code> in the same request.
-   *       </p>
-   * @public
-   */
-  DestinationPrefixListId?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyLocalGatewayRouteResult {
-  /**
-   * <p>Information about the local gateway route table.</p>
-   * @public
-   */
-  Route?: LocalGatewayRoute | undefined;
-}
-
-/**
- * <p>An entry for a prefix list.</p>
- * @public
- */
-export interface RemovePrefixListEntry {
-  /**
-   * <p>The CIDR block.</p>
-   * @public
-   */
-  Cidr: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyManagedPrefixListRequest {
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The ID of the prefix list.</p>
-   * @public
-   */
-  PrefixListId: string | undefined;
-
-  /**
-   * <p>The current version of the prefix list.</p>
-   * @public
-   */
-  CurrentVersion?: number | undefined;
-
-  /**
-   * <p>A name for the prefix list.</p>
-   * @public
-   */
-  PrefixListName?: string | undefined;
-
-  /**
-   * <p>One or more entries to add to the prefix list.</p>
-   * @public
-   */
-  AddEntries?: AddPrefixListEntry[] | undefined;
-
-  /**
-   * <p>One or more entries to remove from the prefix list.</p>
-   * @public
-   */
-  RemoveEntries?: RemovePrefixListEntry[] | undefined;
-
-  /**
-   * <p>The maximum number of entries for the prefix list. You cannot modify the entries
-   *             of a prefix list and modify the size of a prefix list at the same time.</p>
-   *          <p>If any of the resources that reference the prefix list cannot support the new
-   *             maximum size, the modify operation fails. Check the state message for the IDs of
-   *             the first ten resources that do not support the new maximum size.</p>
-   * @public
-   */
-  MaxEntries?: number | undefined;
-
-  /**
-   * <p>Indicates whether synchronization with an IPAM prefix list resolver should be enabled for this managed prefix list. When enabled, the prefix list CIDRs are automatically updated based on the associated resolver's CIDR selection rules.</p>
-   * @public
-   */
-  IpamPrefixListResolverSyncEnabled?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyManagedPrefixListResult {
-  /**
-   * <p>Information about the prefix list.</p>
-   * @public
-   */
-  PrefixList?: ManagedPrefixList | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyManagedResourceVisibilityRequest {
-  /**
-   * <p>Checks whether you have the required permissions for the operation, without actually making the
-   *   request, and provides an error response. If you have the required permissions, the error response is
-   *   <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The default visibility setting for managed resources. Valid values:
-   *             <code>hidden</code> | <code>visible</code>.</p>
-   * @public
-   */
-  DefaultVisibility: ManagedResourceDefaultVisibility | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyManagedResourceVisibilityResult {
-  /**
-   * <p>The updated managed resource visibility settings for the account.</p>
-   * @public
-   */
-  Visibility?: ManagedResourceVisibilitySettings | undefined;
 }

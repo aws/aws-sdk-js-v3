@@ -8532,6 +8532,18 @@ export type VpcBlockPublicAccessState = (typeof VpcBlockPublicAccessState)[keyof
  * @public
  * @enum
  */
+export const AwsOrganizationsFeature = {
+  IMAGE_ORGANIZATION_PATH_STAMPING: "image-organization-path-stamping",
+} as const;
+/**
+ * @public
+ */
+export type AwsOrganizationsFeature = (typeof AwsOrganizationsFeature)[keyof typeof AwsOrganizationsFeature];
+
+/**
+ * @public
+ * @enum
+ */
 export const CapacityManagerStatus = {
   DISABLED: "disabled",
   ENABLED: "enabled",
@@ -8626,6 +8638,20 @@ export const ClientCertificateRevocationListStatusCode = {
  */
 export type ClientCertificateRevocationListStatusCode =
   (typeof ClientCertificateRevocationListStatusCode)[keyof typeof ClientCertificateRevocationListStatusCode];
+
+/**
+ * @public
+ * @enum
+ */
+export const AwsOrganizationsFeatureStateValue = {
+  DISABLED: "disabled",
+  ENABLED: "enabled",
+} as const;
+/**
+ * @public
+ */
+export type AwsOrganizationsFeatureStateValue =
+  (typeof AwsOrganizationsFeatureStateValue)[keyof typeof AwsOrganizationsFeatureStateValue];
 
 /**
  * @public

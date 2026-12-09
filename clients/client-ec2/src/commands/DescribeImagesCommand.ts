@@ -182,6 +182,11 @@ export interface DescribeImagesCommandOutput extends DescribeImagesResult, __Met
  * //           },
  * //         ],
  * //       },
+ * //       OwnerOrganizationPaths: [ // OwnerOrganizationPathList
+ * //         { // OwnerOrganizationPath
+ * //           Path: "STRING_VALUE",
+ * //         },
+ * //       ],
  * //       ImageId: "STRING_VALUE",
  * //       ImageLocation: "STRING_VALUE",
  * //       State: "pending" || "available" || "invalid" || "deregistered" || "transient" || "failed" || "error" || "disabled",

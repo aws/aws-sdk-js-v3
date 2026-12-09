@@ -42,7 +42,6 @@ import type {
   TargetCapacityUnitType,
   Tenancy,
   TieringOperationStatus,
-  TrimOnAttach,
   VerifiedAccessLogDeliveryStatusCode,
   VirtualEdgeNetworkGatewayRouteAnnouncementTarget,
   VirtualEdgeNetworkGatewayRouteBorderScope,
@@ -52,8 +51,6 @@ import type {
   VirtualEdgeNetworkGatewayRouteStatus,
   VirtualEdgeNetworkGatewayRouteTargetType,
   VolumeAttributeName,
-  VolumeModificationState,
-  VolumeType,
 } from "./enums";
 import type {
   ActiveInstance,
@@ -64,8 +61,6 @@ import type {
   IpamPoolAllocation,
   IpamResourceDiscoveryAssociation,
   IpPermission,
-  MultiAvailabilityZoneVolumeConfiguration,
-  OperatorResponse,
   PathComponent,
   ReservedInstancesListing,
   SecurityGroupRule,
@@ -163,6 +158,32 @@ import type {
 } from "./models_2";
 import type { Byoasn, Filter, IdFormat } from "./models_3";
 import type { AttributeBooleanValue, EventInformation, ProductCode } from "./models_4";
+
+/**
+ * @public
+ */
+export interface DescribeIpamByoasnRequest {
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The maximum number of results to return with a single call.
+   * 	To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token for the next page of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
 
 /**
  * @public
@@ -13707,136 +13728,4 @@ export interface DescribeVolumesModificationsRequest {
    * @public
    */
   IncludeManagedResources?: boolean | undefined;
-}
-
-/**
- * <p>Describes the modification status of an EBS volume.</p>
- * @public
- */
-export interface VolumeModification {
-  /**
-   * <p>The ID of the volume.</p>
-   * @public
-   */
-  VolumeId?: string | undefined;
-
-  /**
-   * <p>The current modification state.</p>
-   * @public
-   */
-  ModificationState?: VolumeModificationState | undefined;
-
-  /**
-   * <p>A status message about the modification progress or failure.</p>
-   * @public
-   */
-  StatusMessage?: string | undefined;
-
-  /**
-   * <p>The target size of the volume, in GiB.</p>
-   * @public
-   */
-  TargetSize?: number | undefined;
-
-  /**
-   * <p>The target IOPS rate of the volume.</p>
-   * @public
-   */
-  TargetIops?: number | undefined;
-
-  /**
-   * <p>The target EBS volume type of the volume.</p>
-   * @public
-   */
-  TargetVolumeType?: VolumeType | undefined;
-
-  /**
-   * <p>The target throughput of the volume, in MiB/s.</p>
-   * @public
-   */
-  TargetThroughput?: number | undefined;
-
-  /**
-   * <p>The target setting for Amazon EBS Multi-Attach.</p>
-   * @public
-   */
-  TargetMultiAttachEnabled?: boolean | undefined;
-
-  /**
-   * <p>The original size of the volume, in GiB.</p>
-   * @public
-   */
-  OriginalSize?: number | undefined;
-
-  /**
-   * <p>The original IOPS rate of the volume.</p>
-   * @public
-   */
-  OriginalIops?: number | undefined;
-
-  /**
-   * <p>The original EBS volume type of the volume.</p>
-   * @public
-   */
-  OriginalVolumeType?: VolumeType | undefined;
-
-  /**
-   * <p>The original throughput of the volume, in MiB/s.</p>
-   * @public
-   */
-  OriginalThroughput?: number | undefined;
-
-  /**
-   * <p>The original setting for Amazon EBS Multi-Attach.</p>
-   * @public
-   */
-  OriginalMultiAttachEnabled?: boolean | undefined;
-
-  /**
-   * <p>The modification progress, from 0 to 100 percent complete.</p>
-   * @public
-   */
-  Progress?: number | undefined;
-
-  /**
-   * <p>The modification start time.</p>
-   * @public
-   */
-  StartTime?: Date | undefined;
-
-  /**
-   * <p>The modification completion or failure time.</p>
-   * @public
-   */
-  EndTime?: Date | undefined;
-
-  /**
-   * <p>The service provider that manages the resource.</p>
-   * @public
-   */
-  Operator?: OperatorResponse | undefined;
-
-  /**
-   * <p>The Multi-Availability Zone configuration of the volume before the modification.</p>
-   * @public
-   */
-  OriginalMultiAvailabilityZoneConfiguration?: MultiAvailabilityZoneVolumeConfiguration | undefined;
-
-  /**
-   * <p>The Multi-Availability Zone configuration that the volume is being modified to.</p>
-   * @public
-   */
-  TargetMultiAvailabilityZoneConfiguration?: MultiAvailabilityZoneVolumeConfiguration | undefined;
-
-  /**
-   * <p>The <code>TrimOnAttach</code> setting that the volume is being modified to.</p>
-   * @public
-   */
-  TargetTrimOnAttach?: TrimOnAttach | undefined;
-
-  /**
-   * <p>The <code>TrimOnAttach</code> setting of the volume before the modification.</p>
-   * @public
-   */
-  OriginalTrimOnAttach?: TrimOnAttach | undefined;
 }

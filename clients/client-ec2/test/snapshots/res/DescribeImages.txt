@@ -499,6 +499,23 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     </item>
                 </unsupportedInstanceTypeSet>
             </instanceTypeSpecification>
+            <ownerOrganizationPathSet>
+                <item>
+                    <path>
+                        __Path__
+                    </path>
+                </item>
+                <item>
+                    <path>
+                        __Path__
+                    </path>
+                </item>
+                <item>
+                    <path>
+                        __Path__
+                    </path>
+                </item>
+            </ownerOrganizationPathSet>
             <imageId>
                 __ImageId__
             </imageId>
@@ -1026,6 +1043,23 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     </item>
                 </unsupportedInstanceTypeSet>
             </instanceTypeSpecification>
+            <ownerOrganizationPathSet>
+                <item>
+                    <path>
+                        __Path__
+                    </path>
+                </item>
+                <item>
+                    <path>
+                        __Path__
+                    </path>
+                </item>
+                <item>
+                    <path>
+                        __Path__
+                    </path>
+                </item>
+            </ownerOrganizationPathSet>
             <imageId>
                 __ImageId__
             </imageId>
@@ -1553,6 +1587,23 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     </item>
                 </unsupportedInstanceTypeSet>
             </instanceTypeSpecification>
+            <ownerOrganizationPathSet>
+                <item>
+                    <path>
+                        __Path__
+                    </path>
+                </item>
+                <item>
+                    <path>
+                        __Path__
+                    </path>
+                </item>
+                <item>
+                    <path>
+                        __Path__
+                    </path>
+                </item>
+            </ownerOrganizationPathSet>
             <imageId>
                 __ImageId__
             </imageId>
@@ -1832,6 +1883,17 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           }
         ]
       },
+      OwnerOrganizationPaths: [
+        {
+          Path: "__Path__"
+        },
+        {
+          Path: "__Path__"
+        },
+        {
+          Path: "__Path__"
+        }
+      ],
       ImageId: "__ImageId__",
       ImageLocation: "__ImageLocation__",
       State: "__State__",
@@ -2069,6 +2131,17 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           }
         ]
       },
+      OwnerOrganizationPaths: [
+        {
+          Path: "__Path__"
+        },
+        {
+          Path: "__Path__"
+        },
+        {
+          Path: "__Path__"
+        }
+      ],
       ImageId: "__ImageId__",
       ImageLocation: "__ImageLocation__",
       State: "__State__",
@@ -2306,6 +2379,17 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           }
         ]
       },
+      OwnerOrganizationPaths: [
+        {
+          Path: "__Path__"
+        },
+        {
+          Path: "__Path__"
+        },
+        {
+          Path: "__Path__"
+        }
+      ],
       ImageId: "__ImageId__",
       ImageLocation: "__ImageLocation__",
       State: "__State__",

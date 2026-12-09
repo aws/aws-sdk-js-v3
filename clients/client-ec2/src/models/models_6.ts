@@ -3,6 +3,8 @@ import type {
   AllowedImagesSettingsDisabledState,
   AllowedImagesSettingsEnabledState,
   ArchitectureType,
+  AwsOrganizationsFeature,
+  AwsOrganizationsFeatureStateValue,
   CapacityManagerMonitoredTagKeyStatus,
   CapacityManagerStatus,
   CapacityReservationState,
@@ -27,11 +29,9 @@ import type {
   InitializationType,
   InternetGatewayBlockMode,
   IpAddressType,
-  IpamPolicyManagedBy,
   ManagedBy,
   Metric,
   MetricType,
-  PartitionLoadFrequency,
   PayerResponsibility,
   PeriodType,
   ReplicationDataState,
@@ -43,18 +43,20 @@ import type {
   ServiceConnectivityType,
   SeverityLabel,
   SnapshotBlockPublicAccessState,
-  SSEType,
   State,
   StatisticType,
   SupportabilityMarketType,
   SupportabilityScore,
   TransitGatewayAttachmentResourceType,
   TransitGatewayPropagationState,
+  TrimOnAttach,
   UnlimitedSupportedInstanceFamily,
   UserTrustProviderType,
   VirtualizationType,
+  VolumeModificationState,
   VolumeStatusInfoStatus,
   VolumeStatusName,
+  VolumeType,
   VpcAttributeName,
   VpcBlockPublicAccessExclusionsAllowed,
   VpcBlockPublicAccessState,
@@ -72,6 +74,7 @@ import type {
   InterruptibleCapacityAllocation,
   InterruptionInfo,
   IpamResourceDiscoveryAssociation,
+  MultiAvailabilityZoneVolumeConfiguration,
   NatGatewayAddress,
   OperatorResponse,
   RouteServerAssociation,
@@ -113,7 +116,138 @@ import type {
   FastLaunchSnapshotConfigurationResponse,
   RegisteredInstance,
 } from "./models_4";
-import type { VolumeModification } from "./models_5";
+
+/**
+ * <p>Describes the modification status of an EBS volume.</p>
+ * @public
+ */
+export interface VolumeModification {
+  /**
+   * <p>The ID of the volume.</p>
+   * @public
+   */
+  VolumeId?: string | undefined;
+
+  /**
+   * <p>The current modification state.</p>
+   * @public
+   */
+  ModificationState?: VolumeModificationState | undefined;
+
+  /**
+   * <p>A status message about the modification progress or failure.</p>
+   * @public
+   */
+  StatusMessage?: string | undefined;
+
+  /**
+   * <p>The target size of the volume, in GiB.</p>
+   * @public
+   */
+  TargetSize?: number | undefined;
+
+  /**
+   * <p>The target IOPS rate of the volume.</p>
+   * @public
+   */
+  TargetIops?: number | undefined;
+
+  /**
+   * <p>The target EBS volume type of the volume.</p>
+   * @public
+   */
+  TargetVolumeType?: VolumeType | undefined;
+
+  /**
+   * <p>The target throughput of the volume, in MiB/s.</p>
+   * @public
+   */
+  TargetThroughput?: number | undefined;
+
+  /**
+   * <p>The target setting for Amazon EBS Multi-Attach.</p>
+   * @public
+   */
+  TargetMultiAttachEnabled?: boolean | undefined;
+
+  /**
+   * <p>The original size of the volume, in GiB.</p>
+   * @public
+   */
+  OriginalSize?: number | undefined;
+
+  /**
+   * <p>The original IOPS rate of the volume.</p>
+   * @public
+   */
+  OriginalIops?: number | undefined;
+
+  /**
+   * <p>The original EBS volume type of the volume.</p>
+   * @public
+   */
+  OriginalVolumeType?: VolumeType | undefined;
+
+  /**
+   * <p>The original throughput of the volume, in MiB/s.</p>
+   * @public
+   */
+  OriginalThroughput?: number | undefined;
+
+  /**
+   * <p>The original setting for Amazon EBS Multi-Attach.</p>
+   * @public
+   */
+  OriginalMultiAttachEnabled?: boolean | undefined;
+
+  /**
+   * <p>The modification progress, from 0 to 100 percent complete.</p>
+   * @public
+   */
+  Progress?: number | undefined;
+
+  /**
+   * <p>The modification start time.</p>
+   * @public
+   */
+  StartTime?: Date | undefined;
+
+  /**
+   * <p>The modification completion or failure time.</p>
+   * @public
+   */
+  EndTime?: Date | undefined;
+
+  /**
+   * <p>The service provider that manages the resource.</p>
+   * @public
+   */
+  Operator?: OperatorResponse | undefined;
+
+  /**
+   * <p>The Multi-Availability Zone configuration of the volume before the modification.</p>
+   * @public
+   */
+  OriginalMultiAvailabilityZoneConfiguration?: MultiAvailabilityZoneVolumeConfiguration | undefined;
+
+  /**
+   * <p>The Multi-Availability Zone configuration that the volume is being modified to.</p>
+   * @public
+   */
+  TargetMultiAvailabilityZoneConfiguration?: MultiAvailabilityZoneVolumeConfiguration | undefined;
+
+  /**
+   * <p>The <code>TrimOnAttach</code> setting that the volume is being modified to.</p>
+   * @public
+   */
+  TargetTrimOnAttach?: TrimOnAttach | undefined;
+
+  /**
+   * <p>The <code>TrimOnAttach</code> setting of the volume before the modification.</p>
+   * @public
+   */
+  OriginalTrimOnAttach?: TrimOnAttach | undefined;
+}
 
 /**
  * @public
@@ -2941,6 +3075,61 @@ export interface DisableAwsNetworkPerformanceMetricSubscriptionResult {
 /**
  * @public
  */
+export interface DisableAwsOrganizationsFeatureRequest {
+  /**
+   * <p>The feature to disable, for example
+   *         <code>image-organization-path-stamping</code>.</p>
+   * @public
+   */
+  Feature: AwsOrganizationsFeature | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   * 			and provides an error response. If you have the required permissions, the error response is
+   * 			<code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisableAwsOrganizationsFeatureResult {
+  /**
+   * <p>Returns <code>true</code> if the request succeeds; otherwise, it returns an error.</p>
+   * @public
+   */
+  Return?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisableAwsOrganizationsManagementRequest {
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   * 			and provides an error response. If you have the required permissions, the error response is
+   * 			<code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisableAwsOrganizationsManagementResult {
+  /**
+   * <p>Returns <code>true</code> if the request succeeds; otherwise, it returns an error.</p>
+   * @public
+   */
+  Return?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
 export interface DisableCapacityManagerRequest {
   /**
    * <p>
@@ -4714,6 +4903,70 @@ export interface EnableAwsNetworkPerformanceMetricSubscriptionResult {
    * @public
    */
   Output?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface EnableAwsOrganizationsFeatureRequest {
+  /**
+   * <p>The feature to enable, for example
+   *         <code>image-organization-path-stamping</code>.</p>
+   * @public
+   */
+  Feature: AwsOrganizationsFeature | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   * 			and provides an error response. If you have the required permissions, the error response is
+   * 			<code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface EnableAwsOrganizationsFeatureResult {
+  /**
+   * <p>Returns <code>true</code> if the request succeeds; otherwise, it returns an error.</p>
+   * @public
+   */
+  Return?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface EnableAwsOrganizationsManagementRequest {
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   * 			and provides an error response. If you have the required permissions, the error response is
+   * 			<code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The features to enable in the specified Amazon Web Services Region when you turn on the integration.
+   *       Features that you pass here need no further enablement in that Region. To enable a
+   *       feature later in the same Region, use
+   *         <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_EnableAwsOrganizationsFeature.html">EnableAwsOrganizationsFeature</a>.</p>
+   * @public
+   */
+  Features?: AwsOrganizationsFeature[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface EnableAwsOrganizationsManagementResult {
+  /**
+   * <p>Returns <code>true</code> if the request succeeds; otherwise, it returns an error.</p>
+   * @public
+   */
+  Return?: boolean | undefined;
 }
 
 /**
@@ -6588,6 +6841,13 @@ export interface ImageCriterion {
    *           specified.</p>
    *             </li>
    *             <li>
+   *                <p>Organization path: Allow AMIs whose owning account is in the specified
+   *           organization or organizational unit (OU). Use the format of the <code>aws:PrincipalOrgPaths</code>
+   *           condition key, for example <code>o-123/*</code> for an organization or
+   *             <code>o-123/r-xxx/ou-def/</code> for an OU. An AMI matches only if it has an
+   *           organization path. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html#ami-organization-path-allowed-amis">Allow AMIs by organization path</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   *             </li>
+   *             <li>
    *                <p>
    *                   <code>none</code>: Allow AMIs created by your own account only.</p>
    *             </li>
@@ -7025,6 +7285,43 @@ export interface GetAwsNetworkPerformanceDataResult {
    * @public
    */
   NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetAwsOrganizationsFeatureStateRequest {
+  /**
+   * <p>The feature to check, for example
+   *         <code>image-organization-path-stamping</code>.</p>
+   * @public
+   */
+  Feature: AwsOrganizationsFeature | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   * 			and provides an error response. If you have the required permissions, the error response is
+   * 			<code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetAwsOrganizationsFeatureStateResult {
+  /**
+   * <p>The feature whose state is returned.</p>
+   * @public
+   */
+  Feature?: AwsOrganizationsFeature | undefined;
+
+  /**
+   * <p>The state of the feature in the specified Amazon Web Services Region.</p>
+   * @public
+   */
+  State?: AwsOrganizationsFeatureStateValue | undefined;
 }
 
 /**
@@ -8525,222 +8822,4 @@ export interface GetEbsDefaultKmsKeyIdResult {
    * @public
    */
   KmsKeyId?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface GetEbsEncryptionByDefaultRequest {
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface GetEbsEncryptionByDefaultResult {
-  /**
-   * <p>Indicates whether encryption by default is enabled.</p>
-   * @public
-   */
-  EbsEncryptionByDefault?: boolean | undefined;
-
-  /**
-   * <p>Reserved for future use.</p>
-   * @public
-   */
-  SseType?: SSEType | undefined;
-}
-
-/**
- * @public
- */
-export interface GetEnabledIpamPolicyRequest {
-  /**
-   * <p>A check for whether you have the required permissions for the action without actually making the request
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface GetEnabledIpamPolicyResult {
-  /**
-   * <p>Indicates whether the IPAM policy is enabled.</p>
-   * @public
-   */
-  IpamPolicyEnabled?: boolean | undefined;
-
-  /**
-   * <p>The ID of the enabled IPAM policy.</p>
-   * @public
-   */
-  IpamPolicyId?: string | undefined;
-
-  /**
-   * <p>The entity that manages the IPAM policy.</p>
-   * @public
-   */
-  ManagedBy?: IpamPolicyManagedBy | undefined;
-}
-
-/**
- * <p>Describes integration options for Amazon Athena.</p>
- * @public
- */
-export interface AthenaIntegration {
-  /**
-   * <p>The location in Amazon S3 to store the generated CloudFormation template.</p>
-   * @public
-   */
-  IntegrationResultS3DestinationArn: string | undefined;
-
-  /**
-   * <p>The schedule for adding new partitions to the table.</p>
-   * @public
-   */
-  PartitionLoadFrequency: PartitionLoadFrequency | undefined;
-
-  /**
-   * <p>The start date for the partition.</p>
-   * @public
-   */
-  PartitionStartDate?: Date | undefined;
-
-  /**
-   * <p>The end date for the partition.</p>
-   * @public
-   */
-  PartitionEndDate?: Date | undefined;
-}
-
-/**
- * <p>Describes service integrations with VPC Flow logs.</p>
- * @public
- */
-export interface IntegrateServices {
-  /**
-   * <p>Information about the integration with Amazon Athena.</p>
-   * @public
-   */
-  AthenaIntegrations?: AthenaIntegration[] | undefined;
-}
-
-/**
- * @public
- */
-export interface GetFlowLogsIntegrationTemplateRequest {
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The ID of the flow log.</p>
-   * @public
-   */
-  FlowLogId: string | undefined;
-
-  /**
-   * <p>To store the CloudFormation template in Amazon S3, specify the location in Amazon S3.</p>
-   * @public
-   */
-  ConfigDeliveryS3DestinationArn: string | undefined;
-
-  /**
-   * <p>Information about the service integration.</p>
-   * @public
-   */
-  IntegrateServices: IntegrateServices | undefined;
-}
-
-/**
- * @public
- */
-export interface GetFlowLogsIntegrationTemplateResult {
-  /**
-   * <p>The generated CloudFormation template.</p>
-   * @public
-   */
-  Result?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface GetGroupsForCapacityReservationRequest {
-  /**
-   * <p>The ID of the Capacity Reservation. If you specify a Capacity Reservation that is
-   * 			shared with you, the operation returns only Capacity Reservation groups that you
-   * 			own.</p>
-   * @public
-   */
-  CapacityReservationId: string | undefined;
-
-  /**
-   * <p>The token to use to retrieve the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information,
-   *     see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * <p>Describes a resource group to which a Capacity Reservation has been added.</p>
- * @public
- */
-export interface CapacityReservationGroup {
-  /**
-   * <p>The ARN of the resource group.</p>
-   * @public
-   */
-  GroupArn?: string | undefined;
-
-  /**
-   * <p>The ID of the Amazon Web Services account that owns the resource group.</p>
-   * @public
-   */
-  OwnerId?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface GetGroupsForCapacityReservationResult {
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>Information about the resource groups to which the Capacity Reservation has been
-   * 			added.</p>
-   * @public
-   */
-  CapacityReservationGroups?: CapacityReservationGroup[] | undefined;
 }

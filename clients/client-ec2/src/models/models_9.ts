@@ -5,7 +5,248 @@ import type {
   InterruptionType,
   ZeroSizePreference,
 } from "./enums";
-import type { ByoipCidr, IpPermission } from "./models_0";
+import type { ByoipCidr, IpPermission, NatGatewayAddress } from "./models_0";
+import type { CapacityManagerMonitoredTagKey } from "./models_6";
+import type { InstanceMonitoring } from "./models_8";
+
+/**
+ * @public
+ */
+export interface UnassignIpv6AddressesRequest {
+  /**
+   * <p>The IPv6 prefixes to unassign from the network interface.</p>
+   * @public
+   */
+  Ipv6Prefixes?: string[] | undefined;
+
+  /**
+   * <p>The ID of the network interface.</p>
+   * @public
+   */
+  NetworkInterfaceId: string | undefined;
+
+  /**
+   * <p>The IPv6 addresses to unassign from the network interface.</p>
+   * @public
+   */
+  Ipv6Addresses?: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UnassignIpv6AddressesResult {
+  /**
+   * <p>The ID of the network interface.</p>
+   * @public
+   */
+  NetworkInterfaceId?: string | undefined;
+
+  /**
+   * <p>The IPv6 addresses that have been unassigned from the network interface.</p>
+   * @public
+   */
+  UnassignedIpv6Addresses?: string[] | undefined;
+
+  /**
+   * <p>The IPv6 prefixes that have been unassigned from  the network interface.</p>
+   * @public
+   */
+  UnassignedIpv6Prefixes?: string[] | undefined;
+}
+
+/**
+ * <p>Contains the parameters for UnassignPrivateIpAddresses.</p>
+ * @public
+ */
+export interface UnassignPrivateIpAddressesRequest {
+  /**
+   * <p>The IPv4 prefixes to unassign from  the network interface.</p>
+   * @public
+   */
+  Ipv4Prefixes?: string[] | undefined;
+
+  /**
+   * <p>The ID of the network interface.</p>
+   * @public
+   */
+  NetworkInterfaceId: string | undefined;
+
+  /**
+   * <p>The secondary private IP addresses to unassign from the network interface. You can
+   *             specify this option multiple times to unassign more than one IP address.</p>
+   * @public
+   */
+  PrivateIpAddresses?: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UnassignPrivateNatGatewayAddressRequest {
+  /**
+   * <p>The ID of the NAT gateway.</p>
+   * @public
+   */
+  NatGatewayId: string | undefined;
+
+  /**
+   * <p>The private IPv4 addresses you want to unassign.</p>
+   * @public
+   */
+  PrivateIpAddresses: string[] | undefined;
+
+  /**
+   * <p>The maximum amount of time to wait (in seconds) before forcibly releasing the IP addresses if connections are still in progress. Default value is 350 seconds.</p>
+   * @public
+   */
+  MaxDrainDurationSeconds?: number | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UnassignPrivateNatGatewayAddressResult {
+  /**
+   * <p>The ID of the NAT gateway.</p>
+   * @public
+   */
+  NatGatewayId?: string | undefined;
+
+  /**
+   * <p>Information about the NAT gateway IP addresses.</p>
+   * @public
+   */
+  NatGatewayAddresses?: NatGatewayAddress[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UnlockSnapshotRequest {
+  /**
+   * <p>The ID of the snapshot to unlock.</p>
+   * @public
+   */
+  SnapshotId: string | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UnlockSnapshotResult {
+  /**
+   * <p>The ID of the snapshot.</p>
+   * @public
+   */
+  SnapshotId?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UnmonitorInstancesRequest {
+  /**
+   * <p>The IDs of the instances.</p>
+   * @public
+   */
+  InstanceIds: string[] | undefined;
+
+  /**
+   * <p>The IDs of the metric categories to remove from the instances. If you specify
+   *             metric categories, only those metric categories are removed and detailed monitoring
+   *             remains enabled. If you don't specify metric categories, detailed monitoring and all
+   *             metric categories are turned off.</p>
+   * @public
+   */
+  MetricCategoryIds?: string[] | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the operation, without actually making the
+   *   request, and provides an error response. If you have the required permissions, the error response is
+   *   <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UnmonitorInstancesResult {
+  /**
+   * <p>The monitoring information.</p>
+   * @public
+   */
+  InstanceMonitorings?: InstanceMonitoring[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateCapacityManagerMonitoredTagKeysRequest {
+  /**
+   * <p>
+   * The tag keys to activate for monitoring. Once activated, these tag keys will be included as dimensions in capacity metric data.
+   * </p>
+   * @public
+   */
+  ActivateTagKeys?: string[] | undefined;
+
+  /**
+   * <p>
+   * The tag keys to deactivate. Deactivated tag keys will no longer be included as dimensions in capacity metric data.
+   * </p>
+   * @public
+   */
+  DeactivateTagKeys?: string[] | undefined;
+
+  /**
+   * <p>
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.
+   * </p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>
+   * Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   * </p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateCapacityManagerMonitoredTagKeysResult {
+  /**
+   * <p>
+   * The list of tag keys affected by the update, including their current status and metadata.
+   * </p>
+   * @public
+   */
+  CapacityManagerTagKeys?: CapacityManagerMonitoredTagKey[] | undefined;
+}
 
 /**
  * @public

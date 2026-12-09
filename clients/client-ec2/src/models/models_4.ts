@@ -7783,6 +7783,12 @@ export interface DescribeImagesRequest {
    *             </li>
    *             <li>
    *                <p>
+   *                   <code>owner-organization-path</code> - The organization path of the owning account,
+   *           in the format of the <code>aws:PrincipalOrgPaths</code> condition key (for example,
+   *             <code>o-123/r-xxx/ou-def/ou-abc/</code>).</p>
+   *             </li>
+   *             <li>
+   *                <p>
    *                   <code>platform</code> - The platform. The only supported value is
    *           <code>windows</code>.</p>
    *             </li>
@@ -8007,6 +8013,22 @@ export interface InstanceTypeSpecification {
    * @public
    */
   UnsupportedInstanceTypes?: InstanceTypeItem[] | undefined;
+}
+
+/**
+ * <p>The organization path of the account that owns an AMI, as it was when the AMI was
+ *       created.</p>
+ * @public
+ */
+export interface OwnerOrganizationPath {
+  /**
+   * <p>The organization path, in the format of the <code>aws:PrincipalOrgPaths</code> condition
+   *       key. The path starts with the organization ID and the root ID, followed by the organizational
+   *       units (OUs) from the root down to the account's parent, for example
+   *         <code>o-123/r-xxx/ou-def/ou-abc/</code>.</p>
+   * @public
+   */
+  Path?: string | undefined;
 }
 
 /**
@@ -8340,6 +8362,19 @@ export interface Image {
    * @public
    */
   InstanceTypeSpecification?: InstanceTypeSpecification | undefined;
+
+  /**
+   * <p>The organization path of the account that owns the AMI, as it was when the AMI was
+   *       created, in the format of the <code>aws:PrincipalOrgPaths</code> condition key. When present,
+   *       the list contains one path. Amazon EC2 records the path when the owning account creates the AMI,
+   *       if the account's organization has image organization path stamping enabled in that Amazon Web Services
+   *       Region. The path doesn't change if the account later moves to another organizational unit or
+   *       organization, and Amazon EC2 doesn't add it to AMIs that already exist.</p>
+   *          <p>For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html">Organization path on
+   *         AMIs</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   * @public
+   */
+  OwnerOrganizationPaths?: OwnerOrganizationPath[] | undefined;
 
   /**
    * <p>The ID of the AMI.</p>
@@ -9272,8 +9307,7 @@ export interface EbsInstanceBlockDevice {
   EbsCardIndex?: number | undefined;
 
   /**
-   * <p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone
-   *             volumes.</p>
+   * <p>Reserved for future use.</p>
    * @public
    */
   MultiAvailabilityZoneConfiguration?: MultiAvailabilityZoneVolumeConfiguration | undefined;
@@ -12598,6 +12632,24 @@ export interface DescribeInstanceStatusRequest {
    *                     (<code>ok</code> | <code>impaired</code> | <code>initializing</code> |
    *                     <code>insufficient-data</code> | <code>not-applicable</code>).</p>
    *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>performance-status.status</code> - The performance status of the instance
+   *                     (<code>ok</code> | <code>impaired</code> | <code>initializing</code> |
+   *                     <code>insufficient-data</code> | <code>not-applicable</code>).</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>performance-status.impaired-since</code> - The date and time when the
+   *                     performance status became impaired (for example,
+   *                     <code>2014-09-15T17:15:20.000Z</code>).</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>performance-status.remediation</code> - The recommended action to
+   *                     remediate the impaired instance, if one is available (for example,
+   *                     <code>reboot</code>).</p>
+   *             </li>
    *          </ul>
    * @public
    */
@@ -14681,32 +14733,6 @@ export interface DescribeInternetGatewaysResult {
 
   /**
    * <p>The token to include in another request to get the next page of items. This value is <code>null</code> when there are no more items to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeIpamByoasnRequest {
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The maximum number of results to return with a single call.
-   * 	To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The token for the next page of results.</p>
    * @public
    */
   NextToken?: string | undefined;

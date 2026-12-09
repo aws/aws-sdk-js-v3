@@ -2632,6 +2632,16 @@ import {
   DisableAwsNetworkPerformanceMetricSubscriptionCommand,
 } from "./commands/DisableAwsNetworkPerformanceMetricSubscriptionCommand";
 import {
+  type DisableAwsOrganizationsFeatureCommandInput,
+  type DisableAwsOrganizationsFeatureCommandOutput,
+  DisableAwsOrganizationsFeatureCommand,
+} from "./commands/DisableAwsOrganizationsFeatureCommand";
+import {
+  type DisableAwsOrganizationsManagementCommandInput,
+  type DisableAwsOrganizationsManagementCommandOutput,
+  DisableAwsOrganizationsManagementCommand,
+} from "./commands/DisableAwsOrganizationsManagementCommand";
+import {
   type DisableCapacityManagerCommandInput,
   type DisableCapacityManagerCommandOutput,
   DisableCapacityManagerCommand,
@@ -2847,6 +2857,16 @@ import {
   EnableAwsNetworkPerformanceMetricSubscriptionCommand,
 } from "./commands/EnableAwsNetworkPerformanceMetricSubscriptionCommand";
 import {
+  type EnableAwsOrganizationsFeatureCommandInput,
+  type EnableAwsOrganizationsFeatureCommandOutput,
+  EnableAwsOrganizationsFeatureCommand,
+} from "./commands/EnableAwsOrganizationsFeatureCommand";
+import {
+  type EnableAwsOrganizationsManagementCommandInput,
+  type EnableAwsOrganizationsManagementCommandOutput,
+  EnableAwsOrganizationsManagementCommand,
+} from "./commands/EnableAwsOrganizationsManagementCommand";
+import {
   type EnableCapacityManagerCommandInput,
   type EnableCapacityManagerCommandOutput,
   EnableCapacityManagerCommand,
@@ -3006,6 +3026,11 @@ import {
   type GetAwsNetworkPerformanceDataCommandOutput,
   GetAwsNetworkPerformanceDataCommand,
 } from "./commands/GetAwsNetworkPerformanceDataCommand";
+import {
+  type GetAwsOrganizationsFeatureStateCommandInput,
+  type GetAwsOrganizationsFeatureStateCommandOutput,
+  GetAwsOrganizationsFeatureStateCommand,
+} from "./commands/GetAwsOrganizationsFeatureStateCommand";
 import {
   type GetCapacityManagerAttributesCommandInput,
   type GetCapacityManagerAttributesCommandOutput,
@@ -5190,6 +5215,8 @@ const commands = {
   DisableAllowedImagesSettingsCommand,
   DisableApplicationStatusCheckSuppressionCommand,
   DisableAwsNetworkPerformanceMetricSubscriptionCommand,
+  DisableAwsOrganizationsFeatureCommand,
+  DisableAwsOrganizationsManagementCommand,
   DisableCapacityManagerCommand,
   DisableEbsEncryptionByDefaultCommand,
   DisableFastLaunchCommand,
@@ -5233,6 +5260,8 @@ const commands = {
   EnableAllowedImagesSettingsCommand,
   EnableApplicationStatusCheckSuppressionCommand,
   EnableAwsNetworkPerformanceMetricSubscriptionCommand,
+  EnableAwsOrganizationsFeatureCommand,
+  EnableAwsOrganizationsManagementCommand,
   EnableCapacityManagerCommand,
   EnableEbsEncryptionByDefaultCommand,
   EnableFastLaunchCommand,
@@ -5265,6 +5294,7 @@ const commands = {
   GetAssociatedEnclaveCertificateIamRolesCommand,
   GetAssociatedIpv6PoolCidrsCommand,
   GetAwsNetworkPerformanceDataCommand,
+  GetAwsOrganizationsFeatureStateCommand,
   GetCapacityManagerAttributesCommand,
   GetCapacityManagerMetricDataCommand,
   GetCapacityManagerMetricDimensionsCommand,
@@ -14952,6 +14982,41 @@ export interface EC2 {
   ): void;
 
   /**
+   * @see {@link DisableAwsOrganizationsFeatureCommand}
+   */
+  disableAwsOrganizationsFeature(
+    args: DisableAwsOrganizationsFeatureCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<DisableAwsOrganizationsFeatureCommandOutput>;
+  disableAwsOrganizationsFeature(
+    args: DisableAwsOrganizationsFeatureCommandInput,
+    cb: (err: any, data?: DisableAwsOrganizationsFeatureCommandOutput) => void
+  ): void;
+  disableAwsOrganizationsFeature(
+    args: DisableAwsOrganizationsFeatureCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: DisableAwsOrganizationsFeatureCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DisableAwsOrganizationsManagementCommand}
+   */
+  disableAwsOrganizationsManagement(): Promise<DisableAwsOrganizationsManagementCommandOutput>;
+  disableAwsOrganizationsManagement(
+    args: DisableAwsOrganizationsManagementCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<DisableAwsOrganizationsManagementCommandOutput>;
+  disableAwsOrganizationsManagement(
+    args: DisableAwsOrganizationsManagementCommandInput,
+    cb: (err: any, data?: DisableAwsOrganizationsManagementCommandOutput) => void
+  ): void;
+  disableAwsOrganizationsManagement(
+    args: DisableAwsOrganizationsManagementCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: DisableAwsOrganizationsManagementCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DisableCapacityManagerCommand}
    */
   disableCapacityManager(): Promise<DisableCapacityManagerCommandOutput>;
@@ -15692,6 +15757,41 @@ export interface EC2 {
   ): void;
 
   /**
+   * @see {@link EnableAwsOrganizationsFeatureCommand}
+   */
+  enableAwsOrganizationsFeature(
+    args: EnableAwsOrganizationsFeatureCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<EnableAwsOrganizationsFeatureCommandOutput>;
+  enableAwsOrganizationsFeature(
+    args: EnableAwsOrganizationsFeatureCommandInput,
+    cb: (err: any, data?: EnableAwsOrganizationsFeatureCommandOutput) => void
+  ): void;
+  enableAwsOrganizationsFeature(
+    args: EnableAwsOrganizationsFeatureCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: EnableAwsOrganizationsFeatureCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link EnableAwsOrganizationsManagementCommand}
+   */
+  enableAwsOrganizationsManagement(): Promise<EnableAwsOrganizationsManagementCommandOutput>;
+  enableAwsOrganizationsManagement(
+    args: EnableAwsOrganizationsManagementCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<EnableAwsOrganizationsManagementCommandOutput>;
+  enableAwsOrganizationsManagement(
+    args: EnableAwsOrganizationsManagementCommandInput,
+    cb: (err: any, data?: EnableAwsOrganizationsManagementCommandOutput) => void
+  ): void;
+  enableAwsOrganizationsManagement(
+    args: EnableAwsOrganizationsManagementCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: EnableAwsOrganizationsManagementCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link EnableCapacityManagerCommand}
    */
   enableCapacityManager(): Promise<EnableCapacityManagerCommandOutput>;
@@ -16241,6 +16341,23 @@ export interface EC2 {
     args: GetAwsNetworkPerformanceDataCommandInput,
     options: EC2RequestOptions,
     cb: (err: any, data?: GetAwsNetworkPerformanceDataCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetAwsOrganizationsFeatureStateCommand}
+   */
+  getAwsOrganizationsFeatureState(
+    args: GetAwsOrganizationsFeatureStateCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<GetAwsOrganizationsFeatureStateCommandOutput>;
+  getAwsOrganizationsFeatureState(
+    args: GetAwsOrganizationsFeatureStateCommandInput,
+    cb: (err: any, data?: GetAwsOrganizationsFeatureStateCommandOutput) => void
+  ): void;
+  getAwsOrganizationsFeatureState(
+    args: GetAwsOrganizationsFeatureStateCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: GetAwsOrganizationsFeatureStateCommandOutput) => void
   ): void;
 
   /**

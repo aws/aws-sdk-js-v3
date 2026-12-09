@@ -301,6 +301,8 @@ import {
   AvailabilityZoneState,
   AvailabilityZoneSubGeography$,
   AvailableCapacity$,
+  AwsOrganizationsFeature,
+  AwsOrganizationsFeatureStateValue,
   BandwidthWeightingType,
   BareMetal,
   BaselineEbsBandwidthMbps$,
@@ -2393,6 +2395,14 @@ import {
   DisableAwsNetworkPerformanceMetricSubscriptionCommand,
   DisableAwsNetworkPerformanceMetricSubscriptionRequest$,
   DisableAwsNetworkPerformanceMetricSubscriptionResult$,
+  DisableAwsOrganizationsFeature$,
+  DisableAwsOrganizationsFeatureCommand,
+  DisableAwsOrganizationsFeatureRequest$,
+  DisableAwsOrganizationsFeatureResult$,
+  DisableAwsOrganizationsManagement$,
+  DisableAwsOrganizationsManagementCommand,
+  DisableAwsOrganizationsManagementRequest$,
+  DisableAwsOrganizationsManagementResult$,
   DisableCapacityManager$,
   DisableCapacityManagerCommand,
   DisableCapacityManagerRequest$,
@@ -2612,6 +2622,14 @@ import {
   EnableAwsNetworkPerformanceMetricSubscriptionCommand,
   EnableAwsNetworkPerformanceMetricSubscriptionRequest$,
   EnableAwsNetworkPerformanceMetricSubscriptionResult$,
+  EnableAwsOrganizationsFeature$,
+  EnableAwsOrganizationsFeatureCommand,
+  EnableAwsOrganizationsFeatureRequest$,
+  EnableAwsOrganizationsFeatureResult$,
+  EnableAwsOrganizationsManagement$,
+  EnableAwsOrganizationsManagementCommand,
+  EnableAwsOrganizationsManagementRequest$,
+  EnableAwsOrganizationsManagementResult$,
   EnableCapacityManager$,
   EnableCapacityManagerCommand,
   EnableCapacityManagerRequest$,
@@ -2845,6 +2863,10 @@ import {
   GetAwsNetworkPerformanceDataCommand,
   GetAwsNetworkPerformanceDataRequest$,
   GetAwsNetworkPerformanceDataResult$,
+  GetAwsOrganizationsFeatureState$,
+  GetAwsOrganizationsFeatureStateCommand,
+  GetAwsOrganizationsFeatureStateRequest$,
+  GetAwsOrganizationsFeatureStateResult$,
   GetCapacityManagerAttributes$,
   GetCapacityManagerAttributesCommand,
   GetCapacityManagerAttributesRequest$,
@@ -4059,6 +4081,7 @@ import {
   OperatorResponse$,
   OutpostLag$,
   OutputFormat,
+  OwnerOrganizationPath$,
   PacketHeaderStatement$,
   PacketHeaderStatementRequest$,
   paginateDescribeAddressesAttribute,
@@ -6331,6 +6354,10 @@ assert(typeof DisableApplicationStatusCheckSuppressionCommand === "function");
 assert(typeof DisableApplicationStatusCheckSuppression$ === "object");
 assert(typeof DisableAwsNetworkPerformanceMetricSubscriptionCommand === "function");
 assert(typeof DisableAwsNetworkPerformanceMetricSubscription$ === "object");
+assert(typeof DisableAwsOrganizationsFeatureCommand === "function");
+assert(typeof DisableAwsOrganizationsFeature$ === "object");
+assert(typeof DisableAwsOrganizationsManagementCommand === "function");
+assert(typeof DisableAwsOrganizationsManagement$ === "object");
 assert(typeof DisableCapacityManagerCommand === "function");
 assert(typeof DisableCapacityManager$ === "object");
 assert(typeof DisableEbsEncryptionByDefaultCommand === "function");
@@ -6417,6 +6444,10 @@ assert(typeof EnableApplicationStatusCheckSuppressionCommand === "function");
 assert(typeof EnableApplicationStatusCheckSuppression$ === "object");
 assert(typeof EnableAwsNetworkPerformanceMetricSubscriptionCommand === "function");
 assert(typeof EnableAwsNetworkPerformanceMetricSubscription$ === "object");
+assert(typeof EnableAwsOrganizationsFeatureCommand === "function");
+assert(typeof EnableAwsOrganizationsFeature$ === "object");
+assert(typeof EnableAwsOrganizationsManagementCommand === "function");
+assert(typeof EnableAwsOrganizationsManagement$ === "object");
 assert(typeof EnableCapacityManagerCommand === "function");
 assert(typeof EnableCapacityManager$ === "object");
 assert(typeof EnableEbsEncryptionByDefaultCommand === "function");
@@ -6481,6 +6512,8 @@ assert(typeof GetAssociatedIpv6PoolCidrsCommand === "function");
 assert(typeof GetAssociatedIpv6PoolCidrs$ === "object");
 assert(typeof GetAwsNetworkPerformanceDataCommand === "function");
 assert(typeof GetAwsNetworkPerformanceData$ === "object");
+assert(typeof GetAwsOrganizationsFeatureStateCommand === "function");
+assert(typeof GetAwsOrganizationsFeatureState$ === "object");
 assert(typeof GetCapacityManagerAttributesCommand === "function");
 assert(typeof GetCapacityManagerAttributes$ === "object");
 assert(typeof GetCapacityManagerMetricDataCommand === "function");
@@ -8231,6 +8264,10 @@ assert(typeof DisableApplicationStatusCheckSuppressionRequest$ === "object");
 assert(typeof DisableApplicationStatusCheckSuppressionResult$ === "object");
 assert(typeof DisableAwsNetworkPerformanceMetricSubscriptionRequest$ === "object");
 assert(typeof DisableAwsNetworkPerformanceMetricSubscriptionResult$ === "object");
+assert(typeof DisableAwsOrganizationsFeatureRequest$ === "object");
+assert(typeof DisableAwsOrganizationsFeatureResult$ === "object");
+assert(typeof DisableAwsOrganizationsManagementRequest$ === "object");
+assert(typeof DisableAwsOrganizationsManagementResult$ === "object");
 assert(typeof DisableCapacityManagerRequest$ === "object");
 assert(typeof DisableCapacityManagerResult$ === "object");
 assert(typeof DisableEbsEncryptionByDefaultRequest$ === "object");
@@ -8346,6 +8383,10 @@ assert(typeof EnableApplicationStatusCheckSuppressionRequest$ === "object");
 assert(typeof EnableApplicationStatusCheckSuppressionResult$ === "object");
 assert(typeof EnableAwsNetworkPerformanceMetricSubscriptionRequest$ === "object");
 assert(typeof EnableAwsNetworkPerformanceMetricSubscriptionResult$ === "object");
+assert(typeof EnableAwsOrganizationsFeatureRequest$ === "object");
+assert(typeof EnableAwsOrganizationsFeatureResult$ === "object");
+assert(typeof EnableAwsOrganizationsManagementRequest$ === "object");
+assert(typeof EnableAwsOrganizationsManagementResult$ === "object");
 assert(typeof EnableCapacityManagerRequest$ === "object");
 assert(typeof EnableCapacityManagerResult$ === "object");
 assert(typeof EnableEbsEncryptionByDefaultRequest$ === "object");
@@ -8472,6 +8513,8 @@ assert(typeof GetAssociatedIpv6PoolCidrsRequest$ === "object");
 assert(typeof GetAssociatedIpv6PoolCidrsResult$ === "object");
 assert(typeof GetAwsNetworkPerformanceDataRequest$ === "object");
 assert(typeof GetAwsNetworkPerformanceDataResult$ === "object");
+assert(typeof GetAwsOrganizationsFeatureStateRequest$ === "object");
+assert(typeof GetAwsOrganizationsFeatureStateResult$ === "object");
 assert(typeof GetCapacityManagerAttributesRequest$ === "object");
 assert(typeof GetCapacityManagerAttributesResult$ === "object");
 assert(typeof GetCapacityManagerMetricDataRequest$ === "object");
@@ -9169,6 +9212,7 @@ assert(typeof OnDemandOptionsRequest$ === "object");
 assert(typeof OperatorRequest$ === "object");
 assert(typeof OperatorResponse$ === "object");
 assert(typeof OutpostLag$ === "object");
+assert(typeof OwnerOrganizationPath$ === "object");
 assert(typeof PacketHeaderStatement$ === "object");
 assert(typeof PacketHeaderStatementRequest$ === "object");
 assert(typeof PathComponent$ === "object");
@@ -9759,6 +9803,8 @@ assert(typeof AutoScalingIpsState === "object");
 assert(typeof AvailabilityMode === "object");
 assert(typeof AvailabilityZoneOptInStatus === "object");
 assert(typeof AvailabilityZoneState === "object");
+assert(typeof AwsOrganizationsFeature === "object");
+assert(typeof AwsOrganizationsFeatureStateValue === "object");
 assert(typeof BandwidthWeightingType === "object");
 assert(typeof BareMetal === "object");
 assert(typeof BatchState === "object");

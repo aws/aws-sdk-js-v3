@@ -3046,11 +3046,11 @@ export interface NetworkFirewallAssociation {
    *             </li>
    *             <li>
    *                <p>
-   *                   <code>disabling</code>: AWS is removing the firewall from the VPC.</p>
+   *                   <code>disabling</code>: Amazon Web Services is removing the firewall from the VPC.</p>
    *             </li>
    *             <li>
    *                <p>
-   *                   <code>pending</code>: AWS is setting up the firewall for the VPC. The firewall might not inspect traffic yet.</p>
+   *                   <code>pending</code>: Amazon Web Services is setting up the firewall for the VPC. The firewall might not inspect traffic yet.</p>
    *             </li>
    *          </ul>
    * @public

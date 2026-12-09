@@ -28,6 +28,7 @@ import type {
   InternetGatewayExclusionMode,
   IpAddressType,
   Ipv6SupportValue,
+  ManagedResourceDefaultVisibility,
   MarketType,
   MembershipType,
   MultiAzConfigurationType,
@@ -79,6 +80,7 @@ import type {
 } from "./enums";
 import type {
   AddedPrincipal,
+  AddPrefixListEntry,
   AddressAttribute,
   ByoipCidr,
   CapacityReservation,
@@ -87,7 +89,6 @@ import type {
   IamInstanceProfileAssociation,
   IamInstanceProfileSpecification,
   IpPermission,
-  NatGatewayAddress,
   PortRange,
   RouteTableAssociationState,
   TagSpecification,
@@ -108,7 +109,10 @@ import type {
   ConnectionTrackingSpecificationRequest,
   CreditSpecificationRequest,
   ElasticGpuSpecification,
+  ExternalAuthorityConfiguration,
   InstanceIpv6Address,
+  IpamScope,
+  LaunchTemplate,
   LocalGatewayRoute,
   ManagedPrefixList,
   MetricCategory,
@@ -179,15 +183,294 @@ import type {
   SpotInstanceRequest,
   SpotPlacement,
   VerifiedAccessInstanceLoggingConfiguration,
-  VolumeModification,
 } from "./models_5";
-import type { CapacityManagerMonitoredTagKey, VpcBlockPublicAccessOptions } from "./models_6";
+import type { VolumeModification, VpcBlockPublicAccessOptions } from "./models_6";
 import type {
   CapacityReservationSpecification,
   EnclaveOptionsRequest,
+  ManagedResourceVisibilitySettings,
   Purchase,
   TransitGatewayNatRule,
 } from "./models_7";
+
+/**
+ * @public
+ */
+export interface ModifyIpamScopeRequest {
+  /**
+   * <p>A check for whether you have the required permissions for the action without actually making the request
+   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The ID of the scope you want to modify.</p>
+   * @public
+   */
+  IpamScopeId: string | undefined;
+
+  /**
+   * <p>The description of the scope you want to modify.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>The configuration that links an Amazon VPC IPAM scope to an external authority system. It specifies the type of external system and the external resource identifier that identifies your account or instance in that system.</p>
+   *          <p>In IPAM, an external authority is a third-party IP address management system that provides CIDR blocks when you provision address space for top-level IPAM pools. This allows you to use your existing IP management system to control which address ranges are allocated to Amazon Web Services while using Amazon VPC IPAM to manage subnets within those ranges.</p>
+   * @public
+   */
+  ExternalAuthorityConfiguration?: ExternalAuthorityConfiguration | undefined;
+
+  /**
+   * <p>Remove the external authority configuration. <code>true</code> to remove.</p>
+   * @public
+   */
+  RemoveExternalAuthorityConfiguration?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ModifyIpamScopeResult {
+  /**
+   * <p>The results of the modification.</p>
+   * @public
+   */
+  IpamScope?: IpamScope | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ModifyLaunchTemplateRequest {
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually
+   *             making the request, and provides an error response. If you have the required
+   *             permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is
+   *                 <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>Unique, case-sensitive identifier you provide to ensure the idempotency of the
+   *             request. If a client token isn't specified, a randomly generated token is used in the
+   *             request to ensure idempotency.</p>
+   *          <p>For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring
+   *                 idempotency</a>.</p>
+   *          <p>Constraint: Maximum 128 ASCII characters.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+
+  /**
+   * <p>The ID of the launch template.</p>
+   *          <p>You must specify either the launch template ID or the launch template name, but not
+   *             both.</p>
+   * @public
+   */
+  LaunchTemplateId?: string | undefined;
+
+  /**
+   * <p>The name of the launch template.</p>
+   *          <p>You must specify either the launch template ID or the launch template name, but not
+   *             both.</p>
+   * @public
+   */
+  LaunchTemplateName?: string | undefined;
+
+  /**
+   * <p>The version number of the launch template to set as the default version.</p>
+   * @public
+   */
+  DefaultVersion?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ModifyLaunchTemplateResult {
+  /**
+   * <p>Information about the launch template.</p>
+   * @public
+   */
+  LaunchTemplate?: LaunchTemplate | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ModifyLocalGatewayRouteRequest {
+  /**
+   * <p>The CIDR block used for destination matches. The value that you provide must match the CIDR of an existing route in the table.</p>
+   * @public
+   */
+  DestinationCidrBlock?: string | undefined;
+
+  /**
+   * <p>The ID of the local gateway route table.</p>
+   * @public
+   */
+  LocalGatewayRouteTableId: string | undefined;
+
+  /**
+   * <p>
+   *          The ID of the virtual interface group.
+   *       </p>
+   * @public
+   */
+  LocalGatewayVirtualInterfaceGroupId?: string | undefined;
+
+  /**
+   * <p>The ID of the network interface.</p>
+   * @public
+   */
+  NetworkInterfaceId?: string | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>
+   *          The ID of the prefix list. Use a prefix list in place of <code>DestinationCidrBlock</code>. You
+   *          cannot use <code>DestinationPrefixListId</code> and <code>DestinationCidrBlock</code> in the same request.
+   *       </p>
+   * @public
+   */
+  DestinationPrefixListId?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ModifyLocalGatewayRouteResult {
+  /**
+   * <p>Information about the local gateway route table.</p>
+   * @public
+   */
+  Route?: LocalGatewayRoute | undefined;
+}
+
+/**
+ * <p>An entry for a prefix list.</p>
+ * @public
+ */
+export interface RemovePrefixListEntry {
+  /**
+   * <p>The CIDR block.</p>
+   * @public
+   */
+  Cidr: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ModifyManagedPrefixListRequest {
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The ID of the prefix list.</p>
+   * @public
+   */
+  PrefixListId: string | undefined;
+
+  /**
+   * <p>The current version of the prefix list.</p>
+   * @public
+   */
+  CurrentVersion?: number | undefined;
+
+  /**
+   * <p>A name for the prefix list.</p>
+   * @public
+   */
+  PrefixListName?: string | undefined;
+
+  /**
+   * <p>One or more entries to add to the prefix list.</p>
+   * @public
+   */
+  AddEntries?: AddPrefixListEntry[] | undefined;
+
+  /**
+   * <p>One or more entries to remove from the prefix list.</p>
+   * @public
+   */
+  RemoveEntries?: RemovePrefixListEntry[] | undefined;
+
+  /**
+   * <p>The maximum number of entries for the prefix list. You cannot modify the entries
+   *             of a prefix list and modify the size of a prefix list at the same time.</p>
+   *          <p>If any of the resources that reference the prefix list cannot support the new
+   *             maximum size, the modify operation fails. Check the state message for the IDs of
+   *             the first ten resources that do not support the new maximum size.</p>
+   * @public
+   */
+  MaxEntries?: number | undefined;
+
+  /**
+   * <p>Indicates whether synchronization with an IPAM prefix list resolver should be enabled for this managed prefix list. When enabled, the prefix list CIDRs are automatically updated based on the associated resolver's CIDR selection rules.</p>
+   * @public
+   */
+  IpamPrefixListResolverSyncEnabled?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ModifyManagedPrefixListResult {
+  /**
+   * <p>Information about the prefix list.</p>
+   * @public
+   */
+  PrefixList?: ManagedPrefixList | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ModifyManagedResourceVisibilityRequest {
+  /**
+   * <p>Checks whether you have the required permissions for the operation, without actually making the
+   *   request, and provides an error response. If you have the required permissions, the error response is
+   *   <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The default visibility setting for managed resources. Valid values:
+   *             <code>hidden</code> | <code>visible</code>.</p>
+   * @public
+   */
+  DefaultVisibility: ManagedResourceDefaultVisibility | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ModifyManagedResourceVisibilityResult {
+  /**
+   * <p>The updated managed resource visibility settings for the account.</p>
+   * @public
+   */
+  Visibility?: ManagedResourceVisibilitySettings | undefined;
+}
 
 /**
  * @public
@@ -5923,6 +6206,13 @@ export interface ImageCriterionRequest {
    *           specified.</p>
    *             </li>
    *             <li>
+   *                <p>Organization path: Allow AMIs whose owning account is in the specified organization
+   *           or organizational unit (OU). Use the format of the <code>aws:PrincipalOrgPaths</code>
+   *           condition key, for example <code>o-123/*</code> for an organization or
+   *             <code>o-123/r-xxx/ou-def/</code> for an OU. An AMI matches only if it has an
+   *           organization path. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html#ami-organization-path-allowed-amis">Allow AMIs by organization path</a> in the <i>Amazon EC2 User Guide</i>.</p>
+   *             </li>
+   *             <li>
    *                <p>
    *                   <code>none</code>: Allow AMIs created by your own account only. When <code>none</code> is
    *           specified, no other values can be specified.</p>
@@ -9776,243 +10066,4 @@ export interface TerminateInstancesResult {
    * @public
    */
   TerminatingInstances?: InstanceStateChange[] | undefined;
-}
-
-/**
- * @public
- */
-export interface UnassignIpv6AddressesRequest {
-  /**
-   * <p>The IPv6 prefixes to unassign from the network interface.</p>
-   * @public
-   */
-  Ipv6Prefixes?: string[] | undefined;
-
-  /**
-   * <p>The ID of the network interface.</p>
-   * @public
-   */
-  NetworkInterfaceId: string | undefined;
-
-  /**
-   * <p>The IPv6 addresses to unassign from the network interface.</p>
-   * @public
-   */
-  Ipv6Addresses?: string[] | undefined;
-}
-
-/**
- * @public
- */
-export interface UnassignIpv6AddressesResult {
-  /**
-   * <p>The ID of the network interface.</p>
-   * @public
-   */
-  NetworkInterfaceId?: string | undefined;
-
-  /**
-   * <p>The IPv6 addresses that have been unassigned from the network interface.</p>
-   * @public
-   */
-  UnassignedIpv6Addresses?: string[] | undefined;
-
-  /**
-   * <p>The IPv6 prefixes that have been unassigned from  the network interface.</p>
-   * @public
-   */
-  UnassignedIpv6Prefixes?: string[] | undefined;
-}
-
-/**
- * <p>Contains the parameters for UnassignPrivateIpAddresses.</p>
- * @public
- */
-export interface UnassignPrivateIpAddressesRequest {
-  /**
-   * <p>The IPv4 prefixes to unassign from  the network interface.</p>
-   * @public
-   */
-  Ipv4Prefixes?: string[] | undefined;
-
-  /**
-   * <p>The ID of the network interface.</p>
-   * @public
-   */
-  NetworkInterfaceId: string | undefined;
-
-  /**
-   * <p>The secondary private IP addresses to unassign from the network interface. You can
-   *             specify this option multiple times to unassign more than one IP address.</p>
-   * @public
-   */
-  PrivateIpAddresses?: string[] | undefined;
-}
-
-/**
- * @public
- */
-export interface UnassignPrivateNatGatewayAddressRequest {
-  /**
-   * <p>The ID of the NAT gateway.</p>
-   * @public
-   */
-  NatGatewayId: string | undefined;
-
-  /**
-   * <p>The private IPv4 addresses you want to unassign.</p>
-   * @public
-   */
-  PrivateIpAddresses: string[] | undefined;
-
-  /**
-   * <p>The maximum amount of time to wait (in seconds) before forcibly releasing the IP addresses if connections are still in progress. Default value is 350 seconds.</p>
-   * @public
-   */
-  MaxDrainDurationSeconds?: number | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface UnassignPrivateNatGatewayAddressResult {
-  /**
-   * <p>The ID of the NAT gateway.</p>
-   * @public
-   */
-  NatGatewayId?: string | undefined;
-
-  /**
-   * <p>Information about the NAT gateway IP addresses.</p>
-   * @public
-   */
-  NatGatewayAddresses?: NatGatewayAddress[] | undefined;
-}
-
-/**
- * @public
- */
-export interface UnlockSnapshotRequest {
-  /**
-   * <p>The ID of the snapshot to unlock.</p>
-   * @public
-   */
-  SnapshotId: string | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request,
-   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
-   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface UnlockSnapshotResult {
-  /**
-   * <p>The ID of the snapshot.</p>
-   * @public
-   */
-  SnapshotId?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UnmonitorInstancesRequest {
-  /**
-   * <p>The IDs of the instances.</p>
-   * @public
-   */
-  InstanceIds: string[] | undefined;
-
-  /**
-   * <p>The IDs of the metric categories to remove from the instances. If you specify
-   *             metric categories, only those metric categories are removed and detailed monitoring
-   *             remains enabled. If you don't specify metric categories, detailed monitoring and all
-   *             metric categories are turned off.</p>
-   * @public
-   */
-  MetricCategoryIds?: string[] | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the operation, without actually making the
-   *   request, and provides an error response. If you have the required permissions, the error response is
-   *   <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface UnmonitorInstancesResult {
-  /**
-   * <p>The monitoring information.</p>
-   * @public
-   */
-  InstanceMonitorings?: InstanceMonitoring[] | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateCapacityManagerMonitoredTagKeysRequest {
-  /**
-   * <p>
-   * The tag keys to activate for monitoring. Once activated, these tag keys will be included as dimensions in capacity metric data.
-   * </p>
-   * @public
-   */
-  ActivateTagKeys?: string[] | undefined;
-
-  /**
-   * <p>
-   * The tag keys to deactivate. Deactivated tag keys will no longer be included as dimensions in capacity metric data.
-   * </p>
-   * @public
-   */
-  DeactivateTagKeys?: string[] | undefined;
-
-  /**
-   * <p>
-   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
-   * If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.
-   * </p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>
-   * Unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
-   * </p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateCapacityManagerMonitoredTagKeysResult {
-  /**
-   * <p>
-   * The list of tag keys affected by the update, including their current status and metadata.
-   * </p>
-   * @public
-   */
-  CapacityManagerTagKeys?: CapacityManagerMonitoredTagKey[] | undefined;
 }

@@ -1947,6 +1947,14 @@ import type {
   DisableAwsNetworkPerformanceMetricSubscriptionCommandOutput,
 } from "./commands/DisableAwsNetworkPerformanceMetricSubscriptionCommand";
 import type {
+  DisableAwsOrganizationsFeatureCommandInput,
+  DisableAwsOrganizationsFeatureCommandOutput,
+} from "./commands/DisableAwsOrganizationsFeatureCommand";
+import type {
+  DisableAwsOrganizationsManagementCommandInput,
+  DisableAwsOrganizationsManagementCommandOutput,
+} from "./commands/DisableAwsOrganizationsManagementCommand";
+import type {
   DisableCapacityManagerCommandInput,
   DisableCapacityManagerCommandOutput,
 } from "./commands/DisableCapacityManagerCommand";
@@ -2116,6 +2124,14 @@ import type {
   EnableAwsNetworkPerformanceMetricSubscriptionCommandOutput,
 } from "./commands/EnableAwsNetworkPerformanceMetricSubscriptionCommand";
 import type {
+  EnableAwsOrganizationsFeatureCommandInput,
+  EnableAwsOrganizationsFeatureCommandOutput,
+} from "./commands/EnableAwsOrganizationsFeatureCommand";
+import type {
+  EnableAwsOrganizationsManagementCommandInput,
+  EnableAwsOrganizationsManagementCommandOutput,
+} from "./commands/EnableAwsOrganizationsManagementCommand";
+import type {
   EnableCapacityManagerCommandInput,
   EnableCapacityManagerCommandOutput,
 } from "./commands/EnableCapacityManagerCommand";
@@ -2225,6 +2241,10 @@ import type {
   GetAwsNetworkPerformanceDataCommandInput,
   GetAwsNetworkPerformanceDataCommandOutput,
 } from "./commands/GetAwsNetworkPerformanceDataCommand";
+import type {
+  GetAwsOrganizationsFeatureStateCommandInput,
+  GetAwsOrganizationsFeatureStateCommandOutput,
+} from "./commands/GetAwsOrganizationsFeatureStateCommand";
 import type {
   GetCapacityManagerAttributesCommandInput,
   GetCapacityManagerAttributesCommandOutput,
@@ -3708,6 +3728,8 @@ export type ServiceInputTypes =
   | DisableAllowedImagesSettingsCommandInput
   | DisableApplicationStatusCheckSuppressionCommandInput
   | DisableAwsNetworkPerformanceMetricSubscriptionCommandInput
+  | DisableAwsOrganizationsFeatureCommandInput
+  | DisableAwsOrganizationsManagementCommandInput
   | DisableCapacityManagerCommandInput
   | DisableEbsEncryptionByDefaultCommandInput
   | DisableFastLaunchCommandInput
@@ -3751,6 +3773,8 @@ export type ServiceInputTypes =
   | EnableAllowedImagesSettingsCommandInput
   | EnableApplicationStatusCheckSuppressionCommandInput
   | EnableAwsNetworkPerformanceMetricSubscriptionCommandInput
+  | EnableAwsOrganizationsFeatureCommandInput
+  | EnableAwsOrganizationsManagementCommandInput
   | EnableCapacityManagerCommandInput
   | EnableEbsEncryptionByDefaultCommandInput
   | EnableFastLaunchCommandInput
@@ -3783,6 +3807,7 @@ export type ServiceInputTypes =
   | GetAssociatedEnclaveCertificateIamRolesCommandInput
   | GetAssociatedIpv6PoolCidrsCommandInput
   | GetAwsNetworkPerformanceDataCommandInput
+  | GetAwsOrganizationsFeatureStateCommandInput
   | GetCapacityManagerAttributesCommandInput
   | GetCapacityManagerMetricDataCommandInput
   | GetCapacityManagerMetricDimensionsCommandInput
@@ -4575,6 +4600,8 @@ export type ServiceOutputTypes =
   | DisableAllowedImagesSettingsCommandOutput
   | DisableApplicationStatusCheckSuppressionCommandOutput
   | DisableAwsNetworkPerformanceMetricSubscriptionCommandOutput
+  | DisableAwsOrganizationsFeatureCommandOutput
+  | DisableAwsOrganizationsManagementCommandOutput
   | DisableCapacityManagerCommandOutput
   | DisableEbsEncryptionByDefaultCommandOutput
   | DisableFastLaunchCommandOutput
@@ -4618,6 +4645,8 @@ export type ServiceOutputTypes =
   | EnableAllowedImagesSettingsCommandOutput
   | EnableApplicationStatusCheckSuppressionCommandOutput
   | EnableAwsNetworkPerformanceMetricSubscriptionCommandOutput
+  | EnableAwsOrganizationsFeatureCommandOutput
+  | EnableAwsOrganizationsManagementCommandOutput
   | EnableCapacityManagerCommandOutput
   | EnableEbsEncryptionByDefaultCommandOutput
   | EnableFastLaunchCommandOutput
@@ -4650,6 +4679,7 @@ export type ServiceOutputTypes =
   | GetAssociatedEnclaveCertificateIamRolesCommandOutput
   | GetAssociatedIpv6PoolCidrsCommandOutput
   | GetAwsNetworkPerformanceDataCommandOutput
+  | GetAwsOrganizationsFeatureStateCommandOutput
   | GetCapacityManagerAttributesCommandOutput
   | GetCapacityManagerMetricDataCommandOutput
   | GetCapacityManagerMetricDimensionsCommandOutput
