@@ -44,7 +44,7 @@ export interface GetArchiveExportCommandOutput extends GetArchiveExportResponse,
  * //       { // ArchiveFilterCondition Union: only one key present
  * //         StringExpression: { // ArchiveStringExpression
  * //           Evaluate: { // ArchiveStringToEvaluate Union: only one key present
- * //             Attribute: "TO" || "FROM" || "CC" || "SUBJECT" || "ENVELOPE_TO" || "ENVELOPE_FROM",
+ * //             Attribute: "TO" || "FROM" || "CC" || "SUBJECT" || "MESSAGE_ID" || "IN_REPLY_TO" || "REFERENCES" || "REPLY_TO" || "ENVELOPE_TO" || "ENVELOPE_FROM",
  * //           },
  * //           Operator: "CONTAINS", // required
  * //           Values: [ // StringValueList // required
@@ -63,7 +63,7 @@ export interface GetArchiveExportCommandOutput extends GetArchiveExportResponse,
  * //       {//  Union: only one key present
  * //         StringExpression: {
  * //           Evaluate: {//  Union: only one key present
- * //             Attribute: "TO" || "FROM" || "CC" || "SUBJECT" || "ENVELOPE_TO" || "ENVELOPE_FROM",
+ * //             Attribute: "TO" || "FROM" || "CC" || "SUBJECT" || "MESSAGE_ID" || "IN_REPLY_TO" || "REFERENCES" || "REPLY_TO" || "ENVELOPE_TO" || "ENVELOPE_FROM",
  * //           },
  * //           Operator: "CONTAINS", // required
  * //           Values: [ // required

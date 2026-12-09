@@ -29,6 +29,21 @@ export type ActionFailurePolicy = (typeof ActionFailurePolicy)[keyof typeof Acti
  * @public
  * @enum
  */
+export const ValidationExceptionReason = {
+  CANNOT_ACCESS_SECRET: "CANNOT_ACCESS_SECRET",
+  CANNOT_DECRYPT_SECRET: "CANNOT_DECRYPT_SECRET",
+  SECRET_HAS_INCORRECT_FORMAT: "SECRET_HAS_INCORRECT_FORMAT",
+  SECRET_NOT_FOUND: "SECRET_NOT_FOUND",
+} as const;
+/**
+ * @public
+ */
+export type ValidationExceptionReason = (typeof ValidationExceptionReason)[keyof typeof ValidationExceptionReason];
+
+/**
+ * @public
+ * @enum
+ */
 export const ArchiveState = {
   ACTIVE: "ACTIVE",
   PENDING_DELETION: "PENDING_DELETION",
@@ -73,6 +88,10 @@ export const ArchiveStringEmailAttribute = {
   ENVELOPE_FROM: "ENVELOPE_FROM",
   ENVELOPE_TO: "ENVELOPE_TO",
   FROM: "FROM",
+  IN_REPLY_TO: "IN_REPLY_TO",
+  MESSAGE_ID: "MESSAGE_ID",
+  REFERENCES: "REFERENCES",
+  REPLY_TO: "REPLY_TO",
   SUBJECT: "SUBJECT",
   TO: "TO",
 } as const;
@@ -93,6 +112,54 @@ export const ArchiveStringOperator = {
  * @public
  */
 export type ArchiveStringOperator = (typeof ArchiveStringOperator)[keyof typeof ArchiveStringOperator];
+
+/**
+ * @public
+ * @enum
+ */
+export const ArchiveThreadLinkState = {
+  /**
+   * The entry has a parent, and more than one entry of the thread matches it.
+   */
+  CONFLICT: "CONFLICT",
+  /**
+   * Exactly one entry of the thread is the parent.
+   */
+  LINKED: "LINKED",
+  /**
+   * The entry has no parent.
+   */
+  ROOT: "ROOT",
+  /**
+   * The entry has a parent, and no entry of the thread is that parent.
+   */
+  UNLINKED: "UNLINKED",
+} as const;
+/**
+ * @public
+ */
+export type ArchiveThreadLinkState = (typeof ArchiveThreadLinkState)[keyof typeof ArchiveThreadLinkState];
+
+/**
+ * @public
+ * @enum
+ */
+export const ArchiveThreadStatus = {
+  /**
+   * Messages holds every archived message of the conversation.
+   */
+  COMPLETE: "COMPLETE",
+  /**
+   * The conversation has more archived messages than Messages holds. Messages holds the entries
+   * around the requested message, or the newest entries when the requested message has no entry.
+   * Maps from the internal PARTIAL value.
+   */
+  TRUNCATED: "TRUNCATED",
+} as const;
+/**
+ * @public
+ */
+export type ArchiveThreadStatus = (typeof ArchiveThreadStatus)[keyof typeof ArchiveThreadStatus];
 
 /**
  * @public
@@ -672,3 +739,15 @@ export const IngressPointStatusToUpdate = {
  * @public
  */
 export type IngressPointStatusToUpdate = (typeof IngressPointStatusToUpdate)[keyof typeof IngressPointStatusToUpdate];
+
+/**
+ * @public
+ * @enum
+ */
+export const RuleSetFilterKey = {
+  CONTAINS_ACTION_TYPE: "CONTAINS_ACTION_TYPE",
+} as const;
+/**
+ * @public
+ */
+export type RuleSetFilterKey = (typeof RuleSetFilterKey)[keyof typeof RuleSetFilterKey];

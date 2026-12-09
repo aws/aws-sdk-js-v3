@@ -53,6 +53,12 @@ export interface GetArchiveSearchResultsCommandOutput extends GetArchiveSearchRe
  * //         "STRING_VALUE",
  * //       ],
  * //       InReplyTo: "STRING_VALUE",
+ * //       ReplyTo: [ // EmailReplyToList
+ * //         "STRING_VALUE",
+ * //       ],
+ * //       References: [ // EmailReferencesList
+ * //         "STRING_VALUE",
+ * //       ],
  * //       XMailer: "STRING_VALUE",
  * //       XOriginalMailer: "STRING_VALUE",
  * //       XPriority: "STRING_VALUE",

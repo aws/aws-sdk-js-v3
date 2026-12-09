@@ -3,6 +3,10 @@ const _AA = "ArchiveAction";
 const _AAr = "ArchiveArn";
 const _ABE = "ArchiveBooleanExpression";
 const _ABTE = "ArchiveBooleanToEvaluate";
+const _ACH = "AgentCoreHarness";
+const _ACHRE = "AgentCoreHarnessReplyEngine";
+const _ACR = "AgentCoreRuntime";
+const _ACRRE = "AgentCoreRuntimeReplyEngine";
 const _ADE = "AccessDeniedException";
 const _AF = "AddressFilter";
 const _AFC = "ArchiveFilterConditions";
@@ -11,6 +15,7 @@ const _AFP = "ActionFailurePolicy";
 const _AFr = "ArchiveFilters";
 const _AH = "AddHeader";
 const _AHA = "AddHeaderAction";
+const _AHAg = "AgentHarnessArn";
 const _AI = "AddonInstance";
 const _AIA = "AddonInstanceArn";
 const _AII = "AddonInstanceId";
@@ -24,10 +29,12 @@ const _ALN = "AddressListName";
 const _ALd = "AddressLists";
 const _ALr = "ArchivesList";
 const _AMI = "ArchivedMessageId";
+const _AMT = "ArchiveMessageThread";
 const _AN = "AddonName";
 const _ANr = "ArchiveName";
 const _AP = "AddressPrefix";
 const _AR = "ARecord";
+const _ARA = "AgentRuntimeArn";
 const _ARr = "ArchiveRetention";
 const _AS = "AddonSubscription";
 const _ASA = "AddonSubscriptionArn";
@@ -36,6 +43,8 @@ const _ASI = "AddonSubscriptionId";
 const _ASTE = "ArchiveStringToEvaluate";
 const _ASd = "AddonSubscriptions";
 const _ASr = "ArchiveState";
+const _ATM = "ArchiveThreadMessage";
+const _ATML = "ArchiveThreadMessageList";
 const _Ac = "Action";
 const _Act = "Actions";
 const _Ad = "Addresses";
@@ -81,6 +90,7 @@ const _CRS = "CreateRuleSet";
 const _CRSR = "CreateRuleSetRequest";
 const _CRSRr = "CreateRuleSetResponse";
 const _CS = "ConfigurationSet";
+const _CSN = "ConfigurationSetName";
 const _CT = "CreatedTimestamp";
 const _CTP = "CreateTrafficPolicy";
 const _CTPR = "CreateTrafficPolicyRequest";
@@ -136,10 +146,12 @@ const _ESL = "ExportSummaryList";
 const _ESx = "ExportSummary";
 const _En = "Envelope";
 const _Enc = "Encoding";
+const _Eng = "Engine";
 const _Er = "Error";
 const _Ex = "Exports";
 const _F = "From";
 const _FA = "FunctionArn";
+const _FEA = "FromEmailAddress";
 const _FIC = "FailedItemsCount";
 const _FT = "FromTimestamp";
 const _Fi = "Filters";
@@ -192,6 +204,7 @@ const _GTPRe = "GetTrafficPolicyResponse";
 const _H = "Helo";
 const _HA = "HasAttachments";
 const _HN = "HeaderName";
+const _HQ = "HarnessQualifier";
 const _HV = "HeaderValue";
 const _Ht = "Html";
 const _I = "Include";
@@ -235,6 +248,7 @@ const _ITp = "IpType";
 const _JI = "JobId";
 const _K = "Key";
 const _KKA = "KmsKeyArn";
+const _L = "Lambda";
 const _LA = "ListArchives";
 const _LAE = "ListArchiveExports";
 const _LAER = "ListArchiveExportsRequest";
@@ -265,11 +279,13 @@ const _LMOALR = "ListMembersOfAddressListRequest";
 const _LMOALRi = "ListMembersOfAddressListResponse";
 const _LMT = "LastModifiedTimestamp";
 const _LR = "ListRelays";
+const _LRE = "LambdaReplyEngine";
 const _LRR = "ListRelaysRequest";
 const _LRRi = "ListRelaysResponse";
 const _LRS = "ListRuleSets";
 const _LRSR = "ListRuleSetsRequest";
 const _LRSRi = "ListRuleSetsResponse";
+const _LS = "LinkState";
 const _LTFR = "ListTagsForResource";
 const _LTFRR = "ListTagsForResourceRequest";
 const _LTFRRi = "ListTagsForResourceResponse";
@@ -287,13 +303,15 @@ const _MI = "MessageId";
 const _MM = "MessageMalformed";
 const _MMSB = "MaxMessageSizeBytes";
 const _MR = "MaxResults";
-const _Me = "Metadata";
+const _Me = "Messages";
+const _Met = "Metadata";
 const _N = "Name";
 const _NA = "NoAuthentication";
 const _NC = "NetworkConfiguration";
 const _NE = "NumberExpression";
 const _NT = "NextToken";
 const _O = "Operator";
+const _PAMI = "ParentArchivedMessageId";
 const _PC = "PolicyConditions";
 const _PCo = "PolicyCondition";
 const _PNC = "PrivateNetworkConfiguration";
@@ -307,11 +325,12 @@ const _PSa = "PageSize";
 const _PSo = "PolicyStatement";
 const _PT = "PayloadType";
 const _PTS = "PublishToSns";
-const _R = "Retention";
+const _R = "Reason";
 const _RA = "RoleArn";
 const _RAe = "RelayArn";
 const _RAel = "RelayAction";
 const _RAela = "RelayAuthentication";
+const _RAep = "ReplyAction";
 const _RAes = "ResourceArn";
 const _RAu = "RuleActions";
 const _RAul = "RuleAction";
@@ -320,7 +339,9 @@ const _RBTE = "RuleBooleanToEvaluate";
 const _RC = "RuleConditions";
 const _RCu = "RuleCondition";
 const _RDE = "RuleDmarcExpression";
+const _RE = "ReplyEngine";
 const _RF = "ResultField";
+const _RFEA = "ReplyFromEmailAddress";
 const _RH = "ReceivedHeaders";
 const _RI = "RelayId";
 const _RIE = "RuleIpExpression";
@@ -335,6 +356,7 @@ const _RNE = "RuleNumberExpression";
 const _RNFE = "ResourceNotFoundException";
 const _RNTE = "RuleNumberToEvaluate";
 const _RP = "RetentionPeriod";
+const _RQ = "RuntimeQualifier";
 const _RR = "ReplaceRecipient";
 const _RRA = "ReplaceRecipientAction";
 const _RS = "RuleSets";
@@ -348,17 +370,21 @@ const _RSV = "RuleStringValue";
 const _RSu = "RuleSet";
 const _RT = "ReceivedTimestamp";
 const _RTM = "RetryTimeMinutes";
+const _RTe = "ReplyTo";
 const _RVE = "RuleVerdictExpression";
 const _RVTE = "RuleVerdictToEvaluate";
 const _RW = "ReplaceWith";
-const _Re = "Relays";
+const _Re = "Retention";
 const _Rec = "Recipients";
-const _Rel = "Relay";
+const _Ref = "References";
+const _Rel = "Relays";
+const _Rela = "Relay";
+const _Rep = "Reply";
 const _Ro = "Rows";
 const _Row = "Row";
 const _Ru = "Rules";
 const _Rul = "Rule";
-const _S = "Sender";
+const _S = "Status";
 const _SA = "SecretArn";
 const _SAE = "StartArchiveExport";
 const _SAER = "StartArchiveExportRequest";
@@ -410,10 +436,10 @@ const _ST = "SubmissionTimestamp";
 const _STU = "StatusToUpdate";
 const _STt = "StartTimestamp";
 const _S_ = "S3";
-const _Se = "Searches";
+const _Se = "Sender";
+const _Sea = "Searches";
 const _Sen = "Send";
 const _St = "State";
-const _Sta = "Status";
 const _Su = "Subject";
 const _T = "Tags";
 const _TA = "TargetArchive";
@@ -439,6 +465,7 @@ const _TS = "TrustStore";
 const _TT = "ToTimestamp";
 const _Ta = "Tag";
 const _Te = "Text";
+const _Th = "Thread";
 const _Ti = "Timestamp";
 const _To = "To";
 const _Ty = "Type";
@@ -481,6 +508,7 @@ import { TypeRegistry } from "@smithy/core/schema";
 import type {
   StaticErrorSchema,
   StaticListSchema,
+  StaticMapSchema,
   StaticOperationSchema,
   StaticSimpleSchema,
   StaticStructureSchema,
@@ -534,8 +562,8 @@ export var ThrottlingException$: StaticErrorSchema = [-3, n0, _TE,
 n0_registry.registerError(ThrottlingException$, ThrottlingException);
 export var ValidationException$: StaticErrorSchema = [-3, n0, _VE,
   { [_e]: _c, [_hE]: 400 },
-  [_M],
-  [0]
+  [_M, _R],
+  [0, 0]
 ];
 n0_registry.registerError(ValidationException$, ValidationException);
 /**
@@ -555,6 +583,7 @@ var CrlContent: StaticSimpleSchema = [0, n0, _CC, 8, 0];
 var DiagnosticMessage: StaticSimpleSchema = [0, n0, _DM, 8, 0];
 var EmailAddress: StaticSimpleSchema = [0, n0, _EA, 8, 0];
 var PreSignedUrl: StaticSimpleSchema = [0, n0, _PSU, 8, 0];
+var ReplyFromEmailAddress: StaticSimpleSchema = [0, n0, _RFEA, 8, 0];
 var RuleStringValue: StaticSimpleSchema = [0, n0, _RSV, 8, 0];
 var SenderIpAddress: StaticSimpleSchema = [0, n0, _SIA, 8, 0];
 var SmtpPassword: StaticSimpleSchema = [0, n0, _SP, 8, 0];
@@ -583,6 +612,16 @@ export var AddressList$: StaticStructureSchema = [3, n0, _AL,
   [_ALI, _ALA, _ALN, _CT, _LUT],
   [0, 0, 0, 4, 4], 5
 ];
+export var AgentCoreHarnessReplyEngine$: StaticStructureSchema = [3, n0, _ACHRE,
+  0,
+  [_AHAg, _HQ],
+  [0, 0], 1
+];
+export var AgentCoreRuntimeReplyEngine$: StaticStructureSchema = [3, n0, _ACRRE,
+  0,
+  [_ARA, _RQ],
+  [0, 0], 1
+];
 export var Analysis$: StaticStructureSchema = [3, n0, _An,
   0,
   [_Ana, _RF],
@@ -608,14 +647,24 @@ export var ArchiveFilters$: StaticStructureSchema = [3, n0, _AFr,
   [_I, _U],
   [() => ArchiveFilterConditions, () => ArchiveFilterConditions]
 ];
+export var ArchiveMessageThread$: StaticStructureSchema = [3, n0, _AMT,
+  0,
+  [_S, _Me],
+  [0, () => ArchiveThreadMessageList], 2
+];
 export var ArchiveStringExpression$: StaticStructureSchema = [3, n0, _ASE,
   0,
   [_E, _O, _V],
   [() => ArchiveStringToEvaluate$, 0, 64 | 0], 3
 ];
+export var ArchiveThreadMessage$: StaticStructureSchema = [3, n0, _ATM,
+  0,
+  [_AMI, _RT, _LS, _PAMI],
+  [0, 4, 0, 0], 3
+];
 export var BounceAction$: StaticStructureSchema = [3, n0, _BA,
   0,
-  [_RA, _S, _SC, _SRC, _DM, _AFP, _M],
+  [_RA, _Se, _SC, _SRC, _DM, _AFP, _M],
   [0, [() => EmailAddress, 0], 0, 0, [() => DiagnosticMessage, 0], 0, [() => BounceMessage, 0]], 5
 ];
 export var CreateAddonInstanceRequest$: StaticStructureSchema = [3, n0, _CAIR,
@@ -660,7 +709,7 @@ export var CreateAddressListResponse$: StaticStructureSchema = [3, n0, _CALRr,
 ];
 export var CreateArchiveRequest$: StaticStructureSchema = [3, n0, _CAR,
   0,
-  [_ANr, _CTl, _R, _KKA, _T],
+  [_ANr, _CTl, _Re, _KKA, _T],
   [0, [0, 4], () => ArchiveRetention$, 0, () => TagList], 1
 ];
 export var CreateArchiveResponse$: StaticStructureSchema = [3, n0, _CARr,
@@ -825,7 +874,7 @@ export var ExportStatus$: StaticStructureSchema = [3, n0, _ES,
 ];
 export var ExportSummary$: StaticStructureSchema = [3, n0, _ESx,
   0,
-  [_EI, _Sta],
+  [_EI, _S],
   [0, () => ExportStatus$]
 ];
 export var GetAddonInstanceRequest$: StaticStructureSchema = [3, n0, _GAIR,
@@ -855,7 +904,7 @@ export var GetAddressListImportJobRequest$: StaticStructureSchema = [3, n0, _GAL
 ];
 export var GetAddressListImportJobResponse$: StaticStructureSchema = [3, n0, _GALIJRe,
   0,
-  [_JI, _N, _Sta, _PSU, _IDF, _ALI, _CT, _IIC, _FIC, _STt, _CTom, _Er],
+  [_JI, _N, _S, _PSU, _IDF, _ALI, _CT, _IIC, _FIC, _STt, _CTom, _Er],
   [0, 0, 0, [() => PreSignedUrl, 0], () => ImportDataFormat$, 0, 4, 1, 1, 4, 4, 0], 7
 ];
 export var GetAddressListRequest$: StaticStructureSchema = [3, n0, _GALR,
@@ -875,7 +924,7 @@ export var GetArchiveExportRequest$: StaticStructureSchema = [3, n0, _GAER,
 ];
 export var GetArchiveExportResponse$: StaticStructureSchema = [3, n0, _GAERe,
   0,
-  [_AIr, _Fi, _FT, _TT, _MR, _EDC, _Sta],
+  [_AIr, _Fi, _FT, _TT, _MR, _EDC, _S],
   [0, () => ArchiveFilters$, 4, 4, 1, () => ExportDestinationConfiguration$, () => ExportStatus$]
 ];
 export var GetArchiveMessageContentRequest$: StaticStructureSchema = [3, n0, _GAMCR,
@@ -895,8 +944,8 @@ export var GetArchiveMessageRequest$: StaticStructureSchema = [3, n0, _GAMR,
 ];
 export var GetArchiveMessageResponse$: StaticStructureSchema = [3, n0, _GAMRe,
   0,
-  [_MDL, _Me, _En],
-  [0, [() => Metadata$, 0], () => Envelope$]
+  [_MDL, _Met, _En, _Th],
+  [0, [() => Metadata$, 0], () => Envelope$, () => ArchiveMessageThread$]
 ];
 export var GetArchiveRequest$: StaticStructureSchema = [3, n0, _GAR,
   0,
@@ -905,7 +954,7 @@ export var GetArchiveRequest$: StaticStructureSchema = [3, n0, _GAR,
 ];
 export var GetArchiveResponse$: StaticStructureSchema = [3, n0, _GARe,
   0,
-  [_AIr, _ANr, _AAr, _ASr, _R, _CT, _LUT, _KKA],
+  [_AIr, _ANr, _AAr, _ASr, _Re, _CT, _LUT, _KKA],
   [0, 0, 0, 0, () => ArchiveRetention$, 4, 4, 0], 5
 ];
 export var GetArchiveSearchRequest$: StaticStructureSchema = [3, n0, _GASRet,
@@ -915,7 +964,7 @@ export var GetArchiveSearchRequest$: StaticStructureSchema = [3, n0, _GASRet,
 ];
 export var GetArchiveSearchResponse$: StaticStructureSchema = [3, n0, _GASRetr,
   0,
-  [_AIr, _Fi, _FT, _TT, _MR, _Sta],
+  [_AIr, _Fi, _FT, _TT, _MR, _S],
   [0, () => ArchiveFilters$, 4, 4, 1, () => SearchStatus$]
 ];
 export var GetArchiveSearchResultsRequest$: StaticStructureSchema = [3, n0, _GASRR,
@@ -935,7 +984,7 @@ export var GetIngressPointRequest$: StaticStructureSchema = [3, n0, _GIPR,
 ];
 export var GetIngressPointResponse$: StaticStructureSchema = [3, n0, _GIPRe,
   0,
-  [_IPI, _IPN, _IPA, _Sta, _Ty, _AR, _RSI, _TPI, _IPAC, _NC, _TP, _CT, _LUT],
+  [_IPI, _IPN, _IPA, _S, _Ty, _AR, _RSI, _TPI, _IPAC, _NC, _TP, _CT, _LUT],
   [0, 0, 0, 0, 0, 0, 0, 0, [() => IngressPointAuthConfiguration$, 0], () => NetworkConfiguration$, 0, 4, 4], 2
 ];
 export var GetMemberOfAddressListRequest$: StaticStructureSchema = [3, n0, _GMOALR,
@@ -985,7 +1034,7 @@ export var ImportDataFormat$: StaticStructureSchema = [3, n0, _IDF,
 ];
 export var ImportJob$: StaticStructureSchema = [3, n0, _IJ,
   0,
-  [_JI, _N, _Sta, _PSU, _IDF, _ALI, _CT, _IIC, _FIC, _STt, _CTom, _Er],
+  [_JI, _N, _S, _PSU, _IDF, _ALI, _CT, _IIC, _FIC, _STt, _CTom, _Er],
   [0, 0, 0, [() => PreSignedUrl, 0], () => ImportDataFormat$, 0, 4, 1, 1, 4, 4, 0], 7
 ];
 export var IngressAnalysis$: StaticStructureSchema = [3, n0, _IA,
@@ -1015,8 +1064,8 @@ export var IngressIsInAddressList$: StaticStructureSchema = [3, n0, _IIIAL,
 ];
 export var IngressPoint$: StaticStructureSchema = [3, n0, _IP,
   0,
-  [_IPN, _IPI, _Sta, _Ty, _AR],
-  [0, 0, 0, 0, 0], 4
+  [_IPN, _IPI, _S, _Ty, _AR, _RSI, _TPI],
+  [0, 0, 0, 0, 0, 0, 0], 4
 ];
 export var IngressPointAuthConfiguration$: StaticStructureSchema = [3, n0, _IPAC,
   0,
@@ -1042,6 +1091,11 @@ export var InvokeLambdaAction$: StaticStructureSchema = [3, n0, _ILA,
   0,
   [_FA, _IT, _RA, _AFP, _RTM],
   [0, 0, 0, 0, 1], 3
+];
+export var LambdaReplyEngine$: StaticStructureSchema = [3, n0, _LRE,
+  0,
+  [_FA],
+  [0], 1
 ];
 export var ListAddonInstancesRequest$: StaticStructureSchema = [3, n0, _LAIR,
   0,
@@ -1100,7 +1154,7 @@ export var ListArchiveSearchesRequest$: StaticStructureSchema = [3, n0, _LASRis,
 ];
 export var ListArchiveSearchesResponse$: StaticStructureSchema = [3, n0, _LASRist,
   0,
-  [_Se, _NT],
+  [_Sea, _NT],
   [() => SearchSummaryList, 0]
 ];
 export var ListArchivesRequest$: StaticStructureSchema = [3, n0, _LAR,
@@ -1140,13 +1194,13 @@ export var ListRelaysRequest$: StaticStructureSchema = [3, n0, _LRR,
 ];
 export var ListRelaysResponse$: StaticStructureSchema = [3, n0, _LRRi,
   0,
-  [_Re, _NT],
+  [_Rel, _NT],
   [() => Relays, 0], 1
 ];
 export var ListRuleSetsRequest$: StaticStructureSchema = [3, n0, _LRSR,
   0,
-  [_NT, _PSa],
-  [0, 1]
+  [_Fil, _NT, _PSa],
+  [128 | 0, 0, 1]
 ];
 export var ListRuleSetsResponse$: StaticStructureSchema = [3, n0, _LRSRi,
   0,
@@ -1178,7 +1232,7 @@ export var MessageBody$: StaticStructureSchema = [3, n0, _MB,
   [_Te, _Ht, _MM],
   [0, 0, 2]
 ];
-export var Metadata$: StaticStructureSchema = [3, n0, _Me,
+export var Metadata$: StaticStructureSchema = [3, n0, _Met,
   0,
   [_Ti, _IPI, _TPI, _RSI, _SH, _SIA, _TCS, _TPl, _SM, _SIo, _SPen, _CS, _SAo],
   [4, 0, 0, 0, 0, [() => SenderIpAddress, 0], 0, 0, 0, 0, 0, 0, 0]
@@ -1213,14 +1267,14 @@ export var RegisterMemberToAddressListResponse$: StaticStructureSchema = [3, n0,
   [],
   []
 ];
-export var Relay$: StaticStructureSchema = [3, n0, _Rel,
+export var Relay$: StaticStructureSchema = [3, n0, _Rela,
   0,
   [_RI, _RN, _LMT],
   [0, 0, 4]
 ];
 export var RelayAction$: StaticStructureSchema = [3, n0, _RAel,
   0,
-  [_Rel, _AFP, _MF],
+  [_Rela, _AFP, _MF],
   [0, 0, 0], 1
 ];
 export var ReplaceRecipientAction$: StaticStructureSchema = [3, n0, _RRA,
@@ -1228,10 +1282,15 @@ export var ReplaceRecipientAction$: StaticStructureSchema = [3, n0, _RRA,
   [_RW],
   [[() => Recipients, 0]]
 ];
+export var ReplyAction$: StaticStructureSchema = [3, n0, _RAep,
+  0,
+  [_RA, _Eng, _FEA, _AFP, _RTM, _CSN],
+  [0, () => ReplyEngine$, [() => ReplyFromEmailAddress, 0], 0, 1, 0], 3
+];
 export var Row$: StaticStructureSchema = [3, n0, _Row,
   0,
-  [_AMI, _RT, _D, _To, _F, _Cc, _Su, _MI, _HA, _RH, _IRT, _XM, _XOM, _XP, _IPI, _SH, _SIA, _En, _SAo],
-  [0, 4, 0, 0, 0, 0, 0, 0, 2, 64 | 0, 0, 0, 0, 0, 0, 0, [() => SenderIpAddress, 0], () => Envelope$, 0]
+  [_AMI, _RT, _D, _To, _F, _Cc, _Su, _MI, _HA, _RH, _IRT, _RTe, _Ref, _XM, _XOM, _XP, _IPI, _SH, _SIA, _En, _SAo],
+  [0, 4, 0, 0, 0, 0, 0, 0, 2, 64 | 0, 0, 64 | 0, 64 | 0, 0, 0, 0, 0, 0, [() => SenderIpAddress, 0], () => Envelope$, 0]
 ];
 export var Rule$: StaticStructureSchema = [3, n0, _Rul,
   0,
@@ -1300,7 +1359,7 @@ export var SearchStatus$: StaticStructureSchema = [3, n0, _SS,
 ];
 export var SearchSummary$: StaticStructureSchema = [3, n0, _SSe,
   0,
-  [_SI, _Sta],
+  [_SI, _S],
   [0, () => SearchStatus$]
 ];
 export var SendAction$: StaticStructureSchema = [3, n0, _SAe,
@@ -1415,7 +1474,7 @@ export var UntagResourceResponse$: StaticStructureSchema = [3, n0, _URRn,
 ];
 export var UpdateArchiveRequest$: StaticStructureSchema = [3, n0, _UAR,
   0,
-  [_AIr, _ANr, _R],
+  [_AIr, _ANr, _Re],
   [0, 0, () => ArchiveRetention$], 1
 ];
 export var UpdateArchiveResponse$: StaticStructureSchema = [3, n0, _UARp,
@@ -1478,7 +1537,12 @@ var ArchiveFilterConditions: StaticListSchema = [1, n0, _AFC,
 var ArchivesList: StaticListSchema = [1, n0, _ALr,
   0, () => Archive$
 ];
+var ArchiveThreadMessageList: StaticListSchema = [1, n0, _ATML,
+  0, () => ArchiveThreadMessage$
+];
 var EmailReceivedHeadersList = 64 | 0;
+var EmailReferencesList = 64 | 0;
+var EmailReplyToList = 64 | 0;
 var ExportSummaryList: StaticListSchema = [1, n0, _ESL,
   0, () => ExportSummary$
 ];
@@ -1502,7 +1566,7 @@ var Recipients: StaticListSchema = [1, n0, _Rec,
   0, [() => EmailAddress,
     0]
 ];
-var Relays: StaticListSchema = [1, n0, _Re,
+var Relays: StaticListSchema = [1, n0, _Rel,
   0, () => Relay$
 ];
 var RowsList: StaticListSchema = [1, n0, _RL,
@@ -1548,6 +1612,7 @@ var TagList: StaticListSchema = [1, n0, _TL,
 var TrafficPolicyList: StaticListSchema = [1, n0, _TPL,
   0, () => TrafficPolicy$
 ];
+var RuleSetFilter = 128 | 0;
 export var ArchiveBooleanToEvaluate$: StaticUnionSchema = [4, n0, _ABTE,
   0,
   [_At],
@@ -1618,10 +1683,15 @@ export var RelayAuthentication$: StaticUnionSchema = [4, n0, _RAela,
   [_SA, _NA],
   [0, () => NoAuthentication$]
 ];
+export var ReplyEngine$: StaticUnionSchema = [4, n0, _RE,
+  0,
+  [_L, _ACR, _ACH],
+  [() => LambdaReplyEngine$, () => AgentCoreRuntimeReplyEngine$, () => AgentCoreHarnessReplyEngine$]
+];
 export var RuleAction$: StaticUnionSchema = [4, n0, _RAul,
   0,
-  [_Dr, _Rel, _Ar, _WTS, _Sen, _AH, _RR, _DTM, _DTQB, _PTS, _Bo, _IL],
-  [() => DropAction$, () => RelayAction$, () => ArchiveAction$, () => S3Action$, () => SendAction$, () => AddHeaderAction$, [() => ReplaceRecipientAction$, 0], () => DeliverToMailboxAction$, () => DeliverToQBusinessAction$, () => SnsAction$, [() => BounceAction$, 0], () => InvokeLambdaAction$]
+  [_Dr, _Rela, _Ar, _WTS, _Sen, _AH, _RR, _DTM, _DTQB, _PTS, _Bo, _IL, _Rep],
+  [() => DropAction$, () => RelayAction$, () => ArchiveAction$, () => S3Action$, () => SendAction$, () => AddHeaderAction$, [() => ReplaceRecipientAction$, 0], () => DeliverToMailboxAction$, () => DeliverToQBusinessAction$, () => SnsAction$, [() => BounceAction$, 0], () => InvokeLambdaAction$, [() => ReplyAction$, 0]]
 ];
 export var RuleBooleanToEvaluate$: StaticUnionSchema = [4, n0, _RBTE,
   0,

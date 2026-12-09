@@ -33,6 +33,9 @@ export interface ListRuleSetsCommandOutput extends ListRuleSetsResponse, __Metad
  * const config = {}; // type is MailManagerClientConfig
  * const client = new MailManagerClient(config);
  * const input = { // ListRuleSetsRequest
+ *   Filter: { // RuleSetFilter
+ *     "<keys>": "STRING_VALUE",
+ *   },
  *   NextToken: "STRING_VALUE",
  *   PageSize: Number("int"),
  * };
