@@ -115,5 +115,35 @@ describe(S3ExpressIdentityProviderImpl.name, () => {
       expect(identity.accessKeyId).toBe(otherCredentials.AccessKeyId);
       expect(createSessionFn).toHaveBeenCalledTimes(3);
     });
+
+    it("refreshes an expired entry while the cache holds other expired entries", async () => {
+      const realNow = Date.now.bind(Date);
+      let offset = 0;
+      const dateNow = vi.spyOn(Date, "now").mockImplementation(() => realNow() + offset);
+      try {
+        const createSessionFn = vi.fn().mockImplementation(async () => ({
+          Credentials: { ...Credentials, Expiration: new Date(Date.now() + 5 * 60_000) },
+        }));
+        const identityProvider = new S3ExpressIdentityProviderImpl(createSessionFn);
+
+        await identityProvider.getS3ExpressIdentity(awsCredentials, { Bucket: "bucket-x" });
+        await identityProvider.getS3ExpressIdentity(awsCredentials, { Bucket: "bucket-a" });
+
+        offset = 10 * 60_000;
+
+        const TIMEOUT = Symbol("timeout");
+        const race = (p: Promise<unknown>) => Promise.race([p, new Promise((r) => setTimeout(() => r(TIMEOUT), 1000))]);
+
+        const identityA = await race(identityProvider.getS3ExpressIdentity(awsCredentials, { Bucket: "bucket-a" }));
+        expect(identityA).not.toBe(TIMEOUT);
+        expect(createSessionFn.mock.calls.filter(([key]) => key === "bucket-a")).toHaveLength(2);
+
+        const identityB = await race(identityProvider.getS3ExpressIdentity(awsCredentials, { Bucket: "bucket-b" }));
+        expect(identityB).not.toBe(TIMEOUT);
+        expect(createSessionFn).toHaveBeenLastCalledWith("bucket-b");
+      } finally {
+        dateNow.mockRestore();
+      }
+    });
   });
 });
