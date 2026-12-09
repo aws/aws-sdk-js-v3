@@ -3486,6 +3486,29 @@ export interface DeleteStackSetOutput {}
 /**
  * @public
  */
+export interface DeleteTypePolicyInput {
+  /**
+   * <p>The kind of extension. The only supported value is <code>RESOURCE</code>.</p>
+   * @public
+   */
+  Type: RegistryType | undefined;
+
+  /**
+   * <p>The name of the private resource type whose type policy you want to delete, for example
+   *         <code>MyOrg::Storage::Bucket</code>.</p>
+   * @public
+   */
+  TypeName: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteTypePolicyOutput {}
+
+/**
+ * @public
+ */
 export interface DeregisterTypeInput {
   /**
    * <p>The Amazon Resource Name (ARN) of the extension.</p>
@@ -8377,6 +8400,57 @@ export interface GetTemplateSummaryOutput {
 /**
  * @public
  */
+export interface GetTypePolicyInput {
+  /**
+   * <p>The kind of extension. The only supported value is <code>RESOURCE</code>.</p>
+   * @public
+   */
+  Type: RegistryType | undefined;
+
+  /**
+   * <p>The name of the private resource type whose type policy you want to return, for example
+   *         <code>MyOrg::Storage::Bucket</code>.</p>
+   * @public
+   */
+  TypeName: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetTypePolicyOutput {
+  /**
+   * <p>The type policy document, in JSON format. CloudFormation returns the policy in a normalized
+   *       form, so key order and whitespace might differ from the document that you specified in
+   *         <a>PutTypePolicy</a>.</p>
+   * @public
+   */
+  PolicyDocument?: string | undefined;
+
+  /**
+   * <p>The ID of the organization in Organizations that the type policy applies
+   *       to.</p>
+   * @public
+   */
+  OrganizationId?: string | undefined;
+
+  /**
+   * <p>The ID of the Amazon Web Services account that owns the resource type and the type policy. This is
+   *       the management account of the organization.</p>
+   * @public
+   */
+  OwnerAccountId?: string | undefined;
+
+  /**
+   * <p>The date and time when the type policy was created or last updated.</p>
+   * @public
+   */
+  UpdatedAt?: Date | undefined;
+}
+
+/**
+ * @public
+ */
 export interface ImportStacksToStackSetInput {
   /**
    * <p>The name of the StackSet. The name must be unique in the Region where you create your
@@ -11517,6 +11591,42 @@ export interface PublishTypeOutput {
    */
   PublicTypeArn?: string | undefined;
 }
+
+/**
+ * @public
+ */
+export interface PutTypePolicyInput {
+  /**
+   * <p>The kind of extension. The only supported value is <code>RESOURCE</code>.</p>
+   * @public
+   */
+  Type: RegistryType | undefined;
+
+  /**
+   * <p>The name of the private resource type to share, for example
+   *         <code>MyOrg::Storage::Bucket</code>. The resource type must be registered in the
+   *       management account in the current Region and must not be deprecated.</p>
+   * @public
+   */
+  TypeName: string | undefined;
+
+  /**
+   * <p>The type policy document, in JSON format, that specifies which accounts in your
+   *       organization can use the resource type. The document can be up to 8,192 characters.</p>
+   *          <p>Each statement's <code>Resource</code> must be exactly the unversioned ARN of the
+   *       resource type, for example
+   *         <code>arn:aws:cloudformation:us-east-1:123456789012:type/resource/MyOrg-Storage-Bucket</code>,
+   *       with no version ID and no trailing wildcard. For the full list of policy requirements, see
+   *         <a>PutTypePolicy</a>.</p>
+   * @public
+   */
+  PolicyDocument: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PutTypePolicyOutput {}
 
 /**
  * @public

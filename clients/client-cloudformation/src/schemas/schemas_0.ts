@@ -207,6 +207,9 @@ const _DTIes = "DescribeTypeInput";
 const _DTO = "DeactivateTypeOutput";
 const _DTOe = "DeregisterTypeOutput";
 const _DTOes = "DescribeTypeOutput";
+const _DTP = "DeleteTypePolicy";
+const _DTPI = "DeleteTypePolicyInput";
+const _DTPO = "DeleteTypePolicyOutput";
 const _DTR = "DescribeTypeRegistration";
 const _DTRI = "DescribeTypeRegistrationInput";
 const _DTRO = "DescribeTypeRegistrationOutput";
@@ -282,6 +285,9 @@ const _GTIe = "GetTemplateInput";
 const _GTN = "GeneratedTemplateName";
 const _GTNFE = "GeneratedTemplateNotFoundException";
 const _GTO = "GetTemplateOutput";
+const _GTP = "GetTypePolicy";
+const _GTPI = "GetTypePolicyInput";
+const _GTPO = "GetTypePolicyOutput";
 const _GTS = "GetTemplateSummary";
 const _GTSI = "GetTemplateSummaryInput";
 const _GTSO = "GetTemplateSummaryOutput";
@@ -421,6 +427,7 @@ const _NGTN = "NewGeneratedTemplateName";
 const _NOR = "NumberOfResources";
 const _NT = "NextToken";
 const _O = "Output";
+const _OAI = "OwnerAccountId";
 const _OE = "OperationEvents";
 const _OEp = "OperationEntry";
 const _OEpe = "OperationEvent";
@@ -428,6 +435,7 @@ const _OF = "OnFailure";
 const _OI = "OperationId";
 const _OIAEE = "OperationIdAlreadyExistsException";
 const _OIPE = "OperationInProgressException";
+const _OIr = "OrganizationId";
 const _OK = "OutputKey";
 const _ONFE = "OperationNotFoundException";
 const _OP = "OperationPreferences";
@@ -449,9 +457,10 @@ const _PAC = "PendingAccountsCount";
 const _PC = "PercentageCompleted";
 const _PCSI = "ParentChangeSetId";
 const _PCa = "ParameterConstraints";
-const _PD = "ParameterDeclaration";
+const _PD = "PolicyDocument";
 const _PDC = "PreviousDeploymentContext";
-const _PDa = "ParameterDeclarations";
+const _PDa = "ParameterDeclaration";
+const _PDar = "ParameterDeclarations";
 const _PDr = "PropertyDifference";
 const _PDro = "PropertyDifferences";
 const _PI = "PublisherId";
@@ -473,6 +482,9 @@ const _PT = "ProvisioningType";
 const _PTA = "PublicTypeArn";
 const _PTI = "PublishTypeInput";
 const _PTO = "PublishTypeOutput";
+const _PTP = "PutTypePolicy";
+const _PTPI = "PutTypePolicyInput";
+const _PTPO = "PutTypePolicyOutput";
 const _PTa = "ParameterType";
 const _PTu = "PublishType";
 const _PV = "PreviousValue";
@@ -722,6 +734,7 @@ const _TNA = "TypeNameAlias";
 const _TNFE = "TypeNotFoundException";
 const _TNP = "TypeNamePrefix";
 const _TP = "TemplateParameter";
+const _TPNFE = "TypePolicyNotFoundException";
 const _TPe = "TemplateProgress";
 const _TPem = "TemplateParameters";
 const _TR = "TagResources";
@@ -753,6 +766,7 @@ const _Tar = "Target";
 const _Ti = "Timestamp";
 const _Ty = "Types";
 const _U = "Url";
+const _UA = "UpdatedAt";
 const _UAER = "UseAdminExecutionRole";
 const _UGT = "UpdateGeneratedTemplate";
 const _UGTI = "UpdateGeneratedTemplateInput";
@@ -778,6 +792,7 @@ const _UTPI = "UpdateTerminationProtectionInput";
 const _UTPO = "UpdateTerminationProtectionOutput";
 const _V = "Value";
 const _VB = "VersionBump";
+const _VE = "ValidationException";
 const _VFM = "ValidationFailureMode";
 const _VI = "VersionId";
 const _VN = "ValidationName";
@@ -843,6 +858,8 @@ import {
   TokenAlreadyExistsException,
   TypeConfigurationNotFoundException,
   TypeNotFoundException,
+  TypePolicyNotFoundException,
+  ValidationException,
 } from "../models/errors";
 
 /* eslint no-var: 0 */
@@ -1024,6 +1041,18 @@ export var TypeNotFoundException$: StaticErrorSchema = [-3, n0, _TNFE,
   [0]
 ];
 n0_registry.registerError(TypeNotFoundException$, TypeNotFoundException);
+export var TypePolicyNotFoundException$: StaticErrorSchema = [-3, n0, _TPNFE,
+  { [_aQE]: [`TypePolicyNotFoundException`, 404], [_e]: _c, [_hE]: 404 },
+  [_M],
+  [0]
+];
+n0_registry.registerError(TypePolicyNotFoundException$, TypePolicyNotFoundException);
+export var ValidationException$: StaticErrorSchema = [-3, n0, _VE,
+  { [_aQE]: [`ValidationException`, 400], [_e]: _c, [_hE]: 400 },
+  [_M],
+  [0]
+];
+n0_registry.registerError(ValidationException$, ValidationException);
 /**
  * TypeRegistry instances containing modeled errors.
  * @internal
@@ -1244,6 +1273,16 @@ export var DeleteStackSetInput$: StaticStructureSchema = [3, n0, _DSSI,
   [0, 0], 1
 ];
 export var DeleteStackSetOutput$: StaticStructureSchema = [3, n0, _DSSO,
+  0,
+  [],
+  []
+];
+export var DeleteTypePolicyInput$: StaticStructureSchema = [3, n0, _DTPI,
+  0,
+  [_T, _TN],
+  [0, 0], 2
+];
+export var DeleteTypePolicyOutput$: StaticStructureSchema = [3, n0, _DTPO,
   0,
   [],
   []
@@ -1583,6 +1622,16 @@ export var GetTemplateSummaryOutput$: StaticStructureSchema = [3, n0, _GTSO,
   [_P, _D, _Ca, _CR, _RTe, _Ve, _Me, _DTe, _RIS, _W],
   [() => ParameterDeclarations, 0, 64 | 0, 0, 64 | 0, 0, 0, 64 | 0, () => ResourceIdentifierSummaries, () => Warnings$]
 ];
+export var GetTypePolicyInput$: StaticStructureSchema = [3, n0, _GTPI,
+  0,
+  [_T, _TN],
+  [0, 0], 2
+];
+export var GetTypePolicyOutput$: StaticStructureSchema = [3, n0, _GTPO,
+  0,
+  [_PD, _OIr, _OAI, _UA],
+  [0, 0, 0, 4]
+];
 export var HookResultSummary$: StaticStructureSchema = [3, n0, _HRS,
   0,
   [_HRI, _IP, _FM, _TN, _TVI, _TCVI, _S, _HSR, _IAn, _TT, _TI, _TA, _HET, _HC],
@@ -1863,7 +1912,7 @@ export var ParameterConstraints$: StaticStructureSchema = [3, n0, _PCa,
   [_AVl],
   [64 | 0]
 ];
-export var ParameterDeclaration$: StaticStructureSchema = [3, n0, _PD,
+export var ParameterDeclaration$: StaticStructureSchema = [3, n0, _PDa,
   0,
   [_PK, _DVe, _PTa, _NE, _D, _PCa],
   [0, 0, 0, 2, 0, () => ParameterConstraints$]
@@ -1887,6 +1936,16 @@ export var PublishTypeOutput$: StaticStructureSchema = [3, n0, _PTO,
   0,
   [_PTA],
   [0]
+];
+export var PutTypePolicyInput$: StaticStructureSchema = [3, n0, _PTPI,
+  0,
+  [_T, _TN, _PD],
+  [0, 0, 0], 3
+];
+export var PutTypePolicyOutput$: StaticStructureSchema = [3, n0, _PTPO,
+  0,
+  [],
+  []
 ];
 export var RecordHandlerProgressInput$: StaticStructureSchema = [3, n0, _RHPI,
   0,
@@ -2428,7 +2487,7 @@ var OrganizationalUnitIdList = 64 | 0;
 var Outputs: StaticListSchema = [1, n0, _Ou,
   0, () => Output$
 ];
-var ParameterDeclarations: StaticListSchema = [1, n0, _PDa,
+var ParameterDeclarations: StaticListSchema = [1, n0, _PDar,
   0, () => ParameterDeclaration$
 ];
 var _Parameters: StaticListSchema = [1, n0, _P,
@@ -2640,6 +2699,9 @@ export var DeleteStackInstances$: StaticOperationSchema = [9, n0, _DSIel,
 export var DeleteStackSet$: StaticOperationSchema = [9, n0, _DSS,
   0, () => DeleteStackSetInput$, () => DeleteStackSetOutput$
 ];
+export var DeleteTypePolicy$: StaticOperationSchema = [9, n0, _DTP,
+  2, () => DeleteTypePolicyInput$, () => DeleteTypePolicyOutput$
+];
 export var DeregisterType$: StaticOperationSchema = [9, n0, _DTer,
   2, () => DeregisterTypeInput$, () => DeregisterTypeOutput$
 ];
@@ -2736,6 +2798,9 @@ export var GetTemplate$: StaticOperationSchema = [9, n0, _GT,
 export var GetTemplateSummary$: StaticOperationSchema = [9, n0, _GTS,
   0, () => GetTemplateSummaryInput$, () => GetTemplateSummaryOutput$
 ];
+export var GetTypePolicy$: StaticOperationSchema = [9, n0, _GTP,
+  2, () => GetTypePolicyInput$, () => GetTypePolicyOutput$
+];
 export var ImportStacksToStackSet$: StaticOperationSchema = [9, n0, _ISTSS,
   0, () => ImportStacksToStackSetInput$, () => ImportStacksToStackSetOutput$
 ];
@@ -2804,6 +2869,9 @@ export var ListTypeVersions$: StaticOperationSchema = [9, n0, _LTV,
 ];
 export var PublishType$: StaticOperationSchema = [9, n0, _PTu,
   2, () => PublishTypeInput$, () => PublishTypeOutput$
+];
+export var PutTypePolicy$: StaticOperationSchema = [9, n0, _PTP,
+  2, () => PutTypePolicyInput$, () => PutTypePolicyOutput$
 ];
 export var RecordHandlerProgress$: StaticOperationSchema = [9, n0, _RHP,
   2, () => RecordHandlerProgressInput$, () => RecordHandlerProgressOutput$

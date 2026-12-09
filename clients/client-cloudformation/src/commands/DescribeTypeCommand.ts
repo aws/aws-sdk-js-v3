@@ -76,7 +76,7 @@ export interface DescribeTypeCommandOutput extends DescribeTypeOutput, __Metadat
  * //     },
  * //   ],
  * //   ExecutionRoleArn: "STRING_VALUE",
- * //   Visibility: "PUBLIC" || "PRIVATE",
+ * //   Visibility: "PUBLIC" || "PRIVATE" || "ORG",
  * //   SourceUrl: "STRING_VALUE",
  * //   DocumentationUrl: "STRING_VALUE",
  * //   LastUpdated: new Date("TIMESTAMP"),

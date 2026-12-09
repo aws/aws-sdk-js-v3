@@ -576,6 +576,33 @@ export class HookResultNotFoundException extends __BaseException {
 }
 
 /**
+ * <p>The specified resource type doesn't have a type policy. To create one, use <a>PutTypePolicy</a>.</p>
+ * @public
+ */
+export class TypePolicyNotFoundException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.cloudformation#TypePolicyNotFoundException";
+  readonly name = "TypePolicyNotFoundException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * <p>A message with details about the error that occurred.</p>
+   * @public
+   */
+  Message?: string | undefined;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<TypePolicyNotFoundException, __BaseException>) {
+    super({
+      name: "TypePolicyNotFoundException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, TypePolicyNotFoundException.prototype);
+    this.Message = opts.Message;
+  }
+}
+
+/**
  * <p>The specified stack ARN doesn't exist or stack doesn't exist corresponding to the ARN in input.</p>
  * @public
  */
@@ -617,6 +644,30 @@ export class ResourceScanInProgressException extends __BaseException {
       ...opts,
     });
     Object.setPrototypeOf(this, ResourceScanInProgressException.prototype);
+    this.Message = opts.Message;
+  }
+}
+
+/**
+ * <p>The request isn't valid. For example, the type policy document doesn't meet the
+ *    requirements for <a>PutTypePolicy</a>.</p>
+ * @public
+ */
+export class ValidationException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.cloudformation#ValidationException";
+  readonly name = "ValidationException" as const;
+  readonly $fault = "client" as const;
+  Message?: string | undefined;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<ValidationException, __BaseException>) {
+    super({
+      name: "ValidationException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, ValidationException.prototype);
     this.Message = opts.Message;
   }
 }

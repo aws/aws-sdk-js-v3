@@ -1093,6 +1093,7 @@ export type TypeTestsStatus = (typeof TypeTestsStatus)[keyof typeof TypeTestsSta
  * @enum
  */
 export const Visibility = {
+  ORG: "ORG",
   PRIVATE: "PRIVATE",
   PUBLIC: "PUBLIC",
 } as const;

@@ -109,6 +109,10 @@ import {
   DeleteStackSetCommand,
   DeleteStackSetInput$,
   DeleteStackSetOutput$,
+  DeleteTypePolicy$,
+  DeleteTypePolicyCommand,
+  DeleteTypePolicyInput$,
+  DeleteTypePolicyOutput$,
   DeletionMode,
   DeploymentConfig$,
   DeploymentConfigMode,
@@ -256,6 +260,10 @@ import {
   GetTemplateSummaryCommand,
   GetTemplateSummaryInput$,
   GetTemplateSummaryOutput$,
+  GetTypePolicy$,
+  GetTypePolicyCommand,
+  GetTypePolicyInput$,
+  GetTypePolicyOutput$,
   HandlerErrorCode,
   HookCategory,
   HookFailureMode,
@@ -428,6 +436,10 @@ import {
   PublishTypeCommand,
   PublishTypeInput$,
   PublishTypeOutput$,
+  PutTypePolicy$,
+  PutTypePolicyCommand,
+  PutTypePolicyInput$,
+  PutTypePolicyOutput$,
   RecordHandlerProgress$,
   RecordHandlerProgressCommand,
   RecordHandlerProgressInput$,
@@ -592,6 +604,8 @@ import {
   TypeFilters$,
   TypeNotFoundException,
   TypeNotFoundException$,
+  TypePolicyNotFoundException,
+  TypePolicyNotFoundException$,
   TypeSummary$,
   TypeTestsStatus,
   TypeVersionSummary$,
@@ -619,6 +633,8 @@ import {
   ValidateTemplateCommand,
   ValidateTemplateInput$,
   ValidateTemplateOutput$,
+  ValidationException,
+  ValidationException$,
   ValidationStatus,
   VersionBump,
   Visibility,
@@ -688,6 +704,8 @@ assert(typeof DeleteStackInstancesCommand === "function");
 assert(typeof DeleteStackInstances$ === "object");
 assert(typeof DeleteStackSetCommand === "function");
 assert(typeof DeleteStackSet$ === "object");
+assert(typeof DeleteTypePolicyCommand === "function");
+assert(typeof DeleteTypePolicy$ === "object");
 assert(typeof DeregisterTypeCommand === "function");
 assert(typeof DeregisterType$ === "object");
 assert(typeof DescribeAccountLimitsCommand === "function");
@@ -752,6 +770,8 @@ assert(typeof GetTemplateCommand === "function");
 assert(typeof GetTemplate$ === "object");
 assert(typeof GetTemplateSummaryCommand === "function");
 assert(typeof GetTemplateSummary$ === "object");
+assert(typeof GetTypePolicyCommand === "function");
+assert(typeof GetTypePolicy$ === "object");
 assert(typeof ImportStacksToStackSetCommand === "function");
 assert(typeof ImportStacksToStackSet$ === "object");
 assert(typeof ListChangeSetsCommand === "function");
@@ -798,6 +818,8 @@ assert(typeof ListTypeVersionsCommand === "function");
 assert(typeof ListTypeVersions$ === "object");
 assert(typeof PublishTypeCommand === "function");
 assert(typeof PublishType$ === "object");
+assert(typeof PutTypePolicyCommand === "function");
+assert(typeof PutTypePolicy$ === "object");
 assert(typeof RecordHandlerProgressCommand === "function");
 assert(typeof RecordHandlerProgress$ === "object");
 assert(typeof RegisterPublisherCommand === "function");
@@ -880,6 +902,8 @@ assert(typeof DeleteStackInstancesInput$ === "object");
 assert(typeof DeleteStackInstancesOutput$ === "object");
 assert(typeof DeleteStackSetInput$ === "object");
 assert(typeof DeleteStackSetOutput$ === "object");
+assert(typeof DeleteTypePolicyInput$ === "object");
+assert(typeof DeleteTypePolicyOutput$ === "object");
 assert(typeof DeploymentConfig$ === "object");
 assert(typeof DeploymentTargets$ === "object");
 assert(typeof DeregisterTypeInput$ === "object");
@@ -947,6 +971,8 @@ assert(typeof GetTemplateInput$ === "object");
 assert(typeof GetTemplateOutput$ === "object");
 assert(typeof GetTemplateSummaryInput$ === "object");
 assert(typeof GetTemplateSummaryOutput$ === "object");
+assert(typeof GetTypePolicyInput$ === "object");
+assert(typeof GetTypePolicyOutput$ === "object");
 assert(typeof HookResultSummary$ === "object");
 assert(typeof HookTarget$ === "object");
 assert(typeof ImportStacksToStackSetInput$ === "object");
@@ -1008,6 +1034,8 @@ assert(typeof PhysicalResourceIdContextKeyValuePair$ === "object");
 assert(typeof PropertyDifference$ === "object");
 assert(typeof PublishTypeInput$ === "object");
 assert(typeof PublishTypeOutput$ === "object");
+assert(typeof PutTypePolicyInput$ === "object");
+assert(typeof PutTypePolicyOutput$ === "object");
 assert(typeof RecordHandlerProgressInput$ === "object");
 assert(typeof RecordHandlerProgressOutput$ === "object");
 assert(typeof RegionalStackInstancesDeployment$ === "object");
@@ -1255,6 +1283,10 @@ assert(TypeConfigurationNotFoundException.prototype instanceof CloudFormationSer
 assert(typeof TypeConfigurationNotFoundException$ === "object");
 assert(TypeNotFoundException.prototype instanceof CloudFormationServiceException);
 assert(typeof TypeNotFoundException$ === "object");
+assert(TypePolicyNotFoundException.prototype instanceof CloudFormationServiceException);
+assert(typeof TypePolicyNotFoundException$ === "object");
+assert(ValidationException.prototype instanceof CloudFormationServiceException);
+assert(typeof ValidationException$ === "object");
 assert(CloudFormationServiceException.prototype instanceof Error);
 // waiters
 assert(typeof waitForChangeSetCreateComplete === "function");
