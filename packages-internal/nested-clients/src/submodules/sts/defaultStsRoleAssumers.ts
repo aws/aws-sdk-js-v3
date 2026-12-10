@@ -126,7 +126,10 @@ export const getDefaultRoleAssumer = (
         logger: logger as any,
       });
     }
-    const { Credentials, AssumedRoleUser } = await stsClient.send(new AssumeRoleCommand(params));
+    const { Credentials, AssumedRoleUser } = await stsClient.send(
+      new AssumeRoleCommand(params),
+      requestTimeoutOptions()
+    );
     if (!Credentials || !Credentials.AccessKeyId || !Credentials.SecretAccessKey) {
       throw new Error(`Invalid response from STS.assumeRole call with role ${params.RoleArn}`);
     }
@@ -193,7 +196,10 @@ export const getDefaultRoleAssumerWithWebIdentity = (
         logger: logger as any,
       });
     }
-    const { Credentials, AssumedRoleUser } = await stsClient.send(new AssumeRoleWithWebIdentityCommand(params));
+    const { Credentials, AssumedRoleUser } = await stsClient.send(
+      new AssumeRoleWithWebIdentityCommand(params),
+      requestTimeoutOptions()
+    );
     if (!Credentials || !Credentials.AccessKeyId || !Credentials.SecretAccessKey) {
       throw new Error(`Invalid response from STS.assumeRoleWithWebIdentity call with role ${params.RoleArn}`);
     }
@@ -225,3 +231,12 @@ export type DefaultCredentialProvider = (input: any) => Provider<AwsCredentialId
 const isH2 = (requestHandler: any): boolean => {
   return requestHandler?.metadata?.handlerProtocol === "h2";
 };
+
+/**
+ * Fails the STS call after 60 seconds. The request handler may be the caller client's, which by default
+ * doesn't time out a request the service accepts but never responds to.
+ */
+const requestTimeoutOptions = () =>
+  typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function"
+    ? { abortSignal: AbortSignal.timeout(60_000) }
+    : undefined;

@@ -179,6 +179,31 @@ describe("LoginCredentialsFetcher", () => {
     expect(mockClient.send).toHaveBeenCalled();
   });
 
+  it("fails the Sign-In call after 60 seconds", async () => {
+    mockReadFile.mockResolvedValue(JSON.stringify(mockExpiredCreds));
+    mockClient.send.mockResolvedValue({
+      tokenOutput: {
+        accessToken: {
+          accessKeyId: "NEWREFRESHEDKEY",
+          secretAccessKey: "newRefreshedSecretKey",
+          sessionToken: "newRefreshedSessionToken",
+        },
+        refreshToken: "new_refresh_token",
+        expiresIn: 900,
+      },
+    });
+    const signal = new AbortController().signal;
+    const timeoutSpy = vi.spyOn(AbortSignal, "timeout").mockReturnValue(signal);
+
+    const fetcher = new LoginCredentialsFetcher(mockProfile);
+    vi.spyOn(fetcher as any, "generateDpop").mockResolvedValue("mock-dpop-proof");
+    await fetcher.loadCredentials();
+
+    expect(timeoutSpy).toHaveBeenCalledWith(60_000);
+    expect(mockClient.send).toHaveBeenCalledWith(expect.anything(), { abortSignal: signal });
+    timeoutSpy.mockRestore();
+  });
+
   it("should throw error when refresh fails", async () => {
     mockReadFile.mockResolvedValue(JSON.stringify({ ...mockExpiredCreds, refreshToken: "expired_refresh_token" }));
 

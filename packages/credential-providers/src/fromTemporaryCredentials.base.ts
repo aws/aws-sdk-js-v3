@@ -137,7 +137,7 @@ export const fromTemporaryCredentials = (
         stsClient.middlewareStack.use(plugin);
       }
     }
-    const { Credentials } = await stsClient.send(new AssumeRoleCommand(params));
+    const { Credentials } = await stsClient.send(new AssumeRoleCommand(params), requestTimeoutOptions());
     if (!Credentials || !Credentials.AccessKeyId || !Credentials.SecretAccessKey) {
       throw new CredentialsProviderError(`Invalid response from STS.assumeRole call with role ${params.RoleArn}`, {
         logger,
@@ -160,6 +160,17 @@ export const fromTemporaryCredentials = (
 const filterRequestHandler = (requestHandler: STSClientConfig["requestHandler"]): undefined | typeof requestHandler => {
   return (requestHandler as RequestHandler<any, any>)?.metadata?.handlerProtocol === "h2" ? undefined : requestHandler;
 };
+
+/**
+ * Fails the STS call after 60 seconds. The request handler may be the caller client's, which by default
+ * doesn't time out a request the service accepts but never responds to.
+ *
+ * @internal
+ */
+const requestTimeoutOptions = () =>
+  typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function"
+    ? { abortSignal: AbortSignal.timeout(60_000) }
+    : undefined;
 
 /**
  * @internal

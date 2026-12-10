@@ -131,7 +131,11 @@ export class LoginCredentialsFetcher {
     };
 
     try {
-      const response = await client.send(new CreateOAuth2TokenCommand(commandInput));
+      // The request handler may be the caller client's, which by default doesn't time out a request the
+      // service accepts but never responds to.
+      const response = await client.send(new CreateOAuth2TokenCommand(commandInput), {
+        abortSignal: AbortSignal.timeout(60_000),
+      });
 
       const { accessKeyId, secretAccessKey, sessionToken } = response.tokenOutput?.accessToken ?? {};
       const { refreshToken, expiresIn } = response.tokenOutput ?? {};
