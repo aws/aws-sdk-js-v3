@@ -6,13 +6,17 @@
 export const FulfillmentOptionType = {
   AMAZON_MACHINE_IMAGE: "AMAZON_MACHINE_IMAGE",
   API: "API",
+  AWS_VPC_SSE_CONNECT: "AWS_VPC_SSE_CONNECT",
   CLOUDFORMATION_TEMPLATE: "CLOUDFORMATION_TEMPLATE",
   CONTAINER: "CONTAINER",
+  DATA_AS_A_SERVICE: "DATA_AS_A_SERVICE",
   DATA_EXCHANGE: "DATA_EXCHANGE",
   EC2_IMAGE_BUILDER_COMPONENT: "EC2_IMAGE_BUILDER_COMPONENT",
+  ECR_PUBLIC: "ECR_PUBLIC",
   EKS_ADD_ON: "EKS_ADD_ON",
   HELM: "HELM",
   PROFESSIONAL_SERVICES: "PROFESSIONAL_SERVICES",
+  RTB_MODULE: "RTB_MODULE",
   SAAS: "SAAS",
   SAGEMAKER_ALGORITHM: "SAGEMAKER_ALGORITHM",
   SAGEMAKER_MODEL: "SAGEMAKER_MODEL",
@@ -174,6 +178,7 @@ export type ValidationExceptionReason = (typeof ValidationExceptionReason)[keyof
  * @enum
  */
 export const PurchaseOptionBadgeType = {
+  AMENDMENT: "AMENDMENT",
   AUTO_RENEW: "AUTO_RENEW",
   FUTURE_DATED: "FUTURE_DATED",
   PRIVATE_PRICING: "PRIVATE_PRICING",
@@ -183,6 +188,21 @@ export const PurchaseOptionBadgeType = {
  * @public
  */
 export type PurchaseOptionBadgeType = (typeof PurchaseOptionBadgeType)[keyof typeof PurchaseOptionBadgeType];
+
+/**
+ * @public
+ * @enum
+ */
+export const SellerComplianceDocumentType = {
+  IN_FORM_41: "IN_FORM_41",
+  IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION: "IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION",
+  IN_TAX_RESIDENCY_CERTIFICATE: "IN_TAX_RESIDENCY_CERTIFICATE",
+} as const;
+/**
+ * @public
+ */
+export type SellerComplianceDocumentType =
+  (typeof SellerComplianceDocumentType)[keyof typeof SellerComplianceDocumentType];
 
 /**
  * @public
@@ -273,6 +293,21 @@ export const BillingPeriodType = {
  * @public
  */
 export type BillingPeriodType = (typeof BillingPeriodType)[keyof typeof BillingPeriodType];
+
+/**
+ * @public
+ * @enum
+ */
+export const VariablePaymentRequestApprovalStrategy = {
+  AUTO_APPROVE_ON_CREATION: "AUTO_APPROVE_ON_CREATION",
+  AUTO_APPROVE_ON_EXPIRATION: "AUTO_APPROVE_ON_EXPIRATION",
+  WAIT_FOR_APPROVAL: "WAIT_FOR_APPROVAL",
+} as const;
+/**
+ * @public
+ */
+export type VariablePaymentRequestApprovalStrategy =
+  (typeof VariablePaymentRequestApprovalStrategy)[keyof typeof VariablePaymentRequestApprovalStrategy];
 
 /**
  * @public

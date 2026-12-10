@@ -70,6 +70,7 @@ export interface GetOfferCommandOutput extends GetOfferOutput, __MetadataBearer 
  * //   ],
  * //   agreementProposalId: "STRING_VALUE", // required
  * //   replacementAgreementId: "STRING_VALUE",
+ * //   amendmentAgreementId: "STRING_VALUE",
  * //   pricingModel: { // PricingModel
  * //     pricingModelType: "USAGE" || "CONTRACT" || "BYOL" || "FREE", // required
  * //     displayName: "STRING_VALUE", // required
@@ -77,9 +78,19 @@ export interface GetOfferCommandOutput extends GetOfferOutput, __MetadataBearer 
  * //   badges: [ // PurchaseOptionBadgeList // required
  * //     { // PurchaseOptionBadge
  * //       displayName: "STRING_VALUE", // required
- * //       badgeType: "PRIVATE_PRICING" || "FUTURE_DATED" || "REPLACEMENT_OFFER" || "AUTO_RENEW", // required
+ * //       badgeType: "PRIVATE_PRICING" || "FUTURE_DATED" || "REPLACEMENT_OFFER" || "AUTO_RENEW" || "AMENDMENT", // required
  * //     },
  * //   ],
+ * //   sellerComplianceDocuments: { // SellerComplianceDocumentMap
+ * //     "<keys>": [ // SellerComplianceDocumentList
+ * //       { // SellerComplianceDocument
+ * //         contentType: "EMAIL" || "PHONE_NUMBER" || "LINK" || "OTHER", // required
+ * //         value: "STRING_VALUE", // required
+ * //         displayName: "STRING_VALUE",
+ * //         documentType: "IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION" || "IN_TAX_RESIDENCY_CERTIFICATE" || "IN_FORM_41", // required
+ * //       },
+ * //     ],
+ * //   },
  * // };
  *
  * ```
@@ -94,7 +105,7 @@ export interface GetOfferCommandOutput extends GetOfferOutput, __MetadataBearer 
  *  <p>The specified resource doesn't exist. Verify that the identifier is correct.</p>
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have sufficient access to perform this action. Verify that you have the required permissions.</p>
+ *  <p>You don't have sufficient access to perform this operation. For the permissions that each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer Guide</i>.</p>
  *
  * @throws {@link InternalServerException} (server fault)
  *  <p>Unexpected error during processing of the request.</p>
@@ -161,6 +172,81 @@ export interface GetOfferCommandOutput extends GetOfferOutput, __MetadataBearer 
  *     pricingModelType: "CONTRACT"
  *   },
  *   replacementAgreementId: "agmt-sampleId",
+ *   sellerComplianceDocuments: {
+ *     IN: [
+ *       {
+ *         contentType: "LINK",
+ *         displayName: "Tax Residency Certificate",
+ *         documentType: "IN_TAX_RESIDENCY_CERTIFICATE",
+ *         value: "https://awsmp-compliance.s3.amazonaws.com/seller-sampleContractId/in-trc.pdf"
+ *       },
+ *       {
+ *         contentType: "LINK",
+ *         documentType: "IN_NO_PERMANENT_ESTABLISHMENT_DECLARATION",
+ *         value: "https://awsmp-compliance.s3.amazonaws.com/seller-sampleContractId/in-npe.pdf"
+ *       }
+ *     ]
+ *   },
+ *   sellerOfRecord: {
+ *     displayName: "sample contract seller",
+ *     sellerProfileId: "seller-sampleContractId"
+ *   }
+ * }
+ * *\/
+ * ```
+ *
+ * @example Invoke GetOffer for an amendment offer
+ * ```javascript
+ * //
+ * const input = {
+ *   locale: "en-US",
+ *   offerId: "offer-sampleContractId"
+ * };
+ * const command = new GetOfferCommand(input);
+ * const response = await client.send(command);
+ * /* response is
+ * {
+ *   agreementProposalId: "at-sampleToken",
+ *   amendmentAgreementId: "agmt-sampleId",
+ *   associatedEntities: [
+ *     {
+ *       offerSet: {
+ *         offerSetId: "offerset-sampleId",
+ *         sellerOfRecord: {
+ *           displayName: "sample contract seller",
+ *           sellerProfileId: "seller-sampleContractId"
+ *         }
+ *       },
+ *       product: {
+ *         manufacturer: {
+ *           displayName: "sample contract seller",
+ *           sellerProfileId: "seller-sampleContractId"
+ *         },
+ *         productId: "prod-sampleContractId",
+ *         productName: "sample contract product"
+ *       }
+ *     }
+ *   ],
+ *   availableFromTime: "2023-01-01T00:00:00.000Z",
+ *   badges: [
+ *     {
+ *       badgeType: "PRIVATE_PRICING",
+ *       displayName: "Private Pricing"
+ *     },
+ *     {
+ *       badgeType: "AMENDMENT",
+ *       displayName: "Amendment"
+ *     }
+ *   ],
+ *   catalog: "AWSMarketplace",
+ *   expirationTime: "2023-10-08T21:40:43.644Z",
+ *   locale: "en-US",
+ *   offerId: "offer-sampleContractId",
+ *   offerName: "sample contract offer",
+ *   pricingModel: {
+ *     displayName: "Contract",
+ *     pricingModelType: "CONTRACT"
+ *   },
  *   sellerOfRecord: {
  *     displayName: "sample contract seller",
  *     sellerProfileId: "seller-sampleContractId"

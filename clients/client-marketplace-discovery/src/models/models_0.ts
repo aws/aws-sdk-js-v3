@@ -24,6 +24,7 @@ import type {
   SearchListingsSortBy,
   SearchListingsSortOrder,
   SelectorType,
+  SellerComplianceDocumentType,
   SellerEngagementContentType,
   SellerEngagementType,
   SpecializationType,
@@ -31,6 +32,7 @@ import type {
   TrustCenterControlDomain,
   TrustCenterDocumentAccessType,
   TrustCenterProvider,
+  VariablePaymentRequestApprovalStrategy,
 } from "./enums";
 
 /**
@@ -942,6 +944,36 @@ export interface PurchaseOptionBadge {
 }
 
 /**
+ * <p>A tax or regulatory compliance document that the seller provides.</p>
+ * @public
+ */
+export interface SellerComplianceDocument {
+  /**
+   * <p>The format of the document value.</p>
+   * @public
+   */
+  contentType: ResourceContentType | undefined;
+
+  /**
+   * <p>The document value.</p>
+   * @public
+   */
+  value: string | undefined;
+
+  /**
+   * <p>The document name.</p>
+   * @public
+   */
+  displayName?: string | undefined;
+
+  /**
+   * <p>The type of compliance document.</p>
+   * @public
+   */
+  documentType: SellerComplianceDocumentType | undefined;
+}
+
+/**
  * @public
  */
 export interface GetOfferOutput {
@@ -1006,6 +1038,12 @@ export interface GetOfferOutput {
   replacementAgreementId?: string | undefined;
 
   /**
+   * <p>The identifier of the existing agreement that this offer would amend.</p>
+   * @public
+   */
+  amendmentAgreementId?: string | undefined;
+
+  /**
    * <p>The pricing model that determines how you are charged, such as usage-based, contract, Bring Your Own License (BYOL), or free.</p>
    * @public
    */
@@ -1016,6 +1054,12 @@ export interface GetOfferOutput {
    * @public
    */
   badges: PurchaseOptionBadge[] | undefined;
+
+  /**
+   * <p>Compliance documents provided by the seller.</p>
+   * @public
+   */
+  sellerComplianceDocuments?: Record<string, SellerComplianceDocument[]> | undefined;
 }
 
 /**
@@ -1963,6 +2007,12 @@ export interface VariablePaymentTerm {
    * @public
    */
   maxTotalChargeAmount: string | undefined;
+
+  /**
+   * <p>The payment request approval strategies that you can choose from when you accept the term. See <code>VariablePaymentRequestApprovalStrategy</code> for the values.</p>
+   * @public
+   */
+  paymentRequestApprovalStrategies: VariablePaymentRequestApprovalStrategy[] | undefined;
 }
 
 /**
@@ -2481,6 +2531,42 @@ export interface ListFulfillmentOptionsInput {
 }
 
 /**
+ * <p>Describes an AWS VPC SSE Connect fulfillment option.</p>
+ * @public
+ */
+export interface AwsVpcSseConnectFulfillmentOption {
+  /**
+   * <p>The unique identifier of the fulfillment option.</p>
+   * @public
+   */
+  fulfillmentOptionId: string | undefined;
+
+  /**
+   * <p>The category of the fulfillment option.</p>
+   * @public
+   */
+  fulfillmentOptionType: FulfillmentOptionType | undefined;
+
+  /**
+   * <p>A human-readable name for the fulfillment option type.</p>
+   * @public
+   */
+  fulfillmentOptionDisplayName: string | undefined;
+
+  /**
+   * <p>Instructions on how to access and use this fulfillment option.</p>
+   * @public
+   */
+  usageInstructions?: string | undefined;
+
+  /**
+   * <p>The URL where you complete fulfillment of the product after you subscribe.</p>
+   * @public
+   */
+  fulfillmentUrl?: string | undefined;
+}
+
+/**
  * <p>Describes an AWS CloudFormation template fulfillment option for infrastructure deployment.</p>
  * @public
  */
@@ -2637,6 +2723,42 @@ export interface ContainerFulfillmentOption {
 }
 
 /**
+ * <p>Describes a Data as a Service fulfillment option, where the seller delivers data to you as a service.</p>
+ * @public
+ */
+export interface DataAsAServiceFulfillmentOption {
+  /**
+   * <p>The unique identifier of the fulfillment option.</p>
+   * @public
+   */
+  fulfillmentOptionId: string | undefined;
+
+  /**
+   * <p>The category of the fulfillment option.</p>
+   * @public
+   */
+  fulfillmentOptionType: FulfillmentOptionType | undefined;
+
+  /**
+   * <p>A human-readable name for the fulfillment option type.</p>
+   * @public
+   */
+  fulfillmentOptionDisplayName: string | undefined;
+
+  /**
+   * <p>Instructions on how to access and use this fulfillment option.</p>
+   * @public
+   */
+  usageInstructions?: string | undefined;
+
+  /**
+   * <p>The URL where you complete fulfillment of the product after you subscribe.</p>
+   * @public
+   */
+  fulfillmentUrl?: string | undefined;
+}
+
+/**
  * <p>Describes a data artifact within a Data Exchange fulfillment option.</p>
  * @public
  */
@@ -2754,6 +2876,42 @@ export interface Ec2ImageBuilderComponentFulfillmentOption {
    * @public
    */
   usageInstructions?: string | undefined;
+}
+
+/**
+ * <p>Describes an Amazon Elastic Container Registry (Amazon ECR) Public fulfillment option, where you pull the seller's container images from Amazon ECR Public.</p>
+ * @public
+ */
+export interface EcrPublicFulfillmentOption {
+  /**
+   * <p>The unique identifier of the fulfillment option.</p>
+   * @public
+   */
+  fulfillmentOptionId: string | undefined;
+
+  /**
+   * <p>The category of the fulfillment option.</p>
+   * @public
+   */
+  fulfillmentOptionType: FulfillmentOptionType | undefined;
+
+  /**
+   * <p>A human-readable name for the fulfillment option type.</p>
+   * @public
+   */
+  fulfillmentOptionDisplayName: string | undefined;
+
+  /**
+   * <p>Instructions on how to access and use this fulfillment option.</p>
+   * @public
+   */
+  usageInstructions?: string | undefined;
+
+  /**
+   * <p>The URL where you complete fulfillment of the product after you subscribe.</p>
+   * @public
+   */
+  fulfillmentUrl?: string | undefined;
 }
 
 /**
@@ -2934,6 +3092,42 @@ export interface ProfessionalServicesFulfillmentOption {
    * @public
    */
   fulfillmentOptionDisplayName: string | undefined;
+}
+
+/**
+ * <p>Describes an AWS RTB Fabric Module fulfillment option, where you attach the seller's module to your AWS RTB Fabric links.</p>
+ * @public
+ */
+export interface RtbModuleFulfillmentOption {
+  /**
+   * <p>The unique identifier of the fulfillment option.</p>
+   * @public
+   */
+  fulfillmentOptionId: string | undefined;
+
+  /**
+   * <p>The category of the fulfillment option.</p>
+   * @public
+   */
+  fulfillmentOptionType: FulfillmentOptionType | undefined;
+
+  /**
+   * <p>A human-readable name for the fulfillment option type.</p>
+   * @public
+   */
+  fulfillmentOptionDisplayName: string | undefined;
+
+  /**
+   * <p>Instructions on how to access and use this fulfillment option.</p>
+   * @public
+   */
+  usageInstructions?: string | undefined;
+
+  /**
+   * <p>The URL where you complete fulfillment of the product after you subscribe.</p>
+   * @public
+   */
+  fulfillmentUrl?: string | undefined;
 }
 
 /**
@@ -3228,13 +3422,17 @@ export interface SageMakerModelFulfillmentOption {
 export type FulfillmentOption =
   | FulfillmentOption.AmazonMachineImageFulfillmentOptionMember
   | FulfillmentOption.ApiFulfillmentOptionMember
+  | FulfillmentOption.AwsVpcSseConnectFulfillmentOptionMember
   | FulfillmentOption.CloudFormationFulfillmentOptionMember
   | FulfillmentOption.ContainerFulfillmentOptionMember
+  | FulfillmentOption.DataAsAServiceFulfillmentOptionMember
   | FulfillmentOption.DataExchangeFulfillmentOptionMember
   | FulfillmentOption.Ec2ImageBuilderComponentFulfillmentOptionMember
+  | FulfillmentOption.EcrPublicFulfillmentOptionMember
   | FulfillmentOption.EksAddOnFulfillmentOptionMember
   | FulfillmentOption.HelmFulfillmentOptionMember
   | FulfillmentOption.ProfessionalServicesFulfillmentOptionMember
+  | FulfillmentOption.RtbModuleFulfillmentOptionMember
   | FulfillmentOption.SaasFulfillmentOptionMember
   | FulfillmentOption.SageMakerAlgorithmFulfillmentOptionMember
   | FulfillmentOption.SageMakerModelFulfillmentOptionMember
@@ -3261,6 +3459,10 @@ export namespace FulfillmentOption {
     saasFulfillmentOption?: never;
     sageMakerAlgorithmFulfillmentOption?: never;
     sageMakerModelFulfillmentOption?: never;
+    rtbModuleFulfillmentOption?: never;
+    ecrPublicFulfillmentOption?: never;
+    dataAsAServiceFulfillmentOption?: never;
+    awsVpcSseConnectFulfillmentOption?: never;
     $unknown?: never;
   }
 
@@ -3281,6 +3483,10 @@ export namespace FulfillmentOption {
     saasFulfillmentOption?: never;
     sageMakerAlgorithmFulfillmentOption?: never;
     sageMakerModelFulfillmentOption?: never;
+    rtbModuleFulfillmentOption?: never;
+    ecrPublicFulfillmentOption?: never;
+    dataAsAServiceFulfillmentOption?: never;
+    awsVpcSseConnectFulfillmentOption?: never;
     $unknown?: never;
   }
 
@@ -3301,6 +3507,10 @@ export namespace FulfillmentOption {
     saasFulfillmentOption?: never;
     sageMakerAlgorithmFulfillmentOption?: never;
     sageMakerModelFulfillmentOption?: never;
+    rtbModuleFulfillmentOption?: never;
+    ecrPublicFulfillmentOption?: never;
+    dataAsAServiceFulfillmentOption?: never;
+    awsVpcSseConnectFulfillmentOption?: never;
     $unknown?: never;
   }
 
@@ -3321,6 +3531,10 @@ export namespace FulfillmentOption {
     saasFulfillmentOption?: never;
     sageMakerAlgorithmFulfillmentOption?: never;
     sageMakerModelFulfillmentOption?: never;
+    rtbModuleFulfillmentOption?: never;
+    ecrPublicFulfillmentOption?: never;
+    dataAsAServiceFulfillmentOption?: never;
+    awsVpcSseConnectFulfillmentOption?: never;
     $unknown?: never;
   }
 
@@ -3341,6 +3555,10 @@ export namespace FulfillmentOption {
     saasFulfillmentOption?: never;
     sageMakerAlgorithmFulfillmentOption?: never;
     sageMakerModelFulfillmentOption?: never;
+    rtbModuleFulfillmentOption?: never;
+    ecrPublicFulfillmentOption?: never;
+    dataAsAServiceFulfillmentOption?: never;
+    awsVpcSseConnectFulfillmentOption?: never;
     $unknown?: never;
   }
 
@@ -3361,6 +3579,10 @@ export namespace FulfillmentOption {
     saasFulfillmentOption?: never;
     sageMakerAlgorithmFulfillmentOption?: never;
     sageMakerModelFulfillmentOption?: never;
+    rtbModuleFulfillmentOption?: never;
+    ecrPublicFulfillmentOption?: never;
+    dataAsAServiceFulfillmentOption?: never;
+    awsVpcSseConnectFulfillmentOption?: never;
     $unknown?: never;
   }
 
@@ -3381,6 +3603,10 @@ export namespace FulfillmentOption {
     saasFulfillmentOption?: never;
     sageMakerAlgorithmFulfillmentOption?: never;
     sageMakerModelFulfillmentOption?: never;
+    rtbModuleFulfillmentOption?: never;
+    ecrPublicFulfillmentOption?: never;
+    dataAsAServiceFulfillmentOption?: never;
+    awsVpcSseConnectFulfillmentOption?: never;
     $unknown?: never;
   }
 
@@ -3401,6 +3627,10 @@ export namespace FulfillmentOption {
     saasFulfillmentOption?: never;
     sageMakerAlgorithmFulfillmentOption?: never;
     sageMakerModelFulfillmentOption?: never;
+    rtbModuleFulfillmentOption?: never;
+    ecrPublicFulfillmentOption?: never;
+    dataAsAServiceFulfillmentOption?: never;
+    awsVpcSseConnectFulfillmentOption?: never;
     $unknown?: never;
   }
 
@@ -3421,6 +3651,10 @@ export namespace FulfillmentOption {
     saasFulfillmentOption?: never;
     sageMakerAlgorithmFulfillmentOption?: never;
     sageMakerModelFulfillmentOption?: never;
+    rtbModuleFulfillmentOption?: never;
+    ecrPublicFulfillmentOption?: never;
+    dataAsAServiceFulfillmentOption?: never;
+    awsVpcSseConnectFulfillmentOption?: never;
     $unknown?: never;
   }
 
@@ -3441,6 +3675,10 @@ export namespace FulfillmentOption {
     saasFulfillmentOption: SaasFulfillmentOption;
     sageMakerAlgorithmFulfillmentOption?: never;
     sageMakerModelFulfillmentOption?: never;
+    rtbModuleFulfillmentOption?: never;
+    ecrPublicFulfillmentOption?: never;
+    dataAsAServiceFulfillmentOption?: never;
+    awsVpcSseConnectFulfillmentOption?: never;
     $unknown?: never;
   }
 
@@ -3461,6 +3699,10 @@ export namespace FulfillmentOption {
     saasFulfillmentOption?: never;
     sageMakerAlgorithmFulfillmentOption: SageMakerAlgorithmFulfillmentOption;
     sageMakerModelFulfillmentOption?: never;
+    rtbModuleFulfillmentOption?: never;
+    ecrPublicFulfillmentOption?: never;
+    dataAsAServiceFulfillmentOption?: never;
+    awsVpcSseConnectFulfillmentOption?: never;
     $unknown?: never;
   }
 
@@ -3481,6 +3723,106 @@ export namespace FulfillmentOption {
     saasFulfillmentOption?: never;
     sageMakerAlgorithmFulfillmentOption?: never;
     sageMakerModelFulfillmentOption: SageMakerModelFulfillmentOption;
+    rtbModuleFulfillmentOption?: never;
+    ecrPublicFulfillmentOption?: never;
+    dataAsAServiceFulfillmentOption?: never;
+    awsVpcSseConnectFulfillmentOption?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>An AWS RTB Fabric Module fulfillment option for a module that you attach to your AWS RTB Fabric links.</p>
+   * @public
+   */
+  export interface RtbModuleFulfillmentOptionMember {
+    amazonMachineImageFulfillmentOption?: never;
+    apiFulfillmentOption?: never;
+    cloudFormationFulfillmentOption?: never;
+    containerFulfillmentOption?: never;
+    helmFulfillmentOption?: never;
+    eksAddOnFulfillmentOption?: never;
+    ec2ImageBuilderComponentFulfillmentOption?: never;
+    dataExchangeFulfillmentOption?: never;
+    professionalServicesFulfillmentOption?: never;
+    saasFulfillmentOption?: never;
+    sageMakerAlgorithmFulfillmentOption?: never;
+    sageMakerModelFulfillmentOption?: never;
+    rtbModuleFulfillmentOption: RtbModuleFulfillmentOption;
+    ecrPublicFulfillmentOption?: never;
+    dataAsAServiceFulfillmentOption?: never;
+    awsVpcSseConnectFulfillmentOption?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>An Amazon ECR Public fulfillment option for container images that you pull from Amazon ECR Public.</p>
+   * @public
+   */
+  export interface EcrPublicFulfillmentOptionMember {
+    amazonMachineImageFulfillmentOption?: never;
+    apiFulfillmentOption?: never;
+    cloudFormationFulfillmentOption?: never;
+    containerFulfillmentOption?: never;
+    helmFulfillmentOption?: never;
+    eksAddOnFulfillmentOption?: never;
+    ec2ImageBuilderComponentFulfillmentOption?: never;
+    dataExchangeFulfillmentOption?: never;
+    professionalServicesFulfillmentOption?: never;
+    saasFulfillmentOption?: never;
+    sageMakerAlgorithmFulfillmentOption?: never;
+    sageMakerModelFulfillmentOption?: never;
+    rtbModuleFulfillmentOption?: never;
+    ecrPublicFulfillmentOption: EcrPublicFulfillmentOption;
+    dataAsAServiceFulfillmentOption?: never;
+    awsVpcSseConnectFulfillmentOption?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>A Data as a Service fulfillment option for data that the seller delivers to you as a service.</p>
+   * @public
+   */
+  export interface DataAsAServiceFulfillmentOptionMember {
+    amazonMachineImageFulfillmentOption?: never;
+    apiFulfillmentOption?: never;
+    cloudFormationFulfillmentOption?: never;
+    containerFulfillmentOption?: never;
+    helmFulfillmentOption?: never;
+    eksAddOnFulfillmentOption?: never;
+    ec2ImageBuilderComponentFulfillmentOption?: never;
+    dataExchangeFulfillmentOption?: never;
+    professionalServicesFulfillmentOption?: never;
+    saasFulfillmentOption?: never;
+    sageMakerAlgorithmFulfillmentOption?: never;
+    sageMakerModelFulfillmentOption?: never;
+    rtbModuleFulfillmentOption?: never;
+    ecrPublicFulfillmentOption?: never;
+    dataAsAServiceFulfillmentOption: DataAsAServiceFulfillmentOption;
+    awsVpcSseConnectFulfillmentOption?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>An AWS VPC SSE Connect fulfillment option.</p>
+   * @public
+   */
+  export interface AwsVpcSseConnectFulfillmentOptionMember {
+    amazonMachineImageFulfillmentOption?: never;
+    apiFulfillmentOption?: never;
+    cloudFormationFulfillmentOption?: never;
+    containerFulfillmentOption?: never;
+    helmFulfillmentOption?: never;
+    eksAddOnFulfillmentOption?: never;
+    ec2ImageBuilderComponentFulfillmentOption?: never;
+    dataExchangeFulfillmentOption?: never;
+    professionalServicesFulfillmentOption?: never;
+    saasFulfillmentOption?: never;
+    sageMakerAlgorithmFulfillmentOption?: never;
+    sageMakerModelFulfillmentOption?: never;
+    rtbModuleFulfillmentOption?: never;
+    ecrPublicFulfillmentOption?: never;
+    dataAsAServiceFulfillmentOption?: never;
+    awsVpcSseConnectFulfillmentOption: AwsVpcSseConnectFulfillmentOption;
     $unknown?: never;
   }
 
@@ -3500,6 +3842,10 @@ export namespace FulfillmentOption {
     saasFulfillmentOption?: never;
     sageMakerAlgorithmFulfillmentOption?: never;
     sageMakerModelFulfillmentOption?: never;
+    rtbModuleFulfillmentOption?: never;
+    ecrPublicFulfillmentOption?: never;
+    dataAsAServiceFulfillmentOption?: never;
+    awsVpcSseConnectFulfillmentOption?: never;
     $unknown: [string, any];
   }
 
@@ -3520,6 +3866,10 @@ export namespace FulfillmentOption {
     saasFulfillmentOption: (value: SaasFulfillmentOption) => T;
     sageMakerAlgorithmFulfillmentOption: (value: SageMakerAlgorithmFulfillmentOption) => T;
     sageMakerModelFulfillmentOption: (value: SageMakerModelFulfillmentOption) => T;
+    rtbModuleFulfillmentOption: (value: RtbModuleFulfillmentOption) => T;
+    ecrPublicFulfillmentOption: (value: EcrPublicFulfillmentOption) => T;
+    dataAsAServiceFulfillmentOption: (value: DataAsAServiceFulfillmentOption) => T;
+    awsVpcSseConnectFulfillmentOption: (value: AwsVpcSseConnectFulfillmentOption) => T;
     _: (name: string, value: any) => T;
   }
 }
@@ -3529,7 +3879,7 @@ export namespace FulfillmentOption {
  */
 export interface ListFulfillmentOptionsOutput {
   /**
-   * <p>A Best Current Practice 47 (BCP 47) language tag or comma-separated priority list of language tags that specifies the preferred locale for response content. The field accepts a maximum of two language tags.</p> <p>The service resolves a locale string to the nearest supported locale. If no supported locale matches, the service applies the fallback behavior described in the following lists.</p> <ul> <li> <p> <b>Preferred locale</b> (first tag) – The locale you want the service to return content in.</p> </li> <li> <p> <b>Fallback locale</b> (optional, second tag) – The service default locale (<code>en-US</code> or <code>en</code>). The service returns content in this locale when translated content for the preferred locale is unavailable.</p> </li> </ul> <p>The field is optional. If you omit this field or set it to null, the service returns content in the default locale (<code>en-US</code>).</p> <p>The service supports the following locales:</p> <dl> <dt>en-US</dt> <dd> <p>English (service default, also resolves from <code>en</code>)</p> </dd> <dt>fr</dt> <dd> <p>French</p> </dd> <dt>es</dt> <dd> <p>Spanish</p> </dd> <dt>ko</dt> <dd> <p>Korean</p> </dd> <dt>ja</dt> <dd> <p>Japanese</p> </dd> </dl> <p>The fallback behavior is as follows:</p> <ul> <li> <p>If translated content for the preferred locale is unavailable, the service returns content in the default locale.</p> </li> <li> <p>If the preferred locale is not supported and you provide no fallback, the service returns a <code>ValidationException</code>.</p> </li> <li> <p>If you provide an unsupported locale with the default locale as fallback (for example, <code>xx, en-US</code>), the service returns content in the default locale.</p> </li> </ul> <p>The <code>locale</code> field in Get API responses indicates the locale of the returned content. You can use this field to determine whether the response contains content in the requested locale or the default locale.</p> <p>The following examples show how the field works:</p> <dl> <dt>fr</dt> <dd> <p>Request French content. If unavailable, falls back to <code>en-US</code>.</p> </dd> <dt>fr, en-US</dt> <dd> <p>Request French content with explicit fallback to English.</p> </dd> <dt>en-US</dt> <dd> <p>Request content in the default locale.</p> </dd> </dl>
+   * <p>A Best Current Practice 47 (BCP 47) language tag or comma-separated priority list of language tags that specifies the preferred locale for response content. The field accepts a maximum of two language tags.</p> <p>The service resolves a locale string to the nearest supported locale. A locale string can contain the following tags:</p> <ul> <li> <p> <b>Preferred locale</b> (first tag) – The locale you want the service to return content in.</p> </li> <li> <p> <b>Fallback locale</b> (optional, second tag) – The service default locale (<code>en-US</code> or <code>en</code>). The service returns content in this locale when translated content for the preferred locale is unavailable.</p> </li> </ul> <p>The field is optional. If you omit this field or set it to null, the service returns content in the default locale (<code>en-US</code>).</p> <p>The service supports the following locales:</p> <dl> <dt>en-US</dt> <dd> <p>English (service default, also resolves from <code>en</code>)</p> </dd> <dt>fr</dt> <dd> <p>French</p> </dd> <dt>es</dt> <dd> <p>Spanish</p> </dd> <dt>ko</dt> <dd> <p>Korean</p> </dd> <dt>ja</dt> <dd> <p>Japanese</p> </dd> </dl> <p>The fallback behavior is as follows:</p> <ul> <li> <p>If translated content for the preferred locale is unavailable, the service returns content in the default locale.</p> </li> <li> <p>If the preferred locale is not supported and you provide no fallback, the service returns a <code>ValidationException</code>.</p> </li> <li> <p>If you provide an unsupported locale with the default locale as fallback (for example, <code>xx, en-US</code>), the service returns content in the default locale.</p> </li> </ul> <p>The <code>locale</code> field in Get API responses indicates the locale of the returned content. You can use this field to determine whether the response contains content in the requested locale or the default locale.</p> <p>The following examples show how the field works:</p> <dl> <dt>fr</dt> <dd> <p>Request French content. If unavailable, falls back to <code>en-US</code>.</p> </dd> <dt>fr, en-US</dt> <dd> <p>Request French content with explicit fallback to English.</p> </dd> <dt>en-US</dt> <dd> <p>Request content in the default locale.</p> </dd> </dl>
    * @public
    */
   locale?: string | undefined;
@@ -3565,7 +3915,7 @@ export interface ListListingAttributesInput {
   listingId: string | undefined;
 
   /**
-   * <p>The attribute types to retrieve. Specify one or more of the following values:</p> <dl> <dt>CASE_STUDY</dt> <dd> <p>Case studies associated with the listing.</p> </dd> <dt>SPECIALIZATION_DETAIL</dt> <dd> <p>Specializations earned for the listing.</p> </dd> <dt>TRUST_CENTER_CERTIFICATION</dt> <dd> <p>Trust center certifications associated with the listing.</p> </dd> <dt>TRUST_CENTER_CONTROL</dt> <dd> <p>Trust center controls associated with the listing.</p> </dd> <dt>TRUST_CENTER_DOCUMENT</dt> <dd> <p>Trust center documents associated with the listing.</p> </dd> <dt>TRUST_CENTER_FAQ</dt> <dd> <p>The trust center FAQ associated with the listing.</p> </dd> <dt>TRUST_CENTER_SOURCE</dt> <dd> <p>Trust center sources associated with the listing.</p> </dd> <dt>TRUST_CENTER_UPDATE</dt> <dd> <p>Trust center updates associated with the listing.</p> </dd> </dl>
+   * <p>The attribute types to retrieve. Specify one or more of the following values:</p> <dl> <dt>CASE_STUDY</dt> <dd> <p>Case studies associated with the listing.</p> </dd> <dt>SPECIALIZATION_DETAIL</dt> <dd> <p>Specializations earned for the listing.</p> </dd> <dt>TRUST_CENTER_CERTIFICATION</dt> <dd> <p>Trust center certifications associated with the listing.</p> </dd> <dt>TRUST_CENTER_CONTROL</dt> <dd> <p>Trust center controls associated with the listing.</p> </dd> <dt>TRUST_CENTER_DOCUMENT</dt> <dd> <p>Trust center documents associated with the listing.</p> </dd> <dt>TRUST_CENTER_FAQ</dt> <dd> <p>The trust center FAQ associated with the listing.</p> </dd> <dt>TRUST_CENTER_SOURCE</dt> <dd> <p>Trust center sources associated with the listing.</p> </dd> <dt>TRUST_CENTER_UPDATE</dt> <dd> <p>Trust center updates associated with the listing.</p> </dd> </dl> <p>The order of these values does not control the order of attribute types in the response.</p>
    * @public
    */
   attributeTypes: ListingAttributeType[] | undefined;
@@ -4175,7 +4525,7 @@ export interface ListListingAttributesOutput {
   locale?: string | undefined;
 
   /**
-   * <p>The requested attributes. Each entry contains one attribute type.</p>
+   * <p>The requested attributes. Each entry contains one attribute type.</p> <p>The order of attribute types in this list is not guaranteed.</p>
    * @public
    */
   listingAttributes: ListingAttributeResults[] | undefined;
@@ -4347,7 +4697,7 @@ export interface SearchFilter {
   filterType: SearchFilterType | undefined;
 
   /**
-   * <p>The values to filter by. Term filters accept multiple values, and a result matches if it has any of them. Range filters accept a single value. The supported values for each <code>filterType</code> are as follows:</p> <dl> <dt>CATEGORY</dt> <dd> <p>One or more category identifiers. Matches listings in those categories.</p> </dd> <dt>CERTIFICATES</dt> <dd> <p>One or more certification identifiers, such as <code>ISO_27001</code> or <code>SOC2_TYPE_2</code>. Matches listings that hold those certifications.</p> </dd> <dt>DEPLOYED_ON_AWS</dt> <dd> <p>The single value <code>DEPLOYED_ON_AWS</code>. Matches listings whose products are deployed on AWS infrastructure.</p> </dd> <dt>FULFILLMENT_OPTION_TYPE</dt> <dd> <p>One or more fulfillment option types, such as <code>SAAS</code>, <code>AMAZON_MACHINE_IMAGE</code>, or <code>CONTAINER</code>. Matches listings that you can deploy or access in those ways.</p> </dd> <dt>MAX_AVERAGE_CUSTOMER_RATING</dt> <dd> <p>A single rating between <code>0.0</code> and <code>5.0</code>. Matches listings whose average customer rating is at or below that value.</p> </dd> <dt>MIN_AVERAGE_CUSTOMER_RATING</dt> <dd> <p>A single rating between <code>0.0</code> and <code>5.0</code>. Matches listings whose average customer rating is at or above that value.</p> </dd> <dt>NUMBER_OF_PRODUCTS</dt> <dd> <p> <code>SINGLE_PRODUCT</code> or <code>MULTI_PRODUCT</code>. Matches single-product listings or multi-product solutions.</p> </dd> <dt>PRICING_MODEL</dt> <dd> <p>One or more of <code>BYOL</code>, <code>CONTRACT</code>, <code>FREE</code>, and <code>USAGE</code>. Matches listings with offers that use those pricing models.</p> </dd> <dt>PRICING_UNIT</dt> <dd> <p>One or more pricing units, such as <code>USERS</code>, <code>HOSTS</code>, or <code>REQUESTS</code>. Matches listings that bill by those units.</p> </dd> <dt>PRODUCT_ID</dt> <dd> <p>One or more product identifiers. Matches listings that contain those products.</p> </dd> <dt>PUBLISHER</dt> <dd> <p>One or more publisher identifiers. Matches listings from those sellers.</p> </dd> <dt>SELLER_ENGAGEMENT</dt> <dd> <p>One or more <code>SellerEngagementType</code> values, such as <code>BUY_NOW</code> or <code>REQUEST_FOR_DEMO</code>. Matches listings that offer those ways to engage with the seller.</p> </dd> <dt>SPECIALIZATION</dt> <dd> <p>One or more specialization identifiers. Matches listings that earned those specializations.</p> </dd> <dt>SPECIALIZATION_CATEGORY</dt> <dd> <p>One or more specialization category identifiers. Matches listings that earned a category under a specialization.</p> </dd> <dt>TRUST_CENTER</dt> <dd> <p>The single value <code>HAS_TRUST_CENTER</code>. Matches listings that have a trust center.</p> </dd> </dl> <p>Use <code>SearchFacets</code> to retrieve the values available for <code>CATEGORY</code>, <code>PUBLISHER</code>, <code>CERTIFICATES</code>, <code>SPECIALIZATION</code>, and <code>SPECIALIZATION_CATEGORY</code>.</p>
+   * <p>The values to filter by. Term filters accept multiple values, and a result matches if it has any of them. Range filters accept a single value. For filter types that have a facet type of the same name, use <code>SearchFacets</code> to retrieve the available values. The supported values for each <code>filterType</code> are as follows:</p> <dl> <dt>CATEGORY</dt> <dd> <p>One or more category identifiers. Matches listings in those categories.</p> </dd> <dt>CERTIFICATES</dt> <dd> <p>One or more certification identifiers, such as <code>ISO_27001</code> or <code>SOC2_TYPE_2</code>. Matches listings that hold those certifications.</p> </dd> <dt>DEPLOYED_ON_AWS</dt> <dd> <p>The single value <code>DEPLOYED_ON_AWS</code>. Matches listings whose products are deployed on AWS infrastructure.</p> </dd> <dt>FULFILLMENT_OPTION_TYPE</dt> <dd> <p>One or more fulfillment option types, such as <code>SAAS</code>, <code>AMAZON_MACHINE_IMAGE</code>, or <code>CONTAINER</code>. Matches listings that you can deploy or access in those ways.</p> </dd> <dt>MAX_AVERAGE_CUSTOMER_RATING</dt> <dd> <p>A single rating between <code>0.0</code> and <code>5.0</code>. Matches listings whose average customer rating is at or below that value.</p> </dd> <dt>MIN_AVERAGE_CUSTOMER_RATING</dt> <dd> <p>A single rating between <code>0.0</code> and <code>5.0</code>. Matches listings whose average customer rating is at or above that value.</p> </dd> <dt>NUMBER_OF_PRODUCTS</dt> <dd> <p> <code>SINGLE_PRODUCT</code> or <code>MULTI_PRODUCT</code>. Matches single-product listings or multi-product solutions.</p> </dd> <dt>PRICING_MODEL</dt> <dd> <p>One or more of <code>BYOL</code>, <code>CONTRACT</code>, <code>FREE</code>, and <code>USAGE</code>. Matches listings with offers that use those pricing models.</p> </dd> <dt>PRICING_UNIT</dt> <dd> <p>One or more pricing units, such as <code>USERS</code>, <code>HOSTS</code>, or <code>REQUESTS</code>. Matches listings that bill by those units.</p> </dd> <dt>PRODUCT_ID</dt> <dd> <p>One or more product identifiers. Matches listings that contain those products.</p> </dd> <dt>PUBLISHER</dt> <dd> <p>One or more publisher identifiers. Matches listings from those sellers.</p> </dd> <dt>SELLER_ENGAGEMENT</dt> <dd> <p>One or more <code>SellerEngagementType</code> values, such as <code>BUY_NOW</code> or <code>REQUEST_FOR_DEMO</code>. Matches listings that offer those ways to engage with the seller.</p> </dd> <dt>SPECIALIZATION</dt> <dd> <p>One or more specialization identifiers. Matches listings that earned those specializations.</p> </dd> <dt>SPECIALIZATION_CATEGORY</dt> <dd> <p>One or more specialization category identifiers. Matches listings that earned a category under a specialization.</p> </dd> <dt>TRUST_CENTER</dt> <dd> <p>The single value <code>HAS_TRUST_CENTER</code>. Matches listings that have a trust center.</p> </dd> </dl>
    * @public
    */
   filterValues: string[] | undefined;
@@ -4376,7 +4726,7 @@ export interface SearchFacetsInput {
   filters?: SearchFilter[] | undefined;
 
   /**
-   * <p>The facet types to retrieve. If you omit this field or leave it empty, the service returns all available facets.</p>
+   * <p>The facet types to retrieve. If you omit this field or leave it empty, the service returns all available facets. The values for each facet type are as follows:</p> <dl> <dt>AVERAGE_CUSTOMER_RATING</dt> <dd> <p>Average customer ratings. To filter by rating, use <code>MIN_AVERAGE_CUSTOMER_RATING</code> and <code>MAX_AVERAGE_CUSTOMER_RATING</code>.</p> </dd> <dt>CATEGORY</dt> <dd> <p>Category identifiers.</p> </dd> <dt>CERTIFICATES</dt> <dd> <p>Certification identifiers, such as <code>ISO_27001</code> or <code>SOC2_TYPE_2</code>.</p> </dd> <dt>DEPLOYED_ON_AWS</dt> <dd> <p>The single value <code>DEPLOYED_ON_AWS</code>, for listings whose products are deployed on AWS infrastructure.</p> </dd> <dt>FULFILLMENT_OPTION_TYPE</dt> <dd> <p>Fulfillment option types, such as <code>SAAS</code>, <code>AMAZON_MACHINE_IMAGE</code>, or <code>CONTAINER</code>.</p> </dd> <dt>NUMBER_OF_PRODUCTS</dt> <dd> <p> <code>SINGLE_PRODUCT</code> for single-product listings and <code>MULTI_PRODUCT</code> for multi-product solutions.</p> </dd> <dt>PRICING_MODEL</dt> <dd> <p>Pricing models, such as <code>BYOL</code> or <code>USAGE</code>.</p> </dd> <dt>PRICING_UNIT</dt> <dd> <p>Pricing units, such as <code>USERS</code>, <code>HOSTS</code>, or <code>REQUESTS</code>.</p> </dd> <dt>PUBLISHER</dt> <dd> <p>Publisher identifiers.</p> </dd> <dt>SELLER_ENGAGEMENT</dt> <dd> <p> <code>SellerEngagementType</code> values, such as <code>BUY_NOW</code> or <code>REQUEST_FOR_DEMO</code>.</p> </dd> <dt>SPECIALIZATION</dt> <dd> <p>Specialization identifiers.</p> </dd> <dt>SPECIALIZATION_CATEGORY</dt> <dd> <p>Specialization category identifiers.</p> </dd> <dt>TRUST_CENTER</dt> <dd> <p>The single value <code>HAS_TRUST_CENTER</code>, for listings that have a trust center.</p> </dd> </dl>
    * @public
    */
   facetTypes?: SearchFacetType[] | undefined;

@@ -8,6 +8,7 @@ import {
   AmazonMachineImageSecurityGroup$,
   ApiFulfillmentOption$,
   AwsSupportedService$,
+  AwsVpcSseConnectFulfillmentOption$,
   BillingPeriodType,
   ByolPricingTerm$,
   CaseStudiesSummary$,
@@ -22,12 +23,14 @@ import {
   ContainerFulfillmentOption$,
   ContainerOperatingSystem$,
   DataArtifact$,
+  DataAsAServiceFulfillmentOption$,
   DataExchangeFulfillmentOption$,
   DeployedOnAwsStatus,
   DimensionLabel$,
   DimensionLabelType,
   DocumentItem$,
   Ec2ImageBuilderComponentFulfillmentOption$,
+  EcrPublicFulfillmentOption$,
   EksAddOnFulfillmentOption$,
   EksAddOnOperatingSystem$,
   EngagementDates$,
@@ -135,6 +138,7 @@ import {
   ReviewSourceId,
   ReviewSourceSummary$,
   ReviewSummary$,
+  RtbModuleFulfillmentOption$,
   SaasCloudFormationDeploymentTemplate$,
   SaasDeploymentTemplate$,
   SaasFulfillmentOption$,
@@ -159,6 +163,8 @@ import {
   SearchListingsSortOrder,
   Selector$,
   SelectorType,
+  SellerComplianceDocument$,
+  SellerComplianceDocumentType,
   SellerEngagement$,
   SellerEngagementContentType,
   SellerEngagementType,
@@ -196,6 +202,7 @@ import {
   ValidationException$,
   ValidationExceptionReason,
   ValidityTerm$,
+  VariablePaymentRequestApprovalStrategy,
   VariablePaymentTerm$,
 } from "../dist-cjs/index.js";
 import assert from "node:assert";
@@ -231,6 +238,7 @@ assert(typeof AmazonMachineImageRecommendation$ === "object");
 assert(typeof AmazonMachineImageSecurityGroup$ === "object");
 assert(typeof ApiFulfillmentOption$ === "object");
 assert(typeof AwsSupportedService$ === "object");
+assert(typeof AwsVpcSseConnectFulfillmentOption$ === "object");
 assert(typeof ByolPricingTerm$ === "object");
 assert(typeof CaseStudiesSummary$ === "object");
 assert(typeof CaseStudy$ === "object");
@@ -243,10 +251,12 @@ assert(typeof Constraints$ === "object");
 assert(typeof ContainerFulfillmentOption$ === "object");
 assert(typeof ContainerOperatingSystem$ === "object");
 assert(typeof DataArtifact$ === "object");
+assert(typeof DataAsAServiceFulfillmentOption$ === "object");
 assert(typeof DataExchangeFulfillmentOption$ === "object");
 assert(typeof DimensionLabel$ === "object");
 assert(typeof DocumentItem$ === "object");
 assert(typeof Ec2ImageBuilderComponentFulfillmentOption$ === "object");
+assert(typeof EcrPublicFulfillmentOption$ === "object");
 assert(typeof EksAddOnFulfillmentOption$ === "object");
 assert(typeof EksAddOnOperatingSystem$ === "object");
 assert(typeof EngagementDates$ === "object");
@@ -311,6 +321,7 @@ assert(typeof RenewalTerm$ === "object");
 assert(typeof Resource$ === "object");
 assert(typeof ReviewSourceSummary$ === "object");
 assert(typeof ReviewSummary$ === "object");
+assert(typeof RtbModuleFulfillmentOption$ === "object");
 assert(typeof SaasCloudFormationDeploymentTemplate$ === "object");
 assert(typeof SaasDeploymentTemplate$ === "object");
 assert(typeof SaasFulfillmentOption$ === "object");
@@ -325,6 +336,7 @@ assert(typeof SearchFilter$ === "object");
 assert(typeof SearchListingsInput$ === "object");
 assert(typeof SearchListingsOutput$ === "object");
 assert(typeof Selector$ === "object");
+assert(typeof SellerComplianceDocument$ === "object");
 assert(typeof SellerEngagement$ === "object");
 assert(typeof SellerInformation$ === "object");
 assert(typeof Specialization$ === "object");
@@ -376,6 +388,7 @@ assert(typeof SearchFilterType === "object");
 assert(typeof SearchListingsSortBy === "object");
 assert(typeof SearchListingsSortOrder === "object");
 assert(typeof SelectorType === "object");
+assert(typeof SellerComplianceDocumentType === "object");
 assert(typeof SellerEngagementContentType === "object");
 assert(typeof SellerEngagementType === "object");
 assert(typeof SpecializationType === "object");
@@ -384,6 +397,7 @@ assert(typeof TrustCenterControlDomain === "object");
 assert(typeof TrustCenterDocumentAccessType === "object");
 assert(typeof TrustCenterProvider === "object");
 assert(typeof ValidationExceptionReason === "object");
+assert(typeof VariablePaymentRequestApprovalStrategy === "object");
 // errors
 assert(AccessDeniedException.prototype instanceof MarketplaceDiscoveryServiceException);
 assert(typeof AccessDeniedException$ === "object");

@@ -63,7 +63,7 @@ export interface ListPurchaseOptionsCommandOutput extends ListPurchaseOptionsOut
  * //       badges: [ // PurchaseOptionBadgeList
  * //         { // PurchaseOptionBadge
  * //           displayName: "STRING_VALUE", // required
- * //           badgeType: "PRIVATE_PRICING" || "FUTURE_DATED" || "REPLACEMENT_OFFER" || "AUTO_RENEW", // required
+ * //           badgeType: "PRIVATE_PRICING" || "FUTURE_DATED" || "REPLACEMENT_OFFER" || "AUTO_RENEW" || "AMENDMENT", // required
  * //         },
  * //       ],
  * //       associatedEntities: [ // PurchaseOptionAssociatedEntityList // required
@@ -107,7 +107,7 @@ export interface ListPurchaseOptionsCommandOutput extends ListPurchaseOptionsOut
  * @see {@link MarketplaceDiscoveryClientResolvedConfig | config} for MarketplaceDiscoveryClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have sufficient access to perform this action. Verify that you have the required permissions.</p>
+ *  <p>You don't have sufficient access to perform this operation. For the permissions that each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer Guide</i>.</p>
  *
  * @throws {@link InternalServerException} (server fault)
  *  <p>Unexpected error during processing of the request.</p>

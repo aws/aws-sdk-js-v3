@@ -240,6 +240,9 @@ export interface GetOfferTermsCommandOutput extends GetOfferTermsOutput, __Metad
  * //         type: "ByolPricingTerm" || "ConfigurableUpfrontPricingTerm" || "FixedUpfrontPricingTerm" || "UsageBasedPricingTerm" || "FreeTrialPricingTerm" || "LegalTerm" || "PaymentScheduleTerm" || "RecurringPaymentTerm" || "RenewalTerm" || "SupportTerm" || "ValidityTerm" || "VariablePaymentTerm" || "NetPaymentTerm", // required
  * //         currencyCode: "STRING_VALUE", // required
  * //         maxTotalChargeAmount: "STRING_VALUE", // required
+ * //         paymentRequestApprovalStrategies: [ // VariablePaymentRequestApprovalStrategyList // required
+ * //           "AUTO_APPROVE_ON_CREATION" || "AUTO_APPROVE_ON_EXPIRATION" || "WAIT_FOR_APPROVAL",
+ * //         ],
  * //       },
  * //       netPaymentTerm: { // NetPaymentTerm
  * //         id: "STRING_VALUE", // required
@@ -263,7 +266,7 @@ export interface GetOfferTermsCommandOutput extends GetOfferTermsOutput, __Metad
  *  <p>The specified resource doesn't exist. Verify that the identifier is correct.</p>
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You don't have sufficient access to perform this action. Verify that you have the required permissions.</p>
+ *  <p>You don't have sufficient access to perform this operation. For the permissions that each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer Guide</i>.</p>
  *
  * @throws {@link InternalServerException} (server fault)
  *  <p>Unexpected error during processing of the request.</p>
@@ -722,6 +725,39 @@ export interface GetOfferTermsCommandOutput extends GetOfferTermsOutput, __Metad
  *         currencyCode: "USD",
  *         id: "term-variable-001",
  *         maxTotalChargeAmount: "10000.00",
+ *         paymentRequestApprovalStrategies: [
+ *           "AUTO_APPROVE_ON_EXPIRATION",
+ *           "WAIT_FOR_APPROVAL"
+ *         ],
+ *         type: "VariablePaymentTerm"
+ *       }
+ *     }
+ *   ]
+ * }
+ * *\/
+ * ```
+ *
+ * @example GetOfferTerms for variable payment with payment requests approved on creation
+ * ```javascript
+ * //
+ * const input = {
+ *   locale: "en-US",
+ *   offerId: "offer-sampleVariableAutoApproveId"
+ * };
+ * const command = new GetOfferTermsCommand(input);
+ * const response = await client.send(command);
+ * /* response is
+ * {
+ *   locale: "en-US",
+ *   offerTerms: [
+ *     {
+ *       variablePaymentTerm: {
+ *         currencyCode: "USD",
+ *         id: "term-variable-002",
+ *         maxTotalChargeAmount: "10000.00",
+ *         paymentRequestApprovalStrategies: [
+ *           "AUTO_APPROVE_ON_CREATION"
+ *         ],
  *         type: "VariablePaymentTerm"
  *       }
  *     }

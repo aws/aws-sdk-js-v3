@@ -9,6 +9,7 @@ const _AMISG = "AmazonMachineImageSecurityGroup";
 const _AMISGL = "AmazonMachineImageSecurityGroupList";
 const _ASS = "AwsSupportedService";
 const _ASSL = "AwsSupportedServiceList";
+const _AVSCFO = "AwsVpcSseConnectFulfillmentOption";
 const _BPT = "ByolPricingTerm";
 const _C = "Category";
 const _CFFO = "CloudFormationFulfillmentOption";
@@ -25,6 +26,7 @@ const _CURCI = "ConfigurableUpfrontRateCardItem";
 const _CURCL = "ConfigurableUpfrontRateCardList";
 const _Co = "Constraints";
 const _DA = "DataArtifact";
+const _DAASFO = "DataAsAServiceFulfillmentOption";
 const _DAL = "DataArtifactList";
 const _DEFO = "DataExchangeFulfillmentOption";
 const _DI = "DocumentItem";
@@ -36,6 +38,7 @@ const _EAOOS = "EksAddOnOperatingSystem";
 const _EAOOSL = "EksAddOnOperatingSystemList";
 const _ED = "EngagementDates";
 const _EIBCFO = "Ec2ImageBuilderComponentFulfillmentOption";
+const _EPFO = "EcrPublicFulfillmentOption";
 const _FO = "FulfillmentOption";
 const _FOL = "FulfillmentOptionsList";
 const _FOS = "FulfillmentOptionSummary";
@@ -125,6 +128,7 @@ const _R = "Resource";
 const _RCI = "RateCardItem";
 const _RCL = "RateCardList";
 const _RL = "ResourceList";
+const _RMFO = "RtbModuleFulfillmentOption";
 const _RNFE = "ResourceNotFoundException";
 const _RP = "RegionalPrice";
 const _RPL = "RegionalPriceList";
@@ -135,6 +139,9 @@ const _RSSL = "ReviewSourceSummaryList";
 const _RT = "RenewalTerm";
 const _S = "Selector";
 const _SC = "SpecializationCategory";
+const _SCD = "SellerComplianceDocument";
+const _SCDL = "SellerComplianceDocumentList";
+const _SCDM = "SellerComplianceDocumentMap";
 const _SCFDT = "SaasCloudFormationDeploymentTemplate";
 const _SD = "SpecializationDetail";
 const _SDT = "SaasDeploymentTemplate";
@@ -191,6 +198,7 @@ const _VPT = "VariablePaymentTerm";
 const _VT = "ValidityTerm";
 const _a = "architecture";
 const _aA = "amiAlias";
+const _aAI = "amendmentAgreementId";
 const _aD = "adjustmentDeadline";
 const _aDU = "architectureDiagramUrl";
 const _aDg = "agreementDuration";
@@ -206,6 +214,7 @@ const _aSS = "awsSupportedServices";
 const _aT = "attributeTypes";
 const _aTc = "accessType";
 const _aUT = "accessUrlTemplate";
+const _aVSCFO = "awsVpcSseConnectFulfillmentOption";
 const _an = "answer";
 const _b = "badges";
 const _bN = "buyerNotes";
@@ -241,6 +250,7 @@ const _co = "constraints";
 const _cou = "count";
 const _d = "description";
 const _dA = "dataArtifacts";
+const _dAASFO = "dataAsAServiceFulfillmentOption";
 const _dC = "dataClassification";
 const _dEFO = "dataExchangeFulfillmentOption";
 const _dK = "dimensionKey";
@@ -251,6 +261,7 @@ const _dOM = "dayOfMonth";
 const _dSN = "defaultStackName";
 const _dT = "deploymentTemplates";
 const _dTU = "deploymentTemplateUrl";
+const _dTo = "documentType";
 const _dV = "defaultValue";
 const _do = "documents";
 const _dom = "domains";
@@ -260,6 +271,7 @@ const _eAOFO = "eksAddOnFulfillmentOption";
 const _eD = "engagementDates";
 const _eI = "embeddedImage";
 const _eIBCFO = "ec2ImageBuilderComponentFulfillmentOption";
+const _ePFO = "ecrPublicFulfillmentOption";
 const _eT = "expirationTime";
 const _eTn = "engagementType";
 const _eV = "ebsVolume";
@@ -345,6 +357,7 @@ const _pOI = "purchaseOptionId";
 const _pON = "purchaseOptionName";
 const _pOT = "purchaseOptionType";
 const _pR = "percentageRange";
+const _pRAS = "paymentRequestApprovalStrategies";
 const _pSFO = "professionalServicesFulfillmentOption";
 const _pSI = "parentSpecializationId";
 const _pST = "paymentScheduleTerm";
@@ -368,6 +381,7 @@ const _rAI = "replacementAgreementId";
 const _rBTIT = "recommendedBatchTransformInstanceType";
 const _rC = "rateCards";
 const _rCa = "rateCard";
+const _rMFO = "rtbModuleFulfillmentOption";
 const _rN = "releaseNotes";
 const _rP = "regionalPrices";
 const _rPT = "recurringPaymentTerm";
@@ -386,6 +400,7 @@ const _s = "smithy.ts.sdk.synthetic.com.amazonaws.marketplacediscovery";
 const _sA = "subjectArea";
 const _sB = "sortBy";
 const _sC = "specializationCategory";
+const _sCD = "sellerComplianceDocuments";
 const _sCI = "specializationCategoryId";
 const _sCN = "specializationCategoryName";
 const _sCT = "supportedContentTypes";
@@ -546,6 +561,11 @@ export var AwsSupportedService$: StaticStructureSchema = [3, n0, _ASS,
   [_sST, _dN, _d],
   [0, 0, 0], 3
 ];
+export var AwsVpcSseConnectFulfillmentOption$: StaticStructureSchema = [3, n0, _AVSCFO,
+  0,
+  [_fOI, _fOT, _fODN, _uI, _fU],
+  [0, 0, 0, 0, 0], 3
+];
 export var ByolPricingTerm$: StaticStructureSchema = [3, n0, _BPT,
   0,
   [_id, _t],
@@ -606,6 +626,11 @@ export var DataArtifact$: StaticStructureSchema = [3, n0, _DA,
   [_rT, _dC, _d, _rA],
   [0, 0, 0, 0], 2
 ];
+export var DataAsAServiceFulfillmentOption$: StaticStructureSchema = [3, n0, _DAASFO,
+  0,
+  [_fOI, _fOT, _fODN, _uI, _fU],
+  [0, 0, 0, 0, 0], 3
+];
 export var DataExchangeFulfillmentOption$: StaticStructureSchema = [3, n0, _DEFO,
   0,
   [_fOI, _fOT, _fODN, _dA],
@@ -625,6 +650,11 @@ export var Ec2ImageBuilderComponentFulfillmentOption$: StaticStructureSchema = [
   0,
   [_fOI, _fON, _fOT, _fODN, _fOV, _oS, _aSS, _rN, _uI],
   [0, 0, 0, 0, 0, () => ContainerOperatingSystemList, () => AwsSupportedServiceList, 0, 0], 4
+];
+export var EcrPublicFulfillmentOption$: StaticStructureSchema = [3, n0, _EPFO,
+  0,
+  [_fOI, _fOT, _fODN, _uI, _fU],
+  [0, 0, 0, 0, 0], 3
 ];
 export var EksAddOnFulfillmentOption$: StaticStructureSchema = [3, n0, _EAOFO,
   0,
@@ -678,8 +708,8 @@ export var GetOfferInput$: StaticStructureSchema = [3, n0, _GOI,
 ];
 export var GetOfferOutput$: StaticStructureSchema = [3, n0, _GOO,
   0,
-  [_oI, _ca, _sOR, _aE, _aPI, _pMri, _b, _l, _oN, _eT, _aFT, _rAI],
-  [0, 0, () => SellerInformation$, () => OfferAssociatedEntityList, 0, () => PricingModel$, () => PurchaseOptionBadgeList, 0, 0, 4, 4, 0], 7
+  [_oI, _ca, _sOR, _aE, _aPI, _pMri, _b, _l, _oN, _eT, _aFT, _rAI, _aAI, _sCD],
+  [0, 0, () => SellerInformation$, () => OfferAssociatedEntityList, 0, () => PricingModel$, () => PurchaseOptionBadgeList, 0, 0, 4, 4, 0, 0, () => SellerComplianceDocumentMap], 7
 ];
 export var GetOfferSetInput$: StaticStructureSchema = [3, n0, _GOSI,
   0,
@@ -921,6 +951,11 @@ export var ReviewSummary$: StaticStructureSchema = [3, n0, _RS,
   [_rSS],
   [() => ReviewSourceSummaryList], 1
 ];
+export var RtbModuleFulfillmentOption$: StaticStructureSchema = [3, n0, _RMFO,
+  0,
+  [_fOI, _fOT, _fODN, _uI, _fU],
+  [0, 0, 0, 0, 0], 3
+];
 export var SaasCloudFormationDeploymentTemplate$: StaticStructureSchema = [3, n0, _SCFDT,
   0,
   [_tN, _dSN, _tU, _iP, _d],
@@ -985,6 +1020,11 @@ export var Selector$: StaticStructureSchema = [3, n0, _S,
   0,
   [_t, _v],
   [0, 0], 2
+];
+export var SellerComplianceDocument$: StaticStructureSchema = [3, n0, _SCD,
+  0,
+  [_cT, _v, _dTo, _dN],
+  [0, 0, 0, 0], 3
 ];
 export var SellerEngagement$: StaticStructureSchema = [3, n0, _SE,
   0,
@@ -1103,8 +1143,8 @@ export var ValidityTerm$: StaticStructureSchema = [3, n0, _VT,
 ];
 export var VariablePaymentTerm$: StaticStructureSchema = [3, n0, _VPT,
   0,
-  [_id, _t, _cC, _mTCA],
-  [0, 0, 0, 0], 4
+  [_id, _t, _cC, _mTCA, _pRAS],
+  [0, 0, 0, 0, 64 | 0], 5
 ];
 var AmazonMachineImageCidrIpAddressList = 64 | 0;
 var AmazonMachineImageEbsVolumeTypeList = 64 | 0;
@@ -1236,6 +1276,9 @@ var SearchFilterList: StaticListSchema = [1, n0, _SFL,
   0, () => SearchFilter$
 ];
 var SearchFilterValueList = 64 | 0;
+var SellerComplianceDocumentList: StaticListSchema = [1, n0, _SCDL,
+  0, () => SellerComplianceDocument$
+];
 var SellerEngagementList: StaticListSchema = [1, n0, _SEL,
   0, () => SellerEngagement$
 ];
@@ -1261,13 +1304,17 @@ var UseCaseList: StaticListSchema = [1, n0, _UCL,
 var UseCaseSummaryList: StaticListSchema = [1, n0, _UCSL,
   0, () => UseCaseSummaryEntry$
 ];
+var VariablePaymentRequestApprovalStrategyList = 64 | 0;
+var SellerComplianceDocumentMap: StaticMapSchema = [2, n0, _SCDM,
+  0, 0, () => SellerComplianceDocumentList
+];
 var TypeToFacetMap: StaticMapSchema = [2, n0, _TTFM,
   0, 0, () => ListingFacetList
 ];
 export var FulfillmentOption$: StaticUnionSchema = [4, n0, _FO,
   0,
-  [_aMIFO, _aFO, _cFFO, _cFO, _hFO, _eAOFO, _eIBCFO, _dEFO, _pSFO, _sFO, _sMAFO, _sMMFO],
-  [() => AmazonMachineImageFulfillmentOption$, () => ApiFulfillmentOption$, () => CloudFormationFulfillmentOption$, () => ContainerFulfillmentOption$, () => HelmFulfillmentOption$, () => EksAddOnFulfillmentOption$, () => Ec2ImageBuilderComponentFulfillmentOption$, () => DataExchangeFulfillmentOption$, () => ProfessionalServicesFulfillmentOption$, () => SaasFulfillmentOption$, () => SageMakerAlgorithmFulfillmentOption$, () => SageMakerModelFulfillmentOption$]
+  [_aMIFO, _aFO, _cFFO, _cFO, _hFO, _eAOFO, _eIBCFO, _dEFO, _pSFO, _sFO, _sMAFO, _sMMFO, _rMFO, _ePFO, _dAASFO, _aVSCFO],
+  [() => AmazonMachineImageFulfillmentOption$, () => ApiFulfillmentOption$, () => CloudFormationFulfillmentOption$, () => ContainerFulfillmentOption$, () => HelmFulfillmentOption$, () => EksAddOnFulfillmentOption$, () => Ec2ImageBuilderComponentFulfillmentOption$, () => DataExchangeFulfillmentOption$, () => ProfessionalServicesFulfillmentOption$, () => SaasFulfillmentOption$, () => SageMakerAlgorithmFulfillmentOption$, () => SageMakerModelFulfillmentOption$, () => RtbModuleFulfillmentOption$, () => EcrPublicFulfillmentOption$, () => DataAsAServiceFulfillmentOption$, () => AwsVpcSseConnectFulfillmentOption$]
 ];
 export var ListingAttributeResults$: StaticUnionSchema = [4, n0, _LAR,
   0,
