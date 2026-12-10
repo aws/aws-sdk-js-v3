@@ -1,3 +1,4 @@
+import { markUnrecoverable } from "@aws-sdk/core/client";
 import type { CreateOAuth2TokenCommandInput } from "@aws-sdk/nested-clients/signin";
 import type { AwsCredentialIdentity, AwsIdentityProperties, Logger } from "@aws-sdk/types";
 import { CredentialsProviderError } from "@smithy/core/config";
@@ -31,25 +32,39 @@ export class LoginCredentialsFetcher {
 
   /**
    * Loads credentials and refreshes if necessary
+   *
+   * @param rejectedAccessKeyId - access key ID a service rejected, so the token's credentials must be replaced.
+   * @param cachedCredentialsValid - whether the caller holds valid cached credentials to keep using if a refresh fails.
    */
-  public async loadCredentials(): Promise<AwsCredentialIdentity> {
+  public async loadCredentials(
+    rejectedAccessKeyId?: string,
+    cachedCredentialsValid?: boolean
+  ): Promise<AwsCredentialIdentity> {
     const token = await this.loadToken();
 
     if (!token) {
-      throw new CredentialsProviderError(
-        `Failed to load a token for session ${this.loginSession}, please re-authenticate using aws login`,
-        { tryNextLink: false, logger: this.logger }
+      throw markUnrecoverable(
+        new CredentialsProviderError(
+          `Failed to load a token for session ${this.loginSession}, please re-authenticate using aws login`,
+          { tryNextLink: false, logger: this.logger }
+        )
       );
     }
 
     const accessToken = token.accessToken;
+
+    // A service rejected these credentials, so get new ones even though the token isn't due for refresh.
+    if (rejectedAccessKeyId !== undefined && accessToken.accessKeyId === rejectedAccessKeyId) {
+      return this.refresh(token, rejectedAccessKeyId);
+    }
+
     const now = Date.now();
     // expiresAt must be an ISO string format (e.g: "2024-01-01T12:00:00.000Z")
     const expiryTime = new Date(accessToken.expiresAt).getTime();
     const timeUntilExpiry = expiryTime - now; // milliseconds
 
     if (timeUntilExpiry <= LoginCredentialsFetcher.REFRESH_THRESHOLD) {
-      return this.refresh(token);
+      return this.refresh(token, undefined, cachedCredentialsValid);
     }
 
     return this.toCredentials(token.accessToken);
@@ -73,7 +88,11 @@ export class LoginCredentialsFetcher {
     };
   }
 
-  private async refresh(token: LoginToken): Promise<AwsCredentialIdentity> {
+  private async refresh(
+    token: LoginToken,
+    rejectedAccessKeyId?: string,
+    cachedCredentialsValid?: boolean
+  ): Promise<AwsCredentialIdentity> {
     // first reload the token from disk in case the token has been refreshed externally.
     // Use disk token unless it's expired and the in-memory token is unexpired.
     const diskToken = await this.loadToken().catch(() => token);
@@ -82,7 +101,9 @@ export class LoginCredentialsFetcher {
     const tokenExpiry = new Date(token.accessToken.expiresAt).getTime();
     const freshToken = diskExpiry <= now && tokenExpiry > now ? token : diskToken;
     const freshExpiry = new Date(freshToken.accessToken.expiresAt).getTime();
-    if (freshExpiry - Date.now() > LoginCredentialsFetcher.REFRESH_THRESHOLD) {
+    // Another process may have refreshed the token since. Only rejected credentials force a refresh.
+    const rejected = rejectedAccessKeyId !== undefined && freshToken.accessToken.accessKeyId === rejectedAccessKeyId;
+    if (!rejected && freshExpiry - Date.now() > LoginCredentialsFetcher.REFRESH_THRESHOLD) {
       return this.toCredentials(freshToken.accessToken);
     }
 
@@ -166,6 +187,8 @@ export class LoginCredentialsFetcher {
       if (error.name === "AccessDeniedException") {
         const errorType = error.error;
         let message: string;
+        // Only the three error members below need external action. Any other member may be transient.
+        let needsExternalAction = true;
 
         switch (errorType) {
           case "TOKEN_EXPIRED":
@@ -181,17 +204,46 @@ export class LoginCredentialsFetcher {
             break;
           default:
             message = `Failed to refresh token: ${String(error)}. Please re-authenticate using \`aws login\``;
+            needsExternalAction = false;
         }
 
-        throw new CredentialsProviderError(message, {
+        const accessDenied = new CredentialsProviderError(message, {
           logger: this.logger,
           tryNextLink: false,
         });
+        throw needsExternalAction ? markUnrecoverable(accessDenied) : accessDenied;
+      }
+
+      // The Sign-In service rejected the refresh request itself, so retrying cannot succeed.
+      // Raised even while the cached token is still valid, so the customer sees it before expiry.
+      if (error.name === "ValidationException") {
+        throw markUnrecoverable(
+          new CredentialsProviderError(
+            `Failed to refresh token: ${String(error)}. Please re-authenticate using \`aws login\``,
+            { logger: this.logger, tryNextLink: false }
+          )
+        );
+      }
+
+      // Never return the rejected credentials. The refresh lifecycle keeps its cached ones and backs off.
+      if (rejected) {
+        throw new CredentialsProviderError(
+          `Failed to refresh token after the current credentials were rejected: ${String(error)}`,
+          { logger: this.logger, tryNextLink: false }
+        );
       }
 
       // If the token hasn't fully expired.
       const tokenExpiry = new Date(freshToken.accessToken.expiresAt).getTime();
       if (tokenExpiry > Date.now()) {
+        // The caller keeps its cached credentials and backs off. Returning the token's credentials would count
+        // as a successful refresh, so every call until the token expires would call Sign-In again.
+        if (cachedCredentialsValid) {
+          throw new CredentialsProviderError(`Failed to refresh token: ${String(error)}`, {
+            logger: this.logger,
+            tryNextLink: false,
+          });
+        }
         this.logger?.warn?.(`Failed to refresh token: ${String(error)}. Using existing token until expiry.`);
         return this.toCredentials(freshToken.accessToken);
       }
@@ -210,23 +262,34 @@ export class LoginCredentialsFetcher {
       const token = JSON.parse(tokenData);
 
       const missingFields = ["accessToken", "clientId", "refreshToken", "dpopKey"].filter((k) => !token[k]);
-      if (!token.accessToken?.accountId) {
-        missingFields.push("accountId");
+      const accessToken = token.accessToken ?? {};
+      missingFields.push(
+        ...["accessKeyId", "secretAccessKey", "sessionToken", "accountId"].filter((k) => !accessToken[k])
+      );
+      // An unparseable expiresAt would make the credentials look valid forever, so they'd never be refreshed.
+      if (Number.isNaN(new Date(accessToken.expiresAt).getTime())) {
+        missingFields.push("expiresAt");
       }
 
       if (missingFields.length > 0) {
-        throw new CredentialsProviderError(`Token validation failed, missing fields: ${missingFields.join(", ")}`, {
-          logger: this.logger,
-          tryNextLink: false,
-        });
+        throw new CredentialsProviderError(
+          `Token validation failed, missing or invalid fields: ${missingFields.join(", ")}`,
+          {
+            logger: this.logger,
+            tryNextLink: false,
+          }
+        );
       }
 
       return token;
     } catch (error) {
-      throw new CredentialsProviderError(`Failed to load token from ${tokenFilePath}: ${String(error)}`, {
-        logger: this.logger,
-        tryNextLink: false,
-      });
+      // Unrecoverable: the token file is missing, unparseable or missing fields. Only `aws login` writes a usable one.
+      throw markUnrecoverable(
+        new CredentialsProviderError(`Failed to load token from ${tokenFilePath}: ${String(error)}`, {
+          logger: this.logger,
+          tryNextLink: false,
+        })
+      );
     }
   }
 

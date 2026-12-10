@@ -149,7 +149,7 @@ describe(resolveProfileData.name, () => {
     vi.mocked(resolveSsoCredentials).mockImplementation(() => Promise.resolve(mockCreds));
     const receivedCreds = await resolveProfileData(mockProfileName, mockProfiles, mockOptions);
     expect(receivedCreds).toStrictEqual(mockCreds);
-    expect(resolveSsoCredentials).toHaveBeenCalledWith(mockProfileName, {}, mockOptions, undefined);
+    expect(resolveSsoCredentials).toHaveBeenCalledWith(mockProfileName, {}, mockOptions, undefined, undefined);
   });
 
   it("resolves with login profile, when it's not static or assume role or web identity or sso", async () => {
@@ -159,6 +159,6 @@ describe(resolveProfileData.name, () => {
     vi.mocked(resolveLoginCredentials).mockImplementation(() => Promise.resolve(mockCreds));
     const receivedCreds = await resolveProfileData(mockProfileName, mockProfiles, mockOptions);
     expect(receivedCreds).toStrictEqual(mockCreds);
-    expect(resolveLoginCredentials).toHaveBeenCalledWith(mockProfileName, mockOptions, undefined);
+    expect(resolveLoginCredentials).toHaveBeenCalledWith(mockProfileName, mockOptions, undefined, undefined, undefined);
   });
 });
