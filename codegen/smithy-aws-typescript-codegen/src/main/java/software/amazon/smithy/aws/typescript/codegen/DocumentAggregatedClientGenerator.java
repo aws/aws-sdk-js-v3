@@ -53,7 +53,7 @@ final class DocumentAggregatedClientGenerator implements Runnable {
 
     @Override
     public void run() {
-        // Note: using addImport would register this dependency on the dynamodb client, which must be avoided.
+        // Written as raw text so the generator does not add the dynamodb client to the generated dependencies.
         writer.write("""
                      import { DynamoDBClient, type DynamoDBClientConfig } from "@aws-sdk/client-dynamodb";
                      """);

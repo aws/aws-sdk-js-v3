@@ -61,7 +61,7 @@ final class DocumentBareBonesClientGenerator implements Runnable {
         String serviceOutputTypes = "ServiceOutputTypes";
 
         // Add required imports.
-        // Note: using addImport would register these dependencies on the dynamodb client, which must be avoided.
+        // Written as raw text so the generator does not add the dynamodb client to the generated dependencies.
         writer.write("""
                      import {
                        DynamoDBClient,
