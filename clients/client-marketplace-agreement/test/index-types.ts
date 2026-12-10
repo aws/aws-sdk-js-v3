@@ -183,6 +183,8 @@ export type {
   BuyerAgreementApprovalPlanGroup,
   BuyerAgreementApprovalPlanInput,
   BuyerAgreementApprovalPlanLevel,
+  BuyerAgreementApprovalPolicyRule,
+  BuyerAgreementApprovalPolicySource,
   BuyerAgreementApprovalRejectionInput,
   ByolPricingTerm,
   CallerIdentity,

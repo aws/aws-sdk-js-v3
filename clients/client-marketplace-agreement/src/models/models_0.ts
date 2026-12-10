@@ -1136,6 +1136,12 @@ export interface VariablePaymentTerm {
    * @public
    */
   configuration?: VariablePaymentTermConfiguration | undefined;
+
+  /**
+   * <p>The payment request approval strategies that the proposer allows acceptors to select when accepting the term. Supported values are <code>AUTO_APPROVE_ON_EXPIRATION</code>, <code>WAIT_FOR_APPROVAL</code>, and <code>AUTO_APPROVE_ON_CREATION</code>.</p>
+   * @public
+   */
+  paymentRequestApprovalStrategies?: PaymentRequestApprovalStrategy[] | undefined;
 }
 
 /**
@@ -1685,6 +1691,42 @@ export interface BuyerAgreementApprovalPlanLevel {
 }
 
 /**
+ * <p>An approval rule in an approval policy.</p>
+ * @public
+ */
+export interface BuyerAgreementApprovalPolicyRule {
+  /**
+   * <p>The name of the approval rule, as defined in the approval policy.</p>
+   * @public
+   */
+  name: string | undefined;
+}
+
+/**
+ * <p>The approval policy, and the approval rules in it that matched the agreement request, that require an approval plan. One approval plan can come from several matched rules. Rules that use the same approval chain share one approval plan.</p>
+ * @public
+ */
+export interface BuyerAgreementApprovalPolicySource {
+  /**
+   * <p>The identifier of the approval policy, a <code>ProcurementPolicy</code> entity in the AWS Marketplace Catalog API.</p>
+   * @public
+   */
+  approvalPolicyId: string | undefined;
+
+  /**
+   * <p>The revision of the approval policy that was evaluated for the agreement request.</p>
+   * @public
+   */
+  approvalPolicyRevision?: number | undefined;
+
+  /**
+   * <p>The approval rules in the approval policy that matched the agreement request and require this approval plan.</p>
+   * @public
+   */
+  matchedRules: BuyerAgreementApprovalPolicyRule[] | undefined;
+}
+
+/**
  * <p>An approval plan that the buyer's organization requires, with its approval levels and the approvers at each level.</p>
  * @public
  */
@@ -1706,6 +1748,12 @@ export interface BuyerAgreementApprovalPlan {
    * @public
    */
   levels: BuyerAgreementApprovalPlanLevel[] | undefined;
+
+  /**
+   * <p>The approval policy that requires this approval plan, and the approval rules in it that matched the agreement request.</p>
+   * @public
+   */
+  policySource?: BuyerAgreementApprovalPolicySource | undefined;
 }
 
 /**
@@ -4093,6 +4141,12 @@ export interface GetAgreementPaymentRequestOutput {
   description?: string | undefined;
 
   /**
+   * <p>The description included on the invoice for the payment request.</p>
+   * @public
+   */
+  invoiceDescription?: string | undefined;
+
+  /**
    * <p>The unique identifier of the charge created after the payment request is approved. This field is only present for approved payment requests and follows the pattern <code>ch-[a-zA-Z0-9]+</code>.</p>
    * @public
    */
@@ -4109,6 +4163,12 @@ export interface GetAgreementPaymentRequestOutput {
    * @public
    */
   currencyCode?: string | undefined;
+
+  /**
+   * <p>The unique identifier of the invoice generated for the payment request.</p>
+   * @public
+   */
+  invoiceId?: string | undefined;
 
   /**
    * <p>The date and time when the payment request was created.</p>
@@ -4812,6 +4872,12 @@ export interface PaymentRequestSummary {
   currencyCode?: string | undefined;
 
   /**
+   * <p>The unique identifier of the invoice generated for the payment request.</p>
+   * @public
+   */
+  invoiceId?: string | undefined;
+
+  /**
    * <p>The date and time when the payment request was created.</p>
    * @public
    */
@@ -5436,6 +5502,12 @@ export interface SendAgreementPaymentRequestInput {
    * @public
    */
   description?: string | undefined;
+
+  /**
+   * <p>An optional description to include on the invoice generated for the payment request.</p>
+   * @public
+   */
+  invoiceDescription?: string | undefined;
 }
 
 /**
@@ -5471,6 +5543,12 @@ export interface SendAgreementPaymentRequestOutput {
    * @public
    */
   description?: string | undefined;
+
+  /**
+   * <p>The description included on the invoice for the payment request.</p>
+   * @public
+   */
+  invoiceDescription?: string | undefined;
 
   /**
    * <p>The amount being charged to the buyer.</p>

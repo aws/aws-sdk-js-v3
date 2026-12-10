@@ -70,6 +70,8 @@ import {
   BuyerAgreementApprovalPlanGroup$,
   BuyerAgreementApprovalPlanInput$,
   BuyerAgreementApprovalPlanLevel$,
+  BuyerAgreementApprovalPolicyRule$,
+  BuyerAgreementApprovalPolicySource$,
   BuyerAgreementApprovalRejectionInput$,
   ByolPricingTerm$,
   CallerIdentity$,
@@ -421,6 +423,8 @@ assert(typeof BuyerAgreementApprovalPlan$ === "object");
 assert(typeof BuyerAgreementApprovalPlanGroup$ === "object");
 assert(typeof BuyerAgreementApprovalPlanInput$ === "object");
 assert(typeof BuyerAgreementApprovalPlanLevel$ === "object");
+assert(typeof BuyerAgreementApprovalPolicyRule$ === "object");
+assert(typeof BuyerAgreementApprovalPolicySource$ === "object");
 assert(typeof BuyerAgreementApprovalRejectionInput$ === "object");
 assert(typeof ByolPricingTerm$ === "object");
 assert(typeof CallerIdentity$ === "object");

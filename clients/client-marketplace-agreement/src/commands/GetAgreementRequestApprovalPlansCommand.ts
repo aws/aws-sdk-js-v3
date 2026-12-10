@@ -23,7 +23,7 @@ export interface GetAgreementRequestApprovalPlansCommandInput extends GetAgreeme
 export interface GetAgreementRequestApprovalPlansCommandOutput extends GetAgreementRequestApprovalPlansOutput, __MetadataBearer {}
 
 /**
- * <p>Retrieves the approval plans that apply to an agreement request. Only the acceptor of the agreement request can call this operation. Each approval plan lists its approval levels and the approvers at each level. Pass the <code>planReference</code> of an approval plan to <code>StartAgreementApprovals</code> to start an agreement approval for it.</p>
+ * <p>Retrieves the approval plans that apply to an agreement request. The acceptor, or the management account or a delegated administrator of the acceptor's AWS organization, can call this operation. Each approval plan lists its approval levels and the approvers at each level. Pass the <code>planReference</code> of an approval plan to <code>StartAgreementApprovals</code> to start an agreement approval for it.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -71,6 +71,15 @@ export interface GetAgreementRequestApprovalPlansCommandOutput extends GetAgreem
  * //             ],
  * //           },
  * //         ],
+ * //         policySource: { // BuyerAgreementApprovalPolicySource
+ * //           approvalPolicyId: "STRING_VALUE", // required
+ * //           approvalPolicyRevision: Number("long"),
+ * //           matchedRules: [ // BuyerAgreementApprovalPolicyRules // required
+ * //             { // BuyerAgreementApprovalPolicyRule
+ * //               name: "STRING_VALUE", // required
+ * //             },
+ * //           ],
+ * //         },
  * //       },
  * //     },
  * //   ],

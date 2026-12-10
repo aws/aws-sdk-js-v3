@@ -209,9 +209,12 @@ export interface GetAgreementTermsCommandOutput extends GetAgreementTermsOutput,
  * //         currencyCode: "STRING_VALUE",
  * //         maxTotalChargeAmount: "STRING_VALUE",
  * //         configuration: { // VariablePaymentTermConfiguration
- * //           paymentRequestApprovalStrategy: "AUTO_APPROVE_ON_EXPIRATION" || "WAIT_FOR_APPROVAL", // required
+ * //           paymentRequestApprovalStrategy: "AUTO_APPROVE_ON_EXPIRATION" || "WAIT_FOR_APPROVAL" || "AUTO_APPROVE_ON_CREATION", // required
  * //           expirationDuration: "STRING_VALUE",
  * //         },
+ * //         paymentRequestApprovalStrategies: [ // PaymentRequestApprovalStrategyList
+ * //           "AUTO_APPROVE_ON_EXPIRATION" || "WAIT_FOR_APPROVAL" || "AUTO_APPROVE_ON_CREATION",
+ * //         ],
  * //       },
  * //       netPaymentTerm: { // NetPaymentTerm
  * //         type: "STRING_VALUE",

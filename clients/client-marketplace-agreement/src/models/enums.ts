@@ -208,6 +208,7 @@ export type PaymentRequestStatus = (typeof PaymentRequestStatus)[keyof typeof Pa
  * @enum
  */
 export const PaymentRequestApprovalStrategy = {
+  AUTO_APPROVE_ON_CREATION: "AUTO_APPROVE_ON_CREATION",
   AUTO_APPROVE_ON_EXPIRATION: "AUTO_APPROVE_ON_EXPIRATION",
   WAIT_FOR_APPROVAL: "WAIT_FOR_APPROVAL",
 } as const;

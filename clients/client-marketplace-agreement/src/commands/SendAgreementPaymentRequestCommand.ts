@@ -39,6 +39,7 @@ export interface SendAgreementPaymentRequestCommandOutput extends SendAgreementP
  *   name: "STRING_VALUE", // required
  *   chargeAmount: "STRING_VALUE", // required
  *   description: "STRING_VALUE",
+ *   invoiceDescription: "STRING_VALUE",
  * };
  * const command = new SendAgreementPaymentRequestCommand(input);
  * const response = await client.send(command);
@@ -48,6 +49,7 @@ export interface SendAgreementPaymentRequestCommandOutput extends SendAgreementP
  * //   status: "VALIDATING" || "VALIDATION_FAILED" || "PENDING_APPROVAL" || "APPROVED" || "REJECTED" || "CANCELLED",
  * //   name: "STRING_VALUE",
  * //   description: "STRING_VALUE",
+ * //   invoiceDescription: "STRING_VALUE",
  * //   chargeAmount: "STRING_VALUE",
  * //   currencyCode: "STRING_VALUE",
  * //   createdAt: new Date("TIMESTAMP"),

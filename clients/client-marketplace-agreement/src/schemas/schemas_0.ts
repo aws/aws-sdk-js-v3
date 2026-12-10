@@ -63,6 +63,9 @@ const _BAAPGu = "BuyerAgreementApprovalPlanGroups";
 const _BAAPI = "BuyerAgreementApprovalPlanInput";
 const _BAAPL = "BuyerAgreementApprovalPlanLevel";
 const _BAAPLu = "BuyerAgreementApprovalPlanLevels";
+const _BAAPR = "BuyerAgreementApprovalPolicyRule";
+const _BAAPRu = "BuyerAgreementApprovalPolicyRules";
+const _BAAPS = "BuyerAgreementApprovalPolicySource";
 const _BAARI = "BuyerAgreementApprovalRejectionInput";
 const _BAD = "BillingAdjustmentDescription";
 const _BAO = "BuyerApproverOutcomes";
@@ -162,6 +165,7 @@ const _GL = "GrantList";
 const _IBP = "InvoiceBillingPeriod";
 const _IC = "ItemizedCharge";
 const _ICL = "ItemizedChargeList";
+const _ID = "InvoiceDescription";
 const _IE = "InvoicingEntity";
 const _ISE = "InternalServerException";
 const _LAA = "ListAgreementApprovals";
@@ -284,7 +288,9 @@ const _aOAA = "awsOrganizationAdminApprover";
 const _aOAO = "awsOrganizationApproverOutcome";
 const _aOI = "approverOutcomeId";
 const _aOITO = "approverOutcomeIdToOverride";
-const _aPI = "agreementProposalIdentifier";
+const _aPI = "approvalPolicyId";
+const _aPIg = "agreementProposalIdentifier";
+const _aPR = "approvalPolicyRevision";
 const _aR = "approvalRequirement";
 const _aRC = "adjustmentReasonCode";
 const _aRI = "agreementRequestId";
@@ -376,6 +382,7 @@ const _iBP = "invoiceBillingPeriod";
 const _iC = "itemizedCharges";
 const _iCA = "incrementalChargeAmount";
 const _iCOT = "includesContactOfType";
+const _iD = "invoiceDescription";
 const _iE = "invoicingEntity";
 const _iI = "invoiceId";
 const _iT = "issuedTime";
@@ -393,8 +400,9 @@ const _m = "message";
 const _mAA = "maxAdjustmentAmount";
 const _mDS = "multipleDimensionSelection";
 const _mQ = "maxQuantity";
-const _mR = "maxResults";
-const _mRa = "maxRenewals";
+const _mR = "matchedRules";
+const _mRa = "maxResults";
+const _mRax = "maxRenewals";
 const _mTCA = "maxTotalChargeAmount";
 const _mV = "minValue";
 const _mVa = "maxValue";
@@ -422,12 +430,14 @@ const _pIr = "priceIncrease";
 const _pO = "purchaseOrders";
 const _pOR = "purchaseOrderReference";
 const _pR = "planReference";
-const _pRAS = "paymentRequestApprovalStrategy";
+const _pRAS = "paymentRequestApprovalStrategies";
+const _pRASa = "paymentRequestApprovalStrategy";
 const _pRI = "paymentRequestId";
 const _pRe = "percentageRange";
 const _pS = "proposalSummary";
 const _pST = "paymentScheduleTerm";
 const _pSTT = "paymentScheduleTermTemplate";
+const _pSo = "policySource";
 const _pT = "partyType";
 const _pTA = "procurementToolApprover";
 const _pTAO = "procurementToolApproverOutcome";
@@ -583,6 +593,7 @@ var ApproverName: StaticSimpleSchema = [0, n0, _AN, 8, 0];
 var BillingAdjustmentDescription: StaticSimpleSchema = [0, n0, _BAD, 8, 0];
 var ContactCompanyName: StaticSimpleSchema = [0, n0, _CCN, 8, 0];
 var EmailAddress: StaticSimpleSchema = [0, n0, _EA, 8, 0];
+var InvoiceDescription: StaticSimpleSchema = [0, n0, _ID, 8, 0];
 var PaymentRequestDescription: StaticSimpleSchema = [0, n0, _PRD, 8, 0];
 var PersonName: StaticSimpleSchema = [0, n0, _PN, 8, 0];
 var RegistrationToken: StaticSimpleSchema = [0, n0, _RT, 8, 0];
@@ -758,8 +769,8 @@ export var BuyerAgreementApprovalLevel$: StaticStructureSchema = [3, n0, _BAAL,
 ];
 export var BuyerAgreementApprovalPlan$: StaticStructureSchema = [3, n0, _BAAP,
   0,
-  [_pR, _l, _n],
-  [0, [() => BuyerAgreementApprovalPlanLevels, 0], 0], 2
+  [_pR, _l, _n, _pSo],
+  [0, [() => BuyerAgreementApprovalPlanLevels, 0], 0, () => BuyerAgreementApprovalPolicySource$], 2
 ];
 export var BuyerAgreementApprovalPlanGroup$: StaticStructureSchema = [3, n0, _BAAPG,
   0,
@@ -775,6 +786,16 @@ export var BuyerAgreementApprovalPlanLevel$: StaticStructureSchema = [3, n0, _BA
   0,
   [_g, _n],
   [[() => BuyerAgreementApprovalPlanGroups, 0], 0], 1
+];
+export var BuyerAgreementApprovalPolicyRule$: StaticStructureSchema = [3, n0, _BAAPR,
+  0,
+  [_n],
+  [0], 1
+];
+export var BuyerAgreementApprovalPolicySource$: StaticStructureSchema = [3, n0, _BAAPS,
+  0,
+  [_aPI, _mR, _aPR],
+  [0, () => BuyerAgreementApprovalPolicyRules, 1], 2
 ];
 export var BuyerAgreementApprovalRejectionInput$: StaticStructureSchema = [3, n0, _BAARI,
   0,
@@ -863,7 +884,7 @@ export var Constraints$: StaticStructureSchema = [3, n0, _Co,
 ];
 export var CreateAgreementRequestInput$: StaticStructureSchema = [3, n0, _CARIr,
   0,
-  [_in, _rTeq, _cT, _sAI, _aPI, _tC, _aCc],
+  [_in, _rTeq, _cT, _sAI, _aPIg, _tC, _aCc],
   [0, () => RequestedTermList, [0, 4], 0, 0, () => TaxConfiguration$, [() => AcceptorContact$, 0]], 2
 ];
 export var CreateAgreementRequestOutput$: StaticStructureSchema = [3, n0, _CAROr,
@@ -983,7 +1004,7 @@ export var GetAgreementContactsOutput$: StaticStructureSchema = [3, n0, _GACO,
 ];
 export var GetAgreementEntitlementsInput$: StaticStructureSchema = [3, n0, _GAEI,
   0,
-  [_aI, _mR, _nT],
+  [_aI, _mRa, _nT],
   [0, 1, 0], 1
 ];
 export var GetAgreementEntitlementsOutput$: StaticStructureSchema = [3, n0, _GAEO,
@@ -998,12 +1019,12 @@ export var GetAgreementPaymentRequestInput$: StaticStructureSchema = [3, n0, _GA
 ];
 export var GetAgreementPaymentRequestOutput$: StaticStructureSchema = [3, n0, _GAPRO,
   0,
-  [_pRI, _aI, _st, _sM, _n, _d, _cI, _cAh, _cC, _cA, _uA],
-  [0, 0, 0, 0, 0, [() => PaymentRequestDescription, 0], 0, 0, 0, 4, 4]
+  [_pRI, _aI, _st, _sM, _n, _d, _iD, _cI, _cAh, _cC, _iI, _cA, _uA],
+  [0, 0, 0, 0, 0, [() => PaymentRequestDescription, 0], [() => InvoiceDescription, 0], 0, 0, 0, 0, 4, 4]
 ];
 export var GetAgreementRequestApprovalPlansInput$: StaticStructureSchema = [3, n0, _GARAPI,
   0,
-  [_aRI, _mR, _nT],
+  [_aRI, _mRa, _nT],
   [0, 1, 0], 1
 ];
 export var GetAgreementRequestApprovalPlansOutput$: StaticStructureSchema = [3, n0, _GARAPO,
@@ -1023,7 +1044,7 @@ export var GetAgreementRequestOutput$: StaticStructureSchema = [3, n0, _GARO,
 ];
 export var GetAgreementRequestTermsInput$: StaticStructureSchema = [3, n0, _GARTI,
   0,
-  [_aRI, _mR, _nT],
+  [_aRI, _mRa, _nT],
   [0, 1, 0], 1
 ];
 export var GetAgreementRequestTermsOutput$: StaticStructureSchema = [3, n0, _GARTO,
@@ -1033,7 +1054,7 @@ export var GetAgreementRequestTermsOutput$: StaticStructureSchema = [3, n0, _GAR
 ];
 export var GetAgreementTermsInput$: StaticStructureSchema = [3, n0, _GATI,
   0,
-  [_aI, _mR, _nT],
+  [_aI, _mRa, _nT],
   [0, 1, 0], 1
 ];
 export var GetAgreementTermsOutput$: StaticStructureSchema = [3, n0, _GATO,
@@ -1078,7 +1099,7 @@ export var LegalTerm$: StaticStructureSchema = [3, n0, _LT,
 ];
 export var ListAgreementApprovalsInput$: StaticStructureSchema = [3, n0, _LAAI,
   0,
-  [_pT, _ca, _aRI, _aT, _st, _mR, _nT],
+  [_pT, _ca, _aRI, _aT, _st, _mRa, _nT],
   [0, 0, 0, 0, 0, 1, 0], 1
 ];
 export var ListAgreementApprovalsOutput$: StaticStructureSchema = [3, n0, _LAAO,
@@ -1088,7 +1109,7 @@ export var ListAgreementApprovalsOutput$: StaticStructureSchema = [3, n0, _LAAO,
 ];
 export var ListAgreementCancellationRequestsInput$: StaticStructureSchema = [3, n0, _LACRI,
   0,
-  [_pT, _aI, _st, _aTg, _ca, _mR, _nT],
+  [_pT, _aI, _st, _aTg, _ca, _mRa, _nT],
   [0, 0, 0, 0, 0, 1, 0], 1
 ];
 export var ListAgreementCancellationRequestsOutput$: StaticStructureSchema = [3, n0, _LACRO,
@@ -1098,7 +1119,7 @@ export var ListAgreementCancellationRequestsOutput$: StaticStructureSchema = [3,
 ];
 export var ListAgreementChargesInput$: StaticStructureSchema = [3, n0, _LACI,
   0,
-  [_ca, _aI, _aTg, _mR, _nT],
+  [_ca, _aI, _aTg, _mRa, _nT],
   [0, 0, 0, 1, 0]
 ];
 export var ListAgreementChargesOutput$: StaticStructureSchema = [3, n0, _LACO,
@@ -1108,7 +1129,7 @@ export var ListAgreementChargesOutput$: StaticStructureSchema = [3, n0, _LACO,
 ];
 export var ListAgreementInvoiceLineItemsInput$: StaticStructureSchema = [3, n0, _LAILII,
   0,
-  [_aI, _gB, _iI, _iTn, _iBP, _bIT, _aIT, _mR, _nT],
+  [_aI, _gB, _iI, _iTn, _iBP, _bIT, _aIT, _mRa, _nT],
   [0, 0, 0, 0, () => InvoiceBillingPeriod$, 4, 4, 1, 0], 2
 ];
 export var ListAgreementInvoiceLineItemsOutput$: StaticStructureSchema = [3, n0, _LAILIO,
@@ -1118,7 +1139,7 @@ export var ListAgreementInvoiceLineItemsOutput$: StaticStructureSchema = [3, n0,
 ];
 export var ListAgreementPaymentRequestsInput$: StaticStructureSchema = [3, n0, _LAPRI,
   0,
-  [_pT, _aTg, _ca, _aI, _st, _mR, _nT],
+  [_pT, _aTg, _ca, _aI, _st, _mRa, _nT],
   [0, 0, 0, 0, 0, 1, 0], 1
 ];
 export var ListAgreementPaymentRequestsOutput$: StaticStructureSchema = [3, n0, _LAPRO,
@@ -1128,7 +1149,7 @@ export var ListAgreementPaymentRequestsOutput$: StaticStructureSchema = [3, n0, 
 ];
 export var ListAgreementRequestsInput$: StaticStructureSchema = [3, n0, _LARI,
   0,
-  [_ca, _st, _rIe, _mR, _nT],
+  [_ca, _st, _rIe, _mRa, _nT],
   [0, 0, 0, 1, 0]
 ];
 export var ListAgreementRequestsOutput$: StaticStructureSchema = [3, n0, _LARO,
@@ -1138,7 +1159,7 @@ export var ListAgreementRequestsOutput$: StaticStructureSchema = [3, n0, _LARO,
 ];
 export var ListBillingAdjustmentRequestsInput$: StaticStructureSchema = [3, n0, _LBARI,
   0,
-  [_aI, _st, _cAr, _cB, _mR, _ca, _aTg, _nT],
+  [_aI, _st, _cAr, _cB, _mRa, _ca, _aTg, _nT],
   [0, 0, 4, 4, 1, 0, 0, 0]
 ];
 export var ListBillingAdjustmentRequestsOutput$: StaticStructureSchema = [3, n0, _LBARO,
@@ -1153,8 +1174,8 @@ export var NetPaymentTerm$: StaticStructureSchema = [3, n0, _NPT,
 ];
 export var PaymentRequestSummary$: StaticStructureSchema = [3, n0, _PRS,
   0,
-  [_pRI, _aI, _st, _n, _cI, _cAh, _cC, _cA, _uA],
-  [0, 0, 0, 0, 0, 0, 0, 4, 4]
+  [_pRI, _aI, _st, _n, _cI, _cAh, _cC, _iI, _cA, _uA],
+  [0, 0, 0, 0, 0, 0, 0, 0, 4, 4]
 ];
 export var PaymentScheduleEntry$: StaticStructureSchema = [3, n0, _PSE,
   0,
@@ -1258,7 +1279,7 @@ export var RenewalSummary$: StaticStructureSchema = [3, n0, _RS,
 ];
 export var RenewalTerm$: StaticStructureSchema = [3, n0, _RTe,
   0,
-  [_t, _i, _con, _lP, _mRa, _aD, _pIr, _tT],
+  [_t, _i, _con, _lP, _mRax, _aD, _pIr, _tT],
   [0, 0, () => RenewalTermConfiguration$, 0, 1, 0, () => PriceIncrease$, () => TermTemplateList]
 ];
 export var RenewalTermConfiguration$: StaticStructureSchema = [3, n0, _RTC,
@@ -1283,7 +1304,7 @@ export var ScheduleItem$: StaticStructureSchema = [3, n0, _SI,
 ];
 export var SearchAgreementsInput$: StaticStructureSchema = [3, n0, _SAI,
   0,
-  [_ca, _fi, _so, _mR, _nT],
+  [_ca, _fi, _so, _mRa, _nT],
   [0, () => FilterList, () => Sort$, 1, 0]
 ];
 export var SearchAgreementsOutput$: StaticStructureSchema = [3, n0, _SAO,
@@ -1308,13 +1329,13 @@ export var SendAgreementCancellationRequestOutput$: StaticStructureSchema = [3, 
 ];
 export var SendAgreementPaymentRequestInput$: StaticStructureSchema = [3, n0, _SAPRI,
   0,
-  [_aI, _tI, _n, _cAh, _cT, _d],
-  [0, 0, 0, 0, [0, 4], [() => PaymentRequestDescription, 0]], 4
+  [_aI, _tI, _n, _cAh, _cT, _d, _iD],
+  [0, 0, 0, 0, [0, 4], [() => PaymentRequestDescription, 0], [() => InvoiceDescription, 0]], 4
 ];
 export var SendAgreementPaymentRequestOutput$: StaticStructureSchema = [3, n0, _SAPRO,
   0,
-  [_pRI, _aI, _st, _n, _d, _cAh, _cC, _cA],
-  [0, 0, 0, 0, [() => PaymentRequestDescription, 0], 0, 0, 4]
+  [_pRI, _aI, _st, _n, _d, _iD, _cAh, _cC, _cA],
+  [0, 0, 0, 0, [() => PaymentRequestDescription, 0], [() => InvoiceDescription, 0], 0, 0, 4]
 ];
 export var Sort$: StaticStructureSchema = [3, n0, _So,
   0,
@@ -1378,12 +1399,12 @@ export var ValidityTerm$: StaticStructureSchema = [3, n0, _VT,
 ];
 export var VariablePaymentTerm$: StaticStructureSchema = [3, n0, _VPT,
   0,
-  [_t, _i, _cC, _mTCA, _con],
-  [0, 0, 0, 0, () => VariablePaymentTermConfiguration$]
+  [_t, _i, _cC, _mTCA, _con, _pRAS],
+  [0, 0, 0, 0, () => VariablePaymentTermConfiguration$, 64 | 0]
 ];
 export var VariablePaymentTermConfiguration$: StaticStructureSchema = [3, n0, _VPTC,
   0,
-  [_pRAS, _eD],
+  [_pRASa, _eD],
   [0, 0], 1
 ];
 var AcceptedTermList: StaticListSchema = [1, n0, _ATL,
@@ -1454,6 +1475,9 @@ var BuyerAgreementApprovalPlanLevels: StaticListSchema = [1, n0, _BAAPLu,
   0, [() => BuyerAgreementApprovalPlanLevel$,
     0]
 ];
+var BuyerAgreementApprovalPolicyRules: StaticListSchema = [1, n0, _BAAPRu,
+  0, () => BuyerAgreementApprovalPolicyRule$
+];
 var BuyerApproverOutcomes: StaticListSchema = [1, n0, _BAO,
   0, [() => ApproverOutcome$,
     0]
@@ -1491,6 +1515,7 @@ var GrantList: StaticListSchema = [1, n0, _GL,
 var ItemizedChargeList: StaticListSchema = [1, n0, _ICL,
   0, () => ItemizedCharge$
 ];
+var PaymentRequestApprovalStrategyList = 64 | 0;
 var PaymentRequestSummaryList: StaticListSchema = [1, n0, _PRSL,
   0, () => PaymentRequestSummary$
 ];
