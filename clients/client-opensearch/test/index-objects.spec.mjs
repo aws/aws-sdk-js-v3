@@ -77,6 +77,10 @@ import {
   CancelDomainConfigChangeCommand,
   CancelDomainConfigChangeRequest$,
   CancelDomainConfigChangeResponse$,
+  CancelIngestionJob$,
+  CancelIngestionJobCommand,
+  CancelIngestionJobRequest$,
+  CancelIngestionJobResponse$,
   CancelledChangeProperty$,
   CancelServiceSoftwareUpdate$,
   CancelServiceSoftwareUpdateCommand,
@@ -127,6 +131,14 @@ import {
   CreateIndexCommand,
   CreateIndexRequest$,
   CreateIndexResponse$,
+  CreateIngestionJob$,
+  CreateIngestionJobCommand,
+  CreateIngestionJobRequest$,
+  CreateIngestionJobResponse$,
+  CreateIngestionStream$,
+  CreateIngestionStreamCommand,
+  CreateIngestionStreamRequest$,
+  CreateIngestionStreamResponse$,
   CreateOutboundConnection$,
   CreateOutboundConnectionCommand,
   CreateOutboundConnectionRequest$,
@@ -173,6 +185,10 @@ import {
   DeleteIndexCommand,
   DeleteIndexRequest$,
   DeleteIndexResponse$,
+  DeleteIngestionStream$,
+  DeleteIngestionStreamCommand,
+  DeleteIngestionStreamRequest$,
+  DeleteIngestionStreamResponse$,
   DeleteOutboundConnection$,
   DeleteOutboundConnectionCommand,
   DeleteOutboundConnectionRequest$,
@@ -358,6 +374,14 @@ import {
   GetIndexCommand,
   GetIndexRequest$,
   GetIndexResponse$,
+  GetIngestionJob$,
+  GetIngestionJobCommand,
+  GetIngestionJobRequest$,
+  GetIngestionJobResponse$,
+  GetIngestionStream$,
+  GetIngestionStreamCommand,
+  GetIngestionStreamRequest$,
+  GetIngestionStreamResponse$,
   GetMigration$,
   GetMigrationCommand,
   GetMigrationRequest$,
@@ -385,6 +409,23 @@ import {
   InboundConnectionStatus$,
   InboundConnectionStatusCode,
   IndexStatus,
+  IngestionInitialScan,
+  IngestionIssue$,
+  IngestionIssueCode,
+  IngestionJobDetail$,
+  IngestionJobS3Source$,
+  IngestionJobSource$,
+  IngestionJobStatus,
+  IngestionJobSummary$,
+  IngestionS3Statistics$,
+  IngestionState,
+  IngestionStatistics$,
+  IngestionStreamBucketConfig$,
+  IngestionStreamDetail$,
+  IngestionStreamS3Source$,
+  IngestionStreamSource$,
+  IngestionStreamStatus,
+  IngestionStreamSummary$,
   InitiatedBy,
   Insight$,
   InsightEntity$,
@@ -449,6 +490,14 @@ import {
   ListDomainsForPackageCommand,
   ListDomainsForPackageRequest$,
   ListDomainsForPackageResponse$,
+  ListIngestionJobs$,
+  ListIngestionJobsCommand,
+  ListIngestionJobsRequest$,
+  ListIngestionJobsResponse$,
+  ListIngestionStreams$,
+  ListIngestionStreamsCommand,
+  ListIngestionStreamsRequest$,
+  ListIngestionStreamsResponse$,
   ListInsights$,
   ListInsightsCommand,
   ListInsightsRequest$,
@@ -549,6 +598,8 @@ import {
   paginateListApplications,
   paginateListDomainMaintenances,
   paginateListDomainsForPackage,
+  paginateListIngestionJobs,
+  paginateListIngestionStreams,
   paginateListInstanceTypeDetails,
   paginateListPackagesForDomain,
   paginateListScheduledActions,
@@ -755,6 +806,8 @@ assert(typeof AuthorizeVpcEndpointAccessCommand === "function");
 assert(typeof AuthorizeVpcEndpointAccess$ === "object");
 assert(typeof CancelDomainConfigChangeCommand === "function");
 assert(typeof CancelDomainConfigChange$ === "object");
+assert(typeof CancelIngestionJobCommand === "function");
+assert(typeof CancelIngestionJob$ === "object");
 assert(typeof CancelServiceSoftwareUpdateCommand === "function");
 assert(typeof CancelServiceSoftwareUpdate$ === "object");
 assert(typeof CompareDomainConfigurationCommand === "function");
@@ -765,6 +818,10 @@ assert(typeof CreateDomainCommand === "function");
 assert(typeof CreateDomain$ === "object");
 assert(typeof CreateIndexCommand === "function");
 assert(typeof CreateIndex$ === "object");
+assert(typeof CreateIngestionJobCommand === "function");
+assert(typeof CreateIngestionJob$ === "object");
+assert(typeof CreateIngestionStreamCommand === "function");
+assert(typeof CreateIngestionStream$ === "object");
 assert(typeof CreateOutboundConnectionCommand === "function");
 assert(typeof CreateOutboundConnection$ === "object");
 assert(typeof CreatePackageCommand === "function");
@@ -783,6 +840,8 @@ assert(typeof DeleteInboundConnectionCommand === "function");
 assert(typeof DeleteInboundConnection$ === "object");
 assert(typeof DeleteIndexCommand === "function");
 assert(typeof DeleteIndex$ === "object");
+assert(typeof DeleteIngestionStreamCommand === "function");
+assert(typeof DeleteIngestionStream$ === "object");
 assert(typeof DeleteOutboundConnectionCommand === "function");
 assert(typeof DeleteOutboundConnection$ === "object");
 assert(typeof DeletePackageCommand === "function");
@@ -851,6 +910,10 @@ assert(typeof GetDomainMaintenanceStatusCommand === "function");
 assert(typeof GetDomainMaintenanceStatus$ === "object");
 assert(typeof GetIndexCommand === "function");
 assert(typeof GetIndex$ === "object");
+assert(typeof GetIngestionJobCommand === "function");
+assert(typeof GetIngestionJob$ === "object");
+assert(typeof GetIngestionStreamCommand === "function");
+assert(typeof GetIngestionStream$ === "object");
 assert(typeof GetMigrationCommand === "function");
 assert(typeof GetMigration$ === "object");
 assert(typeof GetPackageVersionHistoryCommand === "function");
@@ -875,6 +938,10 @@ assert(typeof ListDomainNamesCommand === "function");
 assert(typeof ListDomainNames$ === "object");
 assert(typeof ListDomainsForPackageCommand === "function");
 assert(typeof ListDomainsForPackage$ === "object");
+assert(typeof ListIngestionJobsCommand === "function");
+assert(typeof ListIngestionJobs$ === "object");
+assert(typeof ListIngestionStreamsCommand === "function");
+assert(typeof ListIngestionStreams$ === "object");
 assert(typeof ListInsightsCommand === "function");
 assert(typeof ListInsights$ === "object");
 assert(typeof ListInstanceTypeDetailsCommand === "function");
@@ -987,6 +1054,8 @@ assert(typeof AvailabilityZoneInfo$ === "object");
 assert(typeof AWSDomainInformation$ === "object");
 assert(typeof CancelDomainConfigChangeRequest$ === "object");
 assert(typeof CancelDomainConfigChangeResponse$ === "object");
+assert(typeof CancelIngestionJobRequest$ === "object");
+assert(typeof CancelIngestionJobResponse$ === "object");
 assert(typeof CancelledChangeProperty$ === "object");
 assert(typeof CancelServiceSoftwareUpdateRequest$ === "object");
 assert(typeof CancelServiceSoftwareUpdateResponse$ === "object");
@@ -1020,6 +1089,10 @@ assert(typeof CreateDomainRequest$ === "object");
 assert(typeof CreateDomainResponse$ === "object");
 assert(typeof CreateIndexRequest$ === "object");
 assert(typeof CreateIndexResponse$ === "object");
+assert(typeof CreateIngestionJobRequest$ === "object");
+assert(typeof CreateIngestionJobResponse$ === "object");
+assert(typeof CreateIngestionStreamRequest$ === "object");
+assert(typeof CreateIngestionStreamResponse$ === "object");
 assert(typeof CreateOutboundConnectionRequest$ === "object");
 assert(typeof CreateOutboundConnectionResponse$ === "object");
 assert(typeof CreatePackageRequest$ === "object");
@@ -1044,6 +1117,8 @@ assert(typeof DeleteInboundConnectionRequest$ === "object");
 assert(typeof DeleteInboundConnectionResponse$ === "object");
 assert(typeof DeleteIndexRequest$ === "object");
 assert(typeof DeleteIndexResponse$ === "object");
+assert(typeof DeleteIngestionStreamRequest$ === "object");
+assert(typeof DeleteIngestionStreamResponse$ === "object");
 assert(typeof DeleteOutboundConnectionRequest$ === "object");
 assert(typeof DeleteOutboundConnectionResponse$ === "object");
 assert(typeof DeletePackageRequest$ === "object");
@@ -1142,6 +1217,10 @@ assert(typeof GetDomainMaintenanceStatusRequest$ === "object");
 assert(typeof GetDomainMaintenanceStatusResponse$ === "object");
 assert(typeof GetIndexRequest$ === "object");
 assert(typeof GetIndexResponse$ === "object");
+assert(typeof GetIngestionJobRequest$ === "object");
+assert(typeof GetIngestionJobResponse$ === "object");
+assert(typeof GetIngestionStreamRequest$ === "object");
+assert(typeof GetIngestionStreamResponse$ === "object");
 assert(typeof GetMigrationRequest$ === "object");
 assert(typeof GetMigrationResponse$ === "object");
 assert(typeof GetPackageVersionHistoryRequest$ === "object");
@@ -1159,6 +1238,18 @@ assert(typeof IdentityCenterOptionsInput$ === "object");
 assert(typeof IdentityCenterOptionsStatus$ === "object");
 assert(typeof InboundConnection$ === "object");
 assert(typeof InboundConnectionStatus$ === "object");
+assert(typeof IngestionIssue$ === "object");
+assert(typeof IngestionJobDetail$ === "object");
+assert(typeof IngestionJobS3Source$ === "object");
+assert(typeof IngestionJobSource$ === "object");
+assert(typeof IngestionJobSummary$ === "object");
+assert(typeof IngestionS3Statistics$ === "object");
+assert(typeof IngestionStatistics$ === "object");
+assert(typeof IngestionStreamBucketConfig$ === "object");
+assert(typeof IngestionStreamDetail$ === "object");
+assert(typeof IngestionStreamS3Source$ === "object");
+assert(typeof IngestionStreamSource$ === "object");
+assert(typeof IngestionStreamSummary$ === "object");
 assert(typeof Insight$ === "object");
 assert(typeof InsightEntity$ === "object");
 assert(typeof InsightFeedbackEntity$ === "object");
@@ -1188,6 +1279,10 @@ assert(typeof ListDomainNamesRequest$ === "object");
 assert(typeof ListDomainNamesResponse$ === "object");
 assert(typeof ListDomainsForPackageRequest$ === "object");
 assert(typeof ListDomainsForPackageResponse$ === "object");
+assert(typeof ListIngestionJobsRequest$ === "object");
+assert(typeof ListIngestionJobsResponse$ === "object");
+assert(typeof ListIngestionStreamsRequest$ === "object");
+assert(typeof ListIngestionStreamsResponse$ === "object");
 assert(typeof ListInsightsRequest$ === "object");
 assert(typeof ListInsightsResponse$ === "object");
 assert(typeof ListInstanceTypeDetailsRequest$ === "object");
@@ -1364,6 +1459,11 @@ assert(typeof EngineMode === "object");
 assert(typeof EngineType === "object");
 assert(typeof InboundConnectionStatusCode === "object");
 assert(typeof IndexStatus === "object");
+assert(typeof IngestionInitialScan === "object");
+assert(typeof IngestionIssueCode === "object");
+assert(typeof IngestionJobStatus === "object");
+assert(typeof IngestionState === "object");
+assert(typeof IngestionStreamStatus === "object");
 assert(typeof InitiatedBy === "object");
 assert(typeof InsightEntityType === "object");
 assert(typeof InsightFeedbackEntityType === "object");
@@ -1463,6 +1563,8 @@ assert(typeof paginateGetUpgradeHistory === "function");
 assert(typeof paginateListApplications === "function");
 assert(typeof paginateListDomainMaintenances === "function");
 assert(typeof paginateListDomainsForPackage === "function");
+assert(typeof paginateListIngestionJobs === "function");
+assert(typeof paginateListIngestionStreams === "function");
 assert(typeof paginateListInstanceTypeDetails === "function");
 assert(typeof paginateListPackagesForDomain === "function");
 assert(typeof paginateListScheduledActions === "function");

@@ -27,15 +27,16 @@ import type {
   DomainUseCase,
   EncryptionMode,
   EngineMode,
-  EngineType,
   InboundConnectionStatusCode,
   IndexStatus,
+  IngestionInitialScan,
+  IngestionIssueCode,
+  IngestionJobStatus,
+  IngestionState,
+  IngestionStreamStatus,
   InitiatedBy,
   InsightEntityType,
-  InsightFeedbackEntityType,
-  InsightFeedbackThumbs,
   InsightFieldType,
-  InsightResponseStatus,
   IPAddressType,
   LogType,
   MaintenanceStatus,
@@ -1713,6 +1714,52 @@ export interface CancelDomainConfigChangeResponse {
    * @public
    */
   DryRun?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CancelIngestionJobRequest {
+  /**
+   * <p>The name of the domain that the ingestion job belongs to.</p>
+   * @public
+   */
+  DomainName: string | undefined;
+
+  /**
+   * <p>The unique identifier of the ingestion job to cancel.</p>
+   * @public
+   */
+  IngestionJobId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CancelIngestionJobResponse {
+  /**
+   * <p>The unique identifier of the cancelled ingestion job.</p>
+   * @public
+   */
+  IngestionJobId?: string | undefined;
+
+  /**
+   * <p>The name of the domain that the ingestion job belongs to.</p>
+   * @public
+   */
+  DomainName?: string | undefined;
+
+  /**
+   * <p>The name of the cancelled ingestion job.</p>
+   * @public
+   */
+  IngestionJobName?: string | undefined;
+
+  /**
+   * <p>The current status of the ingestion job.</p>
+   * @public
+   */
+  Status?: IngestionJobStatus | undefined;
 }
 
 /**
@@ -3790,6 +3837,612 @@ export interface CreateIndexResponse {
 }
 
 /**
+ * <p>The Amazon S3 source configuration for an ingestion job.</p>
+ * @public
+ */
+export interface IngestionJobS3Source {
+  /**
+   * <p>The name or Amazon Resource Name (ARN) of the Amazon S3 bucket to ingest data
+   *             from.</p>
+   * @public
+   */
+  Bucket: string | undefined;
+
+  /**
+   * <p>The Amazon Web Services account ID that owns the Amazon S3 bucket.</p>
+   * @public
+   */
+  BucketOwnerAccountId?: string | undefined;
+
+  /**
+   * <p>A key prefix that limits ingestion to objects in the Amazon S3 bucket whose keys
+   *             begin with the prefix.</p>
+   * @public
+   */
+  KeyPrefix?: string | undefined;
+}
+
+/**
+ * <p>The source that an ingestion job ingests data from.</p>
+ * @public
+ */
+export interface IngestionJobSource {
+  /**
+   * <p>The Amazon S3 source configuration for the ingestion job.</p>
+   * @public
+   */
+  S3: IngestionJobS3Source | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateIngestionJobRequest {
+  /**
+   * <p>The name of the domain to ingest data into.</p>
+   * @public
+   */
+  DomainName: string | undefined;
+
+  /**
+   * <p>The name of the ingestion job. The name must be unique within the domain.</p>
+   * @public
+   */
+  IngestionJobName: string | undefined;
+
+  /**
+   * <p>The name of the index to ingest documents into.</p>
+   * @public
+   */
+  IndexName: string | undefined;
+
+  /**
+   * <p>The name of the index where documents that fail to be ingested are recorded.</p>
+   * @public
+   */
+  FailureIndexName?: string | undefined;
+
+  /**
+   * <p>The Amazon S3 source to ingest data from.</p>
+   * @public
+   */
+  Source: IngestionJobSource | undefined;
+
+  /**
+   * <p>A list of tags to add to the ingestion job upon creation. You can specify up to 50
+   *             tags.</p>
+   * @public
+   */
+  TagList?: Tag[] | undefined;
+}
+
+/**
+ * <p>An issue that affects an ingestion job or ingestion stream. An issue is either a
+ *             reason that the ingestion reached a terminal failure state or an active alert about an
+ *             operational problem.</p>
+ * @public
+ */
+export interface IngestionIssue {
+  /**
+   * <p>The code that identifies the issue.</p>
+   * @public
+   */
+  Code?: IngestionIssueCode | undefined;
+
+  /**
+   * <p>A description of the issue.</p>
+   * @public
+   */
+  Message?: string | undefined;
+}
+
+/**
+ * <p>Processing statistics for the Amazon S3 objects in an ingestion source.</p>
+ * @public
+ */
+export interface IngestionS3Statistics {
+  /**
+   * <p>The number of Amazon S3 objects discovered for ingestion.</p>
+   * @public
+   */
+  ObjectsDiscovered?: number | undefined;
+
+  /**
+   * <p>The number of Amazon S3 objects successfully ingested.</p>
+   * @public
+   */
+  ObjectsIngested?: number | undefined;
+
+  /**
+   * <p>The number of Amazon S3 objects that failed to be ingested.</p>
+   * @public
+   */
+  ObjectsFailed?: number | undefined;
+}
+
+/**
+ * <p>Processing statistics for an ingestion job or ingestion stream.</p>
+ * @public
+ */
+export interface IngestionStatistics {
+  /**
+   * <p>Processing statistics for the Amazon S3 source.</p>
+   * @public
+   */
+  S3?: IngestionS3Statistics | undefined;
+}
+
+/**
+ * <p>Details about an ingestion job.</p>
+ * @public
+ */
+export interface IngestionJobDetail {
+  /**
+   * <p>The unique identifier of the ingestion job.</p>
+   * @public
+   */
+  IngestionJobId?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the ingestion job.</p>
+   * @public
+   */
+  Arn?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the domain that the ingestion job belongs
+   *             to.</p>
+   * @public
+   */
+  DomainArn?: string | undefined;
+
+  /**
+   * <p>The name of the domain that the ingestion job belongs to.</p>
+   * @public
+   */
+  DomainName?: string | undefined;
+
+  /**
+   * <p>The name of the ingestion job.</p>
+   * @public
+   */
+  IngestionJobName?: string | undefined;
+
+  /**
+   * <p>The name of the index that documents are ingested into.</p>
+   * @public
+   */
+  IndexName?: string | undefined;
+
+  /**
+   * <p>The name of the index where documents that fail to be ingested are recorded.</p>
+   * @public
+   */
+  FailureIndexName?: string | undefined;
+
+  /**
+   * <p>The Amazon S3 source that the ingestion job ingests data from.</p>
+   * @public
+   */
+  Source?: IngestionJobSource | undefined;
+
+  /**
+   * <p>The current lifecycle status of the ingestion job can be one of the following values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>CREATING</code> - The ingestion job is being created.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ACTIVE</code> - The ingestion job is running.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>COMPLETED</code> - The ingestion job finished processing the
+   *                     source.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>CANCELLING</code> - The ingestion job is being cancelled.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>CANCELLED</code> - The ingestion job was cancelled.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FAILED</code> - The ingestion job stopped because of an error. For
+   *                     details, see <code>FailureReasons</code>.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>CREATE_FAILED</code> - The ingestion job could not be created.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>CANCEL_FAILED</code> - The ingestion job could not be
+   *                     cancelled.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Status?: IngestionJobStatus | undefined;
+
+  /**
+   * <p>The date and time when the ingestion job was created.</p>
+   * @public
+   */
+  CreatedAt?: Date | undefined;
+
+  /**
+   * <p>The date and time when the ingestion job was last updated.</p>
+   * @public
+   */
+  UpdatedAt?: Date | undefined;
+
+  /**
+   * <p>The current processing state of the ingestion job can be one of the following values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>STARTING</code> - The ingestion job is preparing to process the
+   *                     source.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SCANNING</code> - The ingestion job is listing objects in the Amazon S3
+   *                     source.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>INGESTION_IN_PROGRESS</code> - The ingestion job is indexing
+   *                     documents.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>INGESTION_COMPLETE</code> - The ingestion job finished indexing all
+   *                     discovered objects.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>STOPPED</code> - Processing stopped, for example because the job was
+   *                     cancelled.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FAILED</code> - Processing stopped because of an error.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  State?: IngestionState | undefined;
+
+  /**
+   * <p>Processing statistics for the ingestion job, such as the number of Amazon S3
+   *             objects discovered, ingested, and failed.</p>
+   * @public
+   */
+  Statistics?: IngestionStatistics | undefined;
+
+  /**
+   * <p>The reasons that the ingestion job reached a terminal failure state, if
+   *             applicable.</p>
+   * @public
+   */
+  FailureReasons?: IngestionIssue[] | undefined;
+
+  /**
+   * <p>Active alerts about operational issues that currently affect the ingestion job.
+   *             Alerts are cleared when the issue is resolved.</p>
+   * @public
+   */
+  ActiveAlerts?: IngestionIssue[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateIngestionJobResponse {
+  /**
+   * <p>Details about the created ingestion job.</p>
+   * @public
+   */
+  IngestionJobDetail?: IngestionJobDetail | undefined;
+}
+
+/**
+ * <p>The configuration for an Amazon S3 bucket that an ingestion stream ingests data
+ *             from.</p>
+ * @public
+ */
+export interface IngestionStreamBucketConfig {
+  /**
+   * <p>The name or Amazon Resource Name (ARN) of the Amazon S3 bucket to ingest data
+   *             from.</p>
+   * @public
+   */
+  Bucket: string | undefined;
+
+  /**
+   * <p>The Amazon Web Services account ID that owns the Amazon S3 bucket. If omitted, the
+   *             bucket is assumed to be owned by the same account as the one in
+   *                 <code>SqsArn</code>. For cross-account buckets, you must set this value to the
+   *             account ID of the bucket owner.</p>
+   * @public
+   */
+  BucketOwnerAccountId?: string | undefined;
+
+  /**
+   * <p>Specifies whether to perform a one-time scan of the objects that already exist in the
+   *             bucket before the stream begins processing Amazon S3 event notifications. If
+   *                 <code>DISABLED</code>, only new objects are ingested.</p>
+   * @public
+   */
+  InitialScan?: IngestionInitialScan | undefined;
+}
+
+/**
+ * <p>The Amazon S3 source configuration for an ingestion stream.</p>
+ * @public
+ */
+export interface IngestionStreamS3Source {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Amazon SQS queue that receives Amazon S3 event
+   *             notifications for the source buckets.</p>
+   * @public
+   */
+  SqsArn: string | undefined;
+
+  /**
+   * <p>The configuration for each Amazon S3 bucket that the ingestion stream ingests data
+   *             from. You can specify up to 5 buckets.</p>
+   * @public
+   */
+  Buckets?: IngestionStreamBucketConfig[] | undefined;
+}
+
+/**
+ * <p>The source that an ingestion stream ingests data from.</p>
+ * @public
+ */
+export interface IngestionStreamSource {
+  /**
+   * <p>The Amazon S3 source configuration for the ingestion stream.</p>
+   * @public
+   */
+  S3: IngestionStreamS3Source | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateIngestionStreamRequest {
+  /**
+   * <p>The name of the domain to ingest data into.</p>
+   * @public
+   */
+  DomainName: string | undefined;
+
+  /**
+   * <p>The name of the ingestion stream. The name must be unique within the domain.</p>
+   * @public
+   */
+  IngestionStreamName: string | undefined;
+
+  /**
+   * <p>The name of the index to ingest documents into.</p>
+   * @public
+   */
+  IndexName: string | undefined;
+
+  /**
+   * <p>The name of the index where documents that fail to be ingested are recorded.</p>
+   * @public
+   */
+  FailureIndexName?: string | undefined;
+
+  /**
+   * <p>The Amazon S3 source to ingest data from, including the Amazon SQS queue that
+   *             receives Amazon S3 event notifications.</p>
+   * @public
+   */
+  Source: IngestionStreamSource | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM role that OpenSearch Service assumes to
+   *             read data from the source. You must use a role that is in the same account as the
+   *             domain.</p>
+   * @public
+   */
+  RoleArn: string | undefined;
+
+  /**
+   * <p>A list of tags to add to the ingestion stream upon creation. You can specify up to 50
+   *             tags.</p>
+   * @public
+   */
+  TagList?: Tag[] | undefined;
+}
+
+/**
+ * <p>Details about an ingestion stream.</p>
+ * @public
+ */
+export interface IngestionStreamDetail {
+  /**
+   * <p>The unique identifier of the ingestion stream.</p>
+   * @public
+   */
+  IngestionStreamId?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the ingestion stream.</p>
+   * @public
+   */
+  Arn?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the domain that the ingestion stream belongs
+   *             to.</p>
+   * @public
+   */
+  DomainArn?: string | undefined;
+
+  /**
+   * <p>The name of the domain that the ingestion stream belongs to.</p>
+   * @public
+   */
+  DomainName?: string | undefined;
+
+  /**
+   * <p>The name of the ingestion stream.</p>
+   * @public
+   */
+  IngestionStreamName?: string | undefined;
+
+  /**
+   * <p>The name of the index that documents are ingested into.</p>
+   * @public
+   */
+  IndexName?: string | undefined;
+
+  /**
+   * <p>The name of the index where documents that fail to be ingested are recorded.</p>
+   * @public
+   */
+  FailureIndexName?: string | undefined;
+
+  /**
+   * <p>The Amazon S3 source that the ingestion stream ingests data from.</p>
+   * @public
+   */
+  Source?: IngestionStreamSource | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM role that OpenSearch Service assumes to
+   *             read data from the source.</p>
+   * @public
+   */
+  RoleArn?: string | undefined;
+
+  /**
+   * <p>The current lifecycle status of the ingestion stream can be one of the following values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>CREATING</code> - The ingestion stream is being created.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>ACTIVE</code> - The ingestion stream is running.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DELETING</code> - The ingestion stream is being deleted.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DELETED</code> - The ingestion stream was deleted.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>CREATE_FAILED</code> - The ingestion stream could not be
+   *                     created.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DELETE_FAILED</code> - The ingestion stream could not be
+   *                     deleted.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Status?: IngestionStreamStatus | undefined;
+
+  /**
+   * <p>The date and time when the ingestion stream was created.</p>
+   * @public
+   */
+  CreatedAt?: Date | undefined;
+
+  /**
+   * <p>The date and time when the ingestion stream was last updated.</p>
+   * @public
+   */
+  UpdatedAt?: Date | undefined;
+
+  /**
+   * <p>The current processing state of the ingestion stream can be one of the following values:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>STARTING</code> - The ingestion stream is preparing to process the
+   *                     source.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SCANNING</code> - The ingestion stream is scanning existing objects in
+   *                     a bucket that has <code>InitialScan</code> enabled.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>INGESTION_IN_PROGRESS</code> - The ingestion stream is indexing
+   *                     documents.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>INGESTION_COMPLETE</code> - The ingestion stream finished indexing all
+   *                     objects received so far.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>STOPPED</code> - Processing stopped, for example because the stream was
+   *                     deleted.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FAILED</code> - Processing stopped because of an error.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  State?: IngestionState | undefined;
+
+  /**
+   * <p>Processing statistics for the ingestion stream, such as the number of Amazon S3
+   *             objects discovered, ingested, and failed.</p>
+   * @public
+   */
+  Statistics?: IngestionStatistics | undefined;
+
+  /**
+   * <p>The reasons that the ingestion stream reached a terminal failure state, if
+   *             applicable.</p>
+   * @public
+   */
+  FailureReasons?: IngestionIssue[] | undefined;
+
+  /**
+   * <p>Active alerts about operational issues that currently affect the ingestion stream.
+   *             Alerts are cleared when the issue is resolved.</p>
+   * @public
+   */
+  ActiveAlerts?: IngestionIssue[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateIngestionStreamResponse {
+  /**
+   * <p>Details about the created ingestion stream.</p>
+   * @public
+   */
+  IngestionStreamDetail?: IngestionStreamDetail | undefined;
+}
+
+/**
  * <p>Cross-cluster search specific connection properties.</p>
  * @public
  */
@@ -4492,6 +5145,52 @@ export interface DeleteIndexResponse {
    * @public
    */
   Status: IndexStatus | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteIngestionStreamRequest {
+  /**
+   * <p>The name of the domain that the ingestion stream belongs to.</p>
+   * @public
+   */
+  DomainName: string | undefined;
+
+  /**
+   * <p>The unique identifier of the ingestion stream to delete.</p>
+   * @public
+   */
+  IngestionStreamId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteIngestionStreamResponse {
+  /**
+   * <p>The unique identifier of the deleted ingestion stream.</p>
+   * @public
+   */
+  IngestionStreamId?: string | undefined;
+
+  /**
+   * <p>The name of the domain that the ingestion stream belonged to.</p>
+   * @public
+   */
+  DomainName?: string | undefined;
+
+  /**
+   * <p>The name of the deleted ingestion stream.</p>
+   * @public
+   */
+  IngestionStreamName?: string | undefined;
+
+  /**
+   * <p>The current status of the ingestion stream.</p>
+   * @public
+   */
+  Status?: IngestionStreamStatus | undefined;
 }
 
 /**
@@ -7702,6 +8401,62 @@ export interface GetIndexResponse {
 /**
  * @public
  */
+export interface GetIngestionJobRequest {
+  /**
+   * <p>The name of the domain that the ingestion job belongs to.</p>
+   * @public
+   */
+  DomainName: string | undefined;
+
+  /**
+   * <p>The unique identifier of the ingestion job to retrieve.</p>
+   * @public
+   */
+  IngestionJobId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetIngestionJobResponse {
+  /**
+   * <p>Details about the requested ingestion job.</p>
+   * @public
+   */
+  IngestionJobDetail?: IngestionJobDetail | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetIngestionStreamRequest {
+  /**
+   * <p>The name of the domain that the ingestion stream belongs to.</p>
+   * @public
+   */
+  DomainName: string | undefined;
+
+  /**
+   * <p>The unique identifier of the ingestion stream to retrieve.</p>
+   * @public
+   */
+  IngestionStreamId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetIngestionStreamResponse {
+  /**
+   * <p>Details about the requested ingestion stream.</p>
+   * @public
+   */
+  IngestionStreamDetail?: IngestionStreamDetail | undefined;
+}
+
+/**
+ * @public
+ */
 export interface GetMigrationRequest {
   /**
    * <p>The unique identifier of the migration job to retrieve.</p>
@@ -8053,555 +8808,4 @@ export interface GetUpgradeStatusRequest {
    * @public
    */
   DomainName: string | undefined;
-}
-
-/**
- * <p>Container for the response returned by the <code>GetUpgradeStatus</code> operation.</p>
- * @public
- */
-export interface GetUpgradeStatusResponse {
-  /**
-   * <p>One of three steps that an upgrade or upgrade eligibility check goes through.</p>
-   * @public
-   */
-  UpgradeStep?: UpgradeStep | undefined;
-
-  /**
-   * <p>The status of the current step that an upgrade is on.</p>
-   * @public
-   */
-  StepStatus?: UpgradeStatus | undefined;
-
-  /**
-   * <p>A string that describes the update.</p>
-   * @public
-   */
-  UpgradeName?: string | undefined;
-}
-
-/**
- * <p>Specifies the entity for which to submit insight feedback. An entity represents an
- *             Amazon OpenSearch Service domain.</p>
- * @public
- */
-export interface InsightFeedbackEntity {
-  /**
-   * <p>The type of the entity. Possible values are <code>DomainName</code>.</p>
-   * @public
-   */
-  Type: InsightFeedbackEntityType | undefined;
-
-  /**
-   * <p>The value of the entity, such as a domain name.</p>
-   * @public
-   */
-  Value: string | undefined;
-}
-
-/**
- * <p>Container for the parameters to the <code>InsightFeedback</code> operation.</p>
- * @public
- */
-export interface InsightFeedbackRequest {
-  /**
-   * <p>The entity for which to submit insight feedback. Specifies the type and value of the
-   *             entity, such as a domain name.</p>
-   * @public
-   */
-  Entity: InsightFeedbackEntity | undefined;
-
-  /**
-   * <p>The unique identifier of the insight for which to submit feedback.</p>
-   * @public
-   */
-  InsightId: string | undefined;
-
-  /**
-   * <p>The thumbs up or thumbs down feedback for the insight. Possible values are
-   *             <code>Up</code> and <code>Down</code>.</p>
-   * @public
-   */
-  Thumbs: InsightFeedbackThumbs | undefined;
-
-  /**
-   * <p>Optional text feedback providing additional details about the insight. Maximum length
-   *             is 1000 characters.</p>
-   * @public
-   */
-  FeedbackText?: string | undefined;
-}
-
-/**
- * <p>The result of an <code>InsightFeedback</code> request. Contains the status of the
- *             feedback submission.</p>
- * @public
- */
-export interface InsightFeedbackResponse {
-  /**
-   * <p>The status of the feedback submission. Possible values are <code>SUCCESS</code> and
-   *             <code>ERROR</code>.</p>
-   * @public
-   */
-  Status?: InsightResponseStatus | undefined;
-}
-
-/**
- * @public
- */
-export interface ListApplicationsRequest {
-  /**
-   * <p>When <code>nextToken</code> is returned, there are more results available. The value
-   *             of <code>nextToken</code> is a unique pagination token for each page. Send the request
-   *             again using the returned token to retrieve the next page.</p>
-   * @public
-   */
-  nextToken?: string | undefined;
-
-  /**
-   * <p>Filters the list of OpenSearch applications by status. Possible values:
-   *                 <code>CREATING</code>, <code>UPDATING</code>, <code>DELETING</code>,
-   *                 <code>FAILED</code>, <code>ACTIVE</code>, and <code>DELETED</code>.</p>
-   * @public
-   */
-  statuses?: ApplicationStatus[] | undefined;
-
-  /**
-   * <p>An optional parameter that specifies the maximum number of results to return for a
-   *             given request.</p>
-   * @public
-   */
-  maxResults?: number | undefined;
-}
-
-/**
- * <p>Basic details of an OpenSearch application.</p>
- * @public
- */
-export interface ApplicationSummary {
-  /**
-   * <p>The unique identifier of an OpenSearch application.</p>
-   * @public
-   */
-  id?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the domain. See <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/index.html">Identifiers for IAM Entities </a> in
-   *                 <i>Using Amazon Web Services Identity and Access Management</i> for
-   *             more information. </p>
-   * @public
-   */
-  arn?: string | undefined;
-
-  /**
-   * <p>The name of an OpenSearch application.</p>
-   * @public
-   */
-  name?: string | undefined;
-
-  /**
-   * <p>The endpoint URL of an OpenSearch application.</p>
-   * @public
-   */
-  endpoint?: string | undefined;
-
-  /**
-   * <p>The current status of an OpenSearch application. Possible values:
-   *                 <code>CREATING</code>, <code>UPDATING</code>, <code>DELETING</code>,
-   *                 <code>FAILED</code>, <code>ACTIVE</code>, and <code>DELETED</code>.</p>
-   * @public
-   */
-  status?: ApplicationStatus | undefined;
-
-  /**
-   * <p>The timestamp when an OpenSearch application was created.</p>
-   * @public
-   */
-  createdAt?: Date | undefined;
-
-  /**
-   * <p>The timestamp of the last update to an OpenSearch application.</p>
-   * @public
-   */
-  lastUpdatedAt?: Date | undefined;
-}
-
-/**
- * @public
- */
-export interface ListApplicationsResponse {
-  /**
-   * <p>Summarizes OpenSearch applications, including ID, ARN, name, endpoint, status,
-   *             creation time, and last update time.</p>
-   * @public
-   */
-  ApplicationSummaries?: ApplicationSummary[] | undefined;
-
-  /**
-   * <p>When <code>nextToken</code> is returned, there are more results available. The value
-   *             of <code>nextToken</code> is a unique pagination token for each page. Send the request
-   *             again using the returned token to retrieve the next page.</p>
-   * @public
-   */
-  nextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListDataSourceAttachmentsRequest {
-  /**
-   * <p>The unique identifier or name of the OpenSearch application to list attachments for.</p>
-   * @public
-   */
-  id: string | undefined;
-
-  /**
-   * <p>The pagination token from a previous call to retrieve the next set of results.</p>
-   * @public
-   */
-  nextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of results to return per page. The default is 50.</p>
-   * @public
-   */
-  maxResults?: number | undefined;
-}
-
-/**
- * <p>Summary information about a data source attachment, including its identifier, data source ARN, and current status.</p>
- * @public
- */
-export interface DataSourceAttachmentSummary {
-  /**
-   * <p>The unique identifier assigned to the data source attachment.</p>
-   * @public
-   */
-  attachmentId?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the domain. See <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/index.html">Identifiers for IAM Entities </a> in
-   *                 <i>Using Amazon Web Services Identity and Access Management</i> for
-   *             more information. </p>
-   * @public
-   */
-  dataSourceArn?: string | undefined;
-
-  /**
-   * <p>The current status of the data source attachment. Valid values are <code>PENDING</code>, <code>ATTACHED</code>, and <code>FAILED</code>.</p>
-   * @public
-   */
-  status?: DataSourceAttachmentStatus | undefined;
-}
-
-/**
- * @public
- */
-export interface ListDataSourceAttachmentsResponse {
-  /**
-   * <p>A list of data source attachment summaries for the specified application.</p>
-   * @public
-   */
-  attachments?: DataSourceAttachmentSummary[] | undefined;
-
-  /**
-   * <p>The pagination token to use in a subsequent call to retrieve the next set of results.</p>
-   * @public
-   */
-  nextToken?: string | undefined;
-}
-
-/**
- * <p>Container for the parameters to the <code>ListDataSources</code> operation.</p>
- * @public
- */
-export interface ListDataSourcesRequest {
-  /**
-   * <p>The name of the domain.</p>
-   * @public
-   */
-  DomainName: string | undefined;
-}
-
-/**
- * <p>Details about a direct-query data source.</p>
- * @public
- */
-export interface DataSourceDetails {
-  /**
-   * <p>The type of data source.</p>
-   * @public
-   */
-  DataSourceType?: DataSourceType | undefined;
-
-  /**
-   * <p>The name of the data source.</p>
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * <p>A description of the data source.</p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>The status of the data source.</p>
-   * @public
-   */
-  Status?: DataSourceStatus | undefined;
-}
-
-/**
- * <p>The result of a <code>ListDataSources</code> operation.</p>
- * @public
- */
-export interface ListDataSourcesResponse {
-  /**
-   * <p>A list of data sources associated with specified domain.</p>
-   * @public
-   */
-  DataSources?: DataSourceDetails[] | undefined;
-}
-
-/**
- * @public
- */
-export interface ListDirectQueryDataSourcesRequest {
-  /**
-   * <p>When <code>nextToken</code> is returned, there are more results available. The value
-   *             of <code>nextToken</code> is a unique pagination token for each page. Send the request
-   *             again using the returned token to retrieve the next page.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * <p> The configuration details for a data source that can be directly queried. </p>
- * @public
- */
-export interface DirectQueryDataSource {
-  /**
-   * <p> A unique, user-defined label to identify the data source within your OpenSearch
-   *             Service environment. </p>
-   * @public
-   */
-  DataSourceName?: string | undefined;
-
-  /**
-   * <p> The supported Amazon Web Services service that is used as the source for direct
-   *             queries in OpenSearch Service. </p>
-   * @public
-   */
-  DataSourceType?: DirectQueryDataSourceType | undefined;
-
-  /**
-   * <p> A description that provides additional context and details about the data
-   *             source.</p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p> A list of Amazon Resource Names (ARNs) for the OpenSearch collections that are
-   *             associated with the direct query data source. </p>
-   * @public
-   */
-  OpenSearchArns?: string[] | undefined;
-
-  /**
-   * <p> The unique, system-generated identifier that represents the data source.</p>
-   * @public
-   */
-  DataSourceArn?: string | undefined;
-
-  /**
-   * <p> A list of tags attached to a direct query data source.</p>
-   * @public
-   */
-  TagList?: Tag[] | undefined;
-}
-
-/**
- * @public
- */
-export interface ListDirectQueryDataSourcesResponse {
-  /**
-   * <p>When <code>nextToken</code> is returned, there are more results available. The value
-   *             of <code>nextToken</code> is a unique pagination token for each page. Send the request
-   *             again using the returned token to retrieve the next page.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p> A list of the direct query data sources that are returned by the
-   *                 <code>ListDirectQueryDataSources</code> API operation. </p>
-   * @public
-   */
-  DirectQueryDataSources?: DirectQueryDataSource[] | undefined;
-}
-
-/**
- * <p>Container for the parameters to the <code>ListDomainMaintenances</code>
- *             operation.</p>
- * @public
- */
-export interface ListDomainMaintenancesRequest {
-  /**
-   * <p>The name of the domain.</p>
-   * @public
-   */
-  DomainName: string | undefined;
-
-  /**
-   * <p>The name of the action.</p>
-   * @public
-   */
-  Action?: MaintenanceType | undefined;
-
-  /**
-   * <p>The status of the action.</p>
-   * @public
-   */
-  Status?: MaintenanceStatus | undefined;
-
-  /**
-   * <p>An optional parameter that specifies the maximum number of results to return. You can
-   *             use <code>nextToken</code> to get the next page of results.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>If your initial <code>ListDomainMaintenances</code> operation returns a
-   *                 <code>nextToken</code>, include the returned <code>nextToken</code> in subsequent
-   *                 <code>ListDomainMaintenances</code> operations, which returns results in the next
-   *             page.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * <p>Container for the domain maintenance details.</p>
- * @public
- */
-export interface DomainMaintenanceDetails {
-  /**
-   * <p>The ID of the requested action.</p>
-   * @public
-   */
-  MaintenanceId?: string | undefined;
-
-  /**
-   * <p>The name of the domain.</p>
-   * @public
-   */
-  DomainName?: string | undefined;
-
-  /**
-   * <p>The name of the action.</p>
-   * @public
-   */
-  Action?: MaintenanceType | undefined;
-
-  /**
-   * <p>The ID of the data node.</p>
-   * @public
-   */
-  NodeId?: string | undefined;
-
-  /**
-   * <p>The status of the action.</p>
-   * @public
-   */
-  Status?: MaintenanceStatus | undefined;
-
-  /**
-   * <p>The status message for the action.</p>
-   * @public
-   */
-  StatusMessage?: string | undefined;
-
-  /**
-   * <p>The time at which the action was created.</p>
-   * @public
-   */
-  CreatedAt?: Date | undefined;
-
-  /**
-   * <p>The time at which the action was updated.</p>
-   * @public
-   */
-  UpdatedAt?: Date | undefined;
-}
-
-/**
- * <p>The result of a <code>ListDomainMaintenances</code> request that contains information
- *             about the requested actions. </p>
- * @public
- */
-export interface ListDomainMaintenancesResponse {
-  /**
-   * <p>A list of the submitted maintenance actions.</p>
-   * @public
-   */
-  DomainMaintenances?: DomainMaintenanceDetails[] | undefined;
-
-  /**
-   * <p>When <code>nextToken</code> is returned, there are more results available. The value
-   *             of <code>nextToken</code> is a unique pagination token for each page. Send the request
-   *             again using the returned token to retrieve the next page.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * <p>Container for the parameters to the <code>ListDomainNames</code> operation.</p>
- * @public
- */
-export interface ListDomainNamesRequest {
-  /**
-   * <p>Filters the output by domain engine type.</p>
-   * @public
-   */
-  EngineType?: EngineType | undefined;
-}
-
-/**
- * <p>Information about an OpenSearch Service domain.</p>
- * @public
- */
-export interface DomainInfo {
-  /**
-   * <p>Name of the domain.</p>
-   * @public
-   */
-  DomainName?: string | undefined;
-
-  /**
-   * <p>The type of search engine that the domain is running.<code>OpenSearch</code> for an
-   *             OpenSearch engine, or <code>Elasticsearch</code> for a legacy Elasticsearch OSS
-   *             engine.</p>
-   * @public
-   */
-  EngineType?: EngineType | undefined;
-}
-
-/**
- * <p>The results of a <code>ListDomainNames</code> operation. Contains the names of all
- *             domains owned by this account and their respective engine types.</p>
- * @public
- */
-export interface ListDomainNamesResponse {
-  /**
-   * <p>The names of all OpenSearch Service domains owned by the current user and their
-   *             respective engine types.</p>
-   * @public
-   */
-  DomainNames?: DomainInfo[] | undefined;
 }

@@ -11,6 +11,8 @@ export * from "./GetUpgradeHistoryPaginator";
 export * from "./ListApplicationsPaginator";
 export * from "./ListDomainMaintenancesPaginator";
 export * from "./ListDomainsForPackagePaginator";
+export * from "./ListIngestionJobsPaginator";
+export * from "./ListIngestionStreamsPaginator";
 export * from "./ListInstanceTypeDetailsPaginator";
 export * from "./ListPackagesForDomainPaginator";
 export * from "./ListScheduledActionsPaginator";

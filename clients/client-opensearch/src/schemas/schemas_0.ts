@@ -1,4 +1,5 @@
 const _A = "Account";
+const _AA = "ActiveAlerts";
 const _AADD = "AnonymousAuthDisableDate";
 const _AAE = "AnonymousAuthEnabled";
 const _AAZC = "ActiveAvailabilityZoneCount";
@@ -91,8 +92,12 @@ const _AZIv = "AvailabilityZoneInformation";
 const _AZN = "AvailabilityZoneName";
 const _AZv = "AvailabilityZones";
 const _Ac = "Action";
+const _Ar = "Arn";
+const _B = "Bucket";
 const _BE = "BaseException";
+const _BOAI = "BucketOwnerAccountId";
 const _BSI = "BillingSubscriptionId";
+const _Bu = "Buckets";
 const _C = "Connection";
 const _CA = "ConnectionAlias";
 const _CAR = "CreateApplicationRequest";
@@ -139,8 +144,17 @@ const _CF = "CapabilityFailure";
 const _CFa = "CapabilityFailures";
 const _CH = "ClusterHealth";
 const _CI = "ConnectionId";
+const _CIJ = "CancelIngestionJob";
+const _CIJR = "CancelIngestionJobRequest";
+const _CIJRa = "CancelIngestionJobResponse";
+const _CIJRr = "CreateIngestionJobRequest";
+const _CIJRre = "CreateIngestionJobResponse";
+const _CIJr = "CreateIngestionJob";
 const _CIR = "CreateIndexRequest";
 const _CIRr = "CreateIndexResponse";
+const _CIS = "CreateIngestionStream";
+const _CISR = "CreateIngestionStreamRequest";
+const _CISRr = "CreateIngestionStreamResponse";
 const _CIh = "ChangeId";
 const _CIr = "CreateIndex";
 const _CM = "ConnectionMode";
@@ -266,6 +280,9 @@ const _DIL = "DivergentItemList";
 const _DILo = "DomainInfoList";
 const _DIR = "DeleteIndexRequest";
 const _DIRe = "DeleteIndexResponse";
+const _DIS = "DeleteIngestionStream";
+const _DISR = "DeleteIngestionStreamRequest";
+const _DISRe = "DeleteIngestionStreamResponse";
 const _DITL = "DescribeInstanceTypeLimits";
 const _DITLR = "DescribeInstanceTypeLimitsRequest";
 const _DITLRe = "DescribeInstanceTypeLimitsResponse";
@@ -389,11 +406,13 @@ const _En = "Endpoint";
 const _End = "Endpoints";
 const _Ent = "Entity";
 const _F = "Filters";
+const _FIN = "FailureIndexName";
 const _FL = "FilterList";
 const _FP = "FixedPrice";
-const _FR = "FailoverReplication";
+const _FR = "FailureReasons";
 const _FRR = "FailoverReplicationRequest";
 const _FRRa = "FailoverReplicationResponse";
+const _FRa = "FailoverReplication";
 const _FT = "FeedbackText";
 const _Fi = "Fields";
 const _Fil = "Filter";
@@ -420,8 +439,14 @@ const _GDS = "GetDataSource";
 const _GDSR = "GetDataSourceRequest";
 const _GDSRe = "GetDataSourceResponse";
 const _GI = "GetIndex";
+const _GIJ = "GetIngestionJob";
+const _GIJR = "GetIngestionJobRequest";
+const _GIJRe = "GetIngestionJobResponse";
 const _GIR = "GetIndexRequest";
 const _GIRe = "GetIndexResponse";
+const _GIS = "GetIngestionStream";
+const _GISR = "GetIngestionStreamRequest";
+const _GISRe = "GetIngestionStreamResponse";
 const _GM = "GetMigration";
 const _GMR = "GetMigrationRequest";
 const _GMRe = "GetMigrationResponse";
@@ -463,6 +488,15 @@ const _IFn = "InsightFeedback";
 const _II = "InsightId";
 const _IICO = "IamIdentityCenterOptions";
 const _IICOI = "IamIdentityCenterOptionsInput";
+const _IIn = "IngestionIssue";
+const _IIng = "IngestionIssues";
+const _IJD = "IngestionJobDetail";
+const _IJI = "IngestionJobId";
+const _IJN = "IngestionJobName";
+const _IJS = "IngestionJobSource";
+const _IJSS = "IngestionJobS3Source";
+const _IJSn = "IngestionJobSummary";
+const _IJSng = "IngestionJobSummaries";
 const _IL = "InstanceLimits";
 const _ILn = "InsightList";
 const _IN = "IndexName";
@@ -472,8 +506,20 @@ const _IPI = "IdentityPoolId";
 const _IPTE = "InvalidPaginationTokenException";
 const _IR = "InstanceRole";
 const _IS = "InSync";
-const _ISI = "IdentityStoreId";
+const _ISBC = "IngestionStreamBucketConfig";
+const _ISBCn = "IngestionStreamBucketConfigs";
+const _ISD = "IngestionStreamDetail";
+const _ISI = "IngestionStreamId";
+const _ISId = "IdentityStoreId";
+const _ISN = "IngestionStreamName";
+const _ISS = "IngestionS3Statistics";
+const _ISSS = "IngestionStreamS3Source";
+const _ISSn = "IngestionStreamSource";
+const _ISSng = "IngestionStreamSummary";
+const _ISSnge = "IngestionStreamSummaries";
 const _ISn = "IndexSchema";
+const _ISng = "IngestionStatistics";
+const _ISni = "InitialScan";
 const _IT = "InstanceType";
 const _ITD = "InstanceTypeDetails";
 const _ITDL = "InstanceTypeDetailsList";
@@ -495,6 +541,7 @@ const _KARA = "KeyAccessRoleArn";
 const _KKA = "KmsKeyArn";
 const _KKI = "KmsKeyId";
 const _KKIm = "KmsKeyIdentifier";
+const _KP = "KeyPrefix";
 const _KSAE = "KeyStoreAccessEnabled";
 const _KSAO = "KeyStoreAccessOption";
 const _L = "Limits";
@@ -525,8 +572,14 @@ const _LDSRi = "ListDataSourcesResponse";
 const _LEE = "LimitExceededException";
 const _LF = "LicenseFilepath";
 const _LI = "ListInsights";
+const _LIJ = "ListIngestionJobs";
+const _LIJR = "ListIngestionJobsRequest";
+const _LIJRi = "ListIngestionJobsResponse";
 const _LIR = "ListInsightsRequest";
 const _LIRi = "ListInsightsResponse";
+const _LIS = "ListIngestionStreams";
+const _LISR = "ListIngestionStreamsRequest";
+const _LISRi = "ListIngestionStreamsResponse";
 const _LITD = "ListInstanceTypeDetails";
 const _LITDR = "ListInstanceTypeDetailsRequest";
 const _LITDRi = "ListInstanceTypeDetailsResponse";
@@ -607,8 +660,11 @@ const _O = "Options";
 const _OC = "OutboundConnection";
 const _OCS = "OutboundConnectionStatus";
 const _OCu = "OutboundConnections";
-const _OD = "OptionalDeployment";
+const _OD = "ObjectsDiscovered";
+const _ODp = "OptionalDeployment";
+const _OF = "ObjectsFailed";
 const _OI = "OwnerId";
+const _OIb = "ObjectsIngested";
 const _OPW = "OffPeakWindow";
 const _OPWO = "OffPeakWindowOptions";
 const _OPWOS = "OffPeakWindowOptionsStatus";
@@ -724,6 +780,7 @@ const _SATD = "ScheduledAutoTuneDetails";
 const _SAc = "ScheduledAction";
 const _SAch = "ScheduledActions";
 const _SAche = "ScheduleAt";
+const _SAq = "SqsArn";
 const _SB = "ScheduledBy";
 const _SBAZC = "StandByAvailabilityZoneCount";
 const _SBN = "S3BucketName";
@@ -788,9 +845,12 @@ const _SVA = "ServerlessVectorAcceleration";
 const _SVE = "S3VectorsEngine";
 const _SVT = "StorageVolumeType";
 const _SVo = "SourceValue";
+const _S_ = "S3";
 const _Se = "Service";
 const _Sev = "Severity";
+const _So = "Source";
 const _St = "State";
+const _Sta = "Statistics";
 const _Str = "Strategy";
 const _T = "Truncated";
 const _TDA = "TargetDomainArn";
@@ -1353,6 +1413,16 @@ export var CancelDomainConfigChangeResponse$: StaticStructureSchema = [3, n0, _C
   [_CCI, _CCP, _DR],
   [64 | 0, () => CancelledChangePropertyList, 2]
 ];
+export var CancelIngestionJobRequest$: StaticStructureSchema = [3, n0, _CIJR,
+  0,
+  [_DN, _IJI],
+  [[0, 1], [0, 1]], 2
+];
+export var CancelIngestionJobResponse$: StaticStructureSchema = [3, n0, _CIJRa,
+  0,
+  [_IJI, _DN, _IJN, _S],
+  [0, 0, 0, 0]
+];
 export var CancelledChangeProperty$: StaticStructureSchema = [3, n0, _CCPa,
   0,
   [_PN, _CV, _AV],
@@ -1498,6 +1568,26 @@ export var CreateIndexResponse$: StaticStructureSchema = [3, n0, _CIRr,
   [_S],
   [0], 1
 ];
+export var CreateIngestionJobRequest$: StaticStructureSchema = [3, n0, _CIJRr,
+  0,
+  [_DN, _IJN, _IN, _So, _FIN, _TL],
+  [[0, 1], 0, 0, () => IngestionJobSource$, 0, () => TagList], 4
+];
+export var CreateIngestionJobResponse$: StaticStructureSchema = [3, n0, _CIJRre,
+  0,
+  [_IJD],
+  [() => IngestionJobDetail$]
+];
+export var CreateIngestionStreamRequest$: StaticStructureSchema = [3, n0, _CISR,
+  0,
+  [_DN, _ISN, _IN, _So, _RA, _FIN, _TL],
+  [[0, 1], 0, 0, () => IngestionStreamSource$, 0, 0, () => TagList], 5
+];
+export var CreateIngestionStreamResponse$: StaticStructureSchema = [3, n0, _CISRr,
+  0,
+  [_ISD],
+  [() => IngestionStreamDetail$]
+];
 export var CreateOutboundConnectionRequest$: StaticStructureSchema = [3, n0, _COCR,
   0,
   [_LDI, _RDI, _CA, _CM, _CPo],
@@ -1612,6 +1702,16 @@ export var DeleteIndexResponse$: StaticStructureSchema = [3, n0, _DIRe,
   0,
   [_S],
   [0], 1
+];
+export var DeleteIngestionStreamRequest$: StaticStructureSchema = [3, n0, _DISR,
+  0,
+  [_DN, _ISI],
+  [[0, 1], [0, 1]], 2
+];
+export var DeleteIngestionStreamResponse$: StaticStructureSchema = [3, n0, _DISRe,
+  0,
+  [_ISI, _DN, _ISN, _S],
+  [0, 0, 0, 0]
 ];
 export var DeleteOutboundConnectionRequest$: StaticStructureSchema = [3, n0, _DOCR,
   0,
@@ -2098,6 +2198,26 @@ export var GetIndexResponse$: StaticStructureSchema = [3, n0, _GIRe,
   [_ISn],
   [15], 1
 ];
+export var GetIngestionJobRequest$: StaticStructureSchema = [3, n0, _GIJR,
+  0,
+  [_DN, _IJI],
+  [[0, 1], [0, 1]], 2
+];
+export var GetIngestionJobResponse$: StaticStructureSchema = [3, n0, _GIJRe,
+  0,
+  [_IJD],
+  [() => IngestionJobDetail$]
+];
+export var GetIngestionStreamRequest$: StaticStructureSchema = [3, n0, _GISR,
+  0,
+  [_DN, _ISI],
+  [[0, 1], [0, 1]], 2
+];
+export var GetIngestionStreamResponse$: StaticStructureSchema = [3, n0, _GISRe,
+  0,
+  [_ISD],
+  [() => IngestionStreamDetail$]
+];
 export var GetMigrationRequest$: StaticStructureSchema = [3, n0, _GMR,
   0,
   [_mIi],
@@ -2160,7 +2280,7 @@ export var IamIdentityCenterOptionsInput$: StaticStructureSchema = [3, n0, _IICO
 ];
 export var IdentityCenterOptions$: StaticStructureSchema = [3, n0, _ICO,
   0,
-  [_EAPIA, _ICIARN, _ICIR, _SK, _RK, _ICAARN, _ISI],
+  [_EAPIA, _ICIARN, _ICIR, _SK, _RK, _ICAARN, _ISId],
   [2, 0, 0, 0, 0, 0, 0]
 ];
 export var IdentityCenterOptionsInput$: StaticStructureSchema = [3, n0, _ICOI,
@@ -2182,6 +2302,66 @@ export var InboundConnectionStatus$: StaticStructureSchema = [3, n0, _ICS,
   0,
   [_SC, _M],
   [0, 0]
+];
+export var IngestionIssue$: StaticStructureSchema = [3, n0, _IIn,
+  0,
+  [_Cod, _M],
+  [0, 0]
+];
+export var IngestionJobDetail$: StaticStructureSchema = [3, n0, _IJD,
+  0,
+  [_IJI, _Ar, _DA, _DN, _IJN, _IN, _FIN, _So, _S, _CAr, _UA, _St, _Sta, _FR, _AA],
+  [0, 0, 0, 0, 0, 0, 0, () => IngestionJobSource$, 0, 4, 4, 0, () => IngestionStatistics$, () => IngestionIssues, () => IngestionIssues]
+];
+export var IngestionJobS3Source$: StaticStructureSchema = [3, n0, _IJSS,
+  0,
+  [_B, _BOAI, _KP],
+  [0, 0, 0], 1
+];
+export var IngestionJobSource$: StaticStructureSchema = [3, n0, _IJS,
+  0,
+  [_S_],
+  [() => IngestionJobS3Source$], 1
+];
+export var IngestionJobSummary$: StaticStructureSchema = [3, n0, _IJSn,
+  0,
+  [_IJI, _Ar, _IJN, _IN, _S, _CAr, _UA],
+  [0, 0, 0, 0, 0, 4, 4]
+];
+export var IngestionS3Statistics$: StaticStructureSchema = [3, n0, _ISS,
+  0,
+  [_OD, _OIb, _OF],
+  [1, 1, 1]
+];
+export var IngestionStatistics$: StaticStructureSchema = [3, n0, _ISng,
+  0,
+  [_S_],
+  [() => IngestionS3Statistics$]
+];
+export var IngestionStreamBucketConfig$: StaticStructureSchema = [3, n0, _ISBC,
+  0,
+  [_B, _BOAI, _ISni],
+  [0, 0, 0], 1
+];
+export var IngestionStreamDetail$: StaticStructureSchema = [3, n0, _ISD,
+  0,
+  [_ISI, _Ar, _DA, _DN, _ISN, _IN, _FIN, _So, _RA, _S, _CAr, _UA, _St, _Sta, _FR, _AA],
+  [0, 0, 0, 0, 0, 0, 0, () => IngestionStreamSource$, 0, 0, 4, 4, 0, () => IngestionStatistics$, () => IngestionIssues, () => IngestionIssues]
+];
+export var IngestionStreamS3Source$: StaticStructureSchema = [3, n0, _ISSS,
+  0,
+  [_SAq, _Bu],
+  [0, () => IngestionStreamBucketConfigs], 1
+];
+export var IngestionStreamSource$: StaticStructureSchema = [3, n0, _ISSn,
+  0,
+  [_S_],
+  [() => IngestionStreamS3Source$], 1
+];
+export var IngestionStreamSummary$: StaticStructureSchema = [3, n0, _ISSng,
+  0,
+  [_ISI, _Ar, _ISN, _IN, _S, _CAr, _UA],
+  [0, 0, 0, 0, 0, 4, 4]
 ];
 export var Insight$: StaticStructureSchema = [3, n0, _In,
   0,
@@ -2327,6 +2507,26 @@ export var ListDomainsForPackageResponse$: StaticStructureSchema = [3, n0, _LDFP
   0,
   [_DPDL, _NT],
   [() => DomainPackageDetailsList, 0]
+];
+export var ListIngestionJobsRequest$: StaticStructureSchema = [3, n0, _LIJR,
+  0,
+  [_DN, _MR, _NT],
+  [[0, 1], [1, { [_hQ]: _mR }], [0, { [_hQ]: _nT }]], 1
+];
+export var ListIngestionJobsResponse$: StaticStructureSchema = [3, n0, _LIJRi,
+  0,
+  [_IJSng, _NT],
+  [() => IngestionJobSummaries, 0]
+];
+export var ListIngestionStreamsRequest$: StaticStructureSchema = [3, n0, _LISR,
+  0,
+  [_DN, _MR, _NT],
+  [[0, 1], [1, { [_hQ]: _mR }], [0, { [_hQ]: _nT }]], 1
+];
+export var ListIngestionStreamsResponse$: StaticStructureSchema = [3, n0, _LISRi,
+  0,
+  [_ISSnge, _NT],
+  [() => IngestionStreamSummaries, 0]
 ];
 export var ListInsightsRequest$: StaticStructureSchema = [3, n0, _LIR,
   0,
@@ -2750,7 +2950,7 @@ export var ServiceOptions$: StaticStructureSchema = [3, n0, _SO,
 ];
 export var ServiceSoftwareOptions$: StaticStructureSchema = [3, n0, _SSO,
   0,
-  [_CVu, _NV, _UAp, _Can, _USp, _D, _AUD, _OD],
+  [_CVu, _NV, _UAp, _Can, _USp, _D, _AUD, _ODp],
   [0, 0, 2, 2, 0, 0, 4, 2]
 ];
 export var SnapshotOptions$: StaticStructureSchema = [3, n0, _SOn,
@@ -3110,6 +3310,18 @@ var GUIDList = 64 | 0;
 var InboundConnections: StaticListSchema = [1, n0, _ICnb,
   0, () => InboundConnection$
 ];
+var IngestionIssues: StaticListSchema = [1, n0, _IIng,
+  0, () => IngestionIssue$
+];
+var IngestionJobSummaries: StaticListSchema = [1, n0, _IJSng,
+  0, () => IngestionJobSummary$
+];
+var IngestionStreamBucketConfigs: StaticListSchema = [1, n0, _ISBCn,
+  0, () => IngestionStreamBucketConfig$
+];
+var IngestionStreamSummaries: StaticListSchema = [1, n0, _ISSnge,
+  0, () => IngestionStreamSummary$
+];
 var InsightFieldList: StaticListSchema = [1, n0, _IFL,
   0, () => InsightField$
 ];
@@ -3276,6 +3488,9 @@ export var AuthorizeVpcEndpointAccess$: StaticOperationSchema = [9, n0, _AVEA,
 export var CancelDomainConfigChange$: StaticOperationSchema = [9, n0, _CDCC,
   { [_h]: ["POST", "/2021-01-01/opensearch/domain/{DomainName}/config/cancel", 200] }, () => CancelDomainConfigChangeRequest$, () => CancelDomainConfigChangeResponse$
 ];
+export var CancelIngestionJob$: StaticOperationSchema = [9, n0, _CIJ,
+  { [_h]: ["POST", "/2021-01-01/opensearch/domain/{DomainName}/ingestionJob/{IngestionJobId}/cancel", 200] }, () => CancelIngestionJobRequest$, () => CancelIngestionJobResponse$
+];
 export var CancelServiceSoftwareUpdate$: StaticOperationSchema = [9, n0, _CSSU,
   { [_h]: ["POST", "/2021-01-01/opensearch/serviceSoftwareUpdate/cancel", 200] }, () => CancelServiceSoftwareUpdateRequest$, () => CancelServiceSoftwareUpdateResponse$
 ];
@@ -3290,6 +3505,12 @@ export var CreateDomain$: StaticOperationSchema = [9, n0, _CDr,
 ];
 export var CreateIndex$: StaticOperationSchema = [9, n0, _CIr,
   { [_h]: ["POST", "/2021-01-01/opensearch/domain/{DomainName}/index", 200] }, () => CreateIndexRequest$, () => CreateIndexResponse$
+];
+export var CreateIngestionJob$: StaticOperationSchema = [9, n0, _CIJr,
+  { [_h]: ["POST", "/2021-01-01/opensearch/domain/{DomainName}/ingestionJob", 200] }, () => CreateIngestionJobRequest$, () => CreateIngestionJobResponse$
+];
+export var CreateIngestionStream$: StaticOperationSchema = [9, n0, _CIS,
+  { [_h]: ["POST", "/2021-01-01/opensearch/domain/{DomainName}/ingestionStream", 200] }, () => CreateIngestionStreamRequest$, () => CreateIngestionStreamResponse$
 ];
 export var CreateOutboundConnection$: StaticOperationSchema = [9, n0, _COC,
   { [_h]: ["POST", "/2021-01-01/opensearch/cc/outboundConnection", 200] }, () => CreateOutboundConnectionRequest$, () => CreateOutboundConnectionResponse$
@@ -3317,6 +3538,9 @@ export var DeleteInboundConnection$: StaticOperationSchema = [9, n0, _DICe,
 ];
 export var DeleteIndex$: StaticOperationSchema = [9, n0, _DIe,
   { [_h]: ["DELETE", "/2021-01-01/opensearch/domain/{DomainName}/index/{IndexName}", 200] }, () => DeleteIndexRequest$, () => DeleteIndexResponse$
+];
+export var DeleteIngestionStream$: StaticOperationSchema = [9, n0, _DIS,
+  { [_h]: ["DELETE", "/2021-01-01/opensearch/domain/{DomainName}/ingestionStream/{IngestionStreamId}", 200] }, () => DeleteIngestionStreamRequest$, () => DeleteIngestionStreamResponse$
 ];
 export var DeleteOutboundConnection$: StaticOperationSchema = [9, n0, _DOC,
   { [_h]: ["DELETE", "/2021-01-01/opensearch/cc/outboundConnection/{ConnectionId}", 200] }, () => DeleteOutboundConnectionRequest$, () => DeleteOutboundConnectionResponse$
@@ -3393,7 +3617,7 @@ export var DissociatePackage$: StaticOperationSchema = [9, n0, _DPi,
 export var DissociatePackages$: StaticOperationSchema = [9, n0, _DPis,
   { [_h]: ["POST", "/2021-01-01/packages/dissociateMultiple", 200] }, () => DissociatePackagesRequest$, () => DissociatePackagesResponse$
 ];
-export var FailoverReplication$: StaticOperationSchema = [9, n0, _FR,
+export var FailoverReplication$: StaticOperationSchema = [9, n0, _FRa,
   { [_h]: ["POST", "/2021-01-01/opensearch/domain/{DomainName}/replication/failover", 200] }, () => FailoverReplicationRequest$, () => FailoverReplicationResponse$
 ];
 export var GetApplication$: StaticOperationSchema = [9, n0, _GA,
@@ -3419,6 +3643,12 @@ export var GetDomainMaintenanceStatus$: StaticOperationSchema = [9, n0, _GDMS,
 ];
 export var GetIndex$: StaticOperationSchema = [9, n0, _GI,
   { [_h]: ["GET", "/2021-01-01/opensearch/domain/{DomainName}/index/{IndexName}", 200] }, () => GetIndexRequest$, () => GetIndexResponse$
+];
+export var GetIngestionJob$: StaticOperationSchema = [9, n0, _GIJ,
+  { [_h]: ["GET", "/2021-01-01/opensearch/domain/{DomainName}/ingestionJob/{IngestionJobId}", 200] }, () => GetIngestionJobRequest$, () => GetIngestionJobResponse$
+];
+export var GetIngestionStream$: StaticOperationSchema = [9, n0, _GIS,
+  { [_h]: ["GET", "/2021-01-01/opensearch/domain/{DomainName}/ingestionStream/{IngestionStreamId}", 200] }, () => GetIngestionStreamRequest$, () => GetIngestionStreamResponse$
 ];
 export var GetMigration$: StaticOperationSchema = [9, n0, _GM,
   { [_h]: ["GET", "/2021-01-01/opensearch/app-migrations/{migrationId}", 200] }, () => GetMigrationRequest$, () => GetMigrationResponse$
@@ -3455,6 +3685,12 @@ export var ListDomainNames$: StaticOperationSchema = [9, n0, _LDN,
 ];
 export var ListDomainsForPackage$: StaticOperationSchema = [9, n0, _LDFP,
   { [_h]: ["GET", "/2021-01-01/packages/{PackageID}/domains", 200] }, () => ListDomainsForPackageRequest$, () => ListDomainsForPackageResponse$
+];
+export var ListIngestionJobs$: StaticOperationSchema = [9, n0, _LIJ,
+  { [_h]: ["GET", "/2021-01-01/opensearch/domain/{DomainName}/ingestionJobs", 200] }, () => ListIngestionJobsRequest$, () => ListIngestionJobsResponse$
+];
+export var ListIngestionStreams$: StaticOperationSchema = [9, n0, _LIS,
+  { [_h]: ["GET", "/2021-01-01/opensearch/domain/{DomainName}/ingestionStreams", 200] }, () => ListIngestionStreamsRequest$, () => ListIngestionStreamsResponse$
 ];
 export var ListInsights$: StaticOperationSchema = [9, n0, _LI,
   { [_h]: ["POST", "/2021-01-01/opensearch/insights", 200] }, () => ListInsightsRequest$, () => ListInsightsResponse$
