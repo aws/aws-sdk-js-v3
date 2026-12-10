@@ -25,6 +25,27 @@ export class AccessDeniedException extends __BaseException {
 }
 
 /**
+ * <p>The request was denied due to a conflict.</p>
+ * @public
+ */
+export class ConflictException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.interconnect#ConflictException";
+  readonly name = "ConflictException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<ConflictException, __BaseException>) {
+    super({
+      name: "ConflictException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, ConflictException.prototype);
+  }
+}
+
+/**
  * <p>The request was denied due to incorrect client supplied parameters.</p>
  * @public
  */

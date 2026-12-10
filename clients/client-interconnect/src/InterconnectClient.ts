@@ -66,13 +66,25 @@ import type {
 } from "./commands/DescribeConnectionProposalCommand";
 import type { GetConnectionCommandInput, GetConnectionCommandOutput } from "./commands/GetConnectionCommand";
 import type { GetEnvironmentCommandInput, GetEnvironmentCommandOutput } from "./commands/GetEnvironmentCommand";
+import type {
+  GetPartnerAvailabilitySearchCommandInput,
+  GetPartnerAvailabilitySearchCommandOutput,
+} from "./commands/GetPartnerAvailabilitySearchCommand";
 import type { ListAttachPointsCommandInput, ListAttachPointsCommandOutput } from "./commands/ListAttachPointsCommand";
 import type { ListConnectionsCommandInput, ListConnectionsCommandOutput } from "./commands/ListConnectionsCommand";
 import type { ListEnvironmentsCommandInput, ListEnvironmentsCommandOutput } from "./commands/ListEnvironmentsCommand";
 import type {
+  ListPartnerAvailabilitySearchesCommandInput,
+  ListPartnerAvailabilitySearchesCommandOutput,
+} from "./commands/ListPartnerAvailabilitySearchesCommand";
+import type {
   ListTagsForResourceCommandInput,
   ListTagsForResourceCommandOutput,
 } from "./commands/ListTagsForResourceCommand";
+import type {
+  StartPartnerAvailabilitySearchCommandInput,
+  StartPartnerAvailabilitySearchCommandOutput,
+} from "./commands/StartPartnerAvailabilitySearchCommand";
 import type { TagResourceCommandInput, TagResourceCommandOutput } from "./commands/TagResourceCommand";
 import type { UntagResourceCommandInput, UntagResourceCommandOutput } from "./commands/UntagResourceCommand";
 import type { UpdateConnectionCommandInput, UpdateConnectionCommandOutput } from "./commands/UpdateConnectionCommand";
@@ -97,10 +109,13 @@ export type ServiceInputTypes =
   | DescribeConnectionProposalCommandInput
   | GetConnectionCommandInput
   | GetEnvironmentCommandInput
+  | GetPartnerAvailabilitySearchCommandInput
   | ListAttachPointsCommandInput
   | ListConnectionsCommandInput
   | ListEnvironmentsCommandInput
+  | ListPartnerAvailabilitySearchesCommandInput
   | ListTagsForResourceCommandInput
+  | StartPartnerAvailabilitySearchCommandInput
   | TagResourceCommandInput
   | UntagResourceCommandInput
   | UpdateConnectionCommandInput;
@@ -115,10 +130,13 @@ export type ServiceOutputTypes =
   | DescribeConnectionProposalCommandOutput
   | GetConnectionCommandOutput
   | GetEnvironmentCommandOutput
+  | GetPartnerAvailabilitySearchCommandOutput
   | ListAttachPointsCommandOutput
   | ListConnectionsCommandOutput
   | ListEnvironmentsCommandOutput
+  | ListPartnerAvailabilitySearchesCommandOutput
   | ListTagsForResourceCommandOutput
+  | StartPartnerAvailabilitySearchCommandOutput
   | TagResourceCommandOutput
   | UntagResourceCommandOutput
   | UpdateConnectionCommandOutput;
@@ -315,7 +333,7 @@ export type InterconnectClientResolvedConfigType = __SmithyResolvedConfiguration
 export interface InterconnectClientResolvedConfig extends InterconnectClientResolvedConfigType {}
 
 /**
- * <p>Provides managed connections between your AWS network resources and select partner network resources.</p>
+ * <p>Provides managed connections between your Amazon Web Services network resources and select partner network resources.</p>
  * @public
  */
 export class InterconnectClient extends __Client<

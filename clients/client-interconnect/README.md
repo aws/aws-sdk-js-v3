@@ -6,7 +6,7 @@
 
 AWS SDK for JavaScript Interconnect Client for Node.js, Browser and React Native.
 
-<p>Provides managed connections between your AWS network resources and select partner network resources.</p>
+<p>Provides managed connections between your Amazon Web Services network resources and select partner network resources.</p>
 
 ## Installing
 
@@ -262,6 +262,13 @@ GetEnvironment
 </details>
 <details>
 <summary>
+GetPartnerAvailabilitySearch
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/interconnect/command/GetPartnerAvailabilitySearchCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-interconnect/Interface/GetPartnerAvailabilitySearchCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-interconnect/Interface/GetPartnerAvailabilitySearchCommandOutput/)
+</details>
+<details>
+<summary>
 ListAttachPoints
 </summary>
 
@@ -283,10 +290,24 @@ ListEnvironments
 </details>
 <details>
 <summary>
+ListPartnerAvailabilitySearches
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/interconnect/command/ListPartnerAvailabilitySearchesCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-interconnect/Interface/ListPartnerAvailabilitySearchesCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-interconnect/Interface/ListPartnerAvailabilitySearchesCommandOutput/)
+</details>
+<details>
+<summary>
 ListTagsForResource
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/interconnect/command/ListTagsForResourceCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-interconnect/Interface/ListTagsForResourceCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-interconnect/Interface/ListTagsForResourceCommandOutput/)
+</details>
+<details>
+<summary>
+StartPartnerAvailabilitySearch
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/interconnect/command/StartPartnerAvailabilitySearchCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-interconnect/Interface/StartPartnerAvailabilitySearchCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-interconnect/Interface/StartPartnerAvailabilitySearchCommandOutput/)
 </details>
 <details>
 <summary>

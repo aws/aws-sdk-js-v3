@@ -23,7 +23,7 @@ export interface ListEnvironmentsCommandInput extends ListEnvironmentsRequest {}
 export interface ListEnvironmentsCommandOutput extends ListEnvironmentsResponse, __MetadataBearer {}
 
 /**
- * <p>Lists all of the environments that can produce connections that will land in the called AWS region.</p>
+ * <p>Provides the list of all <a>Environment</a> objects known to the service.</p> <p>When creating a <a>Connection</a>, the selected <a>Environment</a> is used to determine the partner and location the resulting connectivity provides access to.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -79,6 +79,9 @@ export interface ListEnvironmentsCommandOutput extends ListEnvironmentsResponse,
  *
  * @throws {@link AccessDeniedException} (client fault)
  *  <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+ *
+ * @throws {@link ConflictException} (client fault)
+ *  <p>The request was denied due to a conflict.</p>
  *
  * @throws {@link InterconnectClientException} (client fault)
  *  <p>The request was denied due to incorrect client supplied parameters.</p>

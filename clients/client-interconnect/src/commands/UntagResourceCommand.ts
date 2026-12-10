@@ -23,7 +23,7 @@ export interface UntagResourceCommandInput extends UntagResourceRequest {}
 export interface UntagResourceCommandOutput extends UntagResourceResponse, __MetadataBearer {}
 
 /**
- * <p>Removes tags from the specified resource.</p>
+ * <p>Removes tags from the specified resource.</p> <p>Currently this only supports <a>Connection</a> resources. </p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -52,6 +52,9 @@ export interface UntagResourceCommandOutput extends UntagResourceResponse, __Met
  *
  * @throws {@link AccessDeniedException} (client fault)
  *  <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
+ *
+ * @throws {@link ConflictException} (client fault)
+ *  <p>The request was denied due to a conflict.</p>
  *
  * @throws {@link InterconnectClientException} (client fault)
  *  <p>The request was denied due to incorrect client supplied parameters.</p>

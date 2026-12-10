@@ -1,3 +1,4 @@
+const _A = "Address";
 const _ACP = "AcceptConnectionProposal";
 const _ACPR = "AcceptConnectionProposalRequest";
 const _ACPRc = "AcceptConnectionProposalResponse";
@@ -11,6 +12,7 @@ const _C = "Connection";
 const _CC = "CreateConnection";
 const _CCR = "CreateConnectionRequest";
 const _CCRr = "CreateConnectionResponse";
+const _CE = "ConflictException";
 const _CS = "ConnectionSummary";
 const _CSL = "ConnectionSummariesList";
 const _DC = "DeleteConnection";
@@ -20,6 +22,7 @@ const _DCPRe = "DescribeConnectionProposalResponse";
 const _DCR = "DeleteConnectionRequest";
 const _DCRe = "DeleteConnectionResponse";
 const _E = "Environment";
+const _EIT = "EstimatedInstallationTime";
 const _EL = "EnvironmentList";
 const _GC = "GetConnection";
 const _GCR = "GetConnectionRequest";
@@ -27,6 +30,9 @@ const _GCRe = "GetConnectionResponse";
 const _GE = "GetEnvironment";
 const _GER = "GetEnvironmentRequest";
 const _GERe = "GetEnvironmentResponse";
+const _GPAS = "GetPartnerAvailabilitySearch";
+const _GPASR = "GetPartnerAvailabilitySearchRequest";
+const _GPASRe = "GetPartnerAvailabilitySearchResponse";
 const _ICE = "InterconnectClientException";
 const _ISE = "InterconnectServerException";
 const _IVE = "InterconnectValidationException";
@@ -39,12 +45,23 @@ const _LCRi = "ListConnectionsResponse";
 const _LE = "ListEnvironments";
 const _LER = "ListEnvironmentsRequest";
 const _LERi = "ListEnvironmentsResponse";
+const _LPAS = "ListPartnerAvailabilitySearches";
+const _LPASR = "ListPartnerAvailabilitySearchesRequest";
+const _LPASRi = "ListPartnerAvailabilitySearchesResponse";
 const _LTFR = "ListTagsForResource";
 const _LTFRR = "ListTagsForResourceRequest";
 const _LTFRRi = "ListTagsForResourceResponse";
 const _P = "Provider";
+const _PASM = "PartnerAvailabilitySearchMetadata";
+const _PASR = "PartnerAvailabilitySearchResult";
+const _PASRL = "PartnerAvailabilitySearchResultList";
+const _PASS = "PartnerAvailabilitySearchSummary";
+const _PASSL = "PartnerAvailabilitySearchSummaryList";
 const _RAI = "RemoteAccountIdentifier";
 const _RNFE = "ResourceNotFoundException";
+const _SPAS = "StartPartnerAvailabilitySearch";
+const _SPASR = "StartPartnerAvailabilitySearchRequest";
+const _SPASRt = "StartPartnerAvailabilitySearchResponse";
 const _SQEE = "ServiceQuotaExceededException";
 const _TE = "ThrottlingException";
 const _TR = "TagResource";
@@ -57,46 +74,72 @@ const _UR = "UntagResource";
 const _URR = "UntagResourceRequest";
 const _URRn = "UntagResourceResponse";
 const _a = "available";
+const _aB = "availableBandwidths";
 const _aK = "activationKey";
+const _aN = "addressNumber";
 const _aP = "attachPoint";
 const _aPU = "activationPageUrl";
 const _aPt = "attachPoints";
+const _ad = "address";
 const _ar = "arn";
 const _b = "bandwidth";
 const _bT = "billingTier";
 const _ba = "bandwidths";
 const _c = "client";
+const _cA = "createdAt";
+const _cAa = "canonicalAddress";
 const _cSP = "cloudServiceProvider";
 const _cT = "clientToken";
 const _co = "connection";
 const _con = "connections";
+const _cou = "country";
 const _d = "description";
 const _dCG = "directConnectGateway";
 const _e = "error";
 const _eI = "environmentId";
+const _eIT = "estimatedInstallationTime";
 const _en = "environment";
 const _env = "environments";
 const _hE = "httpError";
 const _i = "identifier";
 const _id = "id";
-const _l = "location";
+const _it = "items";
+const _l = "locality";
 const _lMP = "lastMileProvider";
+const _lo = "location";
 const _m = "message";
+const _mIU = "moreInformationUri";
 const _mR = "maxResults";
+const _ma = "max";
+const _me = "metadata";
+const _mi = "min";
 const _n = "name";
 const _nT = "nextToken";
 const _oA = "ownerAccount";
 const _p = "provider";
+const _pC = "postalCode";
+const _pI = "partnerId";
+const _pN = "partnerName";
+const _pP = "partnerPortal";
+const _pT = "portTypes";
+const _r = "region";
 const _rA = "remoteAccount";
 const _rIT = "remoteIdentifierType";
+const _re = "results";
 const _s = "smithy.ts.sdk.synthetic.com.amazonaws.interconnect";
 const _sI = "sharedId";
+const _sIe = "searchIdentifier";
 const _se = "server";
-const _st = "state";
+const _sl = "sla";
+const _st = "street";
+const _sta = "state";
+const _stat = "status";
 const _su = "supported";
 const _t = "tags";
 const _tK = "tagKeys";
 const _ty = "type";
+const _u = "unit";
+const _uA = "updatedAt";
 const n0 = "com.amazonaws.interconnect";
 
 // smithy-typescript generated code
@@ -113,6 +156,7 @@ import type {
 
 import {
   AccessDeniedException,
+  ConflictException,
   InterconnectClientException,
   InterconnectServerException,
   InterconnectValidationException,
@@ -133,6 +177,12 @@ export var AccessDeniedException$: StaticErrorSchema = [-3, n0, _ADE,
   [0]
 ];
 n0_registry.registerError(AccessDeniedException$, AccessDeniedException);
+export var ConflictException$: StaticErrorSchema = [-3, n0, _CE,
+  { [_e]: _c, [_hE]: 409 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(ConflictException$, ConflictException);
 export var InterconnectClientException$: StaticErrorSchema = [-3, n0, _ICE,
   { [_e]: _c, [_hE]: 400 },
   [_m],
@@ -189,6 +239,11 @@ export var AcceptConnectionProposalResponse$: StaticStructureSchema = [3, n0, _A
   [_co],
   [[() => Connection$, 0]]
 ];
+export var Address$: StaticStructureSchema = [3, n0, _A,
+  8,
+  [_st, _l, _r, _pC, _cou, _aN],
+  [0, 0, 0, 0, 0, 0], 5
+];
 export var AttachPointDescriptor$: StaticStructureSchema = [3, n0, _APD,
   0,
   [_ty, _i, _n],
@@ -201,12 +256,12 @@ export var Bandwidths$: StaticStructureSchema = [3, n0, _B,
 ];
 export var Connection$: StaticStructureSchema = [3, n0, _C,
   0,
-  [_id, _ar, _d, _b, _aP, _eI, _p, _l, _ty, _st, _sI, _oA, _aK, _bT, _t],
+  [_id, _ar, _d, _b, _aP, _eI, _p, _lo, _ty, _sta, _sI, _oA, _aK, _bT, _t],
   [0, 0, 0, 0, () => AttachPoint$, 0, () => Provider$, 0, 0, 0, 0, 0, [() => ActivationKey, 0], 1, 128 | 0], 13
 ];
 export var ConnectionSummary$: StaticStructureSchema = [3, n0, _CS,
   0,
-  [_id, _ar, _d, _b, _aP, _eI, _p, _l, _ty, _st, _sI, _bT],
+  [_id, _ar, _d, _b, _aP, _eI, _p, _lo, _ty, _sta, _sI, _bT],
   [0, 0, 0, 0, () => AttachPoint$, 0, () => Provider$, 0, 0, 0, 0, 1], 11
 ];
 export var CreateConnectionRequest$: StaticStructureSchema = [3, n0, _CCR,
@@ -236,13 +291,18 @@ export var DescribeConnectionProposalRequest$: StaticStructureSchema = [3, n0, _
 ];
 export var DescribeConnectionProposalResponse$: StaticStructureSchema = [3, n0, _DCPRe,
   0,
-  [_b, _eI, _p, _l],
+  [_b, _eI, _p, _lo],
   [0, 0, () => Provider$, 0], 4
 ];
 export var Environment$: StaticStructureSchema = [3, n0, _E,
   0,
-  [_p, _l, _eI, _st, _ba, _ty, _aPU, _rIT],
+  [_p, _lo, _eI, _sta, _ba, _ty, _aPU, _rIT],
   [() => Provider$, 0, 0, 0, () => Bandwidths$, 0, 0, 0], 6
+];
+export var EstimatedInstallationTime$: StaticStructureSchema = [3, n0, _EIT,
+  0,
+  [_mi, _ma, _u],
+  [1, 1, 0], 3
 ];
 export var GetConnectionRequest$: StaticStructureSchema = [3, n0, _GCR,
   0,
@@ -264,6 +324,16 @@ export var GetEnvironmentResponse$: StaticStructureSchema = [3, n0, _GERe,
   [_en],
   [() => Environment$], 1
 ];
+export var GetPartnerAvailabilitySearchRequest$: StaticStructureSchema = [3, n0, _GPASR,
+  0,
+  [_sIe],
+  [0], 1
+];
+export var GetPartnerAvailabilitySearchResponse$: StaticStructureSchema = [3, n0, _GPASRe,
+  0,
+  [_me, _re],
+  [[() => PartnerAvailabilitySearchMetadata$, 0], [() => PartnerAvailabilitySearchResultList, 0]], 2
+];
 export var ListAttachPointsRequest$: StaticStructureSchema = [3, n0, _LAPR,
   0,
   [_eI, _mR, _nT],
@@ -276,7 +346,7 @@ export var ListAttachPointsResponse$: StaticStructureSchema = [3, n0, _LAPRi,
 ];
 export var ListConnectionsRequest$: StaticStructureSchema = [3, n0, _LCR,
   0,
-  [_mR, _nT, _st, _eI, _p, _aP],
+  [_mR, _nT, _sta, _eI, _p, _aP],
   [1, 0, 0, 0, () => Provider$, () => AttachPoint$]
 ];
 export var ListConnectionsResponse$: StaticStructureSchema = [3, n0, _LCRi,
@@ -286,13 +356,23 @@ export var ListConnectionsResponse$: StaticStructureSchema = [3, n0, _LCRi,
 ];
 export var ListEnvironmentsRequest$: StaticStructureSchema = [3, n0, _LER,
   0,
-  [_mR, _nT, _p, _l],
+  [_mR, _nT, _p, _lo],
   [1, 0, () => Provider$, 0]
 ];
 export var ListEnvironmentsResponse$: StaticStructureSchema = [3, n0, _LERi,
   0,
   [_env, _nT],
   [() => EnvironmentList, 0], 1
+];
+export var ListPartnerAvailabilitySearchesRequest$: StaticStructureSchema = [3, n0, _LPASR,
+  0,
+  [_mR, _nT],
+  [1, 0]
+];
+export var ListPartnerAvailabilitySearchesResponse$: StaticStructureSchema = [3, n0, _LPASRi,
+  0,
+  [_it, _nT],
+  [() => PartnerAvailabilitySearchSummaryList, 0], 1
 ];
 export var ListTagsForResourceRequest$: StaticStructureSchema = [3, n0, _LTFRR,
   0,
@@ -303,6 +383,31 @@ export var ListTagsForResourceResponse$: StaticStructureSchema = [3, n0, _LTFRRi
   0,
   [_t],
   [128 | 0]
+];
+export var PartnerAvailabilitySearchMetadata$: StaticStructureSchema = [3, n0, _PASM,
+  0,
+  [_id, _stat, _cA, _uA, _ad],
+  [0, 0, 4, 4, [() => Address$, 0]], 5
+];
+export var PartnerAvailabilitySearchResult$: StaticStructureSchema = [3, n0, _PASR,
+  0,
+  [_pI, _pN, _cAa, _aB, _stat, _eIT, _pT, _sl, _pP, _mIU],
+  [0, 0, [() => Address$, 0], 64 | 0, 0, () => EstimatedInstallationTime$, 64 | 0, 1, 0, 0], 5
+];
+export var PartnerAvailabilitySearchSummary$: StaticStructureSchema = [3, n0, _PASS,
+  0,
+  [_id, _stat, _cA, _uA],
+  [0, 0, 4, 4], 4
+];
+export var StartPartnerAvailabilitySearchRequest$: StaticStructureSchema = [3, n0, _SPASR,
+  0,
+  [_ad, _b, _cT],
+  [[() => Address$, 0], 0, [0, 4]], 1
+];
+export var StartPartnerAvailabilitySearchResponse$: StaticStructureSchema = [3, n0, _SPASRt,
+  0,
+  [_id, _cAa],
+  [0, [() => Address$, 0]], 2
 ];
 export var TagResourceRequest$: StaticStructureSchema = [3, n0, _TRR,
   0,
@@ -344,6 +449,14 @@ var ConnectionSummariesList: StaticListSchema = [1, n0, _CSL,
 var EnvironmentList: StaticListSchema = [1, n0, _EL,
   0, () => Environment$
 ];
+var PartnerAvailabilitySearchResultList: StaticListSchema = [1, n0, _PASRL,
+  0, [() => PartnerAvailabilitySearchResult$,
+    0]
+];
+var PartnerAvailabilitySearchSummaryList: StaticListSchema = [1, n0, _PASSL,
+  0, () => PartnerAvailabilitySearchSummary$
+];
+var PortTypeList = 64 | 0;
 var TagKeyList = 64 | 0;
 var TagMap = 128 | 0;
 export var AttachPoint$: StaticUnionSchema = [4, n0, _AP,
@@ -379,6 +492,9 @@ export var GetConnection$: StaticOperationSchema = [9, n0, _GC,
 export var GetEnvironment$: StaticOperationSchema = [9, n0, _GE,
   0, () => GetEnvironmentRequest$, () => GetEnvironmentResponse$
 ];
+export var GetPartnerAvailabilitySearch$: StaticOperationSchema = [9, n0, _GPAS,
+  0, () => GetPartnerAvailabilitySearchRequest$, () => GetPartnerAvailabilitySearchResponse$
+];
 export var ListAttachPoints$: StaticOperationSchema = [9, n0, _LAP,
   0, () => ListAttachPointsRequest$, () => ListAttachPointsResponse$
 ];
@@ -388,8 +504,14 @@ export var ListConnections$: StaticOperationSchema = [9, n0, _LC,
 export var ListEnvironments$: StaticOperationSchema = [9, n0, _LE,
   0, () => ListEnvironmentsRequest$, () => ListEnvironmentsResponse$
 ];
+export var ListPartnerAvailabilitySearches$: StaticOperationSchema = [9, n0, _LPAS,
+  0, () => ListPartnerAvailabilitySearchesRequest$, () => ListPartnerAvailabilitySearchesResponse$
+];
 export var ListTagsForResource$: StaticOperationSchema = [9, n0, _LTFR,
   0, () => ListTagsForResourceRequest$, () => ListTagsForResourceResponse$
+];
+export var StartPartnerAvailabilitySearch$: StaticOperationSchema = [9, n0, _SPAS,
+  0, () => StartPartnerAvailabilitySearchRequest$, () => StartPartnerAvailabilitySearchResponse$
 ];
 export var TagResource$: StaticOperationSchema = [9, n0, _TR,
   0, () => TagResourceRequest$, () => TagResourceResponse$

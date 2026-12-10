@@ -39,6 +39,11 @@ import {
   GetEnvironmentCommand,
 } from "./commands/GetEnvironmentCommand";
 import {
+  type GetPartnerAvailabilitySearchCommandInput,
+  type GetPartnerAvailabilitySearchCommandOutput,
+  GetPartnerAvailabilitySearchCommand,
+} from "./commands/GetPartnerAvailabilitySearchCommand";
+import {
   type ListAttachPointsCommandInput,
   type ListAttachPointsCommandOutput,
   ListAttachPointsCommand,
@@ -54,10 +59,20 @@ import {
   ListEnvironmentsCommand,
 } from "./commands/ListEnvironmentsCommand";
 import {
+  type ListPartnerAvailabilitySearchesCommandInput,
+  type ListPartnerAvailabilitySearchesCommandOutput,
+  ListPartnerAvailabilitySearchesCommand,
+} from "./commands/ListPartnerAvailabilitySearchesCommand";
+import {
   type ListTagsForResourceCommandInput,
   type ListTagsForResourceCommandOutput,
   ListTagsForResourceCommand,
 } from "./commands/ListTagsForResourceCommand";
+import {
+  type StartPartnerAvailabilitySearchCommandInput,
+  type StartPartnerAvailabilitySearchCommandOutput,
+  StartPartnerAvailabilitySearchCommand,
+} from "./commands/StartPartnerAvailabilitySearchCommand";
 import {
   type TagResourceCommandInput,
   type TagResourceCommandOutput,
@@ -78,6 +93,7 @@ import type { InterconnectServiceException } from "./models/InterconnectServiceE
 import { paginateListAttachPoints } from "./pagination/ListAttachPointsPaginator";
 import { paginateListConnections } from "./pagination/ListConnectionsPaginator";
 import { paginateListEnvironments } from "./pagination/ListEnvironmentsPaginator";
+import { paginateListPartnerAvailabilitySearches } from "./pagination/ListPartnerAvailabilitySearchesPaginator";
 import { waitUntilConnectionAvailable } from "./waiters/waitForConnectionAvailable";
 import { waitUntilConnectionDeleted } from "./waiters/waitForConnectionDeleted";
 
@@ -88,10 +104,13 @@ const commands = {
   DescribeConnectionProposalCommand,
   GetConnectionCommand,
   GetEnvironmentCommand,
+  GetPartnerAvailabilitySearchCommand,
   ListAttachPointsCommand,
   ListConnectionsCommand,
   ListEnvironmentsCommand,
+  ListPartnerAvailabilitySearchesCommand,
   ListTagsForResourceCommand,
+  StartPartnerAvailabilitySearchCommand,
   TagResourceCommand,
   UntagResourceCommand,
   UpdateConnectionCommand,
@@ -100,6 +119,7 @@ const paginators = {
   paginateListAttachPoints,
   paginateListConnections,
   paginateListEnvironments,
+  paginateListPartnerAvailabilitySearches,
 };
 const waiters = {
   waitUntilConnectionAvailable,
@@ -217,6 +237,23 @@ export interface Interconnect {
   ): void;
 
   /**
+   * @see {@link GetPartnerAvailabilitySearchCommand}
+   */
+  getPartnerAvailabilitySearch(
+    args: GetPartnerAvailabilitySearchCommandInput,
+    options?: InterconnectRequestOptions
+  ): Promise<GetPartnerAvailabilitySearchCommandOutput>;
+  getPartnerAvailabilitySearch(
+    args: GetPartnerAvailabilitySearchCommandInput,
+    cb: (err: any, data?: GetPartnerAvailabilitySearchCommandOutput) => void
+  ): void;
+  getPartnerAvailabilitySearch(
+    args: GetPartnerAvailabilitySearchCommandInput,
+    options: InterconnectRequestOptions,
+    cb: (err: any, data?: GetPartnerAvailabilitySearchCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListAttachPointsCommand}
    */
   listAttachPoints(
@@ -270,6 +307,24 @@ export interface Interconnect {
   ): void;
 
   /**
+   * @see {@link ListPartnerAvailabilitySearchesCommand}
+   */
+  listPartnerAvailabilitySearches(): Promise<ListPartnerAvailabilitySearchesCommandOutput>;
+  listPartnerAvailabilitySearches(
+    args: ListPartnerAvailabilitySearchesCommandInput,
+    options?: InterconnectRequestOptions
+  ): Promise<ListPartnerAvailabilitySearchesCommandOutput>;
+  listPartnerAvailabilitySearches(
+    args: ListPartnerAvailabilitySearchesCommandInput,
+    cb: (err: any, data?: ListPartnerAvailabilitySearchesCommandOutput) => void
+  ): void;
+  listPartnerAvailabilitySearches(
+    args: ListPartnerAvailabilitySearchesCommandInput,
+    options: InterconnectRequestOptions,
+    cb: (err: any, data?: ListPartnerAvailabilitySearchesCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListTagsForResourceCommand}
    */
   listTagsForResource(
@@ -284,6 +339,23 @@ export interface Interconnect {
     args: ListTagsForResourceCommandInput,
     options: InterconnectRequestOptions,
     cb: (err: any, data?: ListTagsForResourceCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link StartPartnerAvailabilitySearchCommand}
+   */
+  startPartnerAvailabilitySearch(
+    args: StartPartnerAvailabilitySearchCommandInput,
+    options?: InterconnectRequestOptions
+  ): Promise<StartPartnerAvailabilitySearchCommandOutput>;
+  startPartnerAvailabilitySearch(
+    args: StartPartnerAvailabilitySearchCommandInput,
+    cb: (err: any, data?: StartPartnerAvailabilitySearchCommandOutput) => void
+  ): void;
+  startPartnerAvailabilitySearch(
+    args: StartPartnerAvailabilitySearchCommandInput,
+    options: InterconnectRequestOptions,
+    cb: (err: any, data?: StartPartnerAvailabilitySearchCommandOutput) => void
   ): void;
 
   /**
@@ -371,6 +443,17 @@ export interface Interconnect {
   ): Paginator<ListEnvironmentsCommandOutput>;
 
   /**
+   * @see {@link ListPartnerAvailabilitySearchesCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListPartnerAvailabilitySearchesCommandOutput}.
+   */
+  paginateListPartnerAvailabilitySearches(
+    args?: ListPartnerAvailabilitySearchesCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListPartnerAvailabilitySearchesCommandOutput>;
+
+  /**
    * @see {@link GetConnectionCommand}
    * @param args - command input.
    * @param waiterConfig - `maxWaitTime` in seconds or waiter config object.
@@ -392,7 +475,7 @@ export interface Interconnect {
 }
 
 /**
- * <p>Provides managed connections between your AWS network resources and select partner network resources.</p>
+ * <p>Provides managed connections between your Amazon Web Services network resources and select partner network resources.</p>
  * @public
  */
 export class Interconnect extends InterconnectClient implements Interconnect {}
