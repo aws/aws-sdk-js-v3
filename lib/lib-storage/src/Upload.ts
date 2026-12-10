@@ -71,6 +71,11 @@ export class Upload extends EventEmitter {
   // used in the upload.
   private abortController: AbortController | AbortControllerPolyfill;
   private concurrentUploaders: Promise<void>[] = [];
+  /**
+   * Set when any uploader fails, so that the others stop taking new parts.
+   */
+  private uploadFailed = false;
+  private inFlightPartRequests = new Set<Promise<unknown>>();
   private createMultiPartPromise?: Promise<CreateMultipartUploadCommandOutput>;
   private abortMultipartUploadCommand: AbortMultipartUploadCommand | null = null;
 
@@ -245,14 +250,22 @@ export class Upload extends EventEmitter {
   }
 
   private async __doConcurrentUpload(dataFeeder: AsyncGenerator<RawDataPart, void, undefined>): Promise<void> {
-    for await (const dataPart of dataFeeder) {
+    // The generator is read with next() rather than for await, because for await calls return()
+    // on exit, and that call waits behind the next() calls of the other uploaders. Those wait for
+    // more data from the Body, so a part failure would not be reported until the Body ends.
+    while (!this.uploadFailed) {
+      const nextPart = await dataFeeder.next();
+      if (nextPart.done) {
+        return;
+      }
+      const dataPart = nextPart.value;
       if (this.uploadEnqueuedPartsCount > this.MAX_PARTS) {
         throw new Error(
           `Exceeded ${this.MAX_PARTS} parts in multipart upload to Bucket: ${this.params.Bucket} Key: ${this.params.Key}.`
         );
       }
 
-      if (this.abortController.signal.aborted) {
+      if (this.abortController.signal.aborted || this.uploadFailed) {
         return;
       }
 
@@ -264,7 +277,7 @@ export class Upload extends EventEmitter {
       if (!this.uploadId) {
         const { UploadId } = await this.__createMultipartUpload();
         this.uploadId = UploadId;
-        if (this.abortController.signal.aborted) {
+        if (this.abortController.signal.aborted || this.uploadFailed) {
           return;
         }
       }
@@ -306,7 +319,7 @@ export class Upload extends EventEmitter {
 
       this.__validateUploadPart(dataPart);
 
-      const partResult = await this.client.send(
+      const partRequest = this.client.send(
         new UploadPartCommand({
           ...this.params,
           // dataPart.data is chunked into a non-streaming buffer
@@ -317,6 +330,13 @@ export class Upload extends EventEmitter {
           PartNumber: dataPart.partNumber,
         })
       );
+      this.inFlightPartRequests.add(partRequest);
+      let partResult;
+      try {
+        partResult = await partRequest;
+      } finally {
+        this.inFlightPartRequests.delete(partRequest);
+      }
 
       if (eventEmitter !== null) {
         eventEmitter.off("xhr.upload.progress", uploadEventListener);
@@ -359,16 +379,29 @@ export class Upload extends EventEmitter {
   private async __doMultipartUpload(): Promise<CompleteMultipartUploadCommandOutput> {
     const dataFeeder = getChunk(this.params.Body, this.partSize);
     const concurrentUploaderFailures: Error[] = [];
+    let signalFailure!: () => void;
+    const firstFailure = new Promise<void>((resolve) => {
+      signalFailure = resolve;
+    });
 
     for (let index = 0; index < this.queueSize; index++) {
       const currentUpload = this.__doConcurrentUpload(dataFeeder).catch((err) => {
         concurrentUploaderFailures.push(err);
+        this.uploadFailed = true;
+        signalFailure();
       });
       this.concurrentUploaders.push(currentUpload);
     }
 
-    await Promise.all(this.concurrentUploaders);
+    // The other uploaders may be waiting on the Body for more data, so do not wait for them
+    // once one has failed.
+    await Promise.race([Promise.all(this.concurrentUploaders), firstFailure]);
+    // Close the generator, as for await did before. On failure this waits for the pending reads,
+    // so it is not awaited.
+    dataFeeder.return(undefined).catch(() => {});
     if (concurrentUploaderFailures.length >= 1) {
+      // Wait for requests already in flight so that AbortMultipartUpload does not strand parts.
+      await Promise.allSettled([...this.inFlightPartRequests]);
       await this.markUploadAsAborted();
       /**
        * Previously, each promise in concurrentUploaders could potentially throw
