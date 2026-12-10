@@ -681,17 +681,131 @@ describe("createCredentialRefreshProvider", () => {
       expect(clockReads).toBe(0);
     });
 
-    it("ignores invalidate for credentials that carry no expiration", async () => {
-      const ctx = setup();
-      const staticCredentials = { accessKeyId: "AKID-1", secretAccessKey: "SECRET" };
-      ctx.source.mockResolvedValueOnce(staticCredentials);
-      await ctx.cache();
-      ctx.source.mockClear();
+    describe("invalidating credentials obtained without an expiration", () => {
+      const staticCredentials = (accessKeyId: string): AwsCredentialIdentity => ({
+        accessKeyId,
+        secretAccessKey: "SECRET",
+      });
 
-      ctx.cache.invalidate({ accessKeyId: "AKID-1" });
+      const seedStatic = async (ctx: ReturnType<typeof setup>) => {
+        const seeded = staticCredentials("AKID-1");
+        ctx.source.mockResolvedValueOnce(seeded);
+        await ctx.cache();
+        ctx.source.mockClear();
+        return seeded;
+      };
 
-      await expect(ctx.cache()).resolves.toBe(staticCredentials);
-      expect(ctx.source).not.toHaveBeenCalled();
+      it("refreshes on the next call", async () => {
+        const ctx = setup();
+        await seedStatic(ctx);
+        const fresh = ctx.credentials(SIX_HOURS_MS, "AKID-2");
+        ctx.source.mockResolvedValueOnce(fresh);
+
+        ctx.cache.invalidate({ accessKeyId: "AKID-1" });
+
+        await expect(ctx.cache()).resolves.toBe(fresh);
+        expect(ctx.source).toHaveBeenCalledTimes(1);
+      });
+
+      it("accepts a replacement without an expiration, which then keeps existing behavior", async () => {
+        const ctx = setup();
+        await seedStatic(ctx);
+        const fresh = staticCredentials("AKID-2");
+        ctx.source.mockResolvedValueOnce(fresh);
+
+        ctx.cache.invalidate({ accessKeyId: "AKID-1" });
+        await expect(ctx.cache()).resolves.toBe(fresh);
+
+        advance(365 * 24 * 3600_000);
+        await expect(ctx.cache()).resolves.toBe(fresh);
+        expect(ctx.source).toHaveBeenCalledTimes(1);
+      });
+
+      it("keeps the cached credentials and backs off 60 to 90 seconds when the refresh returns the rejected key", async () => {
+        const ctx = setup();
+        const seeded = await seedStatic(ctx);
+        ctx.source.mockResolvedValueOnce(staticCredentials("AKID-1"));
+
+        ctx.cache.invalidate({ accessKeyId: "AKID-1" });
+
+        await expect(ctx.cache()).resolves.toEqual({ ...seeded, expiration: new Date(now) });
+        expect(ctx.logger.warn).toHaveBeenCalledWith(
+          expect.stringContaining("the credential source returned the credentials the service rejected")
+        );
+
+        advance(backoffFor(EXPIRED_REMAINING) - 1);
+        await ctx.cache();
+        expect(ctx.source).toHaveBeenCalledTimes(1);
+
+        advance(1);
+        const fresh = staticCredentials("AKID-2");
+        ctx.source.mockResolvedValueOnce(fresh);
+        await expect(ctx.cache()).resolves.toBe(fresh);
+      });
+
+      it("keeps the cached credentials and backs off 60 to 90 seconds when the refresh fails", async () => {
+        const ctx = setup();
+        const seeded = await seedStatic(ctx);
+        ctx.source.mockRejectedValueOnce(new Error("Cognito unreachable"));
+
+        ctx.cache.invalidate({ accessKeyId: "AKID-1" });
+
+        await expect(ctx.cache()).resolves.toEqual({ ...seeded, expiration: new Date(now) });
+
+        advance(backoffFor(EXPIRED_REMAINING) - 1);
+        await ctx.cache();
+        expect(ctx.source).toHaveBeenCalledTimes(1);
+
+        advance(1);
+        const fresh = staticCredentials("AKID-2");
+        ctx.source.mockResolvedValueOnce(fresh);
+        await expect(ctx.cache()).resolves.toBe(fresh);
+      });
+
+      it("shortens a backoff from a failed forceRefresh to 60 to 90 seconds", async () => {
+        const ctx = setup();
+        await seedStatic(ctx);
+        ctx.source.mockRejectedValueOnce(new Error("Cognito unreachable"));
+        await ctx.cache({ forceRefresh: true });
+
+        ctx.cache.invalidate({ accessKeyId: "AKID-1" });
+
+        advance(backoffFor(EXPIRED_REMAINING));
+        const fresh = staticCredentials("AKID-2");
+        ctx.source.mockResolvedValueOnce(fresh);
+        await expect(ctx.cache()).resolves.toBe(fresh);
+      });
+
+      // spec concurrency test 3
+      it("expires the cached credentials when a refresh running at invalidation fails", async () => {
+        const ctx = setup();
+        const seeded = await seedStatic(ctx);
+        let resolveRefresh!: (credentials: AwsCredentialIdentity) => void;
+        ctx.source.mockReturnValueOnce(new Promise((resolve) => (resolveRefresh = resolve)));
+
+        const refreshing = ctx.cache({ forceRefresh: true });
+        ctx.cache.invalidate({ accessKeyId: "AKID-1" });
+        resolveRefresh(staticCredentials("AKID-1"));
+        await refreshing;
+
+        await expect(ctx.cache()).resolves.toEqual({ ...seeded, expiration: new Date(now) });
+        expect(ctx.source).toHaveBeenCalledTimes(1);
+
+        advance(backoffFor(EXPIRED_REMAINING));
+        const fresh = staticCredentials("AKID-2");
+        ctx.source.mockResolvedValueOnce(fresh);
+        await expect(ctx.cache()).resolves.toBe(fresh);
+      });
+
+      it("ignores a key that isn't the cached one", async () => {
+        const ctx = setup();
+        const seeded = await seedStatic(ctx);
+
+        ctx.cache.invalidate({ accessKeyId: "AKID-OTHER" });
+
+        await expect(ctx.cache()).resolves.toBe(seeded);
+        expect(ctx.source).not.toHaveBeenCalled();
+      });
     });
 
     it("treats a refresh without an expiration as failed when the cached credentials have one", async () => {

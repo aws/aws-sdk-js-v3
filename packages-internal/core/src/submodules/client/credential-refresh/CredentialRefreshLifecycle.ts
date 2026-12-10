@@ -27,6 +27,9 @@ import type {
 export class CredentialRefreshLifecycle<Identity extends AwsCredentialIdentity> {
   private cached: Identity | undefined;
 
+  // Whether the source returned the cached credentials without an expiration. Invalidation doesn't change it.
+  private obtainedWithoutExpiration = false;
+
   private effectiveAdvisoryWindowMs: number | undefined;
 
   private nextRefreshAllowedAt: number | undefined;
@@ -127,7 +130,8 @@ export class CredentialRefreshLifecycle<Identity extends AwsCredentialIdentity> 
    * call refreshes, or, while a refresh is running, records the key so that refresh checks it.
    */
   public invalidate(rejectedIdentity: Pick<AwsCredentialIdentity, "accessKeyId">): void {
-    if (this.cached === undefined || this.isStaticCredentials()) {
+    // Also applies to credentials without an expiration: setting one sends the next call to a mandatory refresh.
+    if (this.cached === undefined) {
       return;
     }
 
@@ -151,8 +155,8 @@ export class CredentialRefreshLifecycle<Identity extends AwsCredentialIdentity> 
     }
   }
 
-  // Static credentials have no usable expiration, so they're only refreshed when forceRefresh is set.
-  // An expiration that isn't a Date, such as a string, counts as none.
+  // Static credentials have no usable expiration, so they're only refreshed when forceRefresh is set
+  // or after invalidation sets an expiration.
   private isStaticCredentials(): boolean {
     return this.cached !== undefined && this.cached.expiration?.getTime?.() === undefined;
   }
@@ -200,6 +204,7 @@ export class CredentialRefreshLifecycle<Identity extends AwsCredentialIdentity> 
     this.rejectedAccessKeyIds.clear();
     this.generation++;
     const expiresAtMs = credentials.expiration?.getTime?.();
+    this.obtainedWithoutExpiration = expiresAtMs === undefined;
     this.effectiveAdvisoryWindowMs =
       expiresAtMs === undefined ? undefined : selectAdvisoryWindowMs(expiresAtMs - Date.now());
     this.nextRefreshAllowedAt = undefined;
@@ -285,8 +290,8 @@ export class CredentialRefreshLifecycle<Identity extends AwsCredentialIdentity> 
     }
 
     // Credentials without an expiration would never be refreshed again, so they only replace cached credentials
-    // that have none either.
-    if (hasCachedFallback && fresh !== undefined && freshExpiresAtMs === undefined && !this.isStaticCredentials()) {
+    // the source also returned without one, including after invalidation set an expiration on them.
+    if (hasCachedFallback && fresh !== undefined && freshExpiresAtMs === undefined && !this.obtainedWithoutExpiration) {
       reason = "the credential source returned credentials without an expiration";
       fresh = undefined;
     }
@@ -325,8 +330,7 @@ export class CredentialRefreshLifecycle<Identity extends AwsCredentialIdentity> 
     const cachedExpiresAtMs = this.cached!.expiration?.getTime?.();
     if (
       this.rejectedAccessKeyIds.has(this.cached!.accessKeyId) &&
-      cachedExpiresAtMs !== undefined &&
-      cachedExpiresAtMs > Date.now()
+      (cachedExpiresAtMs === undefined || cachedExpiresAtMs > Date.now())
     ) {
       this.cached = { ...this.cached!, expiration: new Date(Date.now()) };
     }
