@@ -33,6 +33,35 @@
       ]
     }
   },
+  "exports": {
+    ".": {
+      "types": "./dist-types/index.d.ts",
+      "module": "./dist-es/index.js",
+      "node": "./dist-cjs/index.js",
+      "import": "./dist-es/index.js",
+      "require": "./dist-cjs/index.js"
+    },
+    "./client-dynamodb": {
+      "types": "./dist-types/submodules/client-dynamodb/index.d.ts",
+      "module": "./dist-es/submodules/client-dynamodb/index.js",
+      "node": "./dist-cjs/submodules/client-dynamodb/index.js",
+      "import": "./dist-es/submodules/client-dynamodb/index.js",
+      "require": "./dist-cjs/submodules/client-dynamodb/index.js"
+    },
+    "./package.json": {
+      "module": "./package.json",
+      "node": "./package.json",
+      "import": "./package.json",
+      "require": "./package.json"
+    },
+    "./client": {
+      "types": "./dist-types/submodules/client/index.d.ts",
+      "module": "./dist-es/submodules/client/index.js",
+      "node": "./dist-cjs/submodules/client/index.js",
+      "import": "./dist-es/submodules/client/index.js",
+      "require": "./dist-cjs/submodules/client/index.js"
+    }
+  },
   "scripts": {
     "build": "concurrently 'yarn:build:types' 'yarn:build:es' && yarn build:cjs",
     "build:cjs": "node ../../scripts/compilation/inline",
@@ -69,34 +98,5 @@
   },
   "engines": {
     "node": ">=20.0.0"
-  },
-  "exports": {
-    ".": {
-      "types": "./dist-types/index.d.ts",
-      "module": "./dist-es/index.js",
-      "node": "./dist-cjs/index.js",
-      "import": "./dist-es/index.js",
-      "require": "./dist-cjs/index.js"
-    },
-    "./client-dynamodb": {
-      "types": "./dist-types/submodules/client-dynamodb/index.d.ts",
-      "module": "./dist-es/submodules/client-dynamodb/index.js",
-      "node": "./dist-cjs/submodules/client-dynamodb/index.js",
-      "import": "./dist-es/submodules/client-dynamodb/index.js",
-      "require": "./dist-cjs/submodules/client-dynamodb/index.js"
-    },
-    "./package.json": {
-      "module": "./package.json",
-      "node": "./package.json",
-      "import": "./package.json",
-      "require": "./package.json"
-    },
-    "./client": {
-      "types": "./dist-types/submodules/client/index.d.ts",
-      "module": "./dist-es/submodules/client/index.js",
-      "node": "./dist-cjs/submodules/client/index.js",
-      "import": "./dist-es/submodules/client/index.js",
-      "require": "./dist-cjs/submodules/client/index.js"
-    }
   }
 }
