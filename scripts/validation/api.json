@@ -294,6 +294,7 @@
     "isVirtualHostableS3Bucket": "function",
     "loggerMiddleware": "function",
     "loggerMiddlewareOptions": "object",
+    "ncDefaultConfigProvider": "function",
     "NODE_APP_ID_CONFIG_OPTIONS": "object(node-only)",
     "NODE_REGION_CONFIG_FILE_OPTIONS": "object(node-only)",
     "NODE_REGION_CONFIG_OPTIONS": "object(node-only)",

@@ -78,11 +78,8 @@ async function generateNestedClients() {
     replaceCredentialDefaultProvider(join(destinationFolder, "runtimeConfig.browser.ts"));
     replaceCredentialDefaultProvider(join(destinationFolder, "runtimeConfig.ts"));
 
-    addDefaultRequestTimeout(join(destinationFolder, "runtimeConfig.browser.ts"), "requestTimeout: 60_000");
-    addDefaultRequestTimeout(
-      join(destinationFolder, "runtimeConfig.ts"),
-      "requestTimeout: 60_000, throwOnRequestTimeout: true"
-    );
+    useNestedClientDefaultConfigProvider(join(destinationFolder, "runtimeConfig.browser.ts"));
+    useNestedClientDefaultConfigProvider(join(destinationFolder, "runtimeConfig.ts"));
   }
 }
 
@@ -165,19 +162,44 @@ function replaceCredentialDefaultProvider(file) {
 }
 
 /**
- * Gives the default request handler a 60 second request timeout, so a credential source that accepts
- * the connection but never responds fails instead of hanging the credential refresh. A request handler
- * passed in the client config is used as is. The Node handler only throws on a request timeout with
- * throwOnRequestTimeout, and the browser handler always throws.
+ * Builds the default request handler from ncDefaultConfigProvider in @aws-sdk/core/client, which sets the
+ * nested clients' request timeout. A request handler passed in the client config is used as is.
  */
-function addDefaultRequestTimeout(file, timeoutOptions) {
-  const old = `requestHandler: RequestHandler.create(config?.requestHandler ?? defaultConfigProvider),`;
-  const content = readFileSync(file, "utf-8");
-  if (!content.includes(old)) {
-    throw new Error(`Default requestHandler not found in ${file}.`);
+function useNestedClientDefaultConfigProvider(file) {
+  const replacements = [
+    [
+      `requestHandler: RequestHandler.create(config?.requestHandler ?? defaultConfigProvider),`,
+      `requestHandler: RequestHandler.create(config?.requestHandler ?? ncDefaultConfigProvider(defaultConfigProvider)),`,
+    ],
+    [/import \{([^}]*)\} from "@aws-sdk\/core\/client";/, addImport("ncDefaultConfigProvider")],
+  ];
+
+  let content = readFileSync(file, "utf-8");
+  for (const [old, neu] of replacements) {
+    const updated = content.replace(old, neu);
+    if (updated === content) {
+      throw new Error(`${old} not found in ${file}.`);
+    }
+    content = updated;
   }
-  const neu = `requestHandler: RequestHandler.create(config?.requestHandler ?? (async () => ({ ...(await defaultConfigProvider()), ${timeoutOptions} }))),`;
-  writeFileSync(file, content.replace(old, neu));
+  writeFileSync(file, content);
+}
+
+/**
+ * Returns a replacer that adds `name` to an import list, keeping its order and line style.
+ */
+function addImport(name) {
+  return (_, list) => {
+    const names = list
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .concat(name)
+      .sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+    return list.includes("\n")
+      ? `import {\n${names.map((n) => `  ${n},\n`).join("")}} from "@aws-sdk/core/client";`
+      : `import { ${names.join(", ")} } from "@aws-sdk/core/client";`;
+  };
 }
 
 if (process.argv.includes("--exec")) {

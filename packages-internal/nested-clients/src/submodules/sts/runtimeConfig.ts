@@ -6,6 +6,7 @@ import {
   createDefaultUserAgentProvider,
   emitWarningIfUnsupportedVersion as awsCheckVersion,
   getDefaultSocketTimeout,
+  ncDefaultConfigProvider,
   NODE_APP_ID_CONFIG_OPTIONS,
 } from "@aws-sdk/core/client";
 import {
@@ -85,7 +86,7 @@ export const getRuntimeConfig = (config: STSClientConfig) => {
         NODE_REGION_CONFIG_OPTIONS,
         {...NODE_REGION_CONFIG_FILE_OPTIONS, ...loaderConfig}
     ),
-    requestHandler: RequestHandler.create(config?.requestHandler ?? (async () => ({ ...(await defaultConfigProvider()), requestTimeout: 60_000, throwOnRequestTimeout: true }))),
+    requestHandler: RequestHandler.create(config?.requestHandler ?? ncDefaultConfigProvider(defaultConfigProvider)),
     retryMode:
       config?.retryMode ??
       loadNodeConfig(

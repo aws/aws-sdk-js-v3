@@ -8,6 +8,7 @@ export { setCredentialFeature } from "./setCredentialFeature";
 export { setFeature } from "./setFeature";
 export { setTokenFeature } from "./setTokenFeature";
 export const getDefaultSocketTimeout = no;
+export { ncDefaultConfigProvider } from "./ncDefaultConfigProvider";
 
 // middleware-host-header
 export {
