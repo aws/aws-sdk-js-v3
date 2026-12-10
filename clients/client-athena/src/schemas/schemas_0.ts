@@ -440,6 +440,7 @@ const _SCR = "StateChangeReason";
 const _SDPUS = "SupportedDPUSizes";
 const _SDT = "SubmissionDateTime";
 const _SDTt = "StartDateTime";
+const _SEAT = "SessionEndpointAuthToken";
 const _SESU = "StdErrorS3Uri";
 const _SEV = "SelectedEngineVersion";
 const _SF = "StateFilter";
@@ -641,7 +642,9 @@ export const errorTypeRegistries = [
   _s_registry,
   n0_registry,
 ]
+var AuthToken: StaticSimpleSchema = [0, n0, _AT, 8, 0];
 var ResultsBlob: StaticSimpleSchema = [0, n0, _RB, { [_st]: 1 }, 42];
+var SessionEndpointAuthToken: StaticSimpleSchema = [0, n0, _SEAT, 8, 0];
 export var AclConfiguration$: StaticStructureSchema = [3, n0, _AC,
   0,
   [_SAO],
@@ -830,7 +833,7 @@ export var CreatePresignedNotebookUrlRequest$: StaticStructureSchema = [3, n0, _
 export var CreatePresignedNotebookUrlResponse$: StaticStructureSchema = [3, n0, _CPNURr,
   0,
   [_NU, _AT, _ATET],
-  [0, 0, 1], 3
+  [0, [() => AuthToken, 0], 1], 3
 ];
 export var CreateSystemTableConfigurationInput$: StaticStructureSchema = [3, n0, _CSTCI,
   0,
@@ -1140,7 +1143,7 @@ export var GetSessionEndpointRequest$: StaticStructureSchema = [3, n0, _GSER,
 export var GetSessionEndpointResponse$: StaticStructureSchema = [3, n0, _GSERe,
   0,
   [_EU, _AT, _ATET],
-  [0, 0, 4], 3
+  [0, [() => SessionEndpointAuthToken, 0], 4], 3
 ];
 export var GetSessionRequest$: StaticStructureSchema = [3, n0, _GSR,
   0,
