@@ -5141,7 +5141,7 @@ export interface GetRunRequest {
 }
 
 /**
- * <p>The URI for the run log.</p>
+ * <p>The log stream Amazon Resource Names (ARNs) for the run.</p>
  * @public
  */
 export interface RunLogLocation {
@@ -5156,6 +5156,12 @@ export interface RunLogLocation {
    * @public
    */
   runLogStream?: string | undefined;
+
+  /**
+   * <p>The log stream ARN for the run manifest. This value is usually available within seconds after <code>GetRun</code> returns <code>COMPLETED</code>, <code>FAILED</code>, or <code>CANCELLED</code>, and almost always within 2 minutes. If you need the value, call <code>GetRun</code> again with backoff and a time limit, such as 5 minutes. A run might end without a value, for example, when its log level is <code>OFF</code>. Runs that ended before this field was available have no value.</p>
+   * @public
+   */
+  manifestLogStream?: string | undefined;
 }
 
 /**

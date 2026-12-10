@@ -582,6 +582,7 @@ const _mC = "maxCpus";
 const _mD = "maxDuration";
 const _mG = "maxGpus";
 const _mI = "maxItems";
+const _mLS = "manifestLogStream";
 const _mR = "maxRuns";
 const _mRa = "maxResults";
 const _mT = "mediaType";
@@ -1994,8 +1995,8 @@ export var RunListItem$: StaticStructureSchema = [3, n0, _RLIu,
 ];
 export var RunLogLocation$: StaticStructureSchema = [3, n0, _RLL,
   0,
-  [_eLS, _rLS],
-  [0, 0]
+  [_eLS, _rLS, _mLS],
+  [0, 0, 0]
 ];
 export var RunSummary$: StaticStructureSchema = [3, n0, _RS,
   0,

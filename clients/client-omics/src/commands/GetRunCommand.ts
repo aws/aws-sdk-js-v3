@@ -78,6 +78,7 @@ export interface GetRunCommandOutput extends GetRunResponse, __MetadataBearer {}
  * //   logLocation: { // RunLogLocation
  * //     engineLogStream: "STRING_VALUE",
  * //     runLogStream: "STRING_VALUE",
+ * //     manifestLogStream: "STRING_VALUE",
  * //   },
  * //   uuid: "STRING_VALUE",
  * //   runOutputUri: "STRING_VALUE",
