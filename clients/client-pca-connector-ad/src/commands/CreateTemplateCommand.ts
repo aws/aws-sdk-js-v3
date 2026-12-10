@@ -23,8 +23,7 @@ export interface CreateTemplateCommandInput extends CreateTemplateRequest {}
 export interface CreateTemplateCommandOutput extends CreateTemplateResponse, __MetadataBearer {}
 
 /**
- * <p>Creates an Active Directory compatible certificate template. The connectors issues certificates
- *          using these templates based on the requester’s Active Directory group membership.</p>
+ * <p>Creates an Active Directory compatible certificate template. The connectors issues certificates using these templates based on the requester’s Active Directory group membership.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -292,23 +291,16 @@ export interface CreateTemplateCommandOutput extends CreateTemplateResponse, __M
  * @see {@link PcaConnectorAdClientResolvedConfig | config} for PcaConnectorAdClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You can receive this error if you attempt to create a resource share when you don't have
- *          the required permissions. This can be caused by insufficient permissions in policies
- *          attached to your Amazon Web Services Identity and Access Management (IAM) principal. It can also happen
- *          because of restrictions in place from an Amazon Web Services Organizations service control policy (SCP)
- *          that affects your Amazon Web Services account. </p>
+ *  <p>You can receive this error if you attempt to create a resource share when you don't have the required permissions. This can be caused by insufficient permissions in policies attached to your Amazon Web Services Identity and Access Management (IAM) principal. It can also happen because of restrictions in place from an Amazon Web Services Organizations service control policy (SCP) that affects your Amazon Web Services account. </p>
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>This request cannot be completed for one of the following reasons because the requested
- *          resource was being concurrently modified by another request.</p>
+ *  <p>This request cannot be completed for one of the following reasons because the requested resource was being concurrently modified by another request.</p>
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request processing has failed because of an unknown error, exception or failure with
- *          an internal server. </p>
+ *  <p>The request processing has failed because of an unknown error, exception or failure with an internal server. </p>
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The operation tried to access a nonexistent resource. The resource might not be
- *          specified correctly, or its status might not be ACTIVE.</p>
+ *  <p>The operation tried to access a nonexistent resource. The resource might not be specified correctly, or its status might not be ACTIVE.</p>
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
  *  <p>Request would cause a service quota to be exceeded.</p>
@@ -317,8 +309,7 @@ export interface CreateTemplateCommandOutput extends CreateTemplateResponse, __M
  *  <p>The limit on the number of requests per second was exceeded. </p>
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>An input validation error occurred. For example, invalid characters in a template name,
- *          or if a pagination token is invalid. </p>
+ *  <p>An input validation error occurred. For example, invalid characters in a template name, or if a pagination token is invalid. </p>
  *
  * @throws {@link PcaConnectorAdServiceException}
  * <p>Base exception class for all service exceptions from PcaConnectorAd service.</p>
