@@ -548,7 +548,7 @@ describe(
         log.queryItems.push(item);
       }
 
-      for await (const item of paginateScanItems({ client: doc, pageSize: 1 }, { TableName })) {
+      for await (const item of paginateScanItems({ client: doc, pageSize: 10 }, { TableName })) {
         log.scanItems.push(item);
       }
 

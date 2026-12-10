@@ -7,15 +7,18 @@ package software.amazon.smithy.aws.typescript.codegen;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
+import software.amazon.smithy.codegen.core.CodegenException;
 import software.amazon.smithy.codegen.core.Symbol;
 import software.amazon.smithy.codegen.core.SymbolProvider;
 import software.amazon.smithy.model.Model;
 import software.amazon.smithy.model.knowledge.PaginatedIndex;
 import software.amazon.smithy.model.knowledge.PaginationInfo;
+import software.amazon.smithy.model.shapes.CollectionShape;
 import software.amazon.smithy.model.shapes.MapShape;
 import software.amazon.smithy.model.shapes.MemberShape;
 import software.amazon.smithy.model.shapes.OperationShape;
 import software.amazon.smithy.model.shapes.ServiceShape;
+import software.amazon.smithy.model.shapes.Shape;
 import software.amazon.smithy.typescript.codegen.TypeScriptDependency;
 import software.amazon.smithy.typescript.codegen.TypeScriptWriter;
 import software.amazon.smithy.utils.SmithyInternalApi;
@@ -177,9 +180,17 @@ final class DocumentClientPaginationGenerator implements Runnable {
             accessor.insert(0, "NonNullable<").append("[\"").append(member.getMemberName()).append("\"]>");
         }
         MemberShape last = itemsPath.get(itemsPath.size() - 1);
-        String itemType = model.expectShape(last.getTarget()) instanceof MapShape
-            ? "[string, " + accessor + "[string]]"
-            : accessor + "[number]";
+        Shape target = model.expectShape(last.getTarget());
+        String itemType;
+        if (target instanceof CollectionShape) {
+            itemType = accessor + "[number]";
+        } else if (target instanceof MapShape) {
+            itemType = "[string, Exclude<" + accessor + "[string], undefined>]";
+        } else {
+            throw new CodegenException(
+                "Paginated items member " + last.getId() + " must target a list or map, found " + target.getType()
+            );
+        }
         String itemsPathString = info.getPaginatedTrait().getItems().get();
 
         writer.addImport("createItemsPaginator", "createItemsPaginator", TypeScriptDependency.SMITHY_CORE);
