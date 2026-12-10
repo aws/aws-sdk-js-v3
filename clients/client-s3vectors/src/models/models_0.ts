@@ -1,7 +1,15 @@
 // smithy-typescript generated code
 import type { DocumentType as __DocumentType } from "@smithy/types";
 
-import type { AnalyzerStatus, DataType, DistanceMetric, IndexMode, LanguageCode, SseType } from "./enums";
+import type {
+  AnalyzerStatus,
+  DataType,
+  DistanceMetric,
+  IndexMode,
+  LanguageCode,
+  PartitionDateSource,
+  SseType,
+} from "./enums";
 
 /**
  * <p>The raw BM25 relevance score for a single searchable metadata key.</p>
@@ -539,6 +547,94 @@ export interface GetVectorBucketOutput {
 /**
  * @public
  */
+export interface GetVectorBucketLoggingInput {
+  /**
+   * <p>The name of the vector bucket. Specify either <code>vectorBucketName</code> or <code>vectorBucketArn</code>.</p>
+   * @public
+   */
+  vectorBucketName?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the vector bucket. Specify either <code>vectorBucketName</code> or <code>vectorBucketArn</code>.</p>
+   * @public
+   */
+  vectorBucketArn?: string | undefined;
+}
+
+/**
+ * <p>Amazon S3 keys for log objects are partitioned in the following format: <code>[DestinationPrefix][SourceAccountId]/[SourceRegion]/[SourceBucket]/[YYYY]/[MM]/[DD]/[YYYY]-[MM]-[DD]-[hh]-[mm]-[ss]-[UniqueString]</code> </p> <p> <code>DestinationPrefix</code> is the value of <code>targetPrefix</code>, and <code>SourceBucket</code> is the name of the source vector bucket.</p>
+ * @public
+ */
+export interface PartitionedPrefix {
+  /**
+   * <p>The date to use for the log object key partitions. Valid values are <code>EventTime</code>, the time that the requests in the log were made, and <code>DeliveryTime</code>, the time that the log was delivered.</p>
+   * @public
+   */
+  partitionDateSource: PartitionDateSource | undefined;
+}
+
+/**
+ * <p>The key format of the log objects. Only <code>partitionedPrefix</code> is supported.</p>
+ * @public
+ */
+export interface TargetObjectKeyFormat {
+  /**
+   * <p>Partitions log object keys by date.</p>
+   * @public
+   */
+  partitionedPrefix: PartitionedPrefix | undefined;
+}
+
+/**
+ * <p>Describes where logs are stored and the prefix that Amazon S3 assigns to all log object keys for a vector bucket.</p>
+ * @public
+ */
+export interface LoggingEnabled {
+  /**
+   * <p>The name of the general purpose bucket that logs are delivered to. The bucket must be in the same Amazon Web Services Region and owned by the same Amazon Web Services account as the vector bucket. The bucket can't use SSE-KMS or DSSE-KMS default encryption and can't have S3 Object Lock enabled.</p> <p>The bucket also can't have Requester Pays enabled. S3 Vectors doesn't check for Requester Pays when you enable or update logging. If the target bucket has Requester Pays enabled, log records can't be delivered and are lost.</p> <p>You can deliver logs from multiple vector buckets to the same target bucket. In this case, choose a different <code>targetPrefix</code> for each vector bucket so that you can tell their log objects apart.</p>
+   * @public
+   */
+  targetBucket: string | undefined;
+
+  /**
+   * <p>The prefix for the keys of the log objects that are delivered to the target bucket. Specify an empty string if you don't want to add a prefix. The prefix can be up to 800 bytes in UTF-8 encoding.</p>
+   * @public
+   */
+  targetPrefix: string | undefined;
+
+  /**
+   * <p>The key format of the log objects. Log object keys are always partitioned by date.</p>
+   * @public
+   */
+  targetObjectKeyFormat: TargetObjectKeyFormat | undefined;
+}
+
+/**
+ * <p>The server access logging status of a vector bucket. To enable logging, specify <code>loggingEnabled</code>. To disable logging, specify an empty <code>vectorBucketLoggingStatus</code>.</p>
+ * @public
+ */
+export interface VectorBucketLoggingStatus {
+  /**
+   * <p>Where logs for the vector bucket are delivered and how the log objects are named. Must be populated to enable logging.</p>
+   * @public
+   */
+  loggingEnabled?: LoggingEnabled | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetVectorBucketLoggingOutput {
+  /**
+   * <p>The logging status of the vector bucket. If logging is disabled, <code>loggingEnabled</code> is absent.</p>
+   * @public
+   */
+  vectorBucketLoggingStatus: VectorBucketLoggingStatus | undefined;
+}
+
+/**
+ * @public
+ */
 export interface GetVectorBucketPolicyInput {
   /**
    * <p>The name of the vector bucket.</p>
@@ -837,7 +933,7 @@ export interface ListVectorsInput {
   indexArn?: string | undefined;
 
   /**
-   * <p>The maximum number of vectors to return on a page.</p> <p>If you don't specify <code>maxResults</code>, the <code>ListVectors</code> operation uses a default value of 500.</p> <p>If the processed dataset size exceeds 1 MB before reaching the <code>maxResults</code> value, the operation stops and returns the vectors that are retrieved up to that point, along with a <code>nextToken</code> that you can use in a subsequent request to retrieve the next set of results.</p>
+   * <p>The maximum number of vectors to return on a page.</p> <p>If you don't specify <code>maxResults</code>, the <code>ListVectors</code> operation uses a default value of 500.</p> <p>If the processed dataset size exceeds 60 MB before reaching the <code>maxResults</code> value, the operation stops and returns the vectors that are retrieved up to that point, along with a <code>nextToken</code> that you can use in a subsequent request to retrieve the next set of results.</p>
    * @public
    */
   maxResults?: number | undefined;
@@ -1257,6 +1353,34 @@ export interface PutVectorBucketDefaultIndexModeInput {
  * @public
  */
 export interface PutVectorBucketDefaultIndexModeOutput {}
+
+/**
+ * @public
+ */
+export interface PutVectorBucketLoggingInput {
+  /**
+   * <p>The name of the vector bucket. Specify either <code>vectorBucketName</code> or <code>vectorBucketArn</code>.</p>
+   * @public
+   */
+  vectorBucketName?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the vector bucket. Specify either <code>vectorBucketName</code> or <code>vectorBucketArn</code>.</p>
+   * @public
+   */
+  vectorBucketArn?: string | undefined;
+
+  /**
+   * <p>The logging status to apply to the vector bucket. To disable logging, specify an empty <code>vectorBucketLoggingStatus</code>.</p>
+   * @public
+   */
+  vectorBucketLoggingStatus: VectorBucketLoggingStatus | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PutVectorBucketLoggingOutput {}
 
 /**
  * @public

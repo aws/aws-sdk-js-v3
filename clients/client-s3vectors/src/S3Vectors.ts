@@ -44,6 +44,11 @@ import {
   GetVectorBucketCommand,
 } from "./commands/GetVectorBucketCommand";
 import {
+  type GetVectorBucketLoggingCommandInput,
+  type GetVectorBucketLoggingCommandOutput,
+  GetVectorBucketLoggingCommand,
+} from "./commands/GetVectorBucketLoggingCommand";
+import {
   type GetVectorBucketPolicyCommandInput,
   type GetVectorBucketPolicyCommandOutput,
   GetVectorBucketPolicyCommand,
@@ -78,6 +83,11 @@ import {
   type PutVectorBucketDefaultIndexModeCommandOutput,
   PutVectorBucketDefaultIndexModeCommand,
 } from "./commands/PutVectorBucketDefaultIndexModeCommand";
+import {
+  type PutVectorBucketLoggingCommandInput,
+  type PutVectorBucketLoggingCommandOutput,
+  PutVectorBucketLoggingCommand,
+} from "./commands/PutVectorBucketLoggingCommand";
 import {
   type PutVectorBucketPolicyCommandInput,
   type PutVectorBucketPolicyCommandOutput,
@@ -128,6 +138,7 @@ const commands = {
   DeleteVectorsCommand,
   GetIndexCommand,
   GetVectorBucketCommand,
+  GetVectorBucketLoggingCommand,
   GetVectorBucketPolicyCommand,
   GetVectorsCommand,
   ListIndexesCommand,
@@ -135,6 +146,7 @@ const commands = {
   ListVectorBucketsCommand,
   ListVectorsCommand,
   PutVectorBucketDefaultIndexModeCommand,
+  PutVectorBucketLoggingCommand,
   PutVectorBucketPolicyCommand,
   PutVectorsCommand,
   QueryVectorsCommand,
@@ -300,6 +312,24 @@ export interface S3Vectors {
   ): void;
 
   /**
+   * @see {@link GetVectorBucketLoggingCommand}
+   */
+  getVectorBucketLogging(): Promise<GetVectorBucketLoggingCommandOutput>;
+  getVectorBucketLogging(
+    args: GetVectorBucketLoggingCommandInput,
+    options?: S3VectorsRequestOptions
+  ): Promise<GetVectorBucketLoggingCommandOutput>;
+  getVectorBucketLogging(
+    args: GetVectorBucketLoggingCommandInput,
+    cb: (err: any, data?: GetVectorBucketLoggingCommandOutput) => void
+  ): void;
+  getVectorBucketLogging(
+    args: GetVectorBucketLoggingCommandInput,
+    options: S3VectorsRequestOptions,
+    cb: (err: any, data?: GetVectorBucketLoggingCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link GetVectorBucketPolicyCommand}
    */
   getVectorBucketPolicy(): Promise<GetVectorBucketPolicyCommandOutput>;
@@ -420,6 +450,23 @@ export interface S3Vectors {
     args: PutVectorBucketDefaultIndexModeCommandInput,
     options: S3VectorsRequestOptions,
     cb: (err: any, data?: PutVectorBucketDefaultIndexModeCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link PutVectorBucketLoggingCommand}
+   */
+  putVectorBucketLogging(
+    args: PutVectorBucketLoggingCommandInput,
+    options?: S3VectorsRequestOptions
+  ): Promise<PutVectorBucketLoggingCommandOutput>;
+  putVectorBucketLogging(
+    args: PutVectorBucketLoggingCommandInput,
+    cb: (err: any, data?: PutVectorBucketLoggingCommandOutput) => void
+  ): void;
+  putVectorBucketLogging(
+    args: PutVectorBucketLoggingCommandInput,
+    options: S3VectorsRequestOptions,
+    cb: (err: any, data?: PutVectorBucketLoggingCommandOutput) => void
   ): void;
 
   /**

@@ -28,6 +28,9 @@ const _GOV = "GetOutputVector";
 const _GV = "GetVectors";
 const _GVB = "GetVectorBucket";
 const _GVBI = "GetVectorBucketInput";
+const _GVBL = "GetVectorBucketLogging";
+const _GVBLI = "GetVectorBucketLoggingInput";
+const _GVBLO = "GetVectorBucketLoggingOutput";
 const _GVBO = "GetVectorBucketOutput";
 const _GVBP = "GetVectorBucketPolicy";
 const _GVBPI = "GetVectorBucketPolicyInput";
@@ -42,6 +45,7 @@ const _KDE = "KmsDisabledException";
 const _KIKUE = "KmsInvalidKeyUsageException";
 const _KISE = "KmsInvalidStateException";
 const _KNFE = "KmsNotFoundException";
+const _LE = "LoggingEnabled";
 const _LI = "ListIndexes";
 const _LII = "ListIndexesInput";
 const _LIO = "ListIndexesOutput";
@@ -63,10 +67,14 @@ const _MCA = "MetadataConfigurationAdd";
 const _MCD = "MetadataConfigurationDelete";
 const _NFE = "NotFoundException";
 const _PIV = "PutInputVector";
+const _PP = "PartitionedPrefix";
 const _PV = "PutVectors";
 const _PVBDIM = "PutVectorBucketDefaultIndexMode";
 const _PVBDIMI = "PutVectorBucketDefaultIndexModeInput";
 const _PVBDIMO = "PutVectorBucketDefaultIndexModeOutput";
+const _PVBL = "PutVectorBucketLogging";
+const _PVBLI = "PutVectorBucketLoggingInput";
+const _PVBLO = "PutVectorBucketLoggingOutput";
 const _PVBP = "PutVectorBucketPolicy";
 const _PVBPI = "PutVectorBucketPolicyInput";
 const _PVBPO = "PutVectorBucketPolicyOutput";
@@ -85,6 +93,7 @@ const _RTE = "RequestTimeoutException";
 const _SQEE = "ServiceQuotaExceededException";
 const _SUE = "ServiceUnavailableException";
 const _TMRE = "TooManyRequestsException";
+const _TOKF = "TargetObjectKeyFormat";
 const _TR = "TagResource";
 const _TRI = "TagResourceInput";
 const _TRO = "TagResourceOutput";
@@ -102,6 +111,7 @@ const _UR = "UntagResource";
 const _URI = "UntagResourceInput";
 const _URO = "UntagResourceOutput";
 const _VB = "VectorBucket";
+const _VBLS = "VectorBucketLoggingStatus";
 const _VBS = "VectorBucketSummary";
 const _VD = "VectorData";
 const _VE = "ValidationException";
@@ -136,6 +146,7 @@ const _k = "keys";
 const _kKA = "kmsKeyArn";
 const _ke = "key";
 const _l = "language";
+const _lE = "loggingEnabled";
 const _m = "message";
 const _mC = "metadataConfiguration";
 const _mK = "metadataKey";
@@ -144,6 +155,8 @@ const _me = "metadata";
 const _nFMK = "nonFilterableMetadataKeys";
 const _nT = "nextToken";
 const _p = "policy";
+const _pDS = "partitionDateSource";
+const _pP = "partitionedPrefix";
 const _pa = "path";
 const _pr = "prefix";
 const _qM = "queryMode";
@@ -163,13 +176,17 @@ const _sco = "scores";
 const _se = "server";
 const _st = "status";
 const _t = "tags";
+const _tB = "targetBucket";
 const _tK = "topK";
 const _tKa = "tagKeys";
+const _tOKF = "targetObjectKeyFormat";
+const _tP = "targetPrefix";
 const _tSC = "textSearchConfigurations";
 const _te = "text";
 const _v = "vectors";
 const _vB = "vectorBucket";
 const _vBA = "vectorBucketArn";
+const _vBLS = "vectorBucketLoggingStatus";
 const _vBN = "vectorBucketName";
 const _vBe = "vectorBuckets";
 const _vD = "vectorDistance";
@@ -385,6 +402,16 @@ export var GetVectorBucketInput$: StaticStructureSchema = [3, n0, _GVBI,
   [_vBN, _vBA],
   [0, 0]
 ];
+export var GetVectorBucketLoggingInput$: StaticStructureSchema = [3, n0, _GVBLI,
+  0,
+  [_vBN, _vBA],
+  [0, 0]
+];
+export var GetVectorBucketLoggingOutput$: StaticStructureSchema = [3, n0, _GVBLO,
+  0,
+  [_vBLS],
+  [() => VectorBucketLoggingStatus$], 1
+];
 export var GetVectorBucketOutput$: StaticStructureSchema = [3, n0, _GVBO,
   0,
   [_vB],
@@ -465,6 +492,11 @@ export var ListVectorsOutput$: StaticStructureSchema = [3, n0, _LVO,
   [_v, _nT],
   [() => ListVectorsOutputList, 0], 1
 ];
+export var LoggingEnabled$: StaticStructureSchema = [3, n0, _LE,
+  0,
+  [_tB, _tP, _tOKF],
+  [0, 0, () => TargetObjectKeyFormat$], 3
+];
 export var MetadataConfiguration$: StaticStructureSchema = [3, n0, _MC,
   0,
   [_nFMK, _tSC],
@@ -480,6 +512,11 @@ export var MetadataConfigurationDelete$: StaticStructureSchema = [3, n0, _MCD,
   [_tSC],
   [() => TextSearchConfigurationKeys]
 ];
+export var PartitionedPrefix$: StaticStructureSchema = [3, n0, _PP,
+  0,
+  [_pDS],
+  [0], 1
+];
 export var PutInputVector$: StaticStructureSchema = [3, n0, _PIV,
   0,
   [_ke, _da, _me],
@@ -491,6 +528,16 @@ export var PutVectorBucketDefaultIndexModeInput$: StaticStructureSchema = [3, n0
   [0, 0, 0], 1
 ];
 export var PutVectorBucketDefaultIndexModeOutput$: StaticStructureSchema = [3, n0, _PVBDIMO,
+  0,
+  [],
+  []
+];
+export var PutVectorBucketLoggingInput$: StaticStructureSchema = [3, n0, _PVBLI,
+  0,
+  [_vBLS, _vBN, _vBA],
+  [() => VectorBucketLoggingStatus$, 0, 0], 1
+];
+export var PutVectorBucketLoggingOutput$: StaticStructureSchema = [3, n0, _PVBLO,
   0,
   [],
   []
@@ -550,6 +597,11 @@ export var TagResourceOutput$: StaticStructureSchema = [3, n0, _TRO,
   [],
   []
 ];
+export var TargetObjectKeyFormat$: StaticStructureSchema = [3, n0, _TOKF,
+  0,
+  [_pP],
+  [() => PartitionedPrefix$], 1
+];
 export var TextSearchConfiguration$: StaticStructureSchema = [3, n0, _TSC,
   0,
   [_mK, _l, _st],
@@ -599,6 +651,11 @@ export var VectorBucket$: StaticStructureSchema = [3, n0, _VB,
   0,
   [_vBN, _vBA, _cT, _eC, _dIM],
   [0, 0, 4, () => EncryptionConfiguration$, 0], 3
+];
+export var VectorBucketLoggingStatus$: StaticStructureSchema = [3, n0, _VBLS,
+  0,
+  [_lE],
+  [() => LoggingEnabled$]
 ];
 export var VectorBucketSummary$: StaticStructureSchema = [3, n0, _VBS,
   0,
@@ -674,6 +731,9 @@ export var GetIndex$: StaticOperationSchema = [9, n0, _GI,
 export var GetVectorBucket$: StaticOperationSchema = [9, n0, _GVB,
   { [_h]: ["POST", "/GetVectorBucket", 200] }, () => GetVectorBucketInput$, () => GetVectorBucketOutput$
 ];
+export var GetVectorBucketLogging$: StaticOperationSchema = [9, n0, _GVBL,
+  { [_h]: ["POST", "/GetVectorBucketLogging", 200] }, () => GetVectorBucketLoggingInput$, () => GetVectorBucketLoggingOutput$
+];
 export var GetVectorBucketPolicy$: StaticOperationSchema = [9, n0, _GVBP,
   { [_h]: ["POST", "/GetVectorBucketPolicy", 200] }, () => GetVectorBucketPolicyInput$, () => GetVectorBucketPolicyOutput$
 ];
@@ -694,6 +754,9 @@ export var ListVectors$: StaticOperationSchema = [9, n0, _LV,
 ];
 export var PutVectorBucketDefaultIndexMode$: StaticOperationSchema = [9, n0, _PVBDIM,
   { [_h]: ["POST", "/PutVectorBucketDefaultIndexMode", 200] }, () => PutVectorBucketDefaultIndexModeInput$, () => PutVectorBucketDefaultIndexModeOutput$
+];
+export var PutVectorBucketLogging$: StaticOperationSchema = [9, n0, _PVBL,
+  { [_h]: ["POST", "/PutVectorBucketLogging", 200] }, () => PutVectorBucketLoggingInput$, () => PutVectorBucketLoggingOutput$
 ];
 export var PutVectorBucketPolicy$: StaticOperationSchema = [9, n0, _PVBP,
   { [_h]: ["POST", "/PutVectorBucketPolicy", 200] }, () => PutVectorBucketPolicyInput$, () => PutVectorBucketPolicyOutput$

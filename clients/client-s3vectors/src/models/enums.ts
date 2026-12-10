@@ -89,3 +89,16 @@ export const IndexMode = {
  * @public
  */
 export type IndexMode = (typeof IndexMode)[keyof typeof IndexMode];
+
+/**
+ * @public
+ * @enum
+ */
+export const PartitionDateSource = {
+  DELIVERY_TIME: "DeliveryTime",
+  EVENT_TIME: "EventTime",
+} as const;
+/**
+ * @public
+ */
+export type PartitionDateSource = (typeof PartitionDateSource)[keyof typeof PartitionDateSource];

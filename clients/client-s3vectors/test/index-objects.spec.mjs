@@ -40,6 +40,10 @@ import {
   GetVectorBucket$,
   GetVectorBucketCommand,
   GetVectorBucketInput$,
+  GetVectorBucketLogging$,
+  GetVectorBucketLoggingCommand,
+  GetVectorBucketLoggingInput$,
+  GetVectorBucketLoggingOutput$,
   GetVectorBucketOutput$,
   GetVectorBucketPolicy$,
   GetVectorBucketPolicyCommand,
@@ -80,6 +84,7 @@ import {
   ListVectorsCommand,
   ListVectorsInput$,
   ListVectorsOutput$,
+  LoggingEnabled$,
   MetadataConfiguration$,
   MetadataConfigurationAdd$,
   MetadataConfigurationDelete$,
@@ -89,11 +94,17 @@ import {
   paginateListVectorBuckets,
   paginateListVectors,
   paginateQueryVectors,
+  PartitionDateSource,
+  PartitionedPrefix$,
   PutInputVector$,
   PutVectorBucketDefaultIndexMode$,
   PutVectorBucketDefaultIndexModeCommand,
   PutVectorBucketDefaultIndexModeInput$,
   PutVectorBucketDefaultIndexModeOutput$,
+  PutVectorBucketLogging$,
+  PutVectorBucketLoggingCommand,
+  PutVectorBucketLoggingInput$,
+  PutVectorBucketLoggingOutput$,
   PutVectorBucketPolicy$,
   PutVectorBucketPolicyCommand,
   PutVectorBucketPolicyInput$,
@@ -123,6 +134,7 @@ import {
   TagResourceCommand,
   TagResourceInput$,
   TagResourceOutput$,
+  TargetObjectKeyFormat$,
   TextSearchConfiguration$,
   TextSearchConfigurationKey$,
   TooManyRequestsException,
@@ -143,6 +155,7 @@ import {
   ValidationException$,
   ValidationExceptionField$,
   VectorBucket$,
+  VectorBucketLoggingStatus$,
   VectorBucketSummary$,
   VectorData$,
 } from "../dist-cjs/index.js";
@@ -167,6 +180,8 @@ assert(typeof GetIndexCommand === "function");
 assert(typeof GetIndex$ === "object");
 assert(typeof GetVectorBucketCommand === "function");
 assert(typeof GetVectorBucket$ === "object");
+assert(typeof GetVectorBucketLoggingCommand === "function");
+assert(typeof GetVectorBucketLogging$ === "object");
 assert(typeof GetVectorBucketPolicyCommand === "function");
 assert(typeof GetVectorBucketPolicy$ === "object");
 assert(typeof GetVectorsCommand === "function");
@@ -181,6 +196,8 @@ assert(typeof ListVectorsCommand === "function");
 assert(typeof ListVectors$ === "object");
 assert(typeof PutVectorBucketDefaultIndexModeCommand === "function");
 assert(typeof PutVectorBucketDefaultIndexMode$ === "object");
+assert(typeof PutVectorBucketLoggingCommand === "function");
+assert(typeof PutVectorBucketLogging$ === "object");
 assert(typeof PutVectorBucketPolicyCommand === "function");
 assert(typeof PutVectorBucketPolicy$ === "object");
 assert(typeof PutVectorsCommand === "function");
@@ -214,6 +231,8 @@ assert(typeof GetIndexInput$ === "object");
 assert(typeof GetIndexOutput$ === "object");
 assert(typeof GetOutputVector$ === "object");
 assert(typeof GetVectorBucketInput$ === "object");
+assert(typeof GetVectorBucketLoggingInput$ === "object");
+assert(typeof GetVectorBucketLoggingOutput$ === "object");
 assert(typeof GetVectorBucketOutput$ === "object");
 assert(typeof GetVectorBucketPolicyInput$ === "object");
 assert(typeof GetVectorBucketPolicyOutput$ === "object");
@@ -230,12 +249,16 @@ assert(typeof ListVectorBucketsInput$ === "object");
 assert(typeof ListVectorBucketsOutput$ === "object");
 assert(typeof ListVectorsInput$ === "object");
 assert(typeof ListVectorsOutput$ === "object");
+assert(typeof LoggingEnabled$ === "object");
 assert(typeof MetadataConfiguration$ === "object");
 assert(typeof MetadataConfigurationAdd$ === "object");
 assert(typeof MetadataConfigurationDelete$ === "object");
+assert(typeof PartitionedPrefix$ === "object");
 assert(typeof PutInputVector$ === "object");
 assert(typeof PutVectorBucketDefaultIndexModeInput$ === "object");
 assert(typeof PutVectorBucketDefaultIndexModeOutput$ === "object");
+assert(typeof PutVectorBucketLoggingInput$ === "object");
+assert(typeof PutVectorBucketLoggingOutput$ === "object");
 assert(typeof PutVectorBucketPolicyInput$ === "object");
 assert(typeof PutVectorBucketPolicyOutput$ === "object");
 assert(typeof PutVectorsInput$ === "object");
@@ -247,6 +270,7 @@ assert(typeof QueryVectorsInput$ === "object");
 assert(typeof QueryVectorsOutput$ === "object");
 assert(typeof TagResourceInput$ === "object");
 assert(typeof TagResourceOutput$ === "object");
+assert(typeof TargetObjectKeyFormat$ === "object");
 assert(typeof TextSearchConfiguration$ === "object");
 assert(typeof TextSearchConfigurationKey$ === "object");
 assert(typeof UntagResourceInput$ === "object");
@@ -257,6 +281,7 @@ assert(typeof UpdateMetadataConfigurationInput$ === "object");
 assert(typeof UpdateMetadataConfigurationOutput$ === "object");
 assert(typeof ValidationExceptionField$ === "object");
 assert(typeof VectorBucket$ === "object");
+assert(typeof VectorBucketLoggingStatus$ === "object");
 assert(typeof VectorBucketSummary$ === "object");
 assert(typeof VectorData$ === "object");
 // enums
@@ -265,6 +290,7 @@ assert(typeof DataType === "object");
 assert(typeof DistanceMetric === "object");
 assert(typeof IndexMode === "object");
 assert(typeof LanguageCode === "object");
+assert(typeof PartitionDateSource === "object");
 assert(typeof SseType === "object");
 // errors
 assert(AccessDeniedException.prototype instanceof S3VectorsServiceException);

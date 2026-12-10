@@ -72,6 +72,10 @@ import type { DeleteVectorsCommandInput, DeleteVectorsCommandOutput } from "./co
 import type { GetIndexCommandInput, GetIndexCommandOutput } from "./commands/GetIndexCommand";
 import type { GetVectorBucketCommandInput, GetVectorBucketCommandOutput } from "./commands/GetVectorBucketCommand";
 import type {
+  GetVectorBucketLoggingCommandInput,
+  GetVectorBucketLoggingCommandOutput,
+} from "./commands/GetVectorBucketLoggingCommand";
+import type {
   GetVectorBucketPolicyCommandInput,
   GetVectorBucketPolicyCommandOutput,
 } from "./commands/GetVectorBucketPolicyCommand";
@@ -90,6 +94,10 @@ import type {
   PutVectorBucketDefaultIndexModeCommandInput,
   PutVectorBucketDefaultIndexModeCommandOutput,
 } from "./commands/PutVectorBucketDefaultIndexModeCommand";
+import type {
+  PutVectorBucketLoggingCommandInput,
+  PutVectorBucketLoggingCommandOutput,
+} from "./commands/PutVectorBucketLoggingCommand";
 import type {
   PutVectorBucketPolicyCommandInput,
   PutVectorBucketPolicyCommandOutput,
@@ -126,6 +134,7 @@ export type ServiceInputTypes =
   | DeleteVectorsCommandInput
   | GetIndexCommandInput
   | GetVectorBucketCommandInput
+  | GetVectorBucketLoggingCommandInput
   | GetVectorBucketPolicyCommandInput
   | GetVectorsCommandInput
   | ListIndexesCommandInput
@@ -133,6 +142,7 @@ export type ServiceInputTypes =
   | ListVectorBucketsCommandInput
   | ListVectorsCommandInput
   | PutVectorBucketDefaultIndexModeCommandInput
+  | PutVectorBucketLoggingCommandInput
   | PutVectorBucketPolicyCommandInput
   | PutVectorsCommandInput
   | QueryVectorsCommandInput
@@ -153,6 +163,7 @@ export type ServiceOutputTypes =
   | DeleteVectorsCommandOutput
   | GetIndexCommandOutput
   | GetVectorBucketCommandOutput
+  | GetVectorBucketLoggingCommandOutput
   | GetVectorBucketPolicyCommandOutput
   | GetVectorsCommandOutput
   | ListIndexesCommandOutput
@@ -160,6 +171,7 @@ export type ServiceOutputTypes =
   | ListVectorBucketsCommandOutput
   | ListVectorsCommandOutput
   | PutVectorBucketDefaultIndexModeCommandOutput
+  | PutVectorBucketLoggingCommandOutput
   | PutVectorBucketPolicyCommandOutput
   | PutVectorsCommandOutput
   | QueryVectorsCommandOutput
