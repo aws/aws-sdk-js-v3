@@ -1,1 +1,1 @@
-export * from "@aws-sdk/client-s3";
+export * from "@aws-sdk/lib-storage/client";

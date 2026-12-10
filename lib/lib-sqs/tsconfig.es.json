@@ -5,7 +5,8 @@
     "rootDir": "src",
     "noCheck": true,
     "paths": {
-      "@aws-sdk/lib-sqs/client-sqs": ["./src/submodules/client-sqs/index.ts"]
+      "@aws-sdk/lib-sqs/client-sqs": ["./src/submodules/client-sqs/index.ts"],
+      "@aws-sdk/lib-sqs/client": ["./src/submodules/client/index.ts"]
     }
   },
   "extends": "../../tsconfig.es.json",

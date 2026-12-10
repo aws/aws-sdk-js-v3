@@ -5,7 +5,8 @@
     "rootDir": "src",
     "noCheck": true,
     "paths": {
-      "@aws-sdk/lib-storage/client-s3": ["./src/submodules/client-s3/index.ts"]
+      "@aws-sdk/lib-storage/client-s3": ["./src/submodules/client-s3/index.ts"],
+      "@aws-sdk/lib-storage/client": ["./src/submodules/client/index.ts"]
     }
   },
   "extends": "../../tsconfig.cjs.json",

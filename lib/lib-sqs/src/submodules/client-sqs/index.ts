@@ -1,1 +1,1 @@
-export * from "@aws-sdk/client-sqs";
+export * from "@aws-sdk/lib-sqs/client";

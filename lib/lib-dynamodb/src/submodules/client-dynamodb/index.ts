@@ -1,1 +1,1 @@
-export * from "@aws-sdk/client-dynamodb";
+export * from "@aws-sdk/lib-dynamodb/client";

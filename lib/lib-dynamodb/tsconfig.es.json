@@ -5,7 +5,8 @@
     "rootDir": "src",
     "noCheck": true,
     "paths": {
-      "@aws-sdk/lib-dynamodb/client-dynamodb": ["./src/submodules/client-dynamodb/index.ts"]
+      "@aws-sdk/lib-dynamodb/client-dynamodb": ["./src/submodules/client-dynamodb/index.ts"],
+      "@aws-sdk/lib-dynamodb/client": ["./src/submodules/client/index.ts"]
     }
   },
   "extends": "../../tsconfig.es.json",

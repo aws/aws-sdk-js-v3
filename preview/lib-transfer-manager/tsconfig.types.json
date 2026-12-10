@@ -7,7 +7,8 @@
       "@aws-sdk/config/*": ["../../packages/config/dist-types/submodules/*/index.d.ts"],
       "@aws-sdk/lib-transfer-manager/worker": ["./src/submodules/worker/index.ts"],
       "@aws-sdk/lib-transfer-manager/transfer-manager": ["./src/submodules/transfer-manager/index.ts"],
-      "@aws-sdk/lib-transfer-manager/client-s3": ["./src/submodules/client-s3/index.ts"]
+      "@aws-sdk/lib-transfer-manager/client-s3": ["./src/submodules/client-s3/index.ts"],
+      "@aws-sdk/lib-transfer-manager/client": ["./src/submodules/client/index.ts"]
     }
   },
   "extends": "../../tsconfig.types.json",
