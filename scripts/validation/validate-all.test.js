@@ -257,7 +257,7 @@ function runVersionCheckTests(check) {
   };
 
   // A fixture monorepo with a dependency @aws-sdk/types and a package that consumes it.
-  const fixture = ({ dependency, peerDependency, previewVersion }) => {
+  const fixture = ({ dependency, peerDependency, previewVersion, otherDependency }) => {
     const fixtureRoot = fs.mkdtempSync(path.join(os.tmpdir(), "version-check-"));
     for (const folder of ["clients", "lib", "packages", "packages-internal", "preview", "private"]) {
       fs.mkdirSync(path.join(fixtureRoot, folder));
@@ -273,6 +273,13 @@ function runVersionCheckTests(check) {
       dependencies: { "@aws-sdk/types": dependency },
       ...(peerDependency ? { peerDependencies: { "@aws-sdk/types": peerDependency } } : {}),
     });
+    if (otherDependency) {
+      write("packages-internal", "other", {
+        name: "@aws-sdk/other",
+        version: "3.0.0",
+        dependencies: { "@aws-sdk/types": otherDependency },
+      });
+    }
     write("preview", "previewed", { name: "@aws-sdk/previewed", version: previewVersion });
     return fixtureRoot;
   };
@@ -305,6 +312,12 @@ function runVersionCheckTests(check) {
     const peer = run(leftoverPeer, true);
     check(peer.exitCode !== 0, "version check rejects a leftover workspace: peer dependency when publishing");
     check(peer.output.includes("peerDependencies"), "version check names the section with the leftover workspace:");
+
+    // The exact and caret forms of the same canonical version are one version.
+    const mixed = make({ dependency: "workspace:^3.0.0", otherDependency: "workspace:3.0.0" });
+    check(run(mixed, false).exitCode === 0, "version check accepts workspace:X and workspace:^X together");
+    const mixedWrong = make({ dependency: "workspace:^3.0.0", otherDependency: "workspace:^2.0.0" });
+    check(run(mixedWrong, false).exitCode !== 0, "version check rejects different versions of the same package");
 
     // Packages in preview/ stay on 0.x.y.
     for (const prepublish of [false, true]) {

@@ -170,7 +170,9 @@ function checkVersions() {
     if (ignored.includes(pkg)) {
       continue;
     }
-    const versionCount = Object.keys(versions).length;
+    // "workspace:^1.2.3" and "workspace:1.2.3" are the same version of an internal package.
+    const sameVersion = (v) => (pkg.startsWith("@aws-sdk/") ? v.replace(/^(workspace:)?\^/, "$1") : v);
+    const versionCount = new Set(Object.keys(versions).map(sameVersion)).size;
     if (versionCount > 1) {
       console.error("There is more than one version of a declared runtime dependency.");
       console.error(
