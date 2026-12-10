@@ -295,6 +295,9 @@ import {
   ProtocolEnum,
   QueryStringConditionConfig$,
   QueryStringKeyValuePair$,
+  QuicCidEncryption$,
+  QuicCidEncryptionSecretReasonEnum,
+  QuicCidEncryptionSecretStatusEnum,
   RedirectActionConfig$,
   RedirectActionStatusCodeEnum,
   RegisterTargets$,
@@ -654,6 +657,7 @@ assert(typeof MutualAuthenticationAttributes$ === "object");
 assert(typeof PathPatternConditionConfig$ === "object");
 assert(typeof QueryStringConditionConfig$ === "object");
 assert(typeof QueryStringKeyValuePair$ === "object");
+assert(typeof QuicCidEncryption$ === "object");
 assert(typeof RedirectActionConfig$ === "object");
 assert(typeof RegisterTargetsInput$ === "object");
 assert(typeof RegisterTargetsOutput$ === "object");
@@ -714,6 +718,8 @@ assert(typeof LoadBalancerStateEnum === "object");
 assert(typeof LoadBalancerTypeEnum === "object");
 assert(typeof MitigationInEffectEnum === "object");
 assert(typeof ProtocolEnum === "object");
+assert(typeof QuicCidEncryptionSecretReasonEnum === "object");
+assert(typeof QuicCidEncryptionSecretStatusEnum === "object");
 assert(typeof RedirectActionStatusCodeEnum === "object");
 assert(typeof RemoveIpamPoolEnum === "object");
 assert(typeof RevocationType === "object");

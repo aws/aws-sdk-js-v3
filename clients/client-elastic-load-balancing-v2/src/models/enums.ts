@@ -381,6 +381,34 @@ export type TargetTypeEnum = (typeof TargetTypeEnum)[keyof typeof TargetTypeEnum
  * @public
  * @enum
  */
+export const QuicCidEncryptionSecretReasonEnum = {
+  SECRET_ACCESS_DENIED: "Secret.AccessDenied",
+  SECRET_DELETED: "Secret.Deleted",
+} as const;
+/**
+ * @public
+ */
+export type QuicCidEncryptionSecretReasonEnum =
+  (typeof QuicCidEncryptionSecretReasonEnum)[keyof typeof QuicCidEncryptionSecretReasonEnum];
+
+/**
+ * @public
+ * @enum
+ */
+export const QuicCidEncryptionSecretStatusEnum = {
+  ACTIVE: "active",
+  IMPAIRED: "impaired",
+} as const;
+/**
+ * @public
+ */
+export type QuicCidEncryptionSecretStatusEnum =
+  (typeof QuicCidEncryptionSecretStatusEnum)[keyof typeof QuicCidEncryptionSecretStatusEnum];
+
+/**
+ * @public
+ * @enum
+ */
 export const TrustStoreStatus = {
   ACTIVE: "ACTIVE",
   CREATING: "CREATING",

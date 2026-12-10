@@ -77,6 +77,11 @@ export interface ModifyTargetGroupCommandOutput extends ModifyTargetGroupOutput,
  * //       ProtocolVersion: "STRING_VALUE",
  * //       IpAddressType: "ipv4" || "ipv6",
  * //       TargetControlPort: Number("int"),
+ * //       QuicCidEncryption: { // QuicCidEncryption
+ * //         SecretArn: "STRING_VALUE",
+ * //         SecretStatus: "active" || "impaired",
+ * //         Reason: "Secret.AccessDenied" || "Secret.Deleted",
+ * //       },
  * //     },
  * //   ],
  * // };

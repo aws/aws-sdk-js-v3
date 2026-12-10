@@ -19,6 +19,8 @@ import type {
   LoadBalancerTypeEnum,
   MitigationInEffectEnum,
   ProtocolEnum,
+  QuicCidEncryptionSecretReasonEnum,
+  QuicCidEncryptionSecretStatusEnum,
   RedirectActionStatusCodeEnum,
   RemoveIpamPoolEnum,
   RevocationType,
@@ -2154,6 +2156,72 @@ export interface CreateTargetGroupInput {
    * @public
    */
   TargetControlPort?: number | undefined;
+
+  /**
+   * <p>Specifies whether to enable QUIC connection ID encryption for the target group. You can enable it only
+   *       if the protocol is <code>QUIC</code> or <code>TCP_QUIC</code> and the IP address type is <code>ipv4</code>.
+   *       The default is <code>false</code>.</p>
+   *          <p>If you enable it, Elastic Load Balancing creates a secret in your Amazon Web Services account that it
+   *       manages for you in Amazon Web Services Secrets Manager (Secrets Manager), and rotates the encryption keys
+   *       automatically. Your targets read their keys from the secret and use them to encrypt the server ID and the
+   *       nonce in the connection IDs that they generate. You can't enable or disable QUIC connection ID encryption after you
+   *       create the target group. For more information, see <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/quic-cid-encryption.html">Encrypt QUIC connection IDs for your
+   *       Network Load Balancer target groups</a>.</p>
+   * @public
+   */
+  QuicCidEncryptionEnabled?: boolean | undefined;
+}
+
+/**
+ * <p>Describes the QUIC connection ID encryption settings for a target group, including the secret that holds
+ *       the encryption keys and the status of that secret.</p>
+ * @public
+ */
+export interface QuicCidEncryption {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the secret that Elastic Load Balancing manages for you in Secrets
+   *       Manager. Your targets read their encryption keys from this secret.</p>
+   * @public
+   */
+  SecretArn?: string | undefined;
+
+  /**
+   * <p>The status of the secret. The possible values are:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>active</code> – The secret is available for normal use and rotation.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>impaired</code> – The load balancer can't rotate the secret. For the cause, see
+   *           <code>Reason</code>.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  SecretStatus?: QuicCidEncryptionSecretStatusEnum | undefined;
+
+  /**
+   * <p>The reason that the secret status is <code>impaired</code>. The possible values are:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>Secret.AccessDenied</code> – Your keys are still readable and your connections are unaffected,
+   *           but the load balancer can't rotate the secret. Restore access to the secret for Elastic Load
+   *           Balancing.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>Secret.Deleted</code> – The secret no longer exists, so your targets can't read keys. If the
+   *           secret is still in its recovery window, restore it and then set a rotation schedule in Secrets Manager.
+   *           Otherwise, create a new target group.</p>
+   *             </li>
+   *          </ul>
+   *          <p>After you correct the condition, the status stays <code>impaired</code> until the next rotation.</p>
+   * @public
+   */
+  Reason?: QuicCidEncryptionSecretReasonEnum | undefined;
 }
 
 /**
@@ -2287,6 +2355,13 @@ export interface TargetGroup {
    * @public
    */
   TargetControlPort?: number | undefined;
+
+  /**
+   * <p>The QUIC connection ID encryption settings for the target group. This appears only if QUIC connection ID
+   *       encryption is enabled for the target group.</p>
+   * @public
+   */
+  QuicCidEncryption?: QuicCidEncryption | undefined;
 }
 
 /**

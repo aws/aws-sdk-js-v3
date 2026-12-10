@@ -298,6 +298,8 @@ const _Po = "Port";
 const _Pol = "Policy";
 const _Pr = "Protocol";
 const _Q = "Query";
+const _QCE = "QuicCidEncryption";
+const _QCEE = "QuicCidEncryptionEnabled";
 const _QSC = "QueryStringConfig";
 const _QSCC = "QueryStringConditionConfig";
 const _QSI = "QuicServerId";
@@ -352,6 +354,7 @@ const _Rew = "Rewrites";
 const _Ru = "Rules";
 const _Rul = "Rule";
 const _S = "State";
+const _SA = "SecretArn";
 const _SB = "S3Bucket";
 const _SC = "StatusCode";
 const _SCN = "SessionCookieName";
@@ -377,13 +380,14 @@ const _SPsl = "SslProtocols";
 const _SRP = "SetRulePriorities";
 const _SRPI = "SetRulePrioritiesInput";
 const _SRPO = "SetRulePrioritiesOutput";
-const _SS = "SetSubnets";
+const _SS = "SecretStatus";
 const _SSG = "SetSecurityGroups";
 const _SSGI = "SetSecurityGroupsInput";
 const _SSGO = "SetSecurityGroupsOutput";
 const _SSI = "SetSubnetsInput";
 const _SSLPNFE = "SSLPolicyNotFoundException";
 const _SSO = "SetSubnetsOutput";
+const _SSe = "SetSubnets";
 const _ST = "SessionTimeout";
 const _Sc = "Scope";
 const _Sch = "Scheme";
@@ -1000,8 +1004,8 @@ export var CreateRuleOutput$: StaticStructureSchema = [3, n0, _CRO,
 ];
 export var CreateTargetGroupInput$: StaticStructureSchema = [3, n0, _CTGI,
   0,
-  [_N, _Pr, _PV, _Po, _VI, _HCP, _HCPe, _HCE, _HCPea, _HCIS, _HCTS, _HTC, _UTC, _Ma, _TT, _Ta, _IAT, _TCP],
-  [0, 0, 0, 1, 0, 0, 0, 2, 0, 1, 1, 1, 1, () => Matcher$, 0, () => TagList, 0, 1], 1
+  [_N, _Pr, _PV, _Po, _VI, _HCP, _HCPe, _HCE, _HCPea, _HCIS, _HCTS, _HTC, _UTC, _Ma, _TT, _Ta, _IAT, _TCP, _QCEE],
+  [0, 0, 0, 1, 0, 0, 0, 2, 0, 1, 1, 1, 1, () => Matcher$, 0, () => TagList, 0, 1, 2], 1
 ];
 export var CreateTargetGroupOutput$: StaticStructureSchema = [3, n0, _CTGO,
   0,
@@ -1483,6 +1487,11 @@ export var QueryStringKeyValuePair$: StaticStructureSchema = [3, n0, _QSKVP,
   [_K, _V],
   [0, 0]
 ];
+export var QuicCidEncryption$: StaticStructureSchema = [3, n0, _QCE,
+  0,
+  [_SA, _SS, _R],
+  [0, 0, 0]
+];
 export var RedirectActionConfig$: StaticStructureSchema = [3, n0, _RAC,
   0,
   [_SC, _Pr, _Po, _H, _Pa, _Q],
@@ -1630,8 +1639,8 @@ export var TargetDescription$: StaticStructureSchema = [3, n0, _TDar,
 ];
 export var TargetGroup$: StaticStructureSchema = [3, n0, _TGa,
   0,
-  [_TGA, _TGN, _Pr, _Po, _VI, _HCP, _HCPe, _HCE, _HCIS, _HCTS, _HTC, _UTC, _HCPea, _Ma, _LBAoa, _TT, _PV, _IAT, _TCP],
-  [0, 0, 0, 1, 0, 0, 0, 2, 1, 1, 1, 1, 0, () => Matcher$, 64 | 0, 0, 0, 0, 1]
+  [_TGA, _TGN, _Pr, _Po, _VI, _HCP, _HCPe, _HCE, _HCIS, _HCTS, _HTC, _UTC, _HCPea, _Ma, _LBAoa, _TT, _PV, _IAT, _TCP, _QCE],
+  [0, 0, 0, 1, 0, 0, 0, 2, 1, 1, 1, 1, 0, () => Matcher$, 64 | 0, 0, 0, 0, 1, () => QuicCidEncryption$]
 ];
 export var TargetGroupAttribute$: StaticStructureSchema = [3, n0, _TGAar,
   0,
@@ -1955,6 +1964,6 @@ export var SetRulePriorities$: StaticOperationSchema = [9, n0, _SRP,
 export var SetSecurityGroups$: StaticOperationSchema = [9, n0, _SSG,
   0, () => SetSecurityGroupsInput$, () => SetSecurityGroupsOutput$
 ];
-export var SetSubnets$: StaticOperationSchema = [9, n0, _SS,
+export var SetSubnets$: StaticOperationSchema = [9, n0, _SSe,
   0, () => SetSubnetsInput$, () => SetSubnetsOutput$
 ];
