@@ -77,6 +77,12 @@ async function generateNestedClients() {
 
     replaceCredentialDefaultProvider(join(destinationFolder, "runtimeConfig.browser.ts"));
     replaceCredentialDefaultProvider(join(destinationFolder, "runtimeConfig.ts"));
+
+    addDefaultRequestTimeout(join(destinationFolder, "runtimeConfig.browser.ts"), "requestTimeout: 60_000");
+    addDefaultRequestTimeout(
+      join(destinationFolder, "runtimeConfig.ts"),
+      "requestTimeout: 60_000, throwOnRequestTimeout: true"
+    );
   }
 }
 
@@ -156,6 +162,22 @@ function replaceCredentialDefaultProvider(file) {
   }
 
   writeFileSync(file, content);
+}
+
+/**
+ * Gives the default request handler a 60 second request timeout, so a credential source that accepts
+ * the connection but never responds fails instead of hanging the credential refresh. A request handler
+ * passed in the client config is used as is. The Node handler only throws on a request timeout with
+ * throwOnRequestTimeout, and the browser handler always throws.
+ */
+function addDefaultRequestTimeout(file, timeoutOptions) {
+  const old = `requestHandler: RequestHandler.create(config?.requestHandler ?? defaultConfigProvider),`;
+  const content = readFileSync(file, "utf-8");
+  if (!content.includes(old)) {
+    throw new Error(`Default requestHandler not found in ${file}.`);
+  }
+  const neu = `requestHandler: RequestHandler.create(config?.requestHandler ?? (async () => ({ ...(await defaultConfigProvider()), ${timeoutOptions} }))),`;
+  writeFileSync(file, content.replace(old, neu));
 }
 
 if (process.argv.includes("--exec")) {

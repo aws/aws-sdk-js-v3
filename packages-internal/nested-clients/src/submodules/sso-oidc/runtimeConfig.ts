@@ -56,7 +56,7 @@ export const getRuntimeConfig = (config: SSOOIDCClientConfig) => {
         NODE_REGION_CONFIG_OPTIONS,
         {...NODE_REGION_CONFIG_FILE_OPTIONS, ...loaderConfig}
     ),
-    requestHandler: RequestHandler.create(config?.requestHandler ?? defaultConfigProvider),
+    requestHandler: RequestHandler.create(config?.requestHandler ?? (async () => ({ ...(await defaultConfigProvider()), requestTimeout: 60_000, throwOnRequestTimeout: true }))),
     retryMode:
       config?.retryMode ??
       loadNodeConfig(
