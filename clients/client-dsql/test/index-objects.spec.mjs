@@ -1,7 +1,11 @@
 import {
   AccessDeniedException,
   AccessDeniedException$,
+  ClusterSource$,
+  ClusterSourceDetails$,
   ClusterStatus,
+  ClusterStatusReason$,
+  ClusterStatusReasonCode,
   ClusterSummary$,
   ConflictException,
   ConflictException$,
@@ -68,10 +72,14 @@ import {
   MultiRegionProperties$,
   paginateListClusters,
   paginateListStreams,
+  PointInTimeSource$,
+  PointInTimeSourceDetails$,
+  PointInTimeTarget$,
   PutClusterPolicy$,
   PutClusterPolicyCommand,
   PutClusterPolicyInput$,
   PutClusterPolicyOutput$,
+  RecoveryDetails$,
   ResourceNotFoundException,
   ResourceNotFoundException$,
   ServiceQuotaExceededException,
@@ -88,6 +96,7 @@ import {
   TargetDefinition$,
   ThrottlingException,
   ThrottlingException$,
+  Timespec$,
   UntagResource$,
   UntagResourceCommand,
   UntagResourceInput$,
@@ -146,6 +155,9 @@ assert(typeof UntagResource$ === "object");
 assert(typeof UpdateClusterCommand === "function");
 assert(typeof UpdateCluster$ === "object");
 // structural schemas
+assert(typeof ClusterSource$ === "object");
+assert(typeof ClusterSourceDetails$ === "object");
+assert(typeof ClusterStatusReason$ === "object");
 assert(typeof ClusterSummary$ === "object");
 assert(typeof CreateClusterInput$ === "object");
 assert(typeof CreateClusterOutput$ === "object");
@@ -176,18 +188,24 @@ assert(typeof ListTagsForResourceOutput$ === "object");
 assert(typeof MetricGroupRequest$ === "object");
 assert(typeof MetricGroupResponse$ === "object");
 assert(typeof MultiRegionProperties$ === "object");
+assert(typeof PointInTimeSource$ === "object");
+assert(typeof PointInTimeSourceDetails$ === "object");
+assert(typeof PointInTimeTarget$ === "object");
 assert(typeof PutClusterPolicyInput$ === "object");
 assert(typeof PutClusterPolicyOutput$ === "object");
+assert(typeof RecoveryDetails$ === "object");
 assert(typeof StatusReason$ === "object");
 assert(typeof StreamSummary$ === "object");
 assert(typeof TagResourceInput$ === "object");
 assert(typeof TargetDefinition$ === "object");
+assert(typeof Timespec$ === "object");
 assert(typeof UntagResourceInput$ === "object");
 assert(typeof UpdateClusterInput$ === "object");
 assert(typeof UpdateClusterOutput$ === "object");
 assert(typeof ValidationExceptionField$ === "object");
 // enums
 assert(typeof ClusterStatus === "object");
+assert(typeof ClusterStatusReasonCode === "object");
 assert(typeof EncryptionStatus === "object");
 assert(typeof EncryptionType === "object");
 assert(typeof MetricGroup === "object");

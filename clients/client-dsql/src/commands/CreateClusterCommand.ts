@@ -23,7 +23,7 @@ export interface CreateClusterCommandInput extends CreateClusterInput {}
 export interface CreateClusterCommandOutput extends CreateClusterOutput, __MetadataBearer {}
 
 /**
- * <p>The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. With the addition of the <i>multiRegionProperties</i> parameter, you can create a cluster with witness Region support and establish peer relationships with clusters in other Regions during creation.</p> <note> <p>Creating multi-Region clusters requires additional IAM permissions beyond those needed for single-Region clusters, as detailed in the <b>Required permissions</b> section below.</p> </note> <p> <b>Required permissions</b> </p> <dl> <dt>dsql:CreateCluster</dt> <dd> <p>Required to create a cluster.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </dd> <dt>dsql:TagResource</dt> <dd> <p>Permission to add tags to a resource.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </dd> <dt>dsql:PutMultiRegionProperties</dt> <dd> <p>Permission to configure multi-Region properties for a cluster.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </dd> <dt>dsql:AddPeerCluster</dt> <dd> <p>When specifying <code>multiRegionProperties.clusters</code>, permission to add peer clusters.</p> <p>Resources:</p> <ul> <li> <p>Local cluster: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </li> <li> <p>Each peer cluster: exact ARN of each specified peer cluster</p> </li> </ul> </dd> <dt>dsql:PutWitnessRegion</dt> <dd> <p>When specifying <code>multiRegionProperties.witnessRegion</code>, permission to set a witness Region. This permission is checked both in the cluster Region and in the witness Region.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> <p>Condition Keys: <code>dsql:WitnessRegion</code> (matching the specified witness region)</p> </dd> </dl> <important> <ul> <li> <p>The witness Region specified in <code>multiRegionProperties.witnessRegion</code> cannot be the same as the cluster's Region.</p> </li> </ul> </important>
+ * <p>The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. With the addition of the <i>multiRegionProperties</i> parameter, you can create a cluster with witness Region support and establish peer relationships with clusters in other Regions during creation.</p> <note> <p>Creating multi-Region clusters requires additional IAM permissions beyond those needed for single-Region clusters, as detailed in the <b>Required permissions</b> section below.</p> </note> <p> <b>Required permissions</b> </p> <dl> <dt>dsql:CreateCluster</dt> <dd> <p>Required to create a cluster.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </dd> <dt>dsql:TagResource</dt> <dd> <p>Permission to add tags to a resource.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </dd> <dt>dsql:PutMultiRegionProperties</dt> <dd> <p>Permission to configure multi-Region properties for a cluster.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </dd> <dt>dsql:AddPeerCluster</dt> <dd> <p>When specifying <code>multiRegionProperties.clusters</code>, permission to add peer clusters.</p> <p>Resources:</p> <ul> <li> <p>Local cluster: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </li> <li> <p>Each peer cluster: exact ARN of each specified peer cluster</p> </li> </ul> </dd> <dt>dsql:UpdateClusterRecoveryConfiguration</dt> <dd> <p>With this permission, you can set the cluster's recovery period. You need this permission in the following cases:</p> <ul> <li> <p>You create an empty cluster and specify <code>recoveryPeriodInDays</code>.</p> </li> <li> <p>You create a cluster from a source and the new cluster's recovery period isn't 0 (the default). The new cluster's recovery period is the value that you specify. If you don't specify <code>recoveryPeriodInDays</code>, the new cluster copies the source cluster's recovery period.</p> </li> </ul> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> </dd> <dt>dsql:CreateClusterFromSource</dt> <dd> <p>With this permission, you can create a cluster from a source cluster's data. You need this permission when you specify <code>source</code>.</p> <p>Resources: exact ARN of the source cluster</p> </dd> <dt>dsql:PutWitnessRegion</dt> <dd> <p>When specifying <code>multiRegionProperties.witnessRegion</code>, permission to set a witness Region. This permission is checked both in the cluster Region and in the witness Region.</p> <p>Resources: <code>arn:aws:dsql:region:account-id:cluster/*</code> </p> <p>Condition Keys: <code>dsql:WitnessRegion</code> (matching the specified witness region)</p> </dd> </dl> <important> <ul> <li> <p>The witness Region specified in <code>multiRegionProperties.witnessRegion</code> cannot be the same as the cluster's Region.</p> </li> </ul> </important>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -46,6 +46,19 @@ export interface CreateClusterCommandOutput extends CreateClusterOutput, __Metad
  *     ],
  *   },
  *   policy: "STRING_VALUE",
+ *   recoveryPeriodInDays: Number("int"),
+ *   source: { // ClusterSource Union: only one key present
+ *     pointInTime: { // PointInTimeSource
+ *       sourceClusterIdentifier: "STRING_VALUE", // required
+ *       target: { // PointInTimeTarget Union: only one key present
+ *         timestamp: new Date("TIMESTAMP"),
+ *         timespec: { // Timespec
+ *           seconds: Number("long"), // required
+ *           nanoseconds: Number("int"),
+ *         },
+ *       },
+ *     },
+ *   },
  *   metricGroups: [ // MetricGroupRequestList
  *     { // MetricGroupRequest
  *       metricGroup: "STATEMENT_STATISTICS", // required
@@ -73,6 +86,16 @@ export interface CreateClusterCommandOutput extends CreateClusterOutput, __Metad
  * //   },
  * //   deletionProtectionEnabled: true || false, // required
  * //   endpoint: "STRING_VALUE",
+ * //   recoveryDetails: { // RecoveryDetails
+ * //     earliestRecoverableTime: new Date("TIMESTAMP"),
+ * //     recoveryPeriodInDays: Number("int"), // required
+ * //     recoverableUntil: new Date("TIMESTAMP"),
+ * //   },
+ * //   source: { // ClusterSourceDetails Union: only one key present
+ * //     pointInTime: { // PointInTimeSourceDetails
+ * //       sourceClusterArn: "STRING_VALUE", // required
+ * //     },
+ * //   },
  * //   metricGroups: [ // MetricGroupResponseList
  * //     { // MetricGroupResponse
  * //       metricGroup: "STATEMENT_STATISTICS", // required
@@ -90,6 +113,9 @@ export interface CreateClusterCommandOutput extends CreateClusterOutput, __Metad
  *
  * @throws {@link ConflictException} (client fault)
  *  <p>The submitted action has conflicts.</p>
+ *
+ * @throws {@link ResourceNotFoundException} (client fault)
+ *  <p>The resource could not be found.</p>
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
  *  <p>The service limit was exceeded.</p>

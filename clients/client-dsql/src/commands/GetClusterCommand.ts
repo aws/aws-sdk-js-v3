@@ -34,6 +34,7 @@ export interface GetClusterCommandOutput extends GetClusterOutput, __MetadataBea
  * const client = new DSQLClient(config);
  * const input = { // GetClusterInput
  *   identifier: "STRING_VALUE", // required
+ *   includeDeleted: true || false,
  * };
  * const command = new GetClusterCommand(input);
  * const response = await client.send(command);
@@ -43,6 +44,7 @@ export interface GetClusterCommandOutput extends GetClusterOutput, __MetadataBea
  * //   status: "CREATING" || "ACTIVE" || "IDLE" || "INACTIVE" || "UPDATING" || "DELETING" || "DELETED" || "FAILED" || "PENDING_SETUP" || "PENDING_DELETE", // required
  * //   creationTime: new Date("TIMESTAMP"), // required
  * //   deletionProtectionEnabled: true || false, // required
+ * //   deletionTime: new Date("TIMESTAMP"),
  * //   multiRegionProperties: { // MultiRegionProperties
  * //     witnessRegion: "STRING_VALUE",
  * //     clusters: [ // ClusterArnList
@@ -58,6 +60,20 @@ export interface GetClusterCommandOutput extends GetClusterOutput, __MetadataBea
  * //     encryptionStatus: "ENABLED" || "UPDATING" || "KMS_KEY_INACCESSIBLE" || "ENABLING", // required
  * //   },
  * //   endpoint: "STRING_VALUE",
+ * //   recoveryDetails: { // RecoveryDetails
+ * //     earliestRecoverableTime: new Date("TIMESTAMP"),
+ * //     recoveryPeriodInDays: Number("int"), // required
+ * //     recoverableUntil: new Date("TIMESTAMP"),
+ * //   },
+ * //   source: { // ClusterSourceDetails Union: only one key present
+ * //     pointInTime: { // PointInTimeSourceDetails
+ * //       sourceClusterArn: "STRING_VALUE", // required
+ * //     },
+ * //   },
+ * //   creationProgressPercent: Number("int"),
+ * //   statusReason: { // ClusterStatusReason
+ * //     error: "SOURCE_CMK_INACCESSIBLE" || "CLUSTER_CMK_INACCESSIBLE" || "REMOTE_CLUSTER_SOURCE_CMK_INACCESSIBLE" || "REMOTE_CLUSTER_CMK_INACCESSIBLE" || "SOURCE_TIME_OUT_OF_RANGE" || "REMOTE_CLUSTER_SOURCE_TIME_OUT_OF_RANGE" || "REMOTE_SOURCE_CLUSTER_ID_MISMATCH" || "REMOTE_SOURCE_TIME_MISMATCH" || "REMOTE_SOURCE_PRESENCE_MISMATCH" || "INTERNAL_ERROR", // required
+ * //   },
  * //   metricGroups: [ // MetricGroupResponseList
  * //     { // MetricGroupResponse
  * //       metricGroup: "STATEMENT_STATISTICS", // required

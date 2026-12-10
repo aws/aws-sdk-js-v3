@@ -35,6 +35,7 @@ export interface ListClustersCommandOutput extends ListClustersOutput, __Metadat
  * const input = { // ListClustersInput
  *   maxResults: Number("int"),
  *   nextToken: "STRING_VALUE",
+ *   includeDeleted: true || false,
  * };
  * const command = new ListClustersCommand(input);
  * const response = await client.send(command);

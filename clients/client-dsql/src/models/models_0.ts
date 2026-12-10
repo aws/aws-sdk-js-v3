@@ -1,6 +1,7 @@
 // smithy-typescript generated code
 import type {
   ClusterStatus,
+  ClusterStatusReasonCode,
   EncryptionStatus,
   EncryptionType,
   MetricGroup,
@@ -28,16 +29,144 @@ export interface MetricGroupRequest {
  */
 export interface MultiRegionProperties {
   /**
-   * <p>The Region that serves as the witness region for a multi-Region cluster. The witness Region helps maintain cluster consistency and quorum.</p>
+   * <p>The Amazon Web Services Region that serves as the witness region for a multi-Region cluster. The witness Region helps maintain cluster consistency and quorum.</p>
    * @public
    */
   witnessRegion?: string | undefined;
 
   /**
-   * <p>The set of peered clusters that form the multi-Region cluster configuration. Each peered cluster represents a database instance in a different Region.</p>
+   * <p>The set of peered clusters that form the multi-Region cluster configuration. Each peered cluster represents a database instance in a different Amazon Web Services Region.</p>
    * @public
    */
   clusters?: string[] | undefined;
+}
+
+/**
+ * <p>Specifies a point in time to nanosecond precision, as a number of whole seconds since the Unix epoch (1970-01-01T00:00:00Z) plus a number of nanoseconds within that second. Use it when you need finer precision than a timestamp.</p>
+ * @public
+ */
+export interface Timespec {
+  /**
+   * <p>The number of whole seconds since the Unix epoch (1970-01-01T00:00:00Z). The maximum value is 9999-12-31T23:59:59Z.</p>
+   * @public
+   */
+  seconds: number | undefined;
+
+  /**
+   * <p>The number of nanoseconds after <code>seconds</code>. The default is 0.</p>
+   * @public
+   */
+  nanoseconds?: number | undefined;
+}
+
+/**
+ * <p>Specifies a point in a source cluster's history, either as a timestamp to millisecond precision or as a <code>Timespec</code> to nanosecond precision. Specify exactly one.</p>
+ * @public
+ */
+export type PointInTimeTarget =
+  | PointInTimeTarget.TimespecMember
+  | PointInTimeTarget.TimestampMember
+  | PointInTimeTarget.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace PointInTimeTarget {
+  /**
+   * <p>The point in time, to millisecond precision.</p>
+   * @public
+   */
+  export interface TimestampMember {
+    timestamp: Date;
+    timespec?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The point in time, to nanosecond precision.</p>
+   * @public
+   */
+  export interface TimespecMember {
+    timestamp?: never;
+    timespec: Timespec;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    timestamp?: never;
+    timespec?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    timestamp: (value: Date) => T;
+    timespec: (value: Timespec) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>Specifies the source cluster and the point in its history to create a new cluster from. The point in time must be within the source cluster's recovery window. Creating a cluster from a source doesn't change the source cluster.</p>
+ * @public
+ */
+export interface PointInTimeSource {
+  /**
+   * <p>The source cluster's ID or ARN. You can specify the source cluster as either of the following:</p> <ul> <li> <p>The source cluster ID.</p> </li> <li> <p>The source cluster ARN.</p> </li> </ul> <p>The source cluster must be in the same partition, Amazon Web Services Region, and account as the new cluster. You can specify a deleted cluster whose recovery window hasn't closed.</p>
+   * @public
+   */
+  sourceClusterIdentifier: string | undefined;
+
+  /**
+   * <p>The point in the source cluster's history to create the cluster from.</p>
+   * @public
+   */
+  target: PointInTimeTarget | undefined;
+}
+
+/**
+ * <p>Specifies where a new cluster's data comes from. To create a cluster from a source cluster's data at a point in time, specify <code>pointInTime</code>. If you don't specify a source, the cluster is created empty.</p>
+ * @public
+ */
+export type ClusterSource =
+  | ClusterSource.PointInTimeMember
+  | ClusterSource.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace ClusterSource {
+  /**
+   * <p>Creates the cluster from a source cluster's data at a point in time.</p>
+   * @public
+   */
+  export interface PointInTimeMember {
+    pointInTime: PointInTimeSource;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    pointInTime?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    pointInTime: (value: PointInTimeSource) => T;
+    _: (name: string, value: any) => T;
+  }
 }
 
 /**
@@ -81,7 +210,19 @@ export interface CreateClusterInput {
   policy?: string | undefined;
 
   /**
-   * <p>The metric groups to enable for advanced monitoring on the cluster. Advanced monitoring collects detailed, query-level database metrics to help you analyze and resolve performance issues. If you omit this parameter, no metric groups are enabled.</p>
+   * <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0.</p> <p>If you don't specify <code>recoveryPeriodInDays</code> and you create a new cluster, it defaults to 0. If you create a cluster from a source and don't specify it, the new cluster copies the source cluster's recovery period.</p>
+   * @public
+   */
+  recoveryPeriodInDays?: number | undefined;
+
+  /**
+   * <p>The data to create the cluster from. To create a cluster from a source cluster's data at a point in time, specify <code>pointInTime</code>. If you omit this parameter, the cluster is created empty.</p> <p>Creating a cluster from a source doesn't change the source cluster. The new cluster is <code>CREATING</code> until its data is restored. While it is, <i>GetCluster</i> returns its progress in <code>creationProgressPercent</code>.</p> <p>To create a multi-Region cluster from a multi-Region source, call <i>CreateCluster</i> in each Region with that Region's source cluster and the same point in time, then peer the new clusters. If the Regions don't agree on the source, the clusters fail when they peer, and <i>GetCluster</i> returns the reason in <code>statusReason</code>.</p>
+   * @public
+   */
+  source?: ClusterSource | undefined;
+
+  /**
+   * <p>The metric groups to enable for advanced monitoring on the cluster. Advanced monitoring collects detailed database metrics and logs to help you analyze and resolve performance issues. If you omit this parameter, no metric groups are enabled.</p>
    * @public
    */
   metricGroups?: MetricGroupRequest[] | undefined;
@@ -130,6 +271,81 @@ export interface MetricGroupResponse {
 }
 
 /**
+ * <p>Contains a cluster's point-in-time recovery settings and recovery window. You can recover a cluster to any point from <code>earliestRecoverableTime</code> to the current time. After you delete a cluster, you can recover it until <code>recoverableUntil</code>.</p>
+ * @public
+ */
+export interface RecoveryDetails {
+  /**
+   * <p>The earliest point in time that you can recover the cluster to. Absent when <code>recoveryPeriodInDays</code> is 0.</p>
+   * @public
+   */
+  earliestRecoverableTime?: Date | undefined;
+
+  /**
+   * <p>The number of days that you can recover the cluster to an earlier point in time. A value of 0 means that the cluster is opted out of point-in-time recovery.</p>
+   * @public
+   */
+  recoveryPeriodInDays: number | undefined;
+
+  /**
+   * <p>The time when the recovery window of a deleted cluster closes: its deletion time plus its recovery period. After this time, you can no longer recover the cluster. Present only when the status is <code>DELETED</code>.</p>
+   * @public
+   */
+  recoverableUntil?: Date | undefined;
+}
+
+/**
+ * <p>Contains information about the source cluster that you created a cluster from.</p>
+ * @public
+ */
+export interface PointInTimeSourceDetails {
+  /**
+   * <p>The ARN of the source cluster.</p>
+   * @public
+   */
+  sourceClusterArn: string | undefined;
+}
+
+/**
+ * <p>Contains information about the source that you created a cluster from, including the source cluster's ARN.</p>
+ * @public
+ */
+export type ClusterSourceDetails =
+  | ClusterSourceDetails.PointInTimeMember
+  | ClusterSourceDetails.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace ClusterSourceDetails {
+  /**
+   * <p>The source cluster that the cluster was created from.</p>
+   * @public
+   */
+  export interface PointInTimeMember {
+    pointInTime: PointInTimeSourceDetails;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    pointInTime?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    pointInTime: (value: PointInTimeSourceDetails) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
  * <p>The output of a created cluster.</p>
  * @public
  */
@@ -153,7 +369,7 @@ export interface CreateClusterOutput {
   status: ClusterStatus | undefined;
 
   /**
-   * <p>The time of when created the cluster.</p>
+   * <p>The time when Aurora DSQL created the cluster.</p>
    * @public
    */
   creationTime: Date | undefined;
@@ -181,6 +397,18 @@ export interface CreateClusterOutput {
    * @public
    */
   endpoint?: string | undefined;
+
+  /**
+   * <p>The point-in-time recovery settings of the created cluster.</p>
+   * @public
+   */
+  recoveryDetails?: RecoveryDetails | undefined;
+
+  /**
+   * <p>The source cluster that you created the cluster from. Absent if you created an empty cluster.</p>
+   * @public
+   */
+  source?: ClusterSourceDetails | undefined;
 
   /**
    * <p>The metric groups that you enabled for advanced monitoring on the created cluster.</p>
@@ -297,6 +525,24 @@ export interface GetClusterInput {
    * @public
    */
   identifier: string | undefined;
+
+  /**
+   * <p>Specifies whether to return a deleted cluster that you can still recover. If <code>true</code>, a deleted cluster is returned with the status <code>DELETED</code> until its recovery window closes. If you omit this parameter or specify <code>false</code>, a deleted cluster isn't found.</p>
+   * @public
+   */
+  includeDeleted?: boolean | undefined;
+}
+
+/**
+ * <p>Contains the reason that a cluster is in its current status. <i>GetCluster</i> returns it when the status is <code>FAILED</code>, for example when a cluster that you create from a source can't be restored.</p>
+ * @public
+ */
+export interface ClusterStatusReason {
+  /**
+   * <p>The reason code.</p>
+   * @public
+   */
+  error: ClusterStatusReasonCode | undefined;
 }
 
 /**
@@ -335,6 +581,12 @@ export interface GetClusterOutput {
   deletionProtectionEnabled: boolean | undefined;
 
   /**
+   * <p>The time when you deleted the cluster. Present only when the status is <code>DELETED</code>.</p>
+   * @public
+   */
+  deletionTime?: Date | undefined;
+
+  /**
    * <p>Returns the current multi-Region cluster configuration, including witness region and linked cluster information.</p>
    * @public
    */
@@ -357,6 +609,30 @@ export interface GetClusterOutput {
    * @public
    */
   endpoint?: string | undefined;
+
+  /**
+   * <p>The point-in-time recovery settings and recovery window of the cluster.</p>
+   * @public
+   */
+  recoveryDetails?: RecoveryDetails | undefined;
+
+  /**
+   * <p>The source cluster that you created the cluster from. Absent if you created an empty cluster.</p>
+   * @public
+   */
+  source?: ClusterSourceDetails | undefined;
+
+  /**
+   * <p>The percentage of the cluster's data restored so far when you create the cluster from a source. Present only while a cluster that you create from a source is <code>CREATING</code>.</p>
+   * @public
+   */
+  creationProgressPercent?: number | undefined;
+
+  /**
+   * <p>The reason that the cluster is in its current status. Present only when the status is <code>FAILED</code>.</p>
+   * @public
+   */
+  statusReason?: ClusterStatusReason | undefined;
 
   /**
    * <p>The metric groups that you enabled for advanced monitoring on the cluster. If you haven't enabled any metric groups, the list is empty.</p>
@@ -436,6 +712,12 @@ export interface ListClustersInput {
    * @public
    */
   nextToken?: string | undefined;
+
+  /**
+   * <p>Specifies whether to include deleted clusters that you can still recover. If <code>true</code>, the list includes deleted clusters whose recovery window hasn't closed. If you omit this parameter or specify <code>false</code>, deleted clusters aren't listed.</p>
+   * @public
+   */
+  includeDeleted?: boolean | undefined;
 }
 
 /**
@@ -552,6 +834,12 @@ export interface UpdateClusterInput {
    * @public
    */
   multiRegionProperties?: MultiRegionProperties | undefined;
+
+  /**
+   * <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.</p>
+   * @public
+   */
+  recoveryPeriodInDays?: number | undefined;
 
   /**
    * <p>The complete set of metric groups to enable for advanced monitoring on the cluster. This list replaces the current set, so any metric group that you don't include is disabled. To disable all metric groups, specify an empty list (<code>[]</code>). If you omit this parameter, the current setting doesn't change.</p> <p>To view the metric groups enabled on a cluster, use <i>GetCluster</i>.</p>
@@ -718,7 +1006,7 @@ export interface CreateStreamOutput {
   status: StreamStatus | undefined;
 
   /**
-   * <p>The time when created the stream.</p>
+   * <p>The time when Aurora DSQL created the stream.</p>
    * @public
    */
   creationTime: Date | undefined;

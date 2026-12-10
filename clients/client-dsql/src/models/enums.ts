@@ -83,6 +83,57 @@ export type ValidationExceptionReason = (typeof ValidationExceptionReason)[keyof
  * @public
  * @enum
  */
+export const ClusterStatusReasonCode = {
+  /**
+   * <p>Aurora DSQL can't access the AWS KMS key that you specified for the new cluster.</p>
+   */
+  CLUSTER_CMK_INACCESSIBLE: "CLUSTER_CMK_INACCESSIBLE",
+  /**
+   * <p>An internal error occurred.</p>
+   */
+  INTERNAL_ERROR: "INTERNAL_ERROR",
+  /**
+   * <p>In a multi-Region cluster, Aurora DSQL can't access the AWS KMS key that encrypts a peer cluster.</p>
+   */
+  REMOTE_CLUSTER_CMK_INACCESSIBLE: "REMOTE_CLUSTER_CMK_INACCESSIBLE",
+  /**
+   * <p>In a multi-Region cluster, Aurora DSQL can't access the AWS KMS key that encrypts a peer cluster's source cluster.</p>
+   */
+  REMOTE_CLUSTER_SOURCE_CMK_INACCESSIBLE: "REMOTE_CLUSTER_SOURCE_CMK_INACCESSIBLE",
+  /**
+   * <p>In a multi-Region cluster, the point in time is outside the recovery window of a peer cluster's source cluster.</p>
+   */
+  REMOTE_CLUSTER_SOURCE_TIME_OUT_OF_RANGE: "REMOTE_CLUSTER_SOURCE_TIME_OUT_OF_RANGE",
+  /**
+   * <p>In a multi-Region cluster, the peer clusters were created from source clusters that aren't peers of each other.</p>
+   */
+  REMOTE_SOURCE_CLUSTER_ID_MISMATCH: "REMOTE_SOURCE_CLUSTER_ID_MISMATCH",
+  /**
+   * <p>In a multi-Region cluster, some peer clusters were created from a source and others weren't.</p>
+   */
+  REMOTE_SOURCE_PRESENCE_MISMATCH: "REMOTE_SOURCE_PRESENCE_MISMATCH",
+  /**
+   * <p>In a multi-Region cluster, the peer clusters were created from different points in time.</p>
+   */
+  REMOTE_SOURCE_TIME_MISMATCH: "REMOTE_SOURCE_TIME_MISMATCH",
+  /**
+   * <p>Aurora DSQL can't access the AWS KMS key that encrypts the source cluster.</p>
+   */
+  SOURCE_CMK_INACCESSIBLE: "SOURCE_CMK_INACCESSIBLE",
+  /**
+   * <p>The point in time is outside the source cluster's recovery window.</p>
+   */
+  SOURCE_TIME_OUT_OF_RANGE: "SOURCE_TIME_OUT_OF_RANGE",
+} as const;
+/**
+ * @public
+ */
+export type ClusterStatusReasonCode = (typeof ClusterStatusReasonCode)[keyof typeof ClusterStatusReasonCode];
+
+/**
+ * @public
+ * @enum
+ */
 export const StreamFormat = {
   JSON: "JSON",
 } as const;
