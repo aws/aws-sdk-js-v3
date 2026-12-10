@@ -50,6 +50,8 @@ export interface GetLinkedWhatsAppBusinessAccountPhoneNumberCommandOutput extend
  * //     displayPhoneNumber: "STRING_VALUE", // required
  * //     qualityRating: "STRING_VALUE", // required
  * //     dataLocalizationRegion: "STRING_VALUE",
+ * //     username: "STRING_VALUE",
+ * //     usernameStatus: "STRING_VALUE",
  * //   },
  * //   linkedWhatsAppBusinessAccountId: "STRING_VALUE",
  * //   callSettings: { // WhatsAppCallSettings

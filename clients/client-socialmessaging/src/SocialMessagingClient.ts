@@ -91,6 +91,10 @@ import type {
   DeleteWhatsAppMessageTemplateCommandOutput,
 } from "./commands/DeleteWhatsAppMessageTemplateCommand";
 import type {
+  DeleteWhatsAppUsernameCommandInput,
+  DeleteWhatsAppUsernameCommandOutput,
+} from "./commands/DeleteWhatsAppUsernameCommand";
+import type {
   DeprecateWhatsAppFlowCommandInput,
   DeprecateWhatsAppFlowCommandOutput,
 } from "./commands/DeprecateWhatsAppFlowCommand";
@@ -152,6 +156,10 @@ import type {
   ListWhatsAppTemplateLibraryCommandOutput,
 } from "./commands/ListWhatsAppTemplateLibraryCommand";
 import type {
+  ListWhatsAppUsernameSuggestionsCommandInput,
+  ListWhatsAppUsernameSuggestionsCommandOutput,
+} from "./commands/ListWhatsAppUsernameSuggestionsCommand";
+import type {
   PostWhatsAppMessageMediaCommandInput,
   PostWhatsAppMessageMediaCommandOutput,
 } from "./commands/PostWhatsAppMessageMediaCommand";
@@ -197,6 +205,10 @@ import type {
   UpdateWhatsAppMessageTemplateCommandInput,
   UpdateWhatsAppMessageTemplateCommandOutput,
 } from "./commands/UpdateWhatsAppMessageTemplateCommand";
+import type {
+  UpdateWhatsAppUsernameCommandInput,
+  UpdateWhatsAppUsernameCommandOutput,
+} from "./commands/UpdateWhatsAppUsernameCommand";
 import {
   type ClientInputEndpointParameters,
   type ClientResolvedEndpointParameters,
@@ -221,6 +233,7 @@ export type ServiceInputTypes =
   | DeleteWhatsAppFlowCommandInput
   | DeleteWhatsAppMessageMediaCommandInput
   | DeleteWhatsAppMessageTemplateCommandInput
+  | DeleteWhatsAppUsernameCommandInput
   | DeprecateWhatsAppFlowCommandInput
   | DisassociateWhatsAppBusinessAccountCommandInput
   | GetLinkedWhatsAppBusinessAccountCommandInput
@@ -237,6 +250,7 @@ export type ServiceInputTypes =
   | ListWhatsAppFlowsCommandInput
   | ListWhatsAppMessageTemplatesCommandInput
   | ListWhatsAppTemplateLibraryCommandInput
+  | ListWhatsAppUsernameSuggestionsCommandInput
   | PostWhatsAppMessageMediaCommandInput
   | PublishWhatsAppFlowCommandInput
   | PutWhatsAppBusinessAccountEventDestinationsCommandInput
@@ -249,7 +263,8 @@ export type ServiceInputTypes =
   | UpdateLinkedWhatsAppBusinessAccountPhoneNumberCommandInput
   | UpdateWhatsAppFlowAssetsCommandInput
   | UpdateWhatsAppFlowCommandInput
-  | UpdateWhatsAppMessageTemplateCommandInput;
+  | UpdateWhatsAppMessageTemplateCommandInput
+  | UpdateWhatsAppUsernameCommandInput;
 
 /**
  * @public
@@ -264,6 +279,7 @@ export type ServiceOutputTypes =
   | DeleteWhatsAppFlowCommandOutput
   | DeleteWhatsAppMessageMediaCommandOutput
   | DeleteWhatsAppMessageTemplateCommandOutput
+  | DeleteWhatsAppUsernameCommandOutput
   | DeprecateWhatsAppFlowCommandOutput
   | DisassociateWhatsAppBusinessAccountCommandOutput
   | GetLinkedWhatsAppBusinessAccountCommandOutput
@@ -280,6 +296,7 @@ export type ServiceOutputTypes =
   | ListWhatsAppFlowsCommandOutput
   | ListWhatsAppMessageTemplatesCommandOutput
   | ListWhatsAppTemplateLibraryCommandOutput
+  | ListWhatsAppUsernameSuggestionsCommandOutput
   | PostWhatsAppMessageMediaCommandOutput
   | PublishWhatsAppFlowCommandOutput
   | PutWhatsAppBusinessAccountEventDestinationsCommandOutput
@@ -292,7 +309,8 @@ export type ServiceOutputTypes =
   | UpdateLinkedWhatsAppBusinessAccountPhoneNumberCommandOutput
   | UpdateWhatsAppFlowAssetsCommandOutput
   | UpdateWhatsAppFlowCommandOutput
-  | UpdateWhatsAppMessageTemplateCommandOutput;
+  | UpdateWhatsAppMessageTemplateCommandOutput
+  | UpdateWhatsAppUsernameCommandOutput;
 
 /**
  * @public

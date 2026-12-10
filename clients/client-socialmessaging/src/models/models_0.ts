@@ -296,6 +296,18 @@ export interface WhatsAppPhoneNumberDetail {
    * @public
    */
   dataLocalizationRegion?: string | undefined;
+
+  /**
+   * <p>The business username of the phone number. Omitted when the phone number has no username.</p>
+   * @public
+   */
+  username?: string | undefined;
+
+  /**
+   * <p>The status of the phone number's username: <code>approved</code> or <code>reserved</code>. Omitted when the phone number has no username.</p>
+   * @public
+   */
+  usernameStatus?: string | undefined;
 }
 
 /**
@@ -793,6 +805,22 @@ export interface DeleteWhatsAppMessageTemplateInput {
  * @public
  */
 export interface DeleteWhatsAppMessageTemplateOutput {}
+
+/**
+ * @public
+ */
+export interface DeleteWhatsAppUsernameInput {
+  /**
+   * <p>The unique identifier of the phone number whose username to delete. The phone number identifiers are formatted as <code>phone-number-id-01234567890123456789012345678901</code>. Use <code>GetLinkedWhatsAppBusinessAccount</code> to find a phone number's ID.</p>
+   * @public
+   */
+  originationPhoneNumberId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteWhatsAppUsernameOutput {}
 
 /**
  * @public
@@ -2400,6 +2428,28 @@ export interface UpdateWhatsAppMessageTemplateOutput {}
 /**
  * @public
  */
+export interface ListWhatsAppUsernameSuggestionsInput {
+  /**
+   * <p>The unique identifier of the phone number to list username suggestions for. The phone number identifiers are formatted as <code>phone-number-id-01234567890123456789012345678901</code>. Use <code>GetLinkedWhatsAppBusinessAccount</code> to find a phone number's ID.</p>
+   * @public
+   */
+  originationPhoneNumberId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListWhatsAppUsernameSuggestionsOutput {
+  /**
+   * <p>The usernames that Meta reserved for the business portfolio. The list is empty when there are none.</p>
+   * @public
+   */
+  metaUsernameSuggestions: string[] | undefined;
+}
+
+/**
+ * @public
+ */
 export interface PostWhatsAppMessageMediaInput {
   /**
    * <p>The ID of the phone number to associate with the WhatsApp media file. The phone number
@@ -2564,6 +2614,41 @@ export interface UpdateLinkedWhatsAppBusinessAccountPhoneNumberOutput {
    * @public
    */
   phoneNumberId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateWhatsAppUsernameInput {
+  /**
+   * <p>The unique identifier of the phone number to set the username for. The phone number identifiers are formatted as <code>phone-number-id-01234567890123456789012345678901</code>. Use <code>GetLinkedWhatsAppBusinessAccount</code> to find a phone number's ID.</p>
+   * @public
+   */
+  originationPhoneNumberId: string | undefined;
+
+  /**
+   * <p>The username to adopt. A username is 3 to 35 characters long and can contain only lowercase letters (a-z), digits (0-9), periods (.), and underscores (_). It must contain at least one letter, can't start or end with a period or contain two consecutive periods, can't start with <code>www</code>, and can't end with a domain suffix such as <code>.com</code>.</p>
+   *          <p>Usernames are compared without regard to case. Meta can reject a username that meets these rules. If a Facebook Page or Instagram account already uses the username, you must link your phone number to that account first.</p>
+   * @public
+   */
+  username: string | undefined;
+
+  /**
+   * <p>What to do when another phone number in the same business portfolio already uses the username. Valid values are <code>none</code> and <code>force_transfer</code>. With <code>none</code>, the default, the request fails. With <code>force_transfer</code>, the username moves from the other phone number to this one.</p>
+   * @public
+   */
+  transferAction?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateWhatsAppUsernameOutput {
+  /**
+   * <p>The status of the username. Valid values are <code>approved</code>, when WhatsApp users can see the username, and <code>reserved</code>, when the username is held for the phone number but not yet visible.</p>
+   * @public
+   */
+  status?: string | undefined;
 }
 
 /**

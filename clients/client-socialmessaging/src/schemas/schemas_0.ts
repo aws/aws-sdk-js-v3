@@ -36,6 +36,9 @@ const _DWAMMO = "DeleteWhatsAppMessageMediaOutput";
 const _DWAMT = "DeleteWhatsAppMessageTemplate";
 const _DWAMTI = "DeleteWhatsAppMessageTemplateInput";
 const _DWAMTO = "DeleteWhatsAppMessageTemplateOutput";
+const _DWAU = "DeleteWhatsAppUsername";
+const _DWAUI = "DeleteWhatsAppUsernameInput";
+const _DWAUO = "DeleteWhatsAppUsernameOutput";
 const _GLWABA = "GetLinkedWhatsAppBusinessAccount";
 const _GLWABAI = "GetLinkedWhatsAppBusinessAccountInput";
 const _GLWABAO = "GetLinkedWhatsAppBusinessAccountOutput";
@@ -89,6 +92,9 @@ const _LWAMTO = "ListWhatsAppMessageTemplatesOutput";
 const _LWATL = "ListWhatsAppTemplateLibrary";
 const _LWATLI = "ListWhatsAppTemplateLibraryInput";
 const _LWATLO = "ListWhatsAppTemplateLibraryOutput";
+const _LWAUS = "ListWhatsAppUsernameSuggestions";
+const _LWAUSI = "ListWhatsAppUsernameSuggestionsInput";
+const _LWAUSO = "ListWhatsAppUsernameSuggestionsOutput";
 const _MFA = "MetaFlowAsset";
 const _MFAI = "MetaFlowApplicationInfo";
 const _MFAL = "MetaFlowAssetList";
@@ -104,6 +110,7 @@ const _MLTBI = "MetaLibraryTemplateButtonInputs";
 const _MLTBL = "MetaLibraryTemplateButtonList";
 const _MLTD = "MetaLibraryTemplateDefinition";
 const _MLTL = "MetaLibraryTemplatesList";
+const _MWAU = "MetaWhatsAppUsername";
 const _PWABAED = "PutWhatsAppBusinessAccountEventDestinations";
 const _PWABAEDI = "PutWhatsAppBusinessAccountEventDestinationsInput";
 const _PWABAEDO = "PutWhatsAppBusinessAccountEventDestinationsOutput";
@@ -153,6 +160,9 @@ const _UWAFO = "UpdateWhatsAppFlowOutput";
 const _UWAMT = "UpdateWhatsAppMessageTemplate";
 const _UWAMTI = "UpdateWhatsAppMessageTemplateInput";
 const _UWAMTO = "UpdateWhatsAppMessageTemplateOutput";
+const _UWAU = "UpdateWhatsAppUsername";
+const _UWAUI = "UpdateWhatsAppUsernameInput";
+const _UWAUO = "UpdateWhatsAppUsernameOutput";
 const _VE = "ValidationException";
 const _WABAED = "WhatsAppBusinessAccountEventDestination";
 const _WABAEDh = "WhatsAppBusinessAccountEventDestinations";
@@ -293,6 +303,7 @@ const _mR = "maxResults";
 const _mT = "mimeType";
 const _mTI = "metaTemplateId";
 const _mTN = "messageTemplateNamespace";
+const _mUS = "metaUsernameSuggestions";
 const _mi = "minutes";
 const _n = "name";
 const _nT = "nextToken";
@@ -326,6 +337,7 @@ const _se = "server";
 const _st = "status";
 const _su = "success";
 const _t = "template";
+const _tA = "transferAction";
 const _tB = "templateBody";
 const _tBEP = "templateBodyExampleParams";
 const _tBe = "templateButtons";
@@ -353,7 +365,9 @@ const _tem = "templates";
 const _ti = "timezone";
 const _ty = "type";
 const _u = "url";
+const _uS = "usernameStatus";
 const _uWAPN = "unregisteredWhatsAppPhoneNumbers";
+const _us = "username";
 const _v = "value";
 const _vE = "validationErrors";
 const _w = "waba";
@@ -464,6 +478,7 @@ export const errorTypeRegistries = [
   n0_registry,
 ]
 var AssociateInProgressToken: StaticSimpleSchema = [0, n0, _AIPT, 8, 0];
+var MetaWhatsAppUsername: StaticSimpleSchema = [0, n0, _MWAU, 8, 0];
 var TwoFactorPin: StaticSimpleSchema = [0, n0, _TFP, 8, 0];
 var WhatsAppBusinessScopedUserId: StaticSimpleSchema = [0, n0, _WABSUI, 8, 0];
 var WhatsAppCallEventBlob: StaticSimpleSchema = [0, n0, _WACEB, 8, 21];
@@ -556,6 +571,16 @@ export var DeleteWhatsAppMessageTemplateInput$: StaticStructureSchema = [3, n0, 
   [[0, { [_hQ]: _i }], [0, { [_hQ]: _tN }], [0, { [_hQ]: _mTI }], [2, { [_hQ]: _dAT }]], 2
 ];
 export var DeleteWhatsAppMessageTemplateOutput$: StaticStructureSchema = [3, n0, _DWAMTO,
+  0,
+  [],
+  []
+];
+export var DeleteWhatsAppUsernameInput$: StaticStructureSchema = [3, n0, _DWAUI,
+  0,
+  [_oPNI],
+  [[0, { [_hQ]: _oPNI }]], 1
+];
+export var DeleteWhatsAppUsernameOutput$: StaticStructureSchema = [3, n0, _DWAUO,
   0,
   [],
   []
@@ -749,6 +774,16 @@ export var ListWhatsAppTemplateLibraryOutput$: StaticStructureSchema = [3, n0, _
   0,
   [_mLTe, _nT],
   [() => MetaLibraryTemplatesList, 0]
+];
+export var ListWhatsAppUsernameSuggestionsInput$: StaticStructureSchema = [3, n0, _LWAUSI,
+  0,
+  [_oPNI],
+  [[0, { [_hQ]: _oPNI }]], 1
+];
+export var ListWhatsAppUsernameSuggestionsOutput$: StaticStructureSchema = [3, n0, _LWAUSO,
+  0,
+  [_mUS],
+  [64 | 0], 1
 ];
 export var MetaFlowApplicationInfo$: StaticStructureSchema = [3, n0, _MFAI,
   0,
@@ -945,6 +980,16 @@ export var UpdateWhatsAppMessageTemplateOutput$: StaticStructureSchema = [3, n0,
   [],
   []
 ];
+export var UpdateWhatsAppUsernameInput$: StaticStructureSchema = [3, n0, _UWAUI,
+  0,
+  [_oPNI, _us, _tA],
+  [0, [() => MetaWhatsAppUsername, 0], 0], 2
+];
+export var UpdateWhatsAppUsernameOutput$: StaticStructureSchema = [3, n0, _UWAUO,
+  0,
+  [_st],
+  [0]
+];
 export var WabaPhoneNumberSetupFinalization$: StaticStructureSchema = [3, n0, _WPNSF,
   0,
   [_i, _tFP, _dLR, _ta],
@@ -992,8 +1037,8 @@ export var WhatsAppHolidayScheduleEntry$: StaticStructureSchema = [3, n0, _WAHSE
 ];
 export var WhatsAppPhoneNumberDetail$: StaticStructureSchema = [3, n0, _WAPND,
   0,
-  [_ar, _pN, _pNI, _mPNI, _dPNN, _dPNi, _qR, _dLR],
-  [0, 0, 0, 0, 0, 0, 0, 0], 7
+  [_ar, _pN, _pNI, _mPNI, _dPNN, _dPNi, _qR, _dLR, _us, _uS],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 7
 ];
 export var WhatsAppPhoneNumberSummary$: StaticStructureSchema = [3, n0, _WAPNS,
   0,
@@ -1049,6 +1094,7 @@ var MetaLibraryTemplatesList: StaticListSchema = [1, n0, _MLTL,
   0, () => MetaLibraryTemplateDefinition$
 ];
 var MetaTemplateBodyExampleParams = 64 | 0;
+var MetaWhatsAppUsernameSuggestionList = 64 | 0;
 var StringList = 64 | 0;
 var SupportedApps: StaticListSchema = [1, n0, _SA,
   0, 128 | 0
@@ -1119,6 +1165,9 @@ export var DeleteWhatsAppMessageMedia$: StaticOperationSchema = [9, n0, _DWAMM,
 export var DeleteWhatsAppMessageTemplate$: StaticOperationSchema = [9, n0, _DWAMT,
   { [_ht]: ["DELETE", "/v1/whatsapp/template", 200] }, () => DeleteWhatsAppMessageTemplateInput$, () => DeleteWhatsAppMessageTemplateOutput$
 ];
+export var DeleteWhatsAppUsername$: StaticOperationSchema = [9, n0, _DWAU,
+  { [_ht]: ["DELETE", "/v1/whatsapp/username", 200] }, () => DeleteWhatsAppUsernameInput$, () => DeleteWhatsAppUsernameOutput$
+];
 export var DeprecateWhatsAppFlow$: StaticOperationSchema = [9, n0, _DWAFe,
   { [_ht]: ["POST", "/v1/whatsapp/flow/deprecate", 200] }, () => DeprecateWhatsAppFlowInput$, () => DeprecateWhatsAppFlowOutput$
 ];
@@ -1167,6 +1216,9 @@ export var ListWhatsAppMessageTemplates$: StaticOperationSchema = [9, n0, _LWAMT
 export var ListWhatsAppTemplateLibrary$: StaticOperationSchema = [9, n0, _LWATL,
   { [_ht]: ["POST", "/v1/whatsapp/template/library", 200] }, () => ListWhatsAppTemplateLibraryInput$, () => ListWhatsAppTemplateLibraryOutput$
 ];
+export var ListWhatsAppUsernameSuggestions$: StaticOperationSchema = [9, n0, _LWAUS,
+  { [_ht]: ["GET", "/v1/whatsapp/username/suggestions", 200] }, () => ListWhatsAppUsernameSuggestionsInput$, () => ListWhatsAppUsernameSuggestionsOutput$
+];
 export var PostWhatsAppMessageMedia$: StaticOperationSchema = [9, n0, _PWAMM,
   { [_ht]: ["POST", "/v1/whatsapp/media", 200] }, () => PostWhatsAppMessageMediaInput$, () => PostWhatsAppMessageMediaOutput$
 ];
@@ -1205,4 +1257,7 @@ export var UpdateWhatsAppFlowAssets$: StaticOperationSchema = [9, n0, _UWAFA,
 ];
 export var UpdateWhatsAppMessageTemplate$: StaticOperationSchema = [9, n0, _UWAMT,
   { [_ht]: ["POST", "/v1/whatsapp/template", 200] }, () => UpdateWhatsAppMessageTemplateInput$, () => UpdateWhatsAppMessageTemplateOutput$
+];
+export var UpdateWhatsAppUsername$: StaticOperationSchema = [9, n0, _UWAU,
+  { [_ht]: ["POST", "/v1/whatsapp/username", 200] }, () => UpdateWhatsAppUsernameInput$, () => UpdateWhatsAppUsernameOutput$
 ];

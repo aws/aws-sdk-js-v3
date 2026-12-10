@@ -89,6 +89,8 @@ export interface AssociateWhatsAppBusinessAccountCommandOutput extends Associate
  * //             displayPhoneNumber: "STRING_VALUE", // required
  * //             qualityRating: "STRING_VALUE", // required
  * //             dataLocalizationRegion: "STRING_VALUE",
+ * //             username: "STRING_VALUE",
+ * //             usernameStatus: "STRING_VALUE",
  * //           },
  * //         ],
  * //         wabaId: "STRING_VALUE",
