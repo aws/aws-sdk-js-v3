@@ -25,8 +25,6 @@ Use the `client-s3` subpath to import commands and exceptions from the same copy
 import { S3Client, NoSuchKey } from "@aws-sdk/lib-storage/client-s3";
 ```
 
-Tests that mock your own `S3Client` do not intercept a client created from `clientConfig`. Mock the class from the subpath instead.
-
 ### Upload
 
 Upload allows for easy and efficient uploading of buffers, blobs, or streams, using a configurable amount of concurrency to perform multipart uploads where possible. This abstraction enables uploading large files or streams of unknown size due to the use of multipart uploads under the hood.

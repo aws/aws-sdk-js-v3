@@ -81,13 +81,11 @@ Timing options are in milliseconds.
 
 ## Using the same client copy
 
-`clientConfig` makes the poller create its `SQSClient` from this package's own copy of `@aws-sdk/client-sqs`. To use SQS commands and exceptions from that same copy, import them from the `client-sqs` subpath:
+`clientConfig` makes the poller create its `SQSClient` from this package's own copy of `@aws-sdk/client-sqs`. To use SQS commands and exceptions from that same copy, import them from the `client` subpath:
 
 ```js
-import { SQSClient, QueueDoesNotExist } from "@aws-sdk/lib-sqs/client-sqs";
+import { SQSClient, QueueDoesNotExist } from "@aws-sdk/lib-sqs/client";
 ```
-
-Tests that mock your own `SQSClient` do not intercept a client created from `clientConfig`. Mock the class from the subpath instead.
 
 ## Events
 

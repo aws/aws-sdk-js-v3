@@ -106,10 +106,8 @@ const ddbDocClient = DynamoDBDocument.fromConfig({ region: "us-west-2" });
 The client, commands and exceptions are also exported from the same copy:
 
 ```js
-import { DynamoDB, ConditionalCheckFailedException } from "@aws-sdk/lib-dynamodb/client-dynamodb";
+import { DynamoDB, ConditionalCheckFailedException } from "@aws-sdk/lib-dynamodb/client";
 ```
-
-Tests that mock your own `DynamoDBClient` do not intercept a client created by `fromConfig()`. Mock the class from the subpath instead.
 
 ### Configuration
 
