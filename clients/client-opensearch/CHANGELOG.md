@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1189.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1188.0...v3.1189.0) (2026-12-10)
+
+
+### Features
+
+* **client-opensearch:** Adds APIs to create, get, list, and cancel ingestion jobs, and to create, get, list, and delete ingestion streams, for ingesting data from Amazon S3 into Amazon OpenSearch Service. ([82493fa](https://github.com/aws/aws-sdk-js-v3/commit/82493fa0f9ae83d39c21f549f37416f8221a5d38))
+
+
+
+
+
 # [3.1188.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1187.0...v3.1188.0) (2026-12-09)
 
 **Note:** Version bump only for package @aws-sdk/client-opensearch

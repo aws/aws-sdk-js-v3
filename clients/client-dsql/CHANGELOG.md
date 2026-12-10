@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1189.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1188.0...v3.1189.0) (2026-12-10)
+
+
+### Features
+
+* **client-dsql:** Adds support for point-in-time recovery (PITR) in Amazon Aurora DSQL. Create a new cluster from an existing or deleted cluster at a chosen point in time within the configured retention window of 1-35 days. ([71ff3fa](https://github.com/aws/aws-sdk-js-v3/commit/71ff3fa7db447eb066aa957c70c285c06148086b))
+
+
+
+
+
 # [3.1188.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1187.0...v3.1188.0) (2026-12-09)
 
 **Note:** Version bump only for package @aws-sdk/client-dsql

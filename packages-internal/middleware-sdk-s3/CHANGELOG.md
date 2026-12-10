@@ -97,6 +97,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.972.95 (2026-12-09)
+### Bug Fixes
+* **middleware-sdk-s3:** validate Outposts ARN region in S3 Control ([#8464](https://github.com/aws/aws-sdk-js-v3/issues/8464)) ([2c54332](https://github.com/aws/aws-sdk-js-v3/commit/2c54332e26a655d314b140276db0c80a35c6bc39))
+
+
+
 # 3.972.94 (2026-12-09)
 ### Chores
 * **middleware-sdk-s3:** update dependencies.

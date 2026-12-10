@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1189.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1188.0...v3.1189.0) (2026-12-10)
+
+
+### Features
+
+* **client-ec2:** Adding new reserved volume parameters ([6d1de80](https://github.com/aws/aws-sdk-js-v3/commit/6d1de80df3bec8508518f8a274bda755a6329e83))
+
+
+
+
+
 # [3.1188.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1187.0...v3.1188.0) (2026-12-09)
 
 

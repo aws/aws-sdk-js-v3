@@ -3,6 +3,37 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1189.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1188.0...v3.1189.0) (2026-12-10)
+
+
+### Bug Fixes
+
+* **lib-transfer-manager:** detect symlink cycles across upload walk ([#8465](https://github.com/aws/aws-sdk-js-v3/issues/8465)) ([2a31f8f](https://github.com/aws/aws-sdk-js-v3/commit/2a31f8f3241be0e7cf40ce8b35f9ee13746b3db9))
+* **middleware-sdk-s3:** validate Outposts ARN region in S3 Control ([#8464](https://github.com/aws/aws-sdk-js-v3/issues/8464)) ([2c54332](https://github.com/aws/aws-sdk-js-v3/commit/2c54332e26a655d314b140276db0c80a35c6bc39))
+
+
+### Features
+
+* **client-athena:** Marks the AuthToken fields returned by GetSessionEndpoint and CreatePresignedNotebookUrl as sensitive, so SDKs and the AWS CLI no longer print the session token in logs or default output. ([4268b32](https://github.com/aws/aws-sdk-js-v3/commit/4268b3282a65485227638b503a168752e1c1e256))
+* **client-dsql:** Adds support for point-in-time recovery (PITR) in Amazon Aurora DSQL. Create a new cluster from an existing or deleted cluster at a chosen point in time within the configured retention window of 1-35 days. ([71ff3fa](https://github.com/aws/aws-sdk-js-v3/commit/71ff3fa7db447eb066aa957c70c285c06148086b))
+* **client-ec2:** Adding new reserved volume parameters ([6d1de80](https://github.com/aws/aws-sdk-js-v3/commit/6d1de80df3bec8508518f8a274bda755a6329e83))
+* **client-elastic-load-balancing-v2:** This release adds support for QUIC connection ID encryption on Network Load Balancer target groups. When you create a QUIC target group, you can have your targets encrypt the server ID in QUIC connection IDs using keys that Elastic Load Balancing manages in AWS Secrets Manager. ([4a552e7](https://github.com/aws/aws-sdk-js-v3/commit/4a552e7a65ee0effee26d64b8a86d9c3e44a4612))
+* **client-endusermessaging:** AWS End User Messaging now supports agreements. Use ListAgreements and GetAgreement to view terms, and CreateAgreementAcceptance, GetAgreementAcceptance, ListAgreementAcceptances, UpdateAgreementAcceptance, and DeleteAgreementAcceptance to manage your acceptance. ([09b289e](https://github.com/aws/aws-sdk-js-v3/commit/09b289e196c2829c0c4e2a4cfa8102a2dab18e53))
+* **client-inspector2:** Amazon Inspector adds support for AWS Lambda package and code scanning for Node.js 26.x, and code scanning for Node.js 24.x. ([21ed383](https://github.com/aws/aws-sdk-js-v3/commit/21ed383f1a93efad04c286db3604c9a26bcd69fc))
+* **client-interconnect:** Adds the StartPartnerAvailabilitySearch, GetPartnerAvailabilitySearch, and ListPartnerAvailabilitySearches APIs, which let you find Last Mile partners that offer connectivity at a given address. ([90b97ab](https://github.com/aws/aws-sdk-js-v3/commit/90b97ab08eef7eb6565f75dcaa496054cadb5550))
+* **client-marketplace-agreement:** This release adds invoiceDescription and invoiceId to the AWS Marketplace payment request APIs. Variable payment terms now return paymentRequestApprovalStrategies. GetAgreementRequestApprovalPlans returns the policySource of each buyer approval plan, and organization admins can now call it. ([b84e1a2](https://github.com/aws/aws-sdk-js-v3/commit/b84e1a22124302efb2a756467fa86df131bf1404))
+* **client-marketplace-discovery:** GetOffer API now returns seller compliance documents by country, GetOfferTerms API adds payment request approval strategies to variable payment terms, and ListFulfillmentOptions API adds RTB Fabric Module, ECR Public, Data as a Service, and VPC SSE Connect fulfillment options. ([dd4c9e9](https://github.com/aws/aws-sdk-js-v3/commit/dd4c9e98d853b3d5cf80e25750ea87486fe3e246))
+* **client-omics:** Adds the manifestLogStream field to the logLocation returned by GetRun. It names the CloudWatch Logs log stream that holds the run manifest. ([de50d7b](https://github.com/aws/aws-sdk-js-v3/commit/de50d7b945d7939c8609498e26ca3b273e888ac1))
+* **client-opensearch:** Adds APIs to create, get, list, and cancel ingestion jobs, and to create, get, list, and delete ingestion streams, for ingesting data from Amazon S3 into Amazon OpenSearch Service. ([82493fa](https://github.com/aws/aws-sdk-js-v3/commit/82493fa0f9ae83d39c21f549f37416f8221a5d38))
+* **client-pca-connector-ad:** AWS Private CA Connector for Active Directory now supports FIPS endpoints in the AWS GovCloud (US-East) and AWS GovCloud (US-West) Regions. ([baba303](https://github.com/aws/aws-sdk-js-v3/commit/baba3032b546b039e905945d760e46eb6ecf2f76))
+* **client-s3vectors:** Amazon S3 Vectors now supports server access logging, providing you detailed records of the requests made to your vector buckets. ([df1bf5b](https://github.com/aws/aws-sdk-js-v3/commit/df1bf5ba68c108f31be28bd68cb3fcb8c9e38e59))
+* **client-socialmessaging:** AWS End User Messaging Social now supports WhatsApp business usernames. Use UpdateWhatsAppUsername, ListWhatsAppUsernameSuggestions, and DeleteWhatsAppUsername to set, suggest, and remove a username. GetLinkedWhatsAppBusinessAccountPhoneNumber now returns the phone number's username. ([fe209ee](https://github.com/aws/aws-sdk-js-v3/commit/fe209ee6c818b8674376b8846f21ec1bb832bcce))
+* **clients:** update client endpoints as of 2026-12-10 ([f603e0a](https://github.com/aws/aws-sdk-js-v3/commit/f603e0ae8968965278f66e4e7747a7faed198027))
+
+
+
+
+
 # [3.1188.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1187.0...v3.1188.0) (2026-12-09)
 
 

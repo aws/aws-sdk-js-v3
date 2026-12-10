@@ -21,6 +21,13 @@
 
 
 
+
+# 0.1.20 (2026-12-10)
+### Chores
+* **dynamic-client:** update dependencies.
+
+
+
 # 0.1.19 (2026-12-09)
 ### Chores
 * **dynamic-client:** update dependencies.

@@ -26,6 +26,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 0.2.14 (2026-12-09)
+### Bug Fixes
+* **lib-transfer-manager:** detect symlink cycles across upload walk ([#8465](https://github.com/aws/aws-sdk-js-v3/issues/8465)) ([2a31f8f](https://github.com/aws/aws-sdk-js-v3/commit/2a31f8f3241be0e7cf40ce8b35f9ee13746b3db9))
+
+
+
 # 0.2.13 (2026-12-09)
 ### Chores
 * **lib-transfer-manager:** update dependencies.
