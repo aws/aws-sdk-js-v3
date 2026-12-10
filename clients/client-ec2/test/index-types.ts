@@ -5824,6 +5824,8 @@ export type {
   VolumeDetail,
   VolumeFailoverInfo,
   VolumeModification,
+  VolumePlacement,
+  VolumePlacementResponse,
   VolumeRecycleBinInfo,
   VolumeStatusAction,
   VolumeStatusAttachmentStatus,

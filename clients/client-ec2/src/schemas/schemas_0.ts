@@ -6903,6 +6903,8 @@ const _VPCp = "VpcPeeringConnections";
 const _VPE = "VpcPeeringExclusion";
 const _VPG = "VirtualPrivateGateway";
 const _VPGE = "VirtualPrivateGatewayExclusion";
+const _VPR = "VolumePlacementResponse";
+const _VPo = "VolumePlacement";
 const _VPp = "VpnProtocol";
 const _VPpn = "VpnPort";
 const _VRBI = "VolumeRecycleBinInfo";
@@ -9296,6 +9298,7 @@ const _vPC = "vpcPeeringConnection";
 const _vPCI = "vpcPeeringConnectionId";
 const _vPCS = "vpcPeeringConnectionSet";
 const _vPG = "virtualPrivateGateway";
+const _vPo = "volumePlacement";
 const _vPp = "vpnProtocol";
 const _vPpn = "vpnPort";
 const _vS = "volumeSet";
@@ -13030,9 +13033,9 @@ export var CreateVolumePermissionModifications$: StaticStructureSchema = [3, n0,
 ];
 export var CreateVolumeRequest$: StaticStructureSchema = [3, n0, _CVRr,
   0,
-  [_AZ, _AZI, _Enc, _Io, _KKI, _OA, _Siz, _SIn, _VT, _TS, _MAE, _Th, _CT, _VIR, _Op, _MAZC, _TOA, _DR],
+  [_AZ, _AZI, _Enc, _Io, _KKI, _OA, _Siz, _SIn, _VT, _TS, _MAE, _Th, _CT, _VPo, _VIR, _Op, _MAZC, _TOA, _DR],
   [0, 0, [2, { [_eQN]: `Encrypted`
-  , [_xN]: _enc }], 1, 0, 0, 1, 0, 0, [() => TagSpecificationList, { [_xN]: _TSa }], 2, 1, [0, 4], 1, () => OperatorRequest$, [() => MultiAvailabilityZoneVolumeConfigurationRequest$, 0], 0, [2, { [_eQN]: `DryRun`
+  , [_xN]: _enc }], 1, 0, 0, 1, 0, 0, [() => TagSpecificationList, { [_xN]: _TSa }], 2, 1, [0, 4], () => VolumePlacement$, 1, () => OperatorRequest$, [() => MultiAvailabilityZoneVolumeConfigurationRequest$, 0], 0, [2, { [_eQN]: `DryRun`
   , [_xN]: _dR }]]
 ];
 export var CreateVpcBlockPublicAccessExclusionRequest$: StaticStructureSchema = [3, n0, _CVBPAER,
@@ -17921,7 +17924,7 @@ export var DnsServersOptionsModifyStructure$: StaticStructureSchema = [3, n0, _D
 ];
 export var EbsBlockDevice$: StaticStructureSchema = [3, n0, _EBD,
   0,
-  [_DOT, _Io, _SIn, _VSo, _VT, _KKI, _Th, _OA, _AZ, _MAZC, _Enc, _VIR, _AZI, _ECI],
+  [_DOT, _Io, _SIn, _VSo, _VT, _KKI, _Th, _OA, _AZ, _MAZC, _Enc, _VIR, _AZI, _ECI, _VPo],
   [[2, { [_eQN]: `DeleteOnTermination`
   , [_xN]: _dOT }], [1, { [_eQN]: `Iops`
   , [_xN]: _io }], [0, { [_eQN]: `SnapshotId`
@@ -17933,7 +17936,7 @@ export var EbsBlockDevice$: StaticStructureSchema = [3, n0, _EBD,
   , [_xN]: _oA }], [0, { [_eQN]: `AvailabilityZone`
   , [_xN]: _aZ }], [() => MultiAvailabilityZoneVolumeConfiguration$, { [_eQN]: `MultiAvailabilityZoneConfiguration`
   , [_xN]: _mAZC }], [2, { [_eQN]: `Encrypted`
-  , [_xN]: _enc }], 1, 0, 1]
+  , [_xN]: _enc }], 1, 0, 1, () => VolumePlacement$]
 ];
 export var EbsBlockDeviceResponse$: StaticStructureSchema = [3, n0, _EBDR,
   0,
@@ -28802,7 +28805,7 @@ export var VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest$: StaticStructureS
 ];
 export var Volume$: StaticStructureSchema = [3, n0, _Vol,
   0,
-  [_AZI, _OA, _SVI, _Io, _T, _VT, _FRas, _MAE, _Th, _STs, _Op, _VIR, _VAo, _OI, _MAZC, _TOA, _VIo, _Siz, _SIn, _AZ, _St, _CTre, _Atta, _Enc, _KKI],
+  [_AZI, _OA, _SVI, _Io, _T, _VT, _FRas, _MAE, _Th, _STs, _Op, _VIR, _VPo, _VAo, _OI, _MAZC, _TOA, _VIo, _Siz, _SIn, _AZ, _St, _CTre, _Atta, _Enc, _KKI],
   [[0, { [_eQN]: `AvailabilityZoneId`
   , [_xN]: _aZI }], [0, { [_eQN]: `OutpostArn`
   , [_xN]: _oA }], [0, { [_eQN]: `SourceVolumeId`
@@ -28815,7 +28818,8 @@ export var Volume$: StaticStructureSchema = [3, n0, _Vol,
   , [_xN]: _th }], [0, { [_eQN]: `SseType`
   , [_xN]: _sTs }], [() => OperatorResponse$, { [_eQN]: `Operator`
   , [_xN]: _ope }], [1, { [_eQN]: `VolumeInitializationRate`
-  , [_xN]: _vIR }], [0, { [_eQN]: `VolumeArn`
+  , [_xN]: _vIR }], [() => VolumePlacementResponse$, { [_eQN]: `VolumePlacement`
+  , [_xN]: _vPo }], [0, { [_eQN]: `VolumeArn`
   , [_xN]: _vA }], [0, { [_eQN]: `OwnerId`
   , [_xN]: _oI }], [() => MultiAvailabilityZoneVolumeConfiguration$, { [_eQN]: `MultiAvailabilityZoneConfiguration`
   , [_xN]: _mAZC }], [0, { [_eQN]: `TrimOnAttach`
@@ -28890,6 +28894,18 @@ export var VolumeModification$: StaticStructureSchema = [3, n0, _VMol,
   , [_xN]: _tMAZC }], [0, { [_eQN]: `TargetTrimOnAttach`
   , [_xN]: _tTOA }], [0, { [_eQN]: `OriginalTrimOnAttach`
   , [_xN]: _oTOA }]]
+];
+export var VolumePlacement$: StaticStructureSchema = [3, n0, _VPo,
+  0,
+  [_GIr, _PN],
+  [0, 1]
+];
+export var VolumePlacementResponse$: StaticStructureSchema = [3, n0, _VPR,
+  0,
+  [_GIr, _PN],
+  [[0, { [_eQN]: `GroupId`
+  , [_xN]: _gIr }], [1, { [_eQN]: `PartitionNumber`
+  , [_xN]: _pN }]]
 ];
 export var VolumeRecycleBinInfo$: StaticStructureSchema = [3, n0, _VRBI,
   0,

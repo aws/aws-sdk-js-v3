@@ -101,6 +101,10 @@ export interface CreateImageCommandOutput extends CreateImageResult, __MetadataB
  *         VolumeInitializationRate: Number("int"),
  *         AvailabilityZoneId: "STRING_VALUE",
  *         EbsCardIndex: Number("int"),
+ *         VolumePlacement: { // VolumePlacement
+ *           GroupId: "STRING_VALUE",
+ *           PartitionNumber: Number("int"),
+ *         },
  *       },
  *       NoDevice: "STRING_VALUE",
  *       DeviceName: "STRING_VALUE",

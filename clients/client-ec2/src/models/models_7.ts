@@ -174,6 +174,30 @@ import type {
 /**
  * @public
  */
+export interface GetEbsDefaultKmsKeyIdRequest {
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request,
+   *    and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>.
+   *    Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetEbsDefaultKmsKeyIdResult {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the default KMS key for encryption by default.</p>
+   * @public
+   */
+  KmsKeyId?: string | undefined;
+}
+
+/**
+ * @public
+ */
 export interface GetEbsEncryptionByDefaultRequest {
   /**
    * <p>Checks whether you have the required permissions for the action, without actually making the request,
@@ -10333,74 +10357,4 @@ export interface ModifyIpamResourceDiscoveryResult {
    * @public
    */
   IpamResourceDiscovery?: IpamResourceDiscovery | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyIpamRoutingPolicyRegistrationRequest {
-  /**
-   * <p>Checks whether you have the required permissions for the operation, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>The ID of the IPAM internet registry association.</p>
-   * @public
-   */
-  IpamInternetRegistryAssociationId: string | undefined;
-
-  /**
-   * <p>The IP address prefix in CIDR notation identifying the routing policy registration to modify.</p>
-   * @public
-   */
-  Cidr: string | undefined;
-
-  /**
-   * <p>The updated list of Autonomous System Numbers (ASNs) authorized to originate the prefix.</p>
-   * @public
-   */
-  Asns: string[] | undefined;
-
-  /**
-   * <p>Specifies whether to permit more specific route announcements than the CIDR prefix. Default: <code>false</code>.</p>
-   * @public
-   */
-  PermitMoreSpecificAnnouncements?: boolean | undefined;
-
-  /**
-   * <p>The new maximum prefix length that the ASNs are authorized to announce. Must be greater than or equal to the prefix length of the CIDR.</p>
-   * @public
-   */
-  MaxLength?: number | undefined;
-
-  /**
-   * <p>A new description for the routing policy registration.</p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>Forces the modification even if it conflicts with an announced route. Default: <code>false</code>.</p>
-   * @public
-   */
-  Force?: boolean | undefined;
-
-  /**
-   * <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the operation ignores the request, but does not return an error.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyIpamRoutingPolicyRegistrationResult {
-  /**
-   * <p>Information about the routing policy registration delta created by this modification.</p>
-   * @public
-   */
-  IpamRoutingPolicyRegistrationDelta?: IpamRoutingPolicyRegistrationDelta | undefined;
 }

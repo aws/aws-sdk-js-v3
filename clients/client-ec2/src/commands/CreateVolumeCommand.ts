@@ -67,6 +67,10 @@ export interface CreateVolumeCommandOutput extends Volume, __MetadataBearer {}
  *   MultiAttachEnabled: true || false,
  *   Throughput: Number("int"),
  *   ClientToken: "STRING_VALUE",
+ *   VolumePlacement: { // VolumePlacement
+ *     GroupId: "STRING_VALUE",
+ *     PartitionNumber: Number("int"),
+ *   },
  *   VolumeInitializationRate: Number("int"),
  *   Operator: { // OperatorRequest
  *     Principal: "STRING_VALUE",
@@ -107,6 +111,10 @@ export interface CreateVolumeCommandOutput extends Volume, __MetadataBearer {}
  * //     HiddenByDefault: true || false,
  * //   },
  * //   VolumeInitializationRate: Number("int"),
+ * //   VolumePlacement: { // VolumePlacementResponse
+ * //     GroupId: "STRING_VALUE",
+ * //     PartitionNumber: Number("int"),
+ * //   },
  * //   VolumeArn: "STRING_VALUE",
  * //   OwnerId: "STRING_VALUE",
  * //   MultiAvailabilityZoneConfiguration: { // MultiAvailabilityZoneVolumeConfiguration

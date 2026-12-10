@@ -88,6 +88,7 @@ import type {
   EnaSrdSpecification,
   IamInstanceProfileAssociation,
   IamInstanceProfileSpecification,
+  IpamRoutingPolicyRegistrationDelta,
   IpPermission,
   PortRange,
   RouteTableAssociationState,
@@ -132,8 +133,6 @@ import type {
   Phase1DHGroupNumbersRequestListValue,
   Phase1EncryptionAlgorithmsRequestListValue,
   Phase1IntegrityAlgorithmsRequestListValue,
-  Phase2DHGroupNumbersRequestListValue,
-  Phase2EncryptionAlgorithmsRequestListValue,
   RouteServer,
   SubnetConfiguration,
   TrafficMirrorFilter,
@@ -158,6 +157,8 @@ import type {
   Filter,
   InstanceTagNotificationAttribute,
   IpamPoolCidr,
+  Phase2DHGroupNumbersRequestListValue,
+  Phase2EncryptionAlgorithmsRequestListValue,
   Phase2IntegrityAlgorithmsRequestListValue,
   VpnConnection,
 } from "./models_3";
@@ -192,6 +193,76 @@ import type {
   Purchase,
   TransitGatewayNatRule,
 } from "./models_7";
+
+/**
+ * @public
+ */
+export interface ModifyIpamRoutingPolicyRegistrationRequest {
+  /**
+   * <p>Checks whether you have the required permissions for the operation, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>The ID of the IPAM internet registry association.</p>
+   * @public
+   */
+  IpamInternetRegistryAssociationId: string | undefined;
+
+  /**
+   * <p>The IP address prefix in CIDR notation identifying the routing policy registration to modify.</p>
+   * @public
+   */
+  Cidr: string | undefined;
+
+  /**
+   * <p>The updated list of Autonomous System Numbers (ASNs) authorized to originate the prefix.</p>
+   * @public
+   */
+  Asns: string[] | undefined;
+
+  /**
+   * <p>Specifies whether to permit more specific route announcements than the CIDR prefix. Default: <code>false</code>.</p>
+   * @public
+   */
+  PermitMoreSpecificAnnouncements?: boolean | undefined;
+
+  /**
+   * <p>The new maximum prefix length that the ASNs are authorized to announce. Must be greater than or equal to the prefix length of the CIDR.</p>
+   * @public
+   */
+  MaxLength?: number | undefined;
+
+  /**
+   * <p>A new description for the routing policy registration.</p>
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * <p>Forces the modification even if it conflicts with an announced route. Default: <code>false</code>.</p>
+   * @public
+   */
+  Force?: boolean | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the operation ignores the request, but does not return an error.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ModifyIpamRoutingPolicyRegistrationResult {
+  /**
+   * <p>Information about the routing policy registration delta created by this modification.</p>
+   * @public
+   */
+  IpamRoutingPolicyRegistrationDelta?: IpamRoutingPolicyRegistrationDelta | undefined;
+}
 
 /**
  * @public
@@ -10016,54 +10087,4 @@ export interface TerminateClientVpnConnectionsResult {
    * @public
    */
   ConnectionStatuses?: TerminateConnectionStatus[] | undefined;
-}
-
-/**
- * @public
- */
-export interface TerminateInstancesRequest {
-  /**
-   * <p>The IDs of the instances.</p>
-   *          <p>Constraints: Up to 1000 instance IDs. We recommend breaking up this request into
-   *             smaller batches.</p>
-   * @public
-   */
-  InstanceIds: string[] | undefined;
-
-  /**
-   * <p>Forces the instances to terminate. The instance will first attempt a graceful
-   *             shutdown, which includes flushing file system caches and metadata. If the graceful
-   *             shutdown fails to complete within the timeout period, the instance shuts down forcibly
-   *             without flushing the file system caches and metadata.</p>
-   * @public
-   */
-  Force?: boolean | undefined;
-
-  /**
-   * <p>Specifies whether to bypass the graceful OS shutdown process when the instance is
-   *             terminated.</p>
-   *          <p>Default: <code>false</code>
-   *          </p>
-   * @public
-   */
-  SkipOsShutdown?: boolean | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the operation, without actually making the
-   *   request, and provides an error response. If you have the required permissions, the error response is
-   *   <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface TerminateInstancesResult {
-  /**
-   * <p>Information about the terminated instances.</p>
-   * @public
-   */
-  TerminatingInstances?: InstanceStateChange[] | undefined;
 }

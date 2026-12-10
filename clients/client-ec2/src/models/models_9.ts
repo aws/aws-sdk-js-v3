@@ -7,7 +7,57 @@ import type {
 } from "./enums";
 import type { ByoipCidr, IpPermission, NatGatewayAddress } from "./models_0";
 import type { CapacityManagerMonitoredTagKey } from "./models_6";
-import type { InstanceMonitoring } from "./models_8";
+import type { InstanceMonitoring, InstanceStateChange } from "./models_8";
+
+/**
+ * @public
+ */
+export interface TerminateInstancesRequest {
+  /**
+   * <p>The IDs of the instances.</p>
+   *          <p>Constraints: Up to 1000 instance IDs. We recommend breaking up this request into
+   *             smaller batches.</p>
+   * @public
+   */
+  InstanceIds: string[] | undefined;
+
+  /**
+   * <p>Forces the instances to terminate. The instance will first attempt a graceful
+   *             shutdown, which includes flushing file system caches and metadata. If the graceful
+   *             shutdown fails to complete within the timeout period, the instance shuts down forcibly
+   *             without flushing the file system caches and metadata.</p>
+   * @public
+   */
+  Force?: boolean | undefined;
+
+  /**
+   * <p>Specifies whether to bypass the graceful OS shutdown process when the instance is
+   *             terminated.</p>
+   *          <p>Default: <code>false</code>
+   *          </p>
+   * @public
+   */
+  SkipOsShutdown?: boolean | undefined;
+
+  /**
+   * <p>Checks whether you have the required permissions for the operation, without actually making the
+   *   request, and provides an error response. If you have the required permissions, the error response is
+   *   <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface TerminateInstancesResult {
+  /**
+   * <p>Information about the terminated instances.</p>
+   * @public
+   */
+  TerminatingInstances?: InstanceStateChange[] | undefined;
+}
 
 /**
  * @public

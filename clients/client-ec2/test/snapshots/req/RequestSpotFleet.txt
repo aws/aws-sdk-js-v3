@@ -2,14 +2,14 @@ POST https://ec2.us-east-1.amazonaws.com
 /
 
 content-type: application/x-www-form-urlencoded
-content-length: 153021
+content-length: 154929
 x-amz-user-agent: aws-sdk-js/3.___._
 user-agent: aws-sdk-js/3.___._ ua/2.1 lang/js md/nodejs#_.__ api/ec2#_.__ m/E,e
 host: ec2.us-east-1.amazonaws.com
 amz-sdk-invocation-id: 1111abcd-uuid-uuid-uuid-000000001111
 amz-sdk-request: attempt=1; max=3
 x-amz-date: 19991231T235959Z
-x-amz-content-sha256: 3d7f6f870478ad63518aed818cce165b8f44c1b776fb6c44e45a4d7c13f3e858
+x-amz-content-sha256: b3bdd33ac6a2b1b61ed172b2fb67f4c7fb613a80685e42c918e16be9616d2d16
 authorization: AWS4-HMAC-SHA256 Credential=***/19991231/us-east-1/ec2/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=***
 
 [string (query)]
@@ -46,6 +46,8 @@ SpotFleetRequestConfig.LaunchSpecifications.1.BlockDeviceMapping.1.Ebs.Encrypted
 SpotFleetRequestConfig.LaunchSpecifications.1.BlockDeviceMapping.1.Ebs.VolumeInitializationRate=0&
 SpotFleetRequestConfig.LaunchSpecifications.1.BlockDeviceMapping.1.Ebs.AvailabilityZoneId=__AvailabilityZoneId__&
 SpotFleetRequestConfig.LaunchSpecifications.1.BlockDeviceMapping.1.Ebs.EbsCardIndex=0&
+SpotFleetRequestConfig.LaunchSpecifications.1.BlockDeviceMapping.1.Ebs.VolumePlacement.GroupId=__GroupId__&
+SpotFleetRequestConfig.LaunchSpecifications.1.BlockDeviceMapping.1.Ebs.VolumePlacement.PartitionNumber=0&
 SpotFleetRequestConfig.LaunchSpecifications.1.BlockDeviceMapping.1.NoDevice=__NoDevice__&
 SpotFleetRequestConfig.LaunchSpecifications.1.BlockDeviceMapping.1.DeviceName=__DeviceName__&
 SpotFleetRequestConfig.LaunchSpecifications.1.BlockDeviceMapping.1.VirtualName=__VirtualName__&
@@ -69,6 +71,8 @@ SpotFleetRequestConfig.LaunchSpecifications.1.BlockDeviceMapping.2.Ebs.Encrypted
 SpotFleetRequestConfig.LaunchSpecifications.1.BlockDeviceMapping.2.Ebs.VolumeInitializationRate=0&
 SpotFleetRequestConfig.LaunchSpecifications.1.BlockDeviceMapping.2.Ebs.AvailabilityZoneId=__AvailabilityZoneId__&
 SpotFleetRequestConfig.LaunchSpecifications.1.BlockDeviceMapping.2.Ebs.EbsCardIndex=0&
+SpotFleetRequestConfig.LaunchSpecifications.1.BlockDeviceMapping.2.Ebs.VolumePlacement.GroupId=__GroupId__&
+SpotFleetRequestConfig.LaunchSpecifications.1.BlockDeviceMapping.2.Ebs.VolumePlacement.PartitionNumber=0&
 SpotFleetRequestConfig.LaunchSpecifications.1.BlockDeviceMapping.2.NoDevice=__NoDevice__&
 SpotFleetRequestConfig.LaunchSpecifications.1.BlockDeviceMapping.2.DeviceName=__DeviceName__&
 SpotFleetRequestConfig.LaunchSpecifications.1.BlockDeviceMapping.2.VirtualName=__VirtualName__&
@@ -92,6 +96,8 @@ SpotFleetRequestConfig.LaunchSpecifications.1.BlockDeviceMapping.3.Ebs.Encrypted
 SpotFleetRequestConfig.LaunchSpecifications.1.BlockDeviceMapping.3.Ebs.VolumeInitializationRate=0&
 SpotFleetRequestConfig.LaunchSpecifications.1.BlockDeviceMapping.3.Ebs.AvailabilityZoneId=__AvailabilityZoneId__&
 SpotFleetRequestConfig.LaunchSpecifications.1.BlockDeviceMapping.3.Ebs.EbsCardIndex=0&
+SpotFleetRequestConfig.LaunchSpecifications.1.BlockDeviceMapping.3.Ebs.VolumePlacement.GroupId=__GroupId__&
+SpotFleetRequestConfig.LaunchSpecifications.1.BlockDeviceMapping.3.Ebs.VolumePlacement.PartitionNumber=0&
 SpotFleetRequestConfig.LaunchSpecifications.1.BlockDeviceMapping.3.NoDevice=__NoDevice__&
 SpotFleetRequestConfig.LaunchSpecifications.1.BlockDeviceMapping.3.DeviceName=__DeviceName__&
 SpotFleetRequestConfig.LaunchSpecifications.1.BlockDeviceMapping.3.VirtualName=__VirtualName__&
@@ -339,6 +345,8 @@ SpotFleetRequestConfig.LaunchSpecifications.2.BlockDeviceMapping.1.Ebs.Encrypted
 SpotFleetRequestConfig.LaunchSpecifications.2.BlockDeviceMapping.1.Ebs.VolumeInitializationRate=0&
 SpotFleetRequestConfig.LaunchSpecifications.2.BlockDeviceMapping.1.Ebs.AvailabilityZoneId=__AvailabilityZoneId__&
 SpotFleetRequestConfig.LaunchSpecifications.2.BlockDeviceMapping.1.Ebs.EbsCardIndex=0&
+SpotFleetRequestConfig.LaunchSpecifications.2.BlockDeviceMapping.1.Ebs.VolumePlacement.GroupId=__GroupId__&
+SpotFleetRequestConfig.LaunchSpecifications.2.BlockDeviceMapping.1.Ebs.VolumePlacement.PartitionNumber=0&
 SpotFleetRequestConfig.LaunchSpecifications.2.BlockDeviceMapping.1.NoDevice=__NoDevice__&
 SpotFleetRequestConfig.LaunchSpecifications.2.BlockDeviceMapping.1.DeviceName=__DeviceName__&
 SpotFleetRequestConfig.LaunchSpecifications.2.BlockDeviceMapping.1.VirtualName=__VirtualName__&
@@ -362,6 +370,8 @@ SpotFleetRequestConfig.LaunchSpecifications.2.BlockDeviceMapping.2.Ebs.Encrypted
 SpotFleetRequestConfig.LaunchSpecifications.2.BlockDeviceMapping.2.Ebs.VolumeInitializationRate=0&
 SpotFleetRequestConfig.LaunchSpecifications.2.BlockDeviceMapping.2.Ebs.AvailabilityZoneId=__AvailabilityZoneId__&
 SpotFleetRequestConfig.LaunchSpecifications.2.BlockDeviceMapping.2.Ebs.EbsCardIndex=0&
+SpotFleetRequestConfig.LaunchSpecifications.2.BlockDeviceMapping.2.Ebs.VolumePlacement.GroupId=__GroupId__&
+SpotFleetRequestConfig.LaunchSpecifications.2.BlockDeviceMapping.2.Ebs.VolumePlacement.PartitionNumber=0&
 SpotFleetRequestConfig.LaunchSpecifications.2.BlockDeviceMapping.2.NoDevice=__NoDevice__&
 SpotFleetRequestConfig.LaunchSpecifications.2.BlockDeviceMapping.2.DeviceName=__DeviceName__&
 SpotFleetRequestConfig.LaunchSpecifications.2.BlockDeviceMapping.2.VirtualName=__VirtualName__&
@@ -385,6 +395,8 @@ SpotFleetRequestConfig.LaunchSpecifications.2.BlockDeviceMapping.3.Ebs.Encrypted
 SpotFleetRequestConfig.LaunchSpecifications.2.BlockDeviceMapping.3.Ebs.VolumeInitializationRate=0&
 SpotFleetRequestConfig.LaunchSpecifications.2.BlockDeviceMapping.3.Ebs.AvailabilityZoneId=__AvailabilityZoneId__&
 SpotFleetRequestConfig.LaunchSpecifications.2.BlockDeviceMapping.3.Ebs.EbsCardIndex=0&
+SpotFleetRequestConfig.LaunchSpecifications.2.BlockDeviceMapping.3.Ebs.VolumePlacement.GroupId=__GroupId__&
+SpotFleetRequestConfig.LaunchSpecifications.2.BlockDeviceMapping.3.Ebs.VolumePlacement.PartitionNumber=0&
 SpotFleetRequestConfig.LaunchSpecifications.2.BlockDeviceMapping.3.NoDevice=__NoDevice__&
 SpotFleetRequestConfig.LaunchSpecifications.2.BlockDeviceMapping.3.DeviceName=__DeviceName__&
 SpotFleetRequestConfig.LaunchSpecifications.2.BlockDeviceMapping.3.VirtualName=__VirtualName__&
@@ -632,6 +644,8 @@ SpotFleetRequestConfig.LaunchSpecifications.3.BlockDeviceMapping.1.Ebs.Encrypted
 SpotFleetRequestConfig.LaunchSpecifications.3.BlockDeviceMapping.1.Ebs.VolumeInitializationRate=0&
 SpotFleetRequestConfig.LaunchSpecifications.3.BlockDeviceMapping.1.Ebs.AvailabilityZoneId=__AvailabilityZoneId__&
 SpotFleetRequestConfig.LaunchSpecifications.3.BlockDeviceMapping.1.Ebs.EbsCardIndex=0&
+SpotFleetRequestConfig.LaunchSpecifications.3.BlockDeviceMapping.1.Ebs.VolumePlacement.GroupId=__GroupId__&
+SpotFleetRequestConfig.LaunchSpecifications.3.BlockDeviceMapping.1.Ebs.VolumePlacement.PartitionNumber=0&
 SpotFleetRequestConfig.LaunchSpecifications.3.BlockDeviceMapping.1.NoDevice=__NoDevice__&
 SpotFleetRequestConfig.LaunchSpecifications.3.BlockDeviceMapping.1.DeviceName=__DeviceName__&
 SpotFleetRequestConfig.LaunchSpecifications.3.BlockDeviceMapping.1.VirtualName=__VirtualName__&
@@ -655,6 +669,8 @@ SpotFleetRequestConfig.LaunchSpecifications.3.BlockDeviceMapping.2.Ebs.Encrypted
 SpotFleetRequestConfig.LaunchSpecifications.3.BlockDeviceMapping.2.Ebs.VolumeInitializationRate=0&
 SpotFleetRequestConfig.LaunchSpecifications.3.BlockDeviceMapping.2.Ebs.AvailabilityZoneId=__AvailabilityZoneId__&
 SpotFleetRequestConfig.LaunchSpecifications.3.BlockDeviceMapping.2.Ebs.EbsCardIndex=0&
+SpotFleetRequestConfig.LaunchSpecifications.3.BlockDeviceMapping.2.Ebs.VolumePlacement.GroupId=__GroupId__&
+SpotFleetRequestConfig.LaunchSpecifications.3.BlockDeviceMapping.2.Ebs.VolumePlacement.PartitionNumber=0&
 SpotFleetRequestConfig.LaunchSpecifications.3.BlockDeviceMapping.2.NoDevice=__NoDevice__&
 SpotFleetRequestConfig.LaunchSpecifications.3.BlockDeviceMapping.2.DeviceName=__DeviceName__&
 SpotFleetRequestConfig.LaunchSpecifications.3.BlockDeviceMapping.2.VirtualName=__VirtualName__&
@@ -678,6 +694,8 @@ SpotFleetRequestConfig.LaunchSpecifications.3.BlockDeviceMapping.3.Ebs.Encrypted
 SpotFleetRequestConfig.LaunchSpecifications.3.BlockDeviceMapping.3.Ebs.VolumeInitializationRate=0&
 SpotFleetRequestConfig.LaunchSpecifications.3.BlockDeviceMapping.3.Ebs.AvailabilityZoneId=__AvailabilityZoneId__&
 SpotFleetRequestConfig.LaunchSpecifications.3.BlockDeviceMapping.3.Ebs.EbsCardIndex=0&
+SpotFleetRequestConfig.LaunchSpecifications.3.BlockDeviceMapping.3.Ebs.VolumePlacement.GroupId=__GroupId__&
+SpotFleetRequestConfig.LaunchSpecifications.3.BlockDeviceMapping.3.Ebs.VolumePlacement.PartitionNumber=0&
 SpotFleetRequestConfig.LaunchSpecifications.3.BlockDeviceMapping.3.NoDevice=__NoDevice__&
 SpotFleetRequestConfig.LaunchSpecifications.3.BlockDeviceMapping.3.DeviceName=__DeviceName__&
 SpotFleetRequestConfig.LaunchSpecifications.3.BlockDeviceMapping.3.VirtualName=__VirtualName__&

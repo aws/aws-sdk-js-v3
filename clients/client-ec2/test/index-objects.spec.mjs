@@ -5115,6 +5115,8 @@ import {
   VolumeFailoverInfo$,
   VolumeModification$,
   VolumeModificationState,
+  VolumePlacement$,
+  VolumePlacementResponse$,
   VolumeRecycleBinInfo$,
   VolumeState,
   VolumeStatusAction$,
@@ -9718,6 +9720,8 @@ assert(typeof VolumeAttachment$ === "object");
 assert(typeof VolumeDetail$ === "object");
 assert(typeof VolumeFailoverInfo$ === "object");
 assert(typeof VolumeModification$ === "object");
+assert(typeof VolumePlacement$ === "object");
+assert(typeof VolumePlacementResponse$ === "object");
 assert(typeof VolumeRecycleBinInfo$ === "object");
 assert(typeof VolumeStatusAction$ === "object");
 assert(typeof VolumeStatusAttachmentStatus$ === "object");

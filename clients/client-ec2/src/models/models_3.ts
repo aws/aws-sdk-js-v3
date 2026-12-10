@@ -84,8 +84,6 @@ import type {
   Phase1DHGroupNumbersRequestListValue,
   Phase1EncryptionAlgorithmsRequestListValue,
   Phase1IntegrityAlgorithmsRequestListValue,
-  Phase2DHGroupNumbersRequestListValue,
-  Phase2EncryptionAlgorithmsRequestListValue,
   RouteServer,
   RouteServerEndpoint,
   RouteServerPeer,
@@ -119,6 +117,32 @@ import type {
   VpcBlockPublicAccessExclusion,
   VpnTunnelLogOptionsSpecification,
 } from "./models_2";
+
+/**
+ * <p>Specifies a Diffie-Hellman group number for the VPN tunnel for phase 2 IKE
+ *             negotiations.</p>
+ * @public
+ */
+export interface Phase2DHGroupNumbersRequestListValue {
+  /**
+   * <p>The Diffie-Hellmann group number.</p>
+   * @public
+   */
+  Value?: number | undefined;
+}
+
+/**
+ * <p>Specifies the encryption algorithm for the VPN tunnel for phase 2 IKE
+ *             negotiations.</p>
+ * @public
+ */
+export interface Phase2EncryptionAlgorithmsRequestListValue {
+  /**
+   * <p>The encryption algorithm.</p>
+   * @public
+   */
+  Value?: string | undefined;
+}
 
 /**
  * <p>Specifies the integrity algorithm for the VPN tunnel for phase 2 IKE
@@ -6777,90 +6801,4 @@ export interface DescribeByoipCidrsRequest {
    * @public
    */
   NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeByoipCidrsResult {
-  /**
-   * <p>Information about your address ranges.</p>
-   * @public
-   */
-  ByoipCidrs?: ByoipCidr[] | undefined;
-
-  /**
-   * <p>The token to use to retrieve the next page of results. This value is <code>null</code> when there are no more results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeCapacityBlockExtensionHistoryRequest {
-  /**
-   * <p>The IDs of Capacity Block reservations that you want to display the history
-   * 			for.</p>
-   * @public
-   */
-  CapacityReservationIds?: string[] | undefined;
-
-  /**
-   * <p>The token to use to retrieve the next page of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information,
-   *     see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination">Pagination</a>.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>One or more filters</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>availability-zone</code> - The Availability Zone of the
-   * 					extension.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>availability-zone-id</code> - The Availability Zone ID of the
-   * 					extension.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>capacity-block-extension-offering-id</code> - The ID of the extension
-   * 					offering.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>capacity-block-extension-status</code> - The status of the extension
-   * 						(<code>payment-pending</code> | <code>payment-failed</code> |
-   * 						<code>payment-succeeded</code>).</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>capacity-reservation-id</code> - The reservation ID of the
-   * 					extension.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>instance-type</code> - The instance type of the extension.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
 }

@@ -2,7 +2,8 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { DescribeVolumesRequest, DescribeVolumesResult } from "../models/models_5";
+import type { DescribeVolumesRequest } from "../models/models_5";
+import type { DescribeVolumesResult } from "../models/models_6";
 import { DescribeVolumes$ } from "../schemas/schemas_0";
 
 /**
@@ -88,6 +89,10 @@ export interface DescribeVolumesCommandOutput extends DescribeVolumesResult, __M
  * //         HiddenByDefault: true || false,
  * //       },
  * //       VolumeInitializationRate: Number("int"),
+ * //       VolumePlacement: { // VolumePlacementResponse
+ * //         GroupId: "STRING_VALUE",
+ * //         PartitionNumber: Number("int"),
+ * //       },
  * //       VolumeArn: "STRING_VALUE",
  * //       OwnerId: "STRING_VALUE",
  * //       MultiAvailabilityZoneConfiguration: { // MultiAvailabilityZoneVolumeConfiguration

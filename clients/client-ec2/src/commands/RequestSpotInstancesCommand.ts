@@ -75,6 +75,10 @@ export interface RequestSpotInstancesCommandOutput extends RequestSpotInstancesR
  *           VolumeInitializationRate: Number("int"),
  *           AvailabilityZoneId: "STRING_VALUE",
  *           EbsCardIndex: Number("int"),
+ *           VolumePlacement: { // VolumePlacement
+ *             GroupId: "STRING_VALUE",
+ *             PartitionNumber: Number("int"),
+ *           },
  *         },
  *         NoDevice: "STRING_VALUE",
  *         DeviceName: "STRING_VALUE",
@@ -228,6 +232,10 @@ export interface RequestSpotInstancesCommandOutput extends RequestSpotInstancesR
  * //               VolumeInitializationRate: Number("int"),
  * //               AvailabilityZoneId: "STRING_VALUE",
  * //               EbsCardIndex: Number("int"),
+ * //               VolumePlacement: { // VolumePlacement
+ * //                 GroupId: "STRING_VALUE",
+ * //                 PartitionNumber: Number("int"),
+ * //               },
  * //             },
  * //             NoDevice: "STRING_VALUE",
  * //             DeviceName: "STRING_VALUE",

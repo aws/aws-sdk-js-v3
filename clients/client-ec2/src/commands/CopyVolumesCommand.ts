@@ -83,6 +83,10 @@ export interface CopyVolumesCommandOutput extends CopyVolumesResult, __MetadataB
  * //         HiddenByDefault: true || false,
  * //       },
  * //       VolumeInitializationRate: Number("int"),
+ * //       VolumePlacement: { // VolumePlacementResponse
+ * //         GroupId: "STRING_VALUE",
+ * //         PartitionNumber: Number("int"),
+ * //       },
  * //       VolumeArn: "STRING_VALUE",
  * //       OwnerId: "STRING_VALUE",
  * //       MultiAvailabilityZoneConfiguration: { // MultiAvailabilityZoneVolumeConfiguration

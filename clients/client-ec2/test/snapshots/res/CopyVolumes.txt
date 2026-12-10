@@ -97,6 +97,14 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             <volumeInitializationRate>
                 0
             </volumeInitializationRate>
+            <volumePlacement>
+                <groupId>
+                    __GroupId__
+                </groupId>
+                <partitionNumber>
+                    0
+                </partitionNumber>
+            </volumePlacement>
             <volumeArn>
                 __VolumeArn__
             </volumeArn>
@@ -346,6 +354,14 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             <volumeInitializationRate>
                 0
             </volumeInitializationRate>
+            <volumePlacement>
+                <groupId>
+                    __GroupId__
+                </groupId>
+                <partitionNumber>
+                    0
+                </partitionNumber>
+            </volumePlacement>
             <volumeArn>
                 __VolumeArn__
             </volumeArn>
@@ -595,6 +611,14 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             <volumeInitializationRate>
                 0
             </volumeInitializationRate>
+            <volumePlacement>
+                <groupId>
+                    __GroupId__
+                </groupId>
+                <partitionNumber>
+                    0
+                </partitionNumber>
+            </volumePlacement>
             <volumeArn>
                 __VolumeArn__
             </volumeArn>
@@ -813,6 +837,10 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         HiddenByDefault: (boolean) false
       },
       VolumeInitializationRate: (number) 0,
+      VolumePlacement: {
+        GroupId: "__GroupId__",
+        PartitionNumber: (number) 0
+      },
       VolumeArn: "__VolumeArn__",
       OwnerId: "__OwnerId__",
       MultiAvailabilityZoneConfiguration: {
@@ -916,6 +944,10 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         HiddenByDefault: (boolean) false
       },
       VolumeInitializationRate: (number) 0,
+      VolumePlacement: {
+        GroupId: "__GroupId__",
+        PartitionNumber: (number) 0
+      },
       VolumeArn: "__VolumeArn__",
       OwnerId: "__OwnerId__",
       MultiAvailabilityZoneConfiguration: {
@@ -1019,6 +1051,10 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         HiddenByDefault: (boolean) false
       },
       VolumeInitializationRate: (number) 0,
+      VolumePlacement: {
+        GroupId: "__GroupId__",
+        PartitionNumber: (number) 0
+      },
       VolumeArn: "__VolumeArn__",
       OwnerId: "__OwnerId__",
       MultiAvailabilityZoneConfiguration: {

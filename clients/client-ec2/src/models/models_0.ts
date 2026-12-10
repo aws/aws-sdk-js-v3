@@ -9176,6 +9176,24 @@ export interface OperatorResponse {
 }
 
 /**
+ * <p>Reserved for future use.</p>
+ * @public
+ */
+export interface VolumePlacementResponse {
+  /**
+   * <p>Reserved for future use.</p>
+   * @public
+   */
+  GroupId?: string | undefined;
+
+  /**
+   * <p>Reserved for future use.</p>
+   * @public
+   */
+  PartitionNumber?: number | undefined;
+}
+
+/**
  * <p>Describes a volume.</p>
  * @public
  */
@@ -9261,6 +9279,12 @@ export interface Volume {
    * @public
    */
   VolumeInitializationRate?: number | undefined;
+
+  /**
+   * <p>Reserved for future use.</p>
+   * @public
+   */
+  VolumePlacement?: VolumePlacementResponse | undefined;
 
   /**
    * <p>The Amazon Resource Name (ARN) of the volume.</p>
@@ -10672,39 +10696,4 @@ export interface CreateCapacityReservationResult {
    * @public
    */
   CapacityReservation?: CapacityReservation | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateCapacityReservationBySplittingRequest {
-  /**
-   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensure Idempotency</a>.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-
-  /**
-   * <p> The ID of the Capacity Reservation from which you want to split the capacity. </p>
-   * @public
-   */
-  SourceCapacityReservationId: string | undefined;
-
-  /**
-   * <p> The number of instances to split from the source Capacity Reservation. </p>
-   * @public
-   */
-  InstanceCount: number | undefined;
-
-  /**
-   * <p> The tags to apply to the new Capacity Reservation. </p>
-   * @public
-   */
-  TagSpecifications?: TagSpecification[] | undefined;
 }

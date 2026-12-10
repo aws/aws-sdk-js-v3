@@ -151,18 +151,58 @@ import type {
   VpcPeeringConnection,
 } from "./models_0";
 import type {
-  AvailabilityZoneAddress,
   ConnectionTrackingSpecificationRequest,
   InstanceIpv6Address,
   Ipv4PrefixSpecificationRequest,
   Ipv6PrefixSpecificationRequest,
+  MetricCategory,
   MultiAvailabilityZoneVolumeConfigurationRequest,
   OperatorRequest,
   PrivateIpAddressSpecification,
   Subnet,
+  VolumePlacement,
   Vpc,
   VpcEncryptionControl,
 } from "./models_1";
+
+/**
+ * @public
+ */
+export interface CreateMetricCategoryResult {
+  /**
+   * <p>Information about the metric category.</p>
+   * @public
+   */
+  MetricCategory?: MetricCategory | undefined;
+}
+
+/**
+ * <p>For regional NAT gateways only: The configuration specifying which Elastic IP address (EIP) to use for handling outbound NAT traffic from a specific Availability Zone. </p>
+ *          <p>A regional NAT gateway is a single NAT Gateway that works across multiple availability zones (AZs) in your VPC, providing redundancy, scalability and availability across all the AZs in a Region.</p>
+ *          <p>For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html">Regional NAT gateways for automatic multi-AZ expansion</a> in the <i>Amazon VPC User Guide</i>.</p>
+ * @public
+ */
+export interface AvailabilityZoneAddress {
+  /**
+   * <p>For regional NAT gateways only: The Availability Zone where this specific NAT gateway configuration will be active. Each AZ in a regional NAT gateway has its own configuration to handle outbound NAT traffic from that AZ. </p>
+   *          <p>A regional NAT gateway is a single NAT Gateway that works across multiple availability zones (AZs) in your VPC, providing redundancy, scalability and availability across all the AZs in a Region.</p>
+   * @public
+   */
+  AvailabilityZone?: string | undefined;
+
+  /**
+   * <p>For regional NAT gateways only: The ID of the Availability Zone where this specific NAT gateway configuration will be active. Each AZ in a regional NAT gateway has its own configuration to handle outbound NAT traffic from that AZ. Use this instead of AvailabilityZone for consistent identification of AZs across Amazon Web Services Regions. </p>
+   *          <p>A regional NAT gateway is a single NAT Gateway that works across multiple availability zones (AZs) in your VPC, providing redundancy, scalability and availability across all the AZs in a Region.</p>
+   * @public
+   */
+  AvailabilityZoneId?: string | undefined;
+
+  /**
+   * <p>The allocation IDs of the Elastic IP addresses (EIPs) to be used for handling outbound NAT traffic in this specific Availability Zone.</p>
+   * @public
+   */
+  AllocationIds?: string[] | undefined;
+}
 
 /**
  * @public
@@ -10380,6 +10420,12 @@ export interface CreateVolumeRequest {
   ClientToken?: string | undefined;
 
   /**
+   * <p>Reserved for future use.</p>
+   * @public
+   */
+  VolumePlacement?: VolumePlacement | undefined;
+
+  /**
    * <p>Specifies the Amazon EBS Provisioned Rate for Volume Initialization (volume initialization rate), in MiB/s, at which to download
    *       the snapshot blocks from Amazon S3 to the volume. This is also known as <i>volume
    *         initialization</i>. Specifying a volume initialization rate ensures that the volume is
@@ -12033,32 +12079,6 @@ export interface Phase1EncryptionAlgorithmsRequestListValue {
 export interface Phase1IntegrityAlgorithmsRequestListValue {
   /**
    * <p>The value for the integrity algorithm.</p>
-   * @public
-   */
-  Value?: string | undefined;
-}
-
-/**
- * <p>Specifies a Diffie-Hellman group number for the VPN tunnel for phase 2 IKE
- *             negotiations.</p>
- * @public
- */
-export interface Phase2DHGroupNumbersRequestListValue {
-  /**
-   * <p>The Diffie-Hellmann group number.</p>
-   * @public
-   */
-  Value?: number | undefined;
-}
-
-/**
- * <p>Specifies the encryption algorithm for the VPN tunnel for phase 2 IKE
- *             negotiations.</p>
- * @public
- */
-export interface Phase2EncryptionAlgorithmsRequestListValue {
-  /**
-   * <p>The encryption algorithm.</p>
    * @public
    */
   Value?: string | undefined;

@@ -149,6 +149,41 @@ import type {
 /**
  * @public
  */
+export interface CreateCapacityReservationBySplittingRequest {
+  /**
+   * <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensure Idempotency</a>.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+
+  /**
+   * <p> The ID of the Capacity Reservation from which you want to split the capacity. </p>
+   * @public
+   */
+  SourceCapacityReservationId: string | undefined;
+
+  /**
+   * <p> The number of instances to split from the source Capacity Reservation. </p>
+   * @public
+   */
+  InstanceCount: number | undefined;
+
+  /**
+   * <p> The tags to apply to the new Capacity Reservation. </p>
+   * @public
+   */
+  TagSpecifications?: TagSpecification[] | undefined;
+}
+
+/**
+ * @public
+ */
 export interface CreateCapacityReservationBySplittingResult {
   /**
    * <p> Information about the source Capacity Reservation. </p>
@@ -6371,6 +6406,24 @@ export interface CreateFpgaImageResult {
 }
 
 /**
+ * <p>Reserved for future use.</p>
+ * @public
+ */
+export interface VolumePlacement {
+  /**
+   * <p>Reserved for future use.</p>
+   * @public
+   */
+  GroupId?: string | undefined;
+
+  /**
+   * <p>Reserved for future use.</p>
+   * @public
+   */
+  PartitionNumber?: number | undefined;
+}
+
+/**
  * <p>Describes a block device for an EBS volume.</p>
  * @public
  */
@@ -6619,6 +6672,12 @@ export interface EbsBlockDevice {
    * @public
    */
   EbsCardIndex?: number | undefined;
+
+  /**
+   * <p>Reserved for future use.</p>
+   * @public
+   */
+  VolumePlacement?: VolumePlacement | undefined;
 }
 
 /**
@@ -14015,43 +14074,4 @@ export interface MetricCategory {
    * @public
    */
   Tags?: Tag[] | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateMetricCategoryResult {
-  /**
-   * <p>Information about the metric category.</p>
-   * @public
-   */
-  MetricCategory?: MetricCategory | undefined;
-}
-
-/**
- * <p>For regional NAT gateways only: The configuration specifying which Elastic IP address (EIP) to use for handling outbound NAT traffic from a specific Availability Zone. </p>
- *          <p>A regional NAT gateway is a single NAT Gateway that works across multiple availability zones (AZs) in your VPC, providing redundancy, scalability and availability across all the AZs in a Region.</p>
- *          <p>For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateways-regional.html">Regional NAT gateways for automatic multi-AZ expansion</a> in the <i>Amazon VPC User Guide</i>.</p>
- * @public
- */
-export interface AvailabilityZoneAddress {
-  /**
-   * <p>For regional NAT gateways only: The Availability Zone where this specific NAT gateway configuration will be active. Each AZ in a regional NAT gateway has its own configuration to handle outbound NAT traffic from that AZ. </p>
-   *          <p>A regional NAT gateway is a single NAT Gateway that works across multiple availability zones (AZs) in your VPC, providing redundancy, scalability and availability across all the AZs in a Region.</p>
-   * @public
-   */
-  AvailabilityZone?: string | undefined;
-
-  /**
-   * <p>For regional NAT gateways only: The ID of the Availability Zone where this specific NAT gateway configuration will be active. Each AZ in a regional NAT gateway has its own configuration to handle outbound NAT traffic from that AZ. Use this instead of AvailabilityZone for consistent identification of AZs across Amazon Web Services Regions. </p>
-   *          <p>A regional NAT gateway is a single NAT Gateway that works across multiple availability zones (AZs) in your VPC, providing redundancy, scalability and availability across all the AZs in a Region.</p>
-   * @public
-   */
-  AvailabilityZoneId?: string | undefined;
-
-  /**
-   * <p>The allocation IDs of the Elastic IP addresses (EIPs) to be used for handling outbound NAT traffic in this specific Availability Zone.</p>
-   * @public
-   */
-  AllocationIds?: string[] | undefined;
 }

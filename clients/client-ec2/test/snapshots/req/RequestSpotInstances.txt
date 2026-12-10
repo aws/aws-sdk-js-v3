@@ -2,14 +2,14 @@ POST https://ec2.us-east-1.amazonaws.com
 /
 
 content-type: application/x-www-form-urlencoded
-content-length: 17451
+content-length: 17931
 x-amz-user-agent: aws-sdk-js/3.___._
 user-agent: aws-sdk-js/3.___._ ua/2.1 lang/js md/nodejs#_.__ api/ec2#_.__ m/E,e
 host: ec2.us-east-1.amazonaws.com
 amz-sdk-invocation-id: 1111abcd-uuid-uuid-uuid-000000001111
 amz-sdk-request: attempt=1; max=3
 x-amz-date: 19991231T235959Z
-x-amz-content-sha256: 791f69331b1c47a7cff13a20d3e5381ed8b68a07c57df1191ce2b75cba22cda8
+x-amz-content-sha256: d9bb78aa0e3d23294b6f24334bf90307b787e08a39c11cb0a777ca912854c09d
 authorization: AWS4-HMAC-SHA256 Credential=***/19991231/us-east-1/ec2/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=***
 
 [string (query)]
@@ -42,6 +42,8 @@ LaunchSpecification.BlockDeviceMapping.1.Ebs.Encrypted=false&
 LaunchSpecification.BlockDeviceMapping.1.Ebs.VolumeInitializationRate=0&
 LaunchSpecification.BlockDeviceMapping.1.Ebs.AvailabilityZoneId=__AvailabilityZoneId__&
 LaunchSpecification.BlockDeviceMapping.1.Ebs.EbsCardIndex=0&
+LaunchSpecification.BlockDeviceMapping.1.Ebs.VolumePlacement.GroupId=__GroupId__&
+LaunchSpecification.BlockDeviceMapping.1.Ebs.VolumePlacement.PartitionNumber=0&
 LaunchSpecification.BlockDeviceMapping.1.NoDevice=__NoDevice__&
 LaunchSpecification.BlockDeviceMapping.1.DeviceName=__DeviceName__&
 LaunchSpecification.BlockDeviceMapping.1.VirtualName=__VirtualName__&
@@ -65,6 +67,8 @@ LaunchSpecification.BlockDeviceMapping.2.Ebs.Encrypted=false&
 LaunchSpecification.BlockDeviceMapping.2.Ebs.VolumeInitializationRate=0&
 LaunchSpecification.BlockDeviceMapping.2.Ebs.AvailabilityZoneId=__AvailabilityZoneId__&
 LaunchSpecification.BlockDeviceMapping.2.Ebs.EbsCardIndex=0&
+LaunchSpecification.BlockDeviceMapping.2.Ebs.VolumePlacement.GroupId=__GroupId__&
+LaunchSpecification.BlockDeviceMapping.2.Ebs.VolumePlacement.PartitionNumber=0&
 LaunchSpecification.BlockDeviceMapping.2.NoDevice=__NoDevice__&
 LaunchSpecification.BlockDeviceMapping.2.DeviceName=__DeviceName__&
 LaunchSpecification.BlockDeviceMapping.2.VirtualName=__VirtualName__&
@@ -88,6 +92,8 @@ LaunchSpecification.BlockDeviceMapping.3.Ebs.Encrypted=false&
 LaunchSpecification.BlockDeviceMapping.3.Ebs.VolumeInitializationRate=0&
 LaunchSpecification.BlockDeviceMapping.3.Ebs.AvailabilityZoneId=__AvailabilityZoneId__&
 LaunchSpecification.BlockDeviceMapping.3.Ebs.EbsCardIndex=0&
+LaunchSpecification.BlockDeviceMapping.3.Ebs.VolumePlacement.GroupId=__GroupId__&
+LaunchSpecification.BlockDeviceMapping.3.Ebs.VolumePlacement.PartitionNumber=0&
 LaunchSpecification.BlockDeviceMapping.3.NoDevice=__NoDevice__&
 LaunchSpecification.BlockDeviceMapping.3.DeviceName=__DeviceName__&
 LaunchSpecification.BlockDeviceMapping.3.VirtualName=__VirtualName__&

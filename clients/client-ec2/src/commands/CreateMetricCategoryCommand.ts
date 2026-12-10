@@ -2,7 +2,8 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { CreateMetricCategoryRequest, CreateMetricCategoryResult } from "../models/models_1";
+import type { CreateMetricCategoryRequest } from "../models/models_1";
+import type { CreateMetricCategoryResult } from "../models/models_2";
 import { CreateMetricCategory$ } from "../schemas/schemas_0";
 
 /**
