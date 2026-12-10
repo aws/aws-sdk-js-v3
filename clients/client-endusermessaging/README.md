@@ -181,6 +181,13 @@ see LICENSE for more information.
 
 <details>
 <summary>
+CreateAgreementAcceptance
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/endusermessaging/command/CreateAgreementAcceptanceCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-endusermessaging/Interface/CreateAgreementAcceptanceCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-endusermessaging/Interface/CreateAgreementAcceptanceCommandOutput/)
+</details>
+<details>
+<summary>
 CreateBrandProfile
 </summary>
 
@@ -216,6 +223,13 @@ CreateRegistrationsFromBrandProfile
 </details>
 <details>
 <summary>
+DeleteAgreementAcceptance
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/endusermessaging/command/DeleteAgreementAcceptanceCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-endusermessaging/Interface/DeleteAgreementAcceptanceCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-endusermessaging/Interface/DeleteAgreementAcceptanceCommandOutput/)
+</details>
+<details>
+<summary>
 DeleteBrandProfile
 </summary>
 
@@ -234,6 +248,20 @@ DeleteNotifyCodeConfiguration
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/endusermessaging/command/DeleteNotifyCodeConfigurationCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-endusermessaging/Interface/DeleteNotifyCodeConfigurationCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-endusermessaging/Interface/DeleteNotifyCodeConfigurationCommandOutput/)
+</details>
+<details>
+<summary>
+GetAgreement
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/endusermessaging/command/GetAgreementCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-endusermessaging/Interface/GetAgreementCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-endusermessaging/Interface/GetAgreementCommandOutput/)
+</details>
+<details>
+<summary>
+GetAgreementAcceptance
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/endusermessaging/command/GetAgreementAcceptanceCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-endusermessaging/Interface/GetAgreementAcceptanceCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-endusermessaging/Interface/GetAgreementAcceptanceCommandOutput/)
 </details>
 <details>
 <summary>
@@ -262,6 +290,20 @@ GetNotifyCodeConfiguration
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/endusermessaging/command/GetNotifyCodeConfigurationCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-endusermessaging/Interface/GetNotifyCodeConfigurationCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-endusermessaging/Interface/GetNotifyCodeConfigurationCommandOutput/)
+</details>
+<details>
+<summary>
+ListAgreementAcceptances
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/endusermessaging/command/ListAgreementAcceptancesCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-endusermessaging/Interface/ListAgreementAcceptancesCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-endusermessaging/Interface/ListAgreementAcceptancesCommandOutput/)
+</details>
+<details>
+<summary>
+ListAgreements
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/endusermessaging/command/ListAgreementsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-endusermessaging/Interface/ListAgreementsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-endusermessaging/Interface/ListAgreementsCommandOutput/)
 </details>
 <details>
 <summary>
@@ -325,6 +367,13 @@ UntagResource
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/endusermessaging/command/UntagResourceCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-endusermessaging/Interface/UntagResourceCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-endusermessaging/Interface/UntagResourceCommandOutput/)
+</details>
+<details>
+<summary>
+UpdateAgreementAcceptance
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/endusermessaging/command/UpdateAgreementAcceptanceCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-endusermessaging/Interface/UpdateAgreementAcceptanceCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-endusermessaging/Interface/UpdateAgreementAcceptanceCommandOutput/)
 </details>
 <details>
 <summary>

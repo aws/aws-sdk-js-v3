@@ -9,6 +9,11 @@ import type {
 } from "@smithy/types";
 
 import {
+  type CreateAgreementAcceptanceCommandInput,
+  type CreateAgreementAcceptanceCommandOutput,
+  CreateAgreementAcceptanceCommand,
+} from "./commands/CreateAgreementAcceptanceCommand";
+import {
   type CreateBrandProfileAttributesCommandInput,
   type CreateBrandProfileAttributesCommandOutput,
   CreateBrandProfileAttributesCommand,
@@ -34,6 +39,11 @@ import {
   CreateRegistrationsFromBrandProfileCommand,
 } from "./commands/CreateRegistrationsFromBrandProfileCommand";
 import {
+  type DeleteAgreementAcceptanceCommandInput,
+  type DeleteAgreementAcceptanceCommandOutput,
+  DeleteAgreementAcceptanceCommand,
+} from "./commands/DeleteAgreementAcceptanceCommand";
+import {
   type DeleteBrandProfileAttributeCommandInput,
   type DeleteBrandProfileAttributeCommandOutput,
   DeleteBrandProfileAttributeCommand,
@@ -48,6 +58,16 @@ import {
   type DeleteNotifyCodeConfigurationCommandOutput,
   DeleteNotifyCodeConfigurationCommand,
 } from "./commands/DeleteNotifyCodeConfigurationCommand";
+import {
+  type GetAgreementAcceptanceCommandInput,
+  type GetAgreementAcceptanceCommandOutput,
+  GetAgreementAcceptanceCommand,
+} from "./commands/GetAgreementAcceptanceCommand";
+import {
+  type GetAgreementCommandInput,
+  type GetAgreementCommandOutput,
+  GetAgreementCommand,
+} from "./commands/GetAgreementCommand";
 import {
   type GetBrandProfileAttributeCommandInput,
   type GetBrandProfileAttributeCommandOutput,
@@ -64,6 +84,16 @@ import {
   type GetNotifyCodeConfigurationCommandOutput,
   GetNotifyCodeConfigurationCommand,
 } from "./commands/GetNotifyCodeConfigurationCommand";
+import {
+  type ListAgreementAcceptancesCommandInput,
+  type ListAgreementAcceptancesCommandOutput,
+  ListAgreementAcceptancesCommand,
+} from "./commands/ListAgreementAcceptancesCommand";
+import {
+  type ListAgreementsCommandInput,
+  type ListAgreementsCommandOutput,
+  ListAgreementsCommand,
+} from "./commands/ListAgreementsCommand";
 import {
   type ListBrandProfileAttributesCommandInput,
   type ListBrandProfileAttributesCommandOutput,
@@ -106,6 +136,11 @@ import {
   UntagResourceCommand,
 } from "./commands/UntagResourceCommand";
 import {
+  type UpdateAgreementAcceptanceCommandInput,
+  type UpdateAgreementAcceptanceCommandOutput,
+  UpdateAgreementAcceptanceCommand,
+} from "./commands/UpdateAgreementAcceptanceCommand";
+import {
   type UpdateBrandProfileAttributeCommandInput,
   type UpdateBrandProfileAttributeCommandOutput,
   UpdateBrandProfileAttributeCommand,
@@ -137,6 +172,8 @@ import {
 } from "./commands/ValidateNotifyCodeVerificationCommand";
 import { EndUserMessagingClient } from "./EndUserMessagingClient";
 import type { EndUserMessagingServiceException } from "./models/EndUserMessagingServiceException";
+import { paginateListAgreementAcceptances } from "./pagination/ListAgreementAcceptancesPaginator";
+import { paginateListAgreements } from "./pagination/ListAgreementsPaginator";
 import { paginateListBrandProfileAttributes } from "./pagination/ListBrandProfileAttributesPaginator";
 import { paginateListBrandProfiles } from "./pagination/ListBrandProfilesPaginator";
 import { paginateListJobs } from "./pagination/ListJobsPaginator";
@@ -146,18 +183,24 @@ import { waitUntilBrandProfileActive } from "./waiters/waitForBrandProfileActive
 import { waitUntilJobSuccess } from "./waiters/waitForJobSuccess";
 
 const commands = {
+  CreateAgreementAcceptanceCommand,
   CreateBrandProfileCommand,
   CreateBrandProfileAttributesCommand,
   CreateBrandProfileFromRegistrationCommand,
   CreateNotifyCodeConfigurationCommand,
   CreateRegistrationsFromBrandProfileCommand,
+  DeleteAgreementAcceptanceCommand,
   DeleteBrandProfileCommand,
   DeleteBrandProfileAttributeCommand,
   DeleteNotifyCodeConfigurationCommand,
+  GetAgreementCommand,
+  GetAgreementAcceptanceCommand,
   GetBrandProfileCommand,
   GetBrandProfileAttributeCommand,
   GetJobCommand,
   GetNotifyCodeConfigurationCommand,
+  ListAgreementAcceptancesCommand,
+  ListAgreementsCommand,
   ListBrandProfileAttributesCommand,
   ListBrandProfilesCommand,
   ListJobsCommand,
@@ -167,6 +210,7 @@ const commands = {
   SendNotifyCodeVerificationCommand,
   TagResourceCommand,
   UntagResourceCommand,
+  UpdateAgreementAcceptanceCommand,
   UpdateBrandProfileCommand,
   UpdateBrandProfileAttributeCommand,
   UpdateBrandProfileFromRegistrationCommand,
@@ -175,6 +219,8 @@ const commands = {
   ValidateNotifyCodeVerificationCommand,
 };
 const paginators = {
+  paginateListAgreementAcceptances,
+  paginateListAgreements,
   paginateListBrandProfileAttributes,
   paginateListBrandProfiles,
   paginateListJobs,
@@ -194,6 +240,23 @@ export interface EndUserMessagingRequestOptions extends __HttpHandlerOptions {
 }
 
 export interface EndUserMessaging {
+  /**
+   * @see {@link CreateAgreementAcceptanceCommand}
+   */
+  createAgreementAcceptance(
+    args: CreateAgreementAcceptanceCommandInput,
+    options?: EndUserMessagingRequestOptions
+  ): Promise<CreateAgreementAcceptanceCommandOutput>;
+  createAgreementAcceptance(
+    args: CreateAgreementAcceptanceCommandInput,
+    cb: (err: any, data?: CreateAgreementAcceptanceCommandOutput) => void
+  ): void;
+  createAgreementAcceptance(
+    args: CreateAgreementAcceptanceCommandInput,
+    options: EndUserMessagingRequestOptions,
+    cb: (err: any, data?: CreateAgreementAcceptanceCommandOutput) => void
+  ): void;
+
   /**
    * @see {@link CreateBrandProfileCommand}
    */
@@ -280,6 +343,23 @@ export interface EndUserMessaging {
   ): void;
 
   /**
+   * @see {@link DeleteAgreementAcceptanceCommand}
+   */
+  deleteAgreementAcceptance(
+    args: DeleteAgreementAcceptanceCommandInput,
+    options?: EndUserMessagingRequestOptions
+  ): Promise<DeleteAgreementAcceptanceCommandOutput>;
+  deleteAgreementAcceptance(
+    args: DeleteAgreementAcceptanceCommandInput,
+    cb: (err: any, data?: DeleteAgreementAcceptanceCommandOutput) => void
+  ): void;
+  deleteAgreementAcceptance(
+    args: DeleteAgreementAcceptanceCommandInput,
+    options: EndUserMessagingRequestOptions,
+    cb: (err: any, data?: DeleteAgreementAcceptanceCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DeleteBrandProfileCommand}
    */
   deleteBrandProfile(
@@ -328,6 +408,40 @@ export interface EndUserMessaging {
     args: DeleteNotifyCodeConfigurationCommandInput,
     options: EndUserMessagingRequestOptions,
     cb: (err: any, data?: DeleteNotifyCodeConfigurationCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetAgreementCommand}
+   */
+  getAgreement(
+    args: GetAgreementCommandInput,
+    options?: EndUserMessagingRequestOptions
+  ): Promise<GetAgreementCommandOutput>;
+  getAgreement(
+    args: GetAgreementCommandInput,
+    cb: (err: any, data?: GetAgreementCommandOutput) => void
+  ): void;
+  getAgreement(
+    args: GetAgreementCommandInput,
+    options: EndUserMessagingRequestOptions,
+    cb: (err: any, data?: GetAgreementCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetAgreementAcceptanceCommand}
+   */
+  getAgreementAcceptance(
+    args: GetAgreementAcceptanceCommandInput,
+    options?: EndUserMessagingRequestOptions
+  ): Promise<GetAgreementAcceptanceCommandOutput>;
+  getAgreementAcceptance(
+    args: GetAgreementAcceptanceCommandInput,
+    cb: (err: any, data?: GetAgreementAcceptanceCommandOutput) => void
+  ): void;
+  getAgreementAcceptance(
+    args: GetAgreementAcceptanceCommandInput,
+    options: EndUserMessagingRequestOptions,
+    cb: (err: any, data?: GetAgreementAcceptanceCommandOutput) => void
   ): void;
 
   /**
@@ -396,6 +510,42 @@ export interface EndUserMessaging {
     args: GetNotifyCodeConfigurationCommandInput,
     options: EndUserMessagingRequestOptions,
     cb: (err: any, data?: GetNotifyCodeConfigurationCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListAgreementAcceptancesCommand}
+   */
+  listAgreementAcceptances(): Promise<ListAgreementAcceptancesCommandOutput>;
+  listAgreementAcceptances(
+    args: ListAgreementAcceptancesCommandInput,
+    options?: EndUserMessagingRequestOptions
+  ): Promise<ListAgreementAcceptancesCommandOutput>;
+  listAgreementAcceptances(
+    args: ListAgreementAcceptancesCommandInput,
+    cb: (err: any, data?: ListAgreementAcceptancesCommandOutput) => void
+  ): void;
+  listAgreementAcceptances(
+    args: ListAgreementAcceptancesCommandInput,
+    options: EndUserMessagingRequestOptions,
+    cb: (err: any, data?: ListAgreementAcceptancesCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListAgreementsCommand}
+   */
+  listAgreements(): Promise<ListAgreementsCommandOutput>;
+  listAgreements(
+    args: ListAgreementsCommandInput,
+    options?: EndUserMessagingRequestOptions
+  ): Promise<ListAgreementsCommandOutput>;
+  listAgreements(
+    args: ListAgreementsCommandInput,
+    cb: (err: any, data?: ListAgreementsCommandOutput) => void
+  ): void;
+  listAgreements(
+    args: ListAgreementsCommandInput,
+    options: EndUserMessagingRequestOptions,
+    cb: (err: any, data?: ListAgreementsCommandOutput) => void
   ): void;
 
   /**
@@ -555,6 +705,23 @@ export interface EndUserMessaging {
   ): void;
 
   /**
+   * @see {@link UpdateAgreementAcceptanceCommand}
+   */
+  updateAgreementAcceptance(
+    args: UpdateAgreementAcceptanceCommandInput,
+    options?: EndUserMessagingRequestOptions
+  ): Promise<UpdateAgreementAcceptanceCommandOutput>;
+  updateAgreementAcceptance(
+    args: UpdateAgreementAcceptanceCommandInput,
+    cb: (err: any, data?: UpdateAgreementAcceptanceCommandOutput) => void
+  ): void;
+  updateAgreementAcceptance(
+    args: UpdateAgreementAcceptanceCommandInput,
+    options: EndUserMessagingRequestOptions,
+    cb: (err: any, data?: UpdateAgreementAcceptanceCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link UpdateBrandProfileCommand}
    */
   updateBrandProfile(
@@ -655,6 +822,28 @@ export interface EndUserMessaging {
     options: EndUserMessagingRequestOptions,
     cb: (err: any, data?: ValidateNotifyCodeVerificationCommandOutput) => void
   ): void;
+
+  /**
+   * @see {@link ListAgreementAcceptancesCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListAgreementAcceptancesCommandOutput}.
+   */
+  paginateListAgreementAcceptances(
+    args?: ListAgreementAcceptancesCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListAgreementAcceptancesCommandOutput>;
+
+  /**
+   * @see {@link ListAgreementsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListAgreementsCommandOutput}.
+   */
+  paginateListAgreements(
+    args?: ListAgreementsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListAgreementsCommandOutput>;
 
   /**
    * @see {@link ListBrandProfileAttributesCommand}

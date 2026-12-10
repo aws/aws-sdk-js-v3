@@ -3,6 +3,34 @@
  * @public
  * @enum
  */
+export const AcceptanceStatus = {
+  ACCEPTED: "ACCEPTED",
+  REVOKED: "REVOKED",
+  WITHDRAWN: "WITHDRAWN",
+} as const;
+/**
+ * @public
+ */
+export type AcceptanceStatus = (typeof AcceptanceStatus)[keyof typeof AcceptanceStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const AgreementStatus = {
+  ACTIVE: "ACTIVE",
+  ARCHIVED: "ARCHIVED",
+  INACTIVE: "INACTIVE",
+} as const;
+/**
+ * @public
+ */
+export type AgreementStatus = (typeof AgreementStatus)[keyof typeof AgreementStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const BrandProfileAttributeType = {
   DOCUMENT: "DOCUMENT",
   IMAGE: "IMAGE",
@@ -33,6 +61,25 @@ export type Status = (typeof Status)[keyof typeof Status];
  * @public
  * @enum
  */
+export const OnAttributeConflict = {
+  /**
+   * <p>Keeps the existing attribute value and ignores the registration value.</p>
+   */
+  PRESERVE: "PRESERVE",
+  /**
+   * <p>Replaces the existing attribute value with the registration value. This is the default.</p>
+   */
+  REPLACE: "REPLACE",
+} as const;
+/**
+ * @public
+ */
+export type OnAttributeConflict = (typeof OnAttributeConflict)[keyof typeof OnAttributeConflict];
+
+/**
+ * @public
+ * @enum
+ */
 export const VoiceMessageBodyTextType = {
   SSML: "SSML",
   TEXT: "TEXT",
@@ -48,15 +95,15 @@ export type VoiceMessageBodyTextType = (typeof VoiceMessageBodyTextType)[keyof t
  */
 export const CodeType = {
   /**
-   * Letters A–Z (uppercase).
+   * <p>Uppercase letters A to Z.</p>
    */
   ALPHA: "ALPHA",
   /**
-   * Letters A–Z and digits 0–9.
+   * <p>Uppercase letters A to Z and digits 0 to 9.</p>
    */
   ALPHANUMERIC: "ALPHANUMERIC",
   /**
-   * Digits 0–9.
+   * <p>Digits 0 to 9.</p>
    */
   NUMERIC: "NUMERIC",
 } as const;
@@ -98,15 +145,15 @@ export type JobStatus = (typeof JobStatus)[keyof typeof JobStatus];
  */
 export const NotifyChannel = {
   /**
-   * SMS / text message.
+   * <p>Delivers the code in an SMS text message.</p>
    */
   TEXT: "TEXT",
   /**
-   * Voice call.
+   * <p>Delivers the code in a voice call.</p>
    */
   VOICE: "VOICE",
   /**
-   * WhatsApp authentication template.
+   * <p>Delivers the code in a WhatsApp message that uses an authentication template.</p>
    */
   WHATSAPP: "WHATSAPP",
 } as const;
@@ -119,32 +166,13 @@ export type NotifyChannel = (typeof NotifyChannel)[keyof typeof NotifyChannel];
  * @public
  * @enum
  */
-export const OnAttributeConflict = {
-  /**
-   * Existing attribute value is kept; the registration value is ignored.
-   */
-  PRESERVE: "PRESERVE",
-  /**
-   * New registration value replaces the existing attribute value (default).
-   */
-  REPLACE: "REPLACE",
-} as const;
-/**
- * @public
- */
-export type OnAttributeConflict = (typeof OnAttributeConflict)[keyof typeof OnAttributeConflict];
-
-/**
- * @public
- * @enum
- */
 export const VerificationStatus = {
   /**
-   * The submitted code does not match, has expired, or has exceeded its attempt limit.
+   * <p>The submitted code doesn't match, has expired, or has used all of its allowed attempts. If the code expired or has no attempts left, request a new verification code.</p>
    */
   INVALID: "INVALID",
   /**
-   * The submitted code matches an active verification within its validity window.
+   * <p>The submitted code matches an active verification within its validity period.</p>
    */
   VALID: "VALID",
 } as const;

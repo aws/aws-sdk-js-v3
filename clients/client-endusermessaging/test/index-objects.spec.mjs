@@ -1,6 +1,10 @@
 import {
+  AcceptanceStatus,
   AccessDeniedException,
   AccessDeniedException$,
+  Agreement$,
+  AgreementAcceptance$,
+  AgreementStatus,
   BrandProfileAttributeInput$,
   BrandProfileAttributeOutput$,
   BrandProfileAttributeSummary$,
@@ -11,6 +15,10 @@ import {
   CodeType,
   ConflictException,
   ConflictException$,
+  CreateAgreementAcceptance$,
+  CreateAgreementAcceptanceCommand,
+  CreateAgreementAcceptanceInput$,
+  CreateAgreementAcceptanceOutput$,
   CreateBrandProfile$,
   CreateBrandProfileAttributes$,
   CreateBrandProfileAttributesCommand,
@@ -31,6 +39,10 @@ import {
   CreateRegistrationsFromBrandProfileCommand,
   CreateRegistrationsFromBrandProfileInput$,
   CreateRegistrationsFromBrandProfileOutput$,
+  DeleteAgreementAcceptance$,
+  DeleteAgreementAcceptanceCommand,
+  DeleteAgreementAcceptanceInput$,
+  DeleteAgreementAcceptanceOutput$,
   DeleteBrandProfile$,
   DeleteBrandProfileAttribute$,
   DeleteBrandProfileAttributeCommand,
@@ -46,6 +58,15 @@ import {
   EndUserMessaging,
   EndUserMessagingClient,
   EndUserMessagingServiceException,
+  Filter$,
+  GetAgreement$,
+  GetAgreementAcceptance$,
+  GetAgreementAcceptanceCommand,
+  GetAgreementAcceptanceInput$,
+  GetAgreementAcceptanceOutput$,
+  GetAgreementCommand,
+  GetAgreementInput$,
+  GetAgreementOutput$,
   GetBrandProfile$,
   GetBrandProfileAttribute$,
   GetBrandProfileAttributeCommand,
@@ -69,6 +90,14 @@ import {
   JobResult$,
   JobStatus,
   JobSummary$,
+  ListAgreementAcceptances$,
+  ListAgreementAcceptancesCommand,
+  ListAgreementAcceptancesInput$,
+  ListAgreementAcceptancesOutput$,
+  ListAgreements$,
+  ListAgreementsCommand,
+  ListAgreementsInput$,
+  ListAgreementsOutput$,
   ListBrandProfileAttributes$,
   ListBrandProfileAttributesCommand,
   ListBrandProfileAttributesInput$,
@@ -97,6 +126,8 @@ import {
   NotifyCodeConfiguration$,
   NotifyParameters$,
   OnAttributeConflict,
+  paginateListAgreementAcceptances,
+  paginateListAgreements,
   paginateListBrandProfileAttributes,
   paginateListBrandProfiles,
   paginateListJobs,
@@ -124,6 +155,10 @@ import {
   UntagResourceCommand,
   UntagResourceInput$,
   UntagResourceOutput$,
+  UpdateAgreementAcceptance$,
+  UpdateAgreementAcceptanceCommand,
+  UpdateAgreementAcceptanceInput$,
+  UpdateAgreementAcceptanceOutput$,
   UpdateBrandProfile$,
   UpdateBrandProfileAttribute$,
   UpdateBrandProfileAttributeCommand,
@@ -171,6 +206,8 @@ import assert from "node:assert";
 assert(typeof EndUserMessagingClient === "function");
 assert(typeof EndUserMessaging === "function");
 // commands
+assert(typeof CreateAgreementAcceptanceCommand === "function");
+assert(typeof CreateAgreementAcceptance$ === "object");
 assert(typeof CreateBrandProfileCommand === "function");
 assert(typeof CreateBrandProfile$ === "object");
 assert(typeof CreateBrandProfileAttributesCommand === "function");
@@ -181,12 +218,18 @@ assert(typeof CreateNotifyCodeConfigurationCommand === "function");
 assert(typeof CreateNotifyCodeConfiguration$ === "object");
 assert(typeof CreateRegistrationsFromBrandProfileCommand === "function");
 assert(typeof CreateRegistrationsFromBrandProfile$ === "object");
+assert(typeof DeleteAgreementAcceptanceCommand === "function");
+assert(typeof DeleteAgreementAcceptance$ === "object");
 assert(typeof DeleteBrandProfileCommand === "function");
 assert(typeof DeleteBrandProfile$ === "object");
 assert(typeof DeleteBrandProfileAttributeCommand === "function");
 assert(typeof DeleteBrandProfileAttribute$ === "object");
 assert(typeof DeleteNotifyCodeConfigurationCommand === "function");
 assert(typeof DeleteNotifyCodeConfiguration$ === "object");
+assert(typeof GetAgreementCommand === "function");
+assert(typeof GetAgreement$ === "object");
+assert(typeof GetAgreementAcceptanceCommand === "function");
+assert(typeof GetAgreementAcceptance$ === "object");
 assert(typeof GetBrandProfileCommand === "function");
 assert(typeof GetBrandProfile$ === "object");
 assert(typeof GetBrandProfileAttributeCommand === "function");
@@ -195,6 +238,10 @@ assert(typeof GetJobCommand === "function");
 assert(typeof GetJob$ === "object");
 assert(typeof GetNotifyCodeConfigurationCommand === "function");
 assert(typeof GetNotifyCodeConfiguration$ === "object");
+assert(typeof ListAgreementAcceptancesCommand === "function");
+assert(typeof ListAgreementAcceptances$ === "object");
+assert(typeof ListAgreementsCommand === "function");
+assert(typeof ListAgreements$ === "object");
 assert(typeof ListBrandProfileAttributesCommand === "function");
 assert(typeof ListBrandProfileAttributes$ === "object");
 assert(typeof ListBrandProfilesCommand === "function");
@@ -213,6 +260,8 @@ assert(typeof TagResourceCommand === "function");
 assert(typeof TagResource$ === "object");
 assert(typeof UntagResourceCommand === "function");
 assert(typeof UntagResource$ === "object");
+assert(typeof UpdateAgreementAcceptanceCommand === "function");
+assert(typeof UpdateAgreementAcceptance$ === "object");
 assert(typeof UpdateBrandProfileCommand === "function");
 assert(typeof UpdateBrandProfile$ === "object");
 assert(typeof UpdateBrandProfileAttributeCommand === "function");
@@ -226,12 +275,16 @@ assert(typeof UpdateRegistrationsFromBrandProfile$ === "object");
 assert(typeof ValidateNotifyCodeVerificationCommand === "function");
 assert(typeof ValidateNotifyCodeVerification$ === "object");
 // structural schemas
+assert(typeof Agreement$ === "object");
+assert(typeof AgreementAcceptance$ === "object");
 assert(typeof BrandProfileAttributeInput$ === "object");
 assert(typeof BrandProfileAttributeOutput$ === "object");
 assert(typeof BrandProfileAttributeSummary$ === "object");
 assert(typeof BrandProfileInfo$ === "object");
 assert(typeof ChannelParameters$ === "object");
 assert(typeof CodeConfigurationParameters$ === "object");
+assert(typeof CreateAgreementAcceptanceInput$ === "object");
+assert(typeof CreateAgreementAcceptanceOutput$ === "object");
 assert(typeof CreateBrandProfileAttributesInput$ === "object");
 assert(typeof CreateBrandProfileAttributesOutput$ === "object");
 assert(typeof CreateBrandProfileFromRegistrationInput$ === "object");
@@ -242,12 +295,19 @@ assert(typeof CreateNotifyCodeConfigurationInput$ === "object");
 assert(typeof CreateNotifyCodeConfigurationOutput$ === "object");
 assert(typeof CreateRegistrationsFromBrandProfileInput$ === "object");
 assert(typeof CreateRegistrationsFromBrandProfileOutput$ === "object");
+assert(typeof DeleteAgreementAcceptanceInput$ === "object");
+assert(typeof DeleteAgreementAcceptanceOutput$ === "object");
 assert(typeof DeleteBrandProfileAttributeInput$ === "object");
 assert(typeof DeleteBrandProfileAttributeOutput$ === "object");
 assert(typeof DeleteBrandProfileInput$ === "object");
 assert(typeof DeleteBrandProfileOutput$ === "object");
 assert(typeof DeleteNotifyCodeConfigurationInput$ === "object");
 assert(typeof DeleteNotifyCodeConfigurationOutput$ === "object");
+assert(typeof Filter$ === "object");
+assert(typeof GetAgreementAcceptanceInput$ === "object");
+assert(typeof GetAgreementAcceptanceOutput$ === "object");
+assert(typeof GetAgreementInput$ === "object");
+assert(typeof GetAgreementOutput$ === "object");
 assert(typeof GetBrandProfileAttributeInput$ === "object");
 assert(typeof GetBrandProfileAttributeOutput$ === "object");
 assert(typeof GetBrandProfileInput$ === "object");
@@ -259,6 +319,10 @@ assert(typeof Job$ === "object");
 assert(typeof JobResource$ === "object");
 assert(typeof JobResult$ === "object");
 assert(typeof JobSummary$ === "object");
+assert(typeof ListAgreementAcceptancesInput$ === "object");
+assert(typeof ListAgreementAcceptancesOutput$ === "object");
+assert(typeof ListAgreementsInput$ === "object");
+assert(typeof ListAgreementsOutput$ === "object");
 assert(typeof ListBrandProfileAttributesInput$ === "object");
 assert(typeof ListBrandProfileAttributesOutput$ === "object");
 assert(typeof ListBrandProfilesInput$ === "object");
@@ -282,6 +346,8 @@ assert(typeof TagResourceOutput$ === "object");
 assert(typeof TextParameters$ === "object");
 assert(typeof UntagResourceInput$ === "object");
 assert(typeof UntagResourceOutput$ === "object");
+assert(typeof UpdateAgreementAcceptanceInput$ === "object");
+assert(typeof UpdateAgreementAcceptanceOutput$ === "object");
 assert(typeof UpdateBrandProfileAttributeInput$ === "object");
 assert(typeof UpdateBrandProfileAttributeOutput$ === "object");
 assert(typeof UpdateBrandProfileFromRegistrationInput$ === "object");
@@ -304,6 +370,8 @@ assert(typeof ValidationExceptionField$ === "object");
 assert(typeof VoiceParameters$ === "object");
 assert(typeof WhatsAppParameters$ === "object");
 // enums
+assert(typeof AcceptanceStatus === "object");
+assert(typeof AgreementStatus === "object");
 assert(typeof BrandProfileAttributeType === "object");
 assert(typeof CodeType === "object");
 assert(typeof JobResourceType === "object");
@@ -335,6 +403,8 @@ assert(typeof waitForJobSuccess === "function");
 assert(typeof waitUntilBrandProfileActive === "function");
 assert(typeof waitUntilJobSuccess === "function");
 // paginators
+assert(typeof paginateListAgreementAcceptances === "function");
+assert(typeof paginateListAgreements === "function");
 assert(typeof paginateListBrandProfileAttributes === "function");
 assert(typeof paginateListBrandProfiles === "function");
 assert(typeof paginateListJobs === "function");
