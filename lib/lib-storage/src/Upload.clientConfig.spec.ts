@@ -37,6 +37,16 @@ describe("Upload clientConfig", () => {
     expect(destroy).toHaveBeenCalledOnce();
   });
 
+  it("does not create a client until done() is called", async () => {
+    const upload = new Upload({
+      clientConfig: { region: "us-west-2", credentials, requestHandler: requestHandler() },
+      params: { Bucket: "b", Key: "k", Body: "hello" },
+    });
+    expect((upload as any).client).toBeUndefined();
+    await upload.done();
+    expect((upload as any).client).toBeInstanceOf(S3Client);
+  });
+
   it("does not destroy a client passed in", async () => {
     const client = new S3Client({ region: "us-west-2", credentials, requestHandler: requestHandler() });
     const destroy = vi.spyOn(client, "destroy");

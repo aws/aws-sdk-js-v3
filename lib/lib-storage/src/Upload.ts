@@ -5,6 +5,7 @@ import type {
   CreateMultipartUploadCommandInput,
   CreateMultipartUploadCommandOutput,
   PutObjectCommandInput,
+  S3ClientConfig,
   Tag,
   UploadPartCommandInput,
 } from "@aws-sdk/client-s3";
@@ -60,7 +61,8 @@ export class Upload extends EventEmitter {
   private readonly leavePartsOnError: boolean = false;
   private readonly tags: Tag[] = [];
 
-  private readonly client: S3Client;
+  private client!: S3Client;
+  private readonly clientConfig?: S3ClientConfig;
   private readonly ownsClient: boolean;
   private readonly params: PutObjectCommandInput &
     Partial<CreateMultipartUploadCommandInput & UploadPartCommandInput & CompleteMultipartUploadCommandInput>;
@@ -121,9 +123,12 @@ export class Upload extends EventEmitter {
 
     this.__validateInput();
 
-    // Created last so a failed validation does not leave an open client behind.
     this.ownsClient = !options.client;
-    this.client = options.client ?? new S3Client(options.clientConfig!);
+    if (options.client) {
+      this.client = options.client;
+    } else {
+      this.clientConfig = options.clientConfig;
+    }
   }
 
   async abort(): Promise<void> {
@@ -141,6 +146,10 @@ export class Upload extends EventEmitter {
       );
     }
     this.sent = true;
+    if (this.ownsClient) {
+      // Created here so a client only exists for an upload that runs.
+      this.client = new S3Client(this.clientConfig!);
+    }
     const upload = this.__doMultipartUpload();
     try {
       return await Promise.race([upload, this.__abortTimeout(this.abortController.signal)]);
