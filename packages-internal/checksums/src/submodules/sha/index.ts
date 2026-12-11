@@ -6,4 +6,5 @@ export { Sha512 } from "./sha512/Sha512";
 export { Sha512Js } from "./sha512/Sha512Js";
 export { Sha512WebCrypto } from "./sha512/Sha512WebCrypto";
 
+export type { ShaWebCryptoOptions } from "@smithy/core/checksum";
 export { Sha256, Sha256Js, Sha256Node } from "@smithy/core/checksum";
