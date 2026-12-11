@@ -35,6 +35,17 @@ const packageDirs = [
 ];
 const errors = [];
 
+const CLIENT_REEXPORT_SUBPATHS = new Set([
+  "@aws-sdk/lib-dynamodb/client",
+  "@aws-sdk/lib-dynamodb/client-dynamodb",
+  "@aws-sdk/lib-sqs/client",
+  "@aws-sdk/lib-sqs/client-sqs",
+  "@aws-sdk/lib-storage/client",
+  "@aws-sdk/lib-storage/client-s3",
+  "@aws-sdk/lib-transfer-manager/client",
+  "@aws-sdk/lib-transfer-manager/client-s3",
+]);
+
 // Collect all .d.ts entry points upfront.
 const dtsEntries = []; // { dtsPath, name, version, cjsPath, exportConfig? }
 
@@ -61,7 +72,7 @@ for (const packageRoot of packageDirs) {
         if (fs.existsSync(subCjsPath) && fs.existsSync(subDtsPath)) {
           const subName = `${name}/${exportPath.replace("./", "")}`;
           // Mirrors the client package, which is snapshotted on its own.
-          if (/^@aws-sdk\/lib-[a-z-]+\/client(-[a-z0-9-]+)?$/.test(subName)) {
+          if (CLIENT_REEXPORT_SUBPATHS.has(subName)) {
             continue;
           }
           dtsEntries.push({ dtsPath: subDtsPath, name: subName, version, cjsPath: subCjsPath });
