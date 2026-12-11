@@ -170,29 +170,25 @@ final class DocumentBareBonesClientGenerator implements Runnable {
     }
 
     private void generateStaticFactoryFrom() {
-        writer.openBlock(
-            "static from(client: $L, translateConfig?: $L) {",
-            "}",
-            serviceName,
-            DocumentClientUtils.CLIENT_TRANSLATE_CONFIG_TYPE,
-            () -> {
-                writer.write("return new $L(client, translateConfig);", DocumentClientUtils.CLIENT_NAME);
-            }
-        );
-        writer.write("");
+        writer.write("static from(client: $L, translateConfig?: $L): $L;", serviceName, DocumentClientUtils.CLIENT_TRANSLATE_CONFIG_TYPE, DocumentClientUtils.CLIENT_NAME);
         writer.writeDocs("""
             Creates the client from config, using this package's own copy of
             `@aws-sdk/client-dynamodb`. `destroy()` closes the client created here.
 
             @public
             """);
+        writer.write("static from(config?: $LConfig, translateConfig?: $L): $L;", serviceName, DocumentClientUtils.CLIENT_TRANSLATE_CONFIG_TYPE, DocumentClientUtils.CLIENT_NAME);
         writer.openBlock(
-            "static fromConfig(config: $LConfig = {}, translateConfig?: $L) {",
+            "static from(clientOrConfig: $L | $LConfig = {}, translateConfig?: $L) {",
             "}",
+            serviceName,
             serviceName,
             DocumentClientUtils.CLIENT_TRANSLATE_CONFIG_TYPE,
             () -> {
-                writer.write("const client = new $L(config);", serviceName);
+                writer.write("// Duck-typed so a client from another package copy still takes the client path.");
+                writer.openBlock("if (typeof ($L as $L).send === \"function\") {", "}", "clientOrConfig", serviceName,
+                    () -> writer.write("return new $L(clientOrConfig as $L, translateConfig);", DocumentClientUtils.CLIENT_NAME, serviceName));
+                writer.write("const client = new $L(clientOrConfig as $LConfig);", serviceName, serviceName);
                 writer.write("const doc = new $L(client, translateConfig);", DocumentClientUtils.CLIENT_NAME);
                 writer.write("doc.ownedClient = client;");
                 writer.write("return doc;");

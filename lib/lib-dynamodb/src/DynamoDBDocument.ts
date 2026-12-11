@@ -104,10 +104,7 @@ import { DynamoDBClient, type DynamoDBClientConfig } from "@aws-sdk/client-dynam
  * @see {@link https://www.npmjs.com/package/@aws-sdk/client-dynamodb | @aws-sdk/client-dynamodb}
  */
 export class DynamoDBDocument extends DynamoDBDocumentClient {
-  static from(client: DynamoDBClient, translateConfig?: TranslateConfig) {
-    return new DynamoDBDocument(client, translateConfig);
-  }
-
+  static from(client: DynamoDBClient, translateConfig?: TranslateConfig): DynamoDBDocument;
   /**
    * Creates the client from config, using this package's own copy of
    * `@aws-sdk/client-dynamodb`. `destroy()` closes the client created here.
@@ -115,8 +112,13 @@ export class DynamoDBDocument extends DynamoDBDocumentClient {
    * @public
    *
    */
-  static fromConfig(config: DynamoDBClientConfig = {}, translateConfig?: TranslateConfig) {
-    const client = new DynamoDBClient(config);
+  static from(config?: DynamoDBClientConfig, translateConfig?: TranslateConfig): DynamoDBDocument;
+  static from(clientOrConfig: DynamoDBClient | DynamoDBClientConfig = {}, translateConfig?: TranslateConfig) {
+    // Duck-typed so a client from another package copy still takes the client path.
+    if (typeof (clientOrConfig as DynamoDBClient).send === "function") {
+      return new DynamoDBDocument(clientOrConfig as DynamoDBClient, translateConfig);
+    }
+    const client = new DynamoDBClient(clientOrConfig as DynamoDBClientConfig);
     const doc = new DynamoDBDocument(client, translateConfig);
     doc.ownedClient = client;
     return doc;

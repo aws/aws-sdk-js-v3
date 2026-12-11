@@ -6,31 +6,42 @@ import { DynamoDBDocumentClient } from "./DynamoDBDocumentClient";
 
 const credentials = { accessKeyId: "test", secretAccessKey: "test" };
 
-describe("fromConfig", () => {
+describe("from(config)", () => {
   it("creates a DynamoDBDocument from client config", async () => {
-    const doc = DynamoDBDocument.fromConfig({ region: "us-west-2", credentials });
+    const doc = DynamoDBDocument.from({ region: "us-west-2", credentials });
     expect(doc).toBeInstanceOf(DynamoDBDocument);
     expect(await doc.config.region()).toBe("us-west-2");
   });
 
   it("creates a DynamoDBDocumentClient from client config", async () => {
-    const doc = DynamoDBDocumentClient.fromConfig({ region: "us-west-2", credentials });
+    const doc = DynamoDBDocumentClient.from({ region: "us-west-2", credentials });
     expect(doc).toBeInstanceOf(DynamoDBDocumentClient);
     expect(await doc.config.region()).toBe("us-west-2");
   });
 
   it("accepts no arguments", () => {
-    expect(DynamoDBDocument.fromConfig()).toBeInstanceOf(DynamoDBDocument);
+    expect(DynamoDBDocument.from()).toBeInstanceOf(DynamoDBDocument);
+  });
+
+  it("takes the client path for a client from another package copy", () => {
+    const foreign = {
+      send: vi.fn(),
+      config: new DynamoDBClient({ region: "us-west-2", credentials }).config,
+      middlewareStack: new DynamoDBClient({ region: "us-west-2", credentials }).middlewareStack,
+    } as any;
+    const doc = DynamoDBDocument.from(foreign);
+    expect(doc.config).toBe(foreign.config);
+    expect((doc as any).ownedClient).toBeUndefined();
   });
 
   it("passes translateConfig through", () => {
     const translateConfig = { marshallOptions: { removeUndefinedValues: true } };
-    const doc = DynamoDBDocument.fromConfig({ region: "us-west-2", credentials }, translateConfig);
+    const doc = DynamoDBDocument.from({ region: "us-west-2", credentials }, translateConfig);
     expect(doc.config.translateConfig).toBe(translateConfig);
   });
 
   it("sends requests through the created client", async () => {
-    const doc = DynamoDBDocument.fromConfig({
+    const doc = DynamoDBDocument.from({
       region: "us-west-2",
       credentials,
       requestHandler: {
@@ -49,8 +60,8 @@ describe("fromConfig", () => {
 });
 
 describe("destroy", () => {
-  it("destroys a client created by fromConfig", () => {
-    const doc = DynamoDBDocument.fromConfig({ region: "us-west-2", credentials });
+  it("destroys a client created from config", () => {
+    const doc = DynamoDBDocument.from({ region: "us-west-2", credentials });
     const destroy = vi.spyOn((doc as any).ownedClient as DynamoDBClient, "destroy");
     doc.destroy();
     expect(destroy).toHaveBeenCalledOnce();

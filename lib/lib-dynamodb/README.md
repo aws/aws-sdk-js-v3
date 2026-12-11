@@ -94,13 +94,13 @@ const ddbDocClient = DynamoDBDocument.from(client); // client is DynamoDB client
 ```
 
 To let this package create the DynamoDB client from its own copy of
-`@aws-sdk/client-dynamodb`, pass client config to `fromConfig()`. Calling
+`@aws-sdk/client-dynamodb`, pass client config to `from()` instead of a client. Calling
 `destroy()` closes a client created this way.
 
 ```js
 import { DynamoDBDocument } from "@aws-sdk/lib-dynamodb";
 
-const ddbDocClient = DynamoDBDocument.fromConfig({ region: "us-west-2" });
+const ddbDocClient = DynamoDBDocument.from({ region: "us-west-2" });
 ```
 
 The client, commands and exceptions are also exported from the same copy:

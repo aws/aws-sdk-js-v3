@@ -3,9 +3,9 @@ import { DynamoDBDocument } from "@aws-sdk/lib-dynamodb";
 import { HttpResponse } from "@smithy/core/protocols";
 import { describe, expect, test as it } from "vitest";
 
-describe("DynamoDBDocument.fromConfig", () => {
+describe("DynamoDBDocument.from(config)", () => {
   it("marshalls the request and unmarshalls the response through a client it created", async () => {
-    const doc = DynamoDBDocument.fromConfig({
+    const doc = DynamoDBDocument.from({
       region: "us-west-2",
       credentials: { accessKeyId: "INTEG", secretAccessKey: "INTEG" },
     });
