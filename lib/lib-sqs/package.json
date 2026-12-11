@@ -79,7 +79,7 @@
     "test:e2e:watch": "yarn g:vitest watch -c vitest.config.e2e.mts"
   },
   "dependencies": {
-    "@aws-sdk/client-sqs": "workspace:^3.1189.0",
+    "@aws-sdk/client-sqs": "workspace:3.1189.0",
     "tslib": "^2.6.2"
   },
   "devDependencies": {

@@ -3914,7 +3914,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@aws-sdk/client-dynamodb@workspace:3.1189.0, @aws-sdk/client-dynamodb@workspace:^3.1189.0, @aws-sdk/client-dynamodb@workspace:clients/client-dynamodb":
+"@aws-sdk/client-dynamodb@workspace:3.1189.0, @aws-sdk/client-dynamodb@workspace:clients/client-dynamodb":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/client-dynamodb@workspace:clients/client-dynamodb"
   dependencies:
@@ -8519,7 +8519,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@aws-sdk/client-s3@workspace:3.1189.0, @aws-sdk/client-s3@workspace:^3.1189.0, @aws-sdk/client-s3@workspace:clients/client-s3":
+"@aws-sdk/client-s3@workspace:3.1189.0, @aws-sdk/client-s3@workspace:clients/client-s3":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/client-s3@workspace:clients/client-s3"
   dependencies:
@@ -9423,7 +9423,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@aws-sdk/client-sqs@workspace:3.1189.0, @aws-sdk/client-sqs@workspace:^3.1189.0, @aws-sdk/client-sqs@workspace:clients/client-sqs":
+"@aws-sdk/client-sqs@workspace:3.1189.0, @aws-sdk/client-sqs@workspace:clients/client-sqs":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/client-sqs@workspace:clients/client-sqs"
   dependencies:
@@ -10905,7 +10905,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@aws-sdk/lib-dynamodb@workspace:lib/lib-dynamodb"
   dependencies:
-    "@aws-sdk/client-dynamodb": "workspace:^3.1189.0"
+    "@aws-sdk/client-dynamodb": "workspace:3.1189.0"
     "@aws-sdk/core": "workspace:^3.981.4"
     "@aws-sdk/util-dynamodb": "workspace:^3.996.10"
     "@smithy/core": "npm:^3.42.0"
@@ -10938,7 +10938,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@aws-sdk/lib-sqs@workspace:lib/lib-sqs"
   dependencies:
-    "@aws-sdk/client-sqs": "workspace:^3.1189.0"
+    "@aws-sdk/client-sqs": "workspace:3.1189.0"
     "@tsconfig/recommended": "npm:1.0.1"
     "@types/node": "npm:^20.14.8"
     concurrently: "npm:7.0.0"
@@ -10953,7 +10953,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@aws-sdk/lib-storage@workspace:lib/lib-storage"
   dependencies:
-    "@aws-sdk/client-s3": "workspace:^3.1189.0"
+    "@aws-sdk/client-s3": "workspace:3.1189.0"
     "@smithy/core": "npm:^3.42.0"
     "@smithy/types": "npm:^4.21.0"
     "@tsconfig/recommended": "npm:1.0.1"
@@ -10975,7 +10975,7 @@ __metadata:
   resolution: "@aws-sdk/lib-transfer-manager@workspace:preview/lib-transfer-manager"
   dependencies:
     "@aws-sdk/checksums": "workspace:^3.1002.9"
-    "@aws-sdk/client-s3": "workspace:^3.1189.0"
+    "@aws-sdk/client-s3": "workspace:3.1189.0"
     "@aws-sdk/core": "workspace:^3.981.4"
     "@aws-sdk/xhr-http-handler": "workspace:3.1189.0"
     "@smithy/core": "npm:^3.42.0"
