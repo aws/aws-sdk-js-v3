@@ -6,11 +6,19 @@ package software.amazon.smithy.aws.typescript.codegen;
 
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.List;
+import software.amazon.smithy.codegen.core.CodegenException;
 import software.amazon.smithy.codegen.core.Symbol;
 import software.amazon.smithy.codegen.core.SymbolProvider;
 import software.amazon.smithy.model.Model;
+import software.amazon.smithy.model.knowledge.PaginatedIndex;
+import software.amazon.smithy.model.knowledge.PaginationInfo;
+import software.amazon.smithy.model.shapes.CollectionShape;
+import software.amazon.smithy.model.shapes.MapShape;
+import software.amazon.smithy.model.shapes.MemberShape;
 import software.amazon.smithy.model.shapes.OperationShape;
 import software.amazon.smithy.model.shapes.ServiceShape;
+import software.amazon.smithy.model.shapes.Shape;
 import software.amazon.smithy.typescript.codegen.TypeScriptDependency;
 import software.amazon.smithy.typescript.codegen.TypeScriptWriter;
 import software.amazon.smithy.utils.SmithyInternalApi;
@@ -20,6 +28,9 @@ final class DocumentClientPaginationGenerator implements Runnable {
 
     static final String PAGINATION_FOLDER = "pagination";
 
+    private final Model model;
+    private final ServiceShape service;
+    private final OperationShape operation;
     private final TypeScriptWriter writer;
 
     private final String operationTypeName;
@@ -37,6 +48,9 @@ final class DocumentClientPaginationGenerator implements Runnable {
         SymbolProvider symbolProvider,
         TypeScriptWriter writer
     ) {
+        this.model = model;
+        this.service = service;
+        this.operation = operation;
         this.writer = writer;
 
         Symbol operationSymbol = symbolProvider.toSymbol(operation);
@@ -82,6 +96,7 @@ final class DocumentClientPaginationGenerator implements Runnable {
         writer.write("export type { Paginator };");
 
         writePager();
+        writeItemsPager();
     }
 
     static String getOutputFilelocation(OperationShape operation) {
@@ -152,5 +167,44 @@ final class DocumentClientPaginationGenerator implements Runnable {
                        $4L
                      >(DynamoDBDocumentClient, $1LCommand, "ExclusiveStartKey", "LastEvaluatedKey", "Limit");
                              """, operationName, paginationType, inputTypeName, outputTypeName);
+    }
+
+    private void writeItemsPager() {
+        PaginationInfo info = PaginatedIndex.of(model).getPaginationInfo(service, operation).orElse(null);
+        if (info == null || info.getItemsMemberPath().isEmpty()) {
+            return;
+        }
+        List<MemberShape> itemsPath = info.getItemsMemberPath();
+        StringBuilder accessor = new StringBuilder(outputTypeName);
+        for (MemberShape member : itemsPath) {
+            accessor.insert(0, "NonNullable<").append("[\"").append(member.getMemberName()).append("\"]>");
+        }
+        MemberShape last = itemsPath.get(itemsPath.size() - 1);
+        Shape target = model.expectShape(last.getTarget());
+        String itemType;
+        if (target instanceof CollectionShape) {
+            itemType = accessor + "[number]";
+        } else if (target instanceof MapShape) {
+            itemType = "[string, Exclude<" + accessor + "[string], undefined>]";
+        } else {
+            throw new CodegenException(
+                "Paginated items member " + last.getId() + " must target a list or map, found " + target.getType()
+            );
+        }
+        String itemsPathString = info.getPaginatedTrait().getItems().get();
+
+        writer.addImport("createItemsPaginator", "createItemsPaginator", TypeScriptDependency.SMITHY_CORE);
+        writer.writeDocs("@public");
+        writer.write("""
+                     export const paginate$1LItems: (
+                       config: $2L,
+                       input: $3L,
+                       ...additionalArguments: any
+                     ) => Paginator<$4L> = createItemsPaginator<
+                       $2L,
+                       $3L,
+                       $4L
+                     >(paginate$1L, $5S);
+                             """, operationName, paginationType, inputTypeName, itemType, itemsPathString);
     }
 }

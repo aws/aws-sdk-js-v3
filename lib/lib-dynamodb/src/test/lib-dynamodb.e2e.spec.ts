@@ -22,7 +22,7 @@ import type {
   TransactWriteCommandOutput,
   UpdateCommandOutput,
 } from "@aws-sdk/lib-dynamodb";
-import { DynamoDBDocument, NumberValue } from "@aws-sdk/lib-dynamodb";
+import { DynamoDBDocument, NumberValue, paginateQueryItems, paginateScanItems } from "@aws-sdk/lib-dynamodb";
 import { HttpRequest } from "@smithy/core/protocols";
 import { toUtf8 } from "@smithy/core/serde";
 import { afterAll, beforeAll, describe, expect, test as it } from "vitest";
@@ -209,6 +209,8 @@ describe(
       batchExecuteStatementReadBack: null as null | BatchExecuteStatementCommandOutput,
       query: null as null | QueryCommandOutput,
       scan: null as null | ScanCommandOutput,
+      queryItems: [] as any[],
+      scanItems: [] as any[],
       update: {} as Record<string, UpdateCommandOutput>,
       updateReadBack: {} as Record<string, GetCommandOutput>,
       delete: {} as Record<string, DeleteItemCommandOutput>,
@@ -539,6 +541,17 @@ describe(
         })
         .catch(passError);
 
+      for await (const item of paginateQueryItems(
+        { client: doc },
+        { TableName, KeyConditionExpression: `id = :id`, ExpressionAttributeValues: { ":id": "map" } }
+      )) {
+        log.queryItems.push(item);
+      }
+
+      for await (const item of paginateScanItems({ client: doc, pageSize: 10 }, { TableName })) {
+        log.scanItems.push(item);
+      }
+
       log.undefinedColumnWrite = await doc
         .put({
           TableName,
@@ -821,6 +834,15 @@ describe(
         id: "list",
         data: data.list,
       });
+    });
+
+    it("can paginate scan items", () => {
+      expect(log.scanItems).toContainEqual({ id: "map", data: data.map });
+      expect(log.scanItems).toContainEqual({ id: "list", data: data.list });
+    });
+
+    it("can paginate query items", () => {
+      expect(log.queryItems).toEqual([{ id: "map", data: data.map }]);
     });
 
     for (const [key, value] of Object.entries(data)) {

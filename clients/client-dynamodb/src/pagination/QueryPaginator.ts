@@ -1,5 +1,5 @@
 // smithy-typescript generated code
-import { createPaginator } from "@smithy/core";
+import { createItemsPaginator, createPaginator } from "@smithy/core";
 import type { Paginator } from "@smithy/types";
 
 import { QueryCommand, QueryCommandInput, QueryCommandOutput } from "../commands/QueryCommand";
@@ -18,3 +18,16 @@ export const paginateQuery: (
   QueryCommandInput,
   QueryCommandOutput
 >(DynamoDBClient, QueryCommand, "ExclusiveStartKey", "LastEvaluatedKey", "Limit");
+
+/**
+ * @public
+ */
+export const paginateQueryItems: (
+  config: DynamoDBPaginationConfiguration,
+  input: QueryCommandInput,
+  ...rest: any[]
+) => Paginator<NonNullable<QueryCommandOutput["Items"]>[number]> = createItemsPaginator<
+  DynamoDBPaginationConfiguration,
+  QueryCommandInput,
+  NonNullable<QueryCommandOutput["Items"]>[number]
+>(paginateQuery, "Items");
