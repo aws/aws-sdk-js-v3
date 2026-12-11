@@ -29,8 +29,9 @@ vi.mock("path");
 
 vi.mock("crypto");
 
-vi.mock("@aws-sdk/core/client", () => ({
-  setCredentialFeature: vi.fn((credentials) => credentials),
+vi.mock(import("@aws-sdk/core/client"), async (importOriginal) => ({
+  ...(await importOriginal()),
+  setCredentialFeature: vi.fn((credentials) => credentials) as any,
 }));
 
 const mock_login_session = "arn:aws:sts::012345678910:assumed-role/Admin/admin";
@@ -177,6 +178,31 @@ describe("LoginCredentialsFetcher", () => {
     expect(result.sessionToken).toBe("newRefreshedSessionToken");
     expect(result.accountId).toBe("012345678901");
     expect(mockClient.send).toHaveBeenCalled();
+  });
+
+  it("fails the Sign-In call after 60 seconds", async () => {
+    mockReadFile.mockResolvedValue(JSON.stringify(mockExpiredCreds));
+    mockClient.send.mockResolvedValue({
+      tokenOutput: {
+        accessToken: {
+          accessKeyId: "NEWREFRESHEDKEY",
+          secretAccessKey: "newRefreshedSecretKey",
+          sessionToken: "newRefreshedSessionToken",
+        },
+        refreshToken: "new_refresh_token",
+        expiresIn: 900,
+      },
+    });
+    const signal = new AbortController().signal;
+    const timeoutSpy = vi.spyOn(AbortSignal, "timeout").mockReturnValue(signal);
+
+    const fetcher = new LoginCredentialsFetcher(mockProfile);
+    vi.spyOn(fetcher as any, "generateDpop").mockResolvedValue("mock-dpop-proof");
+    await fetcher.loadCredentials();
+
+    expect(timeoutSpy).toHaveBeenCalledWith(60_000);
+    expect(mockClient.send).toHaveBeenCalledWith(expect.anything(), { abortSignal: signal });
+    timeoutSpy.mockRestore();
   });
 
   it("should throw error when refresh fails", async () => {

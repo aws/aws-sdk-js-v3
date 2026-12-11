@@ -1,3 +1,4 @@
+import { getCredentialRequestOptions } from "@aws-sdk/core/client";
 import type { CreateOAuth2TokenCommandInput } from "@aws-sdk/nested-clients/signin";
 import type { AwsCredentialIdentity, AwsIdentityProperties, Logger } from "@aws-sdk/types";
 import { CredentialsProviderError } from "@smithy/core/config";
@@ -131,7 +132,7 @@ export class LoginCredentialsFetcher {
     };
 
     try {
-      const response = await client.send(new CreateOAuth2TokenCommand(commandInput));
+      const response = await client.send(new CreateOAuth2TokenCommand(commandInput), getCredentialRequestOptions());
 
       const { accessKeyId, secretAccessKey, sessionToken } = response.tokenOutput?.accessToken ?? {};
       const { refreshToken, expiresIn } = response.tokenOutput ?? {};

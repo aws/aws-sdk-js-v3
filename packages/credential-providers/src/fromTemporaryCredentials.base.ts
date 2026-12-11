@@ -1,3 +1,4 @@
+import { getCredentialRequestOptions } from "@aws-sdk/core/client";
 import type { AssumeRoleCommandInput, STSClient, STSClientConfig } from "@aws-sdk/nested-clients/sts";
 import type {
   AwsIdentityProperties,
@@ -137,7 +138,7 @@ export const fromTemporaryCredentials = (
         stsClient.middlewareStack.use(plugin);
       }
     }
-    const { Credentials } = await stsClient.send(new AssumeRoleCommand(params));
+    const { Credentials } = await stsClient.send(new AssumeRoleCommand(params), getCredentialRequestOptions());
     if (!Credentials || !Credentials.AccessKeyId || !Credentials.SecretAccessKey) {
       throw new CredentialsProviderError(`Invalid response from STS.assumeRole call with role ${params.RoleArn}`, {
         logger,

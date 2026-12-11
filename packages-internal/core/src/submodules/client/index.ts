@@ -5,6 +5,8 @@ export { setCredentialFeature } from "./setCredentialFeature";
 export { setFeature } from "./setFeature";
 export { setTokenFeature } from "./setTokenFeature";
 export { getDefaultSocketTimeout } from "./getDefaultSocketTimeout";
+export { getCredentialRequestOptions } from "./credentialRequestTimeout";
+export { ncDefaultConfigProvider } from "./ncDefaultConfigProvider";
 
 // middleware-host-header
 export {
