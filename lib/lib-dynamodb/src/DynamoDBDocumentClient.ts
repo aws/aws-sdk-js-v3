@@ -212,16 +212,7 @@ export class DynamoDBDocumentClient extends __Client<__HttpHandlerOptions, Servi
     }
   }
 
-  static from(client: DynamoDBClient, translateConfig?: TranslateConfig): DynamoDBDocumentClient;
-  /**
-   * Creates the client from config, using this package's own copy of
-   * `@aws-sdk/client-dynamodb`. `destroy()` closes the client created here.
-   *
-   * @public
-   *
-   */
-  static from(config?: DynamoDBClientConfig, translateConfig?: TranslateConfig): DynamoDBDocumentClient;
-  static from(clientOrConfig: DynamoDBClient | DynamoDBClientConfig = {}, translateConfig?: TranslateConfig) {
+  public static from(clientOrConfig: DynamoDBClient | DynamoDBClientConfig = {}, translateConfig?: TranslateConfig): DynamoDBDocumentClient {
     // Duck-typed so a client from another package copy still takes the client path.
     if (typeof (clientOrConfig as DynamoDBClient).send === "function") {
       return new DynamoDBDocumentClient(clientOrConfig as DynamoDBClient, translateConfig);

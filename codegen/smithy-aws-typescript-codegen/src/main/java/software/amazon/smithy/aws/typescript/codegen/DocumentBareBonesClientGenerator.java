@@ -170,20 +170,13 @@ final class DocumentBareBonesClientGenerator implements Runnable {
     }
 
     private void generateStaticFactoryFrom() {
-        writer.write("static from(client: $L, translateConfig?: $L): $L;", serviceName, DocumentClientUtils.CLIENT_TRANSLATE_CONFIG_TYPE, DocumentClientUtils.CLIENT_NAME);
-        writer.writeDocs("""
-            Creates the client from config, using this package's own copy of
-            `@aws-sdk/client-dynamodb`. `destroy()` closes the client created here.
-
-            @public
-            """);
-        writer.write("static from(config?: $LConfig, translateConfig?: $L): $L;", serviceName, DocumentClientUtils.CLIENT_TRANSLATE_CONFIG_TYPE, DocumentClientUtils.CLIENT_NAME);
         writer.openBlock(
-            "static from(clientOrConfig: $L | $LConfig = {}, translateConfig?: $L) {",
+            "public static from(clientOrConfig: $L | $LConfig = {}, translateConfig?: $L): $L {",
             "}",
             serviceName,
             serviceName,
             DocumentClientUtils.CLIENT_TRANSLATE_CONFIG_TYPE,
+            DocumentClientUtils.CLIENT_NAME,
             () -> {
                 writer.write("// Duck-typed so a client from another package copy still takes the client path.");
                 writer.openBlock("if (typeof ($L as $L).send === \"function\") {", "}", "clientOrConfig", serviceName,
