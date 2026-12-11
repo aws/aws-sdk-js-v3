@@ -1,6 +1,11 @@
 import { concatBytes, toUint8Array } from "@smithy/core/serde";
 import type { Checksum, SourceData } from "@smithy/types";
 
+import {
+  type ResolvedShaWebCryptoOptions,
+  resolveShaWebCryptoOptions,
+  type ShaWebCryptoOptions,
+} from "../ShaWebCryptoOptions";
 import { Sha1Js } from "./Sha1Js";
 
 const { digest, sign, importKey } = globalThis?.crypto?.subtle ?? {};
@@ -8,11 +13,6 @@ const subtle: SubtleCrypto | undefined =
   typeof digest === "function" && typeof sign === "function" && typeof importKey === "function"
     ? globalThis.crypto.subtle
     : undefined;
-
-/**
- * Maximum bytes to buffer before falling back to streaming Sha1Js.
- */
-const MAX_PENDING_BYTES = 8 * 1024 * 1024;
 
 /**
  * SHA-1 using the Web Crypto API (crypto.subtle) when available,
@@ -29,8 +29,30 @@ export class Sha1WebCrypto implements Checksum {
   private pendingBytes = 0;
   private fallback?: Sha1Js;
   private finished = false;
+  private readonly options: ResolvedShaWebCryptoOptions;
 
-  public constructor(secret?: SourceData) {
+  /**
+   * Returns a constructor that applies `options` to every instance, for callers
+   * that construct checksums themselves with only a secret, such as the
+   * `checksumAlgorithms` client config:
+   *
+   * ```ts
+   * new S3Client({
+   *   checksumAlgorithms: { SHA1: Sha1WebCrypto.withOptions({ maxPendingBytes: 64 * 1024 * 1024 }) },
+   * });
+   * ```
+   */
+  public static withOptions(options: ShaWebCryptoOptions): new (secret?: SourceData) => Sha1WebCrypto {
+    const resolved = resolveShaWebCryptoOptions(options);
+    return class extends this {
+      public constructor(secret?: SourceData) {
+        super(secret, resolved);
+      }
+    };
+  }
+
+  public constructor(secret?: SourceData, options?: ShaWebCryptoOptions) {
+    this.options = resolveShaWebCryptoOptions(options);
     if (secret) {
       this.secret = toUint8Array(secret);
     }
@@ -48,7 +70,7 @@ export class Sha1WebCrypto implements Checksum {
     this.pending.push(data.slice());
     this.pendingBytes += data.byteLength;
 
-    if (this.pendingBytes >= MAX_PENDING_BYTES) {
+    if (this.pendingBytes >= this.options.maxPendingBytes) {
       this.switchToFallback();
     }
   }

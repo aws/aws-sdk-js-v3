@@ -1,6 +1,11 @@
 import { concatBytes, toUint8Array } from "@smithy/core/serde";
 import type { Checksum, SourceData } from "@smithy/types";
 
+import {
+  type ResolvedShaWebCryptoOptions,
+  resolveShaWebCryptoOptions,
+  type ShaWebCryptoOptions,
+} from "../ShaWebCryptoOptions";
 import { Sha512Js } from "./Sha512Js";
 
 const { digest, sign, importKey } = globalThis?.crypto?.subtle ?? ({} as SubtleCrypto);
@@ -9,11 +14,6 @@ const subtle: SubtleCrypto | undefined =
     ? globalThis.crypto.subtle
     : undefined;
 
-/**
- * Maximum bytes to buffer before falling back to streaming Sha512Js.
- */
-const MAX_PENDING_BYTES = 8 * 1024 * 1024;
-
 const BLOCK_SIZE = 128;
 
 /**
@@ -21,7 +21,7 @@ const BLOCK_SIZE = 128;
  * falling back to the pure JS implementation.
  *
  * Caution: WebCrypto digest() needs the whole message at once, so data is
- * buffered until MAX_PENDING_BYTES, then streamed through Sha512Js instead.
+ * buffered until `maxPendingBytes` (default 8 MiB), then streamed through Sha512Js instead.
  * @public
  */
 export class Sha512WebCrypto implements Checksum {
@@ -31,8 +31,30 @@ export class Sha512WebCrypto implements Checksum {
   private pendingBytes = 0;
   private fallback?: Sha512Js;
   private finished = false;
+  private readonly options: ResolvedShaWebCryptoOptions;
 
-  public constructor(secret?: SourceData) {
+  /**
+   * Returns a constructor that applies `options` to every instance, for callers
+   * that construct checksums themselves with only a secret, such as the
+   * `checksumAlgorithms` client config:
+   *
+   * ```ts
+   * new S3Client({
+   *   checksumAlgorithms: { SHA512: Sha512WebCrypto.withOptions({ maxPendingBytes: 64 * 1024 * 1024 }) },
+   * });
+   * ```
+   */
+  public static withOptions(options: ShaWebCryptoOptions): new (secret?: SourceData) => Sha512WebCrypto {
+    const resolved = resolveShaWebCryptoOptions(options);
+    return class extends this {
+      public constructor(secret?: SourceData) {
+        super(secret, resolved);
+      }
+    };
+  }
+
+  public constructor(secret?: SourceData, options?: ShaWebCryptoOptions) {
+    this.options = resolveShaWebCryptoOptions(options);
     if (secret !== undefined) {
       const key = toUint8Array(secret);
       // WHY: WebCrypto rejects zero-length HMAC keys; HMAC zero-pads keys to the block size, so a zero block is equivalent.
@@ -55,7 +77,7 @@ export class Sha512WebCrypto implements Checksum {
     this.pending.push(data.slice());
     this.pendingBytes += data.byteLength;
 
-    if (this.pendingBytes >= MAX_PENDING_BYTES) {
+    if (this.pendingBytes >= this.options.maxPendingBytes) {
       this.switchToFallback();
     }
   }
