@@ -29,8 +29,9 @@ vi.mock("path");
 
 vi.mock("crypto");
 
-vi.mock("@aws-sdk/core/client", () => ({
-  setCredentialFeature: vi.fn((credentials) => credentials),
+vi.mock(import("@aws-sdk/core/client"), async (importOriginal) => ({
+  ...(await importOriginal()),
+  setCredentialFeature: vi.fn((credentials) => credentials) as any,
 }));
 
 const mock_login_session = "arn:aws:sts::012345678910:assumed-role/Admin/admin";

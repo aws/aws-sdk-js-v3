@@ -1,3 +1,5 @@
+import { CREDENTIAL_REQUEST_TIMEOUT } from "./credentialRequestTimeout";
+
 /**
  * Default request handler options of a nested client: the client's defaults mode options with a 60 second
  * request timeout, so a credential source that accepts the connection but never responds fails instead of
@@ -12,6 +14,6 @@ export const ncDefaultConfigProvider =
   <T extends object>(defaultConfigProvider: () => Promise<T>) =>
   async () => ({
     ...(await defaultConfigProvider()),
-    requestTimeout: 60_000,
+    requestTimeout: CREDENTIAL_REQUEST_TIMEOUT,
     throwOnRequestTimeout: true,
   });
