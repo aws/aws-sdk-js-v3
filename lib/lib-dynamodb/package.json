@@ -14,6 +14,10 @@
     "directory": "lib/lib-dynamodb"
   },
   "files": [
+    "./client-dynamodb.d.ts",
+    "./client-dynamodb.js",
+    "./client.d.ts",
+    "./client.js",
     "dist-*/**"
   ],
   "main": "./dist-cjs/index.js",
@@ -23,7 +27,39 @@
     "<4.5": {
       "dist-types/*": [
         "dist-types/ts3.4/*"
+      ],
+      "*": [
+        "dist-types/ts3.4/submodules/*/index.d.ts"
       ]
+    }
+  },
+  "exports": {
+    ".": {
+      "types": "./dist-types/index.d.ts",
+      "module": "./dist-es/index.js",
+      "node": "./dist-cjs/index.js",
+      "import": "./dist-es/index.js",
+      "require": "./dist-cjs/index.js"
+    },
+    "./client-dynamodb": {
+      "types": "./dist-types/submodules/client-dynamodb/index.d.ts",
+      "module": "./dist-es/submodules/client-dynamodb/index.js",
+      "node": "./dist-cjs/submodules/client-dynamodb/index.js",
+      "import": "./dist-es/submodules/client-dynamodb/index.js",
+      "require": "./dist-cjs/submodules/client-dynamodb/index.js"
+    },
+    "./package.json": {
+      "module": "./package.json",
+      "node": "./package.json",
+      "import": "./package.json",
+      "require": "./package.json"
+    },
+    "./client": {
+      "types": "./dist-types/submodules/client/index.d.ts",
+      "module": "./dist-es/submodules/client/index.js",
+      "node": "./dist-cjs/submodules/client/index.js",
+      "import": "./dist-es/submodules/client/index.js",
+      "require": "./dist-cjs/submodules/client/index.js"
     }
   },
   "scripts": {
@@ -35,6 +71,8 @@
     "build:types:downlevel": "downlevel-dts dist-types dist-types/ts3.4",
     "clean": "premove dist-cjs dist-es dist-types",
     "extract:docs": "api-extractor run --local",
+    "lint": "node ../../scripts/validation/submodules-linter",
+    "prebuild": "yarn lint",
     "test": "yarn g:vitest run",
     "test:watch": "yarn g:vitest watch",
     "test:integration": "yarn g:vitest run -c vitest.config.integ.mts --mode development",
@@ -43,6 +81,7 @@
     "test:e2e:watch": "yarn g:vitest watch -c vitest.config.e2e.mts"
   },
   "dependencies": {
+    "@aws-sdk/client-dynamodb": "workspace:3.1189.0",
     "@aws-sdk/core": "workspace:^3.981.4",
     "@aws-sdk/util-dynamodb": "workspace:^3.996.10",
     "@smithy/core": "^3.42.0",
@@ -50,16 +89,12 @@
     "tslib": "^2.6.2"
   },
   "devDependencies": {
-    "@aws-sdk/client-dynamodb": "workspace:3.1189.0",
     "@tsconfig/recommended": "1.0.1",
     "@types/node": "^20.14.8",
     "concurrently": "7.0.0",
     "downlevel-dts": "0.10.1",
     "premove": "4.0.0",
     "typescript": "~7.0.2"
-  },
-  "peerDependencies": {
-    "@aws-sdk/client-dynamodb": "workspace:^3.1189.0"
   },
   "engines": {
     "node": ">=20.0.0"

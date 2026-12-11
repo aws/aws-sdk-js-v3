@@ -79,6 +79,14 @@ Timing options are in milliseconds.
 | `abortSignal`                                    |                    | Aborting stops gracefully.                                                                             |
 | `beforeRequest`                                  |                    | Called before each receive. May be async. Throwing stops polling.                                      |
 
+## Using the same client copy
+
+`clientConfig` makes the poller create its `SQSClient` from this package's own copy of `@aws-sdk/client-sqs`. Everything exported by `@aws-sdk/client-sqs` is also exported by `@aws-sdk/lib-sqs/client`, so you don't need a direct dependency on the client:
+
+```js
+import { SQSClient, QueueDoesNotExist } from "@aws-sdk/lib-sqs/client";
+```
+
 ## Events
 
 - `message`: a message was received.

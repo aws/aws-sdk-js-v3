@@ -14,6 +14,10 @@
     "directory": "preview/lib-transfer-manager"
   },
   "files": [
+    "./client-s3.d.ts",
+    "./client-s3.js",
+    "./client.d.ts",
+    "./client.js",
     "./transfer-manager.d.ts",
     "./transfer-manager.js",
     "./worker.d.ts",
@@ -62,6 +66,26 @@
       "node": "./dist-cjs/submodules/transfer-manager/index.js",
       "import": "./dist-es/submodules/transfer-manager/index.js",
       "require": "./dist-cjs/submodules/transfer-manager/index.js"
+    },
+    "./client-s3": {
+      "types": "./dist-types/submodules/client-s3/index.d.ts",
+      "module": "./dist-es/submodules/client-s3/index.js",
+      "node": "./dist-cjs/submodules/client-s3/index.js",
+      "import": "./dist-es/submodules/client-s3/index.js",
+      "require": "./dist-cjs/submodules/client-s3/index.js"
+    },
+    "./package.json": {
+      "module": "./package.json",
+      "node": "./package.json",
+      "import": "./package.json",
+      "require": "./package.json"
+    },
+    "./client": {
+      "types": "./dist-types/submodules/client/index.d.ts",
+      "module": "./dist-es/submodules/client/index.js",
+      "node": "./dist-cjs/submodules/client/index.js",
+      "import": "./dist-es/submodules/client/index.js",
+      "require": "./dist-cjs/submodules/client/index.js"
     }
   },
   "publishConfig": {
@@ -86,6 +110,7 @@
   },
   "dependencies": {
     "@aws-sdk/checksums": "workspace:^3.1002.9",
+    "@aws-sdk/client-s3": "workspace:3.1189.0",
     "@aws-sdk/core": "workspace:^3.981.4",
     "@smithy/core": "^3.42.0",
     "@smithy/node-http-handler": "^4.14.2",
@@ -93,7 +118,6 @@
     "tslib": "^2.6.2"
   },
   "devDependencies": {
-    "@aws-sdk/client-s3": "workspace:3.1189.0",
     "@aws-sdk/xhr-http-handler": "workspace:3.1189.0",
     "@tsconfig/recommended": "1.0.1",
     "@types/node": "^20.14.8",
@@ -101,9 +125,6 @@
     "downlevel-dts": "0.10.1",
     "premove": "4.0.0",
     "typescript": "~7.0.2"
-  },
-  "peerDependencies": {
-    "@aws-sdk/client-s3": "workspace:^3.1189.0"
   },
   "engines": {
     "node": ">=20.0.0"

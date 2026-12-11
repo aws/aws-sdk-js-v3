@@ -3,7 +3,11 @@
     "lib": ["es5", "es2015.collection", "dom"],
     "outDir": "dist-cjs",
     "rootDir": "src",
-    "noCheck": true
+    "noCheck": true,
+    "paths": {
+      "@aws-sdk/lib-sqs/client-sqs": ["./src/submodules/client-sqs/index.ts"],
+      "@aws-sdk/lib-sqs/client": ["./src/submodules/client/index.ts"]
+    }
   },
   "extends": "../../tsconfig.cjs.json",
   "include": ["src/"]

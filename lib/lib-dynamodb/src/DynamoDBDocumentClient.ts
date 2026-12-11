@@ -149,6 +149,7 @@ export type DynamoDBDocumentClientResolvedConfig = DynamoDBClientResolvedConfig 
  */
 export class DynamoDBDocumentClient extends __Client<__HttpHandlerOptions, ServiceInputTypes, ServiceOutputTypes, DynamoDBDocumentClientResolvedConfig> {
   readonly config: DynamoDBDocumentClientResolvedConfig;
+  protected ownedClient?: DynamoDBClient;
 
   protected constructor(client: DynamoDBClient, translateConfig?: TranslateConfig) {
     super(client.config);
@@ -211,11 +212,18 @@ export class DynamoDBDocumentClient extends __Client<__HttpHandlerOptions, Servi
     }
   }
 
-  static from(client: DynamoDBClient, translateConfig?: TranslateConfig) {
-    return new DynamoDBDocumentClient(client, translateConfig);
+  public static from(clientOrConfig: DynamoDBClient | DynamoDBClientConfig = {}, translateConfig?: TranslateConfig): DynamoDBDocumentClient {
+    // Duck-typed so a client from another package copy still takes the client path.
+    if (typeof (clientOrConfig as DynamoDBClient).send === "function") {
+      return new DynamoDBDocumentClient(clientOrConfig as DynamoDBClient, translateConfig);
+    }
+    const client = new DynamoDBClient(clientOrConfig as DynamoDBClientConfig);
+    const doc = new DynamoDBDocumentClient(client, translateConfig);
+    doc.ownedClient = client;
+    return doc;
   }
 
   destroy(): void {
-    // A no-op, since client is passed in constructor
+    this.ownedClient?.destroy();
   }
 }

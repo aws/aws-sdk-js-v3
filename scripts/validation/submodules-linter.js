@@ -5,6 +5,9 @@ const walk = require("../utils/walk");
 const singlePkg =
   process.argv.indexOf("--pkg") !== -1 ? process.argv[process.argv.indexOf("--pkg") + 1] : path.basename(process.cwd());
 
+// Submodule carriers that may export from the root. Other submodule carriers may not.
+const ROOT_EXPORT_EXEMPTIONS = new Set(["lib-dynamodb", "lib-sqs", "lib-storage"]);
+
 const submodulePackages = process.argv.includes("--all")
   ? [
       ...fs.readdirSync(path.join(__dirname, "..", "..", "packages")),
@@ -183,7 +186,7 @@ export * from "./dist-types/submodules/${submodule}/index";
      * Relative imports bypass conditional exports (browser/react-native resolution).
      */
     const rootIndex = path.join(root, "src", "index.ts");
-    if (fs.existsSync(rootIndex)) {
+    if (fs.existsSync(rootIndex) && !ROOT_EXPORT_EXEMPTIONS.has(submodulePackage)) {
       const rootSource = fs.readFileSync(rootIndex, "utf-8");
       const relImports = (rootSource.match(/from "(\.\.?\/[^"]+)"/g) || []).map((m) => m.match(/"([^"]+)"/)[1]);
       for (const rel of relImports) {

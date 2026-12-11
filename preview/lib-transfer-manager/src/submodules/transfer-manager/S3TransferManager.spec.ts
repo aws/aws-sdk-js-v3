@@ -1,3 +1,4 @@
+import type { S3ClientConfig } from "@aws-sdk/client-s3";
 import { S3, S3Client } from "@aws-sdk/client-s3";
 import { createReadStream, existsSync, readFileSync } from "node:fs";
 import { mkdir, mkdtemp, readdir, readFile, rm, stat, symlink, writeFile } from "node:fs/promises";
@@ -67,6 +68,45 @@ describe("S3TransferManager Unit Tests", () => {
       expect(tm.responseChecksumValidation).toBe("WHEN_REQUIRED");
       expect(tm.multipartDownloadType).toBe("RANGE");
       expect(tm.eventListeners).toEqual(eventListeners);
+    });
+
+    it("Should create the S3 client from a config passed as s3", async () => {
+      const tm = new S3TransferManager({ s3: { region: "eu-west-1" } }) as any;
+      expect(tm.s3).toBeInstanceOf(S3Client);
+      expect(await tm.s3.config.region()).toBe("eu-west-1");
+    });
+
+    it("Should take the client path for a client from another package copy", () => {
+      const foreign = { send: vi.fn(), config: {} } as any;
+      const tm = new S3TransferManager({ s3: foreign }) as any;
+      expect(tm.s3).toBe(foreign);
+    });
+
+    it("Should apply the checksum options over the s3 config", async () => {
+      const tm = new S3TransferManager({
+        s3: { region: "eu-west-1", requestChecksumCalculation: "WHEN_REQUIRED" },
+        requestChecksumCalculation: "WHEN_SUPPORTED",
+      }) as any;
+      expect(await tm.s3.config.requestChecksumCalculation()).toBe("WHEN_SUPPORTED");
+    });
+
+    it("Should use its own checksum options for a client it creates", async () => {
+      const tm = new S3TransferManager({
+        s3: { region: "eu-west-1", requestChecksumCalculation: "WHEN_REQUIRED" },
+      }) as any;
+      expect(tm.requestChecksumCalculation).toBe("WHEN_SUPPORTED");
+      expect(await tm.s3.config.requestChecksumCalculation()).toBe("WHEN_SUPPORTED");
+    });
+
+    it("Should not read checksum options from an S3 client", () => {
+      const tm = new S3TransferManager({ s3: client }) as any;
+      expect(tm.requestChecksumCalculation).toBe("WHEN_SUPPORTED");
+      expect(tm.responseChecksumValidation).toBe("WHEN_SUPPORTED");
+    });
+
+    it("Should accept a prebuilt S3ClientConfig", () => {
+      const shared: S3ClientConfig = { region: "eu-west-1" };
+      expect(() => new S3TransferManager({ s3: shared })).not.toThrow();
     });
 
     it("Should throw an error given targetPartSizeBytes smaller than minimum", () => {

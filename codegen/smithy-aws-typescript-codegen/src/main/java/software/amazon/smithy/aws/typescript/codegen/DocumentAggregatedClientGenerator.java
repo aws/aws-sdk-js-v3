@@ -53,9 +53,9 @@ final class DocumentAggregatedClientGenerator implements Runnable {
 
     @Override
     public void run() {
-        // Note: using addImport would register this dependency on the dynamodb client, which must be avoided.
+        // Written as raw text so the generator does not add the dynamodb client to the generated dependencies.
         writer.write("""
-                     import type { DynamoDBClient } from "@aws-sdk/client-dynamodb";
+                     import { DynamoDBClient, type DynamoDBClientConfig } from "@aws-sdk/client-dynamodb";
                      """);
         writer.addRelativeImport(
             DocumentClientUtils.CLIENT_NAME,
@@ -81,12 +81,20 @@ final class DocumentAggregatedClientGenerator implements Runnable {
         String translateConfig = DocumentClientUtils.CLIENT_TRANSLATE_CONFIG_TYPE;
         writer.addRelativeImport(translateConfig, translateConfig, Paths.get(".", DocumentClientUtils.CLIENT_NAME));
         writer.openBlock(
-            "static from(client: $L, translateConfig?: $L) {",
+            "public static from(clientOrConfig: $L | $LConfig = {}, translateConfig?: $L): $L {",
             "}",
             serviceName,
+            serviceName,
             translateConfig,
+            DocumentClientUtils.CLIENT_FULL_NAME,
             () -> {
-                writer.write("return new $L(client, translateConfig);", DocumentClientUtils.CLIENT_FULL_NAME);
+                writer.write("// Duck-typed so a client from another package copy still takes the client path.");
+                writer.openBlock("if (typeof ($L as $L).send === \"function\") {", "}", "clientOrConfig", serviceName,
+                    () -> writer.write("return new $L(clientOrConfig as $L, translateConfig);", DocumentClientUtils.CLIENT_FULL_NAME, serviceName));
+                writer.write("const client = new $L(clientOrConfig as $LConfig);", serviceName, serviceName);
+                writer.write("const doc = new $L(client, translateConfig);", DocumentClientUtils.CLIENT_FULL_NAME);
+                writer.write("doc.ownedClient = client;");
+                writer.write("return doc;");
             }
         );
     }

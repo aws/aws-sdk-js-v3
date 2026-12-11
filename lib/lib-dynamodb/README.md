@@ -93,6 +93,22 @@ import { DynamoDBDocument } from "@aws-sdk/lib-dynamodb"; // ES6 import
 const ddbDocClient = DynamoDBDocument.from(client); // client is DynamoDB client
 ```
 
+To let this package create the DynamoDB client from its own copy of
+`@aws-sdk/client-dynamodb`, pass client config to `from()` instead of a client. Calling
+`destroy()` closes a client created this way.
+
+```js
+import { DynamoDBDocument } from "@aws-sdk/lib-dynamodb";
+
+const ddbDocClient = DynamoDBDocument.from({ region: "us-west-2" });
+```
+
+Everything exported by `@aws-sdk/client-dynamodb` is also exported by `@aws-sdk/lib-dynamodb/client`, so you don't need a direct dependency on the client:
+
+```js
+import { DynamoDB, ConditionalCheckFailedException } from "@aws-sdk/lib-dynamodb/client";
+```
+
 ### Configuration
 
 The configuration for marshalling and unmarshalling can be sent as an optional
