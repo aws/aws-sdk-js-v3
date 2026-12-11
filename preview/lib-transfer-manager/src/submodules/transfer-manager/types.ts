@@ -21,17 +21,13 @@ import type { AddEventListenerOptions, EventListener, RemoveEventListenerOptions
 export interface S3TransferManagerConfig {
   /**
    * The low level S3 client that will be used to send requests to S3.
+   * Pass a config instead of a client to create the client from this package's own copy
+   * of `@aws-sdk/client-s3`. `requestChecksumCalculation` and `responseChecksumValidation`
+   * then default to the values in that config, and are overridden by this configuration's
+   * own options of the same name. Only the string form of these two options is accepted,
+   * anything else throws.
    */
-  s3?: S3Client;
-  /**
-   * Config used to create the S3 client from this package's own copy of
-   * `@aws-sdk/client-s3`. Ignored if `s3` is provided.
-   * `requestChecksumCalculation` and `responseChecksumValidation` default to the values
-   * set here, and are overridden by this configuration's own options of the same name.
-   * With `s3` provided, these two defaults are not read either.
-   * Only the string form of these two options is accepted, anything else throws.
-   */
-  clientConfig?: S3ClientConfig;
+  s3?: S3Client | S3ClientConfig;
   /**
    * The desired part size to use in a multipart transfer. Defaults to 8 MB.
    * Does not apply to the last part. The actual part size may be larger than

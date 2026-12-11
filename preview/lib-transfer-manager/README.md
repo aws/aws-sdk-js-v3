@@ -52,13 +52,13 @@ const tm = new S3TransferManager({
 ```
 
 To let the transfer manager create the S3 client from its own copy of `@aws-sdk/client-s3`,
-pass `clientConfig`. Import commands and exceptions from the `client-s3` subpath to stay on the same copy.
+pass a config as `s3` instead of a client. Import commands and exceptions from the `client-s3` subpath to stay on the same copy.
 
 ```js
 import { S3TransferManager } from "@aws-sdk/lib-transfer-manager";
 import { NoSuchKey } from "@aws-sdk/lib-transfer-manager/client-s3";
 
-const tm = new S3TransferManager({ clientConfig: { region: "us-west-2" } });
+const tm = new S3TransferManager({ s3: { region: "us-west-2" } });
 ```
 
 For the full list of configuration options, see the documentation comments on

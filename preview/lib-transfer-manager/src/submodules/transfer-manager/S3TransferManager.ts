@@ -9,6 +9,7 @@ import type {
   ListObjectsV2CommandInput,
   PutObjectCommandInput,
   PutObjectCommandOutput,
+  S3ClientConfig,
   UploadPartCommandInput,
 } from "@aws-sdk/client-s3";
 import {
@@ -170,14 +171,15 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
 
   protected constructor(config: S3TransferManagerConfig, deps: S3TransferManagerRuntimeDependencies) {
     this.deps = deps;
-    const fromClientConfig = config.s3 ? undefined : config.clientConfig;
+    // Duck-typed so a client from another package copy still takes the client path.
+    const s3Config = typeof (config.s3 as S3Client | undefined)?.send === "function" ? undefined : config.s3;
     this.requestChecksumCalculation = checksumOption(
       "requestChecksumCalculation",
-      config.requestChecksumCalculation ?? fromClientConfig?.requestChecksumCalculation
+      config.requestChecksumCalculation ?? (s3Config as S3ClientConfig | undefined)?.requestChecksumCalculation
     );
     this.responseChecksumValidation = checksumOption(
       "responseChecksumValidation",
-      config.responseChecksumValidation ?? fromClientConfig?.responseChecksumValidation
+      config.responseChecksumValidation ?? (s3Config as S3ClientConfig | undefined)?.responseChecksumValidation
     );
     this.maxConcurrentUploads = config.maxConcurrentUploads ?? 32;
     this.maxConcurrentDownloads = config.maxConcurrentDownloads ?? 32;
@@ -186,12 +188,13 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
     this.logger = config.logger ?? new LogLevel("warn");
 
     this.s3 =
-      config.s3 ??
-      new S3Client({
-        ...config.clientConfig,
-        requestChecksumCalculation: this.requestChecksumCalculation,
-        responseChecksumValidation: this.responseChecksumValidation,
-      });
+      config.s3 && !s3Config
+        ? (config.s3 as S3Client)
+        : new S3Client({
+            ...(s3Config as S3ClientConfig | undefined),
+            requestChecksumCalculation: this.requestChecksumCalculation,
+            responseChecksumValidation: this.responseChecksumValidation,
+          });
 
     if (this.workerThreadCount > 1) {
       this.workerHttpHandler = new this.deps.WorkerHttpHandler({
