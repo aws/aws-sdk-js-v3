@@ -5,13 +5,13 @@
 
 ### Creating the client from config
 
-Pass `clientConfig` instead of `client` to let this package create the S3 client from its own copy of `@aws-sdk/client-s3`. This avoids version mismatches when the app and this package resolve different copies of the client, for example with a Lambda layer.
+Pass a config as `client` to let this package create the S3 client from its own copy of `@aws-sdk/client-s3`. This avoids version mismatches when the app and this package resolve different copies of the client, for example with a Lambda layer.
 
 ```js
 import { Upload } from "@aws-sdk/lib-storage";
 
 const upload = new Upload({
-  clientConfig: { region: "us-west-2" },
+  client: { region: "us-west-2" },
   params: { Bucket, Key, Body },
 });
 await upload.done();

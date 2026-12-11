@@ -104,7 +104,7 @@ export class Upload extends EventEmitter {
     if (!this.params) {
       throw new Error(`InputError: Upload requires params to be passed to upload.`);
     }
-    if (!options.client && !options.clientConfig) {
+    if (!options.client) {
       throw new Error(`InputError: Upload requires a AWS client to do uploads with.`);
     }
 
@@ -123,11 +123,12 @@ export class Upload extends EventEmitter {
 
     this.__validateInput();
 
-    this.ownsClient = !options.client;
-    if (options.client) {
-      this.client = options.client;
+    // Duck-typed so a client from another package copy still takes the client path.
+    this.ownsClient = typeof (options.client as S3Client).send !== "function";
+    if (this.ownsClient) {
+      this.clientConfig = options.client as S3ClientConfig;
     } else {
-      this.clientConfig = options.clientConfig;
+      this.client = options.client as S3Client;
     }
   }
 
@@ -154,7 +155,7 @@ export class Upload extends EventEmitter {
     try {
       return await Promise.race([upload, this.__abortTimeout(this.abortController.signal)]);
     } finally {
-      // A requestHandler passed in clientConfig belongs to the caller, and destroying the client would destroy it.
+      // A requestHandler passed in the config belongs to the caller, and destroying the client would destroy it.
       if (this.ownsClient && !this.clientConfig?.requestHandler) {
         // After an abort, cleanup requests can still be in flight. Don't wait on a hung request forever.
         let destroyed = false;

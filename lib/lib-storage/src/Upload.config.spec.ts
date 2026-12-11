@@ -13,19 +13,19 @@ const requestHandler = () =>
     })),
   }) as any;
 
-// Fakes S3 by command name, so clientConfig needs no requestHandler.
+// Fakes S3 by command name, so the config needs no requestHandler.
 const mockSend = (respond: (name: string) => Promise<any>) =>
   vi.spyOn(S3Client.prototype, "send").mockImplementation(((command: any) => respond(command.constructor.name)) as any);
 
-describe("Upload clientConfig", () => {
+describe("Upload with a client config", () => {
   afterEach(() => {
     vi.restoreAllMocks();
   });
 
-  it("creates a client from clientConfig and uploads", async () => {
+  it("creates a client from config and uploads", async () => {
     const handler = requestHandler();
     const upload = new Upload({
-      clientConfig: { region: "us-west-2", credentials, requestHandler: handler },
+      client: { region: "us-west-2", credentials, requestHandler: handler },
       params: { Bucket: "b", Key: "k", Body: "hello" },
     });
     const result = await upload.done();
@@ -37,18 +37,18 @@ describe("Upload clientConfig", () => {
     mockSend(async () => ({ ETag: '"abc"' }));
     const destroy = vi.spyOn(S3Client.prototype, "destroy");
     await new Upload({
-      clientConfig: { region: "us-west-2", credentials },
+      client: { region: "us-west-2", credentials },
       params: { Bucket: "b", Key: "k", Body: "hello" },
     }).done();
     expect(destroy).toHaveBeenCalledOnce();
   });
 
-  it("does not destroy a requestHandler passed in clientConfig", async () => {
+  it("does not destroy a requestHandler passed in the config", async () => {
     const handler = requestHandler();
     handler.destroy = vi.fn();
     for (const Key of ["k1", "k2"]) {
       await new Upload({
-        clientConfig: { region: "us-west-2", credentials, requestHandler: handler },
+        client: { region: "us-west-2", credentials, requestHandler: handler },
         params: { Bucket: "b", Key, Body: "hello" },
       }).done();
     }
@@ -56,12 +56,12 @@ describe("Upload clientConfig", () => {
     expect(handler.destroy).not.toHaveBeenCalled();
   });
 
-  it("does not destroy the client when clientConfig has requestHandler options", async () => {
+  it("does not destroy the client when the config has requestHandler options", async () => {
     mockSend(async () => ({ ETag: '"abc"' }));
     const destroy = vi.spyOn(S3Client.prototype, "destroy");
     const httpsAgent = new Agent({ keepAlive: true });
     await new Upload({
-      clientConfig: { region: "us-west-2", credentials, requestHandler: { httpsAgent } },
+      client: { region: "us-west-2", credentials, requestHandler: { httpsAgent } },
       params: { Bucket: "b", Key: "k", Body: "hello" },
     }).done();
     expect(destroy).not.toHaveBeenCalled();
@@ -70,7 +70,7 @@ describe("Upload clientConfig", () => {
 
   it("does not create a client until done() is called", async () => {
     const upload = new Upload({
-      clientConfig: { region: "us-west-2", credentials, requestHandler: requestHandler() },
+      client: { region: "us-west-2", credentials, requestHandler: requestHandler() },
       params: { Bucket: "b", Key: "k", Body: "hello" },
     });
     expect((upload as any).client).toBeUndefined();
@@ -85,26 +85,26 @@ describe("Upload clientConfig", () => {
     expect(destroy).not.toHaveBeenCalled();
   });
 
-  it("prefers client over clientConfig", async () => {
-    const handler = requestHandler();
-    const client = new S3Client({ region: "us-west-2", credentials, requestHandler: handler });
-    await new Upload({
-      client,
-      clientConfig: { region: "eu-west-1", credentials, requestHandler: requestHandler() },
+  it("takes the client path for a client from another package copy", async () => {
+    const foreign = new S3Client({ region: "us-west-2", credentials, requestHandler: requestHandler() });
+    const upload = new Upload({
+      client: { send: foreign.send.bind(foreign), config: foreign.config } as any,
       params: { Bucket: "b", Key: "k", Body: "hello" },
-    }).done();
-    expect(handler.handle).toHaveBeenCalledOnce();
+    });
+    expect((upload as any).ownsClient).toBe(false);
   });
 
-  it("throws without client or clientConfig", () => {
-    expect(() => new Upload({ params: { Bucket: "b", Key: "k", Body: "hello" } })).toThrow(/requires a AWS client/);
+  it("throws without a client", () => {
+    expect(() => new Upload({ params: { Bucket: "b", Key: "k", Body: "hello" } } as any)).toThrow(
+      /requires a AWS client/
+    );
   });
 
-  it("still validates input when given clientConfig", () => {
+  it("still validates input when given a config", () => {
     expect(
       () =>
         new Upload({
-          clientConfig: { region: "us-west-2", credentials },
+          client: { region: "us-west-2", credentials },
           partSize: 1,
           params: { Bucket: "b", Key: "k", Body: "hello" },
         })
@@ -133,7 +133,7 @@ describe("Upload clientConfig", () => {
       events.push("destroy");
     });
     upload = new Upload({
-      clientConfig: { region: "us-west-2", credentials },
+      client: { region: "us-west-2", credentials },
       partSize: 5 * 1024 * 1024,
       params: { Bucket: "b", Key: "k", Body: Buffer.alloc(6 * 1024 * 1024) },
     });
@@ -156,7 +156,7 @@ describe("Upload clientConfig", () => {
       });
       const destroy = vi.spyOn(S3Client.prototype, "destroy").mockImplementation(() => {});
       upload = new Upload({
-        clientConfig: { region: "us-west-2", credentials },
+        client: { region: "us-west-2", credentials },
         params: { Bucket: "b", Key: "k", Body: Buffer.alloc(6 * 1024 * 1024) },
       });
 
