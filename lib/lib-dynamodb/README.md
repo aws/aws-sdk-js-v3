@@ -103,7 +103,7 @@ import { DynamoDBDocument } from "@aws-sdk/lib-dynamodb";
 const ddbDocClient = DynamoDBDocument.from({ region: "us-west-2" });
 ```
 
-The client, commands and exceptions are also exported from the same copy:
+Everything exported by `@aws-sdk/client-dynamodb` is also exported by `@aws-sdk/lib-dynamodb/client`, so you don't need a direct dependency on the client:
 
 ```js
 import { DynamoDB, ConditionalCheckFailedException } from "@aws-sdk/lib-dynamodb/client";

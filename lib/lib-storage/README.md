@@ -19,7 +19,7 @@ await upload.done();
 
 The client is destroyed after the upload has settled. Each `Upload` creates its own client, so to upload many objects, pass one shared `client` instead.
 
-Use the `client-s3` subpath to import commands and exceptions from the same copy:
+Everything exported by `@aws-sdk/client-s3` is also exported by `@aws-sdk/lib-storage/client-s3`, so you don't need a direct dependency on the client:
 
 ```js
 import { S3Client, NoSuchKey } from "@aws-sdk/lib-storage/client-s3";

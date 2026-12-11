@@ -52,7 +52,7 @@ const tm = new S3TransferManager({
 ```
 
 To let the transfer manager create the S3 client from its own copy of `@aws-sdk/client-s3`,
-pass a config as `s3` instead of a client. Import commands and exceptions from the `client-s3` subpath to stay on the same copy.
+pass a config as `s3` instead of a client. Everything exported by `@aws-sdk/client-s3` is also exported by `@aws-sdk/lib-transfer-manager/client-s3`, so you don't need a direct dependency on the client.
 
 ```js
 import { S3TransferManager } from "@aws-sdk/lib-transfer-manager";
