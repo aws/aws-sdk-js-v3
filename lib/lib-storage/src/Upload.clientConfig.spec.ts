@@ -1,4 +1,5 @@
 import { S3Client } from "@aws-sdk/client-s3";
+import { Agent } from "node:https";
 import { afterEach, describe, expect, test as it, vi } from "vitest";
 
 import { Upload } from "./index";
@@ -11,6 +12,10 @@ const requestHandler = () =>
       response: { statusCode: 200, headers: { etag: '"abc"' }, body: Buffer.from("") },
     })),
   }) as any;
+
+// Fakes S3 by command name, so clientConfig needs no requestHandler.
+const mockSend = (respond: (name: string) => Promise<any>) =>
+  vi.spyOn(S3Client.prototype, "send").mockImplementation(((command: any) => respond(command.constructor.name)) as any);
 
 describe("Upload clientConfig", () => {
   afterEach(() => {
@@ -29,12 +34,38 @@ describe("Upload clientConfig", () => {
   });
 
   it("destroys a client it created after done()", async () => {
+    mockSend(async () => ({ ETag: '"abc"' }));
     const destroy = vi.spyOn(S3Client.prototype, "destroy");
     await new Upload({
-      clientConfig: { region: "us-west-2", credentials, requestHandler: requestHandler() },
+      clientConfig: { region: "us-west-2", credentials },
       params: { Bucket: "b", Key: "k", Body: "hello" },
     }).done();
     expect(destroy).toHaveBeenCalledOnce();
+  });
+
+  it("does not destroy a requestHandler passed in clientConfig", async () => {
+    const handler = requestHandler();
+    handler.destroy = vi.fn();
+    for (const Key of ["k1", "k2"]) {
+      await new Upload({
+        clientConfig: { region: "us-west-2", credentials, requestHandler: handler },
+        params: { Bucket: "b", Key, Body: "hello" },
+      }).done();
+    }
+    expect(handler.handle).toHaveBeenCalledTimes(2);
+    expect(handler.destroy).not.toHaveBeenCalled();
+  });
+
+  it("does not destroy the client when clientConfig has requestHandler options", async () => {
+    mockSend(async () => ({ ETag: '"abc"' }));
+    const destroy = vi.spyOn(S3Client.prototype, "destroy");
+    const httpsAgent = new Agent({ keepAlive: true });
+    await new Upload({
+      clientConfig: { region: "us-west-2", credentials, requestHandler: { httpsAgent } },
+      params: { Bucket: "b", Key: "k", Body: "hello" },
+    }).done();
+    expect(destroy).not.toHaveBeenCalled();
+    httpsAgent.destroy();
   });
 
   it("does not create a client until done() is called", async () => {
@@ -83,38 +114,26 @@ describe("Upload clientConfig", () => {
   it("destroys its client only after abort cleanup has finished", async () => {
     const events: string[] = [];
     let upload: Upload;
-    const handler = {
-      handle: vi.fn(async (request: any) => {
-        const query = request.query ?? {};
-        if (request.method === "POST" && "uploads" in query) {
-          return {
-            response: {
-              statusCode: 200,
-              headers: {},
-              body: Buffer.from(
-                "<InitiateMultipartUploadResult><Bucket>b</Bucket><Key>k</Key><UploadId>u</UploadId></InitiateMultipartUploadResult>"
-              ),
-            },
-          };
-        }
-        if (request.method === "PUT") {
-          await upload.abort();
-          return { response: { statusCode: 200, headers: { etag: '"p"' }, body: Buffer.from("") } };
-        }
-        if (request.method === "DELETE") {
-          await new Promise((resolve) => setTimeout(resolve, 20));
-          events.push("abort-request");
-          return { response: { statusCode: 204, headers: {}, body: Buffer.from("") } };
-        }
-        throw new Error(`unexpected ${request.method}`);
-      }),
-    } as any;
-
-    const destroy = vi.spyOn(S3Client.prototype, "destroy").mockImplementation(() => {
+    mockSend(async (name) => {
+      if (name === "CreateMultipartUploadCommand") {
+        return { UploadId: "u" };
+      }
+      if (name === "UploadPartCommand") {
+        await upload.abort();
+        return { ETag: '"p"' };
+      }
+      if (name === "AbortMultipartUploadCommand") {
+        await new Promise((resolve) => setTimeout(resolve, 20));
+        events.push("abort-request");
+        return {};
+      }
+      throw new Error(`unexpected ${name}`);
+    });
+    vi.spyOn(S3Client.prototype, "destroy").mockImplementation(() => {
       events.push("destroy");
     });
     upload = new Upload({
-      clientConfig: { region: "us-west-2", credentials, requestHandler: handler },
+      clientConfig: { region: "us-west-2", credentials },
       partSize: 5 * 1024 * 1024,
       params: { Bucket: "b", Key: "k", Body: Buffer.alloc(6 * 1024 * 1024) },
     });
@@ -128,26 +147,16 @@ describe("Upload clientConfig", () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     try {
       let upload: Upload;
-      const handler = {
-        handle: async (request: any) => {
-          if (request.method === "POST") {
-            return {
-              response: {
-                statusCode: 200,
-                headers: {},
-                body: Buffer.from(
-                  "<InitiateMultipartUploadResult><Bucket>b</Bucket><Key>k</Key><UploadId>u</UploadId></InitiateMultipartUploadResult>"
-                ),
-              },
-            };
-          }
-          await upload.abort();
-          return new Promise(() => {});
-        },
-      } as any;
+      mockSend(async (name) => {
+        if (name === "CreateMultipartUploadCommand") {
+          return { UploadId: "u" };
+        }
+        await upload.abort();
+        return new Promise(() => {});
+      });
       const destroy = vi.spyOn(S3Client.prototype, "destroy").mockImplementation(() => {});
       upload = new Upload({
-        clientConfig: { region: "us-west-2", credentials, requestHandler: handler },
+        clientConfig: { region: "us-west-2", credentials },
         params: { Bucket: "b", Key: "k", Body: Buffer.alloc(6 * 1024 * 1024) },
       });
 

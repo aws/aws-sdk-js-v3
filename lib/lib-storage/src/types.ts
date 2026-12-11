@@ -72,7 +72,8 @@ export interface Options extends Partial<Configuration> {
 
   /**
    * Config used to create an S3 client from this package's own copy of
-   * `@aws-sdk/client-s3`. The client is destroyed once the upload has settled.
+   * `@aws-sdk/client-s3`. The client is destroyed once the upload has settled,
+   * unless `requestHandler` is set here, since the caller may share that handler.
    * Ignored if `client` is provided.
    */
   clientConfig?: S3ClientConfig;

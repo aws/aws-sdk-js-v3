@@ -154,7 +154,8 @@ export class Upload extends EventEmitter {
     try {
       return await Promise.race([upload, this.__abortTimeout(this.abortController.signal)]);
     } finally {
-      if (this.ownsClient) {
+      // A requestHandler passed in clientConfig belongs to the caller, and destroying the client would destroy it.
+      if (this.ownsClient && !this.clientConfig?.requestHandler) {
         // After an abort, cleanup requests can still be in flight. Don't wait on a hung request forever.
         let destroyed = false;
         const destroy = () => {
