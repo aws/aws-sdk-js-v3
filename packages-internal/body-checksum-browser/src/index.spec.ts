@@ -46,18 +46,31 @@ describe("bodyChecksumGenerator for browser", () => {
     expect(treeHash).toBe("fcde2b2edba56bf408601fb721fe9b5c338d10ee429ea04fae5511b68fbf8fb9");
   });
 
+  it.each([
+    ["Uint8Array", () => new Uint8Array([98, 97, 114])],
+    ["Uint8Array subclass", () => new (class extends Uint8Array {})([98, 97, 114])],
+    ["ArrayBuffer", () => new Uint8Array([98, 97, 114]).buffer],
+    ["view with byteOffset", () => new Uint8Array([0, 98, 97, 114, 0]).subarray(1, 4)],
+  ])("will calculate the same sha256 hashes as a string when request body is a %s", async (_, makeBody) => {
+    const request = new HttpRequest({
+      ...sharedRequest,
+      body: makeBody(),
+    });
+
+    const [contentHash, treeHash] = await bodyChecksumGenerator(request, options);
+
+    expect(contentHash).toBe("fcde2b2edba56bf408601fb721fe9b5c338d10ee429ea04fae5511b68fbf8fb9");
+    expect(treeHash).toBe("fcde2b2edba56bf408601fb721fe9b5c338d10ee429ea04fae5511b68fbf8fb9");
+  });
+
   it("will reject when request body is a non-blob stream", async () => {
     const request = new HttpRequest({
       ...sharedRequest,
       body: new Readable(),
     });
 
-    try {
-      await bodyChecksumGenerator(request, options);
-    } catch (e) {
-      expect(e).toEqual(
-        new Error("Unable to calculate checksums for non-blob streams, received: Readable:[object Object].")
-      );
-    }
+    await expect(bodyChecksumGenerator(request, options)).rejects.toThrow(
+      "Unable to calculate checksum for a stream, buffer into a Blob, Uint8Array, or string first."
+    );
   });
 });
