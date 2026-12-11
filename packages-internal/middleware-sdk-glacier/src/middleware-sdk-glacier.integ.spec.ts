@@ -1,4 +1,5 @@
 import { requireRequestsFrom } from "@aws-sdk/aws-util-test/src";
+import { bodyChecksumGenerator } from "@aws-sdk/body-checksum-browser";
 import { Glacier } from "@aws-sdk/client-glacier";
 import { describe, expect, test as it } from "vitest";
 
@@ -54,6 +55,28 @@ describe("middleware-sdk-glacier", () => {
           vaultName: "vault",
           accountId: "1234",
           body: Buffer.from("abcd"),
+        });
+
+        expect.hasAssertions();
+      });
+
+      it("should set checksum headers with the browser generator for a JSON body", async () => {
+        const client = new Glacier({
+          region: "us-west-2",
+          bodyChecksumGenerator,
+        });
+
+        requireRequestsFrom(client).toMatch({
+          headers: {
+            "x-amz-content-sha256": "960da7425c5135ed5060b5d0e2dd09c86da9b81235191136009ce0ca9114d704",
+            "x-amz-sha256-tree-hash": "960da7425c5135ed5060b5d0e2dd09c86da9b81235191136009ce0ca9114d704",
+          },
+        });
+
+        await client.setVaultAccessPolicy({
+          accountId: "-",
+          vaultName: "vault",
+          policy: { Policy: "{}" },
         });
 
         expect.hasAssertions();
