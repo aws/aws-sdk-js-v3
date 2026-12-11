@@ -90,27 +90,12 @@ describe("S3TransferManager Unit Tests", () => {
       expect(await tm.s3.config.requestChecksumCalculation()).toBe("WHEN_SUPPORTED");
     });
 
-    it("Should default the checksum options from the s3 config", async () => {
+    it("Should use its own checksum options for a client it creates", async () => {
       const tm = new S3TransferManager({
-        s3: {
-          region: "eu-west-1",
-          requestChecksumCalculation: "WHEN_REQUIRED",
-          responseChecksumValidation: "WHEN_REQUIRED",
-        },
+        s3: { region: "eu-west-1", requestChecksumCalculation: "WHEN_REQUIRED" },
       }) as any;
-      expect(tm.requestChecksumCalculation).toBe("WHEN_REQUIRED");
-      expect(tm.responseChecksumValidation).toBe("WHEN_REQUIRED");
-      expect(await tm.s3.config.requestChecksumCalculation()).toBe("WHEN_REQUIRED");
-      expect(await tm.s3.config.responseChecksumValidation()).toBe("WHEN_REQUIRED");
-    });
-
-    it("Should throw if a checksum option in the s3 config is not a string", () => {
-      expect(
-        () => new S3TransferManager({ s3: { requestChecksumCalculation: (async () => "WHEN_REQUIRED") as any } })
-      ).toThrow(/requestChecksumCalculation must be/);
-      expect(() => new S3TransferManager({ s3: { responseChecksumValidation: "NEVER" as any } })).toThrow(
-        /responseChecksumValidation must be/
-      );
+      expect(tm.requestChecksumCalculation).toBe("WHEN_SUPPORTED");
+      expect(await tm.s3.config.requestChecksumCalculation()).toBe("WHEN_SUPPORTED");
     });
 
     it("Should not read checksum options from an S3 client", () => {
