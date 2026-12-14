@@ -1,6 +1,6 @@
 import { GetRoleCredentialsCommand, SSOClient } from "@aws-sdk/nested-clients/sso";
 import * as tokenProviders from "@aws-sdk/token-providers";
-import { CredentialsProviderError, getSSOTokenFromFile } from "@smithy/core/config";
+import { CredentialsProviderError, getSSOTokenFromFile, TokenProviderError } from "@smithy/core/config";
 import { afterEach, beforeEach, describe, expect, test as it, vi } from "vitest";
 
 import { resolveSSOCredentials } from "./resolveSSOCredentials";
@@ -58,9 +58,12 @@ describe(resolveSSOCredentials.name, () => {
   });
 
   it("throws error if getSSOTokenFromFile fails", async () => {
-    const expectedError = new CredentialsProviderError(
-      `The SSO session associated with this profile is invalid. ${refreshMessage}`,
-      SHOULD_FAIL_CREDENTIAL_CHAIN
+    const expectedError = Object.assign(
+      new CredentialsProviderError(
+        `The SSO session associated with this profile is invalid. ${refreshMessage}`,
+        SHOULD_FAIL_CREDENTIAL_CHAIN
+      ),
+      { [Symbol.for("unrecoverable")]: true }
     );
     vi.mocked(getSSOTokenFromFile).mockRejectedValue(new Error("error"));
 
@@ -127,11 +130,111 @@ describe(resolveSSOCredentials.name, () => {
     expect(mockTokenProviderFn).toHaveBeenCalledWith({ callerClientConfig: mockCallerClientConfig });
   });
 
+  describe("unrecoverable failures", () => {
+    it("marks UnauthorizedException from GetRoleCredentials, which means the token was rejected", async () => {
+      mockSsoSend.mockRejectedValue(Object.assign(new Error("token rejected"), { name: "UnauthorizedException" }));
+
+      const error = await resolveSSOCredentials(mockOptions).catch((e) => e);
+
+      expect(error[Symbol.for("unrecoverable")]).toBe(true);
+    });
+
+    it.each(["ThrottlingException", "InternalServerException"])(
+      "leaves %s from GetRoleCredentials recoverable",
+      async (name) => {
+        mockSsoSend.mockRejectedValue(Object.assign(new Error("sso is unwell"), { name }));
+
+        const error = await resolveSSOCredentials(mockOptions).catch((e) => e);
+
+        expect(error[Symbol.for("unrecoverable")]).toBeUndefined();
+      }
+    );
+
+    describe("when the SSO token provider throws a TokenProviderError", () => {
+      const failTokenProvider = () =>
+        vi.mocked(tokenProviders.fromSso).mockReturnValueOnce((async () => {
+          throw new TokenProviderError("Token is expired.", false);
+        }) as any);
+      const expiredToken = { ...mockToken, expiresAt: new Date(Date.now() - 60_000).toISOString() };
+      const resolve = (cachedCredentialsValid?: boolean) =>
+        resolveSSOCredentials({ ...mockOptions, ssoSession: "mock_sso_session", cachedCredentialsValid }).catch(
+          (e) => e
+        );
+
+      it("marks it when the cached token has expired and no cached credentials are valid", async () => {
+        failTokenProvider();
+        vi.mocked(getSSOTokenFromFile).mockResolvedValue(expiredToken);
+
+        const error = await resolve();
+
+        expect(error.message).toBe("Token is expired.");
+        expect(error[Symbol.for("unrecoverable")]).toBe(true);
+        expect(getSSOTokenFromFile).toHaveBeenCalledWith("mock_sso_session");
+      });
+
+      it("leaves it recoverable when the cached token has expired but cached credentials are still valid", async () => {
+        failTokenProvider();
+        vi.mocked(getSSOTokenFromFile).mockResolvedValue(expiredToken);
+
+        const error = await resolve(true);
+
+        expect(error).toBeInstanceOf(CredentialsProviderError);
+        expect(error.message).toBe("The SSO token has expired and could not be refreshed. Token is expired.");
+        expect(error[Symbol.for("unrecoverable")]).toBeUndefined();
+      });
+
+      it("leaves it recoverable when the cached token hasn't expired, so only its refresh failed", async () => {
+        failTokenProvider();
+
+        const error = await resolve();
+
+        expect(error.message).toBe("Token is expired.");
+        expect(error[Symbol.for("unrecoverable")]).toBeUndefined();
+      });
+
+      it("marks it when the cached token is missing, even if cached credentials are still valid", async () => {
+        failTokenProvider();
+        vi.mocked(getSSOTokenFromFile).mockRejectedValue(new Error("ENOENT"));
+
+        const error = await resolve(true);
+
+        expect(error[Symbol.for("unrecoverable")]).toBe(true);
+      });
+
+      it.each([
+        ["accessToken", { expiresAt: mockToken.expiresAt }],
+        ["expiresAt", { accessToken: "mockAccessToken" }],
+      ])("marks it when the cached token has no %s, even if cached credentials are still valid", async (_, token) => {
+        failTokenProvider();
+        vi.mocked(getSSOTokenFromFile).mockResolvedValue(token as any);
+
+        const error = await resolve(true);
+
+        expect(error[Symbol.for("unrecoverable")]).toBe(true);
+      });
+    });
+
+    it("leaves a non-token failure from the SSO token provider recoverable", async () => {
+      // e.g. a filesystem error reading the config files. Marking it would make the SDK raise
+      // instead of falling back on cached credentials.
+      vi.mocked(tokenProviders.fromSso).mockReturnValueOnce((async () => {
+        throw Object.assign(new Error("EMFILE: too many open files"), { code: "EMFILE" });
+      }) as any);
+
+      const error = await resolveSSOCredentials({ ...mockOptions, ssoSession: "mock_sso_session" }).catch((e) => e);
+
+      expect(error[Symbol.for("unrecoverable")]).toBeUndefined();
+    });
+  });
+
   describe("throws error on expiration", () => {
     afterEach(async () => {
-      const expectedError = new CredentialsProviderError(
-        `The SSO session associated with this profile has expired. ${refreshMessage}`,
-        SHOULD_FAIL_CREDENTIAL_CHAIN
+      const expectedError = Object.assign(
+        new CredentialsProviderError(
+          `The SSO session associated with this profile has expired. ${refreshMessage}`,
+          SHOULD_FAIL_CREDENTIAL_CHAIN
+        ),
+        { [Symbol.for("unrecoverable")]: true }
       );
 
       try {
@@ -146,6 +249,33 @@ describe(resolveSSOCredentials.name, () => {
       const mockExpiredToken = { ...mockToken, expiresAt: new Date(Date.now() - 60 * 1000).toISOString() };
       vi.mocked(getSSOTokenFromFile).mockResolvedValue(mockExpiredToken);
     });
+  });
+
+  it.each([
+    ["no accessToken", { expiresAt: new Date(Date.now() + 3600_000).toISOString() }],
+    ["no expiresAt", { accessToken: "mockAccessToken" }],
+    ["an expiresAt that isn't a date", { accessToken: "mockAccessToken", expiresAt: "soon" }],
+  ])("rejects a legacy token with %s as unrecoverable, without calling GetRoleCredentials", async (_, legacyToken) => {
+    vi.mocked(getSSOTokenFromFile).mockResolvedValue(legacyToken as any);
+
+    const error = await resolveSSOCredentials(mockOptions).catch((e) => e);
+
+    expect(error).toBeInstanceOf(CredentialsProviderError);
+    expect(error.message).toBe(`The SSO session associated with this profile is invalid. ${refreshMessage}`);
+    expect(error[Symbol.for("unrecoverable")]).toBe(true);
+    expect(mockSsoSend).not.toHaveBeenCalled();
+  });
+
+  it("leaves an expired legacy token recoverable while cached credentials are still valid", async () => {
+    vi.mocked(getSSOTokenFromFile).mockResolvedValue({
+      ...mockToken,
+      expiresAt: new Date(Date.now() - 60 * 1000).toISOString(),
+    });
+
+    const error = await resolveSSOCredentials({ ...mockOptions, cachedCredentialsValid: true }).catch((e) => e);
+
+    expect(error.message).toBe(`The SSO token has expired and could not be refreshed. ${refreshMessage}`);
+    expect(error[Symbol.for("unrecoverable")]).toBeUndefined();
   });
 
   describe("throws error on sso.getRoleCredentials call", () => {

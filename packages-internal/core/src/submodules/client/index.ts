@@ -8,6 +8,17 @@ export { getDefaultSocketTimeout } from "./getDefaultSocketTimeout";
 export { getCredentialRequestOptions } from "./credentialRequestTimeout";
 export { ncDefaultConfigProvider } from "./ncDefaultConfigProvider";
 
+// credential-refresh
+export { createCredentialRefreshProvider } from "./credential-refresh/createCredentialRefreshProvider";
+export { createProfileKeyedRefreshProvider } from "./credential-refresh/createProfileKeyedRefreshProvider";
+export { memoizeFactory } from "./credential-refresh/memoizeFactory";
+export { markUnrecoverable, markUnrecoverableStsError } from "./credential-refresh/unrecoverable";
+export type {
+  CredentialRefreshProvider,
+  CredentialRefreshProviderOptions,
+  CredentialSourceOptions,
+} from "./credential-refresh/types";
+
 // middleware-host-header
 export {
   hostHeaderMiddleware,
