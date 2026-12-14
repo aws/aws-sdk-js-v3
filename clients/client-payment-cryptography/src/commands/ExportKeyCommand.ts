@@ -48,7 +48,7 @@ export interface ExportKeyCommandOutput extends ExportKeyOutput, __MetadataBeare
  *           DeriveKey: true || false,
  *           NoRestrictions: true || false,
  *         },
- *         KeyExportability: "STRING_VALUE",
+ *         KeyExportability: "EXPORTABLE" || "NON_EXPORTABLE" || "SENSITIVE",
  *         KeyVersion: "STRING_VALUE",
  *         OptionalBlocks: { // OptionalBlocks
  *           "<keys>": "STRING_VALUE",
@@ -61,7 +61,7 @@ export interface ExportKeyCommandOutput extends ExportKeyOutput, __MetadataBeare
  *       ExportToken: "STRING_VALUE",
  *       SigningKeyIdentifier: "STRING_VALUE",
  *       SigningKeyCertificate: "STRING_VALUE",
- *       KeyBlockFormat: "STRING_VALUE", // required
+ *       KeyBlockFormat: "X9_TR34_2012", // required
  *       RandomNonce: "STRING_VALUE",
  *       KeyBlockHeaders: {
  *         KeyModesOfUse: {
@@ -75,7 +75,7 @@ export interface ExportKeyCommandOutput extends ExportKeyOutput, __MetadataBeare
  *           DeriveKey: true || false,
  *           NoRestrictions: true || false,
  *         },
- *         KeyExportability: "STRING_VALUE",
+ *         KeyExportability: "EXPORTABLE" || "NON_EXPORTABLE" || "SENSITIVE",
  *         KeyVersion: "STRING_VALUE",
  *         OptionalBlocks: {
  *           "<keys>": "STRING_VALUE",
@@ -85,7 +85,7 @@ export interface ExportKeyCommandOutput extends ExportKeyOutput, __MetadataBeare
  *     KeyCryptogram: { // ExportKeyCryptogram
  *       CertificateAuthorityPublicKeyIdentifier: "STRING_VALUE", // required
  *       WrappingKeyCertificate: "STRING_VALUE", // required
- *       WrappingSpec: "STRING_VALUE",
+ *       WrappingSpec: "RSA_OAEP_SHA_256" || "RSA_OAEP_SHA_512",
  *     },
  *     DiffieHellmanTr31KeyBlock: { // ExportDiffieHellmanTr31KeyBlock
  *       PrivateKeyIdentifier: "STRING_VALUE", // required
@@ -109,7 +109,7 @@ export interface ExportKeyCommandOutput extends ExportKeyOutput, __MetadataBeare
  *           DeriveKey: true || false,
  *           NoRestrictions: true || false,
  *         },
- *         KeyExportability: "STRING_VALUE",
+ *         KeyExportability: "EXPORTABLE" || "NON_EXPORTABLE" || "SENSITIVE",
  *         KeyVersion: "STRING_VALUE",
  *         OptionalBlocks: {
  *           "<keys>": "STRING_VALUE",
@@ -126,7 +126,7 @@ export interface ExportKeyCommandOutput extends ExportKeyOutput, __MetadataBeare
  *     ExportDukptInitialKey: { // ExportDukptInitialKey
  *       KeySerialNumber: "STRING_VALUE", // required
  *     },
- *     KeyCheckValueAlgorithm: "STRING_VALUE",
+ *     KeyCheckValueAlgorithm: "CMAC" || "ANSI_X9_24" || "HMAC" || "SHA_1",
  *   },
  * };
  * const command = new ExportKeyCommand(input);
@@ -134,10 +134,10 @@ export interface ExportKeyCommandOutput extends ExportKeyOutput, __MetadataBeare
  * // { // ExportKeyOutput
  * //   WrappedKey: { // WrappedKey
  * //     WrappingKeyArn: "STRING_VALUE", // required
- * //     WrappedKeyMaterialFormat: "STRING_VALUE", // required
+ * //     WrappedKeyMaterialFormat: "KEY_CRYPTOGRAM" || "TR31_KEY_BLOCK" || "TR34_KEY_BLOCK", // required
  * //     KeyMaterial: "STRING_VALUE", // required
  * //     KeyCheckValue: "STRING_VALUE",
- * //     KeyCheckValueAlgorithm: "STRING_VALUE",
+ * //     KeyCheckValueAlgorithm: "CMAC" || "ANSI_X9_24" || "HMAC" || "SHA_1",
  * //   },
  * // };
  *
