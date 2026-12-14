@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1190.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1189.0...v3.1190.0) (2026-12-14)
+
+
+### Features
+
+* **client-payment-cryptography-data:** Adds support for DK (ZKA) session key derivation to the GenerateMac, VerifyMac, EncryptData and DecryptData APIs, and DK (ZKA) PAC session key derivation to the TranslatePinData API. ([7972e4b](https://github.com/aws/aws-sdk-js-v3/commit/7972e4bf9a85f41f7932a3f542ec154a546ed267))
+
+
+
+
+
 # [3.1189.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1188.0...v3.1189.0) (2026-12-10)
 
 **Note:** Version bump only for package @aws-sdk/client-payment-cryptography-data

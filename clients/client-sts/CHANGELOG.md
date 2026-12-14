@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1190.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1189.0...v3.1190.0) (2026-12-14)
+
+
+### Bug Fixes
+
+* **packages-internal:** add credential source timeouts ([#8469](https://github.com/aws/aws-sdk-js-v3/issues/8469)) ([cbda22c](https://github.com/aws/aws-sdk-js-v3/commit/cbda22ca51608d5e9f8d0e53691edbd167605551))
+
+
+
+
+
 # [3.1189.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1188.0...v3.1189.0) (2026-12-10)
 
 **Note:** Version bump only for package @aws-sdk/client-sts

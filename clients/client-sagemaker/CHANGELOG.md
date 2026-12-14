@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1190.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1189.0...v3.1190.0) (2026-12-14)
+
+
+### Features
+
+* **client-sagemaker:** Add support for DetailedObservabilityConfig in SageMaker AI Training Jobs to publish detailed GPU (DCGM), host, network, and NCCL OpenTelemetry metrics from training instances to Amazon CloudWatch ([c48393a](https://github.com/aws/aws-sdk-js-v3/commit/c48393a633da9a2c3f29cbb0007172f870c25b7b))
+
+
+
+
+
 # [3.1189.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1188.0...v3.1189.0) (2026-12-10)
 
 **Note:** Version bump only for package @aws-sdk/client-sagemaker

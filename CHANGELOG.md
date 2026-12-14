@@ -3,6 +3,43 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1190.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1189.0...v3.1190.0) (2026-12-14)
+
+
+### Bug Fixes
+
+* **client-glacier:** enable Glacier body hashing for Uint8Array payloads ([#8470](https://github.com/aws/aws-sdk-js-v3/issues/8470)) ([f59c97d](https://github.com/aws/aws-sdk-js-v3/commit/f59c97d168277cb39be5714b3e5225e2b5627725))
+* **middleware-sdk-s3:** for background refresh error handling ([#8476](https://github.com/aws/aws-sdk-js-v3/issues/8476)) ([ee2a305](https://github.com/aws/aws-sdk-js-v3/commit/ee2a3054ae6b45d7a2540abfbbf618c138aa7006))
+* **packages-internal:** add credential source timeouts ([#8469](https://github.com/aws/aws-sdk-js-v3/issues/8469)) ([cbda22c](https://github.com/aws/aws-sdk-js-v3/commit/cbda22ca51608d5e9f8d0e53691edbd167605551))
+
+
+### Features
+
+* **client-continuum:** Adds support for Continuum for penetration testing in the Continuum SDK ([f062729](https://github.com/aws/aws-sdk-js-v3/commit/f062729519ee686fa4b4a3be15c2440d6e27a308))
+* **client-deadline:** Adds support for multi-Region fleets. Service-managed fleets can launch workers in additional AWS Regions when Amazon EC2 capacity is unavailable, queues can store job attachments in those Regions, and usage statistics can be grouped by Region. ([9142c18](https://github.com/aws/aws-sdk-js-v3/commit/9142c18f7d042bfea7627acb2532050eb0a40b27))
+* **client-detective:** Documentation update release for AWS service ([f4ef2d5](https://github.com/aws/aws-sdk-js-v3/commit/f4ef2d5914b504c51fcdb92eda195ee23fa7fa9f))
+* **client-eks:** Adds the PlatformVersionUpdate update type and the PreviousPlatformVersion update parameter to the Amazon EKS ListUpdates and DescribeUpdate APIs. ([2403fa0](https://github.com/aws/aws-sdk-js-v3/commit/2403fa0e80c9e80277322f66d1a3b5dc83123dba))
+* **client-inspector-scan:** Adds optional scanDuplicates, truncated, and useVendorAdvisories parameters to the ScanSbom request. ([1a9d974](https://github.com/aws/aws-sdk-js-v3/commit/1a9d974675ea4997bd415408b31e3a795d0b1be3))
+* **client-ivschat:** Documentation update release for AWS service ([58344a3](https://github.com/aws/aws-sdk-js-v3/commit/58344a3b7cbce967f02a6a05463c041a15a24779))
+* **client-kinesis-analytics-v2:** Documentation update release for AWS service ([999430e](https://github.com/aws/aws-sdk-js-v3/commit/999430ee9ac75a257f583933db47c379a774d823))
+* **client-license-manager-linux-subscriptions:** Documentation update release for AWS service ([566ff0d](https://github.com/aws/aws-sdk-js-v3/commit/566ff0d80f09692acf1857d4b52fe985e511046b))
+* **client-license-manager:** Documentation update release for AWS service ([ab4fa87](https://github.com/aws/aws-sdk-js-v3/commit/ab4fa877f471f94e67d975945b333116aa1520dd))
+* **client-network-firewall:** Adds support for Logical Operators in Container Associations. Customer can now combine conditions with AND, OR and NOT to build more precise filters and rules. ([d2fc6b1](https://github.com/aws/aws-sdk-js-v3/commit/d2fc6b1076d92ccfa5d6c179c02ca50db3ef0fd3))
+* **client-observabilityadmin:** Added new TagFieldSpecifications field support in VPCFlowLogParameters for Observability Admin Telemetry Rule for account and organization level ([2992c7b](https://github.com/aws/aws-sdk-js-v3/commit/2992c7be6dce97d49901b3e91194bcb23765b1a1))
+* **client-omics:** Amazon HealthOmics adds support for task level VPC Configurations ([51e3177](https://github.com/aws/aws-sdk-js-v3/commit/51e31774c2fb8a154b2221246d60d692da32cf7b))
+* **client-payment-cryptography-data:** Adds support for DK (ZKA) session key derivation to the GenerateMac, VerifyMac, EncryptData and DecryptData APIs, and DK (ZKA) PAC session key derivation to the TranslatePinData API. ([7972e4b](https://github.com/aws/aws-sdk-js-v3/commit/7972e4bf9a85f41f7932a3f542ec154a546ed267))
+* **client-payment-cryptography:** Adds new TR-31 key usage 11 to CreateKey and ImportKey, for keys used to derive DK (ZKA) PIN, MAC and data session keys. ([ac9f988](https://github.com/aws/aws-sdk-js-v3/commit/ac9f9883f48158a3a5f3e4e2240f00413bbfa3a4))
+* **client-resiliencehubv2:** Adding support for custom test templates and on-demand test reports in AWS Resilience Hub. ([a5a9ad0](https://github.com/aws/aws-sdk-js-v3/commit/a5a9ad001a46d6a016c729e541cb0042d1865b29))
+* **client-route-53:** Add paginator for ListHostedZonesByVPC API ([c2097b1](https://github.com/aws/aws-sdk-js-v3/commit/c2097b15a221ff4d663a47a84ab473220241a8f6))
+* **client-sagemaker:** Add support for DetailedObservabilityConfig in SageMaker AI Training Jobs to publish detailed GPU (DCGM), host, network, and NCCL OpenTelemetry metrics from training instances to Amazon CloudWatch ([c48393a](https://github.com/aws/aws-sdk-js-v3/commit/c48393a633da9a2c3f29cbb0007172f870c25b7b))
+* **client-vpc-lattice:** Amazon VPC Lattice now supports mutable max request duration on VPC Lattice Services ([3bed2ef](https://github.com/aws/aws-sdk-js-v3/commit/3bed2ef4581654103cf5cb54096380f905c9cb30))
+* **clients:** update client endpoints as of 2026-12-14 ([6c6da40](https://github.com/aws/aws-sdk-js-v3/commit/6c6da40535601585c785a053b26e61ebfd89c491))
+* **core:** add resilient credential refresh behavior  ([#8417](https://github.com/aws/aws-sdk-js-v3/issues/8417)) ([3802931](https://github.com/aws/aws-sdk-js-v3/commit/380293151478328654744b72e8441ff592645848))
+
+
+
+
+
 # [3.1189.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1188.0...v3.1189.0) (2026-12-10)
 
 

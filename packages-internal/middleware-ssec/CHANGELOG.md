@@ -64,6 +64,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.972.62 (2026-12-14)
+### Chores
+* **middleware-ssec:** update dependencies.
+
+
+
 # 3.972.61 (2026-12-10)
 ### Chores
 * **middleware-ssec:** update dependencies.

@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1190.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1189.0...v3.1190.0) (2026-12-14)
+
+
+### Features
+
+* **client-network-firewall:** Adds support for Logical Operators in Container Associations. Customer can now combine conditions with AND, OR and NOT to build more precise filters and rules. ([d2fc6b1](https://github.com/aws/aws-sdk-js-v3/commit/d2fc6b1076d92ccfa5d6c179c02ca50db3ef0fd3))
+
+
+
+
+
 # [3.1189.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1188.0...v3.1189.0) (2026-12-10)
 
 **Note:** Version bump only for package @aws-sdk/client-network-firewall

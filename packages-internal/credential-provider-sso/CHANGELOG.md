@@ -97,6 +97,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.974.0 (2026-12-14)
+### Features
+* **core:** add resilient credential refresh behavior  ([#8417](https://github.com/aws/aws-sdk-js-v3/issues/8417)) ([3802931](https://github.com/aws/aws-sdk-js-v3/commit/380293151478328654744b72e8441ff592645848))
+
+
+
 # 3.973.32 (2026-12-09)
 ### Chores
 * **credential-provider-sso:** update dependencies.

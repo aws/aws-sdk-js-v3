@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1190.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1189.0...v3.1190.0) (2026-12-14)
+
+
+### Features
+
+* **client-detective:** Documentation update release for AWS service ([f4ef2d5](https://github.com/aws/aws-sdk-js-v3/commit/f4ef2d5914b504c51fcdb92eda195ee23fa7fa9f))
+
+
+
+
+
 # [3.1189.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1188.0...v3.1189.0) (2026-12-10)
 
 **Note:** Version bump only for package @aws-sdk/client-detective

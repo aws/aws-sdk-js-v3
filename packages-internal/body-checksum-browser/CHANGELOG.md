@@ -43,6 +43,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.972.41 (2026-12-10)
+### Bug Fixes
+* **client-glacier:** enable Glacier body hashing for Uint8Array payloads ([#8470](https://github.com/aws/aws-sdk-js-v3/issues/8470)) ([f59c97d](https://github.com/aws/aws-sdk-js-v3/commit/f59c97d168277cb39be5714b3e5225e2b5627725))
+
+
+
 # 3.972.40 (2026-12-04)
 ### Chores
 * **codegen:** sync for credential invalidation retry and imds ([#8459](https://github.com/aws/aws-sdk-js-v3/issues/8459)) ([4230a51](https://github.com/aws/aws-sdk-js-v3/commit/4230a51b8e438c0d04fae83a17853311031d2843))

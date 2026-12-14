@@ -95,6 +95,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.973.79 (2026-12-14)
+### Chores
+* **util-user-agent-node:** update dependencies.
+
+
+
 # 3.973.78 (2026-12-09)
 ### Chores
 * **util-user-agent-node:** update dependencies.

@@ -91,6 +91,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.972.89 (2026-12-14)
+### Chores
+* **credential-provider-env:** update dependencies.
+
+
+
 # 3.972.88 (2026-12-09)
 ### Chores
 * **credential-provider-env:** update dependencies.

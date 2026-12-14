@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1190.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1189.0...v3.1190.0) (2026-12-14)
+
+
+### Features
+
+* **client-vpc-lattice:** Amazon VPC Lattice now supports mutable max request duration on VPC Lattice Services ([3bed2ef](https://github.com/aws/aws-sdk-js-v3/commit/3bed2ef4581654103cf5cb54096380f905c9cb30))
+
+
+
+
+
 # [3.1189.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1188.0...v3.1189.0) (2026-12-10)
 
 **Note:** Version bump only for package @aws-sdk/client-vpc-lattice

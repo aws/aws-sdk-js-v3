@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1190.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1189.0...v3.1190.0) (2026-12-14)
+
+
+### Features
+
+* **client-inspector-scan:** Adds optional scanDuplicates, truncated, and useVendorAdvisories parameters to the ScanSbom request. ([1a9d974](https://github.com/aws/aws-sdk-js-v3/commit/1a9d974675ea4997bd415408b31e3a795d0b1be3))
+
+
+
+
+
 # [3.1189.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1188.0...v3.1189.0) (2026-12-10)
 
 **Note:** Version bump only for package @aws-sdk/client-inspector-scan

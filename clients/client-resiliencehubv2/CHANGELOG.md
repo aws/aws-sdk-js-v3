@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1190.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1189.0...v3.1190.0) (2026-12-14)
+
+
+### Features
+
+* **client-resiliencehubv2:** Adding support for custom test templates and on-demand test reports in AWS Resilience Hub. ([a5a9ad0](https://github.com/aws/aws-sdk-js-v3/commit/a5a9ad001a46d6a016c729e541cb0042d1865b29))
+
+
+
+
+
 # [3.1189.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1188.0...v3.1189.0) (2026-12-10)
 
 **Note:** Version bump only for package @aws-sdk/client-resiliencehubv2

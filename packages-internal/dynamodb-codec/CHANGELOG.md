@@ -96,6 +96,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.973.65 (2026-12-14)
+### Chores
+* **dynamodb-codec:** update dependencies.
+
+
+
 # 3.973.64 (2026-12-09)
 ### Chores
 * **dynamodb-codec:** update dependencies.

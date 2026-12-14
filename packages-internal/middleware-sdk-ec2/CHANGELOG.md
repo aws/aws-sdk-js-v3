@@ -79,6 +79,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.972.77 (2026-12-14)
+### Chores
+* **middleware-sdk-ec2:** update dependencies.
+
+
+
 # 3.972.76 (2026-12-09)
 ### Chores
 * **middleware-sdk-ec2:** update dependencies.

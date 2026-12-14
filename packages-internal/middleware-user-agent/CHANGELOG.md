@@ -95,6 +95,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.972.93 (2026-12-14)
+### Chores
+* **middleware-user-agent:** update dependencies.
+
+
+
 # 3.972.92 (2026-12-09)
 ### Chores
 * **middleware-user-agent:** update dependencies.

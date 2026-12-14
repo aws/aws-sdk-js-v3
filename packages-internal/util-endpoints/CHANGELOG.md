@@ -64,6 +64,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.996.62 (2026-12-14)
+### Chores
+* **util-endpoints:** update dependencies.
+
+
+
 # 3.996.61 (2026-12-09)
 ### Chores
 * **util-endpoints:** update dependencies.
