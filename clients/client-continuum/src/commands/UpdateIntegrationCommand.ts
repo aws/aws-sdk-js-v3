@@ -23,9 +23,7 @@ export interface UpdateIntegrationCommandInput extends UpdateIntegrationInput {}
 export interface UpdateIntegrationCommandOutput extends UpdateIntegrationOutput, __MetadataBearer {}
 
 /**
- * Updates a Continuum integration. Only S3 integrations can be updated today; GitHub integrations
- * cannot be modified. The integration's name, provider type, and bucket remain fixed.
- *
+ * <p>Rotates the credentials used by an Amazon S3 integration. Only S3 integrations can be updated; GitHub integrations cannot be modified. The integration's name, provider type, and bucket remain fixed.</p> <p>The caller must have iam:PassRole permission for the supplied role, including when only the external ID changes. Continuum verifies that the role can be assumed with the requested external ID and can access the existing bucket before saving both credentials atomically. Omitting externalId preserves its current value. Repeating both current credentials leaves updatedAt unchanged, but still requires authorization and access validation.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

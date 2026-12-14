@@ -23,7 +23,7 @@ export interface DeleteEnvironmentCommandInput extends DeleteEnvironmentInput {}
 export interface DeleteEnvironmentCommandOutput extends __MetadataBearer {}
 
 /**
- * Deletes an environment and its associated resources.
+ * <p>Deletes an environment and its associated resources.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

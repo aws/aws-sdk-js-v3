@@ -23,7 +23,7 @@ export interface ListIntegrationsCommandInput extends ListIntegrationsInput {}
 export interface ListIntegrationsCommandOutput extends ListIntegrationsOutput, __MetadataBearer {}
 
 /**
- * Lists Continuum integrations owned by the forwarded customer account.
+ * <p>Lists the integrations in your account in descending integrationId order.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

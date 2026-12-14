@@ -23,7 +23,7 @@ export interface GetCodeScanCommandInput extends GetCodeScanInput {}
 export interface GetCodeScanCommandOutput extends GetCodeScanOutput, __MetadataBearer {}
 
 /**
- * Retrieves one customer-visible environment scan.
+ * <p>Retrieves one customer-visible environment scan.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

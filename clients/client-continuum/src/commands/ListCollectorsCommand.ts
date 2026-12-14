@@ -23,7 +23,7 @@ export interface ListCollectorsCommandInput extends ListCollectorsInput {}
 export interface ListCollectorsCommandOutput extends ListCollectorsOutput, __MetadataBearer {}
 
 /**
- * Lists the Collectors owned by the authenticated caller's account, including a Collector whose deletion is in progress. A Collector that is still being created is omitted. The account-scoped Collector quota currently permits at most one result, so no result ordering applies.
+ * <p>Lists the Collectors owned by the authenticated caller's account, including a Collector whose deletion is in progress. A Collector that is still being created is omitted. The account-scoped Collector quota currently permits at most one result, so no result ordering applies.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

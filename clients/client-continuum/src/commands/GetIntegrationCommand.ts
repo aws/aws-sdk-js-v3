@@ -23,7 +23,7 @@ export interface GetIntegrationCommandInput extends GetIntegrationInput {}
 export interface GetIntegrationCommandOutput extends GetIntegrationOutput, __MetadataBearer {}
 
 /**
- * Reads a Continuum integration owned by the forwarded customer account.
+ * <p>Retrieves information about an integration.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

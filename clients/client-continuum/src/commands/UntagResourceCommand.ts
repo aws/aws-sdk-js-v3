@@ -2,7 +2,8 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { UntagResourceInput, UntagResourceOutput } from "../models/models_0";
+import type { UntagResourceInput } from "../models/models_0";
+import type { UntagResourceOutput } from "../models/models_1";
 import { UntagResource$ } from "../schemas/schemas_0";
 
 /**

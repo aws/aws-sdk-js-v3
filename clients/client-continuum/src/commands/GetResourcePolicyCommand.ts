@@ -23,7 +23,7 @@ export interface GetResourcePolicyCommandInput extends GetResourcePolicyInput {}
 export interface GetResourcePolicyCommandOutput extends GetResourcePolicyOutput, __MetadataBearer {}
 
 /**
- * Retrieves the resource policy attached to a Continuum resource.
+ * <p>Retrieves the resource policy attached to a Continuum resource.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

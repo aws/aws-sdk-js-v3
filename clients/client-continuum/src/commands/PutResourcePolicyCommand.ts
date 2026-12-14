@@ -23,7 +23,7 @@ export interface PutResourcePolicyCommandInput extends PutResourcePolicyInput {}
 export interface PutResourcePolicyCommandOutput extends PutResourcePolicyOutput, __MetadataBearer {}
 
 /**
- * Creates or replaces the resource policy attached to a Continuum resource.
+ * <p>Creates or replaces the resource policy attached to a Continuum resource.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

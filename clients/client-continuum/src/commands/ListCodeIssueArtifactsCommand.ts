@@ -23,7 +23,7 @@ export interface ListCodeIssueArtifactsCommandInput extends ListCodeIssueArtifac
 export interface ListCodeIssueArtifactsCommandOutput extends ListCodeIssueArtifactsOutput, __MetadataBearer {}
 
 /**
- * Lists the artifacts attached to an issue in descending artifactId order. Content is returned by GetCodeIssueArtifact.
+ * <p>Lists the artifacts attached to an issue in descending artifactId order. Content is returned by GetCodeIssueArtifact.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

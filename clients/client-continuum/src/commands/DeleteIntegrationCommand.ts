@@ -23,7 +23,7 @@ export interface DeleteIntegrationCommandInput extends DeleteIntegrationInput {}
 export interface DeleteIntegrationCommandOutput extends __MetadataBearer {}
 
 /**
- * Deletes a Continuum integration owned by the forwarded customer account.
+ * <p>Deletes an integration and releases its name and account quota. Its retained CreateIntegration token receipt can still replay the original result without recreating the integration. Shared provider registrations are retained: deleting one integration does not remove provider access used by another integration. A fresh GitHub CreateIntegration attempt requires a fresh OAuth authorization code and a new clientToken.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

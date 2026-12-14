@@ -23,7 +23,7 @@ export interface UpdateCollectorCommandInput extends UpdateCollectorInput {}
 export interface UpdateCollectorCommandOutput extends UpdateCollectorOutput, __MetadataBearer {}
 
 /**
- * Updates the customer-controlled mutable properties of a Collector. Only the name and Kubernetes cluster IAM role can be changed.
+ * <p>Updates the customer-controlled mutable properties of a Collector. Only the name and Kubernetes cluster IAM role can be changed.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

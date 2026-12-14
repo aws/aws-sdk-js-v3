@@ -23,7 +23,7 @@ export interface CreateEnvironmentCommandInput extends CreateEnvironmentInput {}
 export interface CreateEnvironmentCommandOutput extends CreateEnvironmentOutput, __MetadataBearer {}
 
 /**
- * Creates an environment and starts its validation and any requested provisioning. Storage provisioning and dependency checks may continue after the initial 201 response; use GetEnvironment to observe completion.
+ * <p>Creates an environment and starts its validation and any requested provisioning. Storage provisioning and dependency checks may continue after the initial 201 response; use GetEnvironment to observe completion.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -66,6 +66,42 @@ export interface CreateEnvironmentCommandOutput extends CreateEnvironmentOutput,
  *         },
  *       },
  *     },
+ *     pentestConfiguration: { // PentestConfigurationInput
+ *       awsResources: { // PentestAwsResources
+ *         vpcs: [ // PentestVpcs
+ *           { // PentestVpc
+ *             vpcArn: "STRING_VALUE", // required
+ *             securityGroupArns: [ // PentestSecurityGroupArns // required
+ *               "STRING_VALUE",
+ *             ],
+ *             subnetArns: [ // PentestSubnetArns // required
+ *               "STRING_VALUE",
+ *             ],
+ *           },
+ *         ],
+ *         logGroups: [ // PentestLogGroupArns
+ *           "STRING_VALUE",
+ *         ],
+ *         s3Buckets: [ // PentestS3BucketArns
+ *           "STRING_VALUE",
+ *         ],
+ *         secretArns: [ // PentestSecretArns
+ *           "STRING_VALUE",
+ *         ],
+ *         lambdaFunctionArns: [ // PentestLambdaFunctionArns
+ *           "STRING_VALUE",
+ *         ],
+ *         iamRoles: [ // PentestIamRoleArns
+ *           "STRING_VALUE",
+ *         ],
+ *       },
+ *       targetDomainIds: [ // PentestTargetDomainIds
+ *         "STRING_VALUE",
+ *       ],
+ *     },
+ *   },
+ *   tags: { // TagMap
+ *     "<keys>": "STRING_VALUE",
  *   },
  * };
  * const command = new CreateEnvironmentCommand(input);
@@ -75,6 +111,9 @@ export interface CreateEnvironmentCommandOutput extends CreateEnvironmentOutput,
  * //   environmentArn: "STRING_VALUE", // required
  * //   status: "ACTIVE", // required
  * //   createdAt: new Date("TIMESTAMP"), // required
+ * //   tags: { // TagMap
+ * //     "<keys>": "STRING_VALUE",
+ * //   },
  * // };
  *
  * ```

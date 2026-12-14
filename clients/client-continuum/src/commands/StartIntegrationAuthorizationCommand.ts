@@ -23,11 +23,7 @@ export interface StartIntegrationAuthorizationCommandInput extends StartIntegrat
 export interface StartIntegrationAuthorizationCommandOutput extends StartIntegrationAuthorizationOutput, __MetadataBearer {}
 
 /**
- * Starts an OAuth authorization for a new Continuum integration. Returns a server-stored OAuth
- * `state` nonce and the PKCE code challenge for the matching code verifier HoFES retains. The
- * caller sends the state and code challenge to the provider's authorize endpoint; CreateIntegration
- * redeems the authorization code with the matching state.
- *
+ * <p>Starts an OAuth authorization for a new integration and returns the values the caller sends to the provider's authorization endpoint. The authorization belongs to the calling AWS account, can be redeemed once by CreateIntegration from that same account, and expires after ten minutes.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -65,6 +61,9 @@ export interface StartIntegrationAuthorizationCommandOutput extends StartIntegra
  *
  * @throws {@link InternalServerException} (server fault)
  *  <p>An unexpected error occurred on the server. Try the request again.</p>
+ *
+ * @throws {@link ServiceQuotaExceededException} (client fault)
+ *  <p>The request would exceed a service quota. Request a quota increase or reduce your usage, then try again.</p>
  *
  * @throws {@link ThrottlingException} (client fault)
  *  <p>The request was denied due to request throttling.</p>

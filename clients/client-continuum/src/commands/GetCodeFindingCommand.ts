@@ -23,7 +23,7 @@ export interface GetCodeFindingCommandInput extends GetCodeFindingInput {}
 export interface GetCodeFindingCommandOutput extends GetCodeFindingOutput, __MetadataBearer {}
 
 /**
- * Retrieves the current state and details of a finding.
+ * <p>Retrieves the current state and details of a finding.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

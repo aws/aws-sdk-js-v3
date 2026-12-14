@@ -23,7 +23,7 @@ export interface GetCodeIssueCommandInput extends GetCodeIssueInput {}
 export interface GetCodeIssueCommandOutput extends GetCodeIssueOutput, __MetadataBearer {}
 
 /**
- * Retrieves the current state and details of an issue.
+ * <p>Retrieves the current state and details of an issue.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

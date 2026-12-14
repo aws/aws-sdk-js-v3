@@ -6,7 +6,7 @@
 
 AWS SDK for JavaScript Continuum Client for Node.js, Browser and React Native.
 
-AWS Continuum finds, validates, prioritizes, and remediates code vulnerabilities across the source repositories and AWS resources in your environments.
+<p>AWS Continuum finds, validates, prioritizes, and remediates code vulnerabilities across the source repositories and AWS resources in your environments. Continuum ingests security findings, confirms which ones are genuinely exploitable, ranks them by risk, and produces patches you can review and apply.</p> <p>An <i>environment</i> is the unit of analysis in AWS Continuum. It brings together the code sources you select from your integrations, an operating policy that governs scanning and patch creation, and the state of the work Continuum performs. An <i>integration</i> connects an environment to an external source provider, such as GitHub or Amazon S3. A <i>collector</i> registers AWS Config in your account and forwards infrastructure state to the environments it is associated with.</p> <p>As Continuum processes an environment, it records <i>scans</i>, <i>findings</i>, and <i>issues</i>. A scan builds the selected source and analyzes it. A finding is a single reported vulnerability, which Continuum validates for exploitability. A confirmed finding is promoted into an issue, a remediation work item that carries severity, validation evidence, and the patches Continuum produces to resolve it.</p> <p>This API reference describes the operations and data types for AWS Continuum.</p> <p>For more information, see the <a href="https://docs.aws.amazon.com/continuum/latest/userguide/what-is-continuum.html">AWS Continuum User Guide</a>. For information about service quotas, see <a href="https://docs.aws.amazon.com/continuum/latest/userguide/quotas.html">Quotas</a>.</p>
 
 ## Installing
 
@@ -188,6 +188,62 @@ AssociateCollector
 </details>
 <details>
 <summary>
+BatchDeletePentests
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/BatchDeletePentestsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/BatchDeletePentestsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/BatchDeletePentestsCommandOutput/)
+</details>
+<details>
+<summary>
+BatchGetPentestFindings
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/BatchGetPentestFindingsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/BatchGetPentestFindingsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/BatchGetPentestFindingsCommandOutput/)
+</details>
+<details>
+<summary>
+BatchGetPentestJobs
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/BatchGetPentestJobsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/BatchGetPentestJobsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/BatchGetPentestJobsCommandOutput/)
+</details>
+<details>
+<summary>
+BatchGetPentestJobTasks
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/BatchGetPentestJobTasksCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/BatchGetPentestJobTasksCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/BatchGetPentestJobTasksCommandOutput/)
+</details>
+<details>
+<summary>
+BatchGetPentests
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/BatchGetPentestsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/BatchGetPentestsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/BatchGetPentestsCommandOutput/)
+</details>
+<details>
+<summary>
+BatchGetPentestThreatModelRuns
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/BatchGetPentestThreatModelRunsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/BatchGetPentestThreatModelRunsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/BatchGetPentestThreatModelRunsCommandOutput/)
+</details>
+<details>
+<summary>
+BatchGetPentestThreats
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/BatchGetPentestThreatsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/BatchGetPentestThreatsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/BatchGetPentestThreatsCommandOutput/)
+</details>
+<details>
+<summary>
+BatchGetTargetDomains
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/BatchGetTargetDomainsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/BatchGetTargetDomainsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/BatchGetTargetDomainsCommandOutput/)
+</details>
+<details>
+<summary>
 CreateCodeFinding
 </summary>
 
@@ -230,6 +286,13 @@ CreatePackageDecision
 </details>
 <details>
 <summary>
+CreatePentest
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/CreatePentestCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/CreatePentestCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/CreatePentestCommandOutput/)
+</details>
+<details>
+<summary>
 CreateSupplyChainPolicy
 </summary>
 
@@ -241,6 +304,13 @@ CreateSupplyChainPolicyException
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/CreateSupplyChainPolicyExceptionCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/CreateSupplyChainPolicyExceptionCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/CreateSupplyChainPolicyExceptionCommandOutput/)
+</details>
+<details>
+<summary>
+CreateTargetDomain
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/CreateTargetDomainCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/CreateTargetDomainCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/CreateTargetDomainCommandOutput/)
 </details>
 <details>
 <summary>
@@ -276,6 +346,13 @@ DeleteSupplyChainPolicyException
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/DeleteSupplyChainPolicyExceptionCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/DeleteSupplyChainPolicyExceptionCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/DeleteSupplyChainPolicyExceptionCommandOutput/)
+</details>
+<details>
+<summary>
+DeleteTargetDomain
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/DeleteTargetDomainCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/DeleteTargetDomainCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/DeleteTargetDomainCommandOutput/)
 </details>
 <details>
 <summary>
@@ -461,6 +538,69 @@ ListPackageDecisions
 </details>
 <details>
 <summary>
+ListPentestActorMessages
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/ListPentestActorMessagesCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/ListPentestActorMessagesCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/ListPentestActorMessagesCommandOutput/)
+</details>
+<details>
+<summary>
+ListPentestDiscoveredEndpoints
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/ListPentestDiscoveredEndpointsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/ListPentestDiscoveredEndpointsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/ListPentestDiscoveredEndpointsCommandOutput/)
+</details>
+<details>
+<summary>
+ListPentestFindings
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/ListPentestFindingsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/ListPentestFindingsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/ListPentestFindingsCommandOutput/)
+</details>
+<details>
+<summary>
+ListPentestIntegratedResources
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/ListPentestIntegratedResourcesCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/ListPentestIntegratedResourcesCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/ListPentestIntegratedResourcesCommandOutput/)
+</details>
+<details>
+<summary>
+ListPentestJobs
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/ListPentestJobsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/ListPentestJobsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/ListPentestJobsCommandOutput/)
+</details>
+<details>
+<summary>
+ListPentestJobTasks
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/ListPentestJobTasksCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/ListPentestJobTasksCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/ListPentestJobTasksCommandOutput/)
+</details>
+<details>
+<summary>
+ListPentests
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/ListPentestsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/ListPentestsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/ListPentestsCommandOutput/)
+</details>
+<details>
+<summary>
+ListPentestThreatModelRuns
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/ListPentestThreatModelRunsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/ListPentestThreatModelRunsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/ListPentestThreatModelRunsCommandOutput/)
+</details>
+<details>
+<summary>
+ListPentestThreats
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/ListPentestThreatsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/ListPentestThreatsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/ListPentestThreatsCommandOutput/)
+</details>
+<details>
+<summary>
 ListSupplyChainPolicies
 </summary>
 
@@ -482,6 +622,13 @@ ListTagsForResource
 </details>
 <details>
 <summary>
+ListTargetDomains
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/ListTargetDomainsCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/ListTargetDomainsCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/ListTargetDomainsCommandOutput/)
+</details>
+<details>
+<summary>
 PutResourcePolicy
 </summary>
 
@@ -493,6 +640,41 @@ StartIntegrationAuthorization
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/StartIntegrationAuthorizationCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/StartIntegrationAuthorizationCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/StartIntegrationAuthorizationCommandOutput/)
+</details>
+<details>
+<summary>
+StartPentestCodeRemediation
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/StartPentestCodeRemediationCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/StartPentestCodeRemediationCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/StartPentestCodeRemediationCommandOutput/)
+</details>
+<details>
+<summary>
+StartPentestJob
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/StartPentestJobCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/StartPentestJobCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/StartPentestJobCommandOutput/)
+</details>
+<details>
+<summary>
+StartPentestThreatModelRun
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/StartPentestThreatModelRunCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/StartPentestThreatModelRunCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/StartPentestThreatModelRunCommandOutput/)
+</details>
+<details>
+<summary>
+StopPentestJob
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/StopPentestJobCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/StopPentestJobCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/StopPentestJobCommandOutput/)
+</details>
+<details>
+<summary>
+StopPentestThreatModelRun
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/StopPentestThreatModelRunCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/StopPentestThreatModelRunCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/StopPentestThreatModelRunCommandOutput/)
 </details>
 <details>
 <summary>
@@ -531,6 +713,27 @@ UpdateIntegration
 </details>
 <details>
 <summary>
+UpdatePentest
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/UpdatePentestCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/UpdatePentestCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/UpdatePentestCommandOutput/)
+</details>
+<details>
+<summary>
+UpdatePentestFinding
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/UpdatePentestFindingCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/UpdatePentestFindingCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/UpdatePentestFindingCommandOutput/)
+</details>
+<details>
+<summary>
+UpdatePentestIntegratedResources
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/UpdatePentestIntegratedResourcesCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/UpdatePentestIntegratedResourcesCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/UpdatePentestIntegratedResourcesCommandOutput/)
+</details>
+<details>
+<summary>
 UpdateSupplyChainPolicy
 </summary>
 
@@ -542,4 +745,18 @@ UpdateSupplyChainPolicyException
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/UpdateSupplyChainPolicyExceptionCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/UpdateSupplyChainPolicyExceptionCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/UpdateSupplyChainPolicyExceptionCommandOutput/)
+</details>
+<details>
+<summary>
+UpdateTargetDomain
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/UpdateTargetDomainCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/UpdateTargetDomainCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/UpdateTargetDomainCommandOutput/)
+</details>
+<details>
+<summary>
+VerifyTargetDomain
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/continuum/command/VerifyTargetDomainCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/VerifyTargetDomainCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-continuum/Interface/VerifyTargetDomainCommandOutput/)
 </details>

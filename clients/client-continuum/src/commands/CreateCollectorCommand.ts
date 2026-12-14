@@ -23,7 +23,7 @@ export interface CreateCollectorCommandInput extends CreateCollectorInput {}
 export interface CreateCollectorCommandOutput extends CreateCollectorOutput, __MetadataBearer {}
 
 /**
- * Creates the Collector for the caller's account. Provisions an AWS Config service-linked recorder using the caller's federated access session and begins recording infrastructure changes.
+ * <p>Creates the Collector for the caller's account. Provisions an AWS Config service-linked recorder using the caller's federated access session and begins recording infrastructure changes.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -39,6 +39,9 @@ export interface CreateCollectorCommandOutput extends CreateCollectorOutput, __M
  *     externalId: "STRING_VALUE",
  *   },
  *   clientToken: "STRING_VALUE",
+ *   tags: { // TagMap
+ *     "<keys>": "STRING_VALUE",
+ *   },
  * };
  * const command = new CreateCollectorCommand(input);
  * const response = await client.send(command);
@@ -48,6 +51,9 @@ export interface CreateCollectorCommandOutput extends CreateCollectorOutput, __M
  * //   type: "AWS_COLLECTOR", // required
  * //   status: "ACTIVE" || "PENDING_DELETION", // required
  * //   createdAt: new Date("TIMESTAMP"), // required
+ * //   tags: { // TagMap
+ * //     "<keys>": "STRING_VALUE",
+ * //   },
  * // };
  *
  * ```

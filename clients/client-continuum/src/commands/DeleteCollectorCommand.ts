@@ -23,7 +23,7 @@ export interface DeleteCollectorCommandInput extends DeleteCollectorInput {}
 export interface DeleteCollectorCommandOutput extends __MetadataBearer {}
 
 /**
- * Deletes the Collector for the caller's account. The Collector first enters PENDING_DELETION, then the service removes its schedule, AWS Config service-linked recorder, versioned S3 bucket, KMS key, and persisted record.
+ * <p>Deletes the Collector for the caller's account. The Collector first enters PENDING_DELETION, then the service removes its schedule, AWS Config service-linked recorder, versioned S3 bucket, KMS key, and persisted record.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

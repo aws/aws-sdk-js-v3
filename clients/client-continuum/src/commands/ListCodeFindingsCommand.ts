@@ -23,7 +23,7 @@ export interface ListCodeFindingsCommandInput extends ListCodeFindingsInput {}
 export interface ListCodeFindingsCommandOutput extends ListCodeFindingsOutput, __MetadataBearer {}
 
 /**
- * Lists the findings in an environment in descending findingId order.
+ * <p>Lists the findings in an environment in descending findingId order.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

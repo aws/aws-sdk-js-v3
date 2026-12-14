@@ -23,7 +23,7 @@ export interface ListAssociatedCollectorsCommandInput extends ListAssociatedColl
 export interface ListAssociatedCollectorsCommandOutput extends ListAssociatedCollectorsOutput, __MetadataBearer {}
 
 /**
- * Lists the Collectors currently associated with one Environment in ascending collectorId order. Each entry carries the Collector ARN, so a listed association can be passed straight to DisassociateCollector, including when the Collector belongs to another account. An association recorded before Continuum persisted the ARN is omitted from the response, because without the ARN it cannot be acted on.
+ * <p>Lists the Collectors currently associated with one Environment in ascending collectorId order. Each entry carries the Collector ARN, so a listed association can be passed straight to DisassociateCollector, including when the Collector belongs to another account. An association recorded before Continuum persisted the ARN is omitted from the response, because without the ARN it cannot be acted on.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

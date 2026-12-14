@@ -36,6 +36,463 @@ export type EnvironmentStatus = (typeof EnvironmentStatus)[keyof typeof Environm
  * @public
  * @enum
  */
+export const PentestAuthenticationProviderType = {
+  AWS_IAM_ROLE: "AWS_IAM_ROLE",
+  AWS_LAMBDA: "AWS_LAMBDA",
+  SECRETS_MANAGER: "SECRETS_MANAGER",
+} as const;
+/**
+ * @public
+ */
+export type PentestAuthenticationProviderType =
+  (typeof PentestAuthenticationProviderType)[keyof typeof PentestAuthenticationProviderType];
+
+/**
+ * @public
+ * @enum
+ */
+export const PentestCleanUpStrategy = {
+  BEST_EFFORT_DELETE: "BEST_EFFORT_DELETE",
+  RETAIN_ALL: "RETAIN_ALL",
+} as const;
+/**
+ * @public
+ */
+export type PentestCleanUpStrategy = (typeof PentestCleanUpStrategy)[keyof typeof PentestCleanUpStrategy];
+
+/**
+ * @public
+ * @enum
+ */
+export const PentestCodeRemediationStrategy = {
+  AUTOMATIC: "AUTOMATIC",
+  DISABLED: "DISABLED",
+} as const;
+/**
+ * @public
+ */
+export type PentestCodeRemediationStrategy =
+  (typeof PentestCodeRemediationStrategy)[keyof typeof PentestCodeRemediationStrategy];
+
+/**
+ * @public
+ * @enum
+ */
+export const PentestSkillType = {
+  /**
+   * <p>Finding personalization skill that learns from customer edits.</p>
+   */
+  FINDING_PERSONALIZATION: "FINDING_PERSONALIZATION",
+  /**
+   * <p>Login optimization skill that learns authentication patterns.</p>
+   */
+  LOGIN_OPTIMIZATION: "LOGIN_OPTIMIZATION",
+} as const;
+/**
+ * @public
+ */
+export type PentestSkillType = (typeof PentestSkillType)[keyof typeof PentestSkillType];
+
+/**
+ * @public
+ * @enum
+ */
+export const PentestRiskType = {
+  ARBITRARY_FILE_UPLOAD: "ARBITRARY_FILE_UPLOAD",
+  BUSINESS_LOGIC_VULNERABILITIES: "BUSINESS_LOGIC_VULNERABILITIES",
+  CODE_INJECTION: "CODE_INJECTION",
+  COMMAND_INJECTION: "COMMAND_INJECTION",
+  CROSS_SITE_SCRIPTING: "CROSS_SITE_SCRIPTING",
+  CRYPTOGRAPHIC_VULNERABILITIES: "CRYPTOGRAPHIC_VULNERABILITIES",
+  DATABASE_ACCESS: "DATABASE_ACCESS",
+  DATABASE_MODIFICATION: "DATABASE_MODIFICATION",
+  DEFAULT_CREDENTIALS: "DEFAULT_CREDENTIALS",
+  DENIAL_OF_SERVICE: "DENIAL_OF_SERVICE",
+  FILE_ACCESS: "FILE_ACCESS",
+  FILE_CREATION: "FILE_CREATION",
+  FILE_DELETION: "FILE_DELETION",
+  GRAPHQL_VULNERABILITIES: "GRAPHQL_VULNERABILITIES",
+  INFORMATION_DISCLOSURE: "INFORMATION_DISCLOSURE",
+  INSECURE_DESERIALIZATION: "INSECURE_DESERIALIZATION",
+  INSECURE_DIRECT_OBJECT_REFERENCE: "INSECURE_DIRECT_OBJECT_REFERENCE",
+  JSON_WEB_TOKEN_VULNERABILITIES: "JSON_WEB_TOKEN_VULNERABILITIES",
+  LOCAL_FILE_INCLUSION: "LOCAL_FILE_INCLUSION",
+  OTHER: "OTHER",
+  OUTBOUND_SERVICE_REQUEST: "OUTBOUND_SERVICE_REQUEST",
+  PATH_TRAVERSAL: "PATH_TRAVERSAL",
+  PRIVILEGE_ESCALATION: "PRIVILEGE_ESCALATION",
+  SERVER_SIDE_REQUEST_FORGERY: "SERVER_SIDE_REQUEST_FORGERY",
+  SERVER_SIDE_TEMPLATE_INJECTION: "SERVER_SIDE_TEMPLATE_INJECTION",
+  SQL_INJECTION: "SQL_INJECTION",
+  UNKNOWN: "UNKNOWN",
+  XML_EXTERNAL_ENTITY: "XML_EXTERNAL_ENTITY",
+} as const;
+/**
+ * @public
+ */
+export type PentestRiskType = (typeof PentestRiskType)[keyof typeof PentestRiskType];
+
+/**
+ * @public
+ * @enum
+ */
+export const PentestNetworkTrafficRuleEffect = {
+  ALLOW: "ALLOW",
+  DENY: "DENY",
+} as const;
+/**
+ * @public
+ */
+export type PentestNetworkTrafficRuleEffect =
+  (typeof PentestNetworkTrafficRuleEffect)[keyof typeof PentestNetworkTrafficRuleEffect];
+
+/**
+ * @public
+ * @enum
+ */
+export const PentestNetworkTrafficRuleType = {
+  URL: "URL",
+} as const;
+/**
+ * @public
+ */
+export type PentestNetworkTrafficRuleType =
+  (typeof PentestNetworkTrafficRuleType)[keyof typeof PentestNetworkTrafficRuleType];
+
+/**
+ * @public
+ * @enum
+ */
+export const PentestThreatModelingStrategy = {
+  DISABLED: "DISABLED",
+  EVERY_RUN: "EVERY_RUN",
+  ONCE: "ONCE",
+} as const;
+/**
+ * @public
+ */
+export type PentestThreatModelingStrategy =
+  (typeof PentestThreatModelingStrategy)[keyof typeof PentestThreatModelingStrategy];
+
+/**
+ * @public
+ * @enum
+ */
+export const PentestCodeRemediationTaskStatus = {
+  COMPLETED: "COMPLETED",
+  FAILED: "FAILED",
+  IN_PROGRESS: "IN_PROGRESS",
+} as const;
+/**
+ * @public
+ */
+export type PentestCodeRemediationTaskStatus =
+  (typeof PentestCodeRemediationTaskStatus)[keyof typeof PentestCodeRemediationTaskStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const PentestCodeRemediationJobStatus = {
+  COMPLETED: "COMPLETED",
+  FAILED: "FAILED",
+  IN_PROGRESS: "IN_PROGRESS",
+  NO_CHANGE_REQUIRED: "NO_CHANGE_REQUIRED",
+  UNKNOWN: "UNKNOWN",
+} as const;
+/**
+ * @public
+ */
+export type PentestCodeRemediationJobStatus =
+  (typeof PentestCodeRemediationJobStatus)[keyof typeof PentestCodeRemediationJobStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const PentestConfidenceLevel = {
+  FALSE_POSITIVE: "FALSE_POSITIVE",
+  HIGH: "HIGH",
+  LOW: "LOW",
+  MEDIUM: "MEDIUM",
+  UNCONFIRMED: "UNCONFIRMED",
+} as const;
+/**
+ * @public
+ */
+export type PentestConfidenceLevel = (typeof PentestConfidenceLevel)[keyof typeof PentestConfidenceLevel];
+
+/**
+ * @public
+ * @enum
+ */
+export const PentestRiskLevel = {
+  CRITICAL: "CRITICAL",
+  HIGH: "HIGH",
+  INFORMATIONAL: "INFORMATIONAL",
+  LOW: "LOW",
+  MEDIUM: "MEDIUM",
+  UNKNOWN: "UNKNOWN",
+} as const;
+/**
+ * @public
+ */
+export type PentestRiskLevel = (typeof PentestRiskLevel)[keyof typeof PentestRiskLevel];
+
+/**
+ * @public
+ * @enum
+ */
+export const PentestFindingStatus = {
+  ACCEPTED: "ACCEPTED",
+  ACTIVE: "ACTIVE",
+  FALSE_POSITIVE: "FALSE_POSITIVE",
+  RESOLVED: "RESOLVED",
+} as const;
+/**
+ * @public
+ */
+export type PentestFindingStatus = (typeof PentestFindingStatus)[keyof typeof PentestFindingStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const PentestFindingValidationStatus = {
+  CONFIRMED: "CONFIRMED",
+  NOT_REPRODUCED: "NOT_REPRODUCED",
+  NOT_VALIDATED: "NOT_VALIDATED",
+  VALIDATING: "VALIDATING",
+  VALIDATION_FAILED: "VALIDATION_FAILED",
+} as const;
+/**
+ * @public
+ */
+export type PentestFindingValidationStatus =
+  (typeof PentestFindingValidationStatus)[keyof typeof PentestFindingValidationStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const PentestErrorCode = {
+  CLIENT_ERROR: "CLIENT_ERROR",
+  INTERNAL_ERROR: "INTERNAL_ERROR",
+  STOPPED_BY_USER: "STOPPED_BY_USER",
+} as const;
+/**
+ * @public
+ */
+export type PentestErrorCode = (typeof PentestErrorCode)[keyof typeof PentestErrorCode];
+
+/**
+ * @public
+ * @enum
+ */
+export const PentestContextType = {
+  CLIENT_ERROR: "CLIENT_ERROR",
+  ERROR: "ERROR",
+  INFO: "INFO",
+  WARNING: "WARNING",
+} as const;
+/**
+ * @public
+ */
+export type PentestContextType = (typeof PentestContextType)[keyof typeof PentestContextType];
+
+/**
+ * @public
+ * @enum
+ */
+export const PentestJobType = {
+  FULL: "FULL",
+  REVALIDATION: "REVALIDATION",
+} as const;
+/**
+ * @public
+ */
+export type PentestJobType = (typeof PentestJobType)[keyof typeof PentestJobType];
+
+/**
+ * @public
+ * @enum
+ */
+export const PentestJobStatus = {
+  COMPLETED: "COMPLETED",
+  FAILED: "FAILED",
+  IN_PROGRESS: "IN_PROGRESS",
+  STOPPED: "STOPPED",
+  STOPPING: "STOPPING",
+} as const;
+/**
+ * @public
+ */
+export type PentestJobStatus = (typeof PentestJobStatus)[keyof typeof PentestJobStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const PentestStepName = {
+  FINALIZING: "FINALIZING",
+  PENTEST: "PENTEST",
+  PREFLIGHT: "PREFLIGHT",
+  STATIC_ANALYSIS: "STATIC_ANALYSIS",
+} as const;
+/**
+ * @public
+ */
+export type PentestStepName = (typeof PentestStepName)[keyof typeof PentestStepName];
+
+/**
+ * @public
+ * @enum
+ */
+export const PentestStepStatus = {
+  COMPLETED: "COMPLETED",
+  FAILED: "FAILED",
+  IN_PROGRESS: "IN_PROGRESS",
+  NOT_STARTED: "NOT_STARTED",
+  STOPPED: "STOPPED",
+} as const;
+/**
+ * @public
+ */
+export type PentestStepStatus = (typeof PentestStepStatus)[keyof typeof PentestStepStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const PentestTaskExecutionStatus = {
+  ABORTED: "ABORTED",
+  COMPLETED: "COMPLETED",
+  FAILED: "FAILED",
+  INTERNAL_ERROR: "INTERNAL_ERROR",
+  IN_PROGRESS: "IN_PROGRESS",
+} as const;
+/**
+ * @public
+ */
+export type PentestTaskExecutionStatus = (typeof PentestTaskExecutionStatus)[keyof typeof PentestTaskExecutionStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const PentestLogType = {
+  CLOUDWATCH: "CLOUDWATCH",
+} as const;
+/**
+ * @public
+ */
+export type PentestLogType = (typeof PentestLogType)[keyof typeof PentestLogType];
+
+/**
+ * @public
+ * @enum
+ */
+export const PentestThreatActor = {
+  AGENT: "AGENT",
+  CUSTOMER: "CUSTOMER",
+} as const;
+/**
+ * @public
+ */
+export type PentestThreatActor = (typeof PentestThreatActor)[keyof typeof PentestThreatActor];
+
+/**
+ * @public
+ * @enum
+ */
+export const PentestThreatSeverity = {
+  CRITICAL: "CRITICAL",
+  HIGH: "HIGH",
+  INFO: "INFO",
+  LOW: "LOW",
+  MEDIUM: "MEDIUM",
+} as const;
+/**
+ * @public
+ */
+export type PentestThreatSeverity = (typeof PentestThreatSeverity)[keyof typeof PentestThreatSeverity];
+
+/**
+ * @public
+ * @enum
+ */
+export const PentestThreatStatus = {
+  DISMISSED: "DISMISSED",
+  OPEN: "OPEN",
+  RESOLVED: "RESOLVED",
+} as const;
+/**
+ * @public
+ */
+export type PentestThreatStatus = (typeof PentestThreatStatus)[keyof typeof PentestThreatStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const StrideCategory = {
+  DENIAL_OF_SERVICE: "DENIAL_OF_SERVICE",
+  ELEVATION_OF_PRIVILEGE: "ELEVATION_OF_PRIVILEGE",
+  INFORMATION_DISCLOSURE: "INFORMATION_DISCLOSURE",
+  REPUDIATION: "REPUDIATION",
+  SPOOFING: "SPOOFING",
+  TAMPERING: "TAMPERING",
+} as const;
+/**
+ * @public
+ */
+export type StrideCategory = (typeof StrideCategory)[keyof typeof StrideCategory];
+
+/**
+ * @public
+ * @enum
+ */
+export const TargetDomainDnsRecordType = {
+  TXT: "TXT",
+} as const;
+/**
+ * @public
+ */
+export type TargetDomainDnsRecordType = (typeof TargetDomainDnsRecordType)[keyof typeof TargetDomainDnsRecordType];
+
+/**
+ * @public
+ * @enum
+ */
+export const DomainVerificationMethod = {
+  DNS_TXT: "DNS_TXT",
+  HTTP_ROUTE: "HTTP_ROUTE",
+  PRIVATE_VPC: "PRIVATE_VPC",
+} as const;
+/**
+ * @public
+ */
+export type DomainVerificationMethod = (typeof DomainVerificationMethod)[keyof typeof DomainVerificationMethod];
+
+/**
+ * @public
+ * @enum
+ */
+export const TargetDomainStatus = {
+  FAILED: "FAILED",
+  PENDING: "PENDING",
+  UNREACHABLE: "UNREACHABLE",
+  VERIFIED: "VERIFIED",
+} as const;
+/**
+ * @public
+ */
+export type TargetDomainStatus = (typeof TargetDomainStatus)[keyof typeof TargetDomainStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const FocusMode = {
   /**
    * Pursue every finding Continuum would otherwise pursue.
@@ -1365,7 +1822,13 @@ export type VulnerabilitySeverity = (typeof VulnerabilitySeverity)[keyof typeof 
  * @enum
  */
 export const GitLabTargetType = {
+  /**
+   * <p>The integration targets an entire GitLab group.</p>
+   */
   GROUP: "GROUP",
+  /**
+   * <p>The integration targets a single GitLab project.</p>
+   */
   PROJECT: "PROJECT",
 } as const;
 /**
@@ -1378,8 +1841,17 @@ export type GitLabTargetType = (typeof GitLabTargetType)[keyof typeof GitLabTarg
  * @enum
  */
 export const IntegrationType = {
+  /**
+   * <p>A GitHub.com integration.</p>
+   */
   GITHUB: "GITHUB",
+  /**
+   * <p>A GitLab integration.</p>
+   */
   GITLAB: "GITLAB",
+  /**
+   * <p>A customer-managed Amazon S3 integration.</p>
+   */
   S3: "S3",
 } as const;
 /**
@@ -1393,11 +1865,11 @@ export type IntegrationType = (typeof IntegrationType)[keyof typeof IntegrationT
  */
 export const GitLabTokenRotation = {
   /**
-   * Continuum rotates the token before it expires.
+   * <p>Continuum rotates the token before it expires.</p>
    */
   AUTOMATIC: "AUTOMATIC",
   /**
-   * The token is not rotated and stops working at its expiry.
+   * <p>The token is not rotated and stops working at its expiry.</p>
    */
   NONE: "NONE",
 } as const;
@@ -1405,6 +1877,38 @@ export const GitLabTokenRotation = {
  * @public
  */
 export type GitLabTokenRotation = (typeof GitLabTokenRotation)[keyof typeof GitLabTokenRotation];
+
+/**
+ * @public
+ * @enum
+ */
+export const PentestResourceType = {
+  CODE_REPOSITORY: "CODE_REPOSITORY",
+} as const;
+/**
+ * @public
+ */
+export type PentestResourceType = (typeof PentestResourceType)[keyof typeof PentestResourceType];
+
+/**
+ * @public
+ * @enum
+ */
+export const PentestRepositoryAccessType = {
+  /**
+   * <p>Resource is private and has restricted access.</p>
+   */
+  PRIVATE: "PRIVATE",
+  /**
+   * <p>Resource is public and openly accessible.</p>
+   */
+  PUBLIC: "PUBLIC",
+} as const;
+/**
+ * @public
+ */
+export type PentestRepositoryAccessType =
+  (typeof PentestRepositoryAccessType)[keyof typeof PentestRepositoryAccessType];
 
 /**
  * @public
@@ -1431,7 +1935,7 @@ export type SupplyChainPolicyType = (typeof SupplyChainPolicyType)[keyof typeof 
  */
 export const IntegrationAuthorizationProviderType = {
   /**
-   * GitHub.com. The authorization code is exchanged by a GitHub CreateIntegration.
+   * <p>GitHub.com. The authorization code is exchanged by a GitHub CreateIntegration.</p>
    */
   GITHUB: "GITHUB",
 } as const;

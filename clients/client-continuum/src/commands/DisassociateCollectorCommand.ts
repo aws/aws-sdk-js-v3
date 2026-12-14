@@ -23,7 +23,7 @@ export interface DisassociateCollectorCommandInput extends DisassociateCollector
 export interface DisassociateCollectorCommandOutput extends __MetadataBearer {}
 
 /**
- * Removes one Collector association from this Environment, preserving its other associations. The stored Collector data-access role is cleared when no Collector associations remain. The Environment owner must have permission to disassociate. A current Collector access grant is not required, and the Collector does not need to remain active or present, so stale or revoked associations can be cleaned up.
+ * <p>Removes one Collector association from this Environment, preserving its other associations. The stored Collector data-access role is cleared when no Collector associations remain. The Environment owner must have permission to disassociate. A current Collector access grant is not required, and the Collector does not need to remain active or present, so stale or revoked associations can be cleaned up.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

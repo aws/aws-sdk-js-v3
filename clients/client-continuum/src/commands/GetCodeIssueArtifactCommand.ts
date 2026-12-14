@@ -23,7 +23,7 @@ export interface GetCodeIssueArtifactCommandInput extends GetCodeIssueArtifactIn
 export interface GetCodeIssueArtifactCommandOutput extends GetCodeIssueArtifactOutput, __MetadataBearer {}
 
 /**
- * Retrieves one immutable artifact attached to an issue, including its content.
+ * <p>Retrieves one immutable artifact attached to an issue, including its content.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

@@ -23,7 +23,7 @@ export interface ListCodeScansCommandInput extends ListCodeScansInput {}
 export interface ListCodeScansCommandOutput extends ListCodeScansOutput, __MetadataBearer {}
 
 /**
- * Lists customer-visible scans for one environment in descending scanRunId order.
+ * <p>Lists customer-visible scans for one environment in descending scanRunId order.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

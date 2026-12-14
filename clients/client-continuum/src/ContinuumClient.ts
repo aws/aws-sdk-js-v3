@@ -59,6 +59,35 @@ import type {
   AssociateCollectorCommandOutput,
 } from "./commands/AssociateCollectorCommand";
 import type {
+  BatchDeletePentestsCommandInput,
+  BatchDeletePentestsCommandOutput,
+} from "./commands/BatchDeletePentestsCommand";
+import type {
+  BatchGetPentestFindingsCommandInput,
+  BatchGetPentestFindingsCommandOutput,
+} from "./commands/BatchGetPentestFindingsCommand";
+import type {
+  BatchGetPentestJobsCommandInput,
+  BatchGetPentestJobsCommandOutput,
+} from "./commands/BatchGetPentestJobsCommand";
+import type {
+  BatchGetPentestJobTasksCommandInput,
+  BatchGetPentestJobTasksCommandOutput,
+} from "./commands/BatchGetPentestJobTasksCommand";
+import type { BatchGetPentestsCommandInput, BatchGetPentestsCommandOutput } from "./commands/BatchGetPentestsCommand";
+import type {
+  BatchGetPentestThreatModelRunsCommandInput,
+  BatchGetPentestThreatModelRunsCommandOutput,
+} from "./commands/BatchGetPentestThreatModelRunsCommand";
+import type {
+  BatchGetPentestThreatsCommandInput,
+  BatchGetPentestThreatsCommandOutput,
+} from "./commands/BatchGetPentestThreatsCommand";
+import type {
+  BatchGetTargetDomainsCommandInput,
+  BatchGetTargetDomainsCommandOutput,
+} from "./commands/BatchGetTargetDomainsCommand";
+import type {
   CreateCodeFindingCommandInput,
   CreateCodeFindingCommandOutput,
 } from "./commands/CreateCodeFindingCommand";
@@ -76,6 +105,7 @@ import type {
   CreatePackageDecisionCommandInput,
   CreatePackageDecisionCommandOutput,
 } from "./commands/CreatePackageDecisionCommand";
+import type { CreatePentestCommandInput, CreatePentestCommandOutput } from "./commands/CreatePentestCommand";
 import type {
   CreateSupplyChainPolicyCommandInput,
   CreateSupplyChainPolicyCommandOutput,
@@ -84,6 +114,10 @@ import type {
   CreateSupplyChainPolicyExceptionCommandInput,
   CreateSupplyChainPolicyExceptionCommandOutput,
 } from "./commands/CreateSupplyChainPolicyExceptionCommand";
+import type {
+  CreateTargetDomainCommandInput,
+  CreateTargetDomainCommandOutput,
+} from "./commands/CreateTargetDomainCommand";
 import type { DeleteCollectorCommandInput, DeleteCollectorCommandOutput } from "./commands/DeleteCollectorCommand";
 import type {
   DeleteEnvironmentCommandInput,
@@ -101,6 +135,10 @@ import type {
   DeleteSupplyChainPolicyExceptionCommandInput,
   DeleteSupplyChainPolicyExceptionCommandOutput,
 } from "./commands/DeleteSupplyChainPolicyExceptionCommand";
+import type {
+  DeleteTargetDomainCommandInput,
+  DeleteTargetDomainCommandOutput,
+} from "./commands/DeleteTargetDomainCommand";
 import type {
   DisassociateCollectorCommandInput,
   DisassociateCollectorCommandOutput,
@@ -167,6 +205,36 @@ import type {
   ListPackageDecisionsCommandOutput,
 } from "./commands/ListPackageDecisionsCommand";
 import type {
+  ListPentestActorMessagesCommandInput,
+  ListPentestActorMessagesCommandOutput,
+} from "./commands/ListPentestActorMessagesCommand";
+import type {
+  ListPentestDiscoveredEndpointsCommandInput,
+  ListPentestDiscoveredEndpointsCommandOutput,
+} from "./commands/ListPentestDiscoveredEndpointsCommand";
+import type {
+  ListPentestFindingsCommandInput,
+  ListPentestFindingsCommandOutput,
+} from "./commands/ListPentestFindingsCommand";
+import type {
+  ListPentestIntegratedResourcesCommandInput,
+  ListPentestIntegratedResourcesCommandOutput,
+} from "./commands/ListPentestIntegratedResourcesCommand";
+import type { ListPentestJobsCommandInput, ListPentestJobsCommandOutput } from "./commands/ListPentestJobsCommand";
+import type {
+  ListPentestJobTasksCommandInput,
+  ListPentestJobTasksCommandOutput,
+} from "./commands/ListPentestJobTasksCommand";
+import type { ListPentestsCommandInput, ListPentestsCommandOutput } from "./commands/ListPentestsCommand";
+import type {
+  ListPentestThreatModelRunsCommandInput,
+  ListPentestThreatModelRunsCommandOutput,
+} from "./commands/ListPentestThreatModelRunsCommand";
+import type {
+  ListPentestThreatsCommandInput,
+  ListPentestThreatsCommandOutput,
+} from "./commands/ListPentestThreatsCommand";
+import type {
   ListSupplyChainPoliciesCommandInput,
   ListSupplyChainPoliciesCommandOutput,
 } from "./commands/ListSupplyChainPoliciesCommand";
@@ -179,6 +247,10 @@ import type {
   ListTagsForResourceCommandOutput,
 } from "./commands/ListTagsForResourceCommand";
 import type {
+  ListTargetDomainsCommandInput,
+  ListTargetDomainsCommandOutput,
+} from "./commands/ListTargetDomainsCommand";
+import type {
   PutResourcePolicyCommandInput,
   PutResourcePolicyCommandOutput,
 } from "./commands/PutResourcePolicyCommand";
@@ -186,6 +258,20 @@ import type {
   StartIntegrationAuthorizationCommandInput,
   StartIntegrationAuthorizationCommandOutput,
 } from "./commands/StartIntegrationAuthorizationCommand";
+import type {
+  StartPentestCodeRemediationCommandInput,
+  StartPentestCodeRemediationCommandOutput,
+} from "./commands/StartPentestCodeRemediationCommand";
+import type { StartPentestJobCommandInput, StartPentestJobCommandOutput } from "./commands/StartPentestJobCommand";
+import type {
+  StartPentestThreatModelRunCommandInput,
+  StartPentestThreatModelRunCommandOutput,
+} from "./commands/StartPentestThreatModelRunCommand";
+import type { StopPentestJobCommandInput, StopPentestJobCommandOutput } from "./commands/StopPentestJobCommand";
+import type {
+  StopPentestThreatModelRunCommandInput,
+  StopPentestThreatModelRunCommandOutput,
+} from "./commands/StopPentestThreatModelRunCommand";
 import type { TagResourceCommandInput, TagResourceCommandOutput } from "./commands/TagResourceCommand";
 import type { UntagResourceCommandInput, UntagResourceCommandOutput } from "./commands/UntagResourceCommand";
 import type { UpdateCollectorCommandInput, UpdateCollectorCommandOutput } from "./commands/UpdateCollectorCommand";
@@ -197,6 +283,15 @@ import type {
   UpdateIntegrationCommandInput,
   UpdateIntegrationCommandOutput,
 } from "./commands/UpdateIntegrationCommand";
+import type { UpdatePentestCommandInput, UpdatePentestCommandOutput } from "./commands/UpdatePentestCommand";
+import type {
+  UpdatePentestFindingCommandInput,
+  UpdatePentestFindingCommandOutput,
+} from "./commands/UpdatePentestFindingCommand";
+import type {
+  UpdatePentestIntegratedResourcesCommandInput,
+  UpdatePentestIntegratedResourcesCommandOutput,
+} from "./commands/UpdatePentestIntegratedResourcesCommand";
 import type {
   UpdateSupplyChainPolicyCommandInput,
   UpdateSupplyChainPolicyCommandOutput,
@@ -205,6 +300,14 @@ import type {
   UpdateSupplyChainPolicyExceptionCommandInput,
   UpdateSupplyChainPolicyExceptionCommandOutput,
 } from "./commands/UpdateSupplyChainPolicyExceptionCommand";
+import type {
+  UpdateTargetDomainCommandInput,
+  UpdateTargetDomainCommandOutput,
+} from "./commands/UpdateTargetDomainCommand";
+import type {
+  VerifyTargetDomainCommandInput,
+  VerifyTargetDomainCommandOutput,
+} from "./commands/VerifyTargetDomainCommand";
 import {
   type ClientInputEndpointParameters,
   type ClientResolvedEndpointParameters,
@@ -221,19 +324,30 @@ export { __Client };
  */
 export type ServiceInputTypes =
   | AssociateCollectorCommandInput
+  | BatchDeletePentestsCommandInput
+  | BatchGetPentestFindingsCommandInput
+  | BatchGetPentestJobTasksCommandInput
+  | BatchGetPentestJobsCommandInput
+  | BatchGetPentestThreatModelRunsCommandInput
+  | BatchGetPentestThreatsCommandInput
+  | BatchGetPentestsCommandInput
+  | BatchGetTargetDomainsCommandInput
   | CreateCodeFindingCommandInput
   | CreateCodeScanCommandInput
   | CreateCollectorCommandInput
   | CreateEnvironmentCommandInput
   | CreateIntegrationCommandInput
   | CreatePackageDecisionCommandInput
+  | CreatePentestCommandInput
   | CreateSupplyChainPolicyCommandInput
   | CreateSupplyChainPolicyExceptionCommandInput
+  | CreateTargetDomainCommandInput
   | DeleteCollectorCommandInput
   | DeleteEnvironmentCommandInput
   | DeleteIntegrationCommandInput
   | DeleteSupplyChainPolicyCommandInput
   | DeleteSupplyChainPolicyExceptionCommandInput
+  | DeleteTargetDomainCommandInput
   | DisassociateCollectorCommandInput
   | GetCodeFindingCommandInput
   | GetCodeIssueArtifactCommandInput
@@ -260,37 +374,68 @@ export type ServiceInputTypes =
   | ListEnvironmentsCommandInput
   | ListIntegrationsCommandInput
   | ListPackageDecisionsCommandInput
+  | ListPentestActorMessagesCommandInput
+  | ListPentestDiscoveredEndpointsCommandInput
+  | ListPentestFindingsCommandInput
+  | ListPentestIntegratedResourcesCommandInput
+  | ListPentestJobTasksCommandInput
+  | ListPentestJobsCommandInput
+  | ListPentestThreatModelRunsCommandInput
+  | ListPentestThreatsCommandInput
+  | ListPentestsCommandInput
   | ListSupplyChainPoliciesCommandInput
   | ListSupplyChainPolicyExceptionsCommandInput
   | ListTagsForResourceCommandInput
+  | ListTargetDomainsCommandInput
   | PutResourcePolicyCommandInput
   | StartIntegrationAuthorizationCommandInput
+  | StartPentestCodeRemediationCommandInput
+  | StartPentestJobCommandInput
+  | StartPentestThreatModelRunCommandInput
+  | StopPentestJobCommandInput
+  | StopPentestThreatModelRunCommandInput
   | TagResourceCommandInput
   | UntagResourceCommandInput
   | UpdateCollectorCommandInput
   | UpdateEnvironmentCommandInput
   | UpdateIntegrationCommandInput
+  | UpdatePentestCommandInput
+  | UpdatePentestFindingCommandInput
+  | UpdatePentestIntegratedResourcesCommandInput
   | UpdateSupplyChainPolicyCommandInput
-  | UpdateSupplyChainPolicyExceptionCommandInput;
+  | UpdateSupplyChainPolicyExceptionCommandInput
+  | UpdateTargetDomainCommandInput
+  | VerifyTargetDomainCommandInput;
 
 /**
  * @public
  */
 export type ServiceOutputTypes =
   | AssociateCollectorCommandOutput
+  | BatchDeletePentestsCommandOutput
+  | BatchGetPentestFindingsCommandOutput
+  | BatchGetPentestJobTasksCommandOutput
+  | BatchGetPentestJobsCommandOutput
+  | BatchGetPentestThreatModelRunsCommandOutput
+  | BatchGetPentestThreatsCommandOutput
+  | BatchGetPentestsCommandOutput
+  | BatchGetTargetDomainsCommandOutput
   | CreateCodeFindingCommandOutput
   | CreateCodeScanCommandOutput
   | CreateCollectorCommandOutput
   | CreateEnvironmentCommandOutput
   | CreateIntegrationCommandOutput
   | CreatePackageDecisionCommandOutput
+  | CreatePentestCommandOutput
   | CreateSupplyChainPolicyCommandOutput
   | CreateSupplyChainPolicyExceptionCommandOutput
+  | CreateTargetDomainCommandOutput
   | DeleteCollectorCommandOutput
   | DeleteEnvironmentCommandOutput
   | DeleteIntegrationCommandOutput
   | DeleteSupplyChainPolicyCommandOutput
   | DeleteSupplyChainPolicyExceptionCommandOutput
+  | DeleteTargetDomainCommandOutput
   | DisassociateCollectorCommandOutput
   | GetCodeFindingCommandOutput
   | GetCodeIssueArtifactCommandOutput
@@ -317,18 +462,38 @@ export type ServiceOutputTypes =
   | ListEnvironmentsCommandOutput
   | ListIntegrationsCommandOutput
   | ListPackageDecisionsCommandOutput
+  | ListPentestActorMessagesCommandOutput
+  | ListPentestDiscoveredEndpointsCommandOutput
+  | ListPentestFindingsCommandOutput
+  | ListPentestIntegratedResourcesCommandOutput
+  | ListPentestJobTasksCommandOutput
+  | ListPentestJobsCommandOutput
+  | ListPentestThreatModelRunsCommandOutput
+  | ListPentestThreatsCommandOutput
+  | ListPentestsCommandOutput
   | ListSupplyChainPoliciesCommandOutput
   | ListSupplyChainPolicyExceptionsCommandOutput
   | ListTagsForResourceCommandOutput
+  | ListTargetDomainsCommandOutput
   | PutResourcePolicyCommandOutput
   | StartIntegrationAuthorizationCommandOutput
+  | StartPentestCodeRemediationCommandOutput
+  | StartPentestJobCommandOutput
+  | StartPentestThreatModelRunCommandOutput
+  | StopPentestJobCommandOutput
+  | StopPentestThreatModelRunCommandOutput
   | TagResourceCommandOutput
   | UntagResourceCommandOutput
   | UpdateCollectorCommandOutput
   | UpdateEnvironmentCommandOutput
   | UpdateIntegrationCommandOutput
+  | UpdatePentestCommandOutput
+  | UpdatePentestFindingCommandOutput
+  | UpdatePentestIntegratedResourcesCommandOutput
   | UpdateSupplyChainPolicyCommandOutput
-  | UpdateSupplyChainPolicyExceptionCommandOutput;
+  | UpdateSupplyChainPolicyExceptionCommandOutput
+  | UpdateTargetDomainCommandOutput
+  | VerifyTargetDomainCommandOutput;
 
 /**
  * @public
@@ -522,7 +687,7 @@ export type ContinuumClientResolvedConfigType = __SmithyResolvedConfiguration<__
 export interface ContinuumClientResolvedConfig extends ContinuumClientResolvedConfigType {}
 
 /**
- * AWS Continuum finds, validates, prioritizes, and remediates code vulnerabilities across the source repositories and AWS resources in your environments.
+ * <p>AWS Continuum finds, validates, prioritizes, and remediates code vulnerabilities across the source repositories and AWS resources in your environments. Continuum ingests security findings, confirms which ones are genuinely exploitable, ranks them by risk, and produces patches you can review and apply.</p> <p>An <i>environment</i> is the unit of analysis in AWS Continuum. It brings together the code sources you select from your integrations, an operating policy that governs scanning and patch creation, and the state of the work Continuum performs. An <i>integration</i> connects an environment to an external source provider, such as GitHub or Amazon S3. A <i>collector</i> registers AWS Config in your account and forwards infrastructure state to the environments it is associated with.</p> <p>As Continuum processes an environment, it records <i>scans</i>, <i>findings</i>, and <i>issues</i>. A scan builds the selected source and analyzes it. A finding is a single reported vulnerability, which Continuum validates for exploitability. A confirmed finding is promoted into an issue, a remediation work item that carries severity, validation evidence, and the patches Continuum produces to resolve it.</p> <p>This API reference describes the operations and data types for AWS Continuum.</p> <p>For more information, see the <a href="https://docs.aws.amazon.com/continuum/latest/userguide/what-is-continuum.html">AWS Continuum User Guide</a>. For information about service quotas, see <a href="https://docs.aws.amazon.com/continuum/latest/userguide/quotas.html">Quotas</a>.</p>
  * @public
  */
 export class ContinuumClient extends __Client<

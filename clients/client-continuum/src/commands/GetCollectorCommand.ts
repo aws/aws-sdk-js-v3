@@ -23,7 +23,7 @@ export interface GetCollectorCommandInput extends GetCollectorInput {}
 export interface GetCollectorCommandOutput extends GetCollectorOutput, __MetadataBearer {}
 
 /**
- * Retrieves the current state of the Collector for the caller's account.
+ * <p>Retrieves the current state of the Collector for the caller's account.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -46,6 +46,9 @@ export interface GetCollectorCommandOutput extends GetCollectorOutput, __Metadat
  * //   kubernetesClusterRoleArn: "STRING_VALUE",
  * //   createdAt: new Date("TIMESTAMP"), // required
  * //   updatedAt: new Date("TIMESTAMP"), // required
+ * //   tags: { // TagMap
+ * //     "<keys>": "STRING_VALUE",
+ * //   },
  * // };
  *
  * ```

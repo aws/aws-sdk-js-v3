@@ -23,7 +23,7 @@ export interface UpdateEnvironmentCommandInput extends UpdateEnvironmentInput {}
 export interface UpdateEnvironmentCommandOutput extends UpdateEnvironmentOutput, __MetadataBearer {}
 
 /**
- * Updates the customer-controlled mutable properties of an environment. Only the name, the environment's S3 integration source and repository selections, its scan frequency, its network policy, its patch creation policy, its focus mode, and its pentest configuration can be changed.
+ * <p>Updates the customer-controlled mutable properties of an environment. Only the name, the environment's S3 integration source and repository selections, its scan frequency, its network policy, and its patch creation policy can be changed.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -66,6 +66,39 @@ export interface UpdateEnvironmentCommandOutput extends UpdateEnvironmentOutput,
  *           maxIssuesPerScan: Number("int"), // required
  *         },
  *       },
+ *     },
+ *     pentestConfiguration: { // PentestConfigurationInput
+ *       awsResources: { // PentestAwsResources
+ *         vpcs: [ // PentestVpcs
+ *           { // PentestVpc
+ *             vpcArn: "STRING_VALUE", // required
+ *             securityGroupArns: [ // PentestSecurityGroupArns // required
+ *               "STRING_VALUE",
+ *             ],
+ *             subnetArns: [ // PentestSubnetArns // required
+ *               "STRING_VALUE",
+ *             ],
+ *           },
+ *         ],
+ *         logGroups: [ // PentestLogGroupArns
+ *           "STRING_VALUE",
+ *         ],
+ *         s3Buckets: [ // PentestS3BucketArns
+ *           "STRING_VALUE",
+ *         ],
+ *         secretArns: [ // PentestSecretArns
+ *           "STRING_VALUE",
+ *         ],
+ *         lambdaFunctionArns: [ // PentestLambdaFunctionArns
+ *           "STRING_VALUE",
+ *         ],
+ *         iamRoles: [ // PentestIamRoleArns
+ *           "STRING_VALUE",
+ *         ],
+ *       },
+ *       targetDomainIds: [ // PentestTargetDomainIds
+ *         "STRING_VALUE",
+ *       ],
  *     },
  *   },
  * };
@@ -122,6 +155,40 @@ export interface UpdateEnvironmentCommandOutput extends UpdateEnvironmentOutput,
  * //         failureMessage: "STRING_VALUE",
  * //         failureStage: "SUBMITTED" || "WAITING_FOR_BUILD" || "BUILDING" || "WAITING_FOR_SCAN" || "SCANNING",
  * //       },
+ * //     },
+ * //     pentestConfiguration: { // PentestConfigurationDetails
+ * //       awsResources: { // PentestAwsResources
+ * //         vpcs: [ // PentestVpcs
+ * //           { // PentestVpc
+ * //             vpcArn: "STRING_VALUE", // required
+ * //             securityGroupArns: [ // PentestSecurityGroupArns // required
+ * //               "STRING_VALUE",
+ * //             ],
+ * //             subnetArns: [ // PentestSubnetArns // required
+ * //               "STRING_VALUE",
+ * //             ],
+ * //           },
+ * //         ],
+ * //         logGroups: [ // PentestLogGroupArns
+ * //           "STRING_VALUE",
+ * //         ],
+ * //         s3Buckets: [ // PentestS3BucketArns
+ * //           "STRING_VALUE",
+ * //         ],
+ * //         secretArns: [ // PentestSecretArns
+ * //           "STRING_VALUE",
+ * //         ],
+ * //         lambdaFunctionArns: [ // PentestLambdaFunctionArns
+ * //           "STRING_VALUE",
+ * //         ],
+ * //         iamRoles: [ // PentestIamRoleArns
+ * //           "STRING_VALUE",
+ * //         ],
+ * //       },
+ * //       targetDomainIds: [ // PentestTargetDomainIds
+ * //         "STRING_VALUE",
+ * //       ],
+ * //       updatedAt: new Date("TIMESTAMP"),
  * //     },
  * //   },
  * // };

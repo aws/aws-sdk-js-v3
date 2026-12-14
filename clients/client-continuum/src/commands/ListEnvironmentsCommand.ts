@@ -23,7 +23,7 @@ export interface ListEnvironmentsCommandInput extends ListEnvironmentsInput {}
 export interface ListEnvironmentsCommandOutput extends ListEnvironmentsOutput, __MetadataBearer {}
 
 /**
- * Lists all environments in your account in descending environmentId order. This complete-inventory operation intentionally has no response filters; see the input documentation for the API standards justification.
+ * <p>Lists all environments in your account in descending environmentId order.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

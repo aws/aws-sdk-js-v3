@@ -23,7 +23,7 @@ export interface ListAssociatedEnvironmentsCommandInput extends ListAssociatedEn
 export interface ListAssociatedEnvironmentsCommandOutput extends ListAssociatedEnvironmentsOutput, __MetadataBearer {}
 
 /**
- * Lists the Environments currently associated with one Collector in lexicographically ascending environmentArn order. The ARN identifies each Environment across accounts within the Collector's Region.
+ * <p>Lists the Environments currently associated with one Collector in lexicographically ascending environmentArn order. The ARN identifies each Environment across accounts within the Collector's Region.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

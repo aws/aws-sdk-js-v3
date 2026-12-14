@@ -23,7 +23,7 @@ export interface GetEnvironmentCommandInput extends GetEnvironmentInput {}
 export interface GetEnvironmentCommandOutput extends GetEnvironmentOutput, __MetadataBearer {}
 
 /**
- * Retrieves the current state and configuration of an environment.
+ * <p>Retrieves the current state and configuration of an environment.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -90,6 +90,43 @@ export interface GetEnvironmentCommandOutput extends GetEnvironmentOutput, __Met
  * //         failureStage: "SUBMITTED" || "WAITING_FOR_BUILD" || "BUILDING" || "WAITING_FOR_SCAN" || "SCANNING",
  * //       },
  * //     },
+ * //     pentestConfiguration: { // PentestConfigurationDetails
+ * //       awsResources: { // PentestAwsResources
+ * //         vpcs: [ // PentestVpcs
+ * //           { // PentestVpc
+ * //             vpcArn: "STRING_VALUE", // required
+ * //             securityGroupArns: [ // PentestSecurityGroupArns // required
+ * //               "STRING_VALUE",
+ * //             ],
+ * //             subnetArns: [ // PentestSubnetArns // required
+ * //               "STRING_VALUE",
+ * //             ],
+ * //           },
+ * //         ],
+ * //         logGroups: [ // PentestLogGroupArns
+ * //           "STRING_VALUE",
+ * //         ],
+ * //         s3Buckets: [ // PentestS3BucketArns
+ * //           "STRING_VALUE",
+ * //         ],
+ * //         secretArns: [ // PentestSecretArns
+ * //           "STRING_VALUE",
+ * //         ],
+ * //         lambdaFunctionArns: [ // PentestLambdaFunctionArns
+ * //           "STRING_VALUE",
+ * //         ],
+ * //         iamRoles: [ // PentestIamRoleArns
+ * //           "STRING_VALUE",
+ * //         ],
+ * //       },
+ * //       targetDomainIds: [ // PentestTargetDomainIds
+ * //         "STRING_VALUE",
+ * //       ],
+ * //       updatedAt: new Date("TIMESTAMP"),
+ * //     },
+ * //   },
+ * //   tags: { // TagMap
+ * //     "<keys>": "STRING_VALUE",
  * //   },
  * // };
  *
