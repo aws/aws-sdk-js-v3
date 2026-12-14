@@ -82,7 +82,7 @@ export interface ReEncryptDataCommandOutput extends ReEncryptDataOutput, __Metad
  *         SharedInformation: "STRING_VALUE", // required
  *       },
  *     },
- *     KeyCheckValueAlgorithm: "STRING_VALUE",
+ *     KeyCheckValueAlgorithm: "CMAC" || "ANSI_X9_24" || "HMAC" || "SHA_1",
  *   },
  *   OutgoingWrappedKey: {
  *     WrappedKeyMaterial: {//  Union: only one key present
@@ -96,7 +96,7 @@ export interface ReEncryptDataCommandOutput extends ReEncryptDataOutput, __Metad
  *         SharedInformation: "STRING_VALUE", // required
  *       },
  *     },
- *     KeyCheckValueAlgorithm: "STRING_VALUE",
+ *     KeyCheckValueAlgorithm: "CMAC" || "ANSI_X9_24" || "HMAC" || "SHA_1",
  *   },
  * };
  * const command = new ReEncryptDataCommand(input);

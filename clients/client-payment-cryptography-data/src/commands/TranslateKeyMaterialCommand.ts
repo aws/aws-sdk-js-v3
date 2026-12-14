@@ -52,7 +52,7 @@ export interface TranslateKeyMaterialCommandOutput extends TranslateKeyMaterialO
  *       WrappingKeyIdentifier: "STRING_VALUE", // required
  *     },
  *   },
- *   KeyCheckValueAlgorithm: "STRING_VALUE",
+ *   KeyCheckValueAlgorithm: "CMAC" || "ANSI_X9_24" || "HMAC" || "SHA_1",
  * };
  * const command = new TranslateKeyMaterialCommand(input);
  * const response = await client.send(command);
@@ -60,7 +60,7 @@ export interface TranslateKeyMaterialCommandOutput extends TranslateKeyMaterialO
  * //   WrappedKey: { // WrappedWorkingKey
  * //     WrappedKeyMaterial: "STRING_VALUE", // required
  * //     KeyCheckValue: "STRING_VALUE", // required
- * //     WrappedKeyMaterialFormat: "STRING_VALUE", // required
+ * //     WrappedKeyMaterialFormat: "KEY_CRYPTOGRAM" || "TR31_KEY_BLOCK" || "TR34_KEY_BLOCK", // required
  * //   },
  * // };
  *
