@@ -8,6 +8,7 @@ export * from "./ListHealthChecksBySourcePaginator";
 export * from "./ListHealthCheckSourcesPaginator";
 export * from "./ListHostedZoneChangeBatchesPaginator";
 export * from "./ListHostedZonesPaginator";
+export * from "./ListHostedZonesByVPCPaginator";
 export * from "./ListQueryLoggingConfigsPaginator";
 export * from "./ListResourceRecordSetChangesPaginator";
 export * from "./ListResourceRecordSetProtectionsPaginator";

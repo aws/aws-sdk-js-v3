@@ -424,6 +424,7 @@ import { paginateListHealthChecksBySource } from "./pagination/ListHealthChecksB
 import { paginateListHealthCheckSources } from "./pagination/ListHealthCheckSourcesPaginator";
 import { paginateListHealthChecks } from "./pagination/ListHealthChecksPaginator";
 import { paginateListHostedZoneChangeBatches } from "./pagination/ListHostedZoneChangeBatchesPaginator";
+import { paginateListHostedZonesByVPC } from "./pagination/ListHostedZonesByVPCPaginator";
 import { paginateListHostedZones } from "./pagination/ListHostedZonesPaginator";
 import { paginateListQueryLoggingConfigs } from "./pagination/ListQueryLoggingConfigsPaginator";
 import { paginateListResourceRecordSetChanges } from "./pagination/ListResourceRecordSetChangesPaginator";
@@ -527,6 +528,7 @@ const paginators = {
   paginateListHealthCheckSources,
   paginateListHostedZoneChangeBatches,
   paginateListHostedZones,
+  paginateListHostedZonesByVPC,
   paginateListQueryLoggingConfigs,
   paginateListResourceRecordSetChanges,
   paginateListResourceRecordSetProtections,
@@ -2058,6 +2060,17 @@ export interface Route53 {
     args?: ListHostedZonesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<ListHostedZonesCommandOutput>;
+
+  /**
+   * @see {@link ListHostedZonesByVPCCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListHostedZonesByVPCCommandOutput}.
+   */
+  paginateListHostedZonesByVPC(
+    args: ListHostedZonesByVPCCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListHostedZonesByVPCCommandOutput>;
 
   /**
    * @see {@link ListQueryLoggingConfigsCommand}

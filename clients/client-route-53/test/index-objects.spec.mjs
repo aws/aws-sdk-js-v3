@@ -486,6 +486,7 @@ import {
   paginateListHealthCheckSources,
   paginateListHostedZoneChangeBatches,
   paginateListHostedZones,
+  paginateListHostedZonesByVPC,
   paginateListQueryLoggingConfigs,
   paginateListResourceRecordSetChanges,
   paginateListResourceRecordSetProtections,
@@ -1181,6 +1182,7 @@ assert(typeof paginateListHealthChecks === "function");
 assert(typeof paginateListHealthChecksBySource === "function");
 assert(typeof paginateListHostedZoneChangeBatches === "function");
 assert(typeof paginateListHostedZones === "function");
+assert(typeof paginateListHostedZonesByVPC === "function");
 assert(typeof paginateListQueryLoggingConfigs === "function");
 assert(typeof paginateListResourceRecordSetChanges === "function");
 assert(typeof paginateListResourceRecordSetProtections === "function");

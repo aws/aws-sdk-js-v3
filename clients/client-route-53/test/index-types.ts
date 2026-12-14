@@ -593,6 +593,7 @@ export type {
   paginateListHealthChecksBySource,
   paginateListHostedZoneChangeBatches,
   paginateListHostedZones,
+  paginateListHostedZonesByVPC,
   paginateListQueryLoggingConfigs,
   paginateListResourceRecordSetChanges,
   paginateListResourceRecordSetProtections,
