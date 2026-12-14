@@ -24,8 +24,7 @@ export interface StartCostAllocationTagBackfillCommandOutput extends StartCostAl
 
 /**
  * <p>
- *       Request a cost allocation tag backfill. This will backfill the activation status (either <code>active</code> or <code>inactive</code>) for all tag keys from <code>para:BackfillFrom</code> up to the time this request is made.</p>
- *          <p>You can request a backfill once every 24 hours.
+ *       Backfills the activation status (either <code>active</code> or <code>inactive</code>) of all tag keys from <code>BackfillFrom</code> up to the time that you make this request, so that cost data for those months uses each tag key's current status. You can request a backfill once every 24 hours, and only when no other backfill is in progress. Otherwise, the request fails with a <code>BackfillLimitExceededException</code>.
  *     </p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
@@ -60,7 +59,7 @@ export interface StartCostAllocationTagBackfillCommandOutput extends StartCostAl
  *
  * @throws {@link BackfillLimitExceededException} (client fault)
  *  <p>
- *             A request to backfill is already in progress. Once the previous request is complete, you can create another request.
+ *             The error that's returned when a backfill request is already in progress or was made less than 24 hours ago. Wait until the current request finishes and 24 hours have passed since your last request, then try again.
  *         </p>
  *
  * @throws {@link LimitExceededException} (client fault)

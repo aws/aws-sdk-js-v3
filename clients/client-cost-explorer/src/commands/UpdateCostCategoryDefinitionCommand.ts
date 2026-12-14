@@ -23,9 +23,10 @@ export interface UpdateCostCategoryDefinitionCommandInput extends UpdateCostCate
 export interface UpdateCostCategoryDefinitionCommandOutput extends UpdateCostCategoryDefinitionResponse, __MetadataBearer {}
 
 /**
- * <p>Updates an existing cost category. Changes made to the cost category rules will be used to
- *       categorize the current month’s expenses and future expenses. This won’t change categorization
- *       for the previous months.</p>
+ * <p>Updates an existing cost category. Changes apply from <code>EffectiveStart</code>, or from
+ *       the first day of the current month if you don't specify it. To apply changes to earlier
+ *       months, set <code>EffectiveStart</code> to the first day of a month in the previous 12
+ *       months.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

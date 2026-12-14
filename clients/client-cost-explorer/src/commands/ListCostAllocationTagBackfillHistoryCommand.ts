@@ -27,7 +27,8 @@ export interface ListCostAllocationTagBackfillHistoryCommandOutput extends ListC
 
 /**
  * <p>
- *       Retrieves a list of your historical cost allocation tag backfill requests.
+ *       Retrieves a list of your historical cost allocation tag backfill requests, starting with the
+ *       most recent request.
  *     </p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.

@@ -762,7 +762,8 @@ export interface DimensionValues {
  *          <p>The following operations support product attributes: <code>GetCostAndUsage</code>,
  *                 <code>GetCostAndUsageWithResources</code>, <code>GetDimensionValues</code> (in the
  *                 <code>COST_AND_USAGE</code> context), <code>GetTags</code>, and
- *                 <code>GetCostCategories</code>.</p>
+ *                 <code>GetCostCategories</code>. Cost category rules also support product attributes.
+ *             For more information, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategoryRule.html">CostCategoryRule</a>.</p>
  *          <p>Product attribute data is available for time periods that start on or after September 1,
  *             2026. Requests for earlier time periods that use product attributes fail with a
  *                 <code>DataUnavailableException</code>.</p>
@@ -1009,7 +1010,10 @@ export interface CostCategoryInheritedValueDimension {
   DimensionName?: CostCategoryInheritedValueDimensionName | undefined;
 
   /**
-   * <p>The key to extract cost category values.</p>
+   * <p>The key to extract cost category values. When <code>DimensionName</code> is
+   *                 <code>TAG</code>, you must specify <code>DimensionKey</code> as the tag key. The tag
+   *             key can be up to 128 characters. Don't specify <code>DimensionKey</code> when <code>DimensionName</code>
+   *             is <code>LINKED_ACCOUNT_NAME</code>.</p>
    * @public
    */
   DimensionKey?: string | undefined;
@@ -1027,7 +1031,9 @@ export interface CostCategorySplitChargeRuleParameter {
   Type: CostCategorySplitChargeRuleParameterType | undefined;
 
   /**
-   * <p>The parameter values. </p>
+   * <p>The parameter values. For <code>ALLOCATION_PERCENTAGES</code>, specify one percentage
+   *             for each target, in the same order as <code>Targets</code>. The percentages must add up
+   *             to 100.</p>
    * @public
    */
   Values: string[] | undefined;
@@ -1057,12 +1063,13 @@ export interface CostCategorySplitChargeRule {
   /**
    * <p>The method that's used to define how to split your source costs across your targets. </p>
    *          <p>
-   *             <code>Proportional</code> - Allocates charges across your targets based on the
+   *             <code>Proportional</code> – Allocates charges across your targets based on the
    *             proportional weighted cost of each target.</p>
    *          <p>
-   *             <code>Fixed</code> - Allocates charges across your targets based on your defined
+   *             <code>Fixed</code> – Allocates charges across your targets based on your defined
    *             allocation percentage.</p>
-   *          <p>><code>Even</code> - Allocates costs evenly across all targets.</p>
+   *          <p>
+   *             <code>Even</code> – Allocates costs evenly across all targets.</p>
    * @public
    */
   Method: CostCategorySplitChargeMethod | undefined;
@@ -1070,6 +1077,10 @@ export interface CostCategorySplitChargeRule {
   /**
    * <p>The parameters for a split charge method. This is only required for the
    *                 <code>FIXED</code> method. </p>
+   *          <p>For the <code>FIXED</code> method, specify one <code>ALLOCATION_PERCENTAGES</code>
+   *             parameter with one value for each target, in the same order as <code>Targets</code>.
+   *             Each value must be a positive number, and the values must add up to 100. Use
+   *                 <code>ALLOCATION_PERCENTAGES</code> only with the <code>FIXED</code> method.</p>
    * @public
    */
   Parameters?: CostCategorySplitChargeRuleParameter[] | undefined;
@@ -1146,8 +1157,8 @@ export interface DeleteCostCategoryDefinitionResponse {
   CostCategoryArn?: string | undefined;
 
   /**
-   * <p>The effective end date of the cost category as a result of deleting it. No costs after
-   *       this date is categorized by the deleted cost category. </p>
+   * <p>The effective end date of the cost category after you delete it. The deleted cost
+   *       category doesn't categorize costs after this date.</p>
    * @public
    */
   EffectiveEnd?: string | undefined;
@@ -4656,17 +4667,27 @@ export interface ListCostAllocationTagsRequest {
   Status?: CostAllocationTagStatus | undefined;
 
   /**
-   * <p>The list of cost allocation tag keys that are returned for this request. </p>
+   * <p>The request returns only the cost allocation tag keys in this list. Each key must match
+   *       exactly, including case and any prefix. List each key only once. Otherwise, the request
+   *       fails with a <code>ValidationException</code>.</p>
    * @public
    */
   TagKeys?: string[] | undefined;
 
   /**
-   * <p>The type of <code>CostAllocationTag</code> object that are returned for this request. The
-   *         <code>AWSGenerated</code> type tags are tags that Amazon Web Services defines and applies to
-   *       support Amazon Web Services resources for cost allocation purposes. The
-   *         <code>UserDefined</code> type tags are tags that you define, create, and apply to resources.
-   *     </p>
+   * <p>The request returns only <code>CostAllocationTag</code> objects of this type. The tag type
+   *       depends on the key:</p>
+   *          <dl>
+   *             <dt>AWSGenerated</dt>
+   *             <dd>
+   *                <p>The key starts with <code>aws:</code>. Amazon Web Services defines and applies these
+   *             tags to supported Amazon Web Services resources for cost allocation purposes.</p>
+   *             </dd>
+   *             <dt>UserDefined</dt>
+   *             <dd>
+   *                <p>The key doesn't start with <code>aws:</code>.</p>
+   *             </dd>
+   *          </dl>
    * @public
    */
   Type?: CostAllocationTagType | undefined;
@@ -4699,11 +4720,19 @@ export interface CostAllocationTag {
   TagKey: string | undefined;
 
   /**
-   * <p>The type of cost allocation tag. You can use <code>AWSGenerated</code> or
-   *                 <code>UserDefined</code> type tags. <code>AWSGenerated</code> type tags are tags
-   *             that Amazon Web Services defines and applies to support Amazon Web Services resources for
-   *             cost allocation purposes. <code>UserDefined</code> type tags are tags that you define,
-   *             create, and apply to resources. </p>
+   * <p>The tag type depends on the key:</p>
+   *          <dl>
+   *             <dt>AWSGenerated</dt>
+   *             <dd>
+   *                <p>The key starts with <code>aws:</code>. Amazon Web Services defines and
+   *                         applies these tags to supported Amazon Web Services resources for cost
+   *                         allocation purposes.</p>
+   *             </dd>
+   *             <dt>UserDefined</dt>
+   *             <dd>
+   *                <p>The key doesn't start with <code>aws:</code>.</p>
+   *             </dd>
+   *          </dl>
    * @public
    */
   Type: CostAllocationTagType | undefined;
@@ -4715,7 +4744,8 @@ export interface CostAllocationTag {
   Status: CostAllocationTagStatus | undefined;
 
   /**
-   * <p>The last date that the tag was either activated or deactivated.</p>
+   * <p>The tag status last changed on this date. This field is empty if the tag status has
+   *             never changed.</p>
    * @public
    */
   LastUpdatedDate?: string | undefined;
@@ -4763,7 +4793,8 @@ export interface ListCostCategoryDefinitionsRequest {
   NextToken?: string | undefined;
 
   /**
-   * <p>The number of entries a paginated response contains. </p>
+   * <p>The number of entries a paginated response contains. The default is 100. To get the
+   *       next page of results, use <code>NextToken</code>.</p>
    * @public
    */
   MaxResults?: number | undefined;
@@ -4781,7 +4812,7 @@ export interface ListCostCategoryDefinitionsRequest {
  * <p>A reference to a cost category containing only enough information to identify the Cost
  *             Category.</p>
  *          <p>You can use this information to retrieve the full cost category information using
- *                 <code>DescribeCostCategory</code>.</p>
+ *                 <code>DescribeCostCategoryDefinition</code>.</p>
  * @public
  */
 export interface CostCategoryReference {
@@ -4883,7 +4914,8 @@ export interface ListCostCategoryResourceAssociationsRequest {
 
   /**
    * <p>
-   *       The number of entries a paginated response contains.
+   *       The number of entries a paginated response contains. The default is 100. To get the next
+   *       page of results, use <code>NextToken</code>.
    *     </p>
    * @public
    */
@@ -5115,7 +5147,7 @@ export interface StartCommitmentPurchaseAnalysisResponse {
 export interface StartCostAllocationTagBackfillRequest {
   /**
    * <p>
-   *       The date you want the backfill to start from. The date can only be a first day of the month (a billing start date). Dates can't precede the previous twelve months, or in the future.</p>
+   *       The date you want the backfill to start from. The date must be the first day of a month at 00:00:00 UTC, for example <code>2024-02-01T00:00:00Z</code>. You can choose the current month or any of the previous 12 months. You can't choose a future month.</p>
    * @public
    */
   BackfillFrom: string | undefined;
@@ -5288,7 +5320,9 @@ export interface UpdateAnomalySubscriptionResponse {
  */
 export interface CostAllocationTagStatusEntry {
   /**
-   * <p>The key for the cost allocation tag. </p>
+   * <p>The key identifies the cost allocation tag. Use the key exactly as
+   *                 <code>ListCostAllocationTags</code> returns it. Tag keys are case sensitive, and
+   *             some tag types have a prefix in the key.</p>
    * @public
    */
   TagKey: string | undefined;
@@ -5404,8 +5438,8 @@ export interface UpdateCostCategoryDefinitionResponse {
  *                                         <code>GetCostAndUsageWithResources</code>,
  *                                         <code>GetDimensionValues</code> (in the
  *                                         <code>COST_AND_USAGE</code> context),
- *                                         <code>GetTags</code>, and <code>GetCostCategories</code>
- *                                     support <code>ProductAttributes</code>. For the supported
+ *                                         <code>GetTags</code>, <code>GetCostCategories</code>, and
+ *                                         <code>CostCategoryRule</code> support <code>ProductAttributes</code>. For the supported
  *                                     services, keys and <code>SERVICE</code> filter rules, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html">
  *                                  <code>ProductAttributeValues</code>
  *                               </a>.</p>
@@ -5550,7 +5584,8 @@ export interface Expression {
    *             operations support this filter: <code>GetCostAndUsage</code>,
    *                 <code>GetCostAndUsageWithResources</code>, <code>GetDimensionValues</code> (in the
    *                 <code>COST_AND_USAGE</code> context), <code>GetTags</code>, and
-   *                 <code>GetCostCategories</code>. For the supported services and keys, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html">
+   *                 <code>GetCostCategories</code>. Cost category rules also support product attributes.
+   *             For more information, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategoryRule.html">CostCategoryRule</a>. For the supported services and keys, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html">
    *                <code>ProductAttributeValues</code>
    *             </a>.</p>
    * @public
@@ -5839,8 +5874,8 @@ export interface CostAndUsageComparison {
    *                                         <code>GetCostAndUsageWithResources</code>,
    *                                         <code>GetDimensionValues</code> (in the
    *                                         <code>COST_AND_USAGE</code> context),
-   *                                         <code>GetTags</code>, and <code>GetCostCategories</code>
-   *                                     support <code>ProductAttributes</code>. For the supported
+   *                                         <code>GetTags</code>, <code>GetCostCategories</code>, and
+   *                                         <code>CostCategoryRule</code> support <code>ProductAttributes</code>. For the supported
    *                                     services, keys and <code>SERVICE</code> filter rules, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html">
    *                                  <code>ProductAttributeValues</code>
    *                               </a>.</p>
@@ -5958,18 +5993,37 @@ export interface CostAndUsageComparison {
  */
 export interface CostCategoryRule {
   /**
-   * <p>The
-   *             default value for the cost category.</p>
+   * <p>The cost category value that Amazon Web Services assigns to a cost when the cost matches the
+   *                 <code>Rule</code> expression. You must specify <code>Value</code> for
+   *                 <code>REGULAR</code> rules. Don't specify it for <code>INHERITED_VALUE</code> rules.
+   *             These rules take their value from <code>InheritedValue</code>.</p>
    * @public
    */
   Value?: string | undefined;
 
   /**
    * <p>An <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a>
-   *             object used to categorize costs. This supports dimensions, tags, and nested expressions.
-   *             Currently the only dimensions supported are <code>LINKED_ACCOUNT</code>,
-   *
-   *             <code>SERVICE_CODE</code>, <code>RECORD_TYPE</code>, <code>LINKED_ACCOUNT_NAME</code>, <code>REGION</code>, and <code>USAGE_TYPE</code>.</p>
+   *             object used to categorize costs. This supports dimensions, tags, cost categories,
+   *             product attributes, and nested expressions. You must specify <code>Rule</code> for <code>REGULAR</code> rules.
+   *             Don't specify it for <code>INHERITED_VALUE</code> rules.</p>
+   *          <p>The supported dimensions are <code>LINKED_ACCOUNT</code>,
+   *                 <code>LINKED_ACCOUNT_NAME</code>, <code>SERVICE</code>, <code>SERVICE_CODE</code>,
+   *                 <code>RECORD_TYPE</code>, <code>REGION</code>, <code>USAGE_TYPE</code>, and
+   *                 <code>BILLING_ENTITY</code>.</p>
+   *          <p>
+   *             <code>SERVICE</code> is the service name that Amazon Web Services Cost Explorer shows,
+   *             such as <code>EC2 - Other</code>. <code>SERVICE_CODE</code> is the product code as
+   *             shown in the Amazon Web Services Cost and Usage Report, such as
+   *             <code>AmazonEC2</code>. They are separate dimensions.</p>
+   *          <p>Tags, cost categories, product attributes, and the <code>LINKED_ACCOUNT_NAME</code>,
+   *                 <code>SERVICE</code>, and <code>USAGE_TYPE</code> dimensions support the
+   *                 <code>CONTAINS</code>,
+   *                 <code>STARTS_WITH</code>, and <code>ENDS_WITH</code> match options. Only tags
+   *             support the <code>ABSENT</code> match option.</p>
+   *          <p>For the product attribute keys and how product attribute conditions match, see <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html#cost-categories-product-attributes">Product attributes</a> in the <i>Billing and Cost Management User
+   *                 Guide</i>.</p>
+   *          <p>For more information about supported dimensions and operations, see <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html#cost-categories-dimensions">Supported dimensions</a> and <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-cost-categories.html#cost-categories-ops">Supported operations</a> in the <i>Billing and Cost Management User
+   *                 Guide</i>.</p>
    *          <p>
    *             <code>RECORD_TYPE</code> is a dimension used for Cost Explorer APIs, and is also
    *             supported for cost category expressions. This dimension uses different terms, depending
@@ -6044,8 +6098,8 @@ export interface CostComparisonDriver {
    *                                         <code>GetCostAndUsageWithResources</code>,
    *                                         <code>GetDimensionValues</code> (in the
    *                                         <code>COST_AND_USAGE</code> context),
-   *                                         <code>GetTags</code>, and <code>GetCostCategories</code>
-   *                                     support <code>ProductAttributes</code>. For the supported
+   *                                         <code>GetTags</code>, <code>GetCostCategories</code>, and
+   *                                         <code>CostCategoryRule</code> support <code>ProductAttributes</code>. For the supported
    *                                     services, keys and <code>SERVICE</code> filter rules, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html">
    *                                  <code>ProductAttributeValues</code>
    *                               </a>.</p>
@@ -6241,8 +6295,8 @@ export interface GetCostAndUsageComparisonsRequest {
    *                                         <code>GetCostAndUsageWithResources</code>,
    *                                         <code>GetDimensionValues</code> (in the
    *                                         <code>COST_AND_USAGE</code> context),
-   *                                         <code>GetTags</code>, and <code>GetCostCategories</code>
-   *                                     support <code>ProductAttributes</code>. For the supported
+   *                                         <code>GetTags</code>, <code>GetCostCategories</code>, and
+   *                                         <code>CostCategoryRule</code> support <code>ProductAttributes</code>. For the supported
    *                                     services, keys and <code>SERVICE</code> filter rules, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html">
    *                                  <code>ProductAttributeValues</code>
    *                               </a>.</p>
@@ -6667,8 +6721,8 @@ export interface GetCostCategoriesRequest {
    *                                         <code>GetCostAndUsageWithResources</code>,
    *                                         <code>GetDimensionValues</code> (in the
    *                                         <code>COST_AND_USAGE</code> context),
-   *                                         <code>GetTags</code>, and <code>GetCostCategories</code>
-   *                                     support <code>ProductAttributes</code>. For the supported
+   *                                         <code>GetTags</code>, <code>GetCostCategories</code>, and
+   *                                         <code>CostCategoryRule</code> support <code>ProductAttributes</code>. For the supported
    *                                     services, keys and <code>SERVICE</code> filter rules, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html">
    *                                  <code>ProductAttributeValues</code>
    *                               </a>.</p>
@@ -6951,8 +7005,8 @@ export interface GetCostComparisonDriversRequest {
    *                                         <code>GetCostAndUsageWithResources</code>,
    *                                         <code>GetDimensionValues</code> (in the
    *                                         <code>COST_AND_USAGE</code> context),
-   *                                         <code>GetTags</code>, and <code>GetCostCategories</code>
-   *                                     support <code>ProductAttributes</code>. For the supported
+   *                                         <code>GetTags</code>, <code>GetCostCategories</code>, and
+   *                                         <code>CostCategoryRule</code> support <code>ProductAttributes</code>. For the supported
    *                                     services, keys and <code>SERVICE</code> filter rules, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html">
    *                                  <code>ProductAttributeValues</code>
    *                               </a>.</p>
@@ -7948,8 +8002,8 @@ export interface GetReservationPurchaseRecommendationRequest {
    *                                         <code>GetCostAndUsageWithResources</code>,
    *                                         <code>GetDimensionValues</code> (in the
    *                                         <code>COST_AND_USAGE</code> context),
-   *                                         <code>GetTags</code>, and <code>GetCostCategories</code>
-   *                                     support <code>ProductAttributes</code>. For the supported
+   *                                         <code>GetTags</code>, <code>GetCostCategories</code>, and
+   *                                         <code>CostCategoryRule</code> support <code>ProductAttributes</code>. For the supported
    *                                     services, keys and <code>SERVICE</code> filter rules, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html">
    *                                  <code>ProductAttributeValues</code>
    *                               </a>.</p>
@@ -8366,8 +8420,8 @@ export interface GetRightsizingRecommendationRequest {
    *                                         <code>GetCostAndUsageWithResources</code>,
    *                                         <code>GetDimensionValues</code> (in the
    *                                         <code>COST_AND_USAGE</code> context),
-   *                                         <code>GetTags</code>, and <code>GetCostCategories</code>
-   *                                     support <code>ProductAttributes</code>. For the supported
+   *                                         <code>GetTags</code>, <code>GetCostCategories</code>, and
+   *                                         <code>CostCategoryRule</code> support <code>ProductAttributes</code>. For the supported
    *                                     services, keys and <code>SERVICE</code> filter rules, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html">
    *                                  <code>ProductAttributeValues</code>
    *                               </a>.</p>
@@ -9053,8 +9107,8 @@ export interface GetTagsRequest {
    *                                         <code>GetCostAndUsageWithResources</code>,
    *                                         <code>GetDimensionValues</code> (in the
    *                                         <code>COST_AND_USAGE</code> context),
-   *                                         <code>GetTags</code>, and <code>GetCostCategories</code>
-   *                                     support <code>ProductAttributes</code>. For the supported
+   *                                         <code>GetTags</code>, <code>GetCostCategories</code>, and
+   *                                         <code>CostCategoryRule</code> support <code>ProductAttributes</code>. For the supported
    *                                     services, keys and <code>SERVICE</code> filter rules, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html">
    *                                  <code>ProductAttributeValues</code>
    *                               </a>.</p>
