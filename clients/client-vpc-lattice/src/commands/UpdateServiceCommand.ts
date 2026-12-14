@@ -37,6 +37,7 @@ export interface UpdateServiceCommandOutput extends UpdateServiceResponse, __Met
  *   certificateArn: "STRING_VALUE",
  *   authType: "STRING_VALUE",
  *   idleTimeoutSeconds: Number("int"),
+ *   maxRequestDurationSeconds: Number("int"),
  * };
  * const command = new UpdateServiceCommand(input);
  * const response = await client.send(command);
@@ -48,6 +49,7 @@ export interface UpdateServiceCommandOutput extends UpdateServiceResponse, __Met
  * //   certificateArn: "STRING_VALUE",
  * //   authType: "STRING_VALUE",
  * //   idleTimeoutSeconds: Number("int"),
+ * //   maxRequestDurationSeconds: Number("int"),
  * // };
  *
  * ```

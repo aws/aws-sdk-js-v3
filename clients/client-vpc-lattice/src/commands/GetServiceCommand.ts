@@ -52,6 +52,7 @@ export interface GetServiceCommandOutput extends GetServiceResponse, __MetadataB
  * //   status: "STRING_VALUE",
  * //   authType: "STRING_VALUE",
  * //   idleTimeoutSeconds: Number("int"),
+ * //   maxRequestDurationSeconds: Number("int"),
  * //   failureCode: "STRING_VALUE",
  * //   failureMessage: "STRING_VALUE",
  * // };
