@@ -50,7 +50,7 @@ export interface StartSessionsStatisticsAggregationCommandOutput extends StartSe
  *   timezone: "STRING_VALUE",
  *   period: "HOURLY" || "DAILY" || "WEEKLY" || "MONTHLY",
  *   groupBy: [ // UsageGroupBy // required
- *     "QUEUE_ID" || "FLEET_ID" || "JOB_ID" || "USER_ID" || "USAGE_TYPE" || "INSTANCE_TYPE" || "LICENSE_PRODUCT",
+ *     "QUEUE_ID" || "FLEET_ID" || "JOB_ID" || "USER_ID" || "USAGE_TYPE" || "INSTANCE_TYPE" || "LICENSE_PRODUCT" || "REGION",
  *   ],
  *   statistics: [ // UsageStatistics // required
  *     "SUM" || "MIN" || "MAX" || "AVG",

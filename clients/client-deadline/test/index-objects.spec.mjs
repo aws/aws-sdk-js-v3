@@ -549,6 +549,8 @@ import {
   MemoryMiBRange$,
   MeteredProductSummary$,
   MonitorSummary$,
+  MultiRegionConfiguration$,
+  MultiRegionJobAttachmentSettings$,
   paginateGetSessionsStatisticsAggregation,
   paginateListAvailableMeteredProducts,
   paginateListBudgets,
@@ -604,6 +606,9 @@ import {
   QueueStatus,
   QueueSummary$,
   RangeConstraint,
+  RegionalJobAttachmentSetting$,
+  RegionConfiguration$,
+  RegionSelectionConfiguration$,
   ResourceNotFoundException,
   ResourceNotFoundException$,
   ResponseBudgetAction$,
@@ -1374,6 +1379,8 @@ assert(typeof MembershipSummary$ === "object");
 assert(typeof MemoryMiBRange$ === "object");
 assert(typeof MeteredProductSummary$ === "object");
 assert(typeof MonitorSummary$ === "object");
+assert(typeof MultiRegionConfiguration$ === "object");
+assert(typeof MultiRegionJobAttachmentSettings$ === "object");
 assert(typeof ParameterFilterExpression$ === "object");
 assert(typeof ParameterSortExpression$ === "object");
 assert(typeof ParameterSpace$ === "object");
@@ -1389,6 +1396,9 @@ assert(typeof QueueFleetAssociationSummary$ === "object");
 assert(typeof QueueLimitAssociationSummary$ === "object");
 assert(typeof QueueMember$ === "object");
 assert(typeof QueueSummary$ === "object");
+assert(typeof RegionalJobAttachmentSetting$ === "object");
+assert(typeof RegionConfiguration$ === "object");
+assert(typeof RegionSelectionConfiguration$ === "object");
 assert(typeof ResponseBudgetAction$ === "object");
 assert(typeof S3Location$ === "object");
 assert(typeof SchedulingConfiguration$ === "object");
