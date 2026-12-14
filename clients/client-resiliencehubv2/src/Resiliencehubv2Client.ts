@@ -73,6 +73,14 @@ import type {
 import type { CreateSystemCommandInput, CreateSystemCommandOutput } from "./commands/CreateSystemCommand";
 import type { CreateTestCommandInput, CreateTestCommandOutput } from "./commands/CreateTestCommand";
 import type {
+  CreateTestTemplateCommandInput,
+  CreateTestTemplateCommandOutput,
+} from "./commands/CreateTestTemplateCommand";
+import type {
+  CreateTestTemplateVersionCommandInput,
+  CreateTestTemplateVersionCommandOutput,
+} from "./commands/CreateTestTemplateVersionCommand";
+import type {
   CreateUserJourneyCommandInput,
   CreateUserJourneyCommandOutput,
 } from "./commands/CreateUserJourneyCommand";
@@ -97,6 +105,10 @@ import type {
   DeleteTestSourcesCommandInput,
   DeleteTestSourcesCommandOutput,
 } from "./commands/DeleteTestSourcesCommand";
+import type {
+  DeleteTestTemplateCommandInput,
+  DeleteTestTemplateCommandOutput,
+} from "./commands/DeleteTestTemplateCommand";
 import type {
   DeleteUserJourneyCommandInput,
   DeleteUserJourneyCommandOutput,
@@ -191,6 +203,10 @@ import type {
   ListTestTemplatesCommandInput,
   ListTestTemplatesCommandOutput,
 } from "./commands/ListTestTemplatesCommand";
+import type {
+  ListTestTemplateVersionsCommandInput,
+  ListTestTemplateVersionsCommandOutput,
+} from "./commands/ListTestTemplateVersionsCommand";
 import type { ListUserJourneysCommandInput, ListUserJourneysCommandOutput } from "./commands/ListUserJourneysCommand";
 import type {
   PutScoringConfigurationCommandInput,
@@ -224,6 +240,10 @@ import type {
 import type { UpdateSystemCommandInput, UpdateSystemCommandOutput } from "./commands/UpdateSystemCommand";
 import type { UpdateTestCommandInput, UpdateTestCommandOutput } from "./commands/UpdateTestCommand";
 import type {
+  UpdateTestTemplateCommandInput,
+  UpdateTestTemplateCommandOutput,
+} from "./commands/UpdateTestTemplateCommand";
+import type {
   UpdateUserJourneyCommandInput,
   UpdateUserJourneyCommandOutput,
 } from "./commands/UpdateUserJourneyCommand";
@@ -251,6 +271,8 @@ export type ServiceInputTypes =
   | CreateServiceFunctionResourcesCommandInput
   | CreateSystemCommandInput
   | CreateTestCommandInput
+  | CreateTestTemplateCommandInput
+  | CreateTestTemplateVersionCommandInput
   | CreateUserJourneyCommandInput
   | DeleteAssertionCommandInput
   | DeleteInputSourceCommandInput
@@ -261,6 +283,7 @@ export type ServiceInputTypes =
   | DeleteSystemCommandInput
   | DeleteTestCommandInput
   | DeleteTestSourcesCommandInput
+  | DeleteTestTemplateCommandInput
   | DeleteUserJourneyCommandInput
   | GetDependencyInsightsCommandInput
   | GetFailureModeFindingCommandInput
@@ -299,6 +322,7 @@ export type ServiceInputTypes =
   | ListTestRunSourcesCommandInput
   | ListTestRunsCommandInput
   | ListTestSourcesCommandInput
+  | ListTestTemplateVersionsCommandInput
   | ListTestTemplatesCommandInput
   | ListTestsCommandInput
   | ListUserJourneysCommandInput
@@ -318,6 +342,7 @@ export type ServiceInputTypes =
   | UpdateServiceFunctionCommandInput
   | UpdateSystemCommandInput
   | UpdateTestCommandInput
+  | UpdateTestTemplateCommandInput
   | UpdateUserJourneyCommandInput;
 
 /**
@@ -333,6 +358,8 @@ export type ServiceOutputTypes =
   | CreateServiceFunctionResourcesCommandOutput
   | CreateSystemCommandOutput
   | CreateTestCommandOutput
+  | CreateTestTemplateCommandOutput
+  | CreateTestTemplateVersionCommandOutput
   | CreateUserJourneyCommandOutput
   | DeleteAssertionCommandOutput
   | DeleteInputSourceCommandOutput
@@ -343,6 +370,7 @@ export type ServiceOutputTypes =
   | DeleteSystemCommandOutput
   | DeleteTestCommandOutput
   | DeleteTestSourcesCommandOutput
+  | DeleteTestTemplateCommandOutput
   | DeleteUserJourneyCommandOutput
   | GetDependencyInsightsCommandOutput
   | GetFailureModeFindingCommandOutput
@@ -381,6 +409,7 @@ export type ServiceOutputTypes =
   | ListTestRunSourcesCommandOutput
   | ListTestRunsCommandOutput
   | ListTestSourcesCommandOutput
+  | ListTestTemplateVersionsCommandOutput
   | ListTestTemplatesCommandOutput
   | ListTestsCommandOutput
   | ListUserJourneysCommandOutput
@@ -400,6 +429,7 @@ export type ServiceOutputTypes =
   | UpdateServiceFunctionCommandOutput
   | UpdateSystemCommandOutput
   | UpdateTestCommandOutput
+  | UpdateTestTemplateCommandOutput
   | UpdateUserJourneyCommandOutput;
 
 /**

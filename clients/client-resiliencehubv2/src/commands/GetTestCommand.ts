@@ -42,6 +42,7 @@ export interface GetTestCommandOutput extends GetTestResponse, __MetadataBearer 
  * //   test: { // Test
  * //     testId: "STRING_VALUE", // required
  * //     testTemplateArn: "STRING_VALUE", // required
+ * //     testTemplateVersion: "STRING_VALUE",
  * //     serviceArn: "STRING_VALUE", // required
  * //     name: "STRING_VALUE", // required
  * //     actions: [ // TestActionList
@@ -49,6 +50,13 @@ export interface GetTestCommandOutput extends GetTestResponse, __MetadataBearer 
  * //         actionId: "STRING_VALUE", // required
  * //         description: "STRING_VALUE",
  * //         resourceType: "STRING_VALUE", // required
+ * //         actionName: "STRING_VALUE",
+ * //         parameters: { // TestTemplateActionParameters
+ * //           "<keys>": "STRING_VALUE",
+ * //         },
+ * //         startAfter: [ // TestTemplateActionStartAfterList
+ * //           "STRING_VALUE",
+ * //         ],
  * //       },
  * //     ],
  * //     loggingConfiguration: { // LoggingConfiguration
@@ -68,6 +76,9 @@ export interface GetTestCommandOutput extends GetTestResponse, __MetadataBearer 
  * //         "STRING_VALUE",
  * //       ],
  * //     },
+ * //     evaluationCriteria: "RTO" || "SUSTAINED_HEALTH",
+ * //     testBoundary: "MULTI_REGION" || "AVAILABILITY_ZONE" || "REGION",
+ * //     maxDurationInMinutes: Number("int"),
  * //     totalTestRuns: Number("int"), // required
  * //     successfulTestRuns: Number("int"), // required
  * //     creationTime: new Date("TIMESTAMP"), // required

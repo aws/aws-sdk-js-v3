@@ -25,4 +25,5 @@ export * from "./ListTestRunSourcesPaginator";
 export * from "./ListTestsPaginator";
 export * from "./ListTestSourcesPaginator";
 export * from "./ListTestTemplatesPaginator";
+export * from "./ListTestTemplateVersionsPaginator";
 export * from "./ListUserJourneysPaginator";

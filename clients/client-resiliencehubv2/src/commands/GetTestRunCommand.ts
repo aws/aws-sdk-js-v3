@@ -58,6 +58,7 @@ export interface GetTestRunCommandOutput extends GetTestRunResponse, __MetadataB
  * //         "STRING_VALUE",
  * //       ],
  * //     },
+ * //     maxDurationInMinutes: Number("int"),
  * //     errorMessage: "STRING_VALUE",
  * //     reasonCode: "SUCCESS_CRITERIA_NOT_MET" || "PERMISSION_DENIED" || "INVALID_CONFIGURATION" || "STOP_CONDITION_NOT_OK" || "TARGET_NOT_FOUND" || "QUOTA_EXCEEDED" || "POLICY_NOT_CONFIGURED" || "POLICY_RTO_MISMATCH" || "TIMEOUT" || "INTERNAL_ERROR",
  * //     stopConditions: [ // StopConditionList
@@ -73,6 +74,7 @@ export interface GetTestRunCommandOutput extends GetTestRunResponse, __MetadataB
  * //     },
  * //     roleName: "STRING_VALUE",
  * //     testTemplateArn: "STRING_VALUE", // required
+ * //     testTemplateVersion: "STRING_VALUE",
  * //     reportConfiguration: { // TestRunReportConfiguration
  * //       reportOutput: [ // ReportOutputConfigurationList // required
  * //         { // ReportOutputConfiguration Union: only one key present

@@ -33,6 +33,7 @@ export interface ListTestTemplatesCommandOutput extends ListTestTemplatesRespons
  * const config = {}; // type is Resiliencehubv2ClientConfig
  * const client = new Resiliencehubv2Client(config);
  * const input = { // ListTestTemplatesRequest
+ *   source: "AWS" || "SELF" || "CROSS_ACCOUNT",
  *   maxResults: Number("int"),
  *   nextToken: "STRING_VALUE",
  * };
@@ -44,6 +45,12 @@ export interface ListTestTemplatesCommandOutput extends ListTestTemplatesRespons
  * //       testTemplateArn: "STRING_VALUE", // required
  * //       name: "STRING_VALUE", // required
  * //       description: "STRING_VALUE", // required
+ * //       testBoundary: "MULTI_REGION" || "AVAILABILITY_ZONE" || "REGION",
+ * //       latestVersion: "STRING_VALUE",
+ * //       source: "AWS" || "SELF" || "CROSS_ACCOUNT",
+ * //       createdAt: new Date("TIMESTAMP"),
+ * //       sharingEnabled: true || false,
+ * //       organizationId: "STRING_VALUE",
  * //     },
  * //   ],
  * //   nextToken: "STRING_VALUE",

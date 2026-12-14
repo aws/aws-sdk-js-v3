@@ -54,6 +54,16 @@ import {
   CreateTestCommand,
 } from "./commands/CreateTestCommand";
 import {
+  type CreateTestTemplateCommandInput,
+  type CreateTestTemplateCommandOutput,
+  CreateTestTemplateCommand,
+} from "./commands/CreateTestTemplateCommand";
+import {
+  type CreateTestTemplateVersionCommandInput,
+  type CreateTestTemplateVersionCommandOutput,
+  CreateTestTemplateVersionCommand,
+} from "./commands/CreateTestTemplateVersionCommand";
+import {
   type CreateUserJourneyCommandInput,
   type CreateUserJourneyCommandOutput,
   CreateUserJourneyCommand,
@@ -103,6 +113,11 @@ import {
   type DeleteTestSourcesCommandOutput,
   DeleteTestSourcesCommand,
 } from "./commands/DeleteTestSourcesCommand";
+import {
+  type DeleteTestTemplateCommandInput,
+  type DeleteTestTemplateCommandOutput,
+  DeleteTestTemplateCommand,
+} from "./commands/DeleteTestTemplateCommand";
 import {
   type DeleteUserJourneyCommandInput,
   type DeleteUserJourneyCommandOutput,
@@ -284,6 +299,11 @@ import {
   ListTestTemplatesCommand,
 } from "./commands/ListTestTemplatesCommand";
 import {
+  type ListTestTemplateVersionsCommandInput,
+  type ListTestTemplateVersionsCommandOutput,
+  ListTestTemplateVersionsCommand,
+} from "./commands/ListTestTemplateVersionsCommand";
+import {
   type ListUserJourneysCommandInput,
   type ListUserJourneysCommandOutput,
   ListUserJourneysCommand,
@@ -369,6 +389,11 @@ import {
   UpdateTestCommand,
 } from "./commands/UpdateTestCommand";
 import {
+  type UpdateTestTemplateCommandInput,
+  type UpdateTestTemplateCommandOutput,
+  UpdateTestTemplateCommand,
+} from "./commands/UpdateTestTemplateCommand";
+import {
   type UpdateUserJourneyCommandInput,
   type UpdateUserJourneyCommandOutput,
   UpdateUserJourneyCommand,
@@ -399,6 +424,7 @@ import { paginateListTestRuns } from "./pagination/ListTestRunsPaginator";
 import { paginateListTestSources } from "./pagination/ListTestSourcesPaginator";
 import { paginateListTests } from "./pagination/ListTestsPaginator";
 import { paginateListTestTemplates } from "./pagination/ListTestTemplatesPaginator";
+import { paginateListTestTemplateVersions } from "./pagination/ListTestTemplateVersionsPaginator";
 import { paginateListUserJourneys } from "./pagination/ListUserJourneysPaginator";
 import { Resiliencehubv2Client } from "./Resiliencehubv2Client";
 import { waitUntilFailureModeAssessmentSuccess } from "./waiters/waitForFailureModeAssessmentSuccess";
@@ -416,6 +442,8 @@ const commands = {
   CreateServiceFunctionResourcesCommand,
   CreateSystemCommand,
   CreateTestCommand,
+  CreateTestTemplateCommand,
+  CreateTestTemplateVersionCommand,
   CreateUserJourneyCommand,
   DeleteAssertionCommand,
   DeleteInputSourceCommand,
@@ -426,6 +454,7 @@ const commands = {
   DeleteSystemCommand,
   DeleteTestCommand,
   DeleteTestSourcesCommand,
+  DeleteTestTemplateCommand,
   DeleteUserJourneyCommand,
   GetDependencyInsightsCommand,
   GetFailureModeFindingCommand,
@@ -466,6 +495,7 @@ const commands = {
   ListTestsCommand,
   ListTestSourcesCommand,
   ListTestTemplatesCommand,
+  ListTestTemplateVersionsCommand,
   ListUserJourneysCommand,
   PutScoringConfigurationCommand,
   PutTestSourcesCommand,
@@ -483,6 +513,7 @@ const commands = {
   UpdateServiceFunctionCommand,
   UpdateSystemCommand,
   UpdateTestCommand,
+  UpdateTestTemplateCommand,
   UpdateUserJourneyCommand,
 };
 const paginators = {
@@ -511,6 +542,7 @@ const paginators = {
   paginateListTests,
   paginateListTestSources,
   paginateListTestTemplates,
+  paginateListTestTemplateVersions,
   paginateListUserJourneys,
 };
 const waiters = {
@@ -682,6 +714,40 @@ export interface Resiliencehubv2 {
   ): void;
 
   /**
+   * @see {@link CreateTestTemplateCommand}
+   */
+  createTestTemplate(
+    args: CreateTestTemplateCommandInput,
+    options?: Resiliencehubv2RequestOptions
+  ): Promise<CreateTestTemplateCommandOutput>;
+  createTestTemplate(
+    args: CreateTestTemplateCommandInput,
+    cb: (err: any, data?: CreateTestTemplateCommandOutput) => void
+  ): void;
+  createTestTemplate(
+    args: CreateTestTemplateCommandInput,
+    options: Resiliencehubv2RequestOptions,
+    cb: (err: any, data?: CreateTestTemplateCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateTestTemplateVersionCommand}
+   */
+  createTestTemplateVersion(
+    args: CreateTestTemplateVersionCommandInput,
+    options?: Resiliencehubv2RequestOptions
+  ): Promise<CreateTestTemplateVersionCommandOutput>;
+  createTestTemplateVersion(
+    args: CreateTestTemplateVersionCommandInput,
+    cb: (err: any, data?: CreateTestTemplateVersionCommandOutput) => void
+  ): void;
+  createTestTemplateVersion(
+    args: CreateTestTemplateVersionCommandInput,
+    options: Resiliencehubv2RequestOptions,
+    cb: (err: any, data?: CreateTestTemplateVersionCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link CreateUserJourneyCommand}
    */
   createUserJourney(
@@ -849,6 +915,23 @@ export interface Resiliencehubv2 {
     args: DeleteTestSourcesCommandInput,
     options: Resiliencehubv2RequestOptions,
     cb: (err: any, data?: DeleteTestSourcesCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteTestTemplateCommand}
+   */
+  deleteTestTemplate(
+    args: DeleteTestTemplateCommandInput,
+    options?: Resiliencehubv2RequestOptions
+  ): Promise<DeleteTestTemplateCommandOutput>;
+  deleteTestTemplate(
+    args: DeleteTestTemplateCommandInput,
+    cb: (err: any, data?: DeleteTestTemplateCommandOutput) => void
+  ): void;
+  deleteTestTemplate(
+    args: DeleteTestTemplateCommandInput,
+    options: Resiliencehubv2RequestOptions,
+    cb: (err: any, data?: DeleteTestTemplateCommandOutput) => void
   ): void;
 
   /**
@@ -1539,6 +1622,23 @@ export interface Resiliencehubv2 {
   ): void;
 
   /**
+   * @see {@link ListTestTemplateVersionsCommand}
+   */
+  listTestTemplateVersions(
+    args: ListTestTemplateVersionsCommandInput,
+    options?: Resiliencehubv2RequestOptions
+  ): Promise<ListTestTemplateVersionsCommandOutput>;
+  listTestTemplateVersions(
+    args: ListTestTemplateVersionsCommandInput,
+    cb: (err: any, data?: ListTestTemplateVersionsCommandOutput) => void
+  ): void;
+  listTestTemplateVersions(
+    args: ListTestTemplateVersionsCommandInput,
+    options: Resiliencehubv2RequestOptions,
+    cb: (err: any, data?: ListTestTemplateVersionsCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListUserJourneysCommand}
    */
   listUserJourneys(
@@ -1825,6 +1925,23 @@ export interface Resiliencehubv2 {
     args: UpdateTestCommandInput,
     options: Resiliencehubv2RequestOptions,
     cb: (err: any, data?: UpdateTestCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UpdateTestTemplateCommand}
+   */
+  updateTestTemplate(
+    args: UpdateTestTemplateCommandInput,
+    options?: Resiliencehubv2RequestOptions
+  ): Promise<UpdateTestTemplateCommandOutput>;
+  updateTestTemplate(
+    args: UpdateTestTemplateCommandInput,
+    cb: (err: any, data?: UpdateTestTemplateCommandOutput) => void
+  ): void;
+  updateTestTemplate(
+    args: UpdateTestTemplateCommandInput,
+    options: Resiliencehubv2RequestOptions,
+    cb: (err: any, data?: UpdateTestTemplateCommandOutput) => void
   ): void;
 
   /**
@@ -2118,6 +2235,17 @@ export interface Resiliencehubv2 {
     args?: ListTestTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<ListTestTemplatesCommandOutput>;
+
+  /**
+   * @see {@link ListTestTemplateVersionsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListTestTemplateVersionsCommandOutput}.
+   */
+  paginateListTestTemplateVersions(
+    args: ListTestTemplateVersionsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListTestTemplateVersionsCommandOutput>;
 
   /**
    * @see {@link ListUserJourneysCommand}

@@ -59,6 +59,14 @@ import {
   CreateTestCommand,
   CreateTestRequest$,
   CreateTestResponse$,
+  CreateTestTemplate$,
+  CreateTestTemplateCommand,
+  CreateTestTemplateRequest$,
+  CreateTestTemplateResponse$,
+  CreateTestTemplateVersion$,
+  CreateTestTemplateVersionCommand,
+  CreateTestTemplateVersionRequest$,
+  CreateTestTemplateVersionResponse$,
   CreateUserJourney$,
   CreateUserJourneyCommand,
   CreateUserJourneyRequest$,
@@ -101,6 +109,10 @@ import {
   DeleteTestSourcesCommand,
   DeleteTestSourcesRequest$,
   DeleteTestSourcesResponse$,
+  DeleteTestTemplate$,
+  DeleteTestTemplateCommand,
+  DeleteTestTemplateRequest$,
+  DeleteTestTemplateResponse$,
   DeleteUserJourney$,
   DeleteUserJourneyCommand,
   DeleteUserJourneyRequest$,
@@ -305,6 +317,10 @@ import {
   ListTestTemplatesCommand,
   ListTestTemplatesRequest$,
   ListTestTemplatesResponse$,
+  ListTestTemplateVersions$,
+  ListTestTemplateVersionsCommand,
+  ListTestTemplateVersionsRequest$,
+  ListTestTemplateVersionsResponse$,
   ListUserJourneys$,
   ListUserJourneysCommand,
   ListUserJourneysRequest$,
@@ -342,6 +358,7 @@ import {
   paginateListTests,
   paginateListTestSources,
   paginateListTestTemplates,
+  paginateListTestTemplateVersions,
   paginateListUserJourneys,
   ParameterType,
   PermissionModel$,
@@ -483,6 +500,8 @@ import {
   TargetSource$,
   Test$,
   TestAction$,
+  TestBoundary,
+  TestEvaluationCriteria,
   TestingRecommendation$,
   TestRun$,
   TestRunDependencySource,
@@ -511,8 +530,13 @@ import {
   TestSourceType,
   TestSummary$,
   TestTemplate$,
+  TestTemplateActionInput$,
+  TestTemplateEvaluationCriteria,
   TestTemplateParameter$,
+  TestTemplateSource,
   TestTemplateSummary$,
+  TestTemplateTestBoundary,
+  TestTemplateVersionSummary$,
   ThrottlingException,
   ThrottlingException$,
   TopologyType,
@@ -552,6 +576,10 @@ import {
   UpdateTestCommand,
   UpdateTestRequest$,
   UpdateTestResponse$,
+  UpdateTestTemplate$,
+  UpdateTestTemplateCommand,
+  UpdateTestTemplateRequest$,
+  UpdateTestTemplateResponse$,
   UpdateUserJourney$,
   UpdateUserJourneyCommand,
   UpdateUserJourneyRequest$,
@@ -595,6 +623,10 @@ assert(typeof CreateSystemCommand === "function");
 assert(typeof CreateSystem$ === "object");
 assert(typeof CreateTestCommand === "function");
 assert(typeof CreateTest$ === "object");
+assert(typeof CreateTestTemplateCommand === "function");
+assert(typeof CreateTestTemplate$ === "object");
+assert(typeof CreateTestTemplateVersionCommand === "function");
+assert(typeof CreateTestTemplateVersion$ === "object");
 assert(typeof CreateUserJourneyCommand === "function");
 assert(typeof CreateUserJourney$ === "object");
 assert(typeof DeleteAssertionCommand === "function");
@@ -615,6 +647,8 @@ assert(typeof DeleteTestCommand === "function");
 assert(typeof DeleteTest$ === "object");
 assert(typeof DeleteTestSourcesCommand === "function");
 assert(typeof DeleteTestSources$ === "object");
+assert(typeof DeleteTestTemplateCommand === "function");
+assert(typeof DeleteTestTemplate$ === "object");
 assert(typeof DeleteUserJourneyCommand === "function");
 assert(typeof DeleteUserJourney$ === "object");
 assert(typeof GetDependencyInsightsCommand === "function");
@@ -695,6 +729,8 @@ assert(typeof ListTestSourcesCommand === "function");
 assert(typeof ListTestSources$ === "object");
 assert(typeof ListTestTemplatesCommand === "function");
 assert(typeof ListTestTemplates$ === "object");
+assert(typeof ListTestTemplateVersionsCommand === "function");
+assert(typeof ListTestTemplateVersions$ === "object");
 assert(typeof ListUserJourneysCommand === "function");
 assert(typeof ListUserJourneys$ === "object");
 assert(typeof PutScoringConfigurationCommand === "function");
@@ -729,6 +765,8 @@ assert(typeof UpdateSystemCommand === "function");
 assert(typeof UpdateSystem$ === "object");
 assert(typeof UpdateTestCommand === "function");
 assert(typeof UpdateTest$ === "object");
+assert(typeof UpdateTestTemplateCommand === "function");
+assert(typeof UpdateTestTemplate$ === "object");
 assert(typeof UpdateUserJourneyCommand === "function");
 assert(typeof UpdateUserJourney$ === "object");
 // structural schemas
@@ -760,6 +798,10 @@ assert(typeof CreateSystemRequest$ === "object");
 assert(typeof CreateSystemResponse$ === "object");
 assert(typeof CreateTestRequest$ === "object");
 assert(typeof CreateTestResponse$ === "object");
+assert(typeof CreateTestTemplateRequest$ === "object");
+assert(typeof CreateTestTemplateResponse$ === "object");
+assert(typeof CreateTestTemplateVersionRequest$ === "object");
+assert(typeof CreateTestTemplateVersionResponse$ === "object");
 assert(typeof CreateUserJourneyRequest$ === "object");
 assert(typeof CreateUserJourneyResponse$ === "object");
 assert(typeof CrossAccountRole$ === "object");
@@ -782,6 +824,8 @@ assert(typeof DeleteTestRequest$ === "object");
 assert(typeof DeleteTestResponse$ === "object");
 assert(typeof DeleteTestSourcesRequest$ === "object");
 assert(typeof DeleteTestSourcesResponse$ === "object");
+assert(typeof DeleteTestTemplateRequest$ === "object");
+assert(typeof DeleteTestTemplateResponse$ === "object");
 assert(typeof DeleteUserJourneyRequest$ === "object");
 assert(typeof DeleteUserJourneyResponse$ === "object");
 assert(typeof DependencyDiscoveryConfig$ === "object");
@@ -888,6 +932,8 @@ assert(typeof ListTestsRequest$ === "object");
 assert(typeof ListTestsResponse$ === "object");
 assert(typeof ListTestTemplatesRequest$ === "object");
 assert(typeof ListTestTemplatesResponse$ === "object");
+assert(typeof ListTestTemplateVersionsRequest$ === "object");
+assert(typeof ListTestTemplateVersionsResponse$ === "object");
 assert(typeof ListUserJourneysRequest$ === "object");
 assert(typeof ListUserJourneysResponse$ === "object");
 assert(typeof LoggingConfiguration$ === "object");
@@ -1012,8 +1058,10 @@ assert(typeof TestSourceInput$ === "object");
 assert(typeof TestSourceSummary$ === "object");
 assert(typeof TestSummary$ === "object");
 assert(typeof TestTemplate$ === "object");
+assert(typeof TestTemplateActionInput$ === "object");
 assert(typeof TestTemplateParameter$ === "object");
 assert(typeof TestTemplateSummary$ === "object");
+assert(typeof TestTemplateVersionSummary$ === "object");
 assert(typeof UntagResourceRequest$ === "object");
 assert(typeof UntagResourceResponse$ === "object");
 assert(typeof UpdateAssertionRequest$ === "object");
@@ -1032,6 +1080,8 @@ assert(typeof UpdateSystemRequest$ === "object");
 assert(typeof UpdateSystemResponse$ === "object");
 assert(typeof UpdateTestRequest$ === "object");
 assert(typeof UpdateTestResponse$ === "object");
+assert(typeof UpdateTestTemplateRequest$ === "object");
+assert(typeof UpdateTestTemplateResponse$ === "object");
 assert(typeof UpdateUserJourneyRequest$ === "object");
 assert(typeof UpdateUserJourneyResponse$ === "object");
 assert(typeof UserJourney$ === "object");
@@ -1090,6 +1140,8 @@ assert(typeof ServiceScoreEventType === "object");
 assert(typeof SortOrder === "object");
 assert(typeof StopConditionSource === "object");
 assert(typeof SystemEventType === "object");
+assert(typeof TestBoundary === "object");
+assert(typeof TestEvaluationCriteria === "object");
 assert(typeof TestRunDependencySource === "object");
 assert(typeof TestRunReasonCode === "object");
 assert(typeof TestRunSourceEventErrorCode === "object");
@@ -1098,6 +1150,9 @@ assert(typeof TestRunSourceType === "object");
 assert(typeof TestRunStatus === "object");
 assert(typeof TestSourceOutcome === "object");
 assert(typeof TestSourceType === "object");
+assert(typeof TestTemplateEvaluationCriteria === "object");
+assert(typeof TestTemplateSource === "object");
+assert(typeof TestTemplateTestBoundary === "object");
 assert(typeof TopologyType === "object");
 assert(typeof ValidationExceptionReason === "object");
 // errors
@@ -1149,6 +1204,7 @@ assert(typeof paginateListTestRunSourceEvents === "function");
 assert(typeof paginateListTestRunSources === "function");
 assert(typeof paginateListTestRuns === "function");
 assert(typeof paginateListTestSources === "function");
+assert(typeof paginateListTestTemplateVersions === "function");
 assert(typeof paginateListTestTemplates === "function");
 assert(typeof paginateListTests === "function");
 assert(typeof paginateListUserJourneys === "function");

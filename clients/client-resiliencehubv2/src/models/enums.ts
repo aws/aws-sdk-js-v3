@@ -428,6 +428,75 @@ export type StopConditionSource = (typeof StopConditionSource)[keyof typeof Stop
  * @public
  * @enum
  */
+export const TestEvaluationCriteria = {
+  RTO: "RTO",
+  SUSTAINED_HEALTH: "SUSTAINED_HEALTH",
+} as const;
+/**
+ * @public
+ */
+export type TestEvaluationCriteria = (typeof TestEvaluationCriteria)[keyof typeof TestEvaluationCriteria];
+
+/**
+ * @public
+ * @enum
+ */
+export const TestBoundary = {
+  AVAILABILITY_ZONE: "AVAILABILITY_ZONE",
+  MULTI_REGION: "MULTI_REGION",
+  REGION: "REGION",
+} as const;
+/**
+ * @public
+ */
+export type TestBoundary = (typeof TestBoundary)[keyof typeof TestBoundary];
+
+/**
+ * @public
+ * @enum
+ */
+export const TestTemplateEvaluationCriteria = {
+  RTO: "RTO",
+  SUSTAINED_HEALTH: "SUSTAINED_HEALTH",
+} as const;
+/**
+ * @public
+ */
+export type TestTemplateEvaluationCriteria =
+  (typeof TestTemplateEvaluationCriteria)[keyof typeof TestTemplateEvaluationCriteria];
+
+/**
+ * @public
+ * @enum
+ */
+export const TestTemplateTestBoundary = {
+  AVAILABILITY_ZONE: "AVAILABILITY_ZONE",
+  MULTI_REGION: "MULTI_REGION",
+  REGION: "REGION",
+} as const;
+/**
+ * @public
+ */
+export type TestTemplateTestBoundary = (typeof TestTemplateTestBoundary)[keyof typeof TestTemplateTestBoundary];
+
+/**
+ * @public
+ * @enum
+ */
+export const ParameterType = {
+  INTEGER: "INTEGER",
+  STRING: "STRING",
+  STRING_LIST: "STRING_LIST",
+} as const;
+/**
+ * @public
+ */
+export type ParameterType = (typeof ParameterType)[keyof typeof ParameterType];
+
+/**
+ * @public
+ * @enum
+ */
 export const DependencyCriticality = {
   HARD: "HARD",
   SOFT: "SOFT",
@@ -698,20 +767,6 @@ export type TestRunStatus = (typeof TestRunStatus)[keyof typeof TestRunStatus];
  * @public
  * @enum
  */
-export const ParameterType = {
-  INTEGER: "INTEGER",
-  STRING: "STRING",
-  STRING_LIST: "STRING_LIST",
-} as const;
-/**
- * @public
- */
-export type ParameterType = (typeof ParameterType)[keyof typeof ParameterType];
-
-/**
- * @public
- * @enum
- */
 export const InputSourceType = {
   CFN_STACK: "CFN_STACK",
   DESIGN_FILE: "DESIGN_FILE",
@@ -911,3 +966,17 @@ export const TestSourceType = {
  * @public
  */
 export type TestSourceType = (typeof TestSourceType)[keyof typeof TestSourceType];
+
+/**
+ * @public
+ * @enum
+ */
+export const TestTemplateSource = {
+  AWS: "AWS",
+  CROSS_ACCOUNT: "CROSS_ACCOUNT",
+  SELF: "SELF",
+} as const;
+/**
+ * @public
+ */
+export type TestTemplateSource = (typeof TestTemplateSource)[keyof typeof TestTemplateSource];
