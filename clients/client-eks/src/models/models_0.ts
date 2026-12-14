@@ -403,6 +403,8 @@ export interface ErrorDetail {
 export interface UpdateParam {
   /**
    * <p>The keys associated with an update request.</p>
+   *          <p>For a <code>PlatformVersionUpdate</code>, <code>PreviousPlatformVersion</code> is the
+   *             platform version of the cluster before the update.</p>
    * @public
    */
   type?: UpdateParamType | undefined;
@@ -433,6 +435,11 @@ export interface Update {
 
   /**
    * <p>The type of the update.</p>
+   *          <p>A <code>PlatformVersionUpdate</code> is an update that Amazon EKS applies to the platform
+   *             version of your cluster. Amazon EKS starts these updates; you don't request them. The
+   *             update parameters contain the Kubernetes version of the cluster (<code>Version</code>), the
+   *             new platform version (<code>PlatformVersion</code>), and the platform version before the
+   *             update (<code>PreviousPlatformVersion</code>).</p>
    * @public
    */
   type?: UpdateType | undefined;
