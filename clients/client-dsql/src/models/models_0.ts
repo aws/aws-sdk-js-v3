@@ -118,7 +118,7 @@ export namespace PointInTimeTarget {
  */
 export interface PointInTimeSource {
   /**
-   * <p>The source cluster's ID or ARN. You can specify the source cluster as either of the following:</p> <ul> <li> <p>The source cluster ID.</p> </li> <li> <p>The source cluster ARN.</p> </li> </ul> <p>The source cluster must be in the same partition, Amazon Web Services Region, and account as the new cluster. You can specify a deleted cluster whose recovery window hasn't closed.</p>
+   * <p>The source cluster's ID or ARN. You can specify the source cluster as either of the following:</p> <ul> <li> <p>The source cluster ID.</p> </li> <li> <p>The source cluster ARN.</p> </li> </ul> <p>The source cluster must be in the same partition, Amazon Web Services Region, and account as the new cluster. You can specify a deleted cluster until its <code>recoverableUntil</code> time.</p>
    * @public
    */
   sourceClusterIdentifier: string | undefined;
@@ -271,12 +271,12 @@ export interface MetricGroupResponse {
 }
 
 /**
- * <p>Contains a cluster's point-in-time recovery settings and recovery window. You can recover a cluster to any point from <code>earliestRecoverableTime</code> to the current time. After you delete a cluster, you can recover it until <code>recoverableUntil</code>.</p>
+ * <p>Contains a cluster's point-in-time recovery settings and recovery window. You can recover a cluster to any point from <code>earliestRecoverableTime</code> to the current time. For a <code>DELETING</code> or <code>DELETED</code> cluster, that range ends at <code>deletionTime</code>. After you delete a cluster, you can recover it until <code>recoverableUntil</code>.</p>
  * @public
  */
 export interface RecoveryDetails {
   /**
-   * <p>The earliest point in time that you can recover the cluster to. Absent when <code>recoveryPeriodInDays</code> is 0.</p>
+   * <p>The earliest point in time that you can recover the cluster to. Absent when <code>recoveryPeriodInDays</code> is 0, and absent until the cluster first becomes <code>ACTIVE</code>.</p>
    * @public
    */
   earliestRecoverableTime?: Date | undefined;
@@ -288,7 +288,7 @@ export interface RecoveryDetails {
   recoveryPeriodInDays: number | undefined;
 
   /**
-   * <p>The time when the recovery window of a deleted cluster closes: its deletion time plus its recovery period. After this time, you can no longer recover the cluster. Present only when the status is <code>DELETED</code>.</p>
+   * <p>The time until which you can restore a deleted cluster: its deletion time plus its recovery period. After this time, Aurora DSQL permanently deletes the cluster. Present only when the status is <code>DELETING</code> or <code>DELETED</code> and the cluster can still be recovered.</p>
    * @public
    */
   recoverableUntil?: Date | undefined;
@@ -527,7 +527,7 @@ export interface GetClusterInput {
   identifier: string | undefined;
 
   /**
-   * <p>Specifies whether to return a deleted cluster that you can still recover. If <code>true</code>, a deleted cluster is returned with the status <code>DELETED</code> until its recovery window closes. If you omit this parameter or specify <code>false</code>, a deleted cluster isn't found.</p>
+   * <p>Specifies whether to return a deleted cluster that you can still recover. If <code>true</code>, a deleted cluster is returned with the status <code>DELETED</code> until its <code>recoverableUntil</code> time. If you omit this parameter or specify <code>false</code>, a deleted cluster isn't found.</p>
    * @public
    */
   includeDeleted?: boolean | undefined;
@@ -539,7 +539,7 @@ export interface GetClusterInput {
  */
 export interface ClusterStatusReason {
   /**
-   * <p>The reason code.</p>
+   * <p>The reason code. For what each code means, see <a href="https://docs.aws.amazon.com/aurora-dsql/latest/userguide/point-in-time-recovery.html#pitr-restore-failures">Troubleshooting point-in-time restore failures</a> in the <i>Aurora DSQL User Guide</i>.</p>
    * @public
    */
   error: ClusterStatusReasonCode | undefined;
@@ -581,7 +581,7 @@ export interface GetClusterOutput {
   deletionProtectionEnabled: boolean | undefined;
 
   /**
-   * <p>The time when you deleted the cluster. Present only when the status is <code>DELETED</code>.</p>
+   * <p>The last point in time that Aurora DSQL keeps data for the cluster. It's close to the time when you deleted the cluster. Present only when the status is <code>DELETING</code> or <code>DELETED</code>.</p>
    * @public
    */
   deletionTime?: Date | undefined;
@@ -714,7 +714,7 @@ export interface ListClustersInput {
   nextToken?: string | undefined;
 
   /**
-   * <p>Specifies whether to include deleted clusters that you can still recover. If <code>true</code>, the list includes deleted clusters whose recovery window hasn't closed. If you omit this parameter or specify <code>false</code>, deleted clusters aren't listed.</p>
+   * <p>Specifies whether to include deleted clusters that you can still recover. If <code>true</code>, the list includes deleted clusters whose <code>recoverableUntil</code> time hasn't passed. If you omit this parameter or specify <code>false</code>, deleted clusters aren't listed.</p>
    * @public
    */
   includeDeleted?: boolean | undefined;
