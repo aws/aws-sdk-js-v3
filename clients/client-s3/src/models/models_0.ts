@@ -11816,7 +11816,7 @@ export interface GetPartOutput {
    *       this header.</p>
    *          <note>
    *             <p>For completed multipart uploads, <code>GetPart</code> doesn't support the
-   *           <code>GLACIER</code>, <code>DEEP_ARCHIVE</code>, or <code>INTELLIGENT_TIERING</code> storage
+   *           <code>GLACIER</code>, <code>DEEP_ARCHIVE</code>, or objects in the Archive Access tier or Deep Archive Access tier of the <code>INTELLIGENT_TIERING</code> storage
    *         classes.</p>
    *          </note>
    * @public
