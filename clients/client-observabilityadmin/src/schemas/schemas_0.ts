@@ -392,6 +392,7 @@ const _TE = "TelemetryEnrichments";
 const _TEI = "TelemetryEnrichmentIdentifier";
 const _TF = "TagFilters";
 const _TFL = "TagFilterList";
+const _TFS = "TagFieldSpecifications";
 const _TFa = "TagFilter";
 const _TI = "TenantIdentifier";
 const _TK = "TagKeys";
@@ -453,6 +454,8 @@ const _VE = "ValidationException";
 const _VEa = "ValidationError";
 const _VEal = "ValidationErrors";
 const _VPCFLP = "VPCFlowLogParameters";
+const _VPCFLTFS = "VPCFlowLogTagFieldSpecification";
+const _VPCFLTFSl = "VPCFlowLogTagFieldSpecifications";
 const _VTPC = "ValidateTelemetryPipelineConfiguration";
 const _VTPCI = "ValidateTelemetryPipelineConfigurationInput";
 const _VTPCO = "ValidateTelemetryPipelineConfigurationOutput";
@@ -1445,8 +1448,13 @@ export var ValidationError$: StaticStructureSchema = [3, n0, _VEa,
 ];
 export var VPCFlowLogParameters$: StaticStructureSchema = [3, n0, _VPCFLP,
   0,
-  [_LFo, _TTr, _MAI],
-  [0, 0, 1]
+  [_LFo, _TTr, _MAI, _TFS],
+  [0, 0, 1, () => VPCFlowLogTagFieldSpecifications]
+];
+export var VPCFlowLogTagFieldSpecification$: StaticStructureSchema = [3, n0, _VPCFLTFS,
+  0,
+  [_RT, _TK],
+  [0, 64 | 0], 2
 ];
 export var WAFLoggingParameters$: StaticStructureSchema = [3, n0, _WAFLP,
   0,
@@ -1559,6 +1567,10 @@ var ThirdPartyTelemetryEnrichmentSummaries: StaticListSchema = [1, n0, _TPTESh,
 var ValidationErrors: StaticListSchema = [1, n0, _VEal,
   0, () => ValidationError$
 ];
+var VPCFlowLogTagFieldSpecifications: StaticListSchema = [1, n0, _VPCFLTFSl,
+  0, () => VPCFlowLogTagFieldSpecification$
+];
+var VPCFlowLogTagKeys = 64 | 0;
 var AzureResourceTags = 128 | 0;
 var FieldMap = 128 | 0;
 var TagMapInput = 128 | 0;

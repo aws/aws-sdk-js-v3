@@ -36,6 +36,7 @@ import type {
   TelemetryType,
   ThirdPartyTelemetryEnrichmentStatus,
   ThirdPartyTelemetrySource,
+  VPCFlowLogTagFieldResourceType,
   WAFLogType,
 } from "./enums";
 
@@ -1951,6 +1952,24 @@ export interface MskMonitoringParameters {
 }
 
 /**
+ * <p> Specifies the tag keys to include in the flow log records for one resource type. The <code>ResourceType</code> field identifies the resource type, and the <code>TagKeys</code> field lists the tag keys whose values are included. </p>
+ * @public
+ */
+export interface VPCFlowLogTagFieldSpecification {
+  /**
+   * <p> Specify the resource type whose tags are included in the flow log records. Each resource type can appear only once. Valid values are the following: </p> <ul> <li> <p> <code>network-interface</code> - Used for <code>$\{interface-tag\}</code> and <code>$\{interface-tag-2\}</code>. </p> </li> <li> <p> <code>instance</code> - Used for <code>$\{instance-tag\}</code> and <code>$\{instance-tag-2\}</code>. </p> </li> <li> <p> <code>auto-scaling-group</code> - Used for <code>$\{asg-tag\}</code> and <code>$\{asg-tag-2\}</code>. </p> </li> </ul>
+   * @public
+   */
+  ResourceType: VPCFlowLogTagFieldResourceType | undefined;
+
+  /**
+   * <p> Specify one or two tag keys whose values are included in the flow log records. The first key populates the first tag field of the resource type, for example <code>$\{instance-tag\}</code>. The second key populates the second tag field, for example <code>$\{instance-tag-2\}</code>. </p> <p> The number of keys must equal the number of tag fields for the resource type in <code>LogFormat</code>. You can use the second tag field only together with the first. Each key must be unique within the entry. </p>
+   * @public
+   */
+  TagKeys: string[] | undefined;
+}
+
+/**
  * <p> Configuration parameters specific to VPC Flow Logs. </p>
  * @public
  */
@@ -1972,6 +1991,12 @@ export interface VPCFlowLogParameters {
    * @public
    */
   MaxAggregationInterval?: number | undefined;
+
+  /**
+   * <p> The tag keys whose values are used to populate the Amazon EC2 tag fields in the flow log records. This parameter is required when <code>LogFormat</code> includes any of the following fields: <code>$\{interface-tag\}</code>, <code>$\{interface-tag-2\}</code>, <code>$\{instance-tag\}</code>, <code>$\{instance-tag-2\}</code>, <code>$\{asg-tag\}</code>, or <code>$\{asg-tag-2\}</code>. </p> <p> Specify one entry for each resource type whose tag fields are used in <code>LogFormat</code>. Don't specify entries for resource types whose tag fields aren't used. </p>
+   * @public
+   */
+  TagFieldSpecifications?: VPCFlowLogTagFieldSpecification[] | undefined;
 }
 
 /**

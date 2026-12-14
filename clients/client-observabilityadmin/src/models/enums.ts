@@ -305,6 +305,21 @@ export type MskEnhancedMonitoringLevel = (typeof MskEnhancedMonitoringLevel)[key
  * @public
  * @enum
  */
+export const VPCFlowLogTagFieldResourceType = {
+  AUTO_SCALING_GROUP: "auto-scaling-group",
+  INSTANCE: "instance",
+  NETWORK_INTERFACE: "network-interface",
+} as const;
+/**
+ * @public
+ */
+export type VPCFlowLogTagFieldResourceType =
+  (typeof VPCFlowLogTagFieldResourceType)[keyof typeof VPCFlowLogTagFieldResourceType];
+
+/**
+ * @public
+ * @enum
+ */
 export const FilterBehavior = {
   DROP: "DROP",
   KEEP: "KEEP",

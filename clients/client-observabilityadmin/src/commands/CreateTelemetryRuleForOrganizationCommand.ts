@@ -51,6 +51,14 @@ export interface CreateTelemetryRuleForOrganizationCommandOutput extends CreateT
  *         LogFormat: "STRING_VALUE",
  *         TrafficType: "STRING_VALUE",
  *         MaxAggregationInterval: Number("int"),
+ *         TagFieldSpecifications: [ // VPCFlowLogTagFieldSpecifications
+ *           { // VPCFlowLogTagFieldSpecification
+ *             ResourceType: "network-interface" || "instance" || "auto-scaling-group", // required
+ *             TagKeys: [ // VPCFlowLogTagKeys // required
+ *               "STRING_VALUE",
+ *             ],
+ *           },
+ *         ],
  *       },
  *       CloudtrailParameters: { // CloudtrailParameters
  *         AdvancedEventSelectors: [ // AdvancedEventSelectors // required
