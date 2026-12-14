@@ -8,7 +8,7 @@ import type { OutputFormat } from "./enums";
  */
 export interface ScanSbomRequest {
   /**
-   * <p>The JSON file for the SBOM you want to scan. The SBOM must be in CycloneDX 1.5 format. This format limits you to passing 2000 components before throwing a <code>ValidException</code> error.</p>
+   * <p>The JSON file for the SBOM you want to scan. The SBOM must be in CycloneDX 1.5 format. This format limits you to passing 5000 components before throwing a <code>ValidException</code> error.</p>
    * @public
    */
   sbom: __DocumentType | undefined;
@@ -18,6 +18,24 @@ export interface ScanSbomRequest {
    * @public
    */
   outputFormat?: OutputFormat | undefined;
+
+  /**
+   * <p>Specifies whether to return only the ID and affected components for each vulnerability. The default is <code>false</code>.</p>
+   * @public
+   */
+  truncated?: boolean | undefined;
+
+  /**
+   * <p>Specifies whether to scan components that the SBOM identifies as duplicates. If <code>true</code>, the scan includes them. If <code>false</code> or not set, the scan skips them.</p>
+   * @public
+   */
+  scanDuplicates?: boolean | undefined;
+
+  /**
+   * <p>Specifies whether to return vendor advisory IDs as vulnerabilities when available. Currently supported for Amazon Linux 2023 only. The default is <code>false</code>.</p>
+   * @public
+   */
+  useVendorAdvisories?: boolean | undefined;
 }
 
 /**
