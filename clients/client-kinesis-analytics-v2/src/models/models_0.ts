@@ -764,7 +764,7 @@ export interface LambdaOutput {
  *       in which you identify an in-application stream and a destination where you want the
  *       in-application stream data to be written. The destination can be a Kinesis data stream or a
  *       Kinesis Data Firehose delivery stream. </p>
- *          <p></p>
+ *          <p/>
  * @public
  */
 export interface Output {
@@ -4049,8 +4049,8 @@ export interface DeleteApplicationSnapshotRequest {
 
   /**
    * <p>The creation timestamp of the application snapshot to delete. You can retrieve this value
-   *       using
-   *       or .</p>
+   *       using <a>DescribeApplicationSnapshot</a>
+   *       or <a>ListApplicationSnapshots</a>.</p>
    * @public
    */
   SnapshotCreationTimestamp: Date | undefined;
@@ -4237,7 +4237,7 @@ export interface DescribeApplicationSnapshotRequest {
 
   /**
    * <p>The identifier of an application snapshot. You can retrieve this value using
-   *       .</p>
+   *       <a>ListApplicationSnapshots</a>.</p>
    * @public
    */
   SnapshotName: string | undefined;
