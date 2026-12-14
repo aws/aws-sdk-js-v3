@@ -6,7 +6,8 @@
 
 AWS SDK for JavaScript LicenseManager Client for Node.js, Browser and React Native.
 
-<p>License Manager makes it easier to manage licenses from software vendors across multiple
+<p>
+License Manager makes it easier to manage licenses from software vendors across multiple
 Amazon Web Services accounts and on-premises servers.</p>
 
 ## Installing
