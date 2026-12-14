@@ -307,19 +307,18 @@ export interface AddAssociationResponse {
 }
 
 /**
- * A key-value pair that, together with the other fields of the customer model configuration,
- * defines a leaderboard candidate.
+ * <p>A key-value pair that, together with the other fields of the customer model configuration, defines a leaderboard candidate.</p>
  * @public
  */
 export interface LeaderboardCandidateDimension {
   /**
-   * The dimension key.
+   * <p>The dimension key.</p>
    * @public
    */
   Key: string | undefined;
 
   /**
-   * The dimension value. The required format depends on the key.
+   * <p>The dimension value. The required format depends on the key.</p>
    * @public
    */
   Value: string | undefined;
@@ -337,8 +336,7 @@ export interface LeaderboardCustomerModelConfig {
   ModelRef: string | undefined;
 
   /**
-   * The dataset the candidate was evaluated on: the ARN of a SageMaker hub content DataSet, or the S3 URI of the
-   * dataset. Optional.
+   * <p>The dataset that the candidate was evaluated on. Optional. Specify the ARN of a SageMaker hub content <code>DataSet</code>, or the Amazon S3 URI of the dataset.</p>
    * @public
    */
   DatasetArn?: string | undefined;
@@ -356,10 +354,7 @@ export interface LeaderboardCustomerModelConfig {
   PromptTemplateArn?: string | undefined;
 
   /**
-   * Additional key-value pairs that define the candidate, such as the retrieval-augmented generation
-   * (RAG) Knowledge Base, RAG prompt template, and RAG number of results. Dimensions are part of the
-   * candidate's identity: two candidates that differ only in their dimensions are distinct candidates.
-   * Each key can appear at most once.
+   * <p>Additional key-value pairs that define the candidate, such as the retrieval-augmented generation (RAG) knowledge base, RAG prompt template, and RAG number of results. Dimensions are part of the candidate's identity: two candidates that differ only in their dimensions are distinct candidates. Each key can appear at most once.</p>
    * @public
    */
   Dimensions?: LeaderboardCandidateDimension[] | undefined;

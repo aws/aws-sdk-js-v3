@@ -722,6 +722,8 @@ import {
   DatasetSource$,
   DataSource$,
   DataSourceName,
+  DcgmMetricLevel,
+  DcgmMetrics$,
   DebugHookConfig$,
   DebugRuleConfiguration$,
   DebugRuleEvaluationStatus$,
@@ -1320,6 +1322,7 @@ import {
   DetachClusterNodeVolumeResponse$,
   DetailedAlgorithmStatus,
   DetailedModelPackageStatus,
+  DetailedObservabilityConfig$,
   Device$,
   DeviceDeploymentStatus,
   DeviceDeploymentSummary$,
@@ -1522,6 +1525,8 @@ import {
   HiddenSageMakerImage$,
   HolidayConfigAttributes$,
   HomeEfsFileSystemCreation,
+  HostMetricLevel,
+  HostMetrics$,
   HubAccessConfig$,
   HubContent$,
   HubContentDependency$,
@@ -2281,9 +2286,13 @@ import {
   MoveClusterNodesRequest$,
   MoveClusterNodesResponse$,
   MultiModelConfig$,
+  NcclMetricLevel,
+  NcclMetrics$,
   NeoVpcConfig$,
   NestedFilters$,
   NetworkConfig$,
+  NetworkMetricLevel,
+  NetworkMetrics$,
   NodeAdditionResult$,
   NodeUnavailabilityType,
   NotebookInstanceAcceleratorType,
@@ -4536,6 +4545,7 @@ assert(typeof DataQualityJobInput$ === "object");
 assert(typeof DatasetDefinition$ === "object");
 assert(typeof DatasetSource$ === "object");
 assert(typeof DataSource$ === "object");
+assert(typeof DcgmMetrics$ === "object");
 assert(typeof DebugHookConfig$ === "object");
 assert(typeof DebugRuleConfiguration$ === "object");
 assert(typeof DebugRuleEvaluationStatus$ === "object");
@@ -4821,6 +4831,7 @@ assert(typeof DesiredWeightAndCapacity$ === "object");
 assert(typeof Destination$ === "object");
 assert(typeof DetachClusterNodeVolumeRequest$ === "object");
 assert(typeof DetachClusterNodeVolumeResponse$ === "object");
+assert(typeof DetailedObservabilityConfig$ === "object");
 assert(typeof Device$ === "object");
 assert(typeof DeviceDeploymentSummary$ === "object");
 assert(typeof DeviceFleetSummary$ === "object");
@@ -4953,6 +4964,7 @@ assert(typeof GlobalInferenceGatewayRoutingWeights$ === "object");
 assert(typeof GlobalInferenceGatewaySummary$ === "object");
 assert(typeof HiddenSageMakerImage$ === "object");
 assert(typeof HolidayConfigAttributes$ === "object");
+assert(typeof HostMetrics$ === "object");
 assert(typeof HubAccessConfig$ === "object");
 assert(typeof HubContent$ === "object");
 assert(typeof HubContentDependency$ === "object");
@@ -5397,9 +5409,11 @@ assert(typeof MoveClusterNodesError$ === "object");
 assert(typeof MoveClusterNodesRequest$ === "object");
 assert(typeof MoveClusterNodesResponse$ === "object");
 assert(typeof MultiModelConfig$ === "object");
+assert(typeof NcclMetrics$ === "object");
 assert(typeof NeoVpcConfig$ === "object");
 assert(typeof NestedFilters$ === "object");
 assert(typeof NetworkConfig$ === "object");
+assert(typeof NetworkMetrics$ === "object");
 assert(typeof NodeAdditionResult$ === "object");
 assert(typeof NotebookInstanceLifecycleConfigSummary$ === "object");
 assert(typeof NotebookInstanceLifecycleHook$ === "object");
@@ -5947,6 +5961,7 @@ assert(typeof CustomizationTechnique === "object");
 assert(typeof DatabaseConfigurationRollbackStatus === "object");
 assert(typeof DataDistributionType === "object");
 assert(typeof DataSourceName === "object");
+assert(typeof DcgmMetricLevel === "object");
 assert(typeof DeepHealthCheckType === "object");
 assert(typeof DetailedAlgorithmStatus === "object");
 assert(typeof DetailedModelPackageStatus === "object");
@@ -5988,6 +6003,7 @@ assert(typeof GlobalInferenceGatewayMemberFilterName === "object");
 assert(typeof GlobalInferenceGatewayMemberStatus === "object");
 assert(typeof GlobalInferenceGatewayStatus === "object");
 assert(typeof HomeEfsFileSystemCreation === "object");
+assert(typeof HostMetricLevel === "object");
 assert(typeof HubContentSortBy === "object");
 assert(typeof HubContentStatus === "object");
 assert(typeof HubContentSupportStatus === "object");
@@ -6096,6 +6112,8 @@ assert(typeof MonitoringProblemType === "object");
 assert(typeof MonitoringScheduleSortKey === "object");
 assert(typeof MonitoringType === "object");
 assert(typeof MoveClusterNodesErrorCode === "object");
+assert(typeof NcclMetricLevel === "object");
+assert(typeof NetworkMetricLevel === "object");
 assert(typeof NodeUnavailabilityType === "object");
 assert(typeof NotebookInstanceAcceleratorType === "object");
 assert(typeof NotebookInstanceLifecycleConfigSortKey === "object");

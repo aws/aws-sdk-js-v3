@@ -301,7 +301,8 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
   },
   "MlflowDetails": {},
   "ProgressInfo": {},
-  "OutputModelPackageArn": "__OutputModelPackageArn__"
+  "OutputModelPackageArn": "__OutputModelPackageArn__",
+  "DetailedObservabilityConfig": {}
 }
 
 
@@ -603,6 +604,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
   MlflowDetails: {},
   ProgressInfo: {},
   OutputModelPackageArn: "__OutputModelPackageArn__",
+  DetailedObservabilityConfig: {},
   $metadata: {
     httpStatusCode: (number) 200,
     requestId: "1111amzn-requ-stid-uuid-000000001111",
@@ -1180,7 +1182,21 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
     "CurrentEpoch": 0,
     "MaxEpoch": 0
   },
-  "OutputModelPackageArn": "__OutputModelPackageArn__"
+  "OutputModelPackageArn": "__OutputModelPackageArn__",
+  "DetailedObservabilityConfig": {
+    "DcgmMetrics": {
+      "MetricLevel": "__MetricLevel__"
+    },
+    "HostMetrics": {
+      "MetricLevel": "__MetricLevel__"
+    },
+    "NcclMetrics": {
+      "MetricLevel": "__MetricLevel__"
+    },
+    "NetworkMetrics": {
+      "MetricLevel": "__MetricLevel__"
+    }
+  }
 }
 
 
@@ -1746,6 +1762,20 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
     MaxEpoch: (number) 0
   },
   OutputModelPackageArn: "__OutputModelPackageArn__",
+  DetailedObservabilityConfig: {
+    DcgmMetrics: {
+      MetricLevel: "__MetricLevel__"
+    },
+    HostMetrics: {
+      MetricLevel: "__MetricLevel__"
+    },
+    NcclMetrics: {
+      MetricLevel: "__MetricLevel__"
+    },
+    NetworkMetrics: {
+      MetricLevel: "__MetricLevel__"
+    }
+  },
   $metadata: {
     httpStatusCode: (number) 200,
     requestId: "1111amzn-requ-stid-uuid-000000001111",

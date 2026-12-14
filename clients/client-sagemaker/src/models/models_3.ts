@@ -40,7 +40,6 @@ import type {
   FeatureStatus,
   FeatureType,
   FlowDefinitionStatus,
-  ForEachStatus,
   GlobalInferenceGatewayStatus,
   HomeEfsFileSystemCreation,
   HubContentStatus,
@@ -83,7 +82,6 @@ import type {
   NotebookInstanceStatus,
   ObjectiveStatus,
   OfflineStoreStatusValue,
-  Operator,
   OptimizationJobDeploymentInstanceType,
   OptimizationJobStatus,
   PartnerAppAuthType,
@@ -101,6 +99,7 @@ import type {
   ProjectType,
   RecommendationJobStatus,
   RecommendationJobType,
+  RecommendationStatus,
   ReservedCapacityInstanceType,
   ReservedCapacityStatus,
   ReservedCapacityType,
@@ -114,6 +113,7 @@ import type {
   SecondaryStatus,
   SkipModelValidation,
   SpaceStatus,
+  StageStatus,
   StudioLifecycleConfigAppType,
   TagPropagation,
   ThroughputMode,
@@ -218,8 +218,10 @@ import type {
   DataQualityJobInput,
   DefaultSpaceSettings,
   DeploymentConfig,
+  DeviceSelectionConfig,
   DockerSettings,
   DomainSettings,
+  EdgeDeploymentConfig,
   EdgeDeploymentModelConfig,
   EdgeOutputConfig,
   EndpointInfo,
@@ -283,8 +285,7 @@ import type {
   DebugRuleConfiguration,
   DebugRuleEvaluationStatus,
   DeployedImage,
-  DeploymentRecommendation,
-  DeploymentStageStatusSummary,
+  DetailedObservabilityConfig,
   DriftCheckBaselines,
   ExperimentConfig,
   InfraCheckConfig,
@@ -346,6 +347,137 @@ import type {
   TrialComponentStatus,
   WorkerAccessConfiguration,
 } from "./models_2";
+
+/**
+ * <p>The recommended configuration to use for Real-Time Inference.</p>
+ * @public
+ */
+export interface RealTimeInferenceRecommendation {
+  /**
+   * <p>The recommendation ID which uniquely identifies each recommendation.</p>
+   * @public
+   */
+  RecommendationId: string | undefined;
+
+  /**
+   * <p>The recommended instance type for Real-Time Inference.</p>
+   * @public
+   */
+  InstanceType: ProductionVariantInstanceType | undefined;
+
+  /**
+   * <p>The recommended environment variables to set in the model container for Real-Time Inference.</p>
+   * @public
+   */
+  Environment?: Record<string, string> | undefined;
+}
+
+/**
+ * <p>A set of recommended deployment configurations for the model. To get more advanced recommendations, see <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateInferenceRecommendationsJob.html">CreateInferenceRecommendationsJob</a> to create an inference recommendation job.</p>
+ * @public
+ */
+export interface DeploymentRecommendation {
+  /**
+   * <p>Status of the deployment recommendation. The status <code>NOT_APPLICABLE</code> means that SageMaker is unable to provide a default recommendation for the model using the information provided. If the deployment status is <code>IN_PROGRESS</code>, retry your API call after a few seconds to get a <code>COMPLETED</code> deployment recommendation.</p>
+   * @public
+   */
+  RecommendationStatus: RecommendationStatus | undefined;
+
+  /**
+   * <p>A list of <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_RealTimeInferenceRecommendation.html">RealTimeInferenceRecommendation</a> items.</p>
+   * @public
+   */
+  RealTimeInferenceRecommendations?: RealTimeInferenceRecommendation[] | undefined;
+}
+
+/**
+ * <p>Contains information summarizing the deployment stage results.</p>
+ * @public
+ */
+export interface EdgeDeploymentStatus {
+  /**
+   * <p>The general status of the current stage.</p>
+   * @public
+   */
+  StageStatus: StageStatus | undefined;
+
+  /**
+   * <p>The number of edge devices with the successful deployment in the current stage.</p>
+   * @public
+   */
+  EdgeDeploymentSuccessInStage: number | undefined;
+
+  /**
+   * <p>The number of edge devices yet to pick up the deployment in current stage, or in progress.</p>
+   * @public
+   */
+  EdgeDeploymentPendingInStage: number | undefined;
+
+  /**
+   * <p>The number of edge devices that failed the deployment in current stage.</p>
+   * @public
+   */
+  EdgeDeploymentFailedInStage: number | undefined;
+
+  /**
+   * <p>A detailed message about deployment status in current stage.</p>
+   * @public
+   */
+  EdgeDeploymentStatusMessage?: string | undefined;
+
+  /**
+   * <p>The time when the deployment API started.</p>
+   * @public
+   */
+  EdgeDeploymentStageStartTime?: Date | undefined;
+}
+
+/**
+ * <p>Contains information summarizing the deployment stage results.</p>
+ * @public
+ */
+export interface DeploymentStageStatusSummary {
+  /**
+   * <p>The name of the stage.</p>
+   * @public
+   */
+  StageName: string | undefined;
+
+  /**
+   * <p>Configuration of the devices in the stage.</p>
+   * @public
+   */
+  DeviceSelectionConfig: DeviceSelectionConfig | undefined;
+
+  /**
+   * <p>Configuration of the deployment details.</p>
+   * @public
+   */
+  DeploymentConfig: EdgeDeploymentConfig | undefined;
+
+  /**
+   * <p>General status of the current state.</p>
+   * @public
+   */
+  DeploymentStatus: EdgeDeploymentStatus | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeregisterDevicesRequest {
+  /**
+   * <p>The name of the fleet the devices belong to.</p>
+   * @public
+   */
+  DeviceFleetName: string | undefined;
+
+  /**
+   * <p>The unique IDs of the devices.</p>
+   * @public
+   */
+  DeviceNames: string[] | undefined;
+}
 
 /**
  * <p>Information that SageMaker Neo automatically derived about the model.</p>
@@ -8385,7 +8517,7 @@ export interface ProjectConfigDetails {
   LeaderboardArn?: string | undefined;
 
   /**
-   * Why creating the project failed. Set only when creation fails.
+   * <p>The reason that the project failed to be created. SageMaker returns this only when project creation fails.</p>
    * @public
    */
   StatusMessage?: string | undefined;
@@ -9384,6 +9516,12 @@ export interface DescribeTrainingJobResponse {
    * @public
    */
   OutputModelPackageArn?: string | undefined;
+
+  /**
+   * <p>The detailed metrics configuration of the training job.</p>
+   * @public
+   */
+  DetailedObservabilityConfig?: DetailedObservabilityConfig | undefined;
 }
 
 /**
@@ -12136,184 +12274,4 @@ export interface FeatureGroupSummary {
    * @public
    */
   OfflineStoreStatus?: OfflineStoreStatus | undefined;
-}
-
-/**
- * <p>The metadata for a feature. It can either be metadata that you specify, or metadata that is updated automatically.</p>
- * @public
- */
-export interface FeatureMetadata {
-  /**
-   * <p>The Amazon Resource Number (ARN) of the feature group.</p>
-   * @public
-   */
-  FeatureGroupArn?: string | undefined;
-
-  /**
-   * <p>The name of the feature group containing the feature.</p>
-   * @public
-   */
-  FeatureGroupName?: string | undefined;
-
-  /**
-   * <p>The name of feature.</p>
-   * @public
-   */
-  FeatureName?: string | undefined;
-
-  /**
-   * <p>The data type of the feature.</p>
-   * @public
-   */
-  FeatureType?: FeatureType | undefined;
-
-  /**
-   * <p>A timestamp indicating when the feature was created.</p>
-   * @public
-   */
-  CreationTime?: Date | undefined;
-
-  /**
-   * <p>A timestamp indicating when the feature was last modified.</p>
-   * @public
-   */
-  LastModifiedTime?: Date | undefined;
-
-  /**
-   * <p>An optional description that you specify to better describe the feature.</p>
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * <p>Optional key-value pairs that you specify to better describe the feature.</p>
-   * @public
-   */
-  Parameters?: FeatureParameter[] | undefined;
-}
-
-/**
- * <p>A conditional statement for a search expression that includes a resource property, a Boolean operator, and a value. Resources that match the statement are returned in the results from the <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_Search.html">Search</a> API.</p> <p>If you specify a <code>Value</code>, but not an <code>Operator</code>, SageMaker uses the equals operator.</p> <p>In search, there are several property types:</p> <dl> <dt>Metrics</dt> <dd> <p>To define a metric filter, enter a value using the form <code>"Metrics.&lt;name&gt;"</code>, where <code>&lt;name&gt;</code> is a metric name. For example, the following filter searches for training jobs with an <code>"accuracy"</code> metric greater than <code>"0.9"</code>:</p> <p> <code>\{</code> </p> <p> <code>"Name": "Metrics.accuracy",</code> </p> <p> <code>"Operator": "GreaterThan",</code> </p> <p> <code>"Value": "0.9"</code> </p> <p> <code>\}</code> </p> </dd> <dt>HyperParameters</dt> <dd> <p>To define a hyperparameter filter, enter a value with the form <code>"HyperParameters.&lt;name&gt;"</code>. Decimal hyperparameter values are treated as a decimal in a comparison if the specified <code>Value</code> is also a decimal value. If the specified <code>Value</code> is an integer, the decimal hyperparameter values are treated as integers. For example, the following filter is satisfied by training jobs with a <code>"learning_rate"</code> hyperparameter that is less than <code>"0.5"</code>:</p> <p> <code> \{</code> </p> <p> <code> "Name": "HyperParameters.learning_rate",</code> </p> <p> <code> "Operator": "LessThan",</code> </p> <p> <code> "Value": "0.5"</code> </p> <p> <code> \}</code> </p> </dd> <dt>Tags</dt> <dd> <p>To define a tag filter, enter a value with the form <code>Tags.&lt;key&gt;</code>.</p> </dd> </dl>
- * @public
- */
-export interface Filter {
-  /**
-   * <p>A resource property name. For example, <code>TrainingJobName</code>. For valid property names, see <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_SearchRecord.html">SearchRecord</a>. You must specify a valid property for the resource.</p>
-   * @public
-   */
-  Name: string | undefined;
-
-  /**
-   * <p>A Boolean binary operator that is used to evaluate the filter. The operator field contains one of the following values:</p> <dl> <dt>Equals</dt> <dd> <p>The value of <code>Name</code> equals <code>Value</code>.</p> </dd> <dt>NotEquals</dt> <dd> <p>The value of <code>Name</code> doesn't equal <code>Value</code>.</p> </dd> <dt>Exists</dt> <dd> <p>The <code>Name</code> property exists.</p> </dd> <dt>NotExists</dt> <dd> <p>The <code>Name</code> property does not exist.</p> </dd> <dt>GreaterThan</dt> <dd> <p>The value of <code>Name</code> is greater than <code>Value</code>. Not supported for text properties.</p> </dd> <dt>GreaterThanOrEqualTo</dt> <dd> <p>The value of <code>Name</code> is greater than or equal to <code>Value</code>. Not supported for text properties.</p> </dd> <dt>LessThan</dt> <dd> <p>The value of <code>Name</code> is less than <code>Value</code>. Not supported for text properties.</p> </dd> <dt>LessThanOrEqualTo</dt> <dd> <p>The value of <code>Name</code> is less than or equal to <code>Value</code>. Not supported for text properties.</p> </dd> <dt>In</dt> <dd> <p>The value of <code>Name</code> is one of the comma delimited strings in <code>Value</code>. Only supported for text properties.</p> </dd> <dt>Contains</dt> <dd> <p>The value of <code>Name</code> contains the string <code>Value</code>. Only supported for text properties.</p> <p>A <code>SearchExpression</code> can include the <code>Contains</code> operator multiple times when the value of <code>Name</code> is one of the following:</p> <ul> <li> <p> <code>Experiment.DisplayName</code> </p> </li> <li> <p> <code>Experiment.ExperimentName</code> </p> </li> <li> <p> <code>Experiment.Tags</code> </p> </li> <li> <p> <code>Trial.DisplayName</code> </p> </li> <li> <p> <code>Trial.TrialName</code> </p> </li> <li> <p> <code>Trial.Tags</code> </p> </li> <li> <p> <code>TrialComponent.DisplayName</code> </p> </li> <li> <p> <code>TrialComponent.TrialComponentName</code> </p> </li> <li> <p> <code>TrialComponent.Tags</code> </p> </li> <li> <p> <code>TrialComponent.InputArtifacts</code> </p> </li> <li> <p> <code>TrialComponent.OutputArtifacts</code> </p> </li> </ul> <p>A <code>SearchExpression</code> can include only one <code>Contains</code> operator for all other values of <code>Name</code>. In these cases, if you include multiple <code>Contains</code> operators in the <code>SearchExpression</code>, the result is the following error message: "<code>'CONTAINS' operator usage limit of 1 exceeded.</code>"</p> </dd> </dl>
-   * @public
-   */
-  Operator?: Operator | undefined;
-
-  /**
-   * <p>A value used with <code>Name</code> and <code>Operator</code> to determine which resources satisfy the filter's condition. For numerical properties, <code>Value</code> must be an integer or floating-point decimal. For timestamp properties, <code>Value</code> must be an ISO 8601 date-time string of the following format: <code>YYYY-mm-dd'T'HH:MM:SS</code>.</p>
-   * @public
-   */
-  Value?: string | undefined;
-}
-
-/**
- * <p>Contains summary information about the flow definition.</p>
- * @public
- */
-export interface FlowDefinitionSummary {
-  /**
-   * <p>The name of the flow definition.</p>
-   * @public
-   */
-  FlowDefinitionName: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the flow definition.</p>
-   * @public
-   */
-  FlowDefinitionArn: string | undefined;
-
-  /**
-   * <p>The status of the flow definition. Valid values:</p>
-   * @public
-   */
-  FlowDefinitionStatus: FlowDefinitionStatus | undefined;
-
-  /**
-   * <p>The timestamp when SageMaker created the flow definition.</p>
-   * @public
-   */
-  CreationTime: Date | undefined;
-
-  /**
-   * <p>The reason why the flow definition creation failed. A failure reason is returned only when the flow definition status is <code>Failed</code>.</p>
-   * @public
-   */
-  FailureReason?: string | undefined;
-}
-
-/**
- * <p>The result of the selector that identifies an iteration of a ForEach step.</p>
- * @public
- */
-export interface ForEachSelectorResult {
-  /**
-   * <p>The name of the step associated with the iteration.</p>
-   * @public
-   */
-  StepName?: string | undefined;
-
-  /**
-   * <p>The index of the iteration within the ForEach step.</p>
-   * @public
-   */
-  Index?: number | undefined;
-}
-
-/**
- * <p>The status, the iteration-step counts, and the selector information for a ForEach step execution.</p>
- * @public
- */
-export interface ForEachStepMetadata {
-  /**
-   * <p>The status of the ForEach step execution.</p>
-   * @public
-   */
-  Status?: ForEachStatus | undefined;
-
-  /**
-   * <p>The number of input items that the ForEach step iterates over.</p>
-   * @public
-   */
-  InputItemCount?: number | undefined;
-
-  /**
-   * <p>The total number of steps generated across all iterations of the ForEach step.</p>
-   * @public
-   */
-  TotalStepCount?: number | undefined;
-
-  /**
-   * <p>The number of iteration steps that completed successfully.</p>
-   * @public
-   */
-  SucceededStepCount?: number | undefined;
-
-  /**
-   * <p>The number of iteration steps that failed.</p>
-   * @public
-   */
-  FailedStepCount?: number | undefined;
-
-  /**
-   * <p>The number of iteration steps that were stopped.</p>
-   * @public
-   */
-  StoppedStepCount?: number | undefined;
-
-  /**
-   * <p>Identifies the body step and iteration selected within the ForEach step.</p>
-   * @public
-   */
-  Selector?: ForEachSelectorResult | undefined;
 }

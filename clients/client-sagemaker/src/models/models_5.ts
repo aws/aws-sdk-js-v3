@@ -74,6 +74,7 @@ import type {
   UserProfileStatus,
   VariantPropertyType,
   VendorGuidance,
+  WarmPoolResourceStatus,
   WorkforceIpAddressType,
 } from "./enums";
 import type {
@@ -139,7 +140,6 @@ import type {
   DebugHookConfig,
   DebugRuleConfiguration,
   DebugRuleEvaluationStatus,
-  DeploymentRecommendation,
   DriftCheckBaselines,
   EvaluationConfig,
   ExperimentConfig,
@@ -184,6 +184,7 @@ import type {
   WorkforceVpcConfigRequest,
 } from "./models_2";
 import type {
+  DeploymentRecommendation,
   DesiredWeightAndCapacity,
   Device,
   DomainSettingsForUpdate,
@@ -191,9 +192,7 @@ import type {
   Endpoint,
   Experiment,
   FeatureGroup,
-  FeatureMetadata,
   FeatureParameter,
-  Filter,
   HyperParameterTrainingJobSummary,
   InferenceComponentDeploymentConfig,
   MetricData,
@@ -216,6 +215,8 @@ import type {
   Workteam,
 } from "./models_3";
 import type {
+  FeatureMetadata,
+  Filter,
   GitConfigForUpdate,
   HubContent,
   HyperParameterTuningJobSearchEntity,
@@ -223,6 +224,200 @@ import type {
   MonitoringAlertSummary,
   Parameter,
 } from "./models_4";
+
+/**
+ * @public
+ */
+export interface ListTagsInput {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the resource whose tags you want to retrieve.</p>
+   * @public
+   */
+  ResourceArn: string | undefined;
+
+  /**
+   * <p> If the response to the previous <code>ListTags</code> request is truncated, SageMaker returns this token. To retrieve the next set of tags, use it in the subsequent request. </p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>Maximum number of tags to return.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListTagsOutput {
+  /**
+   * <p>An array of <code>Tag</code> objects, each with a tag key and a value.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+
+  /**
+   * <p> If response is truncated, SageMaker includes a token in the response. You can use this token in your subsequent request to fetch next set of tokens. </p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListTrainingJobsRequest {
+  /**
+   * <p>If the result of the previous <code>ListTrainingJobs</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of training jobs, use the token in the next request. </p>
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * <p>The maximum number of training jobs to return in the response.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>A filter that returns only training jobs created after the specified time (timestamp).</p>
+   * @public
+   */
+  CreationTimeAfter?: Date | undefined;
+
+  /**
+   * <p>A filter that returns only training jobs created before the specified time (timestamp).</p>
+   * @public
+   */
+  CreationTimeBefore?: Date | undefined;
+
+  /**
+   * <p>A filter that returns only training jobs modified after the specified time (timestamp).</p>
+   * @public
+   */
+  LastModifiedTimeAfter?: Date | undefined;
+
+  /**
+   * <p>A filter that returns only training jobs modified before the specified time (timestamp).</p>
+   * @public
+   */
+  LastModifiedTimeBefore?: Date | undefined;
+
+  /**
+   * <p>A string in the training job name. This filter returns only training jobs whose name contains the specified string.</p>
+   * @public
+   */
+  NameContains?: string | undefined;
+
+  /**
+   * <p>A filter that retrieves only training jobs with a specific status.</p>
+   * @public
+   */
+  StatusEquals?: TrainingJobStatus | undefined;
+
+  /**
+   * <p>The field to sort results by. The default is <code>CreationTime</code>.</p>
+   * @public
+   */
+  SortBy?: SortBy | undefined;
+
+  /**
+   * <p>The sort order for results. The default is <code>Ascending</code>.</p>
+   * @public
+   */
+  SortOrder?: SortOrder | undefined;
+
+  /**
+   * <p>A filter that retrieves only training jobs with a specific warm pool status.</p>
+   * @public
+   */
+  WarmPoolStatusEquals?: WarmPoolResourceStatus | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN); of the training plan to filter training jobs by. For more information about reserving GPU capacity for your SageMaker training jobs using Amazon SageMaker Training Plan, see <code> <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingPlan.html">CreateTrainingPlan</a> </code>.</p>
+   * @public
+   */
+  TrainingPlanArnEquals?: string | undefined;
+}
+
+/**
+ * <p>Provides summary information about a training job.</p>
+ * @public
+ */
+export interface TrainingJobSummary {
+  /**
+   * <p>The name of the training job that you want a summary for.</p>
+   * @public
+   */
+  TrainingJobName: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the training job.</p>
+   * @public
+   */
+  TrainingJobArn: string | undefined;
+
+  /**
+   * <p>A timestamp that shows when the training job was created.</p>
+   * @public
+   */
+  CreationTime: Date | undefined;
+
+  /**
+   * <p>A timestamp that shows when the training job ended. This field is set only if the training job has one of the terminal statuses (<code>Completed</code>, <code>Failed</code>, or <code>Stopped</code>). </p>
+   * @public
+   */
+  TrainingEndTime?: Date | undefined;
+
+  /**
+   * <p> Timestamp when the training job was last modified. </p>
+   * @public
+   */
+  LastModifiedTime?: Date | undefined;
+
+  /**
+   * <p>The status of the training job.</p>
+   * @public
+   */
+  TrainingJobStatus: TrainingJobStatus | undefined;
+
+  /**
+   * <p>The secondary status of the training job.</p>
+   * @public
+   */
+  SecondaryStatus?: SecondaryStatus | undefined;
+
+  /**
+   * <p>The status of the warm pool associated with the training job.</p>
+   * @public
+   */
+  WarmPoolStatus?: WarmPoolStatus | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN); of the training plan associated with this training job.</p> <p>For more information about how to reserve GPU capacity for your SageMaker HyperPod clusters using Amazon SageMaker Training Plan, see <code> <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateTrainingPlan.html">CreateTrainingPlan</a> </code>.</p>
+   * @public
+   */
+  TrainingPlanArn?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListTrainingJobsResponse {
+  /**
+   * <p>An array of <code>TrainingJobSummary</code> objects, each listing a training job.</p>
+   * @public
+   */
+  TrainingJobSummaries: TrainingJobSummary[] | undefined;
+
+  /**
+   * <p>If the response is truncated, SageMaker returns this token. To retrieve the next set of training jobs, use it in the subsequent request.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
 
 /**
  * @public

@@ -23,7 +23,7 @@ export interface ListLeaderboardsCommandInput extends ListLeaderboardsRequest {}
 export interface ListLeaderboardsCommandOutput extends ListLeaderboardsResponse, __MetadataBearer {}
 
 /**
- * Lists the leaderboards in the caller's account and Region.
+ * <p>Lists the leaderboards in your account in the current Region.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

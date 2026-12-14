@@ -6,11 +6,13 @@ import type {
   CaptureStatus,
   CustomizationTechnique,
   DataDistributionType,
+  DcgmMetricLevel,
   DeepHealthCheckType,
   DirectInternetAccess,
   EnabledOrDisabled,
   EvaluationType,
   FeatureStatus,
+  HostMetricLevel,
   HubContentType,
   InputMode,
   IPAddressType,
@@ -24,6 +26,8 @@ import type {
   ModelSpeculativeDecodingTechnique,
   MonitoringProblemType,
   MonitoringType,
+  NcclMetricLevel,
+  NetworkMetricLevel,
   NotebookInstanceAcceleratorType,
   OptimizationJobDeploymentInstanceType,
   PartnerAppAuthType,
@@ -35,8 +39,6 @@ import type {
   ProcessingS3DataType,
   ProcessingS3InputMode,
   ProcessingS3UploadMode,
-  ProductionVariantInstanceType,
-  RecommendationStatus,
   RedshiftResultCompressionType,
   RedshiftResultFormat,
   RetentionType,
@@ -45,7 +47,6 @@ import type {
   ServerlessJobType,
   SharingType,
   SkipModelValidation,
-  StageStatus,
   Statistic,
   StudioLifecycleConfigAppType,
   TrialComponentPrimaryStatus,
@@ -84,8 +85,6 @@ import type {
   CognitoConfig,
   CognitoMemberDefinition,
   CollectionConfiguration,
-  DeviceSelectionConfig,
-  EdgeDeploymentConfig,
   EndpointInput,
   JupyterServerAppSettings,
   KernelGatewayAppSettings,
@@ -3790,6 +3789,84 @@ export interface DebugRuleConfiguration {
 }
 
 /**
+ * <p>The configuration for NVIDIA GPU metrics, which SageMaker collects with NVIDIA Data Center GPU Manager (DCGM).</p>
+ * @public
+ */
+export interface DcgmMetrics {
+  /**
+   * <p>The level of NVIDIA GPU metrics to collect. Valid values:</p> <ul> <li> <p> <code>DISABLED</code>: Don't collect NVIDIA GPU metrics.</p> </li> <li> <p> <code>BASIC</code>: Collect the basic set of NVIDIA GPU metrics.</p> </li> <li> <p> <code>ADVANCED</code>: Collect the basic set and additional NVIDIA GPU metrics.</p> </li> </ul>
+   * @public
+   */
+  MetricLevel: DcgmMetricLevel | undefined;
+}
+
+/**
+ * <p>The configuration for host metrics, such as CPU, memory, and disk I/O.</p>
+ * @public
+ */
+export interface HostMetrics {
+  /**
+   * <p>The level of host metrics to collect. Valid values:</p> <ul> <li> <p> <code>DISABLED</code>: Don't collect host metrics.</p> </li> <li> <p> <code>BASIC</code>: Collect CPU, memory, and disk I/O metrics.</p> </li> <li> <p> <code>ADVANCED</code>: Collect the basic set and additional host metrics.</p> </li> </ul>
+   * @public
+   */
+  MetricLevel: HostMetricLevel | undefined;
+}
+
+/**
+ * <p>The configuration for NVIDIA Collective Communications Library (NCCL) metrics, such as the duration and bus bandwidth of NCCL operations.</p> <p>For NCCL metrics, the training container must have NCCL 2.28 or later and glibc 2.34 or later. The training code must not set <code>NCCL_PROFILER_PLUGIN</code>. SageMaker can't check these requirements before the training job starts. If the container doesn't meet them, the training job runs without NCCL metrics.</p> <p>SageMaker rejects the configuration if the job's <code>Environment</code> sets any of the following variables, because only one NCCL profiler plugin can be active per process:</p> <ul> <li> <p> <code>NCCL_PROFILER_PLUGIN</code> </p> </li> <li> <p> <code>NCCL_INSPECTOR_ENABLE</code> </p> </li> <li> <p> <code>NCCL_INSPECTOR_PROM_DUMP</code> </p> </li> <li> <p> <code>NCCL_INSPECTOR_DUMP_THREAD_INTERVAL_MICROSECONDS</code> </p> </li> <li> <p> <code>NCCL_INSPECTOR_DUMP_DIR</code> </p> </li> </ul>
+ * @public
+ */
+export interface NcclMetrics {
+  /**
+   * <p>Whether to collect NCCL metrics. Valid values:</p> <ul> <li> <p> <code>DISABLED</code>: Don't collect NCCL metrics.</p> </li> <li> <p> <code>ENABLED</code>: Collect NCCL metrics.</p> </li> </ul>
+   * @public
+   */
+  MetricLevel: NcclMetricLevel | undefined;
+}
+
+/**
+ * <p>The configuration for Elastic Fabric Adapter (EFA) network metrics.</p>
+ * @public
+ */
+export interface NetworkMetrics {
+  /**
+   * <p>Whether to collect EFA network metrics. Valid values:</p> <ul> <li> <p> <code>DISABLED</code>: Don't collect EFA network metrics.</p> </li> <li> <p> <code>ENABLED</code>: Collect EFA network metrics.</p> </li> </ul>
+   * @public
+   */
+  MetricLevel: NetworkMetricLevel | undefined;
+}
+
+/**
+ * <p>The configuration for detailed metrics that SageMaker collects from the instances of a training job and publishes to Amazon CloudWatch in your account. Use these metrics to find slow or failing GPUs, communication bottlenecks, and network problems in distributed training. Each metric group is optional, and SageMaker collects only the metric groups that you specify. Higher metric levels publish more metrics.</p> <p>These are OpenTelemetry metrics, not classic CloudWatch metrics. They have no namespace or dimensions, and you query them with PromQL.</p> <p>To publish the metrics, the training job's execution role must have the <code>cloudwatch:PutMetricData</code> permission, the same permission that the training job's standard metrics use. If CloudWatch rejects the metrics, for example because the role lacks this permission, SageMaker drops the metrics, and the training job continues.</p> <p>For the Regions where detailed metrics are available, see <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/training-detailed-observability.html#training-detailed-observability-regions">Supported AWS Regions</a>. Detailed metrics aren't supported for serverless training jobs, Amazon Nova training jobs, or training jobs that use a built-in algorithm or an AWS Marketplace algorithm. They also aren't supported for training jobs that another job or platform creates, such as hyperparameter tuning jobs.</p> <p>If a training job uses more than one instance type, at least one of them must meet a metric group's instance type requirement. Only the instances that meet it collect that metric group.</p> <p>For more information, see <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/training-detailed-observability.html">Amazon SageMaker AI detailed observability for training jobs</a>.</p>
+ * @public
+ */
+export interface DetailedObservabilityConfig {
+  /**
+   * <p>The configuration for NVIDIA GPU metrics, which SageMaker collects with NVIDIA Data Center GPU Manager (DCGM). The training job must use an instance type with NVIDIA GPUs.</p>
+   * @public
+   */
+  DcgmMetrics?: DcgmMetrics | undefined;
+
+  /**
+   * <p>The configuration for host metrics, such as CPU, memory, and disk I/O. Available on any instance type.</p>
+   * @public
+   */
+  HostMetrics?: HostMetrics | undefined;
+
+  /**
+   * <p>The configuration for NVIDIA Collective Communications Library (NCCL) metrics. The training job must use an instance type with NVIDIA GPUs.</p>
+   * @public
+   */
+  NcclMetrics?: NcclMetrics | undefined;
+
+  /**
+   * <p>The configuration for Elastic Fabric Adapter (EFA) network metrics. The training job must use an instance type that supports EFA.</p>
+   * @public
+   */
+  NetworkMetrics?: NetworkMetrics | undefined;
+}
+
+/**
  * <p>Configuration information for the infrastructure health check of a training job. A SageMaker-provided health check tests the health of instance hardware and cluster network connectivity.</p>
  * @public
  */
@@ -4188,6 +4265,12 @@ export interface CreateTrainingJobRequest {
    * @public
    */
   ModelPackageConfig?: ModelPackageConfig | undefined;
+
+  /**
+   * <p>The configuration for detailed metrics that SageMaker collects from the instances of the training job and publishes to Amazon CloudWatch as OpenTelemetry metrics. SageMaker collects only the metric groups that you specify.</p>
+   * @public
+   */
+  DetailedObservabilityConfig?: DetailedObservabilityConfig | undefined;
 }
 
 /**
@@ -6430,135 +6513,4 @@ export interface DeployedImage {
    * @public
    */
   ResolutionTime?: Date | undefined;
-}
-
-/**
- * <p>The recommended configuration to use for Real-Time Inference.</p>
- * @public
- */
-export interface RealTimeInferenceRecommendation {
-  /**
-   * <p>The recommendation ID which uniquely identifies each recommendation.</p>
-   * @public
-   */
-  RecommendationId: string | undefined;
-
-  /**
-   * <p>The recommended instance type for Real-Time Inference.</p>
-   * @public
-   */
-  InstanceType: ProductionVariantInstanceType | undefined;
-
-  /**
-   * <p>The recommended environment variables to set in the model container for Real-Time Inference.</p>
-   * @public
-   */
-  Environment?: Record<string, string> | undefined;
-}
-
-/**
- * <p>A set of recommended deployment configurations for the model. To get more advanced recommendations, see <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateInferenceRecommendationsJob.html">CreateInferenceRecommendationsJob</a> to create an inference recommendation job.</p>
- * @public
- */
-export interface DeploymentRecommendation {
-  /**
-   * <p>Status of the deployment recommendation. The status <code>NOT_APPLICABLE</code> means that SageMaker is unable to provide a default recommendation for the model using the information provided. If the deployment status is <code>IN_PROGRESS</code>, retry your API call after a few seconds to get a <code>COMPLETED</code> deployment recommendation.</p>
-   * @public
-   */
-  RecommendationStatus: RecommendationStatus | undefined;
-
-  /**
-   * <p>A list of <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_RealTimeInferenceRecommendation.html">RealTimeInferenceRecommendation</a> items.</p>
-   * @public
-   */
-  RealTimeInferenceRecommendations?: RealTimeInferenceRecommendation[] | undefined;
-}
-
-/**
- * <p>Contains information summarizing the deployment stage results.</p>
- * @public
- */
-export interface EdgeDeploymentStatus {
-  /**
-   * <p>The general status of the current stage.</p>
-   * @public
-   */
-  StageStatus: StageStatus | undefined;
-
-  /**
-   * <p>The number of edge devices with the successful deployment in the current stage.</p>
-   * @public
-   */
-  EdgeDeploymentSuccessInStage: number | undefined;
-
-  /**
-   * <p>The number of edge devices yet to pick up the deployment in current stage, or in progress.</p>
-   * @public
-   */
-  EdgeDeploymentPendingInStage: number | undefined;
-
-  /**
-   * <p>The number of edge devices that failed the deployment in current stage.</p>
-   * @public
-   */
-  EdgeDeploymentFailedInStage: number | undefined;
-
-  /**
-   * <p>A detailed message about deployment status in current stage.</p>
-   * @public
-   */
-  EdgeDeploymentStatusMessage?: string | undefined;
-
-  /**
-   * <p>The time when the deployment API started.</p>
-   * @public
-   */
-  EdgeDeploymentStageStartTime?: Date | undefined;
-}
-
-/**
- * <p>Contains information summarizing the deployment stage results.</p>
- * @public
- */
-export interface DeploymentStageStatusSummary {
-  /**
-   * <p>The name of the stage.</p>
-   * @public
-   */
-  StageName: string | undefined;
-
-  /**
-   * <p>Configuration of the devices in the stage.</p>
-   * @public
-   */
-  DeviceSelectionConfig: DeviceSelectionConfig | undefined;
-
-  /**
-   * <p>Configuration of the deployment details.</p>
-   * @public
-   */
-  DeploymentConfig: EdgeDeploymentConfig | undefined;
-
-  /**
-   * <p>General status of the current state.</p>
-   * @public
-   */
-  DeploymentStatus: EdgeDeploymentStatus | undefined;
-}
-
-/**
- * @public
- */
-export interface DeregisterDevicesRequest {
-  /**
-   * <p>The name of the fleet the devices belong to.</p>
-   * @public
-   */
-  DeviceFleetName: string | undefined;
-
-  /**
-   * <p>The unique IDs of the devices.</p>
-   * @public
-   */
-  DeviceNames: string[] | undefined;
 }

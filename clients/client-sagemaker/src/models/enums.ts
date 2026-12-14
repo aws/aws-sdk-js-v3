@@ -5004,6 +5004,60 @@ export type StudioLifecycleConfigAppType =
  * @public
  * @enum
  */
+export const DcgmMetricLevel = {
+  ADVANCED: "ADVANCED",
+  BASIC: "BASIC",
+  DISABLED: "DISABLED",
+} as const;
+/**
+ * @public
+ */
+export type DcgmMetricLevel = (typeof DcgmMetricLevel)[keyof typeof DcgmMetricLevel];
+
+/**
+ * @public
+ * @enum
+ */
+export const HostMetricLevel = {
+  ADVANCED: "ADVANCED",
+  BASIC: "BASIC",
+  DISABLED: "DISABLED",
+} as const;
+/**
+ * @public
+ */
+export type HostMetricLevel = (typeof HostMetricLevel)[keyof typeof HostMetricLevel];
+
+/**
+ * @public
+ * @enum
+ */
+export const NcclMetricLevel = {
+  DISABLED: "DISABLED",
+  ENABLED: "ENABLED",
+} as const;
+/**
+ * @public
+ */
+export type NcclMetricLevel = (typeof NcclMetricLevel)[keyof typeof NcclMetricLevel];
+
+/**
+ * @public
+ * @enum
+ */
+export const NetworkMetricLevel = {
+  DISABLED: "DISABLED",
+  ENABLED: "ENABLED",
+} as const;
+/**
+ * @public
+ */
+export type NetworkMetricLevel = (typeof NetworkMetricLevel)[keyof typeof NetworkMetricLevel];
+
+/**
+ * @public
+ * @enum
+ */
 export const CustomizationTechnique = {
   DPO: "DPO",
   RLAIF: "RLAIF",

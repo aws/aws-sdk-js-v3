@@ -1246,7 +1246,7 @@ const _DLU = "DefaultLandingUri";
 const _DLe = "DestinationList";
 const _DLel = "DeleteLeaderboard";
 const _DLo = "DomainList";
-const _DM = "DurationMinutes";
+const _DM = "DcgmMetrics";
 const _DMA = "DeleteMlflowApp";
 const _DMAR = "DeleteMlflowAppRequest";
 const _DMARe = "DeleteMlflowAppResponse";
@@ -1308,6 +1308,7 @@ const _DMTSe = "DescribeMlflowTrackingServer";
 const _DMV = "DesiredModelVariants";
 const _DMe = "DeleteModel";
 const _DMes = "DescribeModel";
+const _DMu = "DurationMinutes";
 const _DN = "DisplayName";
 const _DNC = "DeviceNameContains";
 const _DNI = "DeleteNotebookInstance";
@@ -1326,6 +1327,7 @@ const _DNev = "DeviceName";
 const _DNevi = "DeviceNames";
 const _DNn = "DnsName";
 const _DNo = "DomainName";
+const _DOC = "DetailedObservabilityConfig";
 const _DOJ = "DeleteOptimizationJob";
 const _DOJR = "DeleteOptimizationJobRequest";
 const _DOJRe = "DescribeOptimizationJobRequest";
@@ -1875,6 +1877,7 @@ const _HLACC = "HumanLoopActivationConditionsConfig";
 const _HLACu = "HumanLoopActivationConfig";
 const _HLC = "HumanLoopConfig";
 const _HLRS = "HumanLoopRequestSource";
+const _HM = "HostMetrics";
 const _HMT = "HiddenMlTools";
 const _HN = "HubName";
 const _HP = "HyperParameters";
@@ -2707,7 +2710,7 @@ const _MJDF = "MonitoringJsonDatasetFormat";
 const _MJDN = "MonitoringJobDefinitionName";
 const _MJDS = "MonitoringJobDefinitionSummary";
 const _MJDSL = "MonitoringJobDefinitionSummaryList";
-const _ML = "ModelLatency";
+const _ML = "MetricLevel";
 const _MLC = "ModelLifeCycle";
 const _MLCf = "MLflowConfig";
 const _MLCfl = "MLflowConfiguration";
@@ -2715,6 +2718,7 @@ const _MLF = "MLFramework";
 const _MLT = "ModelLatencyThreshold";
 const _MLTo = "ModelLatencyThresholds";
 const _MLa = "MachineLabeled";
+const _MLo = "ModelLatency";
 const _MM = "ModelMetrics";
 const _MMC = "MultiModelConfig";
 const _MMCA = "ModelMonitorConfigArn";
@@ -2914,7 +2918,9 @@ const _NIo = "NodeIds";
 const _NIot = "NotebookInstances";
 const _NLI = "NodeLogicalId";
 const _NLIo = "NodeLogicalIds";
+const _NM = "NcclMetrics";
 const _NMN = "NearestModelName";
+const _NMe = "NetworkMetrics";
 const _NOADR = "NumberOfAcceleratorDevicesRequired";
 const _NOCCR = "NumberOfCpuCoresRequired";
 const _NOHWPDO = "NumberOfHumanWorkersPerDataObject";
@@ -6188,8 +6194,8 @@ export var CreateTemplateProvider$: StaticStructureSchema = [3, n0, _CTP,
 ];
 export var CreateTrainingJobRequest$: StaticStructureSchema = [3, n0, _CTJR,
   0,
-  [_TJN, _RAo, _ODC, _HP, _ASl, _IDC, _RCe, _VC, _SCt, _Ta, _ENI, _EICTE, _EMST, _CCh, _DHC, _DRC, _TBOC, _ECxp, _PCro, _PRC, _E, _RSe, _RDC, _ICC, _SCC, _SJC, _MC, _MPC],
-  [0, 0, () => OutputDataConfig$, 128 | 0, () => AlgorithmSpecification$, () => InputDataConfig, () => ResourceConfig$, () => VpcConfig$, () => StoppingCondition$, () => TagList, 2, 2, 2, () => CheckpointConfig$, () => DebugHookConfig$, () => DebugRuleConfigurations, () => TensorBoardOutputConfig$, () => ExperimentConfig$, () => ProfilerConfig$, () => ProfilerRuleConfigurations, 128 | 0, () => RetryStrategy$, () => RemoteDebugConfig$, () => InfraCheckConfig$, () => SessionChainingConfig$, () => ServerlessJobConfig$, () => MlflowConfig$, () => ModelPackageConfig$], 3
+  [_TJN, _RAo, _ODC, _HP, _ASl, _IDC, _RCe, _VC, _SCt, _Ta, _ENI, _EICTE, _EMST, _CCh, _DHC, _DRC, _TBOC, _ECxp, _PCro, _PRC, _E, _RSe, _RDC, _ICC, _SCC, _SJC, _MC, _MPC, _DOC],
+  [0, 0, () => OutputDataConfig$, 128 | 0, () => AlgorithmSpecification$, () => InputDataConfig, () => ResourceConfig$, () => VpcConfig$, () => StoppingCondition$, () => TagList, 2, 2, 2, () => CheckpointConfig$, () => DebugHookConfig$, () => DebugRuleConfigurations, () => TensorBoardOutputConfig$, () => ExperimentConfig$, () => ProfilerConfig$, () => ProfilerRuleConfigurations, 128 | 0, () => RetryStrategy$, () => RemoteDebugConfig$, () => InfraCheckConfig$, () => SessionChainingConfig$, () => ServerlessJobConfig$, () => MlflowConfig$, () => ModelPackageConfig$, () => DetailedObservabilityConfig$], 3
 ];
 export var CreateTrainingJobResponse$: StaticStructureSchema = [3, n0, _CTJRr,
   0,
@@ -6350,6 +6356,11 @@ export var DataSource$: StaticStructureSchema = [3, n0, _DS,
   0,
   [_SDS, _FSDS, _DSa],
   [() => S3DataSource$, () => FileSystemDataSource$, () => DatasetSource$]
+];
+export var DcgmMetrics$: StaticStructureSchema = [3, n0, _DM,
+  0,
+  [_ML],
+  [0], 1
 ];
 export var DebugHookConfig$: StaticStructureSchema = [3, n0, _DHC,
   0,
@@ -7613,7 +7624,7 @@ export var DescribeReservedCapacityRequest$: StaticStructureSchema = [3, n0, _DR
 ];
 export var DescribeReservedCapacityResponse$: StaticStructureSchema = [3, n0, _DRCRe,
   0,
-  [_RCA, _ITn, _TICo, _RCT, _S, _AZv, _AZI, _DH, _DM, _STt, _ETn, _AICv, _IUIC, _USS],
+  [_RCA, _ITn, _TICo, _RCT, _S, _AZv, _AZI, _DH, _DMu, _STt, _ETn, _AICv, _IUIC, _USS],
   [0, 0, 1, 0, 0, 0, 0, 1, 1, 4, 4, 1, 1, () => UltraServerSummary$], 3
 ];
 export var DescribeResourceAssociationsRequest$: StaticStructureSchema = [3, n0, _DRAR,
@@ -7663,8 +7674,8 @@ export var DescribeTrainingJobRequest$: StaticStructureSchema = [3, n0, _DTJRe,
 ];
 export var DescribeTrainingJobResponse$: StaticStructureSchema = [3, n0, _DTJRes,
   0,
-  [_TJN, _TJA, _MAo, _TJS, _SSe, _SCt, _CT, _TJAu, _LJA, _AMLJAu, _FR, _HP, _ASl, _RAo, _IDC, _ODC, _RCe, _WPS, _VC, _TST, _TET, _LMT, _SST, _FMDL, _ENI, _EICTE, _EMST, _CCh, _TTIS, _BTIS, _BTC, _DHC, _ECxp, _DRC, _TBOC, _DRESe, _PCro, _PRC, _PRES, _PSro, _E, _RSe, _RDC, _ICC, _SJC, _MC, _MPC, _MDl, _PIrog, _OMPA],
-  [0, 0, () => ModelArtifacts$, 0, 0, () => StoppingCondition$, 4, 0, 0, 0, 0, 128 | 0, () => AlgorithmSpecification$, 0, () => InputDataConfig, () => OutputDataConfig$, () => ResourceConfig$, () => WarmPoolStatus$, () => VpcConfig$, 4, 4, 4, () => SecondaryStatusTransitions, () => FinalMetricDataList, 2, 2, 2, () => CheckpointConfig$, 1, 1, 1, () => DebugHookConfig$, () => ExperimentConfig$, () => DebugRuleConfigurations, () => TensorBoardOutputConfig$, () => DebugRuleEvaluationStatuses, () => ProfilerConfig$, () => ProfilerRuleConfigurations, () => ProfilerRuleEvaluationStatuses, 0, 128 | 0, () => RetryStrategy$, () => RemoteDebugConfig$, () => InfraCheckConfig$, () => ServerlessJobConfig$, () => MlflowConfig$, () => ModelPackageConfig$, () => MlflowDetails$, () => TrainingProgressInfo$, 0], 7
+  [_TJN, _TJA, _MAo, _TJS, _SSe, _SCt, _CT, _TJAu, _LJA, _AMLJAu, _FR, _HP, _ASl, _RAo, _IDC, _ODC, _RCe, _WPS, _VC, _TST, _TET, _LMT, _SST, _FMDL, _ENI, _EICTE, _EMST, _CCh, _TTIS, _BTIS, _BTC, _DHC, _ECxp, _DRC, _TBOC, _DRESe, _PCro, _PRC, _PRES, _PSro, _E, _RSe, _RDC, _ICC, _SJC, _MC, _MPC, _MDl, _PIrog, _OMPA, _DOC],
+  [0, 0, () => ModelArtifacts$, 0, 0, () => StoppingCondition$, 4, 0, 0, 0, 0, 128 | 0, () => AlgorithmSpecification$, 0, () => InputDataConfig, () => OutputDataConfig$, () => ResourceConfig$, () => WarmPoolStatus$, () => VpcConfig$, 4, 4, 4, () => SecondaryStatusTransitions, () => FinalMetricDataList, 2, 2, 2, () => CheckpointConfig$, 1, 1, 1, () => DebugHookConfig$, () => ExperimentConfig$, () => DebugRuleConfigurations, () => TensorBoardOutputConfig$, () => DebugRuleEvaluationStatuses, () => ProfilerConfig$, () => ProfilerRuleConfigurations, () => ProfilerRuleEvaluationStatuses, 0, 128 | 0, () => RetryStrategy$, () => RemoteDebugConfig$, () => InfraCheckConfig$, () => ServerlessJobConfig$, () => MlflowConfig$, () => ModelPackageConfig$, () => MlflowDetails$, () => TrainingProgressInfo$, 0, () => DetailedObservabilityConfig$], 7
 ];
 export var DescribeTrainingPlanExtensionHistoryRequest$: StaticStructureSchema = [3, n0, _DTPEHR,
   0,
@@ -7683,7 +7694,7 @@ export var DescribeTrainingPlanRequest$: StaticStructureSchema = [3, n0, _DTPR,
 ];
 export var DescribeTrainingPlanResponse$: StaticStructureSchema = [3, n0, _DTPRe,
   0,
-  [_TPA, _TPN, _S, _SM, _DH, _DM, _STt, _ETn, _UF, _CCur, _TICo, _AICv, _IUIC, _UIC, _ASIC, _TUSC, _TRa, _RAes, _RCS],
+  [_TPA, _TPN, _S, _SM, _DH, _DMu, _STt, _ETn, _UF, _CCur, _TICo, _AICv, _IUIC, _UIC, _ASIC, _TUSC, _TRa, _RAes, _RCS],
   [0, 0, 0, 0, 1, 1, 4, 4, 0, 0, 1, 1, 1, 1, 1, 1, 64 | 0, () => ResourceAssociations, () => ReservedCapacitySummaries], 3
 ];
 export var DescribeTrainingSessionRequest$: StaticStructureSchema = [3, n0, _DTSRes,
@@ -7775,6 +7786,11 @@ export var DetachClusterNodeVolumeResponse$: StaticStructureSchema = [3, n0, _DC
   0,
   [_CA, _NI, _VI, _ATt, _S, _DNev],
   [0, 0, 0, 4, 0, 0], 6
+];
+export var DetailedObservabilityConfig$: StaticStructureSchema = [3, n0, _DOC,
+  0,
+  [_DM, _HM, _NM, _NMe],
+  [() => DcgmMetrics$, () => HostMetrics$, () => NcclMetrics$, () => NetworkMetrics$]
 ];
 export var Device$: StaticStructureSchema = [3, n0, _Dev,
   0,
@@ -8426,6 +8442,11 @@ export var HolidayConfigAttributes$: StaticStructureSchema = [3, n0, _HCAo,
   [_CCou],
   [0]
 ];
+export var HostMetrics$: StaticStructureSchema = [3, n0, _HM,
+  0,
+  [_ML],
+  [0], 1
+];
 export var HubAccessConfig$: StaticStructureSchema = [3, n0, _HAC,
   0,
   [_HCA],
@@ -8743,7 +8764,7 @@ export var InferenceHubAccessConfig$: StaticStructureSchema = [3, n0, _IHAC,
 ];
 export var InferenceMetrics$: StaticStructureSchema = [3, n0, _IMn,
   0,
-  [_MIax, _ML],
+  [_MIax, _MLo],
   [1, 1], 2
 ];
 export var InferenceRecommendation$: StaticStructureSchema = [3, n0, _IRnfe,
@@ -10636,6 +10657,11 @@ export var MultiModelConfig$: StaticStructureSchema = [3, n0, _MMC,
   [_MCSode],
   [0]
 ];
+export var NcclMetrics$: StaticStructureSchema = [3, n0, _NM,
+  0,
+  [_ML],
+  [0], 1
+];
 export var NeoVpcConfig$: StaticStructureSchema = [3, n0, _NVC,
   0,
   [_SGI, _Sub],
@@ -10650,6 +10676,11 @@ export var NetworkConfig$: StaticStructureSchema = [3, n0, _NCe,
   0,
   [_EICTE, _ENI, _VC],
   [2, 2, () => VpcConfig$]
+];
+export var NetworkMetrics$: StaticStructureSchema = [3, n0, _NMe,
+  0,
+  [_ML],
+  [0], 1
 ];
 export var NodeAdditionResult$: StaticStructureSchema = [3, n0, _NAR,
   0,
@@ -11198,7 +11229,7 @@ export var RecommendationJobVpcConfig$: StaticStructureSchema = [3, n0, _RJVC,
 ];
 export var RecommendationMetrics$: StaticStructureSchema = [3, n0, _RMec,
   0,
-  [_CPH, _CPIo, _MIax, _ML, _CUp, _MU, _MSTo],
+  [_CPH, _CPIo, _MIax, _MLo, _CUp, _MU, _MSTo],
   [1, 1, 1, 1, 1, 1, 1]
 ];
 export var RedshiftDatasetDefinition$: StaticStructureSchema = [3, n0, _RDD,
@@ -11268,12 +11299,12 @@ export var RepositoryConfig$: StaticStructureSchema = [3, n0, _RCep,
 ];
 export var ReservedCapacityOffering$: StaticStructureSchema = [3, n0, _RCO,
   0,
-  [_ITn, _ICn, _RCT, _UST, _USC, _AZv, _AZI, _DH, _DM, _STt, _ETn, _EST, _EET],
+  [_ITn, _ICn, _RCT, _UST, _USC, _AZv, _AZI, _DH, _DMu, _STt, _ETn, _EST, _EET],
   [0, 1, 0, 0, 1, 0, 0, 1, 1, 4, 4, 4, 4], 2
 ];
 export var ReservedCapacitySummary$: StaticStructureSchema = [3, n0, _RCSe,
   0,
-  [_RCA, _ITn, _TICo, _S, _RCT, _UST, _USC, _AZv, _AZI, _DH, _DM, _STt, _ETn],
+  [_RCA, _ITn, _TICo, _S, _RCT, _UST, _USC, _AZv, _AZI, _DH, _DMu, _STt, _ETn],
   [0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1, 4, 4], 4
 ];
 export var ResolvedAttributes$: StaticStructureSchema = [3, n0, _RAe,
@@ -11433,7 +11464,7 @@ export var SageMakerEndpointSource$: StaticStructureSchema = [3, n0, _SMES,
 ];
 export var ScalingPolicyMetric$: StaticStructureSchema = [3, n0, _SPM,
   0,
-  [_IPI, _ML],
+  [_IPI, _MLo],
   [1, 1]
 ];
 export var ScalingPolicyObjective$: StaticStructureSchema = [3, n0, _SPO,
@@ -12033,12 +12064,12 @@ export var TrainingPlanFilter$: StaticStructureSchema = [3, n0, _TPF,
 ];
 export var TrainingPlanOffering$: StaticStructureSchema = [3, n0, _TPOr,
   0,
-  [_TPOI, _TRa, _ERl, _RSTA, _RETB, _DH, _DM, _UF, _CCur, _RCOe],
+  [_TPOI, _TRa, _ERl, _RSTA, _RETB, _DH, _DMu, _UF, _CCur, _RCOe],
   [0, 64 | 0, 64 | 0, 4, 4, 1, 1, 0, 0, () => ReservedCapacityOfferings], 2
 ];
 export var TrainingPlanSummary$: StaticStructureSchema = [3, n0, _TPSra,
   0,
-  [_TPA, _TPN, _S, _SM, _DH, _DM, _STt, _ETn, _UF, _CCur, _TICo, _AICv, _IUIC, _TUSC, _TRa, _RCS],
+  [_TPA, _TPN, _S, _SM, _DH, _DMu, _STt, _ETn, _UF, _CCur, _TICo, _AICv, _IUIC, _TUSC, _TRa, _RCS],
   [0, 0, 0, 0, 1, 1, 4, 4, 0, 0, 1, 1, 1, 1, 64 | 0, () => ReservedCapacitySummaries], 3
 ];
 export var TrainingProgressInfo$: StaticStructureSchema = [3, n0, _TPI,
