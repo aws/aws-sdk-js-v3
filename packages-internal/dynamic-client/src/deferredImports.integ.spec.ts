@@ -153,4 +153,39 @@ describe("deferred imports", () => {
       ).toEqual([]);
     }
   });
+
+  it("imports the paginator and waiter chunks on first use, and the JMESPath interpreter only for a projected path", async () => {
+    const { createDynamicClient } = nodeRequire(distCjs);
+    const load = (model: string) => {
+      const exports = createDynamicClient(JSON.parse(readFileSync(join(modelsPath, model + ".json"), "utf8")));
+      return exports.getClientClass();
+    };
+    const config = {
+      region: "us-west-2",
+      credentials: { accessKeyId: "AKID", secretAccessKey: "SECRET" },
+      requestHandler,
+    };
+    const chunks = ["dynamic-client:createPaginator", "dynamic-client:waitUntil", "dynamic-client:jmespath"];
+    const loaded = () => chunks.filter((key) => loadedModules().has(key));
+
+    const S3 = load("s3");
+    const s3 = new S3(config);
+    expect(loaded()).toEqual([]);
+
+    for await (const _ of s3.paginateListBuckets({}, {})) {
+      break;
+    }
+    expect(loaded()).toEqual(["dynamic-client:createPaginator"]);
+
+    await s3.waitUntilBucketExists({ Bucket: "bucket" }, { maxWaitTime: 10 });
+    expect(loaded(), "S3 BucketExists has no path matcher").toEqual([
+      "dynamic-client:createPaginator",
+      "dynamic-client:waitUntil",
+    ]);
+
+    const EC2 = load("ec2");
+    const ec2 = new EC2(config);
+    await ec2.waitUntilInstanceRunning({}, { maxWaitTime: 2, minDelay: 1 }).catch(() => {});
+    expect(loaded(), "EC2 InstanceRunning has a projected path").toEqual(chunks);
+  }, 20_000);
 });
