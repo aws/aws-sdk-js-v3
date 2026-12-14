@@ -296,6 +296,8 @@ export type {
   CIDRSummary,
   ContainerAssociationSummary,
   ContainerAttribute,
+  ContainerAttributeFilterGroup,
+  ContainerAttributePredicate,
   ContainerMonitoringConfiguration,
   ContextFilters,
   ContextSet,

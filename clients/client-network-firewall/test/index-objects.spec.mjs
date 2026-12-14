@@ -34,6 +34,8 @@ import {
   ContainerAssociationStatus,
   ContainerAssociationSummary$,
   ContainerAttribute$,
+  ContainerAttributeFilterGroup$,
+  ContainerAttributePredicate$,
   ContainerMonitoringConfiguration$,
   ContainerMonitoringType,
   ContextFilters$,
@@ -668,6 +670,8 @@ assert(typeof CheckCertificateRevocationStatusActions$ === "object");
 assert(typeof CIDRSummary$ === "object");
 assert(typeof ContainerAssociationSummary$ === "object");
 assert(typeof ContainerAttribute$ === "object");
+assert(typeof ContainerAttributeFilterGroup$ === "object");
+assert(typeof ContainerAttributePredicate$ === "object");
 assert(typeof ContainerMonitoringConfiguration$ === "object");
 assert(typeof ContextFilters$ === "object");
 assert(typeof ContextSet$ === "object");

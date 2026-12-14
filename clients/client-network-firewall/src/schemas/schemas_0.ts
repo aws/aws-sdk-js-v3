@@ -8,6 +8,7 @@ const _ADd = "AddressDefinition";
 const _ADn = "AnalysisDetail";
 const _AE = "AlertEnabled";
 const _AF = "AttributeFilters";
+const _AFG = "AttributeFilterGroups";
 const _AFP = "AssociateFirewallPolicy";
 const _AFPR = "AssociateFirewallPolicyRequest";
 const _AFPRs = "AssociateFirewallPolicyResponse";
@@ -55,7 +56,11 @@ const _C = "Capacity";
 const _CA = "ContainerAttribute";
 const _CAA = "ContainerAssociationArn";
 const _CAAe = "CertificateAuthorityArn";
+const _CAFG = "ContainerAttributeFilterGroup";
+const _CAFGo = "ContainerAttributeFilterGroups";
 const _CAN = "ContainerAssociationName";
+const _CAP = "ContainerAttributePredicate";
+const _CAPo = "ContainerAttributePredicates";
 const _CAS = "ContainerAssociationSummary";
 const _CAe = "CertificateArn";
 const _CAer = "CertificateAuthority";
@@ -385,6 +390,7 @@ const _NGCMa = "NatGatewayCreateMapping";
 const _NGI = "NatGatewayId";
 const _NOA = "NumberOfAssociations";
 const _NT = "NextToken";
+const _Ne = "Negated";
 const _O = "Override";
 const _P = "Protocol";
 const _PA = "ProxyArn";
@@ -853,10 +859,20 @@ export var ContainerAttribute$: StaticStructureSchema = [3, n0, _CA,
   [_K, _V],
   [0, 0], 2
 ];
+export var ContainerAttributeFilterGroup$: StaticStructureSchema = [3, n0, _CAFG,
+  0,
+  [_AF],
+  [() => ContainerAttributePredicates]
+];
+export var ContainerAttributePredicate$: StaticStructureSchema = [3, n0, _CAP,
+  0,
+  [_K, _V, _Ne],
+  [0, 0, 2], 2
+];
 export var ContainerMonitoringConfiguration$: StaticStructureSchema = [3, n0, _CMC,
   0,
-  [_CAl, _AF],
-  [0, () => ContainerAttributes], 1
+  [_CAl, _AF, _AFG],
+  [0, () => ContainerAttributes, () => ContainerAttributeFilterGroups], 1
 ];
 export var ContextFilters$: StaticStructureSchema = [3, n0, _CF,
   0,
@@ -2024,6 +2040,12 @@ var Certificates: StaticListSchema = [1, n0, _Ce,
 ];
 var ContainerAssociations: StaticListSchema = [1, n0, _CAo,
   0, () => ContainerAssociationSummary$
+];
+var ContainerAttributeFilterGroups: StaticListSchema = [1, n0, _CAFGo,
+  0, () => ContainerAttributeFilterGroup$
+];
+var ContainerAttributePredicates: StaticListSchema = [1, n0, _CAPo,
+  0, () => ContainerAttributePredicate$
 ];
 var ContainerAttributes: StaticListSchema = [1, n0, _CAon,
   0, () => ContainerAttribute$
