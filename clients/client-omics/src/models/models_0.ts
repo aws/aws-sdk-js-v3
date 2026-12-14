@@ -5737,6 +5737,18 @@ export interface GetRunTaskResponse {
    * @public
    */
   uuid?: string | undefined;
+
+  /**
+   * <p>Configuration for task networking behavior.</p>
+   * @public
+   */
+  networkingMode?: NetworkingMode | undefined;
+
+  /**
+   * <p>Configuration details for the task. Present only for tasks of runs that use VPC networking.</p>
+   * @public
+   */
+  configuration?: ConfigurationDetails | undefined;
 }
 
 /**

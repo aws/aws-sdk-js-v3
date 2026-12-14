@@ -60,6 +60,12 @@ export interface GetRunTaskCommandOutput extends GetRunTaskResponse, __MetadataB
  * //     sourceImage: "STRING_VALUE",
  * //   },
  * //   uuid: "STRING_VALUE",
+ * //   networkingMode: "STRING_VALUE",
+ * //   configuration: { // ConfigurationDetails
+ * //     name: "STRING_VALUE",
+ * //     arn: "STRING_VALUE",
+ * //     uuid: "STRING_VALUE",
+ * //   },
  * // };
  *
  * ```
